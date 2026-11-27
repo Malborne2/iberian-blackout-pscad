@@ -1,0 +1,15 @@
+tie_z20: P France before the step    324 MW; after: max   4251, min  -4168 MW; max machine spread 0.979 Hz; SLIP from 30.20 s; end 34.50 s
+    28.5- 29.5 s: P   1820 MW, p-p   2870 MW, mean f 50.181 Hz
+    29.5- 30.5 s: P   1147 MW, p-p   7308 MW, mean f 50.456 Hz
+    30.5- 31.5 s: P   -137 MW, p-p   8420 MW, mean f 51.258 Hz
+    31.5- 32.5 s: P    658 MW, p-p   7600 MW, mean f 51.649 Hz
+    32.5- 33.5 s: P     23 MW, p-p   7748 MW, mean f 51.963 Hz
+    33.5- 34.5 s: P   -147 MW, p-p   7480 MW, mean f 52.136 Hz
+tie_z14: P France before the step    241 MW; after: max   5250, min  -5152 MW; max machine spread 1.174 Hz; SLIP from 20.55 s; end 24.50 s
+    18.5- 19.5 s: P   1947 MW, p-p   3236 MW, mean f 50.165 Hz
+    19.5- 20.5 s: P   2815 MW, p-p   3533 MW, mean f 50.262 Hz
+    20.5- 21.5 s: P    -63 MW, p-p  10403 MW, mean f 51.038 Hz
+    21.5- 22.5 s: P   -915 MW, p-p   8921 MW, mean f 51.535 Hz
+    22.5- 23.5 s: P     84 MW, p-p   8903 MW, mean f 52.015 Hz
+    23.5- 24.5 s: P    379 MW, p-p   9293 MW, mean f 52.377 Hz
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\pscad\figs\check_tie.png

@@ -5,7 +5,7 @@ Each run starts from its own case's snapshot; the step uses live compare edits (
 data are frozen in a snapshot: UF logic enabled at the step time (UFEN X), the four 49.5 Hz stages moved to 50.3 Hz
 (pumps M1 + M2 2,066 MW, Portuguese unit M6, Portuguese DSO step -575 MW) and the HVDC block (1,000 MW export) at
 the step time: a net Iberian surplus of ~2.9 GW. --tstep gives one step time per run (times are aligned on it). Prints per run: tie P before the step, peak export, the
-swing after it (peak-to-peak in 1 s windows), machine frequency spread (slip = spread > 1 Hz), and plots P France and
+swing after it (peak-to-peak in 1 s windows), machine frequency spread (slip = spread > 1 Hz or mean f off 50 by > 0.5 Hz), and plots P France and
 mean machine frequency. Writes figs/check_tie.png.
 """
 import argparse, os, sys
@@ -23,7 +23,7 @@ for k_, tg in enumerate(a.tags):
     W = np.array([d[k] for k in d if k.startswith("SyncUnit") and k.endswith(":Wspd")]) / (2 * np.pi)
     sp = W.max(0) - W.min(0); i0 = np.searchsorted(t, ts)
     pre = P[max(0, i0 - int(1.0 / (t[1] - t[0]))):i0].mean(); post = slice(i0, None)
-    slip = t[i0:][sp[i0:] > 1.0]
+    slip = t[i0:][(sp[i0:] > 1.0) | (np.abs(W.mean(0)[i0:] - 50.0) > 0.5)]   # Iberia slips against France as one group: mean f, not only spread
     print(f"{tg}: P France before the step {pre:6.0f} MW; after: max {P[post].max():6.0f}, min {P[post].min():6.0f} MW; "
           f"max machine spread {sp[post].max():.3f} Hz; {'SLIP from %.2f s' % slip[0] if len(slip) else 'no slip'}; end {t[-1]:.2f} s")
     for w0 in np.arange(ts, t[-1] - 0.999, 1.0):

@@ -548,6 +548,10 @@ paths. To be re-checked against Fig 2-55 (Spain–France exchange, p.~64) and Fi
   ≈ 4.6 GW (import) to ≈ 5.6 GW (export).
 - [FR] p.182–183: DRS out-of-step relays (Baixas / Vic) trip after **two beats** (swings). A beat = ≥ 10 falling then
   4 rising voltage peaks with the minimum below a set threshold.
+- [FR] p.268–271, Tables 4-12…4-15 (small-signal study of the incident's operating point, case A₀): the inter-area
+  mode is **0.20 Hz with a damping ratio of 0.28 %**. Doubling the Spanish inertia gives 1.21 % at 0.18 Hz; tripling
+  it gives about 3 %. Taking all CCGT PSSs out of service lowers the damping by 1.12 points. Validation target for the
+  v2 swing mode (S30 §27: the v2 settle swing is ≈ 0.43 Hz with ≈ 2 % damping, against France as an infinite bus).
 - **v2 France source impedance 20 Ω ∠85° (build_v2.py) has no source [inf].** It sets the CE strength seen from Iberia.
   S30 §27 (`iberia_eq/tie_pmax.py`): static limits 3,448 MW export / 4,652 MW import at 20 Ω. Earlier replay
   `rp_cascade` slip peaks −3,968 / +4,393 MW. To be calibrated against the 4,609 / 5,587 MW above.

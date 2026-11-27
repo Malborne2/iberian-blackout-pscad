@@ -834,6 +834,31 @@ Consequences:
   Portuguese DSO −575 MW) fire at once; HVDC block −1,000 MW export. Net surplus ≈ 2.9 GW.
 - The 14 Ω case gets the same step at 18.5 s from its own snapshot. Analysis: `check_tie.py tie_z20 tie_z14 --tstep 28.5 18.5`.
 
+**Results, export direction** (`python iberia_eq/pscad/check_tie.py tie_z20 tie_z14 --tstep 28.5 18.5` →
+`check_tie.txt`, `figs/check_tie.png`):
+- `v3z14_settle` (cold, 20 s, 225 s wall per simulated s) passes. Swing 5.6 mHz p-p at 14–18 s (v3a: 7.5); the tie
+  flow 264 MW vs 342 in v3a, so the E-move rule is off by about 80 MW (fix in the pre-event calibration).
+- Both cases fire the step on time (HVDC block 28.50 / 18.50 s, pumps 0.15 s later) and **both slip**:
+  - 20 Ω: the tie flow peaks at **3.25 GW** 1.1 s after the step, then falls while Iberia stays 0.25–0.3 Hz fast;
+    slip from 1.7 s, then ±4.2 GW swings, 52 Hz.
+  - 14 Ω: peak **3.6 GW**, slip from 2.05 s, then ±5.2 GW.
+- The slip is a loss of synchronism, not an overshoot: the needed 3.2 GW equals the dynamic limit at 20 Ω and is just
+  below it at 14 Ω.
+- From 1/P ∝ X: effective dynamic reactance ≈ 62 Ω at 20 Ω. Most of it is inside Iberia (machines, network, voltage
+  sag), so the source impedance alone cannot reach 4.6 GW (needs Z ≈ 2 Ω).
+- Report comparison: the 4,609 MW was in the **import** direction, and the static check gives import about 1.2 GW
+  above export. An import test follows.
+- `check_tie.py` fixed: Iberia slips against France as one group (spread < 1 Hz), so slip = spread > 1 Hz **or**
+  mean f off 50 Hz by > 0.5 Hz.
+- [FR] Tables 4-12…4-15 (now SOURCES §12.5): the real inter-area mode was 0.20 Hz with only 0.28 % damping. The v2
+  swing (≈ 0.43 Hz, ≈ 2 %) is faster and better damped than reality: France is an infinite bus, CE does not swing.
+
+**Import direction (running):**
+- `imp_z20` (v3r_a) and `imp_z14` (v3z14), with `set_live.py --cmp 10.0=1000 35.800=<step> --gain " -0.0297674=-0.55" " -0.000174612=-0.11"`.
+- The RES driver steps EN3 / ES2 (live compare + live gain, `OUT = G*IN` inline) move to the step time and grow to
+  1,442 MW north + 1,424 MW south: a 2.87 GW generation loss, the event's direction. UF logic off.
+- From the snapshots to 34.5 / 24.5 s.
+
 **Out-of-step trip:** not added yet. In the replay BRKFR opens at the report time (31b, 12:33:21.535); [FR] p.182:
 DRS trips after two beats. An emergent out-of-step relay is a later item.
 
