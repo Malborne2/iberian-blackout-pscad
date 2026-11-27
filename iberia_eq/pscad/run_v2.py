@@ -116,6 +116,9 @@ for k_ in range(4):                                                  # S30: laun
         L(f"launch attempt {k_ + 1} failed: {e_!r}; closed orphan PSCAD {sorted(orphans)}"); time.sleep(30 + 30 * k_)
 else:
     L("RUN FAILED: PSCAD launch failed 4 times"); raise SystemExit(3)
+from pscad_licence import ensure_licence                             # S30 sec 26: the certificate lapses ~every 24 h
+if not ensure_licence(pscad, L):
+    L("RUN FAILED: no PSCAD licence certificate (see the licence lines above)"); _kill_own(); raise SystemExit(7)
 try:
     # S30 sec 25: PSCAD's ip_address setting was the Tailscale address, so EMTDC connected back over Tailscale: with the
     # Cisco AnyConnect VPN up (or Tailscale down) the solver never started. Loopback works in every network state.

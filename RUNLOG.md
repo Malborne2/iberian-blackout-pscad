@@ -748,6 +748,42 @@ tripping plants, within the node budget) if the replay's post-trip voltage rise 
 rooftop PV band) — cold, t0 1000 (no scheduled events), relay fix in; v3 settles `v3a_settle` / `v3b_settle`
 (France angle −3.1 / −4.0°) to the 28 s snapshot.
 
+### 26. v3 settles pass; defence-plan logic test; PV test invalid (fixed); licence auto-renewal (2026-11-27, agent: claude-main)
+
+**Cold settles `v3a_settle` / `v3b_settle`** (`run_v2.py <tag> --dur 30 --snap 28 --health-until 28`, CPU 0 / 2,
+all S30 fixes incl. fix_poirms; 302–303 s wall per simulated s): both pass.
+- The 0.3 Hz swing after the 5 s release decays from ±8 mHz (6 s) to ±2 mHz (28 s). The damping is slow (amplitude halves in about 18 s) but the swing stays small.
+- Bus V steady (`osc_v2.py v3a_settle v3b_settle --win a b` over 6–28 s).
+- The 10–15 Hz, 10–15 kV p-p ripple on the southern RES buses is constant, neither growing nor decaying (the open item of §13).
+- Figures `figs/plot_v3a_settle.png`, `figs/plot_v3b_settle.png`.
+- Snapshots `C:\PSCAD_work\v2_runs\v3{a,b}_settle\v3{a,b}_settle.snp` (t = 28 s).
+
+**Settle length:** 30 s is a margin, not a requirement. The swing is below 4 mHz by 15 s. Next settles: 20 s, snapshot at 18 s.
+
+**`tst_f3`** (cold, t0 1000, FTEST 0 → −2.2 Hz over 10.5–20.5 s; `python iberia_eq/pscad/check_tst.py` → `check_tst.txt`,
+`figs/check_tst_f3_tst_v3.png`):
+- every stage fires;
+- final load factors equal the design to 4 digits (M_ES 0.6897, M_PT 0.7823);
+- BRKM3 49.8 Hz fires at 11.558 s (expected 11.560).
+- Later stages fire late and bunched (BRKM1 +0.33 s, BRKMA +2.5 s, LFDD at 15.9–16.8 s). This is not a logic error.
+  The stage input is the real meter f + FTEST. The pump trips (about 2.2 GW of load) raised the real f to 50.07 Hz by
+  13 s and 51.2 Hz by 15.7 s. The France tie then lost synchronism (PFR swinging ±3 GW; machine spread 120 rad/s at
+  21 s). Not physical (in the event the pumps tripped on a really falling f after the separation), but:
+- **Open item:** a 2.2 GW load drop with Iberia synchronous to France should not slip the tie. Check the tie's
+  synchronising power (FR source Z1 20 Ω + lines) against the real interconnection before the replay.
+
+**`tst_v3` tested nothing.** The rooftop-PV block is enabled by PVEN = (t > t0), and t0 was 1000, so PVF stayed 1.000.
+Rerun `tst_pv`: v3a base + `set_test.py --vtest 30.05:30.55:0.05` (t0 = 30 in v3), started from `v3a_settle.snp` to
+30.95 s, before the first RES driver step at 31.0 s. This run is also test 4: the clock continues and the start-up
+logic does not fire again.
+
+**Licence:** the Educational certificate lapses about every 24 h. The first `tst_pv` launch failed with
+`PermissionError: This command requires a valid license to run` at `pscad.settings()`; the owner acquired a new one
+in the GUI (Licensing > Certificate > Acquire). Owner instruction: do this automatically.
+- New `iberia_eq/pscad/pscad_licence.py` `ensure_licence()`: checks `licensed()`, and if none is held,
+  `get_certificate()` of the first available certificate, up to 4 tries. It never logs in: if not logged in, it says so.
+- `run_v2.py` and `build_v2.py` call it right after launch, before any other call.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

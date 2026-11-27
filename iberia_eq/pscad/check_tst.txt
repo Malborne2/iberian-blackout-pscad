@@ -1,0 +1,13 @@
+tst_f3: FTEST -2.200 Hz at end; fire time measured vs expected (meter at 50 Hz)
+  BRKM3  49.8 Hz: 11.558 s vs 11.56 s
+  BRKM1  49.5 Hz: 13.257 s vs 12.923 s
+  BRKMA  49.4 Hz: 15.74 s vs 13.278 s
+  M_ES: final 0.6897 vs design 0.6897; 7 steps at t = [15.934, 16.214, 16.226, 16.265, 16.413, 16.475, 16.489]
+        expected steps at [13.832, 15.196, 16.105, 17.014, 17.923, 18.832, 19.741]
+  M_PT: final 0.7823 vs design 0.7823; 9 steps at t = [11.529, 13.25, 16.247, 16.26, 16.482, 16.499, 16.535, 16.747, 16.794]
+        expected steps at [11.56, 12.923, 14.287, 15.196, 16.105, 17.014, 17.923, 18.832, 19.741]
+tst_v3: VTEST 0.0500 pu at end (onset 10.501 s)
+  PVF_MAD: start 1.0000, at 10 s 1.0000, end 1.0000, max 1.0000
+  PVF_CAT: start 1.0000, at 10 s 1.0000, end 1.0000, max 1.0000
+  M_ES: start 1.0000, at 10 s 1.0000, end 1.0000, max 1.0000
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\pscad\figs\check_tst_f3_tst_v3.png
