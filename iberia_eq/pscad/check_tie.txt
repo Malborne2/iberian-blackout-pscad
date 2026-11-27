@@ -12,4 +12,4 @@ tie_z14: P France before the step    241 MW; after: max   5250, min  -5152 MW; m
     21.5- 22.5 s: P   -915 MW, p-p   8921 MW, mean f 51.535 Hz
     22.5- 23.5 s: P     84 MW, p-p   8903 MW, mean f 52.015 Hz
     23.5- 24.5 s: P    379 MW, p-p   9293 MW, mean f 52.377 Hz
-C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\pscad\figs\check_tie.png
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\pscad\figs\check_tie_tie_z20.png

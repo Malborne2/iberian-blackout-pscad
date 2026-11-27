@@ -859,6 +859,27 @@ Consequences:
   1,442 MW north + 1,424 MW south: a 2.87 GW generation loss, the event's direction. UF logic off.
 - From the snapshots to 34.5 / 24.5 s.
 
+**Results, import direction** (`check_tie.py imp_z20 imp_z14 --tstep 28.5 18.5` → `check_tie_imp.txt`,
+`figs/check_tie_imp_z20.png`; export figure now `figs/check_tie_tie_z20.png`):
+- RF_N 1 → 0.45 and RF_S 1 → 0.89 at the step, as set.
+- **Both hold, no slip.** Peak import 4,000 MW (20 Ω) / 4,340 MW (14 Ω); f dips to about 49.7 Hz.
+- The swing after the step is poorly damped: **0.30 Hz at 20 Ω, 0.36 Hz at 14 Ω** (report: 0.20 Hz, 0.28 %).
+- The model tie is asymmetric: it holds 4.0–4.3 GW import but slips at 3.25–3.6 GW export. The event's critical
+  direction (import, slip at 4,609 MW) is the stronger one.
+
+**Decision: keep 20 Ω as the default.** `--fr-z 14` stays available.
+- Import, the direction that decides the event, holds a 2.87 GW loss with 4.0 GW peak import, below the 4,609 MW
+  at which the real system slipped. Whether it slips near 4.6 GW is measured in the replay.
+- Its swing frequency (0.30 Hz) is closer to the real 0.20 Hz than 14 Ω (0.36 Hz).
+- 14 Ω helps mainly the export direction, which only matters after the slip (the 5,587 MW swing) and in tests like
+  `tst_f3`.
+- Replay gate items added: peak import at slip vs 4,609 MW; swing frequency vs 0.20 Hz.
+- The 20 Ω value stays [inf] in SOURCES, now with this calibration evidence.
+- The runaway in `tst_f3` is explained: export-direction surplus, beyond the model's 3.3 GW export limit, and no
+  out-of-step trip.
+
+Outputs of `tie_z*`, `imp_z*` deleted after this entry; `v3z14_settle` snapshot kept.
+
 **Out-of-step trip:** not added yet. In the replay BRKFR opens at the report time (31b, 12:33:21.535); [FR] p.182:
 DRS trips after two beats. An emergent out-of-step relay is a later item.
 
