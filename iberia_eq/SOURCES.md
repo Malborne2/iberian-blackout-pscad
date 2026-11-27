@@ -543,6 +543,14 @@ paths. To be re-checked against Fig 2-55 (Spain–France exchange, p.~64) and Fi
   - 23.960: HVDC blocked on Santa Llogaia voltage collapse.
   - HVDC in Pmode 1 at 1,000 MW (**2 × 500**) since 12:11. The committee estimates up to 3,000 MW more import if it had
     been in Pmode 3, but judges the outcome unchanged.
+- [FR] p.132–133: the import peak marks the 90° stability angle at the border; the export maximum comes at 270°.
+  During the loss of synchronism Iberia exported 5,440 MW. So the AC tie's peak transfer under event conditions was
+  ≈ 4.6 GW (import) to ≈ 5.6 GW (export).
+- [FR] p.182–183: DRS out-of-step relays (Baixas / Vic) trip after **two beats** (swings). A beat = ≥ 10 falling then
+  4 rising voltage peaks with the minimum below a set threshold.
+- **v2 France source impedance 20 Ω ∠85° (build_v2.py) has no source [inf].** It sets the CE strength seen from Iberia.
+  S30 §27 (`iberia_eq/tie_pmax.py`): static limits 3,448 MW export / 4,652 MW import at 20 Ω. Earlier replay
+  `rp_cascade` slip peaks −3,968 / +4,393 MW. To be calibrated against the 4,609 / 5,587 MW above.
 - [CA] p.55–56, Morocco: 20.229 Beni Harchane end opens (probably the Moroccan underfrequency relay, as on
   24 July 2021); 20.473 Mellousa 2 opens at **49.314 Hz with Morocco supplying 314 MW to Iberia** (the flow had
   reversed from ≈ 750 MW export).

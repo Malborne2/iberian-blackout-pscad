@@ -1,0 +1,6 @@
+source X  20.0 ohm: max export   3448 MW (Iberian surplus  3800 MW); max import   4652 MW (Iberian deficit  4800 MW)
+source X  10.0 ohm: max export   4864 MW (Iberian surplus  5900 MW); max import   5999 MW (Iberian deficit  5900 MW)
+source X   8.0 ohm: max export   5182 MW (Iberian surplus  6500 MW); max import   6330 MW (Iberian deficit  6200 MW)
+source X   7.0 ohm: max export   5350 MW (Iberian surplus  6800 MW); max import   6603 MW (Iberian deficit  6400 MW)
+source X   6.0 ohm: max export   5528 MW (Iberian surplus  7100 MW); max import   6853 MW (Iberian deficit  6600 MW)
+source X   5.0 ohm: max export   5714 MW (Iberian surplus  7400 MW); max import   7076 MW (Iberian deficit  6800 MW)

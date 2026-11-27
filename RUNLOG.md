@@ -784,6 +784,61 @@ in the GUI (Licensing > Certificate > Acquire). Owner instruction: do this autom
   `get_certificate()` of the first available certificate, up to 4 tries. It never logs in: if not logged in, it says so.
 - `run_v2.py` and `build_v2.py` call it right after launch, before any other call.
 
+### 27. France tie too weak; snapshot freezes upramp/source3 data; tie step test (2026-11-27, agent: claude-main)
+
+**Owner question:** why does the mean machine frequency run away to about 56 Hz in `tst_f3`? It is not physical.
+The fake under-frequency signal tripped about 2.2 GW of pumps. The France tie slipped at about 3.4 GW, and the model
+has no out-of-step trip (BRKFR only opens at its scheduled time). The machines then lost synchronism with each other
+(spread 120 rad/s), so the mean is meaningless after about 15 s.
+
+**Static transfer limit** (`python iberia_eq/tie_pmax.py --xsrc 20 10 8 7 6 5` → `iberia_eq/tie_pmax.txt`). The load
+flow with the PSCAD France source impedance added; Iberian loads scaled down / up until the load flow fails:
+
+| source X | max export | max import |
+|---|---|---|
+| 20 Ω (as built) | 3,448 MW | 4,652 MW |
+| 10 Ω | 4,864 | 5,999 |
+| 7 Ω | 5,350 | 6,603 |
+| 5 Ω | 5,714 | 7,076 |
+
+- Report targets (SOURCES §12.5, [CA] p.54/105): AC peak import **4,609 MW** at the 90° angle, export swing **5,587 MW**; [FR] p.132: 5,440 MW.
+- The 20 Ω export limit equals the `tst_f3` slip point (about 3.4 GW).
+- `rp_cascade` (20 Ω, dynamic) slipped at −3,968 / +4,393 MW: 14 % / 21 % short of the report.
+- **The 20 Ω has no source** (now flagged in SOURCES §12.5).
+- With X_total ≈ Z + 14.4 Ω (fitted from the 20 / 10 Ω limits), raising the dynamic peaks by 16–27 % needs Z ≈ 13–15 Ω.
+- **Candidate: 14 Ω** [inf, calibrated to the report peaks].
+
+**Trap (new, generalises S27):** blocks that EMTDC sets up in storage at t = 0 are **frozen in a snapshot**:
+- `master:upramp` (RAMP1_EXE: the FTEST / VTEST hooks, RRAMP);
+- `master:source3` (ESYS651_CFG: EMF, angle).
+
+Consequences:
+- `tst_pv` (`set_test.py --vtest 30.05:30.55:0.05` on a v3a copy, from `v3a_settle.snp` to 30.95 s): **VTEST stayed 0**.
+- A first tie A/B (`set_frz.py` Z 20 / 10 / 7 from the v3a snapshot, FTEST step) was stopped at 28 s as invalid.
+- **Live** from a snapshot: `master:compare` thresholds (X passed inline every step). New `set_live.py` edits them by value.
+
+**`tst_pv` results that are valid:**
+- test 4 passes: the clock continues from 28.0 s and no start-up logic fires again;
+- PVEN acts at t0 = 30 s;
+- **the PV band logic works and shows a calibration issue.** MAD's settled voltage is above its band start
+  (408.2 kV = load-flow voltage + 3 kV), so 4.5 MW of rooftop PV at MAD trips at once (PVF_MAD 1.0032) with no
+  disturbance. For the pre-event calibration: reference the band to the settled voltage, not the load flow.
+
+**Tie A/B (running):**
+- `build_v2.py --fr-z` (new option, default 20 = old behaviour; keeps the --fr-dang tie flow by moving E along the
+  same current).
+- Case `C:\PSCAD_work\v3z14` (`build_v2.py --replay --fr-dang -3.1 --fr-z 14 --nobuild`; `compare_pscx` against
+  v3r_a: only the source3 values differ). Cold settle `v3z14_settle` (20 s, snapshot at 18 s).
+- Control `tie_z20`: v3r_a copy + `set_live.py --cmp 10.0=28.5 49.5=50.3 53.160=28.500`. From `v3a_settle.snp` to
+  34.5 s, the step at 28.5 s: UF logic enabled; the four 49.5 Hz stages (pumps M1 + M2 2,066 MW, Portuguese unit M6,
+  Portuguese DSO −575 MW) fire at once; HVDC block −1,000 MW export. Net surplus ≈ 2.9 GW.
+- The 14 Ω case gets the same step at 18.5 s from its own snapshot. Analysis: `check_tie.py tie_z20 tie_z14 --tstep 28.5 18.5`.
+
+**Out-of-step trip:** not added yet. In the replay BRKFR opens at the report time (31b, 12:33:21.535); [FR] p.182:
+DRS trips after two beats. An emergent out-of-step relay is a later item.
+
+`run_v2.py`: the run-done speed now divides by the simulated span (snapshot starts printed 21 s/s instead of 220).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

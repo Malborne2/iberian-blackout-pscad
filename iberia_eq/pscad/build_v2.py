@@ -24,6 +24,8 @@ ap.add_argument("--work", default=r"C:\PSCAD_work\v2sld")
 ap.add_argument("--replay", action="store_true")     # add the V2_EVENT_SPEC replay elements (S30 sec 16)
 ap.add_argument("--t0", type=float, default=30.0)    # model time of 12:32:00 (short tests: 6)
 ap.add_argument("--tw", type=float, default=5.0)     # time compression of report 0..76 s (S30 sec 21); 1 = real time
+ap.add_argument("--fr-z", type=float, default=20.0)    # France source impedance [ohm] at 85 deg (S30 sec 27: 20 has no source; the
+#   tie limit is calibrated to the report peaks 4,609 MW import / 5,587 MW export). --fr-dang keeps its meaning (the tie flow of the 20 ohm case)
 ap.add_argument("--fr-dang", type=float, default=0.0)   # France source angle shift [deg] (S30 sec 22: -3.1 -> ~+390 MW export)
 ap.add_argument("--pv-mw", type=float, default=4447.0)  # rooftop PV < 1 MW production ([FR] 4.3.3.2.1)
 ap.add_argument("--pv-ftrip", type=float, default=0.15) # fraction of it that trips at full band [inf, calibrated]
@@ -324,6 +326,10 @@ try:
     ZF = 20.0 * np.exp(1j * np.radians(85.0))
     Sx = (net.res_ext_grid.p_mw.iloc[0] + 1000.0) + 1j * net.res_ext_grid.q_mvar.iloc[0]
     Vf = 400.0 * V["FR"] * np.exp(1j * np.radians(A["FR"])); If = np.conj(Sx / (np.sqrt(3) * Vf)); Ef = Vf + np.sqrt(3) * ZF * If
+    if a.fr_z != 20.0:   # S30 sec 27: same tie flow as the 20 ohm case with --fr-dang, other Z: move E along the same current
+        rot = np.exp(1j * np.radians(a.fr_dang)); E20 = Ef * rot
+        Ef = (Vf + (a.fr_z / 20.0) * (E20 - Vf)) / rot              # the placement below adds fr_dang again
+    L(f"France source Z {a.fr_z:g} ohm")
     L(f"France source: S {Sx.real:.0f} MW {Sx.imag:+.0f} Mvar, terminal {abs(Vf):.1f} kV {A['FR']:+.2f} deg -> Es {abs(Ef):.2f} kV {np.degrees(np.angle(Ef)):+.3f} deg")
     if REPLAY and not (a.no_series or a.no_frchain):   # V2_EVENT_SPEC P8/P9: bus FR -- breaker3 BRKFR -- FR_B -- multimeter (A side = Iberia) -- FR_S -- source3
         nometer = a.no_frmeter or not a.frmeter
@@ -339,11 +345,11 @@ try:
             ks = sorted(Pm, key=lambda k: Pm[k].x); nlab(Pm[ks[0]].x, Pm[ks[0]].y, "B_FR" if a.no_frbrk else "FR_B"); nlab(Pm[ks[-1]].x, Pm[ks[-1]].y, "FR_S"); count("meter_fr")
             for n_ in ("PFR", "QFR", "PHFR", "VFR"):             # P > 0: Iberia -> France (export)
                 _, gp = ctl("FR", "master", "pgb", dict(Name=n_)); q_ = list(gp.values())[0]; dlab(q_.x, q_.y, n_)
-        hang("FR", "master", "source3", dict(Type="4", Imp="IMPEDANCE", Z1="20.0 [ohm]", Phi1="85.0 [deg]", Vm=f"{abs(Ef):.3f} [kV]", Es=f"{abs(Ef):.3f} [kV]",
+        hang("FR", "master", "source3", dict(Type="4", Imp="IMPEDANCE", Z1=f"{a.fr_z:g} [ohm]", Phi1="85.0 [deg]", Vm=f"{abs(Ef):.3f} [kV]", Es=f"{abs(Ef):.3f} [kV]",
                                              Ph=f"{np.degrees(np.angle(Ef)) + a.fr_dang:.4f} [deg]", F="50.0 [Hz]", F0="50.0 [Hz]"), None, node={"N3": "FR_S"}, ground=("N",), w=SLOT + 2)
         count("source3")
     else:
-        hang("FR", "master", "source3", dict(Type="4", Imp="IMPEDANCE", Z1="20.0 [ohm]", Phi1="85.0 [deg]", Vm=f"{abs(Ef):.3f} [kV]", Es=f"{abs(Ef):.3f} [kV]",
+        hang("FR", "master", "source3", dict(Type="4", Imp="IMPEDANCE", Z1=f"{a.fr_z:g} [ohm]", Phi1="85.0 [deg]", Vm=f"{abs(Ef):.3f} [kV]", Es=f"{abs(Ef):.3f} [kV]",
                                              Ph=f"{np.degrees(np.angle(Ef)):.4f} [deg]", F="50.0 [Hz]", F0="50.0 [Hz]"), "N3", ground=("N",), w=SLOT + 2); count("source3")
     # ---------------- replay logic (V2_EVENT_SPEC, RUNLOG S30 sec 16): signals only, own area below the diagram ----------------
     if REPLAY:

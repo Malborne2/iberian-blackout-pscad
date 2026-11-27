@@ -252,7 +252,7 @@ try:
             L(f"[{time.time() - t0:5.0f} s wall] simulated {tl:.2f} s"); last = int(tl)
     if t_first is not None and tl - tl_first > 0:
         L(f"solver speed: {(time.time() - t_first) / (tl - tl_first):.1f} s wall per simulated s (from the first sample, build excluded)")
-    L(f"run done: {a.dur} s simulated in {time.time() - t0:.0f} s wall ({(time.time() - t0) / a.dur:.1f} s per simulated s)")
+    L(f"run done: {a.dur - tsnap:g} s simulated ({tsnap:g} -> {a.dur} s) in {time.time() - t0:.0f} s wall ({(time.time() - t0) / (a.dur - tsnap):.1f} s per simulated s)")
 finally:
     stage("quit", 120); pscad.quit(); stage(None)
 for f in glob.glob(os.path.join(BUILD, "v2_*.out")) + glob.glob(os.path.join(BUILD, "v2.infx")) + glob.glob(os.path.join(BUILD, "*.snp")):
