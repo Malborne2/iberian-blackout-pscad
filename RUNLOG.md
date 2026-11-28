@@ -1408,6 +1408,44 @@ Targets: 0.20 / 0.18 / 0.17 Hz and 0.28 / 1.21 / 3.03 %.
 3. Then §33 steps 3–7: tie strength with the CE (ramp test, X_IW), frequency response, dispatch, defence plan, and the
    build_v2 `--ce` option.
 
+### 35. Inter-area damping: where it comes from in the CE equivalent (2026-11-28, agent: claude-main; RMS only)
+
+`rms_modes.py --ceset key=value ...` (new): overrides on the CE machines only. All runs:
+`rms_modes.py C:\PSCAD_work\v4d --tset 12 --ce X_inf=100 X_EW=120 H_W=1.0 H_E=7.82 S_W=50000 S_E=50000 --ceset ...`,
+in parallel (2 BLAS threads each); outputs `iberia_eq/rms/modes_ce_*.txt`. The inter-area mode is 0.194–0.206 Hz
+throughout.
+
+| CE-machine settings | damping |
+|---|---|
+| as fitted (KA 80, KF 0.03, Kgov 3, Tgov 5) | 2.38 % |
+| KF 0 / 0.01 / 0.02 × KA 80 / 200 / 400 | 2.38–2.41 % (CE exciter has no effect) |
+| Kgov 0 | 2.25 % |
+| Kgov 1, Tgov 1 / 5 s | 3.27 / 2.30 % |
+| Kgov 3, Tgov 1 s | 5.03 % |
+| Kgov 10, Tgov 1 / 5 s | 26 % (mode moves to 0.158 Hz) / 2.62 % |
+| Kgov 0, X'' = X' (subtransient removed) | 2.26 % |
+| ... + Tq0' 5 s | 1.14 % |
+| ... + Xq' 1.70 (q-axis transient removed) | 0.86 % |
+| ... + Tq0' 20 s, Td0' 20 s | 0.85 % (floor) |
+| Xd' 0.5 variants | crashed in initialisation (not pursued) |
+
+Findings:
+- The CE machines' q-axis transient circuit (Xq − Xq', Tq0') supplies most of the 2.4 %. Their exciters do not matter.
+  Their governors add damping when fast (Tgov 1 s).
+- With all CE damper effects removed, 0.85 % remains. It comes from the Iberian side (machine dampers, AVR rate feedback;
+  the Iberian KF alone moved the mode only 2.20 → 2.32 %, §34) and the network.
+- **Reaching 0.28 % needs a negative damping element**: about −0.6 points on the CE side. It stands for the CE
+  east–west mode's own low damping, which a two-machine equivalent with real dampers cannot have. Options:
+  1. a mechanical damping term D < 0 in CE-East's swing equation (simple in RMS; PSCAD needs either a SyncUnit
+     change or the CE machine's governor with a speed-derivative term);
+  2. a CE-East governor with a phase lag tuned to give negative damping at 0.2 Hz (uses existing SyncUnit
+     blocks: Kgov, Tgov).
+  Option 2 needs no PSCAD definition change. **Next step: fit the CE-East Kgov / Tgov (negative-damping region, e.g.
+  long Tgov with high gain), with the CE q-axis transient made slow (Tq0' 5 s, Xq' 1.70)**. Then check ×2 / ×3
+  (1.21 / 3.03 %) and the flow sensitivity.
+- CE primary control (frequency response) must stay realistic after this. If the governor is used for damping,
+  carry CE frequency stiffness in X_inf (the stiff rest-of-CE source), not in the CE machines.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
