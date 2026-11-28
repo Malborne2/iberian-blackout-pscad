@@ -161,8 +161,10 @@ class Sim:
         return np.minimum(s.rf * s.rfac * np.clip((t - 0.3) / 1.2, 0, 1), s.rI)    # Pref ramp 0.3 -> 1.5 s x driver factor, hard limit
 
     KPOD = 0.4
+    RES_CP = False                     # test (S30 sec 40): RES as constant power, ID = Pref / |V| (the PSCAD plant is constant current)
     def resid(s, idr0, PL, Vr):
-        return (idr0 - s.KPOD * PL) / (1 - s.KPOD * Vr)
+        base = idr0 / Vr if s.RES_CP else idr0
+        return (base - s.KPOD * PL) / (1 - s.KPOD * Vr)
 
     # ---------------- initialise the machine stage at S2M from the load-flow P0, Q0, V0, Ph0 (icTyp 1)
     def init_machines(s, x, V=None):

@@ -19,16 +19,16 @@ SETS = {"ccgt": ["G6 SW CCGT", "G7 E CCGT"],
 PH = {"none": dict(T1=0.05, T2=0.05, T3=0.05, T4=0.05), "lead": dict(T1=1.2, T2=0.4, T3=1.2, T4=0.4)}
 ap = argparse.ArgumentParser(); ap.add_argument("--sets", nargs="+", default=["ccgt", "nonnuc"]); ap.add_argument("--kpss", nargs="+", type=float, default=[10, 30])
 ap.add_argument("--phase", nargs="+", default=["none", "lead"]); ap.add_argument("--h", nargs="+", type=float, default=[1, 3])
-ap.add_argument("--dce", nargs="+", type=float, default=[None]); ap.add_argument("--jobs", type=int, default=12); a = ap.parse_args()
+ap.add_argument("--dce", nargs="+", type=float, default=[None]); ap.add_argument("--kpod", type=float, default=0.4); ap.add_argument("--rescp", action="store_true"); ap.add_argument("--jobs", type=int, default=12); a = ap.parse_args()
 combos = list(itertools.product(a.sets, a.kpss, a.phase, a.dce, a.h)); procs = []; res = {}
 env = dict(os.environ, OMP_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2", MKL_NUM_THREADS="2")
-def tag(c): return f"{c[0]}_k{c[1]:g}_{c[2]}_d{c[3]}_h{c[4]:g}"
+def tag(c): return f"{c[0]}_k{c[1]:g}_{c[2]}_d{c[3]}_h{c[4]:g}_pod{a.kpod:g}{'_cp' if a.rescp else ''}"
 for c in combos:
     uset = [f"{u}=Kpss={c[1]:g}" for u in SETS[c[0]]] + [f"{u}={k}={v}" for u in SETS[c[0]] for k, v in PH[c[2]].items()]
     if c[3] is not None: uset += [f"CE-East=Kgov={c[3]:g}", "CE-East=Tgov=0.2"]
     out = os.path.join(HERE, f"modes_df_{tag(c)}.txt")
     cmd = [sys.executable, os.path.join(HERE, "rms_modes.py"), r"C:\PSCAD_work\v4d", "--tset", "12", "--fmax", "0.45", "--hscale", f"{c[4]:g}",
-           "--ce", *CE, "--uset", *uset, "--out", out]
+           "--ce", *CE, "--uset", *uset, "--kpod", f"{a.kpod:g}", *(["--rescp"] if a.rescp else []), "--out", out]
     while len([p for p in procs if p.poll() is None]) >= a.jobs:
         import time; time.sleep(2)
     procs.append(subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)); res[c] = out
@@ -42,5 +42,5 @@ for c, out in res.items():
         f, z = (m[0].split()[0], m[0].split()[1]) if m else ("-", "-")
     except Exception as e:
         f, z, unst = "-", "-", f"error {e}"
-    lines.append(f"{c[0]:7s} Kpss {c[1]:5g} {c[2]:5s} CE-East D-term {str(c[3]):5s} H x{c[4]:g}: f {f} Hz, damping {z} %, unstable eigenvalues {unst}")
+    lines.append(f"KPOD {a.kpod:g}{' RES-CP' if a.rescp else ''} {c[0]:7s} Kpss {c[1]:5g} {c[2]:5s} CE-East D-term {str(c[3]):5s} H x{c[4]:g}: f {f} Hz, damping {z} %, unstable eigenvalues {unst}")
 print("\n".join(lines)); open(os.path.join(HERE, "rms_dampfit.txt"), "a", encoding="utf-8").write("\n".join(lines) + "\n")

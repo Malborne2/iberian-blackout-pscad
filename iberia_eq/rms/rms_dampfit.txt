@@ -28,3 +28,17 @@ ccgt    Kpss   -10 none  CE-East D-term -2.0  H x1: f 0.198 Hz, damping 0.51 %, 
 ccgt    Kpss   -10 none  CE-East D-term -2.0  H x3: f 0.163 Hz, damping -3.07 %, unstable eigenvalues 2
 ccgt    Kpss   -10 none  CE-East D-term -3.0  H x1: f 0.196 Hz, damping -0.69 %, unstable eigenvalues 4
 ccgt    Kpss   -10 none  CE-East D-term -3.0  H x3: f 0.161 Hz, damping -5.50 %, unstable eigenvalues 4
+KPOD 0 ccgt    Kpss     0 none  CE-East D-term None  H x1: f 0.203 Hz, damping 1.13 %, unstable eigenvalues 2
+KPOD 0 ccgt    Kpss     0 none  CE-East D-term None  H x3: f 0.169 Hz, damping 1.27 %, unstable eigenvalues 2
+KPOD 0 ccgt    Kpss    10 none  CE-East D-term None  H x1: f 0.203 Hz, damping 0.41 %, unstable eigenvalues 2
+KPOD 0 ccgt    Kpss    10 none  CE-East D-term None  H x3: f 0.169 Hz, damping 0.93 %, unstable eigenvalues 2
+KPOD 0 ccgt    Kpss    30 none  CE-East D-term None  H x1: f 0.202 Hz, damping -0.57 %, unstable eigenvalues 4
+KPOD 0 ccgt    Kpss    30 none  CE-East D-term None  H x3: f 0.168 Hz, damping 0.47 %, unstable eigenvalues 2
+KPOD 0 ccgt    Kpss   -10 none  CE-East D-term None  H x1: f 0.204 Hz, damping 2.12 %, unstable eigenvalues 2
+KPOD 0 ccgt    Kpss   -10 none  CE-East D-term None  H x3: f 0.169 Hz, damping 1.73 %, unstable eigenvalues 2
+KPOD 0 RES-CP ccgt    Kpss     0 none  CE-East D-term None  H x1: f 0.162 Hz, damping 84.87 %, unstable eigenvalues 9
+KPOD 0 RES-CP ccgt    Kpss     0 none  CE-East D-term None  H x3: f 0.241 Hz, damping 16.99 %, unstable eigenvalues 8
+KPOD 0 RES-CP ccgt    Kpss    10 none  CE-East D-term None  H x1: f 0.169 Hz, damping 82.85 %, unstable eigenvalues 21
+KPOD 0 RES-CP ccgt    Kpss    10 none  CE-East D-term None  H x3: f 0.151 Hz, damping 85.46 %, unstable eigenvalues 10
+KPOD 0 RES-CP ccgt    Kpss    30 none  CE-East D-term None  H x1: f - Hz, damping - %, unstable eigenvalues 12
+KPOD 0 RES-CP ccgt    Kpss    30 none  CE-East D-term None  H x3: f 0.178 Hz, damping 98.09 %, unstable eigenvalues 24

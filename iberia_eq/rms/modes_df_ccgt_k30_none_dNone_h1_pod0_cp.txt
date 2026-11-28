@@ -1,0 +1,6 @@
+v4d: 428 states, max |dx/dt| at the operating point 1.72e+02 (settled if small); overrides {}
+eigenvalues with positive real part: 12 +8.5580+0.000j, +7.2092+0.000j, +4.0161+0.351j, +4.0161-0.351j, +3.6139+0.000j, +3.1651+0.000j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.056     -99.62       +4.0161     Morocco: 0.60 +, E2 SW embedded SCE: 0.23 +, E2 SW embedded WAN: 0.11 +, G1 Almaraz II: 0.01 +, CE-West: 0.01 +
+    0.077      49.77       -0.2775     CE-West: 0.49 +, CE-East: 0.08 +, M2: 0.05 +, G3 Cat nuclear B: 0.04 +, M1: 0.03 +
+    0.391      83.16       -3.6828     Morocco: 0.82 +, G8 PT conventional: 0.02 -, E2 SW embedded SCE: 0.02 -, G1 Almaraz II: 0.01 -, E2 SW embedded WAN: 0.01 -

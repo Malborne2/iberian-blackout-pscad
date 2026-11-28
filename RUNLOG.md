@@ -1663,6 +1663,51 @@ Findings:
    by a 2-machine CE equivalent.
 3. Then §37 items 3–7 (export swing peak, frequency response, dispatch, defence plan, PSCAD build option).
 
+### 40. PSS polarity check: the machine models are textbook-normal; the reversal comes through the network (2026-11-28, agent: claude-main; RMS only)
+
+**GEP per unit** (new `iberia_eq/rms/rms_gep.py`): dTe / dVREF with all rotors locked, from the linearised model (rotor
+states removed; B by VREF finite difference, C = dTe/dx with the network solved). Joint CE of §38, v4d; output
+`iberia_eq/rms/rms_gep_jointce.txt`.
+
+| units | operating point | GEP(0) | phase at 0.2 Hz | phase at 1 Hz |
+|---|---|---|---|---|
+| Iberian generators G1–G8, E1–E3 | absorbing 6–468 Mvar, \|Vt\| 1.00–1.04 | 0.000 (outer Q-loop integrator) | −46 … −69° (G6 −46°, G7 −54°) | −144 … −150° |
+| Morocco | over-excited, +905 Mvar | +1.056 | −21° | −148° |
+| pumps M1–M7 (motors) | P < 0 | −9 … −23 | +121 … +126° | +39 … +44° |
+
+- **Generators: normal.** At 0.2 Hz the torque lags the voltage reference by 46–69°. A positive speed-input PSS gives a
+  positive damping torque on the unit (cos ≈ +0.4…+0.7). Under-excitation, XC 0.03 and the lumped step-up do not
+  reverse it.
+- GEP(0) = 0 because the outer Q loop (Kiq) integrates any VREF step away, and only Morocco (no Q loop) has a DC gain.
+- The motors' reversal is the expected sign for motors (no PSS on them).
+
+**So the §39 reversal is network-mediated.** The PSS on G6 / G7 raises the southern voltages in phase with speed. In
+this model that changes the Iberian power balance in phase with speed:
+- RES as constant-current sources: P ∝ V on 20.6 GW, amplified ×1/(1 − 0.4) by the POD term;
+- exponential loads: P ∝ V^0.8.
+More generation while Iberia is fast is negative damping of the inter-area mode.
+
+Tests (`rms_dampfit.py --kpod`, `--rescp`; `rms_modes.py --kpod`, `--rescp`; `rms_sim.Sim.RES_CP`):
+- POD off (KPOD 0), ccgt: Kpss 0 / +10 / +30 / −10 → 1.13 / 0.41 / −0.57 / 2.12 % (×1). The reversal stays, so the POD
+  amplification is not the main cause. POD off also leaves 2 unstable eigenvalues in another mode (to identify).
+- RES as constant power (ID = Pref / |V|, no current lag): the model becomes unstable (8–24 unstable eigenvalues even
+  without PSS). This is the known trap of algebraic constant-power injections. Inconclusive.
+
+**Consequences:**
+1. **The PSS polarity is not a sign error in the unit model.** PSCAD has the same unit structure (GEP normal) and the
+   same constant-current RES. So a PSS in PSCAD would also reduce inter-area damping, unless the RES P–V coupling is
+   made realistic.
+2. The RES P ∝ V coupling (constant current, not constant power) is a model feature with no report basis. Real
+   grid-following plants control P to Pref within about 0.1 s. It is also the reason for the +3.6 % RES P of §28. It
+   matters for damping, for voltage–power interaction in the event (voltage rise, so more RES P), and for the PSS.
+
+**Next:**
+1. RMS: give the RES a power loop (ID = Pref / VDF with a current-loop lag state of 20–50 ms), run the PSS sweep again,
+   and check that the polarity becomes textbook.
+2. PSCAD (owner's go): the RES_Plant divider IDREF0 = PSET / ONE → PSET / VDF (one block input; S30 §31 fact 2), on a
+   short test with v4b as the control.
+3. Then the damping fit of §39 (base 0.28 %, flow trend, inertia trend), with the PSS in its correct physical polarity.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

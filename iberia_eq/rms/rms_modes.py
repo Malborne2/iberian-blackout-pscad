@@ -38,7 +38,9 @@ if __name__ == "__main__":
     ap.add_argument("--ce", nargs="*")                               # CE equivalent (ce_equiv.add_ce keyword=value ...)
     ap.add_argument("--hscale", type=float, default=1.0)
     ap.add_argument("--ceset", nargs="*", default=[])
-    ap.add_argument("--uset", nargs="*", default=[])                  # per unit: name=key=value (e.g. "G6 SW CCGT=Kpss=20")                # overrides on the CE machines only (S30 sec 35 damping fit)
+    ap.add_argument("--uset", nargs="*", default=[])
+    ap.add_argument("--kpod", type=float, default=0.4)
+    ap.add_argument("--rescp", action="store_true")                   # RES constant power instead of constant current (test)                # RES power-feedback gain (rms_sim KPOD; S30 sec 40)                  # per unit: name=key=value (e.g. "G6 SW CCGT=Kpss=20")                # overrides on the CE machines only (S30 sec 35 damping fit)
     a = ap.parse_args()
     C = load_case(a.work); over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
     if a.ce is not None:
@@ -57,7 +59,7 @@ if __name__ == "__main__":
     for kv in a.ceset:
         for u in C["units"]:
             if u["kind"] == "ce": u[kv.split("=")[0]] = float(kv.split("=")[1])
-    sm = Sim(C, 0.001, None); sm.events = [parse_event(e) for e in a.event]; sm.run(a.tset)
+    sm = Sim(C, 0.001, None); sm.KPOD = a.kpod; sm.RES_CP = a.rescp; sm.events = [parse_event(e) for e in a.event]; sm.run(a.tset)
     A, names, res = linearise(sm, sm.xf, sm.Vf, sm.tf)
     lam, R = np.linalg.eig(A); L = np.linalg.inv(R)
     U = [u["name"] for u in C["units"]]

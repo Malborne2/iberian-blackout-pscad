@@ -1,0 +1,7 @@
+v4d: 428 states, max |dx/dt| at the operating point 7.51e+01 (settled if small); overrides {}
+eigenvalues with positive real part: 9 +4.0356+0.000j, +2.5817+0.000j, +2.3056+0.000j, +1.1764+0.000j, +0.9702+0.000j, +0.9200+0.000j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.162      84.87       -1.6302     E2 SW embedded SCE: 0.51 +, CE-West: 0.16 +, E2 SW embedded WAN: 0.07 -, Morocco: 0.03 +, G1 Almaraz II: 0.02 +
+    0.390      81.48       -3.4424     E2 SW embedded SCE: 0.71 -, E2 SW embedded WAN: 0.11 +, E2 SW embedded BAD: 0.04 -, E3 E embedded VAL: 0.02 -, Morocco: 0.02 -
+    0.391      62.95       -1.9923     E2 SW embedded BAD: 0.70 +, E2 SW embedded SCE: 0.14 +, Morocco: 0.04 -, G1 Almaraz II: 0.02 -, E2 SW embedded WAN: 0.02 +
+    0.450      80.56       -3.8442     E2 SW embedded WAN: 0.86 +, E2 SW embedded SCE: 0.10 -, Morocco: 0.02 -, E2 SW embedded BAD: 0.01 +, E3 E embedded VAL: 0.00 -
