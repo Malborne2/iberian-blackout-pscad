@@ -943,6 +943,82 @@ blocks). Cold settles `run_v2.py v4<x>_settle --work C:\PSCAD_work\v4<x> --dur 2
 75 s); relaunched alone, ran. Pass 2 (planned): Pmec trims for the load-flow dispatch and the 500 MW tie flow
 (`cal_pre.py <best> --write-cal cal_v4b.json --pmec --tie-target 500`), chosen Kpf, cold settle.
 
+**Pass 1 results** (`python iberia_eq/pscad/cal_pre.py v4a_settle v4b_settle v4c_settle v4d_settle --win 14 18`, commit of this
+entry; text in `iberia_eq/pscad/cal_pre.txt`, figures `figs/cal_pre_v4a_settle.png`, `figs/cal_pre_v4d_settle.png`). All four
+ran 20 s (5,608–6,035 s wall, 280–302 s per simulated s), machine spread ≤ 4 mHz at 17–20 s.
+
+| case | tie P / Q | ES 400 kV PSCAD − LF mean / min / max [kV] | machines P / Q (LF 15,720 / −1,709) | RES P / Q (LF 20,590) |
+|---|---|---|---|---|
+| v4a | +320 / +338 | +2.95 / +0.18 / +6.99 | 15,716 / −1,463 | 20,603 / +3,278 |
+| v4b | +319 / +337 | +2.28 / +0.63 / +4.23 | 15,713 / −1,605 | 20,556 / +3,120 |
+| v4c | +312 / +336 | +2.31 / +0.23 / +4.40 | 15,625 / −1,404 | 20,548 / +3,437 |
+| v4d | +508 / +324 | +2.70 / +0.76 / +4.37 | 15,957 / −1,514 | 20,574 / +3,256 |
+
+(RES Q as printed by cal_pre, VQ·ID − VD·IQ: positive = absorbed here, |Q| ≈ |Kpf|·P.)
+- **RES P fixed:** within −0.2 … +0.1 % of the load flow (v3a: +3.6 %). Machine total follows: within 4–95 MW of the
+  load flow at fr-dang −3.1 (v3a: −724 MW).
+- **Tie:** fr-dang −3.1 → +312…+320 MW, −6.0 → +508 MW: ≈ −65 MW/deg (with the machine dispatch moving +240 MW). −6.0 kept.
+- **Voltage: Kpf is not the knob.** −0.150 / −0.157 / −0.165 give +2.28 / +2.95 / +2.31 kV. 317 Mvar more RES absorption
+  (v4b → v4c) is met by 200 Mvar less machine absorption: the outer Q loops (QH/VH sampled at 5 s, Kdrp 4, Kiq 0.005) and
+  the constant-Q embedded units hold the reactive balance near the 5 s state. v4a is not settled: SCE 422.0 → 424.3 kV over
+  10–20 s (v4b/v4c flat within 1 kV), which makes its mean the highest. Voltage ripple 10–15 kV p-p at SCE / WAN-TS in all.
+- Kpf chosen **−0.150** (lowest mean offset, machine Q closest to the load flow, −1,605 vs −1,709 Mvar).
+
+**Pass 2** (`cal_pre.py` changed: pairs of units with identical P0/S, named "A/B" by `instance_map`, now share their summed
+deviation equally; with `--pmec` the tie correction includes the tie shift the trims themselves cause):
+`python iberia_eq/pscad/cal_pre.py v4d_settle --win 14 18 --write-cal iberia_eq/pscad/cal_v4b.json --pmec --tie-target 500`
+→ Pmec trims −123 (Morocco) … +73 MW, sum −7.5 MW; RES Pref factors 0.949–0.985 (chained on cal_v4a). Case v4e:
+`build_v2.py --replay --t0 20 --pv-ref track --kpf -0.150 --fr-dang -6.0 --cal iberia_eq/pscad/cal_v4b.json --nobuild
+--work C:\PSCAD_work\v4e` (log `build_v4e.out`; `compare_pscx.py` v4d → v4e: only upramp Y2 ×21, Kpf ×21, Pmec ×17).
+The cold settle `run_v2.py v4e_settle --work C:\PSCAD_work\v4e --dur 20 --snap 18 ...` was started and **stopped at
+t = 0.03 s on the owner's request** (no results; processes killed, stale `run_v2.lock` removed, case folder kept unrun).
+
+**Pass-1 time traces** (new `python iberia_eq/pscad/cal_pre_trace.py v4a_settle v4b_settle v4c_settle v4d_settle`,
+figure `figs/cal_pre_trace_v4a_settle.png`; 0.5 s bins):
+
+| case | t | ES dV mean / max [kV] | machines Q | RES Q absorbed | tie P |
+|---|---|---|---|---|---|
+| v4b | 4.5–5 s | +1.73 / +3.26 | −1,568 | +3,109 | +433 |
+| v4b | 9.5–10 s | +2.55 / +4.56 | −1,627 | +3,112 | +308 |
+| v4b | 19.5–20 s | +2.07 / +4.29 | −1,591 | +3,114 | +313 |
+| v4c | 4.5–5 s | +1.76 / +3.23 | −1,323 | +3,402 | +434 |
+| v4d | 4.5–5 s | +2.32 / +3.67 | −1,419 | +3,252 | +641 |
+| v4d | 19.5–20 s | +2.72 / +4.68 | −1,527 | +3,266 | +502 |
+
+Findings:
+1. **The offset is created at rotor release, not later.** ES voltages sit at the load flow (dV ≈ 0) while the units are
+   sources (< 2 s); at release (2–3 s) they jump to +3…+4 kV (max +6…+7 kV), relax to +1.7…+2.3 kV by 5 s, and the
+   outer Q loops sample QH/VH at 5 s and hold that state. Machine Q at the sample: −1,323…−1,568 Mvar, i.e. 140–390 Mvar
+   less absorption than the load flow (−1,709).
+2. **RES Q is fixed by Kpf, and the machines take up the difference.** RES absorbed Q is flat from 2 s on (|Q| ≈ |Kpf|·P at the
+   inverter, cal_pre convention). The Rf–Cf filter output (≈ 0.0587 pu of S, cal_cf_test) is not in that measurement, so
+   the PCC absorption is lower than the load flow assumes. More |Kpf| (v4c) only lowers the machines' absorption at the
+   5 s sample by the same amount: the voltage does not move.
+3. **Even with machine Q near the load flow (v4b, −1,591) the voltage stays +2 kV.** This points to a reactive surplus in the
+   network that the load flow does not have (RES filter at the PCC; line charging; the exponential load Q at higher V
+   only partly compensates). The machine reference alone will not close it.
+4. **Tie:** at release the tie is +510 MW (fr-dang −3.1) / +720 MW (−6.0). It drops 130–200 MW over 5–7 s (the Q-loop / governor
+   hold window) and then swings about 0.35 Hz, ±40 MW p-p, decaying slowly. pass-2 cal uses the 14–18 s mean, so this is included.
+5. v4a's upward drift (SCE +2.3 kV over 10–20 s, max bus +7 kV) is a slow, undamped excursion seen only in v4a. Do not
+   use v4a as a base.
+
+**Next actions (planned, not started):**
+1. *Measure the RES Q at the PCC.* Add a build_v2 option that records the plant's PCC P/Q (an existing quantity inside
+   RES_Plant behind the filter, or a multimeter at the plant node; check the node budget first). Settle once (20 s) and
+   compare the PCC Q with the load-flow sgen Q per plant. This tests finding 3 directly.
+2. *Per-plant Kpf from the PCC target:* `Kpf_i = (Q_LF,i − Q_filter,i) / P_i` (filter Q from the PCC − inverter difference
+   of step 1), written by cal_pre into the `--cal` JSON (new key `res_kpf`, build_v2 default = global `--kpf`).
+3. *Machine Q reference from the load flow:* SyncUnit option (published parameter, default = old sample-and-hold) that sets
+   QH = Q0 (load flow) and VH = V0 instead of the 5 s sample, so the units return to the load-flow Q after release. Bench
+   it first on `bench_avr.py` (single unit, < 2 min), then on the full case.
+4. One combined cold settle (pass 2b): cal_v4b Pmec + tie trims, step 2 Kpf, step 3 Q reference, fr-dang −6.0. Gate:
+   ES 400 kV within ±2 kV of the load flow (mean and ≥ 14 of 16 buses), tie 500 ± 50 MW, unit P within ±5 % of the load flow,
+   machine spread < 5 mHz at 14–18 s, no drift > 0.5 kV over 10–18 s.
+5. In parallel with step 4 (separate case): the same with QH/VH sampled at 12 s instead of 5 s (later sample, after
+   the release transient). This is a fallback if step 3 makes the release itself worse.
+6. Keep `v4b_settle` and `v4d_settle` outputs (bases of cal_v4a / cal_v4b and of this analysis) until pass 2b is proven;
+   delete `v4a_settle` and `v4c_settle` outputs (370 MB each) now — logged here.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

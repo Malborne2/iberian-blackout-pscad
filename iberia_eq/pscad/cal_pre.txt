@@ -265,3 +265,424 @@
    R5_Segovia             CYL         117 /    120      +15
    SUM RES                           20590 /  21333    +2925
    wrote cal_v4a.json
+== v4d_settle: window 14-18 s
+   France AC tie P    +508 MW (report ~ +500 at 12:32:00), Q   +324 Mvar
+   Spanish 400 kV buses (16): mean 412.1 kV (load flow 409.4), max 421.0 (416.7); PSCAD - LF: mean +2.70, min +0.76, max +4.37 kV
+   bus        PSCAD    LF   diff [kV]
+   ARA        413.2  410.9  +2.25
+   BAD        415.7  412.6  +3.10
+   BAD_TS     414.3  411.3  +3.01
+   CAC        409.4  405.1  +4.37
+   CAT        401.4  399.9  +1.48
+   CYL        407.4  405.9  +1.48
+   FR         390.1  389.9  +0.19
+   GRA        415.6  412.0  +3.66
+   MA         381.8  379.9  +1.92
+   MAD        408.7  405.2  +3.50
+   MA_B       416.3  412.8  +3.53
+   Morocco_term  388.7  387.2  +1.51
+   N          409.8  408.6  +1.13
+   NW         405.3  404.6  +0.76
+   PS_ARA     412.7  410.0  +2.68
+   PS_CYL     406.2  405.0  +1.23
+   PS_PT      399.7  398.0  +1.66
+   PT_N       402.7  400.8  +1.84
+   PT_S       405.3  402.2  +3.05
+   SCE        421.0  416.7  +4.27
+   SE         411.5  408.4  +3.11
+   VAL        416.0  412.5  +3.57
+   WAN        416.4  413.5  +2.96
+   WAN_TS     417.3  413.3  +4.09
+   unit (instance)                         P lf / PSCAD     Q lf / PSCAD
+   G4 N thermal                   (1)      570 /    590    -250 /  -235
+   E1 N embedded NW               (5)     1520 /   1496    -205 /  -294
+   E1 N embedded N/E1 N embedded  (6)      760 /    971    -103 /  -136
+   G8 PT conventional             (3)      600 /    563    -627 /  -504
+   G5 N hydro                     (2)      290 /    291     -84 /   -43
+   E1 N embedded N/E1 N embedded  (7)      760 /    710    -103 /  -139
+   G2 Cat nuclear A               (12)    1045 /   1126    -246 /  -274
+   G3 Cat nuclear B               (0)     1692 /   1843    -372 /  -410
+   E3 E embedded VAL/E3 E embedde (10)     535 /    573     -72 /   -93
+   G1 Almaraz II                  (14)     660 /    634     -75 /   -66
+   G7 E CCGT                      (15)     330 /    302     +25 /   +73
+   E3 E embedded VAL/E3 E embedde (9)      535 /    479     -72 /   -75
+   E2 SW embedded BAD             (8)      621 /    550     -84 /   -93
+   E2 SW embedded SCE             (11)    1035 /   1004    -140 /   -64
+   E2 SW embedded WAN             (13)     414 /    341     -56 /   -25
+   G6 SW CCGT                     (16)     320 /    326     -55 /   -37
+   Morocco                        (4)     4033 /   4157    +810 /  +897
+   SUM machines                          15720 /  15957   -1709 / -1514
+   RES plant               bus      P lf / PSCAD    Q PSCAD (VQ*ID - VD*IQ)
+   R9_Cadiz               WAN-TS      153 /    153      +23
+   R6_Sevilla             WAN-TS      550 /    550      +84
+   A5_GRA                 GRA        1279 /   1282     +204
+   R10_Malaga             GRA         154 /    154      +25
+   R1_Granada             GRA         355 /    354      +52
+   A1_WAN                 WAN        1712 /   1707     +271
+   R7_BadajozTS3          BAD-TS      108 /    108      +17
+   R4_Badajoz5b1          BAD-TS      118 /    117      +19
+   R3_Badajoz4b           BAD-TS      145 /    145      +24
+   R2_Badajoz4a           BAD-TS      582 /    580      +91
+   A7b_SE_R12             SE         1348 /   1349     +216
+   A4_SCE                 SCE        3590 /   3586     +596
+   A2_BAD                 BAD        1383 /   1384     +226
+   A8_PTS                 PT-S       2681 /   2665     +408
+   A7_VAL                 VAL        1814 /   1821     +272
+   R11_Cuenca             VAL         530 /    531      +84
+   A3_CAC                 CAC        1388 /   1384     +215
+   R8_Caceres             CAC          78 /     79      +13
+   A9_ARA                 ARA        1606 /   1611     +261
+   A6_CYL                 CYL         899 /    899     +137
+   R5_Segovia             CYL         117 /    117      +17
+   SUM RES                           20590 /  20574    +3256
+== v4a_settle: window 14-18 s
+   France AC tie P    +320 MW (report ~ +500 at 12:32:00), Q   +338 Mvar
+   Spanish 400 kV buses (16): mean 412.3 kV (load flow 409.4), max 423.7 (416.7); PSCAD - LF: mean +2.95, min +0.18, max +6.99 kV
+   bus        PSCAD    LF   diff [kV]
+   ARA        412.7  410.9  +1.77
+   BAD        417.0  412.6  +4.39
+   BAD_TS     415.8  411.3  +4.48
+   CAC        410.1  405.1  +5.03
+   CAT        401.1  399.9  +1.20
+   CYL        406.8  405.9  +0.91
+   FR         390.5  389.9  +0.58
+   GRA        416.1  412.0  +4.15
+   MA         382.1  379.9  +2.24
+   MAD        408.1  405.2  +2.91
+   MA_B       417.7  412.8  +4.96
+   Morocco_term  388.8  387.2  +1.64
+   N          409.6  408.6  +0.96
+   NW         404.7  404.6  +0.18
+   PS_ARA     412.3  410.0  +2.27
+   PS_CYL     405.6  405.0  +0.58
+   PS_PT      399.2  398.0  +1.22
+   PT_N       402.1  400.8  +1.32
+   PT_S       405.7  402.2  +3.44
+   SCE        423.7  416.7  +6.99
+   SE         410.3  408.4  +1.92
+   VAL        414.6  412.5  +2.13
+   WAN        418.2  413.5  +4.69
+   WAN_TS     418.8  413.3  +5.53
+   unit (instance)                         P lf / PSCAD     Q lf / PSCAD
+   G4 N thermal                   (15)     570 /    584    -250 /  -241
+   E1 N embedded NW               (16)    1520 /   1493    -205 /  -297
+   E1 N embedded N/E1 N embedded  (4)      760 /    872    -103 /  -117
+   G8 PT conventional             (3)      600 /    549    -627 /  -519
+   G5 N hydro                     (5)      290 /    292     -84 /   -46
+   E1 N embedded N/E1 N embedded  (12)     760 /    713    -103 /  -129
+   G2 Cat nuclear A               (13)    1045 /   1088    -246 /  -268
+   G3 Cat nuclear B               (11)    1692 /   1777    -372 /  -401
+   E3 E embedded VAL/E3 E embedde (9)      535 /    558     -72 /   -88
+   G1 Almaraz II                  (0)      660 /    640     -75 /   -78
+   G7 E CCGT                      (2)      330 /    290     +25 /   +52
+   E3 E embedded VAL/E3 E embedde (8)      535 /    476     -72 /  -108
+   E2 SW embedded BAD             (14)     621 /    559     -84 /   -84
+   E2 SW embedded SCE             (6)     1035 /   1042    -140 /   +38
+   E2 SW embedded WAN             (7)      414 /    339     -56 /    -1
+   G6 SW CCGT                     (1)      320 /    295     -55 /   -56
+   Morocco                        (10)    4033 /   4148    +810 /  +879
+   SUM machines                          15720 /  15716   -1709 / -1463
+   RES plant               bus      P lf / PSCAD    Q PSCAD (VQ*ID - VD*IQ)
+   R9_Cadiz               WAN-TS      153 /    153      +24
+   R6_Sevilla             WAN-TS      550 /    550      +87
+   A5_GRA                 GRA        1279 /   1281     +204
+   R10_Malaga             GRA         154 /    154      +25
+   R1_Granada             GRA         355 /    355      +52
+   A1_WAN                 WAN        1712 /   1718     +271
+   R7_BadajozTS3          BAD-TS      108 /    108      +17
+   R4_Badajoz5b1          BAD-TS      118 /    118      +19
+   R3_Badajoz4b           BAD-TS      145 /    145      +23
+   R2_Badajoz4a           BAD-TS      582 /    581      +92
+   A7b_SE_R12             SE         1348 /   1343     +219
+   A4_SCE                 SCE        3590 /   3608     +605
+   A2_BAD                 BAD        1383 /   1387     +229
+   A8_PTS                 PT-S       2681 /   2673     +409
+   A7_VAL                 VAL        1814 /   1811     +272
+   R11_Cuenca             VAL         530 /    530      +83
+   A3_CAC                 CAC        1388 /   1387     +215
+   R8_Caceres             CAC          78 /     79      +13
+   A9_ARA                 ARA        1606 /   1607     +262
+   A6_CYL                 CYL         899 /    899     +137
+   R5_Segovia             CYL         117 /    117      +17
+   SUM RES                           20590 /  20603    +3278
+== v4b_settle: window 14-18 s
+   France AC tie P    +319 MW (report ~ +500 at 12:32:00), Q   +337 Mvar
+   Spanish 400 kV buses (16): mean 411.7 kV (load flow 409.4), max 420.1 (416.7); PSCAD - LF: mean +2.28, min +0.63, max +4.23 kV
+   bus        PSCAD    LF   diff [kV]
+   ARA        412.0  410.9  +1.11
+   BAD        416.2  412.6  +3.62
+   BAD_TS     415.3  411.3  +3.98
+   CAC        408.9  405.1  +3.87
+   CAT        401.0  399.9  +1.10
+   CYL        407.1  405.9  +1.23
+   FR         390.5  389.9  +0.55
+   GRA        414.5  412.0  +2.51
+   MA         381.6  379.9  +1.73
+   MAD        408.1  405.2  +2.88
+   MA_B       416.0  412.8  +3.27
+   Morocco_term  388.5  387.2  +1.30
+   N          409.5  408.6  +0.88
+   NW         405.2  404.6  +0.63
+   PS_ARA     411.2  410.0  +1.17
+   PS_CYL     406.0  405.0  +0.95
+   PS_PT      399.4  398.0  +1.36
+   PT_N       402.4  400.8  +1.60
+   PT_S       405.6  402.2  +3.36
+   SCE        420.1  416.7  +3.36
+   SE         410.8  408.4  +2.37
+   VAL        415.1  412.5  +2.67
+   WAN        416.3  413.5  +2.79
+   WAN_TS     417.5  413.3  +4.23
+   unit (instance)                         P lf / PSCAD     Q lf / PSCAD
+   G4 N thermal                   (3)      570 /    591    -250 /  -236
+   E1 N embedded NW               (7)     1520 /   1499    -205 /  -283
+   E1 N embedded N/E1 N embedded  (8)      760 /    869    -103 /  -131
+   G8 PT conventional             (6)      600 /    558    -627 /  -506
+   G5 N hydro                     (4)      290 /    287     -84 /   -43
+   E1 N embedded N/E1 N embedded  (14)     760 /    709    -103 /  -130
+   G2 Cat nuclear A               (1)     1045 /   1089    -246 /  -267
+   G3 Cat nuclear B               (2)     1692 /   1780    -372 /  -399
+   E3 E embedded VAL/E3 E embedde (12)     535 /    558     -72 /   -88
+   G1 Almaraz II                  (0)      660 /    643     -75 /   -95
+   G7 E CCGT                      (15)     330 /    297     +25 /   +49
+   E3 E embedded VAL/E3 E embedde (11)     535 /    479     -72 /   -88
+   E2 SW embedded BAD             (16)     621 /    579     -84 /   -63
+   E2 SW embedded SCE             (9)     1035 /    978    -140 /  -123
+   E2 SW embedded WAN             (10)     414 /    340     -56 /   -36
+   G6 SW CCGT                     (5)      320 /    300     -55 /   -63
+   Morocco                        (13)    4033 /   4158    +810 /  +896
+   SUM machines                          15720 /  15713   -1709 / -1605
+   RES plant               bus      P lf / PSCAD    Q PSCAD (VQ*ID - VD*IQ)
+   R9_Cadiz               WAN-TS      153 /    153      +22
+   R6_Sevilla             WAN-TS      550 /    549      +80
+   A5_GRA                 GRA        1279 /   1278     +195
+   R10_Malaga             GRA         154 /    153      +24
+   R1_Granada             GRA         355 /    354      +49
+   A1_WAN                 WAN        1712 /   1709     +259
+   R7_BadajozTS3          BAD-TS      108 /    108      +17
+   R4_Badajoz5b1          BAD-TS      118 /    118      +18
+   R3_Badajoz4b           BAD-TS      145 /    145      +22
+   R2_Badajoz4a           BAD-TS      582 /    581      +88
+   A7b_SE_R12             SE         1348 /   1348     +210
+   A4_SCE                 SCE        3590 /   3578     +571
+   A2_BAD                 BAD        1383 /   1385     +220
+   A8_PTS                 PT-S       2681 /   2668     +387
+   A7_VAL                 VAL        1814 /   1817     +259
+   R11_Cuenca             VAL         530 /    530      +79
+   A3_CAC                 CAC        1388 /   1384     +207
+   R8_Caceres             CAC          78 /     79      +13
+   A9_ARA                 ARA        1606 /   1604     +253
+   A6_CYL                 CYL         899 /    897     +131
+   R5_Segovia             CYL         117 /    117      +17
+   SUM RES                           20590 /  20556    +3120
+== v4c_settle: window 14-18 s
+   France AC tie P    +312 MW (report ~ +500 at 12:32:00), Q   +336 Mvar
+   Spanish 400 kV buses (16): mean 411.7 kV (load flow 409.4), max 420.8 (416.7); PSCAD - LF: mean +2.31, min +0.23, max +4.40 kV
+   bus        PSCAD    LF   diff [kV]
+   ARA        412.4  410.9  +1.51
+   BAD        416.1  412.6  +3.54
+   BAD_TS     415.3  411.3  +3.99
+   CAC        409.0  405.1  +3.99
+   CAT        400.9  399.9  +0.99
+   CYL        406.8  405.9  +0.87
+   FR         390.4  389.9  +0.47
+   GRA        415.1  412.0  +3.12
+   MA         381.7  379.9  +1.82
+   MAD        408.0  405.2  +2.83
+   MA_B       416.2  412.8  +3.43
+   Morocco_term  388.6  387.2  +1.36
+   N          409.3  408.6  +0.67
+   NW         404.8  404.6  +0.23
+   PS_ARA     411.9  410.0  +1.90
+   PS_CYL     405.5  405.0  +0.52
+   PS_PT      399.3  398.0  +1.35
+   PT_N       402.4  400.8  +1.53
+   PT_S       404.8  402.2  +2.58
+   SCE        420.8  416.7  +4.10
+   SE         410.1  408.4  +1.73
+   VAL        414.7  412.5  +2.27
+   WAN        416.6  413.5  +3.12
+   WAN_TS     417.7  413.3  +4.40
+   unit (instance)                         P lf / PSCAD     Q lf / PSCAD
+   G4 N thermal                   (16)     570 /    589    -250 /  -240
+   E1 N embedded NW               (14)    1520 /   1500    -205 /  -293
+   E1 N embedded N/E1 N embedded  (6)      760 /    868    -103 /  -133
+   G8 PT conventional             (13)     600 /    559    -627 /  -501
+   G5 N hydro                     (3)      290 /    291     -84 /   -40
+   E1 N embedded N/E1 N embedded  (7)      760 /    711    -103 /  -131
+   G2 Cat nuclear A               (1)     1045 /   1088    -246 /  -270
+   G3 Cat nuclear B               (2)     1692 /   1778    -372 /  -404
+   E3 E embedded VAL/E3 E embedde (12)     535 /    557     -72 /   -88
+   G1 Almaraz II                  (0)      660 /    615     -75 /   -84
+   G7 E CCGT                      (5)      330 /    286     +25 /   +72
+   E3 E embedded VAL/E3 E embedde (11)     535 /    462     -72 /   -89
+   E2 SW embedded BAD             (9)      621 /    556     -84 /   -35
+   E2 SW embedded SCE             (8)     1035 /    963    -140 /   -36
+   E2 SW embedded WAN             (10)     414 /    324     -56 /    -0
+   G6 SW CCGT                     (4)      320 /    307     -55 /   -27
+   Morocco                        (15)    4033 /   4170    +810 /  +895
+   SUM machines                          15720 /  15625   -1709 / -1404
+   RES plant               bus      P lf / PSCAD    Q PSCAD (VQ*ID - VD*IQ)
+   R9_Cadiz               WAN-TS      153 /    153      +24
+   R6_Sevilla             WAN-TS      550 /    550      +88
+   A5_GRA                 GRA        1279 /   1279     +216
+   R10_Malaga             GRA         154 /    154      +26
+   R1_Granada             GRA         355 /    354      +55
+   A1_WAN                 WAN        1712 /   1708     +284
+   R7_BadajozTS3          BAD-TS      108 /    108      +18
+   R4_Badajoz5b1          BAD-TS      118 /    118      +20
+   R3_Badajoz4b           BAD-TS      145 /    145      +25
+   R2_Badajoz4a           BAD-TS      582 /    580      +97
+   A7b_SE_R12             SE         1348 /   1343     +229
+   A4_SCE                 SCE        3590 /   3585     +632
+   A2_BAD                 BAD        1383 /   1384     +240
+   A8_PTS                 PT-S       2681 /   2660     +430
+   A7_VAL                 VAL        1814 /   1815     +289
+   R11_Cuenca             VAL         530 /    530      +87
+   A3_CAC                 CAC        1388 /   1382     +227
+   R8_Caceres             CAC          78 /     79      +14
+   A9_ARA                 ARA        1606 /   1606     +276
+   A6_CYL                 CYL         899 /    899     +143
+   R5_Segovia             CYL         117 /    117      +18
+   SUM RES                           20590 /  20548    +3437
+== v4d_settle: window 14-18 s
+   France AC tie P    +508 MW (report ~ +500 at 12:32:00), Q   +324 Mvar
+   Spanish 400 kV buses (16): mean 412.1 kV (load flow 409.4), max 421.0 (416.7); PSCAD - LF: mean +2.70, min +0.76, max +4.37 kV
+   bus        PSCAD    LF   diff [kV]
+   ARA        413.2  410.9  +2.25
+   BAD        415.7  412.6  +3.10
+   BAD_TS     414.3  411.3  +3.01
+   CAC        409.4  405.1  +4.37
+   CAT        401.4  399.9  +1.48
+   CYL        407.4  405.9  +1.48
+   FR         390.1  389.9  +0.19
+   GRA        415.6  412.0  +3.66
+   MA         381.8  379.9  +1.92
+   MAD        408.7  405.2  +3.50
+   MA_B       416.3  412.8  +3.53
+   Morocco_term  388.7  387.2  +1.51
+   N          409.8  408.6  +1.13
+   NW         405.3  404.6  +0.76
+   PS_ARA     412.7  410.0  +2.68
+   PS_CYL     406.2  405.0  +1.23
+   PS_PT      399.7  398.0  +1.66
+   PT_N       402.7  400.8  +1.84
+   PT_S       405.3  402.2  +3.05
+   SCE        421.0  416.7  +4.27
+   SE         411.5  408.4  +3.11
+   VAL        416.0  412.5  +3.57
+   WAN        416.4  413.5  +2.96
+   WAN_TS     417.3  413.3  +4.09
+   unit (instance)                         P lf / PSCAD     Q lf / PSCAD
+   G4 N thermal                   (1)      570 /    590    -250 /  -235
+   E1 N embedded NW               (5)     1520 /   1496    -205 /  -294
+   E1 N embedded N/E1 N embedded  (6)      760 /    971    -103 /  -136
+   G8 PT conventional             (3)      600 /    563    -627 /  -504
+   G5 N hydro                     (2)      290 /    291     -84 /   -43
+   E1 N embedded N/E1 N embedded  (7)      760 /    710    -103 /  -139
+   G2 Cat nuclear A               (12)    1045 /   1126    -246 /  -274
+   G3 Cat nuclear B               (0)     1692 /   1843    -372 /  -410
+   E3 E embedded VAL/E3 E embedde (10)     535 /    573     -72 /   -93
+   G1 Almaraz II                  (14)     660 /    634     -75 /   -66
+   G7 E CCGT                      (15)     330 /    302     +25 /   +73
+   E3 E embedded VAL/E3 E embedde (9)      535 /    479     -72 /   -75
+   E2 SW embedded BAD             (8)      621 /    550     -84 /   -93
+   E2 SW embedded SCE             (11)    1035 /   1004    -140 /   -64
+   E2 SW embedded WAN             (13)     414 /    341     -56 /   -25
+   G6 SW CCGT                     (16)     320 /    326     -55 /   -37
+   Morocco                        (4)     4033 /   4157    +810 /  +897
+   SUM machines                          15720 /  15957   -1709 / -1514
+   RES plant               bus      P lf / PSCAD    Q PSCAD (VQ*ID - VD*IQ)
+   R9_Cadiz               WAN-TS      153 /    153      +23
+   R6_Sevilla             WAN-TS      550 /    550      +84
+   A5_GRA                 GRA        1279 /   1282     +204
+   R10_Malaga             GRA         154 /    154      +25
+   R1_Granada             GRA         355 /    354      +52
+   A1_WAN                 WAN        1712 /   1707     +271
+   R7_BadajozTS3          BAD-TS      108 /    108      +17
+   R4_Badajoz5b1          BAD-TS      118 /    117      +19
+   R3_Badajoz4b           BAD-TS      145 /    145      +24
+   R2_Badajoz4a           BAD-TS      582 /    580      +91
+   A7b_SE_R12             SE         1348 /   1349     +216
+   A4_SCE                 SCE        3590 /   3586     +596
+   A2_BAD                 BAD        1383 /   1384     +226
+   A8_PTS                 PT-S       2681 /   2665     +408
+   A7_VAL                 VAL        1814 /   1821     +272
+   R11_Cuenca             VAL         530 /    531      +84
+   A3_CAC                 CAC        1388 /   1384     +215
+   R8_Caceres             CAC          78 /     79      +13
+   A9_ARA                 ARA        1606 /   1611     +261
+   A6_CYL                 CYL         899 /    899     +137
+   R5_Segovia             CYL         117 /    117      +17
+   SUM RES                           20590 /  20574    +3256
+== v4d_settle: window 14-18 s
+   France AC tie P    +508 MW (report ~ +500 at 12:32:00), Q   +324 Mvar
+   Spanish 400 kV buses (16): mean 412.1 kV (load flow 409.4), max 421.0 (416.7); PSCAD - LF: mean +2.70, min +0.76, max +4.37 kV
+   bus        PSCAD    LF   diff [kV]
+   ARA        413.2  410.9  +2.25
+   BAD        415.7  412.6  +3.10
+   BAD_TS     414.3  411.3  +3.01
+   CAC        409.4  405.1  +4.37
+   CAT        401.4  399.9  +1.48
+   CYL        407.4  405.9  +1.48
+   FR         390.1  389.9  +0.19
+   GRA        415.6  412.0  +3.66
+   MA         381.8  379.9  +1.92
+   MAD        408.7  405.2  +3.50
+   MA_B       416.3  412.8  +3.53
+   Morocco_term  388.7  387.2  +1.51
+   N          409.8  408.6  +1.13
+   NW         405.3  404.6  +0.76
+   PS_ARA     412.7  410.0  +2.68
+   PS_CYL     406.2  405.0  +1.23
+   PS_PT      399.7  398.0  +1.66
+   PT_N       402.7  400.8  +1.84
+   PT_S       405.3  402.2  +3.05
+   SCE        421.0  416.7  +4.27
+   SE         411.5  408.4  +3.11
+   VAL        416.0  412.5  +3.57
+   WAN        416.4  413.5  +2.96
+   WAN_TS     417.3  413.3  +4.09
+   unit (instance)                         P lf / PSCAD     Q lf / PSCAD
+   G4 N thermal                   (1)      570 /    590    -250 /  -235
+   E1 N embedded NW               (5)     1520 /   1496    -205 /  -294
+   E1 N embedded N/E1 N embedded  (6)      760 /    971    -103 /  -136
+   G8 PT conventional             (3)      600 /    563    -627 /  -504
+   G5 N hydro                     (2)      290 /    291     -84 /   -43
+   E1 N embedded N/E1 N embedded  (7)      760 /    710    -103 /  -139
+   G2 Cat nuclear A               (12)    1045 /   1126    -246 /  -274
+   G3 Cat nuclear B               (0)     1692 /   1843    -372 /  -410
+   E3 E embedded VAL/E3 E embedde (10)     535 /    573     -72 /   -93
+   G1 Almaraz II                  (14)     660 /    634     -75 /   -66
+   G7 E CCGT                      (15)     330 /    302     +25 /   +73
+   E3 E embedded VAL/E3 E embedde (9)      535 /    479     -72 /   -75
+   E2 SW embedded BAD             (8)      621 /    550     -84 /   -93
+   E2 SW embedded SCE             (11)    1035 /   1004    -140 /   -64
+   E2 SW embedded WAN             (13)     414 /    341     -56 /   -25
+   G6 SW CCGT                     (16)     320 /    326     -55 /   -37
+   Morocco                        (4)     4033 /   4157    +810 /  +897
+   SUM machines                          15720 /  15957   -1709 / -1514
+   RES plant               bus      P lf / PSCAD    Q PSCAD (VQ*ID - VD*IQ)
+   R9_Cadiz               WAN-TS      153 /    153      +23
+   R6_Sevilla             WAN-TS      550 /    550      +84
+   A5_GRA                 GRA        1279 /   1282     +204
+   R10_Malaga             GRA         154 /    154      +25
+   R1_Granada             GRA         355 /    354      +52
+   A1_WAN                 WAN        1712 /   1707     +271
+   R7_BadajozTS3          BAD-TS      108 /    108      +17
+   R4_Badajoz5b1          BAD-TS      118 /    117      +19
+   R3_Badajoz4b           BAD-TS      145 /    145      +24
+   R2_Badajoz4a           BAD-TS      582 /    580      +91
+   A7b_SE_R12             SE         1348 /   1349     +216
+   A4_SCE                 SCE        3590 /   3586     +596
+   A2_BAD                 BAD        1383 /   1384     +226
+   A8_PTS                 PT-S       2681 /   2665     +408
+   A7_VAL                 VAL        1814 /   1821     +272
+   R11_Cuenca             VAL         530 /    531      +84
+   A3_CAC                 CAC        1388 /   1384     +215
+   R8_Caceres             CAC          78 /     79      +13
+   A9_ARA                 ARA        1606 /   1611     +261
+   A6_CYL                 CYL         899 /    899     +137
+   R5_Segovia             CYL         117 /    117      +17
+   SUM RES                           20590 /  20574    +3256
+   wrote iberia_eq/pscad/cal_v4b.json

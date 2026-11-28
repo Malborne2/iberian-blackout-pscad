@@ -63,7 +63,11 @@ for k_, tg in enumerate(a.tags):
             pl, ql = ULF.get(d.get("name", ""), ULF.get(d.get("name", "").split("/")[0], (np.nan, np.nan)))
             out.append(f"   {d.get('name', '?')[:30]:30s} {k[8:]:5s} {pl:6.0f} / {p_:6.0f}   {ql:+5.0f} / {q_:+5.0f}")
             sp += p_; sq += q_; lp += pl; lq += ql
-            if k_ == 0 and "/" not in d.get("name", "/"): CALW.setdefault("_unit", {})[d["name"]] = (pl, p_)
+            if k_ == 0 and "name" in d:   # pairs with identical P0/S ("A/B"): their summed deviation is shared equally (S30 sec 28 pass 2)
+                nm_ = d["name"].split("/"); u0 = CALW.setdefault("_unit", {})
+                for u in nm_:
+                    plu = ULF.get(u, (np.nan,))[0]; q0 = u0.get(u, (0.0, 0.0))
+                    u0[u] = (plu, q0[1] + p_ / len(nm_))   # each instance of "A/B" credits half its P to A and to B
         out.append(f"   SUM machines                         {lp:6.0f} / {sp:6.0f}   {lq:+5.0f} / {sq:+5.0f}")
         rp, rq, rl = 0, 0, 0
         out.append("   RES plant               bus      P lf / PSCAD    Q PSCAD (VQ*ID - VD*IQ)")
@@ -80,7 +84,8 @@ for k_, tg in enumerate(a.tags):
             if a.pmec:
                 for u, (pl, p_) in U.items(): pm[u] = pm.get(u, 0.0) + pl - p_
             if a.tie_target is not None:
-                G = {u: pl for u, (pl, p_) in U.items() if u.startswith("G")}; dP = a.tie_target - P
+                G = {u: pl for u, (pl, p_) in U.items() if u.startswith("G")}
+                dP = a.tie_target - P - (sum(pl - p_ for pl, p_ in U.values()) if a.pmec else 0.0)   # the --pmec trims move the tie too
                 for u, pl in G.items(): pm[u] = pm.get(u, 0.0) + dP * pl / sum(G.values())
             if pm: CALW["pmec_mw"] = {u: round(v, 1) for u, v in pm.items()}
             CALW["res_pref"] = {u: round(v, 5) for u, v in CALW["res_pref"].items()}
