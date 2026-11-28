@@ -1838,6 +1838,25 @@ infinite bus, as built):
 3. **Next: write the v5 dynamics design document** (each component's intended behaviour, source, parameters, target)
    for the owner's approval. Then implement it once in RMS, calibrate, and build it in PSCAD.
 
+### 43. v5 dynamics design document (draft) and the remaining work order (2026-11-28, agent: claude-main)
+
+Owner: the RMS model is a quicker version of PSCAD, for tuning the model toward the real event and for deeper
+analysis such as §42. New `iberia_eq/V5_DYNAMICS_DESIGN.md` (v0.1, proposed, nothing implemented). It contains:
+- principles: one data source, a one-to-one mirror, design before change, root cause before fix, equivalence gates;
+- the v4 baseline and its problems;
+- the component design:
+  - RES power control (divider → VDF) with the POD removed and the Pref factors recalibrated;
+  - a PSS1A on the CCGTs, tuned by GEP phase compensation;
+  - exciter gains to be sourced;
+  - loads mirrored to the PSCAD R–L frequency dependence;
+  - the CE equivalent of §38, with damping from physical sources first;
+- calibration targets T1–T12 with sources;
+- the RMS–PSCAD gates (including a ring-down test for damping) and the known non-mirrored phenomena;
+- the retired test options;
+- the full remaining work order A–F (v5 dynamics, pre-event state, event mechanisms, replay gate, prevention,
+  housekeeping).
+Awaiting the owner's approval before any implementation.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
