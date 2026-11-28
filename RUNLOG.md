@@ -1062,6 +1062,63 @@ the fidelity gate is not passed and P1–P7 stay blocked.
 4. No RES OV relay trip has been seen in a valid run.
 5. A 10–15 Hz ripple, 10–15 kV p-p, on the southern RES buses (decision §17: filtered relays, no retuning).
 
+### 30. Plan additions: CE equivalent, export-direction tie, RMS tuning model (2026-11-28, agent: claude-main; owner: plan only, no runs)
+
+**Owner decision:** the Central-European equivalent behind the France tie goes into the next run batch.
+
+**Tie structure as built** (`build_v4b.out`, `cal_s29/base_vk3_net.p`):
+- bus FR is tied to CAT (60.8 Ω, −135 MW) and N (99.8 Ω, −424 MW);
+- France is a `source3` behind 20 Ω, with terminal 389.9 kV and EMF Es 372.1 kV (0.93 pu), absorbing 328 Mvar;
+- static limits (`iberia_eq/tie_pmax.txt`), export / import: 3,448 / 4,652 MW at 20 Ω; 4,864 / 5,999 MW at 10 Ω;
+  5,528 / 6,853 MW at 6 Ω.
+
+The model is asymmetric (export weaker by ≈ 1.2 GW); the report's peaks are the other way round (import slip
+4,609 MW, export swing 5,587 MW). The 5,587 MW is a peak during pole slipping, not a held transfer. The comparable model
+numbers are the post-slip swing peaks: ±4.2 GW at 20 Ω, ±5.2 GW at 14 Ω (§27).
+
+**A. Export-direction tie: measures, in order**
+1. *Diagnose the asymmetry* (pandapower, minutes; extend `tie_pmax.py`): the angle split at the export and import limits
+   (France source, FR–CAT / FR–N lines, Iberian corridors) and where the test surplus or deficit sits. If the 90° builds up
+   inside Iberia (southern surplus → north), the limit is the corridor, not the tie.
+2. *France EMF:* 0.93 pu (372 kV) is low, and Pmax ∝ E·V. Check the French-side voltage and the tie Q (+337 Mvar
+   Iberia → France) against the sources before changing them (SOURCES entry first). Up to ≈ +7 % on both directions.
+3. *Tie impedances:* source Z (14 Ω candidate) and the FR–CAT / FR–N equivalents. Fit them jointly to three targets: import
+   slip ≈ 4,609 MW, post-slip swing peak ≈ 5,587 MW, inter-area mode 0.20 Hz.
+4. Asymmetry that comes from the operating point is not fudged (no direction-dependent elements).
+
+**B. CE equivalent** (owner-approved for the next batch)
+- A single machine behind the tie barely changes the Iberia-versus-France mode: H_eq is still ≈ H_Iberia, so the frequency
+  stays high. The real 0.20 Hz mode is Iberia + France swinging against eastern CE. Candidate structure: France node as a
+  large-H machine ("CE-West") + reactance X_EW + "CE-East" machine. Fit H_W, H_E, X_EW and the damping (machine D,
+  governor) to 0.20 Hz / 0.28 %, keeping the tie targets of A3.
+- Node budget: two machines (0 nodes each per skill P6) + one line + one source; check `NODES` against 200 in a build
+  before any run.
+- Gate (short runs, from a settle): mode frequency 0.20 ± 0.03 Hz and damping < 2 % in a tie step test; the import step holds;
+  pre-event f and V unchanged.
+
+**C. RMS (phasor) tuning model: proposed, starts on owner OK**
+- *Purpose:* tune the slow and electromechanical quantities in seconds instead of 1.7 h EMT settles: voltage level and
+  Q-loop references (§28), Pmec and tie flow, tie impedances (A), CE equivalent (B, by eigenvalues), governor and LFDD.
+- *Form:* Python on the same pandapower network (`fastpf.py` Ybus). The SyncUnit equations are transcribed one to one:
+  machine (sub-transient), AC1C exciter (KA 80, KF, TF), outer Q loop with its 5 s sample-and-hold, governor, Pmec trim.
+  RES are controlled current sources (Pref ramp, IQ = Kpf·ID on the inverter side, Rf–Cf filter as a shunt, current limit,
+  OV relay logic). Exponential loads, France source and CE equivalent. Inputs from the same build data and `--cal` JSON,
+  so both models stay in step.
+- *Not covered (stays EMT):* PLL and current-control dynamics, the 10–15 Hz ripple, instantaneous relay measurement,
+  exact cascade timing.
+- *Validation before use:* reproduce `v4b_settle` / `v4d_settle`:
+  - per-bus V within 0.5 kV, machine Q within 50 Mvar, the release transient;
+  - tie numbers of §27 (export slip 3.25 GW, import 4.0 GW at 20 Ω, swing 0.30 Hz);
+  - the `tst_f3` stage timing.
+  If any of these fails, the model is not used for that quantity.
+- *Workflow:* tune in RMS, confirm each decision with one EMT run.
+
+**Next batch (when the owner starts it):**
+1. Steps 1–3 of §28 next actions.
+2. Steps A1–A2 (pandapower only).
+3. Item B, sized in RMS if C is approved, otherwise by a small-signal two-area estimate.
+4. One combined cold settle plus a tie step test.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
