@@ -305,11 +305,13 @@ if __name__ == "__main__":
     ap.add_argument("--src", choices=("stiff", "xd2"), default="stiff")
     ap.add_argument("--vref", choices=("state", "lf"), default="state")   # exciter VREF from the hand-over state or the load-flow init
     ap.add_argument("--event", nargs="*", default=[])                       # t:kind[:arg[:value]] (see the docstring)
+    ap.add_argument("--xc-sign", type=float, default=1.0)                  # test: VC = |Vt + j sign*XC It| (S30 sec 32)
+    ap.add_argument("--kpod", type=float, default=0.4)                      # RES power-feedback gain (module block at (26,336); S30 sec 32 test)
     a = ap.parse_args()
     C = load_case(a.work)
     for r in C["res"]: C["shunt"][r["ib"]] += a.cf * r["ycf"]
     over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
-    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref
+    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; sm.KPOD = a.kpod; sm.XC = sm.XC * a.xc_sign
     sm.events = [parse_event(e) for e in a.event]
     o = sm.run(a.tend)
     print(f"{C['tag']}: {a.tend:g} s in {sm.wall:.1f} s wall (dt {a.dt * 1e3:g} ms)" + (f"; overrides {over}" if over else ""))

@@ -1209,6 +1209,79 @@ Commands: `python iberia_eq/rms/rms_sim.py C:\PSCAD_work\v4b --tend 20 --out ibe
 **Next (PSCAD, when allowed):** a short test of the ripple–voltage link, for example RES current-loop gains ×0.5, or
 POD 0.4 → 0, cold, 6 s. Checks: does the 2 s voltage step disappear with the ripple?
 
+### 32. RMS events, tie tests and modes; ripple test in PSCAD: the ripple does not cause the 2 s voltage step (2026-11-28, agent: claude-main)
+
+Owner: "Add events + eigenvalues", and run the ripple test in parallel. Runs stopped there (laptop on battery, owner).
+
+**RMS additions** (commit 92ba4ca and this entry):
+- `rms_sim.py --event t:kind[:arg[:value]]`: HVDC block, unit / pump trip, country load step, RES driver factor per group
+  (build_v2 RESGRP), France breaker, France angle step. The network LU is refactored at each event.
+  Also new: `--kpod` (RES power-feedback gain) and `--xc-sign` (test option).
+- `rms_tie.py`: the S30 §27 tie step tests. `rms_modes.py`: linearisation (central differences, network solved
+  algebraically), eigenvalues, speed participation and mode shape. `case_v2.py`: RES S tolerance 0.06 (logs print S to
+  0.1 MVA); Kpf default −0.135 for logs without "RES Kpf" (v3 builds).
+
+**Tie step tests, RMS vs PSCAD §27** (`python iberia_eq/rms/rms_tie.py`, from cold, step at 20 s; ≈ 30 s wall per test;
+`rms_tie.txt`, `figs/rms_tie_s27.png`):
+
+| test | RMS | PSCAD (§27) |
+|---|---|---|
+| export, 20 Ω (v3r_a) | peak 3,422 MW at 0.93 s, slip at 1.34 s | 3,250 MW at 1.1 s, slip from 1.7 s |
+| export, 14 Ω (v3z14) | peak 3,837 MW at 0.98 s, slip at 1.61 s | 3,600 MW, slip from 2.05 s |
+| import, 20 Ω | peak −3,898 MW, no slip, swing 0.28 Hz, min f 49.76 | −4,000 MW, no slip, 0.30 Hz, f ≈ 49.7 |
+| import, 14 Ω | peak −4,309 MW, no slip, swing 0.31 Hz | −4,340 MW, no slip, 0.36 Hz |
+
+Peaks within 1–7 %, the same slip / no-slip outcome; the export slip comes 0.35–0.45 s earlier in RMS.
+
+**Modes of v4b** (`python iberia_eq/rms/rms_modes.py C:\PSCAD_work\v4b`, 326 states, `modes_v4b.txt`; no unstable mode):
+- **Iberia vs France: 0.320 Hz, 1.85 %**, all units in phase (Morocco 0.20, G8 0.07, ... of the speed participation).
+  The time-domain fit of the RMS settle gives 0.318 Hz, 1.8 %; PSCAD 0.337 Hz, 4.9 %; [FR] 0.20 Hz, 0.28 %.
+- Morocco vs Iberia 0.73 Hz, 8.5 %; local modes between Iberian units 1.0–1.6 Hz, 6–17 %; pump modes 1.6–2.1 Hz.
+
+**PSCAD ripple test** (new `iberia_eq/pscad/make_def_variant.py` edits a block inside a module definition; three
+variants of v4b, each with only its 1–3 parameter lines changed, checked by diff):
+- `rp_pod0`: RES_Plant gain (26,336) G 0.4 → 0;
+- `rp_ci05`: current PI (32,10), (32,18) GP 0.45 → 0.225;
+- `rp_both`: both.
+
+Each ran cold for 6 s, launched 90 s apart, about 30 min each, with v4b_settle as the control. The first launch
+failed from a shell quoting error (`C:\PSCAD_work$v`) and was relaunched with literal paths. Readout:
+`python iberia_eq/pscad/ripple_test.py v4b_settle rp_pod0_6s rp_ci05_6s rp_both_6s --rms iberia_eq/rms/out_v4b.npz
+iberia_eq/rms/out_v4b_pod0.npz` (figure `figs/ripple_test.png`). PMU |V| mean 1.5–1.95 s → 4–6 s, step, and p-p:
+
+| run | SCE | WAN-TS | GRA | NW | tie P 4–6 s |
+|---|---|---|---|---|---|
+| v4b (control) | +2.5 kV, p-p 0.1 → 12.0 | +4.1, 9.0 → 13.4 | +2.1, 0.1 → 11.1 | +0.2, 0.0 → 2.4 | +422 |
+| rp_pod0 | +4.4, 0.1 → 5.6 | +3.2, 7.2 → 11.0 | +3.5, 0.1 → 4.8 | +1.0, 0.0 → 1.3 | +515 |
+| rp_ci05 | +3.5, 0.3 → 13.4 | +4.3, 7.9 → 17.1 | +4.1, 0.1 → 15.0 | +0.2, 0.0 → 3.4 | +397 |
+| rp_both | +4.5, 0.1 → 6.4 | +3.7, 7.4 → 10.5 | +4.1, 0.0 → 5.1 | +0.4, 0.0 → 1.9 | +519 |
+| RMS v4b / RMS POD 0 | 0.0 / +0.1 | +0.4 / +0.1 | +0.1 / +0.1 | −0.1 / 0.0 | +411 / +508 (4.5–5 s) |
+
+Findings:
+1. **The ripple does not cause the voltage step.** Removing the POD term halves the ripple (SCE 12 → 5.6 kV p-p), and
+   halving the current-loop gain raises it, but the 2 s step in the south stays (+2.1…+4.5 kV) in every variant. The
+   correlation of §31 is withdrawn as a cause. The step and the ripple both start at the machine hand-over; they are
+   separate effects. The PSCAD south over-voltage (§28) is still unexplained.
+2. **The RMS model predicts the POD effect on the dispatch:** PSCAD tie +422 → +515 MW (+93) with POD off; RMS +411 →
+   +508 (+97). The POD term shifts the state at the 5 s sample, through the RES current at the hand-over.
+3. Ruled out in RMS for the voltage gap, each run against v4b_settle:
+   - machine initialisation from the load flow (`--init lf`): −1.3 kV mean, worse;
+   - exciter VREF from the load flow (`--vref lf`): no change;
+   - XC sign reversed (`--xc-sign -1`): machine Q now −1,570 vs PSCAD −1,605, but V still −2.5 kV.
+   Ruled out in PSCAD:
+   - load multipliers M_ES / M_PT / MHV / PVF stay 1.0000 through 0–18 s;
+   - the load meter voltage (PVr tracking VF) agrees with the PMU at MAD and CAT.
+   So all recorded injections (machines, pumps, RES, tie) agree within about 100–150 Mvar, yet PSCAD is 2–4 kV higher
+   in the south from the 2 s hand-over on. Remaining candidates: unrecorded quantities at the hand-over (pump terminals,
+   exponential-load currents), the PSCAD machine's internal hand-over (S2M with Ts 0.02 and the source-to-machine
+   switch), or measurement of P/Q in the presence of the ripple. Next: record the load and pump currents in a short
+   run (needs extra channels, so a rebuild), and per-bus Q balance.
+4. **The RMS model is fit for the electromechanical work** (tie strength, swing, frequency, dispatch, defence-plan
+   steps): validated on the settles (§31), the four §27 tie tests and the POD-off dispatch shift. It is **not yet fit
+   for the southern voltage level or the damping** (RMS 1.2–2.4 % vs PSCAD 4.5–4.9 %).
+
+Outputs of `rp_*_6s` kept (open item 3); case folders `C:\PSCAD_work\rp_pod0`, `rp_ci05`, `rp_both` kept.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
