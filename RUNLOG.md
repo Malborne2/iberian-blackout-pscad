@@ -1489,6 +1489,61 @@ Iberian side cannot supply that.
 3. PSCAD: the SyncUnit has no PSS. Options: a PSS block chain added to the definition (as add_qloop.py did for the Q
    loop, with default gain 0 = old behaviour), plus the CE governor via instance parameters only.
 
+### 37. RMS PSS (untuned) and import ramp to slip: the mode-fitted CE makes the tie too weak (2026-11-28, agent: claude-main; RMS only)
+
+**PSS in the RMS unit model** (`rms_sim.py`):
+- PSS1A on speed deviation: washout Tw 10 s, two lead-lags T1 / T2 = T3 / T4 = 0.4 / 0.05 s, gain Kpss, output ±0.1
+  added to VREF after 5 s. Default Kpss 0 = the PSCAD SyncUnit (no PSS).
+- `rms_modes.py --uset "name=key=value"` sets a parameter on one unit.
+
+Test, CCGTs G6 + G7, CE as §36 with Kgov −0.3 (`modes_pss_k*_h*.txt`):
+
+| Kpss | ×1 | ×3 |
+|---|---|---|
+| 0 | 0.02 % | −0.15 % |
+| 20 | −2.17 % (exciter mode ≈ 2.3 Hz unstable) | −0.61 % |
+| 50 | 0.21 % | −1.20 % |
+
+The untuned generic lead-lag does not supply the inter-area damping. **Next:** tune its phase from the exciter–machine
+lag at 0.2 Hz (GEP method from the linearised model), then refit.
+
+**Import ramp to slip** (new `iberia_eq/rms/rms_ramp.py`):
+- From a 12 s settle, the RES S and N drivers fall at 5 %/s (≈ 780 MW/s); stop when the Iberian frequency leaves the
+  reference by > 1 Hz or the spread exceeds 2 Hz.
+- New `Sim.stop` hook, so a run ends at the slip instead of diverging.
+- Text in `rms_ramp.txt`, figures `figs/rms_ramp_<tag>.png`. All runs on v4d.
+
+| case | peak import before slip | RES loss then | slip after |
+|---|---|---|---|
+| France source, 20 Ω (as built) | −3,955 MW | 5,498 MW | 8.34 s |
+| CE as §36 (X_IW 20, X_EW 120, X_inf 100, H_W 1.0, H_E 7.82, CE Kgov −0.2) | −2,262 MW | 2,669 MW | 11.19 s |
+| the same with X_IW 10 Ω | −2,324 MW | 2,753 MW | 12.10 s |
+
+Target ([CA] p.54/105): AC import 4,609 MW at the 90° slip.
+- The as-built 20 Ω France source is 14 % low, consistent with §27.
+- **The mode-fitted CE equivalent halves the import limit.** CE-West is tiny (H 1 s on 50 GVA), so the imported power
+  must come through X_EW 120 Ω and X_inf 100 Ω. Lowering X_IW barely helps.
+- The frequency fit and the tie strength must therefore be fitted jointly.
+
+**Next session, in order (RMS only):**
+1. **Joint CE fit:**
+   - Targets: f 0.20 / 0.18 / 0.17 Hz and import slip ≈ 4,609 MW.
+   - Candidates: the rest-of-CE source at CE-West instead of CE-East; a heavier CE-West with the east mass behind the
+     weak link; X_IW below 20 Ω.
+   - Extend `rms_cefit.py` with a ramp evaluation per grid point (each ramp ≈ 1 min; run the grid in parallel).
+2. **Damping:**
+   - CE negative governor (Kgov ≈ −0.2, Tgov 0.2 s) for the base level.
+   - A tuned CCGT PSS for the rising inertia trend (1.21 / 3.03 %) and the PSS-off case (−0.84 %).
+   - Flow sensitivity as a check.
+3. **Export swing peak** (5,587 MW): the ramp in the other direction, plus the post-slip swing amplitude.
+4. **Frequency response:** the Iberian / CE frequency before separation against [FR] Fig 1-10; CE primary control in
+   the rest-of-CE source, or CE governors with realistic MW/Hz.
+5. **Dispatch:** RMS balancing with the CE (tie 500 MW at 12:32:00), `--cal` JSON for build_v2.
+6. **Defence plan in RMS:** frequency-driven events (pump shedding 49.5 / 49.3 Hz, LFDD 49.0…48.0 Hz, Morocco relay,
+   HVDC block) with the [CA] p.49–57 amounts, checked against the [CA] p.57 timings.
+7. **PSCAD** (owner's go): build_v2 `--ce`, a PSS block chain in the SyncUnit definition (gain 0 default), one settle
+   plus one ramp to confirm.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

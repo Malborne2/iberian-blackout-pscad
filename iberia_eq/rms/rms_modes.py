@@ -37,7 +37,8 @@ if __name__ == "__main__":
     ap.add_argument("--fmax", type=float, default=3.0); ap.add_argument("--out")
     ap.add_argument("--ce", nargs="*")                               # CE equivalent (ce_equiv.add_ce keyword=value ...)
     ap.add_argument("--hscale", type=float, default=1.0)
-    ap.add_argument("--ceset", nargs="*", default=[])                # overrides on the CE machines only (S30 sec 35 damping fit)
+    ap.add_argument("--ceset", nargs="*", default=[])
+    ap.add_argument("--uset", nargs="*", default=[])                  # per unit: name=key=value (e.g. "G6 SW CCGT=Kpss=20")                # overrides on the CE machines only (S30 sec 35 damping fit)
     a = ap.parse_args()
     C = load_case(a.work); over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
     if a.ce is not None:
@@ -49,6 +50,10 @@ if __name__ == "__main__":
     for k_, v_ in over.items():                                      # overrides on the Iberian units only (not the CE machines)
         for u in C["units"]:
             if u["kind"] != "ce": u[k_] = v_
+    for nkv in a.uset:
+        nm, k_, v_ = nkv.split("=")
+        for u in C["units"]:
+            if u["name"] == nm: u[k_] = float(v_)
     for kv in a.ceset:
         for u in C["units"]:
             if u["kind"] == "ce": u[kv.split("=")[0]] = float(kv.split("=")[1])
