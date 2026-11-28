@@ -266,7 +266,10 @@ class Sim:
 
     def record(s, out, x, t, V):
         out["t"].append(t); out["V"].append(np.abs(V) * VB)
-        Ifr = (V[s.FR] - s.Ef) * s.yF if s.fr_on else 0.0; St = V[s.FR] * np.conj(Ifr) * SB
+        if "tie" in s.C:                                                   # CE equivalent: tie = branch FR -> CE-West (ce_equiv.py)
+            i_, j_, y_ = s.C["tie"]; St = V[i_] * np.conj((V[i_] - V[j_]) * y_) * SB
+        else:
+            Ifr = (V[s.FR] - s.Ef) * s.yF if s.fr_on else 0.0; St = V[s.FR] * np.conj(Ifr) * SB
         out["Ptie"].append(St.real); out["Qtie"].append(St.imag)
         if s.stage == "src":
             I_ = s.ysrc * (s.Esrc - V[s.ib]); Se = V[s.ib] * np.conj(I_) * SB

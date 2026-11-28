@@ -1282,6 +1282,88 @@ Findings:
 
 Outputs of `rp_*_6s` kept (open item 3); case folders `C:\PSCAD_work\rp_pod0`, `rp_ci05`, `rp_both` kept.
 
+### 33. CE equivalent: design, first fit point, and the plan for the rest (2026-11-28, agent: claude-main; stopped, owner shutting down)
+
+Owner's request: use the RMS model to fit the CE equivalent and to calibrate tie strength, swing frequency, frequency
+response, dispatch and the defence-plan steps, then improve the PSCAD model toward the event. No PSCAD runs.
+The fit was stopped after its first grid point (laptop shut down); the rest is planned below.
+
+**Targets** ([FR] p.268–272, Tables 4-11…4-16; SOURCES §12.5):
+
+| case | f | damping |
+|---|---|---|
+| A₀ base | 0.20 Hz | 0.28 % |
+| Spanish SG inertia ×2 | 0.18 Hz | 1.21 % |
+| Spanish SG inertia ×3 | 0.17 Hz | 3.03 % |
+| AC flow +210 / +446 MW | 0.20 Hz | −0.14 / −0.52 % |
+| AC flow −192 / −394 MW | 0.20 Hz | 0.75 / 1.18 % |
+| all CCGT PSS off | 0.20 Hz | −0.84 % |
+
+Tie: import peak 4,609 MW at the 90° slip; export swing peak 5,587 MW.
+
+**Design reasoning:**
+- The 0.20 → 0.18 → 0.17 Hz fall for ×2 / ×3 Spanish inertia is far weaker than 1/√H (it would give 0.14 / 0.12 Hz).
+  Iberia is therefore the western end of an east–west mode, not one mass swinging against a stiff CE.
+- A two-mass reading of the three points (west = Iberia + CE-West, east = CE-East; f² ∝ 1/M_west + 1/M_east) fits
+  exactly with M_W ≈ 0.71·M_Iberia and M_E ≈ 1.81·M_Iberia.
+- A single machine behind the Pyrenees would need a tie about 6× weaker to reach 0.20 Hz, against the 4.6 GW
+  import limit.
+
+**Code** (not yet validated in a time-domain run):
+- `iberia_eq/rms/ce_equiv.py`, `add_ce(C, ...)`, replaces the France infinite bus with:
+  bus FR —X_IW— CE-West (SyncUnit model, S_W, H_W, governor) —X_EW— CE-East (S_E, H_E, governor),
+  plus an optional stiff "rest of CE" source behind X_inf at CE-East.
+  - The tie is the FR → CEW branch, recorded by `rms_sim` through `C["tie"]`.
+  - Initial state: tie P_t + jQ_t (default 500 MW / 320 Mvar); CE-West absorbs it; CE-East starts at zero output.
+- `rms_modes.py --ce key=value ... --hscale k`: CE equivalent, and Spanish SG inertia ×k (units and Spanish pumps,
+  not PT or Morocco). Overrides from `--set` now apply to the Iberian units only.
+- `iberia_eq/rms/rms_cefit.py <work> --xew ... --xinf ... --xiw ...`: per network setting, one 12 s settle and one
+  linearisation. H_W / H_E and the ×2 / ×3 cases are applied by scaling the speed rows (inertia enters nowhere else),
+  so the fit costs only eigenvalue solves. The inter-area mode = the 0.1–0.45 Hz electromechanical mode with the largest
+  Iberian speed participation.
+- About 3–4 min per network setting.
+
+**First (and only) fit point** (`python iberia_eq/rms/rms_cefit.py C:\PSCAD_work\v4d --xew 30 60 120 --xinf 0`, stopped
+after X_EW 30; line in the task output, not yet in `rms_cefit.txt`):
+- X_IW 20 Ω, X_EW 30 Ω, S 50,000 MVA each: **H_W 5.37 s, H_E 53.6 s** (H·S 268 / 2,680 GW s).
+- f 0.209 / 0.180 / 0.160 Hz (targets 0.20 / 0.18 / 0.17); Iberian speed participation 0.47.
+- Damping 4.72 / 3.85 / 3.64 %. This is the wrong level and the wrong trend: the report rises 0.28 → 1.21 → 3.03 %.
+- H_E ran to large values (overflow warning in the optimiser), so the east mass wants to be the rest of CE. That argues
+  for the X_inf variant.
+Not yet a result: one grid point, no X_inf, no tie check.
+
+**Plan for the next session** (RMS only unless the owner allows PSCAD runs; each step is minutes):
+1. Finish the grid: `rms_cefit.py C:\PSCAD_work\v4d --xew 15 30 60 120 --xinf 0 100 300` (bound H_E in the fit). Pick the
+   point that meets the three frequencies with Iberian participation ≥ 0.5.
+2. Damping:
+   a. Find why RMS (1–5 %) is above the report (0.28 %) and below PSCAD (4.5–5 %). Check, in RMS: loads
+      (exponential vs constant power), the outer Q loops (Kiq, Kdrp), AVR gains (KA 80, KF), the RES POD term (`--kpod
+      0`) and the CE machines' dampers.
+   b. Fit one damping knob to 0.28 %. The trend with ×2 / ×3 inertia and with the AC flow (Table 4-16) is the check
+      of the knob.
+   c. Keep in mind the PSCAD − RMS damping offset (+3 points, §31) for the PSCAD settings.
+3. Tie strength with the CE equivalent:
+   a. Add a ramp event to `rms_sim` (slowly growing RES loss, or a France angle ramp).
+   b. Measure the import at slip (target 4,609 MW) and the export swing peak (5,587 MW).
+   c. Fit X_IW with the mode fit kept (re-fit H_W / H_E after each X_IW).
+   d. Add a tie-breaker event for the CE branch (`frbrk` opens only the old France source).
+4. Frequency response: with the fitted CE (governor Kgov / Tgov / GovLim of the CE machines = CE primary control, and
+   X_inf for the CE bulk), check the Iberian frequency in the pre-event minute and before separation against [FR]
+   Fig 1-10 (Iberia and CE frequency) and the RoCoF statement ([CA] p.107: below 1 Hz/s until 12:33:19).
+5. Dispatch:
+   a. Rerun `cal_pre.py`-style balancing in RMS (Pmec trims, tie 500 MW at 12:32:00) with the CE equivalent.
+   b. Write a `--cal` JSON for build_v2. Pmec trims transfer one to one (same SyncUnit model; the POD dispatch shift is
+      reproduced, §32).
+6. Defence plan in RMS:
+   a. Add the frequency stages as events driven by the simulated frequency: pump shedding 49.5 / 49.3 Hz, LFDD
+      49.0…48.0 Hz with the [CA] p.49–57 amounts, the Morocco relay, the HVDC block.
+   b. Check the sequence against [CA] p.57 timings once the cascade is replayed.
+7. Then PSCAD (when the owner allows):
+   a. `build_v2.py` option `--ce <json>`: two SyncUnit instances (CE-West, CE-East), the X_IW / X_EW lines and the
+      rest-of-CE `source3` behind X_inf, replacing the France source. Check NODES ≤ 200 and pages ≤ 64 in the build.
+   b. One cold settle, one tie step test and one import ramp to confirm the RMS fit.
+   c. Open in parallel: the 2 s southern voltage step (§32 item 3; record load and pump currents).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

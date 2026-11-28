@@ -35,9 +35,20 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("work"); ap.add_argument("--tset", type=float, default=20.0)
     ap.add_argument("--set", nargs="*", default=[]); ap.add_argument("--event", nargs="*", default=[])
     ap.add_argument("--fmax", type=float, default=3.0); ap.add_argument("--out")
+    ap.add_argument("--ce", nargs="*")                               # CE equivalent (ce_equiv.add_ce keyword=value ...)
+    ap.add_argument("--hscale", type=float, default=1.0)
     a = ap.parse_args()
     C = load_case(a.work); over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
-    sm = Sim(C, 0.001, over); sm.events = [parse_event(e) for e in a.event]; sm.run(a.tset)
+    if a.ce is not None:
+        from ce_equiv import add_ce
+        add_ce(C, **{kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.ce})
+    if a.hscale != 1.0:                                              # [FR] Table 4-15: inertia of the Spanish SGs x 2 / x 3
+        for u in C["units"]:
+            if u["kind"] in ("unit", "pump") and u["bus"] not in ("PT-N", "PT-S", "PS-PT") and u["name"] != "Morocco": u["H"] *= a.hscale
+    for k_, v_ in over.items():                                      # overrides on the Iberian units only (not the CE machines)
+        for u in C["units"]:
+            if u["kind"] != "ce": u[k_] = v_
+    sm = Sim(C, 0.001, None); sm.events = [parse_event(e) for e in a.event]; sm.run(a.tset)
     A, names, res = linearise(sm, sm.xf, sm.Vf, sm.tf)
     lam, R = np.linalg.eig(A); L = np.linalg.inv(R)
     U = [u["name"] for u in C["units"]]
