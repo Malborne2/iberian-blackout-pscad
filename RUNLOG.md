@@ -1708,6 +1708,59 @@ Tests (`rms_dampfit.py --kpod`, `--rescp`; `rms_modes.py --kpod`, `--rescp`; `rm
    short test with v4b as the control.
 3. Then the damping fit of §39 (base 0.28 %, flow trend, inertia trend), with the PSS in its correct physical polarity.
 
+### 41. RES power loop in RMS: with constant-power RES the Iberia–France modes are strongly unstable (2026-11-28, agent: claude-main; RMS only)
+
+**Code** (`rms_sim.py`, default unchanged = PSCAD constant current):
+- `--respl` / `Sim.RES_PL`: IDREF = min(Pref / VDF, Imax) + KPOD·(PMEAS − PLAG). VDF is |V| through TVDF 8 ms
+  (state VDFr); the injected current follows through a lag TC 20 ms (state IDs), so there is no algebraic loop.
+- Tests: `RES_QI` (reactive current fixed at Kpf·Pref), `RES_CP` (algebraic constant power, §40).
+- `rms_modes.py`: `--respl --rtc --rtvdf --resqi`. `rms_dampfit.py`: `--respl --noce`.
+
+**Results** (v4b, France infinite bus; files `rms_v4b_pl*.txt`, `modes_v4b_pl*.txt`):
+
+| variant | settle | eigenvalues with positive real part (σ ± jω) |
+|---|---|---|
+| power loop, KPOD 0.4 | collapses after release (14–18 s: −115 kV, f 50.32 Hz) | +0.52 ± 3.39j (0.54 Hz), +0.43 ± 2.03j (0.32 Hz) |
+| power loop, KPOD 0 | collapses (−123 kV, f 51.0 Hz) | +0.66 ± 3.35j, +0.45 ± 2.06j |
+| TC 0.1 s / TVDF 8 ms | — | +0.46 ± 3.26j, +0.43 ± 1.99j |
+| TC 20 ms / TVDF 50 ms | — | +0.55 ± 3.28j, +0.45 ± 2.02j |
+| TC 0.1 s / TVDF 50 ms | — | +0.36 ± 3.23j, +0.42 ± 1.96j |
+| TC 0.3 s / TVDF 0.1 s | — | +0.14 ± 3.24j, +0.31 ± 1.86j |
+| reactive current fixed (RES_QI), KPOD 0 / 0.4 | — | +0.44 ± 3.52j, +0.43 ± 2.00j / +0.32 ± 3.57j, +0.41 ± 1.98j |
+
+Notes:
+- Both unstable modes have the shape of the baseline 0.32 Hz mode (all Iberian units in phase against France; Morocco
+  0.23, G8 0.06–0.08, E1 NW 0.06, ...). Damping about −20 % against +1.85 % with constant-current RES (§32).
+- RES P in the stable part (4.5–10 s) is 19,875 MW, 3.5 % below the load flow, as expected: the cal_v4a Pref factors
+  were calibrated for P ∝ V.
+- PSS sweep with the power loop (`rms_dampfit.py --respl --noce --kpod 0`): every case diverges before the 12 s
+  linearisation, so the results are not meaningful. Linearise before the growth (just after release) next time.
+
+**Findings:**
+1. **The model's inter-area damping currently rests on the RES constant-current behaviour.** P ∝ V on 20.6 GW supplies
+   about 20 points of damping to the Iberia–France mode. With realistic power control (P held at Pref) the mode is
+   strongly unstable.
+   - Robust to the loop speeds (TC 20–300 ms, TVDF 8–100 ms), to the POD term, and to the reactive-current law.
+   - So it is the active-power law, not a fast-loop artefact.
+2. The same applies to PSCAD, whose RES are constant current (§31). Replacing PSET/ONE by PSET/VDF there would very
+   likely destabilise the swing mode, unless damping comes from elsewhere.
+3. The real system was stable but lightly damped (0.28 %), with power-controlled plants. The missing damping of the
+   synchronous side in our model is therefore large. Candidates, none modelled yet:
+   - PSSs (CCGTs per the report);
+   - load frequency dependence (the RMS loads have none; the PSCAD R–L loads have some);
+   - governor action of the generators (Kgov 5.7, GovLim 0.054);
+   - the CE system's damping.
+4. The PSS polarity question of §40 cannot be settled while the base case is unstable with power-controlled RES.
+
+**Next:**
+1. Linearise the power-loop case just after release (t ≈ 5.5 s, before the growth). Find which states give the
+   negative damping (participation of non-speed states), and test the PSS polarity there.
+2. Add load frequency dependence to the RMS loads (e.g. P ∝ f^1–2, Q ∝ f^−1 for the R–L structure). Check how much
+   damping it restores.
+3. Decide with the owner whether the RES model should move to power control (PSCAD block change, §40 next 2). It is
+   the physically correct plant behaviour, but it removes the damping the model relies on today, so it needs the
+   damping sources above in the same step.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

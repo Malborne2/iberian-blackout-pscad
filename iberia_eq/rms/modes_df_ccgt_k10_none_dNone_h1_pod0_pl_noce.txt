@@ -1,0 +1,4 @@
+v4d: 440 states, max |dx/dt| at the operating point 7.42e+00 (settled if small); overrides {}
+eigenvalues with positive real part: 4 +0.1845+3.901j, +0.1845-3.901j, +0.2970+1.979j, +0.2970-1.979j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.315     -14.84       +0.2970     Morocco: 0.24 +, G8 PT conventional: 0.06 +, E1 N embedded NW: 0.06 +, E2 SW embedded SCE: 0.06 +, G4 N thermal: 0.06 +

@@ -1,0 +1,5 @@
+v4d: 440 states, max |dx/dt| at the operating point 1.31e+02 (settled if small); overrides {}
+eigenvalues with positive real part: 6 +15.9925+0.000j, +8.2659+0.000j, +4.5591+0.000j, +1.3343+0.000j, +0.6473+0.000j, +0.4054+0.000j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.315      94.23       -5.5657     G1 Almaraz II: 0.76 +, G6 SW CCGT: 0.18 -, E2 SW embedded BAD: 0.01 -, E2 SW embedded WAN: 0.01 -, M6: 0.00 +
+    0.414      16.56       -0.4367     Morocco: 0.55 -, E2 SW embedded BAD: 0.24 +, E2 SW embedded SCE: 0.13 +, G3 Cat nuclear B: 0.02 +, G2 Cat nuclear A: 0.01 +

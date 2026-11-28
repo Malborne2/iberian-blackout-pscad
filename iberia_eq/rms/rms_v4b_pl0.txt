@@ -1,0 +1,5 @@
+v4b: 20 s in 21.5 s wall (dt 1 ms)
+window 4.5-5 s: ES dV mean -0.09 min -0.69 max +0.07 kV; tie P +508 MW Q +308 Mvar; machines P 16450 Q -1124; RES P 19876 Q abs +2981; f 50.0000 Hz (p-p 0.0 mHz)
+window 9.5-10 s: ES dV mean +0.18 min -0.28 max +0.50 kV; tie P +308 MW Q +331 Mvar; machines P 16280 Q -1268; RES P 19880 Q abs +2982; f 50.0150 Hz (p-p 16.6 mHz)
+window 14-18 s: ES dV mean -122.59 min -234.16 max -5.41 kV; tie P -331 MW Q +431 Mvar; machines P 16118 Q +5727; RES P 14872 Q abs +2231; f 51.0088 Hz (p-p 954.7 mHz)
+iberia_eq/rms/out_v4b_pl0.npz

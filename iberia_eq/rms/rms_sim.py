@@ -150,8 +150,9 @@ class Sim:
                 np.add.at(I, s.ib, np.where(s.on, (Im * s.kb) + s.ymac * V[s.ib], 0.0))
             np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
             Vr = V[s.rb]; u_ = Vr / np.maximum(np.abs(Vr), 1e-6)
-            idr = s.resid(idr0, x["PL"], np.abs(Vr))
-            np.add.at(I, s.rb, idr * (1 - 1j * s.rK) * u_ * s.rS)
+            idr = x["IDs"] if s.RES_PL else s.resid(idr0, x["PL"], np.abs(Vr))
+            iqr = idr0 if (s.RES_PL and s.RES_QI) else idr                  # sec 41 test: Q current fixed at Kpf * Pref
+            np.add.at(I, s.rb, (idr - 1j * s.rK * iqr) * u_ * s.rS)
             Vn = sla.lu_solve(lu, I)
             err = np.max(np.abs(Vn - V)); V = Vn
             if err < 1e-9: break
@@ -162,6 +163,9 @@ class Sim:
 
     KPOD = 0.4
     RES_CP = False                     # test (S30 sec 40): RES as constant power, ID = Pref / |V| (the PSCAD plant is constant current)
+    RES_PL = False                     # S30 sec 41: power loop, IDREF = Pref / VDF (8 ms filtered |V|) + POD, current lag TC (state IDs)
+    TVDF, TC = 0.008, 0.02
+    RES_QI = False                     # sec 41 test: with RES_PL, the reactive current stays Kpf * Pref (not Kpf * ID)
     def resid(s, idr0, PL, Vr):
         base = idr0 / Vr if s.RES_CP else idr0
         return (base - s.KPOD * PL) / (1 - s.KPOD * Vr)
@@ -197,7 +201,14 @@ class Sim:
         Vm = np.abs(V)
         dx["VF"] = (Vm[s.eb] - x["VF"]) / 0.02
         idr0 = s.iref(t); Vr = Vm[s.rb]
-        dx["PL"] = (Vr * s.resid(idr0, x["PL"], Vr) - x["PL"]) / 0.5
+        if s.RES_PL:
+            dx["VDFr"] = (Vr - x["VDFr"]) / s.TVDF
+            pm = Vr * x["IDs"]                                           # PMEAS
+            idref = np.minimum(idr0 / np.maximum(x["VDFr"], 0.3), s.rI) + s.KPOD * (pm - x["PL"])
+            dx["IDs"] = (idref - x["IDs"]) / s.TC
+            dx["PL"] = (pm - x["PL"]) / 0.5
+        else:
+            dx["PL"] = (Vr * s.resid(idr0, x["PL"], Vr) - x["PL"]) / 0.5
         if s.stage == "src":
             I_ = s.ysrc * (s.Esrc - V[s.ib]) / s.kb                         # source current (machine pu)
             P = (V[s.ib] * np.conj(I_)).real
@@ -244,7 +255,7 @@ class Sim:
 
     def run(s, tend, record=0.01):
         C = s.C; n = s.n
-        x = dict(PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
+        x = dict(IDs=np.zeros(len(s.rb)), VDFr=np.ones(len(s.rb)), PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
                  Edpp=np.zeros(s.nu), Eqpp=np.zeros(s.nu), Edp=np.zeros(s.nu), Eqp=np.zeros(s.nu), VA=np.zeros(s.nu), VE=np.ones(s.nu), XF=np.zeros(s.nu))
         V = np.array([C["Vlf"][b] * np.exp(1j * np.radians(C["Alf"][b])) for b in C["buses"]])
         s._ifd = np.zeros(s.nu); s.PMH = s.P0.copy(); s.QH = s.Q0.copy(); s.VH = s.V0.copy()
@@ -288,7 +299,7 @@ class Sim:
             It = s.mcur(x, V[s.ib])[0]; Se = np.where(s.on, V[s.ib] * np.conj(It) * s.S, 0.0)
             out["Efd"].append(s.EFD(x))
         out["P"].append(Se.real); out["Q"].append(Se.imag); out["w"].append(x["w"].copy()); out["DVR"].append(x["DVR"].copy())
-        idr0 = s.iref(t); Vr = np.abs(V[s.rb]); idr = s.resid(idr0, x["PL"], Vr)
+        idr0 = s.iref(t); Vr = np.abs(V[s.rb]); idr = x["IDs"] if s.RES_PL else s.resid(idr0, x["PL"], Vr)
         out["Pres"].append(Vr * idr * s.rS * SB); out["Qres"].append(-Vr * idr * s.rK * s.rS * SB)      # Q absorbed > 0 (cal_pre convention)
 
 
@@ -320,11 +331,12 @@ if __name__ == "__main__":
     ap.add_argument("--event", nargs="*", default=[])                       # t:kind[:arg[:value]] (see the docstring)
     ap.add_argument("--xc-sign", type=float, default=1.0)                  # test: VC = |Vt + j sign*XC It| (S30 sec 32)
     ap.add_argument("--kpod", type=float, default=0.4)                      # RES power-feedback gain (module block at (26,336); S30 sec 32 test)
+    ap.add_argument("--respl", action="store_true")                         # RES power loop (S30 sec 41), default = PSCAD constant current
     a = ap.parse_args()
     C = load_case(a.work)
     for r in C["res"]: C["shunt"][r["ib"]] += a.cf * r["ycf"]
     over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
-    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; sm.KPOD = a.kpod; sm.XC = sm.XC * a.xc_sign
+    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; sm.KPOD = a.kpod; sm.RES_PL = a.respl; sm.XC = sm.XC * a.xc_sign
     sm.events = [parse_event(e) for e in a.event]
     o = sm.run(a.tend)
     print(f"{C['tag']}: {a.tend:g} s in {sm.wall:.1f} s wall (dt {a.dt * 1e3:g} ms)" + (f"; overrides {over}" if over else ""))
