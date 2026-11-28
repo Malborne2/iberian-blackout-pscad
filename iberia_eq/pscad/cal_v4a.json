@@ -1,0 +1,26 @@
+{
+ "res_pref": {
+  "R9_Cadiz": 0.9646,
+  "R6_Sevilla": 0.95238,
+  "A5_GRA": 0.95313,
+  "R10_Malaga": 0.96183,
+  "R1_Granada": 0.96266,
+  "A1_WAN": 0.96699,
+  "R7_BadajozTS3": 0.96996,
+  "R4_Badajoz5b1": 0.96215,
+  "R3_Badajoz4b": 0.96164,
+  "R2_Badajoz4a": 0.95863,
+  "A7b_SE_R12": 0.96995,
+  "A4_SCE": 0.94776,
+  "A2_BAD": 0.96865,
+  "A8_PTS": 0.97907,
+  "A7_VAL": 0.95975,
+  "R11_Cuenca": 0.96351,
+  "A3_CAC": 0.97643,
+  "R8_Caceres": 0.97562,
+  "A9_ARA": 0.97624,
+  "A6_CYL": 0.98463,
+  "R5_Segovia": 0.97238
+ },
+ "_from": "cal_pre.py v3a_settle window 24-28 s (chained on no --cal)"
+}

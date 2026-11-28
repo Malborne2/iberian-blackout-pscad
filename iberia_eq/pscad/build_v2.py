@@ -14,7 +14,7 @@ Source of every number: iberia_eq\cal_s29\base_vk3_net.p (DUMP_NET of the accept
   - France: source3 at the FR hub, Z 20 ohm / 85 deg [inf, to calibrate for the 4,609 MW AC peak].
 Everything is connected with node labels placed on the ports (no wires), skill P2/P4.
 """
-import argparse, math, os, shutil, subprocess, sys, time
+import argparse, json, math, os, shutil, subprocess, sys, time
 import xml.etree.ElementTree as ET
 import numpy as np, pandapower as pp
 
@@ -42,7 +42,13 @@ ap.add_argument("--no-frbrk", action="store_true")   # TIMING TEST ONLY: France 
 ap.add_argument("--no-brkma", action="store_true")    # TIMING TEST ONLY: without the Morocco breaker
 ap.add_argument("--ftest")     # TEST ONLY "t1:t2:df": frequency offset ramp 0 -> df Hz (t1..t2) added to every UF stage input (S30 sec 23)
 ap.add_argument("--vtest")     # TEST ONLY "t1:t2:dv": voltage offset ramp 0 -> dv pu added to every rooftop-PV voltage input
+ap.add_argument("--kpf", type=float, default=-0.135)   # RES Q/P feed-forward Kpf (S27 sec 35: realised Q/P 0.135; S30 sec 28: acts on the
+#   inverter current, so the filter's share needs a stronger value to give the load-flow Q at the bus)
+ap.add_argument("--cal")       # S30 sec 28: calibration JSON {"res_pref": {plant: factor on Pref 0.9}, "pmec_mw": {unit: MW trim}} (cal_pre.py --write-cal)
+ap.add_argument("--pv-ref", choices=("lf", "track"), default="lf")   # rooftop-PV band reference: load-flow V (old) or the bus V tracked
+#   (1 s first-order) up to t0 and held from t0 (S30 sec 27: the settled V sits above the load flow, so "lf" trips PV at t0)
 a = ap.parse_args()
+CAL = json.load(open(a.cal)) if a.cal else {}
 REPLAY = a.replay
 WORK = a.work; os.makedirs(WORK, exist_ok=True); PSCX = os.path.join(WORK, "v2.pscx")
 log = open(os.path.join(WORK, "build_v2.log"), "w")
@@ -207,12 +213,13 @@ try:
     XT_UNIT = 0.15                  # step-up reactance lumped into the machine (S30 sec 5: bench xreal vs xlump, swing 1.695 Hz both)
     def unit(name, bus, Pmw, Qmvar, S, H, XCc, Kdrp, Kiq, Kgov, gov=True, xt=XT_UNIT):
         prm = dict(Sbase=f"{S:.1f}", Vbase="400", VbaseLN="230.9401", Ibase=f"{S / (3 ** 0.5 * 400):.4f}", H=f"{H}", P0=f"{Pmw:.1f}",
-                   Q0=f"{Qmvar:.1f}", V0=f"{V[bus]:.5f}", Ph0=f"{math.radians(A[bus]):.6f}", Vctl="0", Tstart="0.5", Pmec="0.0",
+                   Q0=f"{Qmvar:.1f}", V0=f"{V[bus]:.5f}", Ph0=f"{math.radians(A[bus]):.6f}", Vctl="0", Tstart="0.5", Pmec=f"{CAL.get('pmec_mw', {}).get(name, 0.0) / S:.6f}",
                    Kgov=f"{Kgov}", Tgov="2.0", GovLim="0.054" if gov else "0.0", KA="80", KF="0.03", TF="1.0", Ttrip="1e6", Ptrip="0.0",
                    XCc=f"{XCc}", Kdrp=f"{Kdrp}", Kiq=f"{Kiq}",
                    XmD=f"{1.79 + xt}", XmD1=f"{0.169 + xt}", XmD2=f"{0.135 + xt}", XmQ=f"{1.71 + xt}", XmQ1=f"{0.228 + xt}", XmQ2=f"{0.2 + xt}", XmP=f"{0.130 + xt}")
         hang(bus, "v2", "SyncUnit", prm, "T", w=SLOT + 1); count("syncunit")
-        L(f"unit {name:22s} at {bus:12s} P {Pmw:7.1f} Q {Qmvar:+7.1f} S {S:6.0f} V {V[bus]:.4f} ang {A[bus]:+7.2f}")
+        L(f"unit {name:22s} at {bus:12s} P {Pmw:7.1f} Q {Qmvar:+7.1f} S {S:6.0f} V {V[bus]:.4f} ang {A[bus]:+7.2f}"
+          + (f"  Pmec trim {CAL['pmec_mw'][name]:+.1f} MW" if name in CAL.get("pmec_mw", {}) else ""))
     for i_, g in net.gen.iterrows():
         nm = g["name"]; gb = BN[g.bus]
         if nm.startswith("G"):
@@ -249,13 +256,16 @@ try:
     pe = sorted(P1.values(), key=lambda v: v.x); nlab(pe[0].x, pe[0].y, "RAILP"); nlab(pe[-1].x, pe[-1].y, "RAILN")
     ts_ = cv.add_component("master", "time-sig", xs + 12, ys, 0); tq = list(ts_.ports().values())[0]; dlab(tq.x, tq.y, "TT")
     cf = cv.add_component("master", "const", xs + 20, ys, 0); cf.parameters(Value="0.0"); cq = list(cf.ports().values())[0]; dlab(cq.x, cq.y, "FRC")
-    KPF = -0.135
+    KPF = a.kpf
+    if a.cal: L(f"calibration file: {os.path.abspath(a.cal)}")
+    L(f"RES Kpf {KPF:g}")
     for k, (nm, bus, mw) in enumerate(RESP):
         S = mw / 0.9; prm = {kk: vv for kk, vv in v1res.items() if kk in ("Sbase", "Kv", "Ki", "Lf", "Cf", "Rf", "Kmod", "Kpf", "CarrPh", "Imax",
                              "RampLim", "Vt1", "Tt1", "Vt2", "Tt2", "Vt3", "Tt3", "Nsub", "Share1", "Share2", "Share3", "MeasSide", "Qmode", "Vset", "Tforce", "Trel")}
         prm.update(Sbase=f"{S:.2f}", Lf=f"{76.394 / S:.6g}", Cf=f"{0.001167 * S:.6g}", Ki=f"{489.9 / S:.6g}", Kpf=f"{KPF}",
                    Vt1="1.5", Vt2="1.5", Vt3="1.5", Nsub="1", Share1="1.0", Share2="0.0", Share3="0.0", CarrPh=f"{(k * 17.0) % 360:.1f}")
-        up, upp = ctl(ZOF[bus], "master", "upramp", dict(X1="0.3", X2="1.5", Y2="0.9"))
+        fpr = CAL.get("res_pref", {}).get(nm, 1.0)           # S30 sec 28: measured P / load-flow P correction
+        up, upp = ctl(ZOF[bus], "master", "upramp", dict(X1="0.3", X2="1.5", Y2=f"{0.9 * fpr:.6f}"))
         po = max(upp.values(), key=lambda v: v.x); pi_ = min(upp.values(), key=lambda v: v.x); dlab(pi_.x, pi_.y, "TT")
         if REPLAY:                                           # driver factor RF_<group> (F1/F2, sec 16)
             dlab(po.x, po.y, f"PR{k + 1}u"); _, mp = ctl(ZOF[bus], "master", "mult", None)
@@ -265,7 +275,7 @@ try:
         dd = {"Pref": f"PR{k + 1}", "Force": "FRC"}
         if REPLAY: dd["Trip"] = f"T_{nm}"                    # named per-plant trip channel (S30 sec 21 lesson 3)
         hang(bus, "v2", "RES_Plant", prm, "AC", node={"DCP": "RAILP", "DCN": "RAILN"}, data=dd, w=SLOT + 3); count("res")
-        L(f"RES {nm:16s} at {bus:7s} {mw:7.1f} MW  S {S:7.1f}")
+        L(f"RES {nm:16s} at {bus:7s} {mw:7.1f} MW  S {S:7.1f}" + (f"  Pref factor {fpr:.5f}" if fpr != 1.0 else ""))
     # ---------------- loads, shunts, HVDC (varrlc to ground) ----------------
     PLANT_ZONES = {b for _, b, _ in RESP} | {"BAD", "WAN"}
     NET = {}
@@ -436,11 +446,18 @@ try:
         # rooftop PV < 1 MW (P2, sec 22): per Spanish load bus, a latched trip fraction s in [0, 1] that rises with the filtered
         # bus voltage across [V_lf + dv0, V_lf + dv1]; the zone load factor MZ = M_ES * (1 + PV_tripped / P_load)
         PVL = sum(LOADBUS.values()); lg("compare", dict(X=f"{MT(0):g}", OL="0.0", OH="1.0"), {"I": "TR", "O": "PVEN"})
+        if a.pv_ref == "track": lg("compare", dict(X=f"{MT(0):g}", OL="1.0", OH="0.0"), {"I": "TR", "O": "PVNOT"})
         for b_, pl in sorted(LOADBUS.items()):
             sb = lab(b_)[2:]; v0 = (400 * V[b_] + a.pv_dv0) / 400; v1 = (400 * V[b_] + a.pv_dv1) / 400
             pvmw = a.pv_mw * a.pv_ftrip * pl / PVL                 # MW that trips at s = 1 [inf: rooftop PV in proportion to load]
             vin = f"VF_{sb}"
             lg("sumjct", dict(D="ADD", F="ADD"), {"IND": vin, "INF": "VTEST", "OUT": f"PVv_{sb}"}); vin = f"PVv_{sb}"   # test hook (0 = inert)
+            if a.pv_ref == "track":   # S30 sec 28: reference PVr = bus V tracked with T = 1 s until t0, then held; band on V - PVr
+                lg("sumjct", dict(D="ADD", F="SUBTRACT"), {"IND": f"VF_{sb}", "INF": f"PVr_{sb}", "OUT": f"PVd_{sb}"})
+                lg("mult", None, {"IN1": f"PVd_{sb}", "IN2": "PVNOT", "OUT": f"PVk_{sb}"})
+                lg("integral", dict(T="1.0", YHi="1.5", YLo="0.5", Yo=f"{V[b_]:.5f}"), {"I": f"PVk_{sb}", "O": f"PVr_{sb}", "R": "ZERO"})
+                lg("sumjct", dict(D="ADD", F="SUBTRACT"), {"IND": vin, "INF": f"PVr_{sb}", "OUT": f"PVx_{sb}"}); vin = f"PVx_{sb}"
+                v0, v1 = a.pv_dv0 / 400, a.pv_dv1 / 400              # band now relative to the held reference
             lg("gain", dict(G=f"{1.0 / (v1 - v0):.6g}"), {"I": vin, "O": f"PVa_{sb}"})
             lg("const", dict(Value=f"{v0 / (v1 - v0):.6g}"), {"OUT": f"PVo_{sb}"})
             lg("sumjct", dict(D="ADD", F="SUBTRACT"), {"IND": f"PVa_{sb}", "INF": f"PVo_{sb}", "OUT": f"PVb_{sb}"})
@@ -452,11 +469,11 @@ try:
             lg("gain", dict(G=f"{pvmw / pl:.6g}"), {"I": f"PVs_{sb}", "O": f"PVm_{sb}"})
             lg("sumjct", dict(D="ADD", F="ADD"), {"IND": "ONE_", "INF": f"PVm_{sb}", "OUT": f"PVF_{sb}"})
             lg("mult", None, {"IN1": "M_ES", "IN2": f"PVF_{sb}", "OUT": f"MZ_{sb}"})
-            L(f"  rooftop PV {b_:6s}: load {pl:7.1f} MW, trips {pvmw:6.1f} MW across {400 * v0:.1f}..{400 * v1:.1f} kV")
+            L(f"  rooftop PV {b_:6s}: load {pl:7.1f} MW, trips {pvmw:6.1f} MW across " + (f"V(t0) + {a.pv_dv0:g}..{a.pv_dv1:g} kV" if a.pv_ref == "track" else f"{400 * v0:.1f}..{400 * v1:.1f} kV"))
         L(f"rooftop PV: {a.pv_mw * a.pv_ftrip:.0f} MW can trip on {len(LOADBUS)} Spanish load buses")
         for nm_, b_, mw_ in RESP:
             P_ = lg("pgb", dict(Name=f"T_{nm_}")); q_ = list(P_.values())[0]; dlab(q_.x, q_.y, f"T_{nm_}")
-        for n_ in ("BRKM1", "BRKM3", "BRKMA", "BRKFR", "M_ES", "M_PT", "MHV", "RF_N", "RF_S", "PVF_MAD", "PVF_CAT"):
+        for n_ in ("BRKM1", "BRKM3", "BRKMA", "BRKFR", "M_ES", "M_PT", "MHV", "RF_N", "RF_S", "PVF_MAD", "PVF_CAT") + (("PVr_MAD", "PVr_CAT") if a.pv_ref == "track" else ()):
             P_ = lg("pgb", dict(Name=n_)); q_ = list(P_.values())[0]; dlab(q_.x, q_.y, n_)
         L(f"replay logic: {LG['k']} blocks in the logic area (y from {LY0}); RES groups {{g: MW}} = {PG}")
     # ---------------- busbars, wires, named measuring stubs + voltage channels ----------------

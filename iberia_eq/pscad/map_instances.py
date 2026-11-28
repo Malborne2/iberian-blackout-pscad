@@ -2,7 +2,7 @@ r"""Module instance -> unit mapping read from the generated Main.f of a build (S
 
 usage (module): from map_instances import instance_map
                 M = instance_map(r"C:\PSCAD_work\rp_cascade\v2.gf81_x86")  ->  {"RES_Plant(3)": {...}, "SyncUnit(10)": {...}, ...}
-usage (cli):    python iberia_eq\pscad\map_instances.py <gf81 build folder> [--log build_v2sld_r.out]
+usage (cli):    python iberia_eq\pscad\map_instances.py <gf81 build folder> [--log build_v2sld_r.out] [--infx <run folder>\v2.infx]
 
 PSCAD numbers module instances in the order of their DSDYN calls in Main.f (verified against the load-flow matching of
 SyncUnit(10) = E3 embedded CAT in rp_cascade). Each call carries the instance's literal parameters:
@@ -19,7 +19,18 @@ def _calls(main_f, name):
     return [re.split(r"\s*,\s*", m.group(1)) for m in re.finditer(rf"CALL {name}Dyn\(([^)]*)\)", txt)]
 
 
-def instance_map(build, log=None):
+def infx_order(infx, defn):
+    """instance labels '<defn>(n)' in the order of their first channel index in the .infx (S30 sec 28: this order, not the
+    number n, follows the Main.f call order; checked on v3a_settle by unit terminal voltage)."""
+    seen = {}
+    for m in re.finditer(r'name="Main\(0\)\\(%s\(\d+\)):[^"]*" index="(\d+)"' % defn, open(infx, encoding="utf-8", errors="replace").read()):
+        seen.setdefault(m.group(1), int(m.group(2)))
+    return sorted(seen, key=seen.get)
+
+
+def instance_map(build, log=None, infx=None):
+    """infx (S30 sec 28): the run's .infx; keys are then the channel labels of that run, matched to the Main.f calls by
+    channel order. Without it the old behaviour: key '<defn>(k)' = k-th call (wrong for v3a_settle channels)."""
     main_f = os.path.join(build, "Main.f"); M = {}
     units, res = [], []
     if log:
@@ -41,9 +52,16 @@ def instance_map(build, log=None):
         M[f"SyncUnit({k})"] = d
     for k, a in enumerate(_calls(main_f, "PumpUnit")):
         M[f"PumpUnit({k})"] = dict(Sbase=float(a[1]), P0=float(a[6]))
+    if infx:
+        R = {}
+        for defn in ("RES_Plant", "SyncUnit", "PumpUnit"):
+            for k, lab in enumerate(infx_order(infx, defn)):
+                if f"{defn}({k})" in M: R[lab] = M[f"{defn}({k})"]
+        return R
     return M
 
 
 if __name__ == "__main__":
     log = sys.argv[sys.argv.index("--log") + 1] if "--log" in sys.argv else None
-    for k, v in instance_map(sys.argv[1], log).items(): print(k, v)
+    infx = sys.argv[sys.argv.index("--infx") + 1] if "--infx" in sys.argv else None
+    for k, v in instance_map(sys.argv[1], log, infx).items(): print(k, v)

@@ -885,6 +885,64 @@ DRS trips after two beats. An emergent out-of-step relay is a later item.
 
 `run_v2.py`: the run-done speed now divides by the simulated span (snapshot starts printed 21 s/s instead of 220).
 
+### 28. Pre-event calibration, pass 1: settled state vs the load flow; RES P and Q off; mapping trap (2026-11-28, agent: claude-main)
+
+Owner approved the calibration batch. **New `iberia_eq/pscad/cal_pre.py <tags> [--win 24 28]`**: PMU bus voltages vs the
+accepted load flow (`cal_s29/base_vk3_net.p`), France AC tie P/Q, per-unit and per-RES-plant P/Q vs the load flow;
+`cal_pre.txt`, `figs/cal_pre_<tag>.png`. `--write-cal <json>` writes a build calibration file (below).
+
+**v3a / v3b settles (24–28 s) against the load flow** (`python iberia_eq/pscad/cal_pre.py v3a_settle v3b_settle`):
+- Spanish 400 kV buses: PSCAD − LF mean **+2.7 kV**, range +0.7 … +5.2 kV; the RES-heavy south highest (WAN_TS +5.2,
+  BAD_TS +4.9, PT_S +4.7, SCE +4.6, CAC +4.4); north +0.7 … +1.5.
+- France AC tie **+332 / +364 MW** (fr-dang −3.1 / −4.0°), Q +337 Mvar; report ≈ +500 MW at 12:32:00 ([CA] p.104). Load flow
+  (fr-dang 0): +288 MW.
+- **RES plants produce 21,333 MW vs 20,590 in the load flow (+743 MW, +1.5 … +5.5 % per plant)**; dq Q 2,925 Mvar absorbed
+  (Q/P 0.137, inverter-side dq quantities).
+- **Machines produce 14,996 vs 15,720 MW (−724 MW)**: the release holds the power each machine carries at 2 s (Pmec is
+  a trim, S30 sec 10), so the RES excess displaced machine output, mostly in the south (E2 SCE −272, E2 WAN −189,
+  G7 −118, E2 BAD −114, E3 VAL −110, G6 −94 MW); Morocco +120. Total generation equals the load flow within 19 MW, so the
+  dq P measurement is consistent.
+- Machine Q −1,804 vs −1,709 Mvar: close. So the high voltage comes from the RES side.
+
+**RES Q mechanism (test `python iberia_eq/pscad/cal_cf_test.py --kcf <k>`).** RES_Plant sets `IQREF_FF = Kpf · IDREF0` on the
+inverter current; the Rf–Cf filter (0.0587 pu of S at 1 pu) sits outside that loop. Adding kcf·S capacitive per plant at its
+bus in the load flow, with the PSCAD exponential loads (α 0.8, β 4.1, fixed-point iteration), reproduces the PSCAD pattern
+(correlation 0.91). The full filter (kcf 0.0587, 1,343 Mvar) gives 3× the PSCAD rise; the best fit is **kcf ≈ 0.018–0.024
+(≈ 450 Mvar), rms 1.2 kV**, plus a uniform ≈ +1 kV on the buses without RES. Calibration knob: a stronger Kpf, i.e.
+≈ 0.02 S / P = 0.022 more → Kpf ≈ −0.157.
+
+**Trap (analysis tooling):** the instance number n in the channel names `SyncUnit(n):…` is **not** the n-th `CALL
+SyncUnitDyn` in Main.f. The order of the instances' first channel index in the run's `.infx` is (checked on v3a by
+terminal voltage: three units, then the whole set consistent). `map_instances.py` gained `infx=` / `--infx`; without it the
+old behaviour stays. The `read_v2.py` matching by (P, Vt) was also wrong where P is off. Earlier per-unit attributions
+made with `map_instances.py` without `--infx` (e.g. S30 sec 20 "SyncUnit(10) = E3 CAT", sec 24 `emb_mode.py`, which
+selects by POUT) are to be rechecked before reuse.
+
+**Build options (`build_v2.py`, old behaviour is the default):**
+- `--kpf` (default −0.135);
+- `--cal <json>`: `res_pref` {plant: factor on the RES Pref ramp 0.9}, `pmec_mw` {unit: MW, written as the Pmec trim /
+  S}; logged as `calibration file:` (cal_pre chains a new file on the run's own);
+- `--pv-ref track`: the rooftop-PV band is relative to a reference PVr = bus V tracked through a 1 s first-order loop up
+  to t0 and held from t0 (PVNOT = TR < t0); band V − PVr in [dv0, dv1] kV. Removes the t0 trip of S30 sec 27 and needs no
+  calibration run. Channels PVr_MAD, PVr_CAT.
+
+**Pass 1** (`cal_v4a.json` = `cal_pre.py v3a_settle --write-cal cal_v4a.json`: RES Pref factors 0.948–0.985). Cases
+(`build_v2.py --replay --t0 20 --pv-ref track --cal cal_v4a.json --nobuild --work C:\PSCAD_work\v4<x>`; t0 20 so the replay
+starts 2 s after the 18 s snapshot):
+
+| case | Kpf | fr-dang |
+|---|---|---|
+| v4a | −0.157 | −3.1 |
+| v4b | −0.150 | −3.1 |
+| v4c | −0.165 | −3.1 |
+| v4d | −0.157 | −6.0 (tie sensitivity) |
+
+`compare_pscx.py v3r_a v4a`: only the intended differences (RES Y2 / Kpf, Pmec 0.0 → 0.000000, t0 compares, PV tracker
+blocks). Cold settles `run_v2.py v4<x>_settle --work C:\PSCAD_work\v4<x> --dur 20 --snap 18 --health-until 18 --affinity
+0/2/4/6 --priority High --gui-affinity 8-23`. The first v4a launch hung (stage watchdog at 300 s, four launches within
+75 s); relaunched alone, ran. Pass 2 (planned): Pmec trims for the load-flow dispatch and the 500 MW tie flow
+(`cal_pre.py <best> --write-cal cal_v4b.json --pmec --tie-target 500`), chosen Kpf, cold settle.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
