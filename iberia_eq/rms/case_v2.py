@@ -111,9 +111,9 @@ def load_case(work, net_path=None, blog=None):
     rinst = [p for d, p in ins if d and d.endswith(":RES_Plant")]
     Rf = _num(rinst[0]["Rf"]) if rinst else 10.6667
     for r_ in res:
-        cand = [p for p in rinst if abs(_num(p["Sbase"]) - r_["S"]) < 0.02]
+        cand = [p for p in rinst if abs(_num(p["Sbase"]) - r_["S"]) < 0.06]   # log prints S to 0.1
         p = cand[0] if cand else {}
-        r_["Cf"] = _num(p.get("Cf", 0.001167 * r_["S"])); r_["Kpf"] = _num(p.get("Kpf", kpf)); r_["Imax"] = _num(p.get("Imax", 1.1))
+        r_["Cf"] = _num(p.get("Cf", 0.001167 * r_["S"])); r_["Kpf"] = _num(p.get("Kpf", kpf if kpf is not None else -0.135)); r_["Imax"] = _num(p.get("Imax", 1.1))
         r_["ib"] = ix[r_["bus"]]
         r_["ycf"] = ZB / (Rf + 1 / (1j * W50 * r_["Cf"] * 1e-6))   # NOT added to the network: the plant controls the POI current
         # Isrc = ICx - ILx (stage3/build_resplant.py, S17), i.e. the Rf-Cf filter is inside the current loop (S30 sec 31)

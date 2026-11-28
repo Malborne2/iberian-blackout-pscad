@@ -1,0 +1,10 @@
+== s27 {}
+v3r_a  export: tie before   +375 MW; peak  +4230 MW at 2.12 s; SLIP at 1.34 s; swing nan Hz; min mean f 50.001, max 53.066 Hz   | PSCAD: peak 3250 MW, slip 1.7 s
+v3z14  export: tie before   +334 MW; peak  +4982 MW at 2.28 s; SLIP at 1.61 s; swing nan Hz; min mean f 49.999, max 53.052 Hz   | PSCAD: peak 3600 MW, slip 2.05 s
+v3r_a  import: tie before   +375 MW; peak  -3898 MW at 1.98 s; no slip; swing 0.28 Hz; min mean f 49.761, max 50.238 Hz   | PSCAD: peak -4000 MW, no slip, 0.30 Hz
+v3z14  import: tie before   +334 MW; peak  -4309 MW at 1.49 s; no slip; swing 0.31 Hz; min mean f 49.788, max 50.226 Hz   | PSCAD: peak -4340 MW, no slip, 0.36 Hz
+== s27 {}
+v3r_a  export: tie before   +375 MW; peak  +3422 MW at 0.93 s; SLIP at 1.34 s; swing nan Hz; min mean f 50.001, max 53.066 Hz   | PSCAD: peak 3250 MW, slip 1.7 s
+v3z14  export: tie before   +334 MW; peak  +3837 MW at 0.98 s; SLIP at 1.61 s; swing nan Hz; min mean f 49.999, max 53.052 Hz   | PSCAD: peak 3600 MW, slip 2.05 s
+v3r_a  import: tie before   +375 MW; peak  -3898 MW at 1.98 s; no slip; swing 0.28 Hz; min mean f 49.761, max 50.238 Hz   | PSCAD: peak -4000 MW, no slip, 0.30 Hz
+v3z14  import: tie before   +334 MW; peak  -4309 MW at 1.49 s; no slip; swing 0.31 Hz; min mean f 49.788, max 50.226 Hz   | PSCAD: peak -4340 MW, no slip, 0.36 Hz

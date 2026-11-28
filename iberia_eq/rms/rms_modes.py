@@ -1,0 +1,61 @@
+r"""Small-signal modes of the RMS model at its settled state (S30 sec 32): eigenvalues, damping, participation.
+
+usage: python iberia_eq\rms\rms_modes.py C:\PSCAD_work\v4b [--tset 20] [--set k=v ...] [--fmax 3] [--out modes_v4b.txt]
+Runs the cold settle to --tset (rms_sim.Sim, all controls live after 7 s), then linearises f(x) = dx/dt with the network
+solved algebraically (central differences, step 1e-6 on each state), and prints the modes with 0.05 < f < fmax Hz:
+frequency, damping ratio, and the units with the largest speed participation (normalised participation factors of the
+w states, with the sign of the right-eigenvector speed component relative to the largest = mode shape).
+The France source is an infinite bus in the v2 case, so there is no zero (common-mode) eigenvalue.
+"""
+import argparse, os, sys
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from case_v2 import load_case
+from rms_sim import Sim, parse_event
+
+
+def linearise(sm, x0, V0, t):
+    keys = list(x0.keys()); sizes = [len(x0[k]) for k in keys]
+    pack = lambda x: np.concatenate([x[k] for k in keys])
+    def unpack(v):
+        out, i = {}, 0
+        for k, n in zip(keys, sizes): out[k] = v[i:i + n].copy(); i += n
+        return out
+    def f(v):
+        x = unpack(v); V = sm.network(x, t, V0); return pack(sm.deriv(x, t, V))
+    v0 = pack(x0); n = len(v0); A = np.zeros((n, n)); h = 1e-6
+    f0 = f(v0)
+    for j in range(n):
+        e = np.zeros(n); e[j] = h; A[:, j] = (f(v0 + e) - f(v0 - e)) / (2 * h)
+    names = [f"{k}[{i}]" for k, nn in zip(keys, sizes) for i in range(nn)]
+    return A, names, float(np.max(np.abs(f0)))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("work"); ap.add_argument("--tset", type=float, default=20.0)
+    ap.add_argument("--set", nargs="*", default=[]); ap.add_argument("--event", nargs="*", default=[])
+    ap.add_argument("--fmax", type=float, default=3.0); ap.add_argument("--out")
+    a = ap.parse_args()
+    C = load_case(a.work); over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
+    sm = Sim(C, 0.001, over); sm.events = [parse_event(e) for e in a.event]; sm.run(a.tset)
+    A, names, res = linearise(sm, sm.xf, sm.Vf, sm.tf)
+    lam, R = np.linalg.eig(A); L = np.linalg.inv(R)
+    U = [u["name"] for u in C["units"]]
+    iw = [i for i, nm in enumerate(names) if nm.startswith("w[")]
+    lines = [f"{C['tag']}: {len(names)} states, max |dx/dt| at the operating point {res:.2e} (settled if small); overrides {over}"]
+    fr = np.abs(lam.imag) / (2 * np.pi); order = np.argsort(fr)
+    unstable = [l for l in lam if l.real > 1e-6]
+    lines.append(f"eigenvalues with positive real part: {len(unstable)}" + (" " + ", ".join(f"{l.real:+.4f}{l.imag:+.3f}j" for l in unstable[:6]) if unstable else ""))
+    lines.append("   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)")
+    for k in order:
+        l = lam[k]
+        if l.imag <= 0 or not (0.05 < fr[k] < a.fmax): continue
+        pf = np.abs(R[:, k] * L[k, :]); pw = pf[iw]; tot = pf.sum()
+        if pw.sum() < 0.1 * tot: continue                                # keep electromechanical modes (speed participation >= 10 %)
+        sh = R[iw, k]; ref = sh[np.argmax(np.abs(sh))]; sg = np.sign((sh / ref).real)
+        top = np.argsort(-pw)[:5]
+        z = -l.real / abs(l) * 100
+        lines.append(f"   {fr[k]:6.3f}   {z:8.2f}      {l.real:+8.4f}     " +
+                     ", ".join(f"{U[int(names[iw[i]][2:-1])]}: {pw[i] / pw.sum():.2f} {'+' if sg[i] > 0 else '-'}" for i in top))
+    txt = "\n".join(lines); print(txt)
+    open(a.out or os.path.join(HERE, f"modes_{C['tag']}.txt"), "w", encoding="utf-8").write(txt + "\n")

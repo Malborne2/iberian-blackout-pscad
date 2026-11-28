@@ -23,7 +23,15 @@ RES_Plant (grid-following, Qmode 0): current source. IDREF0 = PSET / 1 (div by O
     current Isrc = ICx - ILx (build_resplant.py), so the Rf-Cf filter is inside the loop and not in the network.
 Loads: exponential on the 20 ms filtered |V| (build_v2: G = P0 * VF^(alpha-2) / vlf^alpha, same for Q with beta).
 France: ideal 50 Hz source Ef behind ZF (source3 of the case).
-Integration: Heun, fixed dt; network solved each stage by fixed-point iteration on a constant LU factor.
+Integration: Heun, fixed dt; network solved each stage by fixed-point iteration on an LU factor (refactored at events).
+Events (S30 sec 32), "--event t:kind[:arg[:value]]", any number:
+  hvdc:off             HVDC load (exp load "HVDC to FR", 1,000 MW at CAT) removed (the defence plan's HVDC block)
+  trip:<unit>          unit / pump <unit> disconnected (e.g. trip:M1)
+  load:<PT|ES|MA>:<MW> loads of a country scaled down by MW in total, pro rata (LFDD / DSO step: R, L / m)
+  resfac:<N|S|O>:<f>   RES driver factor of a group (build_v2 RESGRP: N = CYL, ARA; S = BAD, BAD-TS, WAN, WAN-TS, GRA,
+                       CAC, SCE, SE; O = the rest), multiplies Pref
+  frbrk:open           France tie breaker opened
+  frdang:<deg>         France source angle step
 Writes an .npz with t, bus |V| (kV), angles, tie P/Q, unit P/Q/w/Efd/DVR, RES P/Q; prints a settle summary.
 """
 import argparse, os, sys, time
@@ -74,6 +82,40 @@ class Sim:
         # SE(VE) = B (VE - A)^2 / VE through (4.18, 0.10), (3.14, 0.03)
         r_ = np.sqrt(0.10 * 4.18 / (0.03 * 3.14)); s.seA = (4.18 - r_ * 3.14) / (1 - r_); s.seB = 0.10 * 4.18 / (4.18 - s.seA) ** 2
         s.stage = "src"; s.held = False
+        s.on = np.ones(s.nu, bool); s.lm = np.ones(len(s.E)); s.rfac = np.ones(len(s.rb)); s.fr_on = True; s.Ef = C["Ef"]
+        grp = lambda b: "N" if b in ("CYL", "ARA") else ("S" if b in ("BAD", "BAD-TS", "WAN", "WAN-TS", "GRA", "CAC", "SCE", "SE") else "O")
+        s.rgrp = np.array([grp(r["bus"]) for r in R])
+        s.ctry = np.array(["PT" if C["buses"][b] in ("PT-N", "PT-S", "PS-PT") else ("MA" if C["buses"][b] in ("MA", "Morocco term") else "ES") for b in s.eb])
+        s.events = []; s.Ysh = Y0.copy(); s.Ysh[s.FR, s.FR] -= yF        # network without France, loads at m = 1
+
+    def refactor(s):
+        """LU of the machine-stage network for the present breaker / load state (called at events)."""
+        Ys = s.Ysh.copy()
+        for b, y, m in zip(s.eb, s.ye0, s.lm): Ys[b, b] += (m - 1.0) * y
+        if s.fr_on: Ys[s.FR, s.FR] += s.yF
+        for b, y, on in zip(s.ib, s.ymac, s.on):
+            if on: Ys[b, b] += y
+        s.lu["mac"] = sla.lu_factor(Ys); s.IF = s.Ef * s.yF if s.fr_on else 0.0
+
+    def apply_event(s, kind, arg, val, t):
+        U = [u["name"] for u in s.C["units"]]
+        if kind == "hvdc":
+            for i, e in enumerate(s.E):
+                if e["name"].startswith("HVDC"): s.lm[i] = 0.0
+        elif kind == "trip":
+            s.on[U.index(arg)] = False
+        elif kind == "load":
+            m = s.ctry == arg; P = (s.eP * s.e_vlf ** s.eal * SB * s.lm)[m]
+            s.lm[m] *= 1 - float(val) / P.sum()
+        elif kind == "resfac":
+            s.rfac[s.rgrp == arg] = float(val)
+        elif kind == "frbrk":
+            s.fr_on = False
+        elif kind == "frdang":
+            s.Ef = s.Ef * np.exp(1j * np.radians(float(val)))
+        else:
+            raise ValueError(kind)
+        s.refactor(); print(f"event at {t:.3f} s: {kind} {arg or ''} {val or ''}")
 
     # ---------------- exciter helpers
     def SE(s, VE):
@@ -95,16 +137,16 @@ class Sim:
     def network(s, x, t, V):
         """Solve the network for given states (fixed point on the constant LU factor)."""
         lu = s.lu[s.stage]
-        VF = x["VF"]; ge = s.eP * VF ** (s.eal - 2) - 1j * s.eQ * VF ** (s.ebe - 2)
-        idr0 = np.minimum(s.rf * np.clip((t - 0.3) / 1.2, 0, 1), s.rI)    # Pref ramp 0.3 -> 1.5 s, hard limit
+        VF = x["VF"]; ge = (s.eP * VF ** (s.eal - 2) - 1j * s.eQ * VF ** (s.ebe - 2)) * s.lm
+        idr0 = s.iref(t)
         for it in range(30):
             I = np.zeros(s.n, complex); I[s.FR] += s.IF
             if s.stage == "src":
                 np.add.at(I, s.ib, s.ysrc * s.Esrc)
             else:
                 Im = s.mcur(x, V[s.ib])[0]
-                np.add.at(I, s.ib, (Im * s.kb) + s.ymac * V[s.ib])
-            np.add.at(I, s.eb, -(ge - s.ye0) * V[s.eb])
+                np.add.at(I, s.ib, np.where(s.on, (Im * s.kb) + s.ymac * V[s.ib], 0.0))
+            np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
             Vr = V[s.rb]; u_ = Vr / np.maximum(np.abs(Vr), 1e-6)
             idr = s.resid(idr0, x["PL"], np.abs(Vr))
             np.add.at(I, s.rb, idr * (1 - 1j * s.rK) * u_ * s.rS)
@@ -112,6 +154,9 @@ class Sim:
             err = np.max(np.abs(Vn - V)); V = Vn
             if err < 1e-9: break
         return V
+
+    def iref(s, t):
+        return np.minimum(s.rf * s.rfac * np.clip((t - 0.3) / 1.2, 0, 1), s.rI)    # Pref ramp 0.3 -> 1.5 s x driver factor, hard limit
 
     KPOD = 0.4
     def resid(s, idr0, PL, Vr):
@@ -147,7 +192,7 @@ class Sim:
         dx = {k: np.zeros_like(v) for k, v in x.items()}
         Vm = np.abs(V)
         dx["VF"] = (Vm[s.eb] - x["VF"]) / 0.02
-        idr0 = np.minimum(s.rf * np.clip((t - 0.3) / 1.2, 0, 1), s.rI); Vr = Vm[s.rb]
+        idr0 = s.iref(t); Vr = Vm[s.rb]
         dx["PL"] = (Vr * s.resid(idr0, x["PL"], Vr) - x["PL"]) / 0.5
         if s.stage == "src":
             I_ = s.ysrc * (s.Esrc - V[s.ib]) / s.kb                         # source current (machine pu)
@@ -155,6 +200,7 @@ class Sim:
             dx["PMf"] = (P - x["PMf"]) / 0.1
             return dx
         It, idd, iq, vd, vq = s.mcur(x, V[s.ib]); Vt = V[s.ib]
+        s._ifd = x["Eqp"] + (s.Xd - s.Xd1) * idd
         Se = Vt * np.conj(It); P, Q = Se.real, Se.imag
         Te = x["Edpp"] * idd + x["Eqpp"] * iq + (s.Xq2 - s.Xd2) * idd * iq
         dx["Eqp"] = (-x["Eqp"] - (s.Xd - s.Xd1) * idd + s.EFD(x)) / s.Td01
@@ -180,6 +226,8 @@ class Sim:
             dx["DVR"] = np.where((x["DVR"] >= 0.15) & (dv > 0) | (x["DVR"] <= -0.15) & (dv < 0), 0.0, dv)
         g_ = (s.Kgov * (1 - x["w"]) - x["DPG"]) / s.Tgov
         dx["DPG"] = np.where((x["DPG"] >= s.GovLim) & (g_ > 0) | (x["DPG"] <= -0.3) & (g_ < 0), 0.0, g_)
+        if not s.on.all():
+            for k_ in ("d", "w", "Eqp", "Edp", "Eqpp", "Edpp", "VA", "VE", "XF", "PMf", "DPG", "DVR"): dx[k_] = np.where(s.on, dx[k_], 0.0)
         return dx
 
     def EFD(s, x):
@@ -195,14 +243,16 @@ class Sim:
         V = s.network(x, 0.0, V)
         out = {k: [] for k in ("t", "V", "Ptie", "Qtie", "P", "Q", "w", "Efd", "DVR", "Pres", "Qres")}
         t = 0.0; nrec = max(1, int(round(record / s.dt))); k = 0; t0w = time.time()
+        evq = sorted(s.events, key=lambda e: e[0])
         while t < tend - 1e-9:
+            while evq and t >= evq[0][0] - 1e-9 and s.stage == "mac":
+                te, kind, arg, val = evq.pop(0); s.apply_event(kind, arg, val, t); V = s.network(x, t, V)
             if s.stage == "src" and t >= T_S2M - 1e-12:
                 s.init_machines(x, V); s.stage = "mac"; V = s.network(x, t, V)
             if not s.held and t >= T_L2N - 1e-12:
                 It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It)
                 s.PMH = x["PMf"].copy(); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.held = True
             if k % nrec == 0: s.record(out, x, t, V)
-            if s.stage == "mac": s._ifd = x["Eqp"] + (s.Xd - s.Xd1) * s.mcur(x, V[s.ib])[1]
             d1 = s.deriv(x, t, V)
             x1 = {kk: x[kk] + s.dt * d1[kk] for kk in x}
             V1 = s.network(x1, t + s.dt, V)
@@ -211,22 +261,27 @@ class Sim:
             if s.stage == "mac": x["VE"] = np.maximum(x["VE"], 0.0)
             V = s.network(x, t + s.dt, V1)
             t += s.dt; k += 1
-        s.record(out, x, t, V); s.wall = time.time() - t0w
+        s.record(out, x, t, V); s.wall = time.time() - t0w; s.xf, s.Vf, s.tf = x, V, t
         return {kk: np.array(v) for kk, v in out.items()}
 
     def record(s, out, x, t, V):
         out["t"].append(t); out["V"].append(np.abs(V) * VB)
-        Ifr = (V[s.FR] - s.C["Ef"]) * s.yF; St = V[s.FR] * np.conj(Ifr) * SB
+        Ifr = (V[s.FR] - s.Ef) * s.yF if s.fr_on else 0.0; St = V[s.FR] * np.conj(Ifr) * SB
         out["Ptie"].append(St.real); out["Qtie"].append(St.imag)
         if s.stage == "src":
             I_ = s.ysrc * (s.Esrc - V[s.ib]); Se = V[s.ib] * np.conj(I_) * SB
             out["Efd"].append(np.full(s.nu, np.nan))
         else:
-            It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It) * s.S
+            It = s.mcur(x, V[s.ib])[0]; Se = np.where(s.on, V[s.ib] * np.conj(It) * s.S, 0.0)
             out["Efd"].append(s.EFD(x))
         out["P"].append(Se.real); out["Q"].append(Se.imag); out["w"].append(x["w"].copy()); out["DVR"].append(x["DVR"].copy())
-        idr0 = np.minimum(s.rf * np.clip((t - 0.3) / 1.2, 0, 1), s.rI); Vr = np.abs(V[s.rb]); idr = s.resid(idr0, x["PL"], Vr)
+        idr0 = s.iref(t); Vr = np.abs(V[s.rb]); idr = s.resid(idr0, x["PL"], Vr)
         out["Pres"].append(Vr * idr * s.rS * SB); out["Qres"].append(-Vr * idr * s.rK * s.rS * SB)      # Q absorbed > 0 (cal_pre convention)
+
+
+def parse_event(e):
+    f = e.split(":") + [None, None]
+    return float(f[0]), f[1], f[2], f[3]
 
 
 def summary(C, o, w0, w1):
@@ -249,11 +304,14 @@ if __name__ == "__main__":
     ap.add_argument("--cf", type=float, default=0.0)      # RES Rf-Cf shunt in the network (test only; 0 = as PSCAD, filter in the loop)
     ap.add_argument("--src", choices=("stiff", "xd2"), default="stiff")
     ap.add_argument("--vref", choices=("state", "lf"), default="state")   # exciter VREF from the hand-over state or the load-flow init
+    ap.add_argument("--event", nargs="*", default=[])                       # t:kind[:arg[:value]] (see the docstring)
     a = ap.parse_args()
     C = load_case(a.work)
     for r in C["res"]: C["shunt"][r["ib"]] += a.cf * r["ycf"]
     over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
-    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; o = sm.run(a.tend)
+    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref
+    sm.events = [parse_event(e) for e in a.event]
+    o = sm.run(a.tend)
     print(f"{C['tag']}: {a.tend:g} s in {sm.wall:.1f} s wall (dt {a.dt * 1e3:g} ms)" + (f"; overrides {over}" if over else ""))
     for w in ((4.5, 5.0), (9.5, 10.0), (14.0, 18.0)):
         if o["t"][-1] >= w[1]: summary(C, o, *w)
