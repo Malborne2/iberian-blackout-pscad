@@ -1571,6 +1571,52 @@ CE-East alone swings at 0.10 Hz.
 - The negative damping term on CE-East only (not CE-West), so it does not cut the western primary control.
 - Evaluate f ×1 / ×2 / ×3 and the ramp per grid point, in parallel.
 
+### 38. Joint CE fit: mode frequencies and tie import limit met together (2026-11-28, agent: claude-main; RMS only)
+
+`rms_cefit.py` gained `--cex key=value` (extra add_ce settings), start values from `--hw0/--he0`, and `--tag`. Design
+per §37: CE-West heavy, with western primary control (Kgov_W 15 pu on 50 GVA ≈ 15 GW/Hz, Tgov 8 s, GovLim 0.06 =
+3 GW); CE-East Kgov 3; S 50,000 MVA each. Grid run in parallel; logs `iberia_eq/rms/cefitj_*.log`, ramps
+`ramp_j*.log`, `rms_ramp.txt`.
+
+| X_inf | X_EW | X_IW | H_W / H_E | f ×1 / ×2 / ×3 [Hz] | damping [%] | import before slip |
+|---|---|---|---|---|---|---|
+| 0 | 120 | 20 | 1.83 / 4.49 | 0.203 / 0.180 / 0.168 | 1.73 / 1.57 / 1.55 | −4,149 MW |
+| 100 | 60 | 20 | 3.48 / 14.50 | 0.205 / 0.180 / 0.165 | 3.12 / 2.92 / 2.94 | −3,866 MW |
+| 0 | 120 | 10 | (1.83 / 4.49) | — | — | −4,965 MW |
+| **0** | **120** | **14** | **2.03 / 4.82** (refit) | **0.202 / 0.180 / 0.168** | 1.91 / 1.75 / 1.71 | **−4,611 MW** (ramp with 1.83 / 4.49) |
+| 100 | 120 | 20 | 1.81 / 8.46 | 0.193 / 0.174 / 0.165 | 2.43 / 2.37 / 2.35 | — |
+| 0 | 60 | 20 | 3.62 / 11.67 | 0.206 / 0.180 / 0.164 | 2.67 / 2.37 / 2.34 | — |
+| 0 / 100 | 200 | 20 | not fitted (cost 37 / 201) | | | |
+
+Targets: 0.20 / 0.18 / 0.17 Hz; import 4,609 MW at the 90° slip ([CA] p.54/105).
+
+**Selected joint CE equivalent (provisional):**
+- bus FR —14 Ω— CE-West (50 GVA, H 2.03 s, Kgov 15, Tgov 8 s, GovLim 0.06) —120 Ω— CE-East (50 GVA, H 4.82 s, Kgov 3);
+- no extra rest-of-CE source.
+
+Results:
+- Mode 0.202 / 0.180 / 0.168 Hz; import limit 4,611 MW.
+- The H ratio keeps the two-mass reading of §33: H_W·S_W 102 GW s ≈ 0.86·M_I, H_E·S_E 241 GW s.
+- Not yet re-ramped with the refitted H 2.03 / 4.82 (expected within a few %).
+
+Open:
+- Damping 1.9 % vs 0.28 % (with no CE damping term or PSS at this point).
+- Export swing peak (5,587 MW).
+- Frequency response with this CE: the total CE mass here is ≈ 340 GW s, so the CE frequency moves more than in reality
+  before separation; check against [FR] Fig 1-10.
+
+**On the negative governor gain of §36 (owner question):** it is not a realistic governor setting. A negative gain is
+positive frequency feedback, and no plant is designed that way. It is a fitting device that stands for the missing
+negative damping of the real lightly damped CE east–west mode: a two-machine equivalent with real dampers is too well
+damped. Decision for the damping fit:
+1. **Physical causes first:**
+   - a tuned PSS on the Iberian CCGTs (the report's Table 4-12 mechanism; it gives the rising inertia trend);
+   - a fast, high-gain exciter without PSS on CE-East (the classical de Mello–Concordia negative-damping mechanism);
+     its effect needs a CE machine whose own reactance matters relative to its external network.
+2. **Only the residual** as an explicitly named equivalent damping coefficient D on CE-East. Not called a governor,
+   documented as a modal-fit parameter. In PSCAD it is implemented through the governor input (the SyncUnit has no D),
+   never on CE-West.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

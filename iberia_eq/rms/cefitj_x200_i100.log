@@ -1,0 +1,1 @@
+joint Kgov_W=15 Kgov_E=3 Tgov=8 GovLim=0.06 X_inf   100 X_EW   200 ohm: H_W 200.00 H_E   1.76 s (S 50000 MVA each); cost 201.171; f 0.315/0.250/0.213 Hz (0.20/0.18/0.17); damping 4.01/2.98/3.52 % (0.28/1.21/3.03); Iberian participation 0.89; settle residual 2.9e-02

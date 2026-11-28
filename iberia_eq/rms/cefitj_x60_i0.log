@@ -1,0 +1,1 @@
+joint Kgov_W=15 Kgov_E=3 Tgov=8 GovLim=0.06 X_inf     0 X_EW    60 ohm: H_W   3.62 H_E  11.67 s (S 50000 MVA each); cost 0.689; f 0.206/0.180/0.164 Hz (0.20/0.18/0.17); damping 2.67/2.37/2.34 % (0.28/1.21/3.03); Iberian participation 0.45; settle residual 2.3e-02

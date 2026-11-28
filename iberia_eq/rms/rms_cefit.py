@@ -22,12 +22,15 @@ ap = argparse.ArgumentParser(); ap.add_argument("work"); ap.add_argument("--xew"
 ap.add_argument("--xinf", type=float, nargs="+", default=[0.0]); ap.add_argument("--xiw", type=float, default=20.0)
 ap.add_argument("--tset", type=float, default=12.0); ap.add_argument("--hw0", type=float, default=4.0); ap.add_argument("--he0", type=float, default=4.0)
 ap.add_argument("--S", type=float, default=50000.0)
+ap.add_argument("--cex", nargs="*", default=[])          # extra add_ce settings, key=value (S30 sec 38: CE-West primary control etc.)
+ap.add_argument("--tag", default="")
 a = ap.parse_args()
 FT = np.array([0.20, 0.18, 0.17]); out = []
 
 
 def setup(xew, xinf):
-    C = load_case(a.work); add_ce(C, S_W=a.S, S_E=a.S, H_W=a.hw0, H_E=a.he0, X_IW=a.xiw, X_EW=xew, X_inf=xinf)
+    C = load_case(a.work); add_ce(C, **{**dict(S_W=a.S, S_E=a.S, H_W=a.hw0, H_E=a.he0, X_IW=a.xiw, X_EW=xew, X_inf=xinf),
+                                       **{kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.cex}})
     sm = Sim(C, 0.001); sm.run(a.tset); A, names, res = linearise(sm, sm.xf, sm.Vf, sm.tf)
     U = C["units"]; iw = [i for i, nm in enumerate(names) if nm.startswith("w[")]
     kind = np.array([u["kind"] for u in U]); H0 = np.array([u["H"] for u in U], float)
@@ -59,12 +62,12 @@ for xinf in a.xinf:
             fs = [mode(A, iw, kind, H0, Hv(p, k))[0] for k in (1, 2, 3)]
             return 1e3 if np.any(np.isnan(fs)) else float(np.sum(((np.array(fs) - FT) / 0.01) ** 2))
         best = None
-        for p0 in ([np.log(2), np.log(4)], [np.log(4), np.log(10)], [np.log(1), np.log(20)]):
+        for p0 in ([np.log(a.hw0), np.log(a.he0)], [np.log(2 * a.hw0), np.log(a.he0)], [np.log(a.hw0), np.log(3 * a.he0)]):
             r = minimize(cost, p0, method="Nelder-Mead", options=dict(xatol=1e-3, fatol=1e-4, maxiter=300))
             if best is None or r.fun < best.fun: best = r
         ms = [mode(A, iw, kind, H0, Hv(best.x, k)) for k in (1, 2, 3)]
         hb = np.exp(np.clip(best.x, np.log(0.5), np.log(200.0)))
-        line = (f"X_inf {xinf:5.0f} X_EW {xew:5.0f} ohm: H_W {hb[0]:6.2f} H_E {hb[1]:6.2f} s (S {a.S:.0f} MVA each); "
+        line = (f"{a.tag} {' '.join(a.cex)} X_inf {xinf:5.0f} X_EW {xew:5.0f} ohm: H_W {hb[0]:6.2f} H_E {hb[1]:6.2f} s (S {a.S:.0f} MVA each); "
                 f"cost {best.fun:.3f}; f {ms[0][0]:.3f}/{ms[1][0]:.3f}/{ms[2][0]:.3f} Hz (0.20/0.18/0.17); "
                 f"damping {ms[0][1]:.2f}/{ms[1][1]:.2f}/{ms[2][1]:.2f} % (0.28/1.21/3.03); Iberian participation {ms[0][2]:.2f}; settle residual {res:.1e}")
         print(line, flush=True); out.append(line)

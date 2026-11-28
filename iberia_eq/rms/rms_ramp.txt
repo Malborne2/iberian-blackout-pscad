@@ -3,3 +3,7 @@ v4d ce_sel: ramp rate 0.05/s from 12 s; peak import before slip -2262 MW at 5.49
 v4d ce_xiw10: ramp rate 0.05/s from 12 s; peak import before slip -2324 MW at 5.44 s (RES loss then 2753 MW); slip at 12.10 s
 v4d ce_infW20: ramp rate 0.05/s from 12 s; peak import before slip -4137 MW at 6.76 s (RES loss then 5116 MW); slip at 7.70 s
 v4d ce_infW60: ramp rate 0.05/s from 12 s; peak import before slip -2802 MW at 5.65 s (RES loss then 4232 MW); slip at 7.31 s
+v4d joint_a: ramp rate 0.05/s from 12 s; peak import before slip -4149 MW at 8.35 s (RES loss then 6399 MW); slip at 9.37 s
+v4d joint_b: ramp rate 0.05/s from 12 s; peak import before slip -3866 MW at 7.55 s (RES loss then 5638 MW); slip at 9.85 s
+v4d joint_a10: ramp rate 0.05/s from 12 s; peak import before slip -4965 MW at 11.07 s (RES loss then 9232 MW); slip at 11.08 s
+v4d joint_a14: ramp rate 0.05/s from 12 s; peak import before slip -4611 MW at 9.05 s (RES loss then 6809 MW); slip at 11.06 s
