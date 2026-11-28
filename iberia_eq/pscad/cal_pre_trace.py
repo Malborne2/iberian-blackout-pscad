@@ -41,6 +41,13 @@ for tg in a.tags:
     qm, qr, pt = binned(QM), binned(QR), binned(P)
     for lab, i in (("4.5-5 s", np.searchsorted(tb, 4.75)), ("9.5-10 s", np.searchsorted(tb, 9.75)), ("last bin", len(tb) - 1)):
         print(f"{tg} {lab:9s}: ES dV mean {D[:, i].mean():+5.2f} max {D[:, i].max():+5.2f} kV; machines Q {qm[i]:+6.0f}, RES Q {qr[i]:+6.0f} Mvar; tie P {pt[i]:+5.0f} MW")
+    W = np.array([c[k] for k in c if k.startswith("SyncUnit") and k.endswith(":Wspd")]) / (2 * np.pi)   # machine f [Hz]
+    if len(W):   # frequency: fleet mean, inter-machine spread (p-p of max-min), swing p-p of the mean per 2 s window
+        fm, sp = W.mean(0), W.max(0) - W.min(0)
+        for w0 in np.arange(6.0, t[-1] - 1.999, 2.0):
+            s_ = (t >= w0) & (t < w0 + 2.0)
+            print(f"{tg} f {w0:4.0f}-{w0 + 2:2.0f} s: mean {fm[s_].mean():.4f} Hz, swing p-p {1e3 * np.ptp(fm[s_]):5.1f} mHz, "
+                  f"max spread {1e3 * sp[s_].max():5.1f} mHz")
     ax[0].plot(tb, D.mean(0), label=tg); ax[0].plot(tb, D.max(0), ls=":", c=ax[0].lines[-1].get_color())
     ax[1].plot(tb, qm, label=tg); ax[2].plot(tb, qr, label=tg); ax[3].plot(tb, pt, label=tg)
 for x_ in ax: x_.axvline(5, c="k", lw=.8, ls="--"); x_.grid(alpha=.3)

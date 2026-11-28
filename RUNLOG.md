@@ -1019,6 +1019,49 @@ Findings:
 6. Keep `v4b_settle` and `v4d_settle` outputs (bases of cal_v4a / cal_v4b and of this analysis) until pass 2b is proven;
    delete `v4a_settle` and `v4c_settle` outputs (370 MB each) now — logged here.
 
+### 29. Fidelity status against the Final Report, and pre-event frequency (2026-11-28, agent: claude-main)
+
+**Pre-event frequency** (`cal_pre_trace.py` now also prints the mean machine f, the swing p-p of the mean and the max
+inter-machine spread per 2 s window; `python iberia_eq/pscad/cal_pre_trace.py v4b_settle v4d_settle`):
+- mean f 49.9985–50.0006 Hz over 6–20 s;
+- fleet swing (p-p of the mean, 2 s windows) decays 10.1 → 3.4 mHz (v4b) and 9.6 → 2.7 mHz (v4d): growth negative, so the
+  S30 §21 gate holds;
+- inter-machine spread 4.5–7.7 mHz, flat (not growing); no unit drifts.
+
+**Status by area** (evidence: sections cited; "—" = not yet measured in a valid run):
+
+| area | report [FR]/[CA] | model now | verdict |
+|---|---|---|---|
+| load flow v2 (pandapower) | Figs 2-4, 4-2, 4-84; borders | V within 2.8 kV, borders / unit Q / Fig 4-2 met (S29 §10) | met (DSO Q sign open) |
+| inertia Σ H·S | Table 2-4: ES 97,590, PT 21,884 MW s | met by uniform H 5.25 / 5.3 s (§11) | met |
+| PSCAD active dispatch | load flow | RES −0.2…+0.1 %, machines within 4–95 MW (§28) | met |
+| France AC tie at 12:32:00 | ≈ +500 MW ([CA] p.104) | +508 MW at fr-dang −6.0 (v4d) | met |
+| ES 400 kV level | load flow ±2 kV | mean +2.3…+2.7, max +4.4 kV (south) (§28) | not met |
+| pre-event frequency | ≈ 50 Hz | 50.000 ± 0.0015 Hz, swing decaying | met |
+| inter-area mode | 0.20 Hz, 0.28 % damping ([FR] Tables 4-12…4-15) | ≈ 0.30–0.43 Hz, ≈ 2 % (§27, France = infinite bus) | not met |
+| forced 0.6 Hz oscillation 12:03 / 12:19 | [FR] | not modelled (replay starts at 12:32:00) | out of scope |
+| pre-event minute voltage rise | ≈ +12 kV (400 kV max, Fig 3-7a) | +4 kV in `rp_forced` (old case, before rooftop PV) (§19) | not met; retest |
+| France export fall in the minute | ≈ 1,500 → 450 MW | 1,100 → 730 MW (§19, before rooftop PV / fr-dang) | not met; retest |
+| defence-plan logic (pumps, LFDD, Morocco) | Table 3-1 settings | stages fire on time in `tst_f3` (§26) | logic met |
+| tie strength, import | slip at 4,609 MW | holds 4.0 GW (20 Ω) / 4.34 GW (14 Ω) (§27) | — (replay) |
+| tie strength, export swing | 5,587 MW | slips at 3.25 / 3.6 GW (§27) | not met |
+| RES OV relay trips | 11 plants, Table 3-3 | 0 of 11 in `rp_cascade` (§20, invalid run) | — |
+| frequency during the event (f, RoCoF, nadir, La Cereal PMU) | Figs 1-10, 4-89 | no valid replay (`rp_cascade` invalid from 58 s, E3 CAT slip; fixed §24) | — |
+| event sequence / timing | Table 3-1, Fig 3-7a | no valid replay | — |
+
+**Overall:** the pre-event state is close: dispatch, tie, frequency and inertia are met; voltage is 2–3 kV high. The
+dynamic part (pre-event minute, cascade, collapse, all primary-tier frequency scores of §22) has no valid run yet, so
+the fidelity gate is not passed and P1–P7 stay blocked.
+
+**Main gaps, in order:**
+1. 400 kV level +2.5 kV, and a pre-event rise of a third of the report's (§28 plan steps 1–4).
+2. The inter-area mode is too fast and too well damped, because France is an infinite bus. This decides the frequency
+   and tie swing after the event. Candidate fix: a CE equivalent machine behind the tie (H, D fitted to 0.20 Hz /
+   0.28 %), node budget to check.
+3. Export-direction tie weakness (3.25 GW vs the 5,587 MW swing); import holds.
+4. No RES OV relay trip has been seen in a valid run.
+5. A 10–15 Hz ripple, 10–15 kV p-p, on the southern RES buses (decision §17: filtered relays, no retuning).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
