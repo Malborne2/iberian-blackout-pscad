@@ -37,14 +37,20 @@ if __name__ == "__main__":
     ap.add_argument("--fmax", type=float, default=3.0); ap.add_argument("--out")
     ap.add_argument("--ce", nargs="*")                               # CE equivalent (ce_equiv.add_ce keyword=value ...)
     ap.add_argument("--hscale", type=float, default=1.0)
+    ap.add_argument("--design", default="v4")                         # v5: iberia_eq/V5_DYNAMICS_DESIGN.md via design.py
+    ap.add_argument("--eq", choices=("run", "locked"), default="run")  # locked: design.locked_equilibrium (exact equilibrium, sec 44)
+    ap.add_argument("--pssp", nargs="*", default=[])                  # PSS parameters for the design's PSS units: key=value
     ap.add_argument("--ceset", nargs="*", default=[])
     ap.add_argument("--uset", nargs="*", default=[])
     ap.add_argument("--kpod", type=float, default=0.4)
     ap.add_argument("--rescp", action="store_true")
     ap.add_argument("--respl", action="store_true")                   # RES power loop with current lag (S30 sec 41)
-    ap.add_argument("--rtc", type=float, default=0.02); ap.add_argument("--rtvdf", type=float, default=0.008); ap.add_argument("--resqi", action="store_true")   # power-loop lags (sec 41)                   # RES constant power instead of constant current (test)                # RES power-feedback gain (rms_sim KPOD; S30 sec 40)                  # per unit: name=key=value (e.g. "G6 SW CCGT=Kpss=20")                # overrides on the CE machines only (S30 sec 35 damping fit)
+    ap.add_argument("--rtc", type=float, default=0.02); ap.add_argument("--rtvdf", type=float, default=0.008); ap.add_argument("--resqi", action="store_true")
+    ap.add_argument("--kpf", type=float, default=0.0); ap.add_argument("--kqf", type=float, default=0.0)   # load frequency exponents (sec 42)   # power-loop lags (sec 41)                   # RES constant power instead of constant current (test)                # RES power-feedback gain (rms_sim KPOD; S30 sec 40)                  # per unit: name=key=value (e.g. "G6 SW CCGT=Kpss=20")                # overrides on the CE machines only (S30 sec 35 damping fit)
     a = ap.parse_args()
     C = load_case(a.work); over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
+    from design import apply_design_case, apply_design
+    apply_design_case(C, a.design)
     if a.ce is not None:
         from ce_equiv import add_ce
         add_ce(C, **{kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.ce})
@@ -61,7 +67,17 @@ if __name__ == "__main__":
     for kv in a.ceset:
         for u in C["units"]:
             if u["kind"] == "ce": u[kv.split("=")[0]] = float(kv.split("=")[1])
-    sm = Sim(C, 0.001, None); sm.KPOD = a.kpod; sm.RES_CP = a.rescp; sm.RES_PL = a.respl; sm.TC = a.rtc; sm.TVDF = a.rtvdf; sm.RES_QI = a.resqi; sm.events = [parse_event(e) for e in a.event]; sm.run(a.tset)
+    sm = Sim(C, 0.001, None); sm.KPOD = a.kpod; sm.RES_CP = a.rescp; sm.RES_PL = a.respl; sm.TC = a.rtc; sm.TVDF = a.rtvdf; sm.RES_QI = a.resqi; sm.LOAD_KPF = a.kpf; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design); sm.events = [parse_event(e) for e in a.event]
+    if a.pssp:
+        from design import params as dparams
+        Ui = [u["name"] for u in C["units"]]
+        for nm in dparams(a.design)["pss"]["units"]:
+            for kv in a.pssp: getattr(sm, kv.split("=")[0])[Ui.index(nm)] = float(kv.split("=")[1])
+    if a.eq == "locked":
+        from design import locked_equilibrium
+        sm.xf, sm.Vf, sm.tf = locked_equilibrium(sm, a.tset)
+    else:
+        sm.run(a.tset)
     A, names, res = linearise(sm, sm.xf, sm.Vf, sm.tf)
     lam, R = np.linalg.eig(A); L = np.linalg.inv(R)
     U = [u["name"] for u in C["units"]]

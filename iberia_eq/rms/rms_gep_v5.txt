@@ -1,0 +1,6 @@
+v4b v5: GEP = dTe/dVREF (machine pu), rotors locked; settle residual 1.7e-04
+unit                       P [MW]  Q [Mvar]  |Vt|    GEP(0)   |GEP| / phase at 0.2 Hz   |GEP| / phase at 0.3 Hz   |GEP| / phase at 0.4 Hz   |GEP| / phase at 0.55 Hz   |GEP| / phase at 0.7 Hz   |GEP| / phase at 1 Hz
+G1 Almaraz II                 658      -43  1.013    +0.000     4.728 /   -50.8 deg     4.108 /   -65.4 deg     3.627 /   -80.3 deg     2.980 /  -104.6 deg     2.115 /  -125.6 deg     1.166 /  -149.1 deg
+G4 N thermal                 1019     -221  1.012    +0.000     5.018 /   -59.1 deg     4.079 /   -72.7 deg     3.391 /   -85.1 deg     2.784 /  -101.4 deg     2.172 /  -122.3 deg     1.215 /  -147.6 deg
+G6 SW CCGT                    323      -26  1.030    +0.000     3.216 /   -42.5 deg     2.935 /   -56.5 deg     2.739 /   -71.8 deg     2.378 /   -99.0 deg     1.699 /  -122.4 deg     0.927 /  -148.4 deg
+G7 E CCGT                     519       +8  1.031    +0.000     4.338 /   -53.1 deg     3.672 /   -66.9 deg     3.183 /   -80.2 deg     2.681 /  -100.9 deg     2.003 /  -122.7 deg     1.113 /  -147.8 deg

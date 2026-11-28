@@ -1,0 +1,58 @@
+r"""Apply a dynamics design version to an RMS case (iberia_eq/V5_DYNAMICS_DESIGN.md, S30 sec 44).
+
+usage (module): from design import apply_design; C = apply_design_case(C, "v5"); sm = Sim(C, ...); apply_design(sm, "v5")
+                tools: rms_sim.py / rms_modes.py / rms_cefit.py / rms_ramp.py / rms_gep.py --design v5
+"v4" (default) = the PSCAD case as built: nothing changes.
+"v5" = the design in V5_DYNAMICS_DESIGN.md section 3, all parameters from iberia_eq/rms/v5_params.json (one place):
+  3.1 RES: power control (Sim.RES_PL; IDREF = Pref / VDF, current lag TC), POD term off (KPOD 0), Pref factors reset to
+      1 (with power control the plant delivers Pref; the res_pref factors were fitted to the P ~ V law);
+  3.2 PSS1A on the units listed in the file (CCGTs), with the file's Kpss / Tw / T1..T4;
+  3.3 loads: Q of the exponential loads x f_bus^kqf with kqf -1 (mirror of the PSCAD R-L loads), P independent of f;
+  3.4 CE equivalent (ce_equiv.add_ce with the file's "ce" block), replacing the France source.
+"""
+import json, os
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def params(design):
+    return json.load(open(os.path.join(HERE, f"{design}_params.json"), encoding="utf-8")) if design != "v4" else {}
+
+
+def apply_design_case(C, design):
+    """Case-level changes (before Sim is built): the CE equivalent."""
+    P = params(design)
+    if P.get("ce"):
+        from ce_equiv import add_ce
+        add_ce(C, **{k: v for k, v in P["ce"].items() if not k.startswith("_")})
+    for nm, kv in P.get("unit_params", {}).items():
+        for u in C["units"]:
+            if u["name"] == nm: u.update(kv)
+    return C
+
+
+def apply_design(sm, design):
+    """Sim-level changes (after Sim is built, before run)."""
+    P = params(design)
+    if not P: return sm
+    r = P["res"]; sm.RES_PL = r["power_control"]; sm.KPOD = r["kpod"]; sm.TC = r["TC"]; sm.TVDF = r["TVDF"]
+    if r.get("pref_factor_reset"): sm.rf = np.full_like(sm.rf, 0.9)            # Pref = 0.9 pu of S = plant MW (S = MW / 0.9)
+    sm.LOAD_KPF, sm.LOAD_KQF = P["loads"]["kpf"], P["loads"]["kqf"]
+    ps = P["pss"]; U = [u["name"] for u in sm.C["units"]]
+    for nm in ps["units"]:
+        i = U.index(nm)
+        sm.Kpss[i], sm.Tw[i], sm.T1[i], sm.T2[i], sm.T3[i], sm.T4[i] = ps["Kpss"], ps["Tw"], ps["T1"], ps["T2"], ps["T3"], ps["T4"]
+    return sm
+
+
+def locked_equilibrium(sm, tset=12.0):
+    """Settle with the rotors locked (rms_sim.T_L2N moved past tset), then make that state an exact equilibrium of the
+    released system: PMH = P, QH = Q, VH = |Vt| at that state, outer Q loop DVR = 0, release time back to 0
+    (S30 sec 44). Used to linearise designs whose released time response is unstable before tuning."""
+    import rms_sim as rs
+    rs.T_L2N = 1e9; sm.run(tset); x, V, t = sm.xf, sm.Vf, sm.tf
+    It = sm.mcur(x, V[sm.ib])[0]; S = V[sm.ib] * np.conj(It)
+    sm.PMH = S.real - sm.Pmec * 1.0 - x["DPG"]; sm.QH = S.imag.copy(); sm.VH = np.abs(V[sm.ib]).copy(); sm.held = True
+    x["DVR"][:] = 0.0; x["PMf"] = S.real.copy(); rs.T_L2N = 0.0
+    return x, V, t

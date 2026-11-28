@@ -139,7 +139,12 @@ class Sim:
     def network(s, x, t, V):
         """Solve the network for given states (fixed point on the constant LU factor)."""
         lu = s.lu[s.stage]
-        VF = x["VF"]; ge = (s.eP * VF ** (s.eal - 2) - 1j * s.eQ * VF ** (s.ebe - 2)) * s.lm
+        VF = x["VF"]
+        if s.LOAD_KPF or s.LOAD_KQF:
+            fb = 1.0 + (np.angle(V[s.eb]) - x["THF"]) / s.TFL / WB                  # bus frequency, pu
+            ge = (s.eP * VF ** (s.eal - 2) * fb ** s.LOAD_KPF - 1j * s.eQ * VF ** (s.ebe - 2) * fb ** s.LOAD_KQF) * s.lm
+        else:
+            ge = (s.eP * VF ** (s.eal - 2) - 1j * s.eQ * VF ** (s.ebe - 2)) * s.lm
         idr0 = s.iref(t)
         for it in range(30):
             I = np.zeros(s.n, complex); I[s.FR] += s.IF
@@ -165,7 +170,9 @@ class Sim:
     RES_CP = False                     # test (S30 sec 40): RES as constant power, ID = Pref / |V| (the PSCAD plant is constant current)
     RES_PL = False                     # S30 sec 41: power loop, IDREF = Pref / VDF (8 ms filtered |V|) + POD, current lag TC (state IDs)
     TVDF, TC = 0.008, 0.02
-    RES_QI = False                     # sec 41 test: with RES_PL, the reactive current stays Kpf * Pref (not Kpf * ID)
+    RES_QI = False
+    LOAD_KPF, LOAD_KQF, TFL = 0.0, 0.0, 0.05   # S30 sec 42: exponential loads x f_bus^kpf (P), ^kqf (Q); f_bus from the 50 ms
+                                               # filtered derivative of the bus voltage angle (state THF). Default 0 = old.                     # sec 41 test: with RES_PL, the reactive current stays Kpf * Pref (not Kpf * ID)
     def resid(s, idr0, PL, Vr):
         base = idr0 / Vr if s.RES_CP else idr0
         return (base - s.KPOD * PL) / (1 - s.KPOD * Vr)
@@ -200,6 +207,7 @@ class Sim:
         dx = {k: np.zeros_like(v) for k, v in x.items()}
         Vm = np.abs(V)
         dx["VF"] = (Vm[s.eb] - x["VF"]) / 0.02
+        dx["THF"] = (np.angle(V[s.eb]) - x["THF"]) / s.TFL
         idr0 = s.iref(t); Vr = Vm[s.rb]
         if s.RES_PL:
             dx["VDFr"] = (Vr - x["VDFr"]) / s.TVDF
@@ -255,11 +263,11 @@ class Sim:
 
     def run(s, tend, record=0.01):
         C = s.C; n = s.n
-        x = dict(IDs=np.zeros(len(s.rb)), VDFr=np.ones(len(s.rb)), PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
+        x = dict(THF=np.zeros(len(s.eb)), IDs=np.zeros(len(s.rb)), VDFr=np.ones(len(s.rb)), PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
                  Edpp=np.zeros(s.nu), Eqpp=np.zeros(s.nu), Edp=np.zeros(s.nu), Eqp=np.zeros(s.nu), VA=np.zeros(s.nu), VE=np.ones(s.nu), XF=np.zeros(s.nu))
         V = np.array([C["Vlf"][b] * np.exp(1j * np.radians(C["Alf"][b])) for b in C["buses"]])
         s._ifd = np.zeros(s.nu); s.PMH = s.P0.copy(); s.QH = s.Q0.copy(); s.VH = s.V0.copy()
-        V = s.network(x, 0.0, V)
+        x["THF"] = np.angle(V[s.eb]); V = s.network(x, 0.0, V); x["THF"] = np.angle(V[s.eb])
         out = {k: [] for k in ("t", "V", "Ptie", "Qtie", "P", "Q", "w", "Efd", "DVR", "Pres", "Qres")}
         t = 0.0; nrec = max(1, int(round(record / s.dt))); k = 0; t0w = time.time()
         evq = sorted(s.events, key=lambda e: e[0])
@@ -332,11 +340,14 @@ if __name__ == "__main__":
     ap.add_argument("--xc-sign", type=float, default=1.0)                  # test: VC = |Vt + j sign*XC It| (S30 sec 32)
     ap.add_argument("--kpod", type=float, default=0.4)                      # RES power-feedback gain (module block at (26,336); S30 sec 32 test)
     ap.add_argument("--respl", action="store_true")                         # RES power loop (S30 sec 41), default = PSCAD constant current
+    ap.add_argument("--design", default="v4")                               # v4 = PSCAD as built; v5 = V5_DYNAMICS_DESIGN.md (design.py)
     a = ap.parse_args()
     C = load_case(a.work)
+    from design import apply_design_case, apply_design
+    apply_design_case(C, a.design)
     for r in C["res"]: C["shunt"][r["ib"]] += a.cf * r["ycf"]
     over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
-    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; sm.KPOD = a.kpod; sm.RES_PL = a.respl; sm.XC = sm.XC * a.xc_sign
+    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; sm.KPOD = a.kpod; sm.RES_PL = a.respl; apply_design(sm, a.design); sm.XC = sm.XC * a.xc_sign
     sm.events = [parse_event(e) for e in a.event]
     o = sm.run(a.tend)
     print(f"{C['tag']}: {a.tend:g} s in {sm.wall:.1f} s wall (dt {a.dt * 1e3:g} ms)" + (f"; overrides {over}" if over else ""))

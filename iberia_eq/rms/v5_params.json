@@ -1,0 +1,45 @@
+{
+ "_doc": "v5 dynamics parameters (iberia_eq/V5_DYNAMICS_DESIGN.md sec 3). Values marked fit are set by the calibration steps of RUNLOG S30 sec 44+; inf = engineering assumption.",
+ "res": {
+  "power_control": true,
+  "kpod": 0.0,
+  "TC": 0.02,
+  "TVDF": 0.008,
+  "pref_factor_reset": true,
+  "_src": "TC inf (current-loop closed-loop time), TVDF = module VDF realpole 8 ms"
+ },
+ "loads": {
+  "kpf": 0.0,
+  "kqf": -1.0,
+  "_src": "mirror of the PSCAD R-L loads: P independent of f, Q of L ~ 1/f"
+ },
+ "pss": {
+  "units": [
+   "G6 SW CCGT",
+   "G7 E CCGT"
+  ],
+  "Kpss": 0.0,
+  "Tw": 10.0,
+  "T1": 0.365,
+  "T2": 0.05,
+  "T3": 0.365,
+  "T4": 0.05,
+  "_src": "units: [FR] Table 4-12 (CCGT PSS), p.270 (no NPP PSS); lead-lag 2 x 0.365/0.05 s from the v5 GEP of G6/G7 (S30 sec 44, net phase -1...-30 deg over 0.2-0.7 Hz); Kpss not yet fitted (open, depends on the exciter data, sec 44)"
+ },
+ "ce": {
+  "X_IW": 14.0,
+  "X_EW": 120.0,
+  "X_inf": 0.0,
+  "H_W": 2.03,
+  "H_E": 4.82,
+  "S_W": 50000.0,
+  "S_E": 50000.0,
+  "Kgov_W": 15.0,
+  "Kgov_E": 3.0,
+  "Tgov": 8.0,
+  "GovLim": 0.06,
+  "P_t": 500.0,
+  "Q_t": 320.0,
+  "_src": "S30 sec 38 joint fit under v4 (fit); refit under v5"
+ }
+}

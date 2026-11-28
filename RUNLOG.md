@@ -1857,6 +1857,61 @@ analysis such as §42. New `iberia_eq/V5_DYNAMICS_DESIGN.md` (v0.1, proposed, no
   housekeeping).
 Awaiting the owner's approval before any implementation.
 
+### 44. v5 implemented in the RMS twin (design A3, first part); the exciter data is now the blocking item (2026-11-28, agent: claude-main; RMS only, no PSCAD run on the owner's instruction)
+
+The owner approved V5_DYNAMICS_DESIGN.md v0.1 ("Approve, implement").
+
+**Implementation:**
+- `iberia_eq/rms/design.py` applies a design version; all v5 parameters are in one file,
+  `iberia_eq/rms/v5_params.json`. `--design v4` (default) = the PSCAD case as built; `--design v5` = the design
+  (rms_sim, rms_modes, rms_gep).
+  - RES power control (RES_PL, TC 20 ms, TVDF 8 ms), KPOD 0, Pref factors reset to 1.
+  - Loads mirrored to the R–L frequency dependence (Q ∝ f⁻¹, state THF, 50 ms).
+  - CE equivalent of §38.
+  - PSS1A on G6 / G7.
+- New `design.locked_equilibrium()`: settle with locked rotors, then hold P, Q, |V| as the release values. This gives
+  an exact equilibrium of the released system (residual 1.7·10⁻⁴), so designs that are unstable before tuning can still
+  be linearised. Used by `rms_modes.py --eq locked` and `rms_gep.py`. `rms_modes.py --pssp key=value` sets the
+  design's PSS parameters.
+
+**v5 settle** (`rms_sim.py C:\PSCAD_work4b --design v5`, `rms_v4b_v5.txt`):
+- RES P 20,590 MW = the load flow (Pref reset works).
+- Stable to the 5 s release, then unstable (PSS gain still 0), as the §42 root cause predicts.
+
+**PSS design by GEP** (`rms_gep.py --design v5`, `rms_gep_v5.txt`): phase of dTe / dVREF at 0.2 / 0.3 / 0.4 / 0.55 /
+0.7 / 1 Hz:
+- G6: −42.5 / −56.5 / −71.8 / −99.0 / −122.4 / −148.4°
+- G7: −53.1 / −66.9 / −80.2 / −100.9 / −122.7 / −147.8°
+- (G1 and G4 similar.)
+
+Two identical lead–lag stages fitted (with the 10 s washout) to a net phase of −10° over 0.2–0.7 Hz:
+- design A: T1 0.308, T2 0.020 s (T2 at its bound; high-frequency gain ≈ 230×), net 0 … −24°;
+- **design B: T1 0.365, T2 0.050 s** (high-frequency gain ≈ 53×), net −1 … −30°. Adopted in v5_params.json.
+
+**Eigenvalues under v5 with the CCGT PSS** (`modes_v5_pss{A,B}_k*.txt`; Kpss 0, 2, 5, 10, 20, 40):
+- Inter-area mode: **0.203 Hz, −2.95 %** (σ +0.038) at Kpss 0, rising to −0.2 % at Kpss 40. CE-East 0.38, CE-West
+  0.17, Morocco 0.07. The report's frequency and nearly its damping level (0.28 %).
+- **A Morocco / south-west mode: 0.466 Hz, −33 % (σ +1.03)**, falling only to σ +0.82 at Kpss 40. Participation:
+  Morocco 0.31, CE-West 0.28 (opposite), E2 SCE 0.07, E2 BAD 0.04, G6 0.03. The report has a Morocco–Iberia mode
+  ≈ 0.5 Hz (SOURCES §12), real but not unstable.
+- Kpss 20–40 excites 2–3 Hz exciter modes (13.7–18.5 rad/s).
+- **The CCGT PSS lacks the authority:** G6 + G7 are ≈ 650 MW of a ≈ 15 GW synchronous fleet.
+
+**Reading (root cause of §42, located):** the negative damping comes from the fast, high-gain AC1C exciters (KA 80,
+TA 0.02 s, no PSS) on all units. The largest part is in the **Morocco equivalent**: one 5.6 GVA machine standing for a
+whole national system, with a unit-type exciter and no source. Next are the south-west embedded units. Fitting a PSS
+gain cannot fix this honestly.
+
+**Blocking item: design A2, exciter data (needs sources, partly an owner decision):**
+1. The Morocco equivalent's excitation. An equivalent of a whole system should not carry one fast unit exciter.
+   Options: a slow / low-gain equivalent exciter, or constant field with a damper-only model. Source search: [FR] and
+   [CA] on Morocco, ENTSO-E / ONEE.
+2. Typical exciter types and gains of the Spanish nuclear, CCGT, hydro and cogeneration units. KA 80 came from §18
+   (jitter), not from unit data.
+3. Only then: the PSS gain fit (Kpss), the CE refit, and the damping targets T1–T4.
+
+No further patches until A2 is sourced.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
