@@ -1617,6 +1617,52 @@ damped. Decision for the damping fit:
    documented as a modal-fit parameter. In PSCAD it is implemented through the governor input (the SyncUnit has no D),
    never on CE-West.
 
+### 39. Damping fit with the joint CE: PSS polarity reversed in the model; inertia trend not reproduced (2026-11-28, agent: claude-main; RMS only)
+
+New `iberia_eq/rms/rms_dampfit.py`: rms_modes runs in parallel (12 jobs × 2 BLAS threads) on v4d with the joint CE of
+§38, a PSS on a unit set, and an optional CE-East governor term (Tgov 0.2 s) as the residual damping. Results in
+`rms_dampfit.txt`, `modes_df_*.txt`.
+- Sets: `ccgt` = G6, G7; `nonnuc` = all Iberian units except the nuclear G1–G3 and Morocco.
+- Phase: `none` (T1 = T2, T3 = T4) or `lead` (2 × 1.2 / 0.4 s).
+Without PSS: 1.91 / 1.75 / 1.71 % at ×1 / ×2 / ×3 (§38).
+
+| PSS | ×1 | ×3 | unstable eigenvalues (×1 / ×3) |
+|---|---|---|---|
+| ccgt +10 none | 0.91 % | 1.29 % | 0 / 0 |
+| ccgt +30 none | −0.48 % | 0.70 % | 2 / 0 |
+| ccgt +10 / +30 lead | 0.11 / 1.48 % | 1.20 / 0.25 % | 2 / 0, 2 / 2 |
+| nonnuc +10 / +30 none | −0.17 / −3.69 % | 1.02 / −0.39 % | 2 / 0, 4 / 2 |
+| nonnuc +10 / +30 lead | −2.69 / 2.52 % | 2.74 / −0.40 % | 16 / 12, 2 / 8 |
+| **ccgt −10 none** | **3.24 %** | **2.23 %** | 0 / 0 |
+| ccgt −30 none | 7.67 % | 3.71 % | 0 / 0 |
+| ccgt −10 / −30 lead | 2.08 / 2.20 % | 1.64 / 1.73 % | 2 / 2, 0 / 0 |
+| ccgt −10 none + CE-East term −1 / −2 / −3 | 1.83 / 0.51 / −0.69 % | −0.50 / −3.07 / −5.50 % | 0 / 2, 2 / 2, 4 / 4 |
+
+Findings:
+1. **PSS polarity:** in this model a positive speed-to-VREF gain (the textbook PSS polarity) removes inter-area damping,
+   and a negative gain adds it (−30 on the two CCGTs: 1.9 → 7.7 %). Either the exciter-to-torque path of these
+   operating points is reversed, or a sign in the RMS unit model is wrong:
+   - the units absorb Q (under-excited);
+   - XC compensation 0.03;
+   - outer Q loop;
+   - step-up lumped into the machine.
+   **This needs a check before any PSS goes into PSCAD.** Next: compute the open-loop phase from ΔVREF to ΔTe at 0.2 Hz
+   per unit (from the linearised model: inject at VREF, rotor speed locked) and compare with a single-machine bench
+   in the textbook case (generator, over-excited, infinite bus).
+2. **The inertia trend is not reproduced.** With a damping-producing PSS (negative gain here) the damping falls with
+   Spanish inertia (3.24 → 2.23 %), the opposite of the report (0.28 → 3.03 %). Only the anti-damping polarity gives a
+   rising trend.
+3. **The residual CE-East term cannot fix the level without breaking stability:** −2 gives 0.51 % at ×1, but another
+   mode goes unstable and ×3 falls to −3.07 %.
+4. Not fitted yet; no damping setting adopted. The base mode frequencies and the import limit of §38 stand.
+
+**Next:**
+1. PSS polarity check (item 1 above). It also matters for PSCAD, whose SyncUnit has the same structure.
+2. With the correct polarity, re-run the sweep. Fit the base damping (0.28 %) and the flow sensitivity (Table 4-16)
+   first. The inertia trend is a secondary check, since its mechanism in the report's full model may not be reproducible
+   by a 2-machine CE equivalent.
+3. Then §37 items 3–7 (export swing peak, frequency response, dispatch, defence plan, PSCAD build option).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

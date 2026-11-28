@@ -1,0 +1,5 @@
+v4d: 428 states, max |dx/dt| at the operating point 4.05e-02 (settled if small); overrides {}
+eigenvalues with positive real part: 0
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.062      12.70       -0.0495     CE-East: 0.39 +, CE-West: 0.14 +, G3 Cat nuclear B: 0.05 +, E1 N embedded NW: 0.04 +, G4 N thermal: 0.04 +
+    0.170       1.20       -0.0128     CE-East: 0.57 +, G3 Cat nuclear B: 0.04 -, E1 N embedded NW: 0.04 -, G4 N thermal: 0.04 -, CE-West: 0.03 -
