@@ -1119,6 +1119,96 @@ numbers are the post-slip swing peaks: ±4.2 GW at 20 Ω, ±5.2 GW at 14 Ω (§2
 3. Item B, sized in RMS if C is approved, otherwise by a small-signal two-area estimate.
 4. One combined cold settle plus a tie step test.
 
+### 31. RMS tuning model built and validated on the v4b / v4d settles; two model facts corrected (2026-11-28, agent: claude-main)
+
+Owner approved item C of §30 ("Yes, build it"). No PSCAD run.
+
+**Code** (`iberia_eq/rms/`):
+- `dump_defn.py`: block list of a module definition from a built `.pscx` → `defn_SyncUnit.txt`, `defn_RES_Plant.txt`,
+  `defn_PumpUnit.txt` (from `C:\PSCAD_work\v4e\v2.pscx`, the transcription source).
+- `case_v2.py <work>`: case data read from the built case, with no re-typed data:
+  - the network from `cal_s29/base_vk3_net.p` with build_v2's rules: 24 buses, T G* step-ups lumped, pump / Morocco
+    transformers kept, RES of plant-less zones netted, the HVDC sgen dropped;
+  - unit parameters from the `.pscx` SyncUnit / PumpUnit instances, placed with the build-log `unit` lines;
+  - RES from the build log; France `source3` from the `.pscx`;
+  - exponential loads as build_v2.
+  `check_static.py` balances the load flow at load-flow voltages except for the transformer magnetising (±70–170 Mvar,
+  present in PSCAD too) and the fr-dang shift at FR.
+- `rms_sim.py <work> [--tend] [--dt] [--set k=v]`: transcribes the PSCAD start-up sequence.
+  - 0–2 s: units are stiff sources at V0/Ph0.
+  - 2 s: machines on, initialised from the source state.
+  - 2–5 s: locked speed.
+  - 5 s: release, with PMH / QH / VH held.
+  - From 5 s: Pmec ramp 5–7 s, governor, outer Q loop.
+  - Machines: 6th order. Exciter: AC1C with XC compensation.
+  - RES: current sources with the POD term. Loads: exponential on the 20 ms filtered |V|. France: Ef behind ZF.
+  - Speed: 20 s in 14–15 s wall (dt 1 ms), against 5,600–6,000 s in PSCAD.
+- `pscad_ref.py <tag>`: PSCAD reference series (0.05 s bins), cached as `ref_<tag>.npz` (committed: the PSCAD
+  outputs will be deleted).
+- `rms_compare.py <npz> <tag>`: windows, per-bus difference, swing frequency / damping fit, figure
+  `iberia_eq/pscad/figs/rms_cmp_<tag>.png`.
+
+Commands: `python iberia_eq/rms/rms_sim.py C:\PSCAD_work\v4b --tend 20 --out iberia_eq/rms/out_v4b.npz`
+(log `rms_v4b.txt`), the same for v4d, then `python iberia_eq/rms/rms_compare.py iberia_eq/rms/out_v4b.npz v4b_settle` (and v4d).
+
+**Model facts found in the transcription (they correct earlier readings):**
+1. **The RES Rf–Cf filter is inside the current loop.** The controlled current is Isrc = ICx − ILx, the POI current
+   (`stage3/build_resplant.py` S17 comment). So the filter adds no reactive power to the grid. With the filter
+   as a grid shunt (1,342 Mvar at 1 pu) the RMS source stage came out +4.3 kV and −1,970 Mvar; without it, −0.1 kV and
+   −808 Mvar (PSCAD −0.1 kV, −922 Mvar). **The S30 §28 explanation (≈ 450 Mvar filter surplus outside the loop) is
+   withdrawn.**
+2. **RES are constant-current sources.** IDREF0 = PSET / ONE = Pref, so P = |V|·Pref·S. 1/fpr of cal_v4a equals the v3a
+   bus voltage in pu within ≈ 1 % per plant. A positive power-feedback term from S22 is still in the module:
+   ID = IDREF + 0.4·(PMEAS − lag₀.₅ₛ(PMEAS)), the lag starting from 0 (realpole, skill P3). It gives the ID overshoot of the
+   0.3–1.5 s ramp: A4_SCE 2,705 / 4,114 / 3,786 MW at 1.0 / 1.5 / 1.9 s (PSCAD 2,646 / 4,151 / 3,711).
+3. RMS trap fixed: the E1 N / E1 CYL and E3 VAL / E3 CAT pairs have equal S and P0, so instances are matched on V0 and
+   Ph0 too (first try: wrong angle, stiff sources fought, CAT collapsed).
+
+**Validation against PSCAD** (RMS / PSCAD):
+
+| quantity | v4b | v4d |
+|---|---|---|
+| source stage 1.6–1.9 s: per-bus V, RMS − PSCAD rms | 0.26 kV | 0.22 kV |
+| source stage: machines P / Q | 14,549 / −808 vs 14,634 / −922 | 14,762 / −656 vs 14,847 / −768 |
+| source stage: tie P | +508 vs +512 | +716 vs +720 |
+| 14–18 s: ES 400 kV − LF mean | +0.52 vs +2.48 kV | +0.47 vs +2.84 kV |
+| 14–18 s: per-bus V, RMS − PSCAD mean / rms | −1.96 / 2.24 kV | −2.36 / 2.57 kV |
+| 14–18 s: machines P / Q | 15,565 / −1,498 vs 15,714 / −1,605 | 15,782 / −1,355 vs 15,958 / −1,514 |
+| 14–18 s: tie P | +389 vs +319 MW | +598 vs +508 MW |
+| 14–18 s: RES P / Q absorbed | 20,436 / 3,065 vs 20,553 / 3,119 | 20,430 / 3,208 vs 20,572 / 3,256 |
+| swing of the mean f, 7–20 s | 0.318 Hz, 1.8 % vs 0.337 Hz, 4.9 % | 0.316 Hz, 0.9 % vs 0.307 Hz, 4.5 % |
+| tie sensitivity v4b → v4d (fr-dang −3.1 → −6.0) | +209 MW (PSCAD +189 MW) | |
+
+**Reading:**
+- **Matched:** the source stage, the hand-over, the dispatch, RES P/Q, machine Q (within 7–10 %), the swing frequency
+  (within 6 %) and the fr-dang sensitivity (within 11 %).
+- **Not matched:**
+  - **Voltage after 2 s:** the RMS is 2.0–2.4 kV lower on average. Bus by bus the gap follows the PSCAD voltage ripple
+    (14–18 s, 0.05 s-bin std / RMS − PSCAD): WAN-TS 1.46 / −3.9 kV, BAD-TS 1.43 / −3.8, SCE 0.90 / −3.1, north
+    0.24 / −0.6. The ripple starts at the 2 s hand-over: SCE 0.1–0.5 kV p-p before, 8–12 kV p-p after, and its mean
+    rises 4 kV at the same instant. **The PSCAD south over-voltage of §28 is therefore linked to the 10–15 Hz
+    machine–RES interaction, which a phasor model cannot reproduce. The machine Q references are not the main
+    cause** (§28 next actions, step 3, needs this re-read).
+  - **Swing damping:** RMS 1–2 % against 4.5–5 %. Candidates: frequency-dependent R–L loads and network in EMT, the
+    ripple. Rough fit over 13 s.
+  - **Tie:** +70–90 MW high after release. Part of it is the pumps: RMS −0.78 pu against PSCAD −0.82 pu, set in the
+    source stage.
+- **Gate of §30 C:**
+  - per-bus V within 0.5 kV: met before 2 s; not met after (ripple);
+  - machine Q within 50 Mvar: not met (107–159 Mvar);
+  - release transient: met in shape;
+  - §27 tie tests and `tst_f3`: not yet (needs the event inputs).
+- **Use:** frequency, swing frequency, dispatch, tie flow and sensitivities. Not the southern voltage level, not damping.
+
+**Next (RMS):**
+1. Events: breaker / load / generation steps, FTEST, France step. Validate on the §27 tie numbers (export slip
+   3.25 GW, import 4.0 GW, swing 0.30 Hz).
+2. Linearisation: eigenvalues of the inter-area mode. CE-equivalent fit of §30 B.
+3. Find the source of the 4.5 % PSCAD damping before fitting 0.28 %.
+
+**Next (PSCAD, when allowed):** a short test of the ripple–voltage link, for example RES current-loop gains ×0.5, or
+POD 0.4 → 0, cold, 6 s. Checks: does the 2 s voltage step disappear with the ripple?
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

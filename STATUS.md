@@ -2,7 +2,7 @@
 
 | Agent | Working on | Files | Since |
 |---|---|---|---|
-| claude-main | v2 PSCAD pre-event calibration (S30 §28) | `iberia_eq/pscad/build_v2.py`, `cal_pre.py`, `map_instances.py`, `cal_v4*.json` | 2026-11-28 |
+| claude-main | v2 PSCAD pre-event calibration (S30 §28) + RMS tuning model (S30 §31) | `iberia_eq/pscad/build_v2.py`, `cal_pre.py`, `map_instances.py`, `cal_v4*.json`, `iberia_eq/rms/` | 2026-11-28 |
 
 # STATUS — Session 29 banner (25 Nov 2026; agent: claude-main)
 

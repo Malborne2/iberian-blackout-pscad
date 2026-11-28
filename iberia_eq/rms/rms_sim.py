@@ -1,0 +1,263 @@
+r"""RMS (phasor) simulation of a built v2 PSCAD case (S30 sec 31): the cold start-up and settle, as PSCAD runs it.
+
+usage: python iberia_eq\rms\rms_sim.py C:\PSCAD_work\v4b [--tend 20] [--dt 0.001] [--out iberia_eq\rms\out_v4b.npz]
+                                       [--set name=value ...]   (overrides on every unit, e.g. Kiq=0)
+
+Transcribed from the case's module definitions (iberia_eq/rms/defn_*.txt, dumped by dump_defn.py):
+SyncUnit / PumpUnit
+  - 0-2 s: the machine is a source (S2M = 0) holding V0/Ph0 (PSCAD v4b: unit buses at the load flow within 0.2 kV
+    at 1.6-1.9 s); here an EMF V0/Ph0 behind 0.001 pu (option --src xd2: behind Xd'' at the load-flow current).
+  - 2 s (S2M): machine on, initialised from the source's terminal state at that instant (smooth hand-over; option
+    --init lf: from P0, Q0, V0, Ph0 instead); exciter AC1C in equilibrium there; VREF held from then on.
+  - 2-5 s: speed locked at 1 pu (Enab L2N = 0), electrical dynamics free.
+  - 5 s (L2N): rotor released; PMH = POUT through a 0.1 s lag, held at 5 s; QH = QOUT and VH = |Vt| held at 5 s;
+    the outer Q loop DVR = int Kiq*[(QH - Q) - Kdrp*(|Vt| - VH)] (+-0.15, reset before 5 s) is added to VREF.
+  - TMECH = PMH + Pmec * ramp(5 -> 7 s) + DPGOV;  DPGOV = realpole(Kgov*(1 - w), Tgov) limited [-0.3, GovLim].
+  - machine: 6th-order (Anderson-Fouad), stator transients neglected, no saturation (AGFC linear), Ra 0.002;
+    exciter AC1C: TA 0.02, VA +-14.5, VR [-5.43, 6.03], TE 0.8, KE 1, KC 0.2, KD 0.38, SE (4.18, 0.10) (3.14, 0.03),
+    rate feedback KF/TF, load compensation VC = |Vt + j XC It|.
+RES_Plant (grid-following, Qmode 0): current source. IDREF0 = PSET / 1 (div by ONE) = Pref (pu of S), limited to Imax;
+    plus the S22 power-oscillation term still in the module: ID = IDREF_L + 0.4 (PMEAS - PLAG), PLAG = realpole(PMEAS,
+    T 0.5 s; YO 0.9 is not used: a realpole starts from its t = 0 input, skill P3), PMEAS = VD ID (VQ ~ 0); IQ = Kpf * ID (IQREF_FF from the same IDREF); Pref = 0.9 * fpr *
+    ramp(0.3 -> 1.5 s); PLL, current loops and the 0.32 ms measurement lags ideal. The controlled current is the POI
+    current Isrc = ICx - ILx (build_resplant.py), so the Rf-Cf filter is inside the loop and not in the network.
+Loads: exponential on the 20 ms filtered |V| (build_v2: G = P0 * VF^(alpha-2) / vlf^alpha, same for Q with beta).
+France: ideal 50 Hz source Ef behind ZF (source3 of the case).
+Integration: Heun, fixed dt; network solved each stage by fixed-point iteration on a constant LU factor.
+Writes an .npz with t, bus |V| (kV), angles, tie P/Q, unit P/Q/w/Efd/DVR, RES P/Q; prints a settle summary.
+"""
+import argparse, os, sys, time
+import numpy as np
+import scipy.linalg as sla
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from case_v2 import load_case, SB, VB
+
+WB = 2 * np.pi * 50
+T_S2M, T_L2N, T_EXI = 2.0, 5.0, 2.1
+
+
+class Sim:
+    def __init__(s, C, dt=0.001, over=None, src="stiff"):
+        s.C, s.dt = C, dt
+        U = C["units"]; s.nu = len(U)
+        for k_, v_ in (over or {}).items():
+            for u in U: u[k_] = v_
+        g = lambda k: np.array([u[k] for u in U], float)
+        s.S, s.H, s.P0, s.Q0, s.V0, s.Ph0 = g("S"), g("H"), g("P0") / g("S"), g("Q0") / g("S"), g("V0"), g("Ph0")
+        s.Pmec, s.Kgov, s.Tgov, s.GovLim = g("Pmec"), g("Kgov"), g("Tgov"), g("GovLim")
+        s.KA, s.KF, s.TF, s.XC, s.Kdrp, s.Kiq = g("KA"), g("KF"), g("TF"), g("XC"), g("Kdrp"), g("Kiq")
+        s.Xd, s.Xd1, s.Xd2, s.Xq, s.Xq1, s.Xq2, s.Ra = g("Xd"), g("Xd1"), g("Xd2"), g("Xq"), g("Xq1"), g("Xq2"), g("Ra")
+        s.Td01, s.Td02, s.Tq01, s.Tq02 = g("Td01"), g("Td02"), g("Tq01"), g("Tq02")
+        s.ib = np.array([u["ib"] for u in U]); s.kb = s.S / SB
+        n = len(C["buses"]); s.n = n
+        Y0 = C["Y"] + np.diag(C["shunt"])
+        s.FR = C["ifr"]; yF = 1 / C["ZF"]; Y0[s.FR, s.FR] += yF; s.IF = C["Ef"] * yF; s.yF = yF
+        s.E = C["expl"]; s.eb = np.array([e["bus"] for e in s.E]); s.eP = np.array([e["P"] for e in s.E]); s.eQ = np.array([e["Q"] for e in s.E])
+        s.eal = np.array([e["al"] for e in s.E]); s.ebe = np.array([e["be"] for e in s.E])
+        s.e_vlf = np.array([C["Vlf"][C["buses"][b]] for b in s.eb])
+        s.ye0 = (s.eP * s.e_vlf ** (s.eal - 2) - 1j * s.eQ * s.e_vlf ** (s.ebe - 2))          # admittance at VF = vlf in Y
+        for b, y in zip(s.eb, s.ye0): Y0[b, b] += y
+        s.Y0 = Y0
+        R = C["res"]; s.rb = np.array([r["ib"] for r in R]); s.rS = np.array([r["S"] for r in R]) / SB
+        s.rf = np.array([0.9 * r["fpr"] for r in R]); s.rK = np.array([r["Kpf"] for r in R]); s.rI = np.array([r["Imax"] for r in R])
+        # Norton admittances: source stage (0.001 pu) and machine stage (Xd'')
+        s.ymac = s.kb / (s.Ra + 1j * s.Xd2)
+        s.ysrc = s.ymac.copy() if src == "xd2" else s.kb / (1j * 0.001)
+        s.lu = {}
+        for st, ym in (("src", s.ysrc), ("mac", s.ymac)):
+            Ys = Y0.copy()
+            for b, y in zip(s.ib, ym): Ys[b, b] += y
+            s.lu[st] = sla.lu_factor(Ys)
+        Vt0 = s.V0 * np.exp(1j * s.Ph0)
+        s.Esrc = Vt0 + (s.Ra + 1j * s.Xd2) * np.conj((s.P0 + 1j * s.Q0) / Vt0) if src == "xd2" else Vt0
+        s.init_mode = "state"
+        # SE(VE) = B (VE - A)^2 / VE through (4.18, 0.10), (3.14, 0.03)
+        r_ = np.sqrt(0.10 * 4.18 / (0.03 * 3.14)); s.seA = (4.18 - r_ * 3.14) / (1 - r_); s.seB = 0.10 * 4.18 / (4.18 - s.seA) ** 2
+        s.stage = "src"; s.held = False
+
+    # ---------------- exciter helpers
+    def SE(s, VE):
+        return np.where(VE > s.seA, s.seB * (VE - s.seA) ** 2 / np.maximum(VE, 1e-6), 0.0)
+
+    @staticmethod
+    def FEX(IN):
+        return np.where(IN <= 0.433, 1 - 0.577 * IN, np.where(IN <= 0.75, np.sqrt(np.maximum(0.75 - IN ** 2, 0)), np.where(IN <= 1, 1.732 * (1 - IN), 0.0)))
+
+    # ---------------- machine stator: currents (machine pu, network frame) for terminal V and states
+    def mcur(s, x, V):
+        d = x["d"]; rot = np.exp(-1j * (d - np.pi / 2))
+        vdq = V * rot; vd, vq = vdq.real, vdq.imag
+        ed, eq = x["Edpp"] - vd, x["Eqpp"] - vq
+        det = s.Ra ** 2 + s.Xd2 * s.Xq2
+        idd = (s.Ra * ed + s.Xq2 * eq) / det; iq = (-s.Xd2 * ed + s.Ra * eq) / det
+        return (idd + 1j * iq) / rot, idd, iq, vd, vq
+
+    def network(s, x, t, V):
+        """Solve the network for given states (fixed point on the constant LU factor)."""
+        lu = s.lu[s.stage]
+        VF = x["VF"]; ge = s.eP * VF ** (s.eal - 2) - 1j * s.eQ * VF ** (s.ebe - 2)
+        idr0 = np.minimum(s.rf * np.clip((t - 0.3) / 1.2, 0, 1), s.rI)    # Pref ramp 0.3 -> 1.5 s, hard limit
+        for it in range(30):
+            I = np.zeros(s.n, complex); I[s.FR] += s.IF
+            if s.stage == "src":
+                np.add.at(I, s.ib, s.ysrc * s.Esrc)
+            else:
+                Im = s.mcur(x, V[s.ib])[0]
+                np.add.at(I, s.ib, (Im * s.kb) + s.ymac * V[s.ib])
+            np.add.at(I, s.eb, -(ge - s.ye0) * V[s.eb])
+            Vr = V[s.rb]; u_ = Vr / np.maximum(np.abs(Vr), 1e-6)
+            idr = s.resid(idr0, x["PL"], np.abs(Vr))
+            np.add.at(I, s.rb, idr * (1 - 1j * s.rK) * u_ * s.rS)
+            Vn = sla.lu_solve(lu, I)
+            err = np.max(np.abs(Vn - V)); V = Vn
+            if err < 1e-9: break
+        return V
+
+    KPOD = 0.4
+    def resid(s, idr0, PL, Vr):
+        return (idr0 - s.KPOD * PL) / (1 - s.KPOD * Vr)
+
+    # ---------------- initialise the machine stage at S2M from the load-flow P0, Q0, V0, Ph0 (icTyp 1)
+    def init_machines(s, x, V=None):
+        if s.init_mode == "lf" or V is None:
+            Vt = s.V0 * np.exp(1j * s.Ph0); It = np.conj((s.P0 + 1j * s.Q0) / Vt)
+        else:
+            Vt = V[s.ib]; It = s.ysrc * (s.Esrc - Vt) / s.kb
+        EQ = Vt + (s.Ra + 1j * s.Xq) * It; d = np.angle(EQ)
+        rot = np.exp(-1j * (d - np.pi / 2)); vdq = Vt * rot; idq = It * rot
+        vd, vq, idd, iq = vdq.real, vdq.imag, idq.real, idq.imag
+        Edpp = vd + s.Ra * idd - s.Xq2 * iq; Eqpp = vq + s.Ra * iq + s.Xd2 * idd
+        Edp = (s.Xq - s.Xq1) * iq; Eqp = Eqpp + (s.Xd1 - s.Xd2) * idd
+        Efd = Eqp + (s.Xd - s.Xd1) * idd; IFD = Efd
+        VE = np.maximum(Efd, 0.1)
+        for _ in range(50): VE = Efd / s.FEX(0.2 * IFD / VE)
+        VFE = VE + s.SE(VE) * VE + 0.38 * IFD
+        VC = np.abs(Vt + 1j * s.XC * It)
+        x.update(d=d, w=np.ones(s.nu), Edpp=Edpp, Eqpp=Eqpp, Edp=Edp, Eqp=Eqp, VA=VFE.copy(), VE=VE, XF=VFE.copy())
+        s.VREF = VC + VFE / s.KA
+        s.Efd0 = Efd
+        if getattr(s, "vref_mode", "state") == "lf":          # VREF from the load-flow initial conditions (icTyp 1 EFD0), not the hand-over state
+            Vl = s.V0 * np.exp(1j * s.Ph0); Il = np.conj((s.P0 + 1j * s.Q0) / Vl); EQl = Vl + (s.Ra + 1j * s.Xq) * Il; rl = np.exp(-1j * (np.angle(EQl) - np.pi / 2))
+            idl = (Il * rl).real; Eqpl = (Vl * rl).imag + s.Ra * (Il * rl).imag + s.Xd2 * idl + (s.Xd1 - s.Xd2) * idl; Efl = Eqpl + (s.Xd - s.Xd1) * idl
+            VEl = np.maximum(Efl, 0.1)
+            for _ in range(50): VEl = Efl / s.FEX(0.2 * Efl / VEl)
+            s.VREF = np.abs(Vl + 1j * s.XC * Il) + (VEl + s.SE(VEl) * VEl + 0.38 * Efl) / s.KA
+
+    def deriv(s, x, t, V):
+        dx = {k: np.zeros_like(v) for k, v in x.items()}
+        Vm = np.abs(V)
+        dx["VF"] = (Vm[s.eb] - x["VF"]) / 0.02
+        idr0 = np.minimum(s.rf * np.clip((t - 0.3) / 1.2, 0, 1), s.rI); Vr = Vm[s.rb]
+        dx["PL"] = (Vr * s.resid(idr0, x["PL"], Vr) - x["PL"]) / 0.5
+        if s.stage == "src":
+            I_ = s.ysrc * (s.Esrc - V[s.ib]) / s.kb                         # source current (machine pu)
+            P = (V[s.ib] * np.conj(I_)).real
+            dx["PMf"] = (P - x["PMf"]) / 0.1
+            return dx
+        It, idd, iq, vd, vq = s.mcur(x, V[s.ib]); Vt = V[s.ib]
+        Se = Vt * np.conj(It); P, Q = Se.real, Se.imag
+        Te = x["Edpp"] * idd + x["Eqpp"] * iq + (s.Xq2 - s.Xd2) * idd * iq
+        dx["Eqp"] = (-x["Eqp"] - (s.Xd - s.Xd1) * idd + s.EFD(x)) / s.Td01
+        dx["Edp"] = (-x["Edp"] + (s.Xq - s.Xq1) * iq) / s.Tq01
+        dx["Eqpp"] = (-x["Eqpp"] + x["Eqp"] - (s.Xd1 - s.Xd2) * idd) / s.Td02
+        dx["Edpp"] = (-x["Edpp"] + x["Edp"] + (s.Xq1 - s.Xq2) * iq) / s.Tq02
+        IFD = x["Eqp"] + (s.Xd - s.Xd1) * idd
+        VFE = x["VE"] + s.SE(x["VE"]) * x["VE"] + 0.38 * IFD
+        VF = s.KF / s.TF * (VFE - x["XF"]); dx["XF"] = (VFE - x["XF"]) / s.TF
+        VC = np.abs(Vt + 1j * s.XC * It)
+        vref = s.VREF + (x["DVR"] if t >= T_L2N else 0.0)
+        dx["VA"] = (s.KA * (vref - VC - VF) - x["VA"]) / 0.02
+        dx["VA"] = np.where((x["VA"] >= 14.5) & (dx["VA"] > 0) | (x["VA"] <= -14.5) & (dx["VA"] < 0), 0.0, dx["VA"])
+        VR = np.clip(x["VA"], -5.43, 6.03)
+        dx["VE"] = (VR - VFE) / 0.8
+        dx["PMf"] = (P - x["PMf"]) / 0.1
+        if t >= T_L2N:
+            Tm = s.PMH + s.Pmec * np.clip((t - 5.0) / 2.0, 0, 1) + x["DPG"]
+            dx["w"] = (Tm - Te / x["w"]) / (2 * s.H)
+            dx["d"] = WB * (x["w"] - 1)
+            e = (s.QH - Q) - s.Kdrp * (np.abs(Vt) - s.VH)
+            dv = s.Kiq * e
+            dx["DVR"] = np.where((x["DVR"] >= 0.15) & (dv > 0) | (x["DVR"] <= -0.15) & (dv < 0), 0.0, dv)
+        g_ = (s.Kgov * (1 - x["w"]) - x["DPG"]) / s.Tgov
+        dx["DPG"] = np.where((x["DPG"] >= s.GovLim) & (g_ > 0) | (x["DPG"] <= -0.3) & (g_ < 0), 0.0, g_)
+        return dx
+
+    def EFD(s, x):
+        IFD = x["Eqp"]                                                        # FEX argument: KC*IFD/VE (IFD ~ Eqp + (Xd-Xd')id, use state value)
+        return x["VE"] * s.FEX(0.2 * np.maximum(s._ifd, 0) / np.maximum(x["VE"], 1e-6))
+
+    def run(s, tend, record=0.01):
+        C = s.C; n = s.n
+        x = dict(PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
+                 Edpp=np.zeros(s.nu), Eqpp=np.zeros(s.nu), Edp=np.zeros(s.nu), Eqp=np.zeros(s.nu), VA=np.zeros(s.nu), VE=np.ones(s.nu), XF=np.zeros(s.nu))
+        V = np.array([C["Vlf"][b] * np.exp(1j * np.radians(C["Alf"][b])) for b in C["buses"]])
+        s._ifd = np.zeros(s.nu); s.PMH = s.P0.copy(); s.QH = s.Q0.copy(); s.VH = s.V0.copy()
+        V = s.network(x, 0.0, V)
+        out = {k: [] for k in ("t", "V", "Ptie", "Qtie", "P", "Q", "w", "Efd", "DVR", "Pres", "Qres")}
+        t = 0.0; nrec = max(1, int(round(record / s.dt))); k = 0; t0w = time.time()
+        while t < tend - 1e-9:
+            if s.stage == "src" and t >= T_S2M - 1e-12:
+                s.init_machines(x, V); s.stage = "mac"; V = s.network(x, t, V)
+            if not s.held and t >= T_L2N - 1e-12:
+                It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It)
+                s.PMH = x["PMf"].copy(); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.held = True
+            if k % nrec == 0: s.record(out, x, t, V)
+            if s.stage == "mac": s._ifd = x["Eqp"] + (s.Xd - s.Xd1) * s.mcur(x, V[s.ib])[1]
+            d1 = s.deriv(x, t, V)
+            x1 = {kk: x[kk] + s.dt * d1[kk] for kk in x}
+            V1 = s.network(x1, t + s.dt, V)
+            d2 = s.deriv(x1, t + s.dt, V1)
+            x = {kk: x[kk] + 0.5 * s.dt * (d1[kk] + d2[kk]) for kk in x}
+            if s.stage == "mac": x["VE"] = np.maximum(x["VE"], 0.0)
+            V = s.network(x, t + s.dt, V1)
+            t += s.dt; k += 1
+        s.record(out, x, t, V); s.wall = time.time() - t0w
+        return {kk: np.array(v) for kk, v in out.items()}
+
+    def record(s, out, x, t, V):
+        out["t"].append(t); out["V"].append(np.abs(V) * VB)
+        Ifr = (V[s.FR] - s.C["Ef"]) * s.yF; St = V[s.FR] * np.conj(Ifr) * SB
+        out["Ptie"].append(St.real); out["Qtie"].append(St.imag)
+        if s.stage == "src":
+            I_ = s.ysrc * (s.Esrc - V[s.ib]); Se = V[s.ib] * np.conj(I_) * SB
+            out["Efd"].append(np.full(s.nu, np.nan))
+        else:
+            It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It) * s.S
+            out["Efd"].append(s.EFD(x))
+        out["P"].append(Se.real); out["Q"].append(Se.imag); out["w"].append(x["w"].copy()); out["DVR"].append(x["DVR"].copy())
+        idr0 = np.minimum(s.rf * np.clip((t - 0.3) / 1.2, 0, 1), s.rI); Vr = np.abs(V[s.rb]); idr = s.resid(idr0, x["PL"], Vr)
+        out["Pres"].append(Vr * idr * s.rS * SB); out["Qres"].append(-Vr * idr * s.rK * s.rS * SB)      # Q absorbed > 0 (cal_pre convention)
+
+
+def summary(C, o, w0, w1):
+    s = (o["t"] >= w0) & (o["t"] <= w1)
+    es = [i for i, b in enumerate(C["buses"]) if b not in ("PT-N", "PT-S", "PS-PT", "FR", "MA", "MA-B", "Morocco term") and not b.startswith("PS-")]
+    dv = o["V"][s].mean(0) - np.array([C["Vlf"][b] * VB for b in C["buses"]])
+    isu = [i for i, u in enumerate(C["units"]) if u["kind"] == "unit"]
+    f = o["w"][s][:, isu].mean(1) * 50
+    print(f"window {w0:g}-{w1:g} s: ES dV mean {dv[es].mean():+.2f} min {dv[es].min():+.2f} max {dv[es].max():+.2f} kV; "
+          f"tie P {o['Ptie'][s].mean():+.0f} MW Q {o['Qtie'][s].mean():+.0f} Mvar; machines P {o['P'][s][:, isu].sum(1).mean():.0f} "
+          f"Q {o['Q'][s][:, isu].sum(1).mean():+.0f}; RES P {o['Pres'][s].sum(1).mean():.0f} Q abs {o['Qres'][s].sum(1).mean():+.0f}; "
+          f"f {f.mean():.4f} Hz (p-p {1e3 * np.ptp(f):.1f} mHz)")
+    return dv
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("work"); ap.add_argument("--tend", type=float, default=20.0)
+    ap.add_argument("--dt", type=float, default=0.001); ap.add_argument("--out"); ap.add_argument("--set", nargs="*", default=[])
+    ap.add_argument("--init", choices=("state", "lf"), default="state")
+    ap.add_argument("--cf", type=float, default=0.0)      # RES Rf-Cf shunt in the network (test only; 0 = as PSCAD, filter in the loop)
+    ap.add_argument("--src", choices=("stiff", "xd2"), default="stiff")
+    ap.add_argument("--vref", choices=("state", "lf"), default="state")   # exciter VREF from the hand-over state or the load-flow init
+    a = ap.parse_args()
+    C = load_case(a.work)
+    for r in C["res"]: C["shunt"][r["ib"]] += a.cf * r["ycf"]
+    over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
+    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; o = sm.run(a.tend)
+    print(f"{C['tag']}: {a.tend:g} s in {sm.wall:.1f} s wall (dt {a.dt * 1e3:g} ms)" + (f"; overrides {over}" if over else ""))
+    for w in ((4.5, 5.0), (9.5, 10.0), (14.0, 18.0)):
+        if o["t"][-1] >= w[1]: summary(C, o, *w)
+    out = a.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), f"out_{C['tag']}.npz")
+    np.savez_compressed(out, buses=np.array(C["buses"]), units=np.array([u["name"] for u in C["units"]]), res=np.array([r["name"] for r in C["res"]]),
+                        Vlf=np.array([C["Vlf"][b] * VB for b in C["buses"]]), **o)
+    print(out)

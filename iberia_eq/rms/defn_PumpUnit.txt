@@ -1,0 +1,134 @@
+== parameters
+  Sbase             300.0  Rated MVA
+  Vbase              18.0  Rated line-to-line kV
+  VbaseLN    10.392304845413264  Rated RMS line-to-neutral kV
+  Ibase      9.622504486493764  Rated stator current kA
+  H                 3.117  Inertia constant
+  P0                 60.0  Initial active power
+  Q0                  2.4  Initial reactive power
+  V0                  1.0  Initial terminal voltage
+  Ph0                 0.0  Initial rotor angle
+  Vctl                  0  0 = slow AVR (baseline), 1 = fast
+  Tstart              0.5  Exciter release time
+  Pmec                0.2  Mechanical torque, pu (= P0/Sbase)
+  Kgov                0.0  Governor gain = 1/droop (0 = none)
+  Tgov                5.0  Governor-turbine time constant
+  GovLim              0.3  Governor output limit (+/-)
+  KA                400.0  AVR gain KA (excac AC1C KA_1)
+  KF                 0.03  AVR rate feedback KF (KF_1)
+  TF                  1.0  AVR rate feedback TF (TF_1)
+  Ttrip               1e6  Partial trip time (1e6 = never)
+  Ptrip               0.0  Turbine power step at Ttrip, pu of Sbase (negative = loss)
+== components (x, y grid)
+  master:xnode             ( 25, 21) o0 {'Name': 'T'}
+  master:sync_machine      ( 23, 21) o0 {'Nqaxw': '1', 'MM': '1', 'CfRa': '1', 'icTyp': '1', 'Iscl': '1', 'View': '1', 'Term': '3', 'Ts': '0.02', 'Iexc': '1', 'machsw': 'S2M', 'Enab': 'L2N', 'hmult': '1.0', 'sdmftr': '1.0', 'sdmspd': '1.0', 'fldmlt': '1.0', 'IorMVA': '1', 'MVA': 'Sbase', 'Ibase': 'Ibase', 'Vbase': 'VbaseLN', 'VbaseLL': 'Vbase', 'OMO': '314.15926536', 'H': 'H', 'RNeut': '1.0E4', 'Ri': '300.0', 'NOM': '1.0', 'Rs1': '0.002', 'XS1': '0.14', 'XMD0': '1.66', 'R2D': '1.4068E-03', 'X2D': '6.1789E-02', 'R3D': '4.0699E-03', 'X3D': '5.4581E-03', 'XMQ': '1.58', 'R2Q': '1.4145E-02', 'X2Q': '0.32928', 'R3Q': '8.1942E-03', 'X3Q': '9.4199E-02', 'Ra': '0.002', 'Ta': '0.332', 'Xp': '0.130', 'Xd': '1.79', 'Xd_': '0.169', 'Tdo_': '4.3', 'Xd__': '0.135', 'Tdo__': '0.032', 'Gfld': '1.0E+2', 'Xkf': '1.0E+2', 'Xq': '1.71', 'Xq_': '0.228', 'Tqo_': '0.85', 'Xq__': '0.2', 'Tqo__': '0.05', 'AGFC': '1.0', 'X2': '0.5', 'Y2': '0.5', 'X3': '0.8', 'Y3': '0.8', 'X4': '1.0', 'Y4': '1.0', 'X5': '1.2', 'Y5': '1.2', 'X6': '1.5', 'Y6': '1.5', 'X7': '1.8', 'Y7': '1.8', 'X8': '2.2', 'Y8': '2.2', 'X9': '3.2', 'Y9': '3.2', 'X10': '4.2', 'Y10': '4.2', 'Npnts': '10', 'VT': 'V0', 'Pheta': 'Ph0', 'P0': 'P0', 'Q0': 'Q0', 'Trmpv': '0.1', 'Sysfl': '100.0', 'Ptcon': '0.2', 'Theti': '3.141592', 'Spdi': '1.0', 'POut': 'POUT', 'QOut': 'QOUT', 'Theta': 'THETA', 'PQscl': '1', 'InExc': 'InitEx', 'InGov': 'InitGv', 'Mon1': '1', 'Mon2': '1', 'Mon3': '1', 'Mon4': '1', 'Mon5': '1', 'Mon6': '1'}
+  master:excac_2016_2      ( 23, 15) o0 {'TYPE': '1', 'INIT': 'ExInit', 'OVR': '1', 'VFMX': '99', 'TE': '0.80', 'KE': '1.00', 'KC': '0.20', 'KD': '0.38', 'SE1': '0.10', 'VE1': '4.18', 'SE2': '0.03', 'VE2': '3.14', 'UELTo': '2', 'OELTo1': '2', 'OELTo2': '2', 'SCLuTo': '2', 'SCLoTo': '1', 'VUEL': '-1.0E10', 'VOEL': '1.0E10', 'VSCLu': '-1.0E10', 'VSCLo': '1.0E10', 'KA_1': 'KA', 'TA_1': '0.02', 'VAMX_1': '14.5', 'VAMN_1': '-14.5', 'EFMX_1': '6.03', 'EFMN_1': '-5.43', 'KF_1': 'KF', 'TF_1': 'TF', 'KA_2': '400.0', 'TA_2': '0.01', 'VAMX_2': '8.0', 'VAMN_2': '-8.0', 'KB_2': '25.0', 'EFMX_2': '105.', 'EFMN_2': '-95.', 'KF_2': '0.03', 'TF_2': '1.0', 'KH_2': '1.0', 'KL_2': '1', 'VLR_2': '1.0E10', 'KPR_3': '1', 'TDR_3': '1.0', 'VPIDMX_3': '3.2', 'VPIDMN_3': '-3.2', 'KA_3': '45.62', 'TA_3': '0.013', 'VAMX_3': '1.0', 'VAMN_3': '-0.95', 'KR_3': '3.77', 'KF_3': '0.143', 'KN_3': '0.05', 'EFDN_3': '2.36', 'TF_3': '1.0', 'VLV_3': '-1.0E10', 'KLV_3': '1', 'VIMX_4': '10.0', 'VIMN_4': '-10.0', 'TC_4': '1.0', 'TB_4': '10.0', 'KA_4': '200.0', 'TA_4': '0.015', 'VRMX_4': '5.64', 'VRMN_4': '-4.53', 'KA_5': '400.0', 'TA_5': '0.02', 'VAMX_5': '7.3', 'VAMN_5': '-7.3', 'KF_5': '0.03', 'TF1_5': '1.0', 'KA_6': '536.0', 'TK_6': '0.18', 'TA_6': '0.086', 'TC_6': '3.0', 'TB_6': '9.0', 'VAMX_6': '75.', 'VAMN_6': '-75.', 'EFEMX_6': '44.', 'EFEMN_6': '-36.', 'VFLM_6': '19.0', 'KH_6': '92.0', 'VHMX_6': '75.0', 'TH_6': '0.08', 'TJ_6': '0.02', 'KPR_7': '40', 'KIR_7': '5.6', 'TDR_7': '1', 'VRMX_7': '3.2', 'VRMN_7': '-3.2', 'KPA_7': '112', 'VAMX_7': '65.2', 'VAMN_7': '-54', 'KP_7': '1', 'VBMX_7': '999', 'SW1_7': '1', 'KF2_7': '0.08', 'KF3_7': '0.01', 'TF_7': '1.0', 'KPR_8': '80.0', 'KIR_8': '5.0', 'KDR_8': '10.0', 'TDR_8': '0.02', 'VPIDMX_8': '999', 'VPIDMN_8': '-999', 'KA_8': '1.0', 'TA_8': '0.01', 'VRMX_8': '35', 'KP_8': '1', 'VBMX_8': '1.25', 'KPR_9': '10.0', 'KIR_9': '10.0', 'TDR_9': '0.01', 'VPIDMX_9': '1.6', 'KPA_9': '4.0', 'VAMX_9': '0.996', 'VAMN_9': '-0.866', 'KA_9': '20.0', 'TA_9': '0.0018', 'VRMX_9': '19.92', 'VRMN_9': '-17.32', 'VFWMX_9': '10.0', 'SCT_9': '1', 'KP_9': '1', 'VBMX1_9': '100.0', 'KF_9': '0.2', 'TF_9': '0.01', 'KR_10': '600.0', 'TB1_10': '22.5', 'TC1_10': '3.0', 'TB2_10': '0.13', 'TC2_10': '0.9', 'TUB1_10': '22.5', 'TUC1_10': '3.0', 'TUB2_10': '0.13', 'TUC2_10': '0.9', 'TOB1_10': '18', 'TOC1_10': '0.9', 'TOB2_10': '0.1', 'TOC2_10': '0.1', 'VRSMX_10': '20.0', 'VRSMN_10': '-20.0', 'VRMX_10': '40.0', 'VRMN_10': '-35.0', 'SWEXC_10': '1', 'KEXC_10': '1.0', 'TF1_10': '0.1', 'TF2_10': '0.1', 'KVFE_10': '1.0', 'SW1_10': '1', 'KP_10': '1.0', 'VBMX1_10': '1.5', 'VFLM_10': '20.0', 'KE_10': '1.0', 'KPA_11': '30.0', 'TIA_11': '2.0', 'KPU_11': '30.0', 'TIU_11': '2.0', 'KB_11': '3.0', 'TB_11': '0.4', 'KPO_11': '30.0', 'TIO_11': '2.0', 'VRSMX_11': '3.0', 'VRSMN_11': '-3.0', 'VRMX_11': '20.0', 'VRMN_11': '-20.0', 'VAMX_11': '20.0', 'SW1_11': '1', 'KP_11': '1.0', 'VBMX1_11': '1.5'}
+  master:time-sig          ( 15, 41) o0 {}
+  master:upramp            ( 19, 41) o0 {'X1': '2.1', 'X2': '2.11', 'Y2': '1.0', 'COM': 'Up_Ramp_X-fer_Func', 'Dim': '1'}
+  master:datalabel         ( 13, 15) o0 {'Name': 'EFD0ch', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 16, 15) o0 {'Name': 'EFD0ch', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Max': '2.0', 'Min': '-2.0'}
+  master:datalabel         ( 17, 11) o0 {'Name': 'VREFO', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 14, 11) o0 {'Name': 'VREFO', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Max': '2.0', 'Min': '-2.0'}
+  master:datalabel         ( 31, 16) o0 {'Name': 'VIT', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 34, 16) o0 {'Name': 'VIT', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Max': '2.0', 'Min': '-2.0'}
+  master:datalabel         ( 27, 41) o0 {'Name': 'ExInit', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 30, 41) o0 {'Name': 'ExInit', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Max': '2.0', 'Min': '-2.0'}
+  master:datalabel         ( 47, 31) o0 {'Name': 'POUT', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 50, 31) o0 {'Name': 'POUT', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Max': '2.0', 'Min': '-2.0'}
+  master:datalabel         ( 47, 35) o0 {'Name': 'QOUT', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 50, 35) o0 {'Name': 'QOUT', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Max': '2.0', 'Min': '-2.0'}
+  WIRE [(25, 15), (25, 17)]
+  WIRE [(25, 16), (31, 16)]
+  WIRE [(31, 16), (34, 16)]
+  WIRE [(19, 17), (19, 15)]
+  WIRE [(19, 15), (13, 15)]
+  WIRE [(13, 15), (16, 15)]
+  WIRE [(21, 11), (17, 11)]
+  WIRE [(17, 11), (14, 11)]
+  WIRE [(21, 41), (27, 41)]
+  WIRE [(27, 41), (30, 41)]
+  WIRE [(47, 31), (50, 31)]
+  WIRE [(47, 35), (50, 35)]
+  master:sandhdefn         ( 20,  6) o0 {'Iand': '1'}
+  master:datalabel         ( 20,  9) o0 {'Name': 'ExInit', 'animate': 'NONE', 'display': 'CURRENT', 'datatype': 'REAL', 'index': '1'}
+  WIRE [(21, 11), (21, 10), (16, 10), (16, 6), (18, 6)]
+  WIRE [(22, 6), (23, 6), (23, 11)]
+  WIRE [(20, 8), (20, 9)]
+  master:import            ( 48, 90) o0 {'Name': 'Pmec'}
+  master:import            ( 62,  9) o0 {'Name': 'Sbase'}
+  master:import            ( 62, 11) o0 {'Name': 'Vbase'}
+  master:import            ( 62, 13) o0 {'Name': 'VbaseLN'}
+  master:import            ( 62, 15) o0 {'Name': 'Ibase'}
+  master:import            ( 62, 17) o0 {'Name': 'H'}
+  master:import            ( 62, 19) o0 {'Name': 'P0'}
+  master:import            ( 62, 21) o0 {'Name': 'Q0'}
+  master:import            ( 62, 23) o0 {'Name': 'V0'}
+  master:import            ( 62, 25) o0 {'Name': 'Ph0'}
+  master:import            ( 62, 27) o0 {'Name': 'Vctl'}
+  master:import            ( 62, 29) o0 {'Name': 'Tstart'}
+  WIRE [(21, 25), (21, 29)]
+  master:datalabel         ( 17, 29) o0 {'Name': 'Wspd', 'datatype': '2', 'index': '1'}
+  WIRE [(18, 29), (21, 29)]
+  master:pgb               ( 21, 31) o0 {'Name': 'Wspd', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'rad/s', 'Max': '330', 'Min': '300'}
+  WIRE [(17, 29), (18, 29)]
+  master:datalabel         ( 25, 31) o0 {'Name': 'THETA', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 29, 31) o0 {'Name': 'THETA', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'deg', 'Max': '180', 'Min': '-180'}
+  WIRE [(25, 31), (29, 31)]
+  WIRE [(21, 29), (21, 31)]
+  master:datalabel         ( 23, 25) o0 {'Name': 'TMECH', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 34, 48) o0 {'Name': 'Wspd', 'datatype': '2', 'index': '1'}
+  master:gain              ( 36, 48) o0 {'G': '0.0031830988618379', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:sumjct            ( 40, 48) o0 {'DPath': '1', 'Dim': '1', 'D': '-1', 'F': '1'}
+  master:const             ( 38, 52) o0 {'Value': '1', 'Dim': '1'}
+  WIRE [(40, 52), (40, 50)]
+  master:gain              ( 44, 48) o0 {'G': 'Kgov', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:realpole          ( 48, 48) o0 {'Limit': '1', 'COM': 'Real_Pole', 'Dim': '1', 'G': '1', 'T': 'Tgov', 'Max': 'GovLim', 'Min': '-0.3'}
+  master:datalabel         ( 50, 49) o0 {'Name': 'DPGOV', 'datatype': '2', 'index': '1'}
+  WIRE [(50, 48), (50, 49)]
+  master:sumjct            ( 52, 48) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  WIRE [(50, 52), (52, 52), (52, 50)]
+  master:datalabel         ( 54, 48) o0 {'Name': 'TMECH', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 40, 56) o0 {'Name': 'DPGOV', 'datatype': '2', 'index': '1'}
+  WIRE [(40, 56), (44, 56)]
+  master:pgb               ( 44, 56) o0 {'Name': 'DPGOV', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Max': '2.0', 'Min': '-2.0'}
+  master:datalabel         ( 40, 59) o0 {'Name': 'TMECH', 'datatype': '2', 'index': '1'}
+  WIRE [(40, 59), (44, 59)]
+  master:pgb               ( 44, 59) o0 {'Name': 'TMECH', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Max': '2.0', 'Min': '-2.0'}
+  master:import            ( 62, 31) o0 {'Name': 'Kgov'}
+  master:import            ( 62, 33) o0 {'Name': 'Tgov'}
+  master:import            ( 62, 35) o0 {'Name': 'GovLim'}
+  master:import            ( 62, 37) o0 {'Name': 'KA'}
+  master:import            ( 62, 39) o0 {'Name': 'KF'}
+  master:import            ( 62, 41) o0 {'Name': 'TF'}
+  master:time-sig          ( 15, 66) o0 {}
+  master:compare           ( 19, 66) o0 {'X': '2', 'OH': '1', 'Dim': '1'}
+  master:datalabel         ( 21, 66) o0 {'Name': 'S2M', 'datatype': '2', 'index': '1'}
+  master:time-sig          ( 15, 70) o0 {}
+  master:compare           ( 19, 70) o0 {'X': '5', 'OH': '1', 'Dim': '1'}
+  master:datalabel         ( 21, 70) o0 {'Name': 'L2N', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 24, 76) o0 {'Name': 'POUT', 'datatype': '2', 'index': '1'}
+  master:realpole          ( 26, 76) o0 {'COM': 'Real_Pole', 'Dim': '1', 'G': '1', 'T': '0.1', 'Max': '10', 'Min': '-10'}
+  master:sandhdefn         ( 30, 76) o0 {'Iand': '1'}
+  master:datalabel         ( 30, 78) o0 {'Name': 'L2N', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 32, 76) o0 {'Name': 'PMH', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 50, 90) o0 {'Name': 'PMEC0', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 50, 52) o0 {'Name': 'PMT', 'datatype': '2', 'index': '1'}
+  master:time-sig          ( 15, 82) o0 {}
+  master:upramp            ( 19, 82) o0 {'X1': '5.0', 'X2': '7.0', 'Y2': '1.0', 'COM': 'Up_Ramp_X-fer_Func', 'Dim': '1'}
+  master:gain              ( 23, 82) o0 {'G': 'Pmec', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 25, 82) o0 {'Name': 'TRIM', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 28, 86) o0 {'Name': 'PMH', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 30, 88) o0 {'Name': 'TRIM', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 30, 86) o0 {'DPath': '1', 'Dim': '1', 'B': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 32, 86) o0 {'Name': 'PMT', 'datatype': '2', 'index': '1'}
+  master:time-sig          ( 15, 94) o0 {}
+  master:compare           ( 19, 94) o0 {'X': 'Ttrip', 'OH': '1', 'Dim': '1'}
+  master:gain              ( 23, 94) o0 {'G': 'Ptrip', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 25, 94) o0 {'Name': 'PTRP', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 30, 84) o0 {'Name': 'PTRT', 'datatype': '2', 'index': '1'}
+  master:import            ( 40,100) o0 {'Name': 'Ttrip'}
+  master:import            ( 40,104) o0 {'Name': 'Ptrip'}
+  master:sumjct            ( 40,110) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 38,110) o0 {'Name': 'PTRP', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 42,110) o0 {'Name': 'PTRT', 'datatype': '2', 'index': '1'}
+  master:import            ( 38,112) o0 {'Name': 'PLD'}
