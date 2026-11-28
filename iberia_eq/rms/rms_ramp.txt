@@ -1,3 +1,5 @@
 v4d france20: ramp rate 0.05/s from 12 s; peak import before slip -3955 MW at 7.15 s (RES loss then 5498 MW); slip at 8.34 s
 v4d ce_sel: ramp rate 0.05/s from 12 s; peak import before slip -2262 MW at 5.49 s (RES loss then 2669 MW); slip at 11.19 s
 v4d ce_xiw10: ramp rate 0.05/s from 12 s; peak import before slip -2324 MW at 5.44 s (RES loss then 2753 MW); slip at 12.10 s
+v4d ce_infW20: ramp rate 0.05/s from 12 s; peak import before slip -4137 MW at 6.76 s (RES loss then 5116 MW); slip at 7.70 s
+v4d ce_infW60: ramp rate 0.05/s from 12 s; peak import before slip -2802 MW at 5.65 s (RES loss then 4232 MW); slip at 7.31 s

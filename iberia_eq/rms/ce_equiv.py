@@ -18,7 +18,7 @@ from case_v2 import SB, VB, ZB
 
 
 def add_ce(C, S_W=100000.0, H_W=4.0, S_E=100000.0, H_E=4.0, X_IW=20.0, X_EW=60.0, Kgov_W=3.0, Kgov_E=3.0, Tgov=5.0,
-           GovLim=0.03, P_t=500.0, Q_t=320.0, R_frac=0.0, X_inf=0.0):
+           GovLim=0.03, P_t=500.0, Q_t=320.0, R_frac=0.0, X_inf=0.0, inf_at_W=0.0):
     b = C["buses"]; n = len(b); iFR = C["ifr"]
     Y = np.zeros((n + 2, n + 2), complex); Y[:n, :n] = C["Y"]
     sh = np.zeros(n + 2, complex); sh[:n] = C["shunt"]
@@ -40,10 +40,13 @@ def add_ce(C, S_W=100000.0, H_W=4.0, S_E=100000.0, H_E=4.0, X_IW=20.0, X_EW=60.0
     C["units"].append(dict(base, name="CE-East", bus="CEE", ib=iE, S=S_E, H=H_E, P0=0.0, Q0=0.0, V0=abs(VE),
                            Ph0=np.angle(VE), Kgov=Kgov_E))
     if X_inf > 0:                                                    # rest of CE: stiff 50 Hz source behind X_inf at CE-East
-        C["Ef"] = VE; C["ZF"] = (R_frac + 1j) * X_inf / ZB; C["ifr"] = iE
+        if inf_at_W:                                                 # S30 sec 37: rest of CE at CE-West (joint fit candidate)
+            C["Ef"] = VW; C["ZF"] = (R_frac + 1j) * X_inf / ZB; C["ifr"] = iW
+        else:
+            C["Ef"] = VE; C["ZF"] = (R_frac + 1j) * X_inf / ZB; C["ifr"] = iE
     else:
         C["Ef"] = 0.0; C["ZF"] = 1e9                                 # France source removed, no infinite bus
     C["tie"] = (iFR, iW, 1 / zIW)
     C["ce"] = dict(S_W=S_W, H_W=H_W, S_E=S_E, H_E=H_E, X_IW=X_IW, X_EW=X_EW, Kgov_W=Kgov_W, Kgov_E=Kgov_E, Tgov=Tgov,
-                   GovLim=GovLim, P_t=P_t, Q_t=Q_t, R_frac=R_frac, X_inf=X_inf)
+                   GovLim=GovLim, P_t=P_t, Q_t=Q_t, R_frac=R_frac, X_inf=X_inf, inf_at_W=inf_at_W)
     return C

@@ -1544,6 +1544,33 @@ Target ([CA] p.54/105): AC import 4,609 MW at the 90° slip.
 7. **PSCAD** (owner's go): build_v2 `--ce`, a PSS block chain in the SyncUnit definition (gain 0 default), one settle
    plus one ramp to confirm.
 
+**Addendum (same session): rest-of-CE at CE-West.** New `ce_equiv.add_ce(..., inf_at_W=1)` puts the stiff source behind
+X_inf at CEW. With X_EW 120, H_W 1.0, H_E 7.82, no CE damping settings; `ramp_infW*.log`, `modes_infW*.txt`:
+
+| X_inf | import before slip | Iberian inter-area mode |
+|---|---|---|
+| 20 Ω | −4,137 MW | 0.273 Hz, 1.34 % |
+| 60 Ω | −2,802 MW | 0.235 Hz, 1.42 % |
+
+CE-East alone swings at 0.10 Hz.
+
+**Design rule for the joint fit:**
+- With a stiff point near the tie, the Iberian mode frequency and the import limit rise and fall together
+  (f² ∝ Ps / M_Iberia), so 0.20 Hz and 4.6 GW cannot both be met.
+- A far mass only raises the frequency for the same Ps.
+- So the 0.20 Hz mode's weak link must lie east of a heavy western mass (two-mass reading of §33: M_W ≈ 0.71·M_I,
+  M_E ≈ 1.81·M_I), and the 4.6 GW import must come from that western area within seconds.
+- In the ramp, CE-West could give only GovLim 0.03 × 50 GVA = 1.5 GW, with a negative Kgov in the damping setting, so
+  the import was forced through the weak east link.
+
+**Joint fit, next:**
+- CE-West: H_W·S_W ≈ 84 GW s (two-mass ratio), with real primary-control capacity (GovLim ≈ 0.1 on its S, positive
+  Kgov, a few GW/Hz).
+- CE-East behind X_EW: H_E fitted; the rest of CE (stiff) behind X_inf at CE-East.
+- X_IW from the 4,609 MW slip.
+- The negative damping term on CE-East only (not CE-West), so it does not cut the western primary control.
+- Evaluate f ×1 / ×2 / ×3 and the ramp per grid point, in parallel.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
