@@ -53,7 +53,8 @@ for xinf in a.xinf:
         A, iw, kind, H0, spain, res = setup(xew, xinf)
         iW, iE = list(kind).index("ce"), list(kind).index("ce") + 1
         def Hv(p, k=1.0):
-            H = H0.copy(); H[iW], H[iE] = np.exp(p); H[spain] *= k; return H
+            H = H0.copy(); H[iW], H[iE] = np.exp(np.clip(p, np.log(0.5), np.log(200.0)))   # bounded: 0.5-200 s on S each
+            H[spain] *= k; return H
         def cost(p):
             fs = [mode(A, iw, kind, H0, Hv(p, k))[0] for k in (1, 2, 3)]
             return 1e3 if np.any(np.isnan(fs)) else float(np.sum(((np.array(fs) - FT) / 0.01) ** 2))
@@ -62,8 +63,9 @@ for xinf in a.xinf:
             r = minimize(cost, p0, method="Nelder-Mead", options=dict(xatol=1e-3, fatol=1e-4, maxiter=300))
             if best is None or r.fun < best.fun: best = r
         ms = [mode(A, iw, kind, H0, Hv(best.x, k)) for k in (1, 2, 3)]
-        line = (f"X_inf {xinf:5.0f} X_EW {xew:5.0f} ohm: H_W {np.exp(best.x[0]):6.2f} H_E {np.exp(best.x[1]):6.2f} s (S {a.S:.0f} MVA each); "
+        hb = np.exp(np.clip(best.x, np.log(0.5), np.log(200.0)))
+        line = (f"X_inf {xinf:5.0f} X_EW {xew:5.0f} ohm: H_W {hb[0]:6.2f} H_E {hb[1]:6.2f} s (S {a.S:.0f} MVA each); "
                 f"cost {best.fun:.3f}; f {ms[0][0]:.3f}/{ms[1][0]:.3f}/{ms[2][0]:.3f} Hz (0.20/0.18/0.17); "
                 f"damping {ms[0][1]:.2f}/{ms[1][1]:.2f}/{ms[2][1]:.2f} % (0.28/1.21/3.03); Iberian participation {ms[0][2]:.2f}; settle residual {res:.1e}")
-        print(line); out.append(line)
-open(os.path.join(HERE, "rms_cefit.txt"), "a", encoding="utf-8").write(f"== {a.work} X_IW {a.xiw}\n" + "\n".join(out) + "\n")
+        print(line, flush=True); out.append(line)
+        open(os.path.join(HERE, "rms_cefit.txt"), "a", encoding="utf-8").write(f"{a.work} X_IW {a.xiw}: " + line + "\n")

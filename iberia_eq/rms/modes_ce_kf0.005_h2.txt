@@ -1,0 +1,6 @@
+v4d: 350 states, max |dx/dt| at the operating point 1.37e+00 (settled if small); overrides {'KF': 0.005}
+eigenvalues with positive real part: 2 +0.4142+3.509j, +0.4142-3.509j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.098       4.40       -0.0271     CE-East: 0.35 +, CE-West: 0.10 +, G3 Cat nuclear B: 0.06 +, E1 N embedded NW: 0.05 +, Morocco: 0.05 +
+    0.179       2.34       -0.0263     CE-East: 0.64 -, Morocco: 0.03 +, G3 Cat nuclear B: 0.03 +, E1 N embedded NW: 0.03 +, G4 N thermal: 0.03 +
+    0.401      25.63       -0.6682     G3 Cat nuclear B: 0.29 +, G2 Cat nuclear A: 0.17 +, Morocco: 0.09 -, E3 E embedded CAT: 0.07 +, E1 N embedded NW: 0.04 -

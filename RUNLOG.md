@@ -1364,6 +1364,50 @@ Not yet a result: one grid point, no X_inf, no tie check.
    b. One cold settle, one tie step test and one import ramp to confirm the RMS fit.
    c. Open in parallel: the 2 s southern voltage step (§32 item 3; record load and pump currents).
 
+### 34. CE equivalent fitted to the inter-area mode frequencies; the damping knob is on the CE side (2026-11-28, agent: claude-main; 30 min session, RMS only)
+
+**Fit grid** (`rms_cefit.py`, H bounded to 0.5–200 s and each point appended to `iberia_eq/rms/rms_cefit.txt`; seven
+points, run in parallel with 2 BLAS threads each, logs `iberia_eq/rms/cefit_x*_i*.log`; X_IW 20 Ω, S 50,000 MVA per
+CE machine, base case v4d):
+
+| X_inf | X_EW | H_W / H_E [s] | f base / ×2 / ×3 [Hz] | damping [%] | Iberian part. | cost |
+|---|---|---|---|---|---|---|
+| 100 | 120 | 1.00 / 7.82 | 0.200 / 0.179 / 0.171 | 2.38 / 2.40 / 2.44 | 0.48 | 0.008 |
+| 300 | 120 | 1.00 / 5.77 | 0.203 / 0.179 / 0.168 | 1.95 / 1.88 / 1.91 | 0.52 | 0.116 |
+| 100 | 60 | 3.23 / 14.31 | 0.204 / 0.180 / 0.166 | 3.16 / 2.97 / 3.00 | 0.45 | 0.360 |
+| 0 | 60 | 3.39 / 11.43 | 0.205 / 0.180 / 0.164 | 2.68 / 2.37 / 2.36 | 0.45 | 0.596 |
+| 100 | 30 | 5.35 / 53.99 | 0.209 / 0.181 / 0.160 | 4.84 / 4.02 / 3.85 | 0.47 | 1.813 |
+| 0 | 30 (§33) | 5.37 / 53.61 | 0.209 / 0.180 / 0.160 | 4.72 / 3.85 / 3.64 | 0.47 | 1.841 |
+| 300 | 15 | 7.91 / 200 (bound) | 0.229 / 0.196 / 0.172 | 8.20 / 5.83 / 5.06 | 0.46 | 10.9 |
+
+Targets: 0.20 / 0.18 / 0.17 Hz and 0.28 / 1.21 / 3.03 %.
+- **Selected (provisional): X_inf 100 Ω, X_EW 120 Ω, H_W 1.0 s, H_E 7.82 s.** The three frequencies are met within
+  0.001 Hz.
+- H_W sits at the start value 1.0 s: CE-West is a minor mass here (H·S 50 GW s), and the east mass (H·S 391 GW s)
+  sits behind a weak 120 Ω link with the rest of CE behind 100 Ω.
+- Damping is flat at 2.4 %, against the report's level of 0.28 % and its rise with inertia.
+
+**Damping probes:**
+- France infinite bus (v4b, 0.32 Hz mode, `rms_modes.py --set ...`):
+  - KF 0.03 (as built): 1.85 %;
+  - Kiq 0: 1.94 %;
+  - KA 40: 4.29 %;
+  - **KF 0: −0.19 % (unstable).**
+  The Iberian AVR rate feedback sets the damping of the Iberia–France mode.
+- With the selected CE equivalent (`--ce X_inf=100 X_EW=120 H_W=1.0 H_E=7.82 S_W=50000 S_E=50000 --set KF=... --hscale
+  1|2|3`; `modes_ce_kf*_h*.txt`): KF 0.005 / 0.01 / 0.015 gives 2.20–2.46 % at all three inertias. The Iberian KF
+  barely moves the 0.2 Hz mode: its damping sits on the CE side (CE-East speed participation 0.43 / 0.64 / 0.75).
+- **The damping knob is the CE machines' own damping**: their KF, KA, the damper time constants, or a negative-damping
+  term standing for the undamped CE east–west mode. It should be fitted to 0.28 % at base. The rise to 1.21 / 3.03 %
+  with Spanish inertia is the check.
+
+**Next (continues §33's plan):**
+1. Damping: add per-CE-machine overrides to `rms_modes.py` / `ce_equiv.py` (KF, KA, Td02 / Tq02, or a D term in the
+   swing equation if the SyncUnit has none), and fit to 0.28 %. Check ×2 / ×3 and the AC flow sensitivity (Table 4-16).
+2. Refine the grid near X_EW 100–150 Ω and X_inf 50–200 Ω, with H_W free from a start below 1 s.
+3. Then §33 steps 3–7: tie strength with the CE (ramp test, X_IW), frequency response, dispatch, defence plan, and the
+   build_v2 `--ce` option.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
