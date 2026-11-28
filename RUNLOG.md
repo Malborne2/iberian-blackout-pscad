@@ -1912,6 +1912,59 @@ gain cannot fix this honestly.
 
 No further patches until A2 is sourced.
 
+### 45. Exciter / PSS fit in the v5 twin, first pass: no fully stable setting yet (2026-11-28, agent: claude-main; RMS only)
+
+**Owner decision:** exciter and PSS parameters may be chosen by fit, so that the system matches the report and is
+stable like the event; exact unit data is not required. Values are marked [fit].
+
+**Tools:**
+- `rms_excsweep.py`: exciter KA / KF grid for Morocco and the other units, with the CCGT PSS.
+- `rms_pssfit.py`: PSS gain, T2 (T1 refitted to the v5 GEP phase), unit set, Morocco KA; scores only fully stable
+  points.
+- `rms_sim.py`: exciter TA is now a per-unit parameter (`TA`, default 0.02 = TA_1 of the v4 SyncUnit).
+- `rms_modes.py --pssunits` overrides the design's PSS unit list.
+- Outputs in `iberia_eq/rms/sweep/`, `rms_excsweep_stage1.txt`, `rms_pssfit_g1.txt`.
+
+**Results (v5, exact locked equilibrium):**
+1. **Exciter gains alone** (48 points: Morocco KA 10 / 25 / 80 × KF 0.03 / 0.15; other units KA 25 / 80 × KF 0.03 /
+   0.1; CCGT PSS 0 / 15): all unstable. The 0.45 Hz Morocco / CE-West mode stays at −30…−34 %, and Morocco's KA
+   hardly moves it.
+2. **Structural (root-cause method of §42 on v5):**
+   - Iberian and Moroccan AVRs nearly off (KA 0.8): both oscillatory instabilities vanish, leaving one aperiodic
+     eigenvalue +1.92/s.
+   - CE exciters (KA 0.8) or CE governors off: no effect.
+   - So the v5 cause is again the Iberian / Moroccan excitation, as in §42.
+3. **KA × TA** (KA 3 / 6 / 12 / 25 × TA 0.02 / 0.3 / 1.0 on all non-CE units): **the classical trade-off.**
+   - Low gain (KA 3–6): no oscillation, but an aperiodic instability (+1.7…+1.9/s; the under-excited units lose
+     synchronising torque).
+   - High gain: oscillatory instability.
+   - In between: both.
+   - No exciter setting satisfies both, so a PSS is required, as on real high-gain units.
+4. **PSS on all non-nuclear units** (lead–lag 2 × 0.365 / 0.05 s):
+   - Kpss 5–30 stabilises the inter-area mode (+2.1 to +9.2 %, 0.19–0.16 Hz) and lowers the 0.48 Hz mode (σ 1.03 → 0.61;
+     with Morocco in the set → 0.26–0.30).
+   - Kpss ≥ 10 destabilises 2.1–2.6 Hz exciter modes (13–16.5 rad/s), from the lead–lag high-frequency gain.
+5. **PSS fit grid** (36 points: Kpss 5 / 8 / 12 × T2 0.05 / 0.1 / 0.2 × set nn / nnm × Morocco KA 80 / 20): **no fully
+   stable point.** Best trends:
+   - the PSS on Morocco helps the Morocco–Iberia mode most (−25 % at Kpss 5 → −8.6 % at Kpss 12, nnm, Morocco KA 80);
+   - Kpss 12 sets off the 2.1 Hz exciter modes;
+   - the inter-area mode sits at 0.18–0.20 Hz and +0.3…+5 % with the PSS on (target 0.20 Hz, 0.28 %).
+
+**Reading:** the remaining problem is the **Morocco–Iberia mode (≈ 0.48 Hz)**, which the report has as real and ≈ 0.5 Hz
+([FR] §4). Morocco is one 5.6 GVA machine (H 4 s) behind its 15 % transformer and the MA-B cable. Its exciter alone does
+not decide the mode; the structure of the Morocco equivalent probably does: inertia, the link, its governor, and the
+PSS. The PSS high-frequency gain limits how much damping the units can give before the 2 Hz exciter modes go
+unstable.
+
+**Next (RMS only, in order):**
+1. Morocco equivalent: run the root-cause method on the 0.48 Hz mode alone (sensitivities to Morocco H, the MA link X,
+   transformer X, Morocco governor, Morocco KA / TA, PSS on Morocco). Choose the equivalent from the sensitivities;
+   don't sweep blindly.
+2. PSS: add the standard PSS output low-pass / torsional filter (a second-order low-pass around 3–5 Hz), or limit
+   T1/T2 to a lower high-frequency gain, so the 2 Hz exciter modes stay stable at Kpss 10–20. Then refit.
+3. Then the fit targets of V5_DYNAMICS_DESIGN T1–T5, the CE refit, the ramp (T5) and the damping sensitivity checks.
+4. PSCAD only after a fully stable v5 RMS point (owner's go).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

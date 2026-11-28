@@ -40,6 +40,7 @@ if __name__ == "__main__":
     ap.add_argument("--design", default="v4")                         # v5: iberia_eq/V5_DYNAMICS_DESIGN.md via design.py
     ap.add_argument("--eq", choices=("run", "locked"), default="run")  # locked: design.locked_equilibrium (exact equilibrium, sec 44)
     ap.add_argument("--pssp", nargs="*", default=[])                  # PSS parameters for the design's PSS units: key=value
+    ap.add_argument("--pssunits", nargs="*")                          # override the design's PSS unit list (sec 45 fit)
     ap.add_argument("--ceset", nargs="*", default=[])
     ap.add_argument("--uset", nargs="*", default=[])
     ap.add_argument("--kpod", type=float, default=0.4)
@@ -71,7 +72,7 @@ if __name__ == "__main__":
     if a.pssp:
         from design import params as dparams
         Ui = [u["name"] for u in C["units"]]
-        for nm in dparams(a.design)["pss"]["units"]:
+        for nm in (a.pssunits or dparams(a.design)["pss"]["units"]):
             for kv in a.pssp: getattr(sm, kv.split("=")[0])[Ui.index(nm)] = float(kv.split("=")[1])
     if a.eq == "locked":
         from design import locked_equilibrium

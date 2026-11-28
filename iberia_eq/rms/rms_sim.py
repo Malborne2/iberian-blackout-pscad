@@ -57,6 +57,7 @@ class Sim:
         s.Xd, s.Xd1, s.Xd2, s.Xq, s.Xq1, s.Xq2, s.Ra = g("Xd"), g("Xd1"), g("Xd2"), g("Xq"), g("Xq1"), g("Xq2"), g("Ra")
         s.Td01, s.Td02, s.Tq01, s.Tq02 = g("Td01"), g("Td02"), g("Tq01"), g("Tq02")
         gd = lambda k, d: np.array([u.get(k, d) for u in U], float)          # PSS (S30 sec 36; Kpss 0 = no PSS, the PSCAD SyncUnit)
+        s.TA = gd("TA", 0.02)                                                  # S30 sec 45: exciter amplifier time constant (TA_1)
         s.Kpss, s.Tw, s.T1, s.T2, s.T3, s.T4 = gd("Kpss", 0.0), gd("Tw", 10.0), gd("T1", 0.4), gd("T2", 0.05), gd("T3", 0.4), gd("T4", 0.05)
         s.ib = np.array([u["ib"] for u in U]); s.kb = s.S / SB
         n = len(C["buses"]); s.n = n
@@ -239,7 +240,7 @@ class Sim:
         y2 = x["P2"] + s.T3 / s.T4 * (y1 - x["P2"]); dx["P2"] = (y1 - x["P2"]) / s.T4
         vs = np.clip(s.Kpss * y2, -0.1, 0.1)
         vref = s.VREF + ((x["DVR"] + vs) if t >= T_L2N else 0.0)
-        dx["VA"] = (s.KA * (vref - VC - VF) - x["VA"]) / 0.02
+        dx["VA"] = (s.KA * (vref - VC - VF) - x["VA"]) / s.TA              # TA = exciter TA_1 (0.02 s in the v4 SyncUnit)
         dx["VA"] = np.where((x["VA"] >= 14.5) & (dx["VA"] > 0) | (x["VA"] <= -14.5) & (dx["VA"] < 0), 0.0, dx["VA"])
         VR = np.clip(x["VA"], -5.43, 6.03)
         dx["VE"] = (VR - VFE) / 0.8
