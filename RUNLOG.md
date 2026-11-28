@@ -1761,6 +1761,83 @@ Notes:
    the physically correct plant behaviour, but it removes the damping the model relies on today, so it needs the
    damping sources above in the same step.
 
+### 42. Root cause of the swing-mode damping problem: the excitation systems, masked by the constant-current RES (2026-11-28, agent: claude-main; RMS analysis only)
+
+**Owner direction:** find the root cause before adding fixes; no layering of patches, and one design version for the
+dynamics. §36–§41 had added mechanisms one by one: negative CE governor, PSS, RES power loop, and a drafted load
+frequency dependence, which was not applied. All are off-by-default RMS options; none is adopted, and PSCAD is
+unchanged.
+
+**Method** (new `iberia_eq/rms/rms_rootcause.py`, output `iberia_eq/rms/rms_rootcause.txt`; case v4b with the France
+infinite bus, as built):
+1. Settle with the as-built constant-current RES (12 s).
+2. Turn that state into an exact equilibrium of the power-controlled RES (same currents and powers: rf → ID·|V|,
+   IDs = ID, VDFr = |V|, PLAG = P).
+3. Linearise both laws at the same point; participation by state group.
+4. Sensitivity of the tracked unstable eigenvalues to each parameter (+10 % on all Iberian units), run in parallel;
+   then structural tests.
+
+**Results:**
+- As built (constant-current RES): no unstable mode. Same point with power-controlled RES (POD 0.4): **0.555 Hz
+  (σ +0.461/s) and 0.321 Hz (σ +0.397/s)**. With POD 0: σ +0.652 / +0.401.
+- Participation of the unstable modes: rotor angle and speed 0.46–0.65; **field flux E'q plus exciter states
+  0.22–0.33**; RES states 0.01. Largest field/exciter shares: E2 SW SCE, Morocco, G1 Almaraz, G6 CCGT.
+- Sensitivities, Δσ per +10 % (0.32 Hz / 0.55 Hz):
+
+  | parameter | Δσ |
+  |---|---|
+  | Td0' | +0.030 / −0.076 |
+  | KF | +0.019 / −0.068 |
+  | TF | −0.018 / +0.052 |
+  | Xd' | +0.016 / +0.038 |
+  | H | −0.033 / +0.014 |
+  | KA | −0.020 / +0.021 |
+  | Xd | +0.013 / −0.012 |
+  | Kiq, Kdrp, XC, Kgov, KPOD, TC, TVDF | ≤ 0.007 |
+
+  No single parameter is the cause.
+- Structural tests:
+  - **AVR effectively off (KA × 0.01): both modes become stable, σ −0.51/s (0.37 Hz, ≈ 22 %).**
+  - Constant-impedance loads instead of exponential: worse (α = 2: +0.40 on the 0.32 Hz mode; β = 2: +0.74 on the
+    0.55 Hz mode). The exponential loads' strong Q–V law was helping.
+
+**Root cause:**
+- The Iberian units' fast, high-gain excitation (AC1C, KA 80, TA 0.02 s, no PSS), with the units under-excited,
+  gives strong negative damping of the electromechanical modes. This is the classical de Mello–Concordia mechanism.
+- In the as-built model the RES are constant-current sources: P ∝ V on 20.6 GW, from IDREF0 = PSET / ONE. That
+  supplies about 20 points of damping and hides it.
+- The real system had power-controlled plants and PSSs on its high-gain units (CCGTs, [FR] Table 4-12), and was
+  stable but lightly damped (0.28 %).
+
+**PSS check at the power-controlled equilibrium** (all non-nuclear Iberian generators, no phase compensation):
+
+| Kpss | σ at 0.32 Hz | σ at 0.55 Hz |
+|---|---|---|
+| 0 | +0.397 | +0.461 |
+| +5 | +0.229 | +0.575 |
+| +10 | +0.073 | +0.682 |
+| +20 | −0.168 | +0.849 |
+| −10 | +0.697 | +0.253 |
+
+- **With the masking removed the PSS polarity is textbook** for the inter-area mode. The "reversed polarity" of
+  §39–§40 was an artefact of the constant-current RES.
+- The 0.55 Hz mode needs phase compensation: the exciter–field lag passes −90° there (GEP −100…−150° between 0.2 and
+  1 Hz, §40). That is standard lead–lag PSS design.
+
+**Consequences for the design (no change made):**
+1. The as-built model is stable for the wrong reason: the RES P ∝ V law, which also causes the +3.6 % RES P error of
+   §28 and would affect the voltage–power behaviour during the event.
+2. A coherent fix is one design step, not separate patches:
+   - RES power control (IDREF = PSET / VDF);
+   - PSSs designed by GEP phase compensation on the units that have them (CCGTs per the report; the NPPs have none);
+   - the exciter models / gains checked against the type of the real units;
+   - the CE equivalent of §38 and its damping;
+   - then the calibration targets: 0.20 Hz / 0.28 %, the 4,609 MW slip, Tables 4-12…4-16.
+   The temporary test options (negative CE governor gain, RES_CP, RES_QI, the untuned PSS sweep) are retired from the
+   design.
+3. **Next: write the v5 dynamics design document** (each component's intended behaviour, source, parameters, target)
+   for the owner's approval. Then implement it once in RMS, calibrate, and build it in PSCAD.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

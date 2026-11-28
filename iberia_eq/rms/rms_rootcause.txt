@@ -1,0 +1,52 @@
+== base kpod0: KPOD 0.0; constant-current law: 2 unstable (residual 3.9e-02); power-loop law at the same state: residual 3.9e-02; unstable: +0.6523+3.412j (0.543 Hz), +0.4010+2.056j (0.327 Hz)
+   mode +0.6523+3.412j (0.543 Hz): participation by state group: rotor speed 0.24, rotor angle 0.24, field flux E'q 0.20, exciter 0.13, q-axis transient E'd 0.08, AVR rate feedback 0.03, damper E''q 0.02, damper E''d 0.02, load V filter 0.01, RES current 0.01, AVR amplifier 0.01
+     largest exciter/field states: Eqp E2 SW embedded SCE 0.029, Eqp Morocco 0.028, Eqp G1 Almaraz II 0.026, VE E2 SW embedded SCE 0.020, Eqp E2 SW embedded BAD 0.018, VE G1 Almaraz II 0.018
+   mode +0.4010+2.056j (0.327 Hz): participation by state group: rotor speed 0.33, rotor angle 0.32, field flux E'q 0.15, exciter 0.07, q-axis transient E'd 0.04, AVR rate feedback 0.04, governor 0.01
+     largest exciter/field states: Eqp E2 SW embedded SCE 0.017, Eqp G1 Almaraz II 0.015, Eqp Morocco 0.013, Eqp M2 0.011, Eqp E2 SW embedded BAD 0.011, Eqp M1 0.009
+== base kpod04: KPOD 0.4; constant-current law: 0 unstable (residual 1.8e-02); power-loop law at the same state: residual 1.8e-02; unstable: +0.4608+3.485j (0.555 Hz), +0.3966+2.014j (0.321 Hz)
+   mode +0.4608+3.485j (0.555 Hz): participation by state group: rotor speed 0.23, rotor angle 0.23, field flux E'q 0.20, exciter 0.13, q-axis transient E'd 0.08, AVR rate feedback 0.03, damper E''q 0.02, damper E''d 0.02, RES current 0.01, load V filter 0.01, AVR amplifier 0.01
+     largest exciter/field states: Eqp Morocco 0.033, Eqp E2 SW embedded SCE 0.028, Eqp G1 Almaraz II 0.025, VE Morocco 0.020, VE E2 SW embedded SCE 0.019, Eqp G6 SW CCGT 0.018
+   mode +0.3966+2.014j (0.321 Hz): participation by state group: rotor speed 0.33, rotor angle 0.32, field flux E'q 0.15, exciter 0.07, q-axis transient E'd 0.05, AVR rate feedback 0.04, governor 0.01
+     largest exciter/field states: Eqp E2 SW embedded SCE 0.016, Eqp G1 Almaraz II 0.014, Eqp Morocco 0.013, Eqp M2 0.012, Eqp E2 SW embedded BAD 0.010, Eqp M1 0.009
+TF x1.1: tracked +0.3790+2.018j (ref +0.3966+2.014j) d(sigma) -0.0176
+KA x1.1: tracked +0.3771+2.015j (ref +0.3966+2.014j) d(sigma) -0.0195
+Kiq x1.1: tracked +0.3964+2.014j (ref +0.3966+2.014j) d(sigma) -0.0002
+KF x1.1: tracked +0.4156+2.000j (ref +0.3966+2.014j) d(sigma) +0.0190
+KA x1.1: tracked +0.4820+3.578j (ref +0.4608+3.485j) d(sigma) +0.0212
+TF x1.1: tracked +0.5131+3.523j (ref +0.4608+3.485j) d(sigma) +0.0523
+XC x1.1: tracked +0.3974+2.012j (ref +0.3966+2.014j) d(sigma) +0.0008
+KF x1.1: tracked +0.3928+3.456j (ref +0.4608+3.485j) d(sigma) -0.0680
+Kiq x1.1: tracked +0.4610+3.485j (ref +0.4608+3.485j) d(sigma) +0.0002
+Kdrp x1.1: tracked +0.4612+3.484j (ref +0.4608+3.485j) d(sigma) +0.0004
+Kdrp x1.1: tracked +0.3966+2.014j (ref +0.3966+2.014j) d(sigma) +0.0000
+XC x1.1: tracked +0.4581+3.483j (ref +0.4608+3.485j) d(sigma) -0.0027
+Kgov x1.1: tracked +0.4609+3.485j (ref +0.4608+3.485j) d(sigma) +0.0001
+H x1.1: tracked +0.4752+3.444j (ref +0.4608+3.485j) d(sigma) +0.0144
+H x1.1: tracked +0.3633+1.936j (ref +0.3966+2.014j) d(sigma) -0.0333
+Kgov x1.1: tracked +0.3955+2.018j (ref +0.3966+2.014j) d(sigma) -0.0011
+Xd x1.1: tracked +0.4098+1.999j (ref +0.3966+2.014j) d(sigma) +0.0132
+Xd1 x1.1: tracked +0.4128+2.025j (ref +0.3966+2.014j) d(sigma) +0.0162
+KPOD x1.1: tracked +0.4604+3.478j (ref +0.4608+3.485j) d(sigma) -0.0004
+KPOD x1.1: tracked +0.3975+2.013j (ref +0.3966+2.014j) d(sigma) +0.0009
+Xd x1.1: tracked +0.4484+3.464j (ref +0.4608+3.485j) d(sigma) -0.0124
+Td01 x1.1: tracked +0.4266+2.015j (ref +0.3966+2.014j) d(sigma) +0.0300
+Td01 x1.1: tracked +0.3850+3.375j (ref +0.4608+3.485j) d(sigma) -0.0758
+Xd1 x1.1: tracked +0.4985+3.460j (ref +0.4608+3.485j) d(sigma) +0.0377
+TC x1.1: tracked +0.4536+3.478j (ref +0.4608+3.485j) d(sigma) -0.0072
+TVDF x1.1: tracked +0.4582+3.482j (ref +0.4608+3.485j) d(sigma) -0.0026
+TC x1.1: tracked +0.3968+2.012j (ref +0.3966+2.014j) d(sigma) +0.0002
+TVDF x1.1: tracked +0.3967+2.013j (ref +0.3966+2.014j) d(sigma) +0.0001
+ebe x2: tracked +0.4193+2.249j (ref +0.3966+2.014j) d(sigma) +0.0227
+KA x0.01: tracked -0.5081+2.301j (ref +0.3966+2.014j) d(sigma) -0.9047
+KA x0.01: tracked -0.5081+2.301j (ref +0.4608+3.485j) d(sigma) -0.9689
+eal x2: tracked +0.3662+3.507j (ref +0.4608+3.485j) d(sigma) -0.0946
+eal x2: tracked +0.7973+1.709j (ref +0.3966+2.014j) d(sigma) +0.4007
+ebe x2: tracked +1.1975+2.932j (ref +0.4608+3.485j) d(sigma) +0.7367
+KA x1 PSS 5: tracked +0.5754+3.505j (ref +0.4608+3.485j) d(sigma) +0.1146
+KA x1 PSS 5: tracked +0.2293+2.033j (ref +0.3966+2.014j) d(sigma) -0.1673
+KA x1 PSS 10: tracked +0.6821+3.548j (ref +0.4608+3.485j) d(sigma) +0.2213
+KA x1 PSS 20: tracked -0.1681+1.915j (ref +0.3966+2.014j) d(sigma) -0.5647
+KA x1 PSS -10: tracked +0.6969+1.878j (ref +0.3966+2.014j) d(sigma) +0.3003
+KA x1 PSS 10: tracked +0.0732+2.015j (ref +0.3966+2.014j) d(sigma) -0.3234
+KA x1 PSS 20: tracked +0.8488+3.666j (ref +0.4608+3.485j) d(sigma) +0.3880
+KA x1 PSS -10: tracked +0.2526+3.492j (ref +0.4608+3.485j) d(sigma) -0.2082
