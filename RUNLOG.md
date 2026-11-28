@@ -1446,6 +1446,49 @@ Findings:
 - CE primary control (frequency response) must stay realistic after this. If the governor is used for damping,
   carry CE frequency stiffness in X_inf (the stiff rest-of-CE source), not in the CE machines.
 
+### 36. Negative damping on the CE side; the inertia trend needs an Iberian PSS (2026-11-28, agent: claude-main; RMS only)
+
+**Correction to §35 option 2:** a single-lag governor (ΔPm = −K/(1 + sT)·Δω) always adds damping. Negative damping with
+existing SyncUnit blocks therefore needs a small **negative** Kgov with a short Tgov, which acts as a negative
+mechanical D. The common frequency stays anchored by the stiff rest-of-CE source (X_inf).
+
+All runs: CE as §34 (X_inf 100, X_EW 120, H_W 1.0, H_E 7.82, S 50 GVA each) with CE `--ceset Xd2=0.168 Xq2=0.227
+Xq1=1.70 Tq01=5` plus the governor below; v4d, 12 s settle; outputs `iberia_eq/rms/modes_ce_neg_*`, `modes_ce_sel_*`,
+`modes_ce_ka40_*`.
+
+| CE Kgov / Tgov | f | damping | unstable eigenvalues |
+|---|---|---|---|
+| −0.1 / 0.2 s | 0.193 | 0.58 % | 0 |
+| **−0.2 / 0.2 s** | **0.193** | **0.30 %** | 0 |
+| −0.3 / 0.2 s | 0.193 | 0.02 % | 0 |
+| −0.5 / 0.2 s | 0.193 | −0.55 % | 4 (incl. 0.10 Hz, 0.19 Hz) |
+| −0.1 / −0.2 / −0.3 / −0.5 at 1 s | 0.193 | 0.74 / 0.61 / 0.49 / 0.25 % | 0 / 0 / 0 / 2 |
+
+At the selected setting (Kgov −0.2, Tgov 0.2 s), damping 0.30 %, the checks against the report:
+
+| check | model | report |
+|---|---|---|
+| Spanish inertia ×2 / ×3 | 0.174 Hz, 0.19 % / 0.165 Hz, 0.08 % | 0.18 Hz, 1.21 % / 0.17 Hz, 3.03 % |
+| AC flow 300 MW (−200 MW) | 0.42 % | +0.48 points for −192 MW |
+| AC flow 700 MW (+200 MW) | 0.18 % | −0.41 points for +210 MW |
+
+- The base point is met. The flow trend has the right sign at about 1/4 of the size.
+- **The inertia trend is the wrong way:** damping falls with more Spanish inertia; the report rises.
+- Stronger Iberian AVR damping does not fix it. With Iberian KA 40, CE Kgov −0.3 / −0.45 / −0.6 gives 0.10 / −0.31 /
+  −0.73 % at ×1 and −0.21 / −0.56 / −0.91 % at ×3 (unstable).
+
+**Reading:** in the real system, the positive damping of the inter-area mode comes from the Iberian side through the
+CCGT PSSs (Table 4-12: all off costs 1.12 points, to −0.84 %) and is opposed by the lightly damped CE side. With more
+Spanish inertia, Iberia's share of the mode grows, and so does the damping. The model has no PSS on any unit, so its
+Iberian side cannot supply that.
+
+**Next:**
+1. Add a PSS (speed input; washout Tw; two lead-lags; gain Kpss; output to VREF) to the RMS SyncUnit model as an
+   option per unit. Put it on the CCGT units (G6 SW CCGT, G7 E CCGT; the embedded units if needed).
+2. Fit Kpss and CE Kgov together to the base (0.28 %), ×2 / ×3 (1.21 / 3.03 %) and CCGT-PSS-off (−0.84 %).
+3. PSCAD: the SyncUnit has no PSS. Options: a PSS block chain added to the definition (as add_qloop.py did for the Q
+   loop, with default gain 0 = old behaviour), plus the CE governor via instance parameters only.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
