@@ -2828,6 +2828,32 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **Remaining for a full-fidelity cascade (open):** rooftop PV voltage trips in the twin; the defence plans in the twin;
   the out-of-step relay (BRKFR still forced).
 
+### 34. Rooftop PV trips in the twin; double counting with the 317 MW step resolved; cascade snapshot before event 3 (2026-11-30, agent: claude-main)
+- **Owner question:** why is the cascade snapshot at 19.5 s and not just before the cascade?
+  - Answer: the driver ramps are frozen in a snapshot (upramp data from t = 0) and new driver blocks change the build,
+    so a pre-event snapshot buys nothing;
+  - the reruns will change relay thresholds, trip times and defence-plan values (value-only, snapshot-safe);
+  - the first emergent relay trip is event 3 (Granada, 12:32:57 = 31.44 s);
+  - so **rp6i takes its snapshot at 31.0 s** (`batch_s31e.py` updated and restarted). PSCAD takes one snapshot per run
+    (ONLY_ONCE); a second one would need a restart.
+- **`rms_replay.py --pv on`** (default): the rooftop PV logic of build_v2:
+  - per Spanish load bus, MW from `build_<case>.out` (667 MW on 13 buses);
+  - reference = bus V at t0; latched fraction rising with T 0.05 s across +dv0 .. +dv1 kV;
+  - load factor 1 + PV / P_load × fraction; refactor on change;
+  - updated every 10 ms through Sim.stop. `rms_sim.Sim.run` now sets `s.Vcur` before the hook.
+- **Twin replays of v6i** (`sweep/rp_v6i_{c,d,e,f}.log`, `figs/rpcmp_v6i_pv.png`); export at 12:32:56 / 400 kV max / PV
+  tripped by 12:33:15:
+  - c: 317 MW step, no PV — 419 MW / 423.6 kV / 0;
+  - d: 317 MW step + PV band 3..15 kV — **274 MW** / 423.7 kV / 222 MW (double counting: [FR]'s 317 MW and [CA]'s
+    demand rise already contain the distributed-generation loss);
+  - e: PV only (3..15), no step — **830 MW** / 421.8 kV / 62 MW (the step is needed);
+  - **f: 317 MW step + PV band 7..19 kV — 407 MW / 423.6 kV / 43 MW** (report 450 MW, 421.8 kV).
+- **Choice f:**
+  - [FR]'s 317 MW covers the pre-event distributed-generation loss;
+  - the voltage-driven PV trips act from +7 kV, i.e. in the cascade [inf].
+- **`patch_drivers.py --pv-dv0 7`** (default): the 13 PVo_<bus> consts 3/12 → 7/12 (checked old value; tested on a
+  copy). rp6i gets it through the scheduler.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

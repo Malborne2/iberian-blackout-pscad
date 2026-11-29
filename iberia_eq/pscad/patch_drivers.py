@@ -13,6 +13,10 @@ Edits on the Main canvas (the project must not be loaded, skill P12):
   2 new upramp DGR: X1 = t0, X2 = t0 + 0.001, Y2 = dg / psum, input TR (a step at 12:32:00, pro rata on all RES:
     lost embedded generation, as the twin's --dg)
   3 new sumjct RRAMPT = RRAMP + DGR; the three -1 gains whose input label is RRAMP now read RRAMPT (RF_N, RF_S, RF_O)
+  4 rooftop PV band (--pv-dv0 7, width 12 kV): the 13 PVo_<bus> consts 3/12 -> 7/12, so the voltage-driven PV trips act
+    from +7 kV above the bus voltage at 12:32:00; [FR]'s 317 MW step already covers the distributed-generation loss of the
+    pre-event minute. Twin (rms_replay.py --dg 317 --pv-dv 7 19): export 1,490 -> 407 MW at 12:32:56 (report 450), PV
+    43 MW by 12:33:15; with the old band (3..15) the PV trips double-count (export 274 MW).
 Not snapshot-safe for an earlier snapshot of the case (upramp data is kept from t = 0, and the blocks are new): run cold.
 Refuses to apply twice.
 """
@@ -21,7 +25,8 @@ import xml.etree.ElementTree as ET
 G = 18
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--ramp", type=float, default=500.0)
 ap.add_argument("--ramp-end", type=float, default=48.0); ap.add_argument("--dg", type=float, default=317.0); ap.add_argument("--t0", type=float, default=20.0)
-ap.add_argument("--tw", type=float, default=5.0); ap.add_argument("--psum", type=float, default=20590.0); a = ap.parse_args()
+ap.add_argument("--tw", type=float, default=5.0); ap.add_argument("--psum", type=float, default=20590.0)
+ap.add_argument("--pv-dv0", type=float, default=7.0); ap.add_argument("--pv-width", type=float, default=12.0); a = ap.parse_args()
 root = ET.parse(a.pscx).getroot(); main = [d for d in root.iter("Definition") if d.get("name") == "Main"][0]; sch = main.find("schematic")
 us = sch.findall("User"); pv = lambda u: {q.get("name"): q for q in u.iter("param")}
 xy = lambda u: (int(u.get("x")) // G, int(u.get("y")) // G)
@@ -52,4 +57,12 @@ put(up, x0, y0, X1=f"{a.t0:g}", X2=f"{a.t0 + 0.001:g}", Y2=f"{a.dg / a.psum:.6f}
 put(labs[0], x0 - 2, y0, Name="TR"); put(labs[0], x0 + 2, y0, Name="DGR")
 put(sj, x0 + 10, y0); put(labs[0], x0 + 8, y0, Name="RRAMP"); put(labs[0], x0 + 10, y0 + 2, Name="DGR"); put(labs[0], x0 + 12, y0, Name="RRAMPT")
 print(f"DGR step {a.dg:g} MW ({a.dg / a.psum:.6f}) at {a.t0:g} s and RRAMPT = RRAMP + DGR placed at ({x0}, {y0})")
+# 4 rooftop PV band (S31 sec 34): onset dv0 above the bus V held at t0, same width; the PVo_<bus> consts = dv0 / width
+pvo = [u for u in us if u.get("defn") == "master:const" and any((pv(l)["Name"].get("value") or "").startswith("PVo_") for l in lab_at(xy(u)[0] + 2, xy(u)[1]))]
+if len(pvo) != 13: raise SystemExit(f"{len(pvo)} PVo consts (expected 13)")
+for u in pvo:
+    old = float(pv(u)["Value"].get("value"))
+    if abs(old - 3.0 / a.pv_width) > 1e-6: raise SystemExit(f"PVo const {old}, expected 3 / {a.pv_width:g} (band 3..15 kV)")
+    pv(u)["Value"].set("value", f"{a.pv_dv0 / a.pv_width:.6g}")
+print(f"rooftop PV band: +3..+15 kV -> +{a.pv_dv0:g}..+{a.pv_dv0 + a.pv_width:g} kV on 13 buses")
 open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print("written", a.pscx)
