@@ -2260,6 +2260,28 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **Health at 14:00:** the v5b2 release swing peaked at 136 mHz at 6.0 s, the same shape as the faulty v5b, which decayed
   to 22–29 mHz by 12–14 s. v5a2 is at 16.6 mHz at 6.35 s.
 
+### 17. Faulty v5b_20s lost synchronism at 19 s: G1 Almaraz under-excited (artefact); rd_v5b and v5c launched by hand (2026-11-29, agent: claude-main)
+- **v5b_20s** carries the faulty PSS (sec 14). It finished at 19.98 s with a spread of 763.5 mHz over its last 2 s. The
+  `batch_s31.py` gate therefore refused the batch (14:19).
+- **Spread by second:**
+  - 123 mHz at 5–7 s (release swing);
+  - decaying to 32–45 mHz at 11–15 s;
+  - 56–57 mHz at 16–18 s;
+  - 246 mHz at 18–19 s and 764 mHz at 19–20 s.
+- **The machine that leaves is G1 Almaraz II alone:**
+  - +28 mHz at 17.0 s, +258 at 19.0, +575 at 19.2, then a slip;
+  - the two CE machines and the other Iberian units stay together;
+  - its reactive power: −535 Mvar at 4.5 s, −764 at 8 s, −944 at 12 s, −1103 at 16 s, −1229 at 17.5 s;
+  - this is steady-state (under-excitation) loss of synchronism of the slow nuclear exciter (KA 10, TA 1.0, no PSS);
+  - it is driven by the PSS units' VREF + 0.1 (the faulty PSS), which pushes the 400 kV voltage up.
+- **The RMS twin of v5b (`out_v5b.npz`) has G1 at −43 Mvar.**
+  - Verdict: an artefact of the faulty PSS, not of the v5 design.
+  - To check on v5b2: G1 / G2 / G3 Q. Also check the nuclear P: the faulty v5b has 380 / 846 / 1345 MW against RMS
+    657 / 1020 / 1790 MW (either the high voltage or the unit labels in pscad_ref; check on v5b2).
+- **`batch_s31.py`** gets `--gate <tag>` (default v5b_20s, the old behaviour) and `--no-gate`.
+- **Launched with `--no-gate` at 14:21:** rd_v5b_20s (CPU 4) and v5c_20s (CPU 6), in parallel with v5b2 (valid).
+  `batch_s31b.py` (pm_v5c) and `batch_s31c.py` (rp5c) keep waiting on v5c_20s.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
