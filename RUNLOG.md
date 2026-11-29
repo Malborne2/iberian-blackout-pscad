@@ -2231,6 +2231,36 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - `batch_s31b.py` (background): after v5c_20s, if stable with its snapshot, launches **pm_v5c** (the v5 pre-event minute,
   18 → 35.5 s, snapshot at 35.0 s = the start of the 1:1 cascade runs).
 
+### 16. Cascade preparation: the first v5 cascade case and its scheduler (2026-11-29, agent: claude-main)
+- **Correction to sec 15 (start point of the cascade runs):**
+  - event 3 (Granada, 12:32:57.22) is at model 31.44 s on the replay map (t0 20 s, report 0–76 s compressed 5×);
+  - so a cascade with emergent RES OV trips cannot start from pm_v5c.snp (35.0 s);
+  - pm_v5c stays as the relay-free twin (the pre-event minute), and its 35.0 s snapshot is kept for 1:1 reruns of the
+    late phase only.
+- **`make_replay.py`** gets `--pre a,b`, the pre-event voltage window of the settle run. The default stays 26,28 (the v2
+  replay). For v5 use `--t0 20 --tw 5 --pre 18.5,20`, i.e. the 1.5 s before 12:32:00. Its header line now names `--src`.
+- **Dry test** (`make_replay.py tst_rp5 --settle v5a_12s --src C:\PSCAD_work\v5c --t0 20 --tw 5 --pre 10,12 --relays
+  --nuclear`, folder deleted afterwards):
+  - all 11 relay plants and 3 nuclear units were matched in v5c (P0 1045 / 660 / 1692; the CE units P0 −795 / 0 do not
+    clash);
+  - nuclear Ttrip 41.902 / 42.715 / 42.790 s;
+  - the thresholds came out at 1.25–1.33 pu because v5a carries the faulty PSS (sec 14), so the values are not usable,
+    only the chain is tested.
+- **`replay_fig.py`** gets `--tw` and `--xlim`. It now uses the same inverse time map RT() as `fidelity_v2.py`; before,
+  it plotted `t − t0`, wrong in the compressed phase. The default (`--tw 1`) is unchanged; regression tested on
+  rp_forced. `fidelity_v2.py` already maps with `--tw`; use `--t0 20 --tw 5 --build build_v5c.out` for v5.
+- **`batch_s31c.py`** (background, started 14:05):
+  - after v5c_20s, if stable with its snapshot, runs `make_replay.py rp5c --settle v5c_20s --src C:\PSCAD_work\v5c --t0 20
+    --tw 5 --pre 18.5,20 --relays --nuclear`;
+  - then launches **rp5c** from the v5c 18 s snapshot to 44.5 s (12:33:29.3), snapshot at 31.0 s (12:32:55, before
+    event 3), CPU 2;
+  - this is the first v5 cascade run;
+  - BRKFR is forced at 40.735 s (12:33:21.535) and the HVDC block at 43.160 s, both already in v5c;
+  - the relay and nuclear edits are value-only, so the v5c snapshot stays valid (skill P10.4).
+- **Health at 14:00:** the v5b2 release swing peaked at 136 mHz at 6.0 s, the same shape as the faulty v5b, which decayed
+  to 22–29 mHz by 12–14 s. v5a2 is at 16.6 mHz at 6.35 s.
+
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

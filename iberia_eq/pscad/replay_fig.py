@@ -1,6 +1,6 @@
 r"""Replay figure of a v2 replay run against the report targets (S30 sec 19). Report clock: t0 = 30 s = 12:32:00.
 
-usage: python iberia_eq\pscad\replay_fig.py <tag> [<tag2> ...] [--t0 30]
+usage: python iberia_eq\pscad\replay_fig.py <tag> [<tag2> ...] [--t0 30] [--tw 1] [--xlim a,b]
 Writes iberia_eq\pscad\figs\replay_<tag>[_vs_...].png with panels:
   1 France tie: AC (multimeter PFR, + = export) and total = AC + 1,000 MW HVDC x MHV; [CA] p.104 targets
     (≈1,500 MW total at 12:32:00, ≈450 just before event 3, ≈0 after it) and the 12:33:19.62 AC import peak 4,609 MW;
@@ -17,11 +17,15 @@ from pmu import pmu
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ap = argparse.ArgumentParser(); ap.add_argument("tags", nargs="+"); ap.add_argument("--t0", type=float, default=30.0); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("tags", nargs="+"); ap.add_argument("--t0", type=float, default=30.0)
+ap.add_argument("--tw", type=float, default=1.0, help="report 0-76 s compressed TW times in model time (v5 replay: --t0 20 --tw 5)")
+ap.add_argument("--xlim", default=None, help="report-time window a,b"); a = ap.parse_args()
+TC = 76.0                                                                    # same inverse time map as fidelity_v2.py RT()
+def RT(m): m = np.asarray(m, dtype=float); return np.where(m < a.t0 + TC / a.tw, (m - a.t0) * a.tw, TC + (m - a.t0 - TC / a.tw))
 cols = plt.get_cmap("tab10")
 fig, ax = plt.subplots(4, 1, figsize=(12, 14), sharex=True)
 for j, tag in enumerate(a.tags):
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tag), "v2"); tr = t - a.t0; col = cols(j)
+    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tag), "v2"); tr = RT(t); col = cols(j)
     def g(n): return next((c[k] for k in c if k == n or k.endswith(":" + n)), None)
     pfr, mhv = g("PFR"), g("MHV")
     if pfr is not None:
@@ -50,7 +54,8 @@ ax[1].plot([57.2, 76.0, 76.9, 77.6, 78.4], [421.8, 427.8, 432.7, 435.6, 441.6], 
 ax[1].set_ylabel("400 kV bus |V| [kV]\n(PMU 3-cycle)"); ax[1].legend(fontsize=7, ncol=2); ax[1].set_ylim(380, 470)
 for f_ in (49.8, 49.5, 49.3, 49.0, 48.0): ax[2].axhline(f_, color="gray", lw=0.5, ls=":")
 ax[2].set_ylabel("frequency [Hz]"); ax[2].legend(fontsize=7)
-ax[3].set_ylabel("control signals"); ax[3].legend(fontsize=7, ncol=3); ax[3].set_xlabel("report time [s after 12:32:00]  (t0 = %g s model time)" % a.t0)
+ax[3].set_ylabel("control signals"); ax[3].legend(fontsize=7, ncol=3); ax[3].set_xlabel("report time [s after 12:32:00]  (t0 = %g s model time, 0-76 s compressed %gx)" % (a.t0, a.tw))
+if a.xlim: ax[3].set_xlim(*(float(x) for x in a.xlim.split(",")))
 for a_ in ax:
     a_.grid(alpha=0.3); a_.axvline(57.22, color="red", lw=0.6, ls="--")
 ax[0].text(57.5, ax[0].get_ylim()[1] * 0.9, "event 3 Granada 12:32:57.22", color="red", fontsize=7)

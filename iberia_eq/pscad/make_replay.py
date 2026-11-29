@@ -4,7 +4,7 @@ usage: python iberia_eq\pscad\make_replay.py <name> --settle rp_settle30 [--rela
 Copies C:\PSCAD_work\v2sld_r\v2.pscx to C:\PSCAD_work\<name>\ and applies:
   --nuclear : SyncUnit Ttrip/Ptrip for the trips of Table 3-1 41a/41c/46 (t0 + report seconds; torque removed);
   --relays  : RES OV relays of the plants named in Table 3-3 (design change B, V2_BUS_UNIT_LIST §3A):
-              threshold = model pre-event bus V (PMU mean 26-28 s of the settle run)
+              threshold = model pre-event bus V (PMU mean over --pre, default 26-28 s, of the settle run)
                           + (report V at trip - report pre-event V at that substation, Fig 2-4 SCADA 12:32:00)
               measured at the POI (MeasSide 1), Trel 0.05 s (measurement filter, RUNLOG S30 sec 17), Tt1 0.1 s;
               Granada (event 3, 220 kV-side instantaneous OV of the evacuation transformer) Tt1 0.02 s.
@@ -20,13 +20,14 @@ from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--settle", required=True)
 ap.add_argument("--relays", action="store_true"); ap.add_argument("--nuclear", action="store_true")
 ap.add_argument("--src", default=r"C:\PSCAD_work\v2sld_r"); ap.add_argument("--t0", type=float, default=30.0); ap.add_argument("--tw", type=float, default=5.0)
-a = ap.parse_args()
+ap.add_argument("--pre", default="26,28", help="pre-event voltage window of the settle run [s] (v5: 18.5,20 with --t0 20)")
+a = ap.parse_args(); PRE = tuple(float(x) for x in a.pre.split(","))
 T0, TW, TC = a.t0, a.tw, 76.0                                    # same time map as build_v2 --replay (S30 sec 21)
 def MT(r): return T0 + r / TW if r < TC else T0 + TC / TW + (r - TC)
 DST = os.path.join(r"C:\PSCAD_work", a.name); os.makedirs(DST, exist_ok=True); PSCX = os.path.join(DST, "v2.pscx")
 shutil.copy(os.path.join(a.src, "v2.pscx"), PSCX); rep = open(os.path.join(DST, "replay_settings.txt"), "w")
 def R(*x): print(*x); print(*x, file=rep)
-R(f"variant {a.name} from C:\\PSCAD_work\\v2sld_r, settle {a.settle}, t0 = {T0} s = 12:32:00")
+R(f"variant {a.name} from {a.src}, settle {a.settle} (pre-event window {PRE[0]}-{PRE[1]} s), t0 = {T0} s = 12:32:00, tw {TW}")
 def sup(defn, match, sets):
     r = subprocess.run([sys.executable, os.path.join(HERE, "set_unit_params.py"), "--pscx", PSCX, "--defn", defn, "--match", *match, "--set", *sets],
                        capture_output=True, text=True); R("  " + (r.stdout.strip() or r.stderr.strip()))
@@ -37,7 +38,7 @@ if a.nuclear:                       # Table 3-1: 41a 12:33:22.702 1,045 MW; 41c 
 if a.relays:
     t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.settle), "v2")
     def vpre(b):
-        r = pmu(t, *(c[f"V_{b}[{k}]"] for k in (1, 2, 3)), cycles=3); w = (r["t"] >= 26) & (r["t"] <= 28); return float(r["V"][w].mean())
+        r = pmu(t, *(c[f"V_{b}[{k}]"] for k in (1, 2, 3)), cycles=3); w = (r["t"] >= PRE[0]) & (r["t"] <= PRE[1]); return float(r["V"][w].mean())
     # plant (Sbase in the case) : (model bus, report V at trip [kV, 400 kV equiv.], report pre-event V [kV], event, Tt1)
     # 220 kV readings are converted at their own pu (V/220 * 400); pre-event SCADA values from SOURCES §5 (Fig 2-4)
     PL = {"394.44": ("GRA", 417.9, 409.0, "3 TS1-Granada", 0.02),
