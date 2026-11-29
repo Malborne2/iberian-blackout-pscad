@@ -473,6 +473,22 @@ paths. To be re-checked against Fig 2-55 (Spain–France exchange, p.~64) and Fi
   ≈ 0 after it. So **[FR] Fig 2-22's ≈ 1,175 MW is a point inside a 1,000 MW ramp**, and the "ES→FR at 12:32" target
   depends on the instant chosen.
 
+### 12.1b Pre-event minute drivers used from S31 sec 33 (2026-11-30, agent: claude-main) — **exact (FR), used**
+- [FR] p.13: "From 12:32:00 to 12:32:48, concurrent with the voltage rise ..., the active power output of large Renewable
+  Energy Sources (RES) generators (higher than 5 MW) in Spain decreased by **approximately 500 MW**. The RES power plants
+  maintained a fixed power factor". Separately: "Between 12:32:00 and 12:32:57, **208 MW** of identified distributed wind
+  and solar generating units ... fast downwards change of operating point" (events 2a/2b, [FR] p.122).
+- [FR] p.14, Fig 1-8: "**317 MW net load increase assumed at 12:32:00**".
+- Used in the replay drivers (`iberia_eq/pscad/patch_drivers.py`, `iberia_eq/rms/rms_replay.py --ramp 500 --ramp-end 48
+  --dg 317`):
+  - RES ramp 500 MW pro rata over 12:32:00–12:32:48;
+  - events 2a/2b steps unchanged (208 MW);
+  - a 317 MW step at 12:32:00, as a pro-rata RES reduction (lost embedded generation, a "net load" increase) [inf: form].
+- **Split differs from [CA]** (§12.1: about 480 MW renewables including the 208 MW, about 550 MW demand rise including the
+  317 MW and the voltage dependence of load). Totals agree: [FR] 500 + 208 + 317 = 1,025 MW, [CA] 1,030 MW.
+  [FR] is the reference (AGENTS.md §1).
+- Replaces the earlier 270 MW over 57 s ([CA] p.88 less 2a/2b, §12.1) in the v6 cascade cases.
+
 ### 12.2 Trip mechanism at the collector substations — **adds**
 - [CA] p.90–93, Granada (event 3): instantaneous overvoltage protection on the 220 kV side of the 400/220 kV
   autotransformer of the common evacuation infrastructure (ICE). Setting 70 V × 2,000 × √3 = 242.5 kV (110 %).
