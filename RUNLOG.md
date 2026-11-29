@@ -2432,6 +2432,42 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - planned: from the v5c_q2 18 s snapshot (if v5c_q2 passes), a step that excites the nuclear mode (G3 Ptrip step of
     about −0.05 pu at 18.5 s, value-only), 18 → 24 s, against the twin with the same event.
 
+### 22. h2nuc result: twin and PSCAD agree after two twin fixes (2026-11-29, agent: claude-main)
+- **PSCAD h2nuc_12s** (v5a2 + nuclear KA 80 / TA 0.02, one q damper):
+  - auto-stopped at 8.45 s (spread 648 mHz);
+  - spread 6 / 19 / 26 / 45 / 78 / 139 / 355 mHz per 0.5 s over 5.0–8.0 s;
+  - G1 1.15 Hz σ +1.33/s, G3 1.09 Hz σ +1.13/s.
+  - The auto-stop does not copy outputs; copied by hand from `C:\PSCAD_work\h2nuc\v2.gf81_x86` (v2.infx, v2_*.out) to
+    `v2_runs\h2nuc_12s`.
+- **Twin, first prediction (sec 18/19, `modes_nq1_nucfast.txt`) was wrong:**
+  - it was linearised at the end of the time settle (`--eq run`) of an unstable system, which gives real eigenvalues up to
+    +2.9/s at a meaningless point;
+  - **rule:** eigenvalues of a possibly unstable case only with `--eq locked` (exact equilibrium);
+  - `rms_robust.py` already uses it.
+- **Twin, second fault:**
+  - `design.apply_design_case` silently overwrote the case's instance values with the design's unit_params; the twin of
+    case h2nuc ran the nuclear units at KA 10 / TA 1.0 and gave exactly the v5a2 result;
+  - fix: every design unit parameter is compared with the case's published instance value (KA, ExTA, PSSK, PSST1–4,
+    PSSTw, MTq01, KF, TF); differences are printed as `TWIN DESIGN != CASE` and kept in C["design_vs_case"];
+  - checked: v5c_q2 against v5 has 0 differences (its prediction stands); h2nuc against v5fr flags the six nuclear
+    values.
+- **`rms_modes.py`:** new block listing every unstable eigenvalue with its top state participations. The table keeps only
+  modes with ≥ 10 % speed participation, which hides control modes.
+- **Corrected twin (`--eq locked`, nuclear KA 80 / TA 0.02 set by `--uset`, `sweep/modes_h2nuc_states.txt`):** one unstable
+  pair, 1.071 Hz σ +1.76/s.
+- **Twin against PSCAD, one-q-damper cases:**
+
+  | case | twin | PSCAD |
+  |---|---|---|
+  | v5a2 | 0.99 Hz σ +1.44 | 1.02–1.04 Hz σ +0.85…+1.00 |
+  | h2nuc | 1.07 Hz σ +1.76 | 1.09–1.15 Hz σ +1.13…+1.33 |
+  | h3cc | stable, 1.03 Hz 10.7 % | stable, 0.90–0.98 Hz (damping not measurable, sec 21) |
+
+  - Frequency within 5–10 %. The growth rate is about 0.4–0.6/s too high in the twin, i.e. the twin is conservative
+    for this mode.
+  - Damping margin for design: a twin damping that is positive by more than σ 0.6/s on that mode (about 10 % at 1 Hz)
+    is safe on this evidence. Smaller margins need the v5c_q2 comparison (6th order) and a ring-down.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

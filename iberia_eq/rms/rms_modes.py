@@ -102,5 +102,15 @@ if __name__ == "__main__":
         z = -l.real / abs(l) * 100
         lines.append(f"   {fr[k]:6.3f}   {z:8.2f}      {l.real:+8.4f}     " +
                      ", ".join(f"{U[int(names[iw[i]][2:-1])]}: {pw[i] / pw.sum():.2f} {'+' if sg[i] > 0 else '-'}" for i in top))
+    if unstable:                                                         # S31 sec 22: every unstable eigenvalue with its top states
+        lines.append("unstable eigenvalues, top state participations (state[unit index] = unit name):")
+        def sname(nm):
+            k_, i_ = nm[:-1].split("[") if nm.endswith("]") else (nm, None)
+            return f"{k_}[{U[int(i_)]}]" if i_ is not None and k_ not in ("VF", "THF", "VDFr", "IDs", "PL") and int(i_) < len(U) else nm
+        for k in np.argsort(-lam.real):
+            l = lam[k]
+            if l.real <= 1e-6 or l.imag < 0: continue
+            pf = np.abs(R[:, k] * L[k, :]); pf = pf / pf.sum(); top = np.argsort(-pf)[:6]
+            lines.append(f"   {l.real:+.4f}{l.imag:+.3f}j ({abs(l.imag) / 2 / np.pi:.3f} Hz): " + ", ".join(f"{sname(names[i])} {pf[i]:.2f}" for i in top))
     txt = "\n".join(lines); print(txt)
     open(a.out or os.path.join(HERE, f"modes_{C['tag']}.txt"), "w", encoding="utf-8").write(txt + "\n")

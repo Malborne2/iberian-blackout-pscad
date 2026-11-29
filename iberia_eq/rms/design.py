@@ -26,9 +26,27 @@ def apply_design_case(C, design):
     if P.get("ce"):
         from ce_equiv import add_ce
         add_ce(C, **{k: v for k, v in P["ce"].items() if not k.startswith("_")})
+    # S31 sec 22: the design file must describe the case, not silently override it. Each design unit parameter is
+    # compared with the case's instance value (published SyncUnit / PumpUnit parameters); differences are printed as
+    # TWIN DESIGN != CASE and kept in C["design_vs_case"]. The design value is used (design studies), but a twin result
+    # is valid for that PSCAD case only if the list is empty (V5_DYNAMICS_DESIGN.md sec 5.0 rule 1).
+    PUB = dict(KA="KA", TA="ExTA", Kpss="PSSK", T1="PSST1", T2="PSST2", T3="PSST3", T4="PSST4", Tw="PSSTw", Tq01="MTq01",
+               KF="KF", TF="TF")
+    diff = C.setdefault("design_vs_case", [])
     for nm, kv in P.get("unit_params", {}).items():
         for u in C["units"]:
-            if u["name"] == nm: u.update(kv)
+            if u["name"] != nm: continue
+            prm = u.get("prm", {})
+            for k, v in kv.items():
+                pk = PUB.get(k)
+                if pk is None or pk not in prm or prm[pk] in ("", None): continue
+                try: cv = float(prm[pk])
+                except ValueError: continue
+                if abs(cv - float(v)) > 1e-9 * max(1.0, abs(cv)):
+                    diff.append(f"{nm} {k}: design {v} != case {pk} {cv}")
+            u.update(kv)
+    import sys as _s
+    for d in diff: print(f"TWIN DESIGN != CASE ({C.get('tag')}): {d}", file=_s.stderr)
     return C
 
 
