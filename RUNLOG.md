@@ -2739,6 +2739,45 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
     on the inter-area mode) measures it;
   - the next design step uses that bias and is not a further blind search.
 
+### 32. Windows restart mid-batch; resume; first calibration results (2026-11-30, agent: claude-main)
+- **A Windows update restarted the machine during the batch.** State found:
+  - v6g_20s and v6e_20s complete (5,647 / 5,564 s wall);
+  - v6gns_20s "stopped unexpectedly" at 19.58 s, with outputs copied by the new fail path;
+  - v6gem stopped at 18.73 s, v5cg at 12.06 s, v6h at 12.00 s, v6i at 10.45 s, all without outputs copied;
+  - snapshots at 11.5 s exist for v6gem, v5cg and v6h; none for v6i.
+- **Recovery:**
+  - partial outputs moved from each build folder to `v2_runs\<tag>_20s` (a restart deletes the build folder's samples);
+  - snapshots copied next to the run.log (SnapTime 11.5);
+  - v6gns (19.6 s) and v6gem (18.7 s) are kept as they are; their ring-down windows are long enough;
+  - restarted under new tags, so the 0–12 s data stays:
+    - `run_v2.py v5cg_r20s --work C:\PSCAD_work\v5cg --from C:\PSCAD_work\v2_runs\v5cg_20s\v5cg_20s.snp --dur 20 --affinity 2`;
+    - `run_v2.py v6h_r20s --work C:\PSCAD_work\v6h --from C:\PSCAD_work\v2_runs\v6h_20s\v6h_20s.snp --dur 20 --affinity 4`;
+    - `run_v2.py v6i_b20s --work C:\PSCAD_work\v6i --dur 20 --snap 11.5 --affinity 0` (cold);
+  - both snapshot restarts resumed at 11.5 s.
+- **Pre-release balance check:** all 7 runs OK (19 units each); the governor gate works.
+- **Inter-area ring-down after the HVDC block** (`rms_ringdown.py <tag> out_<tag>_rd.npz --t0 12 --sig ptie`):
+
+  | case | PSCAD | twin |
+  |---|---|---|
+  | v6g | 0.208 Hz 3.11 % | 0.214 Hz 2.76 % |
+  | v6e | 0.201 Hz −7.75 % | 0.216 Hz 2.47 % |
+  | v6gns | 0.188 Hz 4.40 % | 0.187 Hz 8.58 % |
+  | v6gem | 0.219 Hz 4.17 % | 0.213 Hz −0.14 % |
+
+  - Frequency within 0–7 %.
+  - The damping from these 8 s one-mode fits scatters by ±5 points. The signals carry the 0.6 Hz mode as well; fit rms
+    is 9–12 % of p-p. Not usable as a damping calibration.
+- **0.6 Hz north mode** (new `iberia_eq/rms/fit_band_mode.py`: E1 NW + G4 + M1 + E2 SCE speeds against the system
+  mean, band 0.45–0.75 Hz, Hilbert envelope; `figs/band_v6g_20s_v6e_20s_v6gns_20s_v6gem_20s.png`):
+  - **PSCAD keeps the mode bounded at 5–10 mHz over 5–20 s in all four designs**, including v6e (twin σ +0.166);
+  - the twin grows slightly before the event and answers the HVDC block with about 2× the amplitude;
+  - frequencies: PSCAD 0.61–0.69 Hz, twin 0.57–0.68 Hz;
+  - the window fits are dominated by transients and filter edges; the twin's own series gives +0.5 / −0.6 against its
+    eigenvalue +0.07, so they are not σ;
+  - same-metric comparison before the event: PSCAD +0.08 … +0.26, twin +0.46 … +0.58;
+  - **reading: the twin is pessimistic on this mode by about 0.3/s**, the same direction as the one-damper cases (sec 22).
+    v6i (twin +0.37 %) should then have margin in PSCAD. To be confirmed with v6h / v6i.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
