@@ -19,6 +19,7 @@ from pmu import pmu
 
 ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--settle", required=True)
 ap.add_argument("--relays", action="store_true"); ap.add_argument("--nuclear", action="store_true")
+ap.add_argument("--agg", help="zone-aggregate OV stages dV2:share2:dV3:share3 (kV, pu of plant; S31 sec 39), e.g. 30:0.02:46:0.12")
 ap.add_argument("--src", default=r"C:\PSCAD_work\v2sld_r"); ap.add_argument("--t0", type=float, default=30.0); ap.add_argument("--tw", type=float, default=5.0)
 ap.add_argument("--pre", default="26,28", help="pre-event voltage window of the settle run [s] (v5: 18.5,20 with --t0 20)")
 a = ap.parse_args(); PRE = tuple(float(x) for x in a.pre.split(","))
@@ -56,4 +57,17 @@ if a.relays:
         vm = vpre(bus); thr = vm + (vtrip - vrep)
         R(f"  relay {ev:42s} bus {bus:7s} model pre {vm:6.1f} kV + ({vtrip:6.1f} - {vrep:6.1f}) = {thr:6.1f} kV = {thr / 400:.4f} pu, Tt1 {tt}")
         sup("RES_Plant", [f"Sbase={sb}"], [f"Vt1={thr / 400:.4f}", f"Tt1={tt}", "MeasSide=1", "Trel=0.05", "Nsub=1", "Share1=1.0"])
+if a.agg:                           # S31 sec 39: the Table 3-1 losses not on the 11 named plants (events 5a3, 5b2-4, 6a1/2/5/6/9,
+    # 8a, 8b: about 1.7 GW), pro rata on the southern zone aggregates; stage thresholds relative to the bus's own pre-event V
+    # (VDF of a plant follows its POI bus voltage in pu: v6i_b20s GRA plants VD 1.0355 = GRA 414.2 kV); stage 1 stays parked
+    if not a.relays: t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.settle), "v2")
+    def vpre2(b):
+        r = pmu(t, *(c[f"V_{b}[{k}]"] for k in (1, 2, 3)), cycles=3); w = (r["t"] >= PRE[0]) & (r["t"] <= PRE[1]); return float(r["V"][w].mean())
+    d2, s2, d3, s3 = (float(x) for x in a.agg.split(":"))
+    AG = {"1902.22": "WAN", "1536.67": "BAD", "1541.67": "CAC", "3988.89": "SCE", "1421.11": "GRA", "1497.78": "SE"}
+    for sb, bus in AG.items():
+        vm = vpre2(bus)
+        R(f"  aggregate Sbase {sb:8s} bus {bus:4s} pre {vm:6.1f} kV: stage 2 {s2:.0%} at {vm + d2:6.1f} kV, stage 3 {s3:.0%} at {vm + d3:6.1f} kV, Tt 0.1 s")
+        sup("RES_Plant", [f"Sbase={sb}"], ["Nsub=3", f"Share1={1 - s2 - s3:.4f}", f"Share2={s2:.4f}", f"Vt2={(vm + d2) / 400:.4f}", "Tt2=0.1",
+                                           f"Share3={s3:.4f}", f"Vt3={(vm + d3) / 400:.4f}", "Tt3=0.1"])
 R("done")

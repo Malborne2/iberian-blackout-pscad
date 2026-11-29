@@ -32,6 +32,11 @@ ap.add_argument("--pv", choices=("on", "off"), default="on")   # rooftop PV volt
 ap.add_argument("--pv-dv", type=float, nargs=2, default=[3.0, 15.0])
 ap.add_argument("--uset", nargs="*", default=[])               # unit=key=value after the design (study only, S31 sec 37)
 ap.add_argument("--cascade", action="store_true")
+ap.add_argument("--oos", type=float, default=0.0)              # out-of-step relay: open the tie when the FR - CE-West angle exceeds
+                                                               # this many degrees (0 = BRKFR forced at 12:33:21.535; S31 sec 39)
+ap.add_argument("--agg", nargs="*", default=[])               # zone-aggregate OV stages "A1_WAN,A2_BAD:dV_kV:share:Tt" (S31 sec 39):
+                                                               # the Table 3-1 losses not carried by the 11 named plants (events 5a3,
+                                                               # 5b2-4, 6a1/2/5/6/9, 8a, 8b), pro rata on the zone aggregates
 ap.add_argument("--force3", action="store_true")               # event 3 (Granada, 12:32:57.22) forced: the local voltage rise
                                                                # of [FR] p.14 is not in the equivalent (S31 sec 37)              # S31 sec 37: relays, nuclear trips, ties, defence plans
 ap.add_argument("--extra", nargs="*", default=[]); ap.add_argument("--out"); ap.add_argument("--dt", type=float, default=0.001)
@@ -100,10 +105,16 @@ LES, LPT = 25240.0, 5865.0
 UFL = {"ES": [(49.0, 0.040), (48.8, 0.056), (48.6, 0.053), (48.4, 0.051), (48.2, 0.044), (48.0, 0.043), (49.3, 588.0 / LES)],
        "PT": [(49.0, 315 / LPT), (48.8, 293 / LPT), (48.6, 315 / LPT), (48.4, 323 / LPT), (48.2, 282 / LPT), (48.0, 427 / LPT),
               (49.2, 218 / LPT), (49.8, -321 / LPT), (49.5, -575 / LPT)]}
+AGG = []                                                        # (plant index, dV, share, Tt, state)
+for spec in a.agg:
+    zs, dv, sh, tt = spec.split(":")
+    for z in zs.split(","):
+        if z in RN: AGG.append(dict(i=RN.index(z), dv=float(dv), sh=float(sh), tt=float(tt), tm=0.0, done=False))
+agg_pre = {}
 uft = {}; ufd = set(); mz = {"ES": 1.0, "PT": 1.0}; ibr = [i for i, u in enumerate(C["units"]) if u.get("kind") != "ce" and u["name"] != "Morocco"]
 casc = []
 if a.cascade:
-    for t_, ev in ((MT(81.535), "frbrk:open"), (MT(83.960), "hvdc:off"), (MT(82.702), "trip:G2 Cat nuclear A"),
+    for t_, ev in (((MT(81.535), "frbrk:open"),) if a.oos <= 0 else ()) + ((MT(83.960), "hvdc:off"), (MT(82.702), "trip:G2 Cat nuclear A"),
                    (MT(83.515), "trip:G1 Almaraz II"), (MT(83.590), "trip:G3 Cat nuclear B")):
         k_, *rest = ev.split(":"); sm.events.append((t_, k_, rest[0] if rest else None, None))
     print("cascade: relays on " + ", ".join(RN[i] for i in rly) + f"; ties / HVDC / nuclear as events; UF stages {len(UFP)} pumps + LFDD")
@@ -111,10 +122,18 @@ def cascade_step(x, t):
     V = np.abs(sm.Vcur) * 400.0; dt_ = 0.01
     if MT(0) - 1.5 <= t < MT(0):
         for i in rly: rpre.setdefault(i, []).append(V[rbus[i]])
+        for g_ in AGG: agg_pre.setdefault(g_["i"], []).append(V[bix[C["res"][g_["i"]]["bus"]]])
         return False
     if t < MT(0): return False
     if a.force3 and t >= MT(57.22) and RN.index("R1_Granada") not in rtrip:
         i3 = RN.index("R1_Granada"); sm.rfac[i3] = 0.0; rtrip[i3] = t; casc.append((t, "event 3 R1_Granada FORCED (12:32:57.22)"))
+    for g_ in AGG:                                                      # zone-aggregate stages: trip a share of the plant
+        i = g_["i"]; b_ = bix[C["res"][i]["bus"]]
+        if g_["done"] or i in rtrip: continue
+        g_["tm"] = g_["tm"] + dt_ if V[b_] > np.mean(agg_pre[i]) + g_["dv"] else 0.0
+        if g_["tm"] >= g_["tt"]:
+            g_["done"] = True; sm.rfac[i] = max(0.0, sm.rfac[i] - g_["sh"])
+            casc.append((t, f"aggregate {RN[i]} stage +{g_['dv']:g} kV: -{g_['sh'] * C['res'][i]['mw']:.0f} MW ({V[b_]:.1f} kV)"))
     for i, (vt, vr, tt) in rly.items():
         if i in rtrip: continue
         thr = np.mean(rpre[i]) + (vt - vr); rvf[i] = rvf.get(i, V[rbus[i]]) + dt_ / 0.05 * (V[rbus[i]] - rvf.get(i, V[rbus[i]]))
@@ -122,6 +141,10 @@ def cascade_step(x, t):
         if rtim[i] >= tt:
             sm.rfac[i] = 0.0; rtrip[i] = t; casc.append((t, f"relay {RN[i]} ({rvf[i]:.1f} > {thr:.1f} kV)"))
     f = 50.0 * float(np.mean(x["w"][ibr]))
+    if a.oos > 0 and "tie" in C and not getattr(sm, "tie_open", False):
+        i_, j_, _ = C["tie"]; da = abs((np.degrees(np.angle(sm.Vcur[i_] / sm.Vcur[j_])) + 180) % 360 - 180)
+        if da > a.oos:
+            sm.apply_event("frbrk", "open", None, t); casc.append((t, f"out-of-step: tie angle {da:.0f} deg > {a.oos:g} -> France tie opened"))
     chg = False
     for m, thr in UFP.items():
         if m in UN and ("P", m) not in ufd:

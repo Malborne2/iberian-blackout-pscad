@@ -1,0 +1,39 @@
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 32.735 s: frbrk open 
+event at 33.902 s: trip G2 Cat nuclear A 
+event at 34.715 s: trip G1 Almaraz II 
+event at 34.790 s: trip G3 Cat nuclear B 
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\rms_sim.py:163: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 34.790 s (ValueError); run ended, series kept
+   22.700 s (r  53.50 s): relay R1_Granada (421.0 > 421.0 kV)
+   24.780 s (r  63.90 s): aggregate A3_CAC stage +22 kV: -28 MW (428.0 kV)
+   28.020 s (r  76.82 s): aggregate A2_BAD stage +22 kV: -28 MW (436.1 kV)
+   28.070 s (r  76.87 s): relay R2_Badajoz4a (434.9 > 433.6 kV)
+   28.130 s (r  76.93 s): aggregate A4_SCE stage +22 kV: -72 MW (443.1 kV)
+   28.180 s (r  76.98 s): aggregate A7b_SE_R12 stage +22 kV: -27 MW (433.1 kV)
+   28.200 s (r  77.00 s): aggregate A1_WAN stage +22 kV: -34 MW (437.7 kV)
+   28.200 s (r  77.00 s): aggregate A2_BAD stage +28 kV: -194 MW (444.2 kV)
+   28.200 s (r  77.00 s): aggregate A3_CAC stage +28 kV: -194 MW (436.7 kV)
+   28.200 s (r  77.00 s): relay R3_Badajoz4b (443.0 > 437.3 kV)
+   28.270 s (r  77.07 s): relay R4_Badajoz5b1 (447.1 > 441.6 kV)
+   28.280 s (r  77.08 s): aggregate A5_GRA stage +22 kV: -26 MW (437.4 kV)
+   28.310 s (r  77.11 s): aggregate A4_SCE stage +28 kV: -503 MW (450.4 kV)
+   28.330 s (r  77.13 s): relay R6_Sevilla (441.7 > 437.5 kV)
+   28.360 s (r  77.16 s): aggregate A7b_SE_R12 stage +28 kV: -189 MW (443.0 kV)
+   28.360 s (r  77.16 s): relay R7_BadajozTS3 (454.0 > 446.3 kV)
+   28.410 s (r  77.21 s): aggregate A1_WAN stage +28 kV: -240 MW (450.9 kV)
+   28.420 s (r  77.22 s): aggregate A5_GRA stage +28 kV: -179 MW (448.9 kV)
+   28.430 s (r  77.23 s): relay R8_Caceres (454.7 > 443.7 kV)
+   28.530 s (r  77.33 s): relay R10_Malaga (453.1 > 445.7 kV)
+   28.540 s (r  77.34 s): relay R11_Cuenca (454.1 > 448.2 kV)
+   28.550 s (r  77.35 s): relay R9_Cadiz (456.7 > 450.6 kV)
+   28.580 s (r  77.38 s): pump M3 (49.8 Hz)
+   28.580 s (r  77.38 s): LFDD PT 49.8 Hz -0.055
+   28.660 s (r  77.46 s): relay R5_Segovia (440.9 > 437.5 kV)
+   28.750 s (r  77.55 s): pump M4 (49.7 Hz)
+   29.000 s (r  77.80 s): pump M5 (49.6 Hz)
+rooftop PV tripped at the end: 659 MW
+written out_rp_t12_ag2.npz

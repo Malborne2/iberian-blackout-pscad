@@ -2954,6 +2954,66 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   12:33:19.3, the Badajoz / Sevilla / Caceres group within 0.5 s, PT pumps + LFDD 12:33:20.2
   (`sweep/rp6i_twin_k013.log`).
 
+### 39. t0 = 12 s from now on; cascade calibration in the twin (items 1–4); rp6k launched (2026-11-30, agent: claude-main)
+- **Owner:**
+  - t0 = 12 s from now on: the v6 start-up swing has settled by about 8 s (v6i_b20s spread 13–19 mHz at 5–11 s), so a
+    cold replay run is 8 s shorter;
+  - work items 1–4: cascade timing, time compression, post-separation frequency, forced events.
+- **New `iberia_eq/pscad/retime_replay.py --old 20 --new 12`:**
+  - shifts every compare / upramp driven by the time label TR (X ≥ old; ramps below 500 s, so the test hooks at
+    1,000 s stay put);
+  - frequency thresholds and the UF enable at 10 s are untouched;
+  - marks the project (refuses twice).
+- **Item 1 (cascade timing, twin, t0 12, Kdrp 0, `sweep/rp_t12k1*.log`):**
+  - Kiq 0.013: Granada emergent r 53.5 (report 57.22); **4a 76.88 (report 76.46)**; 4b 77.02, 5b1 77.10, Sevilla 77.21,
+    TS3 77.24, Caceres 77.36; PT pumps 49.8 Hz 77.61; Cadiz 79.02, Malaga 79.11;
+  - Kiq 0.0135 / 0.014: 4a at 76.81 / 76.77;
+  - at t0 20 the same Kiq gave 4a at 79.3 (the Q integrators drift 8 s longer, sec 37); **Kiq 0.013 kept at t0 12**.
+- **Item 3 (post-separation frequency, twin):**
+  - the report crosses 49.5 Hz at r 80.18, before the separation (81.4–81.5); the twin only at 83.54, after the forced
+    separation;
+  - after separation the twin falls slowly (about −0.3 Hz/s) and partly recovers through the voltage collapse (Vmin
+    323–330 kV, exponential loads), ending in a numerical collapse;
+  - **cause: too little generation lost before separation.** Fig 3-7a (`data/targets_fig3-7a.csv`) accumulated
+    imbalance from 76 s: +731 / +1,644 / +2,855 / +3,828 MW at 77 / 78 / 79 / 79.62; the twin's RES loss is about
+    1.85 GW by 81.5;
+  - the 11 named relay plants carry only part of Table 3-1. About 1.7 GW is not represented: 5a3, 5b2–5b4, 6a1/2/5/6/9,
+    8a (about 168 MW) and 8b (about 1,137 MW, 12:33:19.25–19.97).
+- **Fix (twin): `rms_replay.py --agg zones:dV:share:Tt`** = OV stages on the zone aggregates (pro rata, thresholds
+  relative to the own bus pre-event V). Six southern aggregates (A1 WAN, A2 BAD, A3 CAC, A4 SCE, A5 GRA, A7b SE):
+
+  | stages (dV kV / share) | RES lost since 76 s at 77 / 78 / 79 / 79.6 s | peak import | 49.5 Hz |
+  |---|---|---|---|
+  | none | 539 / 1,542 / 1,496 / 1,846 | 3,640 | 83.54 |
+  | 25 / 2 %, 32 / 14 % | 557 / 4,116 / 4,298 / 4,237 | 5,201 | — |
+  | 28 / 2 %, 38 / 12 % | 539 / 3,440 / 3,355 / 3,736 | 4,692 | 81.73 |
+  | 28 / 2 %, 42 / 12 % | 539 / 2,626 / 2,553 / 3,749 | 4,604 | 81.72 |
+  | **30 / 2 %, 46 / 12 % (ag6)** | **539 / 2,067 / 2,004 / 3,471** | **4,505** | **81.72** |
+  | report | 731 / 1,644 / 2,855 / 3,828 | 4,609 | 80.18 |
+
+  ag6 is adopted [fit with Table 3-1 totals].
+- **Item 4 (forced events):**
+  - out-of-step relay in the twin (`--oos θ`, tie angle FR–CE-West; bus angles are now recorded, out key "A");
+  - the tie angle stays ≤ 22° before separation; Madrid – CE-West up to about 39°;
+  - no slip at 90–150°, so BRKFR stays forced;
+  - the twin's equivalent tie (X_IW 14 Ω, fitted to the inter-area frequency) carries 3.6–4.5 GW at small angles;
+  - the report's slip before 12:33:21 needs more stress or a weaker path: open, next.
+- **`make_replay.py --agg dV2:sh2:dV3:sh3`:**
+  - the aggregates' RES_Plant stages 2 / 3: Nsub 3, Share1 = 1 − sh2 − sh3, Vt2 / Vt3 = (bus pre-event V + dV)/400,
+    Tt 0.1 s;
+  - a plant's VDF follows its POI bus voltage (v6i_b20s: GRA plants VD 1.0355 pu = GRA 414.2 kV);
+  - stage 1 stays parked;
+  - a mangled path (`\v` in a heredoc) fixed with chr(92).
+- **rp6k launched 22:57** (`batch_s31f.py`, log `batch_s31f.log`):
+  - source C:\PSCAD_work\v6j12 = v6j retimed 20 → 12 (15 blocks);
+  - make_replay `--t0 12 --pre 10,11.4 --relays --nuclear --agg 30:0.02:46:0.12`; patch_drivers `--t0 12`;
+    Tforce 23.444; HVDC 35.160;
+  - cold 0 → 36.5 s, snapshot 23.0 s, `--no-health`, CPU 10;
+  - checked in the case: RRAMP 12 → 21.6, DGR 12, E/ES steps 13.0–22.6, BRKFR 32.735, HVB 35.160, PVEN 12.0;
+  - twin prediction = ag6 (`sweep/rp_t12_ag6.log`).
+- **Item 2 (time compression):** twin of the same case with tw = 1 (real-time pre-event minute, end 96.5 s) started:
+  `sweep/rp_t12_tw1.log`.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

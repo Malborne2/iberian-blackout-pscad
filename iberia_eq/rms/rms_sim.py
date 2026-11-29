@@ -279,7 +279,7 @@ class Sim:
         V = np.array([C["Vlf"][b] * np.exp(1j * np.radians(C["Alf"][b])) for b in C["buses"]])
         s._ifd = np.zeros(s.nu); s.PMH = s.P0.copy(); s.QH = s.Q0.copy(); s.VH = s.V0.copy()
         x["THF"] = np.angle(V[s.eb]); V = s.network(x, 0.0, V); x["THF"] = np.angle(V[s.eb])
-        out = {k: [] for k in ("t", "V", "Ptie", "Qtie", "P", "Q", "w", "Efd", "DVR", "Pres", "Qres")}
+        out = {k: [] for k in ("t", "V", "A", "Ptie", "Qtie", "P", "Q", "w", "Efd", "DVR", "Pres", "Qres")}
         t = 0.0; nrec = max(1, int(round(record / s.dt))); k = 0; t0w = time.time()
         evq = sorted(s.events, key=lambda e: e[0])
         while t < tend - 1e-9:
@@ -311,7 +311,7 @@ class Sim:
         return {kk: np.array(v) for kk, v in out.items()}
 
     def record(s, out, x, t, V):
-        out["t"].append(t); out["V"].append(np.abs(V) * VB)
+        out["t"].append(t); out["V"].append(np.abs(V) * VB); out["A"].append(np.degrees(np.angle(V)))   # bus angles (S31 sec 39)
         if "tie" in s.C:                                                   # CE equivalent: tie = branch FR -> CE-West (ce_equiv.py)
             i_, j_, y_ = s.C["tie"]; St = 0j if getattr(s, "tie_open", False) else V[i_] * np.conj((V[i_] - V[j_]) * y_) * SB
         else:
