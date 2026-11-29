@@ -23,6 +23,7 @@ SIG = {}
 
 
 def fit(t, w, units, names, key=None):
+    ok = np.isfinite(w).all(1); t, w = t[ok], w[ok]                     # a snapshot restart's series is NaN before its start
     dt = np.median(np.diff(t)); x = sum((w[:, names.index(u)] - w.mean(1)) for u in units if u in names) * 50e3   # mHz
     sos = butter(4, [b * 2 * dt for b in a.band], btype="band", output="sos"); y = sosfiltfilt(sos, x - x.mean())
     env = np.abs(hilbert(y)); out = []

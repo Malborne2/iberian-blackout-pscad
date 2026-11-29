@@ -2854,6 +2854,19 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **`patch_drivers.py --pv-dv0 7`** (default): the 13 PVo_<bus> consts 3/12 → 7/12 (checked old value; tested on a
   copy). rp6i gets it through the scheduler.
 
+### 35. v5cg result: the v5 design with the governor gate is stable in PSCAD (2026-11-30, agent: claude-main)
+- **Runs:** v5cg_20s (0 → 12.06 s, interrupted) + v5cg_r20s (from its 11.5 s snapshot to 20 s).
+- **Spread per second:**
+  - 13 / 14 / 13 / 6 / 12 / 11 / 6 mHz at 5–11 s;
+  - 110 → 33–61 mHz at 12–20 s after the 1,000 MW HVDC block;
+  - **stable**. v5c_q2's large undamped swing (sec 25) was the governor start-up fault alone.
+- **Inter-area ring-down** (`rms_ringdown.py v5cg_r20s out_v5cg_rd.npz --t0 12 --sig ptie`): PSCAD 0.202 Hz 7.23 %, twin
+  0.207 Hz 13.78 %.
+  - The frequency matches; the twin is about 6.5 points more damped here (v6g: 3.11 vs 2.76 %, matched).
+  - The inter-area damping bias is not settled by 8 s fits. A longer ring-down is needed for a number.
+- **0.6 Hz band** (`fit_band_mode.py v5cg_r20s --win 13 20`; the tool now drops the NaN samples before a restart's
+  start): PSCAD σ −0.22/s at 2 mHz; twin −0.53/s. Small and decaying in both.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
