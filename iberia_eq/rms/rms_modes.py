@@ -43,6 +43,7 @@ if __name__ == "__main__":
     ap.add_argument("--pssunits", nargs="*")                          # override the design's PSS unit list (sec 45 fit)
     ap.add_argument("--ceset", nargs="*", default=[])
     ap.add_argument("--uset", nargs="*", default=[])
+    ap.add_argument("--res-cc", action="store_true")                  # after the design: RES constant current (RES_PL off, KPOD as designed; S31 sec 18)
     ap.add_argument("--kpod", type=float, default=0.4)
     ap.add_argument("--rescp", action="store_true")
     ap.add_argument("--respl", action="store_true")                   # RES power loop with current lag (S30 sec 41)
@@ -69,6 +70,7 @@ if __name__ == "__main__":
         for u in C["units"]:
             if u["kind"] == "ce": u[kv.split("=")[0]] = float(kv.split("=")[1])
     sm = Sim(C, 0.001, None); sm.KPOD = a.kpod; sm.RES_CP = a.rescp; sm.RES_PL = a.respl; sm.TC = a.rtc; sm.TVDF = a.rtvdf; sm.RES_QI = a.resqi; sm.LOAD_KPF = a.kpf; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design); sm.events = [parse_event(e) for e in a.event]
+    if a.res_cc: sm.RES_PL = False
     if a.pssp:
         from design import params as dparams
         Ui = [u["name"] for u in C["units"]]

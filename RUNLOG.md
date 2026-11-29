@@ -2282,6 +2282,48 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **Launched with `--no-gate` at 14:21:** rd_v5b_20s (CPU 4) and v5c_20s (CPU 6), in parallel with v5b2 (valid).
   `batch_s31b.py` (pm_v5c) and `batch_s31c.py` (rp5c) keep waiting on v5c_20s.
 
+### 18. v5 in PSCAD: v5a2 and v5b2 (fixed PSS) lose synchronism at about 8.5 s; root-cause tests launched (2026-11-29, agent: claude-main)
+- **v5a2_12s** (France source, fixed PSS; `run_v2.py v5a2_12s --work C:\PSCAD_work\v5a2 --dur 12`):
+  - before release it matches the RMS twin `out_v5a.npz` (tie 512 / 508 MW at 1.6–5 s; nuclear P and Q on the RMS values;
+    400 kV mean +1.7 kV against RMS at 4.5–5 s);
+  - after the 5 s release a **1.11 Hz** oscillation grows on every unit (spread 18 / 45 / 97 mHz at 5–8 s), then loss of
+    synchronism at 8–9 s (spread 1.7 Hz, then 7–17 Hz; voltages −154 kV, RES 20.6 → 11.8 GW);
+  - figures: `figs/rms_cmp_v5a2.png`, `figs/drift_v5a2_12s.png`.
+- **v5b2_20s** (CE equivalent, fixed PSS): the same, spread 1.03 Hz at 8.8 s and 5 Hz at 9.3 s.
+  - Not stopped: the stop of the v5b2 / rd_v5b / v5c solvers was refused by the permission classifier, so they run to
+    their end. rd_v5b and v5c are the same design and will fail the same way. The gates of batch_s31b / s31c then refuse
+    pm_v5c and rp5c.
+  - **Lesson:** launch every exploratory run with `--health-until <end> --hspread 0.5` (run_v2.py auto-stop).
+- **PSS in PSCAD is as designed** (cross-spectrum of DVR against 1 − ω at 5.3–8 s, 1.11 Hz):
+  - gain 134–152 and phase +107 to +110 ° on all 13 PSS units (design at 1.11 Hz: 166, +124 °; outputs clip at ±0.1);
+  - the nuclear units have DVR = 0;
+  - so neither the sign nor a wiring fault is the cause.
+- **RMS twin of v5a (`sweep/modes_h0_v5a.txt`):**
+  - the 1.11 Hz mode (G3 / G2 against G1, nuclear) is **15 % damped**;
+  - one weak mode at 0.74 Hz (σ +0.010);
+  - so the twin and PSCAD disagree in that mode's damping.
+- This is the gap already seen in pl_v4b (sec 6): with power-controlled RES, PSCAD machine spread σ +2.2/s against RMS
+  +0.3/s; rd_v4b (constant current) matched. The twin's RES power loop (Pref / VDF, 20 ms lag) misses something in
+  PSCAD's plant (VDF = PLL-frame Vd through an 8 ms lag; PLL tvekta Gp 50 / Gi 900; current PI 0.45 / 5.3 ms).
+- **RMS predictions made before the tests** (`rms_modes.py C:\PSCAD_work\v5a2 --design v5fr ...`, outputs
+  `sweep/modes_h*.txt`; `rms_modes.py` gets `--res-cc`):
+
+  | test | change | RMS |
+  |---|---|---|
+  | H1 | all Kpss 0 | unstable: real modes up to +7.1/s, 0.28 Hz σ +0.41 (not run in PSCAD: does not discriminate) |
+  | H2 | nuclear KA 80, TA 0.02 | 0.79 Hz σ +0.048; 1.13 Hz 14.7 % |
+  | H3 | RES constant current (datalabel (34,6) VDF → ONE) | **all stable**; 1.06 Hz 12.9 %, 0.32 Hz 7.7 % |
+
+- **PSCAD runs launched** (cold, 12 s, auto-stop at 0.5 Hz spread):
+  - `make_def_variant.py --src C:\PSCAD_work\v5a2 --dst C:\PSCAD_work\h3cc RES_Plant:master:datalabel@34,6:Name=VDF:ONE`,
+    then `run_v2.py h3cc_12s --work C:\PSCAD_work\h3cc --dur 12 --health-until 12 --hspread 0.5 --affinity 2`;
+  - h2nuc: a copy of v5a2 with `set_unit_params.py --match P0=660.0|1045.0|1692.0 --set KA=80 ExTA=0.02`, then
+    `run_v2.py h2nuc_12s --work C:\PSCAD_work\h2nuc ... --affinity 10`.
+- **Reading:**
+  - if h3cc is stable in PSCAD, the power-controlled RES in PSCAD is the destabilising element the twin misses;
+  - next step then: a single-plant PSCAD bench (plant + machine) to measure what the twin must reproduce, before any
+    re-tuning.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

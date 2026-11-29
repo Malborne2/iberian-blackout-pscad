@@ -1,0 +1,721 @@
+== parameters
+  Sbase               300  Rated MVA
+  Kv         0.003061862178  Voltage pu gain 1/(Vbase*sqrt(2/3))
+  Ki          1.632993162  Current pu gain sqrt3*Vbase/(sqrt2*Sbase)
+  Lf         0.2546479089  Filter inductance (0.15 pu)
+  Cf                 0.35  Filter capacitance per phase
+  Rf          10.66666667  Filter damping resistor in series with Cf (pu of Zbase)
+  Kmod       -0.8164965809  Modulation constant -Vbase_pk/(Vdc/2)
+  Kpf        -0.1751820703  Q/P = tan(acos(pf))
+  CarrPh                0  Carrier phase offset
+  Imax                1.1  Hard limit on id_ref (pu of Sbase)
+  RampLim         1000000  Rate limit on Pref (pu/s; 1e6 = bypass)
+  Vt1                 1.1  Overvoltage trip threshold, block 1 (on VDF)
+  Tt1               0.001  Overvoltage trip delay, block 1
+  Vt2                 1.5  Overvoltage trip threshold, block 2 (on VDF)
+  Tt2               0.001  Overvoltage trip delay, block 2
+  Vt3                 1.5  Overvoltage trip threshold, block 3 (on VDF)
+  Tt3               0.001  Overvoltage trip delay, block 3
+  Nsub                  1  Number of sub-blocks in use (1-3, informational)
+  Share1                1  Share of block 1 (pu of plant rating)
+  Share2                0  Share of block 2 (0 = not in use)
+  Share3                0  Share of block 3 (0 = not in use)
+  MeasSide              0  OV relay measurement: 0 = internal VDF, 1 = POI RMS
+  Qmode                 0  Converter control mode: 0 = grid-following, 2 = grid-forming
+  Vset                  1  Voltage set-point for the Q(V) droop (pu of Vbase)
+  Tforce              1e6  Forced trip time (1e6 = never)
+  Trel              0.001  OV relay stage-1 measurement lag (0.001 = none)
+== components (x, y grid)
+  master:datalabel         ( 11, 35) o0 {'Name': 'g1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 21, 45) o0 {'Name': 'g2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 16, 35) o0 {'Name': 'g3', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 11, 45) o0 {'Name': 'g4', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 21, 35) o0 {'Name': 'g5', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 16, 45) o0 {'Name': 'g6', 'datatype': '2', 'index': '1'}
+  master:peswitch          ( 13, 33) o2 {'L': '1', 'Type': '2', 'SNUB': '1', 'RON': '0.005 [ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Igto1', 'V': 'Vgto1'}
+  master:peswitch          ( 15, 35) o4 {'INTR': '1', 'RON': '0.005[ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Idi1'}
+  master:peswitch          ( 18, 33) o2 {'L': '3', 'Type': '2', 'SNUB': '1', 'RON': '0.005 [ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Igto3'}
+  master:peswitch          ( 20, 35) o4 {'INTR': '1', 'RON': '0.005[ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Idi3'}
+  master:peswitch          ( 23, 33) o2 {'L': '5', 'Type': '2', 'SNUB': '1', 'RON': '0.005 [ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Igto5'}
+  master:peswitch          ( 25, 35) o4 {'INTR': '1', 'RON': '0.005[ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Idi5'}
+  master:peswitch          ( 13, 43) o2 {'L': '4', 'Type': '2', 'SNUB': '1', 'RON': '0.005 [ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Igto4', 'V': 'Vgto4'}
+  master:peswitch          ( 15, 45) o4 {'INTR': '1', 'RON': '0.005[ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Idi4'}
+  master:peswitch          ( 18, 43) o2 {'L': '6', 'Type': '2', 'SNUB': '1', 'RON': '0.005 [ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Igto6'}
+  master:peswitch          ( 20, 45) o4 {'INTR': '1', 'RON': '0.005[ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Idi6'}
+  master:peswitch          ( 23, 43) o2 {'L': '2', 'Type': '2', 'SNUB': '1', 'RON': '0.005 [ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Igto2'}
+  master:peswitch          ( 25, 45) o4 {'INTR': '1', 'RON': '0.005[ohm]', 'ROFF': '1.0E8 [ohm]', 'EFVD': '0.0 [kV]', 'EBO': '1.0E5 [kV]', 'Erw': '1.0E5 [kV]', 'TEXT': '0.0 [us]', 'RD': '5000.0 [ohm]', 'CD': '0.05 [uF]', 'I': 'Idi2'}
+  master:pin               ( 13, 37) o0 {}
+  master:pin               ( 18, 39) o0 {}
+  master:pin               ( 23, 41) o0 {}
+  master:rtcbranch         (  5, 12) o0 {'EL': '1', 'R': '1.0', 'L': 'Lf', 'C': '5.0', 'I': 'ILA'}
+  master:rtcbranch         (  7, 20) o0 {'EL': '1', 'R': '1.0', 'L': 'Lf', 'C': '5.0', 'I': 'ILB'}
+  master:rtcbranch         (  9, 28) o0 {'EL': '1', 'R': '1.0', 'L': 'Lf', 'C': '5.0', 'I': 'ILC'}
+  master:time-sig          ( 30, 22) o0 {}
+  master:const             ( 40, 14) o0 {'Value': '0.85', 'Dim': '1'}
+  master:consti            ( 54, 12) o0 {'Value': '1', 'Dim': '1'}
+  master:voltmeter         ( 31, 37) o0 {'Name': 'VbrA'}
+  master:ground            ( 31, 41) o0 {}
+  master:voltmeter         ( 44, 33) o0 {'Name': 'Vrail'}
+  master:datalabel         ( 54, 18) o0 {'Name': 'g1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 19) o0 {'Name': 'g4', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 20) o0 {'Name': 'g3', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 21) o0 {'Name': 'g6', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 22) o0 {'Name': 'g5', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 23) o0 {'Name': 'g2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 58, 45) o0 {'Name': 'VbrA', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 62, 45) o0 {'Name': 'VbrA', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'kV', 'Max': '500', 'Min': '-500'}
+  master:voltmeter         ( 30, 39) o0 {'Name': 'VbrB'}
+  master:ground            ( 30, 41) o0 {}
+  master:voltmeter         ( 26, 41) o0 {'Name': 'VbrC'}
+  master:ground            ( 26, 43) o0 {}
+  master:datalabel         ( 58, 55) o0 {'Name': 'VbrC', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 62, 55) o0 {'Name': 'VbrC', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'kV', 'Max': '500', 'Min': '-500'}
+  master:datalabel         ( 58, 60) o0 {'Name': 'IsrcA', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 62, 60) o0 {'Name': 'IsrcA', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'kA', 'Max': '5', 'Min': '-5'}
+  master:datalabel         ( 58, 58) o0 {'Name': 'VbrB', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 62, 58) o0 {'Name': 'VbrB', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'kV', 'Max': '500', 'Min': '-500'}
+  master:time-sig          (  2, 86) o0 {}
+  master:gain              (  8, 86) o0 {'G': '314.1593', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 12, 90) o0 {'Name': 'CARR', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12, 86) o0 {'Name': 'ANGREF', 'datatype': '2', 'index': '1'}
+  master:trig              ( 20, 82) o0 {'Type': '1', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:gain              ( 28, 82) o0 {'G': 'Kmod', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:sumjct            ( 36, 82) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:compare           ( 44, 82) o0 {'OH': '1', 'Dim': '1'}
+  master:compare           ( 44, 86) o0 {'OL': '1', 'Dim': '1'}
+  master:datalabel         ( 48, 82) o0 {'Name': 'h1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 48, 86) o0 {'Name': 'h4', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 18, 82) o0 {'Name': 'ANGREF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 36, 84) o0 {'Name': 'CARR', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 20, 90) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:const             ( 14, 92) o0 {'Value': '2.0944', 'Dim': '1'}
+  master:trig              ( 28, 90) o0 {'Type': '1', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:gain              ( 36, 90) o0 {'G': 'Kmod', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:sumjct            ( 44, 90) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:compare           ( 52, 90) o0 {'OH': '1', 'Dim': '1'}
+  master:compare           ( 52, 94) o0 {'OL': '1', 'Dim': '1'}
+  master:datalabel         ( 56, 90) o0 {'Name': 'h3', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56, 94) o0 {'Name': 'h6', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 18, 90) o0 {'Name': 'ANGREF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 44, 92) o0 {'Name': 'CARR', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 64, 82) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:const             ( 58, 84) o0 {'Value': '-2.0944', 'Dim': '1'}
+  master:trig              ( 72, 82) o0 {'Type': '1', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:gain              ( 80, 82) o0 {'G': 'Kmod', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:sumjct            ( 88, 82) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:compare           ( 94, 82) o0 {'OH': '1', 'Dim': '1'}
+  master:compare           ( 94, 86) o0 {'OL': '1', 'Dim': '1'}
+  master:datalabel         ( 98, 82) o0 {'Name': 'h5', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 98, 86) o0 {'Name': 'h2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 62, 82) o0 {'Name': 'ANGREF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 88, 84) o0 {'Name': 'CARR', 'datatype': '2', 'index': '1'}
+  master:voltmeter         ( 12, 10) o0 {'Name': 'VpoiA'}
+  master:ground            ( 12,  8) o0 {}
+  master:voltmeter         ( 12, 18) o0 {'Name': 'VpoiB'}
+  master:ground            ( 12, 16) o0 {}
+  master:voltmeter         ( 12, 26) o0 {'Name': 'VpoiC'}
+  master:ground            ( 12, 24) o0 {}
+  master:gain              (  6, 60) o0 {'G': 'Kv', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:gain              (  6, 64) o0 {'G': 'Kv', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:gain              (  6, 68) o0 {'G': 'Kv', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:gain              (  6, 72) o0 {'G': 'Ki', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:gain              (  6, 76) o0 {'G': 'Ki', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:gain              (  6, 80) o0 {'G': 'Ki', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         (  4, 60) o0 {'Name': 'VpoiA', 'datatype': '2', 'index': '1'}
+  master:datalabel         (  4, 64) o0 {'Name': 'VpoiB', 'datatype': '2', 'index': '1'}
+  master:datalabel         (  4, 68) o0 {'Name': 'VpoiC', 'datatype': '2', 'index': '1'}
+  master:datalabel         (  4, 72) o0 {'Name': 'IsrcA', 'datatype': '2', 'index': '1'}
+  master:datalabel         (  4, 76) o0 {'Name': 'IsrcB', 'datatype': '2', 'index': '1'}
+  master:datalabel         (  4, 80) o0 {'Name': 'IsrcC', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12, 60) o0 {'Name': 'VA_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12, 64) o0 {'Name': 'VB_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12, 68) o0 {'Name': 'VC_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12, 72) o0 {'Name': 'IA_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12, 76) o0 {'Name': 'IB_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12, 80) o0 {'Name': 'IC_PU', 'datatype': '2', 'index': '1'}
+  master:tvekta            ( 24, 64) o0 {'Gp': '50', 'Gi': '900', 'Vbas': '1', 'Fbas': '50', 'THOFF': '1.5707963268', 'TREL': '0.05', 'dlead': '1', 'HiLimit': '1.2', 'LoLimit': '0.8'}
+  master:datalabel         ( 22, 62) o0 {'Name': 'VA_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 22, 64) o0 {'Name': 'VB_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 22, 66) o0 {'Name': 'VC_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 28, 64) o0 {'Name': 'THETA', 'datatype': '2', 'index': '1'}
+  master:abcdq0            ( 40, 62) o0 {'IDir': '1', 'Theta': 'THETA', 'dqorder': '1'}
+  master:abcdq0            ( 40, 72) o0 {'IDir': '1', 'Theta': 'THETA', 'dqorder': '1'}
+  master:datalabel         ( 38, 61) o0 {'Name': 'VA_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38, 62) o0 {'Name': 'VB_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38, 63) o0 {'Name': 'VC_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38, 71) o0 {'Name': 'IA_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38, 72) o0 {'Name': 'IB_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38, 73) o0 {'Name': 'IC_PU', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 44, 61) o0 {'Name': 'VD', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 48, 61) o0 {'Name': 'VD', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'pu', 'Max': '2', 'Min': '-2'}
+  master:datalabel         ( 44, 62) o0 {'Name': 'VQ', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 48, 62) o0 {'Name': 'VQ', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'pu', 'Max': '2', 'Min': '-2'}
+  master:datalabel         ( 44, 71) o0 {'Name': 'ID', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 48, 71) o0 {'Name': 'ID', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'pu', 'Max': '2', 'Min': '-2'}
+  master:datalabel         ( 44, 72) o0 {'Name': 'IQ', 'datatype': '2', 'index': '1'}
+  master:pgb               ( 48, 72) o0 {'Name': 'IQ', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'pu', 'Max': '2', 'Min': '-2'}
+  master:pgb               ( 34, 80) o0 {'Name': 'THETA_TR', 'Display': '1', 'Scale': '1.0', 'Units': 'rad', 'Max': '400', 'Min': '-400'}
+  master:const             (  4, 54) o0 {'Value': '2.0944', 'Dim': '1'}
+  master:sumjct            ( 10, 52) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         (  8, 52) o0 {'Name': 'THETA', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 14, 52) o0 {'Name': 'THB2', 'datatype': '2', 'index': '1'}
+  master:const             (  4, 58) o0 {'Value': '-2.0944', 'Dim': '1'}
+  master:sumjct            ( 10, 56) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         (  8, 56) o0 {'Name': 'THETA', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 14, 56) o0 {'Name': 'THC2', 'datatype': '2', 'index': '1'}
+  master:trig              ( 26, 48) o0 {'Type': '1', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:trig              ( 26, 50) o0 {'Type': '2', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:datalabel         ( 24, 48) o0 {'Name': 'THETA', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 24, 50) o0 {'Name': 'THETA', 'datatype': '2', 'index': '1'}
+  master:mult              ( 36, 48) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 34, 48) o0 {'Name': 'VDREF', 'datatype': '2', 'index': '1'}
+  master:mult              ( 36, 52) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 34, 52) o0 {'Name': 'VQREF', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 46, 50) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 50, 50) o0 {'Name': 'REFA', 'datatype': '2', 'index': '1'}
+  master:trig              ( 26, 56) o0 {'Type': '1', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:trig              ( 26, 58) o0 {'Type': '2', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:datalabel         ( 24, 56) o0 {'Name': 'THB2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 24, 58) o0 {'Name': 'THB2', 'datatype': '2', 'index': '1'}
+  master:mult              ( 36, 56) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 34, 56) o0 {'Name': 'VDREF', 'datatype': '2', 'index': '1'}
+  master:mult              ( 36, 60) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 34, 60) o0 {'Name': 'VQREF', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 46, 58) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 50, 58) o0 {'Name': 'REFB', 'datatype': '2', 'index': '1'}
+  master:trig              ( 56, 48) o0 {'Type': '1', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:trig              ( 56, 50) o0 {'Type': '2', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:datalabel         ( 54, 48) o0 {'Name': 'THC2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 50) o0 {'Name': 'THC2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 26, 82) o0 {'Name': 'REFA', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 34, 90) o0 {'Name': 'REFB', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 78, 82) o0 {'Name': 'REFC', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 64) o0 {'Name': 'THC2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 66) o0 {'Name': 'THC2', 'datatype': '2', 'index': '1'}
+  master:trig              ( 56, 74) o0 {'Type': '1', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:trig              ( 56, 76) o0 {'Type': '2', 'COM': 'Trig-Func', 'Dim': '1', 'const': 'false'}
+  master:datalabel         ( 54, 74) o0 {'Name': 'THC2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54, 76) o0 {'Name': 'THC2', 'datatype': '2', 'index': '1'}
+  master:mult              ( 66, 74) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 64, 74) o0 {'Name': 'VDREF', 'datatype': '2', 'index': '1'}
+  master:mult              ( 66, 78) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 64, 78) o0 {'Name': 'VQREF', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 76, 76) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 80, 76) o0 {'Name': 'REFC', 'datatype': '2', 'index': '1'}
+  master:gain              ( 24,  4) o0 {'G': '1', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 26,  4) o0 {'Name': 'PSET_RAW', 'datatype': '2', 'index': '1'}
+  master:div               ( 34,  4) o0 {'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 32,  4) o0 {'Name': 'PSET', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 34,  6) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38,  4) o0 {'Name': 'IDREF0', 'datatype': '2', 'index': '1'}
+  master:gain              ( 46,  4) o0 {'G': 'Kpf', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 44,  4) o0 {'Name': 'IDREF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 50,  4) o0 {'Name': 'IQREF_FF', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 22, 10) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 20, 10) o0 {'Name': 'IDREF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 22, 12) o0 {'Name': 'IDF', 'datatype': '2', 'index': '1'}
+  master:pi_ctlr           ( 32, 10) o0 {'GP': '0.45', 'TI': '0.0053', 'YHI': '1.5', 'YLO': '-1.5', 'Dim': '1'}
+  master:datalabel         ( 36, 10) o0 {'Name': 'UD', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 22, 18) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 20, 18) o0 {'Name': 'IQREF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 22, 20) o0 {'Name': 'IQF', 'datatype': '2', 'index': '1'}
+  master:pi_ctlr           ( 32, 18) o0 {'GP': '0.45', 'TI': '0.0053', 'YHI': '1.5', 'YLO': '-1.5', 'Dim': '1'}
+  master:datalabel         ( 36, 18) o0 {'Name': 'UQ', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 46, 10) o0 {'DPath': '1', 'Dim': '1', 'A': '1', 'B': '1', 'D': '1'}
+  master:datalabel         ( 48,  8) o0 {'Name': 'UD', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 44, 10) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 50, 10) o0 {'Name': 'VDREF', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 46, 18) o0 {'DPath': '1', 'Dim': '1', 'A': '-1', 'B': '1', 'D': '1'}
+  master:datalabel         ( 44, 18) o0 {'Name': 'VQF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 48, 16) o0 {'Name': 'UQ', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 50, 18) o0 {'Name': 'VQREF', 'datatype': '2', 'index': '1'}
+  master:const             ( 18,  8) o0 {'Value': '1', 'Dim': '1'}
+  master:gain              ( 24,  8) o0 {'G': '1', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 26,  8) o0 {'Name': 'ONE', 'datatype': '2', 'index': '1'}
+  master:signalgen         (  8, 90) o0 {'F': '1650', 'P': 'CarrPh', 'Type': '1', 'Duty': '50', 'Max': '1', 'Min': '-1'}
+  master:realpole          ( 54, 26) o0 {'COM': 'Real_Pole', 'Dim': '1', 'G': '1', 'T': '0.00032', 'Max': '10.0', 'Min': '-10.0'}
+  master:datalabel         ( 52, 26) o0 {'Name': 'ID', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56, 26) o0 {'Name': 'IDF', 'datatype': '2', 'index': '1'}
+  master:realpole          ( 54, 29) o0 {'COM': 'Real_Pole', 'Dim': '1', 'G': '1', 'T': '0.00032', 'Max': '10.0', 'Min': '-10.0'}
+  master:datalabel         ( 52, 29) o0 {'Name': 'IQ', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56, 29) o0 {'Name': 'IQF', 'datatype': '2', 'index': '1'}
+  master:gain              ( 60, 26) o0 {'G': '0.15', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 58, 26) o0 {'Name': 'IQF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 62, 26) o0 {'Name': 'DQ_IQ', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 46,  8) o0 {'Name': 'DQ_IQ', 'datatype': '2', 'index': '1'}
+  master:gain              ( 60, 29) o0 {'G': '0.15', 'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 58, 29) o0 {'Name': 'IDF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 62, 29) o0 {'Name': 'DQ_ID', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 46, 16) o0 {'Name': 'DQ_ID', 'datatype': '2', 'index': '1'}
+  master:rtcbranch         (  9, 16) o1 {'ER': '1', 'EC': '1', 'R': 'Rf', 'L': '0.1', 'C': 'Cf', 'I': 'ICA'}
+  master:ground            (  9, 17) o0 {}
+  master:rtcbranch         ( 10, 24) o1 {'ER': '1', 'EC': '1', 'R': 'Rf', 'L': '0.1', 'C': 'Cf', 'I': 'ICB'}
+  master:ground            ( 10, 25) o0 {}
+  master:rtcbranch         ( 12, 32) o1 {'ER': '1', 'EC': '1', 'R': 'Rf', 'L': '0.1', 'C': 'Cf', 'I': 'ICC'}
+  master:ground            ( 12, 33) o0 {}
+  master:realpole          ( 54, 32) o0 {'COM': 'Real_Pole', 'Dim': '1', 'G': '1', 'T': '0.008', 'Max': '10.0', 'Min': '-10.0'}
+  master:datalabel         ( 52, 32) o0 {'Name': 'VD', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56, 32) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  master:realpole          ( 54, 35) o0 {'COM': 'Real_Pole', 'Dim': '1', 'G': '1', 'T': '0.008', 'Max': '10.0', 'Min': '-10.0'}
+  master:datalabel         ( 52, 35) o0 {'Name': 'VQ', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56, 35) o0 {'Name': 'VQF', 'datatype': '2', 'index': '1'}
+  WIRE [(13, 33), (13, 31), (28, 31)]
+  WIRE [(18, 33), (18, 31)]
+  WIRE [(23, 33), (23, 31)]
+  WIRE [(13, 43), (13, 35)]
+  WIRE [(18, 43), (18, 35)]
+  WIRE [(23, 43), (23, 35)]
+  WIRE [(13, 45), (13, 47), (28, 47)]
+  WIRE [(18, 47), (18, 45)]
+  WIRE [(23, 47), (23, 45)]
+  WIRE [(18, 35), (20, 35)]
+  WIRE [(18, 33), (20, 33)]
+  WIRE [(23, 35), (25, 35)]
+  WIRE [(23, 33), (25, 33)]
+  WIRE [(13, 45), (15, 45)]
+  WIRE [(13, 43), (15, 43)]
+  WIRE [(18, 45), (20, 45)]
+  WIRE [(18, 43), (20, 43)]
+  WIRE [(23, 45), (25, 45)]
+  WIRE [(23, 43), (25, 43)]
+  WIRE [(13, 35), (15, 35)]
+  WIRE [(13, 33), (15, 33)]
+  WIRE [(12, 12), (6, 12)]
+  WIRE [(4, 12), (4, 37), (13, 37)]
+  WIRE [(12, 20), (8, 20)]
+  WIRE [(6, 20), (6, 39), (18, 39)]
+  WIRE [(12, 28), (10, 28)]
+  WIRE [(8, 28), (8, 41), (23, 41)]
+  WIRE [(28, 47), (44, 47)]
+  WIRE [(44, 47), (44, 35)]
+  WIRE [(36, 35), (36, 47)]
+  WIRE [(56, 12), (56, 16), (50, 16)]
+  WIRE [(58, 45), (62, 45)]
+  WIRE [(13, 37), (31, 37)]
+  WIRE [(31, 39), (31, 41)]
+  WIRE [(28, 31), (28, 33)]
+  WIRE [(33, 33), (33, 35), (36, 35)]
+  WIRE [(66, 36), (70, 36)]
+  WIRE [(28, 31), (36, 31)]
+  WIRE [(36, 31), (44, 31), (44, 33)]
+  WIRE [(18, 39), (30, 39)]
+  WIRE [(23, 41), (26, 41)]
+  WIRE [(58, 55), (62, 55)]
+  WIRE [(58, 60), (62, 60)]
+  WIRE [(58, 58), (62, 58)]
+  WIRE [(4, 86), (6, 86)]
+  WIRE [(10, 86), (12, 86)]
+  WIRE [(30, 82), (34, 82)]
+  WIRE [(38, 82), (42, 82)]
+  WIRE [(38, 82), (40, 82), (40, 86), (42, 86)]
+  WIRE [(46, 82), (48, 82)]
+  WIRE [(46, 86), (48, 86)]
+  WIRE [(16, 92), (20, 92)]
+  WIRE [(22, 90), (26, 90)]
+  WIRE [(38, 90), (42, 90)]
+  WIRE [(46, 90), (50, 90)]
+  WIRE [(46, 90), (48, 90), (48, 94), (50, 94)]
+  WIRE [(54, 90), (56, 90)]
+  WIRE [(54, 94), (56, 94)]
+  WIRE [(60, 84), (64, 84)]
+  WIRE [(66, 82), (70, 82)]
+  WIRE [(82, 82), (86, 82)]
+  WIRE [(90, 82), (92, 82)]
+  WIRE [(90, 82), (90, 86), (92, 86)]
+  WIRE [(96, 82), (98, 82)]
+  WIRE [(96, 86), (98, 86)]
+  WIRE [(12, 10), (12, 8)]
+  WIRE [(12, 18), (12, 16)]
+  WIRE [(12, 26), (12, 24)]
+  WIRE [(8, 60), (12, 60)]
+  WIRE [(8, 64), (12, 64)]
+  WIRE [(8, 68), (12, 68)]
+  WIRE [(8, 72), (12, 72)]
+  WIRE [(8, 76), (12, 76)]
+  WIRE [(8, 80), (12, 80)]
+  WIRE [(42, 61), (44, 61)]
+  WIRE [(44, 61), (48, 61)]
+  WIRE [(42, 62), (44, 62)]
+  WIRE [(44, 62), (48, 62)]
+  WIRE [(42, 71), (44, 71)]
+  WIRE [(44, 71), (48, 71)]
+  WIRE [(42, 72), (44, 72)]
+  WIRE [(44, 72), (48, 72)]
+  WIRE [(28, 64), (31, 64), (31, 80), (34, 80)]
+  WIRE [(6, 54), (10, 54)]
+  WIRE [(12, 52), (14, 52)]
+  WIRE [(6, 58), (10, 58)]
+  WIRE [(12, 56), (14, 56)]
+  WIRE [(28, 50), (36, 50)]
+  WIRE [(28, 48), (30, 48), (30, 54), (36, 54)]
+  WIRE [(38, 48), (42, 48), (42, 50), (44, 50)]
+  WIRE [(38, 52), (46, 52)]
+  WIRE [(48, 50), (50, 50)]
+  WIRE [(28, 58), (36, 58)]
+  WIRE [(28, 56), (30, 56), (30, 62), (36, 62)]
+  WIRE [(38, 56), (42, 56), (42, 58), (44, 58)]
+  WIRE [(38, 60), (46, 60)]
+  WIRE [(48, 58), (50, 58)]
+  WIRE [(58, 76), (66, 76)]
+  WIRE [(58, 74), (60, 74), (60, 80), (66, 80)]
+  WIRE [(68, 74), (72, 74), (72, 76), (74, 76)]
+  WIRE [(68, 78), (76, 78)]
+  WIRE [(78, 76), (80, 76)]
+  WIRE [(20, 4), (22, 4)]
+  WIRE [(36, 4), (38, 4)]
+  WIRE [(48, 4), (50, 4)]
+  WIRE [(24, 10), (30, 10)]
+  WIRE [(34, 10), (36, 10)]
+  WIRE [(24, 18), (30, 18)]
+  WIRE [(34, 18), (36, 18)]
+  WIRE [(48, 10), (50, 10)]
+  WIRE [(48, 18), (50, 18)]
+  WIRE [(20, 8), (22, 8)]
+  WIRE [(10, 90), (12, 90)]
+  WIRE [(9, 12), (9, 15)]
+  WIRE [(10, 20), (10, 23)]
+  WIRE [(12, 28), (12, 31)]
+  master:xnode             ( 36, 31) o0 {'Name': 'DCP'}
+  master:xnode             ( 36, 35) o0 {'Name': 'DCN'}
+  master:import            ( 18,  4) o0 {'Name': 'Pref'}
+  master:datalabel         ( 74,  4) o0 {'Name': 'h1', 'datatype': '2', 'index': '1'}
+  master:mult              ( 76,  4) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 76,  6) o0 {'Name': 'EN', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 78,  4) o0 {'Name': 'g1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 74,  8) o0 {'Name': 'h2', 'datatype': '2', 'index': '1'}
+  master:mult              ( 76,  8) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 76, 10) o0 {'Name': 'EN', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 78,  8) o0 {'Name': 'g2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 74, 12) o0 {'Name': 'h3', 'datatype': '2', 'index': '1'}
+  master:mult              ( 76, 12) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 76, 14) o0 {'Name': 'EN', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 78, 12) o0 {'Name': 'g3', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 74, 16) o0 {'Name': 'h4', 'datatype': '2', 'index': '1'}
+  master:mult              ( 76, 16) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 76, 18) o0 {'Name': 'EN', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 78, 16) o0 {'Name': 'g4', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 74, 20) o0 {'Name': 'h5', 'datatype': '2', 'index': '1'}
+  master:mult              ( 76, 20) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 76, 22) o0 {'Name': 'EN', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 78, 20) o0 {'Name': 'g5', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 74, 24) o0 {'Name': 'h6', 'datatype': '2', 'index': '1'}
+  master:mult              ( 76, 24) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 76, 26) o0 {'Name': 'EN', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 78, 24) o0 {'Name': 'g6', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 66, 42) o0 {'Name': 'ONE', 'datatype': '2', 'index': '1'}
+  master:delay             ( 68, 42) o0 {'T': '0.5'}
+  master:datalabel         ( 70, 42) o0 {'Name': 'ARM', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 50,  7) o0 {'Name': 'IDREF0', 'datatype': '2', 'index': '1'}
+  master:hardlimit         ( 52,  7) o0 {'UL': 'Imax', 'LL': '-1.1', 'Dim': '1'}
+  master:datalabel         ( 54,  7) o0 {'Name': 'IDREF_L', 'datatype': '2', 'index': '1'}
+  master:ratelimit         ( 28,  4) o0 {'IR': 'RampLim', 'DR': 'RampLim', 'COM': 'Rate_Limiter', 'Dim': '1'}
+  master:datalabel         ( 30,  4) o0 {'Name': 'PSET', 'datatype': '2', 'index': '1'}
+  master:const             ( 10,100) o0 {'Value': '1.0', 'Dim': '1'}
+  master:datalabel         ( 12,100) o0 {'Name': 'MSC', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 14,100) o0 {'Name': 'MSC', 'datatype': '2', 'index': '1'}
+  master:hardlimit         ( 16,100) o0 {'UL': 'MeasSide', 'LL': '-1', 'Dim': '1'}
+  master:datalabel         ( 18,100) o0 {'Name': 'MS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 22,100) o0 {'Name': 'VA_PU', 'datatype': '2', 'index': '1'}
+  master:rms-inst          ( 24,100) o0 {'Type': '1', 'Ts': '0.02', 'Scale': '0.70710678', 'freq': '50', 'NSAM': '64'}
+  master:datalabel         ( 26,100) o0 {'Name': 'VPOIRMS', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 32,100) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 30,100) o0 {'Name': 'VPOIRMS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 32,102) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 34,100) o0 {'Name': 'DV', 'datatype': '2', 'index': '1'}
+  master:mult              ( 40,100) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 38,100) o0 {'Name': 'MS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 40,102) o0 {'Name': 'DV', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 42,100) o0 {'Name': 'DVS', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 48,100) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 46,100) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 48,102) o0 {'Name': 'DVS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 50,100) o0 {'Name': 'VMEAS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12,152) o0 {'Name': 'VMF', 'datatype': '2', 'index': '1'}
+  master:compare           ( 14,152) o0 {'X': 'Vt1', 'OH': '1', 'Dim': '1'}
+  master:mult              ( 18,152) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 18,154) o0 {'Name': 'ARM', 'datatype': '2', 'index': '1'}
+  master:delay             ( 22,152) o0 {'T': 'Tt1'}
+  master:compare           ( 26,152) o0 {'X': '0.5', 'OH': '1', 'Dim': '1'}
+  master:pi_ctlr           ( 30,152) o0 {'TI': '0.001', 'YHI': '10', 'Dim': '1'}
+  master:compare           ( 34,152) o0 {'X': '0.5', 'OH': '1', 'Dim': '1'}
+  master:datalabel         ( 36,152) o0 {'Name': 'TRIP1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 32,156) o0 {'Name': 'TRIP', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 34,156) o0 {'DPath': '1', 'Dim': '1', 'D': '-1', 'F': '1'}
+  master:datalabel         ( 34,158) o0 {'Name': 'ONE', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 36,156) o0 {'Name': 'STGU1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12,120) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  master:compare           ( 14,120) o0 {'X': 'Vt2', 'OH': '1', 'Dim': '1'}
+  master:mult              ( 18,120) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 18,122) o0 {'Name': 'ARM', 'datatype': '2', 'index': '1'}
+  master:delay             ( 22,120) o0 {'T': 'Tt2'}
+  master:compare           ( 26,120) o0 {'X': '0.5', 'OH': '1', 'Dim': '1'}
+  master:pi_ctlr           ( 30,120) o0 {'TI': '0.001', 'YHI': '10', 'Dim': '1'}
+  master:compare           ( 34,120) o0 {'X': '0.5', 'OH': '1', 'Dim': '1'}
+  master:datalabel         ( 36,120) o0 {'Name': 'TRIP2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 32,124) o0 {'Name': 'TRIP2', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 34,124) o0 {'DPath': '1', 'Dim': '1', 'D': '-1', 'F': '1'}
+  master:datalabel         ( 34,126) o0 {'Name': 'ONE', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 36,124) o0 {'Name': 'STGU2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12,136) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  master:compare           ( 14,136) o0 {'X': 'Vt3', 'OH': '1', 'Dim': '1'}
+  master:mult              ( 18,136) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 18,138) o0 {'Name': 'ARM', 'datatype': '2', 'index': '1'}
+  master:delay             ( 22,136) o0 {'T': 'Tt3'}
+  master:compare           ( 26,136) o0 {'X': '0.5', 'OH': '1', 'Dim': '1'}
+  master:pi_ctlr           ( 30,136) o0 {'TI': '0.001', 'YHI': '10', 'Dim': '1'}
+  master:compare           ( 34,136) o0 {'X': '0.5', 'OH': '1', 'Dim': '1'}
+  master:datalabel         ( 36,136) o0 {'Name': 'TRIP3', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 32,140) o0 {'Name': 'TRIP3', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 34,140) o0 {'DPath': '1', 'Dim': '1', 'D': '-1', 'F': '1'}
+  master:datalabel         ( 34,142) o0 {'Name': 'ONE', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 36,140) o0 {'Name': 'STGU3', 'datatype': '2', 'index': '1'}
+  master:const             ( 34,150) o0 {'Value': '1.0', 'Dim': '1'}
+  master:datalabel         ( 36,150) o0 {'Name': 'STG1C', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38,150) o0 {'Name': 'STG1C', 'datatype': '2', 'index': '1'}
+  master:hardlimit         ( 40,150) o0 {'UL': 'Share1', 'LL': 'Share1', 'Dim': '1'}
+  master:datalabel         ( 42,150) o0 {'Name': 'STG1H', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 44,150) o0 {'Name': 'STG1H', 'datatype': '2', 'index': '1'}
+  master:mult              ( 46,150) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 46,152) o0 {'Name': 'STGU1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 48,150) o0 {'Name': 'STG1', 'datatype': '2', 'index': '1'}
+  master:const             ( 34,158) o0 {'Value': '1.0', 'Dim': '1'}
+  master:datalabel         ( 36,158) o0 {'Name': 'STG2C', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38,158) o0 {'Name': 'STG2C', 'datatype': '2', 'index': '1'}
+  master:hardlimit         ( 40,158) o0 {'UL': 'Share2', 'LL': 'Share2', 'Dim': '1'}
+  master:datalabel         ( 42,158) o0 {'Name': 'STG2H', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 44,158) o0 {'Name': 'STG2H', 'datatype': '2', 'index': '1'}
+  master:mult              ( 46,158) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 46,160) o0 {'Name': 'STGU2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 48,158) o0 {'Name': 'STG2', 'datatype': '2', 'index': '1'}
+  master:const             ( 34,166) o0 {'Value': '1.0', 'Dim': '1'}
+  master:datalabel         ( 36,166) o0 {'Name': 'STG3C', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38,166) o0 {'Name': 'STG3C', 'datatype': '2', 'index': '1'}
+  master:hardlimit         ( 40,166) o0 {'UL': 'Share3', 'LL': 'Share3', 'Dim': '1'}
+  master:datalabel         ( 42,166) o0 {'Name': 'STG3H', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 44,166) o0 {'Name': 'STG3H', 'datatype': '2', 'index': '1'}
+  master:mult              ( 46,166) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 46,168) o0 {'Name': 'STGU3', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 48,166) o0 {'Name': 'STG3', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 54,158) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 52,158) o0 {'Name': 'STG1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54,160) o0 {'Name': 'STG2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56,158) o0 {'Name': 'STG12', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 62,158) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 60,158) o0 {'Name': 'STG12', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 62,160) o0 {'Name': 'STG3', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 64,158) o0 {'Name': 'STGSH', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 68,166) o0 {'Name': 'STGSH', 'datatype': '2', 'index': '1'}
+  WIRE [(68, 166), (72, 166)]
+  master:pgb               ( 72,166) o0 {'Name': 'STGSH', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Max': '1.5', 'Min': '-0.5'}
+  master:mult              ( 70,182) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 68,182) o0 {'Name': 'IDREF_L', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 70,184) o0 {'Name': 'STGSH', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 72,182) o0 {'Name': 'IDREF_PP', 'datatype': '2', 'index': '1'}
+  master:import            ( 74, 30) o0 {'Name': 'Force'}
+  master:datalabel         ( 82, 46) o0 {'Name': 'TRIP1', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 84, 46) o0 {'DPath': '1', 'Dim': '1', 'D': '-1', 'F': '1'}
+  master:datalabel         ( 84, 48) o0 {'Name': 'ONE', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 86, 46) o0 {'Name': 'EN', 'datatype': '2', 'index': '1'}
+  master:export            ( 94, 40) o0 {'Name': 'Trip'}
+  master:datalabel         ( 96, 40) o0 {'Name': 'TRIP', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 24, 68) o0 {'Name': 'TRIP', 'datatype': '2', 'index': '1'}
+  WIRE [(24, 68), (28, 68)]
+  master:pgb               ( 28, 68) o0 {'Name': 'TRIP', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Max': '1.5', 'Min': '-0.5'}
+  master:datalabel         ( 12,200) o0 {'Name': 'VD', 'datatype': '2', 'index': '1'}
+  master:mult              ( 14,200) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 14,202) o0 {'Name': 'ID', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 16,200) o0 {'Name': 'PD1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 22,200) o0 {'Name': 'VQ', 'datatype': '2', 'index': '1'}
+  master:mult              ( 24,200) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 24,202) o0 {'Name': 'IQ', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 26,200) o0 {'Name': 'PD2', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 32,200) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 30,200) o0 {'Name': 'PD1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 32,202) o0 {'Name': 'PD2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 34,200) o0 {'Name': 'PMEAS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 42,200) o0 {'Name': 'VD', 'datatype': '2', 'index': '1'}
+  master:mult              ( 44,200) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 44,202) o0 {'Name': 'IQ', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 46,200) o0 {'Name': 'QD1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 52,200) o0 {'Name': 'VQ', 'datatype': '2', 'index': '1'}
+  master:mult              ( 54,200) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 54,202) o0 {'Name': 'ID', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56,200) o0 {'Name': 'QD2', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 62,200) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 60,200) o0 {'Name': 'QD1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 62,202) o0 {'Name': 'QD2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 64,200) o0 {'Name': 'QMEAS', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 72,200) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 70,200) o0 {'Name': 'Pref', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 72,202) o0 {'Name': 'PMEAS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 74,200) o0 {'Name': 'DP', 'datatype': '2', 'index': '1'}
+  master:gain              ( 80,200) o0 {'G': '0.314', 'Dim': '1', 'COM': 'Gain', 'DPath': '1'}
+  master:datalabel         ( 78,200) o0 {'Name': 'DP', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 82,200) o0 {'Name': 'WDROOP', 'datatype': '2', 'index': '1'}
+  master:pi_ctlr           ( 88,200) o0 {'TI': '1.0', 'YHI': '1.0', 'YLO': '-1.0', 'Dim': '1'}
+  master:datalabel         ( 86,200) o0 {'Name': 'WDROOP', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 90,200) o0 {'Name': 'THETAGF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 14,252) o0 {'Name': 'Vset', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 16,252) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 16,254) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 18,252) o0 {'Name': 'DVQ2', 'datatype': '2', 'index': '1'}
+  master:gain              ( 24,252) o0 {'G': '2.0', 'Dim': '1', 'COM': 'Gain', 'DPath': '1'}
+  master:datalabel         ( 22,252) o0 {'Name': 'DVQ2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 26,252) o0 {'Name': 'IQDROOP', 'datatype': '2', 'index': '1'}
+  master:const             ( 10,262) o0 {'Value': '1.0', 'Dim': '1'}
+  master:datalabel         ( 12,262) o0 {'Name': 'QMC', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 14,262) o0 {'Name': 'QMC', 'datatype': '2', 'index': '1'}
+  master:hardlimit         ( 16,262) o0 {'UL': 'Qmode', 'LL': '-1', 'Dim': '1'}
+  master:datalabel         ( 18,262) o0 {'Name': 'QM', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 22,262) o0 {'Name': 'QM', 'datatype': '2', 'index': '1'}
+  master:compare           ( 24,262) o0 {'X': '0.5', 'OH': '1', 'Dim': '1'}
+  master:datalabel         ( 26,262) o0 {'Name': 'QM1', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 36,252) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 34,252) o0 {'Name': 'IQDROOP', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 36,254) o0 {'Name': 'IQREF_FF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 38,252) o0 {'Name': 'DIQD', 'datatype': '2', 'index': '1'}
+  master:mult              ( 44,252) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 42,252) o0 {'Name': 'QM1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 44,254) o0 {'Name': 'DIQD', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 46,252) o0 {'Name': 'DIQM', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 52,252) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 50,252) o0 {'Name': 'IQREF_FF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 52,254) o0 {'Name': 'DIQM', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54,252) o0 {'Name': 'IQREF_Q1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 14,280) o0 {'Name': 'Vset', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 16,280) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 16,282) o0 {'Name': 'VD', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 18,280) o0 {'Name': 'DVD2', 'datatype': '2', 'index': '1'}
+  master:pi_ctlr           ( 24,280) o0 {'GP': '1.0', 'TI': '0.1', 'YHI': '1.1', 'YLO': '-1.1', 'Dim': '1'}
+  master:datalabel         ( 22,280) o0 {'Name': 'DVD2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 26,280) o0 {'Name': 'IDGF', 'datatype': '2', 'index': '1'}
+  master:const             (  6,292) o0 {'Dim': '1'}
+  master:datalabel         (  8,292) o0 {'Name': 'ZZ', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 14,292) o0 {'Name': 'ZZ', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 16,292) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 16,294) o0 {'Name': 'VQ', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 18,292) o0 {'Name': 'DVQ3', 'datatype': '2', 'index': '1'}
+  master:pi_ctlr           ( 24,292) o0 {'GP': '1.0', 'TI': '0.1', 'YHI': '1.1', 'YLO': '-1.1', 'Dim': '1'}
+  master:datalabel         ( 22,292) o0 {'Name': 'DVQ3', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 26,292) o0 {'Name': 'IQGF', 'datatype': '2', 'index': '1'}
+  master:const             ( 10,288) o0 {'Value': '2.0', 'Dim': '1'}
+  master:datalabel         ( 12,288) o0 {'Name': 'Q2C', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 14,288) o0 {'Name': 'Q2C', 'datatype': '2', 'index': '1'}
+  master:hardlimit         ( 16,288) o0 {'UL': 'Qmode', 'LL': '-1', 'Dim': '1'}
+  master:datalabel         ( 18,288) o0 {'Name': 'Q2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 32,286) o0 {'Name': 'Q2', 'datatype': '2', 'index': '1'}
+  master:compare           ( 34,286) o0 {'X': '1.5', 'OH': '1', 'Dim': '1'}
+  master:datalabel         ( 36,286) o0 {'Name': 'QM2', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 46,280) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 44,280) o0 {'Name': 'IDGF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 46,282) o0 {'Name': 'IDREF_FF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 48,280) o0 {'Name': 'DIF2', 'datatype': '2', 'index': '1'}
+  master:mult              ( 54,280) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 52,280) o0 {'Name': 'QM2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54,282) o0 {'Name': 'DIF2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56,280) o0 {'Name': 'DIF2Q', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 62,280) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 60,280) o0 {'Name': 'IDREF_FF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 62,282) o0 {'Name': 'DIF2Q', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 64,280) o0 {'Name': 'IDREF', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 46,292) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 44,292) o0 {'Name': 'IQGF', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 46,294) o0 {'Name': 'IQREF_Q1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 48,292) o0 {'Name': 'DIQ2', 'datatype': '2', 'index': '1'}
+  master:mult              ( 54,292) o0 {'DPath': '1', 'Dim': '1'}
+  master:datalabel         ( 52,292) o0 {'Name': 'QM2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 54,294) o0 {'Name': 'DIQ2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 56,292) o0 {'Name': 'DIQ2Q', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 62,292) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 60,292) o0 {'Name': 'IQREF_Q1', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 62,294) o0 {'Name': 'DIQ2Q', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 64,292) o0 {'Name': 'IQREF', 'datatype': '2', 'index': '1'}
+  master:xnode             ( 61, 12) o0 {'Name': 'AC'}
+  WIRE [(61, 12), (64, 12)]
+  master:breakout          ( 64, 12) o0 {}
+  master:nodelabel         ( 66, 10) o0 {'Name': 'PA', 'VName': 'VNode', 'VBase': '1'}
+  master:nodelabel         ( 12, 12) o0 {'Name': 'PA', 'VName': 'VNode', 'VBase': '1'}
+  master:nodelabel         ( 66, 12) o0 {'Name': 'PB', 'VName': 'VNode', 'VBase': '1'}
+  master:nodelabel         ( 12, 20) o0 {'Name': 'PB', 'VName': 'VNode', 'VBase': '1'}
+  master:nodelabel         ( 66, 14) o0 {'Name': 'PC', 'VName': 'VNode', 'VBase': '1'}
+  master:nodelabel         ( 12, 28) o0 {'Name': 'PC', 'VName': 'VNode', 'VBase': '1'}
+  master:datalabel         ( 84, 58) o0 {'Name': 'ICA', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 86, 58) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 86, 60) o0 {'Name': 'ILA', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 88, 58) o0 {'Name': 'IsrcA', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 84, 64) o0 {'Name': 'ICB', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 86, 64) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 86, 66) o0 {'Name': 'ILB', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 88, 64) o0 {'Name': 'IsrcB', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 84, 70) o0 {'Name': 'ICC', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 86, 70) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 86, 72) o0 {'Name': 'ILC', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 88, 70) o0 {'Name': 'IsrcC', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 72, 56) o0 {'Name': 'VA_PU', 'datatype': '2', 'index': '1'}
+  WIRE [(72, 56), (76, 56)]
+  master:pgb               ( 76, 56) o0 {'Name': 'VA_PU', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'pu', 'Max': '2', 'Min': '-2'}
+  master:datalabel         ( 72, 59) o0 {'Name': 'IA_PU', 'datatype': '2', 'index': '1'}
+  WIRE [(72, 59), (76, 59)]
+  master:pgb               ( 76, 59) o0 {'Name': 'IA_PU', 'UseSignalName': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'pu', 'Max': '2', 'Min': '-2'}
+  master:datalabel         ( 72, 62) o0 {'Name': 'VDF', 'datatype': '2', 'index': '1'}
+  WIRE [(72, 62), (76, 62)]
+  master:pgb               ( 76, 62) o0 {'Name': 'VDF', 'UseSignalName': '1', 'enab': '1', 'Display': '1', 'Scale': '1.0', 'Units': 'pu', 'Max': '2', 'Min': '-2'}
+  master:import            ( 88,  8) o0 {'Name': 'Sbase'}
+  master:import            ( 88, 10) o0 {'Name': 'Kv'}
+  master:import            ( 88, 12) o0 {'Name': 'Ki'}
+  master:import            ( 88, 14) o0 {'Name': 'Lf'}
+  master:import            ( 88, 16) o0 {'Name': 'Cf'}
+  master:import            ( 88, 18) o0 {'Name': 'Rf'}
+  master:import            ( 88, 20) o0 {'Name': 'Kmod'}
+  master:import            ( 88, 22) o0 {'Name': 'Kpf'}
+  master:import            ( 88, 24) o0 {'Name': 'CarrPh'}
+  master:import            ( 88, 26) o0 {'Name': 'Imax'}
+  master:import            ( 88, 28) o0 {'Name': 'RampLim'}
+  master:import            ( 88, 30) o0 {'Name': 'Vt1'}
+  master:import            ( 88, 32) o0 {'Name': 'Tt1'}
+  master:import            ( 88, 34) o0 {'Name': 'Vt2'}
+  master:import            ( 88, 36) o0 {'Name': 'Tt2'}
+  master:import            ( 88, 38) o0 {'Name': 'Vt3'}
+  master:import            ( 88, 40) o0 {'Name': 'Tt3'}
+  master:import            ( 88, 42) o0 {'Name': 'Nsub'}
+  master:import            ( 88, 44) o0 {'Name': 'Share1'}
+  master:import            ( 88, 46) o0 {'Name': 'Share2'}
+  master:import            ( 88, 48) o0 {'Name': 'Share3'}
+  master:import            ( 88, 50) o0 {'Name': 'MeasSide'}
+  master:import            ( 88, 52) o0 {'Name': 'Qmode'}
+  master:import            ( 88, 54) o0 {'Name': 'Vset'}
+  master:sumjct            ( 10,344) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         (  8,344) o0 {'Name': 'ONE', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 10,346) o0 {'Name': 'EN', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12,344) o0 {'Name': 'TRIP0', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 18,344) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 16,344) o0 {'Name': 'TRIP0', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 18,346) o0 {'Name': 'FORCE2', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 20,344) o0 {'Name': 'TRIPSUM', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 22,344) o0 {'Name': 'TRIPSUM', 'datatype': '2', 'index': '1'}
+  master:compare           ( 24,344) o0 {'X': '0.5', 'OH': '1', 'Dim': '1'}
+  master:datalabel         ( 26,344) o0 {'Name': 'TRIP', 'datatype': '2', 'index': '1'}
+  master:realpole          ( 10,336) o0 {'COM': 'Real_Pole', 'YO': '0.9', 'Dim': '1', 'G': '1', 'T': '0.5', 'Max': '10.0', 'Min': '-10.0'}
+  master:datalabel         (  8,336) o0 {'Name': 'PMEAS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 12,336) o0 {'Name': 'PLAG', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 18,336) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '-1'}
+  master:datalabel         ( 16,336) o0 {'Name': 'PMEAS', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 18,338) o0 {'Name': 'PLAG', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 20,336) o0 {'Name': 'PDEV', 'datatype': '2', 'index': '1'}
+  master:gain              ( 26,336) o0 {'COM': 'Gain', 'Dim': '1', 'DPath': '1'}
+  master:datalabel         ( 24,336) o0 {'Name': 'PDEV', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 28,336) o0 {'Name': 'PODP', 'datatype': '2', 'index': '1'}
+  master:sumjct            ( 78,190) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 76,190) o0 {'Name': 'IDREF_PP', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 78,192) o0 {'Name': 'PODP', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 80,190) o0 {'Name': 'IDREF_FF', 'datatype': '2', 'index': '1'}
+  master:time-sig          ( 10,352) o0 {}
+  master:compare           ( 14,352) o0 {'X': 'Tforce', 'OH': '1', 'Dim': '1'}
+  master:sumjct            ( 18,352) o0 {'DPath': '1', 'Dim': '1', 'D': '1', 'F': '1'}
+  master:datalabel         ( 18,354) o0 {'Name': 'Force', 'datatype': '2', 'index': '1'}
+  master:datalabel         ( 20,352) o0 {'Name': 'FORCE2', 'datatype': '2', 'index': '1'}
+  master:import            (  8,358) o0 {'Name': 'Tforce'}
+  master:datalabel         ( 52,100) o0 {'Name': 'VMEAS', 'datatype': '2', 'index': '1'}
+  master:realpole          ( 54,100) o0 {'COM': 'Real_Pole', 'Dim': '1', 'G': '1', 'T': 'Trel', 'Max': '10.0', 'Min': '-10.0'}
+  master:datalabel         ( 56,100) o0 {'Name': 'VMF', 'datatype': '2', 'index': '1'}
+  master:import            ( 88, 56) o0 {'Name': 'Trel'}
