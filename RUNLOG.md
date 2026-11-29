@@ -3038,6 +3038,21 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   from the snapshot to 36.5 s (`--no-health`, CPU 12). It answers whether PSCAD separates Iberia by itself (report:
   49.5 Hz at 12:33:20.18, before the AC separation at 12:33:21.4–21.5).
 
+### 41. rp6i result: the twin's "no cascade" prediction holds in PSCAD (2026-11-30, agent: claude-main)
+- **Run:** `run_v2.py rp6i` (v6i + report drivers + relays + forced event 3 + nuclear trips, t0 20; cold 44.5 s, 9,071 s
+  wall). Figure `figs/replay_rp6i.png` (`replay_fig.py rp6i --t0 20 --tw 5 --xlim 50,86`).
+- **Trips:** R1 Granada at r 57.22 (forced); R2 Badajoz 4a only at 83.87 (after the separation); BRKFR 81.53 (forced);
+  pumps M3 / M1 and the Morocco tie at 82.9–83.0 (after the separation).
+  - **No emergent OV cascade before the separation**, as the twin predicted (`sweep/rp6i_twin_f3.log`).
+- **400 kV max:** 417.8 kV at 12:32:00; 424.5 at 56 s; **428.6 at 76 s (report 427.8)**; peak 431 at 78 s (report 441.6).
+- **Export (AC + HVDC) at 12:32:56:** about 280 MW (report 450; twin 407).
+- **After the forced separation:**
+  - the 400 kV voltages collapse below 380 kV and the machines lose synchronism (47–62 Hz, figure);
+  - this is the same under-voltage collapse / loss of synchronism as the twin (sec 37);
+  - the machine-mean frequency never shows the report's orderly fall through 49.5 / 49.0 / 48.0 Hz.
+- **Reading:** this configuration (conventional units with the v6 Q droop) is now confirmed in both tools not to
+  produce the 12:33:16–19 cascade. rp6j / rp6k (PO 7.4 Q behaviour) are the cascade candidates.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
