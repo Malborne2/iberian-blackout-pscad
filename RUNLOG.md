@@ -2607,6 +2607,58 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - the twin's bias in the two-q-damper configuration is not yet measured (one-damper cases: conservative by 0.4–0.6/s).
 - **Open decision (owner):** accept d2 and measure in PSCAD; or add [fit] PSSs beyond the report.
 
+### 27. Owner: pipeline strategy, always PSCAD runs in progress, the next design in the twin meanwhile (2026-11-29, agent: claude-main)
+- **Owner:** run d2 in PSCAD now and keep iterating in RMS for the next run; batch PSCAD runs; while they run, the twin
+  prepares the next version. Several runs in parallel are wanted. (Memory: pipeline-pscad-rms.)
+- **Design v6g = d2:**
+  - `make_v6_params.py --name v6g --ka 80 --nuc ac1c --groups ccgt=20:0.25:0.02 ptp=-10:0.2:0.02 --uset <embedded KA 2;
+    G3 Kpss 25, T1 = T3 0.3, T2 = T4 0.02; M1, M2 Kpss −10, T1 0.2>`;
+  - its mode file equals d2 (`sweep/modes_v6g.txt`);
+  - `make_v6_params.py` gets `--uset` and `--nonpss`.
+- **New `iberia_eq/pscad/apply_design_pscad.py`:**
+  - writes a design file's unit parameters into the instances of a case, matched as the twin loader matches them;
+  - inserts published parameters an instance does not carry yet;
+  - then runs the twin's design-vs-case check and exits 1 unless it is empty.
+- **Cases** (all: a copy of v5c_q2 + `gate_gov.py` + `apply_design_pscad.py` + `set_live.py --cmp 43.160=12.0`):
+  - v6g, v6e, v6gns, v6gem: design vs case EMPTY;
+  - v5cg (v5 design): 0 differences;
+  - audit: 6th order, PASS.
+
+### 28. run_v2.py: start-up faults and instability caught early; the calibration batch (2026-11-29, agent: claude-main)
+- **Owner:**
+  - make sure the start-up failure does not happen again, and that the runner stops an unstable run early (the auto-stop
+    had been opt-in, and the faulty runs ran without it);
+  - no false stops: only clearly unstable, growing cases;
+  - restart v6g with the new settings.
+- **`run_v2.py` changes:**
+  - health stop on by default (`--health-until` = `--dur`); `--no-health` gives the old behaviour;
+  - **pre-release balance check** (cold runs, once at t ≥ 4.85 s):
+    - per SyncUnit, the tail means of TMECH − POUT, DPGOV and DVR. A tail mean is needed: POUT carries ±0.06 pu ripple,
+      and a single sample gave false violations of up to 0.065 pu in v5a_q2;
+    - small offsets (> 0.01 / 0.001 / 0.01 pu) are only logged as WARNING;
+    - the run stops on gross offsets (> 0.02 / 0.01 / 0.05 pu);
+    - offline check: v5c_q2 has DPGOV 0.0048 on all Iberian units (warning) and CE-East 0.0325 (stop);
+    - `--no-balance` turns it off;
+  - **confirmed-growth stop:** the per-second maximum spread rises for 3 whole seconds and the latest is above
+    hspread / 2 = 0.25 Hz; added to the existing stop (spread > 0.5 Hz on two checks).
+    - Checked against past runs: no trigger on v5c_q2 (96–152 mHz) or on the release swings (60–170 mHz);
+    - v5a2 is stopped by the 0.5 Hz rule at 8.5 s;
+  - a failed run now copies its outputs (before: by hand, h2nuc).
+- **The governor start-up offset was in every earlier run** (DPGOV about 0.0048 pu on all Iberian units at 4.85 s in
+  v5a_q2 and v5c_q2); `gate_gov.py` fixes it from v6 on.
+- **Calibration batch** `batch_s31d.py` (started 18:45; v6g restarted with the new checks):
+
+  | run | design | twin 0.6 Hz north mode | twin inter-area | CPU |
+  |---|---|---|---|---|
+  | v6g_20s | d2 | 0.595 Hz σ +0.069 | 0.199 Hz 3.42 % | 0 |
+  | v6e_20s | v6, no G3 / M PSS, embedded KA 80 | 0.587 Hz σ +0.166 | 0.203 Hz 2.77 % | 2 |
+  | v6gns_20s | d2 + slow nuclear | 0.563 Hz σ −0.055 | 0.179 Hz −4.65 % | 4 |
+  | v6gem_20s | d2 + embedded KA 80 | 0.592 Hz σ +0.081 | 0.204 Hz 1.62 % | 6 |
+  | v5cg_20s | v5 + governor gate | stable | 0.185 Hz 3.25 % | 10 |
+
+  - Each run: cold 20 s, settle 0–12 s, ring-down 12–20 s after the 1,000 MW HVDC block, snapshot 11.5 s.
+  - Purpose: the twin's bias over a range of predicted σ for both modes, then the next design with that bias.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

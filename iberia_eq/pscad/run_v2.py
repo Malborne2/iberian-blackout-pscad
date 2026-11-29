@@ -22,8 +22,12 @@ ap.add_argument("--affinity")                          # logical CPUs for the so
 ap.add_argument("--priority")                          # solver priority class: High / AboveNormal / Normal
 ap.add_argument("--gui-affinity")                      # logical CPUs for this run's PSCAD window, e.g. "8-23" (compact cores)
 ap.add_argument("--health-until", type=float)        # stop if the machines' frequency spread exceeds --hspread before this model time
+                                                     # S31 sec 28: default ON (= --dur); --no-health restores the old opt-in behaviour
+ap.add_argument("--no-health", action="store_true")
+ap.add_argument("--no-balance", action="store_true")  # S31 sec 28: skip the pre-release balance check at 4.85 s (cold runs)
 ap.add_argument("--hspread", type=float, default=0.5) # Hz (S30 sec 21 lesson 1)
 a = ap.parse_args()
+if a.health_until is None and not a.no_health: a.health_until = a.dur   # S31 sec 28: health stop on by default
 LOCK = os.path.join(a.work, "run_v2.lock")                           # one run per work folder (S30: duplicate launches
 if os.path.exists(LOCK):                                              # wrote into the same build folder)
     try:
@@ -36,6 +40,17 @@ open(LOCK, "w").write(f"{os.getpid()} {a.tag}")
 import atexit; atexit.register(lambda: os.path.exists(LOCK) and open(LOCK).read().split()[0] == str(os.getpid()) and os.remove(LOCK))
 OUTD = os.path.join(r"C:\PSCAD_work\v2_runs", a.tag); os.makedirs(OUTD, exist_ok=True)
 BUILD = os.path.join(a.work, "v2.gf81_x86")
+
+
+def copy_outputs():
+    """Copy the samples, the channel index and the snapshot to the run folder (end of run, and since S31 sec 28 also
+    after a failed run, which before had to be copied by hand)."""
+    for f in glob.glob(os.path.join(BUILD, "v2_*.out")) + glob.glob(os.path.join(BUILD, "v2.infx")) + glob.glob(os.path.join(BUILD, "*.snp")):
+        dst = os.path.join(OUTD, os.path.basename(f))
+        if os.path.exists(dst): os.remove(dst)                            # rerun of the same tag
+        (shutil.move if f.endswith(".out") else shutil.copy)(f, OUTD)   # S30: no duplicate .out (disk full 2026-11-26)
+
+
 log = open(os.path.join(OUTD, "run.log"), "w")
 def L(*x): print(*x, flush=True); print(*x, file=log, flush=True)
 L("work:", a.work)                                                    # read by run_dashboard.py
@@ -186,6 +201,35 @@ try:
             d = int(an.get("dim", "1")); n = an.get("name")
             names += [n] if d == 1 else [f"{n}[{k + 1}]" for k in range(d)]
         return [(i // 10 + 1, i % 10 + 1) for i, n in enumerate(names) if "SyncUnit(" in n and n.endswith(":Wspd")]
+    BAL = {}                                                          # S31 sec 28: (file, col) of TMECH / POUT / DPGOV / DVR per SyncUnit
+    def _bal_index():
+        names = []
+        for an in ETx.parse(os.path.join(BUILD, "v2.infx")).getroot().iter("Analog"):
+            d = int(an.get("dim", "1")); n = an.get("name")
+            names += [n] if d == 1 else [f"{n}[{k + 1}]" for k in range(d)]
+        for i, n in enumerate(names):
+            if "SyncUnit(" in n and n.split(":")[-1] in ("TMECH", "POUT", "DPGOV", "DVR"):
+                BAL.setdefault(n.split(":")[0], {})[n.split(":")[-1]] = (i // 10 + 1, i % 10 + 1)
+    def _balance():
+        """Pre-release balance (S31 sec 28): before the 5 s rotor release every unit must hold TMECH = POUT (tail mean, 0.01 pu), DPGOV = 0 (0.001),
+        DVR = 0. Start-up offsets in state blocks (PSS washout S31 sec 14, governor lag sec 25) show here at once."""
+        if not BAL: _bal_index()
+        cache, bad = {}, []
+        def val(fno, col):
+            if fno not in cache:
+                with open(os.path.join(BUILD, f"v2_{fno:02d}.out"), "rb") as fh:
+                    fh.seek(0, 2); n = fh.tell(); fh.seek(max(0, n - 20000))
+                    rows = [r.split() for r in fh.read().decode(errors="replace").strip().split("\n")[1:-1]]
+                    cache[fno] = [r for r in rows if len(r) == len(rows[-1])]
+            return sum(float(r[col]) for r in cache[fno]) / len(cache[fno])   # mean of the tail rows: POUT carries +-0.06 pu ripple
+        for u, ch in sorted(BAL.items()):
+            v = {k: val(*c) for k, c in ch.items()}
+            # two tiers (owner, S31 sec 28: no false stops): (value, warn limit, stop limit)
+            for nm_, x_, w_, s_ in (("TMECH-POUT", v["TMECH"] - v["POUT"] if "TMECH" in v and "POUT" in v else 0.0, 0.01, 0.02),
+                                    ("DPGOV", v.get("DPGOV", 0.0), 0.001, 0.01), ("DVR", v.get("DVR", 0.0), 0.01, 0.05)):
+                if abs(x_) > w_: bad.append((abs(x_) > s_, f"{u} {nm_} {x_:+.4f}"))
+        return bad, len(BAL)
+    bal_done = a.no_balance
     def _spread():
         """frequency spread [Hz] of all machines at the latest common sample (S30 sec 21 lesson 1)."""
         if not WS:
@@ -200,7 +244,7 @@ try:
                 fs.append(float(ln[col]) / (2 * 3.14159265))
             except Exception: return None
         return (max(fs) - min(fs)) if fs else None
-    hbad = 0
+    hbad = 0; smax = {}                                               # S31 sec 28: per-second spread maxima (confirmed growth)
     def kill_solver():
         exe_ = os.path.join(BUILD, "v2.exe").replace("/", "\\")
         subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name='v2.exe'\" | ? { $_.ExecutablePath -eq '"
@@ -217,7 +261,10 @@ try:
             for e in e_: L("  error:", e)
             for w, k in w_.items(): L(f"  warning x{k}: {w}")
         except Exception as x_: L("  (messages unavailable:", repr(x_), ")")
-        L("EMTDC OUTPUT (tail):"); L(txt[-3000:]); raise SystemExit(2)
+        L("EMTDC OUTPUT (tail):"); L(txt[-3000:])
+        try: copy_outputs(); L("outputs of the failed run copied to", OUTD)       # S31 sec 28 (before: by hand)
+        except Exception as x_: L("copy of outputs failed:", repr(x_))
+        raise SystemExit(2)
     while True:
         _rt.join(10)
         outs = sorted(glob.glob(os.path.join(BUILD, "v2_*.out")))
@@ -245,9 +292,23 @@ try:
         if time.time() - t_prog > 60 * a.stall: fail(f"no new samples for {a.stall} min (last t = {tl_prev})")
         sp = _spread() if tl is not None else None
         if sp is not None and int(time.time() - t0) % 60 < 10: L(f"health: t = {tl:.2f} s, machine frequency spread {sp * 1000:.1f} mHz")
+        if not bal_done and tl is not None and tl >= 4.85 and tsnap < 4.8:
+            bal_done = True
+            try:
+                bb, nu_ = _balance()
+                gross = [m_ for g_, m_ in bb if g_]; warn = [m_ for g_, m_ in bb if not g_]
+                L(f"balance at t = {tl:.2f} s (pre-release, {nu_} units): " + ("OK" if not bb else f"{len(gross)} gross, {len(warn)} small"))
+                if warn: L("  WARNING small start-up offsets: " + "; ".join(warn[:12]))
+                if gross: fail("pre-release balance, gross start-up offset: " + "; ".join(gross[:12]))
+            except SystemExit: raise
+            except Exception as x_: L("balance check unavailable:", repr(x_))
         if a.health_until and sp is not None and 8.0 < tl < a.health_until:
             hbad = hbad + 1 if sp > a.hspread else 0
             if hbad >= 2: fail(f"health: machine frequency spread {sp * 1000:.0f} mHz > {a.hspread * 1000:.0f} mHz at t = {tl:.2f} s")
+            smax[int(tl)] = max(smax.get(int(tl), 0.0), sp)               # confirmed growth: three rising whole seconds, above half the limit
+            ks_ = sorted(k_ for k_ in smax if k_ < int(tl))[-4:]
+            if len(ks_) == 4 and all(smax[ks_[i]] < smax[ks_[i + 1]] for i in range(3)) and smax[ks_[-1]] > a.hspread / 2:
+                fail("health: oscillation growing for 3 s, spread per second " + ", ".join(f"{smax[k_] * 1000:.0f}" for k_ in ks_) + " mHz")
         if tl is not None and int(tl) != last and int(time.time() - t0) % 60 < 10:
             L(f"[{time.time() - t0:5.0f} s wall] simulated {tl:.2f} s"); last = int(tl)
     if t_first is not None and tl - tl_first > 0:
@@ -255,8 +316,5 @@ try:
     L(f"run done: {a.dur - tsnap:g} s simulated ({tsnap:g} -> {a.dur} s) in {time.time() - t0:.0f} s wall ({(time.time() - t0) / (a.dur - tsnap):.1f} s per simulated s)")
 finally:
     stage("quit", 120); pscad.quit(); stage(None)
-for f in glob.glob(os.path.join(BUILD, "v2_*.out")) + glob.glob(os.path.join(BUILD, "v2.infx")) + glob.glob(os.path.join(BUILD, "*.snp")):
-    dst = os.path.join(OUTD, os.path.basename(f))
-    if os.path.exists(dst): os.remove(dst)                            # rerun of the same tag
-    (shutil.move if f.endswith(".out") else shutil.copy)(f, OUTD)   # S30: no duplicate .out (disk full 2026-11-26)
+copy_outputs()
 L("outputs copied to", OUTD)

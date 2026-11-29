@@ -28,7 +28,9 @@ ap.add_argument("--ka", type=float, default=80.0); ap.add_argument("--nuc", choi
 ap.add_argument("--nonpss", choices=("ac1c", "slow"), default="ac1c")   # G4, G5, M1, M2: AC1C as the PSS units, or slow (KA 10, TA 1; S31 sec 26)
 ap.add_argument("--kpss", type=float, default=20.0); ap.add_argument("--t1", type=float, default=0.391); ap.add_argument("--t2", type=float, default=0.02)
 ap.add_argument("--kpss-pt", type=float, default=20.0); ap.add_argument("--kpump", type=float, default=-10.0); ap.add_argument("--kma", type=float, default=40.0)
-ap.add_argument("--groups", nargs="*", default=[]); a = ap.parse_args()
+ap.add_argument("--groups", nargs="*", default=[])
+ap.add_argument("--uset", nargs="*", default=[])        # per-unit extras "unit=key=value" applied last (S31 sec 27)
+a = ap.parse_args()
 P = json.load(open(os.path.join(HERE, "v5_params.json"), encoding="utf-8"))
 GR = dict(ccgt=["G6 SW CCGT", "G7 E CCGT"], pt=["G8 PT conventional"], ma=["Morocco"], ptp=[f"M{i}" for i in range(3, 8)])
 pss = lambda k, t1, t2: dict(Kpss=k, T1=t1, T2=t2, T3=t1, T4=t2)
@@ -45,6 +47,8 @@ U["Morocco"] = {**AC, **pss(a.kma, 0.262, 0.02)}
 for g in a.groups:
     nm, v = g.split("="); k, t1, t2 = (float(x) for x in v.split(":"))
     for u in GR[nm]: U[u].update(pss(k, t1, t2))
+for nkv in a.uset:
+    nm, k, v = nkv.split("="); U.setdefault(nm, {})[k] = float(v)
 U["CE-West"] = P["unit_params"]["CE-West"]; U["CE-East"] = P["unit_params"]["CE-East"]
 P["unit_params"] = U
 P["_doc"] = f"DERIVED by make_v6_params.py {vars(a)} from v5_params.json (S31 sec 24): excitation set from [FR] Tables 2-5/2-6 and V2 list sec 2. Regenerate, do not edit."
