@@ -2374,6 +2374,50 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - build logs copied as `build_<case>.out` for the twin loader.
 - **If v5c_q2 matches its prediction,** it replaces v5c as the base of pm_v5c and rp5c (schedulers to be re-pointed).
 
+### 20. Owner: stop own failed runs; stabilise the design in the twin before the next PSCAD run. RMS margin sweeps (2026-11-29, agent: claude-main)
+- **Owner:** I may stop my own failed runs. Iterate the design in the RMS twin and stabilise it before another PSCAD run.
+- **Stopped:** the solvers of v5b2, rd_v5b, v5c (`Stop-Process` on their `v2.exe`; RUN FAILED "stopped unexpectedly"). The
+  schedulers batch_s31b / s31c then refused pm_v5c / rp5c as designed.
+- **Kept:** v5a_q2, v5c_q2, h3cc and h2nuc. They are the twin-validity runs of sec 19 (predictions recorded before the
+  runs), not design trials. v5c_q2 = the current v5 design with two q dampers.
+- **New `iberia_eq/rms/rms_robust.py`:** parallel sweep over rms_modes (v5 design, exact equilibrium, `--fmax 6`).
+  - Acceptance per point: all stable, every local mode (f > 0.5 Hz, CE not the first participant) at least 5 %, inter-area
+    0.18–0.22 Hz with 0.3–3 % damping.
+  - `--t1 0` = T1 phase-matched to the v5 GEP for each T2 (as rms_pssfit.py); `--ka` = AC1C gain of the 13 PSS units.
+  - Outputs `sweep/robust_g1..g3.txt`.
+- **Results (case v5c_q2, two q dampers, current design Kpss 20, T1 0.391, T2 0.02, pumps −10, Morocco 40):**
+  - **g1** (Kpss 20/30/40 × T1 0.3/0.391/0.5 × pumps −10/−20): only the current design and one other point are fully
+    stable. A higher Kpss or more lead makes 3.3–4 Hz exciter–PSS modes unstable (σ up to +4/s). The wide-band PSS has a
+    high-frequency gain of (T1/T2)² ≈ 380 × Kpss.
+  - **g2** (T2 0.03–0.1, phase-matched T1, Kpss 10–60): all worse. A larger T2 removes the lead the 2–3 Hz local modes of
+    the embedded units need (E1 N, E3 CAT to −31 %). A smaller lead loses the nuclear 0.7 Hz mode (to −7 %).
+  - **g3** (KA 20 / 40 / 80 × Kpss 10 / 20 × T2): a lower KA costs inter-area damping (−5.4 % at KA 20) and gains nothing.
+    The 3.42 Hz PT-pump mode (M3–M7, one bus) stays at 1.62 % in every point.
+- **Modes of the current design below 5 %** (`sweep/modes_v5c_q2_f6.txt`, all stable):
+
+  | mode | damping | note |
+  |---|---|---|
+  | 0.185 Hz inter-area | 3.25 % | light on purpose (event; gate 0.3–3 %, T1 band) |
+  | 0.395 Hz CE-West | 3.82 % | CE fit |
+  | 0.764 Hz nuclear G3 / G2 / G1 | 4.08 % | the mode that failed in PSCAD with one q damper |
+  | 2.94–3.05 Hz pairs of nearby aggregates (E3 VAL–G7, E2 BAD–SCE, E1 N–E3 CAT, G4–E1 NW) | 1.24–4.32 % | identical controls in electrical proximity |
+  | 3.13–3.15 Hz M1, E2 WAN | 3.4–4.1 % | |
+  | 3.42 Hz PT pumps M3–M7 (same bus) | 1.62 % | intra-plant, insensitive to every PSS / exciter change tried |
+
+- **Reading:**
+  - the current design is the only fully stable point found; its margins are thin at 0.76 Hz and about 3 Hz;
+  - the needed margin depends on the twin's error in the two-q-damper configuration. In the one-damper case the twin was
+    pessimistic: σ +1.44 vs PSCAD +0.9 on the nuclear mode;
+  - so the next design step waits on v5c_q2 / v5a_q2 against their recorded predictions;
+  - no further PSCAD design run before that.
+- **pm_v4b** (pre-event minute on v4b, 18 → 35.5 s, 6,134 s wall; `replay_fig.py pm_v4b --t0 20 --tw 5 --xlim 0,77`,
+  `figs/replay_pm_v4b.png`):
+  - stable;
+  - France export (AC + HVDC) only about 1,300 → 880 MW by 12:32:56 (report [CA] p.104: 1,500 → 450 MW);
+  - the 400 kV maximum flat at about 420 kV (Fig 3-7a: 421.8 kV at 12:32:57, then 428–433 kV by 12:33:16), i.e. no
+    pre-event voltage rise; the drivers cut RF_N by 8 % and RF_S by 1.6 %;
+  - a driver / calibration task, independent of the stability work.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
