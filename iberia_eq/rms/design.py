@@ -30,7 +30,7 @@ def apply_design_case(C, design):
     # compared with the case's instance value (published SyncUnit / PumpUnit parameters); differences are printed as
     # TWIN DESIGN != CASE and kept in C["design_vs_case"]. The design value is used (design studies), but a twin result
     # is valid for that PSCAD case only if the list is empty (V5_DYNAMICS_DESIGN.md sec 5.0 rule 1).
-    PUB = dict(KA="KA", TA="ExTA", Kpss="PSSK", T1="PSST1", T2="PSST2", T3="PSST3", T4="PSST4", Tw="PSSTw", Tq01="MTq01",
+    PUB = dict(KA="KA", TA="ExTA", TB="ExTB", TC="ExTC", Kpss="PSSK", T1="PSST1", T2="PSST2", T3="PSST3", T4="PSST4", Tw="PSSTw", Tq01="MTq01",
                KF="KF", TF="TF")
     diff = C.setdefault("design_vs_case", [])
     for nm, kv in P.get("unit_params", {}).items():

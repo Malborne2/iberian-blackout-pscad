@@ -2659,6 +2659,34 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - Each run: cold 20 s, settle 0–12 s, ring-down 12–20 s after the 1,000 MW HVDC block, snapshot 11.5 s.
   - Purpose: the twin's bias over a range of predicted σ for both modes, then the next design with that bias.
 
+### 29. Next design in the twin while the batch runs: transient gain reduction (TGR) → v6h, the first data-consistent design stable in the twin (2026-11-29, agent: claude-main)
+- **Twin:** AC1C TC/TB lead-lag on the voltage error (IEEE 421.5; TB 0 = bypass), new state LL in `rms_sim.py`.
+  Regression: v6g modes unchanged.
+- **TGR (TC 1, TB 10: transient gain KA·TC/TB = 8, steady-state 80) on the fast-AVR units without PSS** (`sweep/tgr_*.txt`):
+  - A1 (G1, G2): 0.576 Hz +1.76 %, but inter-area −4.1 %;
+  - B (+ G4, G5) and C (+ embedded on AC1C): inter-area −11 … −22 %;
+  - TGR damps the 0.6 Hz mode like the slow AVRs did, and costs the inter-area damping the same way.
+- **TGR A1 + stronger Morocco / CCGT PSS** (grid m1–m8):
+  - **m1 (Morocco Kpss 60, CCGT 20, TGR TB 10): 0 unstable eigenvalues** — the first data-consistent design stable in
+    the twin;
+  - inter-area 0.172 Hz 0.70 %; CE-West 0.386 Hz 0.49 %; lightest local mode 0.575 Hz 0.18 %;
+  - Morocco 80 or CCGT 30 make the 0.58 Hz mode unstable again.
+- **Design v6h = m1** (`make_v6_params.py --name v6h ... ma=60:0.262:0.02 --uset ... G1, G2 TC 1, TB 10`); its modes
+  equal m1 (`sweep/modes_v6h.txt`).
+- **PSCAD:**
+  - new `iberia_eq/pscad/publish_tgr.py`: excac TB_1 / TC_1 → published ExTB / ExTC (default 0) in SyncUnit and
+    PumpUnit, own id range 1,396,000,000. It first collided with the ids of add_pss.py; checked: no new duplicate ids;
+  - `audit_twin.py` accepts 0 or ExTB / ExTC;
+  - `case_v2.py` now reads ExTA / ExTB / ExTC / PSSK / PSST1–4 / PSSTw / MTq01 from the instances, so the twin follows
+    the case even without a design file; the old fixed Tq01 0.85 is removed (the default stays 0.85);
+  - `design.py` and `apply_design_pscad.py` map TB → ExTB, TC → ExTC.
+- **Case v6h** (v5c_q2 + gate_gov + publish_tgr + apply v6h + HVDC block at 12 s; design vs case EMPTY; audit PASS)
+  launched as a 6th parallel run: `run_v2.py v6h_20s --work C:\PSCAD_work\v6h --dur 20 --snap 11.5 --affinity 12`.
+  Twin prediction: all stable, inter-area 0.172 Hz 0.70 %, local min 0.575 Hz 0.18 %.
+- **Next in the twin (running):**
+  - CE refit on v6h for the inter-area frequency (0.172 → 0.18–0.22 Hz): `rms_cefit6.py --design v6h --xew 50 65 80
+    --hw 4.5 5.84 --he 3.5 4.89 --tag c2`.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

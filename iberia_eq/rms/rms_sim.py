@@ -14,7 +14,7 @@ SyncUnit / PumpUnit
     the outer Q loop DVR = int Kiq*[(QH - Q) - Kdrp*(|Vt| - VH)] (+-0.15, reset before 5 s) is added to VREF.
   - TMECH = PMH + Pmec * ramp(5 -> 7 s) + DPGOV;  DPGOV = realpole(Kgov*(1 - w), Tgov) limited [-0.3, GovLim].
   - machine: 6th-order (Anderson-Fouad), stator transients neglected, no saturation (AGFC linear), Ra 0.002;
-    exciter AC1C: TA 0.02, VA +-14.5, VR [-5.43, 6.03], TE 0.8, KE 1, KC 0.2, KD 0.38, SE (4.18, 0.10) (3.14, 0.03),
+    exciter AC1C: TA 0.02 (TC/TB lead-lag on the error, TB 0 = bypass, S31 sec 29), VA +-14.5, VR [-5.43, 6.03], TE 0.8, KE 1, KC 0.2, KD 0.38, SE (4.18, 0.10) (3.14, 0.03),
     rate feedback KF/TF, load compensation VC = |Vt + j XC It|.
 RES_Plant (grid-following, Qmode 0): current source. IDREF0 = PSET / 1 (div by ONE) = Pref (pu of S), limited to Imax;
     plus the S22 power-oscillation term still in the module: ID = IDREF_L + 0.4 (PMEAS - PLAG), PLAG = realpole(PMEAS,
@@ -59,6 +59,7 @@ class Sim:
         if C.get("nq1"): s.Xq1 = s.Xq.copy()                                   # S31 sec 19: PSCAD Nqaxw 1 (one q damper) = 5th order
         gd = lambda k, d: np.array([u.get(k, d) for u in U], float)          # PSS (S30 sec 36; Kpss 0 = no PSS, the PSCAD SyncUnit)
         s.TA = gd("TA", 0.02)
+        s.TB, s.TC = gd("TB", 0.0), gd("TC", 0.0)                             # S31 sec 29: AC1C TB_1 / TC_1 lead-lag (TGR); TB 0 = bypass
         s.TLP = gd("TLP", 0.0)                                                 # S30 sec 46: PSS output 2-pole low-pass (0 = none)                                                  # S30 sec 45: exciter amplifier time constant (TA_1)
         s.Kpss, s.Tw, s.T1, s.T2, s.T3, s.T4 = gd("Kpss", 0.0), gd("Tw", 10.0), gd("T1", 0.4), gd("T2", 0.05), gd("T3", 0.4), gd("T4", 0.05)
         s.ib = np.array([u["ib"] for u in U]); s.kb = s.S / SB
@@ -196,7 +197,7 @@ class Sim:
         for _ in range(50): VE = Efd / s.FEX(0.2 * IFD / VE)
         VFE = VE + s.SE(VE) * VE + 0.38 * IFD
         VC = np.abs(Vt + 1j * s.XC * It)
-        x.update(d=d, w=np.ones(s.nu), Edpp=Edpp, Eqpp=Eqpp, Edp=Edp, Eqp=Eqp, VA=VFE.copy(), VE=VE, XF=VFE.copy())
+        x.update(d=d, w=np.ones(s.nu), Edpp=Edpp, Eqpp=Eqpp, Edp=Edp, Eqp=Eqp, VA=VFE.copy(), VE=VE, XF=VFE.copy(), LL=VFE / s.KA)
         s.VREF = VC + VFE / s.KA
         s.Efd0 = Efd
         if getattr(s, "vref_mode", "state") == "lf":          # VREF from the load-flow initial conditions (icTyp 1 EFD0), not the hand-over state
@@ -244,7 +245,9 @@ class Sim:
         dx["P3"] = np.where(s.TLP > 0, (y2 - x["P3"]) / tl, 0.0); dx["P4"] = np.where(s.TLP > 0, (x["P3"] - x["P4"]) / tl, 0.0)
         vs = np.clip(s.Kpss * np.where(s.TLP > 0, x["P4"], y2), -0.1, 0.1)
         vref = s.VREF + ((x["DVR"] + vs) if t >= T_L2N else 0.0)
-        dx["VA"] = (s.KA * (vref - VC - VF) - x["VA"]) / s.TA              # TA = exciter TA_1 (0.02 s in the v4 SyncUnit)
+        err = vref - VC - VF; tb = np.maximum(s.TB, 1e-4)                  # AC1C TC/TB lead-lag on the error (S31 sec 29)
+        yll = np.where(s.TB > 0, x["LL"] + s.TC / tb * (err - x["LL"]), err); dx["LL"] = np.where(s.TB > 0, (err - x["LL"]) / tb, 0.0)
+        dx["VA"] = (s.KA * yll - x["VA"]) / s.TA                           # TA = exciter TA_1 (0.02 s in the v4 SyncUnit)
         dx["VA"] = np.where((x["VA"] >= 14.5) & (dx["VA"] > 0) | (x["VA"] <= -14.5) & (dx["VA"] < 0), 0.0, dx["VA"])
         VR = np.clip(x["VA"], -5.43, 6.03)
         dx["VE"] = (VR - VFE) / 0.8
@@ -259,7 +262,7 @@ class Sim:
         g_ = (s.Kgov * (1 - x["w"]) - x["DPG"]) / s.Tgov
         dx["DPG"] = np.where((x["DPG"] >= s.GovLim) & (g_ > 0) | (x["DPG"] <= -0.3) & (g_ < 0), 0.0, g_)
         if not s.on.all():
-            for k_ in ("d", "w", "Eqp", "Edp", "Eqpp", "Edpp", "VA", "VE", "XF", "PMf", "DPG", "DVR", "PW", "P1", "P2", "P3", "P4"): dx[k_] = np.where(s.on, dx[k_], 0.0)
+            for k_ in ("d", "w", "Eqp", "Edp", "Eqpp", "Edpp", "VA", "VE", "XF", "PMf", "DPG", "DVR", "PW", "P1", "P2", "P3", "P4", "LL"): dx[k_] = np.where(s.on, dx[k_], 0.0)
         return dx
 
     def EFD(s, x):
@@ -268,7 +271,7 @@ class Sim:
 
     def run(s, tend, record=0.01):
         C = s.C; n = s.n
-        x = dict(P3=np.zeros(s.nu), P4=np.zeros(s.nu), THF=np.zeros(len(s.eb)), IDs=np.zeros(len(s.rb)), VDFr=np.ones(len(s.rb)), PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
+        x = dict(P3=np.zeros(s.nu), P4=np.zeros(s.nu), THF=np.zeros(len(s.eb)), IDs=np.zeros(len(s.rb)), VDFr=np.ones(len(s.rb)), PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), LL=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
                  Edpp=np.zeros(s.nu), Eqpp=np.zeros(s.nu), Edp=np.zeros(s.nu), Eqp=np.zeros(s.nu), VA=np.zeros(s.nu), VE=np.ones(s.nu), XF=np.zeros(s.nu))
         V = np.array([C["Vlf"][b] * np.exp(1j * np.radians(C["Alf"][b])) for b in C["buses"]])
         s._ifd = np.zeros(s.nu); s.PMH = s.P0.copy(); s.QH = s.Q0.copy(); s.VH = s.V0.copy()

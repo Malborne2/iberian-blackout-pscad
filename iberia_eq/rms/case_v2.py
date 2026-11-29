@@ -139,8 +139,11 @@ def load_case(work, net_path=None, blog=None):
         u.update(ib=ix[u["bus"]], S=g("Sbase"), H=g("H"), P0=g("P0"), Q0=g("Q0"), V0=g("V0"), Ph0=g("Ph0"),
                  Pmec=g("Pmec"), Kgov=g("Kgov"), Tgov=g("Tgov", 5.0), GovLim=g("GovLim"), KA=g("KA", 400.0), KF=g("KF", 0.03),
                  TF=g("TF", 1.0), XC=g("XCc"), Kdrp=g("Kdrp"), Kiq=g("Kiq"),
+                 TA=g("ExTA", 0.02), TB=g("ExTB", 0.0), TC=g("ExTC", 0.0), Kpss=g("PSSK", 0.0), Tw=g("PSSTw", 10.0),   # S31 sec 29:
+                 T1=g("PSST1", 0.391), T2=g("PSST2", 0.02), T3=g("PSST3", 0.391), T4=g("PSST4", 0.02),           # the twin reads
+                 Tq01=g("MTq01", 0.85),                                                                          # the published values
                  Xd=g("XmD", 1.79), Xd1=g("XmD1", 0.169), Xd2=g("XmD2", 0.135), Xq=g("XmQ", 1.71), Xq1=g("XmQ1", 0.228),
-                 Xq2=g("XmQ2", 0.2), Ra=0.002, Td01=4.3, Td02=0.032, Tq01=0.85, Tq02=0.05)
+                 Xq2=g("XmQ2", 0.2), Ra=0.002, Td01=4.3, Td02=0.032, Tq02=0.05)
     # ---- France source
     src = [p for d, p in ins if d == "master:source3"][0]
     Ef = _num(src["Es"]) / VB * np.exp(1j * np.radians(_num(src["Ph"])))

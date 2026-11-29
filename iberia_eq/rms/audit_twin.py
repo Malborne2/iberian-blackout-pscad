@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 G = 18
 MACH = dict(Ra="0.002", Tdo_="4.3", Tdo__="0.032", Tqo__="0.05", AGFC="1.0")
 MACH_DEF = dict(MSat="0", Cnfg="0")                     # absent = library default (both 0)
-EXC = dict(TYPE="1", TR="0.0", TB_1="0.0", TC_1="0.0", TE="0.80", KE="1.00", KC="0.20", KD="0.38", SE1="0.10", VE1="4.18",
+EXC = dict(TYPE="1", TR="0.0", TE="0.80", KE="1.00", KC="0.20", KD="0.38", SE1="0.10", VE1="4.18",
            SE2="0.03", VE2="3.14", VAMX_1="14.5", VAMN_1="-14.5", EFMX_1="6.03", EFMN_1="-5.43")
 
 
@@ -43,6 +43,8 @@ def audit(pscx):
                 for k, v in MACH_DEF.items():
                     if p.get(k, v) != v: out.append(f"{d.get('name')} sync_machine {k} = {p.get(k)} (twin {v})")
             elif dn == "master:excac_2016_2":
+                for k, pub in (("TB_1", "ExTB"), ("TC_1", "ExTC")):                 # literal 0 or published (publish_tgr.py, sec 29)
+                    if p.get(k) not in (pub,) and not _eq(p.get(k), "0.0"): out.append(f"{d.get('name')} excac {k} = {p.get(k)} (twin 0 or {pub})")
                 for k, v in EXC.items():
                     if not _eq(p.get(k), v): out.append(f"{d.get('name')} excac {k} = {p.get(k)} (twin {v})")
     if len(nq) > 1: out.append(f"SyncUnit / PumpUnit differ in Nqaxw {sorted(nq)}: the twin has one setting for all machines")
