@@ -2418,6 +2418,20 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
     pre-event voltage rise; the drivers cut RF_N by 8 % and RF_S by 1.6 %;
   - a driver / calibration task, independent of the stability work.
 
+### 21. h3cc result (v5a2 + RES constant current, one q damper) against the twin prediction (2026-11-29, agent: claude-main)
+- `run_v2.py h3cc_12s` (sec 18). **Stable, as predicted:** spread 4.7 / 5.5 / 4.8 / 5.0 / 4.8 / 5.5 / 5.9 mHz per second
+  over 5–12 s, no growth.
+- **Nuclear mode:**
+  - PSCAD 0.90–0.98 Hz; twin (5th order, constant current, `sweep/modes_nq1_cc.txt`) 1.03 Hz, 10.7 %;
+  - the PSCAD amplitude stays at about 2 mHz with no decay (the peak fit gives 1.3–1.9 %, not meaningful), probably
+    re-excited by the switching ripple;
+  - damping is not measurable without a disturbance.
+- **Verdict:**
+  - the stability verdict and the frequency agree (within 10 %); the damping value is open;
+  - per V5 §5.0 rule 2, damping needs a ring-down with a defined excitation;
+  - planned: from the v5c_q2 18 s snapshot (if v5c_q2 passes), a step that excites the nuclear mode (G3 Ptrip step of
+    about −0.05 pu at 18.5 s, value-only), 18 → 24 s, against the twin with the same event.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
