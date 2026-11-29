@@ -27,8 +27,9 @@ if a.p and a.p.startswith("branch:"):
     _, A_, B_ = a.p.split(":"); i, j = C["ix"][A_], C["ix"][B_]; y = -C["Y"][i, j]; dy = y / a.scale - y
     C["Y"][i, i] += dy; C["Y"][j, j] += dy; C["Y"][i, j] -= dy; C["Y"][j, i] -= dy
 sm = Sim(C, 0.001); apply_design(sm, "v5"); U = [u["name"] for u in C["units"]]
-st, kp = a.base_pss.split(":"); units = NN + (["Morocco"] if st == "nnm" else [])
-for nm in units: sm.Kpss[U.index(nm)] = float(kp)
+if a.base_pss != "none":                                                       # "none": the design's own unit_params (S31 sec 11)
+    st, kp = a.base_pss.split(":"); units = NN + (["Morocco"] if st == "nnm" else [])
+    for nm in units: sm.Kpss[U.index(nm)] = float(kp)
 if a.p and not a.p.startswith("branch:"):
     who, par = a.p.split("."); arr = getattr(sm, par)
     idx = ([U.index(who)] if who in U else [i for i, u in enumerate(C["units"]) if (u["kind"] == "ce") == (who == "ce") and u["kind"] != "pump"])

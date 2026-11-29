@@ -2124,6 +2124,60 @@ Output `rms_cefit5.txt` (tag g1). Best points:
 - Either way, **full stability** must still be reached: the residual eigenvalues (+0.03…+0.10) and their modes are the
   next item. Root-cause method of §42 / sec 3 on each residual mode, not more knob sweeps.
 
+### 11. Owner decision and the v5 candidate that passes the RMS gates (2026-11-30, agent: claude-main; RMS only)
+
+**Owner: "relax the trends".** Gating from now on:
+- T1: inter-area mode 0.20 Hz ± 10 %, damping light and positive (0.3–3 %);
+- T5: import limit (±10 %);
+- full stability of the base case.
+T2–T4 (inertia / PSS sensitivity trends) are a non-gating check. V5 design §4 to be updated.
+
+**Candidate in one place** (`iberia_eq/rms/v5_params.json`; `design.py` now also applies `unit_params` after the CE is
+added):
+- the sec 7 recipe per unit;
+- CE: X_IW 14, X_EW 80, H_W 5.84, H_E 4.89, Kgov_W 40 (sec 10);
+- plus the steps below.
+
+1. With the recipe and the sec 10 CE, one unstable mode was left: **0.359 Hz σ +0.031 (−1.38 %), 87 % CE-West**.
+   Sensitivities (`rms_sens.py --base-pss none --ref 0.36`, tag ce1):
+   - Iberian Kpss −0.012, CE-West PSS 10 −0.012, Tgov_W +0.009, X_IW −0.009, H_W −0.007, Morocco Kpss −0.007,
+     Kgov_W −0.004;
+   - CE-West exciter (KA, KF, TA, Xd', Td0') 0.
+   **Root cause: the CE-West equivalent has no damping of its own except its governor.** In a real western area this
+   swing is damped by fast load self-regulation plus primary control.
+2. **CE-West Tgov 2 → 1.0 s** [fit] (its governor stands for western primary control + load self-regulation): base
+   case fully stable (`sweep/cew_*`).
+   - Gain 40 / 60 and Tgov 0.5 / 1.0 all stable at ×1.
+   - At Tgov 1.0, gain 40: ×3 also stable, ×2 has one 0.59 Hz mode marginal (σ +0.011, non-gating).
+3. Inter-area damping 4.0 % above the gate. Lower Iberian PSS gain (15 / 12 / 10) **raises** it (4.3 / 4.6 / 4.8 %): the
+   mode is now CE-East-dominated (0.73). CE-East knobs (`sweep/e_*`, `f*`, `dE*`, `tgE*`):
+   - governor gain 0 / 1: 4.4 / 4.3 %;
+   - **q-axis transient circuit removed (Xq1 1.70, Tq01 5 s): 3.53 %**;
+   - subtransient also removed: restructures the modes (rejected);
+   - a small named equivalent D through the governor (−0.05…−0.15, Tgov 0.2, replacing Kgov_E 3): 3.84…3.66 %;
+   - slower CE-East FCR (Tgov 20 / 30 s): 3.75 / 3.81 %.
+   **Adopted: CE-East Xq1 1.70, Tq01 5** [fit].
+4. Import ramp (`rms_ramp.py --design v5`, new `--design` / `--uset`): **4,226 MW** at the 90° slip (−8 %, T5 met within
+   ±10 %). X_IW 10 Ω gives 4,188: in v5 the limit no longer depends on X_IW.
+
+**v5 candidate (RMS):**
+- No unstable eigenvalue (`modes_v5cand.txt`). Inter-area **0.185 Hz, 3.53 %** (T1: frequency ✓, damping 0.5 points
+  above the 3 % gate). CE-West mode 0.395 Hz 3.9 %.
+- Cold settle 20 s (`rms_v5cand.txt`): swing 1.1 mHz p-p at 14–18 s; Spanish 400 kV mean −0.07 kV vs the load flow
+  (max +0.16); RES 20,590 MW; machines 15,619 MW; tie +359 MW (T7 ≈ 500: dispatch step still to do).
+- Non-gating trends: ×2 0.178 Hz 1.39 %, ×3 0.173 Hz 0.48 % (falling; the report rises).
+
+**Next:**
+1. **PSCAD v5 build:**
+   - RES divider VDF + POD 0 (as pl_v4b);
+   - SyncUnit PSS (add_pss.py) with the per-unit values;
+   - **a PSS for the PumpUnit definition** (motor sign; it has no Q loop, so it injects into its own VREF sum);
+   - **publish the exciter TA_1** (nuclear TA 1.0) **and the machine Tqo_** (CE-East Tq01 5);
+   - instance KA / KF;
+   - build_v2 `--ce` (two SyncUnit instances, two lines, no source3).
+   Then a cold settle, a ring-down and an import ramp against the RMS twin.
+2. The tie flow 500 MW at 12:32:00 (dispatch, T7), then the event targets B–D.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

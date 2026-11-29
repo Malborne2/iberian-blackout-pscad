@@ -16,15 +16,22 @@ from rms_sim import Sim
 
 ap = argparse.ArgumentParser(); ap.add_argument("work"); ap.add_argument("--ce", nargs="*"); ap.add_argument("--ceset", nargs="*", default=[])
 ap.add_argument("--rate", type=float, default=0.05); ap.add_argument("--t0", type=float, default=12.0)
-ap.add_argument("--tend", type=float, default=40.0); ap.add_argument("--tag", default="base"); a = ap.parse_args()
+ap.add_argument("--tend", type=float, default=40.0); ap.add_argument("--tag", default="base"); ap.add_argument("--design", default="v4")
+ap.add_argument("--uset", nargs="*", default=[]); a = ap.parse_args()
 C = load_case(a.work)
+from design import apply_design_case, apply_design
+apply_design_case(C, a.design)
+for nkv in a.uset:
+    nm, k_, v_ = nkv.split("=")
+    for u in C["units"]:
+        if u["name"] == nm: u[k_] = float(v_)
 if a.ce is not None:
     from ce_equiv import add_ce
     add_ce(C, **{kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.ce})
     for kv in a.ceset:
         for u in C["units"]:
             if u["kind"] == "ce": u[kv.split("=")[0]] = float(kv.split("=")[1])
-sm = Sim(C, 0.001)
+sm = Sim(C, 0.001); apply_design(sm, a.design)
 ev = []
 for k in range(int((a.tend - a.t0) / 0.05)):
     t = a.t0 + 0.05 * (k + 1); f = max(0.0, 1.0 - a.rate * (t - a.t0))
