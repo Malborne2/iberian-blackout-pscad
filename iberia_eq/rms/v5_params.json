@@ -35,9 +35,9 @@
   "Kgov_E": 3.0,
   "Tgov": 8.0,
   "GovLim": 0.06,
-  "P_t": 500.0,
+  "P_t": 795.0,
   "Q_t": 320.0,
-  "_src": "S31 sec 10 refit under the v5 damping set (fit, best of 24-point grid g1)"
+  "_src": "S31 sec 10 refit under the v5 damping set (fit, best of 24-point grid g1); P_t 795 (S31 sec 13, T7: settled tie 500 MW in the RMS twin; scan 500/650/750/850 -> 359/430/478/526 MW)"
  },
  "unit_params": {
   "G4 N thermal": {

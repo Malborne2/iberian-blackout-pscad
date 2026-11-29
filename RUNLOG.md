@@ -2178,6 +2178,59 @@ added):
    Then a cold settle, a ring-down and an import ramp against the RMS twin.
 2. The tie flow 500 MW at 12:32:00 (dispatch, T7), then the event targets B–D.
 
+### 12. PSCAD v5 build (offline patches) and the CE equivalent in PSCAD (2026-11-30, agent: claude-main)
+- `add_pss.py` generalised:
+  - `--defn SyncUnit PumpUnit` (the PumpUnit PSS enters its sandh → VREF wire through a new sumjct);
+  - `--publish`: exciter TA_1 → ExTA, machine Tqo_ → MTq01, defaults = the old literals;
+  - `--set "<unit>:k=v,..."`: instance values; pumps found by P0.
+- `add_ce_pscad.py`:
+  - source3 disabled;
+  - pi lines FR_S–CEW (14 Ω) and CEW–CEE (80 Ω), R 1 % of X;
+  - two SyncUnit instances copied from Morocco with the v5_params CE values and the initial P0 / Q0 / V0 / Ph0 of
+    `ce_equiv`;
+  - geometry read from the case: SyncUnit T at (x+3, y), pi N1 / N2 at (x∓1, y), labels on the ports.
+- Cases:
+  - `C:\PSCAD_work\v5a` = v4b + RES VDF / POD 0 + PSS recipe + nuclear KA 10 / ExTA 1.0 + E2 WAN KF 0.06 (France source);
+  - `v5b` = v5a + CE (P_t 500);
+  - `v5c` = v5a + CE with P_t 795 (sec 13);
+  - `rd_v5b` = v5b with the HVDC block at 12 s.
+  v5b builds without errors (node budget fits).
+
+### 13. T7 dispatch in RMS (sec 12 candidate)
+CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 0.48 MW per MW). **P_t 795 → tie 499 MW**
+(`rms_v5c.txt`). Adopted in v5_params.json.
+
+### 14. Two faults in the PSCAD PSS chain found and fixed; correction to sec 6
+- **Symptom (v5a, first run, `run_v2_v5a_12s_faultpss.out`):**
+  - DVR (= Q-loop integral + PSS output VSS) = +0.100 on every PSS unit from t = 0.01 s;
+  - 400 kV buses at 1.2–1.28 pu after the 2 s hand-over;
+  - the voltage-dependent loads up ≈ 3 GW, the tie +1.9 GW.
+- **Cause (from the compiled SyncUnit.f / PumpUnit.f):** the washout realpole initialises its state from its first
+  input. With input Wspd / 314.159 it saw 1 (fix 1, `fix_pss_input.py`: input = −(1 − ω) from the governor junction
+  (42,48)). Even then, on the first time step the speed signal is not yet the machine's, so 1 − ω ≈ 1 for one step, and
+  the lag (Tw 10 s) holds VSS at +0.1 for tens of seconds.
+- **Fix 2 (`gate_pss.py`):** PSEG = PSE · L2N. The PSS input is 0 before the 5 s release, the same as the RMS twin,
+  which adds the PSS only from 5 s. Both fixes are folded into `add_pss.py`.
+- **Verified:** v5a2 (fixed) DVR = 0.00000 at 0.01–1.75 s.
+- **Correction to sec 6:** ps_v4b had the same fault (PSS saturated at +0.1 from t = 0). Its "stays synchronous" came
+  from VREF + 0.1, not from PSS damping. **The PSS validation claimed in sec 6 is withdrawn**; the rd_v4b damping
+  validation (no PSS) stands. The first v5a / v5b runs are invalid; they were left to finish (stop not permitted).
+- Relaunched with both fixes:
+  - `v5a2_12s` (CPU 10);
+  - `v5b2_20s` (CPU 12);
+  - rd_v5b and v5c patched before their scheduled launch.
+
+### 15. Runs and schedule (owner: keep running, schedule the next batch)
+- Running:
+  - v5a2_12s and v5b2_20s (valid);
+  - v5a_12s and v5b_20s (faulty PSS, finishing);
+  - **pm_v4b**: the pre-event minute rerun on v4b from its 18 s snapshot to 35.5 s (12:33:15 = 35.0 s), with rooftop PV
+    and drivers (v4 dynamics, baseline).
+- `batch_s31.py` (background): after v5b_20s, if stable, launches rd_v5b_20s and v5c_20s (snapshot 18 s). The cases are
+  patched. If its gate fails on the faulty v5b, launch them by hand after v5b2.
+- `batch_s31b.py` (background): after v5c_20s, if stable with its snapshot, launches **pm_v5c** (the v5 pre-event minute,
+  18 → 35.5 s, snapshot at 35.0 s = the start of the 1:1 cascade runs).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

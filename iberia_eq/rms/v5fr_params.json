@@ -1,0 +1,197 @@
+{
+ "_doc": "DERIVED from v5_params.json without the CE block (France source as built): twin of the PSCAD test case v5a (S31 sec 12). Regenerate, do not edit.",
+ "res": {
+  "power_control": true,
+  "kpod": 0.0,
+  "TC": 0.02,
+  "TVDF": 0.008,
+  "pref_factor_reset": true,
+  "_src": "TC inf (current-loop closed-loop time), TVDF = module VDF realpole 8 ms"
+ },
+ "loads": {
+  "kpf": 0.0,
+  "kqf": -1.0,
+  "_src": "mirror of the PSCAD R-L loads: P independent of f, Q of L ~ 1/f"
+ },
+ "pss": {
+  "units": [],
+  "Kpss": 0.0,
+  "Tw": 10.0,
+  "T1": 0.365,
+  "T2": 0.05,
+  "T3": 0.365,
+  "T4": 0.05,
+  "_src": "per-unit PSS values are in unit_params (S31)"
+ },
+ "unit_params": {
+  "G4 N thermal": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "G5 N hydro": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "G6 SW CCGT": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "G7 E CCGT": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "G8 PT conventional": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "E1 N embedded NW": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "E1 N embedded N": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "E1 N embedded CYL": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "E2 SW embedded SCE": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "E2 SW embedded BAD": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "E2 SW embedded WAN": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02,
+   "KF": 0.06
+  },
+  "E3 E embedded VAL": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "E3 E embedded CAT": {
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "Morocco": {
+   "Kpss": 40.0,
+   "T1": 0.262,
+   "T2": 0.02,
+   "T3": 0.262,
+   "T4": 0.02
+  },
+  "M1": {
+   "Kpss": -10.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "M2": {
+   "Kpss": -10.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "M3": {
+   "Kpss": -10.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "M4": {
+   "Kpss": -10.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "M5": {
+   "Kpss": -10.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "M6": {
+   "Kpss": -10.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "M7": {
+   "Kpss": -10.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "G1 Almaraz II": {
+   "KA": 10.0,
+   "TA": 1.0
+  },
+  "G2 Cat nuclear A": {
+   "KA": 10.0,
+   "TA": 1.0
+  },
+  "G3 Cat nuclear B": {
+   "KA": 10.0,
+   "TA": 1.0
+  },
+  "CE-West": {
+   "Tgov": 1.0,
+   "Kgov": 40.0
+  },
+  "CE-East": {
+   "Xq1": 1.7,
+   "Tq01": 5.0
+  }
+ },
+ "_unit_params_src": "S31 sec 7 (recipe, fit): wide-band PSS1A on non-nuclear units (GEP of G6/G7, 0.2-2.5 Hz), Morocco own lead-lag from its GEP, pumps motor-sign PSS, nuclear slower exciter (no PSS, [FR] p.270), E2 WAN KF; CE-West Tgov from sec 10; S31 sec 11: CE-West Tgov 1.0 s (its governor stands for western primary control plus load self-regulation; damps the CE-West equivalent mode), CE-East q-axis transient circuit removed (Xq1 1.70, Tq01 5 s; lowers the inter-area damping toward the report)"
+}
