@@ -1,0 +1,272 @@
+{
+ "_doc": "DERIVED by make_v6_params.py {'name': 'v6h_m60_t15', 'ka': 80.0, 'nuc': 'ac1c', 'nonpss': 'ac1c', 'kpss': 20.0, 't1': 0.391, 't2': 0.02, 'kpss_pt': 20.0, 'kpump': -10.0, 'kma': 40.0, 'groups': ['ccgt=20:0.25:0.02', 'ptp=-10:0.2:0.02', 'ma=60:0.262:0.02'], 'uset': ['E1 N embedded NW=KA=2', 'E1 N embedded N=KA=2', 'E1 N embedded CYL=KA=2', 'E2 SW embedded SCE=KA=2', 'E2 SW embedded BAD=KA=2', 'E2 SW embedded WAN=KA=2', 'E3 E embedded VAL=KA=2', 'E3 E embedded CAT=KA=2', 'G3 Cat nuclear B=Kpss=25', 'G3 Cat nuclear B=T1=0.3', 'G3 Cat nuclear B=T3=0.3', 'G3 Cat nuclear B=T2=0.02', 'G3 Cat nuclear B=T4=0.02', 'M1=Kpss=-10', 'M1=T1=0.2', 'M1=T3=0.2', 'M1=T2=0.02', 'M1=T4=0.02', 'M2=Kpss=-10', 'M2=T1=0.2', 'M2=T3=0.2', 'M2=T2=0.02', 'M2=T4=0.02', 'G1 Almaraz II=TC=1', 'G1 Almaraz II=TB=15', 'G2 Cat nuclear A=TC=1', 'G2 Cat nuclear A=TB=15']} from v5_params.json (S31 sec 24): excitation set from [FR] Tables 2-5/2-6 and V2 list sec 2. Regenerate, do not edit. | v6i (S31 sec 30): ce X_EW 65, H_E 4.2 (rms_cefit6 tag m60t15 point 2, largest minimum damping)",
+ "res": {
+  "power_control": true,
+  "kpod": 0.0,
+  "TC": 0.02,
+  "TVDF": 0.008,
+  "pref_factor_reset": true,
+  "_src": "TC inf (current-loop closed-loop time), TVDF = module VDF realpole 8 ms"
+ },
+ "loads": {
+  "kpf": 0.0,
+  "kqf": -1.0,
+  "_src": "mirror of the PSCAD R-L loads: P independent of f, Q of L ~ 1/f"
+ },
+ "pss": {
+  "units": [],
+  "Kpss": 0.0,
+  "Tw": 10.0,
+  "T1": 0.365,
+  "T2": 0.05,
+  "T3": 0.365,
+  "T4": 0.05,
+  "_src": "per-unit PSS values are in unit_params (S31)"
+ },
+ "ce": {
+  "X_IW": 14.0,
+  "X_EW": 65.0,
+  "X_inf": 0.0,
+  "H_W": 5.84,
+  "H_E": 4.2,
+  "S_W": 50000.0,
+  "S_E": 50000.0,
+  "Kgov_W": 40.0,
+  "Kgov_E": 3.0,
+  "Tgov": 8.0,
+  "GovLim": 0.06,
+  "P_t": 795.0,
+  "Q_t": 320.0,
+  "_src": "S31 sec 10 refit under the v5 damping set (fit, best of 24-point grid g1); P_t 795 (S31 sec 13, T7: settled tie 500 MW in the RMS twin; scan 500/650/750/850 -> 359/430/478/526 MW)"
+ },
+ "unit_params": {
+  "G6 SW CCGT": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 20.0,
+   "T1": 0.25,
+   "T2": 0.02,
+   "T3": 0.25,
+   "T4": 0.02
+  },
+  "G7 E CCGT": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 20.0,
+   "T1": 0.25,
+   "T2": 0.02,
+   "T3": 0.25,
+   "T4": 0.02
+  },
+  "G8 PT conventional": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 20.0,
+   "T1": 0.391,
+   "T2": 0.02,
+   "T3": 0.391,
+   "T4": 0.02
+  },
+  "M3": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": -10.0,
+   "T1": 0.2,
+   "T2": 0.02,
+   "T3": 0.2,
+   "T4": 0.02
+  },
+  "M4": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": -10.0,
+   "T1": 0.2,
+   "T2": 0.02,
+   "T3": 0.2,
+   "T4": 0.02
+  },
+  "M5": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": -10.0,
+   "T1": 0.2,
+   "T2": 0.02,
+   "T3": 0.2,
+   "T4": 0.02
+  },
+  "M6": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": -10.0,
+   "T1": 0.2,
+   "T2": 0.02,
+   "T3": 0.2,
+   "T4": 0.02
+  },
+  "M7": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": -10.0,
+   "T1": 0.2,
+   "T2": 0.02,
+   "T3": 0.2,
+   "T4": 0.02
+  },
+  "G4 N thermal": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 0.0
+  },
+  "G5 N hydro": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 0.0
+  },
+  "M1": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": -10.0,
+   "T1": 0.2,
+   "T3": 0.2,
+   "T2": 0.02,
+   "T4": 0.02
+  },
+  "M2": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": -10.0,
+   "T1": 0.2,
+   "T3": 0.2,
+   "T2": 0.02,
+   "T4": 0.02
+  },
+  "G1 Almaraz II": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 0.0,
+   "TC": 1.0,
+   "TB": 15.0
+  },
+  "G2 Cat nuclear A": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 0.0,
+   "TC": 1.0,
+   "TB": 15.0
+  },
+  "G3 Cat nuclear B": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 25.0,
+   "T1": 0.3,
+   "T3": 0.3,
+   "T2": 0.02,
+   "T4": 0.02
+  },
+  "E1 N embedded NW": {
+   "KA": 2.0,
+   "TA": 1.0,
+   "Kpss": 0.0,
+   "KF": 0.03,
+   "TF": 1.0
+  },
+  "E1 N embedded N": {
+   "KA": 2.0,
+   "TA": 1.0,
+   "Kpss": 0.0,
+   "KF": 0.03,
+   "TF": 1.0
+  },
+  "E1 N embedded CYL": {
+   "KA": 2.0,
+   "TA": 1.0,
+   "Kpss": 0.0,
+   "KF": 0.03,
+   "TF": 1.0
+  },
+  "E2 SW embedded SCE": {
+   "KA": 2.0,
+   "TA": 1.0,
+   "Kpss": 0.0,
+   "KF": 0.03,
+   "TF": 1.0
+  },
+  "E2 SW embedded BAD": {
+   "KA": 2.0,
+   "TA": 1.0,
+   "Kpss": 0.0,
+   "KF": 0.03,
+   "TF": 1.0
+  },
+  "E2 SW embedded WAN": {
+   "KA": 2.0,
+   "TA": 1.0,
+   "Kpss": 0.0,
+   "KF": 0.03,
+   "TF": 1.0
+  },
+  "E3 E embedded VAL": {
+   "KA": 2.0,
+   "TA": 1.0,
+   "Kpss": 0.0,
+   "KF": 0.03,
+   "TF": 1.0
+  },
+  "E3 E embedded CAT": {
+   "KA": 2.0,
+   "TA": 1.0,
+   "Kpss": 0.0,
+   "KF": 0.03,
+   "TF": 1.0
+  },
+  "Morocco": {
+   "KA": 80.0,
+   "TA": 0.02,
+   "KF": 0.03,
+   "TF": 1.0,
+   "Kpss": 60.0,
+   "T1": 0.262,
+   "T2": 0.02,
+   "T3": 0.262,
+   "T4": 0.02
+  },
+  "CE-West": {
+   "Tgov": 1.0,
+   "Kgov": 40.0
+  },
+  "CE-East": {
+   "Xq1": 1.7,
+   "Tq01": 5.0
+  }
+ }
+}

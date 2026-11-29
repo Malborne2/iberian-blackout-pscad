@@ -2687,6 +2687,33 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - CE refit on v6h for the inter-area frequency (0.172 → 0.18–0.22 Hz): `rms_cefit6.py --design v6h --xew 50 65 80
     --hw 4.5 5.84 --he 3.5 4.89 --tag c2`.
 
+### 30. v6i: the first design that passes every twin gate with a robust choice; launched in PSCAD (2026-11-29, agent: claude-main)
+- **CE refit on v6h** (`rms_cefit6.py --design v6h ... --tag c2`):
+  - raising the inter-area frequency costs its damping: X_EW 65 → 0.183 Hz at 0.02 %;
+  - a lower H_E or X_EW 50 → 0.19–0.22 Hz but −0.1 … −0.4 %.
+- **Joint grid: Morocco Kpss 60 / 70 × TGR TB 10 / 15 × X_EW 50 / 65 × H_E 4.2 / 4.89** (designs `v6h_m{60,70}_t{10,15}`
+  from make_v6_params.py; `sweep/cefit6_m*t*.txt`):
+  - 9 points pass every twin gate: 0 unstable, inter-area 0.18–0.22 Hz with 0.3–3 %, local ≥ 5 %;
+  - but the 0.575 Hz north mode (led by CE-West, so not in the local score) stays at 0.09–0.37 %, and CE-West at
+    0.20–0.46 %.
+- **Choice = the largest minimum damping:** Morocco 60, TGR TC 1 / TB 15 on G1 / G2, X_EW 65 Ω, H_E 4.2 s →
+  **design v6i** (`v6i_params.json`):
+  - 0.575 Hz 0.37 %; inter-area 0.193 Hz 0.42 %; CE-West 0.396 Hz 0.46 %; lowest local 2.821 Hz 6.62 %;
+  - the best inter-area damping instead would be Morocco 70 / TB 15 / X_EW 50 / H_E 4.2: 0.207 Hz 1.97 %, but 0.575 Hz
+    only 0.14 %.
+- **New `iberia_eq/pscad/update_ce_pscad.py`:**
+  - updates the CE lines L_CEW / L_CEE and the CE machines in place from a design file;
+  - recomputes their initial conditions with ce_equiv.add_ce on the same load-flow case as add_ce_pscad.py;
+  - checked: with v6h it changes nothing.
+- **Case v6i** = v6h case + update_ce (L_CEE X 80 → 65 Ω, CE-East H 4.89 → 4.2) + apply v6i:
+  - design vs case EMPTY; audit PASS;
+  - twin prediction on the case itself = the cefit point (`sweep/modes_v6i.txt`);
+  - launched as the 7th parallel run: `run_v2.py v6i_20s --work C:\PSCAD_work\v6i --dur 20 --snap 11.5 --affinity 14`.
+- **Pipeline now** (7 runs, about 2–3 h at this load): calibration batch v6g / v6e / v6gns / v6gem / v5cg, plus v6h and
+  v6i.
+- **Next in the twin:** widen the 0.575 Hz and CE-West margins (per-unit GEP phase for the PSS units in those modes,
+  option 2 of sec 26); time simulation of v6i with the HVDC event for the ring-down comparison.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

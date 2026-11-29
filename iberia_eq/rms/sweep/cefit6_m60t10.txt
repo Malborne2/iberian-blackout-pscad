@@ -1,0 +1,5 @@
+cefit6 design v6h_m60_t10, case C:\PSCAD_work\v5c_q2; columns X_EW X_IW Kgov_W Tgov_W H_W H_E
+  3   --   unst  0 (max sigma +0.0000) | 65 14 40 1 5.84 4.89 | IA 0.183 Hz  0.02 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  2   --   unst  2 (max sigma +0.0031) | 65 14 40 1 5.84 4.2 | IA 0.193 Hz -0.25 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  0   --   unst  2 (max sigma +0.0046) | 50 14 40 1 5.84 4.2 | IA 0.207 Hz -0.36 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  1   --   unst  2 (max sigma +0.0047) | 50 14 40 1 5.84 4.89 | IA 0.196 Hz -0.38 % | local min 2.821 Hz  6.62 % (G8 PT conventional)

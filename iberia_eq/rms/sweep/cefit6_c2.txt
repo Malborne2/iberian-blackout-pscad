@@ -1,0 +1,13 @@
+cefit6 design v6h, case C:\PSCAD_work\v5c_q2; columns X_EW X_IW Kgov_W Tgov_W H_W H_E
+  7   --   unst  0 (max sigma +0.0000) | 65 14 40 1 5.84 4.89 | IA 0.183 Hz  0.02 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+ 11   --   unst  0 (max sigma +0.0000) | 80 14 40 1 5.84 4.89 | IA 0.172 Hz  0.70 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  2   --   unst  2 (max sigma +0.0020) | 50 14 40 1 5.84 3.5 | IA 0.221 Hz -0.14 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+ 10   --   unst  2 (max sigma +0.0023) | 80 14 40 1 5.84 3.5 | IA 0.195 Hz -0.19 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  6   --   unst  2 (max sigma +0.0035) | 65 14 40 1 5.84 3.5 | IA 0.207 Hz -0.27 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  3   --   unst  2 (max sigma +0.0047) | 50 14 40 1 5.84 4.89 | IA 0.196 Hz -0.38 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  9   --   unst  2 (max sigma +0.0791) | 80 14 40 1 4.5 4.89 | IA 0.172 Hz  0.70 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  8   --   unst  4 (max sigma +0.0807) | 80 14 40 1 4.5 3.5 | IA 0.195 Hz -0.18 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  5   --   unst  2 (max sigma +0.0878) | 65 14 40 1 4.5 4.89 | IA 0.183 Hz  0.02 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  4   --   unst  4 (max sigma +0.0902) | 65 14 40 1 4.5 3.5 | IA 0.207 Hz -0.24 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  1   --   unst  4 (max sigma +0.1018) | 50 14 40 1 4.5 4.89 | IA 0.196 Hz -0.36 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
+  0   --   unst  4 (max sigma +0.1054) | 50 14 40 1 4.5 3.5 | IA 0.222 Hz -0.11 % | local min 2.821 Hz  6.62 % (G8 PT conventional)
