@@ -2934,6 +2934,26 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   prediction, a validation) and **rp6j** (from v6j, the twin's cascade). Both get the report drivers, relays, event 3
   forced (Tforce 31.444), nuclear trips and HVDC 43.160; cold 0 → 44.5 s, snapshot 31.0 s, `--no-health`, CPUs 6 / 8.
 
+### 38. v6i confirmed stable in PSCAD; both cascade runs launched (2026-11-30, agent: claude-main)
+- **v6i_b20s** (cold 20 s, HVDC block at 12 s):
+  - spread 16 / 19 / 15 / 16 / 17 / 13 / 19 mHz at 5–11 s, then 116 → 32–34 mHz at 12–20 s; **stable**;
+  - 0.6 Hz band (`fit_band_mode.py`): PSCAD σ +0.07/s at 4 mHz before the event, −0.26/s after it; twin +0.53 / −0.65.
+    The twin is pessimistic again (sec 32, 36);
+  - inter-area ring-down (tie): PSCAD 0.281 Hz 31.6 %, twin 0.265 Hz 29.3 % (agree).
+- **Twin validity status:**
+  - stability verdicts agree in every v5 / v6 PSCAD run of this session;
+  - inter-area frequency within 0–15 %;
+  - the 0.6 Hz north mode is consistently less unstable in PSCAD than in the twin (the twin is conservative);
+  - inter-area damping from 8 s fits scatters by ±6 points (v5cg vs v6g / v6i).
+- **`batch_s31e.py` launched rp6i (21:50) and rp6j** after the gate:
+  - relay thresholds from v6i's PSCAD voltages at 10–11.4 s (Granada 414.2 + 8.9 = 423.1 kV; Badajoz 4a 414.9 + 22.5 =
+    437.4 kV; …; about 3–4 kV above the twin's, consistent with the relative rule);
+  - drivers patched; Tforce 31.444 on R1_Granada; HVDC compare 43.160;
+  - details in `batch_s31e.log`.
+- **Predictions on record:** rp6i → no emergent over-voltage cascade (`sweep/rp6i_twin_f3.log`); rp6j → 4a about
+  12:33:19.3, the Badajoz / Sevilla / Caceres group within 0.5 s, PT pumps + LFDD 12:33:20.2
+  (`sweep/rp6i_twin_k013.log`).
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
