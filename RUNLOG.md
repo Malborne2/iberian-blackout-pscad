@@ -2778,6 +2778,56 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - **reading: the twin is pessimistic on this mode by about 0.3/s**, the same direction as the one-damper cases (sec 22).
     v6i (twin +0.37 %) should then have margin in PSCAD. To be confirmed with v6h / v6i.
 
+### 33. The pre-event minute in the twin; report-based drivers; the v6i cascade case scheduled (2026-11-30, agent: claude-main)
+- **Owner:** keep iterating in RMS and use the PSCAD data; fill the missing parts so the next design is ready for a
+  cascade run.
+- **New `iberia_eq/rms/rms_replay.py`:**
+  - the build_v2 `--replay` RES drivers on the twin: RRAMP ramp pro rata on all RES, E2 steps of events 2a / 2b on the
+    N / S groups, the same time map (t0 20 s, report 0–76 s compressed 5×);
+  - options `--ramp`, `--ramp-end`, `--dg` (net load step at r = 0 as a pro-rata RES reduction), `--e2scale`, `--extra`;
+  - rooftop PV trips and defence plans are not in it yet.
+- **New `iberia_eq/rms/replay_cmp.py`:** twin replays and PSCAD runs on the report time axis, against [CA] p.104 (export)
+  and Fig 3-7a (400 kV max).
+- **Validation of the twin replay against PSCAD pm_v4b** (v4b, v4 design; `rms_replay.py C:\PSCAD_work\v4b --design v4
+  --kqf -1`):
+  - export change 12:32:00 → 12:32:56: twin −385 MW, PSCAD −393 MW;
+  - 400 kV max: twin +0.5 kV, PSCAD −0.4 kV;
+  - Vmean: twin +0.7 kV, PSCAD +0.6 kV;
+  - **the twin reproduces PSCAD's pre-event minute**, about 10 min against about 2 h.
+- **Report data the drivers were missing:**
+  - [FR] p.13: "From 12:32:00 to 12:32:48 … large RES generators in Spain decreased by approximately 500 MW" (fixed
+    power factor); the model ramped 270 MW over 57 s;
+  - [FR] Fig 1-8: "317 MW net load increase assumed at 12:32:00"; it was not modelled;
+  - 500 + 208 (2a / 2b) + 317 = 1,025 MW ≈ the report's export drop of 1,500 → 450 MW. (SOURCES.md entry to add.)
+- **Twin replays of v6i** (`sweep/rp_v6i_{a,b,c}.log`, `figs/rpcmp_v6i_drivers.png`):
+
+  | drivers | export 12:32:00 → 12:32:56 | 400 kV max 12:32:00 → 12:32:57 |
+  |---|---|---|
+  | a: 270 MW / 57 s (old) | 1,490 → 1,083 (−407) | 416.9 → 419.5 |
+  | b: 500 MW / 48 s | 1,490 → 857 (−633) | 416.9 → 421.6 |
+  | **c: 500 MW / 48 s + 317 MW at 12:32:00** | **1,490 → 419 (−1,071)** | **416.9 → 423.6 (about 421.6 mean at 57 s)** |
+  | report | 1,500 → 450 | < 420 → 421.8 |
+
+  - Variant c matches both from report data, with no fitted parameter.
+  - The 317 MW step excites the inter-area swing (±150 MW).
+  - The rise beyond 12:33:16 (to 428–441 kV) belongs to the cascade (trips, relays) and is not in this replay.
+- **New `iberia_eq/pscad/patch_drivers.py`:**
+  - RRAMP upramp X2 → t0 + 48/5, Y2 → 500/20,590;
+  - new upramp DGR (317/20,590 step at t0) and sumjct RRAMPT = RRAMP + DGR;
+  - the three −1 RF gains read RRAMPT;
+  - refuses twice;
+  - build test on a copy of v6i: `run_v2.py tst_drv --dur 0.3` built and ran, RF_N channel present; test folders
+    deleted.
+- **Cascade scheduler `batch_s31e.py`** (restarted 20:54 with this plan):
+  - gate: v6i_b20s finished cleanly, with its snapshot;
+  - then `make_replay.py rp6i --settle v6i_b20s --src C:\PSCAD_work\v6i --t0 20 --tw 5 --pre 10,11.4 --relays --nuclear`;
+  - `patch_drivers.py`;
+  - `set_live.py --cmp 12.0=43.160` (HVDC block back at 12:33:23.960);
+  - `run_v2.py rp6i --dur 44.5 --snap 19.5 --no-health`, cold. Cold because the new driver blocks change the build and the
+    upramp data is kept from t = 0.
+- **Remaining for a full-fidelity cascade (open):** rooftop PV voltage trips in the twin; the defence plans in the twin;
+  the out-of-step relay (BRKFR still forced).
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
