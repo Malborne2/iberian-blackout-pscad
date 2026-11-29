@@ -2468,6 +2468,29 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - Damping margin for design: a twin damping that is positive by more than σ 0.6/s on that mode (about 10 % at 1 Hz)
     is safe on this evidence. Smaller margins need the v5c_q2 comparison (6th order) and a ring-down.
 
+### 23. v5a_q2 (two q dampers): PSCAD stable, as the twin predicted (2026-11-29, agent: claude-main)
+- **PSCAD:** `run_v2.py v5a_q2_12s` (sec 19). The machine frequency spread is 6.1 / 6.9 / 6.4 / 6.0 / 5.8 / 4.2 / 4.4 mHz per
+  second over 5–12 s. **Stable** (v5a2 with one q damper lost synchronism at 8.5 s).
+- **Twin against PSCAD** (`rms_compare.py out_v5a.npz v5a_q2_12s`, `figs/rms_cmp_v5a_q2.png`):
+  - swing of the mean unit frequency 7–12 s: PSCAD 0.198 Hz, −5.1 %; twin 0.191 Hz, −4.1 %. Frequency within 4 %,
+    damping within 1 point (both slowly growing in the France-source configuration v5a, as the twin's near-neutral
+    modes say);
+  - nuclear group: PSCAD 0.81–0.97 Hz, decaying with re-excitation (fit 2–3 %, noisy); twin lightest local mode
+    0.737 Hz, σ +0.019 (near neutral);
+  - per-bus 400 kV RMS − PSCAD: mean −0.33 kV, rms 0.91 kV.
+- **Open static differences (not stability; recorded for the T7 / dispatch work):**
+  - RES P PSCAD 19,873 vs twin 20,590 MW (−3.5 %); machine P +900 MW in PSCAD; machine Q −250 Mvar;
+  - the same offsets were in v5a2;
+  - the twin's Pref reset (0.9 pu of S) and the PSCAD plants' delivered P need reconciling.
+- **Open dynamic difference:** after release, PSCAD's 0.2 Hz swing amplitude is about 2× the twin's (tie dips to about
+  330 MW vs 450 MW).
+- **Twin validity status after sec 21–23:**
+  - stability verdicts agree in all four test cases (v5a2, h2nuc unstable; h3cc, v5a_q2 stable);
+  - mode frequencies within 4–10 %;
+  - growth rates of unstable modes conservative by 0.4–0.6/s;
+  - damping values of well-damped local modes are not yet confirmed (no clean ring-down);
+  - next: v5c_q2 (running) against `sweep/modes_v5c_q2.txt`, then a ring-down from its 18 s snapshot.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
