@@ -2491,6 +2491,91 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - damping values of well-damped local modes are not yet confirmed (no clean ring-down);
   - next: v5c_q2 (running) against `sweep/modes_v5c_q2.txt`, then a ring-down from its 18 s snapshot.
 
+### 24. Step 1 of the owner's plan: excitation set from data ("v6"); the 3 Hz modes were a modelling choice (2026-11-29, agent: claude-main)
+- **Owner:** go through all the steps:
+  1. data-based exciters and PSSs;
+  2. tuning by mode with eigen-sensitivities;
+  3. a PSCAD ring-down check;
+  then apply and verify.
+- **Data found:**
+  - [FR] p.60 Tables 2-5 / 2-6, PSSs in service on 28 April:
+    - Spain: CCGT yes (6 plants, 8 units; PSS2A / 2B / 3B / IEEEST); pumped storage yes for one 5-unit plant;
+      nuclear, hydro and coal no ([FR] p.220: one nuclear unit has a declared PSS);
+    - Portugal: thermal yes (the one plant in service); hydro 3 of 14 plants; pumped storage 9 of 14 plants, active
+      in pumping;
+  - [FR] p.92: the AVR responds "in the order of seconds". No exciter types or parameters in [FR], [CA] or the papers.
+  - IEEE Std 421.5-2016 AC1C sample data: KA 400, TA 0.02, KF 0.03, TF 1.0 (= the PSCAD excac_2016_2 default).
+  - V2_BUS_UNIT_LIST §2: the embedded units E1–E3 (cogeneration, small hydro, solar thermal) have **no voltage control,
+    fixed power factor**.
+- **The v5 design contradicted that data:**
+  - it gave PSS1A (Kpss 20) to all 13 non-nuclear units, including Spanish coal (G4), Spanish hydro (G5) and the
+    embedded E1–E3;
+  - it gave the embedded units the fast AVR (KA 80, TA 0.02).
+- **New `iberia_eq/rms/make_v6_params.py`** (design files `v6*_params.json`, derived from v5_params.json, RES / loads /
+  CE unchanged):
+
+  | units | AVR | PSS |
+  |---|---|---|
+  | G6, G7 CCGT | AC1C | yes |
+  | G8 PT conventional | AC1C | yes |
+  | M3–M7 PT pumps | AC1C | yes (motor sign) |
+  | G4 coal, G5 hydro | AC1C | no |
+  | M1, M2 ES pumps | AC1C | no [inf] |
+  | G1–G3 nuclear | `--nuc slow` (KA 10, TA 1) or `ac1c` | no |
+  | E1–E3 embedded | slow pf control (KA 10, TA 1) | no |
+  | Morocco | AC1C | yes [fit] |
+
+  AC1C KA: `--ka 80` (v2–v5, a jitter fix) or `--ka 400` (IEEE sample).
+- **RMS twin (case v5c_q2, two q dampers, `--eq locked --fmax 6`, `sweep/modes_v6a..d.txt`):**
+
+  | variant | inter-area | CE-West | north 0.57–0.69 Hz | 3 Hz pairs of embedded units | 4–5 Hz |
+  |---|---|---|---|---|---|
+  | v6a KA 80, nuclear slow | 0.182 Hz −5.7 % | 0.372 Hz −2.7 % | 1.65 % | **gone** | ok |
+  | v6b KA 400, nuclear slow | 0.178 Hz 0.7 % | ok | 3.4 % | gone | **unstable** (CCGT, G8, Morocco, pumps: exciter–PSS modes, σ up to +6.9) |
+  | v6c KA 80, nuclear AC1C | **0.203 Hz 2.2 %** | 0.401 Hz −0.7 % | 0.585 Hz −2.4 % | gone | ok |
+  | v6d KA 400, nuclear AC1C | — | — | 4.3 % | gone | unstable |
+
+  - **The 3 Hz modes (1.2–1.5 %) of sec 20 are gone in every variant.** They came from the embedded units' fast AVR+PSS,
+    which contradicts the unit list. That root cause is confirmed.
+  - KA 400 with the wide-band PSS (T2 0.02) is unstable at 4–5 Hz; KA 400 would need its own PSS tuning.
+  - Base for step 2: v6c (KA 80, nuclear AC1C). Remaining: CE-West 0.40 Hz −0.7 %, north group 0.585 Hz −2.4 %.
+- **Step 2, sensitivities** (`rms_v6tune.py sens`, each group's Kpss × 1.5; dσ, negative = more damping;
+  `sweep/v6_sens_s1.txt`):
+
+  | group | IA 0.20 | CE-W 0.40 | north 0.585 | G8 2.99 | PT pumps 3.42 |
+  |---|---|---|---|---|---|
+  | CCGT G6 / G7 | −0.001 | −0.029 | +0.023 | +0.003 | 0 |
+  | G8 | +0.003 | −0.007 | +0.017 | −0.41 | 0 |
+  | Morocco | −0.064 | −0.040 | +0.057 | 0 | 0 |
+  | PT pumps | +0.003 | +0.022 | −0.057 | +0.55 | +1.65 |
+
+  - Every generator PSS hurts the 0.585 Hz mode at its present lead (T1 0.391).
+  - The pump PSS helps 0.585 Hz but destabilises the pumps' own 3.42 Hz intra-plant mode.
+  - So the lever is the lead per group. Grid g1 is running: 72 points; CCGT 20/30 × T1 0.25/0.391; Morocco 40/60 ×
+    T1 0.262/0.15; pumps −5/−10 × T1 0.391/0.2; G8 20/30.
+
+### 25. v5c_q2 (v5 with two q dampers and CE): a PSCAD start-up fault in the governor, same class as the PSS washout (2026-11-29, agent: claude-main)
+- **PSCAD v5c_q2_20s** (6,414 s wall; snapshot 18 s): no loss of synchronism, but a large undamped slow swing from the
+  release on.
+  - Tie fit 7–20 s: 0.172 Hz, σ −0.016 (−1.5 %), amplitude 620 MW, plus 0.376 Hz at about +0.8 %. The tie per second
+    runs −273 … +1,254 MW.
+  - Mean frequency +30 mHz by 7 s, then ±50 mHz; machine spread 80–150 mHz throughout.
+  - Twin (`out_v5c_q2.npz`, `rms_compare.py`, `figs/rms_cmp_v5c_q2.png`): the swing p-p is 1 mHz (14–18 s), and the
+    eigenvalues give 0.185 Hz at 3.25 %.
+- **Cause** (per-machine channels, `legacy_out` on the run):
+  - at t = 0.01 s every SyncUnit has DPGOV +0.054 … +0.06 pu: the speed signal on the first step is not the machine's,
+    so 1 − w ≈ 1, and the governor lag (realpole (48,48), T Tgov, Max GovLim) starts at its limit;
+  - it decays with Tgov. CE-West (Tgov 1 s) is at 0.0004 at the release; Iberian units (Tgov 5 s) at 0.0047;
+    **CE-East (Tgov 8 s) at 0.0325 pu = 1.6 GW of mechanical torque against POUT 0.0002**;
+  - CE-East accelerates (+124 mHz at 6–7 s) and drives the swing;
+  - the twin has no such offset, so this v5c_q2 result is **not** a test of the twin's inter-area damping;
+  - all earlier runs carried the small Iberian-unit offsets (0.5 % of S at release).
+- **Fix: new `iberia_eq/pscad/gate_gov.py`:**
+  - governor gain (44,48) G `Kgov` → signal KGOVG = Kgov · L2N (new gain at (56,104), input L2N, output KGOVG);
+  - DPGOV is then exactly 0 until the 5 s release, as in the twin;
+  - SyncUnit and PumpUnit; to be applied in the next PSCAD case (v6, two q dampers) with the PSS fixes.
+- **`rms_compare.py`:** the CE buses (CEW, CEE) are excluded from the Spanish bus set.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

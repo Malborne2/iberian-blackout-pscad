@@ -1,0 +1,14 @@
+base --ka 80 --nuc ac1c {'ccgt': '20:0.391:0.02', 'pt': '20:0.391:0.02', 'ma': '40:0.262:0.02', 'ptp': '-10:0.391:0.02'}: 4 unstable; target modes (f, damping, sigma, first participant):
+  0.203 Hz   2.23 % sigma -0.0284  CE-East
+  0.401 Hz  -0.73 % sigma +0.0184  CE-West
+  0.585 Hz  -2.39 % sigma +0.0878  CE-West
+  2.994 Hz   3.97 % sigma -0.7482  G8 PT conventional
+  3.420 Hz   1.62 % sigma -0.3489  M6
+  3.420 Hz   1.62 % sigma -0.3489  M5
+  3.420 Hz   1.62 % sigma -0.3489  M3
+  3.420 Hz   1.62 % sigma -0.3489  M4
+d(sigma) for Kpss x 1.5 of each group (negative = more damping); unstable count:
+  ccgt  unst  4: 0.20 Hz -0.0007; 0.40 Hz -0.0291; 0.58 Hz +0.0226; 2.99 Hz +0.0028; 3.42 Hz +0.0000; 3.42 Hz +0.0000; 3.42 Hz +0.0000; 3.42 Hz +0.0000
+  pt    unst  6: 0.20 Hz +0.0033; 0.40 Hz -0.0071; 0.58 Hz +0.0167; 2.99 Hz -0.4114; 3.42 Hz +0.0000; 3.42 Hz +0.0000; 3.42 Hz +0.0000; 3.42 Hz +0.0000
+  ma    unst  2: 0.20 Hz -0.0637; 0.40 Hz -0.0395; 0.58 Hz +0.0566; 2.99 Hz +0.0002; 3.42 Hz +0.0000; 3.42 Hz +0.0000; 3.42 Hz +0.0000; 3.42 Hz +0.0000
+  ptp   unst 12: 0.20 Hz +0.0030; 0.40 Hz +0.0223; 0.58 Hz -0.0574; 2.99 Hz +0.5509; 3.42 Hz +1.6503; 3.42 Hz +1.6503; 3.42 Hz +1.6503; 3.42 Hz +1.6503

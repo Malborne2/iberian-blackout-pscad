@@ -15,7 +15,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("npz"); ap.add_argument("tag"); 
 ap.add_argument("--out"); a = ap.parse_args()
 o = dict(np.load(a.npz)); R = ref(a.tag)
 rb = [b.replace("-", "_").replace(" ", "_") for b in o["buses"]]
-ES = [b for b in rb if b not in ("PT_N", "PT_S", "PS_PT", "FR", "MA", "MA_B", "Morocco_term") and not b.startswith("PS_")]
+ES = [b for b in rb if b not in ("PT_N", "PT_S", "PS_PT", "FR", "MA", "MA_B", "Morocco_term", "CEW", "CEE") and not b.startswith(("PS_", "CE"))]
 iR = [list(R["buses"]).index(b) for b in ES]; iO = [rb.index(b) for b in ES]; vlf = o["Vlf"][iO]
 mo = np.array([not (u.startswith("M") and u != "Morocco") for u in o["units"]])
 def at(t, x, w0, w1): s = (t >= w0) & (t <= w1); return x[s].mean(0)
