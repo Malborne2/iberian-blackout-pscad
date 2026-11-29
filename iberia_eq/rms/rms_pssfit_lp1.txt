@@ -1,0 +1,16 @@
+Kpss 8 T1 0.407 T2 0.05 TLP 0.02 set nnm Morocco KA 80: unstable 16 +0.5182+12.146j, +0.5182-12.146j, +0.3948+12.008j, +0.3948-; IA 0.188 Hz 1.94 %; Morocco mode 0.486 Hz -11.55 %; min -11.55 %; score 1000016.00
+Kpss 8 T1 0.452 T2 0.05 TLP 0.04 set nnm Morocco KA 80: unstable 26 +0.9985+11.601j, +0.9985-11.601j, +0.0708+11.236j, +0.0708-; IA 0.188 Hz 1.86 %; Morocco mode 0.484 Hz -10.18 %; min -10.18 %; score 1000026.00
+Kpss 12 T1 0.407 T2 0.05 TLP 0.02 set nnm Morocco KA 80: unstable 28 +1.2439+12.747j, +1.2439-12.747j, +1.1315+12.620j, +1.1315-; IA 0.183 Hz 3.86 %; Morocco mode 0.474 Hz -7.50 %; min -9.88 %; score 1000028.00
+Kpss 12 T1 0.452 T2 0.05 TLP 0.04 set nnm Morocco KA 80: unstable 28 +1.7254+12.017j, +1.7254-12.017j, +1.7454+11.712j, +1.7454-; IA 0.182 Hz 3.72 %; Morocco mode 0.472 Hz -6.45 %; min -14.74 %; score 1000028.00
+Kpss 8 T1 0.522 T2 0.1 TLP 0.02 set nnm Morocco KA 80: unstable 28 +0.9649+11.211j, +0.9649-11.211j, +0.0117+10.892j, +0.0117-; IA 0.186 Hz 1.74 %; Morocco mode 0.482 Hz -8.64 %; min -12.41 %; score 1000028.00
+Kpss 12 T1 0.522 T2 0.1 TLP 0.02 set nnm Morocco KA 80: unstable 30 +1.6394+11.587j, +1.6394-11.587j, +1.6914+11.278j, +1.6914-; IA 0.180 Hz 3.52 %; Morocco mode 0.470 Hz -5.27 %; min -14.83 %; score 1000030.00
+Kpss 12 T1 0.577 T2 0.1 TLP 0.04 set nnm Morocco KA 80: unstable 30 +1.9388+10.974j, +1.9388-10.974j, +1.8686+10.839j, +1.8686-; IA 0.179 Hz 3.33 %; Morocco mode 0.467 Hz -4.23 %; min -18.51 %; score 1000030.00
+Kpss 8 T1 0.577 T2 0.1 TLP 0.04 set nnm Morocco KA 80: unstable 30 +0.1946+10.462j, +0.1946-10.462j, +1.2578+10.717j, +1.2578-; IA 0.185 Hz 1.62 %; Morocco mode 0.479 Hz -7.23 %; min -15.15 %; score 1000030.00
+Kpss 20 T1 0.407 T2 0.05 TLP 0.02 set nnm Morocco KA 80: unstable 32 +2.4269+13.587j, +2.4269-13.587j, +2.3276+13.472j, +2.3276-; IA 0.174 Hz 6.89 %; Morocco mode 0.462 Hz -3.78 %; min -17.81 %; score 1000032.00
+Kpss 20 T1 0.452 T2 0.05 TLP 0.04 set nnm Morocco KA 80: unstable 32 +2.8549+12.607j, +2.8549-12.607j, +2.8714+12.345j, +2.8714-; IA 0.172 Hz 6.62 %; Morocco mode nan Hz nan %; min -22.66 %; score 1000032.00
+Kpss 20 T1 0.522 T2 0.1 TLP 0.02 set nnm Morocco KA 80: unstable 32 +2.6904+12.149j, +2.6904-12.149j, +2.7342+11.881j, +2.7342-; IA 0.171 Hz 6.22 %; Morocco mode nan Hz nan %; min -22.43 %; score 1000032.00
+Kpss 20 T1 0.577 T2 0.1 TLP 0.04 set nnm Morocco KA 80: unstable 32 +2.9673+11.370j, +2.9673-11.370j, +1.5718+10.580j, +1.5718-; IA 0.169 Hz 5.88 %; Morocco mode nan Hz nan %; min -26.31 %; score 1000032.00
+Kpss 30 T1 0.407 T2 0.05 TLP 0.02 set nnm Morocco KA 80: unstable 32 +3.5817+14.317j, +3.5817-14.317j, +3.5598+14.081j, +3.5598-; IA 0.164 Hz 9.48 %; Morocco mode nan Hz nan %; min -24.51 %; score 1000032.00
+Kpss 30 T1 0.452 T2 0.05 TLP 0.04 set nnm Morocco KA 80: unstable 32 +3.9240+13.129j, +3.9240-13.129j, +3.9405+12.902j, +3.9405-; IA 0.163 Hz 9.04 %; Morocco mode nan Hz nan %; min -29.21 %; score 1000032.00
+Kpss 30 T1 0.522 T2 0.1 TLP 0.02 set nnm Morocco KA 80: unstable 32 +3.7305+12.434j, +3.7305-12.434j, +3.6917+12.670j, +3.6917-; IA 0.161 Hz 8.40 %; Morocco mode nan Hz nan %; min -28.74 %; score 1000032.00
+Kpss 30 T1 0.577 T2 0.1 TLP 0.04 set nnm Morocco KA 80: unstable 32 +3.9229+11.746j, +3.9229-11.746j, +3.9839+11.528j, +3.9839-; IA 0.160 Hz 7.85 %; Morocco mode nan Hz nan %; min -32.66 %; score 1000032.00

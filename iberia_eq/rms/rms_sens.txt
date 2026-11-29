@@ -1,0 +1,18 @@
+m1 base PSS nnm:8 | Morocco.H x1.1: +0.3631+3.010j (0.479 Hz, -11.97 %); residual 1.7e-04
+m1 base PSS nnm:8 | BASE x1.1: +0.3730+3.021j (0.481 Hz, -12.26 %); residual 1.7e-04
+m1 base PSS nnm:8 | Morocco.KA x1.1: +0.3666+3.009j (0.479 Hz, -12.09 %); residual 1.7e-04
+m1 base PSS nnm:8 | all.H x1.1: +0.3688+3.009j (0.479 Hz, -12.17 %); residual 1.5e-04
+m1 base PSS nnm:8 | branch:FR:CEW x1.1: +0.3513+3.001j (0.478 Hz, -11.63 %); residual 1.6e-04
+m1 base PSS nnm:8 | Morocco.Kpss x1.1: +0.3543+3.021j (0.481 Hz, -11.65 %); residual 1.7e-04
+m1 base PSS nnm:8 | Morocco.Xd x1.1: +0.3721+3.019j (0.480 Hz, -12.23 %); residual 1.7e-04
+m1 base PSS nnm:8 | branch:MA:Morocco term x1.1: +0.3752+3.022j (0.481 Hz, -12.32 %); residual 1.8e-04
+m1 base PSS nnm:8 | Morocco.Xd1 x1.1: +0.3747+3.020j (0.481 Hz, -12.31 %); residual 1.7e-04
+m1 base PSS nnm:8 | all.Kpss x1.1: +0.3387+3.006j (0.478 Hz, -11.20 %); residual 1.7e-04
+m1 base PSS nnm:8 | all.KA x1.1: +0.3326+3.017j (0.480 Hz, -10.96 %); residual 1.7e-04
+m1 base PSS nnm:8 | branch:MA-B:MA x1.1: +0.3747+3.030j (0.482 Hz, -12.27 %); residual 1.7e-04
+m1 base PSS nnm:8 | Morocco.Kgov x1.1: +0.3732+3.021j (0.481 Hz, -12.26 %); residual 1.7e-04
+m1 base PSS nnm:8 | ce.H x1.1: +0.3439+2.926j (0.466 Hz, -11.67 %); residual 1.7e-04
+m1 base PSS nnm:8 | Morocco.TA x10: +0.3063+3.096j (0.493 Hz, -9.84 %); residual 1.7e-04
+m1 base PSS nnm:8 | Morocco.KF x1.1: +0.3840+3.022j (0.481 Hz, -12.60 %); residual 1.7e-04
+m1 base PSS nnm:8 | all.TA x10: +1.0522+3.658j (0.582 Hz, -27.64 %); residual 1.7e-04
+m1 base PSS nnm:8 | branch:WAN:MA-B x1.1: +0.3729+3.021j (0.481 Hz, -12.25 %); residual 1.7e-04

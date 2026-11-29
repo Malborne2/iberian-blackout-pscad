@@ -18,26 +18,26 @@ SETS = {"nn": NN, "nnm": NN + ["Morocco"], "ccgt": ["G6 SW CCGT", "G7 E CCGT"]}
 F = np.array([0.2, 0.3, 0.4, 0.55, 0.7]); GEP = (np.array([-42.5, -56.5, -71.8, -99.0, -122.4]) + np.array([-53.1, -66.9, -80.2, -100.9, -122.7])) / 2
 
 
-def t1_for(t2):
+def t1_for(t2, tlp=0.0):
     w = 2 * np.pi * F
     def ph(t1):
-        s = 1j * w; return np.degrees(np.angle((s * 10 / (1 + s * 10)) * ((1 + s * t1) / (1 + s * t2)) ** 2))
+        s = 1j * w; return np.degrees(np.angle((s * 10 / (1 + s * 10)) * ((1 + s * t1) / (1 + s * t2)) ** 2 / (1 + s * tlp) ** 2))
     r = least_squares(lambda p: ph(np.exp(p[0])) + GEP + 10, [np.log(max(3 * t2, 0.2))], bounds=([np.log(t2)], [np.log(5)]))
     return float(np.exp(r.x[0]))
 
 
 ap = argparse.ArgumentParser(); ap.add_argument("--kpss", nargs="+", type=float, default=[5, 8, 12]); ap.add_argument("--t2", nargs="+", type=float, default=[0.05, 0.1, 0.2])
 ap.add_argument("--sets", nargs="+", default=["nn", "nnm"]); ap.add_argument("--ma-ka", nargs="+", type=float, default=[80, 20])
-ap.add_argument("--h", type=float, default=1.0); ap.add_argument("--jobs", type=int, default=12); ap.add_argument("--tag", default="g1")
+ap.add_argument("--h", type=float, default=1.0); ap.add_argument("--tlp", nargs="+", type=float, default=[0.0]); ap.add_argument("--jobs", type=int, default=12); ap.add_argument("--tag", default="g1")
 ap.add_argument("--extra", nargs="*", default=[])                       # extra rms_modes arguments, e.g. --ce P_t=700
 a = ap.parse_args(); env = dict(os.environ, OMP_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2", MKL_NUM_THREADS="2")
 procs, outs = [], {}
-for k, t2, st, mka in itertools.product(a.kpss, a.t2, a.sets, a.ma_ka):
-    t1 = t1_for(t2); key = (k, t2, round(t1, 3), st, mka)
-    out = os.path.join(HERE, "sweep", f"pf_{a.tag}_k{k:g}_t2{t2:g}_{st}_ma{mka:g}_h{a.h:g}.txt"); outs[key] = out
+for k, t2, st, mka, tlp in itertools.product(a.kpss, a.t2, a.sets, a.ma_ka, a.tlp):
+    t1 = t1_for(t2, tlp); key = (k, t2, round(t1, 3), st, mka, tlp)
+    out = os.path.join(HERE, "sweep", f"pf_{a.tag}_k{k:g}_t2{t2:g}_{st}_ma{mka:g}_lp{tlp:g}_h{a.h:g}.txt"); outs[key] = out
     if os.path.exists(out): continue
     cmd = [sys.executable, os.path.join(HERE, "rms_modes.py"), r"C:\PSCAD_work\v4b", "--design", "v5", "--eq", "locked", "--tset", "12", "--fmax", "3",
-           "--pssunits", *SETS[st], "--pssp", f"Kpss={k:g}", f"T1={t1:.4f}", f"T2={t2:g}", f"T3={t1:.4f}", f"T4={t2:g}",
+           "--pssunits", *SETS[st], "--pssp", f"Kpss={k:g}", f"T1={t1:.4f}", f"T2={t2:g}", f"T3={t1:.4f}", f"T4={t2:g}", f"TLP={tlp:g}",
            "--uset", f"Morocco=KA={mka:g}", "--hscale", f"{a.h:g}", *a.extra, "--out", out]
     while len([p for p in procs if p.poll() is None]) >= a.jobs: time.sleep(2)
     procs.append(subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
@@ -56,7 +56,7 @@ for key, out in outs.items():
     zmin = min((m[1] for m in ms), default=np.nan)
     fi, zi = (ia[0][0], ia[0][1]) if ia else (np.nan, np.nan); fm, zm = (mo[0][0], mo[0][1]) if mo else (np.nan, np.nan)
     sc = abs(zi - 0.28) + 100 * abs(fi - 0.20) if nun == 0 else 1e6 + nun
-    rows.append((sc, f"Kpss {key[0]:g} T1 {key[2]:.3f} T2 {key[1]:g} set {key[3]} Morocco KA {key[4]:g}: unstable {nun}{un if nun else ''}; "
+    rows.append((sc, f"Kpss {key[0]:g} T1 {key[2]:.3f} T2 {key[1]:g} TLP {key[5]:g} set {key[3]} Morocco KA {key[4]:g}: unstable {nun}{un if nun else ''}; "
                      f"IA {fi:.3f} Hz {zi:.2f} %; Morocco mode {fm:.3f} Hz {zm:.2f} %; min {zmin:.2f} %; score {sc:.2f}"))
 rows.sort(); txt = "\n".join(r for _, r in rows); print(txt)
 open(os.path.join(HERE, f"rms_pssfit_{a.tag}.txt"), "w", encoding="utf-8").write(txt + "\n")

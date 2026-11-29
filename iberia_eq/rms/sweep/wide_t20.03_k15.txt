@@ -1,0 +1,30 @@
+v4b: 539 states, max |dx/dt| at the operating point 1.65e-04 (settled if small); overrides {}
+eigenvalues with positive real part: 14 +0.5222+17.415j, +0.5222-17.415j, +0.4051+17.174j, +0.4051-17.174j, +0.3879+17.301j, +0.3879-17.301j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.068      34.27       -0.1549     CE-East: 0.53 +, CE-West: 0.19 +, Morocco: 0.04 +, G3 Cat nuclear B: 0.02 +, E1 N embedded NW: 0.02 +
+    0.177       3.72       -0.0415     CE-East: 0.63 -, CE-West: 0.07 +, Morocco: 0.06 +, G3 Cat nuclear B: 0.02 +, E1 N embedded NW: 0.02 +
+    0.455      -6.06       +0.1737     CE-West: 0.86 +, Morocco: 0.04 +, CE-East: 0.02 -, M2: 0.01 +, E2 SW embedded SCE: 0.01 -
+    0.820      -0.71       +0.0366     CE-West: 0.12 -, G3 Cat nuclear B: 0.10 +, M1: 0.08 +, M2: 0.07 +, M6: 0.06 +
+    1.090       8.69       -0.5970     G3 Cat nuclear B: 0.39 +, G2 Cat nuclear A: 0.22 +, M6: 0.05 -, M4: 0.05 -, M5: 0.05 -
+    1.341      18.60       -1.5954     G1 Almaraz II: 0.78 +, Morocco: 0.05 +, E2 SW embedded SCE: 0.02 +, M6: 0.02 -, M4: 0.02 -
+    1.523      10.85       -1.0437     G2 Cat nuclear A: 0.64 +, G3 Cat nuclear B: 0.36 -, M2: 0.00 +, G1 Almaraz II: 0.00 +, CE-West: 0.00 +
+    1.602      13.13       -1.3335     M2: 0.39 +, M1: 0.21 +, M6: 0.04 -, M4: 0.04 -, M5: 0.04 -
+    1.729      24.99       -2.8038     Morocco: 0.87 +, G1 Almaraz II: 0.06 -, M1: 0.01 -, G6 SW CCGT: 0.01 +, E2 SW embedded SCE: 0.01 +
+    1.780      14.24       -1.6086     M2: 0.46 +, M1: 0.43 -, G5 N hydro: 0.02 -, E1 N embedded CYL: 0.02 -, E1 N embedded NW: 0.01 -
+    2.121      16.87       -2.2803     M7: 0.65 +, M4: 0.34 -, M5: 0.01 -, M6: 0.00 -, M3: 0.00 -
+    2.121      16.87       -2.2803     M4: 0.43 +, M5: 0.28 -, M7: 0.17 +, M6: 0.07 -, M3: 0.05 -
+    2.121      16.87       -2.2803     M5: 0.50 +, M6: 0.30 -, M3: 0.16 -, M4: 0.02 +, M7: 0.01 +
+    2.121      16.87       -2.2803     M3: 0.60 +, M6: 0.40 -, M5: 0.00 -, M4: 0.00 -, M7: 0.00 -
+    2.253       6.12       -0.8685     G6 SW CCGT: 0.55 +, E2 SW embedded SCE: 0.09 +, M1: 0.05 -, Morocco: 0.05 -, G7 E CCGT: 0.04 +
+    2.393       8.77       -1.3239     G6 SW CCGT: 0.19 +, E1 N embedded NW: 0.18 -, G4 N thermal: 0.17 -, M1: 0.14 +, G5 N hydro: 0.08 -
+    2.453       4.02       -0.6199     G7 E CCGT: 0.46 +, E3 E embedded VAL: 0.31 +, G6 SW CCGT: 0.08 +, E1 N embedded NW: 0.05 -, G4 N thermal: 0.04 -
+    2.536       3.58       -0.5713     E2 SW embedded SCE: 0.28 -, G6 SW CCGT: 0.15 +, E2 SW embedded BAD: 0.15 -, G8 PT conventional: 0.08 -, E2 SW embedded WAN: 0.07 -
+    2.553       2.44       -0.3908     G5 N hydro: 0.21 +, E1 N embedded NW: 0.18 -, G4 N thermal: 0.16 -, E1 N embedded CYL: 0.16 +, G8 PT conventional: 0.11 +
+    2.556       3.50       -0.5626     G8 PT conventional: 0.65 +, E2 SW embedded SCE: 0.09 +, G5 N hydro: 0.04 -, E2 SW embedded BAD: 0.04 +, E1 N embedded CYL: 0.03 -
+    2.626       1.89       -0.3118     E1 N embedded CYL: 0.57 +, G5 N hydro: 0.43 -, E1 N embedded NW: 0.00 +, G4 N thermal: 0.00 +, M1: 0.00 +
+    2.677       0.55       -0.0924     E3 E embedded VAL: 0.60 +, G7 E CCGT: 0.40 -, E3 E embedded CAT: 0.00 -, G5 N hydro: 0.00 +, E2 SW embedded SCE: 0.00 +
+    2.710      -2.32       +0.3957     E2 SW embedded BAD: 0.59 +, E2 SW embedded SCE: 0.38 -, E2 SW embedded WAN: 0.02 +, G6 SW CCGT: 0.00 +, E1 N embedded N: 0.00 +
+    2.716      -2.29       +0.3905     E1 N embedded N: 0.81 +, E3 E embedded CAT: 0.14 +, E1 N embedded NW: 0.02 -, G4 N thermal: 0.02 -, G5 N hydro: 0.01 -
+    2.733      -2.36       +0.4051     E3 E embedded CAT: 0.84 +, E1 N embedded N: 0.14 -, G3 Cat nuclear B: 0.01 -, G2 Cat nuclear A: 0.00 -, E1 N embedded NW: 0.00 +
+    2.753      -2.24       +0.3879     G4 N thermal: 0.52 +, E1 N embedded NW: 0.48 -, E1 N embedded N: 0.00 -, E3 E embedded CAT: 0.00 -, G8 PT conventional: 0.00 -
+    2.772      -3.00       +0.5222     E2 SW embedded WAN: 0.83 +, E2 SW embedded BAD: 0.12 -, E2 SW embedded SCE: 0.05 -, Morocco: 0.00 -, G6 SW CCGT: 0.00 -

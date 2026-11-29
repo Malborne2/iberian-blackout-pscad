@@ -57,7 +57,8 @@ class Sim:
         s.Xd, s.Xd1, s.Xd2, s.Xq, s.Xq1, s.Xq2, s.Ra = g("Xd"), g("Xd1"), g("Xd2"), g("Xq"), g("Xq1"), g("Xq2"), g("Ra")
         s.Td01, s.Td02, s.Tq01, s.Tq02 = g("Td01"), g("Td02"), g("Tq01"), g("Tq02")
         gd = lambda k, d: np.array([u.get(k, d) for u in U], float)          # PSS (S30 sec 36; Kpss 0 = no PSS, the PSCAD SyncUnit)
-        s.TA = gd("TA", 0.02)                                                  # S30 sec 45: exciter amplifier time constant (TA_1)
+        s.TA = gd("TA", 0.02)
+        s.TLP = gd("TLP", 0.0)                                                 # S30 sec 46: PSS output 2-pole low-pass (0 = none)                                                  # S30 sec 45: exciter amplifier time constant (TA_1)
         s.Kpss, s.Tw, s.T1, s.T2, s.T3, s.T4 = gd("Kpss", 0.0), gd("Tw", 10.0), gd("T1", 0.4), gd("T2", 0.05), gd("T3", 0.4), gd("T4", 0.05)
         s.ib = np.array([u["ib"] for u in U]); s.kb = s.S / SB
         n = len(C["buses"]); s.n = n
@@ -238,7 +239,9 @@ class Sim:
         u_ = x["w"] - 1.0; yw = u_ - x["PW"]; dx["PW"] = (u_ - x["PW"]) / s.Tw          # PSS1A: washout, two lead-lags
         y1 = x["P1"] + s.T1 / s.T2 * (yw - x["P1"]); dx["P1"] = (yw - x["P1"]) / s.T2
         y2 = x["P2"] + s.T3 / s.T4 * (y1 - x["P2"]); dx["P2"] = (y1 - x["P2"]) / s.T4
-        vs = np.clip(s.Kpss * y2, -0.1, 0.1)
+        tl = np.maximum(s.TLP, 1e-4)
+        dx["P3"] = np.where(s.TLP > 0, (y2 - x["P3"]) / tl, 0.0); dx["P4"] = np.where(s.TLP > 0, (x["P3"] - x["P4"]) / tl, 0.0)
+        vs = np.clip(s.Kpss * np.where(s.TLP > 0, x["P4"], y2), -0.1, 0.1)
         vref = s.VREF + ((x["DVR"] + vs) if t >= T_L2N else 0.0)
         dx["VA"] = (s.KA * (vref - VC - VF) - x["VA"]) / s.TA              # TA = exciter TA_1 (0.02 s in the v4 SyncUnit)
         dx["VA"] = np.where((x["VA"] >= 14.5) & (dx["VA"] > 0) | (x["VA"] <= -14.5) & (dx["VA"] < 0), 0.0, dx["VA"])
@@ -255,7 +258,7 @@ class Sim:
         g_ = (s.Kgov * (1 - x["w"]) - x["DPG"]) / s.Tgov
         dx["DPG"] = np.where((x["DPG"] >= s.GovLim) & (g_ > 0) | (x["DPG"] <= -0.3) & (g_ < 0), 0.0, g_)
         if not s.on.all():
-            for k_ in ("d", "w", "Eqp", "Edp", "Eqpp", "Edpp", "VA", "VE", "XF", "PMf", "DPG", "DVR", "PW", "P1", "P2"): dx[k_] = np.where(s.on, dx[k_], 0.0)
+            for k_ in ("d", "w", "Eqp", "Edp", "Eqpp", "Edpp", "VA", "VE", "XF", "PMf", "DPG", "DVR", "PW", "P1", "P2", "P3", "P4"): dx[k_] = np.where(s.on, dx[k_], 0.0)
         return dx
 
     def EFD(s, x):
@@ -264,7 +267,7 @@ class Sim:
 
     def run(s, tend, record=0.01):
         C = s.C; n = s.n
-        x = dict(THF=np.zeros(len(s.eb)), IDs=np.zeros(len(s.rb)), VDFr=np.ones(len(s.rb)), PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
+        x = dict(P3=np.zeros(s.nu), P4=np.zeros(s.nu), THF=np.zeros(len(s.eb)), IDs=np.zeros(len(s.rb)), VDFr=np.ones(len(s.rb)), PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
                  Edpp=np.zeros(s.nu), Eqpp=np.zeros(s.nu), Edp=np.zeros(s.nu), Eqp=np.zeros(s.nu), VA=np.zeros(s.nu), VE=np.ones(s.nu), XF=np.zeros(s.nu))
         V = np.array([C["Vlf"][b] * np.exp(1j * np.radians(C["Alf"][b])) for b in C["buses"]])
         s._ifd = np.zeros(s.nu); s.PMH = s.P0.copy(); s.QH = s.Q0.copy(); s.VH = s.V0.copy()

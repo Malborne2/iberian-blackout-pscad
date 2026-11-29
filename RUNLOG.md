@@ -1965,6 +1965,59 @@ unstable.
 3. Then the fit targets of V5_DYNAMICS_DESIGN T1–T5, the CE refit, the ramp (T5) and the damping sensitivity checks.
 4. PSCAD only after a fully stable v5 RMS point (owner's go).
 
+## Session 31 — 2026-11-29 — agent: claude-main (Windows): v5 tuning continued, RMS–PSCAD damping check
+
+### 1. Owner's instructions
+Root-cause analysis next, then the rest; PSCAD runs allowed (also to test the RMS settings against PSCAD); as much in
+parallel as possible; add the standard PSS high-frequency filter; then the remaining targets.
+
+### 2. PSCAD checks launched (cold, no snapshot; both one-off)
+| case | change against v4b | purpose | run |
+|---|---|---|---|
+| `C:\PSCAD_work\rd_v4b` | HVDC-block compare 43.160 → 12.0 (`set_live.py`) | ring-down after a 1,000 MW step at 12 s, 8 s clean before the replay logic at 21 s: PSCAD damping of the 0.3 Hz mode vs the RMS eigenvalue (V5 design gate 5.2.3; v4 gap RMS 1–2 % vs PSCAD 4.5–5 %) | `run_v2.py rd_v4b_20s --dur 20`, CPU 0 |
+| `C:\PSCAD_work\pl_v4b` | RES_Plant datalabel (34,6) ONE → VDF (divider = PSET / VDF: power control) and POD gain (26,336) 0.4 → 0 (`make_def_variant.py`) | check of the §42 root cause: RMS predicts instability after the 5 s release (σ +0.40 at 0.32 Hz, +0.46 at 0.55 Hz at POD 0.4; POD 0: +0.40 / +0.65) | `run_v2.py pl_v4b_12s --dur 12`, CPU 2 |
+Why cold: pl_v4b changes a module definition (rebuild); for rd_v4b a snapshot start would leave only ≈ 1.5 s before the
+frozen replay drivers start at 20 s. A one-off check needs no snapshot.
+
+### 3. RMS root cause of the Morocco–Iberia mode (new `iberia_eq/rms/rms_sens.py`, `rms_sens.txt`)
+Base: v5 at the locked equilibrium, PSS Kpss 8 on the non-nuclear units and Morocco (lead–lag 0.365 / 0.05): 0.481 Hz,
+σ +0.373 (−12.3 %).
+- Δσ per +10 %:
+  - Morocco H −0.010, KA −0.006, KF +0.011, Kgov 0.000, Xd / Xd' ≈ 0;
+  - the links (WAN–MA-B, MA-B–MA cable, Morocco transformer) ≈ 0;
+  - **all-unit KA −0.040, all-unit Kpss −0.034, CE H −0.029, X_IW −0.022, Morocco Kpss −0.019.**
+- TA × 10 on Morocco −0.067; TA × 10 on all units +0.68 (much worse).
+- **Morocco's own structure does not decide the mode; the AVR-plus-PSS path does.**
+
+### 4. PSS high-frequency filter and wide-band compensation (`rms_sim.py`: TLP, states P3 / P4; `rms_pssfit.py --tlp`)
+- A 2-pole low-pass on the PSS output (TLP 0.02 / 0.04 s), with the 0.2–0.7 Hz lead–lag refitted: **worse.** Modes at
+  1.7–2.0 Hz (11–12.7 rad/s) go unstable from Kpss 8 (`rms_pssfit_lp1.txt`).
+- Wide-band GEP (`rms_gep_v5wide.txt`): the units lag −148° at 1 Hz, −173° at 1.5 Hz, ≈ −190° at 2 Hz. The lead–lag
+  fitted for 0.2–0.7 Hz leaves the local modes (1–2 Hz) badly compensated. **The filter is not the right tool here: the
+  band to compensate was.**
+- **Wide-band lead–lag** fitted over 0.2–2.5 Hz (net −20° target): T1 0.391, T2 0.020 s (net phase +6 … −77°, HF gain
+  ≈ 380×). Alternative T2 0.03 (net +10 … −90°, ≈ 220×). The HF gain is to be checked in PSCAD (10–15 Hz ripple).
+  - Sweep (`sweep/wide_*`): with T2 0.02 the exciter modes stay stable up to Kpss 20 (3.4 Hz modes break out at 30).
+  - At Kpss 20: inter-area 0.173 Hz +5.9 %; Morocco mode −4.8 % (σ +0.137); a 0.83 Hz mode σ +0.024.
+- Morocco's own lead–lag from its GEP (−20° at 0.2 Hz, −47° at 0.4 Hz): T1 0.262, T2 0.020. Morocco Kpss 20 / 40 / 80
+  (others 15 / 20):
+  - the 0.47 Hz mode σ +0.22 → +0.09;
+  - **the inter-area mode overdamped (6.7–15.9 % vs 0.28 %)**;
+  - the 0.84 Hz mode σ +0.04…+0.09.
+- With Morocco's PSS on, **the remaining 0.47 Hz mode is 91 % CE-West** (the CE-West equivalent machine swinging
+  locally). The 0.84 Hz mode involves nuclear G2 / G3, pumps M1 / M2 and CE-West.
+  - CE exciter KA 5 / 20: no effect.
+  - A CE-West PSS 10 / 30 fixes the 0.47 Hz mode (σ → +0.015) but worsens the 0.84 Hz mode (→ +0.40).
+  - Stopped: no more knob-turning before the damping offset is measured.
+
+### 5. Reading and decision
+- The v5 RMS still has 2 small unstable modes (σ +0.02…+0.13, damping −0.5…−3 %) whatever the PSS. One is a CE-West
+  equivalent artefact.
+- **The PSCAD–RMS damping offset is unknown for v5 and was about +3 points for v4.** If it holds, these modes are
+  stable in PSCAD, and the RMS tuning target for the inter-area mode is shifted too. The ring-down (rd_v4b) and the
+  power-control check (pl_v4b) decide this.
+- Not adopted yet; v5_params.json unchanged (Kpss 0).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

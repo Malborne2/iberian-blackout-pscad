@@ -1,0 +1,30 @@
+v4b: 539 states, max |dx/dt| at the operating point 1.65e-04 (settled if small); overrides {}
+eigenvalues with positive real part: 4 +0.0439+5.295j, +0.0439-5.295j, +0.0861+2.925j, +0.0861-2.925j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.077      61.59       -0.3796     CE-East: 0.41 +, CE-West: 0.21 +, Morocco: 0.10 +, G3 Cat nuclear B: 0.03 +, G4 N thermal: 0.02 +
+    0.163      15.85       -0.1649     CE-East: 0.68 -, CE-West: 0.07 +, Morocco: 0.05 +, G1 Almaraz II: 0.02 +, E2 SW embedded SCE: 0.01 +
+    0.466      -2.94       +0.0861     CE-West: 0.91 +, CE-East: 0.02 -, E2 SW embedded SCE: 0.01 -, G1 Almaraz II: 0.01 -, M2: 0.01 +
+    0.843      -0.83       +0.0439     G3 Cat nuclear B: 0.12 +, CE-West: 0.11 -, M1: 0.08 +, M2: 0.07 +, G2 Cat nuclear A: 0.07 +
+    1.094       8.82       -0.6090     G3 Cat nuclear B: 0.37 +, G2 Cat nuclear A: 0.21 +, M6: 0.06 -, M4: 0.06 -, M5: 0.06 -
+    1.340      17.45       -1.4917     G1 Almaraz II: 0.83 +, M6: 0.02 -, M4: 0.02 -, M5: 0.02 -, E2 SW embedded SCE: 0.02 +
+    1.523      10.85       -1.0437     G2 Cat nuclear A: 0.64 +, G3 Cat nuclear B: 0.36 -, M2: 0.00 +, G1 Almaraz II: 0.00 +, CE-West: 0.00 +
+    1.609      13.54       -1.3820     M2: 0.43 +, M1: 0.21 +, M6: 0.04 -, M4: 0.04 -, M5: 0.04 -
+    1.783      14.58       -1.6503     M1: 0.47 +, M2: 0.43 -, G5 N hydro: 0.02 +, E1 N embedded CYL: 0.01 +, M6: 0.01 -
+    2.121      16.87       -2.2803     M7: 0.65 +, M4: 0.34 -, M5: 0.01 -, M6: 0.00 -, M3: 0.00 -
+    2.121      16.87       -2.2803     M4: 0.43 +, M5: 0.28 -, M7: 0.17 +, M6: 0.07 -, M3: 0.05 -
+    2.121      16.87       -2.2803     M5: 0.50 +, M6: 0.30 -, M3: 0.16 -, M4: 0.02 +, M7: 0.01 +
+    2.121      16.87       -2.2803     M3: 0.60 +, M6: 0.40 -, M5: 0.00 -, M4: 0.00 -, M7: 0.00 -
+    2.302      11.27       -1.6407     Morocco: 0.35 +, G6 SW CCGT: 0.24 +, E2 SW embedded SCE: 0.09 +, M1: 0.06 -, E2 SW embedded WAN: 0.05 +
+    2.554      14.48       -2.3481     E1 N embedded NW: 0.17 -, G4 N thermal: 0.16 -, G6 SW CCGT: 0.14 -, M1: 0.10 +, G5 N hydro: 0.09 -
+    2.586       9.04       -1.4750     G6 SW CCGT: 0.50 +, Morocco: 0.39 -, E2 SW embedded SCE: 0.03 -, E2 SW embedded BAD: 0.02 -, E2 SW embedded WAN: 0.01 -
+    2.680       8.42       -1.4233     G7 E CCGT: 0.50 +, E3 E embedded VAL: 0.34 +, G6 SW CCGT: 0.06 +, E1 N embedded NW: 0.03 -, G4 N thermal: 0.03 -
+    2.790       7.42       -1.3040     G8 PT conventional: 0.55 +, G5 N hydro: 0.18 -, E1 N embedded CYL: 0.14 -, E1 N embedded NW: 0.02 +, G4 N thermal: 0.02 +
+    2.794       5.73       -1.0072     E2 SW embedded SCE: 0.30 +, Morocco: 0.17 -, E2 SW embedded BAD: 0.13 +, G8 PT conventional: 0.07 +, G6 SW CCGT: 0.07 -
+    2.811       6.75       -1.1951     G8 PT conventional: 0.18 -, E1 N embedded NW: 0.14 -, G5 N hydro: 0.13 -, G4 N thermal: 0.13 -, E2 SW embedded SCE: 0.13 +
+    2.879       5.78       -1.0475     E1 N embedded CYL: 0.58 +, G5 N hydro: 0.42 -, E1 N embedded NW: 0.00 +, G4 N thermal: 0.00 +, E2 SW embedded SCE: 0.00 -
+    2.939       4.32       -0.7987     E3 E embedded VAL: 0.60 +, G7 E CCGT: 0.40 -, E3 E embedded CAT: 0.00 -, G5 N hydro: 0.00 +, E2 SW embedded SCE: 0.00 +
+    3.000       1.42       -0.2679     E2 SW embedded BAD: 0.61 +, E2 SW embedded SCE: 0.36 -, E2 SW embedded WAN: 0.02 +, Morocco: 0.00 -, G6 SW CCGT: 0.00 +
+    3.009       1.52       -0.2876     E1 N embedded N: 0.80 +, E3 E embedded CAT: 0.14 +, E1 N embedded NW: 0.02 -, G4 N thermal: 0.02 -, G5 N hydro: 0.01 -
+    3.032       1.36       -0.2593     E3 E embedded CAT: 0.84 +, E1 N embedded N: 0.14 -, G3 Cat nuclear B: 0.01 -, G2 Cat nuclear A: 0.00 -, E1 N embedded NW: 0.00 +
+    3.049       1.36       -0.2606     G4 N thermal: 0.52 +, E1 N embedded NW: 0.48 -, E1 N embedded N: 0.00 -, E3 E embedded CAT: 0.00 -, G8 PT conventional: 0.00 -
+    3.069       0.52       -0.0997     E2 SW embedded WAN: 0.84 +, E2 SW embedded BAD: 0.11 -, E2 SW embedded SCE: 0.04 -, Morocco: 0.01 -, G6 SW CCGT: 0.00 -
