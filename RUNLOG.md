@@ -2576,6 +2576,37 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - SyncUnit and PumpUnit; to be applied in the next PSCAD case (v6, two q dampers) with the PSS fixes.
 - **`rms_compare.py`:** the CE buses (CEW, CEE) are excluded from the Spanish bus set.
 
+### 26. Step 2 (tuning by mode under the v6 data set): all modes damped except one 0.57–0.60 Hz north-Iberia mode (2026-11-29, agent: claude-main; RMS only)
+- **PSS group grid g1** (`rms_v6tune.py grid --base "--ka 80 --nuc ac1c"`, 72 points, `sweep/v6_grid_g1.txt`):
+  - best point 2 (CCGT Kpss 20, T1 0.25; G8 20 / 0.391; Morocco 40 / 0.262; PT pumps −10, T1 0.2) = design **v6e**;
+  - every local mode at least 6.6 % (G8 2.82 Hz); inter-area 0.203 Hz 2.8 %; CE-West 0.406 Hz 0.4 %;
+  - **but one unstable pair in every point: 0.58–0.59 Hz, σ +0.17 to +0.19**, CE-West against north Iberia
+    (E1 NW, G4 coal, E2 SCE, M1 pumps), with the field states of Morocco and G1 in the top participations.
+- **Levers tried on v6e** (`sweep/v6e_*.txt`):
+
+  | change | 0.59 Hz σ | other effect |
+  |---|---|---|
+  | embedded E1–E3 KA 2 (fixed field) | +0.151 | IA 4.8 % |
+  | PSS on M1 (one ES pump plant has one, [FR] T2-5) | +0.130 | CE-West −0.3 % |
+  | PSS on G4 | +0.183 | — |
+  | nuclear slow (KA 10, TA 1) | +0.0001 | IA −5.1 %, CE-W −1.9 % |
+  | nuclear KA 80 / TA 0.1 or 0.3; KA 40 / 20 | worse, or IA unstable | — |
+  | CE-West Tgov / Kgov / H / X_EW (36-point refit, `rms_cefit6.py`, `sweep/cefit6_c1.txt`) | always ≥ 2 unstable eigenvalues | — |
+  | CE machines' excitation (slow, KA 20, PSS) | +0.164 (no effect) | — |
+  | slow AVR on all non-PSS units (G4, G5, M1, M2, nuclear; `--nonpss slow`, grid g3) | — | IA −8 … −24 % |
+  | PSS on one nuclear unit ([FR] p.220), G3 Kpss 20, T1 0.391 | +0.134 | — |
+  | G3 PSS + M1 PSS + embedded KA 2 (c3) | +0.085 | IA 4.3 %, CE-W 0.8 % |
+  | **G3 PSS 25 / 0.3 + M1 + M2 PSS + embedded KA 2 (d2)** | **+0.069** | IA 0.199 Hz 3.4 %, CE-W 0.3 % |
+  | G3 Kpss ≥ 25 with T1 0.5, or Kpss 40 | 3.4–3.7 Hz unstable | — |
+
+- **Reading:**
+  - the mode is driven by fast AVRs on heavily loaded machines without a PSS (the §42 mechanism);
+  - slowing those AVRs damps it but removes the synchronising torque the inter-area mode needs;
+  - with only the PSS units the report lists, no setting found makes every mode stable;
+  - the best data-consistent design (d2) leaves σ +0.069 at 0.595 Hz;
+  - the twin's bias in the two-q-damper configuration is not yet measured (one-damper cases: conservative by 0.4–0.6/s).
+- **Open decision (owner):** accept d2 and measure in PSCAD; or add [fit] PSSs beyond the report.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

@@ -8,7 +8,7 @@ Writes iberia_eq/rms/<name>_params.json = v5_params.json (RES, loads, CE) with u
   G6 SW CCGT, G7 E CCGT    AC1C (KA --ka, TA 0.02, KF 0.03 TF 1) yes            [FR] Table 2-5 (CCGT: PSS2A/2B/3B, IEEEST)
   G8 PT conventional       AC1C                                  yes (--kpss-pt)[FR] Table 2-6 (PT thermal, large hydro)
   M3-M7 PT pumps           AC1C                                  yes (--kpump)  [FR] Table 2-6 (active in pumping)
-  G4 N thermal (coal)      AC1C                                  no             [FR] Table 2-5 (coal: no)
+  G4 N thermal (coal)      AC1C or --nonpss slow (KA 10, TA 1)   no             [FR] Table 2-5 (coal: no)
   G5 N hydro               AC1C                                  no             [FR] Table 2-5 (hydro: no)
   M1, M2 ES pumps          AC1C                                  no             [inf]: [FR] T2-5 one 5-unit ES pump plant has a PSS
   G1-G3 nuclear            --nuc slow: KA 10, TA 1.0 (S31 sec 7) no             [FR] Table 2-5, p.270 (nuclear: no)
@@ -25,6 +25,7 @@ import argparse, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True)
 ap.add_argument("--ka", type=float, default=80.0); ap.add_argument("--nuc", choices=("slow", "ac1c"), default="slow")
+ap.add_argument("--nonpss", choices=("ac1c", "slow"), default="ac1c")   # G4, G5, M1, M2: AC1C as the PSS units, or slow (KA 10, TA 1; S31 sec 26)
 ap.add_argument("--kpss", type=float, default=20.0); ap.add_argument("--t1", type=float, default=0.391); ap.add_argument("--t2", type=float, default=0.02)
 ap.add_argument("--kpss-pt", type=float, default=20.0); ap.add_argument("--kpump", type=float, default=-10.0); ap.add_argument("--kma", type=float, default=40.0)
 ap.add_argument("--groups", nargs="*", default=[]); a = ap.parse_args()
@@ -36,7 +37,7 @@ U = {}
 for u in GR["ccgt"]: U[u] = {**AC, **pss(a.kpss, a.t1, a.t2)}
 U["G8 PT conventional"] = {**AC, **pss(a.kpss_pt, a.t1, a.t2)}
 for u in GR["ptp"]: U[u] = {**AC, **pss(a.kpump, a.t1, a.t2)}
-for u in ("G4 N thermal", "G5 N hydro", "M1", "M2"): U[u] = {**AC, "Kpss": 0.0}
+for u in ("G4 N thermal", "G5 N hydro", "M1", "M2"): U[u] = {**AC, "Kpss": 0.0} if a.nonpss == "ac1c" else dict(SLOW, KF=0.03, TF=1.0)
 for u in ("G1 Almaraz II", "G2 Cat nuclear A", "G3 Cat nuclear B"): U[u] = dict(SLOW) if a.nuc == "slow" else {**AC, "Kpss": 0.0}
 for u in ("E1 N embedded NW", "E1 N embedded N", "E1 N embedded CYL", "E2 SW embedded SCE", "E2 SW embedded BAD",
           "E2 SW embedded WAN", "E3 E embedded VAL", "E3 E embedded CAT"): U[u] = dict(SLOW, KF=0.03, TF=1.0)
