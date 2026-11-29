@@ -1,0 +1,58 @@
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G4 N thermal Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G4 N thermal Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G5 N hydro Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G5 N hydro Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kiq: design 0.013 != case Kiq 0.005
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 33.902 s: trip G2 Cat nuclear A 
+event at 34.715 s: trip G1 Almaraz II 
+event at 34.790 s: trip G3 Cat nuclear B 
+event at 35.160 s: hvdc off 
+   22.700 s (r  53.50 s): relay R1_Granada (421.0 > 421.0 kV)
+   28.080 s (r  76.88 s): relay R2_Badajoz4a (434.6 > 433.6 kV)
+   28.220 s (r  77.02 s): relay R3_Badajoz4b (442.4 > 437.3 kV)
+   28.300 s (r  77.10 s): aggregate A2_BAD stage +30 kV: -28 MW (445.9 kV)
+   28.300 s (r  77.10 s): aggregate A3_CAC stage +30 kV: -28 MW (438.6 kV)
+   28.300 s (r  77.10 s): relay R4_Badajoz5b1 (445.2 > 441.6 kV)
+   28.410 s (r  77.21 s): relay R6_Sevilla (439.2 > 437.5 kV)
+   28.440 s (r  77.24 s): aggregate A4_SCE stage +30 kV: -72 MW (450.6 kV)
+   28.440 s (r  77.24 s): relay R7_BadajozTS3 (450.3 > 446.3 kV)
+   28.530 s (r  77.33 s): aggregate A7b_SE_R12 stage +30 kV: -27 MW (443.8 kV)
+   28.550 s (r  77.35 s): aggregate A3_CAC stage +40 kV: -83 MW (451.0 kV)
+   28.550 s (r  77.35 s): relay R8_Caceres (449.6 > 443.7 kV)
+   28.580 s (r  77.38 s): aggregate A1_WAN stage +30 kV: -34 MW (444.6 kV)
+   28.580 s (r  77.38 s): aggregate A2_BAD stage +40 kV: -83 MW (456.5 kV)
+   28.640 s (r  77.44 s): aggregate A5_GRA stage +30 kV: -26 MW (443.5 kV)
+   28.670 s (r  77.47 s): aggregate A3_CAC stage +46 kV: -83 MW (454.5 kV)
+   28.700 s (r  77.50 s): aggregate A4_SCE stage +40 kV: -215 MW (457.7 kV)
+   28.700 s (r  77.50 s): aggregate A2_BAD stage +46 kV: -83 MW (459.0 kV)
+   28.770 s (r  77.57 s): pump M3 (49.8 Hz)
+   28.770 s (r  77.57 s): LFDD PT 49.8 Hz -0.055
+   28.830 s (r  77.63 s): relay R10_Malaga (446.9 > 445.7 kV)
+   30.300 s (r  79.10 s): relay R9_Cadiz (454.6 > 450.6 kV)
+   30.340 s (r  79.14 s): aggregate A1_WAN stage +40 kV: -103 MW (457.6 kV)
+   30.340 s (r  79.14 s): aggregate A4_SCE stage +46 kV: -215 MW (467.0 kV)
+   30.490 s (r  79.29 s): aggregate A1_WAN stage +46 kV: -103 MW (462.0 kV)
+   30.500 s (r  79.30 s): aggregate A5_GRA stage +40 kV: -77 MW (454.6 kV)
+   30.550 s (r  79.35 s): aggregate A7b_SE_R12 stage +40 kV: -81 MW (450.8 kV)
+   30.670 s (r  79.47 s): relay R11_Cuenca (450.1 > 448.2 kV)
+   31.090 s (r  79.89 s): pump M4 (49.7 Hz)
+   33.150 s (r  81.95 s): pump M5 (49.6 Hz)
+   35.240 s (r  84.04 s): pump M1 (49.5 Hz)
+   35.240 s (r  84.04 s): pump M2 (49.5 Hz)
+   35.240 s (r  84.04 s): pump M6 (49.5 Hz)
+   35.240 s (r  84.04 s): LFDD PT 49.5 Hz -0.098
+   35.880 s (r  84.68 s): relay R5_Segovia (437.8 > 437.5 kV)
+rooftop PV tripped at the end: 567 MW
+written out_rp_t12_s14b.npz

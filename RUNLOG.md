@@ -3014,6 +3014,30 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **Item 2 (time compression):** twin of the same case with tw = 1 (real-time pre-event minute, end 96.5 s) started:
   `sweep/rp_t12_tw1.log`.
 
+### 40. Items 2 and 4: time compression and the emergent separation (2026-11-30, agent: claude-main; twin + one PSCAD test scheduled)
+- **Item 2 (time compression):** twin, same case as rp6k but tw = 1 (real-time pre-event minute, end 96.5 s;
+  `sweep/rp_t12_tw1.log`):
+  - Granada at r 15.6 and Badajoz 4a at 21.1 (compressed: 53.5 / 76.9; report 57.2 / 76.5);
+  - in real time the Q integrators act 5× longer, so the voltages rise far too early;
+  - **Kiq 0.013 is a replay-equivalent value for the 5× compressed minute, not the units' physical Q-control speed.**
+    Fine for the replay (PSCAD always runs compressed); must be stated wherever the parameter is reported.
+  - Real-time sweep (`sweep/rp_tw1k00*.log`): Kiq 0.002 → Granada emergent r 54.65, no further cascade; 0.003 / 0.005
+    running. The physical value is about 0.002–0.003 (≈ 1/5).
+- **Item 4 (emergent separation):**
+  - import limit by the slow ramp (`rms_ramp.py`): v6i 4,824 MW, v6j 4,949 MW against [CA] 4,609 MW (+5 / +7 %, inside
+    the T5 ± 10 % gate);
+  - the cascade peaks at 4,505–4,553 MW, just under the limit;
+  - **`rms_replay.py --oos θ --oos-bus MAD`** (system angle Madrid – CE-West; forced BRKFR dropped): no slip at 120° in
+    s14a (ag6) or s14b (an extra stage 1, 6 % at +40 kV: loss 2,423 MW at 78 s, import 4,553 MW);
+  - a weaker tie (`v6j_x15` / `v6j_x16`: X_IW 15 / 16 Ω, study files) shifts the pre-event voltages, and the
+    over-voltage cascade no longer happens (loss < 0.5 GW). Tie strength and the cascade calibration are coupled; not
+    adopted;
+  - **in the twin the France separation stays forced.**
+- **PSCAD test of item 4 scheduled:** `batch_s31g.py` waits for rp6k's 23.0 s snapshot, copies it to
+  `v2_runs\rp6k`, builds rp6k_nob = rp6k with `set_live.py --cmp 32.735=1000` (forced BRKFR off, value only), and runs it
+  from the snapshot to 36.5 s (`--no-health`, CPU 12). It answers whether PSCAD separates Iberia by itself (report:
+  49.5 Hz at 12:33:20.18, before the AC separation at 12:33:21.4–21.5).
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

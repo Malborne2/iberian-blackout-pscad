@@ -37,6 +37,7 @@ ap.add_argument("--oos", type=float, default=0.0)              # out-of-step rel
 ap.add_argument("--agg", nargs="*", default=[])               # zone-aggregate OV stages "A1_WAN,A2_BAD:dV_kV:share:Tt" (S31 sec 39):
                                                                # the Table 3-1 losses not carried by the 11 named plants (events 5a3,
                                                                # 5b2-4, 6a1/2/5/6/9, 8a, 8b), pro rata on the zone aggregates
+ap.add_argument("--oos-bus", default="FR")                    # angle measured from this bus to CE-West (MAD: the system angle)
 ap.add_argument("--force3", action="store_true")               # event 3 (Granada, 12:32:57.22) forced: the local voltage rise
                                                                # of [FR] p.14 is not in the equivalent (S31 sec 37)              # S31 sec 37: relays, nuclear trips, ties, defence plans
 ap.add_argument("--extra", nargs="*", default=[]); ap.add_argument("--out"); ap.add_argument("--dt", type=float, default=0.001)
@@ -142,7 +143,8 @@ def cascade_step(x, t):
             sm.rfac[i] = 0.0; rtrip[i] = t; casc.append((t, f"relay {RN[i]} ({rvf[i]:.1f} > {thr:.1f} kV)"))
     f = 50.0 * float(np.mean(x["w"][ibr]))
     if a.oos > 0 and "tie" in C and not getattr(sm, "tie_open", False):
-        i_, j_, _ = C["tie"]; da = abs((np.degrees(np.angle(sm.Vcur[i_] / sm.Vcur[j_])) + 180) % 360 - 180)
+        i_, j_, _ = C["tie"]; i_ = bix[a.oos_bus] if a.oos_bus in bix else i_
+        da = abs((np.degrees(np.angle(sm.Vcur[i_] / sm.Vcur[j_])) + 180) % 360 - 180)
         if da > a.oos:
             sm.apply_event("frbrk", "open", None, t); casc.append((t, f"out-of-step: tie angle {da:.0f} deg > {a.oos:g} -> France tie opened"))
     chg = False
