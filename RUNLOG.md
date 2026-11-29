@@ -2324,6 +2324,56 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - next step then: a single-plant PSCAD bench (plant + machine) to measure what the twin must reproduce, before any
     re-tuning.
 
+### 19. Root cause of the twin–PSCAD gap: PSCAD machines have ONE q-axis damper (Nqaxw 1), the twin modelled two (2026-11-29, agent: claude-main)
+- **Owner:** the twin must be dependable, its results must carry over to PSCAD.
+- **Step 1, the RES plants are not it.** In v5a2 at 5.3–8 s (1.11 Hz), the PSCAD plants hold P and Q constant:
+  - ΔP 0.0–0.4 % of P (A4_SCE 12.9 MW of 3,419 MW), ΔQ ≤ 12.6 Mvar;
+  - this is exactly the twin's power-control assumption;
+  - so power control only removes the damping the constant-current RES used to supply (§42), and exposes an error on
+    the machine side.
+- **Step 2, the parameter audit of the SyncUnit definition** (`dump_defn.py` → `rms/defn_SyncUnit_v5.txt`,
+  `defn_PumpUnit_v5.txt`):
+  - machine and AC1C constants match the twin;
+  - but `master:sync_machine` has **Nqaxw = 1**, i.e. "1 = One" q-axis damper winding (master.pslx), in SyncUnit and
+    PumpUnit;
+  - PSCAD then ignores Xq' (0.228) and Tq0' (0.85, `MTq01`): a 5th-order machine;
+  - the twin (`rms_sim.py`) and `ce_equiv.py` are 6th order;
+  - this also voids the CE-East Tq0' fit (sec 11) in PSCAD.
+- **Step 3, the twin with one q damper** (Xq' = Xq is exactly the 5th-order form; `rms_modes.py --nq1`):
+
+  | case | twin 6th order (old) | twin 5th order | PSCAD (5th order) |
+  |---|---|---|---|
+  | v5a (`--eq locked`) | 1.11 Hz 15.3 %; 0.74 Hz σ +0.019 | **0.99 Hz σ +1.44** (G3, G1, G2); time settle diverges | **1.02–1.04 Hz σ +0.85…+1.00** (G3, G2, G1 peaks), loss of synchronism 8.5 s |
+  | v5a + RES constant current (h3cc) | stable; 1.06 Hz 12.9 % | stable; 1.03 Hz 10.7 % | running |
+  | v5a + nuclear KA 80 / TA 0.02 (h2nuc) | 0.79 Hz σ +0.048 | unstable (real modes up to +2.9/s) | running |
+  | rd_v4b ring-down (12–20 s) | 0.305 Hz −1.28 % | 0.307 Hz −1.49 % | 0.310 Hz −1.34 % |
+
+  - Same mode and same sign; the twin's σ is about 0.5/s higher than PSCAD's, plausibly because the PSCAD PSS outputs clip
+    at ±0.1 (sec 18) and the linear twin does not.
+  - The rd_v4b validation holds under both models: the inter-area mode does not depend on the q winding, which is why
+    the mismatch passed every earlier system check.
+- **Decision (design, not patch):**
+  - PSCAD goes to `Nqaxw = 2` (round rotor) in SyncUnit and PumpUnit; the data are round-rotor data, and the units
+    carrying the modes are nuclear / CCGT / coal;
+  - V5_DYNAMICS_DESIGN.md §3.2 updated, new §5.0 "twin validity rules": structure audit, component checks, prediction
+    before every PSCAD run.
+- **Code:**
+  - `iberia_eq/rms/audit_twin.py`: structure audit; exit 1 on a mismatch;
+  - `case_v2.load_case` runs it (C["audit"], C["nq1"]);
+  - `rms_sim.Sim` sets Xq' = Xq when C["nq1"], so the twin follows the case automatically (checked: v5a2 without
+    the flag gives 0.99 Hz σ +1.44);
+  - `rms_modes.py --nq1`.
+- **Twin predictions written before the PSCAD runs:**
+  - `sweep/modes_v5a_q2.txt`: 1.11 Hz 15.3 %, 0.737 Hz σ +0.019;
+  - `sweep/modes_v5c_q2.txt`: all stable, inter-area 0.185 Hz 3.25 %, CE-West 0.395 Hz 3.8 %.
+- **PSCAD runs launched** (8 solvers in parallel now, with v5b2 / rd_v5b / v5c / pm_v4b / h3cc / h2nuc):
+  - `make_def_variant.py --src C:\PSCAD_work\v5a2 --dst C:\PSCAD_work\v5a_q2 SyncUnit:master:sync_machine@23,21:Nqaxw=1:2
+    PumpUnit:master:sync_machine@23,21:Nqaxw=1:2` (same from v5c → v5c_q2);
+  - `run_v2.py v5a_q2_12s --work C:\PSCAD_work\v5a_q2 --dur 12 --health-until 12 --hspread 0.5 --affinity 0`;
+  - `run_v2.py v5c_q2_20s --work C:\PSCAD_work\v5c_q2 --dur 20 --snap 18 --health-until 20 --hspread 0.5 --affinity 14`;
+  - build logs copied as `build_<case>.out` for the twin loader.
+- **If v5c_q2 matches its prediction,** it replaces v5c as the base of pm_v5c and rp5c (schedulers to be re-pointed).
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

@@ -56,6 +56,7 @@ class Sim:
         s.KA, s.KF, s.TF, s.XC, s.Kdrp, s.Kiq = g("KA"), g("KF"), g("TF"), g("XC"), g("Kdrp"), g("Kiq")
         s.Xd, s.Xd1, s.Xd2, s.Xq, s.Xq1, s.Xq2, s.Ra = g("Xd"), g("Xd1"), g("Xd2"), g("Xq"), g("Xq1"), g("Xq2"), g("Ra")
         s.Td01, s.Td02, s.Tq01, s.Tq02 = g("Td01"), g("Td02"), g("Tq01"), g("Tq02")
+        if C.get("nq1"): s.Xq1 = s.Xq.copy()                                   # S31 sec 19: PSCAD Nqaxw 1 (one q damper) = 5th order
         gd = lambda k, d: np.array([u.get(k, d) for u in U], float)          # PSS (S30 sec 36; Kpss 0 = no PSS, the PSCAD SyncUnit)
         s.TA = gd("TA", 0.02)
         s.TLP = gd("TLP", 0.0)                                                 # S30 sec 46: PSS output 2-pole low-pass (0 = none)                                                  # S30 sec 45: exciter amplifier time constant (TA_1)

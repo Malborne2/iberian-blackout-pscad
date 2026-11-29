@@ -145,7 +145,10 @@ def load_case(work, net_path=None, blog=None):
     src = [p for d, p in ins if d == "master:source3"][0]
     Ef = _num(src["Es"]) / VB * np.exp(1j * np.radians(_num(src["Ph"])))
     ZF = _num(src["Z1"]) * np.exp(1j * np.radians(_num(src.get("Phi1", "85")))) / ZB
-    return dict(tag=tag, buses=buses, ix=ix, Y=Y, shunt=shunt, expl=expl, res=res, units=units, Ef=Ef, ZF=ZF, ifr=ix["FR"],
+    from audit_twin import audit                                  # S31 sec 19: structure audit; the twin follows Nqaxw
+    findings, nq1 = audit(os.path.join(work, "v2.pscx"))
+    for f_ in findings: print(f"TWIN AUDIT ({tag}): {f_}", file=sys.stderr)
+    return dict(audit=findings, nq1=nq1, tag=tag, buses=buses, ix=ix, Y=Y, shunt=shunt, expl=expl, res=res, units=units, Ef=Ef, ZF=ZF, ifr=ix["FR"],
                 Vlf={b: V[b] for b in buses}, Alf={b: A[b] for b in buses}, kpf=kpf, net_tag=os.path.basename(net_path or "base_vk3_net.p"))
 
 

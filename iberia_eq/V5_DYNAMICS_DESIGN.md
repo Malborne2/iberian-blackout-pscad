@@ -65,7 +65,12 @@ Each item: intended behaviour, justification and source, parameters (initial →
 - OV relays, trip logic, the 10–15 Hz ripple decision (§17): unchanged.
 
 ### 3.2 Synchronous units (17 units: G1–G8, E1–E3, Morocco; pumps M1–M7)
-- Machine, step-up lumping, start-up sequence, outer Q loop, governor: unchanged (mirrored; their parameters have
+- **Machine model: round rotor, two q-axis damper windings (PSCAD sync_machine `Nqaxw = 2`), 6th order in the twin.**
+  Correction of S31 sec 19: every v2–v5 PSCAD case had `Nqaxw = 1` (one q damper, Xq' / Tq0' silently unused), while
+  the machine data (Xq' 0.228, Tq0' 0.85 s) and the twin are round-rotor. The nuclear, CCGT and coal units that carry
+  the modes here are round-rotor machines. From v5 on, PSCAD uses `Nqaxw = 2` in SyncUnit and PumpUnit
+  (`make_def_variant.py ... SyncUnit:master:sync_machine@23,21:Nqaxw=1:2`, same for PumpUnit).
+- Step-up lumping, start-up sequence, outer Q loop, governor: unchanged (mirrored; their parameters have
   sources or calibrations).
 - **Exciter:** AC1C stays the structure. **Gains to be checked against the real unit types before v5 is frozen.** KA 80
   was chosen in §18 against the southern-bus jitter, not from unit data. Action: SOURCES entry for typical exciter types
@@ -135,6 +140,23 @@ Order of fitting:
 6. event items (T6, T10–T12).
 
 ## 5. RMS–PSCAD equivalence
+
+### 5.0 Twin validity rules (S31 sec 19, after the v5 failure in PSCAD)
+The v5 design passed every RMS gate and lost synchronism in PSCAD at 8.5 s (1.02 Hz nuclear mode, sigma +0.9/s).
+Cause: a structural mismatch (one q damper in PSCAD, two in the twin) that the system-level checks could not see,
+because they were made with constant-current RES, whose damping hid the missing machine damping. Rules from now on:
+1. **Structure audit before every use** (`iberia_eq/rms/audit_twin.py`, run by `case_v2.load_case`): every block
+   setting the twin hard-codes (machine order and constants, AC1C structure and limits) is compared with the case's
+   definitions. A mismatch is printed as `TWIN AUDIT`; the twin follows `Nqaxw` automatically (5th / 6th order).
+   New hard-coded twin constants must be added to the audit.
+2. **Component checks, not only system checks:** each element whose model differs between the tools (machine +
+   exciter + PSS, RES plant, CE machines) is checked in a mode that its damping actually matters for. A system check
+   with another element dominating the damping (constant-current RES, §42) does not count for the element.
+3. **Prediction before the PSCAD run:** the twin's eigenvalues of a case are written to `sweep/modes_<case>.txt` before
+   its PSCAD run; the comparison (frequency within 10 %, growth / decay sign and sigma within ±0.3/s or ±1 damping
+   point) is logged. A twin result is used for PSCAD design decisions only in the configurations it has passed.
+4. Recorded tests of the root cause (S31 sec 18–19): v5a2 (PSCAD 1.02 Hz, sigma +0.85…+1.00; twin 5th order 0.99 Hz,
+   +1.44), h3cc and h2nuc (5th order), v5a_q2 and v5c_q2 (6th order).
 
 ### 5.1 Gates already passed (v4 behaviour)
 - Settle: source stage per-bus V rms 0.22–0.26 kV; dispatch, RES P/Q, machine Q within 1–10 %; swing frequency within

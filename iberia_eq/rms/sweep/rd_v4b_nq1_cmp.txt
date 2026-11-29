@@ -1,0 +1,4 @@
+PSCAD rd_v4b_20s: f 0.310 Hz, damping -1.34 % (fit rms 0.011 of p-p)
+RMS out_rd_v4b_q-1.npz: f 0.305 Hz, damping -1.28 % (fit rms 0.013)
+RMS out_rd_v4b_nq1.npz: f 0.307 Hz, damping -1.49 % (fit rms 0.011)
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\..\pscad\figs\rms_ringdown_rd_v4b_20s.png
