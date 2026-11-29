@@ -2714,6 +2714,31 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **Next in the twin:** widen the 0.575 Hz and CE-West margins (per-unit GEP phase for the PSS units in those modes,
   option 2 of sec 26); time simulation of v6i with the HVDC event for the ring-down comparison.
 
+### 31. v6i margins: the phases are right, the remaining levers trade modes; next step is the measured twin bias (2026-11-29, agent: claude-main; RMS only)
+- **GEP under v6i** (`rms_gep.py C:\PSCAD_work\v6i --design v6i --tag v6i`, `rms_gep_v6i.txt`).
+
+  Net phase of the PSS (washout 10 s, two equal lead-lags) + GEP; the ideal is about −10 to −30°:
+
+  | unit | T1 / T2 | at 0.19 Hz | at 0.4 Hz | at 0.575 Hz |
+  |---|---|---|---|---|
+  | G6 / G7 CCGT | 0.25 / 0.02 | −4 / −13° | −12 / −18° | −28 / −31° |
+  | G8 | 0.391 / 0.02 | +5° | — | +9° |
+  | Morocco | 0.262 / 0.02 | +19° | +17° | −8° |
+  | G3 | 0.3 / 0.02 | +10° | — | −20° |
+  | M1–M3 (motor sign, Kpss < 0) | 0.2 / 0.02 | −34° | — | −31° |
+
+  - G1 (TGR, no PSS): GEP +126° at 0.575 Hz, the source of the negative damping that TGR reduces.
+  - **The phases are all close to right; per-unit phase retuning (option 2) has little to gain.**
+  - The 0.575 Hz mode lives in units without a PSS (CE-West, E1 NW, G4, E2 SCE), plus M1.
+- **Spanish pump PSS gain** (M1 / M2 Kpss −15 / −20 / −30; M1 alone −30; `sweep/v6i_k*.txt`): the inter-area mode turns
+  unstable (−0.16 … −1.70 %), and CE-West too. No gain.
+- **Reading:**
+  - v6i is a balance point of the data-consistent design; every remaining lever trades one mode against another;
+  - whether margins of 0.37–0.46 % (twin) suffice depends on the twin's bias in the two-q-damper, CE configuration;
+  - the calibration batch (v6g σ +0.069, v6e +0.166, v6gem +0.081, v6gns −0.055 on the 0.6 Hz mode; v5cg and v6h / v6i
+    on the inter-area mode) measures it;
+  - the next design step uses that bias and is not a further blind search.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
