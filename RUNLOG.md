@@ -2867,6 +2867,21 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **0.6 Hz band** (`fit_band_mode.py v5cg_r20s --win 13 20`; the tool now drops the NaN samples before a restart's
   start): PSCAD σ −0.22/s at 2 mHz; twin −0.53/s. Small and decaying in both.
 
+### 36. v6h result: the first data-consistent design is stable in PSCAD (2026-11-30, agent: claude-main)
+- **Runs:** v6h_20s (0 → 12.0 s, interrupted) + v6h_r20s (from its 11.5 s snapshot to 20 s).
+- **Spread per second:** 12 / 16 / 16 / 9 / 15 / 14 / 11 mHz at 5–11 s; 118 → 38–65 mHz at 12–20 s after the HVDC block.
+  **Stable.**
+- **0.6 Hz north mode** (`fit_band_mode.py`):
+  - before the event (6–11.5 s): PSCAD σ −1.00/s at 1.6 mHz; twin +0.56/s;
+  - after the event (13–20 s): PSCAD −0.08/s at 7.3 mHz; twin −0.61/s;
+  - same metric before the event as in sec 32: the twin is again pessimistic, by about 1.5/s here.
+- **Inter-area ring-down (tie):** PSCAD 0.191 Hz 15.5 %; twin 0.225 Hz 27.2 % (8 s fit, rms 9–11 % of p-p; noisy).
+- **Reading:**
+  - the twin's stability verdicts for the v6 family hold in PSCAD (v6g, v6e, v6gns, v6gem, v6h all stay synchronous);
+  - the twin is pessimistic on the 0.6 Hz mode;
+  - v6i (the twin's best balance, sec 30) is the base of the cascade case; v6i_b20s is running, and rp6i is scheduled on
+    it.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
