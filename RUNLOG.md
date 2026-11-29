@@ -2090,6 +2090,40 @@ Files `iberia_eq/rms/sweep/npl_*`, `npp_*`, `cmb_*`, `fin_*`.
    Then one v5 settle, one ring-down and one import ramp against the RMS twin.
 3. Then the event targets of V5 design §7 B–D (dispatch / tie 500 MW, the 2 s voltage step, defence plan, replay).
 
+### 10. CE refit under the v5 damping set: the two-machine CE cannot meet all modal targets (2026-11-30, agent: claude-main; RMS only)
+
+New `iberia_eq/rms/rms_cefit5.py`: v5 plus the sec 7 recipe; CE network / damping per grid point; exact locked
+equilibrium; H_W, H_E fitted by speed-row scaling to f 0.20 / 0.18 / 0.17 Hz + 0.5·|ζ₁ − 0.28| + 50·max(0, max Re λ).
+Grid of 24 points in parallel (12 jobs): X_EW 80 / 120 / 180 × Kgov_W 15 / 40 × Tgov_W 8 / 2 × Kpss_W 0 / 10; X_IW 14.
+Output `rms_cefit5.txt` (tag g1). Best points:
+
+| X_EW | Kgov_W / Tgov_W / Kpss_W | H_W / H_E | f ×1 / ×2 / ×3 [Hz] | ζ ×1 / ×2 / ×3 [%] | Iberian part. | max Re λ (×1 / ×2 / ×3) |
+|---|---|---|---|---|---|---|
+| 80 | 40 / 2 / 0 | 5.84 / 4.89 | 0.187 / 0.180 / 0.175 | 3.20 / 1.94 / 1.32 | 0.22 | +0.031 / +0.042 / +0.058 |
+| 80 | 40 / 2 / 10 | 5.34 / 4.88 | 0.187 / 0.180 / 0.175 | 3.18 / 1.93 / 1.32 | 0.22 | +0.025 / +0.067 / +0.066 |
+| 120 | 40 / 2 / 0 | 6.84 / 3.67 | 0.179 / 0.174 / 0.170 | 3.44 / 2.05 / 1.37 | 0.16 | +0.034 / +0.070 / +0.103 |
+
+- No fully stable point (residual eigenvalues +0.03…+0.10).
+- The base frequency does not reach 0.20 Hz (0.18–0.19).
+- The damping falls with Spanish inertia (the report rises).
+- Iberia's share of the mode drops to ≈ 0.2: the mode becomes CE-dominated.
+- **With realistic plant control and PSSs, the two-machine CE equivalent cannot meet the frequency, damping-trend and
+  stability targets together.**
+
+**Scope question for the owner (decision needed before more fitting):**
+- SOURCES §12.6 classes the pre-event oscillations (0.6 Hz at 12:03, 0.2 Hz at 12:19) as an optional small-signal
+  check, not part of the event replay. The replay starts at 12:32:00.
+- For the replay the modal quantities that matter are:
+  - a stable pre-event state;
+  - an inter-area mode of roughly the right frequency and light damping;
+  - the tie strength (T5 / T6);
+  - the system inertia and frequency response.
+- Proposal: **make T1 (frequency ±10 %, damping light but positive, 0.3–3 %) and T5 gating; T2–T4 (the inertia and PSS
+  sensitivity trends) a non-gating check.** A richer CE equivalent (3 masses, CE load damping, more Iberian
+  structure) would be needed for the trends; it is a larger piece of work with uncertain return for the replay.
+- Either way, **full stability** must still be reached: the residual eigenvalues (+0.03…+0.10) and their modes are the
+  next item. Root-cause method of §42 / sec 3 on each residual mode, not more knob sweeps.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
