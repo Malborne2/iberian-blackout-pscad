@@ -289,6 +289,7 @@ class Sim:
                 s.PMH = x["PMf"].copy(); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.held = True
             if k % nrec == 0:
                 s.record(out, x, t, V)
+                s.Vcur = V                                                            # S31 sec 34: hooks see the bus voltages
                 if getattr(s, "stop", None) is not None and s.stop(x, t): break          # e.g. loss of synchronism (rms_ramp.py)
             d1 = s.deriv(x, t, V)
             x1 = {kk: x[kk] + s.dt * d1[kk] for kk in x}

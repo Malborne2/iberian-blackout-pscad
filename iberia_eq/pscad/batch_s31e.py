@@ -9,7 +9,8 @@ Then:
     voltage rise at each trip (make_replay.py); nuclear trips of Table 3-1
   patch_drivers.py (sec 33): RES ramp 500 MW by 12:32:48 ([FR] p.13) + 317 MW net load step at 12:32:00 ([FR] Fig 1-8)
   set_live.py --cmp 12.0=43.160 : the HVDC block back at its replay time 12:33:23.960
-  run rp6i COLD 0 -> 44.5 s (12:33:29.3), snapshot at 19.5 s (before 12:32:00, for reruns of the replay), --no-health
+  run rp6i COLD 0 -> 44.5 s (12:33:29.3), snapshot at 31.0 s (12:32:55, just before event 3 Granada at 31.44 s, the first
+  emergent relay trip: reruns of the cascade with changed relay, trip-time or defence-plan values), --no-health
   (the cascade is meant to collapse; the instability stop must not end it; the pre-release balance check stays on),
   CPU 6. Replay drivers from t0 20 s; BRKFR forced at 40.735 s. Cold because the new driver blocks change the build and
   upramp data is kept from t = 0 (a snapshot of v6i cannot carry them).
@@ -40,6 +41,6 @@ o = step([os.path.join(HERE, "set_live.py"), "--pscx", PX, "--cmp", "12.0=43.160
 if "on 1" not in o: log("HVDC compare not restored: rp6i NOT started"); sys.exit()
 shutil.copy(os.path.join(HERE, "build_v6i.out"), os.path.join(HERE, "build_rp6i.out"))
 out = open(os.path.join(HERE, "run_v2_rp6i.out"), "w")
-subprocess.Popen([sys.executable, os.path.join(HERE, "run_v2.py"), "rp6i", "--work", r"C:\PSCAD_work\rp6i", "--dur", "44.5", "--snap", "19.5",
+subprocess.Popen([sys.executable, os.path.join(HERE, "run_v2.py"), "rp6i", "--work", r"C:\PSCAD_work\rp6i", "--dur", "44.5", "--snap", "31.0",
                   "--no-health", "--affinity", "6", "--priority", "High", "--gui-affinity", "8-23"], cwd=HERE, stdout=out, stderr=subprocess.STDOUT)
-log("launched rp6i (v6i + report drivers + relays + nuclear trips, cold 0 -> 44.5 s, snapshot 19.5 s)")
+log("launched rp6i (v6i + report drivers + relays + nuclear trips, cold 0 -> 44.5 s, snapshot 31.0 s)")
