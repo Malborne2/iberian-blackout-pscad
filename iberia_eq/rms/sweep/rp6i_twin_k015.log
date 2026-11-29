@@ -1,0 +1,20 @@
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 40.735 s: frbrk open 
+event at 41.902 s: trip G2 Cat nuclear A 
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\rms_sim.py:163: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 42.569 s (ValueError); run ended, series kept
+   30.580 s (r  52.90 s): relay R1_Granada (421.5 > 421.4 kV)
+   32.760 s (r  63.80 s): relay R2_Badajoz4a (434.3 > 434.0 kV)
+   32.910 s (r  64.55 s): relay R3_Badajoz4b (441.5 > 437.7 kV)
+   33.030 s (r  65.15 s): relay R4_Badajoz5b1 (444.7 > 442.0 kV)
+   33.220 s (r  66.10 s): relay R7_BadajozTS3 (447.5 > 446.7 kV)
+   36.180 s (r  76.98 s): relay R6_Sevilla (439.8 > 437.8 kV)
+   36.390 s (r  77.19 s): relay R8_Caceres (446.9 > 443.9 kV)
+   40.550 s (r  81.35 s): pump M3 (49.8 Hz)
+   40.550 s (r  81.35 s): LFDD PT 49.8 Hz -0.055
+   41.130 s (r  81.93 s): pump M4 (49.7 Hz)
+rooftop PV tripped at the end: 577 MW
+written out_rp6i_twin_k015.npz

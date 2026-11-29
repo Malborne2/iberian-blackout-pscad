@@ -30,6 +30,10 @@ ap.add_argument("--tw", type=float, default=5.0); ap.add_argument("--ramp", type
 ap.add_argument("--dg", type=float, default=0.0); ap.add_argument("--e2scale", type=float, default=1.0)
 ap.add_argument("--pv", choices=("on", "off"), default="on")   # rooftop PV voltage trips as build_v2 (S31 sec 34)
 ap.add_argument("--pv-dv", type=float, nargs=2, default=[3.0, 15.0])
+ap.add_argument("--uset", nargs="*", default=[])               # unit=key=value after the design (study only, S31 sec 37)
+ap.add_argument("--cascade", action="store_true")
+ap.add_argument("--force3", action="store_true")               # event 3 (Granada, 12:32:57.22) forced: the local voltage rise
+                                                               # of [FR] p.14 is not in the equivalent (S31 sec 37)              # S31 sec 37: relays, nuclear trips, ties, defence plans
 ap.add_argument("--extra", nargs="*", default=[]); ap.add_argument("--out"); ap.add_argument("--dt", type=float, default=0.001)
 a = ap.parse_args()
 TC = 76.0
@@ -41,6 +45,10 @@ for e in a.extra:
 
 from design import apply_design_case, apply_design
 C = load_case(a.work); apply_design_case(C, a.design)
+for nkv in a.uset:
+    nm_, k_, v_ = nkv.split("=")
+    for u_ in C["units"]:
+        if u_["name"] == nm_: u_[k_] = float(v_)
 sm = Sim(C, a.dt); sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
@@ -73,12 +81,79 @@ def hook(x, t):
         tgt = float(np.clip((V[bix[b]] - pvref[b] - a.pv_dv[0]) / (a.pv_dv[1] - a.pv_dv[0]), 0, 1))
         if tgt > pvs[b]:
             pvs[b] = min(tgt, pvs[b] + 0.01 / 0.05 * (tgt - pvs[b]) + 1e-12); chg = True
-            for k in ks: sm.lm[k] = base_lm[k] * (1 + PV[b][1] / PV[b][0] * pvs[b])
+            for k in ks: sm.lm[k] = base_lm[k] * (1 + PV[b][1] / PV[b][0] * pvs[b]) * mz.get(sm.ctry[k], 1.0)
     if chg: sm.refactor()
     pvlog.append((t, sum(PV[b][1] * pvs[b] for b in pvb)))
     return False
-sm.stop = hook
+# ---------------- cascade (S31 sec 37): the elements of make_replay.py --relays --nuclear and build_v2 --replay ----------------
+# RES OV relays: threshold = twin bus V (mean over t0 - 1.5 .. t0) + (report V at trip - report pre-event V), 50 ms filter
+RLY = {"R1_Granada": (417.9, 409.0, 0.02), "R2_Badajoz4a": (435.0, 412.5, 0.1), "R3_Badajoz4b": (438.7, 412.5, 0.1),
+       "R4_Badajoz5b1": (443.0, 412.5, 0.1), "R7_BadajozTS3": (447.7, 412.5, 0.1), "R6_Sevilla": (437.7, 413.5, 0.1),
+       "R9_Cadiz": (248.2 / 220 * 400, 414.0, 0.1), "R8_Caceres": (444.3, 406.0, 0.1), "R5_Segovia": (436.5, 405.0, 0.1),
+       "R10_Malaga": (448.6, 415.0, 0.1), "R11_Cuenca": (448.6, 413.0, 0.1)}
+RN = [r["name"] for r in C["res"]]; UN = [u["name"] for u in C["units"]]
+rly = {RN.index(k): v for k, v in RLY.items() if k in RN}; rbus = {i: bix[C["res"][i]["bus"]] for i in rly}
+rpre = {}; rvf = {}; rtim = {i: 0.0 for i in rly}; rtrip = {}
+# under-frequency stages (build_v2.py): pumps, Spanish / Portuguese LFDD (fractions of zone load), Morocco tie; 0.15 s delay
+UFP = {"M1": 49.5, "M2": 49.5, "M3": 49.8, "M4": 49.7, "M5": 49.6, "M6": 49.5, "M7": 49.3}
+LES, LPT = 25240.0, 5865.0
+UFL = {"ES": [(49.0, 0.040), (48.8, 0.056), (48.6, 0.053), (48.4, 0.051), (48.2, 0.044), (48.0, 0.043), (49.3, 588.0 / LES)],
+       "PT": [(49.0, 315 / LPT), (48.8, 293 / LPT), (48.6, 315 / LPT), (48.4, 323 / LPT), (48.2, 282 / LPT), (48.0, 427 / LPT),
+              (49.2, 218 / LPT), (49.8, -321 / LPT), (49.5, -575 / LPT)]}
+uft = {}; ufd = set(); mz = {"ES": 1.0, "PT": 1.0}; ibr = [i for i, u in enumerate(C["units"]) if u.get("kind") != "ce" and u["name"] != "Morocco"]
+casc = []
+if a.cascade:
+    for t_, ev in ((MT(81.535), "frbrk:open"), (MT(83.960), "hvdc:off"), (MT(82.702), "trip:G2 Cat nuclear A"),
+                   (MT(83.515), "trip:G1 Almaraz II"), (MT(83.590), "trip:G3 Cat nuclear B")):
+        k_, *rest = ev.split(":"); sm.events.append((t_, k_, rest[0] if rest else None, None))
+    print("cascade: relays on " + ", ".join(RN[i] for i in rly) + f"; ties / HVDC / nuclear as events; UF stages {len(UFP)} pumps + LFDD")
+def cascade_step(x, t):
+    V = np.abs(sm.Vcur) * 400.0; dt_ = 0.01
+    if MT(0) - 1.5 <= t < MT(0):
+        for i in rly: rpre.setdefault(i, []).append(V[rbus[i]])
+        return False
+    if t < MT(0): return False
+    if a.force3 and t >= MT(57.22) and RN.index("R1_Granada") not in rtrip:
+        i3 = RN.index("R1_Granada"); sm.rfac[i3] = 0.0; rtrip[i3] = t; casc.append((t, "event 3 R1_Granada FORCED (12:32:57.22)"))
+    for i, (vt, vr, tt) in rly.items():
+        if i in rtrip: continue
+        thr = np.mean(rpre[i]) + (vt - vr); rvf[i] = rvf.get(i, V[rbus[i]]) + dt_ / 0.05 * (V[rbus[i]] - rvf.get(i, V[rbus[i]]))
+        rtim[i] = rtim[i] + dt_ if rvf[i] > thr else 0.0
+        if rtim[i] >= tt:
+            sm.rfac[i] = 0.0; rtrip[i] = t; casc.append((t, f"relay {RN[i]} ({rvf[i]:.1f} > {thr:.1f} kV)"))
+    f = 50.0 * float(np.mean(x["w"][ibr]))
+    chg = False
+    for m, thr in UFP.items():
+        if m in UN and ("P", m) not in ufd:
+            uft[("P", m)] = uft.get(("P", m), 0.0) + dt_ if f < thr else 0.0
+            if uft[("P", m)] >= 0.15: ufd.add(("P", m)); sm.on[UN.index(m)] = False; chg = True; casc.append((t, f"pump {m} ({thr} Hz)"))
+    for c_, lst in UFL.items():
+        for j, (thr, fr) in enumerate(lst):
+            k_ = ("L", c_, j)
+            if k_ in ufd: continue
+            uft[k_] = uft.get(k_, 0.0) + dt_ if f < thr else 0.0
+            if uft[k_] >= 0.15: ufd.add(k_); mz[c_] = max(0.05, mz[c_] - fr); chg = True; casc.append((t, f"LFDD {c_} {thr} Hz {fr:+.3f}"))
+    if "Morocco" in UN and ("MA",) not in ufd:
+        uft[("MA",)] = uft.get(("MA",), 0.0) + dt_ if f < 49.4 else 0.0
+        if uft[("MA",)] >= 0.05:
+            ufd.add(("MA",)); sm.on[UN.index("Morocco")] = False; chg = True; casc.append((t, "Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]"))
+            for k, e in enumerate(sm.E):
+                if e["name"] == "Load MA": base_lm[k] = 0.0
+    if chg:
+        for k, e in enumerate(sm.E):
+            if e["name"].startswith("HVDC") or e["name"] == "Load MA": continue
+            c_ = sm.ctry[k]; pvf = 1.0
+            b = next((bb for bb, ks in pvb.items() if k in ks), None)
+            if b is not None: pvf = 1 + PV[b][1] / PV[b][0] * pvs[b]
+            sm.lm[k] = base_lm[k] * mz.get(c_, 1.0) * pvf
+        sm.refactor()
+    return (not np.isfinite(f)) or f < 46.0
+def hook2(x, t):
+    if hook(x, t): return True
+    return cascade_step(x, t) if a.cascade else False
+sm.stop = hook2
 o = sm.run(a.tend)
+for t_, m_ in casc: print(f"  {t_:7.3f} s (r {(t_ - a.t0) * a.tw if t_ < a.t0 + TC / a.tw else TC + t_ - a.t0 - TC / a.tw:6.2f} s): {m_}")
 if pvlog: print(f"rooftop PV tripped at the end: {pvlog[-1][1]:.0f} MW")
 tt = o["t"]; F = [rfg(x) for x in tt]
 for g in ("N", "S", "O"): o[f"RF_{g}"] = np.array([f[g] for f in F])

@@ -1,0 +1,35 @@
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 40.735 s: frbrk open 
+event at 41.902 s: trip G2 Cat nuclear A 
+event at 42.715 s: trip G1 Almaraz II 
+event at 42.790 s: trip G3 Cat nuclear B 
+event at 43.160 s: hvdc off 
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\rms_sim.py:163: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 43.800 s (ValueError); run ended, series kept
+   27.100 s (r  35.50 s): relay R1_Granada (421.9 > 421.7 kV)
+   30.670 s (r  53.35 s): relay R2_Badajoz4a (435.6 > 434.3 kV)
+   30.800 s (r  54.00 s): relay R3_Badajoz4b (443.7 > 438.0 kV)
+   30.870 s (r  54.35 s): relay R4_Badajoz5b1 (446.5 > 442.3 kV)
+   30.940 s (r  54.70 s): relay R6_Sevilla (440.2 > 438.1 kV)
+   30.990 s (r  54.95 s): relay R7_BadajozTS3 (451.7 > 447.0 kV)
+   31.090 s (r  55.45 s): relay R8_Caceres (449.1 > 444.3 kV)
+   31.330 s (r  56.65 s): pump M3 (49.8 Hz)
+   31.330 s (r  56.65 s): LFDD PT 49.8 Hz -0.055
+   32.770 s (r  63.85 s): relay R9_Cadiz (454.5 > 451.2 kV)
+   32.770 s (r  63.85 s): relay R10_Malaga (449.2 > 446.4 kV)
+   38.420 s (r  79.22 s): relay R11_Cuenca (449.0 > 448.7 kV)
+   40.040 s (r  80.84 s): pump M4 (49.7 Hz)
+   41.010 s (r  81.81 s): pump M5 (49.6 Hz)
+   41.160 s (r  81.96 s): pump M1 (49.5 Hz)
+   41.160 s (r  81.96 s): pump M2 (49.5 Hz)
+   41.160 s (r  81.96 s): pump M6 (49.5 Hz)
+   41.160 s (r  81.96 s): LFDD PT 49.5 Hz -0.098
+   41.290 s (r  82.09 s): relay R5_Segovia (441.4 > 437.7 kV)
+   41.370 s (r  82.17 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+   41.780 s (r  82.58 s): pump M7 (49.3 Hz)
+   41.780 s (r  82.58 s): LFDD ES 49.3 Hz +0.023
+rooftop PV tripped at the end: 653 MW
+written out_rp6i_twin_k03.npz

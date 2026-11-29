@@ -117,6 +117,9 @@ class Sim:
             s.rfac[s.rgrp == arg] = float(val)
         elif kind == "frbrk":
             s.fr_on = False
+            if "tie" in s.C and not getattr(s, "tie_open", False):            # S31 sec 37: with the CE equivalent the tie is the
+                i_, j_, y_ = s.C["tie"]                                        # branch FR -> CE-West (ce_equiv.py); open it
+                s.Ysh[i_, i_] -= y_; s.Ysh[j_, j_] -= y_; s.Ysh[i_, j_] += y_; s.Ysh[j_, i_] += y_; s.tie_open = True
         elif kind == "frdang":
             s.Ef = s.Ef * np.exp(1j * np.radians(float(val)))
         else:
@@ -291,13 +294,18 @@ class Sim:
                 s.record(out, x, t, V)
                 s.Vcur = V                                                            # S31 sec 34: hooks see the bus voltages
                 if getattr(s, "stop", None) is not None and s.stop(x, t): break          # e.g. loss of synchronism (rms_ramp.py)
-            d1 = s.deriv(x, t, V)
-            x1 = {kk: x[kk] + s.dt * d1[kk] for kk in x}
-            V1 = s.network(x1, t + s.dt, V)
-            d2 = s.deriv(x1, t + s.dt, V1)
-            x = {kk: x[kk] + 0.5 * s.dt * (d1[kk] + d2[kk]) for kk in x}
-            if s.stage == "mac": x["VE"] = np.maximum(x["VE"], 0.0)
-            V = s.network(x, t + s.dt, V1)
+            try:
+                d1 = s.deriv(x, t, V)
+                x1 = {kk: x[kk] + s.dt * d1[kk] for kk in x}
+                V1 = s.network(x1, t + s.dt, V)
+                d2 = s.deriv(x1, t + s.dt, V1)
+                xn = {kk: x[kk] + 0.5 * s.dt * (d1[kk] + d2[kk]) for kk in x}
+                if s.stage == "mac": xn["VE"] = np.maximum(xn["VE"], 0.0)
+                Vn_ = s.network(xn, t + s.dt, V1)
+            except (ValueError, FloatingPointError, np.linalg.LinAlgError) as e_:   # S31 sec 37: a collapse ends the run,
+                print(f"numerical collapse at t = {t:.3f} s ({type(e_).__name__}); run ended, series kept")   # output kept
+                s.collapsed = t; break
+            x, V = xn, Vn_
             t += s.dt; k += 1
         s.record(out, x, t, V); s.wall = time.time() - t0w; s.xf, s.Vf, s.tf = x, V, t
         return {kk: np.array(v) for kk, v in out.items()}
@@ -305,7 +313,7 @@ class Sim:
     def record(s, out, x, t, V):
         out["t"].append(t); out["V"].append(np.abs(V) * VB)
         if "tie" in s.C:                                                   # CE equivalent: tie = branch FR -> CE-West (ce_equiv.py)
-            i_, j_, y_ = s.C["tie"]; St = V[i_] * np.conj((V[i_] - V[j_]) * y_) * SB
+            i_, j_, y_ = s.C["tie"]; St = 0j if getattr(s, "tie_open", False) else V[i_] * np.conj((V[i_] - V[j_]) * y_) * SB
         else:
             Ifr = (V[s.FR] - s.Ef) * s.yF if s.fr_on else 0.0; St = V[s.FR] * np.conj(Ifr) * SB
         out["Ptie"].append(St.real); out["Qtie"].append(St.imag)

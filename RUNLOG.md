@@ -2882,6 +2882,58 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - v6i (the twin's best balance, sec 30) is the base of the cascade case; v6i_b20s is running, and rp6i is scheduled on
     it.
 
+### 37. Cascade in the twin; event 3 forced; the conventional units' Q behaviour is the cascade lever → v6j (2026-11-30, agent: claude-main)
+- **`rms_replay.py --cascade`:** the cascade elements of make_replay / build_v2 on the twin:
+  - RES OV relays of the 11 plants: threshold = twin bus V over t0 − 1.5 .. t0 + report ΔV; 50 ms filter; Tt1 0.1 s
+    (Granada 0.02 s);
+  - nuclear trips (G2 / G1 / G3 at 41.902 / 42.715 / 42.790 s) as unit trips;
+  - BRKFR 40.735 s; HVDC block 43.160 s;
+  - UF stages: pumps, ES / PT LFDD fractions, Morocco tie at 49.4 Hz / 50 ms. The Morocco tie is approximated by
+    tripping the Morocco unit and its load. Stages are 0.15 s on the mean Iberian frequency.
+  - `--force3`: event 3 forced at 12:32:57.22; `--uset unit=key=value`.
+- **Twin fixes:**
+  - `rms_sim` "frbrk" did nothing with the CE equivalent (it only removed the old France source). It now opens the
+    branch FR → CE-West, and the tie reading is 0 afterwards. Before the fix the tie kept flowing (up to −3.1 GW) after
+    separation.
+  - `Sim.run` ends cleanly with the series kept on a non-finite network solution ("numerical collapse").
+- **Twin cascade of v6i** (drivers f; `sweep/rp6i_twin.log`, `_f3.log`):
+  - no relay reaches its threshold before r ≈ 85 s; Granada's local rise ([FR] p.14) is not in the equivalent → event 3
+    forced from now on (Tforce in PSCAD);
+  - with event 3 forced: still no emergent trip; after separation an under-voltage collapse (Vmin 26 kV) and loss of
+    synchronism within about 1.5 s, with frequency only 49.8–49.9 Hz;
+  - the 400 kV max at 12:33:16 is right: twin 427.1, report 427.8 kV.
+- **Reactive behaviour:**
+  - twin Spanish conventional units +1,289 Mvar absorbed between 12:32:00 and 12:33:00 (south / east CCGT + embedded
+    +511);
+  - [FR] Fig 4-2/4-3 (p.216): southern PO 7.4 generators **+111 Mvar** (74 → 185);
+  - [FR] §4.1.2.4: PO 7.4 = Q set by a slow function Q(U), and several units absorbed less than their reference;
+  - **the model's machines support voltage 5–10× more than the real units did.**
+- **Lever = the conventional units' outer Q loop** (G1–G7: Kdrp droop, Kiq integral; `sweep/rp6i_twin_*.log`):
+
+  | Kdrp / Kiq | first trips |
+  |---|---|
+  | 4 / 0.005 (v6) | none before separation |
+  | 0 / 0.005 (q0) | none |
+  | 0 / 0.01 | none |
+  | **0 / 0.013 (k013)** | **event 3 forced 57.25; 4a Badajoz r 79.34 (report 76.46), 4b 79.48, 5b1 79.55, Sevilla 79.61, TS3 79.67, Caceres 79.79; PT pumps + LFDD 49.8 Hz 80.20; Cadiz 81.61; M4 / M5 81.9–82.1; ES pumps M1 82.98** |
+  | 0 / 0.015 | Granada emergent 52.9, 4a 63.8 |
+  | 0 / 0.017 | Granada 52.4, 4a 63.1 |
+  | 0 / 0.02 | Granada 51.8, 4a 62.4 |
+  | 1 / 0.02 | 52.2 / 63.0 |
+  | 0 / 0.03 | 35.5 / 53.4 |
+  | 0 / 0.05 (q1) | 25.9 / 36.7 |
+
+  - The response is sharp, a threshold like the real event's.
+  - k013 reproduces the order and is about 3 s late on 4a.
+- **Design v6j** = v6i + Kdrp 0, Kiq 0.013 on G1–G7 [fit with physical basis: PO 7.4 Q hold] (`v6j_params.json`).
+  - Twin modes (`sweep/modes_v6j.txt`): one real eigenvalue +0.0066/s (Almaraz Q integrator without voltage anchor,
+    doubling about 105 s, negligible over 45 s); oscillatory margins as v6i.
+  - `design.py` / `apply_design_pscad.py` map Kiq / Kdrp.
+  - Case C:\PSCAD_work\v6j: design vs case EMPTY, audit PASS.
+- **`batch_s31e.py`** (restarted 21:28): after v6i_b20s, builds and launches **rp6i** (from v6i, the twin's no-cascade
+  prediction, a validation) and **rp6j** (from v6j, the twin's cascade). Both get the report drivers, relays, event 3
+  forced (Tforce 31.444), nuclear trips and HVDC 43.160; cold 0 → 44.5 s, snapshot 31.0 s, `--no-health`, CPUs 6 / 8.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

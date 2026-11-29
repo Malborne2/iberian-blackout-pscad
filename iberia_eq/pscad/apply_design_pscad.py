@@ -12,7 +12,7 @@ script runs it and exits 1 otherwise.
 import argparse, json, os, sys
 import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); RMS = os.path.join(HERE, "..", "rms"); sys.path.insert(0, RMS)
-PUB = dict(KA="KA", TA="ExTA", TB="ExTB", TC="ExTC", KF="KF", TF="TF", Kpss="PSSK", T1="PSST1", T2="PSST2", T3="PSST3", T4="PSST4", Tw="PSSTw",
+PUB = dict(Kiq="Kiq", Kdrp="Kdrp", KA="KA", TA="ExTA", TB="ExTB", TC="ExTC", KF="KF", TF="TF", Kpss="PSSK", T1="PSST1", T2="PSST2", T3="PSST3", T4="PSST4", Tw="PSSTw",
            Tq01="MTq01", Kgov="Kgov", Tgov="Tgov")
 ap = argparse.ArgumentParser(); ap.add_argument("--case", required=True); ap.add_argument("--design", required=True); a = ap.parse_args()
 from case_v2 import load_case
