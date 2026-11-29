@@ -345,13 +345,14 @@ if __name__ == "__main__":
     ap.add_argument("--kpod", type=float, default=0.4)                      # RES power-feedback gain (module block at (26,336); S30 sec 32 test)
     ap.add_argument("--respl", action="store_true")                         # RES power loop (S30 sec 41), default = PSCAD constant current
     ap.add_argument("--design", default="v4")                               # v4 = PSCAD as built; v5 = V5_DYNAMICS_DESIGN.md (design.py)
+    ap.add_argument("--kqf", type=float, default=0.0)                       # load Q frequency exponent (-1 = PSCAD R-L mirror; sec 44)
     a = ap.parse_args()
     C = load_case(a.work)
     from design import apply_design_case, apply_design
     apply_design_case(C, a.design)
     for r in C["res"]: C["shunt"][r["ib"]] += a.cf * r["ycf"]
     over = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.set}
-    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; sm.KPOD = a.kpod; sm.RES_PL = a.respl; apply_design(sm, a.design); sm.XC = sm.XC * a.xc_sign
+    sm = Sim(C, a.dt, over, a.src); sm.init_mode = a.init; sm.vref_mode = a.vref; sm.KPOD = a.kpod; sm.RES_PL = a.respl; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design); sm.XC = sm.XC * a.xc_sign
     sm.events = [parse_event(e) for e in a.event]
     o = sm.run(a.tend)
     print(f"{C['tag']}: {a.tend:g} s in {sm.wall:.1f} s wall (dt {a.dt * 1e3:g} ms)" + (f"; overrides {over}" if over else ""))

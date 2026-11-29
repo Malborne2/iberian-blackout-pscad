@@ -1,0 +1,6 @@
+event at 12.000 s: hvdc off 
+v4b: 20 s in 27.1 s wall (dt 1 ms)
+window 4.5-5 s: ES dV mean +0.31 min -0.20 max +1.31 kV; tie P +411 MW Q +318 Mvar; machines P 15585 Q -1524; RES P 20422 Q abs +3063; f 50.0000 Hz (p-p 0.0 mHz)
+window 9.5-10 s: ES dV mean +0.61 min +0.14 max +1.53 kV; tie P +370 MW Q +324 Mvar; machines P 15549 Q -1515; RES P 20439 Q abs +3066; f 50.0003 Hz (p-p 1.5 mHz)
+window 14-18 s: ES dV mean +1.62 min -0.01 max +2.70 kV; tie P +1402 MW Q +259 Mvar; machines P 15566 Q -1403; RES P 20513 Q abs +3077; f 49.9898 Hz (p-p 134.7 mHz)
+iberia_eq/rms/out_rd_v4b_q0.npz

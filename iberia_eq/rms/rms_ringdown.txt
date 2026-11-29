@@ -1,0 +1,8 @@
+PSCAD pl_v4b_12s: f 0.100 Hz, damping -95.40 % (fit rms 0.022 of p-p)
+RMS out_pl_v4b_q-1.npz: f 0.392 Hz, damping -16.64 % (fit rms 0.001)
+RMS out_pl_v4b_q0.npz: f 0.394 Hz, damping -17.00 % (fit rms 0.001)
+PSCAD rd_v4b_20s: f 0.310 Hz, damping -1.34 % (fit rms 0.011 of p-p)
+RMS out_rd_v4b_q-1.npz: f 0.305 Hz, damping -1.28 % (fit rms 0.013)
+RMS out_rd_v4b_q0.npz: f 0.305 Hz, damping -1.30 % (fit rms 0.013)
+PSCAD rd_v4b_20s: f 0.309 Hz, damping -0.97 % (fit rms 0.014 of p-p)
+RMS out_rd_v4b_q-1.npz: f 0.303 Hz, damping -0.53 % (fit rms 0.018)

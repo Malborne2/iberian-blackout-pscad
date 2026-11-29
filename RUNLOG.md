@@ -2018,6 +2018,78 @@ Base: v5 at the locked equilibrium, PSS Kpss 8 on the non-nuclear units and Moro
   power-control check (pl_v4b) decide this.
 - Not adopted yet; v5_params.json unchanged (Kpss 0).
 
+### 6. PSCAD checks: results — the RMS twin is validated for damping and for the PSS (S31, agent: claude-main)
+
+**rd_v4b (v4b as built, 1,000 MW HVDC step at 12 s, ring-down 12–20 s;** `rms_ringdown.py rd_v4b_20s
+iberia_eq/rms/out_rd_v4b_q-1.npz iberia_eq/rms/out_rd_v4b_q0.npz --t0 12`, `figs/rms_ringdown_rd_v4b_20s.png`):
+
+| | tie P fit | mean-f fit |
+|---|---|---|
+| PSCAD | 0.310 Hz, −1.34 % | 0.309 Hz, −0.97 % |
+| RMS (R–L load mirror kqf −1 / 0) | 0.305 Hz, −1.28 % / −1.30 % | 0.303 Hz, −0.53 % |
+
+- **RMS damping agrees with PSCAD within 0.1–0.4 points.** The §31 "RMS 1–2 % vs PSCAD 4.5–5 %" gap was an artefact of
+  fitting the start-up transient in the settles, not a model difference. **Gate 5.2.3 passed.**
+- At this export-heavy point (tie +1.4 GW after the block) the mode is slightly negatively damped in both models, the
+  direction of [FR] Table 4-16.
+
+**pl_v4b (power-controlled RES, POD 0, as §42 predicted):**
+- PSCAD loses synchronism after release: machine spread 11–13 Hz at 10.5 s; the Iberian frequency runs away from
+  7.7 s.
+- Growth 5.5–8 s: tie P σ ≈ +0.94/s (RMS twin `out_pl_v4b_q-1.npz` +0.56/s; eigenvalues +0.50 / +0.63 at 0.33 / 0.53 Hz,
+  `modes_pl_v4b.txt`). Machine spread σ ≈ +2.2/s (RMS +0.3/s).
+- **The root cause is confirmed in PSCAD.** PSCAD is more unstable than RMS in the machine-against-machine part.
+  Probably the plant's real current loop / PLL in the power-control path, which RMS idealises (TC 20 ms); this
+  matters for the faster local modes.
+
+**ps_v4b (pl_v4b + PSS1A in PSCAD via the new `iberia_eq/pscad/add_pss.py`):**
+- Wide-band PSS, PSSK 20, 0.391 / 0.020 s on the 13 non-nuclear units; Morocco PSSK 40, 0.262 / 0.020 s; nuclear and
+  pumps without. Patch: washout as u − lag, two leadlags, gain, ±0.1 limit, added to DVR. Parameters published,
+  PSSK 0 by default.
+- **PSCAD stays synchronous to 12 s** (spread 4–35 mHz, against 13 Hz without the PSS). The residual oscillation grows
+  slowly: tie σ ≈ +0.42/s, spread +0.30/s, mean f +0.36/s, with nuclear G3 / G2 the largest (62 mHz p-p).
+- The RMS prediction made before the run (`modes_ps_v4b.txt`): 0.79 Hz σ +0.32 (G3, G2, pumps M1 / M2 / M6) and 3.1 Hz
+  σ +0.05 (E2 WAN). **The PSS behaves in PSCAD as the RMS twin predicted, residual mode included.**
+
+**Use of the RMS twin from here:** damping and PSS effects validated (rd_v4b, ps_v4b). PSCAD is more unstable in the
+local modes when the RES are power-controlled, so a margin is kept on the local modes in RMS tuning.
+
+### 7. Recipe for the remaining modes (RMS, France-bus test configuration = PSCAD ps_v4b + changes)
+Files `iberia_eq/rms/sweep/npl_*`, `npp_*`, `cmb_*`, `fin_*`.
+- Nuclear exciter KA 80 → 10 (TA 0.02 → 1.0): 0.79 Hz σ +0.32 → +0.27. Pump KA 20 / 5: → +0.25 / +0.24. Exciters alone
+  are not enough.
+- PSS on the nuclear units (diagnostic only; [FR] p.270: NPPs have none): Kpss 20 cures the mode. Not adopted.
+- **PSS on the pumps with the motor sign** (their GEP is ≈ +120° at 0.2 Hz, the reverse of a generator):
+  - Kpss −10: σ +0.13;
+  - −15 / −20 / −40: the fast modes (20–29 rad/s) break out;
+  - +20: much worse.
+  - Pumped-storage units in pump mode commonly run their PSS with a sign change [inf].
+- **Combination: pump PSS −10, nuclear KA 10 / TA 1.0, E2 WAN KF 0.06** (or KA 40) removes the 3.1 Hz mode. One mode
+  remains: **0.73 Hz σ +0.07 (≈ −1.5 %)**, nuclear vs pumps. A slower nuclear exciter (KA 5, TA 2) gives +0.071 (floor).
+
+### 8. The recipe on v5 (CE equivalent; `sweep/v5rec*.txt`)
+- One unstable mode: **0.44 Hz σ +0.27** (the CE-West equivalent mode of sec 4). A CE-West PSS 10 gives +0.22.
+- The inter-area mode is now **0.164 Hz, 4.5 %** (×2: 0.158 Hz 3.2 %; ×3: 0.154 Hz 2.4 %). Target 0.20 / 0.18 / 0.17 Hz,
+  0.28 / 1.21 / 3.03 %. The CE fit of §38 was made without the PSSs and the power-controlled RES, so it no longer holds.
+- Lower NN PSS gain (15 / 10): σ of the 0.44 Hz mode worse (+0.31 / +0.37).
+
+### 9. Next (in order)
+1. **CE refit under the v5 damping set** (RMS, parallel): H_W, H_E, X_EW, X_IW and a CE-West damping element (its PSS,
+   or a named equivalent D), fitted jointly to:
+   - f 0.20 / 0.18 / 0.17 Hz;
+   - damping 0.28 / 1.21 / 3.03 %;
+   - full stability;
+   - the 4,609 MW import slip (`rms_ramp.py --design v5` still to be added).
+   Keep a margin on the local modes (PSCAD more unstable there, sec 6).
+2. **PSCAD v5 build:**
+   - a PSS for the PumpUnit definition (add_pss.py for PumpUnit, motor sign);
+   - publish the exciter TA_1 (nuclear TA 1.0);
+   - instance KA / KF;
+   - RES divider → VDF and POD 0 (done in pl_v4b);
+   - build_v2 `--ce`.
+   Then one v5 settle, one ring-down and one import ramp against the RMS twin.
+3. Then the event targets of V5 design §7 B–D (dispatch / tie 500 MW, the 2 s voltage step, defence plan, replay).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
