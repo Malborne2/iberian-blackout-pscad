@@ -3679,6 +3679,14 @@ loss since 76 s at 79 / 79.62 s 2,844 / 4,286 MW (report 2,851 / 3,834), 90° 80
 v8 chain + patch_split + patch_oos + patch_qhold) in parallel with v8 and v9. Also: `report_overlay.py` / 
 `cascade_events.py` stage joining (`--prefix s2,s1`) still to be fixed (the edit did not apply).
 
+### 68. Out-of-step relay bench passed (2026-11-30, agent: claude-main)
+
+`oostest` = v8 case + `patch_oos.py`, cold 0 -> 6 s (`run_v2.py oostest --work C:\PSCAD_work\oostest --dur 6 --no-health`,
+2,298 s wall): builds and runs; balance check OK. Recorded angle AMC (phasediff V_MAD - V_CEW) +26.65 / +25.17 /
++26.36 / +25.74 / +25.16° at 1 / 3 / 4.5 / 5.5 / 5.95 s against the twin's MAD - CE-West +26.76 / +26.88 / +26.88 /
++26.69 / +26.54° (same sign convention, within 1.7°); OOS 0 and BRKFR 0 (closed) throughout. The relay measures the
+twin's quantity; v9 / v10 carry it.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
