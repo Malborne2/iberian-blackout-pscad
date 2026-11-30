@@ -19,8 +19,11 @@ Stage 3: snapshot 27.2 -> 36.5 s.  Tags <name>s1, <name>s2, <name>s3 in C:\PSCAD
 import argparse, os, shutil, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ap = argparse.ArgumentParser(); ap.add_argument("--name", default="v8"); ap.add_argument("--cpu", default="12"); A = ap.parse_args(); N = A.name
-LOG = os.path.join(HERE, "build_v8.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
+ap = argparse.ArgumentParser(); ap.add_argument("--name", default="v8"); ap.add_argument("--cpu", default="12")
+ap.add_argument("--split", action="store_true")     # S31 sec 66 (v9): Badajoz TS2 / TS3 on their own 14 ohm links (patch_split.py)
+ap.add_argument("--oos", action="store_true")       # S31 sec 66 (v9): out-of-step trip of BRKFR from angle MAD - CEW (patch_oos.py), time trip parked
+A = ap.parse_args(); N = A.name
+LOG = os.path.join(HERE, f"build_{os.environ.get('BV8LOG', 'v8')}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
     r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)
@@ -45,6 +48,8 @@ if not os.path.exists(os.path.join(RUNS, f"{N}s1", f"{N}s1.snp")):
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
     step([os.path.join(HERE, "patch_drivers.py"), "--pscx", PX, "--t0", "12"], "patch_drivers")
     step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX], "patch_v8")
+    if A.split: step([os.path.join(HERE, "patch_split.py"), "--pscx", PX], "patch_split")
+    if A.oos: step([os.path.join(HERE, "patch_oos.py"), "--pscx", PX], "patch_oos")
     sup("RES_Plant", "Sbase=394.44", ["Tforce=23.444", "Vt1=1.5"], "Granada forced, relay parked")
     for sb in NAMED:
         if sb != "394.44": sup("RES_Plant", f"Sbase={sb}", ["Trel=0.15"], f"Trel 0.15 on Sbase {sb}")
