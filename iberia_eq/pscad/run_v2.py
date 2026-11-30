@@ -147,7 +147,8 @@ try:
     tsnap = 0.0
     if a.frm:
         rl = os.path.join(os.path.dirname(a.frm), "run.log")
-        ms = re.search(r"'SnapTime': '?([\d.]+)", open(rl).read()) if os.path.exists(rl) else None
+        txt_ = open(rl).read() if os.path.exists(rl) else ""
+        ms = re.search(r"SnapAbs ([\d.]+)", txt_) or re.search(r"'SnapTime': '?([\d.]+)", txt_)   # S31 sec 69: absolute time first
         if not ms: L("RUN FAILED: snapshot time unknown (no run.log with SnapTime next to the .snp)"); raise SystemExit(5)
         tsnap = float(ms.group(1)); L(f"snapshot time {tsnap} s: run {tsnap} -> {a.dur} s")
     prm = dict(time_duration=f"{a.dur - tsnap:g}", time_step=a.step, sample_step=a.sample, PlotType="1")
@@ -156,7 +157,9 @@ try:
     else:
         prm.update(StartType="0")
     if a.snap:
-        prm.update(SnapType="1", SnapTime=str(a.snap), snapshot_filename=f"{a.tag}.snp")
+        # S31 sec 69: PSCAD counts SnapTime from the start of THIS run (a restart from v8s1.snp at 23.0 s with SnapTime
+        # 27.2 and duration 4.25 s wrote no snapshot): pass the time relative to the start, log the absolute time
+        prm.update(SnapType="1", SnapTime=f"{a.snap - tsnap:g}", snapshot_filename=f"{a.tag}.snp"); L(f"SnapAbs {a.snap:g}")
     else:
         prm.update(SnapType="0")
     for kv in a.set: k_, v_ = kv.split("=", 1); prm[k_] = v_

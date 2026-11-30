@@ -16,4 +16,4 @@ for j, pr in enumerate(sys.argv[1:]):
     ax[3].plot(r[s], c["PFR"][s], color=cols[j], lw=1.0, label=f"PSCAD {ps}"); ax[3].plot(rr[st], d["Ptie"][st], color=cols[j], ls="--", lw=1.0, label=f"twin {tw}")
 ax[3].set_ylabel("AC tie [MW]"); ax[3].set_xlabel("report time [s]")
 for x in ax: x.grid(alpha=0.3); x.legend(fontsize=7); x.axvline(57.22, color="#999", lw=0.6, ls=":")
-out = os.path.join(HERE, "..", "pscad", "figs", "drift_cmp.png"); fig.tight_layout(); fig.savefig(out, dpi=90); print(out)
+out = os.path.join(HERE, "..", "pscad", "figs", os.environ.get("DRIFT_OUT", "drift_cmp") + ".png"); fig.tight_layout(); fig.savefig(out, dpi=90); print(out)

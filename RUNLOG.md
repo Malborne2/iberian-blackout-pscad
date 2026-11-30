@@ -3687,6 +3687,28 @@ v8 chain + patch_split + patch_oos + patch_qhold) in parallel with v8 and v9. Al
 +26.69 / +26.54° (same sign convention, within 1.7°); OOS 0 and BRKFR 0 (closed) throughout. The relay measures the
 twin's quantity; v9 / v10 carry it.
 
+### 69. v8 stage 2: 4a at 68.0 s again; three fixes for the staged runs (snapshot time, relay measuring point, Kiq reset) (2026-11-30, agent: claude-main)
+
+**v8 stage 2** (23.0 -> 27.25 s): Granada forced 57.22; 4a 68.00, 4b 69.19, 5b1 69.93, Sevilla 70.77, TS3 71.45; BAD_TS
+457 kV at r 76; tie -3.0 GW. PSCAD 3-4 kV above the twin from r 55 on (`iberia_eq/rms/drift_cmp_fig.py`,
+DRIFT_OUT=drift_v8 -> `iberia_eq/pscad/figs/drift_v8.png`; the stage-1 settle drift, sec 67), and the relay fired with
+the BAD_TS bus at about 434-435 kV against its 437.9 kV threshold. DVR per unit is not the cause after 12:32:55 (PSCAD
+SyncUnit(12) +0.028 -> +0.054 vs twin G1 +0.024 -> +0.053).
+1. **Snapshot time on a restart.** v8 stage 3 failed: no v8s2.snp. PSCAD counts SnapTime from the start of the
+   current run (stage 2 ran 4.25 s with SnapTime 27.2). `run_v2.py` now passes SnapTime = snap - start and logs
+   `SnapAbs <t>`, which the next stage reads first. v8 stages 2-3 relaunched 12:57 (log `build_v8.log`; the failed
+   attempt in `build_v8_attempt1.log`).
+2. **Kiq reset.** The failed attempt had already set the stage-3 Kiq (x20); `build_v8.py` now restores the stage-2 Kiq
+   before stage 2.
+3. **Relay measuring point.** MeasSide 1 (POI one-cycle RMS) reads 2-3 kV above the bus positive-sequence voltage
+   (switching harmonics); the plant's filtered voltage VDF matches the bus within 0.2 kV before the event (v8s1: four
+   BAD_TS plants VDF 415.6 kV vs bus PMU 415.4 kV). `build_v8.py --meas0` sets MeasSide 0 on the named relays with
+   their thresholds (Trel 0.15 s filters the ripple). Instance maps from other runs are not usable (PSCAD renumbers
+   module instances on every build; `iberia_eq/pscad/map_res_instances.py` showed no consistent map over rp6n/o/p/q),
+   so the bus-PMU reference stays.
+v9 and v10 orchestrators restarted (12:59) with `--meas0 --resume` (they wait for their running stage 1, then set the
+thresholds with MeasSide 0 and continue); v8 keeps MeasSide 1 (reference).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

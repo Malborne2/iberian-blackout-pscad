@@ -22,7 +22,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--name", default="v8"); ap.add_argument("--cpu", default="12")
 ap.add_argument("--split", action="store_true")     # S31 sec 66 (v9): Badajoz TS2 / TS3 on their own 14 ohm links (patch_split.py)
 ap.add_argument("--qhold", action="store_true")     # S31 sec 67 (v10): QH / VH hold and Q-hold release at 11.5 s (patch_qhold.py)
-ap.add_argument("--oos", action="store_true")       # S31 sec 66 (v9): out-of-step trip of BRKFR from angle MAD - CEW (patch_oos.py), time trip parked
+ap.add_argument("--oos", action="store_true")
+ap.add_argument("--meas0", action="store_true")     # S31 sec 69: named relays on the plant's filtered voltage VDF (MeasSide 0); the POI one-cycle RMS
+                                                    # (MeasSide 1) reads 2-3 kV above the bus positive sequence (harmonics), VDF matches it within 0.2 kV
+ap.add_argument("--resume", action="store_true")    # S31 sec 69: wait for a stage 1 started by an earlier orchestrator instead of starting it       # S31 sec 66 (v9): out-of-step trip of BRKFR from angle MAD - CEW (patch_oos.py), time trip parked
 A = ap.parse_args(); N = A.name
 LOG = os.path.join(HERE, f"build_{os.environ.get('BV8LOG', 'v8')}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
@@ -43,6 +46,12 @@ UNITS = {"660": "0.03", "1045": "0.02", "1692": "0.02", "570": "0.02", "290": "0
 NAMED = {"394.44": ("GRA", None), "646.67": ("BAD_TS", 435.0 - 412.5), "161.11": ("BAD_TS", 438.7 - 412.5), "131.11": ("BAD_TS", 443.0 - 412.5),
          "120.00": ("BAD_TS", 447.7 - 412.5), "611.11": ("WAN_TS", 437.7 - 413.5), "170.00": ("WAN_TS", 26.6), "87.22": ("CAC", 444.3 - 406.0),
          "130.00": ("CYL", 17.4), "171.11": ("GRA", 448.6 - 415.0), "588.89": ("VAL", 28.4)}
+if A.resume:
+    s1o = os.path.join(HERE, f"run_v2_{N}s1.out")
+    while not (os.path.exists(os.path.join(RUNS, f"{N}s1", f"{N}s1.snp")) and "outputs copied" in open(s1o, errors="replace").read()):
+        if "RUN FAILED" in open(s1o, errors="replace").read(): log(f"{N}s1 failed: stopped"); sys.exit(1)
+        time.sleep(30)
+    log(f"resume: {N}s1 found")
 if not os.path.exists(os.path.join(RUNS, f"{N}s1", f"{N}s1.snp")):
     step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", r"C:\PSCAD_work\v6j12", "--t0", "12", "--tw", "5", "--pre", "10,11.4",
           "--relays", "--nuclear"], f"make_replay {N}")
@@ -65,8 +74,9 @@ t, c = load(os.path.join(RUNS, f"{N}s1"), "v2"); w = (t >= 10.5) & (t < 12.0)
 for sb, (bus, dv) in NAMED.items():
     if dv is None: continue
     q = pmu(t, c[f"V_{bus}[1]"], c[f"V_{bus}[2]"], c[f"V_{bus}[3]"], cycles=3); pre = float(np.mean(np.interp(t[w], q["t"], q["V"])))
-    sup("RES_Plant", f"Sbase={sb}", [f"Vt1={(pre + dv) / 400:.4f}"], f"relay Sbase {sb} at {bus}: pre {pre:.1f} kV + {dv:.1f} = {pre + dv:.1f} kV")
+    sup("RES_Plant", f"Sbase={sb}", [f"Vt1={(pre + dv) / 400:.4f}"] + (["MeasSide=0"] if A.meas0 else []), f"relay Sbase {sb} at {bus}: pre {pre:.1f} kV + {dv:.1f} = {pre + dv:.1f} kV")
 if not os.path.exists(os.path.join(RUNS, f"{N}s2", f"{N}s2.snp")):
+    for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"stage-2 Kiq {kiq} on P0 {p0} (S31 sec 69: undo a failed stage 3)")
     run(f"{N}s2", ["--from", os.path.join(RUNS, f"{N}s1", f"{N}s1.snp"), "--dur", "27.25", "--snap", "27.2"])
 for p0, kiq in (("570", "0.4"), ("290", "0.4"), ("320", "4.0"), ("330", "4.0")): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"Kiq x20 on P0 {p0}")
 run(f"{N}s3", ["--from", os.path.join(RUNS, f"{N}s2", f"{N}s2.snp"), "--dur", "36.5"])
