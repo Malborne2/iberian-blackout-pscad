@@ -3367,6 +3367,23 @@ trip voltages), `iberia_eq/rms/south_q.py <tags>` (Q absorbed by the South-Spain
 5. `--kpf-scale` (RES Q/P x 1.5 / 2, after [FR] p.126 evacuation-bay Q/P 0.26-0.46): erratic because the pre-event
    state is not re-solved; needs a pp_v2 recalibration with the new Q/P. Parked.
 
+### 54. Mode B: the minute's reactive balance; southern Kiq cannot meet Fig 4-2 alone (2026-11-30, agent: claude-main)
+
+New `iberia_eq/rms/q_balance.py <tag> [--r a b]` (twin reactive balance between two report times: exponential loads,
+diagonal shunts, line charging, units, RES, tie). rtall_q20_sm, 12:32:00 -> 12:33:00 (mean Spanish 400 kV 409.4 ->
+421.5 kV): capacitive generation of the equivalent (diagonal shunts 14.5 Gvar + line charging 6.2 Gvar) +1,176 Mvar
+(V^2); loads (beta 4.1) absorb +512; RES absorption -206 (RES ramp-down); tie +184; **units absorb +2,750 Mvar** (all
+units). The surplus of the minute is taken almost entirely by the synchronous units' voltage regulators.
+
+Southern Kiq sweep (`twin_cascade_cal.py --kiq-south 0.025 ... 0.05`, Kiq 0.020 elsewhere, forced sequence, smooth
+drivers): South PO 7.4 absorption at 12:33:00 = 687 / 593 / 581 / 695 / 1,112 Mvar for 0.025 / 0.03 / 0.035 / 0.04 /
+0.05 (report 185). Above 0.025 the southern voltages overshoot, the armed relays trip before their report times, and
+the response is erratic. Best regional fit: 0.025 (pre-76 rms 3.6 kV, post 11.5 kV). **Conclusion:** the units'
+absorption is set by their fast voltage regulation, not by the slow Q-hold; [CA] p.111 notes one southern unit's Q
+was flat against voltage. If the southern units absorb as little as Fig 4-2 says, the model needs another absorber of
+roughly 0.5 Gvar over the minute that the real system had (candidates: stronger voltage dependence of load Q / DSO
+networks, less capacitive V^2 surplus in the equivalent, absorption in Portugal / France). Open design question.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
