@@ -3267,6 +3267,49 @@ use [FR] Table 4-23 coefficients. Leading hypothesis: the model's group trips in
 They bracket the cliff; twin predictions 4a 76.8 / 78.0 / 76.8 s (PSCAD expected about one swing peak earlier).
 rp6n (0.013 / 1) still running.
 
+### 51. Voltage overshoot: root cause is the bunched relay cascade; the Table 3-1 sequence reproduces the report's voltages (2026-11-30, agent: claude-main)
+
+Owner: test the staircase hypothesis in the twin and iterate on the voltage curve. All twin runs via
+`iberia_eq/rms/twin_cascade_cal.py --run --only --extra="<rms_replay options>" --case tag:Kiq:Kdrp:dV2:sh2:dV3:sh3`
+(design v6j on C:\PSCAD_work6i, drivers 500 MW / 48 s, 317 MW, PV band 7..19 kV, --cascade --force3); summaries
+`iberia_eq/rms/rt_summary.py <tags>`; figures `twin_vs_pscad_cascade_fig.py ... --out <name>` in `iberia_eq/pscad/figs/`.
+New `rms_replay.py` options (study, defaults unchanged): `--report-times` (named plants trip at their Table 3-1 times,
+voltage relays stay armed), `--unnamed <zones>` (the Table 3-1 losses not on named plants: 5a3, 5b2-5b4, 6a1, 6a2,
+6a5, 6a6, 8a, 8b = 1,568 MW at their report times, pro rata on the given zone aggregates [inf: location not given]),
+`--rly-tt` (relay delay), `--rly-dv name=dV` (relay offset), `--kiq-rt` (Kiq multiplier from r 76 s).
+
+1. **Report-time trips** (`--report-times`, Kdrp 1, stages a30; `cal_twin_rt.txt`): 400 kV maximum about 442-452 kV,
+   against [FR] p.123 maximum 442.5 kV (12:33:17) and 451.4 kV (12:33:18). The voltage-triggered runs reach 470 kV
+   (twin) / 477-494 kV (PSCAD) because all named plants trip within 0.5-0.7 s. **Hypothesis confirmed.**
+   Note: the digitised Fig 3-7a line (432.4 / 441.2 kV at 77 / 78 s) lies about 10 kV under [FR] p.123's system
+   maximum; both are now drawn.
+2. **Relay delay** 0.3 / 0.5 / 0.8 s (`--rly-tt`; `cal_twin_tt*.txt`): no staircase. The voltage that trips the
+   relays comes in short swing peaks, so a longer delay only postpones the bunch and drops trips. Rejected.
+3. **Kiq x 1/5 after r 76 s** (`--kiq-rt 0.2`; `cal_twin_k5*.txt`): the trip bunch is unchanged (the Q-hold DVR
+   moves 0.002 pu in 0.6 s). Not the cause. Rejected.
+4. **Relay offsets fitted to the report times** (`iberia_eq/rms/fit_relay_dv.py rt_d1_a30`; `cal_twin_fitdv*.txt`):
+   the model's own bus voltage at each report trip time is 10-18 kV below the report's local trip voltage outside
+   Badajoz (Sevilla 423 vs 437.7, Cádiz, Málaga, Cuenca, Segovia); Badajoz agrees (26.5 vs 26.2-30.5 kV). With those
+   offsets the relays trip on pre-event swing peaks (Sevilla at r 59.9). Rejected. **Root cause:** the model's
+   regional voltage pattern: during the pre-event minute the south outside Badajoz rises too little, and after each
+   trip the shared bus voltage swings up within 0.5 s.
+5. **Full Table 3-1 sequence** (`--report-times --unnamed A1_WAN,...,A7b_SE_R12`, stages off; `cal_twin_rtall.txt`,
+   figure `twin_rtall.png`), rtall_d1 (Kiq 0.013, Kdrp 1):
+
+   | | twin rtall_d1 | report |
+   |---|---|---|
+   | RES lost since 76 s at 77 / 78 / 79 / 79.62 | 686 / 1,556 / 2,698 / 3,876 MW | 731 / 1,644 / 2,855 / 3,827 |
+   | 400 kV max 76.5-77.5 / 77.5-78.5 / 78.5-79.6 | 443.6 / 452.2 / 454.1 kV | 442.5 / 451.4 ([FR] p.123) |
+   | peak import | 4,530 MW | 4,609 |
+
+   With the trips forced, Kiq/Kdrp hardly matter (rtall_d0q11: same within 1 kV).
+   Frequency still stays near 49.85 Hz until the forced separation (report 49.5 Hz at 80.18): item 3, unchanged.
+
+**Consequence for the design.** The network's voltage response to the report's loss sequence matches the report; the
+mismatch is in what triggers the trips. Two replay modes follow: (A) forced Table 3-1 sequence = fidelity check of
+the network response; (B) emergent relays, needed for the prevention studies, which require the regional voltage
+pattern to be fixed first (item 4 root cause).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

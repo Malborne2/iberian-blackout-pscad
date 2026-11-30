@@ -38,6 +38,12 @@ ap.add_argument("--agg", nargs="*", default=[])               # zone-aggregate O
                                                                # the Table 3-1 losses not carried by the 11 named plants (events 5a3,
                                                                # 5b2-4, 6a1/2/5/6/9, 8a, 8b), pro rata on the zone aggregates
 ap.add_argument("--oos-bus", default="FR")                    # angle measured from this bus to CE-West (MAD: the system angle)
+ap.add_argument("--rly-tt", type=float, default=0.0)            # S31 sec 51: trip delay of the named relays except Granada [s] (0 = make_replay's 0.1)
+ap.add_argument("--kiq-rt", type=float, default=1.0)            # S31 sec 51: Kiq multiplier from r = 76 s on (real-time part of the map; 1/tw = physical)
+ap.add_argument("--rly-dv", nargs="*", default=[])             # S31 sec 51: name=dV_kV overrides the relay offset (threshold = own pre-event bus V + dV)
+ap.add_argument("--report-times", action="store_true")
+ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
+                                                               # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
 ap.add_argument("--force3", action="store_true")               # event 3 (Granada, 12:32:57.22) forced: the local voltage rise
                                                                # of [FR] p.14 is not in the equivalent (S31 sec 37)              # S31 sec 37: relays, nuclear trips, ties, defence plans
 ap.add_argument("--extra", nargs="*", default=[]); ap.add_argument("--out"); ap.add_argument("--dt", type=float, default=0.001)
@@ -97,7 +103,15 @@ RLY = {"R1_Granada": (417.9, 409.0, 0.02), "R2_Badajoz4a": (435.0, 412.5, 0.1), 
        "R4_Badajoz5b1": (443.0, 412.5, 0.1), "R7_BadajozTS3": (447.7, 412.5, 0.1), "R6_Sevilla": (437.7, 413.5, 0.1),
        "R9_Cadiz": (248.2 / 220 * 400, 414.0, 0.1), "R8_Caceres": (444.3, 406.0, 0.1), "R5_Segovia": (436.5, 405.0, 0.1),
        "R10_Malaga": (448.6, 415.0, 0.1), "R11_Cuenca": (448.6, 413.0, 0.1)}
+RTIMES = {"R1_Granada": 57.22, "R2_Badajoz4a": 76.443, "R3_Badajoz4b": 76.82, "R5_Segovia": 77.368, "R4_Badajoz5b1": 77.52,
+          "R6_Sevilla": 77.78, "R7_BadajozTS3": 78.36, "R8_Caceres": 78.41, "R9_Cadiz": 78.68, "R10_Malaga": 78.846, "R11_Cuenca": 78.951}
+UNNAMED = [(77.547, 33.73), (77.94, 94.0), (77.975, 37.5), (78.02, 71.9), (78.102, 3.0), (78.22, 20.0), (78.54, 63.0), (78.63, 25.7),
+           (79.095, 150.0), (79.252, 364.0), (79.26, 70.0), (79.32, 0.71), (79.339, 11.17), (79.38, 6.21), (79.396, 509.0), (79.407, 63.3),
+           (79.92, 72.0), (79.951, 12.0), (79.96, 22.3), (79.973, 24.6)]
 RN = [r["name"] for r in C["res"]]; UN = [u["name"] for u in C["units"]]
+for nd_ in a.rly_dv:
+    n_, dv_ = nd_.split("="); RLY[n_] = (float(dv_), 0.0, RLY[n_][2])
+if a.rly_tt > 0: RLY = {k: (v[0], v[1], a.rly_tt if k != "R1_Granada" else v[2]) for k, v in RLY.items()}
 rly = {RN.index(k): v for k, v in RLY.items() if k in RN}; rbus = {i: bix[C["res"][i]["bus"]] for i in rly}
 rpre = {}; rvf = {}; rtim = {i: 0.0 for i in rly}; rtrip = {}
 # under-frequency stages (build_v2.py): pumps, Spanish / Portuguese LFDD (fractions of zone load), Morocco tie; 0.15 s delay
@@ -126,6 +140,8 @@ def cascade_step(x, t):
         for g_ in AGG: agg_pre.setdefault(g_["i"], []).append(V[bix[C["res"][g_["i"]]["bus"]]])
         return False
     if t < MT(0): return False
+    if a.kiq_rt != 1.0 and t >= MT(76.0) and not getattr(sm, "kiq_rt_done", False):
+        sm.Kiq = sm.Kiq * a.kiq_rt; sm.kiq_rt_done = True; casc.append((t, f"Kiq x {a.kiq_rt:g} from r 76 s (real-time part)"))
     if a.force3 and t >= MT(57.22) and RN.index("R1_Granada") not in rtrip:
         i3 = RN.index("R1_Granada"); sm.rfac[i3] = 0.0; rtrip[i3] = t; casc.append((t, "event 3 R1_Granada FORCED (12:32:57.22)"))
     for g_ in AGG:                                                      # zone-aggregate stages: trip a share of the plant
@@ -135,6 +151,16 @@ def cascade_step(x, t):
         if g_["tm"] >= g_["tt"]:
             g_["done"] = True; sm.rfac[i] = max(0.0, sm.rfac[i] - g_["sh"])
             casc.append((t, f"aggregate {RN[i]} stage +{g_['dv']:g} kV: -{g_['sh'] * C['res'][i]['mw']:.0f} MW ({V[b_]:.1f} kV)"))
+    if a.report_times:                                                  # Table 3-1 (SOURCES sec 4, [FR] p.120-123), report s after 12:32:00
+        for nm_, rr_ in RTIMES.items():
+            i_ = RN.index(nm_)
+            if i_ not in rtrip and t >= MT(rr_): sm.rfac[i_] = 0.0; rtrip[i_] = t; casc.append((t, f"relay {nm_} FORCED at report time {rr_}"))
+    if a.unnamed:
+        zi = [RN.index(z) for z in a.unnamed.split(",")]; zmw = np.array([C["res"][i]["mw"] for i in zi])
+        while UNNAMED and t >= MT(UNNAMED[0][0]):
+            rr_, mw_ = UNNAMED.pop(0)
+            for i_, m_ in zip(zi, zmw): sm.rfac[i_] = max(0.0, sm.rfac[i_] - mw_ * m_ / zmw.sum() / m_)
+            casc.append((t, f"Table 3-1 unnamed loss {mw_:g} MW at report {rr_} (pro rata on {len(zi)} zones)"))
     for i, (vt, vr, tt) in rly.items():
         if i in rtrip: continue
         thr = np.mean(rpre[i]) + (vt - vr); rvf[i] = rvf.get(i, V[rbus[i]]) + dt_ / 0.05 * (V[rbus[i]] - rvf.get(i, V[rbus[i]]))

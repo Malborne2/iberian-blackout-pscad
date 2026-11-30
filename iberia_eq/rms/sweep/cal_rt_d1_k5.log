@@ -1,0 +1,55 @@
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G4 N thermal Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G4 N thermal Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G5 N hydro Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G5 N hydro Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kiq: design 0.013 != case Kiq 0.005
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 32.735 s: frbrk open 
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\rms_sim.py:163: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 33.877 s (ValueError); run ended, series kept
+   23.450 s (r  57.25 s): event 3 R1_Granada FORCED (12:32:57.22)
+   25.810 s (r  69.05 s): aggregate A3_CAC stage +20 kV: -28 MW (425.6 kV)
+   27.200 s (r  76.00 s): Kiq x 0.2 from r 76 s (real-time part)
+   27.650 s (r  76.45 s): relay R2_Badajoz4a FORCED at report time 76.443
+   27.780 s (r  76.58 s): aggregate A2_BAD stage +20 kV: -28 MW (436.1 kV)
+   27.890 s (r  76.69 s): aggregate A4_SCE stage +20 kV: -72 MW (439.0 kV)
+   27.980 s (r  76.78 s): relay R3_Badajoz4b (439.8 > 437.3 kV)
+   28.000 s (r  76.80 s): aggregate A7b_SE_R12 stage +20 kV: -27 MW (430.3 kV)
+   28.130 s (r  76.93 s): aggregate A3_CAC stage +30 kV: -166 MW (437.1 kV)
+   28.150 s (r  76.95 s): relay R4_Badajoz5b1 (443.1 > 441.6 kV)
+   28.230 s (r  77.03 s): aggregate A2_BAD stage +30 kV: -166 MW (444.5 kV)
+   28.260 s (r  77.06 s): aggregate A1_WAN stage +20 kV: -34 MW (435.1 kV)
+   28.480 s (r  77.28 s): relay R7_BadajozTS3 (446.5 > 446.3 kV)
+   28.570 s (r  77.37 s): relay R5_Segovia FORCED at report time 77.368
+   28.980 s (r  77.78 s): relay R6_Sevilla FORCED at report time 77.78
+   29.610 s (r  78.41 s): relay R8_Caceres FORCED at report time 78.41
+   29.660 s (r  78.46 s): aggregate A4_SCE stage +30 kV: -431 MW (447.7 kV)
+   29.770 s (r  78.57 s): aggregate A5_GRA stage +20 kV: -26 MW (434.3 kV)
+   29.880 s (r  78.68 s): relay R9_Cadiz FORCED at report time 78.68
+   30.030 s (r  78.83 s): aggregate A1_WAN stage +30 kV: -205 MW (445.2 kV)
+   30.050 s (r  78.85 s): relay R10_Malaga FORCED at report time 78.846
+   30.160 s (r  78.96 s): relay R11_Cuenca FORCED at report time 78.951
+   30.390 s (r  79.19 s): pump M3 (49.8 Hz)
+   30.390 s (r  79.19 s): LFDD PT 49.8 Hz -0.055
+   32.140 s (r  80.94 s): aggregate A7b_SE_R12 stage +30 kV: -162 MW (439.1 kV)
+   32.500 s (r  81.30 s): pump M4 (49.7 Hz)
+   32.940 s (r  81.74 s): pump M5 (49.6 Hz)
+   33.060 s (r  81.86 s): pump M1 (49.5 Hz)
+   33.060 s (r  81.86 s): pump M2 (49.5 Hz)
+   33.060 s (r  81.86 s): pump M6 (49.5 Hz)
+   33.060 s (r  81.86 s): LFDD PT 49.5 Hz -0.098
+   33.100 s (r  81.90 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+rooftop PV tripped at the end: 556 MW
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_rt_d1_k5.npz

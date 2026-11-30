@@ -1,0 +1,4 @@
+tag      | 4a twin / PSCAD | group end twin / PSCAD | Segovia twin / PSCAD | named trips twin / PSCAD | PSCAD 49.5 Hz, import
+tt0.5_q13 |  79.97 /      - |  80.56 /      - |      - /      - |  3 /  - | not run
+tt0.5_q145 |  77.19 /      - |  79.67 /      - |      - /      - |  7 /  - | not run
+report   |  76.46 | 79.6 (8b, 19.97) | 79.? | 11 | 80.18, 4609 MW
