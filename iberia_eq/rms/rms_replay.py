@@ -56,6 +56,7 @@ ap.add_argument("--split", nargs="*", default=[])               # S31 sec 65: NE
                                                                # behind X (e.g. the three Badajoz substations of Table 3-3 instead of one BAD-TS)
 ap.add_argument("--oos-beats", type=int, default=1)             # S31 sec 66: slips before the trip ([FR] p.182-183 DRS: two beats); trip when the
                                                                # unwrapped angle reaches (beats - 1) x 360 + --oos degrees
+ap.add_argument("--qhold-t", type=float, default=0.0)          # S31 sec 67: QH / VH hold and Q-hold release time (PSCAD patch_qhold.py; 0 = at 5 s)
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -89,7 +90,7 @@ if a.load_beta > 0:                                             # keep Q at the 
     for e_ in C["expl"]:
         if e_["be"] > 0 and not e_["name"].endswith("MA"):
             e_["Q"] = e_["Q"] * C["Vlf"][C["buses"][e_["bus"]]] ** (e_["be"] - a.load_beta); e_["be"] = a.load_beta
-sm = Sim(C, a.dt); sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
+sm = Sim(C, a.dt); sm.TQH = a.qhold_t; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
 def rfg(t):

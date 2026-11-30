@@ -262,6 +262,7 @@ class Sim:
             e = (s.QH - Q) - s.Kdrp * (np.abs(Vt) - s.VH)
             dv = s.Kiq * e
             dx["DVR"] = np.where((x["DVR"] >= 0.15) & (dv > 0) | (x["DVR"] <= -0.15) & (dv < 0), 0.0, dv)
+            if t < getattr(s, "TQH", 0.0): dx["DVR"] = 0.0 * dv                     # S31 sec 67: Q-hold released at TQH
         g_ = (s.Kgov * (1 - x["w"]) - x["DPG"]) / s.Tgov
         dx["DPG"] = np.where((x["DPG"] >= s.GovLim) & (g_ > 0) | (x["DPG"] <= -0.3) & (g_ < 0), 0.0, g_)
         if not s.on.all():
@@ -290,6 +291,8 @@ class Sim:
             if not s.held and t >= T_L2N - 1e-12:
                 It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It)
                 s.PMH = x["PMf"].copy(); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.held = True
+            if getattr(s, "TQH", 0.0) > T_L2N and not getattr(s, "qheld", False) and t >= s.TQH - 1e-12:   # S31 sec 67 (patch_qhold.py)
+                It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.qheld = True
             if k % nrec == 0:
                 s.record(out, x, t, V)
                 s.Vcur = V                                                            # S31 sec 34: hooks see the bus voltages

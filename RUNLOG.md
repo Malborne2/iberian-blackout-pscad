@@ -3663,6 +3663,22 @@ v8p (same design): PSCAD 3-4 kV higher from 11 s on (BAD_TS 414.8 / 411.5 at 12 
 tie flow still swings slowly at 10-12 s (PFR 452 -> 341 -> 394 MW); the thresholds follow PSCAD's own level, so the
 offset largely cancels. Stage 2 v8s2 launched 12:26.
 
+### 67. v8 stage 1 against the twin: the Q-hold drifts during PSCAD's settle; fix (v10) launched (2026-11-30, agent: claude-main)
+
+v8 status at 12:30: stage 1 done, stage 2 running (about 6 min wall per simulated second; stage 3 follows). v8 has no
+out-of-step relay (BRKFR forced at 32.735); v9 and v10 have it (patch_oos).
+**Cause of PSCAD v8 sitting 3-4 kV above the twin before 12:32:00:** per unit, PSCAD's outer Q-loop DVR is already
++0.019 / +0.028 / +0.030 pu on three units at 12 s (SyncUnit(18), (3), (13); twin ~0.000-0.002) because QH = QOUT and
+VH = |Vt| are held at the 5 s rotor release (L2N) and the integrator is released then (RQ), while PSCAD's units are
+still settling (tie flow 452 -> 341 -> 394 MW at 9.5-12 s). The twin settles quietly, so its Q stays at QH.
+**Fix:** new `iberia_eq/pscad/patch_qhold.py` (SyncUnit definition: RQ compare X 5 -> 11.5; new time-sig + compare
+X 11.5 -> L2Q; the QH / VH sample-and-hold controls L2N -> L2Q); twin `rms_replay.py --qhold-t 11.5` / rms_sim TQH.
+Twin v10_a (v9 settings + --qhold-t 11.5, two-beat relay): 4a 77.76, group 77.96-78.52 s (more bunched than v9b_oos2),
+loss since 76 s at 79 / 79.62 s 2,844 / 4,286 MW (report 2,851 / 3,834), 90° 80.28 s, tie opens 82.15 s.
+**v10 launched** 12:35 (`BV8LOG=v10 python iberia_eq/pscad/build_v8.py --name v10 --cpu 18 --split --oos --qhold`;
+v8 chain + patch_split + patch_oos + patch_qhold) in parallel with v8 and v9. Also: `report_overlay.py` / 
+`cascade_events.py` stage joining (`--prefix s2,s1`) still to be fixed (the edit did not apply).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

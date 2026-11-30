@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=5.0)
-ap.add_argument("--twin"); a = ap.parse_args()
+ap.add_argument("--twin"); ap.add_argument("--prefix", help="earlier stages of a staged run, latest first, comma list (S31 sec 67)"); a = ap.parse_args()
 t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
 def RT(m): m = np.asarray(m, float); return np.where(m < a.t0 + 76 / a.tw, (m - a.t0) * a.tw, 76 + (m - a.t0 - 76 / a.tw))
 r = RT(t); ok = np.isfinite(r)
