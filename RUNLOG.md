@@ -3543,6 +3543,23 @@ rp6k_d1 / d2, restarts from the Kdrp 0 rp6k snapshot at 23 s; it does not hold f
 v8: the smooth drivers halve the swing in the twin, but the emergent 4a in PSCAD will still fire earlier than the
 twin predicts unless the twin's swing amplitude is calibrated to PSCAD (rp6n / rp6m give the reference).
 
+### 61. Twin vs PSCAD calibration on rp6n / rp6m: not the swing, the relay measurement and its reference (2026-11-30, agent: claude-main)
+
+Owner: calibrate the twin's swing to PSCAD (rp6n, rp6m), retune v8, then iterate the open points.
+- `iberia_eq/rms/swing_cmp.py rp6n=rp6n rp6m=rp6m` (0.4-0.8 Hz band, model time): the twin's swing is 21-48 % LARGER
+  than PSCAD's before 57 s and 11-20 % smaller after Granada (bus voltages; tie 0.57). Not the cause.
+- `iberia_eq/rms/drift_cmp_fig.py rp6n=rp6n rp6m=rp6m` -> `iberia_eq/pscad/figs/drift_cmp.png`: BAD_TS, SCE and GRA
+  agree within 1-3 kV up to r 68 s; the tie flow too. PSCAD's BAD_TS bus (PMU) is 431-432 kV when 4a trips at 68.59.
+- **PSCAD's 4a threshold is 437.4 kV**: make_replay took the pre-event voltage from the settle run v6i_b20s (414.9 kV
+  at BAD_TS), not from the replay run itself (rp6n BAD_TS at 12:32:00 411.8 kV); the twin uses its own run (411.1 ->
+  433.6 kV). **The PSCAD relay measures VDF** (plant POI voltage, Trel 0.05 s filter): it rides 1-2 kV above the bus
+  PMU value with a ripple up to +3 kV within 20 ms (433.8 / 436.1 kV max at r 68 against a 431.7 kV bus), which
+  carried it over its threshold on the r 68 peak. The twin relay sees the smooth positive-sequence bus voltage.
+- **Consequence:** the twin needs no damping change; PSCAD needs (1) relay thresholds from the replay run's own
+  pre-event voltages (two-stage: cold run to the snapshot, thresholds from its t0 - 1.5 .. t0 window, set value-only,
+  continue from the snapshot), and (2) a longer relay measurement filter (Trel 0.05 -> 0.15 s) so the ripple drops out.
+  The "twin about 0.8 s behind PSCAD" of sec 50 / 59 was not a general offset (it came from snapshot restarts).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
