@@ -3130,6 +3130,29 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **Launched:** rp6k_a20 (+20 / +30 kV, 2 % / 12 %, CPU 10) and rp6k_a25 (+25 / +35 kV, CPU 12), with rp6l (Kiq 0.011,
   cold).
 
+### 46. Aggregate-stage variants from the rp6k snapshot; rp6m = Kiq 0.011 + a20 stages launched (2026-11-30, agent: claude-main)
+- **rp6k_a25** (`batch_s31h.py --name rp6k_a25 --dv 25 35`, from rp6k 23.0 s):
+  - the aggregates now trip: summed RES ID·VD 11.18 pu at 75 s → 8.67–9.63 at 77–81.4 (rp6k: 10.9–11.7, no aggregate
+    trip);
+  - Cadiz 76.74 / Malaga 76.96 before the separation (report 78.7 / 78.8);
+  - **peak AC import 4,142 MW** (rp6k 3,529; report 4,609);
+  - 400 kV max 458–474 kV at 76–79 s (report 428–445);
+  - f < 49.5 / 49.0 / 48.0 at 82.71 / 83.23 / 84.62.
+- **rp6k_a20** (`--dv 20 30`):
+  - the aggregates trip before 75 s (9.23 pu);
+  - Malaga 72.12, Cadiz 72.45, **Cuenca 77.23 (report 78.95)**; A2_BAD full trip only at 84.69;
+  - **peak AC import 4,485 MW** (report 4,609);
+  - 400 kV max 452–484 kV at 76–79.6 s;
+  - f < 49.5 / 49.0 / 48.0 at 82.83 / 83.75 / 84.73;
+  - no emergent slip even at 4.5 GW: PSCAD's transfer limit is above the report's.
+- **Reading:**
+  - the a20 stages give the report's loss / import level;
+  - the cascade is still early (Kiq 0.013) and the voltages run 10–40 kV high after the trips;
+  - the frequency falls only after the forced separation.
+- **rp6m launched 03:20:** `batch_s31f.py --name rp6m --kiq 0.011 --agg 20:0.02:30:0.12 --cpu 10` (cold 36.5 s, snapshot
+  23.0 s). `batch_s31f.py` gets `--agg`.
+- **rp6l** (Kiq 0.011, agg 30 / 46) is still running.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
