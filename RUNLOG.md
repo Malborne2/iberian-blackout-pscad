@@ -3228,6 +3228,45 @@ tuned under the compression (Kiq 0.013 vs twin real-time 0.0022–0.0025, Kdrp, 
 estimates. PLAN.md §7 item L1 (deferred, owner): calibrate a real-time replay (tw = 1) later; until then every change to
 a timing value updates the ledger in the same commit.
 
+### 50. Twin against PSCAD on the cascade; Kiq is a cliff set by the 0.6 Hz swing; batch rp6o/p/q (2026-11-30, agent: claude-main)
+
+**Twin check** (`iberia_eq/rms/twin_cascade_cal.py --run`, log `iberia_eq/rms/cal_twin_cascade.txt`, twin logs
+`rms/sweep/cal_<tag>.log/.npz`; figure `iberia_eq/rms/twin_vs_pscad_cascade_fig.py rp6k rp6k_d1 rp6k_d2` ->
+`iberia_eq/pscad/figs/twin_vs_pscad_cascade.png`). Twin replay with the PSCAD runs' settings (design v6j, --uset
+Kiq/Kdrp on G1-G7, --agg on the six southern aggregates, --cascade --force3):
+
+| run (Kiq, Kdrp, stages) | 4a twin / PSCAD | group end twin / PSCAD |
+|---|---|---|
+| rp6k (0.013, 0, +30/+46) | 76.88 / 68.08 | 79.47 / 83.52 |
+| rp6m (0.011, 0, +20/+30) | 79.63 / 68.87 | 80.15 / 82.60 |
+| rp6k_d1 (0.013, 1; PSCAD droop from 23 s) | 78.27 / 77.49 | 80.73 / 78.21 |
+| rp6k_d2 (0.013, 2; PSCAD droop from 23 s) | 79.81 / 78.87 | 80.45 / 79.56 |
+
+- With droop (Kdrp >= 1) the twin follows PSCAD: 400 kV maximum within about 2 kV before the cascade, same peak import
+  (about 4.5 GW), 4a about 0.8-0.9 s later than PSCAD, overshoot after the group about 470 kV (PSCAD 477-494, report
+  447-463). Usable for design with that offset; the overshoot is a property of the design, not of PSCAD.
+- Without droop (Kdrp 0) the two disagree (PSCAD's voltage creeps to 465 kV from r 68; the twin does not). Not used.
+
+**Twin sweeps** (`twin_cascade_cal.py --run --only --case tag:Kiq:Kdrp:20:0.02:30:0.12`; `rms/cal_twin_sweep1.txt`,
+`cal_twin_sweep2.txt`), 4a in the twin: Kdrp 0.25 / 0.5 / 0.75 (Kiq 0.013): 77.85 / 77.93 / 78.01; Kdrp 1:
+Kiq 0.0135 / 0.014 / 0.0145 / 0.015 / 0.016 / 0.020: 78.00 / 77.95 / 76.80 / 64.60 / 63.95 / 62.85; Kdrp 0.5:
+Kiq 0.0135 / 0.014: 76.83 / 64.60.
+- **Cause of the cliff:** Badajoz reaches its 4a threshold only on peaks of the 0.6 Hz inter-area swing. Before
+  r 76 the 5x compression stretches its period to 8-9 report s (Badajoz peaks at r 60.2, 64.4, 69.1, 76.2, 77.7 in
+  the twin; the 69.1 peak sits 0.9 kV under the threshold). The timing is quantised to those peaks. Recorded in
+  `iberia_eq/REPLAY_TIMING_PARAMS.md` (an argument for PLAN §7 L1).
+- The twin is conservative on that mode (S31 earlier), which explains why PSCAD crosses about one peak earlier.
+
+**Overshoot:** the RES carry about 2.9 Gvar absorption at 19.2 GW (Q/P 0.15, inside the sourced 0.98 inductive band,
+SOURCES [CA] p.112, [NX]); losing about 3 GW in 0.7 s removes about 0.45 Gvar of absorption at once. The loads already
+use [FR] Table 4-23 coefficients. Leading hypothesis: the model's group trips in one 0.7 s block (report: staircase
+76.5-79.6 s), so the voltage step is larger. Open.
+
+**Batch launched 06:59** (`batch_s31f.py --name <n> --kiq <q> --kdrp <d> --agg 20:0.02:30:0.12 --cpu <c>`, cold
+36.5 s, snapshot 23.0 s): rp6o Kiq 0.0135 / Kdrp 0.5 (CPU 10), rp6p 0.014 / 1 (CPU 14), rp6q 0.0145 / 1 (CPU 16).
+They bracket the cliff; twin predictions 4a 76.8 / 78.0 / 76.8 s (PSCAD expected about one swing peak earlier).
+rp6n (0.013 / 1) still running.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

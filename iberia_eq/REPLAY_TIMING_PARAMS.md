@@ -64,6 +64,12 @@ behaviour differs.
 | RES relay thresholds | own pre-event bus V + report ΔV | pre-event V is read from the settle run over `--pre` (10–11.4 s at t0 12): window stays before t0 | S30 §17, S31 §39 | `make_replay.py --pre` |
 | rooftop PV band | +7 … +19 kV above the held reference | unchanged | S31 §33 | `patch_drivers.py --pv-dv0 --pv-width` |
 
+**Cascade start is quantised by the 0.6 Hz inter-area mode (S31 §50).** The Badajoz voltage reaches the 4a threshold
+only on a peak of the 0.6 Hz swing. Before r = 76 s the compression stretches its period to about 8–9 report seconds
+(peaks near r 60, 64, 69, 76–77), after 76 s it is 1.7 s. So Kiq does not move 4a smoothly: twin 4a = 78.0 / 76.8 / 64 s
+for Kiq 0.014 / 0.0145 / 0.015 (Kdrp 1). At tw = 1 the peaks are 1.7 s apart everywhere and the cascade timing becomes a
+far finer function of Kiq; this is a reason to do L1.
+
 Why Kiq changes: the Q-hold integrator drifts the conventional units' Q in model seconds; the pre-event minute lasts
 76/5 = 15.2 model seconds at tw 5 but 76 s at tw 1, so the same voltage rise needs about 1/5 of the gain.
 
