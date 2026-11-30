@@ -44,6 +44,7 @@ ap.add_argument("--rly-dv", nargs="*", default=[])             # S31 sec 51: nam
 ap.add_argument("--kpf-scale", type=float, default=1.0)         # S31 sec 53: RES Q/P x this (study; [FR] p.126 evacuation-bay Q/P 0.26-0.46 vs model ~0.14)
 ap.add_argument("--dg-ramp", type=float, default=0.0)           # S31 sec 53: spread the --dg step over this many report s from 12:32:00 (0 = step)
 ap.add_argument("--e2-ramp", type=float, default=0.0)           # S31 sec 53: each event 2a/2b MW step becomes a ramp of this many report s (0 = step)
+ap.add_argument("--kiq-rt-units", default="")                  # S31 sec 55: comma list of units the --kiq-rt multiplier applies to (empty = all)
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -148,7 +149,8 @@ def cascade_step(x, t):
         return False
     if t < MT(0): return False
     if a.kiq_rt != 1.0 and t >= MT(76.0) and not getattr(sm, "kiq_rt_done", False):
-        sm.Kiq = sm.Kiq * a.kiq_rt; sm.kiq_rt_done = True; casc.append((t, f"Kiq x {a.kiq_rt:g} from r 76 s (real-time part)"))
+        kmul = np.ones_like(sm.Kiq) if not a.kiq_rt_units else np.array([a.kiq_rt if u["name"] in a.kiq_rt_units.replace("_", " ").split(",") else 1.0 for u in C["units"]][:len(sm.Kiq)])
+        sm.Kiq = sm.Kiq * (kmul if a.kiq_rt_units else a.kiq_rt); sm.kiq_rt_done = True; casc.append((t, f"Kiq x {a.kiq_rt:g} from r 76 s (real-time part)"))
     if a.force3 and t >= MT(57.22) and RN.index("R1_Granada") not in rtrip:
         i3 = RN.index("R1_Granada"); sm.rfac[i3] = 0.0; rtrip[i3] = t; casc.append((t, "event 3 R1_Granada FORCED (12:32:57.22)"))
     for g_ in AGG:                                                      # zone-aggregate stages: trip a share of the plant

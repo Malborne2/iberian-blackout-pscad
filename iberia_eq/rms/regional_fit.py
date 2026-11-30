@@ -19,3 +19,20 @@ for tag in sys.argv[1:]:
     pre = [x for rr, x, _ in e if rr < 76]; post = [x for rr, x, _ in e if rr >= 76]
     print(f"{tag:16s} rms pre-76 {np.sqrt(np.mean(np.square(pre))):5.1f} kV, post {np.sqrt(np.mean(np.square(post))):5.1f} kV | "
           + " ".join(f"{lab.split()[0][:7]}{rr:.0f}:{x:+.0f}" for rr, x, lab in e))
+# figure (S31 sec 54): zone voltages of the given runs with the report anchors, one panel per zone
+if len(sys.argv) > 1:
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    Z = ["BAD-TS", "CAC", "VAL", "WAN-TS", "GRA", "CYL"]; fig, ax = plt.subplots(3, 2, figsize=(13, 11), sharex=True); ax = ax.ravel()
+    for tag in sys.argv[1:]:
+        d = np.load(os.path.join(HERE, "sweep", f"cal_{tag}.npz"), allow_pickle=True); t = d["t"]; r = np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2)); bl = list(d["buses"])
+        ok = np.cumprod(np.all(np.abs(d["V"]) < 800, axis=1)).astype(bool)
+        for x, z in zip(ax, Z): x.plot(r[ok], d["V"][ok, bl.index(z)], lw=1.1, label=tag)
+    PRE = {"BAD-TS": 412.5, "CAC": 406.0, "VAL": 413.0, "WAN-TS": 413.5, "GRA": 409.0, "CYL": 405.0}
+    for x, z in zip(ax, Z):
+        x.plot([0], [PRE[z]], "ks", ms=6, label="Fig 2-4 SCADA 12:32:00")
+        for b, rr, ref, lab in A:
+            if b == z: x.plot([rr], [ref], "r*", ms=12); x.annotate(lab, (rr, ref), fontsize=7, xytext=(-60, 6), textcoords="offset points")
+        x.set_title(z, fontsize=9); x.grid(alpha=0.3); x.set_xlim(-2, 82); x.set_ylim(400, 470)
+    ax[0].legend(fontsize=7); ax[-1].set_xlabel("report time [s]"); ax[-2].set_xlabel("report time [s]")
+    fig.suptitle("Zone 400 kV voltages (twin, report's loss sequence forced) against the report's local voltages (red stars)")
+    out = os.path.join(HERE, "..", "pscad", "figs", "regional_fit.png"); fig.tight_layout(); fig.savefig(out, dpi=95); print(out)

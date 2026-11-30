@@ -3384,6 +3384,28 @@ was flat against voltage. If the southern units absorb as little as Fig 4-2 says
 roughly 0.5 Gvar over the minute that the real system had (candidates: stronger voltage dependence of load Q / DSO
 networks, less capacitive V^2 surplus in the equivalent, absorption in Portugal / France). Open design question.
 
+### 55. Mode B: unit roles after 76 s; the Badajoz/SCE voltage spread remains (2026-11-30, agent: claude-main)
+
+`rms_replay.py --kiq-rt-units <list>` (names with "_" for spaces): the --kiq-rt multiplier on chosen units only.
+Forced sequence, smooth drivers, Kiq 0.020 (G1/G6/G7 0.025 before 76 s); `regional_fit.py`, `rt_summary.py`;
+figure `iberia_eq/pscad/figs/regional_fit.png` (rtall_d1, rtall_s0.025, rt_g67x20, rt_noG1x20).
+
+| fast Q-hold after 76 s (x20 / x50) on | rms local error pre / post | 400 kV max at 77 / 78 / 79 | RES lost since 76 at 78 s |
+|---|---|---|---|
+| none (rtall_s0.025) | 3.6 / 11.5 kV | 444.7 / 445.9 / 450.7 | 1,557 MW |
+| G6 + G7 x20 | 3.6 / 7.4 | 448.0 / 458.4 / 462.1 | 2,424 |
+| G6 + G7 x50 | 3.6 / 7.1 | 455.4 / 454.2 / 471.4 | 2,419 |
+| all except G1 Almaraz x20 | 3.6 / 6.2 | 449.4 / 460.5 / 466.9 | 2,420 |
+| all x20 (rtall_q20_rt20) | 4.2 / 6.4 | 447.4 / 460.3 / 466.6 | 1,879 |
+| report | — | 442.5 / 451.4 ([FR] p.123) | 1,658 |
+
+Units holding Q after 76 s bring the outer zones (Cuenca, Sevilla, Cádiz, Málaga) to the report's local voltages, but
+the system maximum (SCE / BAD zone) then exceeds [FR] p.123 by 7-15 kV and the armed relays trip early. In every
+variant SCE/BAD sit 10-15 kV above the other southern zones; the report's local trip voltages lie within about 5 kV.
+The remaining lever is local to SCE/BAD: [FR] p.126 gives the evacuation-bay absorption there as Q/P 0.26-0.28
+(Badajoz TS1 165 Mvar / 582 MW, TS2 38 / 145) against the model's 0.135 everywhere ([FR] Fig 4-2 average for South
+Spain). A zone-specific Q/P needs a re-solved pre-event state (pp_v2 option), not a twin override (sec 53 item 5).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
