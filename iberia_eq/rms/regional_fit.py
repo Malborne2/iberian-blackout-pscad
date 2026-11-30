@@ -14,7 +14,7 @@ A = [("BAD-TS", 57, 424.0, "San Serván 57 s"), ("BAD-TS", 70, 434.0, "Badajoz S
      ("VAL", 78.95, 448.6, "Cuenca trip"), ("WAN-TS", 77.78, 437.7, "Sevilla trip"), ("WAN-TS", 78.68, 248.2 / 220 * 400, "Cádiz trip"),
      ("GRA", 57.2, 417.9, "Granada trip"), ("GRA", 78.85, 448.6, "Málaga trip"), ("CYL", 77.37, 436.5, "Segovia trip")]
 for tag in sys.argv[1:]:
-    d = np.load(os.path.join(HERE, "sweep", f"cal_{tag}.npz"), allow_pickle=True); t = d["t"]; r = np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2)); bl = list(d["buses"])
+    d = np.load(os.path.join(HERE, "sweep", f"cal_{tag}.npz"), allow_pickle=True); t = d["t"]; r = (t - 12 if t[-1] > 50 else np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2))); bl = list(d["buses"])
     e = [(rr, d["V"][np.argmin(abs(r - rr)), bl.index(b)] - ref, lab) for b, rr, ref, lab in A]
     pre = [x for rr, x, _ in e if rr < 76]; post = [x for rr, x, _ in e if rr >= 76]
     print(f"{tag:16s} rms pre-76 {np.sqrt(np.mean(np.square(pre))):5.1f} kV, post {np.sqrt(np.mean(np.square(post))):5.1f} kV | "
@@ -24,7 +24,7 @@ if len(sys.argv) > 1:
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     Z = ["BAD-TS", "CAC", "VAL", "WAN-TS", "GRA", "CYL"]; fig, ax = plt.subplots(3, 2, figsize=(13, 11), sharex=True); ax = ax.ravel()
     for tag in sys.argv[1:]:
-        d = np.load(os.path.join(HERE, "sweep", f"cal_{tag}.npz"), allow_pickle=True); t = d["t"]; r = np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2)); bl = list(d["buses"])
+        d = np.load(os.path.join(HERE, "sweep", f"cal_{tag}.npz"), allow_pickle=True); t = d["t"]; r = (t - 12 if t[-1] > 50 else np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2))); bl = list(d["buses"])
         ok = np.cumprod(np.all(np.abs(d["V"]) < 800, axis=1)).astype(bool)
         for x, z in zip(ax, Z): x.plot(r[ok], d["V"][ok, bl.index(z)], lw=1.1, label=tag)
     PRE = {"BAD-TS": 412.5, "CAC": 406.0, "VAL": 413.0, "WAN-TS": 413.5, "GRA": 409.0, "CYL": 405.0}

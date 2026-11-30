@@ -4,7 +4,7 @@ usage: python iberia_eq\rms\slip_summary.py <tag> ..."""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 for tg in sys.argv[1:]:
-    d = np.load(os.path.join(HERE, "sweep", f"cal_{tg}.npz"), allow_pickle=True); t = d["t"]; r = np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2))
+    d = np.load(os.path.join(HERE, "sweep", f"cal_{tg}.npz"), allow_pickle=True); t = d["t"]; r = (t - 12 if t[-1] > 50 else np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2)))
     bl = [str(b) for b in d["buses"]]; ul = [str(u) for u in d["units"]]; ok = np.cumprod(np.all(np.abs(d["V"]) < 800, axis=1)).astype(bool)
     ib = [i for i, u in enumerate(ul) if not u.startswith(("CE", "Morocco"))]; f = 50 * d["w"][:, ib].mean(1)
     a = np.unwrap(np.deg2rad(d["A"][:, bl.index("MAD")] - d["A"][:, bl.index("CEW")])) * 180 / np.pi

@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.argv_ = sys.argv; sys.arg
 import regional_fit as RF
 A = RF.A
 for tg in sys.argv_[1:]:
-    d = np.load(os.path.join(HERE, "sweep", f"cal_{tg}.npz"), allow_pickle=True); t = d["t"]; r = np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2)); bl = list(d["buses"])
+    d = np.load(os.path.join(HERE, "sweep", f"cal_{tg}.npz"), allow_pickle=True); t = d["t"]; r = (t - 12 if t[-1] > 50 else np.where(t < 27.2, (t - 12) * 5, 76 + (t - 27.2))); bl = list(d["buses"])
     e = [(rr, d["V"][np.argmin(abs(r - rr)), bl.index(b)] - ref) for b, rr, ref, lab in A]
     pre = np.sqrt(np.mean([x ** 2 for rr, x in e if rr < 76])); post = np.sqrt(np.mean([x ** 2 for rr, x in e if rr >= 76]))
     ul = [str(u) for u in d["units"]]; ix = [ul.index(u) for u in ("G1 Almaraz II", "G6 SW CCGT", "G7 E CCGT")]; q60 = -d["Q"][np.argmin(abs(r - 60)), ix].sum()

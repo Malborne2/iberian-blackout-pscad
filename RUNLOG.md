@@ -3805,6 +3805,40 @@ Owner: remove old run outputs that are no longer needed. C: free space 22 GB -> 
   .pscx, snapshots and compiled files kept. s29, lt6 and _old_cases untouched.
 The deleted runs' numbers and figures are in RUNLOG and figs/; rerunning an analysis script on them needs a rerun.
 
+### 75. Real-time (tw = 1) replay: twin fit and PSCAD v11 launched; pre-event voltage-maximum study (2026-11-30, agent: claude-main)
+
+**Real-time twin** (PLAN §7 L1; `sh iberia_eq/rms/rt2.sh <tag> <G1> <G6=G7> <KQ> <kiq-rt> "<extra>"`, `--tw 1 --tend 96.5`):
+- 5x Q-hold gains divided by 5 (rt1, `rt1.sh`) make the cascade start at r 55-57: in real time the Q-hold loop
+  reaches its target, so the gains do not scale by 1/5. Fitted factor 0.3 on the /5 values (rt1f sweep).
+- rt2 sweep of the G1 dial (0.0025 / 0.0032 / 0.004 / 0.005 / 0.0065). Chosen rt2_0.0032 (G6 = G7 0.0216, others
+  0.00216, kiq-rt 333): 4a 76.46, 4b 76.73, 5b1 76.89 s; peak import 4,591 MW; 90 deg 80.31 s; f 49.5 / 49.0 / 48.0 at
+  80.84 / 81.26 / 83.09 s. Logs `iberia_eq/rms/sweep/cal_rt1*_*.log`, `cal_rt2_*.log`.
+- REPLAY_TIMING_PARAMS.md to update: real-time Kiq = 5x value x 0.3 / 5 (twin), PSCAD = twin / 1.8.
+
+**PSCAD v11** = v10 design in real time: `python iberia_eq\pscad\build_rt.py --name v11 --cpu 12` (background, log
+`iberia_eq/pscad/build_v11.log`). PSCAD Kiq = twin / 1.8: G1 0.00178, G6 / G7 0.012, others 0.0012; after r 76 as v10.
+Stages: v11a cold 0 -> 12.05 s (snapshot 12.0), v11b 12 -> 88.05 s (snapshot 88.0), v11c 88 -> 96.5 s. Running; result to follow.
+
+**Pre-event 400 kV maximum** (calibrated 5x twin, relays off; `VMX="<opts>" sh iberia_eq/rms/vmax5.sh <tag> "<uset2>"`,
+summary `python iberia_eq/rms/vmax_summary.py iberia_eq/rms/sweep/cal_vm_*.npz`). Target: below 435 kV before r 76
+([FR] p.126); Fig 3-7a rise 409.7 -> 427.8 kV (+18) over r 0-76. The twin's r 0 value 417 kV matches the Fig 2-4 SCADA
+south (Cabra 418, Guadame 417), so the r 0 offset to the digitised line is a measurement-set difference, not a model error.
+
+| case | max r < 76 (bus) | rise r 0 -> 76 |
+|---|---|---|
+| base (β 6) | 441.7 (SCE) | +24.5 |
+| E2 SCE KA 10 | 435.9 (SCE) | +18.5 |
+| E2 SCE KA 20 | 432.7 (BAD) | |
+| E2 SCE KA 80 | 429.1 | |
+| SW embedded all KA 20 | 429.5 (VAL) | +11.5 |
+| load β 8 | 436.2 (SCE) | +19.0 |
+| β 8 + E2 SCE KA 10 | 431.9 (SCE) | +14.5 |
+| Table 3-1 scale 1.0 | 441.7 (no effect before r 76) | |
+
+- [FR] lists no reactor or line manoeuvre after 11:43 (p.32-33 table), so the extra rise is not an operator action.
+- β 8 alone gives the report's rise (+19 vs +18) and a max of 436 kV; it is a fitted [inf] value. Its effect on the
+  real-time cascade (4a timing, tie, frequency) is not yet checked (the rt2 β 7 / β 8 runs were stopped unfinished).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
