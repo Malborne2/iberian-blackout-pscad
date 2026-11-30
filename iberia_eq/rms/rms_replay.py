@@ -58,6 +58,8 @@ ap.add_argument("--oos-beats", type=int, default=1)             # S31 sec 66: sl
                                                                # unwrapped angle reaches (beats - 1) x 360 + --oos degrees
 ap.add_argument("--qhold-t", type=float, default=0.0)          # S31 sec 67: QH / VH hold and Q-hold release time (PSCAD patch_qhold.py; 0 = at 5 s)
 ap.add_argument("--rtimes", default="")                         # S31 sec 70: name=r,... overrides the forced trip times of --report-times (e.g. a PSCAD run's)
+ap.add_argument("--rly-trel", type=float, default=0.05)         # S31 sec 73: relay measurement filter [s] (PSCAD v9/v10 Trel 0.15)
+ap.add_argument("--rly-abs", nargs="*", default=[])            # S31 sec 73: name=kV absolute relay thresholds (e.g. a PSCAD run's Vt1 x 400)
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -157,6 +159,7 @@ if a.rly_tt > 0: RLY = {k: (v[0], v[1], a.rly_tt if k != "R1_Granada" else v[2])
 rly = {RN.index(k): v for k, v in RLY.items() if k in RN}; rbus = {i: bix[C["res"][i]["bus"]] for i in rly}
 for nb_ in a.rly_bus:
     n_, b_ = nb_.split("="); rbus[RN.index(n_)] = list(C["buses"]).index(b_)
+RABS = {RN.index(nk.split("=")[0]): float(nk.split("=")[1]) for nk in a.rly_abs}
 rpre = {}; rvf = {}; rtim = {i: 0.0 for i in rly}; rtrip = {}
 # under-frequency stages (build_v2.py): pumps, Spanish / Portuguese LFDD (fractions of zone load), Morocco tie; 0.15 s delay
 UFP = {"M1": 49.5, "M2": 49.5, "M3": 49.8, "M4": 49.7, "M5": 49.6, "M6": 49.5, "M7": 49.3}
@@ -209,7 +212,7 @@ def cascade_step(x, t):
             casc.append((t, f"Table 3-1 unnamed loss {mw_:g} MW at report {rr_} (pro rata on {len(zi)} zones)"))
     for i, (vt, vr, tt) in rly.items():
         if i in rtrip: continue
-        thr = np.mean(rpre[i]) + (vt - vr); rvf[i] = rvf.get(i, V[rbus[i]]) + dt_ / 0.05 * (V[rbus[i]] - rvf.get(i, V[rbus[i]]))
+        thr = RABS[i] if i in RABS else np.mean(rpre[i]) + (vt - vr); rvf[i] = rvf.get(i, V[rbus[i]]) + dt_ / a.rly_trel * (V[rbus[i]] - rvf.get(i, V[rbus[i]]))
         rtim[i] = rtim[i] + dt_ if rvf[i] > thr else 0.0
         if rtim[i] >= tt:
             sm.rfac[i] = 0.0; rtrip[i] = t; casc.append((t, f"relay {RN[i]} ({rvf[i]:.1f} > {thr:.1f} kV)"))

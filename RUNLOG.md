@@ -3770,6 +3770,31 @@ The hold fix moves the pre-event state toward the twin (sec 69: within 1-2 kV fr
 (4a 77.57; twin v10_a 77.76 s); import, separation and 49.5 Hz move toward the report; the 400 kV maximum is unchanged
 (10-24 kV high). Both v9 and v10 are emergent apart from Granada.
 
+### 73. Relay audit of the v10 case; the twin calibrated against PSCAD v10 (2026-11-30, agent: claude-main)
+
+**Relay audit** (new `iberia_eq/pscad/scan_relays.py --pscx C:\PSCAD_work102.pscx`, 0 flags): the ten named RES
+relays MeasSide 0, Trel 0.15 s, Tt1 0.1 s, Vt1 1.0586-1.1278 pu; Granada relay parked (Vt1 1.5, Tforce 23.444); all
+ten zone aggregates parked (Vt 1.5, shares 0); under-frequency stages: pumps M1-M7 (49.5 / 49.5 / 49.8 / 49.7 / 49.6 /
+49.5 / 49.3 Hz), Spanish LFDD (49.3 ... 48.0 Hz on F_MAD), Portuguese (on F_PT_N), all 0.15 s; Morocco 49.4 Hz / 0.05 s;
+out-of-step phasediff(V_MAD, V_CEW) > 120° (both signs), latch 0.02 s; BRKFR time trip parked (1000); HVDC block
+35.160; E2 steps parked; 36 Table 3-1 steps (UN*); nuclear Ttrip 33.902 / 34.715 / 34.790; SyncUnit Q-hold release
+11.5 s (L2Q). Differences to the twin found: (1) the twin's relay filter was 0.05 s (PSCAD Trel 0.15 s): new
+`rms_replay.py --rly-trel`; (2) UF stages: PSCAD measures a bus frequency (pump station / F_MAD / F_PT_N) with an
+integrating 0.15 s latch, the twin the Iberian machine mean with a resetting 0.15 s timer (same before the separation;
+kept). G8 / embedded units use the same case values (Kiq 0.005; G8 Kdrp 4) in both tools.
+**Twin against PSCAD v10, same form** (v10p: `v8p.sh` + `--split ... --qhold-t 11.5 --rly-trel 0.15`, OOS single slip):
+4a 77.79 (PSCAD 77.57), tie 80.73 (80.79), f < 49.5 / 49.0 80.78 / 81.18 (80.82 / 81.22), import 4,677 (4,649); the twin's
+voltages 2-4 kV low in the south from r 50 on (north equal) and 4-9 kV low at the 400 kV maximum.
+**Calibration:** one factor k on all Q-hold gains (Kiq x k, `KQ=` and `--unit-kiq`), fitted to v10's zone voltages at
+r 30-75 with the relays off (`kc_*`): rms 2.34 / 1.69 / 1.32 / 1.37 kV for k 1.0 / 1.3 / 1.6 / 2.0 -> **k = 1.8**. With
+PSCAD's own thresholds (new `--rly-abs name=kV`, v10's Vt1 x 400) and measuring points (Segovia on CYL, Cuenca on VAL):
+**v10cal**: 4a / 4b / 5b1 / TS3 77.81 / 78.03 / 78.15 / 78.33 (PSCAD 77.57 / 77.77 / 77.92 / 78.25); Sevilla / Cáceres /
+Cádiz / Cuenca / Segovia 78.21-78.43 (PSCAD 79.08-79.56: the twin's second group 0.8-1.1 s early); Málaga 79.66 (79.20);
+tie 80.78 (80.79); f < 49.5 / 49.0 / 48.0 80.81 / 81.17 / 82.84 (80.82 / 81.22 / 83.32); 400 kV max 442.5 / 450.7 / 450.9 /
+463.7 kV at 77 / 78 / 79 / 79.62 (441.4 / 453.7 / 455.3 / 469.2); import 4,773 (4,649).
+**Use:** the calibrated twin (k 1.8; thresholds from the run's own pre-event window as PSCAD does) for the next
+iterations; its second-group trips are about 1 s early against PSCAD.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
