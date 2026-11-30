@@ -3204,7 +3204,7 @@ with the [CA] 4,609 MW import peak. Model RES generation lost = sum of RES_Plant
 plants by their TRIP signal (= T_<name>) and the rest by VD against the POI bus voltage (20 of 21 mapped). `--prefix
 rp6k` takes the part before the 23.0 s snapshot from the cold run (same build). Fig 3-5's `P_exchange_MW` (4.1 → 3.2
 GW) is not the France AC tie and is not drawn.
-- Command: `python iberia_eq\pscadeport_overlay.py rp6k_d2 --t0 12 --prefix rp6k` (and `--xlim 0 86`); outputs
+- Command: `python iberia_eq/pscad/report_overlay.py rp6k_d2 --t0 12 --prefix rp6k` (and `--xlim 0 86`); outputs
   `iberia_eq/pscad/figs/overlay_rp6k_d2.png`, `overlay_rp6k_d2_full.png`.
 - Reading: pre-event minute on the report (accumulated loss 500 → 900 MW, Vmax 410 → 428 kV, model 5–10 kV high on
   the 400 kV maximum before 57 s); the cascade group 2.4 s late (4a 78.87 vs 76.46) and in one step instead of the
