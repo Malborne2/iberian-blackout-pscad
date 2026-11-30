@@ -3560,6 +3560,24 @@ Owner: calibrate the twin's swing to PSCAD (rp6n, rp6m), retune v8, then iterate
   continue from the snapshot), and (2) a longer relay measurement filter (Trel 0.05 -> 0.15 s) so the ripple drops out.
   The "twin about 0.8 s behind PSCAD" of sec 50 / 59 was not a general offset (it came from snapshot restarts).
 
+### 62. v8 retune without the assumed offset; two structural limits of the compressed, lumped replay (2026-11-30, agent: claude-main)
+
+`v8.sh v8e_<G1>_<dv4a>` (Granada forced, 4a by its relay with offset dv4a): G1 0.043 / 0.046 with dv4a 21.0 / 21.8 kV
+(Table 3-3 4a range 432.6-437.3 kV = 20.1-24.8 kV above 412.5): 4a at 73.55 / 74.45 / 73.30 / 74.10 s; with dv 22.5
+(sec 59) 77.24 / 77.17 s. 4a lands only near 74.5 or 77.2 s, never 76.44 s.
+1. **Swing quantisation from the 5x compression.** Granada's 355 MW step at 57.22 s excites the 0.6 Hz mode; under the
+   5x map one model-second is five report seconds, so its peaks fall about 8.6 report s apart (about 60, 68.6, 77.2 s)
+   and persist through the minute. In real time the swing would decay within a few report seconds. A trigger that
+   needs a voltage peak (4a, with the plateau 434 -> 435 kV in the report) can only fire on those peaks. This is an
+   artefact of the compression; PLAN §7 L1 (real-time replay) removes it. Kept: G1 0.043, dv4a 22.5 (4a 77.24 s).
+2. **One Badajoz node.** 4a, 4b, 5b1 and TS3 are separate substations (TS1/TS2/TS3-Badajoz) lumped into BAD-TS; after
+   4a + 4b the shared node lifts all four above their thresholds within 0.5 s (report 76.44-78.36 s). The lumping, not
+   a parameter, sets that bunching.
+**Remaining twin levers for the open points are exhausted at this structure:** SCE 1-4 kV over 435 kV before 76 s
+(SCE has no unit and no further sourced absorption; Almaraz holding Q raises it), Almaraz Q (needed as the 4a dial),
+spread (lumping). **For PSCAD v8:** v8b settings + relay thresholds from the run's own pre-event voltages + Trel 0.15 s
+(sec 61).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
