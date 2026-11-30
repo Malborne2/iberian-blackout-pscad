@@ -3839,6 +3839,29 @@ south (Cabra 418, Guadame 417), so the r 0 offset to the digitised line is a mea
 - β 8 alone gives the report's rise (+19 vs +18) and a max of 436 kV; it is a fitted [inf] value. Its effect on the
   real-time cascade (4a timing, tie, frequency) is not yet checked (the rt2 β 7 / β 8 runs were stopped unfinished).
 
+### 76. Load β against the real-time cascade (2026-11-30, agent: claude-main)
+
+Real-time twin, gains of rt2_0.0032; `sh iberia_eq/rms/rt2.sh rt2_b7 0.0032 0.0216 0.00216 333 "--load-beta 7.0"`, same
+with 8.0, and `USET2="E2_SW_embedded_SCE=KA=10" sh rt2.sh rt2_b8s10 ... "--load-beta 8.0"` (`v8p.sh` now passes
+`USET2` to `twin_cascade_cal.py --uset2`; a `--uset` in the extra options would replace the unit Kiq settings).
+Summary: `python iberia_eq/rms/rt_summary.py <tags>`, `vmax_summary.py`; figure `python iberia_eq/rms/vmax_rt_fig.py
+rt2_0.0032 rt2_b7 rt2_b8 rt2_b8s10` -> `iberia_eq/pscad/figs/vmax_rt_beta.png`.
+
+| case | max r < 76 | 4a | last named trip | out-of-step | loss since 76 at 79 / 79.62 | import peak |
+|---|---|---|---|---|---|---|
+| β 6 (rt2_0.0032) | 439.4 (SCE) | 76.46 | 79.09 | 80.79 | 2,725 / 4,305 | 4,591 |
+| β 7 | 437.5 | 77.95 | 79.87 | 80.82 | 1,267 / 2,867 | 4,651 |
+| β 8 | 436.3 | 79.35 | 80.49 | 80.93 | 489 / 2,841 | 4,646 |
+| β 8 + E2 SCE KA 10 | 434.0 | 79.44 | 79.84 | 81.04 | 486 / 2,758 | 4,638 |
+| report | < 435 ([FR] p.126) | 76.46 | | | 2,851 / 3,834 | 4,609 |
+
+- In real time the base maximum is already lower than at tw 5 (439.4 vs 441.7 kV).
+- Lowering the whole southern voltage level (β, KA) delays 4a by 1.5-3 s: Badajoz must still reach its 434.5 kV relay at
+  r 76.46, and in the base case the BAD bus sits at about 435 kV just before 76 ([CA] p.94-95 SCADA 430-435 kV: consistent).
+  So the level is right at Badajoz. The residual is the **spread**: SCE sits about 4 kV above BAD.
+- Decision: keep β 6 (v11 as built). The remaining discrepancy is SCE +4 kV before r 76; a lever for it has to be local
+  to SCE (it must not move BAD), and it needs a source before it is used. Recorded as an open item.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

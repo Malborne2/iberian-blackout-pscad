@@ -73,6 +73,26 @@ far finer function of Kiq; this is a reason to do L1.
 Why Kiq changes: the Q-hold integrator drifts the conventional units' Q in model seconds; the pre-event minute lasts
 76/5 = 15.2 model seconds at tw 5 but 76 s at tw 1, so the same voltage rise needs about 1/5 of the gain.
 
+## 4a. Real-time build in use (tw = 1, S31 §75): `pscad/build_rt.py`, case v11
+
+| Item | tw 5 (v10) | tw 1 (v11) | Set in |
+|---|---|---|---|
+| RES ramp RRAMP | 12 → 21.6 s | 12 → 60 s | `patch_drivers.py --tw 1` |
+| DGR 525 MW ramp | 12 → 23 s | 12 → 67 s | `patch_v8.py --tw 1` |
+| Table 3-1 losses (36 steps on RF_S) | MT(r) | 12 + r (89.55 … 93.50 s) | `patch_v8.py --tw 1` |
+| Granada Tforce | 23.444 | **69.22** | `build_rt.py` |
+| HVDC block | 35.160 | **95.960** | `build_rt.py` (`set_live --cmp 12.0=95.960`) |
+| nuclear Ttrip 41a / 41c / 46 | 33.902 / 34.715 / 34.790 | 94.702 / 95.515 / 95.590 | `make_replay.py --tw 1 --nuclear` |
+| Q-hold release + QH / VH hold (L2Q) | 11.5 s | 11.5 s | `patch_qhold.py` |
+| stages | 0 → 23.05 → 27.25 → 36.5 | 0 → 12.05 → 88.05 → 96.5 (snapshots 12.0, 88.0) | `build_rt.py` |
+| run end | 36.5 s | 96.5 s | `build_rt.py` |
+
+**Q-hold Kiq in real time.** The estimate in §4 (1/5 of the tw-5 gain) is wrong: in real time the loop has 5× more
+model seconds to reach its target, so 1/5 starts the cascade at r 55–57 (twin rt1). Twin fit: **5x value × 0.3 / 5**
+(rt1f sweep), chosen rt2_0.0032: G1 0.0032, G6 = G7 0.0216, others 0.00216 (kiq-rt factor 333 for the post-76 values);
+4a 76.46 s. PSCAD = twin / 1.8 (calibration factor, S31 §73): G1 0.00178, G6 / G7 0.012, others 0.0012; after r 76
+(t 88): G4 / G5 0.4, G6 / G7 4.0 (same absolute values as v10).
+
 ## 5. Where the map lives in the analysis
 
 `cascade_events.py`, `report_overlay.py`, `replay_fig.py`, `rms/replay_cmp.py` convert model time to report time with
