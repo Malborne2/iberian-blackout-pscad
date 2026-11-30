@@ -3795,6 +3795,16 @@ tie 80.78 (80.79); f < 49.5 / 49.0 / 48.0 80.81 / 81.17 / 82.84 (80.82 / 81.22 /
 **Use:** the calibrated twin (k 1.8; thresholds from the run's own pre-event window as PSCAD does) for the next
 iterations; its second-group trips are about 1 s early against PSCAD.
 
+### 74. Disk clean-up (2026-11-30, agent: claude-main)
+
+Owner: remove old run outputs that are no longer needed. C: free space 22 GB -> 65 GB.
+- `C:\PSCAD_work2_runs`: the .out / .psout data of 53 logged runs deleted (43 GB -> 2.6 GB); every folder keeps its
+  snapshot (.snp), run.log and channel index (v2.infx). Kept complete: v6i_b20s (make_replay's settle reference for
+  every build), v8s1-3, v9s1-3, v10s1-3 (current results).
+- `C:\PSCAD_work\*2.gf81_x86\*.out`: stale solver outputs in 11 case build folders deleted (3.7 GB); the cases'
+  .pscx, snapshots and compiled files kept. s29, lt6 and _old_cases untouched.
+The deleted runs' numbers and figures are in RUNLOG and figs/; rerunning an analysis script on them needs a rerun.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
