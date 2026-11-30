@@ -50,6 +50,8 @@ ap.add_argument("--rt-only", default="")                        # S31 sec 57: wi
 ap.add_argument("--rly-bus", nargs="*", default=[])            # S31 sec 58: name=BUS, the bus a named relay measures (default: its plant's POI bus)
 ap.add_argument("--unnamed-late", action="store_true")         # S31 sec 58: add the Spanish generation losses of Table 3-1 events 12a, 12b, 19, 21, 32
                                                                # (12:33:20.02-21.50, 1,478 MW; [FR] p.120-123) to --unnamed
+ap.add_argument("--unnamed-scale", type=float, default=1.0)     # S31 sec 63: x on the group-form losses (tripped plants take no share of a group factor)
+ap.add_argument("--unnamed-group", default="")                  # S31 sec 63: apply --unnamed losses pro rata on this RES group factor (PSCAD form: RF_S)
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -86,6 +88,9 @@ def rfg(t):
         return float(np.clip((t - MT(r)) / (MT(r + a.e2_ramp) - MT(r)), 0, 1))
     for g in PG:
         f[g] = 1.0 - rr - sum(a.e2scale * m / PG[g] * e2f(r) for (r, m) in E2.get(g, []))
+    if a.unnamed_group:                                           # PSCAD form: each Table 3-1 loss as a 0.05 s ramp on the group factor
+        g = a.unnamed_group
+        f[g] -= a.unnamed_scale * sum(mw_ / PG[g] * np.clip((t - MT(rr_)) / 0.05, 0, 1) for rr_, mw_ in UNNAMED_ALL)
     return f
 base_iref = sm.iref
 def iref(t):
@@ -128,6 +133,7 @@ UNNAMED = [(77.547, 33.73), (77.94, 94.0), (77.975, 37.5), (78.02, 71.9), (78.10
 if a.unnamed_late:
     UNNAMED += [(80.02, 313.0), (80.04, 50.3), (80.10, 48.9), (80.10, 165.0), (80.175, 75.8), (80.20, 305.0), (80.235, 139.5), (80.30, 35.0),
                 (80.42, 131.0), (80.476, 212.4), (80.65, 167.7), (80.74, 89.0), (81.08, 170.67), (81.254, 129.0), (81.44, 26.0), (81.503, 140.0)]
+UNNAMED_ALL = list(UNNAMED)
 RN = [r["name"] for r in C["res"]]; UN = [u["name"] for u in C["units"]]
 for nd_ in a.rly_dv:
     n_, dv_ = nd_.split("="); RLY[n_] = (float(dv_), 0.0, RLY[n_][2])
@@ -179,7 +185,7 @@ def cascade_step(x, t):
             if a.rt_only and nm_ not in a.rt_only.split(","): continue
             i_ = RN.index(nm_)
             if i_ not in rtrip and t >= MT(rr_): sm.rfac[i_] = 0.0; rtrip[i_] = t; casc.append((t, f"relay {nm_} FORCED at report time {rr_}"))
-    if a.unnamed:
+    if a.unnamed and not a.unnamed_group:
         zi = [RN.index(z) for z in a.unnamed.split(",")]; zmw = np.array([C["res"][i]["mw"] for i in zi])
         while UNNAMED and t >= MT(UNNAMED[0][0]):
             rr_, mw_ = UNNAMED.pop(0)

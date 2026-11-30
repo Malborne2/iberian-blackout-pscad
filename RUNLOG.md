@@ -3578,6 +3578,25 @@ Owner: calibrate the twin's swing to PSCAD (rp6n, rp6m), retune v8, then iterate
 spread (lumping). **For PSCAD v8:** v8b settings + relay thresholds from the run's own pre-event voltages + Trel 0.15 s
 (sec 61).
 
+### 63. v8 built into PSCAD and launched (three stages); twin prediction in the PSCAD form (2026-11-30, agent: claude-main)
+
+Owner: build v8 into PSCAD and run it. **Twin in the PSCAD form** (`iberia_eq/rms/v8p.sh`; new `rms_replay.py
+--unnamed-group S --unnamed-scale k`: the Table 3-1 losses as steps on the RES group factor, as PSCAD can carry them;
+the 525 MW = 317 + 208 MW of events 1 + 2a/2b as one DGR ramp 12:32:00-55 with the E2 steps off): v8p_a (G1 0.043,
+scale 1): 4a 73.50 s, loss since 76 s at 79.62 s 2,785 MW (tripped plants take no share of a group factor); scale 1.35 /
+1.5 and G1 0.03 / 0.035: **v8p_0.03_1.5 = prediction**: 4a 77.40, 4b 77.56, 5b1 77.68, TS3 77.88, Cáceres 79.09,
+Sevilla 79.25, Cádiz 79.41, Cuenca 79.42, Segovia 79.51, Málaga 79.52 s; loss 1,072 / 1,367 / 4,280 MW at 78 / 79 /
+79.62 s; maxima 442.4 / 450.7 kV; import 4,701 MW; 90° 80.35 s, f < 49.5 80.92 s (BRKFR forced at 81.535 in PSCAD; the
+twin form with the out-of-step relay `OOS=...` opens the tie at 81.9 s for G1 0.043).
+**PSCAD build** (`iberia_eq/pscad/build_v8.py --name v8 --cpu 12`, log `build_v8.log`; new
+`iberia_eq/pscad/patch_v8.py`, dry-run on a copy of rp6n: DGR 525 MW ramp to 23.0 s, 11 E2 steps off, load Q exponent
+6 on 16 branches (gain x vlf^1.9), 36 Table 3-1 losses (3,852 MW x 1.5) on RF_S from 28.747 to 32.703 s):
+make_replay v8 (relays, nuclear, aggregates parked) -> SyncUnit Kdrp 1, Kiq G1 0.03 / G6 0.2 / G7 0.2 / others 0.02
+-> patch_drivers -> patch_v8 -> Granada Tforce 23.444 (relay parked) -> named relays Trel 0.15 s -> HVDC compare 35.160.
+Stage 1 v8s1 cold 0 -> 23.05 s (snapshot 23.0, launched 10:36); thresholds from v8s1's own bus PMU mean 10.5-12 s
+(offsets: make_replay's report differences, Cádiz 26.6, Segovia 17.4 on CYL, Cuenca 28.4 on VAL); stage 2 v8s2 23.0 ->
+27.25 (snapshot 27.2); Kiq x20 on G4-G7; stage 3 v8s3 27.2 -> 36.5. BRKFR stays forced (no angle relay in PSCAD yet).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
