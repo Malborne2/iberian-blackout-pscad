@@ -3406,6 +3406,45 @@ The remaining lever is local to SCE/BAD: [FR] p.126 gives the evacuation-bay abs
 (Badajoz TS1 165 Mvar / 582 MW, TS2 38 / 145) against the model's 0.135 everywhere ([FR] Fig 4-2 average for South
 Spain). A zone-specific Q/P needs a re-solved pre-event state (pp_v2 option), not a twin override (sec 53 item 5).
 
+### 56. Where did the minute's reactive surplus go? Report evidence, angle check, load exponent, combined fit (2026-11-30, agent: claude-main)
+
+Owner: what absorbed it in reality, can the report answer it; exhaust the twin levers before another PSCAD run.
+
+**Report evidence, by asset** (12:32:00 -> 12:33:00):
+- South-Spain PO 7.4 units +111 Mvar, RES fixed PF +18 Mvar, shunt reactors 0 (Fig 4-2/4-3 p.216; reactors were
+  manual and none were switched in the minute, [FR] p.~214: 7,700 Mvar connected, 5,600 Mvar not).
+- HVDC Santa Llogaia (VSC, V-setpoint 405 kV, up to 1,200 Mvar absorption per terminal, [FR] p.~103): at 12:33:00
+  the Spanish terminal was **injecting 7.7 Mvar** at 410 kV ([FR] p.136). Not an absorber.
+- STATCOM: only Vitoria 220 kV (±150 Mvar, V-mode, north) ([FR] p.~70). Minor.
+- Portugal: 400 kV +3 %, 220 kV +5.5 % in 12:32:00-12:32:57 ([FR] p.137). Twin PT-S +2.8 %, PT-N +0.5 %.
+- [CA] p.89: mechanism stated: less south->north transport -> less line loading -> reactive surplus, plus insufficient
+  absorption by the synchronous units.
+**Surplus size check against data:** [CA] p.89 Gráfico 39 (bus angles relative to La Cereal, 12:32:00 / 12:32:57,
+read from the rendered page): Sevilla area 41.1 -> 36.5°, Badajoz 36.0 -> 32.4°, Cáceres 24.7 -> 22.3°, Granada 35.9
+-> 31.5°, NE -30.7 -> -23.0°. Twin (rtall_q20_sm, `q_balance.py` + angles): south -11 % (report -10 to -12 %), NE
+-22 % (report -25 %); absolute southern angles 10-20 % smaller than the report's. So the twin's flow reduction is
+right and its released series reactive losses (8,425 -> 6,306 Mvar, -2.1 Gvar, largest CAC-MAD -393, PT -265,
+GRA-SE -190) are, if anything, too small. The surplus is real; the question is the sink.
+**Answer so far:** no listed asset took it; the remaining sinks are the loads / DSO networks (voltage dependence,
+TSO-DSO flows: not quantified in the minute by the report), and units outside South Spain (north, Portugal). The
+report's own wording ("insufficient absorption") and Fig 4-2 imply the voltage rose until those passive sinks took the
+surplus.
+
+**Twin tests** (relays disabled with `--rly-dv <all>=200` so early trips do not contaminate; forced sequence, smooth
+drivers): `--kiq-south` 0.05 / 0.1 / 0.2: South Q at 12:33:00 598 / 502 / 430 Mvar; local rms pre/post 3.9/7.9,
+7.3/8.2, 10.4/10.8 kV. New `--load-beta` (load Q exponent on Iberian loads, Q kept at the load-flow point; [FR]
+Table 4-23 range 2.9 residential - 6.0 industrial; case 4.1 = 1/3 mix): with 6.0 the South Q falls to 490 / 411 /
+349 Mvar at similar voltages. Candidate A (beta 6, kiq-south 0.2, G6/G7 fast Q-hold after 76 s): South Q 349, local
+rms 4.9/8.0 kV, maxima 451.5 / 452.8 kV (report 442.5 / 451.4). With the relays armed, candidate A trips Granada at
+r 38 and 4a at r 56: GRA runs +8 kV and Badajoz +2..+4 kV high before 76 s.
+**4a is ill-conditioned:** Badajoz SCADA 434.0 kV at 12:33:10, 4a tripped at 435.0 kV at 16.443 (Table 3-3 range
+432.6-437.3): a 1 kV model error moves 4a by seconds. Note: Table 3-3's alignment column compares the trip with the
+grid-code withstand requirement, not with the relay setting.
+
+New tools: `iberia_eq/rms/fit_score.py` (one score: local rms pre + post, |South Q - 185|/20, |max - 442.5|,
+|max - 451.4|, 2 x Badajoz swing), `twin_cascade_cal.py --unit-kiq "G1=..,G6=..,G7=.."`, `grid_s56.sh` (24-run
+grid: beta 4.1/6.0 x G1 0.02/0.05/0.2 x G6 0.05/0.2 x G7 0.05/0.2; G6/G7 x20 after 76 s; relays off) running.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

@@ -20,3 +20,15 @@ print(f"{a.tag}: r {a.r[0]:g} -> {a.r[1]:g} s; mean Spanish 400 kV {s0['V'][:13]
 for k, lab in (("loadQ", "load Q absorbed (exp, beta)"), ("shuntQgen", "diag shunts Q generated (+ cap / - reactor)"), ("chargingQgen", "line charging (Y row sums) Q generated"),
                ("units", "units Q absorbed"), ("res", "RES Q absorbed"), ("tie", "tie Q (twin convention)"), ("netQ", "network net Q injection")):
     print(f"  {lab:46s} {s0[k]:8.0f} -> {s1[k]:8.0f}  ({s1[k] - s0[k]:+6.0f}) Mvar")
+# series reactive losses per branch (from the off-diagonal Y entries), S31 sec 56
+def branch_losses(rr):
+    k = np.argmin(abs(r - rr)); V = np.array([d["V"][k, bl.index(b)] for b in cb]) / 400.0; A = np.deg2rad(np.array([d["A"][k, bl.index(b)] for b in cb]))
+    Vc = V * np.exp(1j * A); out = {}
+    for i in range(nb):
+        for j in range(i + 1, nb):
+            y = -C["Y"][i, j]
+            if abs(y) > 1e-9: out[(cb[i], cb[j])] = float(-y.imag * abs(Vc[i] - Vc[j]) ** 2 * SB)
+    return out
+L0, L1 = branch_losses(a.r[0]), branch_losses(a.r[1])
+print(f"  series reactive losses total {sum(L0.values()):8.0f} -> {sum(L1.values()):8.0f}  ({sum(L1.values()) - sum(L0.values()):+6.0f}) Mvar; largest changes:")
+for kk in sorted(L0, key=lambda x: L1[x] - L0[x])[:10]: print(f"     {kk[0]:>7s}-{kk[1]:<7s} {L0[kk]:7.0f} -> {L1[kk]:7.0f} ({L1[kk] - L0[kk]:+5.0f})")

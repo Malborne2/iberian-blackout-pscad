@@ -45,6 +45,7 @@ ap.add_argument("--kpf-scale", type=float, default=1.0)         # S31 sec 53: RE
 ap.add_argument("--dg-ramp", type=float, default=0.0)           # S31 sec 53: spread the --dg step over this many report s from 12:32:00 (0 = step)
 ap.add_argument("--e2-ramp", type=float, default=0.0)           # S31 sec 53: each event 2a/2b MW step becomes a ramp of this many report s (0 = step)
 ap.add_argument("--kiq-rt-units", default="")                  # S31 sec 55: comma list of units the --kiq-rt multiplier applies to (empty = all)
+ap.add_argument("--load-beta", type=float, default=0.0)         # S31 sec 56: load Q voltage exponent on the Iberian loads (0 = case, 4.1); [FR] Table 4-23 range 2.9-6.0
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -65,6 +66,10 @@ for nkv in a.uset:
     nm_, k_, v_ = nkv.split("=")
     for u_ in C["units"]:
         if u_["name"] == nm_: u_[k_] = float(v_)
+if a.load_beta > 0:                                             # keep Q at the load-flow voltage: coefficient x vlf^(old - new)
+    for e_ in C["expl"]:
+        if e_["be"] > 0 and not e_["name"].endswith("MA"):
+            e_["Q"] = e_["Q"] * C["Vlf"][C["buses"][e_["bus"]]] ** (e_["be"] - a.load_beta); e_["be"] = a.load_beta
 sm = Sim(C, a.dt); sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
