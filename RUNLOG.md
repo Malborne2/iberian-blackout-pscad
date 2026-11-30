@@ -3597,6 +3597,19 @@ Stage 1 v8s1 cold 0 -> 23.05 s (snapshot 23.0, launched 10:36); thresholds from 
 (offsets: make_replay's report differences, Cádiz 26.6, Segovia 17.4 on CYL, Cuenca 28.4 on VAL); stage 2 v8s2 23.0 ->
 27.25 (snapshot 27.2); Kiq x20 on G4-G7; stage 3 v8s3 27.2 -> 36.5. BRKFR stays forced (no angle relay in PSCAD yet).
 
+### 64. rp6o / rp6p / rp6q results (old relay set-up: settle-run thresholds, Trel 0.05) (2026-11-30, agent: claude-main)
+
+`cascade_events.py <tag> --t0 12` (batch_s31f, cold, a20 stages, Granada forced):
+| run | Kiq / Kdrp | 4a | Sevilla | Cuenca | 400 kV max at 77 / 79 s | f < 49.5 | peak import |
+|---|---|---|---|---|---|---|---|
+| rp6o | 0.0135 / 0.5 | 77.53 | 77.73 | 78.27 | 432.1 / 458.7 | 81.67 | 4,651 |
+| rp6p | 0.014 / 1 | 62.83 (Granada relay 52.30) | 65.37 | 81.69 | 462.0 / 440.0 | 81.55 | 4,377 |
+| rp6q | 0.0145 / 1 | 76.02 | 76.38 | 84.15 | 468.5 / 473.1 | 81.77 | 4,391 |
+| report | | 76.44 | 77.78 | 78.95 | 432.5 / 444.8 | 80.18 | 4,609 |
+Non-monotonic in Kiq (62.8 s between 77.5 and 76.0): the same swing-peak quantisation as the twin (sec 62) plus the relay
+reference and VDF ripple (sec 61). rp6o is the closest of the old set (4a 1.1 s late, 77 s voltage on the report,
+import 4,651). Superseded by v8 (sec 63), which removes the relay causes.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
