@@ -47,6 +47,9 @@ ap.add_argument("--e2-ramp", type=float, default=0.0)           # S31 sec 53: ea
 ap.add_argument("--kiq-rt-units", default="")                  # S31 sec 55: comma list of units the --kiq-rt multiplier applies to (empty = all)
 ap.add_argument("--load-beta", type=float, default=0.0)         # S31 sec 56: load Q voltage exponent on the Iberian loads (0 = case, 4.1); [FR] Table 4-23 range 2.9-6.0
 ap.add_argument("--rt-only", default="")                        # S31 sec 57: with --report-times, force only these named plants (comma list; empty = all)
+ap.add_argument("--rly-bus", nargs="*", default=[])            # S31 sec 58: name=BUS, the bus a named relay measures (default: its plant's POI bus)
+ap.add_argument("--unnamed-late", action="store_true")         # S31 sec 58: add the Spanish generation losses of Table 3-1 events 12a, 12b, 19, 21, 32
+                                                               # (12:33:20.02-21.50, 1,478 MW; [FR] p.120-123) to --unnamed
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -122,11 +125,16 @@ RTIMES = {"R1_Granada": 57.22, "R2_Badajoz4a": 76.443, "R3_Badajoz4b": 76.82, "R
 UNNAMED = [(77.547, 33.73), (77.94, 94.0), (77.975, 37.5), (78.02, 71.9), (78.102, 3.0), (78.22, 20.0), (78.54, 63.0), (78.63, 25.7),
            (79.095, 150.0), (79.252, 364.0), (79.26, 70.0), (79.32, 0.71), (79.339, 11.17), (79.38, 6.21), (79.396, 509.0), (79.407, 63.3),
            (79.92, 72.0), (79.951, 12.0), (79.96, 22.3), (79.973, 24.6)]
+if a.unnamed_late:
+    UNNAMED += [(80.02, 313.0), (80.04, 50.3), (80.10, 48.9), (80.10, 165.0), (80.175, 75.8), (80.20, 305.0), (80.235, 139.5), (80.30, 35.0),
+                (80.42, 131.0), (80.476, 212.4), (80.65, 167.7), (80.74, 89.0), (81.08, 170.67), (81.254, 129.0), (81.44, 26.0), (81.503, 140.0)]
 RN = [r["name"] for r in C["res"]]; UN = [u["name"] for u in C["units"]]
 for nd_ in a.rly_dv:
     n_, dv_ = nd_.split("="); RLY[n_] = (float(dv_), 0.0, RLY[n_][2])
 if a.rly_tt > 0: RLY = {k: (v[0], v[1], a.rly_tt if k != "R1_Granada" else v[2]) for k, v in RLY.items()}
 rly = {RN.index(k): v for k, v in RLY.items() if k in RN}; rbus = {i: bix[C["res"][i]["bus"]] for i in rly}
+for nb_ in a.rly_bus:
+    n_, b_ = nb_.split("="); rbus[RN.index(n_)] = list(C["buses"]).index(b_)
 rpre = {}; rvf = {}; rtim = {i: 0.0 for i in rly}; rtrip = {}
 # under-frequency stages (build_v2.py): pumps, Spanish / Portuguese LFDD (fractions of zone load), Morocco tie; 0.15 s delay
 UFP = {"M1": 49.5, "M2": 49.5, "M3": 49.8, "M4": 49.7, "M5": 49.6, "M6": 49.5, "M7": 49.3}

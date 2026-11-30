@@ -23,7 +23,8 @@ ap2 = argparse.ArgumentParser(add_help=False); ap2.add_argument("--case", nargs=
 ap2.add_argument("--extra", default="")
 ap2.add_argument("--kiq-south", type=float)                     # S31 sec 53: Kiq of the South-Spain PO 7.4 units G1, G6, G7 ([FR] Fig 4-2/4-3 target)
 ap2.add_argument("--kdrp-south", type=float)
-ap2.add_argument("--unit-kiq", default="")                       # S31 sec 56: per-unit Kiq overrides "G1=0.2,G6=0.05" (unit name prefix)                          # extra rms_replay options, e.g. "--report-times"
+ap2.add_argument("--unit-kiq", default="")
+ap2.add_argument("--design", default="v6j")                     # S31 sec 58: twin design file (e.g. v6j_x15: X_IW 15 ohm study)                       # S31 sec 56: per-unit Kiq overrides "G1=0.2,G6=0.05" (unit name prefix)                          # extra rms_replay options, e.g. "--report-times"
 b, _ = ap2.parse_known_args()                                   # --case tag:Kiq:Kdrp:dV2:sh2:dV3:sh3 (twin-only design candidates)
 if b.only: CASES = {}
 for s_ in b.case:
@@ -38,7 +39,7 @@ def run(tag):
         return b.kiq_south if (u in SOUTH and b.kiq_south) else kiq
     us = [f"{u}={k}={v:g}" for u in UNITS for k, v in (("Kiq", kq(u)),
                                                          ("Kdrp", b.kdrp_south if (u in SOUTH and b.kdrp_south is not None) else kd))]
-    cmd = [sys.executable, os.path.join(HERE, "rms_replay.py"), r"C:\PSCAD_work\v6i", "--design", "v6j", "--t0", "12", "--tw", "5", "--ramp", "500",
+    cmd = [sys.executable, os.path.join(HERE, "rms_replay.py"), r"C:\PSCAD_work\v6i", "--design", b.design, "--t0", "12", "--tw", "5", "--ramp", "500",
            "--ramp-end", "48", "--dg", "317", "--pv-dv", "7", "19", "--cascade", "--force3", "--agg", f"{ZONES}:{d2}:{s2}:0.1", f"{ZONES}:{d3}:{s3}:0.1",
            "--uset", *us, "--tend", "36.5", *b.extra.split(), "--out", os.path.join(HERE, "sweep", f"cal_{tag}.npz")]
     with open(os.path.join(HERE, "sweep", f"cal_{tag}.log"), "w") as f: subprocess.run(cmd, cwd=HERE, stdout=f, stderr=subprocess.STDOUT)

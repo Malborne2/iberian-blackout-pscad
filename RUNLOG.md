@@ -3471,6 +3471,38 @@ grid: beta 4.1/6.0 x G1 0.02/0.05/0.2 x G6 0.05/0.2 x G7 0.05/0.2; G6/G7 x20 aft
 185 Mvar; (4) frequency before the separation unchanged (separation forced).
 New `rms_replay.py --rt-only <list>` (force only these named plants with --report-times).
 
+### 58. v7d / v7e: all named trips emerge after 4a; Iberia loses synchronism by itself (2026-11-30, agent: claude-main)
+
+Owner: biggest remaining improvements on v7. Runner `iberia_eq/rms/v7.sh <tag> "<options>" [unit-kiq]` (4a forced,
+later trips by relay, unnamed Table 3-1 losses forced, smooth drivers, beta 6, Kiq G1 0.05 / G6 0.2 / G7 0.2, others
+0.020; DES=<design>). New options: `rms_replay.py --rly-bus name=BUS`, `--unnamed-late`, `twin_cascade_cal.py
+--design`. Values and their sources: SOURCES §15.
+
+1. **Low zones** (fast Q-hold after 76 s on more units, `--kiq-rt-units` + G4/G5/G8): post-76 local rms 7.9 -> 6.7 kV;
+   Cádiz and Segovia unchanged: they were mapping problems. Cádiz 220 kV threshold 26.6 kV (ratio 1.4), Segovia
+   measured at MAD, Cuenca at SCE (`v7d_sce`): **all ten named plants trip**, 4b 76.64 (report 76.82), 5b1 76.80
+   (77.52), TS3 77.08 (78.36), Cáceres 77.85 (78.41), Sevilla 78.66 (77.78), Cádiz 78.80 (78.68), Cuenca 78.85
+   (78.95), Málaga 78.88 (78.85), Segovia 79.01 (77.37); loss since 76 s at 79 / 79.62 s 2,634 / 3,886 MW (report
+   2,855 / 3,834); maxima 448.9 / 451.6 kV (442.5 / 451.4); score 31.8 (v7_4a 34.5).
+2. **Emergent loss of synchronism.** v7d_sce reaches MAD - CE-West -82° at 80.6 s with 4.7-4.9 GW imported (earlier
+   designs < 40°). With the Table 3-1 losses after 12:33:20 (`--unnamed-late`) and the out-of-step relay instead of
+   the forced BRKFR (`--oos 120 --oos-bus MAD`), the tie opens by itself:
+
+   | design | 90° | tie opens (120°) | f < 49.5 / 49.0 / 48.0 Hz | import peak |
+   |---|---|---|---|---|
+   | v7d_sce (no late losses, BRKFR forced) | 81.79 | (81.53 forced) | 81.72 / 82.47 / - | 4,878 |
+   | **v7e_x14L** (X_IW 14 Ω) | 80.52 | 81.22 | 81.26 / 81.66 / - | 4,665 |
+   | v7e_x15L (15 Ω) | 80.37 | 81.02 | 81.08 / 81.50 / 83.66 | 4,513 |
+   | v7e_x16L (16 Ω) | 80.23 | 80.85 | 80.94 / 81.35 / - | 4,385 |
+   | report | 79.62 | 81.407-81.535 | 80.18 / 80.60 / 82.04 | 4,609 |
+
+   First emergent separation in either tool. Frequency now about 0.6-1.1 s late (was 1.5-2 s). Kept X_IW 14 Ω (import
+   peak closest). Figure `iberia_eq/pscad/figs/twin_v7e.png`.
+3. Lower Sevilla / Segovia offsets (22 / 27 and 21 / 24 kV) re-bunch the group (all by 77.4 s) and make the frequency
+   later. Rejected.
+**Open:** the loss deficit at 78 s (1,129 vs 1,658 MW: Sevilla 0.9 s and Segovia 1.6 s late); pre-76 maximum 436-439 kV
+(SCE) vs < 435; South Q 449 vs 185 Mvar; the twin trips at 120° after one slip, the report's DRS needs two beats.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

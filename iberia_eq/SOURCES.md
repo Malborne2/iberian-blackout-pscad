@@ -659,3 +659,22 @@ Possible reasons (not stated by the report): Fig 3-7 may use a subset of buses o
 values quoted in the text; Fig 4-91 is a PMU-derived curve in a model-validation chapter, while [CA] quotes the
 operator's own records. For gates, the text values are used where they exist ([FR] is the reference; the figures are
 supporting).
+
+## 15. Values used by twin design v7 / v7e (2026-11-30, agent: claude-main; RUNLOG S31 §57–58)
+
+- **Load Q exponent 6.0** on the Iberian loads: [FR] Table 4-23 / 4-25 (p.292–293), industrial class β = 6.0; the
+  1/3 mix gives 4.1. [fit] within the report's range (best of the S31 §56 grid; South-Spain unit absorption closer to
+  [FR] Fig 4-2).
+- **Late Table 3-1 generation losses, Spain** ([FR] Table 3-1 p.120–123): 12a 12:33:20.020 PV 313, .040 PV+thermo-solar
+  50.3, .100 wind 48.9, .100 CCGT 165; 12b .175 PV 75.8, .200 PV 305, .235 PV 139.5, .300 PV+TS 35, .420 PV 131,
+  .476 PV 212.4; 19 .650 PV 167.7; 21 .740 PV 89, 21.080 PV 170.67, 21.254 PV 129; 32 21.440 PV 26, 21.503 PV 140
+  (sum 2,197.27 MW, the CCGT included). Placed pro rata on the six southern zone aggregates [inf: locations not
+  given].
+- **Tie stability limit:** [FR] p.132–133: the AC import peak (4,609 MW at 12:33:19.620) marks the 90° stability
+  angle. The twin's static import limit at X_IW 14 Ω is about 4.9 GW (S31 §40); a weaker tie (15 / 16 Ω, study) moves
+  the 90° point earlier but lowers the import peak (4,513 / 4,385 MW). Kept at 14 Ω.
+- **Relay measuring points** [inf]: Segovia (5a1) measured at MAD (the 400 kV Segovia substation lies on the
+  Segovia–Galapagar corridor, 60 km from the MAD hub, §8); Cuenca (6b, Olmedilla) at SCE (inland, between the VAL coast
+  and the centre); Cádiz (6a7, 220 kV reading 248.2 kV) offset 26.6 kV at 400 kV instead of 37.3 kV: the 220 kV level
+  rose more than 400 kV in the minute (Portugal +5.5 % vs +3 %, [FR] p.137); a ratio 1.4 is used (between 1 and
+  Portugal's 1.83) [fit].
