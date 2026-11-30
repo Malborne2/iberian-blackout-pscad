@@ -17,6 +17,9 @@ from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=5.0)
 ap.add_argument("--twin"); ap.add_argument("--prefix", help="earlier stages of a staged run, latest first, comma list (S31 sec 67)"); a = ap.parse_args()
 t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+for pfx in (a.prefix.split(",") if a.prefix else []):            # S31 sec 70: join earlier stages (latest first)
+    tp, cp = load(os.path.join(r"C:\PSCAD_work\v2_runs", pfx), "v2"); m = tp < t[0]
+    c = {k: np.r_[cp[k][m], c[k]] for k in c if k in cp}; t = np.r_[tp[m], t]
 def RT(m): m = np.asarray(m, float); return np.where(m < a.t0 + 76 / a.tw, (m - a.t0) * a.tw, 76 + (m - a.t0 - 76 / a.tw))
 r = RT(t); ok = np.isfinite(r)
 print(f"{a.tag}: t {t[0]:.2f} .. {t[-1]:.2f} s = report {float(r[0]):.2f} .. {float(r[-1]):.2f} s (t0 {a.t0:g}, tw {a.tw:g})")

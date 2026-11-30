@@ -57,6 +57,7 @@ ap.add_argument("--split", nargs="*", default=[])               # S31 sec 65: NE
 ap.add_argument("--oos-beats", type=int, default=1)             # S31 sec 66: slips before the trip ([FR] p.182-183 DRS: two beats); trip when the
                                                                # unwrapped angle reaches (beats - 1) x 360 + --oos degrees
 ap.add_argument("--qhold-t", type=float, default=0.0)          # S31 sec 67: QH / VH hold and Q-hold release time (PSCAD patch_qhold.py; 0 = at 5 s)
+ap.add_argument("--rtimes", default="")                         # S31 sec 70: name=r,... overrides the forced trip times of --report-times (e.g. a PSCAD run's)
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -141,6 +142,7 @@ RLY = {"R1_Granada": (417.9, 409.0, 0.02), "R2_Badajoz4a": (435.0, 412.5, 0.1), 
        "R10_Malaga": (448.6, 415.0, 0.1), "R11_Cuenca": (448.6, 413.0, 0.1)}
 RTIMES = {"R1_Granada": 57.22, "R2_Badajoz4a": 76.443, "R3_Badajoz4b": 76.82, "R5_Segovia": 77.368, "R4_Badajoz5b1": 77.52,
           "R6_Sevilla": 77.78, "R7_BadajozTS3": 78.36, "R8_Caceres": 78.41, "R9_Cadiz": 78.68, "R10_Malaga": 78.846, "R11_Cuenca": 78.951}
+if a.rtimes: RTIMES = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.rtimes.split(",")}
 UNNAMED = [(77.547, 33.73), (77.94, 94.0), (77.975, 37.5), (78.02, 71.9), (78.102, 3.0), (78.22, 20.0), (78.54, 63.0), (78.63, 25.7),
            (79.095, 150.0), (79.252, 364.0), (79.26, 70.0), (79.32, 0.71), (79.339, 11.17), (79.38, 6.21), (79.396, 509.0), (79.407, 63.3),
            (79.92, 72.0), (79.951, 12.0), (79.96, 22.3), (79.973, 24.6)]

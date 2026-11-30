@@ -50,3 +50,19 @@ SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.2'}
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.2'}
 
 12:57:37 launched v8s2: --from C:\PSCAD_work\v2_runs\v8s1\v8s1.snp --dur 27.25 --snap 27.2
+13:25:14 v8s2 done
+13:25:14 Kiq x20 on P0 570:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.4'}
+
+13:25:14 Kiq x20 on P0 290:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.4'}
+
+13:25:14 Kiq x20 on P0 320:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '4.0'}
+
+13:25:14 Kiq x20 on P0 330:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '4.0'}
+
+13:25:14 launched v8s3: --from C:\PSCAD_work\v2_runs\v8s2\v8s2.snp --dur 36.5
+14:14:06 v8s3 done
+14:14:06 v8: all three stages done

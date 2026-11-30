@@ -3709,6 +3709,32 @@ SyncUnit(12) +0.028 -> +0.054 vs twin G1 +0.024 -> +0.053).
 v9 and v10 orchestrators restarted (12:59) with `--meas0 --resume` (they wait for their running stage 1, then set the
 thresholds with MeasSide 0 and continue); v8 keeps MeasSide 1 (reference).
 
+### 70. v8 result (three stages) and the twin's cascade response checked against it (2026-11-30, agent: claude-main)
+
+v8 all three stages done 14:14 (`build_v8.log`). `cascade_events.py v8s3 --t0 12 --prefix v8s2,v8s1` (new stage joining):
+Granada 57.22 (forced); 4a 68.00, 4b 69.19, 5b1 69.93, Sevilla 70.77, TS3 71.45, Cádiz 76.26, Cáceres 76.54, Cuenca 76.76,
+Málaga 76.81, Segovia 76.97; BRKFR 81.53 (forced); 400 kV max 457.0 / 464.9 / 464.0 / 463.8 / 466.6 / 472.9 / 480.8 kV
+at 76 / 77 / 78 / 79 / 79.62 / 80.5 / 81.5 s (report 427.8 / 432.5 / 441.4 / 444.8 / 446.2 / 445.8 / 445.8); peak
+import 5,073 MW (4,609); f < 49.5 / 49.0 / 48.0 at 80.41 / 81.83 / 83.18 s (80.18 / 80.60 / 82.04). Figure
+`iberia_eq/pscad/figs/overlay_v8s3.png` (`report_overlay.py v8s3 --t0 12 --prefix v8s2,v8s1`).
+**Analysis trap:** each stage is a separate build and PSCAD renumbers RES_Plant(k) / SyncUnit(k) per build, so
+per-instance channels cannot be joined across stages (the first overlay showed a false 1.7 GW loss at 57 s and a dip at
+76 s). `report_overlay.py` now uses an index-free loss for staged runs: T_<name> x plant MW + (1 - RF_g) x group MW
+(N 2,622 / S 12,943 / O 5,025 MW). The machine-frequency mean is a set mean and is unaffected before the separation.
+**Twin with v8's trip times** (`rms_replay.py --rtimes name=r,...` with --report-times, relays off; `v8p.sh v8x_pt`):
+| r [s] | PSCAD v8: 400 kV max / BAD_TS / f / tie | twin: same |
+|---|---|---|
+| 60 | 437.9 / 432.2 / 49.923 / -1,137 | 434.1 / 429.1 / 49.930 / -1,085 |
+| 68.5 | 446.3 / 446.3 / 49.922 / -1,398 | 440.0 / 438.6 / 49.930 / -1,307 |
+| 72 | 456.1 / 456.1 / 49.851 / -2,448 | 445.1 / 445.1 / 49.859 / -2,370 |
+| 77.5 | 461.9 / 461.9 / 49.787 / -3,682 | 451.6 / 451.5 / 49.810 / -3,780 |
+| 80.5 | 472.9 / 472.9 / 49.497 / -4,700 | 469.4 / 469.4 / 49.542 / -4,789 |
+| 81.4 | 480.6 / 480.6 / 49.501 / -5,052 | 452.9 / 452.9 / 49.501 / -3,195 |
+Given the same trips, the twin reproduces PSCAD's tie flow (about 100 MW) and frequency (0.01-0.04 Hz); its voltages
+are 4 kV lower before the cascade (PSCAD's settle drift, sec 67) and 6-10 kV lower during it. PSCAD still imports
+5.05 GW at 81.4 s where the twin has begun to slip at about 4.8 GW: PSCAD's higher voltages raise the transfer limit
+(P_max ~ V^2). Both expected to close with v10 (qhold); otherwise calibrate the twin's voltage response after trips.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

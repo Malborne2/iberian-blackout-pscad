@@ -34,8 +34,8 @@ def rd(name):
     return {k: np.array([float(r[k]) if r[k] not in ("", None) else np.nan for r in rows]) for k in rows[0] if k != "source"}
 F37, F37b, F110, F35, F489, F490, F491 = (rd(f"targets_fig{n}.csv") for n in ("3-7a", "3-7b", "1-10", "3-5", "4-89", "4-90", "4-91"))
 t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
-if a.prefix:                                                          # same build: channel sets and instance order equal
-    tp, cp = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.prefix), "v2"); m = tp < t[0]
+for pfx in (a.prefix.split(",") if a.prefix else []):            # same build; S31 sec 70: comma list of earlier stages, latest first
+    tp, cp = load(os.path.join(r"C:\PSCAD_work\v2_runs", pfx), "v2"); m = tp < t[0]
     c = {k: np.r_[cp[k][m], c[k]] for k in c if k in cp}; t = np.r_[tp[m], t]
 def RT(m): m = np.asarray(m, float); return np.where(m < a.t0 + 76 / a.tw, (m - a.t0) * a.tw, 76 + (m - a.t0 - 76 / a.tw))
 r = RT(t)
@@ -74,6 +74,13 @@ P = {amap[i]: c[i + ":ID"] * c[i + ":VD"] * PL[amap[i]][1] for i in amap}
 Ptot = sum(P.values()); k0 = np.argmin(abs(r - 0.0)); w = max(1, int(round(0.2 / np.median(np.diff(t)))))
 sm = lambda x: np.convolve(x, np.ones(w) / w, mode="same")
 loss = Ptot[k0] - sm(Ptot)
+if a.prefix:   # S31 sec 70: staged runs are separate builds and PSCAD renumbers RES_Plant(k) per build, so per-instance channels
+    # cannot be joined across stages. Index-free loss from Main channels: named trips T_<name> x plant MW + (1 - RF_g) x group
+    # MW (ramp, 317/525 MW step, events 2a/2b, Table 3-1 losses on RF_S). Group MW from the build (twin print N 2622, S 12943, O 5025).
+    PG = {"N": 2622.0, "S": 12943.0, "O": 5025.0}; MW = {"R1_Granada": 355, "R2_Badajoz4a": 582, "R3_Badajoz4b": 145, "R4_Badajoz5b1": 118,
+          "R7_BadajozTS3": 108, "R6_Sevilla": 550, "R9_Cadiz": 153, "R8_Caceres": 78.5, "R5_Segovia": 117, "R10_Malaga": 154, "R11_Cuenca": 530}
+    lt = sum(MW[n] * (c[f"T_{n}"] > 0.5) for n in MW if f"T_{n}" in c) + sum(PG[g] * (1 - c[f"RF_{g}"]) for g in PG if f"RF_{g}" in c)
+    loss = sm(lt.astype(float)); print("staged run: index-free loss (named trips + group factors)")
 print(f"{len(amap)} of {len(inst)} RES instances mapped; RES at 12:32:00 {Ptot[k0]:.0f} MW")
 # ---- frequency
 ins = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")}); F = np.array([c[i + ":Wspd"] for i in ins]) / (2 * np.pi)
