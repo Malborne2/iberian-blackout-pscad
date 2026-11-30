@@ -1,0 +1,51 @@
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G4 N thermal Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G4 N thermal Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G5 N hydro Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G5 N hydro Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kiq: design 0.013 != case Kiq 0.005
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 32.735 s: frbrk open 
+event at 33.902 s: trip G2 Cat nuclear A 
+event at 34.715 s: trip G1 Almaraz II 
+event at 34.790 s: trip G3 Cat nuclear B 
+event at 35.160 s: hvdc off 
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\rms_sim.py:163: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 35.201 s (ValueError); run ended, series kept
+   23.450 s (r  57.25 s): event 3 R1_Granada FORCED (12:32:57.22)
+   32.340 s (r  81.14 s): relay R2_Badajoz4a (433.8 > 433.6 kV)
+   32.450 s (r  81.25 s): aggregate A2_BAD stage +25 kV: -28 MW (441.4 kV)
+   32.460 s (r  81.26 s): aggregate A3_CAC stage +25 kV: -28 MW (432.9 kV)
+   32.460 s (r  81.26 s): aggregate A4_SCE stage +25 kV: -72 MW (442.8 kV)
+   32.490 s (r  81.29 s): relay R3_Badajoz4b (441.4 > 437.3 kV)
+   32.600 s (r  81.40 s): relay R4_Badajoz5b1 (445.0 > 441.6 kV)
+   32.620 s (r  81.42 s): aggregate A7b_SE_R12 stage +25 kV: -27 MW (435.3 kV)
+   32.710 s (r  81.51 s): relay R6_Sevilla (438.3 > 437.5 kV)
+   32.750 s (r  81.55 s): aggregate A1_WAN stage +25 kV: -34 MW (440.2 kV)
+   32.750 s (r  81.55 s): relay R7_BadajozTS3 (449.1 > 446.3 kV)
+   32.820 s (r  81.62 s): aggregate A5_GRA stage +25 kV: -26 MW (437.8 kV)
+   32.860 s (r  81.66 s): aggregate A3_CAC stage +38 kV: -166 MW (444.4 kV)
+   32.930 s (r  81.73 s): relay R8_Caceres (444.2 > 443.7 kV)
+   32.980 s (r  81.78 s): pump M3 (49.8 Hz)
+   32.980 s (r  81.78 s): LFDD PT 49.8 Hz -0.055
+   33.120 s (r  81.92 s): pump M4 (49.7 Hz)
+   33.300 s (r  82.10 s): pump M5 (49.6 Hz)
+   33.630 s (r  82.43 s): pump M1 (49.5 Hz)
+   33.630 s (r  82.43 s): pump M2 (49.5 Hz)
+   33.630 s (r  82.43 s): pump M6 (49.5 Hz)
+   33.630 s (r  82.43 s): LFDD PT 49.5 Hz -0.098
+   34.240 s (r  83.04 s): aggregate A2_BAD stage +38 kV: -166 MW (454.4 kV)
+   34.420 s (r  83.22 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+rooftop PV tripped at the end: 624 MW
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_em_q145_sm.npz

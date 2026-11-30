@@ -20,14 +20,18 @@ ZONES = "A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A7b_SE_R12"
 CASES = {"rp6k": (0.013, 0, 30, 0.02, 46, 0.12), "rp6m": (0.011, 0, 20, 0.02, 30, 0.12), "rp6n": (0.013, 1, 20, 0.02, 30, 0.12),
          "rp6k_d1": (0.013, 1, 20, 0.02, 30, 0.12), "rp6k_d2": (0.013, 2, 20, 0.02, 30, 0.12)}
 ap2 = argparse.ArgumentParser(add_help=False); ap2.add_argument("--case", nargs="*", default=[]); ap2.add_argument("--only", action="store_true")
-ap2.add_argument("--extra", default="")                          # extra rms_replay options, e.g. "--report-times"
+ap2.add_argument("--extra", default="")
+ap2.add_argument("--kiq-south", type=float)                     # S31 sec 53: Kiq of the South-Spain PO 7.4 units G1, G6, G7 ([FR] Fig 4-2/4-3 target)
+ap2.add_argument("--kdrp-south", type=float)                          # extra rms_replay options, e.g. "--report-times"
 b, _ = ap2.parse_known_args()                                   # --case tag:Kiq:Kdrp:dV2:sh2:dV3:sh3 (twin-only design candidates)
 if b.only: CASES = {}
 for s_ in b.case:
     k_, *v_ = s_.split(":"); CASES[k_] = tuple(float(x) for x in v_)
 def run(tag):
     kiq, kd, d2, s2, d3, s3 = CASES[tag]
-    us = [f"{u}={k}={v:g}" for u in UNITS for k, v in (("Kiq", kiq), ("Kdrp", kd))]
+    SOUTH = ("G1 Almaraz II", "G6 SW CCGT", "G7 E CCGT")
+    us = [f"{u}={k}={v:g}" for u in UNITS for k, v in (("Kiq", b.kiq_south if (u in SOUTH and b.kiq_south) else kiq),
+                                                         ("Kdrp", b.kdrp_south if (u in SOUTH and b.kdrp_south is not None) else kd))]
     cmd = [sys.executable, os.path.join(HERE, "rms_replay.py"), r"C:\PSCAD_work\v6i", "--design", "v6j", "--t0", "12", "--tw", "5", "--ramp", "500",
            "--ramp-end", "48", "--dg", "317", "--pv-dv", "7", "19", "--cascade", "--force3", "--agg", f"{ZONES}:{d2}:{s2}:0.1", f"{ZONES}:{d3}:{s3}:0.1",
            "--uset", *us, "--tend", "36.5", *b.extra.split(), "--out", os.path.join(HERE, "sweep", f"cal_{tag}.npz")]

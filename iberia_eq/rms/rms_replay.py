@@ -41,6 +41,9 @@ ap.add_argument("--oos-bus", default="FR")                    # angle measured f
 ap.add_argument("--rly-tt", type=float, default=0.0)            # S31 sec 51: trip delay of the named relays except Granada [s] (0 = make_replay's 0.1)
 ap.add_argument("--kiq-rt", type=float, default=1.0)            # S31 sec 51: Kiq multiplier from r = 76 s on (real-time part of the map; 1/tw = physical)
 ap.add_argument("--rly-dv", nargs="*", default=[])             # S31 sec 51: name=dV_kV overrides the relay offset (threshold = own pre-event bus V + dV)
+ap.add_argument("--kpf-scale", type=float, default=1.0)         # S31 sec 53: RES Q/P x this (study; [FR] p.126 evacuation-bay Q/P 0.26-0.46 vs model ~0.14)
+ap.add_argument("--dg-ramp", type=float, default=0.0)           # S31 sec 53: spread the --dg step over this many report s from 12:32:00 (0 = step)
+ap.add_argument("--e2-ramp", type=float, default=0.0)           # S31 sec 53: each event 2a/2b MW step becomes a ramp of this many report s (0 = step)
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -61,14 +64,18 @@ for nkv in a.uset:
     nm_, k_, v_ = nkv.split("=")
     for u_ in C["units"]:
         if u_["name"] == nm_: u_[k_] = float(v_)
-sm = Sim(C, a.dt); sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
+sm = Sim(C, a.dt); sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
 def rfg(t):
     f = {}
-    rr = a.ramp / PALL * np.clip((t - MT(0)) / (MT(a.ramp_end) - MT(0)), 0, 1) + (a.dg / PALL if t >= MT(0) else 0.0)
+    dgf = (np.clip((t - MT(0)) / (MT(a.dg_ramp) - MT(0)), 0, 1) if a.dg_ramp > 0 else float(t >= MT(0)))
+    rr = a.ramp / PALL * np.clip((t - MT(0)) / (MT(a.ramp_end) - MT(0)), 0, 1) + a.dg / PALL * dgf
+    def e2f(r):
+        if a.e2_ramp <= 0: return float(t >= MT(r))
+        return float(np.clip((t - MT(r)) / (MT(r + a.e2_ramp) - MT(r)), 0, 1))
     for g in PG:
-        f[g] = 1.0 - rr - sum(a.e2scale * m / PG[g] for (r, m) in E2.get(g, []) if t >= MT(r))
+        f[g] = 1.0 - rr - sum(a.e2scale * m / PG[g] * e2f(r) for (r, m) in E2.get(g, []))
     return f
 base_iref = sm.iref
 def iref(t):

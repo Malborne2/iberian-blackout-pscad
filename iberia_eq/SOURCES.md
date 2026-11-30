@@ -636,3 +636,26 @@ the synchronism-zone border isolate the area (§3.2.2.4).
   HVDC block 51 23.960.
 - The first LFDD step (event 18, "IP" 49.0 Hz, −448.8 MW) is at 20.574.
 - Generation losses 3–8b and 12a/b, 19, 21, 32 are per-plant rows, mostly PV, with times and MW.
+
+## 14. Report-internal discrepancies, acknowledged (2026-11-30, agent: claude-main; RUNLOG S31 §52)
+
+The digitised curves (`data/targets_*.csv`, re-sampled at 0.02–0.1 s in S31 §52) match the printed figures
+(pages re-rendered and compared). Where a figure and the report's own text disagree, both are kept: the figure as
+the digitised line, the text value as an anchor point (`stage0/check_digitised.py`, `iberia_eq/pscad/report_overlay.py`).
+Neither is corrected towards the other.
+
+| Quantity | Figure (digitised) | Text / table | Difference | Treatment |
+|---|---|---|---|---|
+| 400 kV system maximum, 12:33:17 | Fig 3-7a/b: 432.6 kV | [FR] p.123: 442.5 kV | −9.9 kV | both drawn |
+| 400 kV system maximum, 12:33:18 | Fig 3-7a/b: 440.4–441.4 kV | [FR] p.123: 451.4 kV | −10 to −11 kV | both drawn |
+| 400 kV maximum, 12:33:16.680 | Fig 3-7a/b: 430.8–431.9 kV | [FR] p.126: "exceeded 440 kV"; p.~125 Cáceres TS3 PMU 440.0 kV | −8 to −9 kV | both drawn |
+| 400 kV maximum before 12:33:16 | Fig 3-7a: 421.8 → 427.8 kV | [FR] p.126: below 435 kV | consistent | — |
+| Spain–France net exchange, import peak | Fig 4-91 PMU: −3,505 MW at 12:33:19.3–19.5 | [CA] p.105: −3,807 MW net at 19.620 (AC 4,609 − HVDC 802) | +302 MW | both drawn |
+| Spain–France exchange, export peak | Fig 4-91 PMU: 4,371 MW at ~20.5 | [CA] p.105: 5,587 MW at 20.520 | −1,216 MW | both drawn |
+| Frequency 48.6 / 48.4 Hz crossing | Figs 1-10 / 4-89: 80.87 / 81.63–81.66 s | [FR] p.200 LFDD steps: 81.00 / 81.38 s | −0.13 / +0.25 s | both drawn (step times are relay activations) |
+| Carmona 400 kV at the same instant | Fig 3-5 vs Fig 1-10 | — | 4–5 kV (stage 0 §3) | both drawn |
+
+Possible reasons (not stated by the report): Fig 3-7 may use a subset of buses or a slower sampling than the PMU
+values quoted in the text; Fig 4-91 is a PMU-derived curve in a model-validation chapter, while [CA] quotes the
+operator's own records. For gates, the text values are used where they exist ([FR] is the reference; the figures are
+supporting).

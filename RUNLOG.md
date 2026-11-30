@@ -3336,6 +3336,37 @@ Owner: match the digitised figures to the numbers the report states in text and 
   report; the report's loss-of-synchronism swing (+4.4 GW, -4.0 GW at 80.5 / 81.0 s) has no counterpart in the model
   (separation forced, S31 sec 40).
 
+### 53. Mode B (emergent cascade), first pass in the twin: regional voltages, the minute's swing, the southern units' Q (2026-11-30, agent: claude-main)
+
+Owner: go to mode B (emergent relays) in the twin; record the report discrepancies in SOURCES (done: SOURCES §14).
+Tools: `iberia_eq/rms/regional_fit.py <tags>` (model zone voltage minus every local voltage the report gives:
+[CA] p.39 Olmedilla / Arroyo de San Serván ramps, [FR] p.122 Badajoz SCADA 12:33:10, Cáceres TS3 PMU, Table 3-3
+trip voltages), `iberia_eq/rms/south_q.py <tags>` (Q absorbed by the South-Spain PO 7.4 units G1, G6, G7 against
+[FR] Fig 4-2/4-3: 74 Mvar at 12:32:00, 185 Mvar at 12:33:00). New `rms_replay.py` options: `--kpf-scale`,
+`--dg-ramp T`, `--e2-ramp T`; `twin_cascade_cal.py --kiq-south --kdrp-south`.
+
+1. **Regional voltages are too low outside Badajoz** even with the report's loss sequence forced (rtall_d1):
+   rms error 5.2 kV before 76 s, 13.3 kV after (Olmedilla +6.7 vs +15 kV by 12:32:57; Sevilla / Cuenca / Málaga /
+   Segovia 13-18 kV low at their trips). The spread SCE/BAD minus the other southern zones is about 15 kV in the
+   model; the report's local trip voltages lie within about 5 kV. Fig 3-7's "maximum" (426.7 kV at 12:33:10) is below
+   Badajoz SCADA 434.0 kV at that time: further sign that Fig 3-7 is a subset of buses (SOURCES §14).
+2. **A sustained 0.58 Hz swing in the minute** (Badajoz ±4-7 kV, 8-9 report s per cycle under the 5x map), excited by
+   the 317 MW step and the event 2a/2b steps, makes the relays trip on peaks (the Kiq cliff of sec 50). [FR] p.129: the
+   distribution of event 1 over the minute is unknown; [FR] p.126: 2a/2b were a progressive disconnection. With
+   `--dg-ramp 55 --e2-ramp 4` the swing halves (detrended rms 2.80 -> 1.36 kV) and the cliff disappears (Kiq 0.016:
+   4a 79.5 s instead of 64 s; Kiq 0.020 / 0.022 / 0.024: 77.7 / 77.6 / 77.6 s). Adopted for mode B [inf].
+3. **Kiq (all units) with smooth drivers, forced sequence:** pre-76 rms 4.8 -> 3.7 kV from 0.016 to 0.024; post-76
+   stays 12-15 kV. **Fast Q-hold after 76 s** (`--kiq-rt` 5 / 20 / 50 at Kiq 0.020): post-76 rms 9.5 / 6.4 / 7.1 kV,
+   but the system maximum goes to 457 / 468 / 469 kV at 78 s (report 451.4).
+4. **Southern PO 7.4 units absorb far too much:** twin rtall_q20_sm 79 -> 712 Mvar between 12:32:00 and 12:33:00,
+   report 74 -> 185 Mvar (Fig 4-2/4-3). Making G1/G6/G7 hold Q faster (`--kiq-south` 0.05 / 0.1 / 0.2) drives the
+   southern voltages 20-50 kV too high, relays trip before 76 s, and the Q-hold saturates (DVR limit 0.15). In reality
+   the units absorbed little and the voltage still rose only about 15 kV, so the real system had more reactive
+   absorption elsewhere (loads / DSO networks, Portugal, the France tie). **Next:** find that absorber (system Q
+   balance over the minute in the twin; load Q model and TSO-DSO flows; Portugal), then refit.
+5. `--kpf-scale` (RES Q/P x 1.5 / 2, after [FR] p.126 evacuation-bay Q/P 0.26-0.46): erratic because the pre-event
+   state is not re-solved; needs a pp_v2 recalibration with the new Q/P. Parked.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

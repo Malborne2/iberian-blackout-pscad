@@ -1,0 +1,67 @@
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G4 N thermal Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G4 N thermal Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G5 N hydro Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G5 N hydro Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kiq: design 0.013 != case Kiq 0.005
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 32.735 s: frbrk open 
+event at 33.902 s: trip G2 Cat nuclear A 
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\rms_sim.py:163: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 34.483 s (ValueError); run ended, series kept
+   19.000 s (r  35.00 s): relay R1_Granada (420.9 > 420.9 kV)
+   21.040 s (r  45.20 s): relay R2_Badajoz4a (428.4 > 428.3 kV)
+   21.170 s (r  45.85 s): relay R3_Badajoz4b (440.4 > 432.0 kV)
+   21.210 s (r  46.05 s): relay R4_Badajoz5b1 (442.8 > 436.3 kV)
+   21.290 s (r  46.45 s): relay R7_BadajozTS3 (447.5 > 441.0 kV)
+   21.370 s (r  46.85 s): relay R6_Sevilla (437.5 > 435.4 kV)
+   21.500 s (r  47.50 s): relay R8_Caceres (449.2 > 443.5 kV)
+   21.840 s (r  49.20 s): pump M3 (49.8 Hz)
+   21.840 s (r  49.20 s): LFDD PT 49.8 Hz -0.055
+   23.030 s (r  55.15 s): relay R9_Cadiz (450.8 > 448.4 kV)
+   28.520 s (r  77.32 s): relay R10_Malaga (447.5 > 445.6 kV)
+   28.570 s (r  77.37 s): relay R5_Segovia FORCED at report time 77.368
+   28.750 s (r  77.55 s): Table 3-1 unnamed loss 33.73 MW at report 77.547 (pro rata on 6 zones)
+   29.140 s (r  77.94 s): Table 3-1 unnamed loss 94 MW at report 77.94 (pro rata on 6 zones)
+   29.180 s (r  77.98 s): Table 3-1 unnamed loss 37.5 MW at report 77.975 (pro rata on 6 zones)
+   29.220 s (r  78.02 s): Table 3-1 unnamed loss 71.9 MW at report 78.02 (pro rata on 6 zones)
+   29.310 s (r  78.11 s): Table 3-1 unnamed loss 3 MW at report 78.102 (pro rata on 6 zones)
+   29.420 s (r  78.22 s): Table 3-1 unnamed loss 20 MW at report 78.22 (pro rata on 6 zones)
+   29.740 s (r  78.54 s): Table 3-1 unnamed loss 63 MW at report 78.54 (pro rata on 6 zones)
+   29.830 s (r  78.63 s): Table 3-1 unnamed loss 25.7 MW at report 78.63 (pro rata on 6 zones)
+   30.160 s (r  78.96 s): relay R11_Cuenca FORCED at report time 78.951
+   30.300 s (r  79.10 s): Table 3-1 unnamed loss 150 MW at report 79.095 (pro rata on 6 zones)
+   30.460 s (r  79.26 s): Table 3-1 unnamed loss 364 MW at report 79.252 (pro rata on 6 zones)
+   30.460 s (r  79.26 s): Table 3-1 unnamed loss 70 MW at report 79.26 (pro rata on 6 zones)
+   30.520 s (r  79.32 s): Table 3-1 unnamed loss 0.71 MW at report 79.32 (pro rata on 6 zones)
+   30.540 s (r  79.34 s): Table 3-1 unnamed loss 11.17 MW at report 79.339 (pro rata on 6 zones)
+   30.580 s (r  79.38 s): Table 3-1 unnamed loss 6.21 MW at report 79.38 (pro rata on 6 zones)
+   30.600 s (r  79.40 s): Table 3-1 unnamed loss 509 MW at report 79.396 (pro rata on 6 zones)
+   30.610 s (r  79.41 s): Table 3-1 unnamed loss 63.3 MW at report 79.407 (pro rata on 6 zones)
+   30.840 s (r  79.64 s): pump M4 (49.7 Hz)
+   31.120 s (r  79.92 s): Table 3-1 unnamed loss 72 MW at report 79.92 (pro rata on 6 zones)
+   31.160 s (r  79.96 s): Table 3-1 unnamed loss 12 MW at report 79.951 (pro rata on 6 zones)
+   31.160 s (r  79.96 s): Table 3-1 unnamed loss 22.3 MW at report 79.96 (pro rata on 6 zones)
+   31.180 s (r  79.98 s): Table 3-1 unnamed loss 24.6 MW at report 79.973 (pro rata on 6 zones)
+   32.990 s (r  81.79 s): pump M5 (49.6 Hz)
+   33.060 s (r  81.86 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+   33.080 s (r  81.88 s): pump M1 (49.5 Hz)
+   33.080 s (r  81.88 s): pump M2 (49.5 Hz)
+   33.080 s (r  81.88 s): pump M6 (49.5 Hz)
+   33.080 s (r  81.88 s): LFDD PT 49.5 Hz -0.098
+   33.240 s (r  82.04 s): pump M7 (49.3 Hz)
+   33.240 s (r  82.04 s): LFDD ES 49.3 Hz +0.023
+   33.350 s (r  82.15 s): LFDD PT 49.2 Hz +0.037
+rooftop PV tripped at the end: 667 MW
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_rtall_kpf20.npz
