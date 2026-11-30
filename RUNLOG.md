@@ -3082,6 +3082,20 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **Twin validity:** the twin predicted the existence and order of the cascade with PO 7.4 Q behaviour, and its absence
   without it (rp6i, sec 41). The timing is late in the twin; the bias is now measured.
 
+### 43. Next PSCAD version from the rp6j bias: rp6l = rp6k with Kiq 0.011 (2026-11-30, agent: claude-main)
+- **Pipeline step:** rp6j finished, so the next version goes in at once.
+- **`batch_s31f.py`** is now parametrised (`--name`, `--kiq`, `--cpu`); after make_replay it sets Kiq on G1–G7 (matched
+  by P0 660 / 1045 / 1692 / 570 / 290 / 320 / 330).
+- **rp6l launched 01:36:** `batch_s31f.py --name rp6l --kiq 0.011 --cpu 8` (t0 12, aggregate stages, forced event 3,
+  cold 36.5 s, snapshot 23.0 s).
+  - Checked in the case: G1–G7 Kiq 0.011, Kdrp 0; G8 (Portugal) Kiq 0.005, Kdrp 4 unchanged (PO 7.4 is Spanish);
+    embedded units unchanged.
+- **Basis:**
+  - sec 42: PSCAD at Kiq 0.013 behaves like the twin at about 0.0155 (bias about 1.2);
+  - the twin's t0 12 calibration is 0.013, so PSCAD ≈ 0.011;
+  - rp6k (Kiq 0.013) runs in parallel and shows the bias at t0 12 directly.
+- **In progress:** rp6k (t0 12, Kiq 0.013), rp6k_nob (rp6k from 23.0 s, BRKFR off: emergent separation?), rp6l.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
