@@ -3096,6 +3096,26 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - rp6k (Kiq 0.013) runs in parallel and shows the bias at t0 12 directly.
 - **In progress:** rp6k (t0 12, Kiq 0.013), rp6k_nob (rp6k from 23.0 s, BRKFR off: emergent separation?), rp6l.
 
+### 44. rp6k (t0 12) and rp6k_nob (no forced separation): cascade 8 s early; no emergent separation in PSCAD either (2026-11-30, agent: claude-main)
+- **New `iberia_eq/pscad/cascade_events.py <tag> --t0 12 [--twin log]`:** trips, frequency crossings, 400 kV max against
+  Fig 3-7a, AC tie and peak import against [CA] 4,609 MW. It replaces the inline scripts of sec 41–42.
+- **rp6k** (v6j12: Kiq 0.013, aggregate stages, t0 12; cold 36.5 s; snapshot 23.0 s):
+  - Granada at its forced 57.22; **Badajoz 4a 68.08** (report 76.46, twin 76.88); 4b 68.98, 5b1 69.40, TS3 69.86,
+    Sevilla 70.06, Caceres 71.03; PT pump M3 71.90; BRKFR (forced) 81.53; M1 / Morocco 83.34–83.35; Segovia, Cadiz,
+    Malaga, Cuenca 83.38–83.52 (after the separation);
+  - f < 49.5 / 49.0 / 48.0 Hz at **83.23 / 83.72 / 84.81** (report 80.18 / 80.6 / 82.04);
+  - 400 kV max: 458.9 at 76 s (report 427.8); 444–451 at 78–81.5 (report 441–446);
+  - peak AC import before the separation 3,529 MW (report 4,609).
+  - **8.4 s early** (rp6j at t0 20: 15 s early; the shorter settle removes part of the Q-integrator drift).
+- **rp6k_nob** (rp6k from its 23.0 s snapshot with `set_live --cmp 32.735=1000`, BRKFR off; to 36.5 s):
+  - the same cascade (4a 68.26 … Caceres 71.44);
+  - Iberia stays synchronous: spread 61–181 mHz at 77–82.5 s, import 2.2–3.0 GW, mean f 49.80–49.89 Hz;
+  - after the nuclear trips (83.5–83.6) import 4.1–5.2 GW and spread up to 1.1 Hz, still no pole slip by 85.3;
+  - f never below 49.5 Hz.
+  - **PSCAD does not separate by itself either**, the same as the twin (sec 40): too little stress before 12:33:21
+    (import about 3.5 GW against 4.6 GW). The forced separation stays; the import shortfall is the next target.
+- **rp6l** (Kiq 0.011) is running and should move the cascade later.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
