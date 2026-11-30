@@ -1,0 +1,119 @@
+r"""A PSCAD replay run overlaid on the report's digitised time series, drawn as lines (S31 sec 49, owner's request).
+
+usage: python iberia_eq\pscad\report_overlay.py <tag> [--t0 12] [--tw 5] [--xlim 50 86] [--build build_<tag>.out]
+Report data (data/targets_*.csv, digitised earlier, RUNLOG stage 0 sec 3; time in s after 12:32:00):
+  Fig 3-7a / 3-7b (p.129)  400 kV maximum voltage; accumulated imbalance (generation loss + net load increase)
+  Fig 1-10 (p.16)          Carmona 400 kV voltage; Iberian and CE frequency (50-95 s)
+  Fig 3-5  (p.127)         Carmona 400 kV voltage
+  Fig 4-89 / 4-90 (p.299)  PMU frequency; La Cereal (north of Madrid) voltage in pu
+Model (report time r = (t - t0) * tw for r < 76 s, then real time):
+  400 kV maximum over the Spanish buses (PMU, 3 cycles); bus WAN as the Carmona proxy; bus MAD as the La Cereal proxy
+  mean / min / max machine frequency (SyncUnit speeds)
+  RES generation lost since 12:32:00 in MW: each RES_Plant instance's ID * VD (pu) times its Sbase. Instances are
+    matched to plant names by their TRIP signal (= the Main channel T_<name>) and, for those that never trip fully, by
+    VD against their POI bus voltage (unique per bus once the tripped plants are removed). The loss therefore includes
+    the drivers (ramp, 317 MW step, events 2a/2b) and the relay / aggregate trips, as the report's accumulated imbalance
+    does (it also counts the net load increase, which the model carries as the 317 MW RES step).
+  AC tie PFR (0.2 s mean) against Fig 3-5's exchange and the [CA] import peak
+  frequency: only the Iberian machines (CE and Morocco machines, which end > 1 Hz from the median, are left out)
+  --prefix <cold run>: for a snapshot restart, the cold run supplies the part before the snapshot
+Writes figs/overlay_<tag>.png.
+"""
+import argparse, csv, os, re, sys
+import numpy as np
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from legacy_out import load
+from pmu import pmu
+ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=5.0)
+ap.add_argument("--xlim", type=float, nargs=2, default=[50.0, 86.0]); ap.add_argument("--build")
+ap.add_argument("--prefix", help="cold run whose snapshot <tag> restarted from (e.g. rp6k): supplies the part before the snapshot"); a = ap.parse_args()
+DATA = os.path.join(HERE, "..", "..", "data")
+def rd(name):
+    rows = list(csv.DictReader(open(os.path.join(DATA, name), encoding="utf-8")))
+    return {k: np.array([float(r[k]) if r[k] not in ("", None) else np.nan for r in rows]) for k in rows[0] if k != "source"}
+F37, F37b, F110, F35, F489, F490 = (rd(f"targets_fig{n}.csv") for n in ("3-7a", "3-7b", "1-10", "3-5", "4-89", "4-90"))
+t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+if a.prefix:                                                          # same build: channel sets and instance order equal
+    tp, cp = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.prefix), "v2"); m = tp < t[0]
+    c = {k: np.r_[cp[k][m], c[k]] for k in c if k in cp}; t = np.r_[tp[m], t]
+def RT(m): m = np.asarray(m, float); return np.where(m < a.t0 + 76 / a.tw, (m - a.t0) * a.tw, 76 + (m - a.t0 - 76 / a.tw))
+r = RT(t)
+# ---- voltages
+SKIP = ("PT_N", "PT_S", "PS_PT", "FR", "MA", "MA_B", "FR_S", "CEW", "CEE")
+VB = {}
+for k in c:
+    if k.startswith("V_") and k.endswith("[1]"):
+        b = k[2:-3]
+        if b in SKIP or b.startswith(("PS_", "CE", "Morocco")): continue
+        q = pmu(t, c[f"V_{b}[1]"], c[f"V_{b}[2]"], c[f"V_{b}[3]"], cycles=3); VB[b] = np.interp(t, q["t"], q["V"])
+Vmax = np.max(np.array(list(VB.values())), axis=0)
+# ---- RES plants: name, bus, Sbase from the build log; instance mapping
+blog = open(os.path.join(HERE, a.build or f"build_{a.tag}.out"), encoding="utf-8", errors="replace").read()
+PL = {m.group(1): (m.group(2), float(m.group(4))) for m in re.finditer(r"RES (\S+)\s+at (\S+)\s+([\d.]+) MW\s+S\s+([\d.]+)", blog)}
+inst = sorted({k.split(":")[0] for k in c if k.startswith("RES_Plant(")}, key=lambda x: int(x[10:-1]))
+amap, used = {}, set()
+for i in inst:                                                     # 1) by the trip signal
+    tr = c[i + ":TRIP"]
+    if tr.max() < 0.5: continue
+    for nm in PL:
+        if nm in used or f"T_{nm}" not in c: continue
+        if np.max(np.abs(c[f"T_{nm}"] - tr)) < 1e-6: amap[i] = nm; used.add(nm); break
+pre = (r >= -2) & (r <= 0)                                          # 2) by VD against the bus voltage before 12:32:00
+for i in inst:
+    if i in amap: continue
+    vd = c[i + ":VD"][pre].mean(); best = None
+    for nm, (bus, S) in PL.items():
+        if nm in used: continue
+        b = bus.replace("-", "_")
+        if b not in VB: continue
+        d = abs(VB[b][pre].mean() / 400 - vd)
+        if best is None or d < best[0]: best = (d, nm)
+    if best: amap[i] = best[1]; used.add(best[1])
+P = {amap[i]: c[i + ":ID"] * c[i + ":VD"] * PL[amap[i]][1] for i in amap}
+Ptot = sum(P.values()); k0 = np.argmin(abs(r - 0.0)); w = max(1, int(round(0.2 / np.median(np.diff(t)))))
+sm = lambda x: np.convolve(x, np.ones(w) / w, mode="same")
+loss = Ptot[k0] - sm(Ptot)
+print(f"{len(amap)} of {len(inst)} RES instances mapped; RES at 12:32:00 {Ptot[k0]:.0f} MW")
+# ---- frequency
+ins = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")}); F = np.array([c[i + ":Wspd"] for i in ins]) / (2 * np.pi)
+ib = np.abs(F[:, -1] - np.median(F[:, -1])) < 1.0                    # Iberian machines: CE and Morocco stay apart after the separation
+print(f"{ib.sum()} Iberian machines of {len(ins)} (left out: {[i for i, b in zip(ins, ib) if not b]})"); F = F[ib]
+# ---- figure
+fig, ax = plt.subplots(4, 1, figsize=(12, 15), sharex=True)
+CR, CM = "#c0392b", "#1f4e79"
+s = (r >= a.xlim[0] - 2) & (r <= a.xlim[1])
+x = ax[0]
+x.plot(F37["t_sim_s"], F37["Vmax_400kV"], color=CR, lw=2.2, label="Report: 400 kV maximum (Fig 3-7a)")
+x.plot(F37b["t_sim_s"], F37b["Vmax_400kV"], color=CR, lw=2.2, ls=":", label="Report: 400 kV maximum (Fig 3-7b)")
+x.plot(np.r_[F35["t_sim_s"], F110["t_sim_s"]], np.r_[F35["V_carmona_kV"], F110["V_carmona_kV"]], color="#e67e22", lw=1.6, label="Report: Carmona 400 kV (Fig 3-5, 1-10)")
+x.plot(F490["t_sim_s"], F490["V_pmu_pu"] * 400, color="#8e44ad", lw=1.4, label="Report: La Cereal PMU (Fig 4-90)")
+x.plot(r[s], Vmax[s], color=CM, lw=1.3, label="Model: 400 kV maximum")
+if "WAN" in VB: x.plot(r[s], VB["WAN"][s], color="#5dade2", lw=1.0, label="Model: WAN (Carmona proxy)")
+if "MAD" in VB: x.plot(r[s], VB["MAD"][s], color="#a569bd", lw=1.0, ls="--", label="Model: MAD (La Cereal proxy)")
+x.set_ylabel("400 kV voltage [kV]"); x.set_ylim(380, 500)
+x = ax[1]
+x.plot(F110["t_sim_s"], F110["f_iberia_Hz"], color=CR, lw=2.2, label="Report: Iberian frequency (Fig 1-10)")
+x.plot(F110["t_sim_s"], F110["f_CE_Hz"], color="#7f8c8d", lw=1.6, label="Report: CE frequency (Fig 1-10)")
+x.plot(F489["t_sim_s"], F489["f_pmu_Hz"], color="#e67e22", lw=1.4, label="Report: PMU frequency (Fig 4-89)")
+x.fill_between(r[s], F.min(0)[s], F.max(0)[s], color=CM, alpha=0.2, label="Model: Iberian machines min..max")
+x.plot(r[s], F.mean(0)[s], color=CM, lw=1.3, label="Model: Iberian machine mean")
+for f_ in (49.5, 49.0, 48.0): x.axhline(f_, color="#aaa", lw=0.6, ls=":")
+x.set_ylabel("frequency [Hz]"); x.set_ylim(47.0, 50.6)
+x = ax[2]
+x.plot(F37["t_sim_s"], F37["cum_imbalance_MW"], color=CR, lw=2.2, label="Report: accumulated imbalance (Fig 3-7a)")
+x.plot(F37b["t_sim_s"], F37b["cum_imbalance_MW"], color=CR, lw=2.2, ls=":", label="Report: accumulated imbalance (Fig 3-7b)")
+x.plot(r[s], loss[s], color=CM, lw=1.3, label="Model: RES generation lost since 12:32:00 (drivers + trips)")
+x.set_ylabel("MW"); x.set_ylim(-200, 7000)
+x = ax[3]
+# Fig 3-5's P_exchange (4.1 -> 3.2 GW) is not the France AC tie (about 1 GW export before 12:32), so it is not drawn here
+x.plot(r[s], sm(c["PFR"])[s], color=CM, lw=1.3, label="Model: AC tie PFR (0.2 s mean)")
+x.plot([79.62], [-4609], "v", color=CR, ms=10, label="[CA] AC import peak 12:33:19.62")
+x.set_ylabel("France exchange [MW]"); x.set_xlabel("report time [s after 12:32:00]")
+EV = [(57.22, "3"), (76.46, "4a"), (77.78, "5a2"), (78.95, "6b"), (79.62, "imp. peak"), (81.5, "FR sep.")]
+for x in ax:
+    x.grid(alpha=0.3); x.legend(fontsize=7, loc="upper left", ncol=2); x.set_xlim(*a.xlim)
+    for tt, lab in EV: x.axvline(tt, color="#999", lw=0.6, ls="--")
+for tt, lab in EV: ax[0].text(tt + 0.1, 495, lab, fontsize=7, color="#555", va="top")
+ax[0].set_title(f"{a.tag} against the Final Report (model t0 {a.t0:g} s, report 0-76 s compressed {a.tw:g}x)")
+out = os.path.join(HERE, "figs", f"overlay_{a.tag}.png"); fig.tight_layout(); fig.savefig(out, dpi=100); print(out)

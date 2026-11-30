@@ -983,3 +983,13 @@ As in PLAN_OLD.md Part C, with the rules of §2. Two additions:
    re-dispatches. Confirm that is acceptable for the write-up.
 3. Inter-plant common-mode current: is a plant transformer per *named* plant (3 nodes each,
    12 plants = 36 nodes) worth exploring later, if the node budget allows after WP2/WP3?
+
+## 7. Deferred work (owner, 2026-11-30) — not now
+
+**L1. Real-time replay (tw = 1) instead of the 5× compressed pre-event minute.** The replay compresses report 0–76 s
+five times (t = 12 + r/5) so a cascade run fits in 36.5 model seconds. The [fit] values tuned under the compression
+(above all the Q-hold gain Kiq, about 5× too large for real time: twin tw 1 needs 0.0022–0.0025 against 0.013) must be
+re-fitted for a run that follows the clock. Every time-map-dependent value, where it is set and how it rescales is in
+`iberia_eq/REPLAY_TIMING_PARAMS.md`. Steps when this starts: rebuild with `build_v2.py --tw 1` (absolute event times
+change), re-fit Kiq / Kdrp / aggregate stages in the twin at tw 1 (`rms_replay.py --tw 1`), then one PSCAD run (96.5 s,
+snapshot at 67 s). **Rule until then:** any change to a timing-related value updates that ledger in the same commit.

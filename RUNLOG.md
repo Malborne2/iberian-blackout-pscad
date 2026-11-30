@@ -3194,6 +3194,40 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **rp6m** (Kiq 0.011, Kdrp 0, a20) continues as the cold reference of the Kdrp 0 case.
 
 
+### 49. Report overlay of rp6k_d2; Iberian-only frequency; rp6m result; timing ledger for a later real-time replay (2026-11-30, agent: claude-main)
+
+**Overlay (owner's request: report curves as lines, the run on top).** New `iberia_eq/pscad/report_overlay.py <tag>
+[--t0 12 --tw 5 --prefix <cold run> --xlim a b]`: four panels on the report time axis (s after 12:32:00) against the
+digitised report lines in `data/targets_fig*.csv` (Fig 3-7a/b 400 kV maximum and accumulated imbalance, Fig 1-10 and
+3-5 Carmona voltage, Fig 1-10 Iberian/CE frequency, Fig 4-89 PMU frequency, Fig 4-90 La Cereal), plus the AC tie PFR
+with the [CA] 4,609 MW import peak. Model RES generation lost = sum of RES_Plant ID·VD·Sbase, instances matched to the
+plants by their TRIP signal (= T_<name>) and the rest by VD against the POI bus voltage (20 of 21 mapped). `--prefix
+rp6k` takes the part before the 23.0 s snapshot from the cold run (same build). Fig 3-5's `P_exchange_MW` (4.1 → 3.2
+GW) is not the France AC tie and is not drawn.
+- Command: `python iberia_eq\pscadeport_overlay.py rp6k_d2 --t0 12 --prefix rp6k` (and `--xlim 0 86`); outputs
+  `iberia_eq/pscad/figs/overlay_rp6k_d2.png`, `overlay_rp6k_d2_full.png`.
+- Reading: pre-event minute on the report (accumulated loss 500 → 900 MW, Vmax 410 → 428 kV, model 5–10 kV high on
+  the 400 kV maximum before 57 s); the cascade group 2.4 s late (4a 78.87 vs 76.46) and in one step instead of the
+  report's 76.5–79.6 s staircase; 400 kV maximum overshoots to 476 / 492 kV after the group (report 447–463); peak
+  import 4,603 MW (report 4,609); frequency after the separation falls at about the report slope but ~1.5 s late.
+
+**Frequency crossings now use the Iberian machines only.** The SyncUnit list holds the two CE machines and Morocco
+(they end at 50.0 / 50.2 / 49.2 Hz while Iberia ends at 47 Hz); the old all-machine mean biased the crossings late.
+`cascade_events.py` and `report_overlay.py` now drop machines whose final frequency is > 1 Hz from the median
+(16 of 19 kept). Corrected crossings 49.5 / 49.0 / 48.0 Hz (report 80.18 / 80.6 / 82.04):
+rp6k_d2 81.75 / 82.29 / 83.82 (was 81.78 / 82.42 / 84.37); rp6k_d1 81.68 / 82.47 / 84.93.
+
+**rp6m (cold, Kiq 0.011, Kdrp 0, a20) finished** (11,478 s wall): cascade far too early and too weak: 4a at r 68.87,
+4b 69.87, 5b1 70.41, TS3 70.83, Cádiz 76.65, the rest never; 400 kV maximum 467.5 / 479.6 kV at 76 / 77 s (report
+427.8 / 432.4); peak import 4,378 MW; 49.5 Hz at 82.07. Lowering Kiq without droop is not the lever; this confirms
+§48 (Kdrp 1). rp6n (v6k: Kiq 0.013, Kdrp 1 from cold) is running (balance check at 4.88 s OK).
+
+**Timing ledger.** New `iberia_eq/REPLAY_TIMING_PARAMS.md`: the time map (t0 12, tw 5, TC 76), every absolute event
+and driver time with the script that writes it, the real-second delays that are not compressed, and the [fit] values
+tuned under the compression (Kiq 0.013 vs twin real-time 0.0022–0.0025, Kdrp, aggregate stages) with their tw = 1
+estimates. PLAN.md §7 item L1 (deferred, owner): calibrate a real-time replay (tw = 1) later; until then every change to
+a timing value updates the ledger in the same commit.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
