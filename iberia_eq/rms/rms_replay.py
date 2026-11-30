@@ -54,6 +54,8 @@ ap.add_argument("--unnamed-scale", type=float, default=1.0)     # S31 sec 63: x 
 ap.add_argument("--unnamed-group", default="")                  # S31 sec 63: apply --unnamed losses pro rata on this RES group factor (PSCAD form: RF_S)
 ap.add_argument("--split", nargs="*", default=[])               # S31 sec 65: NEWBUS:PARENT:X_ohm:plant1,plant2 -- move plants to a new 400 kV bus
                                                                # behind X (e.g. the three Badajoz substations of Table 3-3 instead of one BAD-TS)
+ap.add_argument("--oos-beats", type=int, default=1)             # S31 sec 66: slips before the trip ([FR] p.182-183 DRS: two beats); trip when the
+                                                               # unwrapped angle reaches (beats - 1) x 360 + --oos degrees
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -211,8 +213,10 @@ def cascade_step(x, t):
     f = 50.0 * float(np.mean(x["w"][ibr]))
     if a.oos > 0 and "tie" in C and not getattr(sm, "tie_open", False):
         i_, j_, _ = C["tie"]; i_ = bix[a.oos_bus] if a.oos_bus in bix else i_
-        da = abs((np.degrees(np.angle(sm.Vcur[i_] / sm.Vcur[j_])) + 180) % 360 - 180)
-        if da > a.oos:
+        aw = float(np.degrees(np.angle(sm.Vcur[i_] / sm.Vcur[j_]))); pa = getattr(sm, "oos_prev", aw)
+        sm.oos_unw = getattr(sm, "oos_unw", aw) + ((aw - pa + 180) % 360 - 180); sm.oos_prev = aw
+        da = abs(sm.oos_unw) if a.oos_beats > 1 else abs((aw + 180) % 360 - 180)
+        if da > a.oos + 360.0 * (a.oos_beats - 1):
             sm.apply_event("frbrk", "open", None, t); casc.append((t, f"out-of-step: tie angle {da:.0f} deg > {a.oos:g} -> France tie opened"))
     chg = False
     for m, thr in UFP.items():

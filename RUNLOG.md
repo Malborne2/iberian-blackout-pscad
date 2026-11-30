@@ -3636,6 +3636,33 @@ PHASE outputs (PH_<bus>, built for every metered bus) at MAD and a new meter at 
 difference (skill P3), trip at 120° (or a two-beat counter, [FR] p.182-183). Still open: SCE 1-4 kV over 435 kV before
 76 s, Almaraz Q, the compression's swing quantisation (PLAN §7 L1).
 
+### 66. v9 in PSCAD: Badajoz split + out-of-step relay; two-beat relay in the twin; v8 stage 1 (2026-11-30, agent: claude-main)
+
+**Out-of-step relay for PSCAD.** The installed example `Examples/Multi-Instance Modules/OOS_Protection.pscx` is an
+impedance two-blinder scheme (modules GridModel, Blinder x4, MhoCircle x2, R21 x2, TU, MU with FFT and sequence filters,
+ZTLU timing logic, inside two Brk_PC breaker modules): too many module pages and CT/VT per line for this case. The
+master library has `phasediff` (Meters; PHAS3P of two 3-phase signals, output in degrees, single-line ports S1 (0,-2),
+S2 (0,+2), O (4,0)) and `angle_resolver`. New `iberia_eq/pscad/patch_oos.py`: node label CEW gets MeasV 1 / VName V_CEW;
+phasediff(V_MAD, V_CEW) -> AMC; |AMC| > 120° (two compares, one through a gain -1) -> integral latch (T 0.02 s, reset to
+ZERO, 0..1) -> compare 0.999 -> OOS; BRKFR = limit(BRKFRt + OOS); the time compare (X 32.735) parked unless --keep-time;
+AMC and OOS recorded. Bench `oostest` (v8 case + patch, cold 0 -> 6 s): builds and runs (result pending).
+**Badajoz split for PSCAD.** New `iberia_eq/pscad/patch_split.py`: RES_Plant Sbase 161.11 (4b) and 120.00 (TS3) drop
+wires cut off the B_BAD_TS bus (y 244) onto node labels B_BAD_TS2 / B_BAD_TS3, each linked to B_BAD by a copy of
+pi_section L31 (the 14 Ω BAD - BAD_TS link, L 0.0446 H); +6 nodes. Dry run on a copy of v8 with patch_oos: clean.
+**v9 launched** 12:21 (`BV8LOG=v9 python iberia_eq/pscad/build_v8.py --name v9 --cpu 16 --split --oos`, log
+`build_v9.log`): v8 chain + patch_split + patch_oos; stage 1 cold to the 23.0 s snapshot, then thresholds, stages 2-3.
+TS2 / TS3 thresholds use the BAD_TS pre-event voltage (no signal on the new nodes; twin: < 1 kV difference).
+**Twin two-beat relay** (`rms_replay.py --oos-beats 2`: unwrapped angle MAD - CE-West reaches 360 + 120°; [FR]
+p.182-183): v9b_oos2 (v9h settings) opens the tie at 82.13 s, 1.70 s after its 90° point (report 79.62 -> 81.41-81.54:
+1.8-1.9 s). The remaining lag is 4a (77.68 s vs 76.44). G1 sweep 0.035 / 0.038 / 0.041 / 0.044 (v9c_*): 4a 77.23 /
+74.80 / 74.20 / 73.80 s; tie opens 82.16-82.49 s in all: 4a only lands near 77.2-77.7 or 73.8-74.8 s (sec 62
+quantisation); the separation time is set by the later losses.
+**v8 stage 1 done** (12:26; 1 h 50 min): relay thresholds from v8s1's own bus PMU mean 10.5-12 s: BAD_TS 415.4 kV
+(4a 437.9, 4b 441.6, 5b1 445.9, TS3 450.6), WAN_TS 416.5, CAC 410.4, CYL 407.2, GRA 414.8, VAL 414.8. PSCAD v8 vs twin
+v8p (same design): PSCAD 3-4 kV higher from 11 s on (BAD_TS 414.8 / 411.5 at 12 s, 429.2 / 425.3 at 22.9 s) and its
+tie flow still swings slowly at 10-12 s (PFR 452 -> 341 -> 394 MW); the thresholds follow PSCAD's own level, so the
+offset largely cancels. Stage 2 v8s2 launched 12:26.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
