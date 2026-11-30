@@ -3169,6 +3169,30 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   - Launched rp6k_d1 (Kdrp 1, aggregates a20, CPU 12) and rp6k_d2 (Kdrp 2, a20, CPU 14). rp6m (Kiq 0.011, a20, cold)
     continues.
 
+### 48. The droop is the cascade lever: Kdrp 1 matches timing and import; v6k cold run rp6n launched (2026-11-30, agent: claude-main)
+- **Droop variants from the rp6k snapshot** (23.0 s; a20 aggregate stages; Kdrp on G1–G7 from the snapshot on;
+  `cascade_events.py`):
+
+  | | rp6k (Kdrp 0) | **rp6k_d1 (Kdrp 1)** | rp6k_d2 (Kdrp 2) | report |
+  |---|---|---|---|---|
+  | Badajoz 4a | 68.08 | **77.49** | 78.87 | 76.46 |
+  | named group (4b … Cuenca) | 68.98–71.03 (Cadiz, Malaga, Cuenca after the separation) | **77.66–78.21** | 79.01–79.56 | 76.8–78.95 |
+  | Segovia | 83.38 | 80.23 | 81.59 | 77.37 |
+  | peak AC import before separation | 3,529 | **4,651** | 4,603 | 4,609 |
+  | 400 kV max at 76 / 77 / 78 / 79 | 458.9 / 460.1 / 446.0 / 444.0 | 436.3 / 432.6 / 469.4 / 456.7 | 435.7 / 431.4 / 436.4 / 445.8 | 427.8 / 432.4 / 441.2 / 444.7 |
+  | f < 49.5 / 49.0 / 48.0 | 83.23 / 83.72 / 84.81 | 81.69 / 82.63 / — | 81.78 / 82.42 / 84.37 | 80.18 / 80.6 / 82.04 |
+
+- **Reading:**
+  - a small droop (1–2) on the PO 7.4 units sets the cascade timing in PSCAD;
+  - Kdrp 1 puts 4a 1.0 s late, with the group and the import at the report's level;
+  - the frequency still falls 1.5–2 s late (the forced separation);
+  - after the group trips the voltage overshoots to 456–491 kV (report 441–446).
+- These variants switch the droop 0 → 1 at 23.0 s, which is not a physical design. **Design v6k = PO 7.4 units with
+  Kdrp 1, Kiq 0.013 from the start** needs a cold run.
+- **rp6n launched 06:09:** `batch_s31f.py --name rp6n --kiq 0.013 --kdrp 1 --agg 20:0.02:30:0.12 --cpu 12` (cold 36.5 s,
+  snapshot 23.0 s; checked: G1–G7 Kiq 0.013, Kdrp 1). `batch_s31f.py` gets `--kdrp`.
+- **rp6m** (Kiq 0.011, Kdrp 0, a20) continues as the cold reference of the Kdrp 0 case.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
