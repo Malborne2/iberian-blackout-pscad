@@ -3503,6 +3503,31 @@ later trips by relay, unnamed Table 3-1 losses forced, smooth drivers, beta 6, K
 **Open:** the loss deficit at 78 s (1,129 vs 1,658 MW: Sevilla 0.9 s and Segovia 1.6 s late); pre-76 maximum 436-439 kV
 (SCE) vs < 435; South Q 449 vs 185 Mvar; the twin trips at 120° after one slip, the report's DRS needs two beats.
 
+### 59. v8: no forced named trips: 4a, the group and the France separation emerge; Granada too in v8d (2026-11-30, agent: claude-main)
+
+Owner: iterate on the open items so the forced trips are no longer needed. Runner `iberia_eq/rms/v8.sh <tag> "<options>"
+[unit-kiq]` (v7e settings, no --report-times, out-of-step relay, `NF3=1` = Granada by its relay only); new
+`twin_cascade_cal.py --no-force3`, `iberia_eq/rms/slip_summary.py` (90° and 49.5 / 49.0 / 48.0 Hz times).
+
+1. **Diagnosis.** All southern zones rise about 22 kV over the minute (SCE 417.5 -> 439.4, BAD-TS 411.5 -> 434.4 kV
+   at 75 s); BAD-TS matches the report (434 at 70 s SCADA, 435 at 4a). SCE exceeds the "below 435 kV" of [FR] p.126
+   by 1-4 kV. South Q split: G6 + G7 19 -> 184 Mvar (= the report's South total 74 -> 185), Almaraz (G1) 52 -> 265
+   Mvar extra. Almaraz is in Table 2-7's SOUTH region, so the mismatch is G1's absorption.
+2. **4a emerges; timing set by Almaraz's Q-hold** (Granada forced, G6 0.2, G7 0.2): G1 Kiq 0.03 / 0.035 / 0.04 / 0.043 /
+   0.046 / 0.05 / 0.1 -> 4a at 78.12 / 78.03 / 77.35 / 77.24 / 77.17 / 74.50 / 67.95 s (a smooth dial up to 0.046,
+   a peak jump at 0.05). **v8b_0.043:** 4a 77.24, 4b 77.39, 5b1 77.51, TS3 77.71, then Cáceres 78.92, Málaga 78.97,
+   Sevilla 79.08, Cádiz 79.23, Cuenca 79.26, Segovia 79.39; tie opens by itself at 80.97; 90° 80.42, f < 49.5 / 49.0
+   81.07 / 81.52 s; maxima 445.3 / 450.0 kV (report 442.5 / 451.4); import 4,667 MW (4,609); score 33.7. Everything is
+   about 0.8 s after the report, the same offset by which the twin has trailed PSCAD (S31 sec 50), so PSCAD is
+   expected near the report.
+3. **Granada by its relay too (v8d, `NF3=1`)**: G6 Kiq 0.1 / 0.05 / 0.045 / 0.04 / 0.035 -> Granada relay at 45.0 /
+   53.5 / 54.45 / 55.95 / 60.20 s (report 57.22). v8d_0.035: Granada 60.20, 4a 77.51, named group within 0.65 s (to
+   78.15), Málaga 79.40, tie opens 81.17, 90° 80.67, f < 49.5 81.20; maxima 440.0 / 459.0 kV; South Q 353 Mvar; score
+   35.6. With lower G6 the trips after 4a bunch again (maxima 456-459 kV).
+**Status:** a twin replay with **no forced named trips and no forced separation** exists (v8d). Best fidelity: v8b_0.043
+(Granada forced at its report time, everything else emergent). Figure `iberia_eq/pscad/figs/twin_v8.png`.
+**Open:** SCE above 435 kV before 76 s; South Q 353-459 vs 185 Mvar (G1); post-4a spread (report 2.5 s; model 0.6-2.2 s).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
