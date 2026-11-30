@@ -3116,6 +3116,20 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
     (import about 3.5 GW against 4.6 GW). The forced separation stays; the import shortfall is the next target.
 - **rp6l** (Kiq 0.011) is running and should move the cascade later.
 
+### 45. Why the import stays at 3.5 GW in PSCAD: the aggregate stages never trip; stage tuning from the rp6k snapshot (2026-11-30, agent: claude-main)
+- **rp6k per-plant output** (ID · VD, pu, at r 75 / 77 / 78 / 79 / 79.6 / 81.4 s):
+  - the seven plants already tripped by 75 s read about 0: the named relays Granada, 4a, 4b, 5b1, TS3, Sevilla, Caceres;
+  - the six zone aggregates stay at 0.66–1.0 pu up to 79.6 s with no 2 % / 12 % step;
+  - their VD is 1.07–1.15 pu (about 430–460 kV, oscillating), mostly below the +30 / +46 kV stages
+    (439–466 kV, `batch_s31f.log`).
+  - In the twin the voltage after the named trips went higher (ag6 tripped the stages at 77–79.6).
+  - **The missing about 1 GW (and the import 3.5 vs 4.6 GW) is the aggregate stages not acting in PSCAD.**
+- **New `iberia_eq/pscad/batch_s31h.py --name --dv dv2 dv3 [--sh s2 s3]`:** copies rp6k, sets the aggregate stages from
+  the same pre-event voltages make_replay logged for rp6k, and runs from `v2_runs\rp6k\rp6k.snp` (23.0 s) to 36.5 s.
+  Value-only, 13.5 s simulated.
+- **Launched:** rp6k_a20 (+20 / +30 kV, 2 % / 12 %, CPU 10) and rp6k_a25 (+25 / +35 kV, CPU 12), with rp6l (Kiq 0.011,
+  cold).
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
