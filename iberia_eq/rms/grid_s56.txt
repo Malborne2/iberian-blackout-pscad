@@ -1,0 +1,24 @@
+g_b6.0_1-0.05_6-0.2_7-0.2 score   32.4 | local rms  4.0/ 8.5 kV | south Q  449 | max 447.1/452.0 | swing 0.75
+g_b6.0_1-0.2_6-0.2_7-0.2 score   32.8 | local rms  4.9/ 8.0 kV | south Q  349 | max 451.5/452.8 | swing 0.70
+g_b6.0_1-0.05_6-0.2_7-0.05 score   33.9 | local rms  4.1/ 8.6 kV | south Q  468 | max 446.6/452.9 | swing 0.76
+g_b6.0_1-0.2_6-0.2_7-0.05 score   35.3 | local rms  4.7/ 8.0 kV | south Q  381 | max 451.0/454.3 | swing 0.71
+g_b6.0_1-0.02_6-0.2_7-0.2 score   35.4 | local rms  4.5/10.9 kV | south Q  498 | max 442.5/448.6 | swing 0.77
+g_b6.0_1-0.05_6-0.05_7-0.2 score   35.5 | local rms  3.6/ 9.2 kV | south Q  464 | max 445.7/455.4 | swing 0.77
+g_b6.0_1-0.02_6-0.05_7-0.2 score   35.6 | local rms  4.5/11.7 kV | south Q  504 | max 441.6/452.4 | swing 0.79
+g_b6.0_1-0.2_6-0.05_7-0.2 score   35.9 | local rms  3.5/ 8.3 kV | south Q  379 | max 450.2/456.6 | swing 0.73
+g_b6.0_1-0.02_6-0.2_7-0.05 score   36.2 | local rms  4.7/11.2 kV | south Q  509 | max 442.1/449.2 | swing 0.78
+g_b6.0_1-0.05_6-0.05_7-0.05 score   37.7 | local rms  3.9/ 9.5 kV | south Q  490 | max 444.6/456.7 | swing 0.78
+g_b6.0_1-0.2_6-0.05_7-0.05 score   38.0 | local rms  3.5/ 8.2 kV | south Q  419 | max 449.5/457.5 | swing 0.74
+g_b6.0_1-0.02_6-0.05_7-0.05 score   38.9 | local rms  4.7/11.8 kV | south Q  524 | max 441.2/453.9 | swing 0.80
+g_b4.1_1-0.02_6-0.2_7-0.2 score   46.1 | local rms  4.7/ 7.3 kV | south Q  608 | max 452.0/452.7 | swing 1.08
+g_b4.1_1-0.02_6-0.05_7-0.2 score   47.9 | local rms  3.6/ 7.1 kV | south Q  608 | max 451.7/456.0 | swing 1.10
+g_b4.1_1-0.02_6-0.2_7-0.05 score   48.4 | local rms  4.7/ 7.1 kV | south Q  619 | max 452.1/454.5 | swing 1.06
+g_b4.1_1-0.02_6-0.05_7-0.05 score   50.6 | local rms  3.7/ 7.2 kV | south Q  633 | max 451.2/457.8 | swing 1.12
+g_b4.1_1-0.05_6-0.05_7-0.2 score   56.2 | local rms  4.2/ 5.9 kV | south Q  562 | max 457.2/461.7 | swing 1.06
+g_b4.1_1-0.05_6-0.05_7-0.05 score   58.4 | local rms  3.9/ 5.6 kV | south Q  598 | max 456.8/463.2 | swing 1.09
+g_b4.1_1-0.05_6-0.2_7-0.05 score   59.2 | local rms  5.7/ 6.1 kV | south Q  572 | max 458.6/461.3 | swing 1.01
+g_b4.1_1-0.05_6-0.2_7-0.2 score   59.4 | local rms  6.1/ 6.6 kV | south Q  550 | max 459.9/460.4 | swing 1.04
+g_b4.1_1-0.2_6-0.05_7-0.2 score   66.9 | local rms  7.4/ 9.1 kV | south Q  464 | max 463.1/465.4 | swing 0.94
+g_b4.1_1-0.2_6-0.05_7-0.05 score   67.7 | local rms  6.5/ 7.7 kV | south Q  516 | max 462.0/466.8 | swing 0.98
+g_b4.1_1-0.2_6-0.2_7-0.05 score   71.7 | local rms  9.4/ 9.9 kV | south Q  468 | max 465.7/464.6 | swing 0.91
+g_b4.1_1-0.2_6-0.2_7-0.2 score   72.2 | local rms 10.4/10.8 kV | south Q  430 | max 466.6/464.2 | swing 0.90

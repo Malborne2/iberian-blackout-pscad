@@ -46,6 +46,7 @@ ap.add_argument("--dg-ramp", type=float, default=0.0)           # S31 sec 53: sp
 ap.add_argument("--e2-ramp", type=float, default=0.0)           # S31 sec 53: each event 2a/2b MW step becomes a ramp of this many report s (0 = step)
 ap.add_argument("--kiq-rt-units", default="")                  # S31 sec 55: comma list of units the --kiq-rt multiplier applies to (empty = all)
 ap.add_argument("--load-beta", type=float, default=0.0)         # S31 sec 56: load Q voltage exponent on the Iberian loads (0 = case, 4.1); [FR] Table 4-23 range 2.9-6.0
+ap.add_argument("--rt-only", default="")                        # S31 sec 57: with --report-times, force only these named plants (comma list; empty = all)
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -167,6 +168,7 @@ def cascade_step(x, t):
             casc.append((t, f"aggregate {RN[i]} stage +{g_['dv']:g} kV: -{g_['sh'] * C['res'][i]['mw']:.0f} MW ({V[b_]:.1f} kV)"))
     if a.report_times:                                                  # Table 3-1 (SOURCES sec 4, [FR] p.120-123), report s after 12:32:00
         for nm_, rr_ in RTIMES.items():
+            if a.rt_only and nm_ not in a.rt_only.split(","): continue
             i_ = RN.index(nm_)
             if i_ not in rtrip and t >= MT(rr_): sm.rfac[i_] = 0.0; rtrip[i_] = t; casc.append((t, f"relay {nm_} FORCED at report time {rr_}"))
     if a.unnamed:

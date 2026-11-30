@@ -3445,6 +3445,32 @@ New tools: `iberia_eq/rms/fit_score.py` (one score: local rms pre + post, |South
 |max - 451.4|, 2 x Badajoz swing), `twin_cascade_cal.py --unit-kiq "G1=..,G6=..,G7=.."`, `grid_s56.sh` (24-run
 grid: beta 4.1/6.0 x G1 0.02/0.05/0.2 x G6 0.05/0.2 x G7 0.05/0.2; G6/G7 x20 after 76 s; relays off) running.
 
+### 57. Twin design v7 (candidate): load beta 6, per-unit Q-hold, smooth drivers; emergent staircase with 4a forced (2026-11-30, agent: claude-main)
+
+**Grid** (`iberia_eq/rms/grid_s56.sh`, 24 runs, forced Table 3-1 sequence, relays off; scores `iberia_eq/rms/grid_s56.txt`,
+`fit_score.py`): load Q exponent 6.0 beats 4.1 in every combination (scores 32-39 vs 46-72). Best: beta 6.0, Kiq G1
+0.05 / G6 0.2 / G7 0.2 (others 0.020), G6/G7 Q-hold x20 after 76 s: local rms 4.0 / 8.5 kV, South Q at 12:33:00
+449 Mvar (report 185), 400 kV max 447.1 / 452.0 kV (report 442.5 / 451.4), Badajoz swing 0.75 kV.
+**Emergent runs with that set** (`twin_cascade_cal.py --unit-kiq G1=0.05,G6=0.2,G7=0.2 --extra "--dg-ramp 55 --e2-ramp 4
+--load-beta 6.0 --kiq-rt 20 --kiq-rt-units G6_SW_CCGT,G7_E_CCGT ..."`):
+- all emergent (stages a25/a30/a35): 4a 77.12 s, named group 77.1-77.6 then Sevilla / Cáceres 79.4-79.6 (a staircase),
+  maxima 447 / 450 / 455 kV (no 470 kV overshoot), but too little loss (import 3.6-4.3 GW). The Granada relay fires at
+  r 41 (forced Tforce 57.22 is the design); with it disabled 4a moves to 73.9-74.9 s and some aggregate settings
+  collapse: **4a is ill-conditioned** (Badajoz plateau 434 -> 435 kV over 6 s in the report).
+- relay offsets fitted to the model's own voltage at the report trip times (`fit_relay_dv.py`, best forced run):
+  now within 1-4 kV of the report-derived offsets for 4a, 4b, 5b1, TS3, Cáceres, Málaga, Sevilla (Segovia, Cádiz,
+  Cuenca 10-19 kV lower: their zones still run low). With them the report's trip order emerges, but 4a fires on the
+  residual swing at 72.6 / 67.9 s and, with 4a forced, the rest bunch within 1 s again (maxima 456-461 kV). Rejected.
+- **4a forced at 76.443, all later trips by relay with the make_replay (report-derived) offsets, unnamed Table 3-1
+  losses forced** (`f4a_rep_un`, saved as `sweep/cal_v7_4a.npz`): 4b 76.65 (report 76.82), 5b1 76.81 (77.52), TS3
+  78.56 (78.36), Sevilla 78.70 (77.78), Cáceres 78.82 (78.41), Málaga 78.92 (78.85); Cádiz and Cuenca do not trip,
+  Segovia at 85.1; maxima 447.6 / 448.6 / 460 kV (report 442.5 / 451.4); RES lost since 76 s 802 / 963 / 1,973 /
+  3,131 MW (report 731 / 1,644 / 2,855 / 3,827); import 4,361 MW (4,609). Figure `iberia_eq/pscad/figs/twin_v7.png`.
+**Open in v7:** (1) the 400 kV maximum before 76 s is 436-439 kV (zone SCE), above [FR] p.126 "below 435 kV until
+12:33:16" and Fig 3-7a (428); (2) VAL / WAN-TS (Cádiz) / CYL (Segovia) 9-18 kV low after 76 s; (3) South Q 449 vs
+185 Mvar; (4) frequency before the separation unchanged (separation forced).
+New `rms_replay.py --rt-only <list>` (force only these named plants with --report-times).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
