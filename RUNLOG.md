@@ -3053,6 +3053,35 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
 - **Reading:** this configuration (conventional units with the v6 Q droop) is now confirmed in both tools not to
   produce the 12:33:16–19 cascade. rp6j / rp6k (PO 7.4 Q behaviour) are the cascade candidates.
 
+### 42. rp6j result: the over-voltage cascade emerges in PSCAD (PO 7.4 Q behaviour), early and with too-high voltages (2026-11-30, agent: claude-main)
+- **Run:** `run_v2.py rp6j` (v6j: conventional units Kdrp 0, Kiq 0.013; report drivers, relays, forced event 3, nuclear
+  trips, t0 20; cold 44.5 s). Figure `figs/replay_rp6j.png`.
+- **Sequence** (report time, PSCAD / twin same case `sweep/rp6i_twin_k013.log` / report):
+
+  | event | PSCAD | twin | report |
+  |---|---|---|---|
+  | Granada | **52.17 emergent** | 57.25 forced | 57.22 |
+  | Badajoz 4a | **61.36** | 79.34 | 76.46 |
+  | 4b / 5b1 / Sevilla | 62.15 / 62.39 / 62.44 | 79.48 / 79.55 / 79.61 | 76.8–77.8 |
+  | TS3 / Caceres / Malaga | 63.12 / 63.72 / 64.56 | 79.67 / 79.79 / — | 78.4 / 78.4 / 78.8 |
+  | PT pump M3 (49.8 Hz) | 64.62 | 80.20 | — |
+  | Cadiz | 72.03 | 81.61 | 78.7 |
+  | BRKFR (forced) | 81.53 | 81.535 | 81.5 |
+  | M1 / Morocco / Segovia / Cuenca | 82.2–82.7 | — | 80.1–80.5 |
+  | f < 49.5 / 49.0 Hz | 82.59 / 83.64 | 83.0 / — | 80.18 / 80.6 |
+
+- **400 kV max:** 432.7 at 56 s (report 421.8, twin 423.6); 451.8 at 76 s; **460–470 kV at 63–74 s** (report max 441.6).
+  Import peak 3.8 GW at about 68 s (report 4.6 GW at 79.62).
+- **After the forced separation:** orderly — the defence plans (M_ES LFDD steps, pumps, Morocco tie) act and the
+  frequency falls through 49.5 and 49.0 towards 48 Hz. Unlike rp6i, no immediate collapse.
+- **Reading — PSCAD's Q-hold voltage rise is stronger than the twin's at the same Kiq.**
+  - On the twin's Kiq sweep at t0 20 (sec 37), PSCAD at 0.013 behaves like the twin at about 0.0155 (twin 0.015:
+    Granada 52.9, 4a 63.8);
+  - bias factor about 1.2 on Kiq; for the next PSCAD run Kiq ≈ 0.011;
+  - rp6k (t0 12, Kiq 0.013, aggregate stages) is running and confirms the bias at t0 12 first.
+- **Twin validity:** the twin predicted the existence and order of the cascade with PO 7.4 Q behaviour, and its absence
+  without it (rp6i, sec 41). The timing is late in the twin; the bias is now measured.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
