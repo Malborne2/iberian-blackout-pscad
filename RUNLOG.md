@@ -3528,6 +3528,21 @@ Owner: iterate on the open items so the forced trips are no longer needed. Runne
 (Granada forced at its report time, everything else emergent). Figure `iberia_eq/pscad/figs/twin_v8.png`.
 **Open:** SCE above 435 kV before 76 s; South Q 353-459 vs 185 Mvar (G1); post-4a spread (report 2.5 s; model 0.6-2.2 s).
 
+### 60. rp6n result (cold, Kiq 0.013, Kdrp 1, a20): cascade at 68.6 s; twin predicted 78.3 s (2026-11-30, agent: claude-main)
+
+`python iberia_eq/pscad/cascade_events.py rp6n --t0 12`; overlay `report_overlay.py rp6n --t0 12` ->
+`iberia_eq/pscad/figs/overlay_rp6n.png`. rp6n (batch_s31f, cold 0 -> 36.5 s, 13,753 s wall): Granada forced 57.22;
+4a 68.59, 4b 69.50, 5b1 69.99, Sevilla / TS3 70.52, Cáceres 71.50, Málaga 72.96, Cádiz 76.66, Segovia 82.38, Cuenca
+82.51; 400 kV max 466.9 / 480.9 kV at 76 / 77 s; peak import 4,415 MW; f < 49.5 / 49.0 / 48.0 at 81.95 / 82.72 /
+84.11. Like rp6m (sec 49), the cascade starts about 8 s early.
+**Twin vs PSCAD, same settings** (twin `sweep/cal_rp6n`): zone voltages agree within 1-3 kV up to r 55 s, but PSCAD
+sits 3-4 kV higher at r 40 and r 62-66 (swing peaks): BAD-TS 429.7 vs 425.9 kV at r 66. PSCAD reaches the 4a
+threshold on the r 68 peak, the twin not until r 78. The good twin-PSCAD agreement with droop (sec 50) came from
+rp6k_d1 / d2, restarts from the Kdrp 0 rp6k snapshot at 23 s; it does not hold for a cold start. Cause: PSCAD's
+0.6 Hz swing in the minute is larger than the twin's (the twin is conservative on that mode, sec 50). Consequence for
+v8: the smooth drivers halve the swing in the twin, but the emergent 4a in PSCAD will still fire earlier than the
+twin predicts unless the twin's swing amplitude is calibrated to PSCAD (rp6n / rp6m give the reference).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
