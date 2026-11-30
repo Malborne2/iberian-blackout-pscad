@@ -110,3 +110,72 @@ RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Trel': '0.15'}
 C:\PSCAD_work\v9\v2.pscx: master:compare X 12.0 -> 35.160 on 1
 
 12:21:23 launched v9s1: --dur 23.05 --snap 23.0
+14:35:53 resume: v9s1 found
+14:35:58 relay Sbase 646.67 at BAD_TS: pre 416.2 kV + 22.5 = 438.7 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0969', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 161.11 at BAD_TS: pre 416.2 kV + 26.2 = 442.4 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1061', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 131.11 at BAD_TS: pre 416.2 kV + 30.5 = 446.7 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1169', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 120.00 at BAD_TS: pre 416.2 kV + 35.2 = 451.4 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1286', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 611.11 at WAN_TS: pre 416.2 kV + 24.2 = 440.4 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1010', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 170.00 at WAN_TS: pre 416.2 kV + 26.6 = 442.8 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1070', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 87.22 at CAC: pre 408.9 kV + 38.3 = 447.2 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1180', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 130.00 at CYL: pre 406.6 kV + 17.4 = 424.0 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0601', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 171.11 at GRA: pre 415.8 kV + 33.6 = 449.4 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1234', 'MeasSide': '0'}
+
+14:35:59 relay Sbase 588.89 at VAL: pre 415.2 kV + 28.4 = 443.6 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1091', 'MeasSide': '0'}
+
+14:35:59 stage-2 Kiq 0.03 on P0 660 (S31 sec 69: undo a failed stage 3):
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Kiq': '0.03'}
+
+14:36:00 stage-2 Kiq 0.02 on P0 1045 (S31 sec 69: undo a failed stage 3):
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Kiq': '0.02'}
+
+14:36:00 stage-2 Kiq 0.02 on P0 1692 (S31 sec 69: undo a failed stage 3):
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Kiq': '0.02'}
+
+14:36:00 stage-2 Kiq 0.02 on P0 570 (S31 sec 69: undo a failed stage 3):
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.02'}
+
+14:36:00 stage-2 Kiq 0.02 on P0 290 (S31 sec 69: undo a failed stage 3):
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.02'}
+
+14:36:00 stage-2 Kiq 0.2 on P0 320 (S31 sec 69: undo a failed stage 3):
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.2'}
+
+14:36:00 stage-2 Kiq 0.2 on P0 330 (S31 sec 69: undo a failed stage 3):
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.2'}
+
+14:36:00 launched v9s2: --from C:\PSCAD_work\v2_runs\v9s1\v9s1.snp --dur 27.25 --snap 27.2
+14:56:41 v9s2 done
+14:56:41 Kiq x20 on P0 570:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.4'}
+
+14:56:41 Kiq x20 on P0 290:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.4'}
+
+14:56:41 Kiq x20 on P0 320:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '4.0'}
+
+14:56:41 Kiq x20 on P0 330:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '4.0'}
+
+14:56:41 launched v9s3: --from C:\PSCAD_work\v2_runs\v9s2\v9s2.snp --dur 36.5
+15:35:20 v9s3 done
+15:35:20 v9: all three stages done

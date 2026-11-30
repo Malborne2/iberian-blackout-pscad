@@ -3735,6 +3735,26 @@ are 4 kV lower before the cascade (PSCAD's settle drift, sec 67) and 6-10 kV low
 5.05 GW at 81.4 s where the twin has begun to slip at about 4.8 GW: PSCAD's higher voltages raise the transfer limit
 (P_max ~ V^2). Both expected to close with v10 (qhold); otherwise calibrate the twin's voltage response after trips.
 
+### 71. v9 result: the cascade and the France separation emerge in PSCAD (2026-11-30, agent: claude-main)
+
+v9 (v8 + patch_split + patch_oos, relays MeasSide 0 with thresholds from the run's own bus voltages; Granada forced
+at 57.22) all three stages done 15:35 (`build_v9.log`; v10s2 needed one relaunch after a 300 s launch hang,
+`run_v2_v10s2_hung.out`). `cascade_events.py v9s3 --t0 12 --prefix v9s2,v9s1`; figure `iberia_eq/pscad/figs/overlay_v9s3.png`.
+| event | v9 (PSCAD) | report |
+|---|---|---|
+| 4a / 4b / 5b1 / TS3 | 77.13 / 77.32 / 77.46 / 77.79 | 76.44 / 76.82 / 77.52 / 78.36 |
+| Cáceres / Sevilla / Málaga / Cuenca / Cádiz / Segovia | 78.53 / 78.66 / 78.74 / 78.79 / 78.84 / 79.14 | 78.41 / 77.78 / 78.85 / 78.95 / 78.68 / 77.37 |
+| peak AC import | 4,684 MW | 4,609 |
+| France tie opened by the out-of-step relay (|angle MAD - CEW| 131° at the trip) | 80.95 s | 81.41-81.54 |
+| f < 49.5 / 49.0 / 48.0 Hz | 80.96 / 81.27 / 83.22 | 80.18 / 80.60 / 82.04 |
+| 400 kV max at 77 / 78 / 79 / 79.62 / 80.5 s | 443.5 / 452.9 / 464.3 / 466.8 / 468.1 | 432.5 / 441.4 / 444.8 / 446.2 / 445.8 |
+First PSCAD run without a forced cascade trigger and without a forced separation (only Granada forced). The trips no
+longer start early (sec 69 fixes: no trip before 76 s in stage 2) and the twin's prediction for this design (4a
+77.2-77.7 s, sec 66) holds: 4a 77.13 s. The RES-loss staircase follows Fig 3-7a/b and the net exchange follows Fig 4-91
+up to the separation. Open: the 400 kV maximum 10-20 kV above the report (the maximum sits in SCE; the WAN and MAD proxies
+track Carmona and La Cereal), the separation 0.5 s early (single-angle relay, no two-beat count), the frequency fall
+0.7-1.2 s late, Segovia 1.8 s late. v10 (+ qhold) stage 3 running.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
