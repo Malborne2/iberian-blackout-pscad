@@ -3610,6 +3610,32 @@ Non-monotonic in Kiq (62.8 s between 77.5 and 76.0): the same swing-peak quantis
 reference and VDF ripple (sec 61). rp6o is the closest of the old set (4a 1.1 s late, 77 s voltage on the report,
 import 4,651). Superseded by v8 (sec 63), which removes the relay causes.
 
+### 65. Twin design v9 (candidate for the next batch): Badajoz substations on their own links; emergent separation (2026-11-30, agent: claude-main)
+
+Owner: while v8 runs, improve the design in the twin for the next batch. New `rms_replay.py --split NEW:PARENT:X_ohm:plants`
+(adds a 400 kV bus behind X, moves the plants; new bus V from their load-flow injection); `rms_sim.py` groups
+BAD-TS*/WAN-TS* as S. Runs in the PSCAD form (`v8p.sh`, G1 0.03, unnamed scale 1.5, Granada forced).
+1. **Split behind BAD-TS** (TS2 = 4b, TS3 = 6a3 behind 13.5 / 25 Ω from BAD-TS; v9s_*): trip times change by 0.02 s.
+   Not the lumping of the node.
+2. **Diagnosis:** the first step after 4a matches the report (twin CAC 429.7 -> 437.8 kV in 0.24 s; Cáceres TS3 PMU
+   431.7 -> 440.0 kV, [FR] p.~125), but after 4a + 4b the BAD-TS node reaches 444-447 kV (report about 440-442.5 kV)
+   and 5b1 / TS3 follow at once. All Badajoz plants export through the one 14 Ω BAD-TS - BAD link; losing 727 MW cuts
+   its I²X reactive loss by about 100 Mvar (about 5 kV).
+3. **Split onto the BAD hub** (TS2 and TS3 on their own 14 Ω links to BAD [inf: same impedance as the BAD-TS link]),
+   v9h_a: 4a 77.68, 4b +0.21 s (report +0.38), 5b1 +0.33 (+1.08), TS3 +1.82 (+1.92), Cáceres +1.77 (+1.97), Sevilla
+   +1.86 (+1.34), Cádiz +1.93 (+2.24), Cuenca +1.92 (+2.51), Segovia +1.95 (+0.93), Málaga +2.06 (+2.41); RES lost since
+   76 s at 79.62 s 3,772 MW (report 3,834); maxima 439.3 / 451.9 kV (442.5 / 451.4); import 4,704 MW. With 5b1 also on
+   TS2 (v9h_b) the same; Cádiz on its own WAN link (v9h_c) bunches the southern trips again (rejected).
+4. **With the out-of-step relay** (v9h_oos, no forced BRKFR): the tie opens at 80.70 s (report 81.41-81.54, two beats;
+   the twin trips at 120° after one slip); 90° 80.43; f < 49.5 / 49.0 / 48.0 at 80.74 / 81.17 / 82.96 s (report 80.18 /
+   80.60 / 82.04): **the frequency is now within 0.6-0.9 s**. G1 0.035 (v9h_oos35): 4a 77.23, same frequency times.
+   Figure `iberia_eq/pscad/figs/twin_v9.png`.
+**Next-batch design v9** = v8 + (a) BAD-TS2 / BAD-TS3 on their own 14 Ω links to BAD (needs pp_v2 + build_v2 options;
+about 6-12 nodes, v2 was 162 of 200), (b) an out-of-step relay for BRKFR in PSCAD from existing signals: freq-meas
+PHASE outputs (PH_<bus>, built for every metered bus) at MAD and a new meter at CE-West, angle via cos/sin of the
+difference (skill P3), trip at 120° (or a two-beat counter, [FR] p.182-183). Still open: SCE 1-4 kV over 435 kV before
+76 s, Almaraz Q, the compression's swing quantisation (PLAN §7 L1).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

@@ -89,7 +89,7 @@ class Sim:
         r_ = np.sqrt(0.10 * 4.18 / (0.03 * 3.14)); s.seA = (4.18 - r_ * 3.14) / (1 - r_); s.seB = 0.10 * 4.18 / (4.18 - s.seA) ** 2
         s.stage = "src"; s.held = False
         s.on = np.ones(s.nu, bool); s.lm = np.ones(len(s.E)); s.rfac = np.ones(len(s.rb)); s.fr_on = True; s.Ef = C["Ef"]
-        grp = lambda b: "N" if b in ("CYL", "ARA") else ("S" if b in ("BAD", "BAD-TS", "WAN", "WAN-TS", "GRA", "CAC", "SCE", "SE") else "O")
+        grp = lambda b: "N" if b in ("CYL", "ARA") else ("S" if b in ("BAD", "BAD-TS", "WAN", "WAN-TS", "GRA", "CAC", "SCE", "SE") or b.startswith(("BAD-TS", "WAN-TS")) else "O")
         s.rgrp = np.array([grp(r["bus"]) for r in R])
         s.ctry = np.array(["PT" if C["buses"][b] in ("PT-N", "PT-S", "PS-PT") else ("MA" if C["buses"][b] in ("MA", "Morocco term") else "ES") for b in s.eb])
         s.events = []; s.Ysh = Y0.copy(); s.Ysh[s.FR, s.FR] -= yF        # network without France, loads at m = 1

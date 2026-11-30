@@ -52,6 +52,8 @@ ap.add_argument("--unnamed-late", action="store_true")         # S31 sec 58: add
                                                                # (12:33:20.02-21.50, 1,478 MW; [FR] p.120-123) to --unnamed
 ap.add_argument("--unnamed-scale", type=float, default=1.0)     # S31 sec 63: x on the group-form losses (tripped plants take no share of a group factor)
 ap.add_argument("--unnamed-group", default="")                  # S31 sec 63: apply --unnamed losses pro rata on this RES group factor (PSCAD form: RF_S)
+ap.add_argument("--split", nargs="*", default=[])               # S31 sec 65: NEWBUS:PARENT:X_ohm:plant1,plant2 -- move plants to a new 400 kV bus
+                                                               # behind X (e.g. the three Badajoz substations of Table 3-3 instead of one BAD-TS)
 ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
@@ -68,6 +70,15 @@ for e in a.extra:
 
 from design import apply_design_case, apply_design
 C = load_case(a.work); apply_design_case(C, a.design)
+for sp_ in a.split:                                             # S31 sec 65: split a bus; new bus V from the moved plants' load-flow injection
+    nb_, par_, x_, pl_ = sp_.split(":"); n_ = len(C["buses"]); y_ = 1.0 / (1j * float(x_) / (400.0 ** 2 / 100.0)); ip_ = C["ix"][par_]
+    Yn = np.zeros((n_ + 1, n_ + 1), complex); Yn[:n_, :n_] = C["Y"]; Yn[ip_, ip_] += y_; Yn[n_, n_] += y_; Yn[ip_, n_] -= y_; Yn[n_, ip_] -= y_
+    C["Y"] = Yn; C["shunt"] = np.append(C["shunt"], 0j); C["buses"] = list(C["buses"]) + [nb_]; C["ix"][nb_] = n_
+    Vp_ = C["Vlf"][par_] * np.exp(1j * np.radians(C["Alf"][par_])); S_ = 0j
+    for r_ in C["res"]:
+        if r_["name"] in pl_.split(","): r_["ib"] = n_; r_["bus"] = nb_; S_ += r_["mw"] / 100.0 * (1 + 1j * r_["Kpf"])
+    Vn_ = Vp_ + np.conj(S_ / Vp_) / y_; C["Vlf"][nb_] = abs(Vn_); C["Alf"][nb_] = float(np.degrees(np.angle(Vn_)))
+    print(f"split: {nb_} behind {x_} ohm from {par_} with {pl_}: V {abs(Vn_) * 400:.1f} kV ({abs(Vp_) * 400:.1f} at {par_})")
 for nkv in a.uset:
     nm_, k_, v_ = nkv.split("=")
     for u_ in C["units"]:
