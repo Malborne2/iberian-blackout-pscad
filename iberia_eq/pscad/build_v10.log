@@ -235,3 +235,5 @@ SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '4.0'}
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '4.0'}
 
 15:15:00 launched v10s3: --from C:\PSCAD_work\v2_runs\v10s2\v10s2.snp --dur 36.5
+15:52:29 v10s3 done
+15:52:29 v10: all three stages done

@@ -3755,6 +3755,21 @@ up to the separation. Open: the 400 kV maximum 10-20 kV above the report (the ma
 track Carmona and La Cereal), the separation 0.5 s early (single-angle relay, no two-beat count), the frequency fall
 0.7-1.2 s late, Segovia 1.8 s late. v10 (+ qhold) stage 3 running.
 
+### 72. v10 result (v9 + qhold) (2026-11-30, agent: claude-main)
+
+`cascade_events.py v10s3 --t0 12 --prefix v10s2,v10s1`; figure `iberia_eq/pscad/figs/overlay_v10s3.png`.
+| event | v10 | v9 | report |
+|---|---|---|---|
+| 4a / 4b / 5b1 / TS3 | 77.57 / 77.77 / 77.92 / 78.25 | 77.13 / 77.32 / 77.46 / 77.79 | 76.44 / 76.82 / 77.52 / 78.36 |
+| Cáceres / Málaga / Cuenca / Sevilla / Cádiz / Segovia | 79.08 / 79.20 / 79.24 / 79.28 / 79.44 / 79.56 | 78.53 / 78.74 / 78.79 / 78.66 / 78.84 / 79.14 | 78.41 / 78.85 / 78.95 / 77.78 / 78.68 / 77.37 |
+| peak AC import | 4,649 MW | 4,684 | 4,609 |
+| tie opened (out-of-step relay) | 80.79 | 80.95 | 81.41-81.54 |
+| f < 49.5 / 49.0 / 48.0 Hz | 80.82 / 81.22 / 83.32 | 80.96 / 81.27 / 83.22 | 80.18 / 80.60 / 82.04 |
+| 400 kV max at 78 / 79 / 79.62 / 80.5 s | 453.7 / 455.3 / 469.2 / 467.1 | 452.9 / 464.3 / 466.8 / 468.1 | 441.4 / 444.8 / 446.2 / 445.8 |
+The hold fix moves the pre-event state toward the twin (sec 69: within 1-2 kV from 16 s) and the cascade 0.44 s later
+(4a 77.57; twin v10_a 77.76 s); import, separation and 49.5 Hz move toward the report; the 400 kV maximum is unchanged
+(10-24 kV high). Both v9 and v10 are emergent apart from Granada.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
