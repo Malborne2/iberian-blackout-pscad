@@ -44,7 +44,7 @@ for name, pts in raw.items():
     print(f"  {name}: {len(pts)} columns found")
 
 cal = {"V_carmona_kV": v_axis, "f_iberia_Hz": f_axis, "f_CE_Hz": f_axis}
-rows = resample(cal, raw, t_axis, 0.25)
+rows = resample(cal, raw, t_axis, 0.05)   # S31 sec 52: 0.05 s (was 0.25 s)
 
 OUT.parent.mkdir(exist_ok=True)
 with OUT.open("w", newline="", encoding="utf-8") as fh:

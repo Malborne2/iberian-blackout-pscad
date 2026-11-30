@@ -3310,6 +3310,32 @@ mismatch is in what triggers the trips. Two replay modes follow: (A) forced Tabl
 the network response; (B) emergent relays, needed for the prevention studies, which require the regional voltage
 pattern to be fixed first (item 4 root cause).
 
+### 52. Digitised report figures checked against the report's own numbers; finer sampling; overlay anchors (2026-11-30, agent: claude-main)
+
+Owner: match the digitised figures to the numbers the report states in text and tables. New `stage0/check_digitised.py`
+(anchors with sources in its docstring; output table + `stage0/check_digitised.png`). Page images re-rendered
+(p.129, p.300) to check the digitisation against the printed curves.
+
+- **Re-digitised with finer sampling** (`stage0/digitise_targets.py` STEP dict, `stage0/fig1_10.py`): 0.25 s ->
+  0.02 s (Figs 3-7b, 4-89, 4-90, 4-91), 0.05 s (Fig 1-10), 0.1 s (Figs 3-5, 3-7a). The 0.25 s grid clipped fast peaks
+  (Fig 4-91 export peak 4,070 -> 4,371 MW). Same columns and calibration; the old files are in git history.
+- **Agree with the text:** frequency threshold crossings [FR] p.197-200 (49.5 ... 48.0 Hz at 80.18 ... 82.04 s):
+  Figs 1-10 / 4-89 within 0.06 s except 48.6 Hz (-0.13 / -0.18 s) and 48.4 Hz (+0.28 / +0.25 s); export fall over the
+  first minute (Fig 3-5) 990 MW vs [CA] 1,030; accumulated imbalance (Fig 3-7a) 537 / 891 MW vs Table 3-1 525 / 880.
+- **Report-internal differences (the digitisation matches the printed figures; not corrected):**
+  - Fig 3-7 400 kV maximum is 8-11 kV below the text after event 4: 432.6 / 441.4 kV at 12:33:17 / :18 against
+    [FR] p.123 442.5 / 451.4 kV, and 431.9 kV at 16.680 against "exceeded 440 kV" (p.126, Cáceres TS3 PMU 440.0 kV).
+    Before event 4 the figure is consistent with the text (below 435 kV, p.126), so a constant shift would be wrong.
+  - Fig 4-91 is the **net** Spain-France exchange (AC + HVDC; about 0 before event 4, [CA] p.104): minimum -3,505 MW
+    at 79.3-79.5 s against [CA] p.105 net -3,807 MW at 79.62 (AC 4,609 - HVDC 802); export peak 4,371 MW against
+    [CA] 5,587 MW at 80.52.
+- **Overlay** (`iberia_eq/pscad/report_overlay.py`): text anchors drawn as stars ([FR] p.123 maxima, Cáceres PMU,
+  p.197-200 crossings, [CA] p.105 net peak / zero / export peak); the exchange panel now has Fig 4-91 as a line and
+  the model's net AC + HVDC (PFR + 1,000 MW x MHV). rp6k_d2: net exchange about -200 MW before event 4 (report about
+  -100), peak net import about -3,600 MW (report -3,505 figure / -3,807 text), reached about 1.3 s later than the
+  report; the report's loss-of-synchronism swing (+4.4 GW, -4.0 GW at 80.5 / 81.0 s) has no counterpart in the model
+  (separation forced, S31 sec 40).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

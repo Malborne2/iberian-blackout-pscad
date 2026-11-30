@@ -14,7 +14,7 @@ Model (report time r = (t - t0) * tw for r < 76 s, then real time):
     VD against their POI bus voltage (unique per bus once the tripped plants are removed). The loss therefore includes
     the drivers (ramp, 317 MW step, events 2a/2b) and the relay / aggregate trips, as the report's accumulated imbalance
     does (it also counts the net load increase, which the model carries as the 317 MW RES step).
-  AC tie PFR (0.2 s mean) against Fig 3-5's exchange and the [CA] import peak
+  AC tie PFR and net AC + HVDC (0.2 s mean) against Fig 4-91 (Spain-France net exchange, PMU) and [CA] p.105
   frequency: only the Iberian machines (CE and Morocco machines, which end > 1 Hz from the median, are left out)
   --prefix <cold run>: for a snapshot restart, the cold run supplies the part before the snapshot
 Writes figs/overlay_<tag>.png.
@@ -32,7 +32,7 @@ DATA = os.path.join(HERE, "..", "..", "data")
 def rd(name):
     rows = list(csv.DictReader(open(os.path.join(DATA, name), encoding="utf-8")))
     return {k: np.array([float(r[k]) if r[k] not in ("", None) else np.nan for r in rows]) for k in rows[0] if k != "source"}
-F37, F37b, F110, F35, F489, F490 = (rd(f"targets_fig{n}.csv") for n in ("3-7a", "3-7b", "1-10", "3-5", "4-89", "4-90"))
+F37, F37b, F110, F35, F489, F490, F491 = (rd(f"targets_fig{n}.csv") for n in ("3-7a", "3-7b", "1-10", "3-5", "4-89", "4-90", "4-91"))
 t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
 if a.prefix:                                                          # same build: channel sets and instance order equal
     tp, cp = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.prefix), "v2"); m = tp < t[0]
@@ -91,6 +91,8 @@ x.plot(F490["t_sim_s"], F490["V_pmu_pu"] * 400, color="#8e44ad", lw=1.4, label="
 x.plot(r[s], Vmax[s], color=CM, lw=1.3, label="Model: 400 kV maximum")
 if "WAN" in VB: x.plot(r[s], VB["WAN"][s], color="#5dade2", lw=1.0, label="Model: WAN (Carmona proxy)")
 if "MAD" in VB: x.plot(r[s], VB["MAD"][s], color="#a569bd", lw=1.0, ls="--", label="Model: MAD (La Cereal proxy)")
+x.plot([77.0, 78.0], [442.5, 451.4], "*", color=CR, ms=12, label="[FR] p.123 system maximum (text)")
+x.plot([76.443, 76.68], [432.78, 440.0], "^", color="#555", ms=7, label="[FR] Cáceres TS3 PMU (text)")
 x.set_ylabel("400 kV voltage [kV]"); x.set_ylim(380, 500)
 x = ax[1]
 x.plot(F110["t_sim_s"], F110["f_iberia_Hz"], color=CR, lw=2.2, label="Report: Iberian frequency (Fig 1-10)")
@@ -99,6 +101,8 @@ x.plot(F489["t_sim_s"], F489["f_pmu_Hz"], color="#e67e22", lw=1.4, label="Report
 x.fill_between(r[s], F.min(0)[s], F.max(0)[s], color=CM, alpha=0.2, label="Model: Iberian machines min..max")
 x.plot(r[s], F.mean(0)[s], color=CM, lw=1.3, label="Model: Iberian machine mean")
 for f_ in (49.5, 49.0, 48.0): x.axhline(f_, color="#aaa", lw=0.6, ls=":")
+x.plot([80.18, 80.5, 80.6, 80.76, 81.0, 81.38, 81.82, 82.04], [49.5, 49.3, 49.0, 48.8, 48.6, 48.4, 48.2, 48.0], "*", color=CR, ms=9,
+       label="[FR] p.197-200 threshold crossings (text)")
 x.set_ylabel("frequency [Hz]"); x.set_ylim(47.0, 50.6)
 x = ax[2]
 x.plot(F37["t_sim_s"], F37["cum_imbalance_MW"], color=CR, lw=2.2, label="Report: accumulated imbalance (Fig 3-7a)")
@@ -107,7 +111,11 @@ x.plot(r[s], loss[s], color=CM, lw=1.3, label="Model: RES generation lost since 
 x.set_ylabel("MW"); x.set_ylim(-200, 7000)
 x = ax[3]
 # Fig 3-5's P_exchange (4.1 -> 3.2 GW) is not the France AC tie (about 1 GW export before 12:32), so it is not drawn here
-x.plot(r[s], sm(c["PFR"])[s], color=CM, lw=1.3, label="Model: AC tie PFR (0.2 s mean)")
+x.plot(F491["t_sim_s"], F491["P_pmu_MW"], color=CR, lw=2.2, label="Report: Spain-France net exchange AC + HVDC, PMU (Fig 4-91)")
+x.plot([80.26, 80.52], [0, 5587], "*", color=CR, ms=10, label="[CA] p.105 zero / export peak (text)")
+x.plot(r[s], sm(c["PFR"])[s], color=CM, lw=1.0, alpha=0.5, label="Model: AC tie PFR (0.2 s mean)")
+x.plot(r[s], sm(c["PFR"] + 1000.0 * c["MHV"])[s], color=CM, lw=1.4, label="Model: net AC + HVDC (HVDC 1,000 MW export x MHV)")
+x.plot([79.62], [-3807], "*", color=CR, ms=10, label="[CA] p.105 net import peak 3,807 MW (text)")
 x.plot([79.62], [-4609], "v", color=CR, ms=10, label="[CA] AC import peak 12:33:19.62")
 x.set_ylabel("France exchange [MW]"); x.set_xlabel("report time [s after 12:32:00]")
 EV = [(57.22, "3"), (76.46, "4a"), (77.78, "5a2"), (78.95, "6b"), (79.62, "imp. peak"), (81.5, "FR sep.")]

@@ -66,7 +66,12 @@ def frame(im, ywin, grid_y, frac=0.5):
     return int(run[0]), int(ycs.min()) + y0, int(run[-1]), int(ycs.max()) + y0
 
 
-def run(name, page, ywin, axis_defs, traces, t_def, step=0.25, box=None):
+STEP = {"fig1-10": 0.05, "fig3-5": 0.1, "fig3-7a": 0.1, "fig3-7b": 0.02, "fig4-89": 0.02, "fig4-90": 0.02, "fig4-91": 0.02}   # S31 sec 52: finer
+                                                    # sampling (was 0.25 s everywhere; it clipped the fast peaks of Figs 3-7b, 4-89..4-91)
+
+
+def run(name, page, ywin, axis_defs, traces, t_def, step=None, box=None):
+    step = step or STEP.get(name, 0.25)
     """axis_defs: {trace: ((labelA, valA), (labelB, valB))}; t_def: ((labelA, tA), (labelB, tB))."""
     im = render(page)
     ws = words(page)
