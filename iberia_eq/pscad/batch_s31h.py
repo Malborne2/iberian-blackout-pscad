@@ -13,7 +13,9 @@ Share1 = 1 - Share2 - Share3; run from v2_runs\rp6k\rp6k.snp to 36.5 s, --no-hea
 import argparse, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--dv", type=float, nargs=2, required=True)
-ap.add_argument("--sh", type=float, nargs=2, default=[0.02, 0.12]); ap.add_argument("--cpu", default="10"); a = ap.parse_args()
+ap.add_argument("--sh", type=float, nargs=2, default=[0.02, 0.12]); ap.add_argument("--cpu", default="10")
+ap.add_argument("--kdrp", type=float)                          # sec 47: Q droop of G1-G7 (rp6k: 0), active from the snapshot on
+a = ap.parse_args()
 log = open(os.path.join(HERE, "batch_s31f.log"), encoding="utf-8").read()
 blk = log[log.index("make_replay rp6k"):]; blk = blk[:blk.index("launched rp6k")]
 PRE = {m.group(1): float(m.group(2)) for m in re.finditer(r"aggregate Sbase (\S+)\s+bus \S+\s+pre\s+([\d.]+) kV", blk)}
@@ -26,6 +28,11 @@ for sb, vm in PRE.items():
                         f"Share3={a.sh[1]:.4f}", f"Share1={1 - sum(a.sh):.4f}"], capture_output=True, text=True)
     print(r.stdout.strip() or r.stderr.strip())
     if r.returncode: raise SystemExit(1)
+if a.kdrp is not None:
+    for p0 in (660.0, 1045.0, 1692.0, 570.0, 290.0, 320.0, 330.0):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "set_unit_params.py"), "--pscx", px, "--defn", "SyncUnit", "--match", f"P0={p0}",
+                            "--set", f"Kdrp={a.kdrp:g}"], capture_output=True, text=True); print(r.stdout.strip() or r.stderr.strip())
+        if r.returncode: raise SystemExit(1)
 shutil.copy(os.path.join(HERE, "build_rp6k.out"), os.path.join(HERE, f"build_{a.name}.out"))
 out = open(os.path.join(HERE, f"run_v2_{a.name}.out"), "w")
 subprocess.Popen([sys.executable, os.path.join(HERE, "run_v2.py"), a.name, "--work", dst, "--from", r"C:\PSCAD_work\v2_runs\rp6k\rp6k.snp",

@@ -3153,6 +3153,22 @@ CE P_t scan 500 / 650 / 750 / 850 → settled tie 359 / 430 / 478 / 526 MW (≈ 
   23.0 s). `batch_s31f.py` gets `--agg`.
 - **rp6l** (Kiq 0.011, agg 30 / 46) is still running.
 
+### 47. rp6l: Kiq hardly moves the PSCAD cascade; the zero droop does; droop variants from the rp6k snapshot (2026-11-30, agent: claude-main)
+- **rp6l** (rp6k with Kiq 0.011; cold 36.5 s; `cascade_events.py rp6l`):
+  - Badajoz 4a 68.87 (rp6k at Kiq 0.013: 68.08; report 76.46); 4b 69.87, 5b1 70.41, TS3 70.94, Sevilla 71.07,
+    Caceres 72.48;
+  - peak import 3,370 MW; f never below 49.5 Hz by 85.3 s;
+  - 400 kV max 426 at 56 s, **455.5 at 76 s** (report 427.8).
+  - **In PSCAD at t0 12 Kiq is a weak lever** (−15 % Kiq → +0.8 s); in the twin it was strong (sec 37 / 39).
+- **Pre-event bus voltages at 10–11.4 s:** v6i_b20s, rp6k and rp6l agree within about 1 kV (e.g. BAD_TS 414.9 / 414.2 /
+  413.8). The relay thresholds are consistent; the thresholds are not the cause.
+- **The cause is the zero droop:** with Kdrp 0 the voltage climbs from 426 kV (r 57.5) to 455 kV (r 76); with Kdrp 4
+  (rp6i) it stayed at 428.6 kV.
+- **`batch_s31h.py --kdrp`:** Kdrp on G1–G7 changed in a copy of rp6k, active from the 23.0 s snapshot (r 55). That
+  covers the critical r 57–76 window.
+  - Launched rp6k_d1 (Kdrp 1, aggregates a20, CPU 12) and rp6k_d2 (Kdrp 2, a20, CPU 14). rp6m (Kiq 0.011, a20, cold)
+    continues.
+
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
