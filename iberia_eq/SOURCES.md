@@ -500,6 +500,18 @@ paths. To be re-checked against Fig 2-55 (Spain–France exchange, p.~64) and Fi
   (twin `--pv-dv 9 21`: 69 MW at r 57). Runs: `--dg 456` (= 525 − 69). Before sec 84 the forced 525 MW and the band
   (+7..+19 kV, 220 MW by r 57) were both active: ≈ 745 MW in the minute, 220 MW above [FR].
 
+### 12.1d France-Spain separation by the DRS loss-of-synchronism relays (S31 sec 85, 2026-12-02, agent: claude-main) — **exact (FR), used**
+- [FR] p.128: loss of synchronism → DRS on the France–Spain border → AC separation at 12:33:21.5; p.129: Iberia lost
+  synchronism with CE at about 12:33:19.62.
+- [FR] sec 3.2.2.4 p.182–183: Baixas (RTE) – Vic (RE) opened at 12:33:21.407 at Baixas by the loss-of-synchronism
+  protection, the Vic end 35 ms later; "set for two beats (swing)". Operating principle: voltage peaks measured; ≥ 10
+  consecutive decreasing peaks followed by 4 increasing = one beat if the minimum is below a voltage threshold; after the
+  configured beats, trip after a delay that starts when the oscillation's average RMS voltage is exceeded.
+- [FR] p.185 / p.187: on Argia–Arkale and Argia–Hernani the RTE DRS did not trip because of the voltage fall; the lines
+  opened from the Spanish side.
+- Used: `iberia_eq/pscad/patch_drs.py` (two beats; beat = |angle MAD − CEW| > 170° [inf: the voltage minimum at the
+  electrical centre is at 180°], return < 90° [inf], final delay 0.05 s [inf]).
+
 ### 12.2 Trip mechanism at the collector substations — **adds**
 - [CA] p.90–93, Granada (event 3): instantaneous overvoltage protection on the 220 kV side of the 400/220 kV
   autotransformer of the common evacuation infrastructure (ICE). Setting 70 V × 2,000 × √3 = 242.5 kV (110 %).
