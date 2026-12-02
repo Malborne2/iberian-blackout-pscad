@@ -152,3 +152,7 @@ health: t = 95.45 s, machine frequency spread 14475.0 mHz
 health: t = 95.79 s, machine frequency spread 16471.6 mHz
 health: t = 96.19 s, machine frequency spread 18672.8 mHz
 [ 1622 s wall] simulated 96.19 s
+solver speed: 197.2 s wall per simulated s (from the first sample, build excluded)
+run done: 8.5 s simulated (88 -> 96.5 s) in 1683 s wall (198.0 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\v2_runs\v16jc_k400c

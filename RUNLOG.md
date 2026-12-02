@@ -4425,6 +4425,24 @@ the trip stays at the second return. Separation = first slip (~81.0) + one slip 
 synchronism starts at ~79.62; the model's first slip is ~1.4 s later, the same lag as the whole post-76 cascade (4a 77.78 vs
 76.44). The DRS settings stay at 170 / 90 (as built); the separation follows once the cascade timing is fixed (x 400 / x 800 runs).
 
+### 99. Post-76 gain x 400: separation 81.44 (81.40), f < 49 80.61 (80.60); next batch (2026-12-02, agent: claude-main)
+
+| run (stage C from v16ib / v17gb) | 4a | Sevilla | last named | aggr. | Morocco | France | f < 49.5 / 49 / 48 | 400 kV max 78 |
+|---|---|---|---|---|---|---|---|---|
+| report | 76.44 | 77.78 | 78.95 | - | 80.47 | 81.40 | 80.18 / 80.60 / 82.04 | 441.4 (text 451.4) |
+| v16ic (x 120) | 77.78 | 78.31 | 79.46 | 80.77 | 81.00 | 81.89 | 80.86 / 81.08 / 81.50 | 446.6 |
+| **v16ic_k400** | 77.31 | 77.77 | 78.64 | 80.30 | 80.53 | **81.44** | 80.38 / **80.61** / 81.07 | 455.5 |
+| v16ic_k800 | 77.07 | 77.48 | 78.50 | 80.06 | 80.27 | 81.19 | 80.14 / 80.35 / 80.82 | 457.6 |
+| v17gc (x 120) | 77.69 | 78.20 | 79.44 | 80.69 | 80.92 | 81.84 | 80.77 / 81.00 / 81.45 | 449.5 |
+
+AC import peak 4,412-4,425 MW (4,609). Overlay figs/overlay_v16ic_k400c.png: the RES loss follows the report from ~77.9 to
+80.3, then the aggregates trip as a block (80.30-80.51) and the loss jumps past 7 GW (report 6.1 GW at 80.5, 8.0 at 81.5): the
+island frequency then falls ~1 s too fast (48 Hz at 81.07). Remaining: 4a 0.9 s late (the onset of the post-76 rise), the block
+trip, 400 kV maximum ~+4 kV over the text maximum at 78 s.
+- v17gc_d150 / d160 / r120 stopped (DRS settings insensitive, sec 98); v17gc_k400 / k800 kept (cross-check on the e2b design).
+- Batch (23:22, from v16ib.snp, x 400 base; spec stagec_v16i_b2.txt): k400r1 (gain ramp 1.0 s: earlier onset), k400t2 (stage-2
+  delay 2.5 s: spread the block), k400s2 (stage-2 share 0.12), k550; v16jc_k400 (stage 1 +22 kV, x 400) running since 22:52.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),
