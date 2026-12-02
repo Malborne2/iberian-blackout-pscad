@@ -9,7 +9,7 @@ target in real time); twin real-time fit G1 0.0032, G6 = G7 0.0216, others 0.002
 calibration factor 1.8 (sec 73) -> PSCAD G1 --g1 (0.00178), G6 = G7 0.012, others 0.0012; after r 76 (t 88) the same
 absolute values as v10: G4 / G5 0.4, G6 / G7 4.0.
 Structure as v10: patch_split, patch_oos, patch_qhold (QH / VH hold and Q-hold release at 11.5 s), relays MeasSide 0,
-Trel 0.15 s, thresholds from the run's own bus voltages (PMU mean 10.5-12.0 s).
+Trel 0.15 s, thresholds from the cold stage's bus voltages (PMU mean over --pre; v11 10.5-12 s caught a swing crest, sec 77).
 Stage A cold 0 -> 12.05 s (snapshot 12.0) -> thresholds; stage B 12.0 -> 88.05 s (snapshot 88.0 = r 76); Kiq of G4-G7 to the
 post-76 values; stage C 88.0 -> 96.5 s. Tags <name>a, <name>b, <name>c.
 """
@@ -17,8 +17,12 @@ import argparse, os, shutil, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--name", default="v11"); ap.add_argument("--cpu", default="12"); ap.add_argument("--g1", default="0.00178")
+ap.add_argument("--pre", default="6,12", help="relay threshold window of the cold stage [s] (sec 77: 6-12 spans the ~5 s swing; v11 used 10.5,12)")
+ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 A = ap.parse_args(); N = A.name
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
+AT = f"{A.a_from}a" if A.a_from else f"{N}a"; W0, W1 = map(float, A.pre.split(","))
+if A.a_from and not os.path.exists(WORK): shutil.copytree(os.path.join(r"C:\PSCAD_work", A.a_from), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout"))
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
     r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)
@@ -40,7 +44,7 @@ UNITS = {"660": A.g1, "1045": "0.0012", "1692": "0.0012", "570": "0.0012", "290"
 NAMED = {"646.67": ("BAD_TS", 435.0 - 412.5), "161.11": ("BAD_TS", 438.7 - 412.5), "131.11": ("BAD_TS", 443.0 - 412.5), "120.00": ("BAD_TS", 447.7 - 412.5),
          "611.11": ("WAN_TS", 437.7 - 413.5), "170.00": ("WAN_TS", 26.6), "87.22": ("CAC", 444.3 - 406.0), "130.00": ("CYL", 17.4),
          "171.11": ("GRA", 448.6 - 415.0), "588.89": ("VAL", 28.4)}
-if not os.path.exists(os.path.join(RUNS, f"{N}a", f"{N}a.snp")):
+if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", r"C:\PSCAD_work\v6j12", "--t0", "12", "--tw", "1", "--pre", "10,11.4",
           "--relays", "--nuclear"], f"make_replay {N}")
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
@@ -56,13 +60,13 @@ if not os.path.exists(os.path.join(RUNS, f"{N}a", f"{N}a.snp")):
     run(f"{N}a", ["--dur", "12.05", "--snap", "12.0"])
 from legacy_out import load
 from pmu import pmu
-t, c = load(os.path.join(RUNS, f"{N}a"), "v2"); w = (t >= 10.5) & (t < 12.0)
+t, c = load(os.path.join(RUNS, AT), "v2"); w = (t >= W0) & (t < W1); log(f"relay thresholds from {AT}, window {W0:g}-{W1:g} s")
 for sb, (bus, dv) in NAMED.items():
     q = pmu(t, c[f"V_{bus}[1]"], c[f"V_{bus}[2]"], c[f"V_{bus}[3]"], cycles=3); pre = float(np.mean(np.interp(t[w], q["t"], q["V"])))
     sup("RES_Plant", f"Sbase={sb}", [f"Vt1={(pre + dv) / 400:.4f}", "MeasSide=0"], f"relay Sbase {sb} at {bus}: pre {pre:.1f} kV + {dv:.1f} = {pre + dv:.1f} kV")
 if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"stage-B Kiq {kiq} on P0 {p0}")
-    run(f"{N}b", ["--from", os.path.join(RUNS, f"{N}a", f"{N}a.snp"), "--dur", "88.05", "--snap", "88.0"])
+    run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", "88.05", "--snap", "88.0"])
 for p0, kiq in (("570", "0.4"), ("290", "0.4"), ("320", "4.0"), ("330", "4.0")): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"post-76 Kiq {kiq} on P0 {p0}")
 run(f"{N}c", ["--from", os.path.join(RUNS, f"{N}b", f"{N}b.snp"), "--dur", "96.5"])
 log(f"{N}: all three stages done")

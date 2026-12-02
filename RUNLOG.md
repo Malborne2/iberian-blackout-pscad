@@ -3862,6 +3862,45 @@ rt2_0.0032 rt2_b7 rt2_b8 rt2_b8s10` -> `iberia_eq/pscad/figs/vmax_rt_beta.png`.
 - Decision: keep β 6 (v11 as built). The remaining discrepancy is SCE +4 kV before r 76; a lever for it has to be local
   to SCE (it must not move BAD), and it needs a source before it is used. Recorded as an open item.
 
+### 77. v11 result (first real-time PSCAD replay); relay-threshold window fix; twin validated in real time; v12 launched (2026-12-02, agent: claude-main)
+
+**v11** (`build_rt.py --name v11`, stages v11a 0-12.05, v11b 12-88.05, v11c 88-96.5 s; wall 1 h + 5.6 h + 0.6 h; v11c needed a
+second launch). `python iberia_eq/pscad/cascade_events.py v11c --prefix v11b,v11a --tw 1`:
+Granada forced 57.22; 4a 78.39, 4b 78.55, 5b1 78.67, TS3 79.67, Cáceres 79.77, Sevilla 79.81, Cuenca 79.89, Cádiz 79.96,
+Málaga 79.99, Segovia 83.21; BRKM3 79.91, tie (out-of-step) 80.98, BRKM1 81.05, Morocco 81.30; f < 49.5 / 49.0 at
+81.02 / 82.06, never < 48 (report 80.18 / 80.6 / 82.04); peak import 4,585 MW (report 4,609).
+Figures: `python iberia_eq/pscad/report_overlay.py v11c --prefix v11b,v11a --tw 1` -> `figs/overlay_v11c.png`;
+`python iberia_eq/rms/rt_cmp_fig.py v11c --prefix v11b,v11a --twin rt2_0.0032` -> `figs/rt_cmp_v11c.png` (new script).
+
+1. **Twin and PSCAD agree before r 76 in real time**: BAD_TS / SCE / GRA / WAN_TS / CAC / MAD within 0-2 kV at r 0-76,
+   import and frequency on top of each other.
+2. **Why 4a came 1.9 s late: relay thresholds.** The cold stage still carries a ~5 s period swing at 5-12 s (AC tie
+   510 -> 345 -> 441 MW, BAD_TS 409 <-> 418 kV). The threshold window 10.5-12 s sits on a crest: BAD_TS 415.7 kV, so the
+   4a threshold became 438.2 kV (twin 434.5). v10 had the same window and the same 415.9 kV (the cold stages are
+   identical up to 11.5 s). A 6-12 s window gives 412.4 kV (twin settled value 412.1). New script
+   `iberia_eq/pscad/relay_thr.py <cold tag> --pre 6,12` (thresholds in twin `--rly-abs` form).
+3. **Twin validation**: rt2 with v11's own thresholds (`--rly-abs` from build_v11.log, Segovia on CYL, Cuenca on VAL),
+   tag rt2_v11abs: 4a 78.11 (PSCAD 78.39), group 79.5-79.8 (79.7-80.0), out-of-step 80.73 (80.98). The real-time twin
+   reproduces PSCAD within 0.3 s up to the separation.
+4. **With 6-12 s thresholds** (rt2_w612): 4a 76.63, 4b 76.88, 5b1 77.05, Sevilla 77.07, Cádiz 77.38, TS3 77.47,
+   Segovia 77.48, Cáceres 77.56, Málaga 78.34, Cuenca 79.38; out-of-step 80.85; f < 49.5 / 49.0 80.87 / 81.33; loss since
+   76 at 77 / 78 / 79 / 79.62: 684 / 1,905 / 2,329 / 4,298 MW (report 729 / 1,658 / 2,851 / 3,834); import 4,716 MW.
+5. **G6 / G7 Q-hold gains do not move the SCE excess** (rt2_g7x2, g7x4, g6x2: all zone voltages within 0.3 kV of
+   rt2_w612). SCE starts 5 kV above BAD at r 0 in agreement with the Fig 2-4 SCADA south (Cabra 418, Guadame 417) and
+   rises +21.5 kV vs the report's +18: the residual is ~3 kV of extra rise. Fig 3-7a's start (409.7 kV) matches the
+   Carmona PMU (Fig 3-5, 410 kV) and not the SCADA maximum, so Fig 3-7a is a PMU-set maximum; the r 0 offset is a
+   measurement-set difference.
+6. **After the separation PSCAD recovers, the report collapses.** v11 Iberian machines: 48.7 Hz at r 82, 49.3 Hz at 84;
+   three units slip away (52-58 Hz). Spanish LFDD shed 22 % (M_ES 0.78), RF_S 0.50, RF_N 0.95. The real-time twin
+   falls to 47.7 Hz. Model losses up to r 81.5 equal Table 3-1 (8,148 MW, Fig 3-7b); after that nothing trips although
+   the 400 kV voltage swings 405-480 kV, because the zone-aggregate OV stages are parked. [CA] p.94-95 (> 435 kV for
+   1.5 s, > 440 kV instantaneous, Orden TED/749/2020) and [CA] p.48, p.52 (132/220 kV plant relays +14 / +15 %) support
+   armed aggregate stages. Open.
+
+**v12** = v11 with the 6-12 s thresholds, from the v11a snapshot (new `build_rt.py --pre --a-from`):
+`python iberia_eq\pscad\build_rt.py --name v12 --a-from v11 --pre 6,12 --cpu 12` (log `build_v12.log`). Twin prediction
+rt2_w612 (item 4). Running.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
