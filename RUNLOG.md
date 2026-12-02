@@ -4164,6 +4164,39 @@ band `--pv-dv 9 21` (69 MW tripped by r 57; 456 + 69 = 525). The band numbers ar
   Carmona 76-79.6 -4.6 kV mean; named trips 76.39-78.29 (report 76.44-78.95: the middle group clusters at 78.15-78.29).
   Figure `python iberia_eq/rms/vfit_fig.py c5_g09_09 c7_g21_03` -> `iberia_eq/pscad/figs/vfit_twin.png`. c8 (sigma 0.12
   from c7) running. v14 stage-C spec: a52-> c7 block (v14c_c7, Krt1 131).
+- c8 (sigma 0.12 from c7): no candidate better than c7 (3.82) in 20 generations: the twin's cascade block is at its limit.
+- **Correction to the stage-A statement above:** stage A is a cold `STANDARD` start (0 -> 12.05 s) in every build_rt.py
+  build; v6i_b20s only supplies the pre-event voltages (make_replay). So a structural change costs no extra settle run.
+
+### 85. DRS two-beat separation in PSCAD (v16), fast-core scheduling, PSCAD pipeline (2026-12-02, agent: claude-main)
+
+Owner: build the two-beat separation; keep the PSCAD pipeline full; the twin is near its limit, focus on PSCAD.
+
+**DRS ([FR] sec 3.2.2.4 p.182-185, SOURCES to add):** RTE relays count beats on the voltage envelope (>= 10 falling
+half-cycle peaks then 4 rising, minimum below a threshold); two beats on the France-Spain border; trip after a delay that
+starts when the voltage exceeds its oscillation average. Baixas-Vic opened 12:33:21.407 (r 81.41); loss of synchronism at
+~12:33:19.62. Some RTE relays did not trip because the voltage fell too far; their lines opened from the Spanish side.
+`patch_drs.py` (after patch_oos): beat = |angle MAD-CEW| > d1 (170) after the previous stage, return = |angle| < d2 (90);
+chain S1 -> R1 -> S2 -> R2 (+ tdrs 0.05 s) -> DRS -> BRKFR (the 120 deg one-crossing OOS kept, recorded, not tripping).
+d1 / d2 are live compares. Logic test (`patch_drs.py --test-hz 1`: a +-180 deg triangle drives the chain; 2 s cold run
+`run_v2.py drst2`): DS1 0.247, DR1 0.385, DS2 0.747, DR2 / DRS 0.925 s = the analytic 0.246 / 0.385 / 0.746 / 0.925 s.
+(First test build failed: blocks at x < 0, off the canvas; block origin moved to x 30.)
+
+**Cores:** run_v2.py notes logical 0-7 = the four full Zen 5 cores (Ryzen AI 9 HX 370), 8-23 the compact Zen 5c cores.
+Solver speed: 189 s wall per simulated s on core 2 vs 320 on core 17 (1.7x). Long chains now on 0 / 2 / 4 / 6 (one per
+physical core), short stage-C variants on 16-23, twin on 8-15. v15e's solver moved to core 0 while running.
+
+**v16** (15:43, core 4): e1a pre-76 + c7 cascade + DRS:
+`python iberia_eq\pscad\build_rt.py --name v16 --cpu 4 --k6 --kiq-twin 0.003314,0.019717,0.006 --g1-kdrp 0.2 --g6-kdrp 1.474
+--granada-dv 12.64 --krt 132 --ramp 3.31 --uel=-0.45:2 --agg1 20.00:3.757 --agg2 28.00:0.25:1.292:54.82:0.6308:0.359
+--ce-params v6j_x16 --nuc-uf 1045=47.914,660=46.457,1692=46.457 --dg 456 --pv-dv 9:21 --drs 170:90:0.05:2`
+(new build_rt options `--drs`, `--kiq-twin`). `sh iberia_eq/pscad/pipeline_v16.sh`: after v16a, brackets v16k15 / v16k22
+(twin -> PSCAD Kiq calibration 1.5 / 2.2) from v16a.snp on cores 2 / 6, watchers (twin e1a_full, kill on divergence) on all
+three B1 stages.
+
+**v14 stage-C variants:** the first launch was refused (stage_variant copied v14's run_v2.lock); copy now skips the lock;
+relaunched 15:31 (v14c_c5 / o150 / o170 / a52 / c7).
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

@@ -32,6 +32,8 @@ ap.add_argument("--ce-params", help="sec 84: CE equivalent from this twin design
 ap.add_argument("--g1-kdrp", help="sec 84: Kdrp of G1 (P0 660; twin c5 design 0.5)")
 ap.add_argument("--agg1", help="--k6, sec 84: activate aggregate sub-block 1 as dV1:Tt1 (share 1 - s2 - s3; twin c5 3-stage form)")
 ap.add_argument("--nuc-uf", help="--k6, sec 84: per-unit nuclear UF Hz as 1045=47.9,660=47.15,1692=47.15 (default 47.5 on all)")
+ap.add_argument("--drs", help="sec 85: two-beat DRS separation (patch_drs.py) d1:d2:tdrs:beats, e.g. 170:90:0.05:2")
+ap.add_argument("--kiq-twin", help="sec 85: twin Q-hold gains G1,G6B,KQ2 (lsq_block12); PSCAD Kiq = twin / 1.8 on G1 / G6-G7 / the others")
 ap.add_argument("--pv-dv", help="sec 84: rooftop-PV band dv0:dv1 kV over the held reference (patch_pvband.py; v6j12 7:19)")
 ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1 + 2a/2b ramp MW (patch_v8 --dg); 448 = 525 - 77 MW LV PV left to the PV band")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
@@ -57,6 +59,9 @@ def run(tag, args):
         shutil.copy(out, out.replace(".out", f"_try{attempt}.out"))
     log(f"{tag} failed (see {out}): {N} stopped"); sys.exit(1)
 UNITS = {"660": A.g1, "1045": "0.0012", "1692": "0.0012", "570": "0.0012", "290": "0.0012", "320": "0.012", "330": "0.012"}
+if A.kiq_twin:                                                      # sec 85: twin fit -> PSCAD (calibration 1.8, sec 73)
+    g1_, g6_, kq_ = (float(x) / 1.8 for x in A.kiq_twin.split(","))
+    UNITS = {"660": f"{g1_:.6f}", "1045": f"{kq_:.6f}", "1692": f"{kq_:.6f}", "570": f"{kq_:.6f}", "290": f"{kq_:.6f}", "320": f"{g6_:.6f}", "330": f"{g6_:.6f}"}
 NAMED = {"646.67": ("BAD_TS", 435.0 - 412.5), "161.11": ("BAD_TS", 438.7 - 412.5), "131.11": ("BAD_TS", 443.0 - 412.5), "120.00": ("BAD_TS", 447.7 - 412.5),
          "611.11": ("WAN_TS", 437.7 - 413.5), "170.00": ("WAN_TS", 26.6), "87.22": ("CAC", 444.3 - 406.0), "130.00": ("CYL", 17.4),
          "171.11": ("GRA", 448.6 - 415.0), "588.89": ("VAL", 28.4)}
@@ -68,6 +73,8 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1", "--dg", f"{A.dg:g}"] + (["--uscale", "0"] if A.k6 else []), "patch_v8")
     step([os.path.join(HERE, "patch_split.py"), "--pscx", PX], "patch_split")
     step([os.path.join(HERE, "patch_oos.py"), "--pscx", PX], "patch_oos")
+    if A.drs:
+        d1_, d2_, td_, nb_ = A.drs.split(":"); step([os.path.join(HERE, "patch_drs.py"), "--pscx", PX, "--d1", d1_, "--d2", d2_, "--tdrs", td_, "--beats", nb_], "patch_drs")
     step([os.path.join(HERE, "patch_qhold.py"), "--pscx", PX], "patch_qhold")
     if A.k6:                                                        # sec 80: twin design k6_g in PSCAD form
         step([os.path.join(HERE, "patch_v14.py"), "--pscx", PX, f"--pump-uel={A.uel}"], "patch_v14")
