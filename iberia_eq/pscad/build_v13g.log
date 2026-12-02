@@ -54,3 +54,5 @@ SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.012'}
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.012'}
 
 04:36:36 launched v13gb (attempt 1): --from C:\PSCAD_work\v2_runs\v11a\v11a.snp --dur 72
+10:26:12 v13gb done
+10:26:12 v13g: test run, stage B only

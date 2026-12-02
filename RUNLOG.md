@@ -4093,6 +4093,31 @@ CMA-ES), each evaluation as cheap as possible.
   13.2): Granada 56.30, 4a 76.74, Cáceres -3.4. Cáceres (a RES-evacuation PMU with unbalanced phases 428 / 437 / 430 kV)
   stays ~-3.4 kV: possibly a representativeness offset like Caparacena; open.
 
+### 83. Tie limit, out-of-step delay, key-event weighting; the post-90 deg voltage problem; PSCAD Granada offset (2026-12-02, agent: claude-main)
+
+- CMA c3 (12 parameters incl. `--oos-delay`; G1 droop 0.5, Granada 13.2): 4.59 (w 3); tie opening 81.39 (81.40), nuclear
+  82.69 / 83.47 / 83.55 (82.70 / 83.515 / 83.59) but 90 deg 80.94, f < 49.5 80.91.
+- Iberian governors (gv_*: no nuclear governor, GovLim 0.025, both, half gain): 90 deg / f crossings move <= 0.05 s; not
+  the cause (Kgov 5.73 / GovLim 0.054 remain [inf], no source for the Iberian FCR).
+- Tie limit: report net exchange (Fig 4-91) peaks -3,525 MW at 79.3 and reverses by 80.3; the twin holds -3,450 MW net
+  (4,450 AC) to 80.6 without slipping. X_IW 14 -> 15 / 16 ohm: AC import peak 4,866 / 4,746 / **4,632 MW** (report 4,609,
+  [FR] p.132-133 90 deg at the AC peak); voltages unchanged (2.85 -> 2.88). Design v6j_x16 adopted for the twin.
+- CMA c4 (X_IW 16): 4.57 (w 3), 90 deg still 80.58: the timing term averaged 20 events. `SCORE_KEY` (half of T on 90 deg and
+  the three f crossings). CMA c5 (w 3, key 0.5): **c5_g09_09 4.38**: 90 deg 79.85 (79.62), f < 49.5 80.17 (80.18), f < 48.0
+  81.91 (82.04), V 2.49 kV; tie opening 80.16 (81.40), nuclear 81.51 / 82.20 / 82.45 (~1 s early), L 0.90 GW; dV3 and the
+  ramp on their bounds (60 kV, 4 s).
+- Out-of-step delay on c5_g09_09 (fork od_00 / 06 / 12): holding the tie through the slip lets the twin frequency recover
+  (49.47 -> 49.62 Hz) and the collapse disappears. Cause: during the slip the twin's voltages sag to 341-434 kV, so the OV
+  stages stop; after an immediate separation WAN falls to 314-381 kV. Report Carmona 445-457 kV throughout 79.8-81.3 (the
+  blackout was an overvoltage collapse). The Iberian units stay synchronous (frequency spread <= 0.38 Hz, bus angle spread
+  <= 29 deg) but the G* / E* units absorb 4-8 Gvar after r 80. **Main remaining structural discrepancy: the twin's
+  post-90 deg / post-separation voltage.** Next: the units' reactive control after r 76 (Q-hold x 800 and DVR limit, UEL),
+  LFDD / pump-shedding reactive effects.
+- **PSCAD v13g** (Granada relay +13.8 kV, from the v11a snapshot, stage B to r 60): Granada trips at r 59.11 (twin em_g138
+  57.02). PSCAD GRA tracks the twin within +-0.6 kV to r 40 and lags it by 1.0-1.4 kV at r 50-57 (rise +13.3 vs +13.8 kV from
+  its own pre-event value). Calibration: PSCAD Granada dV = twin dV - 0.5 kV. Watcher check `watch_v13g_gr2.log` (FAIL at r
+  58.27: not tripped by 58.22) worked as intended.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

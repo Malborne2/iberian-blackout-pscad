@@ -61,6 +61,8 @@ for tg in [x for x in sys.argv[1:] if not x.startswith("--") and not x.isdigit()
         mg = thr - float(np.max(v(bus)[w_])); return float(min(2.0, 0.3 + 0.15 * max(mg, 0.0)))
     names = list(RT) + [None] * (len(pairs) - len(RT))
     dts = [min(abs(x - y), 2.0) if x is not None else (miss(nm) if nm else 2.0) for (x, y), nm in zip(pairs, names)]; Ts = float(np.mean(dts))
+    kw = float(os.environ.get("SCORE_KEY", "0"))                 # sec 82: weight of the key events (90 deg, f < 49.5 / 49.0 / 48.0) in T
+    if kw > 0: Ts = (1 - kw) * Ts + kw * float(np.mean(dts[len(RT):len(RT) + 4]))
     k76 = np.argmin(abs(r - 76)); L = d["Pres"][k76].sum() - d["Pres"].sum(1)
     Ls = float(np.sqrt(np.mean([((np.interp(x, r[ok], L[ok]) if x <= r[ok][-1] else L[ok][-1]) - y) ** 2 for x, y in zip(LT, LR)]))) / 1000
     S = Vs + float(os.environ.get("SCORE_WT", "2")) * Ts + Ls                  # env SCORE_WT: kV per s of timing error (sec 82: 3 for c2)

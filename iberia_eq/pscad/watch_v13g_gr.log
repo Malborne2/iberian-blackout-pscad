@@ -1,0 +1,12 @@
+10:08:15 watch v13g_gr (C:\PSCAD_work\v13g\v2.gf81_x86); 2 expectations: trip:R1_Granada:57.22:1.0; v:GRA:56.0:424.0:3.0
+10:08:46 r 57.46: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:09:07 r 57.50: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:09:27 r 57.55: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:09:48 r 57.60: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:10:09 r 57.65: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:10:30 r 57.71: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:10:50 r 57.76: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:11:11 r 57.81: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:11:32 r 57.86: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:11:53 r 57.90: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1
+10:12:13 r 57.95: PASS V_GRA 424.3 kV at r 56 (expected 424 +- 3) | pending 1

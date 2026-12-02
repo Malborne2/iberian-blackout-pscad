@@ -1,0 +1,6 @@
+10:12:24 watch v13g_gr2 (C:\PSCAD_work\v13g\v2.gf81_x86); 2 expectations: trip:R1_Granada:57.22:1.0; notrip:R2_Badajoz4a:60
+10:12:54 r 58.05:  | pending 2
+10:13:25 r 58.13:  | pending 2
+10:13:56 r 58.21:  | pending 2
+10:14:26 r 58.27: FAIL R1_Granada not tripped by r 58.22 (expected 57.22) | pending 1
+10:14:26 v13g_gr2: FAIL at r 58.27: FAIL R1_Granada not tripped by r 58.22 (expected 57.22)
