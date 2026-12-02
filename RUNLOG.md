@@ -4382,6 +4382,15 @@ stopped after 1 min; **v17g** (21:39, core 0): v17e from r 55, c10 block, Granad
 Watcher on v17gb against twin c10_g15_03 (= v17g's twin design: e2b prefix + c10 block; trips and drift). Stage-C pipeline
 re-queued on v17g.
 
+### 95. v16i r 76 anchor: Carmona +0.9, Badajoz -0.3 kV; Granada 56.94 s (2026-12-02, agent: claude-main)
+
+v16ib / v16jb done 21:50 (stage C launched by the variants; v16kb finishing). Trips by r 76 in v16i / j / k: Granada only, at
+r 56.94 (report 57.22): no aggregate trips before r 76, also with stage 1 at +22 kV (v16j). B2 watcher (v16ib, twin e1a_full,
+drift): all buses within 2 kV to r 70. `python iberia_eq/pscad/stage_check.py v16ib --prefix v16b1 --twin e1a_full` (Carmona
+benchmark): Carmona +0.9 kV (twin +1.0), Badajoz SCADA r 70 -0.3 (twin -1.2), Cáceres PMU r 76.42 -4.8 (twin -3.3), f 49.950 Hz:
+fails the 2 kV tolerance on Cáceres only (the known open item: one PMU vs the CAC zone bus). Taken as the working anchor for
+stage-C tuning (v14b was -1.9 / -5.5 / -7.6). The v16i stage-C batch (pipeline_stagec) waits for <= 3 live PSCAD runs.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

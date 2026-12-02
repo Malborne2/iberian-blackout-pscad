@@ -202,3 +202,23 @@ health: t = 84.12 s, machine frequency spread 2.6 mHz
 [ 3910 s wall] simulated 84.12 s
 health: t = 84.34 s, machine frequency spread 3.1 mHz
 health: t = 84.61 s, machine frequency spread 3.2 mHz
+health: t = 84.90 s, machine frequency spread 4.2 mHz
+health: t = 85.17 s, machine frequency spread 4.2 mHz
+[ 4143 s wall] simulated 85.17 s
+health: t = 85.43 s, machine frequency spread 4.1 mHz
+health: t = 85.67 s, machine frequency spread 4.1 mHz
+health: t = 85.94 s, machine frequency spread 3.8 mHz
+health: t = 86.22 s, machine frequency spread 2.6 mHz
+[ 4387 s wall] simulated 86.22 s
+health: t = 86.47 s, machine frequency spread 2.1 mHz
+health: t = 86.74 s, machine frequency spread 2.6 mHz
+health: t = 87.22 s, machine frequency spread 1.7 mHz
+[ 4621 s wall] simulated 87.22 s
+health: t = 87.48 s, machine frequency spread 1.8 mHz
+health: t = 87.75 s, machine frequency spread 2.8 mHz
+health: t = 88.01 s, machine frequency spread 3.4 mHz
+[ 4804 s wall] simulated 88.01 s
+solver speed: 227.9 s wall per simulated s (from the first sample, build excluded)
+run done: 21.05 s simulated (67 -> 88.05 s) in 4814 s wall (228.7 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\v2_runs\v16ib
