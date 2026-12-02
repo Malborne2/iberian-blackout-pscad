@@ -1,0 +1,58 @@
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G4 N thermal Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G4 N thermal Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G5 N hydro Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G5 N hydro Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kiq: design 0.013 != case Kiq 0.005
+split: BAD-TS2 behind 14 ohm from BAD with R3_Badajoz4b: V 411.9 kV (412.6 at BAD)
+split: BAD-TS3 behind 14 ohm from BAD with R7_BadajozTS3: V 412.1 kV (412.6 at BAD)
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 0.0; dg 525.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 91.360 s: frbrk open 
+event at 91.760 s: hvdc off 
+   68.120 s (r  56.12 s): relay R1_Granada (425.1 > 425.1 kV)
+   88.000 s (r  76.00 s): Kiq x 800 ramped over 2.5 s from r 76
+   88.940 s (r  76.94 s): relay R2_Badajoz4a (435.2 > 434.9 kV)
+   89.200 s (r  77.20 s): relay R3_Badajoz4b (440.7 > 438.6 kV)
+   89.370 s (r  77.37 s): relay R4_Badajoz5b1 (444.5 > 442.9 kV)
+   89.430 s (r  77.43 s): relay R6_Sevilla (436.9 > 436.5 kV)
+   89.610 s (r  77.61 s): aggregate A3_CAC stage +34 kV: -166 MW (444.1 kV)
+   89.690 s (r  77.69 s): relay R5_Segovia (424.5 > 423.3 kV)
+   89.730 s (r  77.73 s): aggregate A2_BAD stage +34 kV: -166 MW (449.8 kV)
+   89.740 s (r  77.74 s): aggregate A8_PTS stage +34 kV: -322 MW (438.7 kV)
+   89.740 s (r  77.74 s): relay R9_Cadiz (439.3 > 438.9 kV)
+   89.760 s (r  77.76 s): relay R7_BadajozTS3 (448.6 > 447.6 kV)
+   89.810 s (r  77.81 s): relay R8_Caceres (445.1 > 443.4 kV)
+   89.930 s (r  77.93 s): relay R11_Cuenca (442.5 > 441.3 kV)
+   90.030 s (r  78.03 s): pump M3 (49.8 Hz)
+   90.030 s (r  78.03 s): LFDD PT 49.8 Hz -0.055
+   90.040 s (r  78.04 s): aggregate A4_SCE stage +34 kV: -431 MW (452.9 kV)
+   90.130 s (r  78.13 s): aggregate A7b_SE_R12 stage +34 kV: -162 MW (443.4 kV)
+   90.180 s (r  78.18 s): relay R10_Malaga (445.4 > 445.1 kV)
+   90.280 s (r  78.28 s): aggregate A3_CAC stage +42 kV: -416 MW (452.1 kV)
+   90.590 s (r  78.59 s): aggregate A8_PTS stage +42 kV: -804 MW (444.1 kV)
+   90.650 s (r  78.65 s): pump M4 (49.7 Hz)
+   90.940 s (r  78.94 s): aggregate A2_BAD stage +25 kV: -249 MW (451.9 kV)
+   90.940 s (r  78.94 s): aggregate A3_CAC stage +25 kV: -250 MW (448.1 kV)
+   90.960 s (r  78.96 s): aggregate A4_SCE stage +25 kV: -646 MW (452.7 kV)
+   90.960 s (r  78.96 s): aggregate A8_PTS stage +25 kV: -483 MW (444.7 kV)
+   91.000 s (r  79.00 s): aggregate A5_GRA stage +25 kV: -230 MW (442.8 kV)
+   91.360 s (r  79.36 s): out-of-step: tie angle 121 deg > 120 -> France tie opened
+   91.390 s (r  79.39 s): pump M5 (49.6 Hz)
+   91.580 s (r  79.58 s): pump M1 (49.5 Hz)
+   91.580 s (r  79.58 s): pump M2 (49.5 Hz)
+   91.580 s (r  79.58 s): pump M6 (49.5 Hz)
+   91.580 s (r  79.58 s): LFDD PT 49.5 Hz -0.098
+   91.580 s (r  79.58 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+   91.760 s (r  79.76 s): HVDC blocked on under-voltage at CAT (93 < 200 kV)
+rooftop PV tripped at the end: 563 MW
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_n2_s42.npz

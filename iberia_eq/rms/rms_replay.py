@@ -67,6 +67,11 @@ ap.add_argument("--rly-tdel", nargs="*", default=[])          # S31 sec 79: name
 ap.add_argument("--uel", default="")                            # S31 sec 79: "Qmin_pu:gain[:GE]" under-excitation limiter on all synchronous units (":GE" = G* and E* units only, as the PSCAD SyncUnit; sec 80) (Q < Qmin pu of S
                                                                # raises the AVR reference by gain x deficit); CSN [EXT-5]: Almaraz II UEL at -500 Mvar = -0.45 pu [inf for the others]
 ap.add_argument("--kiq-rt-ramp", type=float, default=0.0)      # S31 sec 79: the --kiq-rt multiplier phases in linearly over this many s from r 76 (0 = step)
+ap.add_argument("--fork-at", type=float, default=0.0)          # S31 sec 82: run to report time R once, then each --variants line from that state
+ap.add_argument("--variants", default="")                      # file of "tag|options" lines; options may change only what acts after R
+                                                               # (--agg, --nuc-uf, --hvdc-uv, --oos, --oos-beats, --kiq-rt, --kiq-rt-ramp, --rly-tdel)
+ap.add_argument("--worker", default="w0")                       # S31 sec 82: worker id for --variants <directory>
+ap.add_argument("--dt-quiet", default="")                       # S31 sec 82: "dt:r0:r1" coarser step between report times r0 and r1 (quiet minute)
 ap.add_argument("--nuc-uf", default="")                         # S31 sec 78: "Hz:s" nuclear trips by under-frequency of their own rotor instead of the Table 3-1 times
                                                                # (CSN [EXT-5] p.6-7: shut down on minimum frequency at the reactor-cooling-pump busbars; set-point [inf])
 ap.add_argument("--hvdc-uv", default="")                        # S31 sec 78: "BUS:kV:s" HVDC block on under-voltage instead of 12:33:23.960 ([CA] p.54, p.105:
@@ -103,7 +108,7 @@ if a.load_beta > 0:                                             # keep Q at the 
     for e_ in C["expl"]:
         if e_["be"] > 0 and not e_["name"].endswith("MA"):
             e_["Q"] = e_["Q"] * C["Vlf"][C["buses"][e_["bus"]]] ** (e_["be"] - a.load_beta); e_["be"] = a.load_beta
-sm = Sim(C, a.dt); sm.TQH = a.qhold_t; sm.UELQ = None if not a.uel else np.where(np.array([u["name"][:1] in ("G", "E") for u in C["units"]]) | (len(a.uel.split(":")) < 3), float(a.uel.split(":")[0]), -99.0); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
+sm = Sim(C, a.dt); sm.TQH = a.qhold_t; sm.dt_quiet = float(a.dt_quiet.split(":")[0]) if a.dt_quiet else None; sm.tq = (MT(float(a.dt_quiet.split(":")[1])), MT(float(a.dt_quiet.split(":")[2]))) if a.dt_quiet else (0, 0); sm.UELQ = None if not a.uel else np.where(np.array([u["name"][:1] in ("G", "E") for u in C["units"]]) | (len(a.uel.split(":")) < 3), float(a.uel.split(":")[0]), -99.0); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
 DRV = None
@@ -301,6 +306,43 @@ def hook2(x, t):
     if hook(x, t): return True
     return cascade_step(x, t) if a.cascade else False
 sm.stop = hook2
+def _finish(o, out_path, logf=None):
+    pr = (lambda m: print(m, file=logf)) if logf else print
+    for t_, m_ in casc: pr(f"  {t_:7.3f} s (r {(t_ - a.t0) * a.tw if t_ < a.t0 + TC / a.tw else TC + t_ - a.t0 - TC / a.tw:6.2f} s): {m_}")
+    tt = o["t"]; F = [rfg(x) for x in tt]
+    for g in ("N", "S", "O"): o[f"RF_{g}"] = np.array([f[g] for f in F])
+    from rms_sim import VB
+    np.savez_compressed(out_path, buses=np.array(C["buses"]), units=np.array([u["name"] for u in C["units"]]), res=np.array([r["name"] for r in C["res"]]),
+                        Vlf=np.array([C["Vlf"][b] * VB for b in C["buses"]]), **o); pr(f"written {out_path}")
+if a.fork_at > 0:                                               # S31 sec 82: shared prefix once, then the variants from the fork state
+    import copy, shlex
+    sm.fork_t = MT(a.fork_at); o = sm.run(a.tend)
+    if o is not None: sys.exit("fork time not reached")
+    _G = globals(); _KEYS = [k_ for k_, v_ in list(_G.items()) if not k_.startswith("_") and (k_ == "sm" or isinstance(v_, (dict, list, set, np.ndarray)))]
+    _SNAP = copy.deepcopy({k_: _G[k_] for k_ in _KEYS}); _ARGV = sys.argv[1:]; print(f"fork at r {a.fork_at:g}: {len(_KEYS)} state objects saved", flush=True)
+    def _lines():                                               # file: its lines; directory: worker mode (S31 sec 82) - serve <dir>/*.<worker>.job
+        if not os.path.isdir(a.variants):                       # files until <dir>/STOP exists; each job file -> .done after its variants ran
+            yield from open(a.variants, encoding="utf-8"); return
+        wk = _ARGV[_ARGV.index("--worker") + 1] if "--worker" in _ARGV else "w0"
+        while not os.path.exists(os.path.join(a.variants, "STOP")):
+            jobs = sorted(f for f in os.listdir(a.variants) if f.endswith(f".{wk}.job"))
+            if not jobs: time.sleep(2); continue
+            jf = os.path.join(a.variants, jobs[0]); L = open(jf, encoding="utf-8").read().splitlines(); os.replace(jf, jf[:-4] + ".run")
+            yield from L
+            os.replace(jf[:-4] + ".run", jf[:-4] + ".done")
+    import time
+    for _ln in _lines():
+        if not _ln.strip() or _ln.startswith("#"): continue
+        _vt, _va = _ln.rstrip().split("|", 1)
+        _G.update(copy.deepcopy(_SNAP)); a = ap.parse_args(_ARGV + shlex.split(_va))
+        import types as _types; base_iref = _types.MethodType(type(sm).iref, sm)          # the RES reference must read the restored sm
+        AGG = [dict(i=RN.index(z), dv=float(sp_.split(":")[1]), sh=float(sp_.split(":")[2]), tt=float(sp_.split(":")[3]), tm=0.0, done=False)
+               for sp_ in a.agg for z in sp_.split(":")[0].split(",") if z in RN]
+        o = sm.run(a.tend, resume=sm.fork_state)
+        with open(os.path.join(HERE, "sweep", f"cal_{_vt}.log"), "w", encoding="utf-8") as _lf:
+            print(f"variant {_vt} of fork r {a.fork_at:g}: {_va}", file=_lf); _finish(o, os.path.join(HERE, "sweep", f"cal_{_vt}.npz"), _lf)
+        print(f"variant {_vt} done", flush=True)
+    sys.exit(0)
 o = sm.run(a.tend)
 for t_, m_ in casc: print(f"  {t_:7.3f} s (r {(t_ - a.t0) * a.tw if t_ < a.t0 + TC / a.tw else TC + t_ - a.t0 - TC / a.tw:6.2f} s): {m_}")
 if pvlog: print(f"rooftop PV tripped at the end: {pvlog[-1][1]:.0f} MW")

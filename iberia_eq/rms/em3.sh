@@ -6,4 +6,4 @@ ABS="--rly-abs R2_Badajoz4a=434.9 R3_Badajoz4b=438.6 R4_Badajoz5b1=442.9 R7_Bada
 S=""; for st in $2; do S="$S $Z:$st"; done
 X="$ABS --unnamed-scale 0 --agg$S --nuc-uf ${NUC:-47.5:0.2} --hvdc-uv CAT:200:0.1 --rly-dv R1_Granada=${GRA:-13.3} R9_Cadiz=26.6 --uel=${UEL:--0.45:2} --kiq-rt-ramp ${RAMP:-2.5} $3"
 export NF3=1 USET2="${USET2:-G6_SW_CCGT=Kdrp=1.5}"
-sh rt2.sh $1 0.0032 0.0216 0.00216 ${KRT:-800} "$X"
+sh rt2.sh $1 ${G1:-0.0032} ${G6B:-0.0216} ${KQ2:-0.00216} ${KRT:-800} "$X"

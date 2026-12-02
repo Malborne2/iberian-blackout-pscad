@@ -275,8 +275,11 @@ class Sim:
         IFD = x["Eqp"]                                                        # FEX argument: KC*IFD/VE (IFD ~ Eqp + (Xd-Xd')id, use state value)
         return x["VE"] * s.FEX(0.2 * np.maximum(s._ifd, 0) / np.maximum(x["VE"], 1e-6))
 
-    def run(s, tend, record=0.01):
+    def run(s, tend, record=0.01, resume=None):
         C = s.C; n = s.n
+        if resume is not None:                                            # S31 sec 82: continue a forked state (x, V, t, k, evq, out)
+            x, V, t, k, evq, out = resume; nrec = max(1, int(round(record / s.dt))); t0w = time.time()
+            return s._loop(x, V, t, k, evq, out, tend, nrec, t0w)
         x = dict(P3=np.zeros(s.nu), P4=np.zeros(s.nu), THF=np.zeros(len(s.eb)), IDs=np.zeros(len(s.rb)), VDFr=np.ones(len(s.rb)), PW=np.zeros(s.nu), P1=np.zeros(s.nu), P2=np.zeros(s.nu), PL=np.zeros(len(s.rb)), VF=s.e_vlf.copy(), PMf=s.P0.copy(), DPG=np.zeros(s.nu), DVR=np.zeros(s.nu), LL=np.zeros(s.nu), d=s.Ph0.copy(), w=np.ones(s.nu),
                  Edpp=np.zeros(s.nu), Eqpp=np.zeros(s.nu), Edp=np.zeros(s.nu), Eqp=np.zeros(s.nu), VA=np.zeros(s.nu), VE=np.ones(s.nu), XF=np.zeros(s.nu))
         V = np.array([C["Vlf"][b] * np.exp(1j * np.radians(C["Alf"][b])) for b in C["buses"]])
@@ -285,7 +288,16 @@ class Sim:
         out = {k: [] for k in ("t", "V", "A", "Ptie", "Qtie", "P", "Q", "w", "Efd", "DVR", "Pres", "Qres")}
         t = 0.0; nrec = max(1, int(round(record / s.dt))); k = 0; t0w = time.time()
         evq = sorted(s.events, key=lambda e: e[0])
+        return s._loop(x, V, t, k, evq, out, tend, nrec, t0w)
+
+    def _loop(s, x, V, t, k, evq, out, tend, nrec, t0w):
+        rec_dt = nrec * s.dt; nxt = getattr(s, "_nxt", t)                    # S31 sec 82: time-based recording (the step may change)
         while t < tend - 1e-9:
+            dq = getattr(s, "dt_quiet", None)
+            h = dq if (dq and s.stage == "mac" and s.tq[0] <= t < s.tq[1]) else s.dt      # coarser step in the quiet minute
+            rec = t >= nxt - 1e-9
+            if getattr(s, "fork_t", None) is not None and not getattr(s, "forked", False) and t >= s.fork_t - 1e-9 and rec:
+                s._nxt = nxt; s.forked = True; s.fork_state = (x, V, t, k, list(evq), out); return None   # S31 sec 82: stop at the fork, caller copies
             while evq and t >= evq[0][0] - 1e-9 and s.stage == "mac":
                 te, kind, arg, val = evq.pop(0); s.apply_event(kind, arg, val, t); V = s.network(x, t, V)
             if s.stage == "src" and t >= T_S2M - 1e-12:
@@ -295,23 +307,24 @@ class Sim:
                 s.PMH = x["PMf"].copy(); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.held = True
             if getattr(s, "TQH", 0.0) > T_L2N and not getattr(s, "qheld", False) and t >= s.TQH - 1e-12:   # S31 sec 67 (patch_qhold.py)
                 It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.qheld = True
-            if k % nrec == 0:
+            if rec:
+                nxt += rec_dt
                 s.record(out, x, t, V)
                 s.Vcur = V                                                            # S31 sec 34: hooks see the bus voltages
                 if getattr(s, "stop", None) is not None and s.stop(x, t): break          # e.g. loss of synchronism (rms_ramp.py)
             try:
                 d1 = s.deriv(x, t, V)
-                x1 = {kk: x[kk] + s.dt * d1[kk] for kk in x}
-                V1 = s.network(x1, t + s.dt, V)
-                d2 = s.deriv(x1, t + s.dt, V1)
-                xn = {kk: x[kk] + 0.5 * s.dt * (d1[kk] + d2[kk]) for kk in x}
+                x1 = {kk: x[kk] + h * d1[kk] for kk in x}
+                V1 = s.network(x1, t + h, V)
+                d2 = s.deriv(x1, t + h, V1)
+                xn = {kk: x[kk] + 0.5 * h * (d1[kk] + d2[kk]) for kk in x}
                 if s.stage == "mac": xn["VE"] = np.maximum(xn["VE"], 0.0)
-                Vn_ = s.network(xn, t + s.dt, V1)
+                Vn_ = s.network(xn, t + h, V1)
             except (ValueError, FloatingPointError, np.linalg.LinAlgError) as e_:   # S31 sec 37: a collapse ends the run,
                 print(f"numerical collapse at t = {t:.3f} s ({type(e_).__name__}); run ended, series kept")   # output kept
                 s.collapsed = t; break
             x, V = xn, Vn_
-            t += s.dt; k += 1
+            t += h; k += 1
         s.record(out, x, t, V); s.wall = time.time() - t0w; s.xf, s.Vf, s.tf = x, V, t
         return {kk: np.array(v) for kk, v in out.items()}
 
