@@ -1,0 +1,17 @@
+16:47:28 e2b final: {'G1': 0.004195, 'G6B': 0.01646, 'KQ2': 0.006419, 'KD6': 1.84152, 'GRA': 11.5, 'KD1': 0.05}
+16:51:59 e2b_full:
+c7_g21_03    SCORE  3.69 | V 2.69 kV  T 0.17 s  L 0.48 GW | 4a  76.39 Gr  57.28 90  79.68 f49.5  80.17 f48  81.07 oos  80.10 | CAC -0.1 GRA +4.3
+e2b_full     SCORE 16.78 | V 9.16 kV  T 1.06 s  L 4.44 GW | 4a  75.01 Gr  57.44 90  78.71 f49.5  78.98 f48  79.87 oos  79.04 | CAC +5.6 GRA +2.6
+Carmona reference: Fig 1-8 + 3.9 kV zone offset (sec 86) (Fig 1-10 - Fig 3-5 overlap offset +5.8 kV)
+tag          Carm0-30 Carm30-57 Carm57-76 Carm76-79.6 | max37a 0-76 76-79.6 | txt77 txt78 | BADts70 BAD70 CAC76 GRA57 | SCADA r0 rms | SCORE
+c7_g21_03     +1.9/ 2.1  +0.9/ 1.2  +0.0/ 1.0  -2.6/ 5.1 |  +9.9  +9.9 |  +1.6  -2.5 |  -1.2  +3.3  -0.1  +7.3 |  0.5 |  3.12
+             Carmona shape (r 0 offset +0.7 removed):  +1.2/ 1.5  +0.2/ 0.8  -0.7/ 1.2  -3.3/ 5.5
+e2b_full      +0.5/ 0.7  -0.7/ 1.0  -0.5/ 1.7 +13.7/27.4 |  +8.5 +22.6 |  +5.1  +3.0 |  -1.7  +2.8  +5.6  +5.6 |  0.5 |  8.86
+             Carmona shape (r 0 offset +0.7 removed):  -0.2/ 0.6  -1.4/ 1.6  -1.2/ 2.0 +13.0/27.1
+
+16:54:29 stopped v17 build_rt 38240
+16:55:34 v17 B1 replaced (max lever change 45.1%):
+Granada: pre 412.5 + 11.5 -0.5 = 423.5 kV
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\python.exe C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\pscad\stage_variant.py --base v17 --from b1 --through --name v17e --cpu 0 --set SyncUnit|P0=660.0|Kiq=0.002331,Kdrp=0.05 --set SyncUnit|P0=320.0|Kiq=0.009144 --set SyncUnit|P0=330.0|Kiq=0.009144 --set SyncUnit|P0=320.0|Kdrp=1.842 --set SyncUnit|P0=1045.0|Kiq=0.003566 --set SyncUnit|P0=1692.0|Kiq=0.003566 --set SyncUnit|P0=570.0|Kiq=0.003566 --set SyncUnit|P0=290.0|Kiq=0.003566 --set RES_Plant|Sbase=394.44|Vt1=1.0588
+
+16:55:54 drift watcher on v17eb1

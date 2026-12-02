@@ -1,0 +1,29 @@
+16:55:34 variant v17e of v17 from b1 (C:\PSCAD_work\v2_runs\v17a\v17a.snp); sets: ['SyncUnit|P0=660.0|Kiq=0.002331,Kdrp=0.05', 'SyncUnit|P0=320.0|Kiq=0.009144', 'SyncUnit|P0=330.0|Kiq=0.009144', 'SyncUnit|P0=320.0|Kdrp=1.842', 'SyncUnit|P0=1045.0|Kiq=0.003566', 'SyncUnit|P0=1692.0|Kiq=0.003566', 'SyncUnit|P0=570.0|Kiq=0.003566', 'SyncUnit|P0=290.0|Kiq=0.003566', 'RES_Plant|Sbase=394.44|Vt1=1.0588']
+16:55:34 set SyncUnit|P0=660.0|Kiq=0.002331,Kdrp=0.05:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Kiq': '0.002331', 'Kdrp': '0.05'}
+
+16:55:34 set SyncUnit|P0=320.0|Kiq=0.009144:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.009144'}
+
+16:55:35 set SyncUnit|P0=330.0|Kiq=0.009144:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.009144'}
+
+16:55:35 set SyncUnit|P0=320.0|Kdrp=1.842:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kdrp': '1.842'}
+
+16:55:35 set SyncUnit|P0=1045.0|Kiq=0.003566:
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Kiq': '0.003566'}
+
+16:55:35 set SyncUnit|P0=1692.0|Kiq=0.003566:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Kiq': '0.003566'}
+
+16:55:35 set SyncUnit|P0=570.0|Kiq=0.003566:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.003566'}
+
+16:55:35 set SyncUnit|P0=290.0|Kiq=0.003566:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.003566'}
+
+16:55:35 set RES_Plant|Sbase=394.44|Vt1=1.0588:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0588'}
+
+16:55:35 launched v17eb1 (attempt 1): --from C:\PSCAD_work\v2_runs\v17a\v17a.snp --dur 67.05 --snap 67.0

@@ -24,6 +24,7 @@ from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--twin")
 ap.add_argument("--expect", nargs="*", default=[]); ap.add_argument("--dt", type=float, default=60); ap.add_argument("--kill", action="store_true")
 ap.add_argument("--vtol", type=float, default=3.0); ap.add_argument("--ttol", type=float, default=0.75)
+ap.add_argument("--win", type=float, default=6.0, help="sec 89: twinv averaging window [s] (6 s spans the 0.2 Hz swing); with --drift the offset is the mean over the stage's first window")
 ap.add_argument("--drift", action="store_true", help="sec 86: twinv judges the drift: PSCAD - twin minus its mean over the stage's first 2 s (a stage-A offset of 1-2 kV plus +-1.5 kV oscillation stopped v15e)")
 a = ap.parse_args()
 BUILD = os.path.join(a.work, "v2.gf81_x86"); LOG = os.path.join(HERE, f"watch_{a.tag}.log")
@@ -129,14 +130,15 @@ def judge(rnow):
             if rc is not None: state[e] = ("PASS" if abs(rc - R) <= tol else "FAIL") + f" f < {hz:g} at r {rc:.2f} (expected {R:.2f} +- {tol:g})"
             elif rnow > R + tol: state[e] = f"FAIL f not below {hz:g} by r {R + tol:.2f} (expected {R:.2f})"
         elif p[0] == "twinv" and TW is not None:
-            rr, vv = vbus(p[1]); tol = float(p[2])
+            rr, vv = vbus(p[1]); tol = max(float(p[2]), 4.0) if a.drift else float(p[2])   # sec 89: drift floor 4 kV (v15e / v16b1 false kills at 3)
             if rr is None or len(rr) < 10: continue
-            g = np.arange(max(rr[0] + 1, TW[0][0]), rr[-1], 2.0)
+            g = np.arange(max(rr[0] + a.win / 2, TW[0][0]), rr[-1] - a.win / 2, a.win)
             if not len(g): continue
-            mv = np.array([vv[(rr >= x - 1) & (rr < x + 1)].mean() for x in g]); tv = np.interp(g, TW[0], TW[2][:, TW[1].index(p[1])])
+            mv = np.array([vv[(rr >= x - a.win / 2) & (rr < x + a.win / 2)].mean() for x in g])
+            tv = np.array([np.mean(np.interp(np.linspace(x - a.win / 2, x + a.win / 2, 31), TW[0], TW[2][:, TW[1].index(p[1])])) for x in g])
             err = mv - tv
             if a.drift:                                         # sec 86: remove the offset at the stage start
-                m0 = (rr >= rr[0]) & (rr < rr[0] + 2.0); off = float(np.mean(vv[m0]) - np.mean(np.interp(rr[m0], TW[0], TW[2][:, TW[1].index(p[1])]))); err = err - off
+                off = float(err[0]); err = err - off                      # sec 89: offset = the first window's mean difference
             bad = np.where(np.abs(err) > tol)[0]
             if len(bad) >= 2 and bad[1] == bad[0] + 1:
                 state[e] = f"FAIL V_{p[1]} differs from twin {a.twin} by {err[bad[0]]:+.1f} / {err[bad[1]]:+.1f} kV at r {g[bad[0]]:.0f}-{g[bad[1]]:.0f} (tol {tol:g})"

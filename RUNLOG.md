@@ -4301,6 +4301,20 @@ Findings:
 exists and <= 3 PSCAD runs are live): cascade block = CMA c9 best (else c7), x 400, x 800, DRS beat 160 deg, DRS return
 120 deg; the base's own stage C is the reference. make_stagec.py key `drs=d1:d2` (the 170 / 90 compares are unique in v16).
 
+### 89. v16 B1 killed by a false watcher alarm; watcher fixed; tracked notifications (2026-12-02, agent: claude-main)
+
+v16b1 was stopped at r 18.67 (17:23) by its watcher: BAD_TS +3.9 / +3.2 kV vs twin e1a_full (tol 3) despite `--drift`. Cause:
+the drift offset came from the stage's first 2 s, which sit on the 0.2-0.6 Hz swing (BAD_TS +-2.5 kV), so the offset was
+~0 and the real +1.5 kV offset plus a swing crest crossed 3 kV (as for v15e, sec 86). The owner noticed before I did: the
+watcher ran detached from the session (nohup in pipeline_v16.sh), so no notification reached me.
+- event_watch.py: `--win` (default 6 s: 6 s means of PSCAD and twin, offset = the first window's mean difference) and, with
+  --drift, a 4 kV floor on the tolerance. Replayed on v16b1_partial: all buses OK, largest drift BAD_TS 2.3 kV
+  (twin_diff: PSCAD - twin at r 0 / 6 / 12 / 18 = WAN +1.1 / +1.4 / +1.4 / +0.9, BAD_TS +1.2 / +0.9 / +2.6 / +3.4).
+- v16 B1 relaunched 17:31 from v16a.snp (same build_rt command; stage A skipped); the killed run kept as v2_runs/v16b1_killed1.
+  The old pipeline_v16.sh (it would have watched B2 with the 2 s rule) stopped by PID.
+- Tracking: the watchers run as session-tracked background tasks, plus `run_sentinel.py` (exits on the first new failed /
+  stopped / done / FAIL / KILLED / replaced line in any build, pipeline or watch log), re-armed after every notification.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),
