@@ -1,0 +1,8 @@
+kr_r2g: 73.44 R1_Granada;77.03 R2_Badajoz;77.26 R3_Badajoz;77.42 R4_Badajoz;78.75 R5_Segovia;79.56 R6_Sevilla;79.75 R9_Cadiz;79.78 R7_BadajozTS;79.85 R8_Caceres;80.03 R11_Cuenca;82.34 R10_Malaga;83.71 out-of-step;
+kr_r2g12: 59.43 R1_Granada;78.14 R2_Badajoz;78.42 R3_Badajoz;78.63 R4_Badajoz;80.36 R6_Sevilla;80.47 R9_Cadiz;80.51 R7_BadajozTS;80.57 R8_Caceres;80.59 R5_Segovia;80.64 R10_Malaga;80.66 R11_Cuenca;84.28 out-of-step;
+kr_r2: 57.02 R1_Granada;76.99 R2_Badajoz;77.26 R3_Badajoz;77.44 R4_Badajoz;77.50 R6_Sevilla;77.91 R7_BadajozTS;77.93 R5_Segovia;78.00 R8_Caceres;78.23 R11_Cuenca;79.47 R9_Cadiz;79.48 R10_Malaga;81.14 out-of-step;
+kr_r2b: 57.02 R1_Granada;76.87 R2_Badajoz;77.13 R3_Badajoz;77.31 R4_Badajoz;77.34 R6_Sevilla;77.58 R9_Cadiz;77.65 R5_Segovia;77.66 R7_BadajozTS;77.73 R8_Caceres;77.85 R11_Cuenca;77.95 R10_Malaga;80.66 out-of-step;
+kr_r3: 57.02 R1_Granada;77.08 R2_Badajoz;77.35 R3_Badajoz;77.54 R4_Badajoz;77.63 R6_Sevilla;78.25 R8_Caceres;78.59 R10_Malaga;78.61 R11_Cuenca;78.80 R5_Segovia;78.90 R7_BadajozTS;79.73 R9_Cadiz;81.23 out-of-step;
+kr_r1: 57.02 R1_Granada;76.85 R2_Badajoz;77.11 R3_Badajoz;77.28 R4_Badajoz;77.31 R6_Sevilla;77.55 R9_Cadiz;77.61 R5_Segovia;77.62 R7_BadajozTS;77.69 R8_Caceres;77.83 R11_Cuenca;77.95 R10_Malaga;80.62 out-of-step;
+kr_r3b: 57.02 R1_Granada;76.95 R2_Badajoz;77.22 R3_Badajoz;77.40 R4_Badajoz;77.45 R6_Sevilla;77.75 R9_Cadiz;77.82 R7_BadajozTS;77.83 R5_Segovia;77.90 R8_Caceres;78.06 R11_Cuenca;78.14 R10_Malaga;80.73 out-of-step;
+kr_r05: 57.02 R1_Granada;76.74 R2_Badajoz;76.99 R3_Badajoz;77.16 R4_Badajoz;77.17 R6_Sevilla;77.40 R9_Cadiz;77.43 R5_Segovia;77.47 R7_BadajozTS;77.53 R8_Caceres;77.68 R11_Cuenca;78.64 R10_Malaga;80.53 out-of-step;

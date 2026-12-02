@@ -10,8 +10,9 @@ calibration factor 1.8 (sec 73) -> PSCAD G1 --g1 (0.00178), G6 = G7 0.012, other
 absolute values as v10: G4 / G5 0.4, G6 / G7 4.0.
 Structure as v10: patch_split, patch_oos, patch_qhold (QH / VH hold and Q-hold release at 11.5 s), relays MeasSide 0,
 Trel 0.15 s, thresholds from the cold stage's bus voltages (PMU mean over --pre; v11 10.5-12 s caught a swing crest, sec 77).
-Stage A cold 0 -> 12.05 s (snapshot 12.0) -> thresholds; stage B 12.0 -> 88.05 s (snapshot 88.0 = r 76); Kiq of G4-G7 to the
-post-76 values; stage C 88.0 -> 96.5 s. Tags <name>a, <name>b, <name>c.
+Stage A cold 0 -> 12.05 s (snapshot 12.0) -> thresholds; stage B1 12.0 -> 67.05 s (snapshot 67.0 = r 55, before Granada; sec 79);
+stage B2 67.0 -> 88.05 s (snapshot 88.0 = r 76); Kiq of G4-G7 to the post-76 values; stage C 88.0 -> 96.5 s.
+Tags <name>a, <name>b1, <name>b, <name>c. Block restarts: --a-from <tag> (r 0), --from55 <tag> (r 55), each changes only values after it.
 """
 import argparse, os, shutil, subprocess, sys, time
 import numpy as np
@@ -20,6 +21,8 @@ ap = argparse.ArgumentParser(); ap.add_argument("--name", default="v11"); ap.add
 ap.add_argument("--pre", default="6,12", help="relay threshold window of the cold stage [s] (sec 77: 6-12 spans the ~5 s swing; v11 used 10.5,12)")
 ap.add_argument("--granada-dv", type=float, help="event 3 by Granada's relay at GRA pre-event + dV kV (Tforce off, MeasSide 0, Trel 0.15; sec 78) instead of forced")
 ap.add_argument("--b-end", type=float, default=88.05, help="end of stage B [s]; below 88.05 the run stops after stage B (test runs, sec 78)")
+ap.add_argument("--from55", help="restart from <tag>b1.snp (r 55, t 67) of an earlier build with the same cold stage (use with --a-from; sec 79)")
+ap.add_argument("--no-b1", action="store_true", help="one stage B 12 -> 88.05 s without the r 55 snapshot (v11-v13 form)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 A = ap.parse_args(); N = A.name
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
@@ -70,9 +73,17 @@ if A.granada_dv is not None:                                       # sec 78: Gra
     q = pmu(t, c["V_GRA[1]"], c["V_GRA[2]"], c["V_GRA[3]"], cycles=3); pg = float(np.mean(np.interp(t[w], q["t"], q["V"])))
     sup("RES_Plant", "Sbase=394.44", ["Tforce=1e9", f"Vt1={(pg + A.granada_dv) / 400:.4f}", "MeasSide=0", "Trel=0.15"],
         f"Granada relay at GRA: pre {pg:.1f} + {A.granada_dv:g} = {pg + A.granada_dv:.1f} kV, Tforce off")
+# sec 79: stage B in two blocks with a snapshot at r 55 (t 67, before Granada): B1 12 -> 67.05 (tag <name>b1), B2 67 -> 88.05 (tag <name>b)
+B1 = f"{A.from55}b1" if A.from55 else f"{N}b1"
 if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"stage-B Kiq {kiq} on P0 {p0}")
-    run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
+    if A.no_b1:
+        run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
+    else:
+        if not os.path.exists(os.path.join(RUNS, B1, f"{B1}.snp")):
+            run(B1, ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{min(A.b_end, 67.05):g}"] + (["--snap", "67.0"] if A.b_end >= 67.05 else []))
+        if A.b_end > 67.05:
+            run(f"{N}b", ["--from", os.path.join(RUNS, B1, f"{B1}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
 if A.b_end < 88.05: log(f"{N}: test run, stage B only"); sys.exit(0)
 for p0, kiq in (("570", "0.4"), ("290", "0.4"), ("320", "4.0"), ("330", "4.0")): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"post-76 Kiq {kiq} on P0 {p0}")
 run(f"{N}c", ["--from", os.path.join(RUNS, f"{N}b", f"{N}b.snp"), "--dur", "96.5"])

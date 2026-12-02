@@ -248,6 +248,8 @@ class Sim:
         dx["P3"] = np.where(s.TLP > 0, (y2 - x["P3"]) / tl, 0.0); dx["P4"] = np.where(s.TLP > 0, (x["P3"] - x["P4"]) / tl, 0.0)
         vs = np.clip(s.Kpss * np.where(s.TLP > 0, x["P4"], y2), -0.1, 0.1)
         vref = s.VREF + ((x["DVR"] + vs) if t >= T_L2N else 0.0)
+        if getattr(s, "UELQ", None) is not None and t >= T_L2N:            # S31 sec 79: under-excitation limiter (CSN [EXT-5]: Almaraz II at -500 Mvar)
+            vref = vref + s.KUEL * np.maximum(s.UELQ - Q, 0.0)
         err = vref - VC - VF; tb = np.maximum(s.TB, 1e-4)                  # AC1C TC/TB lead-lag on the error (S31 sec 29)
         yll = np.where(s.TB > 0, x["LL"] + s.TC / tb * (err - x["LL"]), err); dx["LL"] = np.where(s.TB > 0, (err - x["LL"]) / tb, 0.0)
         dx["VA"] = (s.KA * yll - x["VA"]) / s.TA                           # TA = exciter TA_1 (0.02 s in the v4 SyncUnit)

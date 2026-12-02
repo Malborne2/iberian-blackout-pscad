@@ -61,6 +61,12 @@ ap.add_argument("--rtimes", default="")                         # S31 sec 70: na
 ap.add_argument("--rly-trel", type=float, default=0.05)         # S31 sec 73: relay measurement filter [s] (PSCAD v9/v10 Trel 0.15)
 ap.add_argument("--rly-abs", nargs="*", default=[])            # S31 sec 73: name=kV absolute relay thresholds (e.g. a PSCAD run's Vt1 x 400)
 ap.add_argument("--report-times", action="store_true")
+ap.add_argument("--drv-shape", default="")                      # S31 sec 79: "fig3-5[:r_full]": the RES ramp + net load increase (--ramp, --dg) follow the
+                                                               # Spain export decline of Fig 3-5 ([FR] p.127) instead of linear ramps from r 0 (totals unchanged)
+ap.add_argument("--rly-tdel", nargs="*", default=[])          # S31 sec 79: name=s per-relay trip delay (timed stage; [CA] p.94-95 > 435 kV for 1.5 s)
+ap.add_argument("--uel", default="")                            # S31 sec 79: "Qmin_pu:gain" under-excitation limiter on all synchronous units (Q < Qmin pu of S
+                                                               # raises the AVR reference by gain x deficit); CSN [EXT-5]: Almaraz II UEL at -500 Mvar = -0.45 pu [inf for the others]
+ap.add_argument("--kiq-rt-ramp", type=float, default=0.0)      # S31 sec 79: the --kiq-rt multiplier phases in linearly over this many s from r 76 (0 = step)
 ap.add_argument("--nuc-uf", default="")                         # S31 sec 78: "Hz:s" nuclear trips by under-frequency of their own rotor instead of the Table 3-1 times
                                                                # (CSN [EXT-5] p.6-7: shut down on minimum frequency at the reactor-cooling-pump busbars; set-point [inf])
 ap.add_argument("--hvdc-uv", default="")                        # S31 sec 78: "BUS:kV:s" HVDC block on under-voltage instead of 12:33:23.960 ([CA] p.54, p.105:
@@ -97,11 +103,30 @@ if a.load_beta > 0:                                             # keep Q at the 
     for e_ in C["expl"]:
         if e_["be"] > 0 and not e_["name"].endswith("MA"):
             e_["Q"] = e_["Q"] * C["Vlf"][C["buses"][e_["bus"]]] ** (e_["be"] - a.load_beta); e_["be"] = a.load_beta
-sm = Sim(C, a.dt); sm.TQH = a.qhold_t; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
+sm = Sim(C, a.dt); sm.TQH = a.qhold_t; sm.UELQ = None if not a.uel else float(a.uel.split(":")[0]); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
+DRV = None
+if a.drv_shape:                                                 # S31 sec 79: driver shape from the Fig 3-5 export curve
+    import csv as _csv
+    _R = list(_csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "targets_fig3-5.csv"), encoding="utf-8")))
+    _t = np.array([float(x_["t_sim_s"]) for x_ in _R if x_["P_exchange_MW"]]); _p = np.array([float(x_["P_exchange_MW"]) for x_ in _R if x_["P_exchange_MW"]])
+    _rf = float(a.drv_shape.split(":")[1]) if ":" in a.drv_shape else 57.0
+    _g = np.arange(-4.0, _rf + 0.01, 0.5); _ps = np.array([_p[(_t >= x_ - 2) & (_t < x_ + 2)].mean() for x_ in _g])   # 4 s moving mean
+    _p0 = _ps[_g < 12].mean(); _sh = np.clip((_p0 - _ps) / (_p0 - _ps[-1]), 0, 1); _sh = np.maximum.accumulate(_sh); _sh[_g <= 0] = 0.0
+    DRV = (_g, _sh); print(f"driver shape from Fig 3-5: export {_p0:.0f} -> {_ps[-1]:.0f} MW by r {_rf:g}; share at r 10/20/30/40/50: "
+                           + " / ".join(f"{np.interp(x_, _g, _sh):.2f}" for x_ in (10, 20, 30, 40, 50)))
 def rfg(t):
     f = {}
+    if DRV is not None:
+        r_ = (t - a.t0) * a.tw if t < MT(TC) else TC + (t - MT(TC)); s_ = float(np.interp(r_, *DRV, right=1.0))
+        rr = (a.ramp + a.dg) / PALL * s_
+        for g in PG:
+            f[g] = 1.0 - rr - sum(a.e2scale * m / PG[g] * float(t >= MT(r)) for (r, m) in E2.get(g, []))
+        if a.unnamed_group:
+            g = a.unnamed_group
+            f[g] -= a.unnamed_scale * sum(mw_ / PG[g] * np.clip((t - MT(rr_)) / 0.05, 0, 1) for rr_, mw_ in UNNAMED_ALL)
+        return f
     dgf = (np.clip((t - MT(0)) / (MT(a.dg_ramp) - MT(0)), 0, 1) if a.dg_ramp > 0 else float(t >= MT(0)))
     rr = a.ramp / PALL * np.clip((t - MT(0)) / (MT(a.ramp_end) - MT(0)), 0, 1) + a.dg / PALL * dgf
     def e2f(r):
@@ -160,6 +185,7 @@ RN = [r["name"] for r in C["res"]]; UN = [u["name"] for u in C["units"]]
 for nd_ in a.rly_dv:
     n_, dv_ = nd_.split("="); RLY[n_] = (float(dv_), 0.0, RLY[n_][2])
 if a.rly_tt > 0: RLY = {k: (v[0], v[1], a.rly_tt if k != "R1_Granada" else v[2]) for k, v in RLY.items()}
+for kv_ in a.rly_tdel: k_, s_ = kv_.split("="); RLY[k_] = (RLY[k_][0], RLY[k_][1], float(s_))
 rly = {RN.index(k): v for k, v in RLY.items() if k in RN}; rbus = {i: bix[C["res"][i]["bus"]] for i in rly}
 for nb_ in a.rly_bus:
     n_, b_ = nb_.split("="); rbus[RN.index(n_)] = list(C["buses"]).index(b_)
@@ -191,7 +217,12 @@ def cascade_step(x, t):
         for g_ in AGG: agg_pre.setdefault(g_["i"], []).append(V[bix[C["res"][g_["i"]]["bus"]]])
         return False
     if t < MT(0): return False
-    if a.kiq_rt != 1.0 and t >= MT(76.0) and not getattr(sm, "kiq_rt_done", False):
+    if a.kiq_rt != 1.0 and t >= MT(76.0) and a.kiq_rt_ramp > 0:          # S31 sec 79: ramped multiplier
+        if not hasattr(sm, "kiq_base"): sm.kiq_base = sm.Kiq.copy(); casc.append((t, f"Kiq x {a.kiq_rt:g} ramped over {a.kiq_rt_ramp:g} s from r 76"))
+        fr_ = min(1.0, (t - MT(76.0)) / a.kiq_rt_ramp); km_ = 1.0 + (a.kiq_rt - 1.0) * fr_
+        sel_ = np.ones_like(sm.Kiq, dtype=bool) if not a.kiq_rt_units else np.array([u["name"] in a.kiq_rt_units.replace("_", " ").split(",") for u in C["units"]][:len(sm.Kiq)])
+        sm.Kiq = np.where(sel_, sm.kiq_base * km_, sm.kiq_base)
+    elif a.kiq_rt != 1.0 and t >= MT(76.0) and not getattr(sm, "kiq_rt_done", False):
         kmul = np.ones_like(sm.Kiq) if not a.kiq_rt_units else np.array([a.kiq_rt if u["name"] in a.kiq_rt_units.replace("_", " ").split(",") else 1.0 for u in C["units"]][:len(sm.Kiq)])
         sm.Kiq = sm.Kiq * (kmul if a.kiq_rt_units else a.kiq_rt); sm.kiq_rt_done = True; casc.append((t, f"Kiq x {a.kiq_rt:g} from r 76 s (real-time part)"))
     if a.force3 and t >= MT(57.22) and RN.index("R1_Granada") not in rtrip:

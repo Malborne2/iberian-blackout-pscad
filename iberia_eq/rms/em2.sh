@@ -11,4 +11,4 @@ G=""; [ -n "$GRA" ] && G="--rly-dv R1_Granada=$GRA R9_Cadiz=26.6"
 S=$(python -c "n=$4; T0=${TMAX:-0.1}; print(' '.join(f'$Z:{$2+($3-$2)*k/max(1,n-1):.2f}:{$5/n:.4f}:{T0-(T0-0.1)*k/max(1,n-1):.3f}' for k in range(n)))")
 X="$ABS --unnamed-scale 0 --agg $Z:22.5:$6:1.5 $S --nuc-uf ${NUC:-47.5:0.2} --hvdc-uv ${HV:-CAT:200:0.1} $G $7"
 [ -n "$GRA" ] && export NF3=1
-sh rt2.sh $1 0.0032 0.0216 0.00216 333 "$X"
+sh rt2.sh $1 ${G1:-0.0032} ${G6:-0.0216} ${KQ2:-0.00216} ${KRT:-333} "$X"

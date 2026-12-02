@@ -3943,6 +3943,53 @@ distribution needs a 3-stage equivalent (twin check) before a PSCAD build.
 `python iberia_eq\pscad\build_rt.py --name v13g --a-from v11 --granada-dv 13.8 --b-end 72 --cpu 14` (new options
 `--granada-dv`, `--b-end`); GRA pre 411.5 kV -> threshold 425.3 kV, Tforce off, MeasSide 0, Trel 0.15. Running.
 
+### 79. Voltage mismatch: root cause, reconciled reference, limiter and post-76 gain ramp in the twin (2026-12-02, agent: claude-main)
+
+Owner: the model voltage seems always higher than the report; find the root cause and iterate the twin until the voltage
+matches with a small error; PSCAD only for smoke tests. Dashboard restarted on the Tailscale address (port 8765).
+
+**Metric** `python iberia_eq/rms/volt_match.py <twin tags> [--detail] [--fig35-level]`: Carmona PMU against model WAN per
+window, model maximum against Fig 3-7a and the [FR] p.123 text maxima, Badajoz SCADA r 70 (BAD-TS bay 434.0, BAD busbars
+430.2), Cáceres TS3 PMU 431.72 at r 76.42 (CAC), Granada 417.9 at r 57.2 (GRA), Fig 2-4 SCADA zone means at r 0.
+
+**Root cause of "always higher":**
+1. Fig 3-7a is not the system maximum: Badajoz SCADA 434 kV at r 70 (Fig 3-7a 426.5), Cáceres PMU 431.7 at r 76.4
+   (~429.5) and the text maxima at 77 / 78 s (+10 kV) all exceed it. Fig 3-7a starts exactly at the Carmona value: a
+   maximum over a PMU subset.
+2. The same Carmona PMU reads 5.8 kV higher in Fig 1-10 than in Fig 3-5 at every common instant (r 50-63.8; report image
+   checked, not a digitisation error). Fig 1-10's level agrees with Fig 2-4 SCADA (WAN substations 413-414 kV at r 0),
+   Badajoz SCADA, Cáceres PMU and the text maxima; Fig 3-5 / Fig 3-7a sit below all of them. Reference adopted: Carmona at
+   the Fig 1-10 level (Fig 3-5 shape + 5.8 kV before r 50) [inf]; recorded in SOURCES sec 14 terms.
+3. Pre-event state: all zones within 1 kV of Fig 2-4 SCADA (calibration target); the model was right, the comparison curves
+   were the report's low-reading pair.
+
+**Genuine errors and what was tried** (logs sweep/cal_*, batches sweep/par_batch1-5.txt):
+- Driver shape from the Fig 3-5 export curve (`--drv-shape fig3-5`): better against Fig 3-5's level, worse against the
+  reconciled reference; not adopted.
+- Per-relay timed stages (`--rly-tdel`): the voltage falls back after the first trips, delayed relays reset: worse.
+- RES Q/P x 2-3 (`--kpf-scale`): contradicts the report's 2,297 Mvar / 17 GW and destabilises (cascade r 42-59): rejected.
+- Fast Q-hold gains from r 0 with droop 0.5-8: cascade at r 10-20: the slow pre-76 drift is PO 7.4 behaviour; rejected.
+- G1 slower (0.0024 / 0.0016): voltages lower everywhere (the AVR, not the Q-hold, makes G1's absorption); G1 0.0038 starts
+  the cascade at r 73.5 (very sensitive).
+- G6 droop (Kdrp 3 / 6), E2 SCE KA 10: GRA error down (+5.8 / +3.5 kV) but the south falls below Carmona after r 57.
+- Two-beat out-of-step: no second slip by r 84.5; one beat kept.
+- **Under-excitation limiter** (`--uel=-0.45:2`, new in rms_sim; CSN [EXT-5]: Almaraz II UEL at -500 Mvar = -0.45 pu of
+  1,111 MVA; -0.45 pu for all units [inf]; -0.40 / -0.35 bind before r 76 and wreck the pre-event state): Carmona 76-79.6
+  -3.7 -> -2.4 kV mean; 90 deg 79.56 (79.62), f < 49.5 / 49.0 / 48.0 at 79.92 / 80.36 / 81.84 (80.18 / 80.60 / 82.04).
+- **Post-76 Kiq multiplier ramped** instead of stepped at r 76 (`--kiq-rt-ramp`): the step coincided with 4a and inflated
+  the voltage at 77 s. kr_r2b (x 600 over 2 s): text maxima +1.2 / +0.5 kV (was +7.0 / -1.9), loss at 77 s 535 MW (729),
+  named trips spread 76.87-77.95.
+
+**Best so far (score 3.74-3.75: kr_r2b, k4_a, k4_b)**, Carmona error mean / RMS per window r 0-30 / 30-57 / 57-76 / 76-79.6:
++0.0/0.9, -0.9/1.1, -1.9/2.1, -3.6/4.9 kV; text maxima +1.3 / +0.3; Badajoz bay -1.6, busbars +2.8 (the two readings differ
+by 4 kV); Cáceres -3.7; Granada +9.8 (3 kV of it is Caparacena 409 vs the GRA zone mean 412 at r 0); SCADA r 0 0.5 kV RMS.
+Runner: `TMAX=3.0 GRA=13.8 KRT=800 sh iberia_eq/rms/em2.sh <tag> 22.5 40 12 0.30 0.0 "--uel=-0.45:2 --kiq-rt-ramp 2.5"`
+(new env G1 / G6 / KQ2 / KRT in em2.sh, KD in v8p.sh).
+**Open:** frequency now ~0.5 s late with the ramp; losses after r 80.5 ~2 GW low; Cáceres -3.7; Granada.
+
+**PSCAD block structure** (owner request): `build_rt.py` now runs A (0-12) -> B1 (12-67, snapshot at r 55 before Granada)
+-> B2 (67-88, snapshot at r 76) -> C (88-96.5); `--from55 <tag>` restarts at r 55, `--a-from` at r 0.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
