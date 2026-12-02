@@ -9,7 +9,8 @@ r = t - 12. Each expectation is judged as soon as model time has passed its wind
   notrip:NAME:R       T_NAME must not trip before r = R
   v:BUS:R:KV:TOL      3-cycle PMU voltage of V_BUS, mean over r R-0.5..R, within KV +- TOL
   f:HZ:R:TOL          Iberian machine-mean frequency crosses below HZ inside R +- TOL
-  twinv:BUS:TOL       continuous: |PSCAD - twin| voltage of BUS (2 s means) <= TOL kV (needs --twin)
+  twinv:BUS:TOL       continuous: |PSCAD - twin| voltage of BUS (2 s means) <= TOL kV (needs --twin); --drift: minus the
+                      offset over the stage's first 2 s
 --twin TAG adds, from rms/sweep/cal_TAG.npz/.log: trip:NAME:R:ttol for every named relay trip of the twin; notrip for the
 others before the run's end; twinv for WAN, BAD_TS, CAC, GRA, SCE (vtol); f crossings 49.5 / 49.0 / 48.0 (ttol).
 Exit (= the notification): first FAIL (with --kill: partial outputs copied to v2_runs\<tag>_partial, solver stopped), or all
@@ -22,7 +23,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--twin")
 ap.add_argument("--expect", nargs="*", default=[]); ap.add_argument("--dt", type=float, default=60); ap.add_argument("--kill", action="store_true")
-ap.add_argument("--vtol", type=float, default=3.0); ap.add_argument("--ttol", type=float, default=0.75); a = ap.parse_args()
+ap.add_argument("--vtol", type=float, default=3.0); ap.add_argument("--ttol", type=float, default=0.75)
+ap.add_argument("--drift", action="store_true", help="sec 86: twinv judges the drift: PSCAD - twin minus its mean over the stage's first 2 s (a stage-A offset of 1-2 kV plus +-1.5 kV oscillation stopped v15e)")
+a = ap.parse_args()
 BUILD = os.path.join(a.work, "v2.gf81_x86"); LOG = os.path.join(HERE, f"watch_{a.tag}.log")
 def log(m, echo=False):
     open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
@@ -131,7 +134,10 @@ def judge(rnow):
             g = np.arange(max(rr[0] + 1, TW[0][0]), rr[-1], 2.0)
             if not len(g): continue
             mv = np.array([vv[(rr >= x - 1) & (rr < x + 1)].mean() for x in g]); tv = np.interp(g, TW[0], TW[2][:, TW[1].index(p[1])])
-            err = mv - tv; bad = np.where(np.abs(err) > tol)[0]
+            err = mv - tv
+            if a.drift:                                         # sec 86: remove the offset at the stage start
+                m0 = (rr >= rr[0]) & (rr < rr[0] + 2.0); off = float(np.mean(vv[m0]) - np.mean(np.interp(rr[m0], TW[0], TW[2][:, TW[1].index(p[1])]))); err = err - off
+            bad = np.where(np.abs(err) > tol)[0]
             if len(bad) >= 2 and bad[1] == bad[0] + 1:
                 state[e] = f"FAIL V_{p[1]} differs from twin {a.twin} by {err[bad[0]]:+.1f} / {err[bad[1]]:+.1f} kV at r {g[bad[0]]:.0f}-{g[bad[1]]:.0f} (tol {tol:g})"
             else: state[e] = f"OK V_{p[1]} within {tol:g} kV of the twin to r {g[-1]:.0f} (max {np.abs(err).max():.1f})"

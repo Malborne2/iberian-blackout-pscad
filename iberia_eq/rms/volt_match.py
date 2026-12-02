@@ -8,7 +8,7 @@ Comparisons (model bus <- report measurement):
   MAD    <- La Cereal PMU, Fig 4-90 (r 76..83, pu of 400 kV)
   every zone <- Fig 2-4 SCADA zone mean at r 0 (pp_v2 VT)
 Score = RMS of all point errors and window RMSEs up to r 79.6 (the voltage-driven part)."""
-import csv, os, sys, numpy as np
+import os, csv, os, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "..", "..", "data")
 def rd(n):
     R = list(csv.DictReader(open(os.path.join(D, f"targets_fig{n}.csv"), encoding="utf-8")))
@@ -25,7 +25,9 @@ tc = np.r_[F35["t_sim_s"][m35], F110["t_sim_s"][F110["t_sim_s"] >= 50]]
 vc = np.r_[F35["V_carmona_kV"][m35] + CSH, F110["V_carmona_kV"][F110["t_sim_s"] >= 50] - (CSH if "--fig35-level" in sys.argv else 0)]
 if "--fig35-level" in sys.argv:
     vc = np.r_[F35["V_carmona_kV"][m35], F110["V_carmona_kV"][F110["t_sim_s"] >= 50] - float(np.mean(F110["V_carmona_kV"][_ov] - np.interp(F110["t_sim_s"][_ov], F35["t_sim_s"], F35["V_carmona_kV"])))]
-print(f"Carmona reference: {'Fig 3-5 level' if '--fig35-level' in sys.argv else 'Fig 1-10 level'} (Fig 1-10 - Fig 3-5 overlap offset {float(np.mean(F110['V_carmona_kV'][_ov] - np.interp(F110['t_sim_s'][_ov], F35['t_sim_s'], F35['V_carmona_kV']))):+.1f} kV)")
+if "--fig35-level" not in sys.argv:
+    from carmona_ref import ref as _cref; tc, vc = _cref()                   # sec 86: Fig 1-8 + zone offset (env CARMONA_REF=fig110: old)
+print(f"Carmona reference: {'Fig 3-5 level' if '--fig35-level' in sys.argv else ('Fig 1-10 level' if os.environ.get('CARMONA_REF') == 'fig110' else 'Fig 1-8 + 3.9 kV zone offset (sec 86)')} (Fig 1-10 - Fig 3-5 overlap offset {float(np.mean(F110['V_carmona_kV'][_ov] - np.interp(F110['t_sim_s'][_ov], F35['t_sim_s'], F35['V_carmona_kV']))):+.1f} kV)")
 VT = {"GRA": 412, "WAN": 413, "BAD": 412, "CAC": 406, "SCE": 417, "MAD": 405, "CYL": 405, "NW": 405, "N": 409, "ARA": 410, "CAT": 400, "VAL": 413, "SE": 408}
 SP = ("GRA", "BAD", "BAD-TS", "WAN", "WAN-TS", "SCE", "MAD", "CAT", "CAC", "SE", "VAL")
 W = ((0, 30), (30, 57), (57, 76), (76, 79.6))

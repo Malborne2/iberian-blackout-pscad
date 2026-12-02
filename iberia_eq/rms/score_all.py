@@ -22,6 +22,7 @@ ov = (B110["t_sim_s"] >= 50) & (B110["t_sim_s"] <= A35["t_sim_s"].max()) & np.is
 CSH = float(np.mean(B110["V_carmona_kV"][ov] - np.interp(B110["t_sim_s"][ov], A35["t_sim_s"], A35["V_carmona_kV"])))
 mb = np.isfinite(B110["V_carmona_kV"]); m35 = A35["t_sim_s"] < 50
 tc = np.r_[A35["t_sim_s"][m35], B110["t_sim_s"][mb & (B110["t_sim_s"] >= 50)]]; vc = np.r_[A35["V_carmona_kV"][m35] + CSH, B110["V_carmona_kV"][mb & (B110["t_sim_s"] >= 50)]]
+from carmona_ref import ref as _cref; tc, vc = _cref()                       # sec 86: Fig 1-8 + zone offset (env CARMONA_REF=fig110: old)
 RT = {"R1_Granada": 57.22, "R2_Badajoz4a": 76.443, "R3_Badajoz4b": 76.82, "R5_Segovia": 77.368, "R4_Badajoz5b1": 77.52, "R6_Sevilla": 77.78,
       "R7_BadajozTS3": 78.36, "R8_Caceres": 78.41, "R9_Cadiz": 78.68, "R10_Malaga": 78.846, "R11_Cuenca": 78.951}
 RTHR = {"R2_Badajoz4a": ("BAD-TS", 434.9), "R3_Badajoz4b": ("BAD-TS2", 438.6), "R4_Badajoz5b1": ("BAD-TS", 442.9), "R7_BadajozTS3": ("BAD-TS3", 447.6),

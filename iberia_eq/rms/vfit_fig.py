@@ -1,6 +1,6 @@
 r"""Voltage fit of twin replays against the reconciled report voltages (S31 sec 79).
 usage: python vfit_fig.py es_e k6_g   -> iberia_eq/pscad/figs/vfit_twin.png
-Panels: Carmona PMU (Fig 1-10 level; Fig 3-5 shape + overlap offset before r 50) vs model WAN; model buses vs the point
+Panels: Carmona reference (carmona_ref.py, sec 86: Fig 1-8 + zone offset) vs model WAN; model buses vs the point
 measurements (Badajoz SCADA r 70, Caceres PMU r 76.42, Granada r 57.2) and the [FR] p.123 text maxima; Iberian frequency."""
 import csv, os, sys, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "..", "..", "data")
@@ -11,9 +11,10 @@ A, B, F, M = rd("3-5"), rd("1-10"), rd("1-10"), rd("3-7a")
 ov = (B["t_sim_s"] >= 50) & (B["t_sim_s"] <= A["t_sim_s"].max()) & np.isfinite(B["V_carmona_kV"])
 CSH = float(np.mean(B["V_carmona_kV"][ov] - np.interp(B["t_sim_s"][ov], A["t_sim_s"], A["V_carmona_kV"])))
 fig, ax = plt.subplots(3, 1, figsize=(12, 12))
-m = A["t_sim_s"] < 50; ax[0].plot(A["t_sim_s"][m], A["V_carmona_kV"][m] + CSH, "r", lw=2, label=f"Carmona PMU (Fig 3-5 + {CSH:.1f} kV, r < 50)")
-mb = (B["t_sim_s"] >= 50) & np.isfinite(B["V_carmona_kV"]); ax[0].plot(B["t_sim_s"][mb], B["V_carmona_kV"][mb], "r", lw=2, alpha=.7, label="Carmona PMU (Fig 1-10)")
-ax[0].plot(A["t_sim_s"], A["V_carmona_kV"], "r:", lw=1, label="Fig 3-5 as printed")
+sys.path.insert(0, H); from carmona_ref import ref, ZOFF; tcr, vcr = ref()                    # sec 86
+ax[0].plot(tcr, vcr, "r", lw=2, label=f"Carmona (Fig 1-8 / 3-5) + {ZOFF:.1f} kV zone offset = WAN reference (sec 86)")
+ax[0].plot(A["t_sim_s"], A["V_carmona_kV"], "r:", lw=1, label="Carmona Fig 3-5 / 1-8 as printed")
+mb = (B["t_sim_s"] >= 50) & np.isfinite(B["V_carmona_kV"]); ax[0].plot(B["t_sim_s"][mb], B["V_carmona_kV"][mb], color="m", lw=1, ls="--", label="Fig 1-10 as printed (+5.95 kV bias)")
 ax[1].plot(M["t_sim_s"], M["Vmax_400kV"], "r:", lw=1, label="Fig 3-7a 'maximum' (PMU subset)")
 ax[1].plot([77, 78], [442.5, 451.4], "k*", ms=12, label="[FR] p.123 text maxima")
 for (x, y, lb, mk) in ((70, 434.0, "Badajoz bay SCADA", "s"), (70, 430.2, "Badajoz busbars SCADA", "D"), (76.42, 431.72, "Caceres TS3 PMU", "^"), (57.2, 417.9, "Granada 400 kV", "v")):

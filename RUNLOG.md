@@ -4201,6 +4201,37 @@ relaunched 15:31 (v14c_c5 / o150 / o170 / a52 / c7).
 next experiments prepared and queued; on each result, decide and launch the next experiment without waiting for a reply,
 reason logged here.
 
+### 86. The Carmona reference resolved: Fig 1-10 carries a +5.95 kV bias; WAN vs Carmona + 3.9 kV (2026-12-02, agent: claude-main)
+
+Owner: is there a measurement point that explains the Fig 1-10 / Fig 3-5 disagreement, and a model equivalent?
+**Evidence** (pages rendered to `iberia_eq/pscad/figs/report/`):
+- Fig 1-8 (p.15, "400 kV substation in Carmona") digitised from the PDF vector paths (`python iberia_eq/rms/digitise_fig1_8.py`
+  -> `data/targets_fig1-8.csv`, r 0-78.8): equals Fig 3-5 (REE PMU) to +0.06 kV mean, sd 0.51 over r 0-63.8; r 0 408.8 kV.
+- Footnote 72 (p.224): 409.1 kV at Carmona at 12:32:00 (= Fig 3-5 / 1-8). Fig 4-78 (p.287, REE, 12:30-12:35): ~409.5 at
+  12:32:00, ~425.5 at 12:33:00 (= Fig 1-8).
+- WAMS Carmona channel ES-ONA4DRO (Carmona 400 kV, Don Rodrigo bay; Fig 2-44 p.63, Fig 2-62 p.76) agrees with the REE
+  series at the same instants (Fig 4-71: ~401 kV at 12:00:00, ~421 kV at 12:28 in both): the bay is not the cause.
+- Fig 1-10 (p.16): axis verified (435 and 360 kV limit lines on their values); its trace reads **+5.95 kV (sd 0.84) above
+  Fig 1-8 at every instant over r 50-78**, through the cascade as well (additive, not proportional). Its source is not
+  stated; it is the only series at that level. Conclusion: Fig 1-10 carries a constant bias [inf: cause not identifiable
+  from the report]. Sec 79's choice of the Fig 1-10 level is withdrawn.
+- **Model equivalent:** WAN is the Seville-zone equivalent (Guillena, Don Rodrigo, ...), calibrated to the Fig 2-4 SCADA
+  zone mean 413 kV; Carmona read 409.1 kV, below every neighbouring model bus at r 0 (GRA 412, BAD 413, SCE 417): a load
+  pocket with no bus or line-point equivalent. Reference: **WAN vs Carmona (Fig 1-8, Fig 1-10 minus its bias after r 78.8)
+  + 3.9 kV zone offset** [inf: offset constant], `iberia_eq/rms/carmona_ref.py`, used by score_all, volt_match, lsq_block12,
+  vfit_fig (env CARMONA_REF=fig110 restores sec 79).
+- Rescored (SCORE_WT 3, KEY 0.5, RMAX 80.2): c7_g21_03 3.69 (V 2.69), c5_g09_09 4.18. c7 Carmona mean / RMS r 0-30 / 30-57
+  / 57-76 / 76-79.6: +1.9/2.1, +0.9/1.2, +0.0/1.0, -2.6/5.1 kV: the measured Carmona stays flat to r ~20 and then rises; the
+  twin rises from r 0 (about +2 kV at r 10-40). Text maxima, Badajoz, Cáceres unchanged (other substations).
+- Next (launched 15:49, cores 8-15): pre-76 LM refits on the new reference, linear driver (e2a) and the Fig 3-5 export-curve
+  driver shape (e2b, `--drv-shape fig3-5`, rejected in sec 79 against the biased reference).
+
+**v15e stopped by its watcher at r 18 — a false alarm.** `python iberia_eq/pscad/twin_diff.py <run> --twin e1a_full`: PSCAD
+minus twin is an offset at r 0 (+1.5-2 kV, stage A) plus +-1.5 kV oscillation, no drift (WAN +1.5 at r 0, +1.1 at r 17).
+event_watch.py `--drift` (twinv minus the offset over the stage's first 2 s); pipeline_v16.sh rewritten (drift watcher on
+v16b1 and v16b, the Kiq brackets dropped). Lesson: never kill processes by a command-line substring match (it killed the
+calling shell twice); kill by PID or executable path.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

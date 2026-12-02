@@ -32,6 +32,7 @@ A35, B110 = rd("3-5"), rd("1-10"); ov = (B110["t_sim_s"] >= 50) & (B110["t_sim_s
 CSH = float(np.mean(B110["V_carmona_kV"][ov] - np.interp(B110["t_sim_s"][ov], A35["t_sim_s"], A35["V_carmona_kV"]))); mb = np.isfinite(B110["V_carmona_kV"])
 tc = np.r_[A35["t_sim_s"][A35["t_sim_s"] < 50], B110["t_sim_s"][mb & (B110["t_sim_s"] >= 50)]]
 vc = np.r_[A35["V_carmona_kV"][A35["t_sim_s"] < 50] + CSH, B110["V_carmona_kV"][mb & (B110["t_sim_s"] >= 50)]]
+from carmona_ref import ref as _cref; tc, vc = _cref()                       # sec 86: Fig 1-8 + zone offset (env CARMONA_REF=fig110: old)
 def resid(tag):
     try: d = np.load(os.path.join(H, "sweep", f"cal_{tag}.npz"), allow_pickle=True)
     except Exception: return None
