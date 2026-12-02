@@ -120,14 +120,19 @@ h1{font-size:18px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:14px}
 .fill{height:100%;border-radius:6px}.snap{position:absolute;top:0;width:2px;height:100%;background:var(--fg);opacity:.5}
 button{font:12px system-ui;border:1px solid var(--bar);background:var(--card);color:var(--fg);border-radius:6px;padding:2px 9px;cursor:pointer}
 .x{margin-left:6px;padding:0 7px}.hdr{display:flex;align-items:center;gap:10px}
-.meta{color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}.why{color:var(--bad);font-size:12px;margin-top:4px}
-</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="sub" id="sub">loading…</div><div id="list"></div>
+.sbar{display:grid;grid-template-columns:64px 1fr 150px;gap:8px;align-items:center;font-size:13px;margin:2px 0}
+.sbar .bar{margin:0}.meta{color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}.why{color:var(--bad);font-size:12px;margin-top:4px}
+</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
 const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
 const FIN=['done','failed','stopped'];
 async function post(u){try{await fetch(u,{method:'POST'})}catch(e){}tick()}
-async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;
+const lvl=(v)=>v>=90?'var(--bad)':v>=75?'var(--warn)':'var(--ok)';
+const sb=(lab,v,txt)=>`<div class="sbar"><span>${lab}</span><div class="bar"><div class="fill" style="width:${v}%;background:${lvl(v)}"></div></div><span>${txt}</span></div>`;
+async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;
+ if(S)document.getElementById('sys').innerHTML=sb('CPU',S.cpu,`${S.cpu.toFixed(0)} % of ${S.ncpu} threads`)+sb('Memory',S.mem,`${S.mem_used} / ${S.mem_tot} GB (${S.mem.toFixed(0)} %)`)
+  +`<div class="meta"><span>${S.solvers} PSCAD solvers</span><span>${S.pscad} PSCAD instances</span><span>${S.twin} twin jobs</span></div>`;
  const sub=document.getElementById('sub');sub.textContent=`${r.filter(x=>x.state=='running').length} running · disk C: ${J.free_gb} GB free · updated ${new Date().toLocaleTimeString()}`;sub.style.color=J.free_gb<15?'var(--bad)':'';
  document.getElementById('list').innerHTML=r.map(x=>{const p=(x.t!=null&&x.dur)?Math.min(100,100*x.t/x.dur):(x.state=='done'?100:0);
  return `<div class="card"><div class="top"><span class="tag">${x.tag}</span><span><span class="st" style="background:${C[x.state]||'gray'}">${x.state}</span>${FIN.includes(x.state)&&x.t0?`<button class="x" title="hide this run" onclick="post('/hide?tag=${encodeURIComponent(x.tag)}&t0=${x.t0}')">×</button>`:''}</span></div>
@@ -139,9 +144,21 @@ async function tick(){try{const J=await (await fetch('/api')).json();const r=J.r
 tick();setInterval(tick,5000);
 </script></body></html>"""
 
+def sysstat():                                      # owner request (S31 sec 81): CPU / memory on every refresh
+    import psutil
+    vm = psutil.virtual_memory(); nproc = {"v2.exe": 0, "Pscad.exe": 0, "twin": 0}
+    for pr in psutil.process_iter(["name", "cmdline"]):
+        try:
+            n = pr.info["name"] or ""
+            if n in ("v2.exe", "Pscad.exe"): nproc[n] += 1
+            elif n.startswith("python") and any("rms_replay" in c for c in (pr.info["cmdline"] or [])): nproc["twin"] += 1
+        except Exception: pass
+    return dict(cpu=psutil.cpu_percent(interval=0.3), ncpu=psutil.cpu_count(), mem=vm.percent, mem_used=round(vm.used / 2**30, 1),
+                mem_tot=round(vm.total / 2**30, 1), solvers=nproc["v2.exe"], pscad=nproc["Pscad.exe"], twin=nproc["twin"])
+
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1))).encode() if self.path.startswith("/api") else PAGE.encode()
+        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat())).encode() if self.path.startswith("/api") else PAGE.encode()
         self.send_response(200); self.send_header("Content-Type", "application/json" if self.path.startswith("/api") else "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
     def do_POST(self):                                # Clear finished / hide one run (owner request): only edits HIDDEN
