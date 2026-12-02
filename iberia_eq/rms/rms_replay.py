@@ -64,7 +64,7 @@ ap.add_argument("--report-times", action="store_true")
 ap.add_argument("--drv-shape", default="")                      # S31 sec 79: "fig3-5[:r_full]": the RES ramp + net load increase (--ramp, --dg) follow the
                                                                # Spain export decline of Fig 3-5 ([FR] p.127) instead of linear ramps from r 0 (totals unchanged)
 ap.add_argument("--rly-tdel", nargs="*", default=[])          # S31 sec 79: name=s per-relay trip delay (timed stage; [CA] p.94-95 > 435 kV for 1.5 s)
-ap.add_argument("--uel", default="")                            # S31 sec 79: "Qmin_pu:gain" under-excitation limiter on all synchronous units (Q < Qmin pu of S
+ap.add_argument("--uel", default="")                            # S31 sec 79: "Qmin_pu:gain[:GE]" under-excitation limiter on all synchronous units (":GE" = G* and E* units only, as the PSCAD SyncUnit; sec 80) (Q < Qmin pu of S
                                                                # raises the AVR reference by gain x deficit); CSN [EXT-5]: Almaraz II UEL at -500 Mvar = -0.45 pu [inf for the others]
 ap.add_argument("--kiq-rt-ramp", type=float, default=0.0)      # S31 sec 79: the --kiq-rt multiplier phases in linearly over this many s from r 76 (0 = step)
 ap.add_argument("--nuc-uf", default="")                         # S31 sec 78: "Hz:s" nuclear trips by under-frequency of their own rotor instead of the Table 3-1 times
@@ -103,7 +103,7 @@ if a.load_beta > 0:                                             # keep Q at the 
     for e_ in C["expl"]:
         if e_["be"] > 0 and not e_["name"].endswith("MA"):
             e_["Q"] = e_["Q"] * C["Vlf"][C["buses"][e_["bus"]]] ** (e_["be"] - a.load_beta); e_["be"] = a.load_beta
-sm = Sim(C, a.dt); sm.TQH = a.qhold_t; sm.UELQ = None if not a.uel else float(a.uel.split(":")[0]); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
+sm = Sim(C, a.dt); sm.TQH = a.qhold_t; sm.UELQ = None if not a.uel else np.where(np.array([u["name"][:1] in ("G", "E") for u in C["units"]]) | (len(a.uel.split(":")) < 3), float(a.uel.split(":")[0]), -99.0); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
 DRV = None

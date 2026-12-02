@@ -23,6 +23,11 @@ ap.add_argument("--granada-dv", type=float, help="event 3 by Granada's relay at 
 ap.add_argument("--b-end", type=float, default=88.05, help="end of stage B [s]; below 88.05 the run stops after stage B (test runs, sec 78)")
 ap.add_argument("--from55", help="restart from <tag>b1.snp (r 55, t 67) of an earlier build with the same cold stage (use with --a-from; sec 79)")
 ap.add_argument("--no-b1", action="store_true", help="one stage B 12 -> 88.05 s without the r 55 snapshot (v11-v13 form)")
+ap.add_argument("--k6", action="store_true", help="twin design k6_g / s2 (S31 sec 80): patch_v14 (UEL, ramped post-76 gain, nuclear UF), no Table 3-1 steps, aggregate OV stages")
+ap.add_argument("--krt", type=float, default=800.0, help="--k6: post-76 Q-hold gain multiplier on G4-G7, ramped over --ramp s from t 88")
+ap.add_argument("--ramp", type=float, default=2.5); ap.add_argument("--uel", default="-0.45:2", help="--k6: UEL Q floor pu : gain on G* / E* units")
+ap.add_argument("--agg2", default="26:0.15:2.0:34:0.15:0.3", help="--k6: aggregate stages dV2:share2:Tt2:dV3:share3:Tt3 (kV over own pre-event V)")
+ap.add_argument("--g6-kdrp", default="1.5")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 A = ap.parse_args(); N = A.name
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
@@ -54,10 +59,19 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
           "--relays", "--nuclear"], f"make_replay {N}")
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
     step([os.path.join(HERE, "patch_drivers.py"), "--pscx", PX, "--t0", "12", "--tw", "1"], "patch_drivers")
-    step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1"], "patch_v8")
+    step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1"] + (["--uscale", "0"] if A.k6 else []), "patch_v8")
     step([os.path.join(HERE, "patch_split.py"), "--pscx", PX], "patch_split")
     step([os.path.join(HERE, "patch_oos.py"), "--pscx", PX], "patch_oos")
     step([os.path.join(HERE, "patch_qhold.py"), "--pscx", PX], "patch_qhold")
+    if A.k6:                                                        # sec 80: twin design k6_g in PSCAD form
+        step([os.path.join(HERE, "patch_v14.py"), "--pscx", PX, f"--pump-uel={A.uel}"], "patch_v14")
+        uq, ug = A.uel.split(":")
+        for p0 in ("660", "1045", "1692", "570", "290", "320", "330", "600", "1520", "760", "1035", "621", "414", "535"):
+            sup("SyncUnit", f"P0={float(p0)}", [f"Uelq={uq}", f"Kuel={ug}"], f"UEL {uq} pu gain {ug} on P0 {p0}")
+        for p0 in ("570", "290", "320", "330"):
+            sup("SyncUnit", f"P0={float(p0)}", [f"Krt1={A.krt - 1:g}", "Trt=88.0", f"IRmp={1 / A.ramp:.4f}"], f"post-76 gain x {A.krt:g} ramped over {A.ramp:g} s on P0 {p0}")
+        for p0 in ("1045", "660", "1692"): sup("SyncUnit", f"P0={float(p0)}", ["Ttrip=1e6", f"Wuf={2 * 3.14159265 * 47.5:.3f}", "Tuf=0.2"], f"nuclear UF 47.5 Hz 0.2 s on P0 {p0}")
+        sup("SyncUnit", "P0=320.0", [f"Kdrp={A.g6_kdrp}"], f"G6 Kdrp {A.g6_kdrp}")
     sup("RES_Plant", "Sbase=394.44", ["Tforce=69.22", "Vt1=1.5"], "Granada forced at 12 + 57.22, relay parked")
     for sb in NAMED: sup("RES_Plant", f"Sbase={sb}", ["Trel=0.15", "MeasSide=0"], f"Trel 0.15, MeasSide 0 on Sbase {sb}")
     o = step([os.path.join(HERE, "set_live.py"), "--pscx", PX, "--cmp", "12.0=95.960"], "HVDC block at 12 + 83.96")
@@ -69,6 +83,15 @@ t, c = load(os.path.join(RUNS, AT), "v2"); w = (t >= W0) & (t < W1); log(f"relay
 for sb, (bus, dv) in NAMED.items():
     q = pmu(t, c[f"V_{bus}[1]"], c[f"V_{bus}[2]"], c[f"V_{bus}[3]"], cycles=3); pre = float(np.mean(np.interp(t[w], q["t"], q["V"])))
     sup("RES_Plant", f"Sbase={sb}", [f"Vt1={(pre + dv) / 400:.4f}", "MeasSide=0"], f"relay Sbase {sb} at {bus}: pre {pre:.1f} kV + {dv:.1f} = {pre + dv:.1f} kV")
+AGG = {"1902.22": "WAN", "1536.67": "BAD", "1541.67": "CAC", "3988.89": "SCE", "1421.11": "GRA", "998.89": "CYL", "2015.56": "VAL",
+       "1497.78": "SE", "2978.89": "PT_S", "1784.44": "ARA"}                  # zone aggregates A1-A9, A7b (twin buses)
+if A.k6:                                                            # sec 80: 2 active OV stages per aggregate (sub-block 1 parked)
+    d2, s2, t2, d3, s3, t3 = (float(x) for x in A.agg2.split(":"))
+    for sb, bus in AGG.items():
+        q = pmu(t, c[f"V_{bus}[1]"], c[f"V_{bus}[2]"], c[f"V_{bus}[3]"], cycles=3); pre = float(np.mean(np.interp(t[w], q["t"], q["V"])))
+        sup("RES_Plant", f"Sbase={sb}", ["Nsub=3", "Vt1=1.5", f"Share1={1 - s2 - s3:.4f}", f"Share2={s2:.4f}", f"Vt2={(pre + d2) / 400:.4f}", f"Tt2={t2:g}",
+            f"Share3={s3:.4f}", f"Vt3={(pre + d3) / 400:.4f}", f"Tt3={t3:g}", "MeasSide=0", "Trel=0.15"],
+            f"aggregate Sbase {sb} at {bus}: pre {pre:.1f}; {s2:.0%} at {pre + d2:.1f} kV / {t2:g} s, {s3:.0%} at {pre + d3:.1f} kV / {t3:g} s")
 if A.granada_dv is not None:                                       # sec 78: Granada (event 3) by its relay ([CA] p.90-93: instantaneous OV)
     q = pmu(t, c["V_GRA[1]"], c["V_GRA[2]"], c["V_GRA[3]"], cycles=3); pg = float(np.mean(np.interp(t[w], q["t"], q["V"])))
     sup("RES_Plant", "Sbase=394.44", ["Tforce=1e9", f"Vt1={(pg + A.granada_dv) / 400:.4f}", "MeasSide=0", "Trel=0.15"],
@@ -85,6 +108,7 @@ if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
         if A.b_end > 67.05:
             run(f"{N}b", ["--from", os.path.join(RUNS, B1, f"{B1}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
 if A.b_end < 88.05: log(f"{N}: test run, stage B only"); sys.exit(0)
-for p0, kiq in (("570", "0.4"), ("290", "0.4"), ("320", "4.0"), ("330", "4.0")): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"post-76 Kiq {kiq} on P0 {p0}")
+if not A.k6:                                                        # --k6: the ramped multiplier inside SyncUnit replaces the stage-C step
+    for p0, kiq in (("570", "0.4"), ("290", "0.4"), ("320", "4.0"), ("330", "4.0")): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"post-76 Kiq {kiq} on P0 {p0}")
 run(f"{N}c", ["--from", os.path.join(RUNS, f"{N}b", f"{N}b.snp"), "--dur", "96.5"])
 log(f"{N}: all three stages done")

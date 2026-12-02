@@ -1,0 +1,48 @@
+r"""Stage variant of a staged real-time replay (S31 sec 80): copy a built base case, change parameter values, restart from
+the base's snapshot before the stage, run that stage (and optionally the later ones). Variants run in parallel, one CPU each.
+
+usage: python iberia_eq\pscad\stage_variant.py --base v14 --from c --name v14c_x --cpu 16 \
+           --set "RES_Plant|Sbase=1902.22|Vt2=1.0800" --set "SyncUnit|P0=320.0|Kdrp=2" [--through]
+  --from b1 : restart at r 0  (base <base>a.snp,  t 12) -> stage B1 to 67.05 s (snapshot 67.0)   [r 0-55: Q-hold, drivers]
+  --from b2 : restart at r 55 (base <base>b1.snp, t 67) -> stage B2 to 88.05 s (snapshot 88.0)   [r 55-76: Granada, rise to 4a]
+  --from c  : restart at r 76 (base <base>b.snp,  t 88) -> stage C  to 96.5 s                    [r 76-84.5: cascade, collapse]
+  --through : continue through the later stages (a b1 variant then also runs B2 and C, each from its own new snapshot)
+Only value changes are allowed (the snapshot holds the network state; a structural change needs a new build_rt.py base).
+A change acts only after the restart time: tune stages in time order (B1, then B2 from the new r 55 snapshot, then C).
+Tags: <name>b1, <name>b, <name>c (as build_rt.py), so cascade_events.py / report_overlay.py take
+  --prefix <name>b,<name>b1,<base>a   (or the base's earlier stages for a C-only variant).
+Log: iberia_eq\pscad\build_<name>.log.
+"""
+import argparse, os, shutil, subprocess, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--from", dest="frm", choices=("b1", "b2", "c"), required=True)
+ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True); ap.add_argument("--set", action="append", default=[])
+ap.add_argument("--through", action="store_true"); A = ap.parse_args()
+RUNS = r"C:\PSCAD_work\v2_runs"; WORK = os.path.join(r"C:\PSCAD_work", A.name); PX = os.path.join(WORK, "v2.pscx"); LOG = os.path.join(HERE, f"build_{A.name}.log")
+def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
+def step(args, what):
+    r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)
+    if r.returncode: log(f"{what} failed: {A.name} stopped"); sys.exit(1)
+def run(tag, args):
+    shutil.copy(os.path.join(HERE, "build_v6j.out"), os.path.join(HERE, f"build_{tag}.out")); out = os.path.join(HERE, f"run_v2_{tag}.out")
+    for attempt in (1, 2):
+        p = subprocess.Popen([sys.executable, os.path.join(HERE, "run_v2.py"), tag, "--work", WORK, *args, "--no-health", "--affinity", A.cpu,
+                              "--priority", "High", "--gui-affinity", "8-23"], cwd=HERE, stdout=open(out, "w"), stderr=subprocess.STDOUT)
+        log(f"launched {tag} (attempt {attempt}): {' '.join(args)}"); p.wait(); txt = open(out, errors="replace").read()
+        if "outputs copied" in txt and "RUN FAILED" not in txt: log(f"{tag} done"); return
+        if "stage 'launch'" not in txt: break
+    log(f"{tag} failed (see {out}): {A.name} stopped"); sys.exit(1)
+SNAP = {"b1": (f"{A.base}a", "67.05", "67.0", f"{A.name}b1"), "b2": (f"{A.base}b1", "88.05", "88.0", f"{A.name}b"), "c": (f"{A.base}b", "96.5", None, f"{A.name}c")}
+src = os.path.join(RUNS, SNAP[A.frm][0], f"{SNAP[A.frm][0]}.snp")
+if not os.path.exists(src): sys.exit(f"no snapshot {src}")
+if not os.path.exists(WORK): shutil.copytree(os.path.join(r"C:\PSCAD_work", A.base), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout"))
+log(f"variant {A.name} of {A.base} from {A.frm} ({src}); sets: {A.set}")
+for s in A.set:
+    d, m, kv = s.split("|"); step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", d, "--match", m, "--set", *kv.split(",")], f"set {s}")
+order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through else [A.frm]
+prev = src
+for st in stages:
+    _, dur, snap, tag = SNAP[st]
+    run(tag, ["--from", prev, "--dur", dur] + (["--snap", snap] if snap else []))
+    prev = os.path.join(RUNS, tag, f"{tag}.snp")
+log(f"{A.name}: {' '.join(stages)} done")

@@ -4003,6 +4003,39 @@ Granada relay +13.3 kV, aggregate stages as a 3-stage equivalent of the 12-stage
 **PSCAD block structure** (owner request): `build_rt.py` now runs A (0-12) -> B1 (12-67, snapshot at r 55 before Granada)
 -> B2 (67-88, snapshot at r 76) -> C (88-96.5); `--from55 <tag>` restarts at r 55, `--a-from` at r 0.
 
+### 80. k6_g in PSCAD form; stage-anchor test strategy; PSCAD v14 launched (2026-12-02, agent: claude-main)
+
+**Strategy (owner):** tune the staged replay block by block. Snapshots at r 0 (t 12), r 55 (t 67), r 76 (t 88); a variant
+copies a built base case, changes values only, restarts from the snapshot before the stage and runs it, in parallel
+(one CPU and one PSCAD instance each). Tune in time order; a stage's end snapshot becomes the **anchor** of the next stage
+when its boundary quantities match the report within tolerance (`stage_check.py`); downstream tuning stays valid while
+upstream changes keep the boundary within tolerance. Setting a stage start directly from report numbers is not
+practical (thousands of states, a few report numbers; PSCAD starts only from its own snapshots or a cold load flow).
+New tools: `iberia_eq/pscad/stage_variant.py --base <tag> --from b1|b2|c --name <new> --cpu N --set "Defn|match|k=v" [--through]`;
+`iberia_eq/pscad/stage_check.py <stage tag> --prefix ... [--twin <tag>] [--tol 2]` (v11b at r 76: Carmona -2.2, Badajoz
+-1.4, Cáceres -6.6 kV, f 49.95, trips correct -> FAIL on Cáceres).
+
+**PSCAD form of k6_g** (`iberia_eq/pscad/patch_v14.py`, project unloaded):
+- SyncUnit: 7 new parameters, all off by default (Krt1, Trt, IRmp, Uelq, Kuel, Wuf, Tuf). Q-hold gain G = KIQS =
+  Kiq (1 + Krt1 clip((t - Trt) IRmp, 0, 1)); UEL DVR = DVR0 + Kuel max(Uelq - QOUT, 0); nuclear UF latch (rotor speed <
+  Wuf for Tuf s, cumulative) added to the Ttrip compare input (TTRG = t + 1e6 latch).
+- PumpUnit: Uelq / Kuel, UEL through the PSS output sum (VSS = VSS0 + UELS). The twin's UEL acts on all units; with the UEL
+  on G* / E* only (`--uel=...:GE`) the fit degrades (score 4.41 vs 3.50, f 0.6 s late), so the pumps carry it too.
+- Smoke tests: v14t (v11 + patch, defaults) is bit-identical to v11a over 0-1 s (index-free channels and sorted unit Q);
+  v14t2 (+ PumpUnit UEL) builds and runs.
+- RES_Plant carries 3 sub-blocks whose shares sum to 1, so an aggregate has 2 active OV stages (sub-block 1 parked).
+  Twin fits (sweep/par_batch7-10.txt, runner `sh iberia_eq/rms/em3.sh <tag> "<dV:share:Tt> ..."`): 3 stages s3_c 3.50,
+  **2 stages s2a_f (+25 kV 18 % 2.0 s, +34 kV 12 % 0.3 s) score 3.34**: 90 deg 79.50 (79.62), f < 49.5 / 49.0 / 48.0 at
+  80.04 / 80.48 / 82.19 (80.18 / 80.60 / 82.04); text maxima -2.8 / -0.1; Carmona 76-79.6 -4.2/5.0; Cáceres -4.1; GRA +7.4.
+- `build_rt.py --k6` applies: patch_v14 (+ PumpUnit UEL), Table 3-1 steps off (patch_v8 --uscale 0), UEL -0.45 pu gain 2
+  on G* / E*, post-76 gain x 800 ramped over 2.5 s from t 88 on G4-G7 (replaces the stage-C Kiq step), nuclear UF 47.5 Hz
+  0.2 s (Ttrip 1e6), G6 Kdrp 1.5, aggregate stages from `--agg2`. HVDC block stays forced (95.96 s; the twin's UV block
+  never operates before r 84.5).
+
+**v14:** `python iberia_eq\pscad\build_rt.py --name v14 --k6 --agg2 25:0.18:2.0:34:0.12:0.3 --granada-dv 13.3 --krt 800 --ramp 2.5 --cpu 18`
+(log build_v14.log; a first launch failed on argparse with a negative value: build_v14_fail1.log). Stages A -> B1 -> B2 -> C.
+Twin prediction s2a_f. v12 / v13g keep running as twin validation (2 of 24 cores).
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)
