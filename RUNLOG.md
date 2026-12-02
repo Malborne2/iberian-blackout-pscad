@@ -4361,6 +4361,18 @@ aggregates before r 76 and drives 4a to r 73. So the c7 / c9 blocks are only val
 - **Stage-1 bracket** on the free fast cores (20:18): v16g (+22 kV) core 2, v16h (+26 kV) core 6, B2 + C from v16b1.snp
   (`make_stagec.py --base v16 --from b2 --through --spec stageb2_v16_bracket.txt --pre-from v16`).
 
+### 93. v16f stopped: Granada marginal in PSCAD; v16i / j / k with the Granada threshold lowered 0.3 kV (2026-12-02, agent: claude-main)
+
+v16fb stopped by its watcher at r 58.25 (20:28): R1_Granada not tripped by r 58.19 (twin c10 57.44; report 57.22). The twin
+reference was also wrong for v16 (c10's prefix is e2b; v16 carries the e1a pre-76 design: twin e1a_full, Granada 57.28).
+PSCAD GRA (3-cycle PMU) at r 55 / 56 / 57 / 57.5 / 58: 424.1 / 424.6 / 425.2 / 424.8 / 424.8 kV, peak 425.78 at r 57.84,
+against the relay threshold 425.1 kV (pre 412.5 + 12.64): the voltage hovers at the threshold and the relay's 0.15 s filter
+does not see it over long enough. PSCAD - twin GRA -0.3 to -0.7 kV at r 55-58 (the -0.5 kV calibration of sec 83 is marginal).
+- make_stagec.py key `gra=kV` (Granada relay, absolute); event_watch.py `--vonly` (with --twin: only the drift checks).
+- v16g / v16h stopped after 12 min (same threshold). Relaunched 20:29 from v16b1.snp, B2 + C, Granada 424.8 kV (Vt1 1.0620):
+  **v16i** c10 block (core 4), **v16j** stage 1 +22 kV (core 2), **v16k** stage 1 +26 kV (core 6); spec `stageb2_v16_ijk.txt`.
+  Watcher on v16ib (twin e1a_full, --vonly --drift); the v16 stage-C pipeline now waits for v16i.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

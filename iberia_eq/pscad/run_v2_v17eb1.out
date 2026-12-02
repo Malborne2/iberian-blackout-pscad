@@ -350,3 +350,5 @@ health: t = 45.79 s, machine frequency spread 2.5 mHz
 health: t = 45.95 s, machine frequency spread 3.4 mHz
 health: t = 46.13 s, machine frequency spread 3.3 mHz
 [12067 s wall] simulated 46.13 s
+health: t = 46.46 s, machine frequency spread 2.9 mHz
+health: t = 46.78 s, machine frequency spread 3.8 mHz

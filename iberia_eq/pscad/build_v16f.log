@@ -51,3 +51,4 @@ SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Krt1': '119', 'IRmp': '0.42
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '119', 'IRmp': '0.4274'}
 
 20:16:47 launched v16fb (attempt 1): --from C:\PSCAD_work\v2_runs\v16b1\v16b1.snp --dur 88.05 --snap 88.0
+20:28:30 v16fb failed (see C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\pscad\run_v2_v16fb.out): v16f stopped

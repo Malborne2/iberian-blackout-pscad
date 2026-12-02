@@ -25,6 +25,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add
 ap.add_argument("--expect", nargs="*", default=[]); ap.add_argument("--dt", type=float, default=60); ap.add_argument("--kill", action="store_true")
 ap.add_argument("--vtol", type=float, default=3.0); ap.add_argument("--ttol", type=float, default=0.75)
 ap.add_argument("--win", type=float, default=6.0, help="sec 89: twinv averaging window [s] (6 s spans the 0.2 Hz swing); with --drift the offset is the mean over the stage's first window")
+ap.add_argument("--vonly", action="store_true", help="sec 93: with --twin, only the twinv drift checks (no twin trip / f expectations)")
 ap.add_argument("--drift", action="store_true", help="sec 86: twinv judges the drift: PSCAD - twin minus its mean over the stage's first 2 s (a stage-A offset of 1-2 kV plus +-1.5 kV oscillation stopped v15e)")
 a = ap.parse_args()
 BUILD = os.path.join(a.work, "v2.gf81_x86"); LOG = os.path.join(HERE, f"watch_{a.tag}.log")
@@ -39,14 +40,15 @@ if a.twin:
     txt = open(os.path.join(HERE, "..", "rms", "sweep", f"cal_{a.twin}.log"), encoding="utf-8", errors="replace").read()
     tripped = {}
     for m in re.finditer(r"r +([0-9.]+) s\): (?:relay|event 3) (R\d+_\w+)", txt): tripped.setdefault(m.group(2), float(m.group(1)))
+    if a.vonly: tripped = {}                                     # sec 93: voltage drift only (twin of another pre-76 design)
     for n, r_ in tripped.items(): EXP.append(f"trip:{n}:{r_}:{a.ttol}")
     for n in ("R1_Granada", "R2_Badajoz4a", "R3_Badajoz4b", "R4_Badajoz5b1", "R5_Segovia", "R6_Sevilla", "R7_BadajozTS3", "R8_Caceres",
               "R9_Cadiz", "R10_Malaga", "R11_Cuenca"):
-        if n not in tripped: EXP.append(f"notrip:{n}:84.5")
+        if n not in tripped and not a.vonly: EXP.append(f"notrip:{n}:84.5")
     for b in ("WAN", "BAD_TS", "CAC", "GRA", "SCE"): EXP.append(f"twinv:{b}:{a.vtol}")
     w = d["w"]; ul = [str(u) for u in d["units"]]; ib = [i for i, u in enumerate(ul) if not u.startswith(("CE", "Morocco"))]
     fm = (50 * w[:, ib].mean(1)) if w.max() < 5 else w[:, ib].mean(1)
-    for hz in (49.5, 49.0, 48.0):
+    for hz in ((49.5, 49.0, 48.0) if not a.vonly else ()):
         k = np.where(fm < hz)[0]
         if len(k): EXP.append(f"f:{hz}:{float(TW[0][k[0]]):.2f}:{a.ttol}")
 state = {e: None for e in EXP}                                  # None = pending, "PASS ..." / "FAIL ..."

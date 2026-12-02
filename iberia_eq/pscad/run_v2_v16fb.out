@@ -118,3 +118,91 @@ stage: rebuild + solver start (limit 600 s)
 solver: pinned 21988 mask 16 prio High
  gui 32968 mask 16776960 after 5 s
 solver writing after 10 s (t = 67.015 s)
+health: t = 67.30 s, machine frequency spread 1.5 mHz
+[   61 s wall] simulated 67.30 s
+health: t = 67.62 s, machine frequency spread 2.0 mHz
+health: t = 67.94 s, machine frequency spread 4.5 mHz
+health: t = 68.26 s, machine frequency spread 2.0 mHz
+[  245 s wall] simulated 68.26 s
+health: t = 68.58 s, machine frequency spread 1.9 mHz
+health: t = 68.90 s, machine frequency spread 1.8 mHz
+health: t = 69.17 s, machine frequency spread 1.8 mHz
+[  429 s wall] simulated 69.17 s
+health: t = 69.40 s, machine frequency spread 1.5 mHz
+health: t = 69.67 s, machine frequency spread 2.7 mHz
+health: t = 69.93 s, machine frequency spread 1.8 mHz
+health: t = 70.20 s, machine frequency spread 1.6 mHz
+[  663 s wall] simulated 70.20 s
+RUN FAILED: EMTDC: ['stopped unexpectedly'] status code ? []
+  error: The simulation process for 'v2' has stopped unexpectedly.
+Please review runtime messages for details.
+EMTDC OUTPUT (tail):
+le = English_United States.1252
+ ****
+ * EMTDC for PSCAD v5.1: Build# 20260213                 
+ ****
+ Reading data for snap file: .\v16b1.snp                                                                                                                                                                                                                                                         
+ Solution Method: Trapezoidal Integration
+The actual plot step: '1000.000000' 
+Current chatter:        SS#  1   Br# 1184
+Voltage chatter:        SS#  1 Node#  149
+Voltage chatter:        SS#  1 Node#  172
+Voltage chatter:        SS#  1 Node#  130
+Voltage chatter:        SS#  1 Node#  174
+Current chatter:        SS#  1   Br# 1193
+Voltage chatter:        SS#  1 Node#  175
+Voltage chatter:        SS#  1 Node#  125
+Voltage chatter:        SS#  1 Node#  152
+Current chatter:        SS#  1   Br#  586
+Current chatter:        SS#  1   Br# 1151
+Current chatter:        SS#  1   Br# 1123
+Current chatter:        SS#  1   Br#  979
+Current chatter:        SS#  1   Br#  592
+Voltage chatter:        SS#  1 Node#  105
+Voltage chatter:        SS#  1 Node#  169
+Current chatter:        SS#  1   Br#  623
+Voltage chatter:        SS#  1 Node#  156
+Voltage chatter:        SS#  1 Node#   40
+Voltage chatter:        SS#  1 Node#  157
+Current chatter:        SS#  1   Br#  594
+Voltage chatter:        SS#  1 Node#  131
+Current chatter:        SS#  1   Br#  622
+Current chatter:        SS#  1   Br# 1243
+Voltage chatter:        SS#  1 Node#  160
+Current chatter:        SS#  1   Br# 1241
+Current chatter:        SS#  1   Br# 1271
+Current chatter:        SS#  1   Br#  617
+Diode:      Safety off: SS#  1   Br#  871 (Multiple)
+Diode:      Safety off: SS#  1   Br# 1084 (Multiple)
+Voltage chatter:        SS#  1 Node#  161
+Voltage chatter:        SS#  1 Node#  122
+Current chatter:        SS#  1   Br# 1106
+Current chatter:        SS#  1   Br#  968
+Current chatter:        SS#  1   Br# 1112
+Voltage chatter:        SS#  1 Node#  167
+Voltage chatter:        SS#  1 Node#  126
+Diode:      Safety off: SS#  1   Br# 1090 (Multiple)
+Current chatter:        SS#  1   Br# 1238
+Voltage chatter:        SS#  1 Node#  153
+Current chatter:        SS#  1   Br#  621
+Current chatter:        SS#  1   Br# 1304
+Current chatter:        SS#  1   Br#  616
+Current chatter:        SS#  1   Br# 1118
+Voltage chatter:        SS#  1 Node#  133
+Voltage chatter:        SS#  1 Node#   66
+Current chatter:        SS#  1   Br# 1115
+Voltage chatter:        SS#  1 Node#  146
+Current chatter:        SS#  1   Br#  588
+Voltage chatter:        SS#  1 Node#  165
+Voltage chatter:        SS#  1 Node#  180
+Current chatter:        SS#  1   Br# 1085
+Current chatter:        SS#  1   Br# 1147
+Voltage chatter:        SS#  1 Node#  158
+Current chatter:        SS#  1   Br# 1121
+Voltage chatter:        SS#  1 Node#  155
+Current chatter:        SS#  1   Br# 1109
+The simulation process for 'v2' has stopped unexpectedly.
+Please review runtime messages for details.
+
+outputs of the failed run copied to C:\PSCAD_work\v2_runs\v16fb
+stage: quit (limit 120 s)
