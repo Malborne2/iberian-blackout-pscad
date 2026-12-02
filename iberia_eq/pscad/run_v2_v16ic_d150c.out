@@ -152,3 +152,29 @@ health: t = 91.84 s, machine frequency spread 225.8 mHz
 health: t = 91.98 s, machine frequency spread 228.0 mHz
 health: t = 92.13 s, machine frequency spread 247.9 mHz
 [ 1800 s wall] simulated 92.13 s
+health: t = 92.27 s, machine frequency spread 236.9 mHz
+health: t = 92.48 s, machine frequency spread 232.4 mHz
+health: t = 92.67 s, machine frequency spread 200.1 mHz
+health: t = 92.89 s, machine frequency spread 525.8 mHz
+health: t = 93.14 s, machine frequency spread 1286.6 mHz
+[ 2105 s wall] simulated 93.14 s
+health: t = 93.39 s, machine frequency spread 2253.3 mHz
+health: t = 93.63 s, machine frequency spread 3427.8 mHz
+health: t = 93.87 s, machine frequency spread 3959.8 mHz
+health: t = 94.13 s, machine frequency spread 4934.3 mHz
+[ 2349 s wall] simulated 94.13 s
+health: t = 94.32 s, machine frequency spread 5719.5 mHz
+health: t = 94.59 s, machine frequency spread 7849.7 mHz
+health: t = 94.83 s, machine frequency spread 8811.6 mHz
+health: t = 95.09 s, machine frequency spread 10022.4 mHz
+[ 2583 s wall] simulated 95.09 s
+health: t = 95.33 s, machine frequency spread 11782.0 mHz
+health: t = 95.58 s, machine frequency spread 12964.8 mHz
+health: t = 95.82 s, machine frequency spread 14352.3 mHz
+health: t = 96.08 s, machine frequency spread 15655.2 mHz
+[ 2827 s wall] simulated 96.08 s
+health: t = 96.32 s, machine frequency spread 17254.6 mHz
+solver speed: 343.2 s wall per simulated s (from the first sample, build excluded)
+run done: 8.5 s simulated (88 -> 96.5 s) in 2936 s wall (345.5 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\v2_runs\v16ic_d150c

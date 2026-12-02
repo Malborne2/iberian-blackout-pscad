@@ -57,3 +57,5 @@ C:\PSCAD_work\v16ic_r120\v2.pscx: master:compare X 170 -> 170 on 2
 C:\PSCAD_work\v16ic_r120\v2.pscx: master:compare X 90 -> 120 on 2
 
 22:20:00 launched v16ic_r120c (attempt 1): --from C:\PSCAD_work\v2_runs\v16ib\v16ib.snp --dur 96.5
+23:20:45 v16ic_r120c done
+23:20:45 v16ic_r120: c done

@@ -150,3 +150,41 @@ health: t = 90.80 s, machine frequency spread 148.6 mHz
 health: t = 90.93 s, machine frequency spread 137.6 mHz
 health: t = 91.04 s, machine frequency spread 131.2 mHz
 [ 1742 s wall] simulated 91.04 s
+health: t = 91.15 s, machine frequency spread 121.6 mHz
+health: t = 91.28 s, machine frequency spread 107.2 mHz
+health: t = 91.42 s, machine frequency spread 111.9 mHz
+health: t = 91.58 s, machine frequency spread 160.0 mHz
+health: t = 91.74 s, machine frequency spread 195.9 mHz
+health: t = 91.90 s, machine frequency spread 220.8 mHz
+health: t = 92.06 s, machine frequency spread 243.0 mHz
+[ 2169 s wall] simulated 92.06 s
+health: t = 92.19 s, machine frequency spread 246.1 mHz
+health: t = 92.35 s, machine frequency spread 223.8 mHz
+health: t = 92.51 s, machine frequency spread 227.8 mHz
+health: t = 92.67 s, machine frequency spread 200.1 mHz
+health: t = 92.85 s, machine frequency spread 319.7 mHz
+health: t = 93.04 s, machine frequency spread 929.8 mHz
+[ 2525 s wall] simulated 93.04 s
+health: t = 93.23 s, machine frequency spread 1387.0 mHz
+health: t = 93.41 s, machine frequency spread 2538.1 mHz
+health: t = 93.60 s, machine frequency spread 3455.8 mHz
+health: t = 93.79 s, machine frequency spread 3732.2 mHz
+health: t = 93.97 s, machine frequency spread 3842.4 mHz
+health: t = 94.16 s, machine frequency spread 4878.2 mHz
+[ 2882 s wall] simulated 94.16 s
+health: t = 94.35 s, machine frequency spread 5769.7 mHz
+health: t = 94.56 s, machine frequency spread 7435.0 mHz
+health: t = 94.77 s, machine frequency spread 8241.1 mHz
+health: t = 94.97 s, machine frequency spread 9710.6 mHz
+health: t = 95.17 s, machine frequency spread 10764.1 mHz
+[ 3187 s wall] simulated 95.17 s
+health: t = 95.38 s, machine frequency spread 11648.8 mHz
+health: t = 95.57 s, machine frequency spread 12715.3 mHz
+health: t = 95.94 s, machine frequency spread 14769.8 mHz
+health: t = 96.14 s, machine frequency spread 16165.1 mHz
+[ 3482 s wall] simulated 96.14 s
+health: t = 96.35 s, machine frequency spread 17204.7 mHz
+solver speed: 419.5 s wall per simulated s (from the first sample, build excluded)
+run done: 8.5 s simulated (88 -> 96.5 s) in 3590 s wall (422.3 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\v2_runs\v16ic_r120c

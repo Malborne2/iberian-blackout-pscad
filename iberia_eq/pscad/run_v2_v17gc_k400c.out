@@ -1,0 +1,4 @@
+work: C:\PSCAD_work\v17gc_k400
+start: 1796250009
+Advanced 14303 -> 14303 (remove_time_offset off: time continues from the snapshot)
+stage: launch (limit 300 s)

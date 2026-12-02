@@ -4416,6 +4416,15 @@ v16ic (stage C from v16ib.snp, c10 block, DRS 170 / 90, kiq-rt 120) done 22:19. 
 - v17g r 76 (`stage_check.py v17gb --twin c10_g15_03`): Carmona +0.0 (twin +0.7), Badajoz -2.1 (twin -1.7), Cáceres -5.1 (twin -3.0),
   Granada 57.49 (watcher PASS vs twin 57.44); stage C running (core 0); its stage-C batch queued (pipeline_stagec, fixed generator).
 
+### 98. DRS threshold variants: separation set by the slip, not by the relay settings (2026-12-02, agent: claude-main)
+
+v16ic_d150c / d160c / r120c (done 23:09-23:20) vs v16ic: France tie 81.89 / 81.89 / 81.85 / 81.89; every other event identical
+(live compares applied: 170 -> 150 / 160, 90 -> 120 on 2 blocks each). DRS stages in v16ic: S1 81.119, R1 81.346, S2 81.745,
+R2 = trip 81.886; d150: S1 81.048, S2 81.723, R2 81.886 (|AMC| > 150 at 81.037, > 170 at 81.109): the beats move by tens of ms,
+the trip stays at the second return. Separation = first slip (~81.0) + one slip period (~0.85 s). In the report the loss of
+synchronism starts at ~79.62; the model's first slip is ~1.4 s later, the same lag as the whole post-76 cascade (4a 77.78 vs
+76.44). The DRS settings stay at 170 / 90 (as built); the separation follows once the cascade timing is fixed (x 400 / x 800 runs).
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

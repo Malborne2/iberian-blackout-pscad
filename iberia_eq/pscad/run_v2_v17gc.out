@@ -114,3 +114,46 @@ Extension: Unary operator following arithmetic operator (use parentheses) at (1)
          XLLoad_MA = VF_MA**-4.0
                             1
 stage: rebuild + solver start (limit 600 s)
+solver: pinned 37608 mask 1 prio High
+ gui 37868 mask 16776960 after 5 s
+solver writing after 10 s (t = 88.031 s)
+health: t = 88.30 s, machine frequency spread 1.6 mHz
+[   61 s wall] simulated 88.30 s
+health: t = 88.59 s, machine frequency spread 3.2 mHz
+health: t = 88.85 s, machine frequency spread 4.3 mHz
+health: t = 89.10 s, machine frequency spread 6.9 mHz
+[  246 s wall] simulated 89.10 s
+health: t = 89.38 s, machine frequency spread 12.1 mHz
+health: t = 89.65 s, machine frequency spread 17.1 mHz
+health: t = 89.86 s, machine frequency spread 94.5 mHz
+health: t = 90.13 s, machine frequency spread 102.7 mHz
+[  483 s wall] simulated 90.13 s
+health: t = 90.40 s, machine frequency spread 136.9 mHz
+health: t = 90.69 s, machine frequency spread 148.2 mHz
+health: t = 90.97 s, machine frequency spread 127.8 mHz
+health: t = 91.26 s, machine frequency spread 99.3 mHz
+[  727 s wall] simulated 91.26 s
+health: t = 91.55 s, machine frequency spread 153.3 mHz
+health: t = 91.86 s, machine frequency spread 204.7 mHz
+health: t = 92.40 s, machine frequency spread 237.3 mHz
+[  961 s wall] simulated 92.40 s
+health: t = 92.70 s, machine frequency spread 207.5 mHz
+health: t = 93.04 s, machine frequency spread 1218.6 mHz
+[ 1083 s wall] simulated 93.04 s
+health: t = 93.38 s, machine frequency spread 2682.7 mHz
+health: t = 93.69 s, machine frequency spread 3444.1 mHz
+health: t = 94.03 s, machine frequency spread 4190.0 mHz
+[ 1266 s wall] simulated 94.03 s
+health: t = 94.38 s, machine frequency spread 5114.6 mHz
+health: t = 94.72 s, machine frequency spread 6746.4 mHz
+health: t = 95.06 s, machine frequency spread 8420.2 mHz
+[ 1449 s wall] simulated 95.06 s
+health: t = 95.34 s, machine frequency spread 10061.9 mHz
+health: t = 95.68 s, machine frequency spread 11899.4 mHz
+health: t = 96.02 s, machine frequency spread 13695.7 mHz
+[ 1622 s wall] simulated 96.02 s
+health: t = 96.35 s, machine frequency spread 15470.1 mHz
+solver speed: 201.0 s wall per simulated s (from the first sample, build excluded)
+run done: 8.5 s simulated (88 -> 96.5 s) in 1712 s wall (201.4 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\v2_runs\v17gc
