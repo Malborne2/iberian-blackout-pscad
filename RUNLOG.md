@@ -4315,6 +4315,21 @@ watcher ran detached from the session (nohup in pipeline_v16.sh), so no notifica
 - Tracking: the watchers run as session-tracked background tasks, plus `run_sentinel.py` (exits on the first new failed /
   stopped / done / FAIL / KILLED / replaced line in any build, pipeline or watch log), re-armed after every notification.
 
+### 90. Twin pipeline result: e2b final, v17 -> v17e, CMA c9 (2026-12-02, agent: claude-main)
+
+From `iberia_eq/rms/sweep/pipeline_e2.log`:
+- e2b final (Fig 3-5 driver shape): G1 0.004195, G6/G7 0.01646, others 0.006419, G6 Kdrp 1.842, Granada dV 11.5 (lower bound),
+  G1 Kdrp 0.05 (lower bound). e2b_full (with the c7 block, fitted on the linear driver): pre-76 Carmona +0.5 / -0.7 / -0.5 kV
+  mean over r 0-30 / 30-57 / 57-76, but the c7 block on this prefix runs away (4a 75.01, 90 deg 78.71): the block refit was needed.
+- v17's levers moved up to 45 %: v17 B1 replaced at 16:55 by v17e (B1 -> B2 -> C from v17a.snp, core 0). Its first watcher
+  (started before sec 89) replaced at 17:35 by the fixed one (twin e2b_full, 6 s, 4 kV).
+- **CMA c9 best c9_g16_11, score 3.55** (c7 3.69): agg 20.38:0.2096:3.835 / 28.21:0.2479:1.309 / 51.34:0.5425:0.417, nuclear UF
+  47.917 / 46.658 / 46.658, ramp 3.58 s, kiq-rt 145. Carmona (benchmark) +0.5/0.7, -0.7/1.0, -0.7/1.2, -2.2/5.1 kV; text maxima
+  -0.1 / -0.8; Badajoz bay -1.7, busbars +2.8; Cáceres +2.7; Granada +2.6; 4a 76.25 (76.44), Granada 57.44 (57.22), 90 deg
+  79.64 (79.62), f < 49.5 80.13 (80.18). 319 candidate npz deleted.
+- The stage-C pipelines (sec 88) now take the c9 block. Twin predictions of the queued gain variants (x 145 / 400 / 800 on
+  c9, fork r 75.9; `sweep/pred_c9.txt`) running.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),
