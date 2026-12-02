@@ -4260,6 +4260,17 @@ v14t, v14t2. 18 GB free.
 source. v14b anchor under the benchmark: Carmona -1.9 kV (was -3.9 under the Fig 1-10 level), Badajoz -5.5, Cáceres -7.6: FAIL.
 e2a (linear driver) stopped: no LM step improves on it; e2b continues.
 
+### 87. Twin pipeline after the driver-shape refit (2026-12-02, agent: claude-main)
+
+Owner: do the twin work that is still worth doing, batched so runs follow each other without waiting.
+Worth doing: finish e2b; the cascade block (76-80.2) refit on the e2b prefix (c7 was fitted on the linear driver); twin
+predictions for PSCAD variants. Not worth it: the post-separation regime (PSCAD + DRS), Badajoz bay / busbar (report
+conflict), Granada zone +3.5 kV at r 57, more CMA rounds on the c7 block (c8 found nothing better).
+`python iberia_eq/rms/pipeline_e2.py` (background, cores 8-15, log `iberia_eq/rms/sweep/pipeline_e2.log`): wait for e2b ->
+e2b_full (final levers + c7 block) scored on the Carmona benchmark -> v17: if a lever moved > 1 % from v17's launch values,
+v17's B1 is replaced by v17e from v17a.snp (core 0), drift watcher on the B1 stage (twin e2b_full) -> CMA c9 (13 workers,
+--krt, RMAX 80.2, from c7_g21_03) -> scores -> npz clean-up.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),
