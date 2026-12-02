@@ -4443,6 +4443,30 @@ trip, 400 kV maximum ~+4 kV over the text maximum at 78 s.
 - Batch (23:22, from v16ib.snp, x 400 base; spec stagec_v16i_b2.txt): k400r1 (gain ramp 1.0 s: earlier onset), k400t2 (stage-2
   delay 2.5 s: spread the block), k400s2 (stage-2 share 0.12), k550; v16jc_k400 (stage 1 +22 kV, x 400) running since 22:52.
 
+### 100. Stage-C batch result (all runs finished 00:19; owner: no new runs until told) (2026-12-03, agent: claude-main)
+
+Timing error vs the report [s] (4a 76.44, Sevilla 77.78, last named 78.95, Morocco 80.47, France 81.40, f < 49.5 / 49 / 48 80.18 /
+80.60 / 82.04); MAE over the 8 events (and without f < 48):
+| run | MAE | 4a | Sev | last | MA | FR | f49.5 | f49 | f48 |
+|---|---|---|---|---|---|---|---|---|---|
+| **v17gc_k400** (e2b design, x 400) | **0.30 (0.19)** | +0.82 | -0.11 | -0.16 | -0.01 | -0.03 | +0.14 | -0.06 | -1.04 |
+| v16ic_k400 | 0.31 (0.21) | +0.87 | -0.01 | -0.31 | +0.06 | +0.04 | +0.20 | +0.01 | -0.97 |
+| v16ic_k400s2 (stage-2 share 0.12) | 0.32 (0.24) | +0.87 | -0.01 | -0.31 | +0.10 | +0.12 | +0.23 | +0.02 | -0.93 |
+| v16ic_k400t2 (stage-2 delay 2.5 s) | 0.33 (0.24) | +0.87 | -0.01 | -0.31 | +0.10 | +0.09 | +0.27 | +0.03 | -0.97 |
+| v16ic_k550 | 0.34 (0.24) | +0.73 | -0.18 | -0.42 | -0.08 | -0.05 | +0.07 | -0.13 | -1.07 |
+| v17gc_k800 | 0.39 (0.27) | +0.64 | -0.33 | -0.17 | -0.21 | -0.23 | -0.04 | -0.27 | -1.24 |
+| v16jc_k400 (stage 1 +22 kV) | 0.40 (0.28) | +0.87 | -0.01 | -0.31 | -0.24 | -0.23 | -0.08 | -0.21 | -1.25 |
+| v16ic_k400r1 (gain ramp 1.0 s) | 0.45 (0.35) | +0.61 | -0.33 | -0.36 | -0.29 | -0.31 | -0.27 | -0.31 | -1.10 |
+Findings:
+1. Best: v17gc_k400 (Fig 3-5 driver shape, e2b levers, c10 block, Granada 423.2 kV, x 400): every event from Sevilla to the France
+   separation within 0.16 s of the report. r 76 state: Carmona +0.0, Badajoz -2.1, Cáceres -5.1 kV. Overlay figs/overlay_v17gc_k400c.png.
+2. Two errors common to all runs: 4a ~0.8 s late (only the gain onset moves it, and that shifts everything else early: a 4a-specific
+   cause, e.g. its threshold vs the BAD_TS rise, as Granada in sec 93) and f < 48 ~1 s early (the island frequency falls too fast).
+3. Stage-2 delay / share do not change the block at 80.3 s: the block is stage 1 (Tt 2.95 s, the same in every zone, crossing
+   +23.7 kV at ~77.3 s). Spreading it needs per-zone stage-1 delays; the post-separation frequency decline is the next target.
+4. Above x 400 the cascade runs early; the gain ramp 1.0 s moves all events ~0.3 s earlier.
+No new runs started (owner's instruction).
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

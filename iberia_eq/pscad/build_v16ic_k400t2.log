@@ -51,3 +51,6 @@ SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Krt1': '399', 'IRmp': '0.42
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '399', 'IRmp': '0.4274'}
 
 23:22:31 launched v16ic_k400t2c (attempt 1): --from C:\PSCAD_work\v2_runs\v16ib\v16ib.snp --dur 96.5
+23:27:33 launched v16ic_k400t2c (attempt 2): --from C:\PSCAD_work\v2_runs\v16ib\v16ib.snp --dur 96.5
+23:49:14 v16ic_k400t2c done
+23:49:14 v16ic_k400t2: c done

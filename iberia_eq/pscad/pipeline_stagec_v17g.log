@@ -1,1 +1,7 @@
 22:52:50 base v17g, cascade block c10_g15_03; spec C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\pscad\stagec_v17g.txt
+00:19:21 v17gc_d150 cpu 19: 17 sets, ['cmp:170=150', 'cmp:90=90']
+v17gc_k400 cpu 20: 17 sets, []
+v17gc_k800 cpu 21: 17 sets, []
+v17gc_d160 cpu 22: 17 sets, ['cmp:170=160', 'cmp:90=90']
+v17gc_r120 cpu 23: 17 sets, ['cmp:170=170', 'cmp:90=120']
+batch done

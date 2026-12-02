@@ -51,3 +51,5 @@ SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Krt1': '799', 'IRmp': '0.42
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '799', 'IRmp': '0.4274'}
 
 23:20:08 launched v17gc_k800c (attempt 1): --from C:\PSCAD_work\v2_runs\v17gb\v17gb.snp --dur 96.5
+00:18:01 v17gc_k800c done
+00:18:01 v17gc_k800: c done
