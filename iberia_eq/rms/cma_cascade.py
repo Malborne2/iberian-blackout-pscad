@@ -16,6 +16,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--workers", type=int, default=16); ap.add_argument("--gens", type=int, default=20)
 ap.add_argument("--base-env", default="GRA=13.0"); ap.add_argument("--sigma", type=float, default=0.25)
 ap.add_argument("--extra", default="", help="sec 84: extra em3.sh options for the prefix, e.g. '--dg 456 --pv-dv 9 21'")
+ap.add_argument("--fork", type=float, default=75.9, help="sec 91: fork time; 50 = the stage thresholds act through the voltage rise too (as in PSCAD, where they are set before B1)")
 ap.add_argument("--krt", action="store_true", help="sec 84: 13th lever, post-76 Q-hold gain multiplier --kiq-rt 100-3000 (log)")
 ap.add_argument("--x0", default="", help="comma list of the 11 start values (default: g1_14 + remainder at +52 kV)"); a = ap.parse_args()
 B = np.array([(20, 30), (0.05, 0.25), (0.5, 4.0), (28, 40), (0.05, 0.25), (0.1, 1.5), (40, 60), (0.1, 0.6), (47.5, 48.0), (46.0, 47.6), (1.0, 4.0), (0.0, 2.5)], float)   # G1/G3 to 46.0 ([CA]: a unit at 46.15 Hz; c2)
@@ -34,7 +35,7 @@ def args_of(x):
 env = dict(os.environ); [env.__setitem__(*kv.split("=", 1)) for kv in a.base_env.split()]
 procs = []
 for k in range(a.workers):
-    e = dict(env); procs.append(subprocess.Popen(["sh", "em3.sh", f"{a.name}_w{k}", "24:0.15:2.3 30:0.15:1.0", f"--fork-at 75.9 --variants sweep/cmaq_{a.name} --worker w{k} {a.extra}"], cwd=H, env=e,
+    e = dict(env); procs.append(subprocess.Popen(["sh", "em3.sh", f"{a.name}_w{k}", "24:0.15:2.3 30:0.15:1.0", f"--fork-at {a.fork:g} --variants sweep/cmaq_{a.name} --worker w{k} {a.extra}"], cwd=H, env=e,
                                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
 log(f"{a.workers} workers started (prefix to r 75.9 each); queue {Q}")
 def score(tag):

@@ -4330,6 +4330,22 @@ From `iberia_eq/rms/sweep/pipeline_e2.log`:
 - The stage-C pipelines (sec 88) now take the c9 block. Twin predictions of the queued gain variants (x 145 / 400 / 800 on
   c9, fork r 75.9; `sweep/pred_c9.txt`) running.
 
+### 91. Fork artefact in the cascade fits: aggregate thresholds must act from before the voltage rise (2026-12-02, agent: claude-main)
+
+Twin predictions of the stage-C gain variants (`em3.sh pred_c9 ... --fork-at 75.9 --variants sweep/pred_c9.txt`): pc9_k145 /
+k400 / k800 all give 4a at **r 72.99** (score 27-30), against c9_g16_11's 76.25. Cause: in the CMA fits (c1-c9) the candidate's
+aggregate stages replace the prefix's only at the fork (r 75.9); the prefix ran em3's fixed stages (+24 kV / +30 kV, shares
+0.15). With c9's +20.4 kV stage active from r 0 (as here, and as in PSCAD, where build_rt sets the stages before B1), it trips
+aggregates before r 76 and drives 4a to r 73. So the c7 / c9 blocks are only valid with the prefix stages before r 76, and
+**v16 and v17e (stage thresholds from c7 / build values set before B1) will likely cascade early in B2.**
+- `cma_cascade.py --fork` (new): **CMA c10** forked at r 50 (before any stage can trip) so the stage thresholds act through
+  the r 50-76 rise, on the e2b prefix (13 workers, --krt, start dV1 24 / dV2 30 kV). Running.
+- PSCAD: `pipeline_b2swap.py --base v16 --new v16f --cpu 4` and `--base v17e --new v17f --cpu 0 --parent stage_variant.py
+  --pre-from v17`: when c10 is done and the base's B2 has launched, the base's B2 is stopped (parent by PID, solver by path) and
+  B2 + C rerun from the r 55 snapshot with the c10 block (make_stagec.py `--from b2 --through`, `--pre-from`). Stage-C
+  batches re-queued on v16f / v17f with c10 (`pipeline_stagec.py --cma c10 --pre-from`; the duplicate cb variant replaced by
+  DRS beat 150 deg).
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

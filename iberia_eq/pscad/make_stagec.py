@@ -14,8 +14,9 @@ Values only (module parameters and live compares); the snapshot stays valid (ski
 import argparse, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--cpus", required=True); ap.add_argument("--spec", required=True)
-ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
-blog = open(os.path.join(HERE, f"build_{a.base}.log"), encoding="utf-8", errors="replace").read()
+ap.add_argument("--dry", action="store_true"); ap.add_argument("--from", dest="frm", default="c", choices=("b2", "c"), help="sec 91: b2 = restart at r 55")
+ap.add_argument("--through", action="store_true"); ap.add_argument("--pre-from", help="sec 91: build whose log holds the aggregate pre-event values (variant bases: the original build, e.g. v17)"); a = ap.parse_args()
+blog = open(os.path.join(HERE, f"build_{a.pre_from or a.base}.log"), encoding="utf-8", errors="replace").read()
 PRE = {m.group(1): float(m.group(3)) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog)}
 if len(PRE) != 10: sys.exit(f"{len(PRE)} aggregate pre-event values in build_{a.base}.log (expected 10)")
 cpus = a.cpus.split(","); procs = []
@@ -35,7 +36,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
     if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)
         d1_, d2_ = P["drs"].split(":"); live += [f"cmp:170={d1_}", f"cmp:90={d2_}"]
-    cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", "c", "--name", name, "--cpu", cpus[k % len(cpus)]]
+    cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else [])
     for s in sets: cmd += ["--set", s]
     for s in live: cmd += ["--live", s]
     print(name, f"cpu {cpus[k % len(cpus)]}:", len(sets), "sets,", live)
