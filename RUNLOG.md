@@ -4405,6 +4405,17 @@ v16ic (stage C from v16ib.snp, c10 block, DRS 170 / 90, kiq-rt 120) done 22:19. 
 - Bug: the sec 91 edit of pipeline_stagec.py had commented out the x 400 / x 800 variants. Restored in stagec_v16i.txt before the
   batch launched (v16ic_d150 / d160 / r120 / k400 / k800) and in the generator; the v17g pipeline relaunched with the fix.
 
+### 97. Stage-1 bracket after r 76; v17g anchor; batch completion (2026-12-02, agent: claude-main)
+
+- The v16i batch had launched at 22:20, a minute before the x 400 / x 800 lines were restored: only d150 / d160 / r120 ran (cores
+  19-23). k400 / k800 launched 22:51 on fast cores 2 / 4 (spec stagec_v16i_k.txt).
+- Stage-1 bracket, stage C (v16ic / v16jc / v16kc: +23.68 / +22 / +26 kV; named trips identical, 4a 77.78):
+  aggregates from 80.77 / 79.99 / 80.83; Morocco 81.00 / 80.58 / 81.13 (80.47); France 81.89 / 81.59 / 82.05 (81.40);
+  f < 49.5 / 49 / 48: 80.86/81.08/81.50, 80.41/80.80/81.19, 80.99/81.25/81.67 (80.18 / 80.60 / 82.04). +22 kV is nearest.
+  -> v16jc_k400 (v16j + x 400 from v16jb.snp, core 6, 22:52).
+- v17g r 76 (`stage_check.py v17gb --twin c10_g15_03`): Carmona +0.0 (twin +0.7), Badajoz -2.1 (twin -1.7), Cáceres -5.1 (twin -3.0),
+  Granada 57.49 (watcher PASS vs twin 57.44); stage C running (core 0); its stage-C batch queued (pipeline_stagec, fixed generator).
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

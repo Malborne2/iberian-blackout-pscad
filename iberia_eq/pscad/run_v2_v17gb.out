@@ -133,3 +133,81 @@ health: t = 69.51 s, machine frequency spread 13.3 mHz
 health: t = 69.78 s, machine frequency spread 50.1 mHz
 health: t = 70.06 s, machine frequency spread 48.4 mHz
 [  728 s wall] simulated 70.06 s
+health: t = 70.33 s, machine frequency spread 39.2 mHz
+health: t = 70.81 s, machine frequency spread 26.0 mHz
+health: t = 71.06 s, machine frequency spread 22.1 mHz
+[  962 s wall] simulated 71.06 s
+health: t = 71.32 s, machine frequency spread 14.2 mHz
+health: t = 71.58 s, machine frequency spread 16.6 mHz
+health: t = 71.83 s, machine frequency spread 22.0 mHz
+health: t = 72.10 s, machine frequency spread 20.2 mHz
+[ 1206 s wall] simulated 72.10 s
+health: t = 72.36 s, machine frequency spread 19.0 mHz
+health: t = 72.61 s, machine frequency spread 18.0 mHz
+health: t = 72.87 s, machine frequency spread 16.4 mHz
+health: t = 73.13 s, machine frequency spread 12.3 mHz
+[ 1450 s wall] simulated 73.13 s
+health: t = 73.33 s, machine frequency spread 7.4 mHz
+health: t = 73.58 s, machine frequency spread 10.7 mHz
+health: t = 73.85 s, machine frequency spread 13.0 mHz
+health: t = 74.10 s, machine frequency spread 11.6 mHz
+[ 1684 s wall] simulated 74.10 s
+health: t = 74.36 s, machine frequency spread 10.3 mHz
+health: t = 74.61 s, machine frequency spread 10.7 mHz
+health: t = 74.87 s, machine frequency spread 11.3 mHz
+health: t = 75.14 s, machine frequency spread 11.4 mHz
+[ 1928 s wall] simulated 75.14 s
+health: t = 75.40 s, machine frequency spread 11.4 mHz
+health: t = 75.66 s, machine frequency spread 9.5 mHz
+health: t = 75.88 s, machine frequency spread 6.9 mHz
+health: t = 76.14 s, machine frequency spread 5.6 mHz
+[ 2161 s wall] simulated 76.14 s
+health: t = 76.39 s, machine frequency spread 6.4 mHz
+health: t = 76.66 s, machine frequency spread 8.8 mHz
+health: t = 76.92 s, machine frequency spread 9.4 mHz
+health: t = 77.17 s, machine frequency spread 10.4 mHz
+[ 2405 s wall] simulated 77.17 s
+health: t = 77.42 s, machine frequency spread 10.0 mHz
+health: t = 77.73 s, machine frequency spread 9.9 mHz
+health: t = 78.10 s, machine frequency spread 7.1 mHz
+[ 2588 s wall] simulated 78.10 s
+health: t = 78.45 s, machine frequency spread 5.7 mHz
+health: t = 78.82 s, machine frequency spread 4.2 mHz
+health: t = 79.19 s, machine frequency spread 7.2 mHz
+[ 2770 s wall] simulated 79.19 s
+health: t = 79.50 s, machine frequency spread 8.0 mHz
+health: t = 79.86 s, machine frequency spread 8.5 mHz
+health: t = 80.23 s, machine frequency spread 7.5 mHz
+[ 2942 s wall] simulated 80.23 s
+health: t = 80.60 s, machine frequency spread 6.6 mHz
+health: t = 80.97 s, machine frequency spread 5.2 mHz
+health: t = 81.32 s, machine frequency spread 4.1 mHz
+[ 3124 s wall] simulated 81.32 s
+health: t = 81.69 s, machine frequency spread 2.2 mHz
+health: t = 82.06 s, machine frequency spread 3.2 mHz
+[ 3245 s wall] simulated 82.06 s
+health: t = 82.42 s, machine frequency spread 3.7 mHz
+health: t = 82.78 s, machine frequency spread 3.7 mHz
+health: t = 83.14 s, machine frequency spread 3.1 mHz
+[ 3428 s wall] simulated 83.14 s
+health: t = 83.51 s, machine frequency spread 2.6 mHz
+health: t = 83.88 s, machine frequency spread 2.4 mHz
+health: t = 84.23 s, machine frequency spread 3.1 mHz
+[ 3610 s wall] simulated 84.23 s
+health: t = 84.53 s, machine frequency spread 3.6 mHz
+health: t = 84.90 s, machine frequency spread 5.7 mHz
+health: t = 85.27 s, machine frequency spread 5.5 mHz
+[ 3782 s wall] simulated 85.27 s
+health: t = 85.62 s, machine frequency spread 4.8 mHz
+health: t = 85.99 s, machine frequency spread 3.7 mHz
+health: t = 86.36 s, machine frequency spread 3.5 mHz
+[ 3964 s wall] simulated 86.36 s
+health: t = 86.71 s, machine frequency spread 4.4 mHz
+health: t = 87.08 s, machine frequency spread 2.3 mHz
+[ 4085 s wall] simulated 87.08 s
+health: t = 87.45 s, machine frequency spread 2.4 mHz
+health: t = 87.81 s, machine frequency spread 2.2 mHz
+solver speed: 201.5 s wall per simulated s (from the first sample, build excluded)
+run done: 21.05 s simulated (67 -> 88.05 s) in 4248 s wall (201.8 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\v2_runs\v17gb

@@ -1,0 +1,2 @@
+# S31 sec 97: v16j (stage 1 +22 kV, best timing after r 76) with the post-76 gain x 400
+v16jc_k400 | agg1=22.00:0.1092:2.947 agg2=28.50:0.2213:1.360 agg3=53.93:0.219 nuc=47.884:46.718:46.718 krt=400:2.34
