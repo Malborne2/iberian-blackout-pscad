@@ -4056,6 +4056,43 @@ start-up swing). Armed on v14b1 (twin s2a_f, 3 kV, --kill).
   `--nuc-uf HZ:S:G2=47.8` (per-unit thresholds) and a third aggregate OV stage (+42-50 kV, the parked PSCAD sub-block) for
   the phase-3 overvoltage losses: batch 12 running.
 
+### 82. Optimisation machinery for the twin; block fits (2026-12-02, agent: claude-main)
+
+Owner: iterate the remaining discrepancies in the twin in parallel, efficiently; no new PSCAD version until they are ironed
+out. v12 stopped (stale design). Strategy: block-wise search (r 0-76 smooth block by least squares, cascade block by
+CMA-ES), each evaluation as cheap as possible.
+**Tools** (iberia_eq/rms):
+- `score_all.py <tags> [--sort]`: SCORE = V [kV] + w T [s] + L [GW] (w = env SCORE_WT, default 2). V: RMS of Carmona windows,
+  text maxima, Badajoz bay / busbars, Cáceres, Granada (+3 kV Caparacena offset). T: mean |dt| over Granada, named trips
+  (Table 3-1), 90 deg, f < 49.5 / 49.0 / 48.0, tie opening 81.40, nuclear 82.70 / 83.515 / 83.59; a relay that never trips
+  scores 0.3 + 0.15 x its voltage margin (max 2 s). L: RMS loss since 76 s at 77-81.5 s vs Fig 3-7a/b.
+- Twin fork (`rms_replay.py --fork-at R --variants FILE|DIR [--worker wK]`, `rms_sim.run(resume=...)`): the shared prefix runs
+  once, the state is deep-copied in memory (the RES reference method is rebound to the restored state), each variant runs from
+  R. Checked: fk_same / fk_n2b reproduce n3_52 / n2_b to every printed digit. Worker mode serves job files from a queue folder.
+- Variable step (`--dt-quiet dt:r0:r1`; time-based recording so relay timers keep 10 ms): dq_ref reproduces g1_14 exactly;
+  2 ms over r 1-55: event times within 0.01 s, voltages identical, loss curve slightly changed; 25-36 % faster.
+- `grid.py <joblist> --jobs N` (parallel jobs + ranking), `cma_cascade.py` (CMA-ES, Hansen form, population = workers, 11-12
+  parameters in physical bounds: 3 aggregate OV stages in PSCAD form with the remainder share, nuclear UF per unit, post-76
+  ramp, out-of-step delay), `lsq_block12.py` (Levenberg-Marquardt, finite differences in parallel, r 0-76 residuals).
+- `rms_replay.py --oos-delay s`: the out-of-step relay arms at the first crossing and trips s later (two-beat DRS count,
+  [FR] p.182-183; [inf]); `--nuc-uf HZ:S:G2=..,G1=..`; `v8p.sh` USET2 accepts several settings joined by "+".
+
+**Results** (sweep/grid_r1.rank.txt, cma_c1/c2.log, lsq_b1.log, grid_kd.rank.txt):
+- Grid round 1 (18 combinations): G6 droop 2.0 worse in every case (V 4.5-5.7 kV); a strict two-beat relay never separates;
+  best g1_14 (GRA 13.0, G1 0.0032, droop 1.5, stages 24:0.15:2.3 30:0.15:1.0): SCORE 4.75.
+- CMA c1 (20 gen, 30 min): 4.75 -> 4.20 (c1_g09_05); loss curve RMS 1.05 -> 0.37 GW, but 90 deg 0.9 s late: it lost too little
+  by 79.62 and too much after. With losses at 79.62 right (g1_14) the import peaks at 4,585 MW at 79.6 s (report 4,609 at
+  79.62): the tie strength is right; the score traded event timing for the shape of a digitised loss curve.
+- CMA c2 (timing weight 3, G1 / G3 nuclear bound to 46.0 Hz): 4.00 (w 2), L 0.27 GW, but 90 deg 1.2 s late: with a one-beat
+  relay the tie opens ~0.3 s after 90 deg, the report 1.8 s later; the optimiser shifted 90 deg to fit the opening time.
+  -> `--oos-delay` and CMA c3 (12 parameters) running.
+- LM on the r 0-76 block: |r| 6.67 -> 6.56 only. Residuals that remain: Badajoz bay -2.1 / busbars +2.3 (the report's two
+  readings differ by 4 kV), Cáceres -3.9 (no lever reaches it), Granada / 4a timing (Granada's time jumps with the relay dV:
+  finite differences cannot follow it).
+- G1 droop x Granada dV grid: G1 droop 0.5 -> Cáceres -3.3 (weak lever), 4a 76.68; best kd_050_132 (G1 droop 0.5, Granada
+  13.2): Granada 56.30, 4a 76.74, Cáceres -3.4. Cáceres (a RES-evacuation PMU with unbalanced phases 428 / 437 / 430 kV)
+  stays ~-3.4 kV: possibly a representativeness offset like Caparacena; open.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

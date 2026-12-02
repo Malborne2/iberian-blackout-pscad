@@ -8,7 +8,7 @@ Components (report in brackets, sources as volt_match.py / rt_summary.py / slip_
   T  [s]   mean |dt| (a relay that never trips: 0.3 + 0.15 x its voltage margin [kV], max 2) of: Granada 57.22, named trips (Table 3-1 RTIMES), 90 deg 79.62, f < 49.5 / 49.0 / 48.0 80.18 / 80.60 /
            82.04, tie open 81.40, nuclear G2 / G1 / G3 82.70 / 83.515 / 83.59 (missing event: 2.0 s).
   L  [GW]  RMS of loss since 76 s at 77 / 78 / 79 / 79.62 / 80.5 / 81.5 vs Fig 3-7a/b (729 / 1658 / 2851 / 3834 / 6110 / 7985).
-  SCORE = V + 2 T + L      (1 s of timing error weighs like 2 kV; 1 GW of loss error like 1 kV)
+  SCORE = V + w T + L      (w = env SCORE_WT, default 2: 1 s of timing error weighs like w kV; 1 GW of loss error like 1 kV)
 """
 import csv, os, re, sys
 import numpy as np
@@ -46,7 +46,7 @@ for tg in [x for x in sys.argv[1:] if not x.startswith("--") and not x.isdigit()
     for m in re.finditer(r"r +([0-9.]+) s\): (?:relay|event 3) (R\d+_\w+)", txt): tr.setdefault(m.group(2), float(m.group(1)))
     nuc = {}
     for m in re.finditer(r"r +([0-9.]+) s\): nuclear (G\d)", txt): nuc.setdefault(m.group(2), float(m.group(1)))
-    oo = re.search(r"r +([0-9.]+) s\): out-of-step", txt)
+    oo = re.search(r"r +([0-9.]+) s\): out-of-step: tie", txt)              # the tie opening, not the arming line (sec 82)
     ul = [str(u) for u in d["units"]]; ib = [i for i, u in enumerate(ul) if not u.startswith(("CE", "Morocco"))]; f = 50 * d["w"][:, ib].mean(1)
     an = np.unwrap(np.deg2rad(d["A"][:, b.index("MAD")] - d["A"][:, b.index("CEW")])) * 180 / np.pi
     fx = lambda th: next((r[k] for k in range(len(r)) if ok[k] and r[k] > 70 and f[k] < th), None)
@@ -63,7 +63,7 @@ for tg in [x for x in sys.argv[1:] if not x.startswith("--") and not x.isdigit()
     dts = [min(abs(x - y), 2.0) if x is not None else (miss(nm) if nm else 2.0) for (x, y), nm in zip(pairs, names)]; Ts = float(np.mean(dts))
     k76 = np.argmin(abs(r - 76)); L = d["Pres"][k76].sum() - d["Pres"].sum(1)
     Ls = float(np.sqrt(np.mean([((np.interp(x, r[ok], L[ok]) if x <= r[ok][-1] else L[ok][-1]) - y) ** 2 for x, y in zip(LT, LR)]))) / 1000
-    S = Vs + 2 * Ts + Ls
+    S = Vs + float(os.environ.get("SCORE_WT", "2")) * Ts + Ls                  # env SCORE_WT: kV per s of timing error (sec 82: 3 for c2)
     out.append((S, f"{tg:12s} SCORE {S:5.2f} | V {Vs:4.2f} kV  T {Ts:4.2f} s  L {Ls:4.2f} GW | 4a {tr.get('R2_Badajoz4a', 0):6.2f} Gr {tr.get('R1_Granada', 0):6.2f} "
                 f"90 {k90 or 0:6.2f} f49.5 {fx(49.5) or 0:6.2f} f48 {fx(48.0) or 0:6.2f} oos {float(oo.group(1)) if oo else 0:6.2f} | CAC {E[8]:+4.1f} GRA {E[9]:+4.1f}"))
 if "--sort" in sys.argv: out.sort()

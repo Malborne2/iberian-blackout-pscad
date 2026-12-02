@@ -72,6 +72,7 @@ ap.add_argument("--variants", default="")                      # file of "tag|op
                                                                # (--agg, --nuc-uf, --hvdc-uv, --oos, --oos-beats, --kiq-rt, --kiq-rt-ramp, --rly-tdel)
 ap.add_argument("--worker", default="w0")                       # S31 sec 82: worker id for --variants <directory>
 ap.add_argument("--dt-quiet", default="")                       # S31 sec 82: "dt:r0:r1" coarser step between report times r0 and r1 (quiet minute)
+ap.add_argument("--oos-delay", type=float, default=0.0)        # S31 sec 82: trip this many s after the first --oos crossing (two-beat DRS count, [FR] p.182-183; [inf])
 ap.add_argument("--nuc-uf", default="")                         # S31 sec 78: "Hz:s" nuclear trips by under-frequency of their own rotor instead of the Table 3-1 times
                                                                # (CSN [EXT-5] p.6-7: shut down on minimum frequency at the reactor-cooling-pump busbars; set-point [inf])
 ap.add_argument("--hvdc-uv", default="")                        # S31 sec 78: "BUS:kV:s" HVDC block on under-voltage instead of 12:33:23.960 ([CA] p.54, p.105:
@@ -262,7 +263,8 @@ def cascade_step(x, t):
         aw = float(np.degrees(np.angle(sm.Vcur[i_] / sm.Vcur[j_]))); pa = getattr(sm, "oos_prev", aw)
         sm.oos_unw = getattr(sm, "oos_unw", aw) + ((aw - pa + 180) % 360 - 180); sm.oos_prev = aw
         da = abs(sm.oos_unw) if a.oos_beats > 1 else abs((aw + 180) % 360 - 180)
-        if da > a.oos + 360.0 * (a.oos_beats - 1):
+        if da > a.oos + 360.0 * (a.oos_beats - 1) and not hasattr(sm, "oos_arm"): sm.oos_arm = t; casc.append((t, f"out-of-step relay armed ({da:.0f} deg)"))
+        if hasattr(sm, "oos_arm") and t - sm.oos_arm >= a.oos_delay - 1e-9:
             sm.apply_event("frbrk", "open", None, t); casc.append((t, f"out-of-step: tie angle {da:.0f} deg > {a.oos:g} -> France tie opened"))
     chg = False
     for m, thr in UFP.items():

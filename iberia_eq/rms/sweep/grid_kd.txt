@@ -1,0 +1,9 @@
+# S31 sec 82: G1 droop x Granada relay dV (block r 0-76), to r 77.5, dt-quiet 2 ms
+kd_050_131;GRA=13.1 USET2=G6_SW_CCGT=Kdrp=1.5+G1_Almaraz_II=Kdrp=0.5;24:0.15:2.3 30:0.15:1.0;--tend 89.5 --dt-quiet 0.002:1:55
+kd_050_132;GRA=13.2 USET2=G6_SW_CCGT=Kdrp=1.5+G1_Almaraz_II=Kdrp=0.5;24:0.15:2.3 30:0.15:1.0;--tend 89.5 --dt-quiet 0.002:1:55
+kd_070_131;GRA=13.1 USET2=G6_SW_CCGT=Kdrp=1.5+G1_Almaraz_II=Kdrp=0.7;24:0.15:2.3 30:0.15:1.0;--tend 89.5 --dt-quiet 0.002:1:55
+kd_070_132;GRA=13.2 USET2=G6_SW_CCGT=Kdrp=1.5+G1_Almaraz_II=Kdrp=0.7;24:0.15:2.3 30:0.15:1.0;--tend 89.5 --dt-quiet 0.002:1:55
+kd_085_131;GRA=13.1 USET2=G6_SW_CCGT=Kdrp=1.5+G1_Almaraz_II=Kdrp=0.85;24:0.15:2.3 30:0.15:1.0;--tend 89.5 --dt-quiet 0.002:1:55
+kd_085_132;GRA=13.2 USET2=G6_SW_CCGT=Kdrp=1.5+G1_Almaraz_II=Kdrp=0.85;24:0.15:2.3 30:0.15:1.0;--tend 89.5 --dt-quiet 0.002:1:55
+kd_100_131;GRA=13.1 USET2=G6_SW_CCGT=Kdrp=1.5+G1_Almaraz_II=Kdrp=1.0;24:0.15:2.3 30:0.15:1.0;--tend 89.5 --dt-quiet 0.002:1:55
+kd_100_132;GRA=13.2 USET2=G6_SW_CCGT=Kdrp=1.5+G1_Almaraz_II=Kdrp=1.0;24:0.15:2.3 30:0.15:1.0;--tend 89.5 --dt-quiet 0.002:1:55

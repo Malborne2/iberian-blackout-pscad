@@ -6,23 +6,26 @@ Workers: `em3.sh <name>_wK` with --fork-at 75.9 --variants sweep/cmaq_<name> --w
 physical bounds, searched in [0, 1] (standard CMA-ES, Hansen's tutorial form, population = workers):
   aggregate OV stages on every zone aggregate (PSCAD RES_Plant form: stage 3 takes the remainder share 1 - s1 - s2)
     dV1 20-30 kV, s1 0.05-0.25, Tt1 0.5-3.0 s;  dV2 28-40 kV, s2 0.05-0.25, Tt2 0.1-1.5 s;  dV3 40-60 kV, Tt3 0.1-0.6 s
-  nuclear UF: G2 47.5-48.0 Hz ([CA] 47.79 Hz), G1 / G3 47.0-47.6 Hz ([inf]);  post-76 gain ramp 1.0-4.0 s
+  nuclear UF: G2 47.5-48.0 Hz ([CA] 47.79 Hz), G1 / G3 46.0-47.6 Hz ([CA]: a unit at 46.15 Hz);  post-76 gain ramp 1.0-4.0 s;
+  out-of-step trip delay after the first 120 deg crossing 0-2.5 s (two-beat DRS, [FR] p.182-183)
 Objective: score_all.py SCORE (V + 2 T + L). Log sweep/cma_<name>.log; best candidate's twin tag printed each generation.
 """
 import argparse, os, re, subprocess, sys, time
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--workers", type=int, default=16); ap.add_argument("--gens", type=int, default=20)
-ap.add_argument("--base-env", default="GRA=13.0"); ap.add_argument("--sigma", type=float, default=0.25); a = ap.parse_args()
-B = np.array([(20, 30), (0.05, 0.25), (0.5, 3.0), (28, 40), (0.05, 0.25), (0.1, 1.5), (40, 60), (0.1, 0.6), (47.5, 48.0), (47.0, 47.6), (1.0, 4.0)], float)
-X0 = np.array([24, 0.15, 2.3, 30, 0.15, 1.0, 52, 0.3, 47.79, 47.5, 2.5])            # g1_14 stages + remainder at +52 kV (n3_52)
+ap.add_argument("--base-env", default="GRA=13.0"); ap.add_argument("--sigma", type=float, default=0.25)
+ap.add_argument("--x0", default="", help="comma list of the 11 start values (default: g1_14 + remainder at +52 kV)"); a = ap.parse_args()
+B = np.array([(20, 30), (0.05, 0.25), (0.5, 4.0), (28, 40), (0.05, 0.25), (0.1, 1.5), (40, 60), (0.1, 0.6), (47.5, 48.0), (46.0, 47.6), (1.0, 4.0), (0.0, 2.5)], float)   # G1/G3 to 46.0 ([CA]: a unit at 46.15 Hz; c2)
+X0 = np.array([24, 0.15, 2.3, 30, 0.15, 1.0, 52, 0.3, 47.79, 47.5, 2.5, 0.0])            # g1_14 stages + remainder at +52 kV (n3_52)
+if a.x0: X0 = np.array([float(v) for v in a.x0.split(',')])
 Z = "A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA"
 Q = os.path.join(H, "sweep", f"cmaq_{a.name}"); os.makedirs(Q, exist_ok=True); LOG = os.path.join(H, "sweep", f"cma_{a.name}.log")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n"); print(m, flush=True)
 def args_of(x):
     s1, s2 = x[1], x[4]; s3 = max(0.0, 1.0 - s1 - s2)
     return (f"--agg {Z}:{x[0]:.2f}:{s1:.4f}:{x[2]:.3f} {Z}:{x[3]:.2f}:{s2:.4f}:{x[5]:.3f} {Z}:{x[6]:.2f}:{s3:.4f}:{x[7]:.3f} "
-            f"--nuc-uf 47.5:0.2:G2={x[8]:.3f},G1={x[9]:.3f},G3={x[9]:.3f} --kiq-rt-ramp {x[10]:.2f}")
+            f"--nuc-uf 47.5:0.2:G2={x[8]:.3f},G1={x[9]:.3f},G3={x[9]:.3f} --kiq-rt-ramp {x[10]:.2f}" + (f" --oos-delay {x[11]:.2f}" if len(x) > 11 else ""))
 # ---- workers
 env = dict(os.environ); [env.__setitem__(*kv.split("=", 1)) for kv in a.base_env.split()]
 procs = []
