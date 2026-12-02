@@ -1,0 +1,56 @@
+04:36:33 relay thresholds from v11a, window 6-12 s
+04:36:33 relay Sbase 646.67 at BAD_TS: pre 412.4 kV + 22.5 = 434.9 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0872', 'MeasSide': '0'}
+
+04:36:33 relay Sbase 161.11 at BAD_TS: pre 412.4 kV + 26.2 = 438.6 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.0965', 'MeasSide': '0'}
+
+04:36:33 relay Sbase 131.11 at BAD_TS: pre 412.4 kV + 30.5 = 442.9 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1072', 'MeasSide': '0'}
+
+04:36:34 relay Sbase 120.00 at BAD_TS: pre 412.4 kV + 35.2 = 447.6 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1190', 'MeasSide': '0'}
+
+04:36:34 relay Sbase 611.11 at WAN_TS: pre 412.3 kV + 24.2 = 436.5 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.0912', 'MeasSide': '0'}
+
+04:36:34 relay Sbase 170.00 at WAN_TS: pre 412.3 kV + 26.6 = 438.9 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.0972', 'MeasSide': '0'}
+
+04:36:34 relay Sbase 87.22 at CAC: pre 405.1 kV + 38.3 = 443.4 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1085', 'MeasSide': '0'}
+
+04:36:34 relay Sbase 130.00 at CYL: pre 405.9 kV + 17.4 = 423.3 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0581', 'MeasSide': '0'}
+
+04:36:34 relay Sbase 171.11 at GRA: pre 411.5 kV + 33.6 = 445.1 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1128', 'MeasSide': '0'}
+
+04:36:34 relay Sbase 588.89 at VAL: pre 412.9 kV + 28.4 = 441.3 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1033', 'MeasSide': '0'}
+
+04:36:35 Granada relay at GRA: pre 411.5 + 13.8 = 425.3 kV, Tforce off:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Tforce': '1e9', 'Vt1': '1.0633', 'MeasSide': '0', 'Trel': '0.15'}
+
+04:36:35 stage-B Kiq 0.00178 on P0 660:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Kiq': '0.00178'}
+
+04:36:35 stage-B Kiq 0.0012 on P0 1045:
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Kiq': '0.0012'}
+
+04:36:35 stage-B Kiq 0.0012 on P0 1692:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Kiq': '0.0012'}
+
+04:36:35 stage-B Kiq 0.0012 on P0 570:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.0012'}
+
+04:36:35 stage-B Kiq 0.0012 on P0 290:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.0012'}
+
+04:36:35 stage-B Kiq 0.012 on P0 320:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.012'}
+
+04:36:36 stage-B Kiq 0.012 on P0 330:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.012'}
+
+04:36:36 launched v13gb (attempt 1): --from C:\PSCAD_work\v2_runs\v11a\v11a.snp --dur 72

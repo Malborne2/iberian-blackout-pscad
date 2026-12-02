@@ -61,6 +61,10 @@ ap.add_argument("--rtimes", default="")                         # S31 sec 70: na
 ap.add_argument("--rly-trel", type=float, default=0.05)         # S31 sec 73: relay measurement filter [s] (PSCAD v9/v10 Trel 0.15)
 ap.add_argument("--rly-abs", nargs="*", default=[])            # S31 sec 73: name=kV absolute relay thresholds (e.g. a PSCAD run's Vt1 x 400)
 ap.add_argument("--report-times", action="store_true")
+ap.add_argument("--nuc-uf", default="")                         # S31 sec 78: "Hz:s" nuclear trips by under-frequency of their own rotor instead of the Table 3-1 times
+                                                               # (CSN [EXT-5] p.6-7: shut down on minimum frequency at the reactor-cooling-pump busbars; set-point [inf])
+ap.add_argument("--hvdc-uv", default="")                        # S31 sec 78: "BUS:kV:s" HVDC block on under-voltage instead of 12:33:23.960 ([CA] p.54, p.105:
+                                                               # blocked on Santa Llogaia voltage collapse; threshold [inf])
 ap.add_argument("--unnamed", default="")                       # S31 sec 51: zones that carry the Table 3-1 losses not on named plants, forced at their
                                                                # report times pro rata to zone MW (5a3, 5b2-4, 6a1/2/5/6, 8a, 8b; [FR] Table 3-1 p.120-123)         # S31 sec 51: named plants trip at their Table 3-1 times (diagnostic)
 ap.add_argument("--force3", action="store_true")               # event 3 (Granada, 12:32:57.22) forced: the local voltage rise
@@ -176,8 +180,8 @@ agg_pre = {}
 uft = {}; ufd = set(); mz = {"ES": 1.0, "PT": 1.0}; ibr = [i for i, u in enumerate(C["units"]) if u.get("kind") != "ce" and u["name"] != "Morocco"]
 casc = []
 if a.cascade:
-    for t_, ev in (((MT(81.535), "frbrk:open"),) if a.oos <= 0 else ()) + ((MT(83.960), "hvdc:off"), (MT(82.702), "trip:G2 Cat nuclear A"),
-                   (MT(83.515), "trip:G1 Almaraz II"), (MT(83.590), "trip:G3 Cat nuclear B")):
+    for t_, ev in (((MT(81.535), "frbrk:open"),) if a.oos <= 0 else ()) + (() if a.hvdc_uv else ((MT(83.960), "hvdc:off"),)) + (() if a.nuc_uf else (
+                   (MT(82.702), "trip:G2 Cat nuclear A"), (MT(83.515), "trip:G1 Almaraz II"), (MT(83.590), "trip:G3 Cat nuclear B"))):
         k_, *rest = ev.split(":"); sm.events.append((t_, k_, rest[0] if rest else None, None))
     print("cascade: relays on " + ", ".join(RN[i] for i in rly) + f"; ties / HVDC / nuclear as events; UF stages {len(UFP)} pumps + LFDD")
 def cascade_step(x, t):
@@ -241,6 +245,16 @@ def cascade_step(x, t):
             ufd.add(("MA",)); sm.on[UN.index("Morocco")] = False; chg = True; casc.append((t, "Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]"))
             for k, e in enumerate(sm.E):
                 if e["name"] == "Load MA": base_lm[k] = 0.0
+    if a.nuc_uf:                                                        # S31 sec 78: nuclear units on under-frequency of their own rotor
+        fu_, du_ = map(float, a.nuc_uf.split(":"))
+        for nu_ in ("G2 Cat nuclear A", "G1 Almaraz II", "G3 Cat nuclear B"):
+            if nu_ not in UN or ("N", nu_) in ufd or not sm.on[UN.index(nu_)]: continue
+            fn_ = 50.0 * float(x["w"][UN.index(nu_)]); uft[("N", nu_)] = uft.get(("N", nu_), 0.0) + dt_ if fn_ < fu_ else 0.0
+            if uft[("N", nu_)] >= du_: ufd.add(("N", nu_)); sm.apply_event("trip", nu_, None, t); casc.append((t, f"nuclear {nu_} under-frequency ({fn_:.2f} < {fu_:g} Hz)"))
+    if a.hvdc_uv and ("HV",) not in ufd:                                 # S31 sec 78: HVDC block on under-voltage at its AC bus
+        hb_, hk_, hd_ = a.hvdc_uv.split(":"); vh_ = V[bix[hb_]]
+        uft[("HV",)] = uft.get(("HV",), 0.0) + dt_ if vh_ < float(hk_) else 0.0
+        if uft[("HV",)] >= float(hd_): ufd.add(("HV",)); sm.apply_event("hvdc", "off", None, t); casc.append((t, f"HVDC blocked on under-voltage at {hb_} ({vh_:.0f} < {hk_} kV)"))
     if chg:
         for k, e in enumerate(sm.E):
             if e["name"].startswith("HVDC") or e["name"] == "Load MA": continue

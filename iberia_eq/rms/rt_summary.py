@@ -12,5 +12,7 @@ for tg in sys.argv[1:]:
     k76 = np.argmin(abs(r - 76)); L = d["Pres"][k76].sum() - d["Pres"].sum(1); vm = d["V"][:, sp].max(1); s = (r > 70) & (r < 81.4)
     K = [np.argmin(abs(r - x)) for x in (77, 78, 79, 79.62)]
     w = lambda x0, x1: vm[(r >= x0) & (r < x1)].max()
+    K2 = [np.argmin(abs(r - x)) for x in (80.5, 81.5, 82.5)]
+    print(f"{tg:12s} loss since 76 at 80.5 / 81.5 / 82.5: " + " / ".join(f"{L[k]:.0f}" for k in K2) + "   (report Fig 3-7b ~6,110 / 7,985 / 8,148 incl. 4a group)")
     print(f"{tg:12s} loss since 76 at 77/78/79/79.62: " + " / ".join(f"{L[k]:.0f}" for k in K) + "; Vmax " + " / ".join(f"{vm[k]:.1f}" for k in K)
           + f"; peak in 76.5-77.5 {w(76.5, 77.5):.1f}, 77.5-78.5 {w(77.5, 78.5):.1f}, 78.5-79.6 {w(78.5, 79.6):.1f}; import peak {-d['Ptie'][s].min():.0f}")

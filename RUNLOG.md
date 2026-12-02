@@ -3901,6 +3901,48 @@ Figures: `python iberia_eq/pscad/report_overlay.py v11c --prefix v11b,v11a --tw 
 `python iberia_eq\pscad\build_rt.py --name v12 --a-from v11 --pre 6,12 --cpu 12` (log `build_v12.log`). Twin prediction
 rt2_w612 (item 4). Running.
 
+### 78. Forced events made emergent in the real-time twin; PSCAD Granada-relay test launched (2026-12-02, agent: claude-main)
+
+Owner: arm the aggregate stages and make every forced event that can be emergent emergent; iterate in the twin, PSCAD in
+parallel where needed.
+
+**Mechanisms and sources (twin options added to `rms_replay.py`, old behaviour unchanged by default):**
+- **Event 3 Granada:** instantaneous OV relay on the GRA bus, threshold = own pre-event V + dV ([CA] p.90-93: 220 kV-side
+  OV relay, tap set for lower voltages, so the 400 kV-side equivalent is a [fit]; the report's +8.9 kV (409 -> 417.9) is
+  below the model's GRA rise, which is ~5 kV faster). dV 13.8 -> 57.02 s (report 57.22); dV 15 -> 63.1 s. `GRA=13.8`.
+- **Zone aggregates (Table 3-1 losses not on named plants):** each of the 10 zone aggregates as 12 sub-stages with
+  thresholds spread from +lo to +hi kV over its own pre-event V and delays falling from TMAX at lo to 0.1 s at hi
+  (inverse-time withstand: Orden TED/749/2020, [CA] Gráfico 40, p.94-95 > 435 kV for 1.5 s; plants behind collector
+  transformers with different taps, [CA] p.115-116). Shares, range and TMAX [fit]. Forced Table 3-1 steps off
+  (`--unnamed-scale 0`). Runner `sh iberia_eq/rms/em2.sh <tag> <lo> <hi> <n> <share> <timed share>` (env TMAX, GRA).
+- **Nuclear 41a / 41c / 46:** under-frequency of the unit's own rotor (`--nuc-uf 47.5:0.2`; CSN [EXT-5] p.6-7: reactors
+  shut down on minimum frequency at the reactor-cooling-pump busbars; set-point not published, 47.5 Hz [inf]; report f at
+  the trips 47.77 / 47.41 / 47.41 Hz).
+- **HVDC block:** under-voltage at CAT (`--hvdc-uv CAT:200:0.1`; [CA] p.105 blocked on Santa Llogaia voltage collapse;
+  0.5 pu [inf]; 0.7 pu blocked on a swing dip at r 78.4, too early).
+
+**Sweeps** (sweep/em_batch1-7.txt, logs sweep/cal_em_*, cal_ed_*, cal_et_*, cal_es_*):
+1. Three block stages per zone (em_*): every zone trips its block within 0.5 s of 4a; separation 77.7-78.5 s.
+2. Threshold distribution, instantaneous (ed_*): still ~2.5 GW between 77 and 78 s (report ~930 MW).
+3. Inverse-time (et_*, TMAX 1-2 s): losses match the report to 79.6 s (et_b 685 / 1,766 / 3,304 / 3,859 MW at
+   77 / 78 / 79 / 79.62; report 729 / 1,658 / 2,851 / 3,834) but level off at ~5.3 GW (report 8.0 GW by 81.5); f 49.5 late.
+4. Longer withstand (es_*, TMAX 3-4 s). **Best: es_e** (`TMAX=3.0 GRA=13.8 sh em2.sh es_e 22.5 40 12 0.40 0.0`):
+   Granada 57.02; 4a 76.62 ... Cáceres 77.55, Málaga 79.28, Cuenca 79.44; 90 deg 79.98 (79.62); out-of-step 80.28 (report
+   81.4, two beats; twin one beat); f < 49.5 / 49.0 / 48.0 at 80.29 / 80.86 / 83.87 (80.18 / 80.60 / 82.04); nuclear
+   under-frequency 83.64 / 83.79 / 84.15 (82.70 / 83.52 / 83.59); loss since 76 at 79.62 5,598 (3,834), at 80.5 6,460
+   (6,110), at 81.5 6,018 (7,985). HVDC not blocked by the end.
+   **No forced event after 12:32:00 in es_e**; the only drivers left are event 1/2 (the 525 MW ramp, no breakdown in the report).
+- rt2_w612 (forced Table 3-1 steps, 6-12 s thresholds) also falls through 48 Hz (47.1 Hz at 84.5). rt2_v11abs (v11's
+  late thresholds) recovered (sec 77 item 6), so v12 may collapse in PSCAD too.
+Figure: `python iberia_eq/rms/em_fig.py rt2_w612 et_b es_e` -> `iberia_eq/pscad/figs/em_twin.png`.
+**Open:** es_e loses ~1.8 GW too much by 79.6 and ~2 GW too little after 81 s; f after 80.6 falls ~1.5 s slower than
+the report; separation after one slip (report two). PSCAD's RES_Plant carries 3 OV stages per plant: the 12-stage
+distribution needs a 3-stage equivalent (twin check) before a PSCAD build.
+
+**PSCAD v13g** (Granada-relay test, from the v11a snapshot, stage B to 72 s, CPU 14):
+`python iberia_eq\pscad\build_rt.py --name v13g --a-from v11 --granada-dv 13.8 --b-end 72 --cpu 14` (new options
+`--granada-dv`, `--b-end`); GRA pre 411.5 kV -> threshold 425.3 kV, Tforce off, MeasSide 0, Trel 0.15. Running.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

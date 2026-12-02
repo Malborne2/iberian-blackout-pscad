@@ -18,6 +18,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--name", default="v11"); ap.add_argument("--cpu", default="12"); ap.add_argument("--g1", default="0.00178")
 ap.add_argument("--pre", default="6,12", help="relay threshold window of the cold stage [s] (sec 77: 6-12 spans the ~5 s swing; v11 used 10.5,12)")
+ap.add_argument("--granada-dv", type=float, help="event 3 by Granada's relay at GRA pre-event + dV kV (Tforce off, MeasSide 0, Trel 0.15; sec 78) instead of forced")
+ap.add_argument("--b-end", type=float, default=88.05, help="end of stage B [s]; below 88.05 the run stops after stage B (test runs, sec 78)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 A = ap.parse_args(); N = A.name
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
@@ -64,9 +66,14 @@ t, c = load(os.path.join(RUNS, AT), "v2"); w = (t >= W0) & (t < W1); log(f"relay
 for sb, (bus, dv) in NAMED.items():
     q = pmu(t, c[f"V_{bus}[1]"], c[f"V_{bus}[2]"], c[f"V_{bus}[3]"], cycles=3); pre = float(np.mean(np.interp(t[w], q["t"], q["V"])))
     sup("RES_Plant", f"Sbase={sb}", [f"Vt1={(pre + dv) / 400:.4f}", "MeasSide=0"], f"relay Sbase {sb} at {bus}: pre {pre:.1f} kV + {dv:.1f} = {pre + dv:.1f} kV")
+if A.granada_dv is not None:                                       # sec 78: Granada (event 3) by its relay ([CA] p.90-93: instantaneous OV)
+    q = pmu(t, c["V_GRA[1]"], c["V_GRA[2]"], c["V_GRA[3]"], cycles=3); pg = float(np.mean(np.interp(t[w], q["t"], q["V"])))
+    sup("RES_Plant", "Sbase=394.44", ["Tforce=1e9", f"Vt1={(pg + A.granada_dv) / 400:.4f}", "MeasSide=0", "Trel=0.15"],
+        f"Granada relay at GRA: pre {pg:.1f} + {A.granada_dv:g} = {pg + A.granada_dv:.1f} kV, Tforce off")
 if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"stage-B Kiq {kiq} on P0 {p0}")
-    run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", "88.05", "--snap", "88.0"])
+    run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
+if A.b_end < 88.05: log(f"{N}: test run, stage B only"); sys.exit(0)
 for p0, kiq in (("570", "0.4"), ("290", "0.4"), ("320", "4.0"), ("330", "4.0")): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"post-76 Kiq {kiq} on P0 {p0}")
 run(f"{N}c", ["--from", os.path.join(RUNS, f"{N}b", f"{N}b.snp"), "--dur", "96.5"])
 log(f"{N}: all three stages done")
