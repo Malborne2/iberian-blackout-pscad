@@ -4232,6 +4232,21 @@ event_watch.py `--drift` (twinv minus the offset over the stage's first 2 s); pi
 v16b1 and v16b, the Kiq brackets dropped). Lesson: never kill processes by a command-line substring match (it killed the
 calling shell twice); kill by PID or executable path.
 
+**Driver shape (16:15).** LM iteration 0 on the new reference: e2a (linear driver) cannot remove the r 0-30 error (+1.9 kV;
+no step improves); e2b (`--drv-shape fig3-5`, the RES reduction following the Fig 3-5 export decline) gives Carmona
++0.5 / -0.5 / -0.4 kV over r 0-30 / 30-57 / 57-76 after one step (G1 0.003883, G6/G7 0.020288, others 0.010048, G6 Kdrp 1.269,
+Granada 12.92, G1 Kdrp 0.05), Granada 1.5 s late, Cáceres -3.4 kV; e2b continues. PSCAD form `patch_drvshape.py` (after
+patch_v8): RRAMP and DGR ramps parked; 15 upramp segments of 4 s carry (500 + 456) MW * s(r) (share within 0.02 of the twin's
+at r 10-50); build check `run_v2.py dst2` 0.1 s: clean, 761 channels. build_rt `--drv-shape`.
+**v17** (16:16, fast core 0): v16 + driver shape + e2b iteration-0 gains (Granada 12.92 - 0.5):
+`python iberia_eq\pscaduild_rt.py --name v17 --cpu 0 --k6 --drv-shape --kiq-twin 0.003883,0.020288,0.010048 --g1-kdrp 0.05
+--g6-kdrp 1.269 --granada-dv 12.42 --krt 132 --ramp 3.31 --uel=-0.45:2 --agg1 20.00:3.757 --agg2 28.00:0.25:1.292:54.82:0.6308:0.359
+--ce-params v6j_x16 --nuc-uf 1045=47.914,660=46.457,1692=46.457 --dg 456 --pv-dv 9:21 --drs 170:90:0.05:2`.
+Plan: when e2b converges, v17's own B1 is replaced by a B1-through variant from v17a.snp with the final gains (as v15e).
+**Disk:** 11.7 GB free stopped a run (floor 15 GB). Deleted logged, superseded outputs: v2_runs v8s1-3, v9s1-3, v10s1-3
+(sec 70-73), v11b / v11c (sec 77; v11a kept), v13gb (sec 83), v15eb1 (+ partial; sec 86); work folders v12, v13g, v15e,
+v14t, v14t2. 18 GB free.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

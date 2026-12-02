@@ -32,6 +32,7 @@ ap.add_argument("--ce-params", help="sec 84: CE equivalent from this twin design
 ap.add_argument("--g1-kdrp", help="sec 84: Kdrp of G1 (P0 660; twin c5 design 0.5)")
 ap.add_argument("--agg1", help="--k6, sec 84: activate aggregate sub-block 1 as dV1:Tt1 (share 1 - s2 - s3; twin c5 3-stage form)")
 ap.add_argument("--nuc-uf", help="--k6, sec 84: per-unit nuclear UF Hz as 1045=47.9,660=47.15,1692=47.15 (default 47.5 on all)")
+ap.add_argument("--drv-shape", action="store_true", help="sec 86: driver shaped like the Fig 3-5 export decline (patch_drvshape.py; twin --drv-shape fig3-5)")
 ap.add_argument("--drs", help="sec 85: two-beat DRS separation (patch_drs.py) d1:d2:tdrs:beats, e.g. 170:90:0.05:2")
 ap.add_argument("--kiq-twin", help="sec 85: twin Q-hold gains G1,G6B,KQ2 (lsq_block12); PSCAD Kiq = twin / 1.8 on G1 / G6-G7 / the others")
 ap.add_argument("--pv-dv", help="sec 84: rooftop-PV band dv0:dv1 kV over the held reference (patch_pvband.py; v6j12 7:19)")
@@ -71,6 +72,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
     step([os.path.join(HERE, "patch_drivers.py"), "--pscx", PX, "--t0", "12", "--tw", "1"], "patch_drivers")
     step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1", "--dg", f"{A.dg:g}"] + (["--uscale", "0"] if A.k6 else []), "patch_v8")
+    if A.drv_shape: step([os.path.join(HERE, "patch_drvshape.py"), "--pscx", PX, "--dg", f"{A.dg:g}"], "patch_drvshape")
     step([os.path.join(HERE, "patch_split.py"), "--pscx", PX], "patch_split")
     step([os.path.join(HERE, "patch_oos.py"), "--pscx", PX], "patch_oos")
     if A.drs:
