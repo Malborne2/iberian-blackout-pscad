@@ -4197,6 +4197,10 @@ three B1 stages.
 **v14 stage-C variants:** the first launch was refused (stage_variant copied v14's run_v2.lock); copy now skips the lock;
 relaunched 15:31 (v14c_c5 / o150 / o170 / a52 / c7).
 
+**Rule added (owner, 16:00): keep the pipeline full** — AGENTS.md ground rule 9, PLAN.md sec 2-0: no idle computing;
+next experiments prepared and queued; on each result, decide and launch the next experiment without waiting for a reply,
+reason logged here.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

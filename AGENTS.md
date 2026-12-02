@@ -39,6 +39,13 @@ without an entry in SOURCES.md.
 7. No secrets in the repo (tokens, passwords, personal e-mail addresses).
 8. Licensed PDFs: `Resources/` holds IEEE papers licensed to a university library. The repository is **private**
    for that reason. Remove them (and their `notes/` text extracts) before the repository is ever made public.
+9. **Keep the pipeline full** (owner, 2026-12-02). Computing resources are not left idle. While runs are going, the next
+   experiments are prepared (scripts, analysis, variant specs) and queued to start as soon as a slot frees (watcher or
+   pipeline scripts, e.g. `iberia_eq/pscad/pipeline_v16.sh`). When a result arrives, analyse it and launch the next
+   experiment that best advances the goal (a high-fidelity replication of the report) **without waiting for the owner's
+   reply**; log the reasoning in RUNLOG. Long PSCAD chains go on the fast cores (logical 0-7 on this machine, one per
+   physical core), short runs on the compact cores; at most 8 PSCAD runs; keep >= 15 GB disk and a few GB of free memory.
+   A change that needs a new cold stage or build is started early so it catches up with the runs in flight.
 
 ## 3. Collaboration protocol
 

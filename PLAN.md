@@ -319,6 +319,16 @@ Budget now (`iberia4` build, state = `stage2\iberia4_gov.pscx`): **NODES 152 / 2
 
 ---
 
+## 2-0. Pipeline rule (owner, 2026-12-02) — **mandatory**
+
+Idle computing is lost time. At every moment: the runs in flight, the next experiments prepared and queued (pipeline
+scripts that start them when a snapshot or a slot appears), and the analysis of the last results. On a result, decide
+and launch the next experiment yourself (it must advance the replication of the report; fidelity before prevention), log
+why in RUNLOG, and do not wait for the owner. Scheduling: long PSCAD chains on the fast cores (logical 0-7, one per
+physical core; 1.7x the compact cores, RUNLOG S31 sec 85), stage-C and test runs on the compact cores, the twin on what is
+left; <= 8 PSCAD runs (AGENTS.md); free disk >= 15 GB. Structural changes (new components, new cold stage) start as early
+as possible so they catch up with the value-change variants.
+
 ## 2. Rules — what went wrong before, and the rule that prevents it
 
 The left column is what cost whole sessions in Sessions 1–17. The rule is the countermeasure.
