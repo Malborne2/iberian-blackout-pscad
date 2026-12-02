@@ -4036,6 +4036,26 @@ New tools: `iberia_eq/pscad/stage_variant.py --base <tag> --from b1|b2|c --name 
 (log build_v14.log; a first launch failed on argparse with a negative value: build_v14_fail1.log). Stages A -> B1 -> B2 -> C.
 Twin prediction s2a_f. v12 / v13g keep running as twin validation (2 of 24 cores).
 
+### 81. Live event watcher; twin iteration on the post-r 55 blocks (2026-12-02, agent: claude-main)
+
+**Watcher** (owner: stop a PSCAD run early when it does not show what the twin predicts, fix, restart from the snapshot):
+`python iberia_eq\pscad\event_watch.py --work C:\PSCAD_work\<case> --tag <stage tag> [--twin <twin tag>] [--expect ...] [--kill]`.
+Reads the solver's .out files incrementally while they are written; judges each expectation once model time passes it
+(trip:NAME:R:TOL, notrip:NAME:R, v:BUS:R:KV:TOL, f:HZ:R:TOL, twinv:BUS:TOL = continuous 2 s mean voltage vs the twin). `--twin`
+derives the trips, frequency crossings and five bus voltages (WAN, BAD_TS, CAC, GRA, SCE) from a twin run. First FAIL ->
+partial outputs to v2_runs\<tag>_partial, solver stopped (with --kill), exit = notification. Log watch_<tag>.log.
+Test on the running v13g (no kill): at r 36.6 all five buses within 3 kV of twin em_g138 (max 1.0-3.5 kV, the 3.5 at the
+start-up swing). Armed on v14b1 (twin s2a_f, 3 kV, --kill).
+
+**Twin, post-r 55 levers** (B1 parameters frozen for the v14 anchor; sweep/par_batch11.txt):
+- Granada relay +13.0 kV (n1_g130, score 2.92, best): Granada 56.12 (57.22), GRA +5.9, text maxima +0.2 / +2.0, 90 deg
+  79.23, f < 49.5 / 49.0 at 79.85 / 80.37. +12.7: Granada 55.10, worse. Acts after r 55: a B2 variant from the v14 anchor.
+- Post-76 gain x 1000 / 1200: identical results (the Q-hold integrator sits at its +-0.15 limit); ramp 2 s: score 3.21.
+- [CA] phase 3 (p.~55): the massive disconnection after the separation is mainly by overvoltage, under-frequency only at the
+  end; a nuclear unit (1,045 MW) disconnected at 12:33:22.702 at 47.79 Hz / 436 kV; another at 46.15 Hz. -> twin
+  `--nuc-uf HZ:S:G2=47.8` (per-unit thresholds) and a third aggregate OV stage (+42-50 kV, the parked PSCAD sub-block) for
+  the phase-3 overvoltage losses: batch 12 running.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

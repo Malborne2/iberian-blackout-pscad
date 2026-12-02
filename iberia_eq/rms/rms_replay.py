@@ -277,8 +277,10 @@ def cascade_step(x, t):
             for k, e in enumerate(sm.E):
                 if e["name"] == "Load MA": base_lm[k] = 0.0
     if a.nuc_uf:                                                        # S31 sec 78: nuclear units on under-frequency of their own rotor
-        fu_, du_ = map(float, a.nuc_uf.split(":"))
+        fu0_, du_ = map(float, a.nuc_uf.split(":")[:2])                  # optional 3rd field "G2=47.8,G1=47.5" per-unit Hz (sec 81, [CA] phase 3: 47.79 Hz)
+        fper_ = {kv_.split("=")[0]: float(kv_.split("=")[1]) for kv_ in a.nuc_uf.split(":")[2].split(",")} if len(a.nuc_uf.split(":")) > 2 else {}
         for nu_ in ("G2 Cat nuclear A", "G1 Almaraz II", "G3 Cat nuclear B"):
+            fu_ = fper_.get(nu_.split()[0], fu0_)
             if nu_ not in UN or ("N", nu_) in ufd or not sm.on[UN.index(nu_)]: continue
             fn_ = 50.0 * float(x["w"][UN.index(nu_)]); uft[("N", nu_)] = uft.get(("N", nu_), 0.0) + dt_ if fn_ < fu_ else 0.0
             if uft[("N", nu_)] >= du_: ufd.add(("N", nu_)); sm.apply_event("trip", nu_, None, t); casc.append((t, f"nuclear {nu_} under-frequency ({fn_:.2f} < {fu_:g} Hz)"))
