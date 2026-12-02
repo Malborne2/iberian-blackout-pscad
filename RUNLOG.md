@@ -4130,6 +4130,49 @@ CMA-ES), each evaluation as cheap as possible.
   reliable: proposal to the owner: twin fit scope r <= 80.2, the cascade after separation tuned in PSCAD stage-C variants
   from the r 76 anchor.
 
+### 84. Events 1 / 2 split (LV PV emergent), pre-76 refit, twin scope r <= 80.2, PSCAD v15 and stage-C variants (2026-12-02, agent: claude-main)
+
+Owner: model events 1 / 2 as forced input plus a voltage-dependent LV-PV part; post-separation cascade in PSCAD stage-C
+variants; twin and PSCAD in parallel.
+
+**Events 1 / 2 ([FR] p.122, p.289, SOURCES 12.1c).** The report gives no mechanism for the ≈ 525 MW (317 MW net load,
+208 MW wind/solar "unknown reasons"); only ≈ 77 MW of LV PV disconnection is estimated (Fig 4-80). Finding: both models
+carried the forced 525 MW **and** the voltage-dependent rooftop-PV band (+7..+19 kV over the held reference, 667 MW max),
+which tripped 220 MW by r 57 in the c5 twin: ≈ 745 MW in the minute, 220 MW above [FR]. New split: forced `--dg 456` +
+band `--pv-dv 9 21` (69 MW tripped by r 57; 456 + 69 = 525). The band numbers are the same in the twin and PSCAD
+(v6j12 const PVo 0.583 = 7/12). Twin output now records `PV_trip` and prints it at r 30 / 57 / 76 / 79.6.
+- Sweep (`sh iberia_eq/rms/ev1_sweep.sh <tag> <dg> <dv0> <dv1>`, c5_g09_09 design): with 448-456 MW forced and the old
+  pre-76 gains the voltage rise falls short (Granada 59.8-60.1 s, Carmona 57-76 -3.1 kV, Cáceres -6 kV): the c5 fit used
+  the 220 MW surplus.
+- **Pre-76 refit** (LM, `python iberia_eq/rms/lsq_block12.py --name e1a --iters 5 --jobs 7 --extra "--dg 456 --pv-dv 9 21"`,
+  env DES=v6j_x16; new lever KD1 = G1 droop, extra options `--extra`, `--p0`): e1a G1 0.003314, G6/G7 0.019717, others
+  0.006, G6 Kdrp 1.474, Granada dV 13.14, G1 Kdrp 0.2; |r| 6.03 (c5 / old driver 6.56). Restarts e1b / e1c / e1d (wider
+  bounds KQ2 <= 0.015, KD1 >= 0.05) do not improve on it.
+  Full run e1a_full: Granada 57.28 (57.22), 4a 76.39 (76.44), Cáceres -0.1 kV (was -3.4), Carmona r 0-30 / 30-57 / 57-76
+  -0.1 / -1.2 / -2.0 kV mean; GRA +4.3; Badajoz bay -1.2 / busbars +3.3. The 76-80 block needs a refit on the new state
+  (text maximum 78 s -7.1 kV, named trips 78.9-79.1).
+- **Twin fit scope** `SCORE_RMAX=80.2` (score_all.py): drops timing events and loss points after separation.
+- **Post-separation runaway is physics, not a second bug** (e1_ref, Morocco fix in): tie opens at r 80.16 (one slip) with
+  3.65 GW import -> f falls, pumps and LFDD shed load -> WAN 448 -> 508 kV -> the +60 kV aggregate stage trips ~8 GW at
+  80.64-81.08 -> 577 kV. Mechanism right, 1.2 s early: the report separates after two slips at 81.4. Stage C goes to PSCAD.
+- CMA c6 (cascade block 76-80.2 on the e1a prefix, 12 workers, `--extra`, SCORE_WT 3 / KEY 0.5 / RMAX 80.2): running.
+
+**PSCAD.**
+- `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),
+  `--nuc-uf` per unit, `--dg`, `--pv-dv` (new `patch_pvband.py`). v15 launched 13:17 (c5 cascade block, dg 456, PV 9..21,
+  X_IW 16, G1 Kdrp 0.5, Granada 12.7, nuclear UF 47.896 / 47.146 / 47.146):
+  `python iberia_eq\pscad\build_rt.py --name v15 --cpu 17 --k6 --krt 800 --ramp 4.0 --uel=-0.45:2 --agg1 24.00:2.460
+  --agg2 31.09:0.0828:0.716:60.00:0.6880:0.349 --g6-kdrp 1.5 --g1-kdrp 0.5 --ce-params v6j_x16 --nuc-uf
+  1045=47.896,660=47.146,1692=47.146 --granada-dv 12.7 --dg 456 --pv-dv 9:21`.
+  No new cold settle: stage A restarts from the settled v6i_b20s snapshot; X_IW 16 changes the r 0 tie flow by ~18 MW
+  (twin -496 -> -514 MW), absorbed in stage A's 12 s (thresholds from 6-12 s).
+- After stage A, v15's own B1 (pre-refit gains) is replaced by **v15e** (`twin_to_bvariant.py`: e1a values, Kiq = twin /
+  1.8, Granada = GRA pre + 13.14 - 0.5 kV) from v15a.snp through B1 -> B2 -> C.
+- `stage_variant.py --live cmp:OLD=NEW` (live compare values, e.g. out-of-step angle); `make_stagec.py` builds stage-C
+  variants in the twin's parameter form. v14 stage-C variants (c5 cascade block; out-of-step 120 / 150 / 170 deg; stage 3
+  at +60 / +52 / +45 kV) start automatically from v14b.snp (spec `iberia_eq/pscad/stagec_v14.txt`).
+- Twin processes pinned to cores 0-15; PSCAD solvers on 16-23.
+
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 
 ### 1. Session 28 reviewed and reproduced; R2 adopted as the base (user decision)

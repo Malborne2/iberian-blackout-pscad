@@ -8,6 +8,7 @@ Components (report in brackets, sources as volt_match.py / rt_summary.py / slip_
   T  [s]   mean |dt| (a relay that never trips: 0.3 + 0.15 x its voltage margin [kV], max 2) of: Granada 57.22, named trips (Table 3-1 RTIMES), 90 deg 79.62, f < 49.5 / 49.0 / 48.0 80.18 / 80.60 /
            82.04, tie open 81.40, nuclear G2 / G1 / G3 82.70 / 83.515 / 83.59 (missing event: 2.0 s).
   L  [GW]  RMS of loss since 76 s at 77 / 78 / 79 / 79.62 / 80.5 / 81.5 vs Fig 3-7a/b (729 / 1658 / 2851 / 3834 / 6110 / 7985).
+  SCORE_RMAX (env, sec 84): drop timing events and loss points after this report time (80.2: fit scope before separation)
   SCORE = V + w T + L      (w = env SCORE_WT, default 2: 1 s of timing error weighs like w kV; 1 GW of loss error like 1 kV)
 """
 import csv, os, re, sys
@@ -60,11 +61,13 @@ for tg in [x for x in sys.argv[1:] if not x.startswith("--") and not x.isdigit()
         if not w_.any(): return 2.0
         mg = thr - float(np.max(v(bus)[w_])); return float(min(2.0, 0.3 + 0.15 * max(mg, 0.0)))
     names = list(RT) + [None] * (len(pairs) - len(RT))
-    dts = [min(abs(x - y), 2.0) if x is not None else (miss(nm) if nm else 2.0) for (x, y), nm in zip(pairs, names)]; Ts = float(np.mean(dts))
+    dts = [min(abs(x - y), 2.0) if x is not None else (miss(nm) if nm else 2.0) for (x, y), nm in zip(pairs, names)]
+    RMAX = float(os.environ.get("SCORE_RMAX", "999"))           # sec 84: fit scope; events whose report time is after RMAX are dropped
+    keep = [y <= RMAX for (_, y) in pairs]; Ts = float(np.mean([d_ for d_, k_ in zip(dts, keep) if k_]))
     kw = float(os.environ.get("SCORE_KEY", "0"))                 # sec 82: weight of the key events (90 deg, f < 49.5 / 49.0 / 48.0) in T
-    if kw > 0: Ts = (1 - kw) * Ts + kw * float(np.mean(dts[len(RT):len(RT) + 4]))
+    if kw > 0: Ts = (1 - kw) * Ts + kw * float(np.mean([d_ for d_, k_ in zip(dts[len(RT):len(RT) + 4], keep[len(RT):len(RT) + 4]) if k_]))
     k76 = np.argmin(abs(r - 76)); L = d["Pres"][k76].sum() - d["Pres"].sum(1)
-    Ls = float(np.sqrt(np.mean([((np.interp(x, r[ok], L[ok]) if x <= r[ok][-1] else L[ok][-1]) - y) ** 2 for x, y in zip(LT, LR)]))) / 1000
+    Ls = float(np.sqrt(np.mean([((np.interp(x, r[ok], L[ok]) if x <= r[ok][-1] else L[ok][-1]) - y) ** 2 for x, y in zip(LT, LR) if x <= float(os.environ.get("SCORE_RMAX", "999"))]))) / 1000
     S = Vs + float(os.environ.get("SCORE_WT", "2")) * Ts + Ls                  # env SCORE_WT: kV per s of timing error (sec 82: 3 for c2)
     out.append((S, f"{tg:12s} SCORE {S:5.2f} | V {Vs:4.2f} kV  T {Ts:4.2f} s  L {Ls:4.2f} GW | 4a {tr.get('R2_Badajoz4a', 0):6.2f} Gr {tr.get('R1_Granada', 0):6.2f} "
                 f"90 {k90 or 0:6.2f} f49.5 {fx(49.5) or 0:6.2f} f48 {fx(48.0) or 0:6.2f} oos {float(oo.group(1)) if oo else 0:6.2f} | CAC {E[8]:+4.1f} GRA {E[9]:+4.1f}"))

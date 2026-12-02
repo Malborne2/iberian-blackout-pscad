@@ -6,6 +6,7 @@ usage: python iberia_eq\pscad\stage_variant.py --base v14 --from c --name v14c_x
   --from b1 : restart at r 0  (base <base>a.snp,  t 12) -> stage B1 to 67.05 s (snapshot 67.0)   [r 0-55: Q-hold, drivers]
   --from b2 : restart at r 55 (base <base>b1.snp, t 67) -> stage B2 to 88.05 s (snapshot 88.0)   [r 55-76: Granada, rise to 4a]
   --from c  : restart at r 76 (base <base>b.snp,  t 88) -> stage C  to 96.5 s                    [r 76-84.5: cascade, collapse]
+  --live "cmp:OLD=NEW" / "gain:OLD=NEW": live compare X / gain G values (set_live.py; e.g. out-of-step angle cmp:120=150)
   --through : continue through the later stages (a b1 variant then also runs B2 and C, each from its own new snapshot)
 Only value changes are allowed (the snapshot holds the network state; a structural change needs a new build_rt.py base).
 A change acts only after the restart time: tune stages in time order (B1, then B2 from the new r 55 snapshot, then C).
@@ -17,7 +18,8 @@ import argparse, os, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--from", dest="frm", choices=("b1", "b2", "c"), required=True)
 ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True); ap.add_argument("--set", action="append", default=[])
-ap.add_argument("--through", action="store_true"); A = ap.parse_args()
+ap.add_argument("--through", action="store_true")
+ap.add_argument("--live", action="append", default=[], help="sec 84: live compare/gain values via set_live.py, e.g. 'cmp:120=150' or 'gain:-0.03=-0.05'"); A = ap.parse_args()
 RUNS = r"C:\PSCAD_work\v2_runs"; WORK = os.path.join(r"C:\PSCAD_work", A.name); PX = os.path.join(WORK, "v2.pscx"); LOG = os.path.join(HERE, f"build_{A.name}.log")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
@@ -39,6 +41,8 @@ if not os.path.exists(WORK): shutil.copytree(os.path.join(r"C:\PSCAD_work", A.ba
 log(f"variant {A.name} of {A.base} from {A.frm} ({src}); sets: {A.set}")
 for s in A.set:
     d, m, kv = s.split("|"); step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", d, "--match", m, "--set", *kv.split(",")], f"set {s}")
+for s in A.live:
+    kind, kv = s.split(":", 1); step([os.path.join(HERE, "set_live.py"), "--pscx", PX, f"--{kind}", f" {kv}"], f"live {s}")   # set_live fails if none matched
 order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through else [A.frm]
 prev = src
 for st in stages:

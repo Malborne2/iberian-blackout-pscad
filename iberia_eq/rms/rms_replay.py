@@ -309,11 +309,17 @@ def hook2(x, t):
     if hook(x, t): return True
     return cascade_step(x, t) if a.cascade else False
 sm.stop = hook2
+def _pvsave(o, pr):                                              # S31 sec 84: rooftop-PV trips on the output time grid (event 1 split)
+    if not pvlog: return
+    _pt = np.array([x_[0] for x_ in pvlog]); _pm = np.array([x_[1] for x_ in pvlog]); _k = np.r_[np.diff(_pt) > 0, True]
+    o["PV_trip"] = np.interp(o["t"], _pt[_k], _pm[_k], left=0.0)
+    pr("rooftop PV tripped [MW] at r 30 / 57 / 76 / 79.6 / end: " + " / ".join(f"{np.interp(MT(x_), _pt[_k], _pm[_k], left=0.0):.0f}" for x_ in (30, 57, 76, 79.6)) + f" / {_pm[-1]:.0f}")
 def _finish(o, out_path, logf=None):
     pr = (lambda m: print(m, file=logf)) if logf else print
     for t_, m_ in casc: pr(f"  {t_:7.3f} s (r {(t_ - a.t0) * a.tw if t_ < a.t0 + TC / a.tw else TC + t_ - a.t0 - TC / a.tw:6.2f} s): {m_}")
     tt = o["t"]; F = [rfg(x) for x in tt]
     for g in ("N", "S", "O"): o[f"RF_{g}"] = np.array([f[g] for f in F])
+    _pvsave(o, pr)
     from rms_sim import VB
     np.savez_compressed(out_path, buses=np.array(C["buses"]), units=np.array([u["name"] for u in C["units"]]), res=np.array([r["name"] for r in C["res"]]),
                         Vlf=np.array([C["Vlf"][b] * VB for b in C["buses"]]), **o); pr(f"written {out_path}")
@@ -348,9 +354,9 @@ if a.fork_at > 0:                                               # S31 sec 82: sh
     sys.exit(0)
 o = sm.run(a.tend)
 for t_, m_ in casc: print(f"  {t_:7.3f} s (r {(t_ - a.t0) * a.tw if t_ < a.t0 + TC / a.tw else TC + t_ - a.t0 - TC / a.tw:6.2f} s): {m_}")
-if pvlog: print(f"rooftop PV tripped at the end: {pvlog[-1][1]:.0f} MW")
 tt = o["t"]; F = [rfg(x) for x in tt]
 for g in ("N", "S", "O"): o[f"RF_{g}"] = np.array([f[g] for f in F])
+_pvsave(o, print)
 out = a.out or os.path.join(HERE, f"out_rp_{os.path.basename(a.work)}.npz")
 from rms_sim import VB
 np.savez_compressed(out, buses=np.array(C["buses"]), units=np.array([u["name"] for u in C["units"]]), res=np.array([r["name"] for r in C["res"]]),

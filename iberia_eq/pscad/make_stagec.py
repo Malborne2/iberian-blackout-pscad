@@ -1,0 +1,40 @@
+r"""Stage-C variants (r 76 -> 84.5) of a staged real-time base, in the twin's parameter form (S31 sec 84).
+
+usage: python iberia_eq\pscad\make_stagec.py --base v14 --cpus 19,20,21,22 --spec FILE [--dry]
+FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all optional; base value kept when absent):
+  agg1=dV:share:Tt  agg2=dV:share:Tt  agg3=dV:Tt   zone-aggregate OV stages, dV over each aggregate's own pre-event V (the
+                    base's stage-A value, read from build_<base>.log); share3 = 1 - share1 - share2 (twin cma_cascade form)
+  nuc=G2:G1:G3      nuclear under-frequency [Hz] (P0 1045 / 660 / 1692 = G2 / G1 / G3 in the twin)
+  oos=deg           out-of-step angle (live compare X, base 120)
+  krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
+Each variant: stage_variant.py --from c (restart from <base>b.snp at t 88 = r 76), one CPU each, in parallel.
+Values only (module parameters and live compares); the snapshot stays valid (skill P10.4).
+"""
+import argparse, os, re, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--cpus", required=True); ap.add_argument("--spec", required=True)
+ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+blog = open(os.path.join(HERE, f"build_{a.base}.log"), encoding="utf-8", errors="replace").read()
+PRE = {m.group(1): float(m.group(3)) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog)}
+if len(PRE) != 10: sys.exit(f"{len(PRE)} aggregate pre-event values in build_{a.base}.log (expected 10)")
+cpus = a.cpus.split(","); procs = []
+for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() and not l.startswith("#")):
+    name, kv = (x.strip() for x in ln.split("|", 1)); P = dict(x.split("=", 1) for x in kv.split())
+    sets, live = [], []
+    if any(x in P for x in ("agg1", "agg2", "agg3")):
+        d1, s1, t1 = (float(x) for x in P["agg1"].split(":")); d2, s2, t2 = (float(x) for x in P["agg2"].split(":")); d3, t3 = (float(x) for x in P["agg3"].split(":"))
+        for sb, pre in PRE.items():
+            sets.append(f"RES_Plant|Sbase={sb}|Nsub=3,Vt1={(pre + d1) / 400:.4f},Tt1={t1:g},Share1={s1:.4f},Vt2={(pre + d2) / 400:.4f},Tt2={t2:g},"
+                        f"Share2={s2:.4f},Vt3={(pre + d3) / 400:.4f},Tt3={t3:g},Share3={max(0.0, 1 - s1 - s2):.4f}")
+    if "nuc" in P:
+        for p0, hz in zip(("1045", "660", "1692"), P["nuc"].split(":")): sets.append(f"SyncUnit|P0={p0}.0|Wuf={2 * 3.14159265 * float(hz):.3f}")
+    if "krt" in P:
+        x, rp = (float(v) for v in P["krt"].split(":"))
+        for p0 in ("570", "290", "320", "330"): sets.append(f"SyncUnit|P0={p0}.0|Krt1={x - 1:g},IRmp={1 / rp:.4f}")
+    if "oos" in P: live.append(f"cmp:120={P['oos']}")
+    cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", "c", "--name", name, "--cpu", cpus[k % len(cpus)]]
+    for s in sets: cmd += ["--set", s]
+    for s in live: cmd += ["--live", s]
+    print(name, f"cpu {cpus[k % len(cpus)]}:", len(sets), "sets,", live)
+    if not a.dry: procs.append(subprocess.Popen(cmd, cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+for p in procs: p.wait()

@@ -28,6 +28,12 @@ ap.add_argument("--krt", type=float, default=800.0, help="--k6: post-76 Q-hold g
 ap.add_argument("--ramp", type=float, default=2.5); ap.add_argument("--uel", default="-0.45:2", help="--k6: UEL Q floor pu : gain on G* / E* units")
 ap.add_argument("--agg2", default="26:0.15:2.0:34:0.15:0.3", help="--k6: aggregate stages dV2:share2:Tt2:dV3:share3:Tt3 (kV over own pre-event V)")
 ap.add_argument("--g6-kdrp", default="1.5")
+ap.add_argument("--ce-params", help="sec 84: CE equivalent from this twin design file (update_ce_pscad.py, e.g. v6j_x16: X_IW 16 ohm) before stage A")
+ap.add_argument("--g1-kdrp", help="sec 84: Kdrp of G1 (P0 660; twin c5 design 0.5)")
+ap.add_argument("--agg1", help="--k6, sec 84: activate aggregate sub-block 1 as dV1:Tt1 (share 1 - s2 - s3; twin c5 3-stage form)")
+ap.add_argument("--nuc-uf", help="--k6, sec 84: per-unit nuclear UF Hz as 1045=47.9,660=47.15,1692=47.15 (default 47.5 on all)")
+ap.add_argument("--pv-dv", help="sec 84: rooftop-PV band dv0:dv1 kV over the held reference (patch_pvband.py; v6j12 7:19)")
+ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1 + 2a/2b ramp MW (patch_v8 --dg); 448 = 525 - 77 MW LV PV left to the PV band")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 A = ap.parse_args(); N = A.name
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
@@ -59,7 +65,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
           "--relays", "--nuclear"], f"make_replay {N}")
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
     step([os.path.join(HERE, "patch_drivers.py"), "--pscx", PX, "--t0", "12", "--tw", "1"], "patch_drivers")
-    step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1"] + (["--uscale", "0"] if A.k6 else []), "patch_v8")
+    step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1", "--dg", f"{A.dg:g}"] + (["--uscale", "0"] if A.k6 else []), "patch_v8")
     step([os.path.join(HERE, "patch_split.py"), "--pscx", PX], "patch_split")
     step([os.path.join(HERE, "patch_oos.py"), "--pscx", PX], "patch_oos")
     step([os.path.join(HERE, "patch_qhold.py"), "--pscx", PX], "patch_qhold")
@@ -70,8 +76,13 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
             sup("SyncUnit", f"P0={float(p0)}", [f"Uelq={uq}", f"Kuel={ug}"], f"UEL {uq} pu gain {ug} on P0 {p0}")
         for p0 in ("570", "290", "320", "330"):
             sup("SyncUnit", f"P0={float(p0)}", [f"Krt1={A.krt - 1:g}", "Trt=88.0", f"IRmp={1 / A.ramp:.4f}"], f"post-76 gain x {A.krt:g} ramped over {A.ramp:g} s on P0 {p0}")
-        for p0 in ("1045", "660", "1692"): sup("SyncUnit", f"P0={float(p0)}", ["Ttrip=1e6", f"Wuf={2 * 3.14159265 * 47.5:.3f}", "Tuf=0.2"], f"nuclear UF 47.5 Hz 0.2 s on P0 {p0}")
+        NUF = {"1045": 47.5, "660": 47.5, "1692": 47.5}
+        if A.nuc_uf: NUF.update({kv.split("=")[0]: float(kv.split("=")[1]) for kv in A.nuc_uf.split(",")})
+        for p0, hz in NUF.items(): sup("SyncUnit", f"P0={float(p0)}", ["Ttrip=1e6", f"Wuf={2 * 3.14159265 * hz:.3f}", "Tuf=0.2"], f"nuclear UF {hz:g} Hz 0.2 s on P0 {p0}")
         sup("SyncUnit", "P0=320.0", [f"Kdrp={A.g6_kdrp}"], f"G6 Kdrp {A.g6_kdrp}")
+    if A.g1_kdrp: sup("SyncUnit", "P0=660.0", [f"Kdrp={A.g1_kdrp}"], f"G1 Kdrp {A.g1_kdrp}")
+    if A.pv_dv: step([os.path.join(HERE, "patch_pvband.py"), "--pscx", PX, "--dv0", A.pv_dv.split(":")[0], "--dv1", A.pv_dv.split(":")[1]], f"rooftop-PV band {A.pv_dv}")
+    if A.ce_params: step([os.path.join(HERE, "update_ce_pscad.py"), "--pscx", PX, "--params", A.ce_params], f"CE equivalent from {A.ce_params}")
     sup("RES_Plant", "Sbase=394.44", ["Tforce=69.22", "Vt1=1.5"], "Granada forced at 12 + 57.22, relay parked")
     for sb in NAMED: sup("RES_Plant", f"Sbase={sb}", ["Trel=0.15", "MeasSide=0"], f"Trel 0.15, MeasSide 0 on Sbase {sb}")
     o = step([os.path.join(HERE, "set_live.py"), "--pscx", PX, "--cmp", "12.0=95.960"], "HVDC block at 12 + 83.96")
@@ -89,7 +100,8 @@ if A.k6:                                                            # sec 80: 2 
     d2, s2, t2, d3, s3, t3 = (float(x) for x in A.agg2.split(":"))
     for sb, bus in AGG.items():
         q = pmu(t, c[f"V_{bus}[1]"], c[f"V_{bus}[2]"], c[f"V_{bus}[3]"], cycles=3); pre = float(np.mean(np.interp(t[w], q["t"], q["V"])))
-        sup("RES_Plant", f"Sbase={sb}", ["Nsub=3", "Vt1=1.5", f"Share1={1 - s2 - s3:.4f}", f"Share2={s2:.4f}", f"Vt2={(pre + d2) / 400:.4f}", f"Tt2={t2:g}",
+        v1 = [f"Vt1={(pre + float(A.agg1.split(':')[0])) / 400:.4f}", f"Tt1={A.agg1.split(':')[1]}"] if A.agg1 else ["Vt1=1.5"]
+        sup("RES_Plant", f"Sbase={sb}", ["Nsub=3", *v1, f"Share1={1 - s2 - s3:.4f}", f"Share2={s2:.4f}", f"Vt2={(pre + d2) / 400:.4f}", f"Tt2={t2:g}",
             f"Share3={s3:.4f}", f"Vt3={(pre + d3) / 400:.4f}", f"Tt3={t3:g}", "MeasSide=0", "Trel=0.15"],
             f"aggregate Sbase {sb} at {bus}: pre {pre:.1f}; {s2:.0%} at {pre + d2:.1f} kV / {t2:g} s, {s3:.0%} at {pre + d3:.1f} kV / {t3:g} s")
 if A.granada_dv is not None:                                       # sec 78: Granada (event 3) by its relay ([CA] p.90-93: instantaneous OV)

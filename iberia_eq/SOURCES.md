@@ -489,6 +489,17 @@ paths. To be re-checked against Fig 2-55 (Spain–France exchange, p.~64) and Fi
   [FR] is the reference (AGENTS.md §1).
 - Replaces the earlier 270 MW over 57 s ([CA] p.88 less 2a/2b, §12.1) in the v6 cascade cases.
 
+### 12.1c Events 1 / 2a / 2b: forced part and the LV-PV share (S31 sec 84, 2026-12-02, agent: claude-main) — **exact (FR), used**
+- [FR] p.122: 12:32:00–12:32:57 net load increase ≈ 317 MW in the distribution grids (event 1) and ≈ 208 MW wind/solar
+  > 1 MW, fast change of operating point or disconnection "due to unknown reasons" (events 2a/2b); data quality "does not
+  allow for a precise determination"; Table 3-1 ≈ 525 MW for 12:32:00–12:32:57.
+- [FR] p.289 (Fig 4-80): disconnected LV-connected PV rose by ≈ 77 MW (≈ 231 − 154) over 12:32:00–12:32:57: "partially"
+  explains event 1; p.293: the share "is not possible to precisely determine".
+- Used: the forced ramp (`--dg`, PSCAD DGR) carries 525 − 77 = **448 MW** [inf: split]; the rooftop-PV band (voltage
+  dependent, build_v2 / rms_replay) carries the LV-PV part, band chosen so the PV tripped by r 57 ≈ 70–77 MW
+  (twin `--pv-dv 9 21`: 69 MW at r 57). Runs: `--dg 456` (= 525 − 69). Before sec 84 the forced 525 MW and the band
+  (+7..+19 kV, 220 MW by r 57) were both active: ≈ 745 MW in the minute, 220 MW above [FR].
+
 ### 12.2 Trip mechanism at the collector substations — **adds**
 - [CA] p.90–93, Granada (event 3): instantaneous overvoltage protection on the 220 kV side of the 400/220 kV
   autotransformer of the common evacuation infrastructure (ICE). Setting 70 V × 2,000 × √3 = 242.5 kV (110 %).
