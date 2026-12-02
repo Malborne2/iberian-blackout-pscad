@@ -4155,7 +4155,15 @@ band `--pv-dv 9 21` (69 MW tripped by r 57; 456 + 69 = 525). The band numbers ar
 - **Post-separation runaway is physics, not a second bug** (e1_ref, Morocco fix in): tie opens at r 80.16 (one slip) with
   3.65 GW import -> f falls, pumps and LFDD shed load -> WAN 448 -> 508 kV -> the +60 kV aggregate stage trips ~8 GW at
   80.64-81.08 -> 577 kV. Mechanism right, 1.2 s early: the report separates after two slips at 81.4. Stage C goes to PSCAD.
-- CMA c6 (cascade block 76-80.2 on the e1a prefix, 12 workers, `--extra`, SCORE_WT 3 / KEY 0.5 / RMAX 80.2): running.
+- CMA c6 (cascade block 76-80.2 on the e1a prefix, 12 workers, `--extra`, SCORE_WT 3 / KEY 0.5 / RMAX 80.2): best
+  c6_g17_10 4.45: L 0.20 GW, 90 deg 79.90, f < 49.5 80.27, but voltage 77-79.6 sags (text maximum 78 s -5.1 kV) and
+  Sevilla / Cádiz / Málaga / Cuenca trip ~1 s late: the aggregate stages cannot lift it.
+- CMA c7 (`cma_cascade.py --krt`: 13th lever, post-76 Q-hold multiplier, log 100-3000): **c7_g21_03 3.82** (V 2.82 kV,
+  T 0.17 s, L 0.48 GW): agg 20.00:0.1192:3.757 / 28.00:0.25:1.292 / 54.82:0.6308:0.359, nuclear UF 47.914 / 46.457 /
+  46.457, ramp 3.31 s, **kiq-rt 132** (was 800); 90 deg 79.68 (79.62), f < 49.5 80.17 (80.18), text maxima +1.6 / -2.5,
+  Carmona 76-79.6 -4.6 kV mean; named trips 76.39-78.29 (report 76.44-78.95: the middle group clusters at 78.15-78.29).
+  Figure `python iberia_eq/rms/vfit_fig.py c5_g09_09 c7_g21_03` -> `iberia_eq/pscad/figs/vfit_twin.png`. c8 (sigma 0.12
+  from c7) running. v14 stage-C spec: a52-> c7 block (v14c_c7, Krt1 131).
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

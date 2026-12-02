@@ -16,9 +16,11 @@ H = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--workers", type=int, default=16); ap.add_argument("--gens", type=int, default=20)
 ap.add_argument("--base-env", default="GRA=13.0"); ap.add_argument("--sigma", type=float, default=0.25)
 ap.add_argument("--extra", default="", help="sec 84: extra em3.sh options for the prefix, e.g. '--dg 456 --pv-dv 9 21'")
+ap.add_argument("--krt", action="store_true", help="sec 84: 13th lever, post-76 Q-hold gain multiplier --kiq-rt 100-3000 (log)")
 ap.add_argument("--x0", default="", help="comma list of the 11 start values (default: g1_14 + remainder at +52 kV)"); a = ap.parse_args()
 B = np.array([(20, 30), (0.05, 0.25), (0.5, 4.0), (28, 40), (0.05, 0.25), (0.1, 1.5), (40, 60), (0.1, 0.6), (47.5, 48.0), (46.0, 47.6), (1.0, 4.0), (0.0, 2.5)], float)   # G1/G3 to 46.0 ([CA]: a unit at 46.15 Hz; c2)
 X0 = np.array([24, 0.15, 2.3, 30, 0.15, 1.0, 52, 0.3, 47.79, 47.5, 2.5, 0.0])            # g1_14 stages + remainder at +52 kV (n3_52)
+if a.krt: B = np.vstack([B, [np.log(100.0), np.log(3000.0)]]); X0 = np.r_[X0, np.log(800.0)]       # sec 84: log-scaled
 if a.x0: X0 = np.array([float(v) for v in a.x0.split(',')])
 Z = "A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA"
 Q = os.path.join(H, "sweep", f"cmaq_{a.name}"); os.makedirs(Q, exist_ok=True); LOG = os.path.join(H, "sweep", f"cma_{a.name}.log")
@@ -26,7 +28,8 @@ def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + 
 def args_of(x):
     s1, s2 = x[1], x[4]; s3 = max(0.0, 1.0 - s1 - s2)
     return (f"--agg {Z}:{x[0]:.2f}:{s1:.4f}:{x[2]:.3f} {Z}:{x[3]:.2f}:{s2:.4f}:{x[5]:.3f} {Z}:{x[6]:.2f}:{s3:.4f}:{x[7]:.3f} "
-            f"--nuc-uf 47.5:0.2:G2={x[8]:.3f},G1={x[9]:.3f},G3={x[9]:.3f} --kiq-rt-ramp {x[10]:.2f}" + (f" --oos-delay {x[11]:.2f}" if len(x) > 11 else ""))
+            f"--nuc-uf 47.5:0.2:G2={x[8]:.3f},G1={x[9]:.3f},G3={x[9]:.3f} --kiq-rt-ramp {x[10]:.2f}" + (f" --oos-delay {x[11]:.2f}" if len(x) > 11 else "")
+            + (f" --kiq-rt {np.exp(x[12]):.0f}" if len(x) > 12 else ""))
 # ---- workers
 env = dict(os.environ); [env.__setitem__(*kv.split("=", 1)) for kv in a.base_env.split()]
 procs = []
