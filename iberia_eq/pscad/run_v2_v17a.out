@@ -136,3 +136,10 @@ health: t = 3.65 s, machine frequency spread 0.0 mHz
 health: t = 3.98 s, machine frequency spread 0.0 mHz
 health: t = 4.32 s, machine frequency spread 0.0 mHz
 [  844 s wall] simulated 4.32 s
+health: t = 4.62 s, machine frequency spread 0.0 mHz
+balance at t = 4.86 s (pre-release, 19 units): OK
+health: t = 4.91 s, machine frequency spread 0.0 mHz
+health: t = 5.18 s, machine frequency spread 2.7 mHz
+[ 1026 s wall] simulated 5.18 s
+health: t = 5.45 s, machine frequency spread 6.5 mHz
+health: t = 5.74 s, machine frequency spread 8.5 mHz

@@ -54,3 +54,5 @@ SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '799', 'IRmp': '0.25
 C:\PSCAD_work\v14c_o150\v2.pscx: master:compare X 120 -> 150 on 2
 
 15:31:20 launched v14c_o150c (attempt 1): --from C:\PSCAD_work\v2_runs\v14b\v14b.snp --dur 96.5
+16:34:03 v14c_o150c done
+16:34:03 v14c_o150: c done

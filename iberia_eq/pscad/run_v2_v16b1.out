@@ -124,3 +124,9 @@ health: t = 12.53 s, machine frequency spread 11.7 mHz
 health: t = 12.86 s, machine frequency spread 6.4 mHz
 health: t = 13.20 s, machine frequency spread 7.2 mHz
 [  364 s wall] simulated 13.20 s
+health: t = 13.52 s, machine frequency spread 8.1 mHz
+health: t = 13.82 s, machine frequency spread 9.3 mHz
+health: t = 14.11 s, machine frequency spread 11.6 mHz
+[  549 s wall] simulated 14.11 s
+health: t = 14.34 s, machine frequency spread 12.5 mHz
+health: t = 14.64 s, machine frequency spread 12.9 mHz

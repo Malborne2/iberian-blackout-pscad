@@ -51,3 +51,5 @@ SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Krt1': '799', 'IRmp': '0.25
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '799', 'IRmp': '0.2500'}
 
 15:31:20 launched v14c_a52c (attempt 1): --from C:\PSCAD_work\v2_runs\v14b\v14b.snp --dur 96.5
+16:34:36 v14c_a52c done
+16:34:36 v14c_a52: c done
