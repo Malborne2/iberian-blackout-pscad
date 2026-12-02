@@ -171,3 +171,262 @@ health: t = 19.41 s, machine frequency spread 8.9 mHz
 health: t = 19.55 s, machine frequency spread 9.3 mHz
 health: t = 19.71 s, machine frequency spread 9.6 mHz
 health: t = 19.87 s, machine frequency spread 8.1 mHz
+health: t = 20.03 s, machine frequency spread 7.5 mHz
+[ 2768 s wall] simulated 20.03 s
+health: t = 20.21 s, machine frequency spread 6.8 mHz
+health: t = 20.37 s, machine frequency spread 6.6 mHz
+health: t = 20.51 s, machine frequency spread 7.3 mHz
+health: t = 20.69 s, machine frequency spread 6.7 mHz
+health: t = 20.85 s, machine frequency spread 5.1 mHz
+health: t = 21.02 s, machine frequency spread 4.8 mHz
+[ 3122 s wall] simulated 21.02 s
+health: t = 21.20 s, machine frequency spread 3.0 mHz
+health: t = 21.36 s, machine frequency spread 3.2 mHz
+health: t = 21.54 s, machine frequency spread 4.1 mHz
+health: t = 21.71 s, machine frequency spread 6.2 mHz
+health: t = 21.87 s, machine frequency spread 8.0 mHz
+health: t = 22.05 s, machine frequency spread 9.2 mHz
+[ 3486 s wall] simulated 22.05 s
+health: t = 22.22 s, machine frequency spread 10.8 mHz
+health: t = 22.40 s, machine frequency spread 9.8 mHz
+health: t = 22.56 s, machine frequency spread 8.8 mHz
+health: t = 22.73 s, machine frequency spread 7.6 mHz
+health: t = 22.91 s, machine frequency spread 7.6 mHz
+health: t = 23.05 s, machine frequency spread 6.9 mHz
+[ 3840 s wall] simulated 23.05 s
+health: t = 23.21 s, machine frequency spread 5.6 mHz
+health: t = 23.39 s, machine frequency spread 4.0 mHz
+health: t = 23.57 s, machine frequency spread 3.4 mHz
+health: t = 23.73 s, machine frequency spread 2.8 mHz
+health: t = 23.90 s, machine frequency spread 5.1 mHz
+health: t = 24.08 s, machine frequency spread 6.2 mHz
+[ 4204 s wall] simulated 24.08 s
+health: t = 24.24 s, machine frequency spread 7.6 mHz
+health: t = 24.41 s, machine frequency spread 8.7 mHz
+health: t = 24.59 s, machine frequency spread 8.9 mHz
+health: t = 24.77 s, machine frequency spread 7.8 mHz
+health: t = 24.93 s, machine frequency spread 7.7 mHz
+health: t = 25.10 s, machine frequency spread 6.6 mHz
+[ 4568 s wall] simulated 25.10 s
+health: t = 25.28 s, machine frequency spread 5.9 mHz
+health: t = 25.44 s, machine frequency spread 5.2 mHz
+health: t = 25.58 s, machine frequency spread 4.5 mHz
+health: t = 25.76 s, machine frequency spread 4.2 mHz
+health: t = 25.93 s, machine frequency spread 5.3 mHz
+health: t = 26.09 s, machine frequency spread 4.6 mHz
+[ 4922 s wall] simulated 26.09 s
+health: t = 26.27 s, machine frequency spread 3.8 mHz
+health: t = 26.45 s, machine frequency spread 3.3 mHz
+health: t = 26.61 s, machine frequency spread 3.0 mHz
+health: t = 26.78 s, machine frequency spread 3.1 mHz
+health: t = 26.96 s, machine frequency spread 4.3 mHz
+health: t = 27.14 s, machine frequency spread 5.3 mHz
+[ 5286 s wall] simulated 27.14 s
+health: t = 27.30 s, machine frequency spread 5.5 mHz
+health: t = 27.47 s, machine frequency spread 5.9 mHz
+health: t = 27.65 s, machine frequency spread 5.3 mHz
+health: t = 27.82 s, machine frequency spread 5.9 mHz
+health: t = 27.98 s, machine frequency spread 5.0 mHz
+health: t = 28.13 s, machine frequency spread 4.3 mHz
+[ 5640 s wall] simulated 28.13 s
+health: t = 28.30 s, machine frequency spread 3.6 mHz
+health: t = 28.46 s, machine frequency spread 2.9 mHz
+health: t = 28.64 s, machine frequency spread 1.9 mHz
+health: t = 28.82 s, machine frequency spread 1.3 mHz
+health: t = 28.98 s, machine frequency spread 1.6 mHz
+health: t = 29.15 s, machine frequency spread 2.5 mHz
+[ 6004 s wall] simulated 29.15 s
+health: t = 29.33 s, machine frequency spread 2.8 mHz
+health: t = 29.49 s, machine frequency spread 3.6 mHz
+health: t = 29.66 s, machine frequency spread 4.8 mHz
+health: t = 29.84 s, machine frequency spread 6.0 mHz
+health: t = 30.02 s, machine frequency spread 6.2 mHz
+[ 6308 s wall] simulated 30.02 s
+health: t = 30.18 s, machine frequency spread 7.3 mHz
+health: t = 30.35 s, machine frequency spread 5.5 mHz
+health: t = 30.53 s, machine frequency spread 4.8 mHz
+health: t = 30.67 s, machine frequency spread 4.5 mHz
+health: t = 30.83 s, machine frequency spread 3.6 mHz
+health: t = 31.01 s, machine frequency spread 3.2 mHz
+[ 6661 s wall] simulated 31.01 s
+health: t = 31.18 s, machine frequency spread 4.4 mHz
+health: t = 31.34 s, machine frequency spread 3.3 mHz
+health: t = 31.52 s, machine frequency spread 2.3 mHz
+health: t = 31.70 s, machine frequency spread 2.5 mHz
+health: t = 31.86 s, machine frequency spread 2.5 mHz
+health: t = 32.03 s, machine frequency spread 2.1 mHz
+[ 7025 s wall] simulated 32.03 s
+health: t = 32.21 s, machine frequency spread 3.6 mHz
+health: t = 32.37 s, machine frequency spread 4.6 mHz
+health: t = 32.54 s, machine frequency spread 4.8 mHz
+health: t = 32.72 s, machine frequency spread 4.3 mHz
+health: t = 32.88 s, machine frequency spread 3.8 mHz
+health: t = 33.05 s, machine frequency spread 2.9 mHz
+[ 7390 s wall] simulated 33.05 s
+health: t = 33.20 s, machine frequency spread 3.0 mHz
+health: t = 33.38 s, machine frequency spread 3.1 mHz
+health: t = 33.53 s, machine frequency spread 2.5 mHz
+health: t = 33.71 s, machine frequency spread 2.2 mHz
+health: t = 33.89 s, machine frequency spread 2.2 mHz
+health: t = 34.05 s, machine frequency spread 1.6 mHz
+[ 7744 s wall] simulated 34.05 s
+health: t = 34.22 s, machine frequency spread 2.4 mHz
+health: t = 34.40 s, machine frequency spread 3.3 mHz
+health: t = 34.56 s, machine frequency spread 4.0 mHz
+health: t = 34.73 s, machine frequency spread 3.8 mHz
+health: t = 34.91 s, machine frequency spread 4.0 mHz
+health: t = 35.09 s, machine frequency spread 4.6 mHz
+[ 8108 s wall] simulated 35.09 s
+health: t = 35.25 s, machine frequency spread 3.9 mHz
+health: t = 35.42 s, machine frequency spread 4.4 mHz
+health: t = 35.58 s, machine frequency spread 4.3 mHz
+health: t = 35.73 s, machine frequency spread 3.7 mHz
+health: t = 35.90 s, machine frequency spread 3.4 mHz
+health: t = 36.08 s, machine frequency spread 4.8 mHz
+[ 8461 s wall] simulated 36.08 s
+health: t = 36.26 s, machine frequency spread 5.7 mHz
+health: t = 36.43 s, machine frequency spread 5.4 mHz
+health: t = 36.61 s, machine frequency spread 5.0 mHz
+health: t = 36.78 s, machine frequency spread 3.1 mHz
+health: t = 36.96 s, machine frequency spread 3.6 mHz
+health: t = 37.13 s, machine frequency spread 4.4 mHz
+[ 8826 s wall] simulated 37.13 s
+health: t = 37.30 s, machine frequency spread 3.6 mHz
+health: t = 37.47 s, machine frequency spread 2.7 mHz
+health: t = 37.65 s, machine frequency spread 2.9 mHz
+health: t = 37.82 s, machine frequency spread 3.4 mHz
+health: t = 38.00 s, machine frequency spread 3.2 mHz
+health: t = 38.17 s, machine frequency spread 3.3 mHz
+[ 9190 s wall] simulated 38.17 s
+health: t = 38.32 s, machine frequency spread 3.0 mHz
+health: t = 38.48 s, machine frequency spread 2.7 mHz
+health: t = 38.66 s, machine frequency spread 2.5 mHz
+health: t = 38.83 s, machine frequency spread 2.2 mHz
+health: t = 39.01 s, machine frequency spread 3.1 mHz
+[ 9483 s wall] simulated 39.01 s
+health: t = 39.18 s, machine frequency spread 3.1 mHz
+health: t = 39.34 s, machine frequency spread 2.7 mHz
+health: t = 39.52 s, machine frequency spread 3.1 mHz
+health: t = 39.70 s, machine frequency spread 4.5 mHz
+health: t = 39.87 s, machine frequency spread 5.1 mHz
+health: t = 40.05 s, machine frequency spread 3.4 mHz
+[ 9847 s wall] simulated 40.05 s
+health: t = 40.21 s, machine frequency spread 3.1 mHz
+health: t = 40.38 s, machine frequency spread 3.9 mHz
+health: t = 40.56 s, machine frequency spread 2.8 mHz
+health: t = 40.88 s, machine frequency spread 3.4 mHz
+health: t = 41.05 s, machine frequency spread 3.7 mHz
+[10201 s wall] simulated 41.05 s
+health: t = 41.22 s, machine frequency spread 3.7 mHz
+health: t = 41.39 s, machine frequency spread 3.4 mHz
+health: t = 41.57 s, machine frequency spread 3.8 mHz
+health: t = 41.74 s, machine frequency spread 3.3 mHz
+health: t = 41.90 s, machine frequency spread 4.1 mHz
+health: t = 42.08 s, machine frequency spread 2.2 mHz
+[10565 s wall] simulated 42.08 s
+health: t = 42.26 s, machine frequency spread 4.1 mHz
+health: t = 42.43 s, machine frequency spread 2.7 mHz
+health: t = 42.61 s, machine frequency spread 2.9 mHz
+health: t = 42.77 s, machine frequency spread 3.2 mHz
+health: t = 42.94 s, machine frequency spread 2.6 mHz
+health: t = 43.12 s, machine frequency spread 3.9 mHz
+[10930 s wall] simulated 43.12 s
+health: t = 43.26 s, machine frequency spread 2.4 mHz
+health: t = 43.44 s, machine frequency spread 3.3 mHz
+health: t = 43.62 s, machine frequency spread 2.7 mHz
+health: t = 43.77 s, machine frequency spread 3.7 mHz
+health: t = 43.95 s, machine frequency spread 3.4 mHz
+health: t = 44.13 s, machine frequency spread 3.0 mHz
+[11284 s wall] simulated 44.13 s
+health: t = 44.30 s, machine frequency spread 2.0 mHz
+health: t = 44.48 s, machine frequency spread 2.7 mHz
+health: t = 44.66 s, machine frequency spread 3.3 mHz
+health: t = 44.83 s, machine frequency spread 3.3 mHz
+health: t = 45.01 s, machine frequency spread 2.1 mHz
+[11587 s wall] simulated 45.01 s
+health: t = 45.18 s, machine frequency spread 2.8 mHz
+health: t = 45.34 s, machine frequency spread 3.3 mHz
+health: t = 45.52 s, machine frequency spread 2.7 mHz
+health: t = 45.70 s, machine frequency spread 2.4 mHz
+health: t = 45.84 s, machine frequency spread 3.0 mHz
+health: t = 46.02 s, machine frequency spread 5.0 mHz
+[11941 s wall] simulated 46.02 s
+health: t = 46.17 s, machine frequency spread 4.6 mHz
+health: t = 46.35 s, machine frequency spread 3.6 mHz
+health: t = 46.53 s, machine frequency spread 4.3 mHz
+RUN FAILED: EMTDC: ['stopped unexpectedly'] status code ? []
+  error: The simulation process for 'v2' has stopped unexpectedly.
+Please review runtime messages for details.
+EMTDC OUTPUT (tail):
+:        SS#  1   Br# 1122
+Voltage chatter:        SS#  1 Node#  179
+Diode:      Safety off: SS#  1   Br# 1306
+Voltage chatter:        SS#  1 Node#  146
+Diode:      Safety off: SS#  1   Br# 1039
+Diode:      Safety off: SS#  1   Br#  898
+Voltage chatter:        SS#  1 Node#  140
+Voltage chatter:        SS#  1 Node#   88
+Diode:      Safety off: SS#  1   Br#  970
+Current chatter:        SS#  1   Br#  962
+Voltage chatter:        SS#  1 Node#  129
+Voltage chatter:        SS#  1 Node#  165
+GTO:        Safety off: SS#  1   Br#  992
+Diode:      Safety off: SS#  1   Br# 1111
+Current chatter:        SS#  1   Br#  893
+Current chatter:        SS#  1   Br#  887
+Diode:      Safety off: SS#  1   Br# 1111 (Multiple)
+Current chatter:        SS#  1   Br# 1286
+Current chatter:        SS#  1   Br# 1194
+Voltage chatter:        SS#  1 Node#  115
+Voltage chatter:        SS#  1 Node#  104
+Voltage chatter:        SS#  1 Node#   90
+Voltage chatter:        SS#  1 Node#  114
+Current chatter:        SS#  1   Br# 1127
+Diode:      Safety off: SS#  1   Br#  895
+Current chatter:        SS#  1   Br#  589
+GTO:        Safety off: SS#  1   Br# 1013
+Current chatter:        SS#  1   Br#  965
+Diode:      Safety off: SS#  1   Br#  994 (Multiple)
+Current chatter:        SS#  1   Br# 1088
+Diode:      Safety off: SS#  1   Br# 1186 (Multiple)
+GTO:        Safety off: SS#  1   Br#  992 (Multiple)
+Current chatter:        SS#  1   Br# 1160
+Current chatter:        SS#  1   Br# 1187
+Diode:      Safety off: SS#  1   Br# 1309
+Diode:      Safety off: SS#  1   Br# 1162 (Multiple)
+Current chatter:        SS#  1   Br# 1243
+Diode:      Safety off: SS#  1   Br# 1105
+Diode:      Safety off: SS#  1   Br# 1303
+Voltage chatter:        SS#  1 Node#   87
+Diode:      Safety off: SS#  1   Br#  961
+Voltage chatter:        SS#  1 Node#  163
+Current chatter:        SS#  1   Br#  621
+Current chatter:        SS#  1   Br#  906
+Current chatter:        SS#  1   Br# 1169
+Current chatter:        SS#  1   Br# 1142
+Diode:      Safety off: SS#  1   Br#  952
+Voltage chatter:        SS#  1 Node#   56
+Current chatter:        SS#  1   Br# 1154
+Voltage chatter:        SS#  1 Node#  103
+Diode:      Safety off: SS#  1   Br#  997
+Diode:      Safety off: SS#  1   Br# 1060
+Voltage chatter:        SS#  1 Node#  117
+Current chatter:        SS#  1   Br#  602
+Voltage chatter:        SS#  1 Node#  171
+Current chatter:        SS#  1   Br# 1178
+Diode:      Safety off: SS#  1   Br# 1096
+Diode:      Safety off: SS#  1   Br#  892 (Multiple)
+Diode:      Safety off: SS#  1   Br# 1069
+Diode:      Safety off: SS#  1   Br# 1066
+Current chatter:        SS#  1   Br# 1091
+Current chatter:        SS#  1   Br#  882
+Diode:      Safety off: SS#  1   Br# 1228 (Multiple)
+Diode:      Safety off: SS#  1   Br# 1069 (Multiple)
+Current chatter:        SS#  1   Br# 1184
+Diode:      Safety off: SS#  1   Br# 1234 (Multiple)
+Current chatter:        SS#  1   Br#  619
+The simulation process for 'v2' has stopped unexpectedly.
+Please review runtime messages for details.
+
+outputs of the failed run copied to C:\PSCAD_work\v2_runs\v17b1
+stage: quit (limit 120 s)

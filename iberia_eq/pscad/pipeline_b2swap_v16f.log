@@ -1,1 +1,3 @@
 17:40:40 waiting: c10, v16b1 snapshot, v16 B2 launch
+20:15:40 stopped build_rt.py 32416
+20:16:45 v16 B2 + C replaced by v16f (c10_g15_03 block: agg1=23.68:0.1092:2.947 agg2=28.50:0.2213:1.360 agg3=53.93:0.219 nuc=47.884:46.718:46.718 krt=120:2.34) on cpu 4

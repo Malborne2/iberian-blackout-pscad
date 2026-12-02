@@ -18,3 +18,91 @@ RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 0.0; dg 4
 driver shape from Fig 3-5: export 4182 -> 3197 MW by r 57; share at r 10/20/30/40/50: 0.06 / 0.14 / 0.47 / 0.75 / 0.81
 rooftop PV: on, 667 MW on 13 buses, band +9..+21 kV
 cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+fork at r 50: 38 state objects saved
+event at 91.430 s: frbrk open 
+event at 92.540 s: trip G2 Cat nuclear A 
+event at 92.760 s: trip G3 Cat nuclear B 
+event at 92.890 s: trip G1 Almaraz II 
+variant c10_g00_02 done
+event at 91.850 s: frbrk open 
+event at 92.940 s: trip G2 Cat nuclear A 
+event at 93.110 s: trip G3 Cat nuclear B 
+event at 93.190 s: trip G1 Almaraz II 
+variant c10_g01_02 done
+event at 94.010 s: frbrk open 
+event at 95.030 s: trip G2 Cat nuclear A 
+event at 95.230 s: trip G3 Cat nuclear B 
+event at 95.320 s: trip G1 Almaraz II 
+variant c10_g02_02 done
+event at 92.170 s: frbrk open 
+event at 93.310 s: trip G2 Cat nuclear A 
+event at 93.490 s: trip G3 Cat nuclear B 
+event at 93.550 s: trip G1 Almaraz II 
+variant c10_g03_02 done
+event at 91.920 s: frbrk open 
+event at 92.970 s: hvdc off 
+event at 93.560 s: trip G1 Almaraz II 
+variant c10_g04_02 done
+event at 91.300 s: frbrk open 
+event at 91.970 s: hvdc off 
+event at 92.480 s: trip G1 Almaraz II 
+variant c10_g05_02 done
+event at 91.110 s: frbrk open 
+event at 92.030 s: hvdc off 
+event at 92.410 s: trip G1 Almaraz II 
+variant c10_g06_02 done
+event at 92.050 s: frbrk open 
+event at 92.970 s: trip G2 Cat nuclear A 
+event at 93.230 s: trip G3 Cat nuclear B 
+event at 93.310 s: trip G1 Almaraz II 
+variant c10_g07_02 done
+event at 92.650 s: frbrk open 
+event at 93.680 s: trip G2 Cat nuclear A 
+event at 93.950 s: trip G3 Cat nuclear B 
+event at 94.030 s: trip G1 Almaraz II 
+variant c10_g08_02 done
+event at 91.340 s: frbrk open 
+event at 92.620 s: trip G2 Cat nuclear A 
+event at 92.820 s: trip G3 Cat nuclear B 
+event at 92.860 s: trip G1 Almaraz II 
+variant c10_g09_02 done
+event at 92.060 s: frbrk open 
+event at 93.090 s: trip G2 Cat nuclear A 
+event at 93.290 s: trip G3 Cat nuclear B 
+event at 93.350 s: trip G1 Almaraz II 
+variant c10_g10_02 done
+event at 92.910 s: frbrk open 
+event at 93.810 s: trip G2 Cat nuclear A 
+event at 94.030 s: trip G3 Cat nuclear B 
+event at 94.100 s: trip G1 Almaraz II 
+variant c10_g11_02 done
+event at 93.760 s: frbrk open 
+event at 94.570 s: trip G2 Cat nuclear A 
+event at 94.810 s: trip G3 Cat nuclear B 
+event at 94.900 s: trip G1 Almaraz II 
+variant c10_g12_02 done
+event at 92.250 s: frbrk open 
+event at 93.460 s: trip G2 Cat nuclear A 
+event at 93.670 s: trip G3 Cat nuclear B 
+event at 93.740 s: trip G1 Almaraz II 
+variant c10_g13_02 done
+event at 92.610 s: frbrk open 
+event at 93.620 s: trip G2 Cat nuclear A 
+event at 93.810 s: trip G3 Cat nuclear B 
+event at 93.870 s: trip G1 Almaraz II 
+variant c10_g14_02 done
+event at 91.830 s: frbrk open 
+event at 93.060 s: trip G2 Cat nuclear A 
+event at 93.260 s: trip G3 Cat nuclear B 
+event at 93.370 s: trip G1 Almaraz II 
+variant c10_g15_02 done
+event at 92.470 s: frbrk open 
+event at 93.390 s: trip G2 Cat nuclear A 
+event at 93.660 s: trip G3 Cat nuclear B 
+event at 93.740 s: trip G1 Almaraz II 
+variant c10_g16_02 done
+event at 91.770 s: frbrk open 
+event at 92.820 s: trip G2 Cat nuclear A 
+event at 93.050 s: trip G3 Cat nuclear B 
+event at 93.140 s: trip G1 Almaraz II 
+variant c10_g17_02 done

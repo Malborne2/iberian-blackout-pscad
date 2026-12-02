@@ -4346,6 +4346,21 @@ aggregates before r 76 and drives 4a to r 73. So the c7 / c9 blocks are only val
   batches re-queued on v16f / v17f with c10 (`pipeline_stagec.py --cma c10 --pre-from`; the duplicate cb variant replaced by
   DRS beat 150 deg).
 
+### 92. c10 result, v16 -> v16f swap, orphan solvers, stage-1 bracket (2026-12-02, agent: claude-main)
+
+- **CMA c10** (fork r 50, 19:12): best **c10_g15_03, score 3.82**: agg 23.68:0.1092:2.947 / 28.50:0.2213:1.360 / 53.93:0.6695:0.219,
+  nuclear UF 47.884 / 46.718 / 46.718, ramp 2.34 s, kiq-rt 120. Carmona +0.5/0.7, -0.7/1.0, -0.7/1.2, -2.3/5.5 kV; text maxima
+  +0.1 / -0.0; 4a 76.25 (76.44), Granada 57.44 (57.22), 90 deg 79.62 (79.62), f < 49.5 80.19 (80.18), L 0.82 GW. Higher than
+  c9's 3.55 because c9's score relied on the fork artefact (sec 91); c10 is the consistent block.
+- **v16 B1** (relaunch, sec 89) done 20:15: watcher within 2.3 kV drift of twin e1a_full to r 54. pipeline_b2swap stopped v16's B2
+  and launched **v16f** (B2 + C from v16b1.snp with the c10 block, core 4) at 20:16.
+- **Orphan solvers:** the swap's stop-by-path (psutil) failed twice: v17's old B1 solver had kept running on core 0 since the 16:55
+  swap (sharing the core with v17e, which reached only r 45 by 20:15), v16's old B2 solver was still on core 4. Both stopped by PID
+  at 20:17. pipeline_b2swap now stops solvers with run_v2.py's CIM query (ExecutablePath); the v17e swap relaunched with it.
+- Watchers (tracked): v16fb (twin c10_g15_03), v17eb1 (twin e2b_full); sentinel re-armed.
+- **Stage-1 bracket** on the free fast cores (20:18): v16g (+22 kV) core 2, v16h (+26 kV) core 6, B2 + C from v16b1.snp
+  (`make_stagec.py --base v16 --from b2 --through --spec stageb2_v16_bracket.txt --pre-from v16`).
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

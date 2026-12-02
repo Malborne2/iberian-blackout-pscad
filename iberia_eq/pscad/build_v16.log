@@ -408,3 +408,5 @@ SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.010954'}
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.010954'}
 
 17:31:25 launched v16b1 (attempt 1): --from C:\PSCAD_work\v2_runs\v16a\v16a.snp --dur 67.05 --snap 67.0
+20:15:17 v16b1 done
+20:15:17 launched v16b (attempt 1): --from C:\PSCAD_work\v2_runs\v16b1\v16b1.snp --dur 88.05 --snap 88.0

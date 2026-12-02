@@ -1,0 +1,2 @@
+20:17:54 watch v16fb (C:\PSCAD_work\v16f\v2.gf81_x86); 19 expectations: trip:R1_Granada:57.44:0.75; trip:R2_Badajoz4a:76.25:0.75; trip:R3_Badajoz4b:76.54:0.75; trip:R4_Badajoz5b1:76.74:0.75; trip:R6_Sevilla:78.02:0.75; trip:R11_Cuenca:78.11:0.75; trip:R7_BadajozTS3:78.14:0.75; trip:R8_Caceres:78.14:0.75; trip:R9_Cadiz:78.15:0.75; trip:R5_Segovia:78.15:0.75; trip:R10_Malaga:78.15:0.75; twinv:WAN:4.0; twinv:BAD_TS:4.0; twinv:CAC:4.0; twinv:GRA:4.0; twinv:SCE:4.0; f:49.5:80.19:0.75; f:49.0:80.59:0.75; f:48.0:81.00:0.75
+20:18:24 r 55.37:  | pending 19

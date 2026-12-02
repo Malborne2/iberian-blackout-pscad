@@ -37,11 +37,12 @@ for p in psutil.process_iter(["name", "cmdline"]):
             p.kill(); log(f"stopped {a.parent} {p.pid}")
     except Exception: pass
 time.sleep(5)
-exe = rf"c:\pscad_work\{a.base}\v2.gf81_x86\v2.exe"
-for p in psutil.process_iter(["exe"]):
-    try:
-        if (p.info["exe"] or "").lower() == exe: p.kill(); log(f"stopped solver {p.pid}")
-    except Exception: pass
+exe = "C:\\PSCAD_work\\" + a.base + "\\v2.gf81_x86\\v2.exe"           # sec 92: psutil missed the solver twice; run_v2.py's CIM query
+for _ in range(3):
+    r_ = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name='v2.exe'\" | ? { $_.ExecutablePath -eq '"
+                         + exe + "' } | % { Stop-Process -Id $_.ProcessId -Force; $_.ProcessId }"], capture_output=True, text=True)
+    if r_.stdout.strip(): log(f"stopped solver {r_.stdout.strip()}")
+    time.sleep(5)
 time.sleep(60)
 sp = os.path.join(HERE, f"stageb2_{a.new}.txt")
 open(sp, "w", encoding="utf-8").write(f"# S31 sec 91: {a.new} = {a.base} from r 55 with the {m.group(1)} block\n{a.new} | {cb}\n")

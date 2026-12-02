@@ -1,0 +1,3 @@
+# S31 sec 92: v16 from r 55 with the c10 block, stage-1 threshold bracketed (c10: +23.68 kV); v16f carries c10 itself
+v16g | agg1=22.00:0.1092:2.947 agg2=28.50:0.2213:1.360 agg3=53.93:0.219 nuc=47.884:46.718:46.718 krt=120:2.34
+v16h | agg1=26.00:0.1092:2.947 agg2=28.50:0.2213:1.360 agg3=53.93:0.219 nuc=47.884:46.718:46.718 krt=120:2.34
