@@ -4271,6 +4271,36 @@ e2b_full (final levers + c7 block) scored on the Carmona benchmark -> v17: if a 
 v17's B1 is replaced by v17e from v17a.snp (core 0), drift watcher on the B1 stage (twin e2b_full) -> CMA c9 (13 workers,
 --krt, RMAX 80.2, from c7_g21_03) -> scores -> npz clean-up.
 
+### 88. v14 stage-C variants analysed; next stage-C batches queued on v16 / v17 (2026-12-02, agent: claude-main)
+
+Runs (from v14b.snp, r 76; `python iberia_eq/pscad/cascade_events.py <tag> --t0 12 --tw 1`, overlays
+`report_overlay.py <tag> --t0 12 --tw 1 --xlim 75 85` -> figs/overlay_v14c_c5c.png, overlay_v14c_c7c.png):
+
+| run | 4a | last named | aggregates | M3 / MA / FR (sep.) | f < 49.5 / 49 / 48 | AC import peak | 400 kV max 80.5 / 81.5 |
+|---|---|---|---|---|---|---|---|
+| report | 76.44 | 78.95 | - | - / 80.47 / 81.40 | 80.18 / 80.60 / 82.04 | 4,609 | ~446 / ~446 |
+| v14c (build, s2a_f) | 77.26 | 78.87 | - | 78.18 / 80.64 / 80.32 | 80.33 / 80.74 / 82.28 | 4,716 | 471 / 533 |
+| v14c_c5 | 77.44 | 79.01 | 79.94-80.19 | 79.24 / 80.24 / 80.34 | 80.07 / 80.30 / 80.68 | 4,622 | 485 / 441 |
+| v14c_o150 | = c5 | = | = | FR 80.44 | 80.07 / 80.30 / 80.72 | 4,622 | 484 / 445 |
+| v14c_o170 | = c5 | = | = | FR 80.48 | 80.07 / 80.30 / 80.74 | 4,622 | 464 / 441 |
+| v14c_a52 | identical to c5 to the digit | | | | | | |
+| v14c_c7 | 79.91 | 80.32 | 79.76-83.58 | 80.29 / 81.34 / 81.31 | 81.12 / 81.54 / 81.96 | 4,661 | 471 / 503 |
+
+Findings:
+1. The one-crossing out-of-step angle cannot delay the separation: 120 / 150 / 170 deg -> 80.34 / 80.44 / 80.48 s (report
+   81.40). After 90 deg the angle runs through in one slip. The two-beat DRS (v16 / v17) is the right mechanism.
+2. Stage 3 (+52 / +60 kV) never trips in PSCAD (a52 = c5 to the digit; Vt3 1.161 / 1.181 pu applied): the twin's
+   post-separation voltage runaway does not occur in PSCAD. Instead the island swings hard (400 kV 380-500 kV) and the
+   frequency falls 1.4 s too fast (48 Hz at 80.68 vs 82.04).
+3. RES losses lag the report by ~1 s to r 79.9, then the stage-1/2 aggregates trip as a block and overshoot. v14's start
+   is 2-8 kV below the benchmark at r 76 (stage_check: Carmona -1.9, Badajoz -5.5, Cáceres -7.6): not an anchor.
+4. v14c_c7 was mis-specified, not a PSCAD finding: Krt multiplies the build's base Kiq; v14's G4/G5 base (0.0012) is 2.8x
+   below v16 / v17's (0.0033), so x 132 on v14 gave ~1/3 of the intended post-76 gain (4a 79.91). In v16 / v17, x 132 matches
+   the twin's absolute gain.
+**Next (queued, unattended):** `pipeline_stagec.py --bases v16` and `--bases v17e,v17` (cores 19-23, when the r 76 snapshot
+exists and <= 3 PSCAD runs are live): cascade block = CMA c9 best (else c7), x 400, x 800, DRS beat 160 deg, DRS return
+120 deg; the base's own stage C is the reference. make_stagec.py key `drs=d1:d2` (the 170 / 90 compares are unique in v16).
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

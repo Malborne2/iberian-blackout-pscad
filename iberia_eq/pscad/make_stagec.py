@@ -6,6 +6,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
                     base's stage-A value, read from build_<base>.log); share3 = 1 - share1 - share2 (twin cma_cascade form)
   nuc=G2:G1:G3      nuclear under-frequency [Hz] (P0 1045 / 660 / 1692 = G2 / G1 / G3 in the twin)
   oos=deg           out-of-step angle (live compare X, base 120)
+  drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
   krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
 Each variant: stage_variant.py --from c (restart from <base>b.snp at t 88 = r 76), one CPU each, in parallel.
 Values only (module parameters and live compares); the snapshot stays valid (skill P10.4).
@@ -32,6 +33,8 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         x, rp = (float(v) for v in P["krt"].split(":"))
         for p0 in ("570", "290", "320", "330"): sets.append(f"SyncUnit|P0={p0}.0|Krt1={x - 1:g},IRmp={1 / rp:.4f}")
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
+    if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)
+        d1_, d2_ = P["drs"].split(":"); live += [f"cmp:170={d1_}", f"cmp:90={d2_}"]
     cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", "c", "--name", name, "--cpu", cpus[k % len(cpus)]]
     for s in sets: cmd += ["--set", s]
     for s in live: cmd += ["--live", s]
