@@ -73,6 +73,7 @@ ap.add_argument("--variants", default="")                      # file of "tag|op
 ap.add_argument("--worker", default="w0")                       # S31 sec 82: worker id for --variants <directory>
 ap.add_argument("--dt-quiet", default="")                       # S31 sec 82: "dt:r0:r1" coarser step between report times r0 and r1 (quiet minute)
 ap.add_argument("--oos-delay", type=float, default=0.0)        # S31 sec 82: trip this many s after the first --oos crossing (two-beat DRS count, [FR] p.182-183; [inf])
+ap.add_argument("--ma-uf", type=float, default=49.4)           # S31 sec 83: Morocco tie UF threshold (Hz; 0 = never; [FR]: 49.4 Hz on the Moroccan side)
 ap.add_argument("--nuc-uf", default="")                         # S31 sec 78: "Hz:s" nuclear trips by under-frequency of their own rotor instead of the Table 3-1 times
                                                                # (CSN [EXT-5] p.6-7: shut down on minimum frequency at the reactor-cooling-pump busbars; set-point [inf])
 ap.add_argument("--hvdc-uv", default="")                        # S31 sec 78: "BUS:kV:s" HVDC block on under-voltage instead of 12:33:23.960 ([CA] p.54, p.105:
@@ -278,11 +279,11 @@ def cascade_step(x, t):
             uft[k_] = uft.get(k_, 0.0) + dt_ if f < thr else 0.0
             if uft[k_] >= 0.15: ufd.add(k_); mz[c_] = max(0.05, mz[c_] - fr); chg = True; casc.append((t, f"LFDD {c_} {thr} Hz {fr:+.3f}"))
     if "Morocco" in UN and ("MA",) not in ufd:
-        uft[("MA",)] = uft.get(("MA",), 0.0) + dt_ if f < 49.4 else 0.0
+        uft[("MA",)] = uft.get(("MA",), 0.0) + dt_ if f < a.ma_uf else 0.0
         if uft[("MA",)] >= 0.05:
-            ufd.add(("MA",)); sm.on[UN.index("Morocco")] = False; chg = True; casc.append((t, "Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]"))
-            for k, e in enumerate(sm.E):
-                if e["name"] == "Load MA": base_lm[k] = 0.0
+            ufd.add(("MA",)); chg = True; casc.append((t, f"Morocco tie open ({a.ma_uf:g} Hz): branch MA-B - MA opened, Morocco runs as its own island"))
+            sm.ma_open = True                                            # S31 sec 83: was "Morocco unit + load off" with the tie left in: the dead
+                                                                         # Moroccan nodes made the network matrix singular (WAN -60 kV artefact)
     if a.nuc_uf:                                                        # S31 sec 78: nuclear units on under-frequency of their own rotor
         fu0_, du_ = map(float, a.nuc_uf.split(":")[:2])                  # optional 3rd field "G2=47.8,G1=47.5" per-unit Hz (sec 81, [CA] phase 3: 47.79 Hz)
         fper_ = {kv_.split("=")[0]: float(kv_.split("=")[1]) for kv_ in a.nuc_uf.split(":")[2].split(",")} if len(a.nuc_uf.split(":")) > 2 else {}

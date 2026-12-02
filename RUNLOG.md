@@ -4117,6 +4117,18 @@ CMA-ES), each evaluation as cheap as possible.
   57.02). PSCAD GRA tracks the twin within +-0.6 kV to r 40 and lags it by 1.0-1.4 kV at r 50-57 (rise +13.3 vs +13.8 kV from
   its own pre-event value). Calibration: PSCAD Granada dV = twin dV - 0.5 kV. Watcher check `watch_v13g_gr2.log` (FAIL at r
   58.27: not tripped by 58.22) worked as intended.
+- **Twin Morocco-trip artefact found and fixed.** The twin's Morocco trip switched the Morocco unit and load off but left the
+  tie branch MA-B - MA in the network: the dead Moroccan nodes made the network matrix singular, and the south dropped 40-60 kV
+  at the trip (WAN 448 -> 389 -> 314 kV; with the trip disabled (`--ma-uf 0`) WAN stays 437-465 kV). Now (`rms_sim.py` event
+  `matie` / `ma_open`): the branch opens and Morocco runs on as its own island; `--ma-uf` sets the threshold (49.4 Hz).
+  With the fix and an immediate separation WAN rises to 496 kV and runs away to 577 kV by r 82 (overvoltage collapse, the
+  right direction, [CA] phase 3; [FR] a 400 kV line tripped at 1.2 pu at 12:33:23.076) but far too fast (report Carmona
+  445-457 kV over 80.3-81.3, ~461 near 83). With the out-of-step delay the twin sags instead (401-441 kV).
+  **Every twin result after r 80.2 (late loss curve, f < 48, nuclear trips, separation time) in sec 79-83 carried the
+  artefact; results up to r 80.2 (voltages, Granada, named trips, 90 deg, f < 49.5) are unaffected.** PSCAD opens a real
+  breaker (BRKMA) and never had it. The post-separation regime (pole slip, +-50 kV, 2 Hz) is where an RMS twin is least
+  reliable: proposal to the owner: twin fit scope r <= 80.2, the cascade after separation tuned in PSCAD stage-C variants
+  from the r 76 anchor.
 
 ## Session 29 — 2026-11-25 — agent: claude-main (Windows, owner's machine): R2 adopted, two report-based fixes
 

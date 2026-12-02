@@ -99,6 +99,9 @@ class Sim:
         Ys = s.Ysh.copy()
         for b, y, m in zip(s.eb, s.ye0, s.lm): Ys[b, b] += (m - 1.0) * y
         if s.fr_on: Ys[s.FR, s.FR] += s.yF
+        if getattr(s, "ma_open", False):                                    # S31 sec 83: Morocco tie opened (branch MA-B - MA out)
+            B_ = s.C["buses"]; i_, j_ = B_.index("MA-B"), B_.index("MA")
+            yt = -s.C["Y"][i_, j_]; Ys[i_, i_] -= yt; Ys[j_, j_] -= yt; Ys[i_, j_] += yt; Ys[j_, i_] += yt   # Morocco runs on as its own island
         for b, y, on in zip(s.ib, s.ymac, s.on):
             if on: Ys[b, b] += y
         s.lu["mac"] = sla.lu_factor(Ys); s.IF = s.Ef * s.yF if s.fr_on else 0.0
@@ -115,6 +118,8 @@ class Sim:
             s.lm[m] *= 1 - float(val) / P.sum()
         elif kind == "resfac":
             s.rfac[s.rgrp == arg] = float(val)
+        elif kind == "matie":
+            s.ma_open = True
         elif kind == "frbrk":
             s.fr_on = False
             if "tie" in s.C and not getattr(s, "tie_open", False):            # S31 sec 37: with the CE equivalent the tie is the
