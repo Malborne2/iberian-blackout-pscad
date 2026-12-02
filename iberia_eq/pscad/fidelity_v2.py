@@ -23,7 +23,7 @@ Outputs: iberia_eq\pscad\figs\fid_<tag>_{overview,sequence,collapse,score}.png a
 """
 import argparse, csv, json, os, re, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rms"))   # sec 86: carmona_ref
 from legacy_out import load
 from pmu import pmu
 from scipy.optimize import linear_sum_assignment
@@ -156,8 +156,7 @@ SIG += [("SECONDARY",) + sig_metrics("400 kV maximum voltage RISE from 12:32:00 
                                      tp, Vmax - (Vmax[m0].mean() if m0.any() else Vmax[0])),
         ("SECONDARY",) + sig_metrics("Voltage at La Cereal vs PMU [pu] (Fig 4-90; model MAD)", F490["t_sim_s"], F490["V_pmu_pu"], tmad, Vmad / 400.0),
         ("TERTIARY",) + sig_metrics("400 kV maximum voltage [kV] (Fig 3-7a)", F37["t_sim_s"], F37["Vmax_400kV"], tp, Vmax),
-        ("TERTIARY",) + sig_metrics("Carmona 400 kV voltage [kV] (Fig 1-10 + 3-5)", np.r_[F35["t_sim_s"], F110["t_sim_s"]],
-                                    np.r_[F35["V_carmona_kV"], F110["V_carmona_kV"]], tw, Vw)]
+        ("TERTIARY",) + sig_metrics("Carmona benchmark [kV] (Fig 1-8 + 3.9 kV zone offset, sec 86)", *__import__("carmona_ref").ref(), tw, Vw)]
 M("\n## Signal metrics (model - report), by tier\n\n| tier | signal | phase | n | bias | RMSE | max abs err | r |\n|---|---|---|---|---|---|---|---|")
 for tier, name, rows in SIG:
     for ph, d in rows:
@@ -202,7 +201,7 @@ M(f"\nTable 3-3 trips reproduced: {len(both)} of {len(SEQ)}; order agreement Ken
 rocof = np.gradient(np.convolve(Fmean, np.ones(2500) / 2500, mode="same"), t)
 MS = [("minimum frequency [Hz]", np.nanmin(F110["f_iberia_Hz"]), Fmean.min()),
       ("maximum 400 kV voltage [kV]", np.nanmax(F37["Vmax_400kV"]), Vmax.max()),
-      ("Carmona voltage at 12:32:56 [kV]", float(np.interp(56, F110["t_sim_s"], F110["V_carmona_kV"])) if F110["t_sim_s"][0] < 56 else float(np.interp(56, F35["t_sim_s"], F35["V_carmona_kV"])),
+      ("Carmona benchmark at 12:32:56 [kV] (sec 86)", float(np.interp(56, *__import__("carmona_ref").ref())),
        float(np.interp(56, tw, Vw)))]
 M("\n## Milestones\n\n| quantity | report | model |\n|---|---|---|")
 for n_, rv, mv in MS: M(f"| {n_} | {rv:.3f} | {mv:.3f} |")
@@ -218,8 +217,8 @@ for a_ in ax: phases(a_); evlines(a_)
 ax[0].plot(F37["t_sim_s"], F37["Vmax_400kV"], color=CR, lw=2, label="Report: 400 kV maximum (Fig 3-7a)")
 ax[0].plot(tp, Vmax, color=CM, lw=1.2, label="Model: max of 24 buses (PMU 3-cycle)")
 ax[0].set_ylabel("400 kV maximum [kV]"); ax[0].legend(loc="upper left"); ax[0].set_ylim(395, 475)
-ax[1].plot(F35["t_sim_s"], F35["V_carmona_kV"], color=CR, lw=2, label="Report: Carmona (Fig 3-5)")
-ax[1].plot(F110["t_sim_s"], F110["V_carmona_kV"], color=CR, lw=2, ls=(0, (4, 1)), label="Report: Carmona (Fig 1-10)")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rms")); from carmona_ref import ref as _cref; _tc, _vc = _cref()
+ax[1].plot(_tc, _vc, color=CR, lw=2, label="Report: Carmona benchmark (Fig 1-8 + 3.9 kV zone offset, sec 86)")
 ax[1].plot(tw, Vw, color=CM, lw=1.2, label="Model: WAN (Sevilla) bus")
 ax[1].set_ylabel("Carmona 400 kV [kV]"); ax[1].legend(loc="upper left"); ax[1].set_ylim(395, 475)
 ax[2].plot(F110["t_sim_s"], F110["f_iberia_Hz"], color=CR, lw=2, label="Report: Iberia (Fig 1-10)")

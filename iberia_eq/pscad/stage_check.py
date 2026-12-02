@@ -3,7 +3,7 @@ start of the next stage?
 
 usage: python iberia_eq\pscad\stage_check.py <stage tag> [--prefix <earlier tags>] [--twin <twin tag>] [--tol 2.0]
 At the stage's end (r 55 for <name>b1, r 76 for <name>b) prints model against report, and the twin if given:
-  Carmona (Fig 1-10 level; Fig 3-5 + overlap offset before r 50) vs WAN, mean over the last 2 s;
+  Carmona benchmark (rms/carmona_ref.py, sec 86: Fig 1-8 + 3.9 kV zone offset) vs WAN, mean over the last 2 s;
   r 76 only: Badajoz SCADA 434.0 kV (r 70, bay) vs BAD_TS, Caceres TS3 PMU 431.72 kV (r 76.42 -> r 76 value) vs CAC;
   Iberian mean frequency (report 49.95-50.0 Hz before r 76), named trips so far (report: Granada only, at r 57.22).
 PASS when every voltage is within --tol kV and the trips match.
@@ -27,6 +27,8 @@ A, B = rd("3-5"), rd("1-10"); ov = (B["t_sim_s"] >= 50) & (B["t_sim_s"] <= A["t_
 csh = float(np.mean(B["V_carmona_kV"][ov] - np.interp(B["t_sim_s"][ov], A["t_sim_s"], A["V_carmona_kV"])))
 mb = np.isfinite(B["V_carmona_kV"])
 carm = lambda x: float(np.interp(x, B["t_sim_s"][mb], B["V_carmona_kV"][mb])) if x >= 50 else float(np.interp(x, A["t_sim_s"], A["V_carmona_kV"]) + csh)
+sys.path.insert(0, os.path.join(HERE, "..", "rms")); from carmona_ref import ref as _cref; _tc, _vc = _cref()      # sec 86 benchmark
+carm = lambda x: float(np.interp(x, _tc, _vc))
 def V(bus, x):
     q = pmu(t, c[f"V_{bus}[1]"], c[f"V_{bus}[2]"], c[f"V_{bus}[3]"], cycles=3); w = (q["t"] - 12 >= x - 2) & (q["t"] - 12 <= x); return float(q["V"][w].mean())
 rows = [("Carmona vs WAN", carm(rb - 1), V("WAN", rb), "WAN")]

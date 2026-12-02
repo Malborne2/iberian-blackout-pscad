@@ -329,6 +329,12 @@ physical core; 1.7x the compact cores, RUNLOG S31 sec 85), stage-C and test runs
 left; <= 8 PSCAD runs (AGENTS.md); free disk >= 15 GB. Structural changes (new components, new cold stage) start as early
 as possible so they catch up with the value-change variants.
 
+## 2-1. Carmona benchmark (owner, 2026-12-02) — **mandatory**
+
+Every comparison with the report's Carmona voltage (figures, metrics, anchor checks, fits) uses `iberia_eq/rms/carmona_ref.py`:
+Fig 1-8 (= Fig 3-5, REE PMU; Fig 1-10 minus its +5.95 kV bias only after r 78.8) plus the 3.9 kV WAN-zone offset, against the
+model's WAN bus (RUNLOG S31 sec 86). Fig 1-10 stays the source for the Iberian / CE frequency only.
+
 ## 2. Rules — what went wrong before, and the rule that prevents it
 
 The left column is what cost whole sessions in Sessions 1–17. The rule is the countermeasure.

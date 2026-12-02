@@ -5,6 +5,8 @@ Report data (data/targets_*.csv, digitised earlier, RUNLOG stage 0 sec 3; time i
   Fig 3-7a / 3-7b (p.129)  400 kV maximum voltage; accumulated imbalance (generation loss + net load increase)
   Fig 1-10 (p.16)          Carmona 400 kV voltage; Iberian and CE frequency (50-95 s)
   Fig 3-5  (p.127)         Carmona 400 kV voltage
+  Carmona benchmark (sec 86): rms/carmona_ref.py = Fig 1-8 (+ Fig 1-10 minus its +5.95 kV bias after r 78.8) + 3.9 kV
+                           zone offset, compared with the model's WAN zone bus
   Fig 4-89 / 4-90 (p.299)  PMU frequency; La Cereal (north of Madrid) voltage in pu
 Model (report time r = (t - t0) * tw for r < 76 s, then real time):
   400 kV maximum over the Spanish buses (PMU, 3 cycles); bus WAN as the Carmona proxy; bus MAD as the La Cereal proxy
@@ -93,7 +95,8 @@ s = (r >= a.xlim[0] - 2) & (r <= a.xlim[1])
 x = ax[0]
 x.plot(F37["t_sim_s"], F37["Vmax_400kV"], color=CR, lw=2.2, label="Report: 400 kV maximum (Fig 3-7a)")
 x.plot(F37b["t_sim_s"], F37b["Vmax_400kV"], color=CR, lw=2.2, ls=":", label="Report: 400 kV maximum (Fig 3-7b)")
-x.plot(np.r_[F35["t_sim_s"], F110["t_sim_s"]], np.r_[F35["V_carmona_kV"], F110["V_carmona_kV"]], color="#e67e22", lw=1.6, label="Report: Carmona 400 kV (Fig 3-5, 1-10)")
+sys.path.insert(0, os.path.join(HERE, "..", "rms")); from carmona_ref import ref as _cref, ZOFF as _ZO; _tc, _vc = _cref()   # sec 86 benchmark
+x.plot(_tc, _vc, color="#e67e22", lw=1.6, label=f"Report: Carmona (Fig 1-8; Fig 1-10 - bias after r 78.8) + {_ZO:.1f} kV zone offset")
 x.plot(F490["t_sim_s"], F490["V_pmu_pu"] * 400, color="#8e44ad", lw=1.4, label="Report: La Cereal PMU (Fig 4-90)")
 x.plot(r[s], Vmax[s], color=CM, lw=1.3, label="Model: 400 kV maximum")
 if "WAN" in VB: x.plot(r[s], VB["WAN"][s], color="#5dade2", lw=1.0, label="Model: WAN (Carmona proxy)")

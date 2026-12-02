@@ -4255,6 +4255,10 @@ v14t, v14t2. 18 GB free.
   (patch_v8 load-flow case), v4b (update_ce_pscad), v2sld_r, lt6, s29, _old_cases, iberia4, v14/v14b + v14c_* (stage C
   running), v15a, v16, v17, v6i_b20s.
 - Practice from now on: after a CMA / LM run, delete the candidate npz that are not the best and not cited here.
+**Carmona benchmark everywhere (owner, 16:50; PLAN sec 2-1):** report_overlay.py (PSCAD comparison figure), stage_check.py
+(anchor check), fidelity_v2.py (metrics and figure) now use carmona_ref.py like the twin tools; Fig 1-10 remains the frequency
+source. v14b anchor under the benchmark: Carmona -1.9 kV (was -3.9 under the Fig 1-10 level), Badajoz -5.5, Cáceres -7.6: FAIL.
+e2a (linear driver) stopped: no LM step improves on it; e2b continues.
 
 
 **PSCAD.**
