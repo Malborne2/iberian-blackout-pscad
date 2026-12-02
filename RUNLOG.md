@@ -4246,6 +4246,15 @@ Plan: when e2b converges, v17's own B1 is replaced by a B1-through variant from 
 **Disk:** 11.7 GB free stopped a run (floor 15 GB). Deleted logged, superseded outputs: v2_runs v8s1-3, v9s1-3, v10s1-3
 (sec 70-73), v11b / v11c (sec 77; v11a kept), v13gb (sec 83), v15eb1 (+ partial; sec 86); work folders v12, v13g, v15e,
 v14t, v14t2. 18 GB free.
+**Disk clean-up 2 (owner request, 16:40):** 18 -> 71 GB free.
+- `iberia_eq/rms/sweep`: 39 GB of twin outputs (not in git). Deleted 2,681 npz (34.1 GB) of CMA generations (cal_c1-c8_gNN_NN)
+  and LM steps (cal_e1a-d / b1 _iN_*) whose tag RUNLOG does not mention; kept every RUNLOG-referenced tag (bests c1_g09_05,
+  c4_g03_07, c5_g09_09, c6_g17_10, c7_g21_03), all .log files and the running e2a / e2b.
+- `C:\PSCAD_work`: 80 folders (all *.gf81_x86 build folders except the archived iberia4's; lt7_*, rp6*, v8-v11 case copies)
+  and the cv1_*.csv trace exports; v2_runs v11a, v14a, v14b1, v15b1, v14t, v14t2. Kept: v6j12 (make_replay source), v6i
+  (patch_v8 load-flow case), v4b (update_ce_pscad), v2sld_r, lt6, s29, _old_cases, iberia4, v14/v14b + v14c_* (stage C
+  running), v15a, v16, v17, v6i_b20s.
+- Practice from now on: after a CMA / LM run, delete the candidate npz that are not the best and not cited here.
 
 
 **PSCAD.**
