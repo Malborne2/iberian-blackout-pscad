@@ -3987,6 +3987,19 @@ Runner: `TMAX=3.0 GRA=13.8 KRT=800 sh iberia_eq/rms/em2.sh <tag> 22.5 40 12 0.30
 (new env G1 / G6 / KQ2 / KRT in em2.sh, KD in v8p.sh).
 **Open:** frequency now ~0.5 s late with the ramp; losses after r 80.5 ~2 GW low; Cáceres -3.7; Granada.
 
+**Batches 5-6 (sweep/par_batch5-6.txt):** G1 0.0033-0.0045 (CAC flips from -3.5 to +5.7 kV at 0.0034: too sensitive to use);
+G6 droop 1.5 at GRA with Granada relay +13 / +13.3 kV; aggregate band and ramp refined. **Best: k6_g**
+(`TMAX=3.0 GRA=13.3 KRT=800 USET2="G6_SW_CCGT=Kdrp=1.5" sh iberia_eq/rms/em2.sh k6_g 20 38 12 0.30 0.0 "--uel=-0.45:2 --kiq-rt-ramp 2.5"`):
+- voltage: Carmona mean / RMS r 0-30 / 30-57 / 57-76 / 76-79.6 -0.0/0.9, -1.1/1.3, -2.3/2.5, -3.7/4.9 kV; text maxima -0.7 /
+  +0.2; Badajoz bay -2.0, busbars +2.4; Cáceres -3.4; Granada +7.4 (+4.4 after the Caparacena offset); SCADA r 0 0.5 RMS;
+  score 3.16 (k5_e 3.07 but frequency 0.85 s late);
+- timing: Granada 57.55 (57.22); 4a 76.98 (76.44); named trips to 79.04; 90 deg 79.63 (79.62); f < 49.5 / 49.0 / 48.0 at
+  80.23 / 80.64 / 82.40 (80.18 / 80.60 / 82.04); out-of-step 80.17.
+Figure: `python iberia_eq/rms/vfit_fig.py es_e k6_g` -> `iberia_eq/pscad/figs/vfit_twin.png`.
+The residuals (2-4 kV) are at the size of the report's own disagreements (Badajoz bay vs busbars 4 kV, Fig 1-10 vs Fig 3-5
+5.8 kV, text vs Fig 3-7a 10 kV). To carry k6_g to PSCAD: UEL block and a ramped post-76 Kiq in SyncUnit, G6 Kdrp 1.5,
+Granada relay +13.3 kV, aggregate stages as a 3-stage equivalent of the 12-stage distribution.
+
 **PSCAD block structure** (owner request): `build_rt.py` now runs A (0-12) -> B1 (12-67, snapshot at r 55 before Granada)
 -> B2 (67-88, snapshot at r 76) -> C (88-96.5); `--from55 <tag>` restarts at r 55, `--a-from` at r 0.
 
