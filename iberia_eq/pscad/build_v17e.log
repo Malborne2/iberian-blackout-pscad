@@ -27,3 +27,5 @@ SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.003566'}
 RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0588'}
 
 16:55:35 launched v17eb1 (attempt 1): --from C:\PSCAD_work\v2_runs\v17a\v17a.snp --dur 67.05 --snap 67.0
+21:36:24 v17eb1 done
+21:36:24 launched v17eb (attempt 1): --from C:\PSCAD_work\v2_runs\v17eb1\v17eb1.snp --dur 88.05 --snap 88.0

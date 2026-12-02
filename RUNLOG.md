@@ -4373,6 +4373,15 @@ does not see it over long enough. PSCAD - twin GRA -0.3 to -0.7 kV at r 55-58 (t
   **v16i** c10 block (core 4), **v16j** stage 1 +22 kV (core 2), **v16k** stage 1 +26 kV (core 6); spec `stageb2_v16_ijk.txt`.
   Watcher on v16ib (twin e1a_full, --vonly --drift); the v16 stage-C pipeline now waits for v16i.
 
+### 94. v17e B1 done; v17 -> v17g with the Granada threshold lowered (2026-12-02, agent: claude-main)
+
+v17eb1 done 21:36; pipeline_b2swap stopped v17e's B2 (parent and solver; the CIM stop worked) and launched v17f at 21:38.
+Check before letting it run: v17e PSCAD - twin (e2b_full) GRA at r 40 / 45 / 50 / 53 / 54.5: +0.5 / 0.0 / -0.2 / 0.0 / -0.6 kV; twin
+GRA at r 56 / 57 / 57.4: 423.1 / 423.4 / 423.6 kV against v17's threshold 423.5 kV (twin 11.5 - 0.5): marginal as v16f. v17f
+stopped after 1 min; **v17g** (21:39, core 0): v17e from r 55, c10 block, Granada 423.2 kV (Vt1 1.0580), spec stageb2_v17g.txt.
+Watcher on v17gb against twin c10_g15_03 (= v17g's twin design: e2b prefix + c10 block; trips and drift). Stage-C pipeline
+re-queued on v17g.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),
