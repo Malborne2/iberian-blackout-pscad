@@ -1,0 +1,5 @@
+v5c_q2: 20 s in 21.7 s wall (dt 1 ms)
+window 4.5-5 s: ES dV mean -0.09 min -0.72 max +0.07 kV; tie P +526 MW Q +297 Mvar; machines P 15783 Q -1021; RES P 20590 Q abs +3089; f 50.0000 Hz (p-p 0.0 mHz)
+window 9.5-10 s: ES dV mean -0.24 min -0.91 max +0.00 kV; tie P +504 MW Q +297 Mvar; machines P 15759 Q -1029; RES P 20590 Q abs +3089; f 49.9997 Hz (p-p 0.2 mHz)
+window 14-18 s: ES dV mean -0.07 min -0.67 max +0.16 kV; tie P +499 MW Q +300 Mvar; machines P 15761 Q -1040; RES P 20590 Q abs +3089; f 49.9992 Hz (p-p 1.1 mHz)
+out_v5c_q2.npz

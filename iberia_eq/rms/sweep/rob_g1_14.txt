@@ -1,0 +1,12 @@
+v5c_q2: 539 states, max |dx/dt| at the operating point 1.94e-04 (settled if small); overrides {}
+eigenvalues with positive real part: 26 +2.6249+23.740j, +2.6249-23.740j, +3.1292+23.101j, +3.1292-23.101j, +2.9869+22.823j, +2.9869-22.823j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.172       2.70       -0.0291     CE-East: 0.90 +, Morocco: 0.02 -, G1 Almaraz II: 0.01 -, G3 Cat nuclear B: 0.01 -, E2 SW embedded SCE: 0.01 -
+    0.388       5.93       -0.1448     CE-West: 0.91 +, CE-East: 0.04 -, G3 Cat nuclear B: 0.01 +, M2: 0.01 +, G2 Cat nuclear A: 0.01 +
+    0.842       4.07       -0.2154     G3 Cat nuclear B: 0.31 +, G2 Cat nuclear A: 0.18 +, M2: 0.06 +, G1 Almaraz II: 0.06 +, M1: 0.05 +
+    1.184      15.37       -1.1576     G1 Almaraz II: 0.32 +, G3 Cat nuclear B: 0.19 -, G2 Cat nuclear A: 0.11 -, Morocco: 0.06 +, M1: 0.04 +
+    1.475      22.13       -2.1029     G1 Almaraz II: 0.41 +, Morocco: 0.11 -, M6: 0.06 -, M4: 0.06 -, M5: 0.05 -
+    1.516      10.72       -1.0271     G2 Cat nuclear A: 0.64 +, G3 Cat nuclear B: 0.36 -, G1 Almaraz II: 0.00 +, Morocco: 0.00 +, CE-West: 0.00 +
+    1.708      23.81       -2.6313     Morocco: 0.86 +, G1 Almaraz II: 0.03 -, M6: 0.01 -, M4: 0.01 -, M5: 0.01 -
+    2.489      12.35       -1.9460     M2: 0.49 +, M1: 0.13 +, M6: 0.06 -, M4: 0.05 -, M5: 0.05 -
+    2.827       7.69       -1.3696     M1: 0.45 +, M2: 0.36 -, G5 N hydro: 0.05 +, E1 N embedded CYL: 0.03 +, E1 N embedded NW: 0.02 +

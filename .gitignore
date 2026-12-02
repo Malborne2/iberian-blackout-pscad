@@ -22,3 +22,8 @@ notes/Modeling_and_Measurement_of_Load_Rejection_Overvoltage_of_In.txt
 notes/Technical_Analysis_and_Strategic_Insights_from_the_2025_Spai.txt
 iberia_eq/pp_v2_state_base_work.pkl
 run_dashboard_tailnet.log
+
+# twin sweep outputs (large, regenerable; RUNLOG S31 sec 85)
+iberia_eq/rms/sweep/*.npz
+iberia_eq/rms/sweep/cmaq_*/
+iberia_eq/rms/*.npz

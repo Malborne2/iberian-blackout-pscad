@@ -1,0 +1,5 @@
+variant tst_drv from C:\PSCAD_work\v2sld_r, settle rp_settle30, t0 = 6.0 s = 12:32:00
+  SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Ttrip': '16.502', 'Ptrip': '-0.8550'}
+  SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Ttrip': '17.315', 'Ptrip': '-0.5940'}
+  SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Ttrip': '17.390', 'Ptrip': '-0.7890'}
+done

@@ -1,0 +1,27 @@
+variant rp_cascade from C:\PSCAD_work\v2sld_r, settle rp_settle30, t0 = 30.0 s = 12:32:00
+  SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Ttrip': '112.702', 'Ptrip': '-0.8550'}
+  SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Ttrip': '113.515', 'Ptrip': '-0.5940'}
+  SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Ttrip': '113.590', 'Ptrip': '-0.7890'}
+  relay 3 TS1-Granada                              bus GRA     model pre  416.8 kV + ( 417.9 -  409.0) =  425.7 kV = 1.0644 pu, Tt1 0.02
+  RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0644', 'Tt1': '0.02', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 4a TS1-Badajoz (432.6-437.3)               bus BAD_TS  model pre  415.5 kV + ( 435.0 -  412.5) =  438.0 kV = 1.0951 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0951', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 4b TS2-Badajoz                             bus BAD_TS  model pre  415.5 kV + ( 438.7 -  412.5) =  441.7 kV = 1.1044 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1044', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5b1 TS1-Badajoz                            bus BAD_TS  model pre  415.5 kV + ( 443.0 -  412.5) =  446.0 kV = 1.1151 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1151', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a3 TS3-Badajoz                            bus BAD_TS  model pre  415.5 kV + ( 447.7 -  412.5) =  450.7 kV = 1.1269 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1269', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5a2 TS1-Sevilla                            bus WAN_TS  model pre  417.4 kV + ( 437.7 -  413.5) =  441.6 kV = 1.1040 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1040', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a7 TS1-Cadiz 220 kV 248.2                 bus WAN_TS  model pre  417.4 kV + ( 451.3 -  414.0) =  454.7 kV = 1.1367 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1367', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a4 TS2-Caceres                            bus CAC     model pre  410.1 kV + ( 444.3 -  406.0) =  448.4 kV = 1.1209 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1209', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5a1 TS1-Segovia (wind)                     bus CYL     model pre  407.7 kV + ( 436.5 -  405.0) =  439.2 kV = 1.0979 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0979', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a8 TS1-Malaga                             bus GRA     model pre  416.8 kV + ( 448.6 -  415.0) =  450.4 kV = 1.1261 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1261', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6b TS1-Cuenca ([CA] Olmedilla 413 at 12:32:00) bus VAL     model pre  416.6 kV + ( 448.6 -  413.0) =  452.2 kV = 1.1304 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1304', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+done

@@ -1,0 +1,59 @@
+variant c1_g12_13 of fork r 75.9: --agg A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:27.59:0.1429:2.765 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:31.78:0.0968:1.031 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:53.90:0.7603:0.492 --nuc-uf 47.5:0.2:G2=47.644,G1=47.018,G3=47.018 --kiq-rt-ramp 2.57
+   68.120 s (r  56.12 s): relay R1_Granada (425.1 > 425.1 kV)
+   88.000 s (r  76.00 s): Kiq x 800 ramped over 2.57 s from r 76
+   88.940 s (r  76.94 s): relay R2_Badajoz4a (435.2 > 434.9 kV)
+   89.200 s (r  77.20 s): relay R3_Badajoz4b (440.7 > 438.6 kV)
+   89.370 s (r  77.37 s): relay R4_Badajoz5b1 (444.5 > 442.9 kV)
+   89.440 s (r  77.44 s): relay R6_Sevilla (436.9 > 436.5 kV)
+   89.710 s (r  77.71 s): relay R5_Segovia (424.4 > 423.3 kV)
+   89.770 s (r  77.77 s): relay R9_Cadiz (439.0 > 438.9 kV)
+   89.790 s (r  77.79 s): relay R7_BadajozTS3 (448.3 > 447.6 kV)
+   89.840 s (r  77.84 s): relay R8_Caceres (444.4 > 443.4 kV)
+   90.000 s (r  78.00 s): relay R11_Cuenca (442.0 > 441.3 kV)
+   90.240 s (r  78.24 s): aggregate A3_CAC stage +31.78 kV: -134 MW (445.5 kV)
+   90.270 s (r  78.27 s): aggregate A2_BAD stage +31.78 kV: -134 MW (448.6 kV)
+   90.320 s (r  78.32 s): pump M3 (49.8 Hz)
+   90.320 s (r  78.32 s): LFDD PT 49.8 Hz -0.055
+   90.350 s (r  78.35 s): aggregate A8_PTS stage +31.78 kV: -260 MW (437.4 kV)
+   91.260 s (r  79.26 s): relay R10_Malaga (446.0 > 445.1 kV)
+   91.550 s (r  79.55 s): aggregate A4_SCE stage +31.78 kV: -348 MW (456.1 kV)
+   91.760 s (r  79.76 s): aggregate A2_BAD stage +27.59 kV: -198 MW (459.0 kV)
+   91.760 s (r  79.76 s): aggregate A3_CAC stage +27.59 kV: -198 MW (454.7 kV)
+   91.840 s (r  79.84 s): aggregate A8_PTS stage +27.59 kV: -383 MW (447.6 kV)
+   91.910 s (r  79.91 s): aggregate A4_SCE stage +27.59 kV: -513 MW (460.3 kV)
+   91.990 s (r  79.99 s): aggregate A5_GRA stage +31.78 kV: -124 MW (449.8 kV)
+   92.130 s (r  80.13 s): aggregate A7b_SE_R12 stage +27.59 kV: -193 MW (444.9 kV)
+   92.210 s (r  80.21 s): aggregate A5_GRA stage +27.59 kV: -183 MW (449.3 kV)
+   92.310 s (r  80.31 s): aggregate A7b_SE_R12 stage +31.78 kV: -130 MW (443.7 kV)
+   92.350 s (r  80.35 s): pump M4 (49.7 Hz)
+   92.980 s (r  80.98 s): pump M5 (49.6 Hz)
+   93.880 s (r  81.88 s): out-of-step: tie angle 120 deg > 120 -> France tie opened
+   94.120 s (r  82.12 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+   94.130 s (r  82.13 s): pump M1 (49.5 Hz)
+   94.130 s (r  82.13 s): pump M2 (49.5 Hz)
+   94.130 s (r  82.13 s): pump M6 (49.5 Hz)
+   94.130 s (r  82.13 s): LFDD PT 49.5 Hz -0.098
+   94.300 s (r  82.30 s): pump M7 (49.3 Hz)
+   94.300 s (r  82.30 s): LFDD ES 49.3 Hz +0.023
+   94.400 s (r  82.40 s): LFDD PT 49.2 Hz +0.037
+   94.620 s (r  82.62 s): LFDD ES 49.0 Hz +0.040
+   94.620 s (r  82.62 s): LFDD PT 49.0 Hz +0.054
+   94.880 s (r  82.88 s): LFDD ES 48.8 Hz +0.056
+   94.880 s (r  82.88 s): LFDD PT 48.8 Hz +0.050
+   95.260 s (r  83.26 s): LFDD ES 48.6 Hz +0.053
+   95.260 s (r  83.26 s): LFDD PT 48.6 Hz +0.054
+   95.370 s (r  83.37 s): aggregate A9_ARA stage +31.78 kV: -155 MW (471.7 kV)
+   95.580 s (r  83.58 s): aggregate A6_CYL stage +31.78 kV: -87 MW (465.4 kV)
+   95.580 s (r  83.58 s): aggregate A7_VAL stage +31.78 kV: -176 MW (468.9 kV)
+   95.590 s (r  83.59 s): aggregate A9_ARA stage +53.9 kV: -1221 MW (477.6 kV)
+   95.720 s (r  83.72 s): LFDD ES 48.4 Hz +0.051
+   95.720 s (r  83.72 s): LFDD PT 48.4 Hz +0.055
+   95.820 s (r  83.82 s): aggregate A6_CYL stage +53.9 kV: -684 MW (472.4 kV)
+   96.000 s (r  84.00 s): aggregate A7_VAL stage +53.9 kV: -1379 MW (478.0 kV)
+   96.050 s (r  84.05 s): nuclear G2 Cat nuclear A under-frequency (47.43 < 47.644 Hz)
+   96.090 s (r  84.09 s): LFDD ES 48.2 Hz +0.044
+   96.090 s (r  84.09 s): LFDD PT 48.2 Hz +0.048
+   96.260 s (r  84.26 s): aggregate A7b_SE_R12 stage +53.9 kV: -1025 MW (469.4 kV)
+   96.330 s (r  84.33 s): LFDD ES 48.0 Hz +0.043
+   96.330 s (r  84.33 s): LFDD PT 48.0 Hz +0.073
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_c1_g12_13.npz

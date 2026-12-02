@@ -1,0 +1,6 @@
+event at 12.000 s: hvdc off 
+v6gns: 20 s in 50.0 s wall (dt 1 ms)
+window 4.5-5 s: ES dV mean -0.09 min -0.72 max +0.07 kV; tie P +526 MW Q +297 Mvar; machines P 15783 Q -1021; RES P 20590 Q abs +3089; f 50.0000 Hz (p-p 0.0 mHz)
+window 9.5-10 s: ES dV mean -0.13 min -0.99 max +0.18 kV; tie P +500 MW Q +298 Mvar; machines P 15759 Q -1029; RES P 20590 Q abs +3089; f 50.0003 Hz (p-p 0.4 mHz)
+window 14-18 s: ES dV mean -0.74 min -4.65 max +0.86 kV; tie P +1518 MW Q +197 Mvar; machines P 15772 Q -623; RES P 20593 Q abs +3089; f 50.0261 Hz (p-p 76.4 mHz)
+out_v6gns_rd.npz

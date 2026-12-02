@@ -1,0 +1,54 @@
+variant c6_g06_03 of fork r 75.9: --agg A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:25.83:0.1334:3.090 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:31.71:0.1232:1.234 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:60.00:0.7434:0.292 --nuc-uf 47.5:0.2:G2=48.000,G1=46.357,G3=46.357 --kiq-rt-ramp 3.47 --oos-delay 0.48
+   69.280 s (r  57.28 s): relay R1_Granada (425.2 > 425.2 kV)
+   88.000 s (r  76.00 s): Kiq x 800 ramped over 3.47 s from r 76
+   88.390 s (r  76.39 s): relay R2_Badajoz4a (435.0 > 434.9 kV)
+   88.680 s (r  76.68 s): relay R3_Badajoz4b (440.3 > 438.6 kV)
+   88.880 s (r  76.88 s): relay R4_Badajoz5b1 (444.0 > 442.9 kV)
+   89.940 s (r  77.94 s): aggregate A3_CAC stage +31.71 kV: -171 MW (437.9 kV)
+   90.780 s (r  78.78 s): relay R6_Sevilla (438.5 > 436.5 kV)
+   90.900 s (r  78.90 s): relay R9_Cadiz (442.0 > 438.9 kV)
+   90.930 s (r  78.93 s): relay R7_BadajozTS3 (450.6 > 447.6 kV)
+   90.970 s (r  78.97 s): relay R10_Malaga (448.0 > 445.1 kV)
+   90.980 s (r  78.98 s): relay R8_Caceres (446.8 > 443.4 kV)
+   91.070 s (r  79.07 s): relay R11_Cuenca (444.5 > 441.3 kV)
+   91.080 s (r  79.08 s): relay R5_Segovia (426.9 > 423.3 kV)
+   91.430 s (r  79.43 s): pump M3 (49.8 Hz)
+   91.430 s (r  79.43 s): LFDD PT 49.8 Hz -0.055
+   91.500 s (r  79.50 s): aggregate A3_CAC stage +25.83 kV: -185 MW (452.2 kV)
+   91.510 s (r  79.51 s): aggregate A2_BAD stage +25.83 kV: -184 MW (454.9 kV)
+   91.570 s (r  79.57 s): aggregate A8_PTS stage +25.83 kV: -358 MW (443.1 kV)
+   91.770 s (r  79.77 s): aggregate A2_BAD stage +31.71 kV: -170 MW (449.3 kV)
+   91.920 s (r  79.92 s): aggregate A8_PTS stage +31.71 kV: -330 MW (436.6 kV)
+   93.360 s (r  81.36 s): aggregate A4_SCE stage +25.83 kV: -479 MW (458.0 kV)
+   93.710 s (r  81.71 s): pump M4 (49.7 Hz)
+   93.770 s (r  81.77 s): aggregate A4_SCE stage +31.71 kV: -442 MW (459.1 kV)
+   93.880 s (r  81.88 s): aggregate A5_GRA stage +31.71 kV: -158 MW (447.8 kV)
+   94.200 s (r  82.20 s): aggregate A7b_SE_R12 stage +31.71 kV: -166 MW (444.0 kV)
+   94.580 s (r  82.58 s): pump M5 (49.6 Hz)
+   95.340 s (r  83.34 s): aggregate A5_GRA stage +25.83 kV: -171 MW (442.0 kV)
+   95.370 s (r  83.37 s): out-of-step relay armed (120 deg)
+   95.620 s (r  83.62 s): aggregate A7b_SE_R12 stage +25.83 kV: -180 MW (434.5 kV)
+   95.690 s (r  83.69 s): pump M1 (49.5 Hz)
+   95.690 s (r  83.69 s): pump M2 (49.5 Hz)
+   95.690 s (r  83.69 s): pump M6 (49.5 Hz)
+   95.690 s (r  83.69 s): LFDD PT 49.5 Hz -0.098
+   95.750 s (r  83.75 s): aggregate A1_WAN stage +25.83 kV: -228 MW (440.3 kV)
+   95.850 s (r  83.85 s): out-of-step: tie angle 140 deg > 120 -> France tie opened
+   95.990 s (r  83.99 s): Morocco tie open (49.4 Hz): branch MA-B - MA opened, Morocco runs as its own island
+   96.150 s (r  84.15 s): aggregate A3_CAC stage +60 kV: -1031 MW (493.9 kV)
+   96.190 s (r  84.19 s): pump M7 (49.3 Hz)
+   96.190 s (r  84.19 s): LFDD ES 49.3 Hz +0.023
+   96.250 s (r  84.25 s): aggregate A8_PTS stage +60 kV: -1993 MW (487.7 kV)
+   96.290 s (r  84.29 s): aggregate A1_WAN stage +60 kV: -1273 MW (506.5 kV)
+   96.290 s (r  84.29 s): aggregate A2_BAD stage +60 kV: -1028 MW (508.6 kV)
+   96.290 s (r  84.29 s): aggregate A4_SCE stage +60 kV: -2669 MW (505.6 kV)
+   96.290 s (r  84.29 s): aggregate A5_GRA stage +60 kV: -951 MW (488.3 kV)
+   96.290 s (r  84.29 s): aggregate A7b_SE_R12 stage +60 kV: -1002 MW (476.7 kV)
+   96.290 s (r  84.29 s): aggregate A9_ARA stage +60 kV: -1194 MW (479.7 kV)
+   96.290 s (r  84.29 s): LFDD PT 49.2 Hz +0.037
+   96.440 s (r  84.44 s): LFDD ES 49.0 Hz +0.040
+   96.440 s (r  84.44 s): LFDD PT 49.0 Hz +0.054
+   96.450 s (r  84.45 s): aggregate A7_VAL stage +60 kV: -1349 MW (488.3 kV)
+   96.490 s (r  84.49 s): aggregate A6_CYL stage +60 kV: -668 MW (474.1 kV)
+rooftop PV tripped [MW] at r 30 / 57 / 76 / 79.6 / end: 0 / 85 / 271 / 509 / 667
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_c6_g06_03.npz

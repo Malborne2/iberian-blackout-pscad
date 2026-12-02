@@ -1,0 +1,4 @@
+23:28:57 waiting for the rp6k snapshot
+01:04:27 snapshot copied (2579257 bytes)
+01:04:27 set_live: C:\PSCAD_work\rp6k_nob\v2.pscx: master:compare X 32.735 -> 1000 on 1
+01:04:27 launched rp6k_nob (rp6k from 23.0 s, BRKFR disabled, to 36.5 s)

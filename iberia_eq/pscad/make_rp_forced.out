@@ -1,0 +1,5 @@
+variant rp_forced from C:\PSCAD_work\v2sld_r, settle rp_settle30, t0 = 30.0 s = 12:32:00
+  SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Ttrip': '112.702', 'Ptrip': '-0.8550'}
+  SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Ttrip': '113.515', 'Ptrip': '-0.5940'}
+  SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Ttrip': '113.590', 'Ptrip': '-0.7890'}
+done

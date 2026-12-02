@@ -1,0 +1,56 @@
+variant c6_g05_04 of fork r 75.9: --agg A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:23.20:0.2060:2.928 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:32.95:0.1309:0.938 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:54.38:0.6631:0.176 --nuc-uf 47.5:0.2:G2=47.973,G1=46.504,G3=46.504 --kiq-rt-ramp 3.53 --oos-delay 0.37
+   69.280 s (r  57.28 s): relay R1_Granada (425.2 > 425.2 kV)
+   88.000 s (r  76.00 s): Kiq x 800 ramped over 3.53 s from r 76
+   88.390 s (r  76.39 s): relay R2_Badajoz4a (435.0 > 434.9 kV)
+   88.680 s (r  76.68 s): relay R3_Badajoz4b (440.3 > 438.6 kV)
+   88.880 s (r  76.88 s): relay R4_Badajoz5b1 (444.0 > 442.9 kV)
+   90.760 s (r  78.76 s): relay R6_Sevilla (438.7 > 436.5 kV)
+   90.870 s (r  78.87 s): relay R9_Cadiz (442.3 > 438.9 kV)
+   90.920 s (r  78.92 s): relay R7_BadajozTS3 (451.0 > 447.6 kV)
+   90.950 s (r  78.95 s): relay R10_Malaga (448.2 > 445.1 kV)
+   90.980 s (r  78.98 s): aggregate A3_CAC stage +23.2 kV: -286 MW (452.3 kV)
+   90.980 s (r  78.98 s): relay R8_Caceres (447.1 > 443.4 kV)
+   91.060 s (r  79.06 s): relay R11_Cuenca (444.7 > 441.3 kV)
+   91.080 s (r  79.08 s): relay R5_Segovia (427.3 > 423.3 kV)
+   91.320 s (r  79.32 s): aggregate A2_BAD stage +23.2 kV: -285 MW (460.7 kV)
+   91.320 s (r  79.32 s): aggregate A4_SCE stage +23.2 kV: -740 MW (460.3 kV)
+   91.320 s (r  79.32 s): aggregate A8_PTS stage +23.2 kV: -552 MW (449.4 kV)
+   91.390 s (r  79.39 s): pump M3 (49.8 Hz)
+   91.390 s (r  79.39 s): LFDD PT 49.8 Hz -0.055
+   91.510 s (r  79.51 s): aggregate A3_CAC stage +32.95 kV: -182 MW (459.7 kV)
+   91.510 s (r  79.51 s): aggregate A3_CAC stage +54.38 kV: -920 MW (459.7 kV)
+   91.540 s (r  79.54 s): aggregate A2_BAD stage +32.95 kV: -181 MW (461.8 kV)
+   91.630 s (r  79.63 s): pump M4 (49.7 Hz)
+   91.650 s (r  79.65 s): aggregate A5_GRA stage +32.95 kV: -167 MW (448.5 kV)
+   91.660 s (r  79.66 s): aggregate A4_SCE stage +32.95 kV: -470 MW (461.6 kV)
+   91.680 s (r  79.68 s): aggregate A8_PTS stage +32.95 kV: -351 MW (453.8 kV)
+   91.760 s (r  79.76 s): aggregate A7b_SE_R12 stage +32.95 kV: -176 MW (444.1 kV)
+   91.870 s (r  79.87 s): pump M5 (49.6 Hz)
+   92.130 s (r  80.13 s): out-of-step relay armed (120 deg)
+   92.310 s (r  80.31 s): pump M1 (49.5 Hz)
+   92.310 s (r  80.31 s): pump M2 (49.5 Hz)
+   92.310 s (r  80.31 s): pump M6 (49.5 Hz)
+   92.310 s (r  80.31 s): LFDD PT 49.5 Hz -0.098
+   92.400 s (r  80.40 s): HVDC blocked on under-voltage at CAT (131 < 200 kV)
+   92.500 s (r  80.50 s): out-of-step: tie angle 176 deg > 120 -> France tie opened
+   94.280 s (r  82.28 s): Morocco tie open (49.4 Hz): branch MA-B - MA opened, Morocco runs as its own island
+   94.750 s (r  82.75 s): pump M7 (49.3 Hz)
+   94.750 s (r  82.75 s): LFDD ES 49.3 Hz +0.023
+   95.110 s (r  83.11 s): LFDD PT 49.2 Hz +0.037
+   95.680 s (r  83.68 s): aggregate A1_WAN stage +32.95 kV: -224 MW (468.0 kV)
+   95.690 s (r  83.69 s): LFDD ES 49.0 Hz +0.040
+   95.690 s (r  83.69 s): LFDD PT 49.0 Hz +0.054
+   95.870 s (r  83.87 s): aggregate A1_WAN stage +54.38 kV: -1135 MW (479.1 kV)
+   95.870 s (r  83.87 s): aggregate A2_BAD stage +54.38 kV: -917 MW (476.6 kV)
+   95.870 s (r  83.87 s): aggregate A8_PTS stage +54.38 kV: -1778 MW (460.3 kV)
+   96.100 s (r  84.10 s): LFDD ES 48.8 Hz +0.056
+   96.100 s (r  84.10 s): LFDD PT 48.8 Hz +0.050
+   96.250 s (r  84.25 s): aggregate A4_SCE stage +54.38 kV: -2381 MW (485.4 kV)
+   96.290 s (r  84.29 s): LFDD ES 48.6 Hz +0.053
+   96.290 s (r  84.29 s): LFDD PT 48.6 Hz +0.054
+   96.450 s (r  84.45 s): aggregate A5_GRA stage +54.38 kV: -848 MW (485.5 kV)
+   96.490 s (r  84.49 s): LFDD ES 48.4 Hz +0.051
+   96.490 s (r  84.49 s): LFDD PT 48.4 Hz +0.055
+   96.490 s (r  84.49 s): nuclear G1 Almaraz II under-frequency (46.00 < 46.504 Hz)
+rooftop PV tripped [MW] at r 30 / 57 / 76 / 79.6 / end: 0 / 85 / 271 / 517 / 644
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_c6_g05_04.npz

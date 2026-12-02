@@ -1,0 +1,13 @@
+rt1_0.013: 57.34 R2_Badajoz;57.57 R3_Badajoz;57.71 R4_Badajoz;59.39 R6_Sevilla;59.50 R7_BadajozTS;59.54 R8_Caceres;59.55 R9_Cadiz;59.76 R11_Cuenca;70.20 R5_Segovia;70.24 R10_Malaga;81.51 out-of-step;
+rt1_0.008: 57.63 R2_Badajoz;57.88 R3_Badajoz;59.37 R4_Badajoz;59.69 R6_Sevilla;59.87 R7_BadajozTS;59.92 R9_Cadiz;59.96 R8_Caceres;61.66 R11_Cuenca;71.40 R5_Segovia;71.43 R10_Malaga;81.42 out-of-step;
+rt1_0.0108: 57.43 R2_Badajoz;57.66 R3_Badajoz;57.81 R4_Badajoz;59.50 R6_Sevilla;59.62 R7_BadajozTS;59.68 R9_Cadiz;59.68 R8_Caceres;59.95 R11_Cuenca;70.14 R10_Malaga;70.15 R5_Segovia;81.57 out-of-step;
+rt1_0.016: 55.20 R2_Badajoz;55.50 R3_Badajoz;55.71 R4_Badajoz;57.41 R6_Sevilla;57.57 R7_BadajozTS;57.61 R9_Cadiz;57.63 R8_Caceres;59.29 R11_Cuenca;68.98 R5_Segovia;69.01 R10_Malaga;81.57 out-of-step;
+rt1_0.008      90°  80.71 | f < 49.5  80.45  49.0  81.79  48.0  83.20   (report 79.62 | 80.18 80.60 82.04)
+rt1_0.0108     90°  80.68 | f < 49.5  80.44  49.0  81.96  48.0  83.23   (report 79.62 | 80.18 80.60 82.04)
+rt1_0.013      90°  80.71 | f < 49.5  80.50  49.0  81.89  48.0  83.18   (report 79.62 | 80.18 80.60 82.04)
+rt1_0.016      90°  80.73 | f < 49.5  80.59  49.0  81.95  48.0  83.19   (report 79.62 | 80.18 80.60 82.04)
+report       loss since 76 at 77/78/79/79.62: 729 / 1658 / 2851 / 3834; Vmax Fig 3-7a 432.5 / 441.4 / 444.8 / 446.2; [FR] p.123 442.5 (77), 451.4 (78); import 4609
+rt1_0.008    loss since 76 at 77/78/79/79.62: -1 / 135 / 431 / 1882; Vmax 452.8 / 457.3 / 461.4 / 467.8; peak in 76.5-77.5 453.7, 77.5-78.5 459.3, 78.5-79.6 467.6; import peak 4893
+rt1_0.0108   loss since 76 at 77/78/79/79.62: -8 / 150 / 436 / 1890; Vmax 457.0 / 459.1 / 460.4 / 464.7; peak in 76.5-77.5 467.8, 77.5-78.5 468.4, 78.5-79.6 464.5; import peak 4870
+rt1_0.013    loss since 76 at 77/78/79/79.62: -47 / 146 / 436 / 1887; Vmax 459.8 / 460.0 / 461.7 / 464.5; peak in 76.5-77.5 468.7, 77.5-78.5 463.5, 78.5-79.6 464.3; import peak 4871
+rt1_0.016    loss since 76 at 77/78/79/79.62: -13 / 140 / 402 / 1880; Vmax 462.7 / 460.2 / 460.6 / 464.3; peak in 76.5-77.5 464.2, 77.5-78.5 464.1, 78.5-79.6 466.7; import peak 4853

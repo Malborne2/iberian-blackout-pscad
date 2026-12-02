@@ -1,0 +1,62 @@
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G6 SW CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G7 E CCGT Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G4 N thermal Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G4 N thermal Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G5 N hydro Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G5 N hydro Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G1 Almaraz II Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G2 Cat nuclear A Kiq: design 0.013 != case Kiq 0.005
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kdrp: design 0.0 != case Kdrp 4.0
+TWIN DESIGN != CASE (v6i): G3 Cat nuclear B Kiq: design 0.013 != case Kiq 0.005
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 32.735 s: frbrk open 
+event at 33.902 s: trip G2 Cat nuclear A 
+event at 34.715 s: trip G1 Almaraz II 
+event at 34.790 s: trip G3 Cat nuclear B 
+C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\rms_sim.py:163: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 34.790 s (ValueError); run ended, series kept
+   23.450 s (r  57.25 s): event 3 R1_Granada FORCED (12:32:57.22)
+   27.200 s (r  76.00 s): Kiq x 20 from r 76 s (real-time part)
+   27.650 s (r  76.45 s): relay R2_Badajoz4a FORCED at report time 76.443
+   27.780 s (r  76.58 s): aggregate A3_CAC stage +25 kV: -28 MW (433.1 kV)
+   27.800 s (r  76.60 s): aggregate A2_BAD stage +25 kV: -28 MW (440.1 kV)
+   27.940 s (r  76.74 s): aggregate A4_SCE stage +25 kV: -72 MW (443.8 kV)
+   27.990 s (r  76.79 s): relay R3_Badajoz4b (442.9 > 441.2 kV)
+   28.050 s (r  76.85 s): relay R6_Sevilla (435.0 > 434.1 kV)
+   28.080 s (r  76.88 s): aggregate A5_GRA stage +25 kV: -26 MW (440.4 kV)
+   28.100 s (r  76.90 s): aggregate A7b_SE_R12 stage +25 kV: -27 MW (436.3 kV)
+   28.170 s (r  76.97 s): relay R4_Badajoz5b1 (448.1 > 444.8 kV)
+   28.170 s (r  76.97 s): relay R5_Segovia (421.0 > 419.0 kV)
+   28.270 s (r  77.07 s): aggregate A3_CAC stage +38 kV: -166 MW (446.2 kV)
+   28.270 s (r  77.07 s): relay R9_Cadiz (439.3 > 438.1 kV)
+   28.290 s (r  77.09 s): aggregate A1_WAN stage +25 kV: -34 MW (440.3 kV)
+   28.290 s (r  77.09 s): relay R11_Cuenca (440.3 > 438.1 kV)
+   28.330 s (r  77.13 s): relay R7_BadajozTS3 (452.1 > 449.4 kV)
+   28.350 s (r  77.15 s): relay R8_Caceres (448.1 > 444.8 kV)
+   28.380 s (r  77.18 s): aggregate A2_BAD stage +38 kV: -166 MW (453.3 kV)
+   28.500 s (r  77.30 s): relay R10_Malaga (446.5 > 444.7 kV)
+   28.570 s (r  77.37 s): pump M3 (49.8 Hz)
+   28.570 s (r  77.37 s): LFDD PT 49.8 Hz -0.055
+   28.700 s (r  77.50 s): aggregate A4_SCE stage +38 kV: -431 MW (457.1 kV)
+   30.130 s (r  78.93 s): aggregate A5_GRA stage +38 kV: -153 MW (452.9 kV)
+   30.490 s (r  79.29 s): aggregate A1_WAN stage +38 kV: -205 MW (453.2 kV)
+   30.570 s (r  79.37 s): aggregate A7b_SE_R12 stage +38 kV: -162 MW (448.0 kV)
+   31.420 s (r  80.22 s): pump M4 (49.7 Hz)
+   32.880 s (r  81.68 s): pump M5 (49.6 Hz)
+   32.990 s (r  81.79 s): pump M1 (49.5 Hz)
+   32.990 s (r  81.79 s): pump M2 (49.5 Hz)
+   32.990 s (r  81.79 s): pump M6 (49.5 Hz)
+   32.990 s (r  81.79 s): LFDD PT 49.5 Hz -0.098
+   33.010 s (r  81.81 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+   33.260 s (r  82.06 s): pump M7 (49.3 Hz)
+   33.260 s (r  82.06 s): LFDD ES 49.3 Hz +0.023
+   33.530 s (r  82.33 s): LFDD PT 49.2 Hz +0.037
+rooftop PV tripped at the end: 597 MW
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_f4a_fit_ag.npz

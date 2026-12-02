@@ -1,0 +1,13 @@
+v5c_q2: 539 states, max |dx/dt| at the operating point 1.94e-04 (settled if small); overrides {}
+eigenvalues with positive real part: 34 +1.8480+23.074j, +1.8480-23.074j, +1.2012+22.797j, +1.2012-22.797j, +1.6966+22.178j, +1.6966-22.178j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.135      28.30       -0.2510     CE-East: 0.57 +, CE-West: 0.20 +, Morocco: 0.03 +, G3 Cat nuclear B: 0.03 +, G2 Cat nuclear A: 0.02 +
+    0.187      -0.66       +0.0078     CE-East: 0.70 -, Morocco: 0.06 +, CE-West: 0.03 +, G3 Cat nuclear B: 0.02 +, G1 Almaraz II: 0.02 +
+    0.384       3.48       -0.0840     CE-West: 0.88 +, CE-East: 0.04 -, G3 Cat nuclear B: 0.01 +, Morocco: 0.01 +, G2 Cat nuclear A: 0.01 +
+    0.836       8.59       -0.4530     G3 Cat nuclear B: 0.33 +, G2 Cat nuclear A: 0.19 +, G1 Almaraz II: 0.07 +, CE-West: 0.05 -, M2: 0.05 +
+    1.199      17.77       -1.3603     G1 Almaraz II: 0.45 +, G3 Cat nuclear B: 0.15 -, G2 Cat nuclear A: 0.08 -, Morocco: 0.08 +, G8 PT conventional: 0.03 +
+    1.516      10.72       -1.0271     G2 Cat nuclear A: 0.64 +, G3 Cat nuclear B: 0.36 -, G1 Almaraz II: 0.00 +, Morocco: 0.00 +, CE-West: 0.00 +
+    1.588      22.50       -2.3038     Morocco: 0.37 -, G1 Almaraz II: 0.28 +, G8 PT conventional: 0.05 -, M1: 0.03 -, E1 N embedded NW: 0.03 -
+    1.732      27.43       -3.1048     Morocco: 0.57 +, G8 PT conventional: 0.06 -, G1 Almaraz II: 0.04 +, M1: 0.03 -, E1 N embedded NW: 0.03 -
+    2.831       3.85       -0.6855     G6 SW CCGT: 0.17 +, G8 PT conventional: 0.17 -, M2: 0.15 +, G7 E CCGT: 0.06 +, M1: 0.06 +
+    2.933       3.94       -0.7264     G6 SW CCGT: 0.57 +, G8 PT conventional: 0.07 +, M2: 0.06 -, E2 SW embedded SCE: 0.05 +, G5 N hydro: 0.04 -

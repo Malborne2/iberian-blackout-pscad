@@ -1,0 +1,73 @@
+TWIN DESIGN != CASE (v5c_q2): G6 SW CCGT KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): G7 E CCGT KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): G8 PT conventional KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): M3 KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): M4 KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): M5 KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): M6 KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): M7 KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): G4 N thermal KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): G4 N thermal Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): G5 N hydro KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): G5 N hydro Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): M1 KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): M1 Kpss: design 0.0 != case PSSK -10.0
+TWIN DESIGN != CASE (v5c_q2): M2 KA: design 400.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): M2 Kpss: design 0.0 != case PSSK -10.0
+TWIN DESIGN != CASE (v5c_q2): E1 N embedded NW KA: design 10.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): E1 N embedded NW Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): E1 N embedded N KA: design 10.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): E1 N embedded N Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): E1 N embedded CYL KA: design 10.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): E1 N embedded CYL Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): E2 SW embedded SCE KA: design 10.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): E2 SW embedded SCE Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): E2 SW embedded BAD KA: design 10.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): E2 SW embedded BAD Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): E2 SW embedded WAN KA: design 10.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): E2 SW embedded WAN Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): E2 SW embedded WAN KF: design 0.03 != case KF 0.06
+TWIN DESIGN != CASE (v5c_q2): E3 E embedded VAL KA: design 10.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): E3 E embedded VAL Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): E3 E embedded CAT KA: design 10.0 != case KA 80.0
+TWIN DESIGN != CASE (v5c_q2): E3 E embedded CAT Kpss: design 0.0 != case PSSK 20.0
+TWIN DESIGN != CASE (v5c_q2): Morocco KA: design 400.0 != case KA 80.0
+v5c_q2: 539 states, max |dx/dt| at the operating point 1.94e-04 (settled if small); overrides {}
+eigenvalues with positive real part: 16 +6.1640+30.401j, +6.1640-30.401j, +5.1246+29.242j, +5.1246-29.242j, +3.6204+27.525j, +3.6204-27.525j
+   f [Hz]   damping [%]   sigma [1/s]   speed participation (unit: share, shape sign)
+    0.130      31.26       -0.2697     CE-East: 0.50 +, CE-West: 0.21 +, Morocco: 0.05 +, E2 SW embedded SCE: 0.02 +, G3 Cat nuclear B: 0.02 +
+    0.178       0.70       -0.0079     CE-East: 0.77 -, Morocco: 0.06 +, E2 SW embedded SCE: 0.02 +, G1 Almaraz II: 0.01 +, E2 SW embedded BAD: 0.01 +
+    0.383       6.27       -0.1511     CE-West: 0.85 +, CE-East: 0.04 -, Morocco: 0.02 +, M2: 0.01 +, G3 Cat nuclear B: 0.01 +
+    0.635       3.37       -0.1347     CE-West: 0.11 -, E1 N embedded NW: 0.10 +, M1: 0.08 +, G3 Cat nuclear B: 0.07 +, G4 N thermal: 0.07 +
+    1.011       8.99       -0.5731     G3 Cat nuclear B: 0.36 +, G2 Cat nuclear A: 0.21 +, E3 E embedded CAT: 0.10 +, E1 N embedded NW: 0.06 -, G4 N thermal: 0.06 -
+    1.118      16.93       -1.2065     E2 SW embedded SCE: 0.29 +, E2 SW embedded BAD: 0.15 +, G1 Almaraz II: 0.14 +, E1 N embedded NW: 0.11 -, E2 SW embedded WAN: 0.08 +
+    1.420      13.63       -1.2272     E1 N embedded NW: 0.21 -, G5 N hydro: 0.19 +, E1 N embedded CYL: 0.18 +, G4 N thermal: 0.13 -, E3 E embedded VAL: 0.13 +
+    1.476      15.09       -1.4153     E3 E embedded VAL: 0.71 +, E1 N embedded CYL: 0.09 -, G5 N hydro: 0.09 -, G1 Almaraz II: 0.05 +, M2: 0.02 +
+    1.476      10.08       -0.9393     E1 N embedded N: 0.85 +, E1 N embedded NW: 0.03 -, G5 N hydro: 0.03 -, G4 N thermal: 0.02 -, E1 N embedded CYL: 0.02 -
+    1.485      13.78       -1.2977     G1 Almaraz II: 0.66 +, E3 E embedded VAL: 0.10 -, E2 SW embedded SCE: 0.08 -, E2 SW embedded BAD: 0.07 -, E2 SW embedded WAN: 0.04 -
+    1.493      10.50       -0.9903     E2 SW embedded BAD: 0.57 +, E2 SW embedded SCE: 0.39 -, G1 Almaraz II: 0.02 -, E2 SW embedded WAN: 0.02 +, E1 N embedded N: 0.00 +
+    1.514      10.75       -1.0288     E3 E embedded CAT: 0.85 +, G3 Cat nuclear B: 0.10 -, G2 Cat nuclear A: 0.05 -, E3 E embedded VAL: 0.00 +, E1 N embedded N: 0.00 +
+    1.516      10.72       -1.0271     G2 Cat nuclear A: 0.64 +, G3 Cat nuclear B: 0.36 -, E3 E embedded CAT: 0.00 -, E1 N embedded N: 0.00 -, E3 E embedded VAL: 0.00 +
+    1.534      13.62       -1.3259     G4 N thermal: 0.56 +, E1 N embedded NW: 0.44 -, G5 N hydro: 0.00 -, E1 N embedded N: 0.00 -, E1 N embedded CYL: 0.00 -
+    1.541      17.36       -1.7065     E1 N embedded CYL: 0.54 +, G5 N hydro: 0.46 -, M1: 0.00 -, E3 E embedded VAL: 0.00 +, G1 Almaraz II: 0.00 +
+    1.556      11.39       -1.1212     E2 SW embedded WAN: 0.80 +, E2 SW embedded BAD: 0.13 -, E2 SW embedded SCE: 0.07 -, G1 Almaraz II: 0.00 +, Morocco: 0.00 -
+    1.721      13.35       -1.4569     M2: 0.84 +, E3 E embedded VAL: 0.05 -, E1 N embedded N: 0.02 -, G3 Cat nuclear B: 0.02 -, M1: 0.02 +
+    1.907      15.58       -1.8898     M1: 0.84 +, G5 N hydro: 0.05 -, M2: 0.05 -, E1 N embedded CYL: 0.04 -, E1 N embedded NW: 0.01 -
+    3.816       3.70       -0.8877     G8 PT conventional: 0.25 +, M6: 0.15 +, M4: 0.15 +, M5: 0.14 +, M3: 0.12 +
+    4.070      -3.70       +0.9480     Morocco: 0.96 +, G8 PT conventional: 0.01 -, G6 SW CCGT: 0.01 +, M6: 0.00 -, M4: 0.00 -
+    4.381     -13.04       +3.6204     G6 SW CCGT: 0.97 +, G7 E CCGT: 0.02 +, Morocco: 0.01 -, G8 PT conventional: 0.00 -, E2 SW embedded SCE: 0.00 -
+    4.654     -17.26       +5.1246     G7 E CCGT: 0.98 +, G6 SW CCGT: 0.02 +, G8 PT conventional: 0.00 -, E3 E embedded VAL: 0.00 -, M2: 0.00 -
+    4.838     -19.87       +6.1640     G8 PT conventional: 0.72 +, M6: 0.06 -, M4: 0.06 -, M5: 0.06 -, M3: 0.05 -
+    5.178     -20.71       +6.8865     M7: 0.60 +, M4: 0.39 -, M3: 0.01 -, M5: 0.01 -, M6: 0.00 -
+    5.178     -20.71       +6.8865     M4: 0.32 +, M3: 0.22 -, M5: 0.20 -, M7: 0.18 +, M6: 0.07 -
+    5.178     -20.71       +6.8865     M3: 0.51 -, M5: 0.49 +, M6: 0.00 -, M4: 0.00 -, M7: 0.00 -
+    5.178     -20.71       +6.8865     M6: 0.79 +, M3: 0.09 -, M5: 0.08 -, M4: 0.03 -, M7: 0.02 -
+unstable eigenvalues, top state participations (state[unit index] = unit name):
+   +6.8865+32.536j (5.178 Hz): w[M6] 0.15, VE[M6] 0.14, Eqp[M6] 0.14, P1[M6] 0.09, P2[M6] 0.09, Eqpp[M6] 0.08
+   +6.8865+32.536j (5.178 Hz): w[M3] 0.10, w[M5] 0.09, VE[M3] 0.09, Eqp[M3] 0.09, VE[M5] 0.08, Eqp[M5] 0.08
+   +6.8865+32.536j (5.178 Hz): w[M4] 0.06, VE[M4] 0.06, Eqp[M4] 0.06, w[M3] 0.04, w[M5] 0.04, VE[M3] 0.04
+   +6.8865+32.536j (5.178 Hz): w[M7] 0.12, VE[M7] 0.10, Eqp[M7] 0.10, w[M4] 0.07, P1[M7] 0.07, P2[M7] 0.07
+   +6.1640+30.401j (4.838 Hz): w[G8 PT conventional] 0.13, Eqp[G8 PT conventional] 0.13, VE[G8 PT conventional] 0.13, P2[G8 PT conventional] 0.09, P1[G8 PT conventional] 0.09, Eqpp[G8 PT conventional] 0.08
+   +5.1246+29.242j (4.654 Hz): w[G7 E CCGT] 0.18, Eqp[G7 E CCGT] 0.17, VE[G7 E CCGT] 0.17, P1[G7 E CCGT] 0.12, P2[G7 E CCGT] 0.12, Eqpp[G7 E CCGT] 0.10
+   +3.6204+27.525j (4.381 Hz): w[G6 SW CCGT] 0.17, Eqp[G6 SW CCGT] 0.17, VE[G6 SW CCGT] 0.17, P1[G6 SW CCGT] 0.12, P2[G6 SW CCGT] 0.12, Eqpp[G6 SW CCGT] 0.10
+   +0.9480+25.572j (4.070 Hz): VE[Morocco] 0.17, Eqp[Morocco] 0.16, w[Morocco] 0.16, P2[Morocco] 0.12, P1[Morocco] 0.12, Eqpp[Morocco] 0.10

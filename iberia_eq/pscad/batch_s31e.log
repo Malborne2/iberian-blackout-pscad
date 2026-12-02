@@ -1,0 +1,90 @@
+20:54:08 waiting for v6i_b20s
+20:56:48 waiting for v6i_b20s
+21:19:29 waiting for v6i_b20s
+21:28:00 waiting for v6i_b20s
+21:50:04 make_replay rp6i:
+variant rp6i from C:\PSCAD_work\v6i, settle v6i_b20s (pre-event window 10.0-11.4 s), t0 = 20.0 s = 12:32:00, tw 5.0
+  SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Ttrip': '41.902', 'Ptrip': '-0.8550'}
+  SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Ttrip': '42.715', 'Ptrip': '-0.5940'}
+  SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Ttrip': '42.790', 'Ptrip': '-0.7890'}
+  relay 3 TS1-Granada                              bus GRA     model pre  414.2 kV + ( 417.9 -  409.0) =  423.1 kV = 1.0578 pu, Tt1 0.02
+  RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0578', 'Tt1': '0.02', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 4a TS1-Badajoz (432.6-437.3)               bus BAD_TS  model pre  414.9 kV + ( 435.0 -  412.5) =  437.4 kV = 1.0934 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0934', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 4b TS2-Badajoz                             bus BAD_TS  model pre  414.9 kV + ( 438.7 -  412.5) =  441.1 kV = 1.1027 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1027', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5b1 TS1-Badajoz                            bus BAD_TS  model pre  414.9 kV + ( 443.0 -  412.5) =  445.4 kV = 1.1134 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1134', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a3 TS3-Badajoz                            bus BAD_TS  model pre  414.9 kV + ( 447.7 -  412.5) =  450.1 kV = 1.1252 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1252', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5a2 TS1-Sevilla                            bus WAN_TS  model pre  416.0 kV + ( 437.7 -  413.5) =  440.2 kV = 1.1004 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1004', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a7 TS1-Cadiz 220 kV 248.2                 bus WAN_TS  model pre  416.0 kV + ( 451.3 -  414.0) =  453.2 kV = 1.1331 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1331', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a4 TS2-Caceres                            bus CAC     model pre  409.3 kV + ( 444.3 -  406.0) =  447.6 kV = 1.1190 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1190', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5a1 TS1-Segovia (wind)                     bus CYL     model pre  407.1 kV + ( 436.5 -  405.0) =  438.6 kV = 1.0965 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0965', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a8 TS1-Malaga                             bus GRA     model pre  414.2 kV + ( 448.6 -  415.0) =  447.8 kV = 1.1196 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1196', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6b TS1-Cuenca ([CA] Olmedilla 413 at 12:32:00) bus VAL     model pre  415.0 kV + ( 448.6 -  413.0) =  450.6 kV = 1.1265 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1265', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+done
+
+21:50:04 patch_drivers rp6i:
+RRAMP: X2 31.4 -> 29.6, Y2 0.013113 -> 0.024284
+3 RF gains now read RRAMPT
+DGR step 317 MW (0.015396) at 20 s and RRAMPT = RRAMP + DGR placed at (10, 626)
+rooftop PV band: +3..+15 kV -> +7..+19 kV on 13 buses
+written C:\PSCAD_work\rp6i\v2.pscx
+
+21:50:04 force event 3 rp6i:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Tforce': '31.444'}
+
+21:50:04 set_live rp6i:
+C:\PSCAD_work\rp6i\v2.pscx: master:compare X 12.0 -> 43.160 on 1
+
+21:50:04 launched rp6i (from C:\PSCAD_work\v6i: report drivers, relays, forced event 3, nuclear trips; cold 0 -> 44.5 s, snapshot 31.0 s, CPU 6)
+21:51:38 make_replay rp6j:
+variant rp6j from C:\PSCAD_work\v6j, settle v6i_b20s (pre-event window 10.0-11.4 s), t0 = 20.0 s = 12:32:00, tw 5.0
+  SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Ttrip': '41.902', 'Ptrip': '-0.8550'}
+  SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Ttrip': '42.715', 'Ptrip': '-0.5940'}
+  SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Ttrip': '42.790', 'Ptrip': '-0.7890'}
+  relay 3 TS1-Granada                              bus GRA     model pre  414.2 kV + ( 417.9 -  409.0) =  423.1 kV = 1.0578 pu, Tt1 0.02
+  RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0578', 'Tt1': '0.02', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 4a TS1-Badajoz (432.6-437.3)               bus BAD_TS  model pre  414.9 kV + ( 435.0 -  412.5) =  437.4 kV = 1.0934 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0934', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 4b TS2-Badajoz                             bus BAD_TS  model pre  414.9 kV + ( 438.7 -  412.5) =  441.1 kV = 1.1027 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1027', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5b1 TS1-Badajoz                            bus BAD_TS  model pre  414.9 kV + ( 443.0 -  412.5) =  445.4 kV = 1.1134 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1134', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a3 TS3-Badajoz                            bus BAD_TS  model pre  414.9 kV + ( 447.7 -  412.5) =  450.1 kV = 1.1252 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1252', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5a2 TS1-Sevilla                            bus WAN_TS  model pre  416.0 kV + ( 437.7 -  413.5) =  440.2 kV = 1.1004 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1004', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a7 TS1-Cadiz 220 kV 248.2                 bus WAN_TS  model pre  416.0 kV + ( 451.3 -  414.0) =  453.2 kV = 1.1331 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1331', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a4 TS2-Caceres                            bus CAC     model pre  409.3 kV + ( 444.3 -  406.0) =  447.6 kV = 1.1190 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1190', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5a1 TS1-Segovia (wind)                     bus CYL     model pre  407.1 kV + ( 436.5 -  405.0) =  438.6 kV = 1.0965 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0965', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a8 TS1-Malaga                             bus GRA     model pre  414.2 kV + ( 448.6 -  415.0) =  447.8 kV = 1.1196 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1196', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6b TS1-Cuenca ([CA] Olmedilla 413 at 12:32:00) bus VAL     model pre  415.0 kV + ( 448.6 -  413.0) =  450.6 kV = 1.1265 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1265', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+done
+
+21:51:38 patch_drivers rp6j:
+RRAMP: X2 31.4 -> 29.6, Y2 0.013113 -> 0.024284
+3 RF gains now read RRAMPT
+DGR step 317 MW (0.015396) at 20 s and RRAMPT = RRAMP + DGR placed at (10, 626)
+rooftop PV band: +3..+15 kV -> +7..+19 kV on 13 buses
+written C:\PSCAD_work\rp6j\v2.pscx
+
+21:51:38 force event 3 rp6j:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Tforce': '31.444'}
+
+21:51:38 set_live rp6j:
+C:\PSCAD_work\rp6j\v2.pscx: master:compare X 12.0 -> 43.160 on 1
+
+21:51:38 launched rp6j (from C:\PSCAD_work\v6j: report drivers, relays, forced event 3, nuclear trips; cold 0 -> 44.5 s, snapshot 31.0 s, CPU 8)

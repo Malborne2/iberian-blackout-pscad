@@ -1,0 +1,32 @@
+variant c1_g16_14 of fork r 75.9: --agg A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:27.50:0.1424:2.727 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:32.70:0.1886:0.589 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:50.97:0.6689:0.294 --nuc-uf 47.5:0.2:G2=47.707,G1=47.052,G3=47.052 --kiq-rt-ramp 2.03
+   68.120 s (r  56.12 s): relay R1_Granada (425.1 > 425.1 kV)
+   88.000 s (r  76.00 s): Kiq x 800 ramped over 2.03 s from r 76
+   88.900 s (r  76.90 s): relay R2_Badajoz4a (435.2 > 434.9 kV)
+   89.150 s (r  77.15 s): relay R3_Badajoz4b (440.6 > 438.6 kV)
+   89.320 s (r  77.32 s): relay R4_Badajoz5b1 (444.5 > 442.9 kV)
+   89.380 s (r  77.38 s): relay R6_Sevilla (436.9 > 436.5 kV)
+   89.620 s (r  77.62 s): relay R5_Segovia (424.6 > 423.3 kV)
+   89.660 s (r  77.66 s): relay R9_Cadiz (439.3 > 438.9 kV)
+   89.700 s (r  77.70 s): relay R7_BadajozTS3 (448.5 > 447.6 kV)
+   89.750 s (r  77.75 s): relay R8_Caceres (444.6 > 443.4 kV)
+   89.770 s (r  77.77 s): aggregate A3_CAC stage +32.7 kV: -262 MW (446.5 kV)
+   89.870 s (r  77.87 s): aggregate A2_BAD stage +32.7 kV: -261 MW (451.4 kV)
+   89.900 s (r  77.90 s): relay R11_Cuenca (442.3 > 441.3 kV)
+   89.930 s (r  77.93 s): aggregate A8_PTS stage +32.7 kV: -506 MW (441.8 kV)
+   90.070 s (r  78.07 s): aggregate A4_SCE stage +32.7 kV: -677 MW (453.0 kV)
+   90.070 s (r  78.07 s): pump M3 (49.8 Hz)
+   90.070 s (r  78.07 s): LFDD PT 49.8 Hz -0.055
+   90.150 s (r  78.15 s): relay R10_Malaga (446.0 > 445.1 kV)
+   90.320 s (r  78.32 s): aggregate A7b_SE_R12 stage +32.7 kV: -254 MW (444.0 kV)
+   90.400 s (r  78.40 s): aggregate A5_GRA stage +32.7 kV: -241 MW (447.0 kV)
+   90.490 s (r  78.49 s): pump M4 (49.7 Hz)
+   91.610 s (r  79.61 s): out-of-step: tie angle 120 deg > 120 -> France tie opened
+   91.750 s (r  79.75 s): aggregate A8_PTS stage +27.5 kV: -382 MW (437.2 kV)
+   91.790 s (r  79.79 s): HVDC blocked on under-voltage at CAT (123 < 200 kV)
+   92.760 s (r  80.76 s): pump M5 (49.6 Hz)
+   93.210 s (r  81.21 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+   93.220 s (r  81.22 s): pump M1 (49.5 Hz)
+   93.220 s (r  81.22 s): pump M2 (49.5 Hz)
+   93.220 s (r  81.22 s): pump M6 (49.5 Hz)
+   93.220 s (r  81.22 s): LFDD PT 49.5 Hz -0.098
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_c1_g16_14.npz

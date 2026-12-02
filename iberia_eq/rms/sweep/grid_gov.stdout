@@ -1,0 +1,6 @@
+gv_base      SCORE  4.59 | V 2.51 kV  T 0.55 s  L 0.42 GW | 4a  76.78 Gr  56.29 90  80.94 f49.5  80.91 f48  82.87 oos  81.39 | CAC -3.4 GRA +2.9
+gv_half      SCORE  4.68 | V 2.54 kV  T 0.56 s  L 0.46 GW | 4a  76.79 Gr  56.22 90  80.91 f49.5  80.89 f48  82.86 oos  81.37 | CAC -3.4 GRA +2.9
+gv_lim       SCORE  4.79 | V 2.51 kV  T 0.62 s  L 0.42 GW | 4a  76.78 Gr  56.29 90  80.94 f49.5  80.91 f48   0.00 oos  81.39 | CAC -3.4 GRA +2.9
+gv_nonuc     SCORE  4.83 | V 2.52 kV  T 0.57 s  L 0.61 GW | 4a  76.79 Gr  56.22 90  80.92 f49.5  80.90 f48  82.76 oos  81.37 | CAC -3.4 GRA +2.9
+gv_both      SCORE  4.97 | V 2.52 kV  T 0.64 s  L 0.52 GW | 4a  76.79 Gr  56.22 90  80.92 f49.5  80.90 f48   0.00 oos  81.37 | CAC -3.4 GRA +2.9
+

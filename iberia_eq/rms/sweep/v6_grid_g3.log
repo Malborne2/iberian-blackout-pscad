@@ -1,0 +1,13 @@
+grid base --ka 80 --nuc slow --nonpss slow, case C:\PSCAD_work\v5c_q2, zmin 5.0 %
+  1   --   unst  4 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=80:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.791 Hz  6.65 % (G7 E CCGT) | IA 0.159 Hz -10.78 % | CE-W 0.355 Hz -1.86 %
+  0   --   unst  4 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.791 Hz  6.64 % (G7 E CCGT) | IA 0.157 Hz -23.92 % | CE-W 0.344 Hz -0.07 %
+  3   --   unst  8 | ccgt=20:0.391:0.02 pt=40:0.391:0.02 ma=80:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.407 Hz -7.14 % (G8 PT conventional) | IA 0.158 Hz -10.81 % | CE-W 0.356 Hz -1.43 %
+  2   --   unst  4 | ccgt=20:0.391:0.02 pt=40:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.407 Hz -7.15 % (G8 PT conventional) | IA 0.156 Hz -23.53 % | CE-W 0.346 Hz  0.09 %
+  4   --   unst  6 | ccgt=40:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.405 Hz -7.86 % (G7 E CCGT) | IA 0.153 Hz -20.39 % | CE-W 0.347 Hz  0.37 %
+  5   --   unst 10 | ccgt=40:0.391:0.02 pt=20:0.391:0.02 ma=80:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.405 Hz -7.86 % (G7 E CCGT) | IA 0.155 Hz -9.18 % | CE-W 0.357 Hz -0.76 %
+  6   --   unst  8 | ccgt=40:0.391:0.02 pt=40:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.408 Hz -7.86 % (G7 E CCGT) | IA 0.153 Hz -20.11 % | CE-W 0.349 Hz  0.57 %
+  7   --   unst 12 | ccgt=40:0.391:0.02 pt=40:0.391:0.02 ma=80:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.408 Hz -7.86 % (G7 E CCGT) | IA 0.155 Hz -9.22 % | CE-W 0.358 Hz -0.38 %
+  8   --   unst  6 | ccgt=60:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.782 Hz -16.18 % (G7 E CCGT) | IA 0.152 Hz -17.85 % | CE-W 0.349 Hz  0.55 %
+  9   --   unst 10 | ccgt=60:0.391:0.02 pt=20:0.391:0.02 ma=80:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.782 Hz -16.18 % (G7 E CCGT) | IA 0.154 Hz -7.90 % | CE-W 0.358 Hz -0.26 %
+ 10   --   unst 10 | ccgt=60:0.391:0.02 pt=40:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.782 Hz -16.18 % (G7 E CCGT) | IA 0.152 Hz -17.64 % | CE-W 0.351 Hz  0.77 %
+ 11   --   unst 10 | ccgt=60:0.391:0.02 pt=40:0.391:0.02 ma=80:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.782 Hz -16.18 % (G7 E CCGT) | IA 0.154 Hz -7.96 % | CE-W 0.359 Hz  0.10 %

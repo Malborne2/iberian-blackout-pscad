@@ -1,0 +1,13 @@
+grid base --ka 80 --nuc slow, case C:\PSCAD_work\v5c_q2, zmin 5.0 %
+  2   --   unst  4 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=80:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.820 Hz  6.65 % (G8 PT conventional) | IA 0.171 Hz  2.10 % | CE-W 0.392 Hz -0.68 %
+  8   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=80:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.820 Hz  6.65 % (G8 PT conventional) | IA 0.169 Hz  1.79 % | CE-W 0.389 Hz  0.12 %
+  0   --   unst  6 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.820 Hz  6.64 % (G8 PT conventional) | IA 0.175 Hz -0.74 % | CE-W 0.386 Hz -1.18 %
+  6   --   unst  6 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.820 Hz  6.64 % (G8 PT conventional) | IA 0.172 Hz -0.77 % | CE-W 0.385 Hz -0.34 %
+  3   --   unst  4 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=80:0.262:0.02 ptp=-15:0.2:0.02 | local min 2.841 Hz  5.95 % (G8 PT conventional) | IA 0.172 Hz  2.01 % | CE-W 0.390 Hz -1.18 %
+  9   --   unst  4 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=80:0.262:0.02 ptp=-15:0.2:0.02 | local min 2.841 Hz  5.95 % (G8 PT conventional) | IA 0.170 Hz  1.69 % | CE-W 0.388 Hz -0.32 %
+  1   --   unst  6 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-15:0.2:0.02 | local min 2.841 Hz  5.94 % (G8 PT conventional) | IA 0.176 Hz -1.01 % | CE-W 0.384 Hz -1.60 %
+  7   --   unst  6 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-15:0.2:0.02 | local min 2.841 Hz  5.94 % (G8 PT conventional) | IA 0.173 Hz -1.03 % | CE-W 0.383 Hz -0.72 %
+  4   --   unst  4 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=100:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.781 Hz  1.49 % (Morocco) | IA 0.169 Hz  3.95 % | CE-W 0.395 Hz -0.33 %
+ 10   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=100:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.782 Hz  1.48 % (Morocco) | IA 0.167 Hz  3.50 % | CE-W 0.392 Hz  0.42 %
+  5   --   unst  4 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=100:0.262:0.02 ptp=-15:0.2:0.02 | local min 2.781 Hz  1.47 % (Morocco) | IA 0.169 Hz  3.97 % | CE-W 0.393 Hz -0.88 %
+ 11   --   unst  4 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=100:0.262:0.02 ptp=-15:0.2:0.02 | local min 2.783 Hz  1.46 % (Morocco) | IA 0.168 Hz  3.48 % | CE-W 0.391 Hz -0.05 %

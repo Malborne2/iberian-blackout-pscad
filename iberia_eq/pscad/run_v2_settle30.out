@@ -1,0 +1,94 @@
+run parameters: {'time_duration': 30.0, 'time_step': 20.0, 'sample_step': 200.0, 'PlotType': 'OUT', 'StartType': 'STANDARD', 'SnapType': 'ONLY_ONCE', 'SnapTime': 28.0, 'snapshot_filename': 'v2_settle30.snp'}
+build warning x4: Signal 'L2N' type conversion may lose accuracy at connection 'nhold1'
+build warning x2: Signal 'ExInit' type conversion may lose accuracy at connection 'nhold1'
+build warning x1: Signal 'RQ' type conversion may lose accuracy at connection 'R'
+build warning x2: Signal 'ExInit' type conversion may lose accuracy
+build warning x2: Signal 'S2M' type conversion may lose accuracy
+build warning x2: Signal 'L2N' type conversion may lose accuracy
+build warning x1: Signal 'ONE' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_43' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_47' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_39' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'g2' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g6' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g4' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g5' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g3' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g1' type conversion may lose accuracy at connection 'APUL'
+RUN FAILED: EMTDC: ['stopped unexpectedly'] status code ?
+  error: The simulation process for 'v2' has stopped unexpectedly.
+Please review runtime messages for details.
+  warning x7: Progress 0%: Initial Condition is unrealizable due to the limit of EFMAX
+EMTDC OUTPUT (tail):
+de#  133
+Voltage chatter:        SS#  1 Node#  103
+Current chatter:        SS#  1   Br# 1168
+Voltage chatter:        SS#  1 Node#  128
+Voltage chatter:        SS#  1 Node#  132
+Current chatter:        SS#  1   Br# 1247
+Current chatter:        SS#  1   Br#  897
+Voltage chatter:        SS#  1 Node#  127
+Voltage chatter:        SS#  1 Node#  156
+Voltage chatter:        SS#  1 Node#  140
+Voltage chatter:        SS#  1 Node#  117
+Current chatter:        SS#  1   Br#  616
+Voltage chatter:        SS#  1 Node#  104
+Current chatter:        SS#  1   Br# 1169
+Current chatter:        SS#  1   Br# 1186
+Current chatter:        SS#  1   Br# 1040
+Voltage chatter:        SS#  1 Node#  115
+Current chatter:        SS#  1   Br#  809
+Voltage chatter:        SS#  1 Node#   24
+Voltage chatter:        SS#  1 Node#  152
+Voltage chatter:        SS#  1 Node#  121
+Voltage chatter:        SS#  1 Node#  118
+Current chatter:        SS#  1   Br# 1226
+Diode:      Safety off: SS#  1   Br# 1252
+Current chatter:        SS#  1   Br# 1037
+Current chatter:        SS#  1   Br#  591
+Current chatter:        SS#  1   Br# 1202
+Current chatter:        SS#  1   Br# 1210
+Diode:      Safety off: SS#  1   Br#  982
+Current chatter:        SS#  1   Br#  998
+Voltage chatter:        SS#  1 Node#  129
+Voltage chatter:        SS#  1 Node#  136
+Voltage chatter:        SS#  1 Node#   22
+Voltage chatter:        SS#  1 Node#  131
+Voltage chatter:        SS#  1 Node#  137
+Voltage chatter:        SS#  1 Node#   23
+Voltage chatter:        SS#  1 Node#  130
+Voltage chatter:        SS#  1 Node#   62
+Voltage chatter:        SS#  1 Node#  119
+Voltage chatter:        SS#  1 Node#  139
+Voltage chatter:        SS#  1 Node#  125
+Diode:      Safety off: SS#  1   Br# 1126
+Voltage chatter:        SS#  1 Node#  120
+Diode:      Safety off: SS#  1   Br# 1111
+Voltage chatter:        SS#  1 Node#    1
+Voltage chatter:        SS#  1 Node#    8
+Voltage chatter:        SS#  1 Node#  109
+Voltage chatter:        SS#  1 Node#    3
+Voltage chatter:        SS#  1 Node#   61
+Voltage chatter:        SS#  1 Node#  142
+Voltage chatter:        SS#  1 Node#  107
+Voltage chatter:        SS#  1 Node#  124
+Voltage chatter:        SS#  1 Node#    2
+Voltage chatter:        SS#  1 Node#   63
+Voltage chatter:        SS#  1 Node#  105
+Voltage chatter:        SS#  1 Node#  126
+Diode:      Safety off: SS#  1   Br# 1126 (Multiple)
+Voltage chatter:        SS#  1 Node#    5
+Voltage chatter:        SS#  1 Node#    6
+Voltage chatter:        SS#  1 Node#    4
+Diode:      Safety off: SS#  1   Br# 1027
+Current chatter:        SS#  1   Br#  626
+Diode:      Safety off: SS#  1   Br# 1027 (Multiple)
+Diode:      Safety off: SS#  1   Br# 1030
+Diode:      Safety off: SS#  1   Br# 1036
+Diode:      Safety off: SS#  1   Br#  865
+Current chatter:        SS#  1   Br#  620
+Diode:      Safety off: SS#  1   Br#  982 (Multiple)
+Diode:      Safety off: SS#  1   Br#  940
+The simulation process for 'v2' has stopped unexpectedly.
+Please review runtime messages for details.
+

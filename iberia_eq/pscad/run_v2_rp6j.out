@@ -1,0 +1,383 @@
+work: C:\PSCAD_work\rp6j
+start: 1795985499
+Advanced 14335 -> 14335 (remove_time_offset on)
+stage: launch (limit 300 s)
+PSCAD ip_address: 127.0.0.1
+stage: load (limit 300 s)
+run parameters: {'time_duration': 44.5, 'time_step': 20.0, 'sample_step': 1000.0, 'PlotType': 'OUT', 'StartType': 'STANDARD', 'SnapType': 'ONLY_ONCE', 'SnapTime': 31.0, 'snapshot_filename': 'rp6j.snp'}
+stage: build (limit 900 s)
+build warning x2: A previous declaration 'B_CAT' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_MAD' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_N' as a bus exists. This signal at this point will be bound to the bus.
+build warning x5: A previous declaration 'B_VAL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CAC' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_PT_S' as a bus exists. This signal at this point will be bound to the bus.
+build warning x5: A previous declaration 'B_WAN' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CYL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_PT_N' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_SCE' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_FR' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_NW' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_SE' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_MA_B' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_MA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_BAD_TS' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_WAN_TS' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_CYL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_ARA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_PT' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_Morocco_term' as a bus exists. This signal at this point will be bound to the bus.
+build warning x1: A previous declaration 'B_ARA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x1: A previous declaration 'B_BAD' as a bus exists. This signal at this point will be bound to the bus.
+build warning x1: A previous declaration 'B_GRA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x50: Signal 'ZERO' type conversion may lose accuracy at connection 'R'
+build warning x4: Signal 'L2N' type conversion may lose accuracy at connection 'nhold1'
+build warning x2: Signal 'ExInit' type conversion may lose accuracy at connection 'nhold1'
+build warning x1: Signal 'RQ' type conversion may lose accuracy at connection 'R'
+build warning x2: Signal 'ExInit' type conversion may lose accuracy
+build warning x2: Signal 'S2M' type conversion may lose accuracy
+build warning x2: Signal 'L2N' type conversion may lose accuracy
+build warning x1: Signal 'ONE' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_43' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_47' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_39' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'g2' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g6' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g4' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g5' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g3' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g1' type conversion may lose accuracy at connection 'APUL'
+build warning x1: In 'Main.f' at Line '6331':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_NW = VF_NW**-2.1
+                            1
+build warning x1: In 'Main.f' at Line '6373':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_N = VF_N**-2.1
+                          1
+build warning x1: In 'Main.f' at Line '6427':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_PT_N = VF_PT_N**-2.1
+                                1
+build warning x1: In 'Main.f' at Line '6485':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CYL = VF_CYL**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6539':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_ARA = VF_ARA**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6605':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CAT = VF_CAT**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6676':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CAC = VF_CAC**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6714':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_MAD = VF_MAD**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6752':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_VAL = VF_VAL**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6794':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_PT_S = VF_PT_S**-2.1
+                                1
+build warning x1: In 'Main.f' at Line '6832':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_BAD = VF_BAD**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6882':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_SCE = VF_SCE**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6920':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_SE = VF_SE**-2.1
+                            1
+build warning x1: In 'Main.f' at Line '6962':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_WAN = VF_WAN**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '7020':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_GRA = VF_GRA**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '7065':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_MA = VF_MA**-2.1
+                            1
+stage: rebuild + solver start (limit 600 s)
+solver: pinned 20220 mask 256 prio High
+ gui 9228 mask 16776960 after 3 s
+solver writing after 10 s (t = 0.014 s)
+health: t = 0.19 s, machine frequency spread 0.0 mHz
+[   61 s wall] simulated 0.19 s
+health: t = 0.38 s, machine frequency spread 0.0 mHz
+health: t = 0.57 s, machine frequency spread 0.0 mHz
+health: t = 0.78 s, machine frequency spread 0.0 mHz
+health: t = 0.99 s, machine frequency spread 0.0 mHz
+health: t = 1.21 s, machine frequency spread 0.0 mHz
+[  367 s wall] simulated 1.21 s
+health: t = 1.52 s, machine frequency spread 0.0 mHz
+health: t = 1.71 s, machine frequency spread 0.0 mHz
+health: t = 1.90 s, machine frequency spread 0.0 mHz
+health: t = 2.09 s, machine frequency spread 0.0 mHz
+[  667 s wall] simulated 2.09 s
+health: t = 2.29 s, machine frequency spread 0.0 mHz
+health: t = 2.48 s, machine frequency spread 0.0 mHz
+health: t = 2.67 s, machine frequency spread 0.0 mHz
+health: t = 2.83 s, machine frequency spread 0.0 mHz
+health: t = 3.02 s, machine frequency spread 0.0 mHz
+[  962 s wall] simulated 3.02 s
+health: t = 3.21 s, machine frequency spread 0.0 mHz
+health: t = 3.41 s, machine frequency spread 0.0 mHz
+health: t = 3.60 s, machine frequency spread 0.0 mHz
+health: t = 3.79 s, machine frequency spread 0.0 mHz
+health: t = 3.98 s, machine frequency spread 0.0 mHz
+health: t = 4.17 s, machine frequency spread 0.0 mHz
+[ 1327 s wall] simulated 4.17 s
+health: t = 4.37 s, machine frequency spread 0.0 mHz
+health: t = 4.56 s, machine frequency spread 0.0 mHz
+health: t = 4.75 s, machine frequency spread 0.0 mHz
+balance at t = 4.88 s (pre-release, 19 units): OK
+health: t = 5.10 s, machine frequency spread 1.5 mHz
+[ 1621 s wall] simulated 5.10 s
+health: t = 5.29 s, machine frequency spread 5.4 mHz
+health: t = 5.49 s, machine frequency spread 7.1 mHz
+health: t = 5.68 s, machine frequency spread 9.6 mHz
+health: t = 5.87 s, machine frequency spread 14.3 mHz
+health: t = 6.06 s, machine frequency spread 18.2 mHz
+[ 1925 s wall] simulated 6.06 s
+health: t = 6.25 s, machine frequency spread 19.3 mHz
+health: t = 6.45 s, machine frequency spread 19.4 mHz
+health: t = 6.64 s, machine frequency spread 16.7 mHz
+health: t = 6.85 s, machine frequency spread 15.7 mHz
+health: t = 7.04 s, machine frequency spread 14.5 mHz
+[ 2229 s wall] simulated 7.04 s
+health: t = 7.39 s, machine frequency spread 9.4 mHz
+health: t = 7.58 s, machine frequency spread 4.5 mHz
+health: t = 7.77 s, machine frequency spread 4.6 mHz
+health: t = 7.97 s, machine frequency spread 7.3 mHz
+health: t = 8.16 s, machine frequency spread 8.2 mHz
+[ 2584 s wall] simulated 8.16 s
+health: t = 8.35 s, machine frequency spread 10.4 mHz
+health: t = 8.54 s, machine frequency spread 13.4 mHz
+health: t = 8.73 s, machine frequency spread 17.0 mHz
+health: t = 8.93 s, machine frequency spread 17.3 mHz
+health: t = 9.12 s, machine frequency spread 16.1 mHz
+[ 2889 s wall] simulated 9.12 s
+health: t = 9.31 s, machine frequency spread 14.5 mHz
+health: t = 9.47 s, machine frequency spread 14.2 mHz
+health: t = 9.66 s, machine frequency spread 13.3 mHz
+health: t = 9.85 s, machine frequency spread 12.6 mHz
+health: t = 10.05 s, machine frequency spread 13.3 mHz
+[ 3183 s wall] simulated 10.05 s
+health: t = 10.24 s, machine frequency spread 10.8 mHz
+health: t = 10.43 s, machine frequency spread 7.7 mHz
+health: t = 10.62 s, machine frequency spread 9.2 mHz
+health: t = 10.81 s, machine frequency spread 10.4 mHz
+health: t = 11.01 s, machine frequency spread 13.0 mHz
+[ 3488 s wall] simulated 11.01 s
+health: t = 11.20 s, machine frequency spread 16.5 mHz
+health: t = 11.37 s, machine frequency spread 17.6 mHz
+health: t = 11.53 s, machine frequency spread 17.4 mHz
+health: t = 11.73 s, machine frequency spread 16.6 mHz
+health: t = 11.92 s, machine frequency spread 14.8 mHz
+health: t = 12.11 s, machine frequency spread 13.5 mHz
+[ 3843 s wall] simulated 12.11 s
+health: t = 12.30 s, machine frequency spread 12.1 mHz
+health: t = 12.51 s, machine frequency spread 10.8 mHz
+health: t = 12.70 s, machine frequency spread 9.2 mHz
+health: t = 12.88 s, machine frequency spread 8.1 mHz
+health: t = 13.07 s, machine frequency spread 7.7 mHz
+[ 4148 s wall] simulated 13.07 s
+health: t = 13.26 s, machine frequency spread 6.9 mHz
+health: t = 13.45 s, machine frequency spread 9.0 mHz
+health: t = 13.61 s, machine frequency spread 11.4 mHz
+health: t = 13.81 s, machine frequency spread 13.0 mHz
+health: t = 14.00 s, machine frequency spread 14.4 mHz
+health: t = 14.19 s, machine frequency spread 16.5 mHz
+[ 4503 s wall] simulated 14.19 s
+health: t = 14.38 s, machine frequency spread 17.7 mHz
+health: t = 14.56 s, machine frequency spread 18.4 mHz
+health: t = 14.75 s, machine frequency spread 19.9 mHz
+health: t = 14.94 s, machine frequency spread 20.2 mHz
+health: t = 15.13 s, machine frequency spread 17.9 mHz
+[ 4807 s wall] simulated 15.13 s
+health: t = 15.33 s, machine frequency spread 15.0 mHz
+health: t = 15.52 s, machine frequency spread 9.7 mHz
+health: t = 15.87 s, machine frequency spread 11.9 mHz
+health: t = 16.06 s, machine frequency spread 14.5 mHz
+[ 5102 s wall] simulated 16.06 s
+health: t = 16.25 s, machine frequency spread 15.8 mHz
+health: t = 16.45 s, machine frequency spread 14.7 mHz
+health: t = 16.64 s, machine frequency spread 16.0 mHz
+health: t = 16.83 s, machine frequency spread 15.7 mHz
+health: t = 17.02 s, machine frequency spread 14.4 mHz
+[ 5406 s wall] simulated 17.02 s
+health: t = 17.21 s, machine frequency spread 15.2 mHz
+health: t = 17.41 s, machine frequency spread 15.2 mHz
+health: t = 17.60 s, machine frequency spread 14.3 mHz
+health: t = 17.93 s, machine frequency spread 8.7 mHz
+health: t = 18.11 s, machine frequency spread 7.0 mHz
+[ 5762 s wall] simulated 18.11 s
+health: t = 18.29 s, machine frequency spread 7.6 mHz
+health: t = 18.46 s, machine frequency spread 9.2 mHz
+health: t = 18.65 s, machine frequency spread 11.4 mHz
+health: t = 18.85 s, machine frequency spread 11.6 mHz
+health: t = 19.04 s, machine frequency spread 11.9 mHz
+[ 6067 s wall] simulated 19.04 s
+health: t = 19.23 s, machine frequency spread 13.6 mHz
+health: t = 19.42 s, machine frequency spread 15.7 mHz
+health: t = 19.61 s, machine frequency spread 18.3 mHz
+health: t = 19.77 s, machine frequency spread 19.3 mHz
+health: t = 19.97 s, machine frequency spread 20.2 mHz
+health: t = 20.16 s, machine frequency spread 44.8 mHz
+[ 6422 s wall] simulated 20.16 s
+health: t = 20.35 s, machine frequency spread 59.2 mHz
+health: t = 20.54 s, machine frequency spread 49.2 mHz
+health: t = 20.73 s, machine frequency spread 46.0 mHz
+health: t = 20.93 s, machine frequency spread 27.2 mHz
+health: t = 21.12 s, machine frequency spread 20.5 mHz
+[ 6727 s wall] simulated 21.12 s
+health: t = 21.31 s, machine frequency spread 32.9 mHz
+health: t = 21.50 s, machine frequency spread 32.1 mHz
+health: t = 21.71 s, machine frequency spread 28.7 mHz
+health: t = 21.87 s, machine frequency spread 26.2 mHz
+health: t = 22.06 s, machine frequency spread 29.6 mHz
+[ 7021 s wall] simulated 22.06 s
+health: t = 22.25 s, machine frequency spread 32.4 mHz
+health: t = 22.45 s, machine frequency spread 29.2 mHz
+health: t = 22.64 s, machine frequency spread 21.5 mHz
+health: t = 22.83 s, machine frequency spread 21.5 mHz
+health: t = 23.02 s, machine frequency spread 23.6 mHz
+[ 7326 s wall] simulated 23.02 s
+health: t = 23.21 s, machine frequency spread 23.6 mHz
+health: t = 23.41 s, machine frequency spread 19.9 mHz
+health: t = 23.60 s, machine frequency spread 11.8 mHz
+health: t = 23.79 s, machine frequency spread 14.7 mHz
+health: t = 24.14 s, machine frequency spread 19.2 mHz
+[ 7681 s wall] simulated 24.14 s
+health: t = 24.33 s, machine frequency spread 14.5 mHz
+health: t = 24.53 s, machine frequency spread 15.9 mHz
+health: t = 24.72 s, machine frequency spread 20.5 mHz
+health: t = 24.91 s, machine frequency spread 24.8 mHz
+health: t = 25.10 s, machine frequency spread 32.3 mHz
+[ 7985 s wall] simulated 25.10 s
+health: t = 25.29 s, machine frequency spread 37.3 mHz
+health: t = 25.49 s, machine frequency spread 41.0 mHz
+health: t = 25.68 s, machine frequency spread 38.0 mHz
+health: t = 25.87 s, machine frequency spread 28.3 mHz
+health: t = 26.06 s, machine frequency spread 22.2 mHz
+[ 8290 s wall] simulated 26.06 s
+health: t = 26.22 s, machine frequency spread 17.3 mHz
+health: t = 26.41 s, machine frequency spread 15.9 mHz
+health: t = 26.61 s, machine frequency spread 14.6 mHz
+health: t = 26.80 s, machine frequency spread 11.9 mHz
+health: t = 26.99 s, machine frequency spread 16.6 mHz
+health: t = 27.18 s, machine frequency spread 21.6 mHz
+[ 8645 s wall] simulated 27.18 s
+health: t = 27.37 s, machine frequency spread 22.8 mHz
+health: t = 27.57 s, machine frequency spread 20.4 mHz
+health: t = 27.76 s, machine frequency spread 16.4 mHz
+health: t = 27.95 s, machine frequency spread 18.0 mHz
+health: t = 28.14 s, machine frequency spread 17.4 mHz
+[ 8949 s wall] simulated 28.14 s
+health: t = 28.33 s, machine frequency spread 16.4 mHz
+health: t = 28.51 s, machine frequency spread 12.1 mHz
+health: t = 28.72 s, machine frequency spread 5.9 mHz
+health: t = 28.93 s, machine frequency spread 8.8 mHz
+health: t = 29.13 s, machine frequency spread 9.7 mHz
+[ 9243 s wall] simulated 29.13 s
+health: t = 29.34 s, machine frequency spread 9.3 mHz
+health: t = 29.55 s, machine frequency spread 12.3 mHz
+health: t = 29.76 s, machine frequency spread 15.2 mHz
+health: t = 29.97 s, machine frequency spread 17.0 mHz
+health: t = 30.19 s, machine frequency spread 20.9 mHz
+[ 9547 s wall] simulated 30.19 s
+health: t = 30.40 s, machine frequency spread 23.7 mHz
+health: t = 30.61 s, machine frequency spread 79.8 mHz
+health: t = 30.81 s, machine frequency spread 84.7 mHz
+health: t = 30.99 s, machine frequency spread 79.0 mHz
+health: t = 31.20 s, machine frequency spread 76.0 mHz
+[ 9841 s wall] simulated 31.20 s
+health: t = 31.41 s, machine frequency spread 39.4 mHz
+health: t = 31.61 s, machine frequency spread 32.4 mHz
+health: t = 31.82 s, machine frequency spread 44.7 mHz
+health: t = 32.03 s, machine frequency spread 36.2 mHz
+[10084 s wall] simulated 32.03 s
+health: t = 32.25 s, machine frequency spread 28.6 mHz
+health: t = 32.46 s, machine frequency spread 131.0 mHz
+health: t = 32.69 s, machine frequency spread 219.8 mHz
+health: t = 32.91 s, machine frequency spread 190.3 mHz
+health: t = 33.13 s, machine frequency spread 175.4 mHz
+[10389 s wall] simulated 33.13 s
+health: t = 33.36 s, machine frequency spread 143.7 mHz
+health: t = 33.55 s, machine frequency spread 78.8 mHz
+health: t = 33.77 s, machine frequency spread 105.1 mHz
+health: t = 34.01 s, machine frequency spread 137.2 mHz
+[10622 s wall] simulated 34.01 s
+health: t = 34.24 s, machine frequency spread 134.1 mHz
+health: t = 34.46 s, machine frequency spread 91.2 mHz
+health: t = 34.69 s, machine frequency spread 70.5 mHz
+health: t = 34.93 s, machine frequency spread 78.4 mHz
+health: t = 35.15 s, machine frequency spread 76.6 mHz
+[10926 s wall] simulated 35.15 s
+health: t = 35.39 s, machine frequency spread 101.1 mHz
+health: t = 35.63 s, machine frequency spread 140.8 mHz
+health: t = 35.85 s, machine frequency spread 150.6 mHz
+health: t = 36.09 s, machine frequency spread 120.5 mHz
+[11170 s wall] simulated 36.09 s
+health: t = 36.29 s, machine frequency spread 90.0 mHz
+health: t = 36.53 s, machine frequency spread 59.4 mHz
+health: t = 36.75 s, machine frequency spread 59.8 mHz
+health: t = 36.99 s, machine frequency spread 77.7 mHz
+health: t = 37.23 s, machine frequency spread 86.6 mHz
+[11464 s wall] simulated 37.23 s
+health: t = 37.47 s, machine frequency spread 87.7 mHz
+health: t = 37.69 s, machine frequency spread 71.0 mHz
+health: t = 37.92 s, machine frequency spread 69.5 mHz
+health: t = 38.13 s, machine frequency spread 62.8 mHz
+[11707 s wall] simulated 38.13 s
+health: t = 38.35 s, machine frequency spread 62.6 mHz
+health: t = 38.56 s, machine frequency spread 73.7 mHz
+health: t = 38.78 s, machine frequency spread 81.9 mHz
+health: t = 38.96 s, machine frequency spread 86.6 mHz
+health: t = 39.17 s, machine frequency spread 91.7 mHz
+[12001 s wall] simulated 39.17 s
+health: t = 39.39 s, machine frequency spread 110.2 mHz
+health: t = 39.60 s, machine frequency spread 131.0 mHz
+health: t = 39.81 s, machine frequency spread 153.5 mHz
+health: t = 40.03 s, machine frequency spread 192.0 mHz
+[12245 s wall] simulated 40.03 s
+health: t = 40.24 s, machine frequency spread 282.5 mHz
+health: t = 40.46 s, machine frequency spread 523.1 mHz
+health: t = 40.67 s, machine frequency spread 747.9 mHz
+health: t = 40.89 s, machine frequency spread 358.2 mHz
+health: t = 41.10 s, machine frequency spread 408.4 mHz
+[12549 s wall] simulated 41.10 s
+health: t = 41.33 s, machine frequency spread 466.8 mHz
+health: t = 41.50 s, machine frequency spread 496.6 mHz
+health: t = 41.73 s, machine frequency spread 600.7 mHz
+health: t = 41.95 s, machine frequency spread 727.1 mHz
+health: t = 42.19 s, machine frequency spread 1107.2 mHz
+[12843 s wall] simulated 42.19 s
+health: t = 42.43 s, machine frequency spread 1030.9 mHz
+health: t = 42.67 s, machine frequency spread 1193.6 mHz
+health: t = 42.91 s, machine frequency spread 1481.3 mHz
+health: t = 43.17 s, machine frequency spread 1861.2 mHz
+[13086 s wall] simulated 43.17 s
+health: t = 43.44 s, machine frequency spread 1901.0 mHz
+health: t = 43.74 s, machine frequency spread 1855.2 mHz
+health: t = 44.08 s, machine frequency spread 2115.5 mHz
+[13269 s wall] simulated 44.08 s
+health: t = 44.38 s, machine frequency spread 2167.0 mHz
+solver speed: 299.6 s wall per simulated s (from the first sample, build excluded)
+run done: 44.5 s simulated (0 -> 44.5 s) in 13338 s wall (299.7 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\v2_runs\rp6j

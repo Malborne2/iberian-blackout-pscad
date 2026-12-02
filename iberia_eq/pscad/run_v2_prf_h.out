@@ -1,0 +1,153 @@
+work: C:/PSCAD_work/prf_h
+start: 1795772462
+Advanced 14335 -> 14335 (remove_time_offset on)
+stage: launch (limit 300 s)
+stage: load (limit 300 s)
+run parameters: {'time_duration': 0.3, 'time_step': 20.0, 'sample_step': 1000.0, 'PlotType': 'OUT', 'StartType': 'STANDARD', 'SnapType': 'NONE'}
+stage: build (limit 900 s)
+build warning x2: A previous declaration 'B_CAT' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_MAD' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_N' as a bus exists. This signal at this point will be bound to the bus.
+build warning x5: A previous declaration 'B_VAL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CAC' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_PT_S' as a bus exists. This signal at this point will be bound to the bus.
+build warning x5: A previous declaration 'B_WAN' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CYL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_PT_N' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_SCE' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_FR' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_NW' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_SE' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_MA_B' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_MA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_BAD_TS' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_WAN_TS' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_CYL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_ARA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_PT' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_Morocco_term' as a bus exists. This signal at this point will be bound to the bus.
+build warning x1: A previous declaration 'B_ARA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x1: A previous declaration 'B_BAD' as a bus exists. This signal at this point will be bound to the bus.
+build warning x1: A previous declaration 'B_GRA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x37: Signal 'ZERO' type conversion may lose accuracy at connection 'R'
+build warning x4: Signal 'L2N' type conversion may lose accuracy at connection 'nhold1'
+build warning x2: Signal 'ExInit' type conversion may lose accuracy at connection 'nhold1'
+build warning x1: Signal 'RQ' type conversion may lose accuracy at connection 'R'
+build warning x2: Signal 'ExInit' type conversion may lose accuracy
+build warning x2: Signal 'S2M' type conversion may lose accuracy
+build warning x2: Signal 'L2N' type conversion may lose accuracy
+build warning x1: In 'Main.f' at Line '5421':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_NW = VF_NW**-2.1
+                            1
+build warning x1: In 'Main.f' at Line '5463':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_N = VF_N**-2.1
+                          1
+build warning x1: In 'Main.f' at Line '5560':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_PT_N = VF_PT_N**-2.1
+                                1
+build warning x1: In 'Main.f' at Line '5650':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CYL = VF_CYL**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '5728':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_ARA = VF_ARA**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '5806':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CAT = VF_CAT**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '5877':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CAC = VF_CAC**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '5915':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_MAD = VF_MAD**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '5953':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_VAL = VF_VAL**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '5995':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_PT_S = VF_PT_S**-2.1
+                                1
+build warning x1: In 'Main.f' at Line '6033':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_BAD = VF_BAD**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6083':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_SCE = VF_SCE**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6121':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_SE = VF_SE**-2.1
+                            1
+build warning x1: In 'Main.f' at Line '6163':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_WAN = VF_WAN**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6221':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_GRA = VF_GRA**-2.1
+                              1
+build warning x1: In 'Main.f' at Line '6266':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_MA = VF_MA**-2.1
+                            1
+stage: rebuild + solver start (limit 600 s)
+solver: pinned 42388 mask 16 prio High
+ gui 9444 mask 16776960 after 4 s
+RUN FAILED: EMTDC: ['Abnormal termination', 'Runtime Error', 'Simulation stopped', 'ERROR:'] status code 2000 []
+  error: Singularity (a zero diagonal) encountered during the triangularization of the circuit conductance matrix. This occured at node 105 in subsystem 1. The simulation cannot be completed due to numerically ill-conditioned matrices.
+  error: ERROR: Abnormal termination of EMTDC by ITRIANG
+  error: Non-standard Messages: Abnormal program termination.
+  error: EMTDC Runtime Error: abnormally terminated
+  error: Simulation stopped.
+  warning x1: Check Runtime Messages
+EMTDC OUTPUT (tail):
+330833333333317       0.19041000000000000     
+   3.2075133333333299        8.6102799999999910E-002  0.34165999999999963        1.2830033333333322        3.4441099999999968E-002   1.5374699999999999     
+   10.347833333333323       0.27777833333333307        5.9106666666666606E-002   4.1391333333333291       0.11111133333333323       0.26597999999999999     
+   2.7766799999999972        7.4537666666666585E-002  0.23026666666666643        1.1106699999999989        2.9815166666666639E-002   1.0362000000000000     
+   2.7667999999999973        7.4272266666666586E-002   4.0579833333333287E-002   1.1067199999999988        2.9708866666666636E-002  0.18260850000000001     
+   3.0691699999999966        8.2389333333333245E-002  0.51289333333333287        1.2276699999999989        3.2955833333333295E-002   2.3080200000000000     
+   1.9486166666666647        5.2308966666666616E-002  0.18421333333333309       0.77944666666666584        2.0923566666666647E-002  0.82896000000000003     
+  0.49999999999999944        9.5492866666666565E-003  0.91999999999999926       0.19999999999999979        3.8197066666666632E-003   4.1399999999999997     
+   1.3438726666666652        3.6075133333333294E-002   1.9710166666666654E-002  0.53754866666666601        1.4430033333333318E-002   8.8695499999999983E-002
+   7.8596733333333253       0.21098666666666646        4.9353333333333270E-002   3.1438633333333299        8.4394666666666576E-002  0.22209000000000001     
+   10.717386666666656       0.28769866666666638        4.3119999999999957E-002   4.2869566666666623       0.11507966666666657       0.19403999999999999     
+   8.1304399999999912       0.21825466666666643       0.11718666666666655        3.2521799999999965        8.7301666666666569E-002  0.52733999999999992     
+   3.3333333333333299       0.13422059999999986       0.29333333333333306        1.3333333333333319        5.3688199999999943E-002   1.3200000000000001     
+ Subsystem           1  has ideal branches
+ ****************************************************
+ Look for:
+  - Isolated nodes or branches in the circuit.
+  - Nodes connected to nothing but open switches.
+  - A transformer sub-circuit which is ungrounded.
+  - Switching branches with very high open resistances.
+ Try:
+  - Grounding a transformer sub-circuit (either by a
+    direct ground connection or by elements to ground).
+  - Connecting a high resistance to ground from identified nodes.
+  - Reducing open resistance of switching branches  
+    if the resistances are too high (typically > 1 Mohm).
+ ****************************************************
+ =========================================================
+ ERROR: Abnormal termination of EMTDC by ITRIANG     
+ =========================================================
+  
+Non-standard Messages: Abnormal program termination.
+EMTDC Runtime Error: abnormally terminated
+Terminating connection.
+Simulation stopped.
+Simulation has ended. Status code = 2000
+NdStartup failed with c00000bb
+Windows OS Version: 6.2
+
+stage: quit (limit 120 s)

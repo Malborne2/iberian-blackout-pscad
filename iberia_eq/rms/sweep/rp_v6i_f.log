@@ -1,0 +1,4 @@
+RES groups MW N 2622, S 12943, O 5025; ramp 500.0 MW over 48.0 s; E2 x 1.0; dg 317.0 MW at r = 0
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+rooftop PV tripped at the end: 43 MW
+written out_rp_v6i_f.npz

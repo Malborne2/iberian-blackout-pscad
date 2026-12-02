@@ -1,1 +1,4 @@
 run parameters: {'time_duration': 12.0, 'time_step': 20.0, 'sample_step': 200.0, 'PlotType': 'OUT', 'StartType': 'STANDARD', 'SnapType': 'NONE'}
+[ 1501 s wall] simulated 12.00 s
+run done: 12.0 s simulated in 1501 s wall (125.1 s per simulated s)
+outputs copied to C:\PSCAD_work\v2_runs\health12

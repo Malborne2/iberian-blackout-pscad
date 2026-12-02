@@ -1,0 +1,65 @@
+variant c2_g11_06 of fork r 75.9: --agg A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:23.27:0.1486:3.000 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:28.19:0.1068:1.215 A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA:52.02:0.7445:0.239 --nuc-uf 47.5:0.2:G2=47.809,G1=46.888,G3=46.888 --kiq-rt-ramp 2.67
+   68.120 s (r  56.12 s): relay R1_Granada (425.1 > 425.1 kV)
+   88.000 s (r  76.00 s): Kiq x 800 ramped over 2.67 s from r 76
+   88.950 s (r  76.95 s): relay R2_Badajoz4a (435.2 > 434.9 kV)
+   89.210 s (r  77.21 s): relay R3_Badajoz4b (440.7 > 438.6 kV)
+   89.380 s (r  77.38 s): relay R4_Badajoz5b1 (444.4 > 442.9 kV)
+   89.450 s (r  77.45 s): relay R6_Sevilla (436.9 > 436.5 kV)
+   89.720 s (r  77.72 s): relay R5_Segovia (424.3 > 423.3 kV)
+   89.790 s (r  77.79 s): relay R9_Cadiz (438.9 > 438.9 kV)
+   89.800 s (r  77.80 s): relay R7_BadajozTS3 (448.2 > 447.6 kV)
+   89.860 s (r  77.86 s): relay R8_Caceres (444.5 > 443.4 kV)
+   90.020 s (r  78.02 s): relay R11_Cuenca (442.0 > 441.3 kV)
+   90.250 s (r  78.25 s): aggregate A2_BAD stage +28.19 kV: -148 MW (448.8 kV)
+   90.250 s (r  78.25 s): aggregate A3_CAC stage +28.19 kV: -148 MW (445.5 kV)
+   90.330 s (r  78.33 s): aggregate A8_PTS stage +28.19 kV: -286 MW (438.5 kV)
+   90.370 s (r  78.37 s): pump M3 (49.8 Hz)
+   90.370 s (r  78.37 s): LFDD PT 49.8 Hz -0.055
+   90.430 s (r  78.43 s): aggregate A4_SCE stage +28.19 kV: -383 MW (448.6 kV)
+   90.660 s (r  78.66 s): aggregate A7b_SE_R12 stage +28.19 kV: -144 MW (438.6 kV)
+   90.680 s (r  78.68 s): aggregate A5_GRA stage +28.19 kV: -137 MW (442.7 kV)
+   91.240 s (r  79.24 s): relay R10_Malaga (446.1 > 445.1 kV)
+   91.780 s (r  79.78 s): aggregate A3_CAC stage +23.27 kV: -206 MW (452.7 kV)
+   91.940 s (r  79.94 s): aggregate A2_BAD stage +23.27 kV: -206 MW (457.4 kV)
+   91.960 s (r  79.96 s): aggregate A4_SCE stage +23.27 kV: -533 MW (458.5 kV)
+   91.960 s (r  79.96 s): aggregate A5_GRA stage +23.27 kV: -190 MW (449.2 kV)
+   91.960 s (r  79.96 s): aggregate A8_PTS stage +23.27 kV: -398 MW (445.8 kV)
+   92.000 s (r  80.00 s): aggregate A7b_SE_R12 stage +23.27 kV: -200 MW (442.7 kV)
+   92.230 s (r  80.23 s): aggregate A7_VAL stage +23.27 kV: -270 MW (440.6 kV)
+   92.380 s (r  80.38 s): pump M4 (49.7 Hz)
+   92.430 s (r  80.43 s): aggregate A1_WAN stage +28.19 kV: -183 MW (452.5 kV)
+   92.530 s (r  80.53 s): aggregate A3_CAC stage +52.02 kV: -1033 MW (457.8 kV)
+   92.770 s (r  80.77 s): pump M5 (49.6 Hz)
+   93.060 s (r  81.06 s): out-of-step: tie angle 121 deg > 120 -> France tie opened
+   93.090 s (r  81.09 s): pump M1 (49.5 Hz)
+   93.090 s (r  81.09 s): pump M2 (49.5 Hz)
+   93.090 s (r  81.09 s): pump M6 (49.5 Hz)
+   93.090 s (r  81.09 s): LFDD PT 49.5 Hz -0.098
+   93.160 s (r  81.16 s): Morocco tie open (49.4 Hz) [approx: Morocco unit + load off]
+   93.350 s (r  81.35 s): pump M7 (49.3 Hz)
+   93.350 s (r  81.35 s): LFDD ES 49.3 Hz +0.023
+   93.430 s (r  81.43 s): LFDD PT 49.2 Hz +0.037
+   93.590 s (r  81.59 s): LFDD ES 49.0 Hz +0.040
+   93.590 s (r  81.59 s): LFDD PT 49.0 Hz +0.054
+   93.780 s (r  81.78 s): LFDD ES 48.8 Hz +0.056
+   93.780 s (r  81.78 s): LFDD PT 48.8 Hz +0.050
+   93.960 s (r  81.96 s): LFDD ES 48.6 Hz +0.053
+   93.960 s (r  81.96 s): LFDD PT 48.6 Hz +0.054
+   94.020 s (r  82.02 s): aggregate A9_ARA stage +52.02 kV: -1196 MW (472.1 kV)
+   94.190 s (r  82.19 s): aggregate A6_CYL stage +52.02 kV: -669 MW (461.7 kV)
+   94.250 s (r  82.25 s): LFDD ES 48.4 Hz +0.051
+   94.250 s (r  82.25 s): LFDD PT 48.4 Hz +0.055
+   94.280 s (r  82.28 s): aggregate A6_CYL stage +28.19 kV: -96 MW (474.0 kV)
+   94.280 s (r  82.28 s): aggregate A7_VAL stage +28.19 kV: -194 MW (476.8 kV)
+   94.320 s (r  82.32 s): nuclear G2 Cat nuclear A under-frequency (47.45 < 47.809 Hz)
+   94.400 s (r  82.40 s): aggregate A9_ARA stage +28.19 kV: -172 MW (475.6 kV)
+   94.430 s (r  82.43 s): aggregate A7_VAL stage +52.02 kV: -1351 MW (467.8 kV)
+   94.490 s (r  82.49 s): LFDD ES 48.2 Hz +0.044
+   94.490 s (r  82.49 s): LFDD PT 48.2 Hz +0.048
+   94.670 s (r  82.67 s): LFDD ES 48.0 Hz +0.043
+   94.670 s (r  82.67 s): LFDD PT 48.0 Hz +0.073
+   94.730 s (r  82.73 s): aggregate A7b_SE_R12 stage +52.02 kV: -1004 MW (474.5 kV)
+   94.840 s (r  82.84 s): aggregate A8_PTS stage +52.02 kV: -1996 MW (474.6 kV)
+   94.940 s (r  82.94 s): nuclear G1 Almaraz II under-frequency (46.45 < 46.888 Hz)
+   95.060 s (r  83.06 s): nuclear G3 Cat nuclear B under-frequency (46.11 < 46.888 Hz)
+written C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\rms\sweep\cal_c2_g11_06.npz

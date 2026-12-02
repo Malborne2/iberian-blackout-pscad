@@ -1,0 +1,30 @@
+14:27:10 variant v15e of v15 from b1 (C:\PSCAD_work\v2_runs\v15a\v15a.snp); sets: ['SyncUnit|P0=660.0|Kiq=0.001841,Kdrp=0.2', 'SyncUnit|P0=320.0|Kiq=0.010954', 'SyncUnit|P0=330.0|Kiq=0.010954', 'SyncUnit|P0=320.0|Kdrp=1.474', 'SyncUnit|P0=1045.0|Kiq=0.003333', 'SyncUnit|P0=1692.0|Kiq=0.003333', 'SyncUnit|P0=570.0|Kiq=0.003333', 'SyncUnit|P0=290.0|Kiq=0.003333', 'RES_Plant|Sbase=394.44|Vt1=1.0629']
+14:27:10 set SyncUnit|P0=660.0|Kiq=0.001841,Kdrp=0.2:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Kiq': '0.001841', 'Kdrp': '0.2'}
+
+14:27:10 set SyncUnit|P0=320.0|Kiq=0.010954:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.010954'}
+
+14:27:11 set SyncUnit|P0=330.0|Kiq=0.010954:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.010954'}
+
+14:27:11 set SyncUnit|P0=320.0|Kdrp=1.474:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kdrp': '1.474'}
+
+14:27:11 set SyncUnit|P0=1045.0|Kiq=0.003333:
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Kiq': '0.003333'}
+
+14:27:11 set SyncUnit|P0=1692.0|Kiq=0.003333:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Kiq': '0.003333'}
+
+14:27:11 set SyncUnit|P0=570.0|Kiq=0.003333:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.003333'}
+
+14:27:11 set SyncUnit|P0=290.0|Kiq=0.003333:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.003333'}
+
+14:27:11 set RES_Plant|Sbase=394.44|Vt1=1.0629:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0629'}
+
+14:27:11 launched v15eb1 (attempt 1): --from C:\PSCAD_work\v2_runs\v15a\v15a.snp --dur 67.05 --snap 67.0
+15:50:19 v15eb1 failed (see C:\Users\Ibrahim\OneDrive - Østfold University College\PhD Projects\PSCAD\Spanish_netowrk_model\iberia_eq\pscad\run_v2_v15eb1.out): v15e stopped

@@ -1,0 +1,280 @@
+07:35:16 make_replay v14:
+variant v14 from C:\PSCAD_work\v6j12, settle v6i_b20s (pre-event window 10.0-11.4 s), t0 = 12.0 s = 12:32:00, tw 1.0
+  SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Ttrip': '94.702', 'Ptrip': '-0.8550'}
+  SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Ttrip': '95.515', 'Ptrip': '-0.5940'}
+  SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Ttrip': '95.590', 'Ptrip': '-0.7890'}
+  relay 3 TS1-Granada                              bus GRA     model pre  414.2 kV + ( 417.9 -  409.0) =  423.1 kV = 1.0578 pu, Tt1 0.02
+  RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0578', 'Tt1': '0.02', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 4a TS1-Badajoz (432.6-437.3)               bus BAD_TS  model pre  414.9 kV + ( 435.0 -  412.5) =  437.4 kV = 1.0934 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0934', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 4b TS2-Badajoz                             bus BAD_TS  model pre  414.9 kV + ( 438.7 -  412.5) =  441.1 kV = 1.1027 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1027', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5b1 TS1-Badajoz                            bus BAD_TS  model pre  414.9 kV + ( 443.0 -  412.5) =  445.4 kV = 1.1134 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1134', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a3 TS3-Badajoz                            bus BAD_TS  model pre  414.9 kV + ( 447.7 -  412.5) =  450.1 kV = 1.1252 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1252', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5a2 TS1-Sevilla                            bus WAN_TS  model pre  416.0 kV + ( 437.7 -  413.5) =  440.2 kV = 1.1004 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1004', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a7 TS1-Cadiz 220 kV 248.2                 bus WAN_TS  model pre  416.0 kV + ( 451.3 -  414.0) =  453.2 kV = 1.1331 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1331', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a4 TS2-Caceres                            bus CAC     model pre  409.3 kV + ( 444.3 -  406.0) =  447.6 kV = 1.1190 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1190', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 5a1 TS1-Segovia (wind)                     bus CYL     model pre  407.1 kV + ( 436.5 -  405.0) =  438.6 kV = 1.0965 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0965', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6a8 TS1-Malaga                             bus GRA     model pre  414.2 kV + ( 448.6 -  415.0) =  447.8 kV = 1.1196 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1196', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+  relay 6b TS1-Cuenca ([CA] Olmedilla 413 at 12:32:00) bus VAL     model pre  415.0 kV + ( 448.6 -  413.0) =  450.6 kV = 1.1265 pu, Tt1 0.1
+  RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1265', 'Tt1': '0.1', 'MeasSide': '1', 'Trel': '0.05', 'Nsub': '1', 'Share1': '1.0'}
+done
+
+07:35:17 Kiq 0.00178 Kdrp 1 on P0 660:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Kiq': '0.00178', 'Kdrp': '1'}
+
+07:35:17 Kiq 0.0012 Kdrp 1 on P0 1045:
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Kiq': '0.0012', 'Kdrp': '1'}
+
+07:35:17 Kiq 0.0012 Kdrp 1 on P0 1692:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Kiq': '0.0012', 'Kdrp': '1'}
+
+07:35:17 Kiq 0.0012 Kdrp 1 on P0 570:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.0012', 'Kdrp': '1'}
+
+07:35:17 Kiq 0.0012 Kdrp 1 on P0 290:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.0012', 'Kdrp': '1'}
+
+07:35:17 Kiq 0.012 Kdrp 1 on P0 320:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.012', 'Kdrp': '1'}
+
+07:35:17 Kiq 0.012 Kdrp 1 on P0 330:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.012', 'Kdrp': '1'}
+
+07:35:17 patch_drivers:
+RRAMP: X2 23.4 -> 60, Y2 0.013113 -> 0.024284
+3 RF gains now read RRAMPT
+DGR step 317 MW (0.015396) at 12 s and RRAMPT = RRAMP + DGR placed at (10, 626)
+rooftop PV band: +3..+15 kV -> +7..+19 kV on 13 buses
+written C:\PSCAD_work\v14\v2.pscx
+
+07:35:22 patch_v8:
+DGR: ramp 525 MW from 12 to 67 s (Y2 0.025498)
+11 event 2a/2b step compares disabled
+load Q exponent 4.1 -> 6 on 16 branches (gain x vlf^1.9)
+36 Table 3-1 losses (3852 MW x 0) on RF_S, from 89.547 to 93.503 s
+written C:\PSCAD_work\v14\v2.pscx
+
+07:35:23 patch_split:
+plant Sbase 161.11: AC drop cut off B_BAD_TS, now on B_BAD_TS2; link L31b (copy of L31, 14 ohm) B_BAD - B_BAD_TS2 at (10, 708)
+plant Sbase 120.00: AC drop cut off B_BAD_TS, now on B_BAD_TS3; link L31c (copy of L31, 14 ohm) B_BAD - B_BAD_TS3 at (22, 708)
+written C:\PSCAD_work\v14\v2.pscx
+
+07:35:23 patch_oos:
+V_CEW signal on node label CEW at (703, 10)
+BRKFR time compare -> parked (X 1000)
+out-of-step: |angle MAD - CEW| > 120 deg for 0.02 s -> BRKFR latched open; blocks at (10, 720)
+written C:\PSCAD_work\v14\v2.pscx
+
+07:35:23 patch_qhold:
+SyncUnit: QH / VH held and the Q-hold integrator released at 11.5 s (was 5 s); L2Q block at (104, 6)
+written C:\PSCAD_work\v14\v2.pscx
+
+07:35:23 patch_v14:
+SyncUnit: KIQS ramp, UEL (DVR = DVR0 + UELS), nuclear UF latch on the Ttrip path; 7 parameters on 19 instances
+PumpUnit: UEL (VSS = VSS0 + UELS) on 7 instances, Uelq -0.45 Kuel 2
+written C:\PSCAD_work\v14\v2.pscx
+
+07:35:23 UEL -0.45 pu gain 2 on P0 660:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 1045:
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 1692:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 570:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 290:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 320:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 330:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 600:
+SyncUnit: 1 instance(s) matching {'P0': '600'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 1520:
+SyncUnit: 1 instance(s) matching {'P0': '1520'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 760:
+SyncUnit: 2 instance(s) matching {'P0': '760'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:24 UEL -0.45 pu gain 2 on P0 1035:
+SyncUnit: 1 instance(s) matching {'P0': '1035'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:25 UEL -0.45 pu gain 2 on P0 621:
+SyncUnit: 1 instance(s) matching {'P0': '621'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:25 UEL -0.45 pu gain 2 on P0 414:
+SyncUnit: 1 instance(s) matching {'P0': '414'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:25 UEL -0.45 pu gain 2 on P0 535:
+SyncUnit: 2 instance(s) matching {'P0': '535'} set {'Uelq': '-0.45', 'Kuel': '2'}
+
+07:35:25 post-76 gain x 800 ramped over 2.5 s on P0 570:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Krt1': '799', 'Trt': '88.0', 'IRmp': '0.4000'}
+
+07:35:25 post-76 gain x 800 ramped over 2.5 s on P0 290:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Krt1': '799', 'Trt': '88.0', 'IRmp': '0.4000'}
+
+07:35:25 post-76 gain x 800 ramped over 2.5 s on P0 320:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Krt1': '799', 'Trt': '88.0', 'IRmp': '0.4000'}
+
+07:35:25 post-76 gain x 800 ramped over 2.5 s on P0 330:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '799', 'Trt': '88.0', 'IRmp': '0.4000'}
+
+07:35:25 nuclear UF 47.5 Hz 0.2 s on P0 1045:
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Ttrip': '1e6', 'Wuf': '298.451', 'Tuf': '0.2'}
+
+07:35:25 nuclear UF 47.5 Hz 0.2 s on P0 660:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Ttrip': '1e6', 'Wuf': '298.451', 'Tuf': '0.2'}
+
+07:35:25 nuclear UF 47.5 Hz 0.2 s on P0 1692:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Ttrip': '1e6', 'Wuf': '298.451', 'Tuf': '0.2'}
+
+07:35:25 G6 Kdrp 1.5:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kdrp': '1.5'}
+
+07:35:26 Granada forced at 12 + 57.22, relay parked:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Tforce': '69.22', 'Vt1': '1.5'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 646.67:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 161.11:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 131.11:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 120.00:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 611.11:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 170.00:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 87.22:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 130.00:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:26 Trel 0.15, MeasSide 0 on Sbase 171.11:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:27 Trel 0.15, MeasSide 0 on Sbase 588.89:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Trel': '0.15', 'MeasSide': '0'}
+
+07:35:27 HVDC block at 12 + 83.96:
+C:\PSCAD_work\v14\v2.pscx: master:compare X 12.0 -> 95.960 on 1
+
+07:35:27 launched v14a (attempt 1): --dur 12.05 --snap 12.0
+08:53:57 v14a done
+08:54:00 relay thresholds from v14a, window 6-12 s
+08:54:00 relay Sbase 646.67 at BAD_TS: pre 412.0 kV + 22.5 = 434.5 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0862', 'MeasSide': '0'}
+
+08:54:00 relay Sbase 161.11 at BAD_TS: pre 412.0 kV + 26.2 = 438.2 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.0954', 'MeasSide': '0'}
+
+08:54:00 relay Sbase 131.11 at BAD_TS: pre 412.0 kV + 30.5 = 442.5 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1062', 'MeasSide': '0'}
+
+08:54:01 relay Sbase 120.00 at BAD_TS: pre 412.0 kV + 35.2 = 447.2 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1179', 'MeasSide': '0'}
+
+08:54:01 relay Sbase 611.11 at WAN_TS: pre 412.4 kV + 24.2 = 436.6 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.0914', 'MeasSide': '0'}
+
+08:54:01 relay Sbase 170.00 at WAN_TS: pre 412.4 kV + 26.6 = 439.0 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.0974', 'MeasSide': '0'}
+
+08:54:01 relay Sbase 87.22 at CAC: pre 405.1 kV + 38.3 = 443.4 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1084', 'MeasSide': '0'}
+
+08:54:01 relay Sbase 130.00 at CYL: pre 405.9 kV + 17.4 = 423.3 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0583', 'MeasSide': '0'}
+
+08:54:01 relay Sbase 171.11 at GRA: pre 411.6 kV + 33.6 = 445.2 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1130', 'MeasSide': '0'}
+
+08:54:02 relay Sbase 588.89 at VAL: pre 412.8 kV + 28.4 = 441.2 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1030', 'MeasSide': '0'}
+
+08:54:02 aggregate Sbase 1902.22 at WAN: pre 412.4; 18% at 437.4 kV / 2 s, 12% at 446.4 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1902.22'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0936', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.1161', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:02 aggregate Sbase 1536.67 at BAD: pre 412.3; 18% at 437.3 kV / 2 s, 12% at 446.3 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1536.67'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0932', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.1157', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:02 aggregate Sbase 1541.67 at CAC: pre 405.1; 18% at 430.1 kV / 2 s, 12% at 439.1 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1541.67'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0752', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.0977', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:02 aggregate Sbase 3988.89 at SCE: pre 416.3; 18% at 441.3 kV / 2 s, 12% at 450.3 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '3988.89'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.1032', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.1257', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:02 aggregate Sbase 1421.11 at GRA: pre 411.6; 18% at 436.6 kV / 2 s, 12% at 445.6 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1421.11'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0915', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.1140', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:02 aggregate Sbase 998.89 at CYL: pre 405.9; 18% at 430.9 kV / 2 s, 12% at 439.9 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '998.89'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0773', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.0998', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:03 aggregate Sbase 2015.56 at VAL: pre 412.8; 18% at 437.8 kV / 2 s, 12% at 446.8 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '2015.56'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0945', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.1170', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:03 aggregate Sbase 1497.78 at SE: pre 408.0; 18% at 433.0 kV / 2 s, 12% at 442.0 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1497.78'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0826', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.1051', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:03 aggregate Sbase 2978.89 at PT_S: pre 401.1; 18% at 426.1 kV / 2 s, 12% at 435.1 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '2978.89'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0652', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.0877', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:03 aggregate Sbase 1784.44 at ARA: pre 410.7; 18% at 435.7 kV / 2 s, 12% at 444.7 kV / 0.3 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1784.44'} set {'Nsub': '3', 'Vt1': '1.5', 'Share1': '0.7000', 'Share2': '0.1800', 'Vt2': '1.0892', 'Tt2': '2', 'Share3': '0.1200', 'Vt3': '1.1117', 'Tt3': '0.3', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:03 Granada relay at GRA: pre 411.6 + 13.3 = 424.9 kV, Tforce off:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Tforce': '1e9', 'Vt1': '1.0623', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:54:03 stage-B Kiq 0.00178 on P0 660:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Kiq': '0.00178'}
+
+08:54:03 stage-B Kiq 0.0012 on P0 1045:
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Kiq': '0.0012'}
+
+08:54:04 stage-B Kiq 0.0012 on P0 1692:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Kiq': '0.0012'}
+
+08:54:04 stage-B Kiq 0.0012 on P0 570:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.0012'}
+
+08:54:04 stage-B Kiq 0.0012 on P0 290:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.0012'}
+
+08:54:04 stage-B Kiq 0.012 on P0 320:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.012'}
+
+08:54:04 stage-B Kiq 0.012 on P0 330:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.012'}
+
+08:54:04 launched v14b1 (attempt 1): --from C:\PSCAD_work\v2_runs\v14a\v14a.snp --dur 67.05 --snap 67.0
+13:49:16 v14b1 done
+13:49:16 launched v14b (attempt 1): --from C:\PSCAD_work\v2_runs\v14b1\v14b1.snp --dur 88.05 --snap 88.0
+15:30:01 v14b done
+15:30:01 launched v14c (attempt 1): --from C:\PSCAD_work\v2_runs\v14b\v14b.snp --dur 96.5
+16:31:06 v14c done
+16:31:06 v14: all three stages done

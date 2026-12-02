@@ -1,0 +1,73 @@
+grid base --ka 80 --nuc ac1c, case C:\PSCAD_work\v5c_q2, zmin 5.0 %
+  2   --   unst  2 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.820 Hz  6.64 % (G8 PT conventional) | IA 0.203 Hz  2.77 % | CE-W 0.406 Hz  0.37 %
+  5   --   unst  2 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.820 Hz  6.64 % (G8 PT conventional) | IA 0.191 Hz  8.25 % | CE-W 0.413 Hz  2.09 %
+ 38   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.820 Hz  6.64 % (G8 PT conventional) | IA 0.199 Hz  3.06 % | CE-W 0.403 Hz  1.24 %
+ 41   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.820 Hz  6.64 % (G8 PT conventional) | IA 0.187 Hz  7.78 % | CE-W 0.410 Hz  2.77 %
+ 20   --   unst  2 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.791 Hz  6.63 % (G7 E CCGT) | IA 0.202 Hz  1.34 % | CE-W 0.400 Hz  0.49 %
+ 23   --   unst  2 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 2.791 Hz  6.63 % (G7 E CCGT) | IA 0.191 Hz  6.70 % | CE-W 0.407 Hz  1.77 %
+ 18   --   unst  2 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-5:0.391:0.02 | local min 2.873 Hz  6.28 % (G8 PT conventional) | IA 0.200 Hz  2.26 % | CE-W 0.403 Hz  0.40 %
+ 21   --   unst  2 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-5:0.391:0.02 | local min 2.873 Hz  6.28 % (G8 PT conventional) | IA 0.189 Hz  7.25 % | CE-W 0.410 Hz  1.86 %
+ 39   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-5:0.391:0.02 | local min 2.873 Hz  6.28 % (G8 PT conventional) | IA 0.186 Hz  8.16 % | CE-W 0.412 Hz  2.95 %
+  0   --   unst  2 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-5:0.391:0.02 | local min 2.873 Hz  6.27 % (G8 PT conventional) | IA 0.201 Hz  3.71 % | CE-W 0.409 Hz  0.41 %
+  3   --   unst  2 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-5:0.391:0.02 | local min 2.873 Hz  6.27 % (G8 PT conventional) | IA 0.189 Hz  8.75 % | CE-W 0.416 Hz  2.34 %
+ 36   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-5:0.391:0.02 | local min 2.873 Hz  6.27 % (G8 PT conventional) | IA 0.197 Hz  3.91 % | CE-W 0.406 Hz  1.26 %
+ 26   --   unst  4 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.2:0.02 | local min 1.441 Hz  5.24 % (Morocco) | IA 0.152 Hz 26.41 % | CE-W 0.410 Hz -0.77 %
+ 24   --   unst  4 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-5:0.391:0.02 | local min 1.441 Hz  5.23 % (Morocco) | IA 0.152 Hz 27.36 % | CE-W 0.414 Hz -0.64 %
+ 44   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.2:0.02 | local min 1.441 Hz  5.23 % (Morocco) | IA 0.154 Hz 27.63 % | CE-W 0.415 Hz  0.36 %
+ 42   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-5:0.391:0.02 | local min 1.442 Hz  5.22 % (Morocco) | IA 0.154 Hz 28.92 % | CE-W 0.418 Hz  0.65 %
+  8   --   unst  4 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.2:0.02 | local min 1.441 Hz  5.20 % (Morocco) | IA 0.153 Hz 26.09 % | CE-W 0.419 Hz -0.74 %
+  6   --   unst  4 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-5:0.391:0.02 | local min 1.442 Hz  5.19 % (Morocco) | IA 0.154 Hz 27.07 % | CE-W 0.423 Hz -0.36 %
+  1   --   unst  4 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.204 Hz  3.75 % | CE-W 0.408 Hz -0.92 %
+  4   --   unst  2 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.150 Hz 29.57 % | CE-W 0.417 Hz  1.22 %
+  7   --   unst  4 | ccgt=20:0.25:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.154 Hz 25.91 % | CE-W 0.424 Hz -2.12 %
+ 19   --   unst  4 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.203 Hz  2.23 % | CE-W 0.401 Hz -0.73 %
+ 22   --   unst  2 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.192 Hz  7.63 % | CE-W 0.410 Hz  0.82 %
+ 25   --   unst  4 | ccgt=20:0.391:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.153 Hz 26.33 % | CE-W 0.414 Hz -2.13 %
+ 37   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.200 Hz  3.99 % | CE-W 0.406 Hz  0.13 %
+ 40   --   unst  2 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.187 Hz  8.68 % | CE-W 0.413 Hz  1.98 %
+ 43   --   unst  4 | ccgt=30:0.25:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.391:0.02 | local min 3.420 Hz  1.62 % (M6) | IA 0.155 Hz 27.53 % | CE-W 0.419 Hz -0.78 %
+ 11   --   unst  4 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.24 % (G8 PT conventional) | IA 0.202 Hz  2.53 % | CE-W 0.405 Hz  0.63 %
+ 14   --   unst  4 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.24 % (G8 PT conventional) | IA 0.191 Hz  7.92 % | CE-W 0.412 Hz  2.25 %
+ 29   --   unst  4 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.24 % (G8 PT conventional) | IA 0.201 Hz  1.12 % | CE-W 0.399 Hz  0.73 %
+ 32   --   unst  4 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.24 % (G8 PT conventional) | IA 0.191 Hz  6.41 % | CE-W 0.406 Hz  1.95 %
+ 35   --   unst  6 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.24 % (G8 PT conventional) | IA 0.151 Hz 26.51 % | CE-W 0.409 Hz -0.45 %
+ 47   --   unst  4 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.24 % (G8 PT conventional) | IA 0.198 Hz  2.81 % | CE-W 0.402 Hz  1.46 %
+ 50   --   unst  4 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.24 % (G8 PT conventional) | IA 0.187 Hz  7.48 % | CE-W 0.409 Hz  2.90 %
+ 17   --   unst  6 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.25 % (G8 PT conventional) | IA 0.153 Hz 26.22 % | CE-W 0.417 Hz -0.39 %
+ 53   --   unst  4 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.2:0.02 | local min 3.157 Hz -1.25 % (G8 PT conventional) | IA 0.153 Hz 27.72 % | CE-W 0.413 Hz  0.62 %
+ 12   --   unst  4 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.45 % (G8 PT conventional) | IA 0.189 Hz  8.45 % | CE-W 0.415 Hz  2.46 %
+ 27   --   unst  4 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.45 % (G8 PT conventional) | IA 0.200 Hz  2.05 % | CE-W 0.402 Hz  0.62 %
+ 30   --   unst  4 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.45 % (G8 PT conventional) | IA 0.189 Hz  6.98 % | CE-W 0.409 Hz  2.01 %
+ 33   --   unst  6 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.45 % (G8 PT conventional) | IA 0.152 Hz 27.44 % | CE-W 0.413 Hz -0.35 %
+ 45   --   unst  4 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.45 % (G8 PT conventional) | IA 0.197 Hz  3.67 % | CE-W 0.405 Hz  1.45 %
+ 48   --   unst  4 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.45 % (G8 PT conventional) | IA 0.186 Hz  7.90 % | CE-W 0.411 Hz  3.05 %
+  9   --   unst  4 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.46 % (G8 PT conventional) | IA 0.201 Hz  3.46 % | CE-W 0.408 Hz  0.65 %
+ 15   --   unst  6 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.46 % (G8 PT conventional) | IA 0.154 Hz 27.18 % | CE-W 0.421 Hz -0.07 %
+ 51   --   unst  4 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-5:0.391:0.02 | local min 3.188 Hz -1.46 % (G8 PT conventional) | IA 0.154 Hz 29.00 % | CE-W 0.417 Hz  0.86 %
+ 65   --   unst  6 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.148 Hz -1.74 % (G7 E CCGT) | IA 0.197 Hz  1.29 % | CE-W 0.397 Hz  1.67 %
+ 68   --   unst  6 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.148 Hz -1.74 % (G7 E CCGT) | IA 0.187 Hz  5.85 % | CE-W 0.403 Hz  2.75 %
+ 71   --   unst  6 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.2:0.02 | local min 3.148 Hz -1.74 % (G7 E CCGT) | IA 0.151 Hz 28.12 % | CE-W 0.405 Hz  0.72 %
+ 56   --   unst  4 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.146 Hz -1.78 % (G7 E CCGT) | IA 0.197 Hz  1.51 % | CE-W 0.397 Hz  1.48 %
+ 59   --   unst  4 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.2:0.02 | local min 3.146 Hz -1.78 % (G7 E CCGT) | IA 0.187 Hz  6.11 % | CE-W 0.404 Hz  2.62 %
+ 63   --   unst  6 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.146 Hz -1.78 % (G7 E CCGT) | IA 0.195 Hz  2.13 % | CE-W 0.400 Hz  1.56 %
+ 66   --   unst  6 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.147 Hz -1.78 % (G7 E CCGT) | IA 0.186 Hz  6.32 % | CE-W 0.405 Hz  2.78 %
+ 69   --   unst  6 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-5:0.391:0.02 | local min 3.146 Hz -1.78 % (G7 E CCGT) | IA 0.151 Hz 29.29 % | CE-W 0.409 Hz  0.78 %
+ 54   --   unst  4 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.146 Hz -1.79 % (G7 E CCGT) | IA 0.196 Hz  2.34 % | CE-W 0.400 Hz  1.39 %
+ 57   --   unst  4 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-5:0.391:0.02 | local min 3.146 Hz -1.79 % (G7 E CCGT) | IA 0.186 Hz  6.55 % | CE-W 0.406 Hz  2.67 %
+ 60   --   unst  4 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-5:0.391:0.02 | local min 3.146 Hz -1.79 % (G7 E CCGT) | IA 0.151 Hz 29.25 % | CE-W 0.410 Hz  0.57 %
+ 62   --   unst  4 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.2:0.02 | local min 3.146 Hz -1.79 % (G7 E CCGT) | IA 0.151 Hz 28.06 % | CE-W 0.407 Hz  0.48 %
+ 55   --   unst  4 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.147 Hz -1.80 % (G7 E CCGT) | IA 0.198 Hz  2.33 % | CE-W 0.399 Hz  0.43 %
+ 58   --   unst  4 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.147 Hz -1.80 % (G7 E CCGT) | IA 0.188 Hz  6.92 % | CE-W 0.406 Hz  1.79 %
+ 61   --   unst  6 | ccgt=30:0.391:0.02 pt=20:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.391:0.02 | local min 3.147 Hz -1.80 % (G7 E CCGT) | IA 0.153 Hz 28.12 % | CE-W 0.410 Hz -0.65 %
+ 64   --   unst  6 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.63 % (G8 PT conventional) | IA 0.198 Hz  2.09 % | CE-W 0.398 Hz  0.65 %
+ 67   --   unst  6 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.63 % (G8 PT conventional) | IA 0.188 Hz  6.64 % | CE-W 0.405 Hz  1.94 %
+ 70   --   unst  8 | ccgt=30:0.391:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.63 % (G8 PT conventional) | IA 0.152 Hz 28.18 % | CE-W 0.408 Hz -0.37 %
+ 10   --   unst  6 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.203 Hz  3.46 % | CE-W 0.407 Hz -0.60 %
+ 13   --   unst  4 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.191 Hz  8.91 % | CE-W 0.415 Hz  1.40 %
+ 16   --   unst  6 | ccgt=20:0.25:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.154 Hz 26.03 % | CE-W 0.422 Hz -1.69 %
+ 28   --   unst  6 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.202 Hz  1.98 % | CE-W 0.400 Hz -0.45 %
+ 31   --   unst  4 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.191 Hz  7.31 % | CE-W 0.408 Hz  1.02 %
+ 34   --   unst  6 | ccgt=20:0.391:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.153 Hz 26.43 % | CE-W 0.412 Hz -1.75 %
+ 46   --   unst  4 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=40:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.199 Hz  3.70 % | CE-W 0.405 Hz  0.38 %
+ 49   --   unst  4 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=60:0.262:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.187 Hz  8.36 % | CE-W 0.411 Hz  2.12 %
+ 52   --   unst  6 | ccgt=30:0.25:0.02 pt=30:0.391:0.02 ma=60:0.15:0.02 ptp=-10:0.391:0.02 | local min 3.259 Hz -2.64 % (G8 PT conventional) | IA 0.155 Hz 27.63 % | CE-W 0.417 Hz -0.47 %

@@ -1,0 +1,7 @@
+13:14:09 waiting for v5b_20s
+14:19:18 v5b_20s finished at 19.98 s; spread last 2 s max 763.5 mHz
+14:19:18 v5b not stable / not complete: batch NOT started
+14:21:20 no gate: launching now
+14:21:20 launched rd_v5b_20s (C:\PSCAD_work\rd_v5b, --dur 20, CPU 4)
+14:22:50 launched v5c_20s (C:\PSCAD_work\v5c, --dur 20 --snap 18, CPU 6)
+14:24:20 batch launched
