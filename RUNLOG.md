@@ -4391,6 +4391,20 @@ benchmark): Carmona +0.9 kV (twin +1.0), Badajoz SCADA r 70 -0.3 (twin -1.2), C�
 fails the 2 kV tolerance on Cáceres only (the known open item: one PMU vs the CAC zone bus). Taken as the working anchor for
 stage-C tuning (v14b was -1.9 / -5.5 / -7.6). The v16i stage-C batch (pipeline_stagec) waits for <= 3 live PSCAD runs.
 
+### 96. v16i full replay: two-beat separation works (81.89 s); cascade ~1.3 s late after r 76 (2026-12-02, agent: claude-main)
+
+v16ic (stage C from v16ib.snp, c10 block, DRS 170 / 90, kiq-rt 120) done 22:19. `cascade_events.py v16ic --t0 12 --tw 1`,
+`report_overlay.py v16ic --t0 12 --tw 1 --xlim 75 85` -> figs/overlay_v16ic.png:
+- named trips 4a 77.78 (76.44), 4b 77.98, 5b1 78.12, Sevilla 78.31, TS3 78.46, Cádiz 78.58, Cáceres 78.84, Málaga 79.43, Segovia
+  79.44, Cuenca 79.46 (report 76.44-78.95): ~1.3 s late; aggregates 80.77-81.02; M3 79.70, M1 80.98, Morocco 81.00 (80.47);
+  **France tie (DRS, two swings) 81.89 (81.40)**; f < 49.5 / 49 / 48 at 80.86 / 81.08 / 81.50 (80.18 / 80.60 / 82.04); AC import
+  peak 4,412 MW (4,609); 400 kV max 446.6 / 456.0 / 462.4 at r 78 / 79 / 79.62 (Fig 3-7a 441.4 / 444.8 / 446.2).
+- The r 76 state was on target (sec 95); the lateness comes from a slower post-76 voltage rise than the twin's: the post-76 Q-hold
+  multiplier x 120 is too weak in PSCAD (v14 at x 800 on a 2.8x lower base was nearer on time). After the separation the island
+  frequency still falls too fast (48 Hz 0.5 s early).
+- Bug: the sec 91 edit of pipeline_stagec.py had commented out the x 400 / x 800 variants. Restored in stagec_v16i.txt before the
+  batch launched (v16ic_d150 / d160 / r120 / k400 / k800) and in the generator; the v17g pipeline relaunched with the fix.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

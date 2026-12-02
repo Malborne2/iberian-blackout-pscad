@@ -2,3 +2,9 @@
 21:40:55 r 55.27:  | pending 19
 21:45:56 r 56.54:  | pending 19
 21:50:57 r 57.80: PASS R1_Granada tripped at r 57.49 (expected 57.44 +- 0.75) | pending 18
+21:56:06 r 59.14: PASS R1_Granada tripped at r 57.49 (expected 57.44 +- 0.75) | pending 18
+22:01:07 r 60.42: PASS R1_Granada tripped at r 57.49 (expected 57.44 +- 0.75) | pending 18
+22:06:08 r 61.67: PASS R1_Granada tripped at r 57.49 (expected 57.44 +- 0.75) | OK V_WAN within 4 kV of the twin to r 58 (max 0.0) | OK V_BAD_TS within 4 kV of the twin to r 58 (max 0.0) | OK V_CAC within 4 kV of the twin to r 58 (max 0.0) | OK V_GRA within 4 kV of the twin to r 58 (max 0.0) | OK V_SCE within 4 kV of the twin to r 58 (max 0.0) | pending 13
+22:11:09 r 62.95: PASS R1_Granada tripped at r 57.49 (expected 57.44 +- 0.75) | OK V_WAN within 4 kV of the twin to r 58 (max 0.0) | OK V_BAD_TS within 4 kV of the twin to r 58 (max 0.0) | OK V_CAC within 4 kV of the twin to r 58 (max 0.0) | OK V_GRA within 4 kV of the twin to r 58 (max 0.0) | OK V_SCE within 4 kV of the twin to r 58 (max 0.0) | pending 13
+22:16:10 r 64.23: PASS R1_Granada tripped at r 57.49 (expected 57.44 +- 0.75) | OK V_WAN within 4 kV of the twin to r 58 (max 0.0) | OK V_BAD_TS within 4 kV of the twin to r 58 (max 0.0) | OK V_CAC within 4 kV of the twin to r 58 (max 0.0) | OK V_GRA within 4 kV of the twin to r 58 (max 0.0) | OK V_SCE within 4 kV of the twin to r 58 (max 0.0) | pending 13
+22:21:10 r 65.50: PASS R1_Granada tripped at r 57.49 (expected 57.44 +- 0.75) | OK V_WAN within 4 kV of the twin to r 58 (max 0.0) | OK V_BAD_TS within 4 kV of the twin to r 58 (max 0.0) | OK V_CAC within 4 kV of the twin to r 58 (max 0.0) | OK V_GRA within 4 kV of the twin to r 58 (max 0.0) | OK V_SCE within 4 kV of the twin to r 58 (max 0.0) | pending 13

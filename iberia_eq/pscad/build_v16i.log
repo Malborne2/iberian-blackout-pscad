@@ -56,3 +56,5 @@ RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0620'}
 20:29:21 launched v16ib (attempt 1): --from C:\PSCAD_work\v2_runs\v16b1\v16b1.snp --dur 88.05 --snap 88.0
 21:50:08 v16ib done
 21:50:08 launched v16ic (attempt 1): --from C:\PSCAD_work\v2_runs\v16ib\v16ib.snp --dur 96.5
+22:19:52 v16ic done
+22:19:52 v16i: b2 c done
