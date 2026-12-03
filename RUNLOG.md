@@ -15100,3 +15100,15 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
 - **Open question (owner, 2026-12-03): is the Catalonia split (sec 104) needed?** It did not remove the drift (v18g2 drifts); the
   cause was the stage-1 whole-plant trip. Check later: the same s1fix remap on a pre-split base (v17g, stage C from v17gb.snp). If
   Catalonia stays there too, the split is optional and the topology is chosen on fidelity alone.
+
+### 108. Overnight batches around the s1fix remap (2026-12-03, agent: claude-main)
+
+Unattended (owner: keep running overnight, analyse in the morning). Runner `iberia_eq\pscad\overnight_s108.sh` (log
+`overnight_s108.log`), all stage C from r 76 snapshots with make_stagec.py. Running already: v19cc (v19c's own C, core 0),
+v18g2c_s1fix (core 2), v19cc_s1fix (core 4).
+- Batch 1: v17gc_s1fix (pre-split base, sec 107 open question; core 6); v19cc_s1d26 (stage-2 26 kV), v19cc_s1t10 (stage-2 delay
+  1.0 s), v19cc_s1s30 (stage-2 share 0.30) (cores 16-18). Specs `stagec_v17g_s1fix.txt`, `stagec_v19c_s1a.txt`.
+- Batch 2 (after batch 1): v19cc_s1e21 (stage 3 = twin stage 1 at 21 kV), v19cc_s1s30t10; v18g2c_s1s30, v18g2c_s1t10. Specs
+  `stagec_v19c_s1b.txt`, `stagec_v18g2_s1b.txt`.
+Purpose: if s1fix leaves the cascade too weak (no burst), these bracket the stage-2 timing / size that restores the report's
+f < 49 / 48 Hz times without the Catalonia drift. Morning: cascade_events.py, speed_split.py, slip_centre.py, report_overlay.py.

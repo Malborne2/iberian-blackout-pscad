@@ -1,0 +1,4 @@
+# S31 sec 108: overnight batch 1 around the s1fix remap (v19cb.snp, r 76) - stage-2 threshold / delay / share
+v19cc_s1d26 | agg1=200:0.6695:2.947 agg2=26.00:0.2213:1.360 agg3=23.68:2.947
+v19cc_s1t10 | agg1=200:0.6695:2.947 agg2=28.50:0.2213:1.000 agg3=23.68:2.947
+v19cc_s1s30 | agg1=200:0.5908:2.947 agg2=28.50:0.3000:1.360 agg3=23.68:2.947

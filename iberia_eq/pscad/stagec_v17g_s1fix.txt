@@ -1,0 +1,2 @@
+# S31 sec 108: open question (sec 107) - does Catalonia stay without the split? Pre-split base v17g, same s1fix remap.
+v17gc_s1fix | agg1=200:0.6695:2.947 agg2=28.50:0.2213:1.360 agg3=23.68:2.947
