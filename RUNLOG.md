@@ -15078,3 +15078,22 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
 - **Next tests** (spec `stagec_v18g2_t2z.txt`, new make_stagec key `t2z=ZONE:Tt,..` = per-zone stage-2 delay; cores 2 / 4 / 6;
   log `pipeline_v18g2_t2z.log`): sp05 delays 0.6-2.1 s over BAD, SCE, GRA, CAC, PT_S, SE (trips ~r 80.0-81.5, the report's
   Fig 3-9 window); sp08 0.8-2.3 s; sp05r the sp05 delays in reverse zone order (order sensitivity; the order is [inf]).
+
+### 107. Twin/PSCAD mismatch: an aggregate's stage 1 trips the whole plant; value-only remap (2026-12-03, agent: claude-main)
+
+- **Per-zone stage-2 spread tests** (sec 106; sp05 / sp08 / sp05r): A-trip times unchanged (80.74-80.80 in all), f < 48 at
+  81.67 / 81.64 / 81.70, f(CAT) - f(MAD) at r 82 +1.71 / +1.75 / +2.20 Hz. No fix.
+- **Why:** RES_Plant channels (STGSH = tripped-share sum, ID) of v18g2c / sp05c: whenever **stage 1** latches (STGSH 1.00 -> 0.89, or
+  0.78 -> 0.67), ID goes to 0: the whole plant is off. Cause in the definition (`stage3/build_resplant.py`): block 1's latch drives
+  label TRIP and `EN = ONE - TRIP` gates the six plant multipliers. Stage 1 was the named-relay (Nsub 1) full trip; sec 84
+  (`build_rt.py --agg1`) activated it on the zone aggregates as the twin's 11 % share. So since sec 84 every aggregate is lost
+  100 % at its stage-1 time (pre + 23.68 kV for 2.947 s -> r 80.74-80.80 in all southern zones together), while the twin
+  (cma fit) loses 11 %. That is the burst of sec 106, and a twin-validity break (owner rule: twin results must carry to PSCAD).
+- **Value-only remap** (snapshot-valid), equal to the twin while the twin's stage 3 (pre + 53.9 kV) does not fire (it never does
+  before r 84.5 in PSCAD): stage 1 parked (pre + 200 kV) holding the never-tripping 66.95 %, stage 2 = twin stage 2 (28.50 kV,
+  22.13 %, 1.360 s), stage 3 = twin stage 1 (23.68 kV, 2.947 s, 10.92 %). Runs: v18g2c_s1fix from v18g2b.snp (core 2) and
+  v19cc_s1fix from v19cb.snp (core 4), specs `stagec_v18g2_s1fix.txt` / `stagec_v19c_s1fix.txt`
+  (`make_stagec.py --base v18g2 --pre-from v18 --cpus 2 ...`, `make_stagec.py --base v19c --cpus 4 ...`).
+- Expected: far less loss at r 80.7-81 (33 % instead of 100 % of the southern aggregates), slower frequency fall, no Catalonia burst
+  split; the cascade may then be too weak (the CMA fit should be redone against a correct PSCAD stage model). Structural fix for
+  later builds: EN driven by Force only for Nsub > 1 (or stage 1 as a share like stages 2 / 3).
