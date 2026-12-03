@@ -15097,3 +15097,6 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
 - Expected: far less loss at r 80.7-81 (33 % instead of 100 % of the southern aggregates), slower frequency fall, no Catalonia burst
   split; the cascade may then be too weak (the CMA fit should be redone against a correct PSCAD stage model). Structural fix for
   later builds: EN driven by Force only for Nsub > 1 (or stage 1 as a share like stages 2 / 3).
+- **Open question (owner, 2026-12-03): is the Catalonia split (sec 104) needed?** It did not remove the drift (v18g2 drifts); the
+  cause was the stage-1 whole-plant trip. Check later: the same s1fix remap on a pre-split base (v17g, stage C from v17gb.snp). If
+  Catalonia stays there too, the split is optional and the topology is chosen on fidelity alone.
