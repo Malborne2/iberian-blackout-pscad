@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); IEQ = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12"); ap.add_argument("--dst", required=True)
 ap.add_argument("--at", default="2700,9450", help="free canvas spot (raw units) for the two new lines and the recorder")
+ap.add_argument("--qcomp", type=float, default=0.0, help="sec 105: extra capacitive Mvar in the CAT shunt CSH_CAT (restores CAT V lost to the CAT-CAT_S link Q)")
 a = ap.parse_args()
 X = {tuple(sorted((r["zone_a"], r["zone_b"]))): float(r["x_fit_ohm"]) for r in csv.DictReader(open(os.path.join(IEQ, "corridor_x_fit_open_cs.csv"), encoding="utf-8"))}
 LF = json.load(open(os.path.join(HERE, "catsplit_lf.json"), encoding="utf-8"))
@@ -78,6 +79,9 @@ for d in ("master:pgb", "master:datalabel"):
     e = copy.deepcopy([x for x in els if x.get("defn") == d and prm(x)["Name"].get("value") == "V_CAT"][0])
     e.set("x", str(x0 + 360)); e.set("y", str(y0)); e.set("id", nid()); prm(e)["Name"].set("value", "V_CAT_S"); sch.append(e)
 log.append("recorder V_CAT_S")
+if a.qcomp:                                                     # sec 105: CSH_CAT C scaled by (Q + qcomp) / Q at 400 kV
+    sh = find("master:varrlc", Name="CSH_CAT")[0]; c0 = float(prm(sh)["C"].get("value")); q0 = 400e3 ** 2 * W50 * c0 * 1e-6 / 1e6
+    prm(sh)["C"].set("value", f"{c0 * (q0 + a.qcomp) / q0:.4f}"); log.append(f"CSH_CAT C {c0:g} -> {prm(sh)['C'].get('value')} uF ({q0:.0f} -> {q0 + a.qcomp:.0f} Mvar)")
 # initial conditions
 for u in root.iter("User"):
     if u.get("defn") not in ("v2:SyncUnit", "v2:PumpUnit"): continue

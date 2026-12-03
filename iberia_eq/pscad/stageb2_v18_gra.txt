@@ -1,0 +1,3 @@
+# S31 sec 105: v18 (Catalonia split) from r 55 with the Granada threshold 1 / 2 kV lower (v18: 422.6 kV, GRA peaks 421.5 at r 57-60)
+v18g1 | gra=421.6
+v18g2 | gra=420.6

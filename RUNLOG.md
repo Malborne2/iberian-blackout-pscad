@@ -15004,3 +15004,17 @@ Q-hold / droop / embedded governors do not cause the split -> cause 1 (CAT aggre
 --g1-kdrp 0.05 --g6-kdrp 1.269 --granada-dv 10.7 --krt 400 --ramp 2.34 --uel=-0.45:2 --agg1 23.68:2.947 --agg2 28.50:0.2213:1.360:53.93:0.6695:0.219
 --ce-params v6j_x16 --nuc-uf 1045=47.884,660=46.718,1692=46.718 --dg 456 --pv-dv 9:21 --drs 170:90:0.05:2`
 Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CAT) - f(MAD) < 0.5 Hz after r 81.5 (speed_split.py).
+
+### 105. v18 result: Catalonia stays with Iberia; cascade 2.4 s late from lower voltages; v19 + Granada variants (2026-12-03, agent: claude-main)
+- sec 103 tests cAEG / cAEG1: f(CAT) - f(MAD) +4.1 / +3.8 Hz at r 82: no effect (all 7 tests fail; cause 1 confirmed).
+- v18 (split, sec 104), all stages done 15:48. `speed_split.py v18c`: f(CAT) - f(MAD) +0.00 / +0.02 / +0.02 Hz at r 80.5 / 81.2 / 82
+  (was +4.3 at r 82), +1.3 at r 83 (after BRKFR at 83.82, island collapse). The split is fixed.
+- `cascade_events.py v18c --tw 1 --prefix v18b`: Granada 64.47 (report 57.2), 4a 79.36 (76.44), Sevilla 80.97, BRKFR 83.82 (81.40),
+  f49.5 82.49, f48 83.76: cascade ~2.4 s late. Overlay figs/overlay_v18c.png.
+- Cause: the CAT-CAT_S link (4 GW over 8.6 ohm) absorbs ~700 Mvar. PSCAD PMU bus voltages v18 vs v17 (r 30): CAT -5.7 kV, others
+  -1.0..-1.6 kV; at r 57 GRA peaks 421.5 kV < threshold 422.6 (pre 411.9 + 10.7), so Granada misses r 57.2 and the rise lags 1.5-3 kV.
+- Load flow (catsplit_lf.py + shunt at CAT): +300 Mvar capacitive at CAT restores CAT 0.998 pu (base 1.000).
+- **v19** = v18 + `patch_catsplit.py --qcomp 300` (CSH_CAT 40.74 -> 46.71 uF, 2048 -> 2348 Mvar), base C:\PSCAD_work\v6j12cs3, same
+  build_rt command as v18 with `--name v19 --src C:\PSCAD_work\v6j12cs3`, fast core 0, started 16:08.
+- From v18b1.snp (r 55), through C: v18g1 gra=421.6, v18g2 gra=420.6 kV (spec iberia_eq\pscad\stageb2_v18_gra.txt,
+  `make_stagec.py --base v18 --from b2 --through --pre-from v18 --cpus 2,4`), started 16:07.
