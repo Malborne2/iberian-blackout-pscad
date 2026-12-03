@@ -14950,3 +14950,42 @@ Conventional units G4..G8 stay coherent: spread 0.03-0.08 Hz up to r 80.4, 0.2-0
 falling together (G8 PT 47.16 Hz at r 81.0, 43.94 Hz at r 81.75). PSCAD v17gc_k400 (sec 101) has G8 + units 9/14 at ~51 Hz from
 r 81 and G7 running away. So the split is PSCAD-specific (x400 post-76 gain exists only in PSCAD; the twin uses x120; switching
 converters). Fix in PSCAD from the r 76 snapshot; the twin cannot screen it. Caveat: the twin covers only ~0.3 s after separation.
+
+### 103. The post-separation split is Catalonia, not Portugal; 7 stage-C tests (2026-12-03, agent: claude-main)
+**Correction to sec 101:** the unit index guess there was wrong. Units located by matching each SyncUnit speed to the PMU
+frequency of every bus (`speed_split.py`; inline check of v17gc_k400c):
+- SyncUnit 8, 9, 14 (two governed = Catalonia nuclear G2/G3, one embedded = E3 at CAT) and 6 (embedded, runs away to 61 Hz,
+  Q -2 pu) follow bus **CAT**: 50.5-51 Hz from r 81.2, while every other Iberian bus (PT_N, MAD, ARA, ...) falls together to 43 Hz.
+- SyncUnit 4 follows Morocco_term (Morocco, separate after its tie trips; expected). 17/18 = CE. Portugal is coherent with MAD.
+- The 4 Hz WAN beat = f(CAT) - f(rest).
+
+`python iberia_eq\pscad\speed_split.py v17gc v17gc_k400c v17gc_k800c v16ic v16ic_k400c v16jc_k400c v16kc`: f(CAT) - f(MAD)
+at r 82 is +3.1..+5.0 Hz in **every** run, including x120 (v17gc +3.5) and v16kc. So the post-76 gain is not the cause; higher
+gain only starts it earlier (x800 +1.4 Hz already at r 80.5).
+
+Mechanism (v17gc / v17gc_k400c, PMU of CAT, ARA, MAD, FR): during the Iberia-CE slips the electrical centre lies at CAT/FR:
+CAT 400 kV falls to 50-60 kV (FR bus to 90-130 kV) at r 80.8-81.2, the CAT-ARA angle swings past 120 deg, and the Catalonia
+machines (2.7 GW nuclear + E3) stay with CE (~50 Hz) instead of Iberia. After BRKFR opens (r 81.4 / 81.8) CAT keeps slipping
+against the rest; its voltage stays 150-340 kV, so the CAT-ARA (27 ohm) / CAT-VAL (89 ohm) corridor cannot pull it back. The
+twin (sec 102) does not show this. In the report Catalonia stays with Iberia and its nuclear units trip on under-frequency at
+12:33:22.7 / 23.6 (V2_BUS_UNIT_LIST G2/G3); in the model they run at 51 Hz and never trip.
+
+Likely causes, ranked:
+1. Aggregation: the single CAT node holds both the France border (Vic-Baixas) and Asco/Vandellos (Tarragona, electrically
+   towards ARA/VAL), so the nuclear units sit at the swing's electrical centre. Fix: split CAT (border / south) -> new build.
+2. Weak voltage support at CAT during the swing: G2/G3 run Q-hold (Kiq), embedded units pure Q-hold (Kdrp 0, Kiq 0.05).
+3. Embedded units have no governor (Kgov 0) and no over-speed trip: unit 6 runs away once it slips.
+
+Value-only tests from v17gb.snp (r 76), c10 block + x400 as v17gc_k400; spec `iberia_eq\pscad\stagec_v17g_cat.txt`
+(make_stagec.py gains keys kiq / kdrp / kgov, 'emb' = the embedded units):
+`python iberia_eq\pscad\make_stagec.py --base v17g --pre-from v17 --cpus 0,2,4,6,16,18,20 --spec iberia_eq\pscad\stagec_v17g_cat.txt`
+| run | change |
+|---|---|
+| v17gc_cA | G2/G3 Kiq 0 (pure AVR) |
+| v17gc_cD | G2/G3 Kdrp 5 (strong voltage droop) |
+| v17gc_cE | embedded Kiq 0 (AVR) |
+| v17gc_cG | embedded Kgov 5.726 (governor) |
+| v17gc_cAE | A + E |
+| v17gc_cAEG | A + E + G |
+| v17gc_cAEG1 | A + E + G at x120 |
+Pass = f(CAT) - f(MAD) < 0.5 Hz after r 81.5 with the event times kept. If none passes, cause 1 needs a split-CAT build.

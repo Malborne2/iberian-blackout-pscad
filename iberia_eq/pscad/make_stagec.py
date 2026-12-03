@@ -9,6 +9,8 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
   drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
   krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
+  kiq=P0,P0,..:v  kdrp=P0,..:v  kgov=P0,..:v   SyncUnit Kiq / Kdrp / Kgov on the units with these P0 (sec 103); P0 'emb' =
+                    the embedded units E1-E3 (1520, 760, 1035, 621, 414, 535); Kiq 0 = pure AVR from r 76 (Q-hold loop frozen)
 Each variant: stage_variant.py --from c (restart from <base>b.snp at t 88 = r 76), one CPU each, in parallel.
 Values only (module parameters and live compares); the snapshot stays valid (skill P10.4).
 """
@@ -34,6 +36,10 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "krt" in P:
         x, rp = (float(v) for v in P["krt"].split(":"))
         for p0 in ("570", "290", "320", "330"): sets.append(f"SyncUnit|P0={p0}.0|Krt1={x - 1:g},IRmp={1 / rp:.4f}")
+    for k_ in ("kiq", "kdrp", "kgov"):                          # sec 103: Catalonia split tests
+        if k_ in P:
+            ps, v_ = P[k_].split(":"); ps = ps.replace("emb", "1520,760,1035,621,414,535")
+            for p0 in ps.split(","): sets.append(f"SyncUnit|P0={float(p0)}|{k_.capitalize() if k_ != 'kiq' else 'Kiq'}={v_}")
     if "gra" in P: sets.append(f"RES_Plant|Sbase=394.44|Vt1={float(P['gra']) / 400:.4f}")   # sec 93: Granada relay threshold [kV]
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
     if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)
