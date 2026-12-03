@@ -15070,3 +15070,11 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
   `python iberia_eq\pscad\make_stagec.py --base v18g2 --pre-from v18 --cpus 2,4,6,19 --spec iberia_eq\pscad\stagec_v18g2_agg3.txt`,
   log `pipeline_v18g2_agg3.log`): t3a stage-3 delay 0.6 s, t3b 1.0 s, t3c 46 kV / 0.6 s, s23 stage-2 share 0.556 (stage 3 0.223).
   Gate: Catalonia stays (f(CAT) - f(MAD) < 0.3 Hz at r 82, slip_centre CAT > 200 kV) with f < 48 Hz near the report's 82.04.
+- **Result of the sec 106 stage-3 tests** (t3a / t3b / t3c): identical to v18g2c in every output (A-trips 80.74-80.80, f < 48 at
+  81.66, f(CAT) - f(MAD) +1.74 Hz at r 82, CAT trough 11.6 kV). Stage 3 (pre + 53.9 kV, ~466 kV) never fires before r 84.5 (peak
+  463 kV). s23 (stage-2 share 0.556): more loss in the burst, everything earlier and the split stronger (CAT 6 kV, +1.82 Hz at
+  r 82, f < 48 at 81.51). **The burst is stage 2** (22 %, pre + 28.5 kV, 1.36 s): every zone crosses ~441 kV at r ~79.4 and trips
+  together at 80.74.
+- **Next tests** (spec `stagec_v18g2_t2z.txt`, new make_stagec key `t2z=ZONE:Tt,..` = per-zone stage-2 delay; cores 2 / 4 / 6;
+  log `pipeline_v18g2_t2z.log`): sp05 delays 0.6-2.1 s over BAD, SCE, GRA, CAC, PT_S, SE (trips ~r 80.0-81.5, the report's
+  Fig 3-9 window); sp08 0.8-2.3 s; sp05r the sp05 delays in reverse zone order (order sensitivity; the order is [inf]).

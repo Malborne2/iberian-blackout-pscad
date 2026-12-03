@@ -9,6 +9,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
   drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
   krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
+  t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
   kiq=P0,P0,..:v  kdrp=P0,..:v  kgov=P0,..:v   SyncUnit Kiq / Kdrp / Kgov on the units with these P0 (sec 103); P0 'emb' =
                     the embedded units E1-E3 (1520, 760, 1035, 621, 414, 535); Kiq 0 = pure AVR from r 76 (Q-hold loop frozen)
 Each variant: stage_variant.py --from c (restart from <base>b.snp at t 88 = r 76), one CPU each, in parallel.
@@ -21,6 +22,7 @@ ap.add_argument("--dry", action="store_true"); ap.add_argument("--from", dest="f
 ap.add_argument("--through", action="store_true"); ap.add_argument("--pre-from", help="sec 91: build whose log holds the aggregate pre-event values (variant bases: the original build, e.g. v17)"); a = ap.parse_args()
 blog = open(os.path.join(HERE, f"build_{a.pre_from or a.base}.log"), encoding="utf-8", errors="replace").read()
 PRE = {m.group(1): float(m.group(3)) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog)}
+ZSB = {m.group(2).rstrip(":"): m.group(1) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog)}
 if len(PRE) != 10: sys.exit(f"{len(PRE)} aggregate pre-event values in build_{a.base}.log (expected 10)")
 cpus = a.cpus.split(","); procs = []
 for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() and not l.startswith("#")):
@@ -40,6 +42,9 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         if k_ in P:
             ps, v_ = P[k_].split(":"); ps = ps.replace("emb", "1520,760,1035,621,414,535")
             for p0 in ps.split(","): sets.append(f"SyncUnit|P0={float(p0)}|{k_.capitalize() if k_ != 'kiq' else 'Kiq'}={v_}")
+    if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)
+        for zt in P["t2z"].split(","):
+            z, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Tt2={float(tt):g}")
     if "gra" in P: sets.append(f"RES_Plant|Sbase=394.44|Vt1={float(P['gra']) / 400:.4f}")   # sec 93: Granada relay threshold [kV]
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
     if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)

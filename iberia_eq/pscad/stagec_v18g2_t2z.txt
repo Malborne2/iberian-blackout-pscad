@@ -1,0 +1,6 @@
+# S31 sec 106: stage 3 never fires before r 84.5 (466 kV not reached); the r 80.74 burst is stage 2 (22 %, pre + 28.5 kV, 1.36 s) of
+# every zone, all crossing ~441 kV at r ~79.4. Spread the stage-2 delay per zone over the report's loss window (Fig 3-9: r 80.0-81.5).
+# Zone order [inf] (Table 3-1 late losses placed pro rata on the southern zones, sec 15 of SOURCES).
+v18g2c_sp05 | t2z=BAD:0.6,SCE:0.9,GRA:1.2,CAC:1.5,PT_S:1.8,SE:2.1
+v18g2c_sp08 | t2z=BAD:0.8,SCE:1.1,GRA:1.4,CAC:1.7,PT_S:2.0,SE:2.3
+v18g2c_sp05r | t2z=SE:0.6,PT_S:0.9,CAC:1.2,GRA:1.5,SCE:1.8,BAD:2.1
