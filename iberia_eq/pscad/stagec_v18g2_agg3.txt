@@ -1,0 +1,7 @@
+# S31 sec 106: spread the stage-3 aggregate burst (v18g2c: A2-A8 trip within 60 ms at r 80.74, 67 % of each zone at pre + 53.9 kV
+# after 0.219 s; f 49.5 -> 48 Hz in 0.75 s, report 1.86 s; Catalonia left behind). Base block: agg1 23.68 / Tt 2.947 (share 0.1092),
+# agg2 28.50 / 0.2213 / 1.360, agg3 53.93 / 0.219. Variants change only stage 3 (or move part of it into stage 2).
+v18g2c_t3a | agg1=23.68:0.1092:2.947 agg2=28.50:0.2213:1.360 agg3=53.93:0.6
+v18g2c_t3b | agg1=23.68:0.1092:2.947 agg2=28.50:0.2213:1.360 agg3=53.93:1.0
+v18g2c_t3c | agg1=23.68:0.1092:2.947 agg2=28.50:0.2213:1.360 agg3=46.0:0.6
+v18g2c_s23 | agg1=23.68:0.1092:2.947 agg2=28.50:0.5560:1.360 agg3=53.93:0.219

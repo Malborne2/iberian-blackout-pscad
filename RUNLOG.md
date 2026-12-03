@@ -15049,3 +15049,24 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
   The beat-angle edits do not move DS1 (no effect from the snapshot, as sec 98). More decisive: Catalonia starts to drift during
   the first slip (r 81.2), so even separation at R1 (81.49, near the report's 81.40) would come after the drift began.
   The split is set by where the slip centre lies (CAT / CAT_S), not by the separation time.
+
+### 106. Slip centre: geometry is fine, the stage-3 aggregate burst splits Catalonia; spread tests (2026-12-03, agent: claude-main)
+
+- **Report reference** ([FR] Fig 3-10, p.132): before separation Can Jardi (Barcelona, bus CAT) follows Carmona / La Cereal /
+  Tajo / Xove within ~0.1 Hz; only Hernani (west border) swings with CE. RoCoF of all Spanish buses about -1.5 Hz/s at 12:33:20.5-21.
+- **PSCAD v18g2c trough** (`python iberia_eq\pscad\slip_centre.py v18g2c`, window r 80.5-81.6): CAT 15 kV, CAT_S 22, FR 103,
+  ARA 199, N 237, MAD 329; f(CAT) - f(MAD) up to +6.8 Hz. v18c (late cascade): no trough, CAT 388 kV.
+- **Static estimate** (`python iberia_eq\pscad\slip_centre_lf.py`, split pandapower net, EMFs behind 0.3 pu, Iberia 180 deg from
+  CE): FR 85 kV, CAT 249, CAT-S 320, N 304. The linear network puts the centre at FR; G2 / G3 have only 14 / 17 % of their
+  coupling to CE (E3-CAT 23 %). Lever variants (CAT-FR x2, ARA-CAT-S x0.5, X_IW x2) change little. So the geometry is not the cause.
+- **Dynamic cause:** in v18g2c the Catalan units (SyncUnit 9 / 13 / 18) raise P by only +0.17 pu from r 80.6 to 81.0 while the
+  southern units take +0.6-0.7 pu (static first-instant pickup of a southern loss: G2 / G3 / E3-CAT 0.22 x the mean, E2 SW
+  2.8 x). Southern units fall at ~-2.8 Hz/s, Catalan ones at ~-0.6 Hz/s; at r 81.0 the spread is 0.5 Hz, and from r 81.2 the
+  Catalan group slips with CE. The deficit is a burst: A2 / A5 / A3 / A8 / A4 trip within 60 ms (r 80.74-80.80), each 67 % of
+  its zone (stage 3: pre + 53.9 kV, 0.219 s), all zones at the same voltage peak. f 49.5 -> 48 Hz takes 0.75 s (report 1.86 s);
+  the report's losses spread over 12:33:20.0-21.5 (Fig 3-9). Before it, the model loss lags Fig 3-7a (3.1 vs 4.8 GW at r 79.7;
+  4a 1.2 s late), which v19c (higher voltages) addresses.
+- **Tests launched** from v18g2b.snp (spec `iberia_eq\pscad\stagec_v18g2_agg3.txt`,
+  `python iberia_eq\pscad\make_stagec.py --base v18g2 --pre-from v18 --cpus 2,4,6,19 --spec iberia_eq\pscad\stagec_v18g2_agg3.txt`,
+  log `pipeline_v18g2_agg3.log`): t3a stage-3 delay 0.6 s, t3b 1.0 s, t3c 46 kV / 0.6 s, s23 stage-2 share 0.556 (stage 3 0.223).
+  Gate: Catalonia stays (f(CAT) - f(MAD) < 0.3 Hz at r 82, slip_centre CAT > 200 kV) with f < 48 Hz near the report's 82.04.
