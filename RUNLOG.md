@@ -14989,3 +14989,18 @@ Value-only tests from v17gb.snp (r 76), c10 block + x400 as v17gc_k400; spec `ib
 | v17gc_cAEG | A + E + G |
 | v17gc_cAEG1 | A + E + G at x120 |
 Pass = f(CAT) - f(MAD) < 0.5 Hz after r 81.5 with the event times kept. If none passes, cause 1 needs a split-CAT build.
+
+### 104. Catalonia split build v18, cold stage started (2026-12-03, agent: claude-main)
+Stage-C tests of sec 103: cA, cD, cE, cG, cAE all keep f(CAT) - f(MAD) +4.1..+4.4 Hz at r 82 (cAEG / cAEG1 still running):
+Q-hold / droop / embedded governors do not cause the split -> cause 1 (CAT aggregation).
+- `python iberia_eq\reduce_fullnet.py --open --cat-split 1.5` -> corridor_x_fit_open_cs.csv: CAT substations west of 1.5 E
+  (Asco, Vandellos, 41.40 N 1.12 E) = CAT-S. X: CAT-CAT-S 8.6, ARA-CAT-S 28.2, CAT-S-VAL 79.1, ARA-CAT 130.5 ohm [OSM reduction].
+- `python iberia_eq\pscad\catsplit_lf.py`: CAT-S +13.0 deg ahead of CAT, CAT-S -> CAT 3,982 MW, CAT V 0.981 (was 1.000),
+  France import +323 MW vs base (check in stage A; correct with the France angle if needed).
+- `python iberia_eq\pscad\patch_catsplit.py --dst C:\PSCAD_work\v6j12cs`: L0 -> CAT_S, L12 -> L_CCS (CAT-CAT_S), new L_CSV,
+  L_ARAC, G2 / G3 onto B_CAT_S (+ V_CAT_S recorder), Ph0 / V0 of all units from the split load flow. Test build: 0 errors, 177 nodes.
+- build_rt.py gains `--src`. v18 = v17gc_k400 settings on the split case, fast core 0, started 11:07:
+`python iberia_eq\pscad\build_rt.py --name v18 --cpu 0 --src C:\PSCAD_work\v6j12cs --k6 --drv-shape --kiq-twin 0.003883,0.020288,0.010048
+--g1-kdrp 0.05 --g6-kdrp 1.269 --granada-dv 10.7 --krt 400 --ramp 2.34 --uel=-0.45:2 --agg1 23.68:2.947 --agg2 28.50:0.2213:1.360:53.93:0.6695:0.219
+--ce-params v6j_x16 --nuc-uf 1045=47.884,660=46.718,1692=46.718 --dg 456 --pv-dv 9:21 --drs 170:90:0.05:2`
+Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CAT) - f(MAD) < 0.5 Hz after r 81.5 (speed_split.py).

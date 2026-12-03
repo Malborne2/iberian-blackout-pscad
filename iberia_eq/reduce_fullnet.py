@@ -27,6 +27,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--open", action="store_true", help="remove the Table 2-12 lines open at 12:32")
 ap.add_argument("--weights", default="equal", choices=["equal", "degree"])
 ap.add_argument("--ref", default="MAD")
+ap.add_argument("--cat-split", type=float, help="S31 sec 104: CAT substations west of this longitude form zone CAT-S (Asco, Vandellos); "
+                "corridors to/from CAT-S follow the physical boundary lines. Output corridor_x_fit[_open]_cs.csv")
 a = ap.parse_args()
 X_KM = 0.253
 OPEN = [("Pierola", "Sentmenat"), ("Cofrentes", "Muela"), ("Fuendetodos", "Mezquita"), ("Mezquita", "Morella")]
@@ -37,6 +39,7 @@ for r in L:
     for e in "ab":
         z = r[f"zone_{e}"]
         if z == "PT": z = "PT-N" if float(r[f"lat_{e}"]) >= 39.9 else "PT-S"
+        if z == "CAT" and a.cat_split and float(r[f"lon_{e}"]) < a.cat_split: z = "CAT-S"
         zone[r[e]] = z
 removed = []
 G = nx.MultiGraph()
@@ -72,6 +75,11 @@ for r in csv.DictReader(open(os.path.join(HERE, "corridors_v2.csv"), encoding="u
     PAIRS.add(tuple(sorted((za, zb))))
 PAIRS.add(("PT-N", "PT-S"))
 PAIRS.add(("CAC", "PT-S"))   # Cedillo-Falagueira (Caceres - central Portugal); [CA] p.33; S27's PTMAP sent all CAC ties to PT-N
+if a.cat_split:                                                 # sec 104: CAT pairs from the physical boundary lines
+    PAIRS = {p for p in PAIRS if "CAT" not in p}
+    for u, v in G.edges():
+        p = tuple(sorted((zone[u], zone[v])))
+        if p[0] != p[1] and ("CAT" in p or "CAT-S" in p): PAIRS.add(p)
 PAIRS = sorted(p for p in PAIRS if p[0] in zi and p[1] in zi)
 iso = [z for z in ZONES if not any(z in p for p in PAIRS)]
 print("zones:", ZONES, "| corridors:", len(PAIRS), "| zones without a corridor:", iso or "none")
@@ -149,12 +157,13 @@ for r in csv.DictReader(open(os.path.join(HERE, "corridors_v2.csv"), encoding="u
     if "FR" in (za, zb): continue
     if "PT" in (za, zb): z = zb if za == "PT" else za; za, zb = z, PTMAP[z]
     nc_v2[tuple(sorted((za, zb)))] += int(r["circuits"])
-out = os.path.join(HERE, f"corridor_x_fit{'_open' if a.open else ''}.csv")
+out = os.path.join(HERE, f"corridor_x_fit{'_open' if a.open else ''}{'_cs' if a.cat_split else ''}.csv")
 with open(out, "w", newline="", encoding="utf-8") as f:
     wr = csv.writer(f); wr.writerow(["zone_a", "zone_b", "x_fit_ohm", "x_hub_ohm", "ratio"])
     print(f"{'corridor':12s} {'X fit':>8s} {'X hub':>8s} {'fit/hub':>8s}   (ohm; hub = pp_v2 base: 1.0 x centroid km, >=2 circuits, PT SW ties x2.6)")
     for p, bb in zip(PAIRS, b):
         nc = max(nc_v2.get(p, 3 if p == ("PT-N", "PT-S") else 1), 2)
+        if "CAT-S" in p: wr.writerow([p[0], p[1], f"{1 / bb:.2f}", "", ""]); print(f"{p[0]:>4s}-{p[1]:<6s} {1 / bb:8.1f}"); continue
         km = 250.0 if p == ("PT-N", "PT-S") else gc(CEN[p[0]], CEN[p[1]]) * (2.6 if ("PT" in p[0] + p[1] and set(p) & {"CAC", "BAD", "WAN"}) else 1.0)
         xh = X_KM * km / nc
         wr.writerow([p[0], p[1], f"{1 / bb:.2f}", f"{xh:.2f}", f"{(1 / bb) / xh:.2f}"])

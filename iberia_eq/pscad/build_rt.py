@@ -37,6 +37,7 @@ ap.add_argument("--drs", help="sec 85: two-beat DRS separation (patch_drs.py) d1
 ap.add_argument("--kiq-twin", help="sec 85: twin Q-hold gains G1,G6B,KQ2 (lsq_block12); PSCAD Kiq = twin / 1.8 on G1 / G6-G7 / the others")
 ap.add_argument("--pv-dv", help="sec 84: rooftop-PV band dv0:dv1 kV over the held reference (patch_pvband.py; v6j12 7:19)")
 ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1 + 2a/2b ramp MW (patch_v8 --dg); 448 = 525 - 77 MW LV PV left to the PV band")
+ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12", help="sec 104: base case folder (v6j12cs = Catalonia split, patch_catsplit.py)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 A = ap.parse_args(); N = A.name
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
@@ -67,7 +68,7 @@ NAMED = {"646.67": ("BAD_TS", 435.0 - 412.5), "161.11": ("BAD_TS", 438.7 - 412.5
          "611.11": ("WAN_TS", 437.7 - 413.5), "170.00": ("WAN_TS", 26.6), "87.22": ("CAC", 444.3 - 406.0), "130.00": ("CYL", 17.4),
          "171.11": ("GRA", 448.6 - 415.0), "588.89": ("VAL", 28.4)}
 if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
-    step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", r"C:\PSCAD_work\v6j12", "--t0", "12", "--tw", "1", "--pre", "10,11.4",
+    step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", A.src, "--t0", "12", "--tw", "1", "--pre", "10,11.4",
           "--relays", "--nuclear"], f"make_replay {N}")
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
     step([os.path.join(HERE, "patch_drivers.py"), "--pscx", PX, "--t0", "12", "--tw", "1"], "patch_drivers")
