@@ -15022,3 +15022,11 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
   (run_v2_v19a.out), then "simulation process stopped unexpectedly"; v18a had none. Bus voltages before it normal (CAT 395 kV).
   The extra CAT capacitance upsets the converter start-up. **v19b** = qcomp 150 (C:\PSCAD_work\v6j12cs15, CSH_CAT 43.72 uF),
   same build_rt command with `--name v19b --src C:\PSCAD_work\v6j12cs15`, fast core 0, started 16:29.
+- v19b (qcomp 150) stopped at the same t 4.895 s (49 chatter lines). Control v18r (unchanged C:\PSCAD_work\v6j12cs, cold stage
+  only, `build_rt.py --name v18r --cpu 6 --src C:\PSCAD_work\v6j12cs --b-end 13 ...`) runs past 5 s: the CSH_CAT change is the cause
+  (the two cases differ only in that C value). Dropped the shunt route.
+- v18g2 (gra 420.6, from r 55): Granada trips at r 55.02 on restart (GRA already above 420.6): too low. r 76 400 kV max 436.2 kV
+  (v17gc_k400 438.7, v18 433.7). v18g1 (421.6) running.
+- **v19c**: CAT voltage restored by the G2 / G3 AVR reference instead: load flow with G2 / G3 at 1.02 pu gives CAT 1.002, CAT-S 1.015
+  (G2+G3 Q 208 -> 364 Mvar). `patch_catsplit.py --dst C:\PSCAD_work\v6j12csv --v0s 1.0147 --v0c 1.0019`; build_rt as v18 with
+  `--name v19c --src C:\PSCAD_work\v6j12csv`, fast core 0, started 17:25.

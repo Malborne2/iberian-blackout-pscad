@@ -19,6 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); IEQ = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12"); ap.add_argument("--dst", required=True)
 ap.add_argument("--at", default="2700,9450", help="free canvas spot (raw units) for the two new lines and the recorder")
 ap.add_argument("--qcomp", type=float, default=0.0, help="sec 105: extra capacitive Mvar in the CAT shunt CSH_CAT (restores CAT V lost to the CAT-CAT_S link Q)")
+ap.add_argument("--v0s", type=float, help="sec 105: V0 (AVR reference) of G2 / G3 at CAT_S; 1.0147 = load flow with the units at 1.02 pu (CAT 1.002)")
+ap.add_argument("--v0c", type=float, help="sec 105: V0 of the units on CAT (E3 CAT) for that load flow (1.0019)")
 a = ap.parse_args()
 X = {tuple(sorted((r["zone_a"], r["zone_b"]))): float(r["x_fit_ohm"]) for r in csv.DictReader(open(os.path.join(IEQ, "corridor_x_fit_open_cs.csv"), encoding="utf-8"))}
 LF = json.load(open(os.path.join(HERE, "catsplit_lf.json"), encoding="utf-8"))
@@ -92,6 +94,8 @@ for u in root.iter("User"):
         if len(c) != 1: log.append(f"{u.get('defn')} P0 {p['P0'].get('value')} Ph0 {ph}: no unique bus ({c}), kept"); continue
         bus = c[0]
     vn, an = LF[bus]["vm"], math.radians(LF[bus]["va"])
+    if bus == "CAT-S" and a.v0s: vn = a.v0s
+    if bus == "CAT" and a.v0c: vn = a.v0c
     p["V0"].set("value", f"{vn:.5f}"); p["Ph0"].set("value", f"{an:.6f}")
     log.append(f"{u.get('defn')[3:]} P0 {p['P0'].get('value')}: {bus} V0 {vn:.5f} Ph0 {ph:.6f} -> {an:.6f}")
 open(PX, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode"))
