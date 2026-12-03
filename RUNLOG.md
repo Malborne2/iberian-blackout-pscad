@@ -15039,3 +15039,8 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
   the impedance midpoint between the CE source (L_CEW 14 + tie L11 30.4 ohm) and the Iberian machines lies at CAT / CAT_S.
   Next candidates: CE-side impedance (ce-params X_IW) / France tie data against the report's border-line description; separation on
   the first slip. v18g1 (421.6) and v19c (G2 / G3 AVR reference, cold stage past 5 s) running.
+- v18g1 (gra 421.6): Granada 61.67, 4a 77.77, Sevilla 79.32, BRKMA 81.07, BRKFR 82.14, f48 81.74; split +2.29 Hz at r 82 (as v18g2).
+- v19ca (cold, G2 / G3 AVR reference): end-of-stage PMU V CAT 400.8 (v18a 392.4), CAT_S 405.6, ARA 411.5, MAD 405.6, GRA 411.8,
+  WAN 413.0 kV: CAT restored, the rest unchanged (about 1 kV under v17a). B1 running (fast core 0).
+- From v18g2b.snp (r 76; spec stagec_v18g2_drs.txt, `make_stagec.py --base v18g2 --pre-from v18 --cpus 2,4,6`): v18g2c_d140 / d120
+  (DRS beat angle 140 / 120 deg), v18g2c_r120 (return 120 deg): does an earlier separation keep Catalonia with Iberia? Started 18:04.

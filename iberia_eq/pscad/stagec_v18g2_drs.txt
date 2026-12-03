@@ -1,0 +1,4 @@
+# S31 sec 105: earlier France separation from v18g2 r 76 (v18g2 BRKFR 82.02, report 81.40; Catalonia splits from r 81.2)
+v18g2c_d140 | drs=140:90
+v18g2c_d120 | drs=120:90
+v18g2c_r120 | drs=170:120
