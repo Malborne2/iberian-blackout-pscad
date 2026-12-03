@@ -4467,6 +4467,24 @@ Findings:
 4. Above x 400 the cascade runs early; the gain ramp 1.0 s moves all events ~0.3 s earlier.
 No new runs started (owner's instruction).
 
+### 101. Figures simplified; the post-separation voltage oscillation diagnosed (2026-12-03, agent: claude-main)
+
+- Owner: comparison figures show only the best run next to the report. report_overlay.py default is now one report curve and one
+  model curve per panel (Carmona benchmark vs WAN; Fig 1-10 Iberian frequency vs machine mean; Fig 3-7a vs RES lost; Fig 4-91 vs net
+  AC + HVDC); `--full` keeps the old view.
+- `python iberia_eq/pscad/osc_diag.py v17gc_k400c --win A B` (new: dominant frequency of a bus voltage and each unit / plant's
+  amplitude and phase at it), plus the SyncUnit speeds (rad/s; 314.2 = 50 Hz):
+  * r 80.6-81.3 (before the France separation): WAN 1.42 Hz, 29 kV amplitude: the Iberia - CE pole slips that the DRS counts (two
+    beats); the report also shows large swings on the France lines then (Fig 3-10), the model's Carmona-zone dip is deeper.
+  * r 81.6-82.6 (after it): WAN 4.0 Hz, 37 kV amplitude (110 kV p-p). The Iberian machines split: SyncUnit 8 (P0 4,033 MW, Kiq 0,
+    Uelq -9: G8 Portugal) and units 9 / 14 jump to ~320 rad/s (51 Hz) at r 81 and stay there, unit 6 (P0 330 MW: G7 E CCGT) keeps
+    accelerating (310 -> 326 -> 338 rad/s), the rest fall to ~294 rad/s (46.8 Hz). The 4 Hz beat at WAN is the voltage at the
+    electrical centre between the groups that slip against each other. (Index -> unit by pscx instance order; CE 17 / 18 match.)
+  * The report's Iberian PMUs stay coherent until the collapse (Fig 4-89): this internal loss of synchronism is a model
+    discrepancy, not part of the event. Candidates to test: PT LFDD / pump shedding (PT sheds while Spain loses generation), the
+    strength of the PT-ES / NW ties in the equivalent, G7's post-76 Q-hold gain (x 400 on Kiq 0.0091).
+No new runs started.
+
 
 **PSCAD.**
 - `build_rt.py` new options `--ce-params` (update_ce_pscad, X_IW 16), `--g1-kdrp`, `--agg1 dV1:Tt1` (3 active stages),

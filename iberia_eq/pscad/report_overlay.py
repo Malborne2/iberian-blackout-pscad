@@ -29,7 +29,8 @@ from legacy_out import load
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=5.0)
 ap.add_argument("--xlim", type=float, nargs=2, default=[50.0, 86.0]); ap.add_argument("--build")
-ap.add_argument("--prefix", help="cold run whose snapshot <tag> restarted from (e.g. rp6k): supplies the part before the snapshot"); a = ap.parse_args()
+ap.add_argument("--prefix", help="cold run whose snapshot <tag> restarted from (e.g. rp6k): supplies the part before the snapshot")
+ap.add_argument("--full", action="store_true", help="sec 101: all report / model curves (default: one report curve and one model curve per panel, owner)"); a = ap.parse_args()
 DATA = os.path.join(HERE, "..", "..", "data")
 def rd(name):
     rows = list(csv.DictReader(open(os.path.join(DATA, name), encoding="utf-8")))
@@ -93,40 +94,40 @@ fig, ax = plt.subplots(4, 1, figsize=(12, 15), sharex=True)
 CR, CM = "#c0392b", "#1f4e79"
 s = (r >= a.xlim[0] - 2) & (r <= a.xlim[1])
 x = ax[0]
-x.plot(F37["t_sim_s"], F37["Vmax_400kV"], color=CR, lw=2.2, label="Report: 400 kV maximum (Fig 3-7a)")
-x.plot(F37b["t_sim_s"], F37b["Vmax_400kV"], color=CR, lw=2.2, ls=":", label="Report: 400 kV maximum (Fig 3-7b)")
+if a.full: x.plot(F37["t_sim_s"], F37["Vmax_400kV"], color=CR, lw=2.2, label="Report: 400 kV maximum (Fig 3-7a)")
+if a.full: x.plot(F37b["t_sim_s"], F37b["Vmax_400kV"], color=CR, lw=2.2, ls=":", label="Report: 400 kV maximum (Fig 3-7b)")
 sys.path.insert(0, os.path.join(HERE, "..", "rms")); from carmona_ref import ref as _cref, ZOFF as _ZO; _tc, _vc = _cref()   # sec 86 benchmark
 x.plot(_tc, _vc, color="#e67e22", lw=1.6, label=f"Report: Carmona (Fig 1-8; Fig 1-10 - bias after r 78.8) + {_ZO:.1f} kV zone offset")
-x.plot(F490["t_sim_s"], F490["V_pmu_pu"] * 400, color="#8e44ad", lw=1.4, label="Report: La Cereal PMU (Fig 4-90)")
-x.plot(r[s], Vmax[s], color=CM, lw=1.3, label="Model: 400 kV maximum")
-if "WAN" in VB: x.plot(r[s], VB["WAN"][s], color="#5dade2", lw=1.0, label="Model: WAN (Carmona proxy)")
-if "MAD" in VB: x.plot(r[s], VB["MAD"][s], color="#a569bd", lw=1.0, ls="--", label="Model: MAD (La Cereal proxy)")
-x.plot([77.0, 78.0], [442.5, 451.4], "*", color=CR, ms=12, label="[FR] p.123 system maximum (text)")
-x.plot([76.443, 76.68], [432.78, 440.0], "^", color="#555", ms=7, label="[FR] Cáceres TS3 PMU (text)")
+if a.full: x.plot(F490["t_sim_s"], F490["V_pmu_pu"] * 400, color="#8e44ad", lw=1.4, label="Report: La Cereal PMU (Fig 4-90)")
+if a.full: x.plot(r[s], Vmax[s], color=CM, lw=1.3, label="Model: 400 kV maximum")
+if "WAN" in VB: x.plot(r[s], VB["WAN"][s], color=CM, lw=1.3, label="Model: WAN (Carmona zone)")
+if a.full and "MAD" in VB: x.plot(r[s], VB["MAD"][s], color="#a569bd", lw=1.0, ls="--", label="Model: MAD (La Cereal proxy)")
+if a.full: x.plot([77.0, 78.0], [442.5, 451.4], "*", color=CR, ms=12, label="[FR] p.123 system maximum (text)")
+if a.full: x.plot([76.443, 76.68], [432.78, 440.0], "^", color="#555", ms=7, label="[FR] Cáceres TS3 PMU (text)")
 x.set_ylabel("400 kV voltage [kV]"); x.set_ylim(380, 500)
 x = ax[1]
 x.plot(F110["t_sim_s"], F110["f_iberia_Hz"], color=CR, lw=2.2, label="Report: Iberian frequency (Fig 1-10)")
-x.plot(F110["t_sim_s"], F110["f_CE_Hz"], color="#7f8c8d", lw=1.6, label="Report: CE frequency (Fig 1-10)")
-x.plot(F489["t_sim_s"], F489["f_pmu_Hz"], color="#e67e22", lw=1.4, label="Report: PMU frequency (Fig 4-89)")
-x.fill_between(r[s], F.min(0)[s], F.max(0)[s], color=CM, alpha=0.2, label="Model: Iberian machines min..max")
+if a.full: x.plot(F110["t_sim_s"], F110["f_CE_Hz"], color="#7f8c8d", lw=1.6, label="Report: CE frequency (Fig 1-10)")
+if a.full: x.plot(F489["t_sim_s"], F489["f_pmu_Hz"], color="#e67e22", lw=1.4, label="Report: PMU frequency (Fig 4-89)")
+if a.full: x.fill_between(r[s], F.min(0)[s], F.max(0)[s], color=CM, alpha=0.2, label="Model: Iberian machines min..max")
 x.plot(r[s], F.mean(0)[s], color=CM, lw=1.3, label="Model: Iberian machine mean")
 for f_ in (49.5, 49.0, 48.0): x.axhline(f_, color="#aaa", lw=0.6, ls=":")
-x.plot([80.18, 80.5, 80.6, 80.76, 81.0, 81.38, 81.82, 82.04], [49.5, 49.3, 49.0, 48.8, 48.6, 48.4, 48.2, 48.0], "*", color=CR, ms=9,
+if a.full: x.plot([80.18, 80.5, 80.6, 80.76, 81.0, 81.38, 81.82, 82.04], [49.5, 49.3, 49.0, 48.8, 48.6, 48.4, 48.2, 48.0], "*", color=CR, ms=9,
        label="[FR] p.197-200 threshold crossings (text)")
 x.set_ylabel("frequency [Hz]"); x.set_ylim(47.0, 50.6)
 x = ax[2]
 x.plot(F37["t_sim_s"], F37["cum_imbalance_MW"], color=CR, lw=2.2, label="Report: accumulated imbalance (Fig 3-7a)")
-x.plot(F37b["t_sim_s"], F37b["cum_imbalance_MW"], color=CR, lw=2.2, ls=":", label="Report: accumulated imbalance (Fig 3-7b)")
+if a.full: x.plot(F37b["t_sim_s"], F37b["cum_imbalance_MW"], color=CR, lw=2.2, ls=":", label="Report: accumulated imbalance (Fig 3-7b)")
 x.plot(r[s], loss[s], color=CM, lw=1.3, label="Model: RES generation lost since 12:32:00 (drivers + trips)")
 x.set_ylabel("MW"); x.set_ylim(-200, 7000)
 x = ax[3]
 # Fig 3-5's P_exchange (4.1 -> 3.2 GW) is not the France AC tie (about 1 GW export before 12:32), so it is not drawn here
 x.plot(F491["t_sim_s"], F491["P_pmu_MW"], color=CR, lw=2.2, label="Report: Spain-France net exchange AC + HVDC, PMU (Fig 4-91)")
-x.plot([80.26, 80.52], [0, 5587], "*", color=CR, ms=10, label="[CA] p.105 zero / export peak (text)")
-x.plot(r[s], sm(c["PFR"])[s], color=CM, lw=1.0, alpha=0.5, label="Model: AC tie PFR (0.2 s mean)")
+if a.full: x.plot([80.26, 80.52], [0, 5587], "*", color=CR, ms=10, label="[CA] p.105 zero / export peak (text)")
+if a.full: x.plot(r[s], sm(c["PFR"])[s], color=CM, lw=1.0, alpha=0.5, label="Model: AC tie PFR (0.2 s mean)")
 x.plot(r[s], sm(c["PFR"] + 1000.0 * c["MHV"])[s], color=CM, lw=1.4, label="Model: net AC + HVDC (HVDC 1,000 MW export x MHV)")
-x.plot([79.62], [-3807], "*", color=CR, ms=10, label="[CA] p.105 net import peak 3,807 MW (text)")
-x.plot([79.62], [-4609], "v", color=CR, ms=10, label="[CA] AC import peak 12:33:19.62")
+if a.full: x.plot([79.62], [-3807], "*", color=CR, ms=10, label="[CA] p.105 net import peak 3,807 MW (text)")
+if a.full: x.plot([79.62], [-4609], "v", color=CR, ms=10, label="[CA] AC import peak 12:33:19.62")
 x.set_ylabel("France exchange [MW]"); x.set_xlabel("report time [s after 12:32:00]")
 EV = [(57.22, "3"), (76.46, "4a"), (77.78, "5a2"), (78.95, "6b"), (79.62, "imp. peak"), (81.5, "FR sep.")]
 for x in ax:
