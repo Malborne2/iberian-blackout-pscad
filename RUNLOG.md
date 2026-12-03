@@ -14943,3 +14943,10 @@ Follow-up probes on the accepted run (5-6 s, `ib4hv_run63_...psout`):
 **Environment note:** PSCAD has now crashed seven times in this session, each recovered by restarting
 `Pscad.exe` and re-issuing `pscad_disconnect` + `pscad_connect`. The crashes cluster around canvas edits, which
 makes the 34-ammeter programme impractical in a single long session.
+
+### 102. Twin check: no internal Iberian split after separation (2026-12-03, agent: claude-main)
+Command: `python iberia_eq\rms\twin_speeds.py iberia_eq\rms\sweep\cal_c10_g15_03.npz` (best twin cascade c10_g15_03; twin ends at r 81.75).
+Conventional units G4..G8 stay coherent: spread 0.03-0.08 Hz up to r 80.4, 0.2-0.5 Hz during the collapse (r 80.8-81.75), all
+falling together (G8 PT 47.16 Hz at r 81.0, 43.94 Hz at r 81.75). PSCAD v17gc_k400 (sec 101) has G8 + units 9/14 at ~51 Hz from
+r 81 and G7 running away. So the split is PSCAD-specific (x400 post-76 gain exists only in PSCAD; the twin uses x120; switching
+converters). Fix in PSCAD from the r 76 snapshot; the twin cannot screen it. Caveat: the twin covers only ~0.3 s after separation.
