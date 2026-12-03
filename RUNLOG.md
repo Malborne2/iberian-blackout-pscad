@@ -15018,3 +15018,7 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
   build_rt command as v18 with `--name v19 --src C:\PSCAD_work\v6j12cs3`, fast core 0, started 16:08.
 - From v18b1.snp (r 55), through C: v18g1 gra=421.6, v18g2 gra=420.6 kV (spec iberia_eq\pscad\stageb2_v18_gra.txt,
   `make_stagec.py --base v18 --from b2 --through --pre-from v18 --cpus 2,4`), started 16:07.
+- v19a (qcomp 300) stopped at t 4.9 s of the cold stage: 54 current / voltage chatter and diode safety-off messages
+  (run_v2_v19a.out), then "simulation process stopped unexpectedly"; v18a had none. Bus voltages before it normal (CAT 395 kV).
+  The extra CAT capacitance upsets the converter start-up. **v19b** = qcomp 150 (C:\PSCAD_work\v6j12cs15, CSH_CAT 43.72 uF),
+  same build_rt command with `--name v19b --src C:\PSCAD_work\v6j12cs15`, fast core 0, started 16:29.
