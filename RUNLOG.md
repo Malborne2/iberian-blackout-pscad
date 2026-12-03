@@ -15044,3 +15044,8 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
   WAN 413.0 kV: CAT restored, the rest unchanged (about 1 kV under v17a). B1 running (fast core 0).
 - From v18g2b.snp (r 76; spec stagec_v18g2_drs.txt, `make_stagec.py --base v18g2 --pre-from v18 --cpus 2,4,6`): v18g2c_d140 / d120
   (DRS beat angle 140 / 120 deg), v18g2c_r120 (return 120 deg): does an earlier separation keep Catalonia with Iberia? Started 18:04.
+- DRS tests from v18g2b.snp (d140 / d120 / r120): BRKFR 82.02 / 82.02 / 81.99, split identical to v18g2c (+1.76 Hz at r 82).
+  v18g2c chain: OOS 81.14, DS1 81.28, DR1 81.49, DS2 81.88, DR2 = DRS = BRKFR 82.02; AMC (MAD - CEW) passes 180 deg at r 81.25.
+  The beat-angle edits do not move DS1 (no effect from the snapshot, as sec 98). More decisive: Catalonia starts to drift during
+  the first slip (r 81.2), so even separation at R1 (81.49, near the report's 81.40) would come after the drift began.
+  The split is set by where the slip centre lies (CAT / CAT_S), not by the separation time.
