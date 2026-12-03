@@ -15030,3 +15030,12 @@ Check after stage A: pre-event France tie flow, CAT / CAT_S voltages. Pass: f(CA
 - **v19c**: CAT voltage restored by the G2 / G3 AVR reference instead: load flow with G2 / G3 at 1.02 pu gives CAT 1.002, CAT-S 1.015
   (G2+G3 Q 208 -> 364 Mvar). `patch_catsplit.py --dst C:\PSCAD_work\v6j12csv --v0s 1.0147 --v0c 1.0019`; build_rt as v18 with
   `--name v19c --src C:\PSCAD_work\v6j12csv`, fast core 0, started 17:25.
+- Control v18ra done (cold stage clean, 17:33); its B1 stopped by PID (not needed).
+- **v18g2** (gra 420.6 from r 55, through C; `cascade_events.py v18g2c --tw 1 --prefix v18g2b`): 4a 77.74 (+1.30), Sevilla 79.30 (+1.52),
+  Morocco 81.01 (+0.54), BRKFR 82.02 (+0.62), f49.5 80.87 (+0.69), f49 81.11 (+0.51), f48 81.62 (-0.42); Granada 55.02 (on restart,
+  too early). **The Catalonia split returns**: f(CAT) - f(MAD) +0.40 / +1.76 / +6.92 Hz at r 81.2 / 82 / 83. CAT and CAT_S now move
+  together (angle CAT-CAT_S 6-28 deg); the slip centre lies between CAT_S and ARA (r 81.4: CAT 37 kV, CAT_S 79 kV, ARA 225 kV, MAD 346 kV,
+  FR 138 kV). v18's coherent result (sec 105) was helped by its late cascade. The 8.6 ohm split moves the nuclear units too little:
+  the impedance midpoint between the CE source (L_CEW 14 + tie L11 30.4 ohm) and the Iberian machines lies at CAT / CAT_S.
+  Next candidates: CE-side impedance (ce-params X_IW) / France tie data against the report's border-line description; separation on
+  the first slip. v18g1 (421.6) and v19c (G2 / G3 AVR reference, cold stage past 5 s) running.
