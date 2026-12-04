@@ -1,0 +1,47 @@
+21:10:18 queue iberia_eq/pscad/jobs_s116.txt: 31 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+21:10:18 start P0
+21:10:18 start CH cpu 0
+21:10:18 start G_n10_26 cpu 1
+21:10:18 start G_n13_24 cpu 2
+21:10:18 start G_n13_26 cpu 3
+21:10:18 start G_n16_24 cpu 4
+21:10:18 start G_n16_26 cpu 5
+21:10:18 start G_n10_24k cpu 6
+21:10:38 end   P0 exit 1 (0 min)
+21:10:38 end   CH exit 1 (0 min)
+21:10:38 end   G_n10_26 exit 1 (0 min)
+21:10:38 end   G_n13_24 exit 1 (0 min)
+21:10:38 end   G_n13_26 exit 1 (0 min)
+21:10:38 end   G_n16_24 exit 1 (0 min)
+21:10:38 end   G_n16_26 exit 1 (0 min)
+21:10:38 end   G_n10_24k exit 1 (0 min)
+21:10:38 start G_n10_26k cpu 0
+21:10:38 start G_n13_24k cpu 1
+21:10:38 start G_n13_26k cpu 2
+21:10:38 start G_n16_24k cpu 3
+21:10:38 start G_n16_26k cpu 4
+21:10:58 end   G_n10_26k exit 1 (0 min)
+21:10:58 end   G_n13_24k exit 1 (0 min)
+21:10:58 end   G_n13_26k exit 1 (0 min)
+21:10:58 end   G_n16_24k exit 1 (0 min)
+21:10:58 end   G_n16_26k exit 1 (0 min)
+21:10:59 start PK1
+21:11:19 end   PK1 exit 1 (0 min)
+21:11:19 skip  R1a: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v18g2_r1.txt']
+21:11:19 skip  R1b: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v18g2_r1.txt']
+21:11:19 skip  R1c: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v18g2_r1.txt']
+21:11:19 skip  R1d: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v18g2_r1.txt']
+21:11:19 skip  PK2: dependencies never met []
+21:11:19 skip  R2a: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v18g2_r2.txt']
+21:11:19 skip  R2b: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v18g2_r2.txt']
+21:11:19 skip  R2c: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v18g2_r2.txt']
+21:11:19 skip  R2d: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v18g2_r2.txt']
+21:11:19 skip  B2X: dependencies never met ['C:/PSCAD_work/v2_runs/v20xb1/v20xb1.snp']
+21:11:19 skip  PK3: dependencies never met []
+21:11:19 skip  X_b: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v20xg2_c.txt', 'C:/PSCAD_work/v2_runs/v20xg2b/v20xg2b.snp']
+21:11:19 skip  X_bk: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v20xg2_c.txt', 'C:/PSCAD_work/v2_runs/v20xg2b/v20xg2b.snp']
+21:11:19 skip  X_e3c: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v20xg2_c.txt', 'C:/PSCAD_work/v2_runs/v20xg2b/v20xg2b.snp']
+21:11:19 skip  X_bt1: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v20xg2_c.txt', 'C:/PSCAD_work/v2_runs/v20xg2b/v20xg2b.snp']
+21:11:19 skip  X_bt2: dependencies never met ['C:/Users/Ibrahim/OneDrive - Østfold University College/PhD Projects/PSCAD/Spanish_netowrk_model/iberia_eq/pscad/stagec_v20xg2_c.txt', 'C:/PSCAD_work/v2_runs/v20xg2b/v20xg2b.snp']
+21:11:19 skip  FIN: dependencies never met []
+21:11:19 queue finished

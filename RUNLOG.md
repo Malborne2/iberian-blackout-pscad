@@ -15376,3 +15376,6 @@ night_s116_report.txt + overlays of the best v18g2 and v20xg2 runs). Options add
 spec gate-checked (dry runs; the x wave is re-checked against v20xg2 at launch). Disk 36 GB free (stage C ~0.17 GB per run).
 Command: `python iberia_eq\pscad\queue_runner.py iberia_eq\pscad\jobs_s116.txt` (log jobs_s116.log, per-job logs q_jobs_s116_*.log).
 Expected timeline: grid ~2.2 h, r1 ~1.1 h, r2 ~1.1 h; chain a + b1 ~3.3 h, b2 ~1 h, x wave ~1.1 h -> all done in ~6.5-7 h.
+- **Launch 1 (21:10) failed in 20 s, no PSCAD run started:** queue_runner started jobs with plain `bash`, which from Windows is
+  WSL (no numpy): every job exit 1 (log kept as jobs_s116_fail1.log). Fix: Git Bash by full path, a start check that the job shell
+  imports numpy / pandapower, and an abort when the first 3 PSCAD jobs all fail within 2 min. Tested with two analysis jobs (OK).

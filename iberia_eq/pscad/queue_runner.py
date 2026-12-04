@@ -28,6 +28,9 @@ for j in J:
     for d in j["deps"]:
         if d.startswith("job:") and d[4:] not in ids: sys.exit(f"{j['id']}: unknown dependency {d}")
 cpus = A.cpus.split(","); busy = {}
+BASH = "C:/Program Files/Git/bin/bash.exe"                       # sec 116: plain "bash" from Windows is WSL (no numpy): failed batch 1
+chk = subprocess.run([BASH, "-c", "python -c 'import numpy, pandapower; print(1)'"], cwd=ROOT, capture_output=True, text=True)
+if chk.stdout.strip() != "1": sys.exit(f"job shell check failed (numpy / pandapower not importable in {BASH}): {chk.stderr[-300:]}")
 def v2exe():
     try: return subprocess.run(["tasklist", "/FI", "IMAGENAME eq v2.exe"], capture_output=True, text=True).stdout.count("v2.exe")
     except Exception: return 0
@@ -37,6 +40,7 @@ def ready(j):
 if A.dry:
     for j in J: print(f"{j['id']:12s} slot {j['slot']} deps {j['deps']}\n    {j['cmd'][:220]}")
     sys.exit(0)
+early = []
 log(f"queue {A.jobs}: {len(J)} jobs, {A.slots} slots, cpus {A.cpus}")
 while True:
     for j in J:                                                  # finished jobs
@@ -44,6 +48,12 @@ while True:
             rc = j["p"].returncode; j["state"] = "done" if rc == 0 else "failed"
             if j["slot"]: busy.pop(j["cpu"], None)
             log(f"end   {j['id']} exit {rc} ({(time.time() - j['t0']) / 60:.0f} min)")
+            if j["slot"]: early.append(rc != 0 and time.time() - j["t0"] < 120)
+            if len(early) >= 3 and all(early[:3]) and len(early) == 3:   # first 3 PSCAD jobs all failed within 2 min: systematic
+                log("first 3 PSCAD jobs failed within 2 min: queue aborted (check the q_*.log of those jobs)")
+                for x in J:
+                    if x["state"] == "run": x["p"].kill()
+                sys.exit(1)
     running = [j for j in J if j["state"] == "run" and j["slot"]]
     free = A.slots - max(len(running), v2exe())
     for j in J:
@@ -55,7 +65,7 @@ while True:
             busy[cpu] = j["id"]; j["cpu"] = cpu; free -= 1; cmd = j["cmd"].replace("{cpu}", cpu)
         else:
             cmd = j["cmd"]
-        j["p"] = subprocess.Popen(["bash", "-c", cmd], cwd=ROOT, stdout=open(os.path.join(HERE, f"q_{stem}_{j['id']}.log"), "w"), stderr=subprocess.STDOUT)
+        j["p"] = subprocess.Popen([BASH, "-c", cmd], cwd=ROOT, stdout=open(os.path.join(HERE, f"q_{stem}_{j['id']}.log"), "w"), stderr=subprocess.STDOUT)
         j["state"] = "run"; j["t0"] = time.time(); log(f"start {j['id']}" + (f" cpu {j['cpu']}" if j["slot"] else ""))
     waiting = [j for j in J if j["state"] == "wait"]
     if not any(j["state"] == "run" for j in J):
