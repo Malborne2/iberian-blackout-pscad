@@ -1,0 +1,4 @@
+# S31 sec 109: shrF (s2 = s3 = 0.30, Tt 1.0 / 2.0) failed 4x before the solver started (cores 5, 8; Tt3 2.001 too).
+# F3: unequal shares, same delays; F4: equal shares, Tt3 1.9
+v18g2c_shrF3 | agg1=200:0.4000:2.947 agg2=28.50:0.3100:1.000 agg3=23.68:2.000
+v18g2c_shrF4 | agg1=200:0.4000:2.947 agg2=28.50:0.3000:1.000 agg3=23.68:1.900

@@ -15142,3 +15142,8 @@ Report: f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04, Morocco 80.47, France 81.40
   (log `sweep_s109.log`): shrA s2 40 %, shrB s2 55 %, shrC s2 40 % Tt 0.8, shrD s2 40 % 24 kV 1.0 s, shrE s2 55 % 24 kV 1.0 s,
   shrF s2 30 % 1.0 s + s3 2.0 s, shrG s2 70 %, shrH s2 40 % + s3 1.5 s. Goal: f crossings and loss to the report with a spread
   (not simultaneous) loss, then the twin cascade refit against this corrected stage model.
+- **shrF dropped (owner, 2026-12-04).** shrF (s2 = s3 = 0.30, Tt2 1.0, Tt3 2.0) failed before the solver started ("RUN FAILED: run
+  ended early at t = None", no EMTDC output; same build dimensions as shrH) 6 times: core 5 x2 (Tt3 2.0 / 2.001), core 8, and
+  F3 (s2 0.31, Tt3 2.0) / F4 (Tt3 1.9) on cores 8 / 9. Not core- or integer-token-related; unexplained trap for Tt2 1.0 with Tt3
+  near 2 s (shrD Tt2 1.0 / Tt3 2.947 runs). Owner: not worth chasing; the other 7 points bracket the range. Sentinel
+  (`run_sentinel.py --max-h 3`) armed on the 7 runs.
