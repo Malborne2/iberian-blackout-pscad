@@ -15112,3 +15112,33 @@ v18g2c_s1fix (core 2), v19cc_s1fix (core 4).
   `stagec_v19c_s1b.txt`, `stagec_v18g2_s1b.txt`.
 Purpose: if s1fix leaves the cascade too weak (no burst), these bracket the stage-2 timing / size that restores the report's
 f < 49 / 48 Hz times without the Catalonia drift. Morning: cascade_events.py, speed_split.py, slip_centre.py, report_overlay.py.
+
+### 109. Overnight results: s1fix makes the cascade too weak; stage-share sweep (2026-12-04, agent: claude-main)
+
+All 11 overnight / evening runs finished (`overnight_s108.log`, 00:12). Analysis: `python iberia_eq\pscad\cascade_events.py <run>
+--tw 1 --prefix <base>b`, `report_overlay.py v18g2c_s1fixc --tw 1 --xlim 76 84.5 --prefix v18g2b` (`figs/overlay_v18g2c_s1fixc.png`),
+new `iberia_eq\pscad\agg_stages.py <run>` (per RES_Plant: VDF pre / max / rise, STGSH = share still online, its steps).
+
+| run | aggregate whole trips | Morocco M3 / MA | France | f < 49.5 / 49 / 48 | AC import peak |
+|---|---|---|---|---|---|
+| v18g2c (ref., stage-1 bug) | 80.74-82.08 (7) | 80.47 / 81.01 | 82.02 | 80.87 / 81.11 / 81.62 | 4392 |
+| v18g2c_s1fix | none | 80.50 / 84.41 | none | 84.17 / - / - | 4399 |
+| v18g2c_s1s30 | none | 80.45 / 83.45 | none | 83.33 / - / - | 4412 |
+| v18g2c_s1t10 | none | 80.07 / 83.67 | none | 83.76 / - / - | 4379 |
+| v17gc_s1fix (pre-split) | none | 79.59 / 82.44 | none | 82.21 / - / - | 4425 |
+| v19cc and its 6 s1 variants | none (v19cc: none) | 82.4-83.1 / - | none | never (v19cc 83.18 / 84.24 / -) | 2413 |
+Report: f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04, Morocco 80.47, France 81.40, AC import 4609.
+
+- **v19c base dropped:** its named relays fire 2-3 s late (4a 79.85, report 76.44; 400 kV max too low), AC import peak 2.4 GW.
+- **s1fix works as designed, and the cascade is too weak.** agg_stages.py (v18g2c_s1fixc): the southern aggregates step
+  STGSH 1 -> 0.779 (stage 2, r 80.10-80.36) -> 0.669 (stage 3, r 80.71-81.69); 33 % lost, as in the twin. Model RES loss
+  stays at 3.6 GW from r 80.8 (report 4.7 GW at 79.7 and rising); already at r 79.6 the model has lost 3.1 GW, report 4.7 GW.
+  The old v18g2c matched the f crossings only because the stage-1 bug tripped the aggregates 100 %. The twin c10 fit (sec 95)
+  scored up to r 80.2 only, so it did not constrain the loss after the named trips.
+- **Open split question (sec 107): not answered.** No s1fix run separates before r 84.5, so there is no slip for CAT to follow.
+  It needs a run with the right cascade (below), then the same parameters on v17g.
+- **Next (running, 06:11):** stage-share / delay sweep on v18g2 (stage 1 parked, stage 2 = twin stage 2, stage 3 = twin stage 1),
+  `iberia_eq\pscad\sweep_s109.sh` -> `make_stagec.py --base v18g2 --pre-from v18 --cpus 0-7 --spec stagec_v18g2_shr.txt`
+  (log `sweep_s109.log`): shrA s2 40 %, shrB s2 55 %, shrC s2 40 % Tt 0.8, shrD s2 40 % 24 kV 1.0 s, shrE s2 55 % 24 kV 1.0 s,
+  shrF s2 30 % 1.0 s + s3 2.0 s, shrG s2 70 %, shrH s2 40 % + s3 1.5 s. Goal: f crossings and loss to the report with a spread
+  (not simultaneous) loss, then the twin cascade refit against this corrected stage model.

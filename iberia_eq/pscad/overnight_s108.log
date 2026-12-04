@@ -1,0 +1,8 @@
+22:19:31 batch 1 start
+v19cc_s1d26 cpu 16: 10 sets, []
+v19cc_s1t10 cpu 17: 10 sets, []
+v19cc_s1s30 cpu 18: 10 sets, []
+23:17:14 batch 1 done, batch 2 start
+v19cc_s1e21 cpu 6: 10 sets, []
+v19cc_s1s30t10 cpu 16: 10 sets, []
+00:12:47 batch 2 done

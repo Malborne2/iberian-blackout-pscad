@@ -1,0 +1,11 @@
+# S31 sec 109: with the stage-1 fix (sec 108) the aggregates lose only their 33 % fitted share (twin c10 fit ran to r 80.2 only);
+# f never < 49.5, loss 3.6 GW (report 4.7 GW at 79.7). Sweep the tripping share / delay of stage 2 (twin stage 2) and stage 3
+# (twin stage 1); stage 1 stays parked (pre + 200 kV, the never-tripping share). Report: f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04.
+v18g2c_shrA | agg1=200:0.4887:2.947 agg2=28.50:0.4000:1.360 agg3=23.68:2.947
+v18g2c_shrB | agg1=200:0.3387:2.947 agg2=28.50:0.5500:1.360 agg3=23.68:2.947
+v18g2c_shrC | agg1=200:0.4887:2.947 agg2=28.50:0.4000:0.800 agg3=23.68:2.947
+v18g2c_shrD | agg1=200:0.4887:2.947 agg2=24.00:0.4000:1.000 agg3=23.68:2.947
+v18g2c_shrE | agg1=200:0.3387:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:2.947
+v18g2c_shrF | agg1=200:0.4000:2.947 agg2=28.50:0.3000:1.000 agg3=23.68:2.000
+v18g2c_shrG | agg1=200:0.1892:2.947 agg2=28.50:0.7000:1.360 agg3=23.68:2.947
+v18g2c_shrH | agg1=200:0.4000:2.947 agg2=28.50:0.4000:1.360 agg3=23.68:1.500
