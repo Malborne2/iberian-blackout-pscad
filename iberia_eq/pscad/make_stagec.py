@@ -21,7 +21,7 @@ import argparse, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import snap_gate
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--cpus", required=True); ap.add_argument("--spec", required=True)
-ap.add_argument("--dry", action="store_true"); ap.add_argument("--snapbase"); ap.add_argument("--from", dest="frm", default="c", choices=("b2", "c", "c1", "c2"), help="sec 91: b2 = restart at r 55; sec 112: c1 = r 76-80 + snapshot, c2 = r 80-82.5 from --snapbase c1")
+ap.add_argument("--dry", action="store_true"); ap.add_argument("--snapbase"); ap.add_argument("--only", help="sec 116: run only this variant of the spec (queue jobs)"); ap.add_argument("--from", dest="frm", default="c", choices=("b2", "c", "c1", "c2"), help="sec 91: b2 = restart at r 55; sec 112: c1 = r 76-80 + snapshot, c2 = r 80-82.5 from --snapbase c1")
 ap.add_argument("--through", action="store_true"); ap.add_argument("--pre-from", help="sec 91: build whose log holds the aggregate pre-event values (variant bases: the original build, e.g. v17)"); a = ap.parse_args()
 blog = open(os.path.join(HERE, f"build_{a.pre_from or a.base}.log"), encoding="utf-8", errors="replace").read()
 PRE = {m.group(1): float(m.group(3)) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog)}
@@ -30,6 +30,7 @@ if len(PRE) != 10: sys.exit(f"{len(PRE)} aggregate pre-event values in build_{a.
 cpus = a.cpus.split(","); procs = []
 for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() and not l.startswith("#")):
     name, kv = (x.strip() for x in ln.split("|", 1)); P = dict(x.split("=", 1) for x in kv.split())
+    if a.only and name != a.only: continue
     sets, live = [], []
     if any(x in P for x in ("agg1", "agg2", "agg3")):
         d1, s1, t1 = (float(x) for x in P["agg1"].split(":")); d2, s2, t2 = (float(x) for x in P["agg2"].split(":")); d3, t3 = (float(x) for x in P["agg3"].split(":"))

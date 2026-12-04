@@ -1,0 +1,2 @@
+# S31 sec 116 path 2: corridor x0.5 chain (v20x), stage B2 from r 55 with the v18g2 Granada threshold (420.6 kV)
+v20xg2 | gra=420.6

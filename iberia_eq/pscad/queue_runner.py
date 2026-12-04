@@ -1,0 +1,65 @@
+r"""Dependency queue for unattended PSCAD batches (S31 sec 116): starts each job when its dependencies are met and a PSCAD
+slot and a CPU are free; at most --slots PSCAD runs at once (the machine refuses an 8th solver: sec 111).
+
+usage: python iberia_eq\pscad\queue_runner.py <jobs file> [--slots 7] [--cpus 0,1,2,3,4,5,6] [--dry]
+Jobs file, one job per line ('#' comments):   id | slot | deps | command
+  slot: 1 = uses one PSCAD run (gets a CPU, substituted for {cpu}), 0 = analysis only (no slot, no CPU)
+  deps: comma list of 'job:<id>' (that job ended, any exit code) and file paths (must exist); '-' = none
+  command: run with bash from the repository root; stdout + stderr to iberia_eq/pscad/q_<jobs file stem>_<id>.log
+Log: iberia_eq/pscad/<jobs file stem>.log (start / end / exit code per job). Free slots are also limited by the v2.exe count
+(another session's runs count). Ends when every job has ended or can never start (a missing file dependency after all
+jobs that could create it ended is reported and skipped).
+"""
+import argparse, os, re, subprocess, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+ap = argparse.ArgumentParser(); ap.add_argument("jobs"); ap.add_argument("--slots", type=int, default=7)
+ap.add_argument("--cpus", default="0,1,2,3,4,5,6"); ap.add_argument("--dry", action="store_true"); A = ap.parse_args()
+stem = os.path.splitext(os.path.basename(A.jobs))[0]; LOG = os.path.join(HERE, f"{stem}.log")
+def log(m):
+    line = time.strftime("%H:%M:%S ") + m; print(line, flush=True)
+    if not A.dry: open(LOG, "a", encoding="utf-8").write(line + "\n")
+J = []
+for ln in open(A.jobs, encoding="utf-8"):
+    if not ln.strip() or ln.lstrip().startswith("#"): continue
+    jid, slot, deps, cmd = (x.strip() for x in ln.split("|", 3))
+    J.append({"id": jid, "slot": int(slot), "deps": [] if deps == "-" else [d.strip() for d in deps.split(",")], "cmd": cmd, "state": "wait"})
+ids = {j["id"] for j in J}
+for j in J:
+    for d in j["deps"]:
+        if d.startswith("job:") and d[4:] not in ids: sys.exit(f"{j['id']}: unknown dependency {d}")
+cpus = A.cpus.split(","); busy = {}
+def v2exe():
+    try: return subprocess.run(["tasklist", "/FI", "IMAGENAME eq v2.exe"], capture_output=True, text=True).stdout.count("v2.exe")
+    except Exception: return 0
+def ready(j):
+    st = {x["id"]: x["state"] for x in J}
+    return all((st[d[4:]] in ("done", "failed")) if d.startswith("job:") else os.path.exists(d) for d in j["deps"])
+if A.dry:
+    for j in J: print(f"{j['id']:12s} slot {j['slot']} deps {j['deps']}\n    {j['cmd'][:220]}")
+    sys.exit(0)
+log(f"queue {A.jobs}: {len(J)} jobs, {A.slots} slots, cpus {A.cpus}")
+while True:
+    for j in J:                                                  # finished jobs
+        if j["state"] == "run" and j["p"].poll() is not None:
+            rc = j["p"].returncode; j["state"] = "done" if rc == 0 else "failed"
+            if j["slot"]: busy.pop(j["cpu"], None)
+            log(f"end   {j['id']} exit {rc} ({(time.time() - j['t0']) / 60:.0f} min)")
+    running = [j for j in J if j["state"] == "run" and j["slot"]]
+    free = A.slots - max(len(running), v2exe())
+    for j in J:
+        if j["state"] != "wait" or not ready(j): continue
+        if j["slot"]:
+            if free <= 0: continue
+            cpu = next((c for c in cpus if c not in busy), None)
+            if cpu is None: continue
+            busy[cpu] = j["id"]; j["cpu"] = cpu; free -= 1; cmd = j["cmd"].replace("{cpu}", cpu)
+        else:
+            cmd = j["cmd"]
+        j["p"] = subprocess.Popen(["bash", "-c", cmd], cwd=ROOT, stdout=open(os.path.join(HERE, f"q_{stem}_{j['id']}.log"), "w"), stderr=subprocess.STDOUT)
+        j["state"] = "run"; j["t0"] = time.time(); log(f"start {j['id']}" + (f" cpu {j['cpu']}" if j["slot"] else ""))
+    waiting = [j for j in J if j["state"] == "wait"]
+    if not any(j["state"] == "run" for j in J):
+        if waiting:
+            for j in waiting: log(f"skip  {j['id']}: dependencies never met {[d for d in j['deps'] if not (d.startswith('job:') or os.path.exists(d))]}")
+        log("queue finished"); break
+    time.sleep(20)

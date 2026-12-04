@@ -15341,3 +15341,38 @@ through `slip_centre_op.state()`; CAT / CAT-S loads follow the model voltage. Ru
   + H x1.5 -> +0.88 (worse). Iberian machine-speed RoCoF in v18g2c_e3cc (median of the Iberian SyncUnits, inline): r 79.6-80.0
   -0.49, 80.0-80.3 -1.06, 80.3-80.6 -1.45, 80.6-81.0 -0.55 Hz/s; report La Cereal -1 Hz/s first at r 80.56. The model reaches
   -1 Hz/s ~0.4-0.5 s early and is steeper at r 80.3-80.6, i.e. the slip arrives earlier and harder than in the report.
+
+### 116. Overnight batch: path 1 timing (stage-C sweep) + path 2 corridors x0.5 (cold chain), planned (2026-12-04, agent: claude-main)
+
+Owner: do both paths in parallel, batch everything to run unattended until morning, plan before running (sec 113 rules).
+Evidence behind the plan:
+- History: v18 (split, cascade 2.4 s late) kept Catalonia in step (sec 105); v18g2 (timing fixed) drifts. Model machine RoCoF
+  -1.06 / -1.45 Hz/s at r 80.0-80.3 / 80.3-80.6 vs the report's -1 Hz/s first at r 80.56 (sec 115): the slip comes earlier and
+  harder than in the report. So timing first.
+- Twin not used for the timing fit: the window that decides (r 80.0-80.6) is after the loss of synchronism (r 79.62), where the
+  RMS twin is invalid (sec 70s, 102). Fit directly in PSCAD with stage-C runs (values only).
+- G3's under-excitation comes from its Q-hold loop: VREFO 1.045 -> 0.947 over r 77-79.5 (DVR +0.014 -> -0.084, e3cc1), G2 flat.
+  Kiq 0 (pure AVR from r 76) keeps VREF at 1.045: lever on the active path. Kiq is LIVE (snap_gate).
+- Offline swing model (sec 115): corridors x0.5 + EMF x1.2 -> +0.61 Hz (borderline). Corridor x0.5 is within the reduction
+  uncertainty (hub reduction ARA-CAT 14.0 ohm vs open fit 130.5; corridor_x_fit_open_cs.csv ratio column), so a sensitivity
+  case, not a calibrated value.
+
+Path 1 (v18g2 from v18g2b.snp, stage C r 76-84.5): grid `stagec_v18g2_n.txt` (11 runs): Tt2 1.0 / 1.3 / 1.6 s x dV2 pre + 24 /
+26 kV x G2 / G3 Kiq as built / 0 (e3c = 1.0 / 24 / as built, already done). Then two automatic refinement waves around the best
+score (`pick_best.py`): r1 stage 3 (Tt3 0.7 / 1.5, share3 -/+0.10), r2 stage 2 (Tt2 -/+0.15, dV2 -/+1). Prediction: longer Tt2 and
+higher dV2 delay the f crossings (shrA vs shrC, sec 109); Kiq 0 raises the Catalan EMF (swing model: helps Catalonia).
+Path 2 (corridor x0.5): `corridor_x_fit_open_cs_x05.csv` (ARA-CAT-S 14.08, CAT-CAT-S 4.32, CAT-S-VAL 39.53 ohm);
+`catsplit_lf.py --fit ..x05.csv --out catsplit_lf_x05.json` (CAT 0.998 pu, was 0.981; CAT-S leads CAT 7.2 deg less; France
+flow unchanged); `patch_catsplit.py --src C:\PSCAD_work\v6j12 --dst C:\PSCAD_work\v6j12cs_x05 --fit ..x05.csv --lf
+catsplit_lf_x05.json` (structure identical to v6j12cs: only L0 / L_CCS / L_CSV R, L and the units' Ph0 / V0 differ). Chain v20x =
+the v18 build_rt command with `--src C:\PSCAD_work\v6j12cs_x05 --b-end 67.05` (stages a + b1 only), then b2 with Granada 420.6 kV
+as v18g2 (`stageb2_v20x_gra.txt` -> v20xg2b.snp), then stage C on v20xg2 (`pick_best.py --wave x`): the best path-1 values, the
+same with Kiq toggled, e3c, best Tt2 -/+0.3 s.
+Tools (new): `night_summary.py` (per run: f crossings, BRKFR / BRKM3, machine RoCoF r 80-80.3 / 80.3-80.6, f(CAT) - f(MAD) at r
+81.5 / 82 / 83, score = timing error + Catalonia penalty -> night_s116.csv; e3c scores 6.16), `pick_best.py`, `queue_runner.py`
+(dependency queue, 7 PSCAD slots, CPUs 0-6, also limited by the v2.exe count), `night_report.py` (ranked table
+night_s116_report.txt + overlays of the best v18g2 and v20xg2 runs). Options added: catsplit_lf.py --out, patch_catsplit.py
+--fit / --lf, make_stagec.py --only. Jobs: `iberia_eq\pscad\jobs_s116.txt` (33 jobs: 25 PSCAD runs, 4 analysis), every stage-C
+spec gate-checked (dry runs; the x wave is re-checked against v20xg2 at launch). Disk 36 GB free (stage C ~0.17 GB per run).
+Command: `python iberia_eq\pscad\queue_runner.py iberia_eq\pscad\jobs_s116.txt` (log jobs_s116.log, per-job logs q_jobs_s116_*.log).
+Expected timeline: grid ~2.2 h, r1 ~1.1 h, r2 ~1.1 h; chain a + b1 ~3.3 h, b2 ~1 h, x wave ~1.1 h -> all done in ~6.5-7 h.

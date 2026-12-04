@@ -21,9 +21,11 @@ ap.add_argument("--at", default="2700,9450", help="free canvas spot (raw units) 
 ap.add_argument("--qcomp", type=float, default=0.0, help="sec 105: extra capacitive Mvar in the CAT shunt CSH_CAT (restores CAT V lost to the CAT-CAT_S link Q)")
 ap.add_argument("--v0s", type=float, help="sec 105: V0 (AVR reference) of G2 / G3 at CAT_S; 1.0147 = load flow with the units at 1.02 pu (CAT 1.002)")
 ap.add_argument("--v0c", type=float, help="sec 105: V0 of the units on CAT (E3 CAT) for that load flow (1.0019)")
+ap.add_argument("--fit", default=os.path.join(IEQ, "corridor_x_fit_open_cs.csv"), help="sec 116: corridor reactances (zone_a, zone_b, x_fit_ohm)")
+ap.add_argument("--lf", default="catsplit_lf.json", help="sec 116: split load flow (catsplit_lf.py --out) in iberia_eq/pscad")
 a = ap.parse_args()
-X = {tuple(sorted((r["zone_a"], r["zone_b"]))): float(r["x_fit_ohm"]) for r in csv.DictReader(open(os.path.join(IEQ, "corridor_x_fit_open_cs.csv"), encoding="utf-8"))}
-LF = json.load(open(os.path.join(HERE, "catsplit_lf.json"), encoding="utf-8"))
+X = {tuple(sorted((r["zone_a"], r["zone_b"]))): float(r["x_fit_ohm"]) for r in csv.DictReader(open(a.fit, encoding="utf-8"))}
+LF = json.load(open(os.path.join(HERE, a.lf), encoding="utf-8"))
 import pandapower as pp
 net0 = pp.from_pickle(os.path.join(IEQ, "cal_s29", "base_vk3_net.p")); pp.runpp(net0)
 BASE = {n: (net0.res_bus.vm_pu[i], math.radians(net0.res_bus.va_degree[i])) for i, n in zip(net0.bus.index, net0.bus.name)}

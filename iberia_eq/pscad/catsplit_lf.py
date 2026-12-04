@@ -11,7 +11,8 @@ Prints bus V / angle before and after, the angle change of every bus, and the co
 import argparse, csv, os, copy, json
 import pandapower as pp
 HERE = os.path.dirname(os.path.abspath(__file__)); IEQ = os.path.dirname(HERE)
-ap = argparse.ArgumentParser(); ap.add_argument("--fit", default=os.path.join(IEQ, "corridor_x_fit_open_cs.csv")); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--fit", default=os.path.join(IEQ, "corridor_x_fit_open_cs.csv"))
+ap.add_argument("--out", default="catsplit_lf.json", help="sec 116: output file name (in iberia_eq/pscad); default the reference state"); a = ap.parse_args()
 X = {tuple(sorted((r["zone_a"], r["zone_b"]))): float(r["x_fit_ohm"]) for r in csv.DictReader(open(a.fit, encoding="utf-8"))}
 net0 = pp.from_pickle(os.path.join(IEQ, "cal_s29", "base_vk3_net.p")); pp.runpp(net0)
 net = copy.deepcopy(net0); BI = {n: i for i, n in zip(net.bus.index, net.bus.name)}
@@ -39,4 +40,4 @@ for i, n in zip(net.bus.index, net.bus.name):
 for i, ln in net.line.iterrows():
     fa, fb = net.bus.name[ln.from_bus], net.bus.name[ln.to_bus]
     if "CAT" in fa + fb: print(f"line {ln['name']:10s} {fa}->{fb}: X {ln.x_ohm_per_km * ln.length_km / ln.parallel:6.1f} ohm, P {net.res_line.p_from_mw[i]:7.0f} MW, Q {net.res_line.q_from_mvar[i]:6.0f} Mvar")
-json.dump(out, open(os.path.join(HERE, "catsplit_lf.json"), "w"), indent=1); print("written catsplit_lf.json")
+json.dump(out, open(os.path.join(HERE, a.out), "w"), indent=1); print(f"written {a.out}")

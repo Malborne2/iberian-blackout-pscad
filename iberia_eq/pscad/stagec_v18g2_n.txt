@@ -1,0 +1,16 @@
+# S31 sec 116 path 1: stage-C timing grid on v18g2 around e3c (s1 0.20 parked, s2 0.55, s3 0.25 at pre + 23.68 kV / 1.0 s).
+# e3c is 0.2-0.4 s early and too steep at r 80.0-80.6 (machine RoCoF -1.06 / -1.45 Hz/s; report -1 Hz/s first at r 80.56).
+# Vary stage-2 delay Tt2 (1.0 / 1.3 / 1.6 s) and threshold (pre + 24 / 26 kV), and G2 / G3 Kiq 0 (pure AVR from r 76: no
+# under-excitation, sec 115). Prediction: longer Tt2 / higher dV2 delay the f crossings; Kiq 0 raises Catalan EMF (swing model +).
+# Score per run: f < 49.5 / 49 / 48 and France vs 80.18 / 80.60 / 82.04 / 81.40, Catalonia f(CAT) - f(MAD) at r 82 (night_summary.py).
+v18g2c_n10_26 | agg1=200:0.2000:2.947 agg2=26.00:0.5500:1.0 agg3=23.68:1.000
+v18g2c_n13_24 | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.3 agg3=23.68:1.000
+v18g2c_n13_26 | agg1=200:0.2000:2.947 agg2=26.00:0.5500:1.3 agg3=23.68:1.000
+v18g2c_n16_24 | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.6 agg3=23.68:1.000
+v18g2c_n16_26 | agg1=200:0.2000:2.947 agg2=26.00:0.5500:1.6 agg3=23.68:1.000
+v18g2c_n10_24k | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.0 agg3=23.68:1.000 kiq=1045,1692:0
+v18g2c_n10_26k | agg1=200:0.2000:2.947 agg2=26.00:0.5500:1.0 agg3=23.68:1.000 kiq=1045,1692:0
+v18g2c_n13_24k | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.3 agg3=23.68:1.000 kiq=1045,1692:0
+v18g2c_n13_26k | agg1=200:0.2000:2.947 agg2=26.00:0.5500:1.3 agg3=23.68:1.000 kiq=1045,1692:0
+v18g2c_n16_24k | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.6 agg3=23.68:1.000 kiq=1045,1692:0
+v18g2c_n16_26k | agg1=200:0.2000:2.947 agg2=26.00:0.5500:1.6 agg3=23.68:1.000 kiq=1045,1692:0
