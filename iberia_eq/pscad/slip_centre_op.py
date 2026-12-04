@@ -1,0 +1,244 @@
+r"""Static slip centre at a PSCAD run's own operating point (S31 sec 114): where does the voltage collapse when the CE EMFs
+turn against Iberia, starting from the recorded state just before the first slip, and which network term moves it.
+
+usage: python iberia_eq\pscad\slip_centre_op.py <run> [--at 79.9] [--xd 0.3] [--var "name:key=scale,.."] [--t0 12]
+       keys: catfr (L11 CAT-FR), ccs (CAT-CAT_S), aracs (ARA-CAT_S), csval (CAT_S-VAL), arac (ARA-CAT), nfr (FR-N),
+             cew (L_CEW 16 ohm), qcat (extra capacitive Mvar at CAT, value in Mvar), ldz (loads as constant admittance: 1)
+Model (all from the run's own channels at r = --at, 3-cycle PMU phasors):
+- network: the pandapower split net (slip_centre_lf.split_net: cal_s29/base_vk3_net.p + CAT_S), lines / trafos / shunts as Ybus;
+  France as built in PSCAD: FR -(L_CEW 16 ohm)- CEW machine -(L_CEE 65 ohm)- CEE machine (the pandapower ext_grid is removed).
+- synchronous units (SyncUnit / PumpUnit, incl. CEW / CEE): EMF E = V + j X I behind X = xd'' (+ the unit transformer for the
+  units on a 'term' bus), I from the unit's POUT / QOUT (pu on Sbase) at its bus phasor. Instances are identified by the
+  pre-event POUT = P0 / Sbase (r 76-76.5) and, for equal ratios (embedded units, 0.9 pu), by the bus whose PMU frequency the
+  unit's speed follows best over r 79.5-80.6. CEW / CEE bus voltages from V_FR and the France tie PFR / QFR through L_CEW.
+- RES_Plant: current injection I = conj(S / V) with S = (VD ID + VQ IQ) + j(VQ ID - VD IQ) on Sbase (sign checked by the
+  pre-event Q), plant -> bus as report_overlay.py (TRIP signals, then VD vs bus V). Kept at the r --at magnitude and angle
+  relative to the local bus when the CE EMFs turn (grid-following, current-limited).
+- loads: admittance at the measured V (PSCAD law P ~ V^0.8, Q ~ V^6 around the pre-event state; the driver factor MZ is not
+  recorded: pre-event value assumed). Breakers (BRKM*, BRKMA, BRKFR) taken open if their channel says so at r --at.
+Check: bus voltages from the EMFs vs the recorded ones at r --at (must agree before the rotation means anything).
+Then: CE EMFs advanced by d (0 .. 180 deg in steps) with every Iberian source fixed: 400 kV voltages per d and the lowest bus.
+"""
+import argparse, json, os, re, sys
+import numpy as np, pandapower as pp
+HERE = os.path.dirname(os.path.abspath(__file__)); IEQ = os.path.dirname(HERE); sys.path.insert(0, HERE)
+from legacy_out import load
+from pmu import pmu
+ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--at", type=float, default=79.9); ap.add_argument("--xd", type=float, default=0.3)
+ap.add_argument("--var", nargs="*", default=[]); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--ref"); ap.add_argument("--attrib", type=float, help="r of the reference state for the source-group attribution"); ap.add_argument("--ref-work"); ap.add_argument("--work", help="PSCAD work folder (default C:\\PSCAD_work\\<run minus stage suffix>)")
+A = ap.parse_args()
+SB = 100.0; VB = 400.0; ZB = VB ** 2 / SB; W = 2 * np.pi * 50
+
+# ---------------- recorded state
+t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.run), "v2"); r = t - A.t0; k = int(np.searchsorted(r, A.at))
+buses = sorted({n[2:-3] for n in c if n.startswith("V_") and n.endswith("[1]")})
+Q = {}
+for b in buses:                                                  # drop the PMU warm-up NaNs (np.unwrap would carry them on)
+    q = pmu(t, c[f"V_{b}[1]"], c[f"V_{b}[2]"], c[f"V_{b}[3]"], cycles=3); ok = np.isfinite(q["V"]) & np.isfinite(q["ang"]) & np.isfinite(q["f"])
+    Q[b] = {kk: v[ok] for kk, v in q.items()}
+def ph(b, x=A.at):                                               # complex pu phasor (LL kV / 400) at r x
+    q = Q[b]; tt = q["t"] - A.t0; return np.interp(x, tt, q["V"]) / VB * np.exp(1j * np.interp(x, tt, np.unwrap(q["ang"])))
+def fbus(b, x0, x1):
+    q = Q[b]; tt = q["t"] - A.t0; m = (tt >= x0) & (tt <= x1); return tt[m], q["f"][m]
+def m20(x, n=20): return np.convolve(np.pad(x, (n // 2, n - n // 2 - 1), mode="edge"), np.ones(n) / n, mode="valid")
+
+# ---------------- network (as slip_centre_lf.split_net, rebuilt here so this script stays import-free of argparse code)
+X = {tuple(sorted((rw.split(",")[0], rw.split(",")[1]))): float(rw.split(",")[2]) for rw in open(os.path.join(IEQ, "corridor_x_fit_open_cs.csv"), encoding="utf-8").read().splitlines()[1:]}
+def split_net():
+    net = pp.from_pickle(os.path.join(IEQ, "cal_s29", "base_vk3_net.p")); BI = {n: i for i, n in zip(net.bus.index, net.bus.name)}
+    cs = pp.create_bus(net, vn_kv=400.0, name="CAT-S")
+    for i, tr in net.trafo.iterrows():
+        if tr["name"] in ("T G2 Cat nuclear A", "T G3 Cat nuclear B"): net.trafo.at[i, "hv_bus"] = cs
+    def setx(i, x):
+        ln = net.line.loc[i]; kk = x / (ln.x_ohm_per_km * ln.length_km / ln.parallel)
+        net.line.at[i, "x_ohm_per_km"] *= kk; net.line.at[i, "r_ohm_per_km"] *= kk
+    for i, ln in net.line.iterrows():
+        fa, fb = net.bus.name[ln.from_bus], net.bus.name[ln.to_bus]
+        if {fa, fb} == {"ARA", "CAT"}: net.line.at[i, "to_bus" if fb == "CAT" else "from_bus"] = cs; setx(i, X[("ARA", "CAT-S")]); net.line.at[i, "name"] = "ARA-CAT-S"; ara = i
+        elif {fa, fb} == {"CAT", "VAL"}: net.line.at[i, "from_bus" if fa == "CAT" else "to_bus"] = cs; setx(i, X[("CAT-S", "VAL")]); net.line.at[i, "name"] = "CAT-S-VAL"
+        elif {fa, fb} == {"CAT", "FR"}: net.line.at[i, "name"] = "CAT-FR"
+        elif {fa, fb} == {"FR", "N"}: net.line.at[i, "name"] = "FR-N"
+    r_x = net.line.at[ara, "r_ohm_per_km"] / net.line.at[ara, "x_ohm_per_km"]
+    for nm, fb, tb in (("CAT-CAT-S", BI["CAT"], cs), ("ARA-CAT", BI["ARA"], BI["CAT"])):
+        x = X[tuple(sorted((net.bus.name[fb], net.bus.name[tb])))]
+        pp.create_line_from_parameters(net, fb, tb, length_km=1.0, r_ohm_per_km=r_x * x, x_ohm_per_km=x, c_nf_per_km=0.0, max_i_ka=10.0, name=nm)
+    return net
+LINE = {"catfr": "CAT-FR", "nfr": "FR-N", "aracs": "ARA-CAT-S", "ccs": "CAT-CAT-S", "csval": "CAT-S-VAL", "arac": "ARA-CAT"}
+PB = {"CAT_S": "CAT-S", "PS_ARA": "PS-ARA", "PS_CYL": "PS-CYL", "PS_PT": "PS-PT", "PT_N": "PT-N", "PT_S": "PT-S", "MA_B": "MA-B",
+      "BAD_TS": "BAD-TS", "WAN_TS": "WAN-TS", "Morocco_term": "Morocco term"}                        # PSCAD channel -> pandapower bus
+NB = {v: k for k, v in PB.items()}
+
+# ---------------- unit identification: the build's .map lists the instances in Main.f CALL order (checked S31 sec 114 on
+# v18g2c_e3cc1: every fixed-dispatch unit's pre-event POUT = P0 / Sbase). PSCAD renumbers per build, so the run must be the
+# latest build of its work folder; pumps / CE / Morocco / G1-G8 are re-checked below.
+def map_calls(work):
+    bf = os.path.join(work, "v2.gf81_x86")
+    mp = open(os.path.join(bf, "v2.map"), encoding="latin-1").read(); order = []
+    for x in re.findall(r'Path="Main\(0\)\\((?:Sync|Pump)Unit\(\d+\))', mp):
+        if x not in order: order.append(x)
+    calls = []
+    fsrc = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
+    for d, args in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fsrc, flags=re.S):
+        v = [x.strip() for x in args.split(",")]; o = 0 if d == "SyncUnit" else 1
+        calls.append((d, float(v[o]), float(v[o + 5]), float(v[o + 8])))     # Sbase, P0, Ph0
+    assert len(order) == len(calls), f"{len(order)} instances in the map, {len(calls)} calls"
+    return order, calls
+work = A.work or os.path.join(r"C:\PSCAD_work", re.sub(r"(c|c1|c2)$", "", A.run))
+order, calls = map_calls(work)
+LF = json.load(open(os.path.join(HERE, "catsplit_lf.json"), encoding="utf-8"))
+GBUS = {660.0: "G1 Almaraz II term", 1045.0: "G2 Cat nuclear A term", 1692.0: "G3 Cat nuclear B term", 570.0: "G4 N thermal term",
+        290.0: "G5 N hydro term", 320.0: "G6 SW CCGT term", 330.0: "G7 E CCGT term", 600.0: "G8 PT conventional term", 4033.4: "Morocco term"}
+def ubus(d, p0, ph0):
+    if p0 in GBUS: return GBUS[p0]
+    if d == "SyncUnit" and p0 == -795.0: return "CEW"
+    if d == "SyncUnit" and p0 == 0.0: return "CEE"
+    if d == "PumpUnit": return {-1049.0: "PS-CYL", -1017.0: "PS-ARA"}.get(p0, "PS-PT")
+    cand = [b for b, v in LF.items() if abs(np.radians(v["va"]) - ph0) < 2e-5 and " term" not in b]
+    return cand[0] if len(cand) == 1 else None
+late = r[0] > 77.0                                               # a c2 run (starts r 80): identity window = its first 50 ms
+pre = (r <= r[0] + 0.05) if late else (r >= 76.0) & (r <= 76.5); TP = r[0] + 0.025 if late else 76.25; units = []
+for i, (d, sb, p0, ph0) in zip(order, calls):
+    b = ubus(d, p0, ph0); units.append((i, d, p0, sb, b))
+    if not late and p0 not in (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0, 660.0, 330.0, 320.0, 290.0, -795.0) \
+            and abs(c[i + ":POUT"][pre].mean() - p0 / sb) > 0.03:
+        sys.exit(f"{i}: pre-event POUT {c[i + ':POUT'][pre].mean():.3f} vs P0/Sbase {p0 / sb:.3f}: run is not the latest build of {work}")
+if late:                                                         # c2 run: every unit's POUT at the restart must equal the same
+    if not A.ref: sys.exit("a run starting after r 76 needs --ref <its c1 run> (identity cross-check at the restart)")
+    rw = A.ref_work or os.path.join(r"C:\PSCAD_work", re.sub(r"(c|c1|c2)$", "", A.ref))
+    tr_, cr = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.ref), "v2"); rr = tr_ - A.t0
+    ro, rc = map_calls(rw); RU = {(d, p0, ubus(d, p0, ph0)): i for i, (d, sb, p0, ph0) in zip(ro, rc)}
+    w0, w1 = r[0] + 0.005, min(r[0] + 0.04, rr[-1])              # overlap with the c1 run (c1 runs to its snapshot + 0.05 s)
+    for i, d, p0, sb, b in units:
+        j = RU[(d, p0, b)]; a_ = c[i + ":POUT"][(r >= w0) & (r <= w1)].mean(); b_ = cr[j + ":POUT"][(rr >= w0) & (rr <= w1)].mean()
+        if abs(a_ - b_) > 0.02: sys.exit(f"{i} ({b} {p0:g}) POUT {a_:.3f} vs {j} in {A.ref} {b_:.3f} at the restart: identity wrong")
+    print(f"identity cross-checked against {A.ref} at r {w0:.3f}-{w1:.3f}")
+print(f"{len(units)} synchronous units:", ", ".join(f"{b or '?'}({p0:g})" for _, _, p0, _, b in units))
+
+def build(var):
+    net = split_net()
+    for kk, s in var.items():
+        if kk in LINE:
+            i = net.line.index[net.line.name == LINE[kk]][0]; net.line.at[i, "x_ohm_per_km"] *= s; net.line.at[i, "r_ohm_per_km"] *= s
+    pp.runpp(net)                                                # base load flow: Ybus (all branches) and the loads' base V
+    BI = {n: i for i, n in zip(net.bus.index, net.bus.name)}; L = net._pd2ppc_lookups["bus"]
+    Y = net._ppc["internal"]["Ybus"].toarray(); n0 = len(Y)
+    if "BRKMA" in c and c["BRKMA"][k] > 0.5:                     # Morocco tie open (breaker at the Spanish end): take its series /
+        for i, ln in net.line.iterrows():                        # shunt admittance out of Ybus; the island keeps its own sources
+            ends = {net.bus.name[ln.from_bus], net.bus.name[ln.to_bus]}
+            if ends == {"MA", "MA-B"}:
+                zb = net.bus.vn_kv[ln.from_bus] ** 2 / SB; z = (ln.r_ohm_per_km + 1j * ln.x_ohm_per_km) * ln.length_km / ln.parallel / zb
+                ys = 1 / z; ysh = 1j * W * ln.c_nf_per_km * 1e-9 * ln.length_km * ln.parallel * zb / 2
+                a_, b_ = L[ln.from_bus], L[ln.to_bus]
+                Y[a_, a_] -= ys + ysh; Y[b_, b_] -= ys + ysh; Y[a_, b_] += ys; Y[b_, a_] += ys
+    # France as built: FR - L_CEW - CEW - L_CEE - CEE (ext_grid removed: its admittance is not in Ybus)
+    Ya = np.zeros((n0 + 2, n0 + 2), complex); Ya[:n0, :n0] = Y; iw, ie = n0, n0 + 1; ifr = L[BI["FR"]]
+    zw = (0.16 + 1j * 16.0 * var.get("cew", 1.0)) / ZB; ze = (0.65 + 1j * 65.0) / ZB
+    for a_, b_, z in ((ifr, iw, zw), (iw, ie, ze)): y = 1 / z; Ya[a_, a_] += y; Ya[b_, b_] += y; Ya[a_, b_] -= y; Ya[b_, a_] -= y
+    idx = lambda b: iw if b == "CEW" else ie if b == "CEE" else L[BI[b]]
+    return net, BI, Ya, idx, iw, ie, zw
+
+def state(var):
+    net, BI, Ya, idx, iw, ie, zw = build(var); n = len(Ya)
+    Vm = {}                                                      # measured phasors per pandapower bus
+    for b in buses: Vm[PB.get(b, b)] = ph(b)
+    pf, qf = m20(c["PFR"])[k], m20(c["QFR"])[k]                  # P > 0 = export from Spain at FR
+    Ifr = np.conj((pf + 1j * qf) / SB / Vm["FR"])               # FR -> CEW
+    Vm["CEW"] = Vm["FR"] - zw * Ifr
+    # loads: constant admittance at the measured V, PSCAD exponents around the base load flow
+    for i, ld in net.load.iterrows():
+        b = net.bus.name[ld.bus]; v = abs(Vm[b]); v0 = net.res_bus.vm_pu[ld.bus]
+        vf = min(1.5, max(0.5, v))                                # PSCAD: VF = REALPOLE(VPU, 0.02 s) limited to 0.5 .. 1.5 pu
+        if var.get("ldz"): p, q = ld.p_mw * (v / v0) ** 2, ld.q_mvar * (v / v0) ** 2
+        else: p, q = ld.p_mw * (v / v0) ** 2 * (vf / v0) ** -1.2, ld.q_mvar * (v / v0) ** 2 * (vf / v0) ** 4   # G ~ VF^-1.2, B ~ VF^4
+        if ld["name"] == "HVDC to FR": p, q = ld.p_mw * (v / v0) ** 2, 0.0
+        Ya[idx(b), idx(b)] += (p - 1j * q) / SB / v ** 2
+    if var.get("qcat"): Ya[idx("CAT"), idx("CAT")] += 1j * var["qcat"] / SB
+    inj_ce, inj_ib = np.zeros(n, complex), np.zeros(n, complex); src = []
+    xt = {net.bus.name[tr.lv_bus]: tr.vk_percent / 100 * SB / tr.sn_mva for _, tr in net.trafo.iterrows()}
+    Iw = Ifr                                                     # KCL at CEW: from FR + CEW unit = to CEE
+    for i, d, p0, sb, b in sorted(units, key=lambda u: u[4] == "CEE"):
+        if b is None: continue
+        s = (m20(c[i + ":POUT"])[k] + 1j * m20(c[i + ":QOUT"])[k]) * sb / SB
+        if abs(s) < 1e-3: continue                               # off (breaker / trip)
+        if b.endswith(" term"):                                  # unit transformer: terminal V from the HV bus
+            hv = net.bus.name[net.trafo.hv_bus[net.trafo.lv_bus == BI[b]].iloc[0]]; Vh = Vm[hv]
+            I = np.conj(s / Vh); Vt = Vh + 1j * xt[b] * I
+        elif b == "CEE":
+            Vt = Vm["CEW"] - (0.65 + 1j * 65.0) / ZB * Iw; I = np.conj(s / Vt); Vm["CEE"] = Vt
+        else:
+            Vt = Vm[b]; I = np.conj(s / Vt)
+            if b == "CEW": Iw = Iw + I
+        y = 1 / (1j * A.xd * SB / sb); E = Vt + I / y
+        if not np.isfinite(E): sys.exit(f"source {i} at {b}: EMF not finite (s {s}, Vt {Vt})")
+        Ya[idx(b), idx(b)] += y; (inj_ce if b in ("CEW", "CEE") else inj_ib)[idx(b)] += y * E; src.append((b, E, y))
+    # RES: current injections (rotate with the Iberian side)
+    blog = open(os.path.join(HERE, f"build_{A.run}.out"), encoding="utf-8", errors="replace").read() if os.path.exists(os.path.join(HERE, f"build_{A.run}.out")) else ""
+    PL = {m.group(1): (m.group(2), float(m.group(4))) for m in re.finditer(r"RES (\S+)\s+at (\S+)\s+([\d.]+) MW\s+S\s+([\d.]+)", blog)}
+    ires = np.zeros(n, complex); nres = 0; rsrc = []
+    rinst = sorted({kk.split(":")[0] for kk in c if kk.startswith("RES_Plant(")})
+    used = set()
+    for i in rinst:
+        vd = c[i + ":VD"][pre].mean(); best = None
+        for nm, (bus, S) in PL.items():
+            if nm in used: continue
+            bb = NB.get(bus, bus.replace("-", "_"))
+            if bb not in Q: continue
+            dd = abs(np.interp(TP, Q[bb]["t"] - A.t0, Q[bb]["V"]) / VB - vd)
+            if best is None or dd < best[0]: best = (dd, nm, bus, S)
+        if not best: continue
+        used.add(best[1]); _, nm, bus, S = best
+        VD, VQ, ID, IQ = (m20(c[i + f":{x}"])[k] for x in ("VD", "VQ", "ID", "IQ"))
+        s = ((VD * ID + VQ * IQ) + 1j * (VQ * ID - VD * IQ)) * S / SB
+        if not np.isfinite(s / Vm[bus]): sys.exit(f"RES {i} ({nm} at {bus}): injection not finite (s {s}, V {Vm[bus]})")
+        ires[idx(bus)] += np.conj(s / Vm[bus]); nres += 1; rsrc.append((bus, np.conj(s / Vm[bus])))
+    return net, BI, Ya, idx, inj_ce, inj_ib, ires, Vm, src, nres, rsrc
+
+def run(name, var):
+    net, BI, Ya, idx, ice, iib, ires, Vm, src, nres, _ = state(var); Z = np.linalg.inv(Ya)
+    sel = ["FR", "CAT", "CAT-S", "N", "ARA", "VAL", "MAD", "CYL", "NW", "SCE"]
+    if name == "base":
+        V0 = Z @ (ice + iib + ires)
+        print(f"check at r {A.at}: {len(src)} EMF sources, {nres} RES injections; kV model / PSCAD, angle rel. MAD model / PSCAD")
+        am, ap_ = np.angle(V0[idx('MAD')]), np.angle(Vm["MAD"])
+        print("  " + "  ".join(f"{b} {abs(V0[idx(b)]) * VB:.0f}/{abs(Vm[b]) * VB:.0f} {np.degrees(np.angle(V0[idx(b)]) - am):.0f}/{np.degrees(np.angle(Vm[b]) - ap_):.0f}" for b in sel))
+    print(f"{name:22s} d(CE)  " + " ".join(f"{b:>6s}" for b in sel) + "   lowest")
+    for d in (0, 60, 90, 120, 150, 180):
+        rot = np.exp(1j * np.radians(d)); V = Z @ (ice * rot + iib + ires)
+        vv = {b: abs(V[idx(b)]) * VB for b in sel}
+        allv = {nm: abs(V[idx(nm)]) * VB for nm in BI if net.bus.vn_kv[BI[nm]] >= 300}
+        lo = min(allv, key=allv.get)
+        print(f"{'':22s} {d:5d}  " + " ".join(f"{vv[b]:6.0f}" for b in sel) + f"   {lo} {allv[lo]:.0f}")
+
+CATU = ("G2 Cat nuclear A term", "G3 Cat nuclear B term", "CAT")
+def attrib(x0):
+    """Which source group's change since r x0 makes the state at r --at: each group in turn set back to its r x0 phasors
+    (turned by the Iberian reference angle: the non-Catalan Iberian EMFs, |y E|-weighted), network / loads of r --at."""
+    global k
+    k1 = k; k = int(np.searchsorted(r, x0)); s0 = state({}); k = k1
+    net, BI, Ya, idx, ice, iib, ires, Vm, src1, nres, rs1 = state({}); Z = np.linalg.inv(Ya); src0, rs0 = s0[8], s0[10]
+    ib = lambda S: sum(y * E for b, E, y in S if b not in ("CEW", "CEE") and b not in CATU)
+    th = np.exp(1j * np.angle(ib(src1) / ib(src0)))
+    G = {"CE (CEW, CEE)": lambda b: b in ("CEW", "CEE"), "Catalan units (G2, G3, E3-CAT)": lambda b: b in CATU,
+         "other Iberian units": lambda b: b not in ("CEW", "CEE") and b not in CATU}
+    def inj(src_set, res_set):
+        v = np.zeros(len(Ya), complex)
+        for b, E, y in src_set: v[idx(b)] += y * E
+        for b, I in res_set: v[idx(b)] += I
+        return v
+    d0 = {b: (E, y) for b, E, y in src0}
+    sel = ["FR", "CAT", "CAT-S", "N", "ARA", "MAD"]
+    print(f"attribution at r {A.at} (group set back to r {x0}, turned {np.degrees(np.angle(th)):.0f} deg with Iberia): 400 kV kV")
+    print(f"{'':34s} " + " ".join(f"{b:>6s}" for b in sel))
+    def show(nm, v):
+        V = Z @ v; print(f"  {nm:32s} " + " ".join(f"{abs(V[idx(b)]) * VB:6.0f}" for b in sel))
+    show("as at r --at", inj(src1, rs1))
+    for nm, f in G.items():
+        sw = [(b, d0[b][0] * th, y) if f(b) and b in d0 else (b, E, y) for b, E, y in src1]
+        show(f"{nm} as r {x0}", inj(sw, rs1))
+    show(f"RES injections as r {x0}", inj(src1, [(b, I * th) for b, I in rs0]))
+    show(f"all Iberian sources as r {x0}", inj([(b, d0[b][0] * th, y) if b not in ("CEW", "CEE") and b in d0 else (b, E, y) for b, E, y in src1], [(b, I * th) for b, I in rs0]))
+
+if A.attrib is not None: attrib(A.attrib); sys.exit()
+run("base", {})
+for v in A.var:
+    nm, kv = v.split(":"); run(nm, {kk: float(s) for kk, s in (x.split("=") for x in kv.split(","))})

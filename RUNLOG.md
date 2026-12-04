@@ -15281,3 +15281,30 @@ and the sec 98 / 104 records showed the tie trips by DRS. Corrective actions:
   slip centre at the r 80 operating point (unit P / Q, zone RES and the tie flow from e3c at r 79.5-80), then compare with the
   report: does the real system keep Can Jardi with Iberia at that operating point (Fig 3-10), and which modelled term (corridor X,
   CAT voltage support, the CAT border aggregation) moves the centre? No PSCAD run until that names one lever.
+
+### 114. Offline slip-centre at the recorded operating point: the Catalan units detach first (2026-12-04, agent: claude-main)
+
+New `iberia_eq\pscad\slip_centre_op.py` (static, no PSCAD run): pandapower split net as Ybus + France as built in PSCAD
+(FR -L_CEW 16 ohm- CEW machine -L_CEE 65 ohm- CEE machine); every SyncUnit / PumpUnit as EMF behind xd'' 0.3 (+ unit
+transformer) from its recorded POUT / QOUT at its bus PMU phasor; RES_Plant as current injections from VD/VQ/ID/IQ; loads by the
+PSCAD law (G ~ VF^-1.2, B ~ VF^4, VF clamped 0.5-1.5 pu as REALPOLE in Main.f; driver factor MZ not recorded, pre-event assumed);
+Morocco tie taken out of Ybus when BRKMA is open. Unit identity: the build's v2.map lists instances in Main.f CALL order
+(verified on v18g2c_e3cc1: all fixed-dispatch units' pre-event POUT = P0 / Sbase; PSCAD renumbers per build, so the tool reads
+the run's own build); a c2 run is cross-checked against its c1 run at the restart (`--ref`).
+- **Check** (model / PSCAD, 400 kV kV): r 79.9 (e3cc1) FR 231/240, CAT 289/293, MAD 438/430; r 80.3 (k0c2, `--work
+  C:\PSCAD_work\v18g2c_k0 --ref v18g2c_e3cc1`) FR 110/106, CAT 76/84, CAT_S 126/134; r 80.4 FR 163/155, CAT 21/19, CAT_S 61/56.
+  The quasi-static network reproduces the PSCAD collapse from the recorded source states.
+- **Rigid rotation** of the CE EMFs from the r 79.5 / 79.9 / 80.0 states (all Iberian sources fixed): minimum always at FR (45 /
+  68 / 60 kV), CAT >= 180 kV. The network geometry alone puts the slip centre at the border, as in the report.
+- **Attribution** (`--at 80.4 --attrib 80.05`: one source group set back to its r 80.05 phasors, turned with the Iberian
+  reference): as recorded CAT 21 / CAT_S 61 / FR 163; CE back: CAT 80; other Iberian units back: CAT 17; RES back: CAT 25;
+  **Catalan units (G2, G3, E3-CAT) back: CAT 439, CAT_S 431** (slip moves to ARA 123 / N 184).
+- **Root cause (mechanism):** between r 80.05 and 80.4 the Catalan units swing away from Iberia (CAT_S angle vs MAD +23 -> +87
+  deg; G2 P 0.85 -> 0.09 pu, speed 49.53 -> 49.97 Hz while Iberia falls): the CE advance lowers CAT V, G2 / G3 lose electrical
+  power, accelerate toward CE, CAT collapses further. Positive feedback in the Catalan units' own synchronising, not the network
+  geometry. Candidate levers (each sets that feedback): CAT_S-ARA / CAT_S-VAL corridor X, G2 / G3 excitation (G3 absorbs
+  -0.3 pu before the event: low EMF, low synchronising power; report: units in voltage control), H, CAT shunt / load model.
+- Next, offline: a driven swing simulation of only G2 / G3 / E3-CAT (all other sources' phasors replayed from the PSCAD record,
+  network algebra each step with this tool), validated against the PSCAD G2 / G3 speed and CAT V on r 80.05-80.6, then each
+  lever scored in seconds. Only a lever that keeps Catalonia in step there, and is backed by a source, goes to PSCAD (a line /
+  machine-data lever needs a full chain from cold, ~5 h).
