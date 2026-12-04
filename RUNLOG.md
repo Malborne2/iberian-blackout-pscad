@@ -15379,3 +15379,9 @@ Expected timeline: grid ~2.2 h, r1 ~1.1 h, r2 ~1.1 h; chain a + b1 ~3.3 h, b2 ~1
 - **Launch 1 (21:10) failed in 20 s, no PSCAD run started:** queue_runner started jobs with plain `bash`, which from Windows is
   WSL (no numpy): every job exit 1 (log kept as jobs_s116_fail1.log). Fix: Git Bash by full path, a start check that the job shell
   imports numpy / pandapower, and an abort when the first 3 PSCAD jobs all fail within 2 min. Tested with two analysis jobs (OK).
+- **Disk cleanup (owner, 21:40):** deleted 111 run folders in C:\PSCAD_work\v2_runs (20.1 GB: all v19*, v14-v16*, v17a / b1 / eb /
+  eb1 / fb, v17gc_*, v18g1*, v18r*, v18c and every logged v18g2c_* diagnostic incl. shr / s1 / t3 / sp / d / r120 / e3a-b-d-e-f /
+  k1-k5 / t81* / _fail*) and 87 matching variant work folders (0.9 GB). Kept: v6i_b20s, v18a, v18b1, v18b, v18g2b, v18g2c,
+  v18g2c_e3cc, v18g2c_e3cc1, v18g2c_k0c2 (offline-model references), v17gb, the small old settle folders, the running s116 runs;
+  work folders s29, lt6, _old_cases, v6j12*, v17, v17g, v18, v18g2, v18g2c_e3c, v18g2c_k0. Free 36 -> 56 GB.
+  Dashboard (run_dashboard.py) is up on the Tailscale address http://100.106.88.76:8765 and lists the 7 live runs.
