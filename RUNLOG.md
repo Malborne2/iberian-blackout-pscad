@@ -15337,3 +15337,7 @@ through `slip_centre_op.state()`; CAT / CAT-S loads follow the model voltage. Ru
   through Vic-Baixas and Catalonia stayed with Iberia.
 - Next (offline): what in the rest of Iberia's recorded motion drives it (PMU frequency of a bus during the slip is not the inertial
   frequency: check machine-speed RoCoF of the Iberian units vs the report's -1 Hz/s; coherence of the other regions), then a lever.
+- Combined levers (catalonia_swing.py, same run): Catalan corridors x0.5 + EMF x1.2 -> +0.61 Hz (angle 105 deg, borderline);
+  + H x1.5 -> +0.88 (worse). Iberian machine-speed RoCoF in v18g2c_e3cc (median of the Iberian SyncUnits, inline): r 79.6-80.0
+  -0.49, 80.0-80.3 -1.06, 80.3-80.6 -1.45, 80.6-81.0 -0.55 Hz/s; report La Cereal -1 Hz/s first at r 80.56. The model reaches
+  -1 Hz/s ~0.4-0.5 s early and is steeper at r 80.3-80.6, i.e. the slip arrives earlier and harder than in the report.
