@@ -15200,3 +15200,8 @@ swings are a model defect, (1) required island loss from the report frequency, t
   were running; in the 8-run batch only 7 started. So the failures are an apparent **cap of 7 concurrent runs** on this
   machine (licence or instance limit), not shrF's values. Until disproved: plan at most 7 parallel runs. shrEo90 re-queued by
   `iberia_eq\pscad\queue_s111.sh` (starts when fewer than 7 v2.exe run). shrF stays dropped (owner).
+- **Split question (sec 107) answered with v17gc_shrE** (shrE values on the pre-split v17gb.snp, done 08:06): Morocco 78.83 /
+  80.08 / 81.03, France 82.21, f < 49.5 / 49 at 79.94 / 81.15, never < 48. Catalonia runs away exactly as in v18g2c_shrE: three
+  Catalan units (0.83 / 0.89 / 0.93 pu pre-event) at 52-61 Hz from r 81, f(CAT) - f(MAD) +0.47 / +1.68 / +3.80 Hz at r 81 /
+  81.5 / 82 (split: +1.42 / +1.82 / +4.19). **The Catalonia split neither causes nor cures the runaway**; keep it or not on
+  topology fidelity alone. The cause lies in how Catalonia couples to CE vs Iberia during the slip (next: sec 111 oos test).
