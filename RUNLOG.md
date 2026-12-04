@@ -15231,3 +15231,7 @@ Report: France 81.40, f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04.
   k0 control (= e3c), k1 CAT-FR X x2, k2 x4, k3 CE line X x2, k4 oos 90, k5 CAT-FR x2 + oos 90. Mechanism test: is Catalonia
   dragged because it couples too strongly to CE through the FR hub? (Impedance steps at r 80 cause a small switching transient.)
   Pass: f(CAT) - f(MAD) < 0.5 Hz at r 82 with the tie open.
+- **shrEo90 (sec 111) = shrE to the digit** (BRKFR 81.86, f(CAT) - f(MAD) +4.19 at r 82): the `oos` compare does not act on the
+  v18g2 tie, which trips by the two-swing DRS logic (sec 98, 104: DRS settings move BRKFR <= 0.03 s, split unchanged). Queued k4 / k5
+  changed before start: k4 = Catalonia - Iberia corridors stronger (L0 ARA-CAT_S, L_CSV CAT_S-VAL X x 0.5), k5 = CAT-FR x 2 +
+  CE line x 2.

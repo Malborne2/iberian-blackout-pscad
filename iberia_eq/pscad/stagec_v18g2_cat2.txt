@@ -1,8 +1,9 @@
 # S31 sec 112: short Catalonia tests from the e3c r 80 snapshot (--from c2 --snapbase v18g2c_e3c, r 80-82.5). Pass: f(CAT) - f(MAD)
+# (k4 / k5 changed 08:45: oos has no effect on the DRS-tripped v18g2 tie, shrEo90 = shrE to the digit)
 # < 0.5 Hz at r 82 with the France tie open. e3c values repeated (the c2 run re-applies them). L11 = CAT-FR tie, L_CEW = CE line.
 v18g2c_k0  | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000
 v18g2c_k1  | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000 xl=L11:2
 v18g2c_k2  | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000 xl=L11:4
 v18g2c_k3  | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000 xl=L_CEW:2
-v18g2c_k4  | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000 oos=90
-v18g2c_k5  | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000 xl=L11:2 oos=90
+v18g2c_k4  | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000 xl=L0:0.5,L_CSV:0.5
+v18g2c_k5  | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000 xl=L11:2,L_CEW:2
