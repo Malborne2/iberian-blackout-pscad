@@ -1,0 +1,8 @@
+08:43:57 snapshot ready, starting k0-k5
+v18g2c_k0 cpu 1: 10 sets, []
+v18g2c_k1 cpu 2: 11 sets, []
+v18g2c_k2 cpu 3: 11 sets, []
+v18g2c_k3 cpu 4: 11 sets, []
+v18g2c_k4 cpu 5: 12 sets, []
+v18g2c_k5 cpu 6: 12 sets, []
+09:03:08 k batch done

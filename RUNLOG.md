@@ -15235,3 +15235,13 @@ Report: France 81.40, f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04.
   v18g2 tie, which trips by the two-swing DRS logic (sec 98, 104: DRS settings move BRKFR <= 0.03 s, split unchanged). Queued k4 / k5
   changed before start: k4 = Catalonia - Iberia corridors stronger (L0 ARA-CAT_S, L_CSV CAT_S-VAL X x 0.5), k5 = CAT-FR x 2 +
   CE line x 2.
+- **k0-k5 (c2, r 80-82.5 from the e3c c1 snapshot, done 08:56-09:02): all identical** (BRKFR 81.19, f(CAT) - f(MAD) +3.10 /
+  +5.53 Hz at r 82 / 82.4; f < 49.5 / 49 / 48 at 79.85-79.89 / 80.36 / 81.67). k0 reproduces e3c (control OK, short stage works;
+  c1 took 12 min, c2 12-18 min). **Trap: pi-section values are frozen in the snapshot.** k2's Main.f carries the new L11 (Lp1
+  0.387) but the run equals k0, so the restore overrides network branch data (as for machine data). Impedance changes need a full
+  chain from a cold start (~4.5-5 h: a 50 min, b1 150 min, b2 55-75 min, c 20-60 min) plus a pre-event flow check.
+  k1's first PSCAD launch hung (launch limit 300 s), the stage watchdog relaunched it (attempt 2), fine.
+- **Diagnostic (running 09:05, cores 0-2):** `trip=P0/Ptrip,..@r` key (SyncUnit Ttrip = 12 + r, Ptrip = Pmech step; control values
+  pass the snapshot). t815 / t819: turbines of G2, G3, E3 tripped at r 81.5 / 81.9; t815n: G2 / G3 only (`stagec_v18g2_trip.txt`).
+  Question: with no Catalan turbine power, does Catalonia stay in step and keep its load in the island, and does f then fall like
+  the report after separation? Not a fix (report: G2 / G3 trip at r 82.70 / 83.52 on under-frequency).

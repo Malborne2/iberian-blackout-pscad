@@ -9,6 +9,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
   drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
   krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
+  trip=P0/Ptrip,..@r  scheduled turbine trip (SyncUnit Ttrip = 12 + r, Ptrip) of the units with these P0 (sec 112)
   xl=NAME:scale,..  scale R / L of named pi sections (sec 112: L11 = CAT-FR, L_CEW = CE source line)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
   kiq=P0,P0,..:v  kdrp=P0,..:v  kgov=P0,..:v   SyncUnit Kiq / Kdrp / Kgov on the units with these P0 (sec 103); P0 'emb' =
@@ -55,6 +56,10 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
             if len(blk) != 1: sys.exit(f"pi_section {nm}: {len(blk)} found")
             V = dict(re.findall(r'<param name="(\w+)" value="([^"]*)"', blk[0]))
             sets.append(f"master:pi_section|Name={nm}|" + ",".join(f"{q}={float(V[q]) * float(sc):.6g}" for q in ("Rp1", "Lp1", "Rz1", "Lz1")))
+    if "trip" in P:                                             # sec 112: scheduled turbine trip (Pmech step Ptrip) of units P0 at report time r
+        us, rr = P["trip"].split("@")
+        for up in us.split(","):
+            p0, ptr = up.split("/"); sets.append(f"SyncUnit|P0={float(p0)}|Ttrip={12 + float(rr):g},Ptrip={ptr}")
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
     if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)
         d1_, d2_ = P["drs"].split(":"); live += [f"cmp:170={d1_}", f"cmp:90={d2_}"]
