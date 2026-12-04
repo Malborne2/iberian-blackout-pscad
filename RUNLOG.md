@@ -15205,3 +15205,29 @@ swings are a model defect, (1) required island loss from the report frequency, t
   Catalan units (0.83 / 0.89 / 0.93 pu pre-event) at 52-61 Hz from r 81, f(CAT) - f(MAD) +0.47 / +1.68 / +3.80 Hz at r 81 /
   81.5 / 82 (split: +1.42 / +1.82 / +4.19). **The Catalonia split neither causes nor cures the runaway**; keep it or not on
   topology fidelity alone. The cause lies in how Catalonia couples to CE vs Iberia during the slip (next: sec 111 oos test).
+
+### 112. Stage-3 batch: e3c best; short r 80-82.5 tests for Catalonia (2026-12-04, agent: claude-main)
+
+e3a-f (sec 110) done 08:26-08:31; `cascade_events.py <run> --tw 1 --prefix v18g2b`, `speed_split.py <run> --times 81.5 82 83 84`:
+
+| run | stage 3 | France | f < 49.5 / 49 / 48 | f(CAT) - f(MAD) r 81.5 / 82 / 84 |
+|---|---|---|---|---|
+| e3a | 25 % 23.68 kV 0.5 s | 80.89 | 79.39 / 80.06 / 81.18 | +2.73 / +5.58 / +6.37 |
+| e3b | 35 % 23.68 kV 0.5 s | 80.87 | 79.36 / 80.07 / 81.16 | +1.80 / +4.46 / +6.16 |
+| **e3c** | **25 % 23.68 kV 1.0 s** | **81.19** | **79.84 / 80.36 / 81.67** | +0.29 / +3.07 / +6.12 |
+| e3d | 35 % 30 kV 0.3 s | 80.83 | 79.46 / 80.01 / 80.73 | +2.34 / +5.20 / +7.86 |
+| e3e | 45 % 30 kV 0.5 s | 81.08 | 79.46 / 80.20 / 81.82 | +0.29 / +3.61 / +6.48 |
+| e3f | 35 % 35 kV 0.2 s | 80.78 | 79.41 / 79.96 / 80.45 | +3.77 / +6.16 / +8.05 |
+Report: France 81.40, f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04.
+- Stage 3 now gives the 48 Hz crossing; e3c is best (all four times 0.2-0.4 s early, `figs/overlay_v18g2c_e3cc.png`).
+  Catalonia runs away in every run, so post-separation f stays unreliable until that is fixed. The sec 103 control tests (G2/G3 pure
+  AVR, droop, embedded AVR / governor) did not stop it, and the split does not (sec 111).
+- **Short tests (owner: faster iterations):** `stage_variant.py` / `make_stagec.py` gain `--from c1` (r 76 -> 80, snapshot at
+  t 92) and `--from c2 --snapbase <variant>` (r 80 -> 82.5 from that variant's c1 snapshot, 2.5 s instead of 8.5 s);
+  `set_unit_params.py` accepts a full library defn (master:pi_section); make_stagec key `xl=NAME:scale` scales R / L of named pi
+  sections (L11 = CAT-FR tie 30.4 ohm, L_CEW = CE line 16 ohm). e3c c1 snapshot run started 08:31 (core 0).
+- Queued (`iberia_eq\pscad\queue_s112.sh`, log `sweep_s112.log`, starts when the snapshot exists and <= 1 solver runs):
+  `make_stagec.py --base v18g2 --pre-from v18 --from c2 --snapbase v18g2c_e3c --cpus 1-6 --spec stagec_v18g2_cat2.txt`:
+  k0 control (= e3c), k1 CAT-FR X x2, k2 x4, k3 CE line X x2, k4 oos 90, k5 CAT-FR x2 + oos 90. Mechanism test: is Catalonia
+  dragged because it couples too strongly to CE through the FR hub? (Impedance steps at r 80 cause a small switching transient.)
+  Pass: f(CAT) - f(MAD) < 0.5 Hz at r 82 with the tie open.

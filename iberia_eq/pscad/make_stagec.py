@@ -9,6 +9,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
   drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
   krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
+  xl=NAME:scale,..  scale R / L of named pi sections (sec 112: L11 = CAT-FR, L_CEW = CE source line)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
   kiq=P0,P0,..:v  kdrp=P0,..:v  kgov=P0,..:v   SyncUnit Kiq / Kdrp / Kgov on the units with these P0 (sec 103); P0 'emb' =
                     the embedded units E1-E3 (1520, 760, 1035, 621, 414, 535); Kiq 0 = pure AVR from r 76 (Q-hold loop frozen)
@@ -18,7 +19,7 @@ Values only (module parameters and live compares); the snapshot stays valid (ski
 import argparse, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--cpus", required=True); ap.add_argument("--spec", required=True)
-ap.add_argument("--dry", action="store_true"); ap.add_argument("--from", dest="frm", default="c", choices=("b2", "c"), help="sec 91: b2 = restart at r 55")
+ap.add_argument("--dry", action="store_true"); ap.add_argument("--snapbase"); ap.add_argument("--from", dest="frm", default="c", choices=("b2", "c", "c1", "c2"), help="sec 91: b2 = restart at r 55; sec 112: c1 = r 76-80 + snapshot, c2 = r 80-82.5 from --snapbase c1")
 ap.add_argument("--through", action="store_true"); ap.add_argument("--pre-from", help="sec 91: build whose log holds the aggregate pre-event values (variant bases: the original build, e.g. v17)"); a = ap.parse_args()
 blog = open(os.path.join(HERE, f"build_{a.pre_from or a.base}.log"), encoding="utf-8", errors="replace").read()
 PRE = {m.group(1): float(m.group(3)) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog)}
@@ -46,10 +47,18 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         for zt in P["t2z"].split(","):
             z, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Tt2={float(tt):g}")
     if "gra" in P: sets.append(f"RES_Plant|Sbase=394.44|Vt1={float(P['gra']) / 400:.4f}")   # sec 93: Granada relay threshold [kV]
+    if "xl" in P:                                               # sec 112: scale R / L (positive and zero sequence) of named pi sections
+        bx = open(os.path.join(r"C:\PSCAD_work", a.base, "v2.pscx"), encoding="utf-8").read()
+        for ns in P["xl"].split(","):
+            nm, sc = ns.split(":"); blk = [b for b in re.findall(r'<User [^>]*defn="master:pi_section".*?</User>', bx, flags=re.S)
+                                          if f'<param name="Name" value="{nm}"' in b]
+            if len(blk) != 1: sys.exit(f"pi_section {nm}: {len(blk)} found")
+            V = dict(re.findall(r'<param name="(\w+)" value="([^"]*)"', blk[0]))
+            sets.append(f"master:pi_section|Name={nm}|" + ",".join(f"{q}={float(V[q]) * float(sc):.6g}" for q in ("Rp1", "Lp1", "Rz1", "Lz1")))
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
     if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)
         d1_, d2_ = P["drs"].split(":"); live += [f"cmp:170={d1_}", f"cmp:90={d2_}"]
-    cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else [])
+    cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else []) + (["--snapbase", a.snapbase] if a.snapbase else [])
     for s in sets: cmd += ["--set", s]
     for s in live: cmd += ["--live", s]
     print(name, f"cpu {cpus[k % len(cpus)]}:", len(sets), "sets,", live)

@@ -24,6 +24,7 @@ def edit(m):
             if c == 0: raise SystemExit(f"parameter {k} not found on the matched instance")
         n += 1
     return blk
-t = re.sub(rf'<User [^>]*defn="v2:{re.escape(a.defn)}".*?</User>', edit, t, flags=re.S)
-if n == 0: raise SystemExit(f"no v2:{a.defn} instance matches {M}")
+D = a.defn if ":" in a.defn else f"v2:{a.defn}"                 # S31 sec 112: a full defn (master:pi_section) selects library components
+t = re.sub(rf'<User [^>]*defn="{re.escape(D)}".*?</User>', edit, t, flags=re.S)
+if n == 0: raise SystemExit(f"no {D} instance matches {M}")
 open(a.pscx, "w", encoding="utf-8").write(t); print(f"{a.defn}: {n} instance(s) matching {M} set {S}")
