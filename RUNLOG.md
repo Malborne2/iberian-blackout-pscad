@@ -15195,3 +15195,8 @@ swings are a model defect, (1) required island loss from the report frequency, t
 - Test running: v18g2c_shrEo90 = shrE + France tie out-of-step angle 90 deg (base 120), core 7 (`stagec_v18g2_oos.txt`,
   log `sweep_s110.log`): the tie opens on the first swing (report 81.40) so Catalonia has less time to be dragged.
   Stage-3 tuning (e3a-f) is secondary until Catalonia stays coherent.
+- **Correction to sec 109 (shrF "value trap") and run limit:** shrEo90 failed the same way ("RUN FAILED: run ended early at
+  t = None", no EMTDC output, 07:35). Every such failure (shrF x6, F3, F4, shrEo90) started while 7 EMTDC solvers (v2.exe)
+  were running; in the 8-run batch only 7 started. So the failures are an apparent **cap of 7 concurrent runs** on this
+  machine (licence or instance limit), not shrF's values. Until disproved: plan at most 7 parallel runs. shrEo90 re-queued by
+  `iberia_eq\pscad\queue_s111.sh` (starts when fewer than 7 v2.exe run). shrF stays dropped (owner).
