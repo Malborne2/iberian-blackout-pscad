@@ -15308,3 +15308,32 @@ the run's own build); a c2 run is cross-checked against its c1 run at the restar
   network algebra each step with this tool), validated against the PSCAD G2 / G3 speed and CAT V on r 80.05-80.6, then each
   lever scored in seconds. Only a lever that keeps Catalonia in step there, and is backed by a source, goes to PSCAD (a line /
   machine-data lever needs a full chain from cold, ~5 h).
+
+### 115. Driven Catalonia swing model: validated; no plausible Catalan / tie lever keeps Catalonia in step (2026-12-04, agent: claude-main)
+
+**Correction to sec 114 (attribution):** the old `state()` built every source from the bus phasors at `--at` (`ph(b)` default),
+so the "r 80.05" sources used r 80.4 voltages. Fixed (`state(var, B, kk)` uses the phasors at kk). Correct attribution at r 80.4
+vs 80.05 (CAT kV, recorded 21): CE back 88, Catalan units back 123, other Iberian units back 42, RES back 16, all Iberian sources
+back (CE advance only) 137 with FR 144. The collapse is a combined effect, not "the Catalan units alone" as sec 114 said.
+
+New `iberia_eq\pscad\catalonia_swing.py` (offline, ~9 s per variant): G2 / G3 / E3-CAT as classical machines (EMF magnitude fixed,
+swing equation, H 5.25, Pm = recorded TMECH x speed); every other source, RES and load replayed from the PSCAD record each 1 ms
+through `slip_centre_op.state()`; CAT / CAT-S loads follow the model voltage. Run on v18g2c_k0c2 (`--work C:\PSCAD_work\v18g2c_k0
+--ref v18g2c_e3cc1`), r 80.05-80.6.
+- **Validation:** xd'' 0.3 is too stiff (G2 50.18 vs 51.07 Hz at r 80.6). **xd 0.6** (machine data XmD1 0.319 + leakage 0.28)
+  matches: CAT 140/141, 82/84, 24/19, 203/187 kV and G2 49.54/49.57, 49.64/49.69, 49.87/49.97, 50.95/51.07 Hz at r 80.2 / 80.3 /
+  80.4 / 80.6 (model / PSCAD). Default set to 0.6.
+- EMF trend (slip_centre_op with xd 0.6, e3cc1): G2 / G3 / E3 1.11 / 1.10 / 1.06 pu at r 76-77; G3 falls to 0.90 by r 79.8
+  (Q -0.31 pu, field 1.79 -> 1.35: its voltage control absorbing during the overvoltage); G2 1.1-1.2, E3 ~1.07.
+- **Levers** (f(G2) - f(MAD) at r 80.6; base +2.39 Hz, slipping): ARA-CAT_S x0.5 +2.11; CAT_S-VAL x0.5 +2.18; all three Catalan
+  corridors x0.5 +1.89, x0.3 +1.34; CAT-FR x2 / x3 / x6 / removed +2.23 / +2.16 / +2.08 / +1.99; FR-N x2 / removed +2.46 / +2.55;
+  CE line x2 +2.39; H x1.5 +1.86; +1000 Mvar at CAT +2.33; EMF x1.2 +1.59; **EMF x1.4 +0.33 (in step, G2 at ~1.7 pu: not
+  plausible)**. Variant with both ties removed printed nothing (not checked).
+- Conclusion: in the validated model the Catalan units lose step whatever their coupling to CE (even with both French ties
+  removed in the replay): they cannot follow the rest of Iberia's motion in r 80.05-80.6 (MAD PMU 49.49 -> 48.56 Hz). The cause
+  lies in that motion (the Iberian swing / deceleration as recorded), not in Catalonia's ties, corridors, inertia or shunts.
+- Report evidence ([FR] p.131-133, Table p.~180): loss of synchronism at ~12:33:19.62; ties tripped by OST "2 beats": Vic-Baixas
+  12:33:21.407 first, Arkale 21.437, Hernani 21.535; La Cereal RoCoF -1 Hz/s reached at 12:33:20.560. In reality the slip ran
+  through Vic-Baixas and Catalonia stayed with Iberia.
+- Next (offline): what in the rest of Iberia's recorded motion drives it (PMU frequency of a bus during the slip is not the inertial
+  frequency: check machine-speed RoCoF of the Iberian units vs the report's -1 Hz/s; coherence of the other regions), then a lever.

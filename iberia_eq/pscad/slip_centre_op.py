@@ -137,16 +137,42 @@ def build(var):
     idx = lambda b: iw if b == "CEW" else ie if b == "CEE" else L[BI[b]]
     return net, BI, Ya, idx, iw, ie, zw
 
-def state(var):
-    net, BI, Ya, idx, iw, ie, zw = build(var); n = len(Ya)
+_RES = None
+def resmap():
+    """RES_Plant instance -> (plant, bus, Sbase): plant buses from the build log, by VD against the bus V at the run start."""
+    global _RES
+    if _RES is not None: return _RES
+    blog = open(os.path.join(HERE, f"build_{A.run}.out"), encoding="utf-8", errors="replace").read() if os.path.exists(os.path.join(HERE, f"build_{A.run}.out")) else ""
+    PL = {m.group(1): (m.group(2), float(m.group(4))) for m in re.finditer(r"RES (\S+)\s+at (\S+)\s+([\d.]+) MW\s+S\s+([\d.]+)", blog)}
+    _RES, used = [], set()
+    for i in sorted({kk.split(":")[0] for kk in c if kk.startswith("RES_Plant(")}):
+        vd = c[i + ":VD"][pre].mean(); best = None
+        for nm, (bus, S) in PL.items():
+            if nm in used: continue
+            bb = NB.get(bus, bus.replace("-", "_"))
+            if bb not in Q: continue
+            dd = abs(np.interp(TP, Q[bb]["t"] - A.t0, Q[bb]["V"]) / VB - vd)
+            if best is None or dd < best[0]: best = (dd, nm, bus, S)
+        if best: used.add(best[1]); _RES.append((i, best[1], best[2], best[3]))
+    return _RES
+M20 = {}
+def ch(name, kk):                                                # 20-sample mean of a channel at index kk (cached)
+    if name not in M20: M20[name] = m20(c[name])
+    return M20[name][kk]
+
+def state(var, B=None, kk=None, skip=(), vload=None):
+    """Network matrix and injections at index kk (default --at). B = build(var) to reuse; skip = unit buses left out (the
+    caller models them). Returns net, BI, Ya, idx, inj_ce, inj_ib, ires, Vm, src, nres, rsrc."""
+    kk = k if kk is None else kk; x = r[kk]
+    net, BI, Ya0, idx, iw, ie, zw = B or build(var); Ya = Ya0.copy(); n = len(Ya)
     Vm = {}                                                      # measured phasors per pandapower bus
-    for b in buses: Vm[PB.get(b, b)] = ph(b)
-    pf, qf = m20(c["PFR"])[k], m20(c["QFR"])[k]                  # P > 0 = export from Spain at FR
+    for b in buses: Vm[PB.get(b, b)] = ph(b, x)
+    pf, qf = ch("PFR", kk), ch("QFR", kk)                        # P > 0 = export from Spain at FR
     Ifr = np.conj((pf + 1j * qf) / SB / Vm["FR"])               # FR -> CEW
     Vm["CEW"] = Vm["FR"] - zw * Ifr
     # loads: constant admittance at the measured V, PSCAD exponents around the base load flow
     for i, ld in net.load.iterrows():
-        b = net.bus.name[ld.bus]; v = abs(Vm[b]); v0 = net.res_bus.vm_pu[ld.bus]
+        b = net.bus.name[ld.bus]; v = abs((vload or {}).get(b, Vm[b])); v0 = net.res_bus.vm_pu[ld.bus]   # vload: caller's model V
         vf = min(1.5, max(0.5, v))                                # PSCAD: VF = REALPOLE(VPU, 0.02 s) limited to 0.5 .. 1.5 pu
         if var.get("ldz"): p, q = ld.p_mw * (v / v0) ** 2, ld.q_mvar * (v / v0) ** 2
         else: p, q = ld.p_mw * (v / v0) ** 2 * (vf / v0) ** -1.2, ld.q_mvar * (v / v0) ** 2 * (vf / v0) ** 4   # G ~ VF^-1.2, B ~ VF^4
@@ -158,7 +184,8 @@ def state(var):
     Iw = Ifr                                                     # KCL at CEW: from FR + CEW unit = to CEE
     for i, d, p0, sb, b in sorted(units, key=lambda u: u[4] == "CEE"):
         if b is None: continue
-        s = (m20(c[i + ":POUT"])[k] + 1j * m20(c[i + ":QOUT"])[k]) * sb / SB
+        if b in skip: continue
+        s = (ch(i + ":POUT", kk) + 1j * ch(i + ":QOUT", kk)) * sb / SB
         if abs(s) < 1e-3: continue                               # off (breaker / trip)
         if b.endswith(" term"):                                  # unit transformer: terminal V from the HV bus
             hv = net.bus.name[net.trafo.hv_bus[net.trafo.lv_bus == BI[b]].iloc[0]]; Vh = Vm[hv]
@@ -172,22 +199,9 @@ def state(var):
         if not np.isfinite(E): sys.exit(f"source {i} at {b}: EMF not finite (s {s}, Vt {Vt})")
         Ya[idx(b), idx(b)] += y; (inj_ce if b in ("CEW", "CEE") else inj_ib)[idx(b)] += y * E; src.append((b, E, y))
     # RES: current injections (rotate with the Iberian side)
-    blog = open(os.path.join(HERE, f"build_{A.run}.out"), encoding="utf-8", errors="replace").read() if os.path.exists(os.path.join(HERE, f"build_{A.run}.out")) else ""
-    PL = {m.group(1): (m.group(2), float(m.group(4))) for m in re.finditer(r"RES (\S+)\s+at (\S+)\s+([\d.]+) MW\s+S\s+([\d.]+)", blog)}
     ires = np.zeros(n, complex); nres = 0; rsrc = []
-    rinst = sorted({kk.split(":")[0] for kk in c if kk.startswith("RES_Plant(")})
-    used = set()
-    for i in rinst:
-        vd = c[i + ":VD"][pre].mean(); best = None
-        for nm, (bus, S) in PL.items():
-            if nm in used: continue
-            bb = NB.get(bus, bus.replace("-", "_"))
-            if bb not in Q: continue
-            dd = abs(np.interp(TP, Q[bb]["t"] - A.t0, Q[bb]["V"]) / VB - vd)
-            if best is None or dd < best[0]: best = (dd, nm, bus, S)
-        if not best: continue
-        used.add(best[1]); _, nm, bus, S = best
-        VD, VQ, ID, IQ = (m20(c[i + f":{x}"])[k] for x in ("VD", "VQ", "ID", "IQ"))
+    for i, nm, bus, S in resmap():
+        VD, VQ, ID, IQ = (ch(i + f":{q_}", kk) for q_ in ("VD", "VQ", "ID", "IQ"))
         s = ((VD * ID + VQ * IQ) + 1j * (VQ * ID - VD * IQ)) * S / SB
         if not np.isfinite(s / Vm[bus]): sys.exit(f"RES {i} ({nm} at {bus}): injection not finite (s {s}, V {Vm[bus]})")
         ires[idx(bus)] += np.conj(s / Vm[bus]); nres += 1; rsrc.append((bus, np.conj(s / Vm[bus])))
@@ -238,7 +252,8 @@ def attrib(x0):
     show(f"RES injections as r {x0}", inj(src1, [(b, I * th) for b, I in rs0]))
     show(f"all Iberian sources as r {x0}", inj([(b, d0[b][0] * th, y) if b not in ("CEW", "CEE") and b in d0 else (b, E, y) for b, E, y in src1], [(b, I * th) for b, I in rs0]))
 
-if A.attrib is not None: attrib(A.attrib); sys.exit()
-run("base", {})
-for v in A.var:
-    nm, kv = v.split(":"); run(nm, {kk: float(s) for kk, s in (x.split("=") for x in kv.split(","))})
+if __name__ == "__main__":
+    if A.attrib is not None: attrib(A.attrib); sys.exit()
+    run("base", {})
+    for v in A.var:
+        nm, kv = v.split(":"); run(nm, {kk: float(s) for kk, s in (x.split("=") for x in kv.split(","))})
