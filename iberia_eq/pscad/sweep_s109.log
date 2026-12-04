@@ -1,6 +1,10 @@
 06:11:24 start
+v18g2c_shrA cpu 0: 10 sets, []
+v18g2c_shrB cpu 1: 10 sets, []
+v18g2c_shrC cpu 2: 10 sets, []
+v18g2c_shrD cpu 3: 10 sets, []
+v18g2c_shrE cpu 4: 10 sets, []
 v18g2c_shrF cpu 5: 10 sets, []
-v18g2c_shrF2 cpu 5: 10 sets, []
-v18g2c_shrF cpu 8: 10 sets, []
-v18g2c_shrF3 cpu 8: 10 sets, []
-v18g2c_shrF4 cpu 9: 10 sets, []
+v18g2c_shrG cpu 6: 10 sets, []
+v18g2c_shrH cpu 7: 10 sets, []
+07:19:26 done

@@ -1,0 +1,8 @@
+# S31 sec 110: shrE (s2 55 % at pre + 24 kV, 1.0 s) is the best sweep point but f stalls at 48.5-48.8 after separation: stage 3
+# (2.947 s) never completes in the post-separation voltage swings. Stage 3 shorter / larger (share3 = 1 - s1 - s2); s2 as shrE.
+v18g2c_e3a | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:0.500
+v18g2c_e3b | agg1=200:0.1000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:0.500
+v18g2c_e3c | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:1.000
+v18g2c_e3d | agg1=200:0.1000:2.947 agg2=24.00:0.5500:1.000 agg3=30.00:0.300
+v18g2c_e3e | agg1=200:0.0000:2.947 agg2=24.00:0.5500:1.000 agg3=30.00:0.500
+v18g2c_e3f | agg1=200:0.1000:2.947 agg2=24.00:0.5500:1.000 agg3=35.00:0.200

@@ -1,0 +1,2 @@
+# S31 sec 110 / sec 107 open question: shrE values on the pre-split base (v17gb.snp). Does Catalonia stay with Iberia?
+v17gc_shrE | agg1=200:0.3387:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:2.947

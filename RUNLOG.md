@@ -15147,3 +15147,30 @@ Report: f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04, Morocco 80.47, France 81.40
   F3 (s2 0.31, Tt3 2.0) / F4 (Tt3 1.9) on cores 8 / 9. Not core- or integer-token-related; unexplained trap for Tt2 1.0 with Tt3
   near 2 s (shrD Tt2 1.0 / Tt3 2.947 runs). Owner: not worth chasing; the other 7 points bracket the range. Sentinel
   (`run_sentinel.py --max-h 3`) armed on the 7 runs.
+
+### 110. Stage-share sweep result: shrE best; stage-3 batch and the split check (2026-12-04, agent: claude-main)
+
+Sweep sec 109 (7 runs, shrF dropped), `cascade_events.py <run> --tw 1 --prefix v18g2b`, `agg_stages.py`:
+
+| run | stage 2 | M3 / M1 / MA | France | f < 49.5 / 49 / 48 |
+|---|---|---|---|---|
+| shrA | 40 % 28.5 kV 1.36 s | 80.37 / 81.25 / - | - | - / - / - |
+| shrB | 55 % 28.5 kV 1.36 s | 80.34 / 80.96 / 80.93 | 83.17 | 80.77 / 82.12 / - |
+| shrC | 40 % 28.5 kV 0.8 s | 79.89 / 80.33 / 80.38 | 82.34 | 80.12 / 81.45 / - |
+| shrD | 40 % 24 kV 1.0 s | 79.36 / 80.37 / 82.13 | - | 82.13 / - / - |
+| **shrE** | **55 % 24 kV 1.0 s** | 79.30 / 80.14 / 80.20 | **81.86** | **79.94 / 80.99 / -** |
+| shrG | 70 % 28.5 kV 1.36 s | 80.31 / 84.42 / - | - | - / - / - |
+| shrH | 40 % + s3 20 % 1.5 s | 79.82 / 80.75 / 80.75 | 82.64 | 80.53 / 81.73 / - |
+Report: Morocco 80.47, France 81.40, f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04. AC import peak 4.37-4.42 GW in all (4.61).
+
+- **shrE best** (`figs/overlay_v18g2c_shrEc.png`): f on the report to r 80, separation 0.46 s late; then f stalls at 48.5-48.8 Hz.
+  agg_stages: only stage 2 fires (STGSH 0.45, r 78.76-79.79); stage 3 (pre + 23.68 kV, 2.947 s) never completes in the
+  post-separation voltage swings (WAN 410-500 kV), and the parked 34 % never trips. The report keeps losing generation until
+  collapse, so the model needs post-separation loss. Morocco M3 1.2 s early (49.8 Hz reached early; f 79.3-79.8 slightly low).
+- shrG (70 %) stays synchronous and never < 49.5 while shrB (55 %) separates: not monotone in share. The larger early loss
+  lowers the plant overvoltage (VDF rise +0.13 vs +0.35 pu), and the CE import holds f. Noted, not chased.
+- shrH's run.log stopped at t 88.25 (06:15) while EMTDC ran on and finished normally (output complete): logging glitch only.
+- **Next (running):** `iberia_eq\pscad\sweep_s110.sh` (log `sweep_s110.log`): e3a-f on v18g2 (cores 0-5), s2 as shrE, stage 3
+  shorter / larger: e3a s3 25 % 23.68 kV 0.5 s, e3b 35 % 0.5 s, e3c 25 % 1.0 s, e3d 35 % 30 kV 0.3 s, e3e 45 % 30 kV 0.5 s,
+  e3f 35 % 35 kV 0.2 s (`stagec_v18g2_e3.txt`). v17gc_shrE (core 6, `stagec_v17g_shrE.txt`): shrE on the pre-split base, for the
+  sec 107 split question now that the run separates.
