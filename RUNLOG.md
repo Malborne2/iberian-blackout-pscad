@@ -15174,3 +15174,24 @@ Report: Morocco 80.47, France 81.40, f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04
   shorter / larger: e3a s3 25 % 23.68 kV 0.5 s, e3b 35 % 0.5 s, e3c 25 % 1.0 s, e3d 35 % 30 kV 0.3 s, e3e 45 % 30 kV 0.5 s,
   e3f 35 % 35 kV 0.2 s (`stagec_v18g2_e3.txt`). v17gc_shrE (core 6, `stagec_v17g_shrE.txt`): shrE on the pre-split base, for the
   sec 107 split question now that the run separates.
+
+### 111. Why f stalls after separation: Catalonia slips out of Iberia (2026-12-04, agent: claude-main)
+
+Owner asked for faster strategies than blind PSCAD stage sweeps; agreed order: (5) check whether the post-separation voltage
+swings are a model defect, (1) required island loss from the report frequency, then offline stage replay on recorded voltages.
+- (5) `speed_split.py v18g2c_shrEc --times 81.5 82 82.5 83 83.5 84`, `slip_centre.py v18g2c_shrEc --win 82.2 84.4`, SyncUnit
+  Wspd per unit (inline, ids by P0 / Sbase): **after BRKFR (81.86) the Catalan group runs away from Iberia**: G2 (1045, 0.855 pu)
+  and G3 (1692, 0.79 pu) at CAT_S 52.4-53.5 Hz, the 1.06 pu unit (E3 CAT, assumed) to 65 Hz, while the rest of Iberia is at
+  48.4-49.0; f(CAT) - f(MAD) +1.82 Hz already at r 81.5 (before the tie opens), +4 Hz after; CAT 400 kV down to 6.6 kV, CAT_S 49 kV.
+  The old v18g2c does the same (G2 / G3 52.5 Hz, a unit to 60 Hz). So the Catalonia drift (sec 103-107) was not only the stage-1
+  burst: Catalonia is dragged by CE during the slip, cannot pull back after separation, and its load (constant admittance at
+  ~0 V) vanishes. Every slip shakes the island (WAN 410-500 kV), which resets the stage-3 timers (sec 110).
+- Catalonia was a net importer (base load flow: ARA -> CAT 1222 MW, VAL -> CAT 783 MW; CAT sgen 1048 MW, load + pump + HVDC
+  5889 MW), so losing it removes ~1 GW net demand from the rest of Iberia: that is the 48.6 Hz stall, not missing stage loss.
+  The Catalonia - Iberia cut is not weak (ARA-CAT-S 28.2 // CAT-S-VAL 79.1 // ARA-CAT 130.5 ohm = 17.9 ohm, ~9 GW at 400 kV).
+- (1) hand estimate (to be scripted): Iberian synchronous H S ~ 115 GWs (SyncUnit H x Sbase, CE sources excluded); report df/dt
+  -1 Hz/s at r 81.6-82.2, -0.5 Hz/s at 82.4-83.1 -> 4-5 GW, then ~2 GW net island deficit (before load relief). The model has
+  a surplus once Catalonia drops out.
+- Test running: v18g2c_shrEo90 = shrE + France tie out-of-step angle 90 deg (base 120), core 7 (`stagec_v18g2_oos.txt`,
+  log `sweep_s110.log`): the tie opens on the first swing (report 81.40) so Catalonia has less time to be dragged.
+  Stage-3 tuning (e3a-f) is secondary until Catalonia stays coherent.

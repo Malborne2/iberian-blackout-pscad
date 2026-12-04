@@ -1,0 +1,4 @@
+# S31 sec 111: in shrE the Catalan units (G2, G3, E3) are dragged by CE during the slip (f(CAT) - f(MAD) +1.8 Hz at r 81.5),
+# cannot resynchronise after BRKFR (81.86), and slip against Iberia (+4 Hz); Catalan load collapses, f stalls at 48.6.
+# Test: France tie out-of-step angle 90 deg (base 120) so the tie opens on the first swing (report 81.40).
+v18g2c_shrEo90 | agg1=200:0.3387:2.947 agg2=24.00:0.5500:1.000 agg3=23.68:2.947 oos=90
