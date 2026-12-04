@@ -15266,3 +15266,18 @@ and the sec 98 / 104 records showed the tie trips by DRS. Corrective actions:
   r 80.8-81.2) in the static slip-centre tool, which today puts it at FR. Add what that tool leaves out one at a time (RES
   current injection, HVDC 1 GW CAT -> FR, load model, machine internal X / Kron vs dynamic EMFs) until it matches; the term that
   moves the centre is the candidate. Only that lever, with its predicted effect, goes to a full-chain build (~5 h).
+- **Trip diagnostic result** (c2 from e3c c1, `speed_split.py v18g2c_k0c2 v18g2c_t815c2 v18g2c_t819c2 v18g2c_t815nc2 --times 81 81.5 82
+  82.4`): f(CAT) - f(MAD) at r 82.4: control +5.53, G2+G3+E3 turbines off at 81.5 +0.60, **G2+G3 off at 81.5 -0.04 (in step)**,
+  off at 81.9 +3.93 (too late). f < 48 unchanged (81.67; t815 81.52); the window ends r 82.5. So the runaway is the nuclear turbine
+  power that G2 / G3 cannot export while CAT is collapsed. The real units ran until r 82.7 / 83.5, so the defect is the collapse.
+- **Mechanism** (new `iberia_eq\pscad\cat_slip_timeline.py v18g2c_e3cc`): FR leads MAD by 91 / 130 / 187 deg at r 80.1 / 80.2 / 80.3
+  (AMC through 180 deg at r 80.25, PFR import 4.4 GW at 79.7 falling to 0 at 80.3, QFR -1.0 to -2.1 Gvar). At r 80.3 CAT is already
+  lower than FR (84 vs 106 kV; CAT 395 vs MAD 440 kV at r 79.0 under the import) and at r 80.4 CAT 19 kV, FR 155. Then CAT / CAT_S
+  swing over with CE (243 / 251 deg at r 80.5) while ARA stays at -6: the slip runs across the CAT_S - ARA / VAL corridor, not the
+  France tie. G2 / G3 electrical P falls to ~0 at r 80.4 (speed 49.97 -> 51.4 Hz by 80.7). CAT is about equidistant: ~29 ohm to
+  the Iberian core (CAT-CAT_S 8.6 + ARA // VAL) vs ~47 ohm to the CE EMF (tie 30.4 + 17).
+- Why the static tool (slip_centre_lf.py, FR 85 / CAT 249 kV at 180 deg) disagrees: it solves the 12:32 base state, not the r 80
+  state (4.4 GW import through FR, southern RES lost, G3 under-excited Q -0.3 pu, CAT 45 kV below MAD). **Next, offline:** static
+  slip centre at the r 80 operating point (unit P / Q, zone RES and the tie flow from e3c at r 79.5-80), then compare with the
+  report: does the real system keep Can Jardi with Iberia at that operating point (Fig 3-10), and which modelled term (corridor X,
+  CAT voltage support, the CAT border aggregation) moves the centre? No PSCAD run until that names one lever.
