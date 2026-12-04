@@ -18,6 +18,7 @@ Each variant: stage_variant.py --from c (restart from <base>b.snp at t 88 = r 76
 Values only (module parameters and live compares); the snapshot stays valid (skill P10.4).
 """
 import argparse, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import snap_gate
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--cpus", required=True); ap.add_argument("--spec", required=True)
 ap.add_argument("--dry", action="store_true"); ap.add_argument("--snapbase"); ap.add_argument("--from", dest="frm", default="c", choices=("b2", "c", "c1", "c2"), help="sec 91: b2 = restart at r 55; sec 112: c1 = r 76-80 + snapshot, c2 = r 80-82.5 from --snapbase c1")
@@ -63,6 +64,8 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
     if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)
         d1_, d2_ = P["drs"].split(":"); live += [f"cmp:170={d1_}", f"cmp:90={d2_}"]
+    bad = snap_gate.check(os.path.join(r"C:\PSCAD_work", a.base, "v2.gf81_x86"), sets, os.path.join(r"C:\PSCAD_work", a.base, "v2.pscx"))
+    if bad: sys.exit(f"{name}: snap_gate refuses (cannot act after the snapshot restore, sec 113):\n  " + "\n  ".join(bad))
     cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else []) + (["--snapbase", a.snapbase] if a.snapbase else [])
     for s in sets: cmd += ["--set", s]
     for s in live: cmd += ["--live", s]

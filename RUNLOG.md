@@ -15245,3 +15245,24 @@ Report: France 81.40, f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04.
   pass the snapshot). t815 / t819: turbines of G2, G3, E3 tripped at r 81.5 / 81.9; t815n: G2 / G3 only (`stagec_v18g2_trip.txt`).
   Question: with no Catalan turbine power, does Catalonia stay in step and keep its load in the island, and does f then fall like
   the report after separation? Not a fix (report: G2 / G3 trip at r 82.70 / 83.52 on under-frequency).
+
+### 113. Run pre-flight rules after two wasted batches (2026-12-04, agent: claude-main)
+
+Owner: over 2 h of runs gave no information (k0-k5: line data frozen in the snapshot, sec 112; shrEo90: the `oos` compare is not
+on the DRS tie-trip path, sec 111). Both were knowable beforehand: `stage12/snap_live.py` (S27) already classifies FROZEN / LIVE,
+and the sec 98 / 104 records showed the tie trips by DRS. Corrective actions:
+- New `iberia_eq\pscad\snap_gate.py`: snap_live's rule as a function (per-step use in <Def>Dyn = LIVE; Begin-only = FROZEN; any
+  library component = FROZEN; LIVE? refused until a smoke run proves it; a frozen key passes only if the snapshot's build already
+  holds that value, e.g. Nsub 3). `make_stagec.py` now calls it for every variant and exits before launching anything.
+  Checked: refuses the k-spec (L11 / L_CEW / L0 / L_CSV), passes the stage specs (e3) and the trip diagnostic (Ttrip / Ptrip LIVE).
+- Pre-flight for every batch (memory pscad-run-preflight): (1) snap_gate pass; (2) the lever is shown on the active path in the
+  control run's signals; (3) hypothesis, per-run prediction and the separating result written here first, mechanism tested
+  offline (recorded signals, pandapower / static tools, twin where valid); PSCAD only for the lever the offline step singles out;
+  (4) shortest valid stage, max 7 runs.
+- The trip diagnostic (t815 / t819 / t815n, sec 112) passes the gate and is kept: it separates "Catalan turbine power keeps
+  Catalonia out of step" (CAT re-synchronises, f falls faster after separation) from "the network coupling holds Catalonia to CE
+  regardless" (CAT still slips with no turbine power).
+- Catalonia root cause, next steps offline (no PSCAD until done): reproduce the PSCAD slip centre (CAT 400 kV to ~10 kV at
+  r 80.8-81.2) in the static slip-centre tool, which today puts it at FR. Add what that tool leaves out one at a time (RES
+  current injection, HVDC 1 GW CAT -> FR, load model, machine internal X / Kron vs dynamic EMFs) until it matches; the term that
+  moves the centre is the candidate. Only that lever, with its predicted effect, goes to a full-chain build (~5 h).

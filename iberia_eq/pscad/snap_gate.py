@@ -1,0 +1,61 @@
+r"""Pre-flight gate for snapshot runs (S31 sec 113): refuse any change that cannot act after a snapshot restore.
+
+usage: python iberia_eq\pscad\snap_gate.py <build folder> "DEFN|match|k=v,k=v" ...     (exit 1 if any change is not LIVE)
+       from make_stagec.py: check(build_folder, sets) before anything is launched.
+Rule (stage12/snap_live.py, S27 r6, S31 sec 112): a snapshot restores the whole EMTDC storage. A module parameter is LIVE only
+if the per-step body of <Def>Dyn uses it in its own code; one used only in <Def>Dyn_Begin is FROZEN. Library components
+(master:pi_section, sync_machine, source3, upramp, fixed_load, ...) set up network / machine data at Begin: FROZEN (sec 112:
+L11 x 4 gave a run identical to the control). "LIVE?" (only passed to a master routine per step) is refused too until a smoke
+run proves it. Live compare thresholds go through set_live.py (--live), which this gate does not see; they are LIVE (S30 sec 27).
+"""
+import os, re, sys
+
+def classify(fold, d):
+    src = re.sub(r"&\s*\n\s*&", "", open(os.path.join(fold, f"{d}.f"), encoding="latin-1").read())
+    m = re.search(rf"SUBROUTINE {d}Dyn\((.*?)\)", src, flags=re.S)
+    args = [a.strip() for a in re.sub(r"[&\n]", " ", m.group(1)).split(",")]
+    body = src[m.end():src.find(f"SUBROUTINE {d}Dyn_Begin")]
+    body = body[body.find("! Electrical Node Lookup") if "! Electrical Node Lookup" in body else 0:]
+    lines = [l for l in body.split("\n") if not l.lstrip().startswith("!")]
+    out = {}
+    for a in args:
+        use = [l.strip() for l in lines if re.search(rf"(?<![A-Za-z0-9_]){re.escape(a)}(?![A-Za-z0-9_])", l, flags=re.I)
+               and not re.match(r"\s*(REAL|INTEGER|LOGICAL|CHARACTER|INCLUDE)", l, flags=re.I)
+               and not re.match(r"\s*(STO[FI]\(IST\w+ *\+ *\d+\) *= *\w+|\w+ *= *STO[FI]\(IST\w+ *\+ *\d+\))\s*$", l, flags=re.I)]
+        out[a.upper()] = "FROZEN" if not use else ("LIVE?" if all(re.match(r"\s*(&|CALL\s+(E_|COMPONENT|SMACH|EXCAC|LOAD|.*_EXE))", u, flags=re.I) for u in use) else "LIVE")
+    return out
+
+def num(v):
+    try: return f"{float(v):.6g}"
+    except ValueError: return v
+
+def base_values(pscx, d, match):
+    """Values of the instances of d matching 'k=v' (as set_unit_params.py selects them) in the snapshot's own build."""
+    t = open(pscx, encoding="utf-8").read(); D = d if ":" in d else f"v2:{d}"; M = dict(x.split("=", 1) for x in match.split(","))
+    out = []
+    for blk in re.findall(rf'<User [^>]*defn="{re.escape(D)}".*?</User>', t, flags=re.S):
+        P = dict(re.findall(r'<param name="(\w+)" value="([^"]*)"', blk))
+        if all(num(P.get(k, "")) == num(v) for k, v in M.items()): out.append(P)
+    return out
+
+def check(fold, sets, pscx=None):
+    """List the changes that cannot act after a restore. A FROZEN key passes only if pscx (the build the snapshot came from)
+    already holds that value on every matched instance (e.g. Nsub=3 rewritten by the stage keys)."""
+    bad, cache = [], {}
+    for s in sets:
+        d, match, kv = s.split("|")
+        KV = dict(x.split("=", 1) for x in kv.split(","))
+        base = base_values(pscx, d, match) if pscx else []
+        for k, v in KV.items():
+            if ":" in d: st = "library component, network / machine set-up data, FROZEN"
+            else:
+                if d not in cache: cache[d] = classify(fold, d)
+                st = cache[d].get(k.upper(), "unknown parameter")
+            if st == "LIVE": continue
+            if base and all(num(P.get(k, "")) == num(v) for P in base): continue        # unchanged from the snapshot's build
+            bad.append(f"{d}|{match}.{k}={v}: {st}")
+    return sorted(set(bad))
+
+if __name__ == "__main__":
+    b = check(sys.argv[1], sys.argv[2:], os.path.join(os.path.dirname(sys.argv[1].rstrip(r"\/")), "v2.pscx"))
+    print("\n".join(b) if b else "all changes LIVE"); sys.exit(1 if b else 0)
