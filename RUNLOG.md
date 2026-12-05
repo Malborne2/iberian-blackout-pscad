@@ -15513,3 +15513,8 @@ Owner: check every model-vs-report mistiming; would bringing one in sync keep Ca
   pessimistic). The offline model's lever predictions carry to PSCAD. tv803 (Catalonia in step): f < 49.5 / 49 / 48 at
   80.13 / 80.58 / 81.35, BRKFR 81.39 (report 80.18 / 80.60 / 82.04 / 81.40), dcatmax 0.24 Hz; f < 48 early only because
   2.7 GW of Catalan turbine power was cut (real G2 / G3 ran to 82.7 / 83.5).
+- **G3 without PSS (jobs_s118b, PSSK 0 from v18g2b.snp):** v18g2c_np: G3 VREFO 1.046 (r1a 0.947), Q -0.05 / +0.21 pu at r 79.5 /
+  80.0 (r1a -0.33 / -0.26), as predicted; Catalonia excursion to r 81.4 halved (G2 / G3 458 / 374 deg, r1a 847 / 809) but still
+  one slip (dcatmax 4.5 Hz); f < 49.5 / 49 / 48 79.94 / 80.71 / 84.25, BRKFR 81.61. v18g2c_npt4 (+ turbine power off at r 80.4):
+  in step (116 / 113 deg, dcatmax 0.31), where r 80.4 without the PSS fix slips (offline 418 deg): the PSS fix adds the margin
+  fullnet predicted. f < 49.5 / 49 / 48 79.94 / 80.61 / 81.50, BRKFR 81.37. Figure figs/catsplit_v18g2c_npt4c.png.
