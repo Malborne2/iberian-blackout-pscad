@@ -5,6 +5,8 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
   keys: catfr / ccs / aracs / csval / arac / nfr / cew  line X scale (slip_centre_op.build)
         hvdc (1: HVDC as VSC constant P, current-limited, [FR] p.136), hvq (capacitive current [Mvar at 1 pu] of AC voltage support
         at the Spanish end, 405 kV set-point, full at 5 % below; a current injection, not a shunt)
+        frsplit (x: French hub split into Baixas / Argia, each to CE through x 16 ohm; frl: Baixas-Argia ohm), vic (f: Vic border
+        node at fraction f of CAT-FR from CAT, the HVDC load moved there)                        (slip_centre_op.build, sec 122)
         ldz (1: loads constant Z), qcat (Mvar shunt at CAT)            (slip_centre_op.state)
         pa (Spanish load P exponent, built 0.8), vfmin (its low-voltage clamp, built 0.5), lcat (1: only CAT / CAT-S)
         hc / ec  H / EMF scale of the Catalan units (G2, G3, E3-CAT); hib  H scale of all other Iberian units
@@ -80,7 +82,7 @@ def lines(net):
 def tie(Z, V):                                                   # MW, P > 0 = Spain -> France at the Spanish end
     out = {}
     for nm, (z, fb, tb) in Z.items():
-        sp, fr = (fb, tb) if tb == "FR" else (tb, fb); i = (V(sp) - V("FR")) / z; out[nm] = (V(sp) * np.conj(i)).real * SB
+        sp, fr = (fb, tb) if tb in ("FR", "FRW") else (tb, fb); i = (V(sp) - V(fr)) / z; out[nm] = (V(sp) * np.conj(i)).real * SB
     return out
 
 def sim(var):

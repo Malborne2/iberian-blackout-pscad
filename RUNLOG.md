@@ -15538,3 +15538,26 @@ offline, (3) topology variants offline, (4) PSCAD only for the winner.
   the short voltage swing at each trip: r1a resets, stage 2 at 80.09; n16_24 does not, stage 2 at 79.36. These EMT-scale
   swings at the trips are not in a phasor model on 20 ms means, so a changed RES cascade cannot be designed offline.
 - Still valid: the offline Catalonia / slip prediction for a given cascade (sec 118-120, 4 / 4 PSCAD checks).
+
+### 122. Report-timed cascade batch (PSCAD) and topology screening (offline) (2026-12-05, agent: claude-main)
+Owner: run the cascade redesign in PSCAD and screen topology offline in parallel.
+- **Relay thresholds for report times:** new `iberia_eq/pscad/relay_report_thr.py v18g2c_npc --work C:/PSCAD_work/v18g2c_np`:
+  per named relay the VMF just before its Table 3-3 time (minus 0.2 mpu, above any earlier held level). On the record they trip at
+  R2 76.75 (report 76.44: cannot be earlier on this path), R3 76.74, R4 77.51, R5 77.93, R6 77.85, R7 78.35, R8 78.39, R9 78.96
+  (78.68), R10 78.84, R11 78.94; thresholds 0.9-8.6 kV below the built ones. make_stagec key `rvt=Sbase:pu,..` (Vt1, LIVE).
+- **PSCAD batch** `iberia_eq\pscad\jobs_s122.txt` (spec `stagec_v18g2_rc.txt`, CPUs 0-6, summaries night_s122.csv), all with
+  G3 PSSK 0 + rvt, otherwise r1a: rc1 as is; rc2 stage-2 delays spread per zone BAD 1.6 / CAC 1.9 / PT_S 2.2 / SCE 2.5 s;
+  rc3 stage-2 share 0.30 (parked 0.45); rc4 = rc3 + spread; rc5 no stage 2 (parked 0.75); rc6 wider spread 1.6 / 2.1 / 2.6 / 3.1;
+  rc7 = rc2 with Tt3 1.0. Pass: CE slip, f < 49.5 / 49 / 48 near 80.18 / 80.60 / 82.04, France 81.40, G2 / G3 vs G1 < 180 deg.
+  The offline tool cannot predict these (sec 121), so no prediction is written.
+- **Topology screening offline** (fullnet_swing with the recorded cascade; new build keys: `frsplit` = French hub split into
+  Baixas (FR, Vic tie) / Argia (FRW, N ties), each to CE through frsplit x 16 ohm, `frl` = Baixas-Argia ohm; `vic` = Vic border node
+  at a fraction of CAT-FR with the HVDC load moved there). G2 / G3 max deg, base r1a 1,096 / 1,074 (CE 80.62), base np 847 / 850:
+  | variant | r1a | np |
+  |---|---|---|
+  | frsplit 2 / + frl 120 / frsplit 3 | 1,104 / 1,101 / 1,167 | 885 / 873 / 914 |
+  | vic 0.3 / 0.6 | 1,048 / 964 | 843 / 798 |
+  | frsplit 2 + vic 0.6 | 972 | 835 |
+  | frsplit 2 + corridors x0.5 | 1,024 | 769 |
+  CE slip kept in all (80.56-80.66). No border / hub topology keeps Catalonia: the 5-h topology chain is not justified by
+  these. With sec 118-120 (corridors, ties, CE strength) the remaining lever is the cascade itself (the batch above).

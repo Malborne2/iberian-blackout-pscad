@@ -7,6 +7,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   nuc=G2:G1:G3      nuclear under-frequency [Hz] (P0 1045 / 660 / 1692 = G2 / G1 / G3 in the twin)
   oos=deg           out-of-step angle (live compare X, base 120)
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
+  rvt=Sbase:pu,..   named-relay stage-1 thresholds (sec 122: report trip times, relay_report_thr.py)
   drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
   krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
   trip=P0/Ptrip,..@r  scheduled turbine trip (SyncUnit Ttrip = 12 + r, Ptrip) of the units with these P0 (sec 112)
@@ -49,6 +50,9 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)
         for zt in P["t2z"].split(","):
             z, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Tt2={float(tt):g}")
+    if "rvt" in P:                                              # sec 122: named-relay stage-1 thresholds Sbase:pu (relay_report_thr.py)
+        for sv in P["rvt"].split(","):
+            sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Vt1={float(v_):.4f}")
     if "gra" in P: sets.append(f"RES_Plant|Sbase=394.44|Vt1={float(P['gra']) / 400:.4f}")   # sec 93: Granada relay threshold [kV]
     if "xl" in P:                                               # sec 112: scale R / L (positive and zero sequence) of named pi sections
         bx = open(os.path.join(r"C:\PSCAD_work", a.base, "v2.pscx"), encoding="utf-8").read()

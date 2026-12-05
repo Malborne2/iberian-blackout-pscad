@@ -129,6 +129,18 @@ def build(var):
     for kk, s in var.items():
         if kk in LINE:
             i = net.line.index[net.line.name == LINE[kk]][0]; net.line.at[i, "x_ohm_per_km"] *= s; net.line.at[i, "r_ohm_per_km"] *= s
+    if var.get("frsplit"):                                       # sec 122: French hub split: Baixas (FR, Vic tie) / Argia (FRW, N ties)
+        frw = pp.create_bus(net, vn_kv=400.0, name="FRW")
+        i = net.line.index[net.line.name == "FR-N"][0]; ln = net.line.loc[i]
+        net.line.at[i, "from_bus" if net.bus.name[ln.from_bus] == "FR" else "to_bus"] = frw
+    if var.get("vic"):                                           # sec 122: Vic border node on CAT-FR at fraction vic from CAT; HVDC there
+        f_ = var["vic"]; vic = pp.create_bus(net, vn_kv=400.0, name="VIC")
+        i = net.line.index[net.line.name == "CAT-FR"][0]; ln = net.line.loc[i]; cat_end = "from_bus" if net.bus.name[ln.from_bus] == "CAT" else "to_bus"
+        xl, rl_ = ln.x_ohm_per_km * ln.length_km / ln.parallel, ln.r_ohm_per_km * ln.length_km / ln.parallel
+        net.line.at[i, cat_end] = vic; net.line.at[i, "x_ohm_per_km"] *= (1 - f_); net.line.at[i, "r_ohm_per_km"] *= (1 - f_)
+        pp.create_line_from_parameters(net, net.bus.index[net.bus.name == "CAT"][0], vic, length_km=1.0, r_ohm_per_km=rl_ * f_, x_ohm_per_km=xl * f_,
+                                       c_nf_per_km=0.0, max_i_ka=10.0, name="CAT-VIC")
+        net.load.at[net.load.index[net.load.name == "HVDC to FR"][0], "bus"] = vic
     pp.runpp(net)                                                # base load flow: Ybus (all branches) and the loads' base V
     BI = {n: i for i, n in zip(net.bus.index, net.bus.name)}; L = net._pd2ppc_lookups["bus"]
     Y = net._ppc["internal"]["Ybus"].toarray(); n0 = len(Y)
@@ -143,7 +155,11 @@ def build(var):
     # France as built: FR - L_CEW - CEW - L_CEE - CEE (ext_grid removed: its admittance is not in Ybus)
     Ya = np.zeros((n0 + 2, n0 + 2), complex); Ya[:n0, :n0] = Y; iw, ie = n0, n0 + 1; ifr = L[BI["FR"]]
     zw = (0.16 + 1j * 16.0 * var.get("cew", 1.0)) / ZB; ze = (0.65 + 1j * 65.0) / ZB
-    for a_, b_, z in ((ifr, iw, zw), (iw, ie, ze)): y = 1 / z; Ya[a_, a_] += y; Ya[b_, b_] += y; Ya[a_, b_] -= y; Ya[b_, a_] -= y
+    br = ((ifr, iw, zw), (iw, ie, ze))
+    if var.get("frsplit"):                                       # each hub half to CE through frsplit x 16 ohm (parallel = 16 at 2)
+        ifw = L[BI["FRW"]]; br = ((ifr, iw, zw * var["frsplit"]), (ifw, iw, zw * var["frsplit"]), (iw, ie, ze))
+        if var.get("frl"): br += ((ifr, ifw, (0.01 + 1j) * var["frl"] / ZB),)   # optional French Baixas - Argia path [ohm]
+    for a_, b_, z in br: y = 1 / z; Ya[a_, a_] += y; Ya[b_, b_] += y; Ya[a_, b_] -= y; Ya[b_, a_] -= y
     idx = lambda b: iw if b == "CEW" else ie if b == "CEE" else L[BI[b]]
     return net, BI, Ya, idx, iw, ie, zw
 
@@ -196,6 +212,8 @@ def state(var, B=None, kk=None, skip=(), vload=None):
     net, BI, Ya0, idx, iw, ie, zw = B or build(var); Ya = Ya0.copy(); n = len(Ya)
     Vm = {}                                                      # measured phasors per pandapower bus
     for b in buses: Vm[PB.get(b, b)] = ph(b, x)
+    if "VIC" in BI: f_ = var.get("vic", 0.5); Vm["VIC"] = Vm["CAT"] * (1 - f_) + Vm["FR"] * f_   # sec 122: unrecorded new buses
+    if "FRW" in BI: Vm["FRW"] = Vm["FR"]
     pf, qf = ch("PFR", kk), ch("QFR", kk)                        # P > 0 = export from Spain at FR
     Ifr = np.conj((pf + 1j * qf) / SB / Vm["FR"])               # FR -> CEW
     Vm["CEW"] = Vm["FR"] - zw * Ifr
