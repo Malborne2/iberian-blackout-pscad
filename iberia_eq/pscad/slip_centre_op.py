@@ -219,7 +219,8 @@ def state(var, B=None, kk=None, skip=(), vload=None):
                     p = (ld.p_mw - np_) * (v / v0) ** 2 * (vf2 / v0) ** (var["pa"] - 2.0)
                 if var.get("mz"):
                     ctry = "MA" if b in ("MA", "MA-B") else "PT" if b.startswith("PT") else "ES"
-                    p, q = (s_ * (1.0 if ctry == "MA" else ch("M_PT", kk) if ctry == "PT" else ch("M_ES", kk) * ch("PVF_CAT" if b == "CAT" else "PVF_MAD", kk)) for s_ in (p, q))
+                    mpt = var["_mpt"] if "_mpt" in var else ch("M_PT", kk); mes = var["_mes"] if "_mes" in var else ch("M_ES", kk)   # sec 121: model LFDD
+                    p, q = (s_ * (1.0 if ctry == "MA" else mpt if ctry == "PT" else mes * ch("PVF_CAT" if b == "CAT" else "PVF_MAD", kk)) for s_ in (p, q))
             elif nm_ == "HVDC to FR":                            # R = 160 ohm x VF^2 / MHV: constant P down to VF 0.5
                 p, q = ld.p_mw * (ch("MHV", kk) if "MHV" in c else 1.0) * v ** 2 / vf ** 2, 0.0
                 if var.get("hvdc"): p = ld.p_mw * (ch("MHV", kk) if "MHV" in c else 1.0) * min(1.0, var["hvdc"] * v)   # VSC current limit: hvdc = Imax x rating / P (2 x 1000 MW at 1,000 MW: 2.2)

@@ -15518,3 +15518,23 @@ Owner: check every model-vs-report mistiming; would bringing one in sync keep Ca
   one slip (dcatmax 4.5 Hz); f < 49.5 / 49 / 48 79.94 / 80.71 / 84.25, BRKFR 81.61. v18g2c_npt4 (+ turbine power off at r 80.4):
   in step (116 / 113 deg, dcatmax 0.31), where r 80.4 without the PSS fix slips (offline 418 deg): the PSS fix adds the margin
   fullnet predicted. f < 49.5 / 49 / 48 79.94 / 80.61 / 81.50, BRKFR 81.37. Figure figs/catsplit_v18g2c_npt4c.png.
+
+### 121. Step 1 of the owner's plan: dynamic offline cascade model; it cannot predict a changed RES cascade (2026-12-05, agent: claude-main)
+Owner plan: (1) make the offline tool predict a different cascade and validate it on existing runs, (2) report-timed cascade
+offline, (3) topology variants offline, (4) PSCAD only for the winner.
+- New `iberia_eq/pscad/fullnet_dyn.py` (r 76.1-81.4, ~1.5 min per variant): governors (Kgov, Tgov, GovLim from Main.f), pump
+  motors M1-M7 / LFDD Spain (f MAD) / Portugal (f PT_N) / Morocco tie as in build_v2.py, RES_Plant stage relays as in
+  RES_Plant.f (VDF > Vt on-delay Tt with reset, latched; stage 1 on VMF lag Trel; whole-plant trip on stage 1), `--spec / --name`
+  applies a make_stagec variant. Delta mode: a replay base run, then every relay sees record + (variant - base) model signal,
+  RES inject recorded current + (m_model - m_ref) x the untripped current, and every machine swings as recorded angle / speed +
+  deviation driven by (Pe - Pe_base) and governor deviation. slip_centre_op.state gets `_mes / _mpt` (model LFDD).
+- Checks: the relay logic on the recorded VDF (timers from the stage-C restart r 76.0) reproduces every r1a trip within 0.01 s
+  (A1_WAN 0.12 s). The no-change run reproduces r1a (f < 49.5 / 49 80.13 / 80.72, CE slip 80.37 vs 80.38).
+- **Cross-validation fails** (base r1a + another run's stage values, `--spec stagec_v18g2_n.txt --name v18g2c_n16_24 --cmp ..`):
+  n16_24 / n10_26 / n13_24 / r1b / e3c predicted with no cascade burst and no CE slip, PSCAD has both (CE slip 80.15-80.66);
+  r2d (only dV2 +1 kV) close in one version (CE 80.37 / 80.44) but not after the VDF fix. A plant-terminal term
+  (VDF = k |V_bus + Zt I|) fits Zt ~ 0: the relays see their bus voltage. `cmp_stage_runs.py`: r1a and n16_24 are identical to
+  the digit until r 78.46 (PSCAD repeatable); then whether a stage-2 timer (1.6 s, reset below threshold) resets depends on
+  the short voltage swing at each trip: r1a resets, stage 2 at 80.09; n16_24 does not, stage 2 at 79.36. These EMT-scale
+  swings at the trips are not in a phasor model on 20 ms means, so a changed RES cascade cannot be designed offline.
+- Still valid: the offline Catalonia / slip prediction for a given cascade (sec 118-120, 4 / 4 PSCAD checks).
