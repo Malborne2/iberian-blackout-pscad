@@ -11,6 +11,10 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         eavr (embedded E3-CAT / E3-VAL get an AVR: field forcing dE/dt = min(fmax 0.3 pu/s, eavr (1 - V)); eall 1: all E1-E3);
         fx (same extra forcing on G2 / G3, beyond the replayed PSCAD AVR)
         rtr / rset (r: RES plants at the rset bus group trip: 1 ARA, 2 ARA+VAL, 3 ARA+VAL+CYL, 4 VAL)
+        rshift (1: named relay plants R2-R11 moved to their report times, Table 3-3), bshift (s: the stage-3 burst plants
+        A4_SCE / A2_BAD / A8_PTS / A3_CAC moved by this, > 0 earlier, < 0 later), bspread (1: burst spread over r 80.1-81.0),
+        bfrac (with bfrz: this share of the recorded burst step is kept, 0..1)
+        bfrz (r: burst plants hold their output of that time: no r 80.09 stage-2 step; report +~1 GW over r 79.7-80.56)
         pkeep (r: Ebro / Duero pumps stay online until this time; report 13a / 13b staged 12:33:20.13-20.51)
         g3e (G3 EMF magnitude = G2's x g3e: G3 without the VREF run-down of its Q-hold loop, sec 118)
         efix (1: every EMF magnitude held at its start value; default: replayed from the record = excitation as in PSCAD)
@@ -55,6 +59,10 @@ HS = [(float(v[(o := 0 if d == "SyncUnit" else 1) + 4]), float(v[o])) for d, a i
 UH = {i: hs for i, hs in zip(S.order, HS)}
 CATB = ("G2 Cat nuclear A term", "G3 Cat nuclear B term", "CAT"); NUC = CATB[:2]
 PK = ("PS-ARA", "PS-CYL")
+BURST = ("A4_SCE", "A2_BAD", "A8_PTS", "A3_CAC")                 # stage-3 burst at r 80.08-80.10 (r1a, ~4.6 GW in 20 ms)
+SHIFT = {"R2_Badajoz4a": 1.30, "R3_Badajoz4b": 1.13, "R4_Badajoz5b1": 0.59, "R7_BadajozTS3": 0.75, "R5_Segovia": 1.10,
+         "R8_Caceres": 0.71, "R6_Sevilla": 1.56, "R11_Cuenca": 0.40, "R10_Malaga": 0.54, "R9_Cadiz": 0.81}   # model - report [s]
+BSPR = {}
 RTB = {1: ("ARA",), 2: ("ARA", "VAL"), 3: ("ARA", "VAL", "CYL"), 4: ("VAL",)}   # rtr / rset: RES plant buses tripped                                        # Ebro / Duero pump motors
 EMB = (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0)              # embedded units E1-E3 (P0), as make_stagec 'emb'
 UB = {i: b for i, d, p0, sb, b in S.units}; UP = {i: p0 for i, d, p0, sb, b in S.units}
@@ -76,6 +84,8 @@ def tie(Z, V):                                                   # MW, P > 0 = S
     return out
 
 def sim(var):
+    BSPR.clear()
+    if var.get("bspread"): BSPR.update({"A4_SCE": 0.0, "A2_BAD": 1.0, "A8_PTS": 2.0, "A3_CAC": 3.0}); var = dict(var, bshift=var.get("bshift", -0.3))
     var = dict(var, mz=1.0, lf2=1.0); S.k = k0; S.A.xd = var.get("xd", 0.6); Bc = S.build(var); Bo = None
     if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
@@ -106,7 +116,17 @@ def sim(var):
             mag += dE.get(i, 0.0)
             ys[i] = (b, y, mag * np.exp(1j * th[i])); inj[idx(b)] += y * ys[i][2]
         for (ri, rnm, rb, rS), (b, I) in zip(S.resmap(), rsrc):  # RES: current angle held against the model's local bus
-            I = I * (np.exp(1j * (np.angle(vmod[b]) - np.angle(Vm[b]))) if vmod else 1.0)
+            sh_ = SHIFT.get(rnm, 0.0) * var.get("rshift", 0.0) + (var.get("bshift", 0.0) * BSPR.get(rnm, 1.0) if rnm in BURST else 0.0)
+            if var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]: sh_ = var["bfrz"] - S.r[kk]   # burst plants frozen at r bfrz
+            Irec = I * (np.exp(1j * (np.angle(vmod[b]) - np.angle(Vm[b]))) if vmod else 1.0)
+            if sh_:                                              # retimed plant: its recorded output from r + shift (> 0 = earlier)
+                k2 = min(max(int(np.searchsorted(S.r, S.r[kk] + sh_)), 0), len(S.r) - 1); V2 = S.ph(S.NB.get(b, b.replace("-", "_")), S.r[k2])
+                VD, VQ, ID, IQ = (S.ch(ri + f":{q_}", k2) for q_ in ("VD", "VQ", "ID", "IQ"))
+                s2 = ((VD * ID + VQ * IQ) - 1j * (VQ * ID - VD * IQ)) * rS / SB
+                I = np.conj(s2 / V2) * (np.exp(1j * (np.angle(vmod[b]) - np.angle(V2))) if vmod else np.exp(1j * (np.angle(Vm[b]) - np.angle(V2))))
+                if var.get("bfrac") is not None and var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]:
+                    I = I + var["bfrac"] * (Irec - I)            # bfrac: share of the burst step kept
+            else: I = Irec
             if var.get("rtr") and S.r[kk] >= var["rtr"] and rb in RTB.get(int(var.get("rset", 1)), ()): I = 0.0 * I   # option: NE RES trip at r rtr
             if var.get("uvt") and vmod:                          # option: RES undervoltage trip (below the FRT curve), latched
                 if abs(vmod[b]) < var["uvt"]: ut[ri] = ut.get(ri, S.r[kk])
@@ -185,8 +205,11 @@ for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x
     ag = np.degrees(np.unwrap([o[5].get(G2, np.nan) - o[5].get(G1, np.nan) for o in out])); ag -= ag[0]   # rotor angle vs G1 (Almaraz)
     a3 = np.degrees(np.unwrap([o[5].get(G3, np.nan) - o[5].get(G1, np.nan) for o in out])); a3 -= a3[0]
     slip = max(np.nanmax(np.abs(ag)), np.nanmax(np.abs(a3)))
+    ac = np.degrees(np.unwrap([o[5].get(CEW, np.nan) - o[5].get(G1, np.nan) for o in out])); ac -= ac[0]   # CE vs Iberia (G1)
+    tce = next((T[j] for j in range(len(T)) if ac[j] > 180), None)
     print(f"\n{nm:10s}: G2 / G3 rotor angle vs G1: max {np.nanmax(np.abs(ag)):4.0f} / {np.nanmax(np.abs(a3)):4.0f} deg, end {ag[-1]:+5.0f} / {a3[-1]:+5.0f};"
-          f" f(G2) - f(Iberian units) end {dg[-1]:+5.2f} Hz -> {'IN STEP' if slip < 180 else 'POLE SLIP'}")
+          f" f(G2) - f(Iberian units) end {dg[-1]:+5.2f} Hz -> {'IN STEP' if slip < 180 else 'POLE SLIP'}; CE vs Iberia +180 deg at "
+          f"{'r %.2f' % tce if tce else 'never (no CE slip: not the report)'}")
     print(f"{'':12s}max |f(G2) - f(Iberian units)| r 80.2-{A.to:g} {mx:5.2f} Hz; first back-swing "
           f"r 80.4-80.75 max export CAT-FR {vic:5.0f} / N-FR {hen:5.0f} MW (report Vic +2,180, Hernani + Arkale +2,600)")
     FIG.append((nm, T, np.array([o[1].get(G2, np.nan) for o in out]), fib, np.array([o[2]["CAT"] for o in out]), max(np.nanmax(np.abs(ag)), np.nanmax(np.abs(a3)))))

@@ -15488,3 +15488,28 @@ G2 / G3 rotor angle vs G1, max (base r1a 1,096 / 1,074 deg):
 v18g2c_n16_24c base (`--work C:/PSCAD_work/v18g2c_n16_24`): 973 deg; realistic stack 263 / 286 (one slip, just past 180);
 turbine cut r 80.3 in step (89 / 78). Reading: every plausible local voltage / timing lever helps a little; stacked they bring
 Catalonia to the edge (one slip) but not in step. No single missing effect explains the report in this equivalent.
+
+### 120. Event mistimings vs the report; the r 80.09 stage-2 burst; fullnet validated in PSCAD (2026-12-05, agent: claude-main)
+Owner: check every model-vs-report mistiming; would bringing one in sync keep Catalonia?
+- **Timings, r1a vs report** (Table 3-3, SOURCES sec 12): Granada 55.02 / 57.22; named relays late by 0.4-1.6 s: 4a 77.74 /
+  76.44, 4b 77.95 / 76.82, 5b1 78.11 / 77.52, Sevilla 79.34 / 77.78, Segovia 79.04 / 77.94, Caceres 79.12 / 78.41, Cadiz
+  79.49 / 78.68, Malaga 79.39 / 78.85, Cuenca 79.35 / 78.95; pumps 13a / 13b 80.23-80.27 (report staged 80.13-80.51); Morocco
+  80.23 / 80.229; France 81.50 / 81.41-81.54.
+- **RES loss** (RES_Plant P from VD ID, RESMAP_CALLS): lost since r 76.2: 2.1 GW at 79.0, 5.5 GW at 79.6, then **+5.0 GW at
+  r 80.08-80.10** (stage 2, 55 % of A4_SCE, A2_BAD, A8_PTS, A3_CAC in 20 ms) -> 10.4 GW at 80.15. Report: ~4.75 GW accumulated
+  at 79.7 (incl. 12:32 events), >= 5.75 GW at 80.56 ([FR] p.133), Fig 3-9 losses spread over 20.0-21.5. The stage-C fit
+  (sec 116-117) made the f crossings by this burst, standing in for the missing 5.4 GW back-swing export (Catalonia gone).
+- fullnet_swing options: rshift (named relays at report times), bshift / bspread / bfrz / bfrac (burst moved / spread / frozen /
+  share kept), pkeep, CE-slip check (CEW vs G1 rotor angle > 180 deg; without it a "fix" can just stop the Iberia-CE slip).
+  Results (G2 / G3 max deg; CE slip time): base 1,096 / 1,074, CE 80.62; burst 0.9 s later 523; burst earlier 1,346 (worse);
+  burst frozen -> **no CE slip** (465; with G3-no-PSS + embedded AVR + CAT load V^2: 22 / 28 but no CE slip: not the report);
+  burst share 0.2 / 0.35 / 0.5 / 0.7 -> 619 / 747 / 859 / 986 (CE slip 80.87-80.67); with the realistic stack 87 / 179 (no CE
+  slip) / 299 (CE 81.25) / 475; + corridors x0.5 / x0.3: 213 / 181 (no CE slip); CAT-FR x2 + corridors x0.5 + stack + share 0.5:
+  264 / 293 with CE slip 81.04. From r 77 with rshift: drift too large to judge (base 1,370).
+  Reading: in this equivalent the CE slip and the Catalan slip have the same trigger; whenever Iberia slips from CE, Catalonia
+  goes with CE; whenever Catalonia holds, Iberia stays with CE. The slip boundary lies inside Spain (CAT_S - ARA / VAL).
+- **PSCAD validation of fullnet_swing** (jobs_s118, night_s118.csv; rotor angle vs G1 from Wspd): tv803 max 92 / 114 deg in step
+  (offline 89 / 146), tv805 416 / 384 to r 81.4, one slip then resync (offline 473 / 466), r1a 847 / 809 (offline 1,096:
+  pessimistic). The offline model's lever predictions carry to PSCAD. tv803 (Catalonia in step): f < 49.5 / 49 / 48 at
+  80.13 / 80.58 / 81.35, BRKFR 81.39 (report 80.18 / 80.60 / 82.04 / 81.40), dcatmax 0.24 Hz; f < 48 early only because
+  2.7 GW of Catalan turbine power was cut (real G2 / G3 ran to 82.7 / 83.5).
