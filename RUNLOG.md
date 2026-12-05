@@ -15579,3 +15579,25 @@ the CAT split cost 3 nodes; 17 free ~ 5 buses; 49 / 64 pages), options A (cascad
 power-balance decomposition first), B (detailed Catalonia / NE, re-reduction + offline screening + one cold chain), C (G3 PSS off,
 embedded KA), D (RES FRT, definition change), E (documented turbine-cut emulation), recommended order, tool list, data the other
 agent needs (records are outside the repository).
+
+### 124. Data and tools for agents without PSCAD (2026-12-05, agent: claude-main)
+Owner: arm the next agent with all tools, data and a usage guide; update AGENTS.md.
+- New `iberia_eq/pscad/export_records.py`. Command:
+  `python iberia_eq\pscad\export_records.py --runs v18g2b v18g2c_npc v18g2c_npt4c v18g2c_tv803c v18g2c_tv805c v18g2c_n16_24c
+  v18g2c_e3cc v18g2c_rc1c v18g2c_rc6c v18g2c_r2dc (+ v18g2c_r1ac) --builds v18g2 v18g2c_r1a v18g2c_np v18g2c_npt4 v18g2c_tv803
+  v18g2c_tv805 v18g2c_n16_24 v18g2c_e3c v18g2c_rc1 v18g2c_rc6 v18g2c_r2d --pscx v18g2 v6j12cs --snap v18g2b:v18g2b.snp`
+  - Records: data/records/*.npz, all 764 channels float32, 17.7-17.8 MB per stage-C run, 41.9 MB for v18g2b (r 55-76);
+    210 MB total.
+  - Build files, the two cases and the snapshot: data/pscad_work, 15 MB.
+  - Every untracked build / run log in iberia_eq/pscad committed (3.3 MB): the tools read build_<run>.out and build_v18.log.
+- `legacy_out.py`:
+  - `WORK` = env PSCAD_WORK, else C:\PSCAD_work if present, else data/pscad_work.
+  - `load()` falls back to data/records/<run>.npz; PSCAD_RECORDS_ONLY=1 forces it.
+- slip_centre_op, res_budget, cmp_stage_runs and tie_flows read build files under WORK. fullnet_swing, fullnet_dyn and
+  relay_report_thr default `--work` to WORK/<run minus c|c1|c2>.
+- Check with PSCAD_RECORDS_ONLY=1 and PSCAD_WORK=data/pscad_work:
+  - `slip_check.py v18g2c_npc v18g2c_tv803c` -> 458 / 375 and 92 / 114 deg (as §120).
+  - `res_budget.py v18g2c_rc1c`, `cascade_events.py v18g2c_npc --tw 1 --prefix v18g2b` (79.94 / 80.71 / 84.25) and
+    `fullnet_swing.py v18g2c_npc --var t803:tvc=80.3` all run.
+- New `iberia_eq/pscad/TOOLS_GUIDE.md` (data, paths, every tool with a command, local PSCAD setup, traps). AGENTS.md: table
+  rows for the new folders / documents and §6 "Working without PSCAD". CATALONIA_OPTIONS.md §8 updated.

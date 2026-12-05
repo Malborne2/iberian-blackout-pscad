@@ -22,7 +22,7 @@ Then: CE EMFs advanced by d (0 .. 180 deg in steps) with every Iberian source fi
 import argparse, json, os, re, sys
 import numpy as np, pandapower as pp
 HERE = os.path.dirname(os.path.abspath(__file__)); IEQ = os.path.dirname(HERE); sys.path.insert(0, HERE)
-from legacy_out import load
+from legacy_out import load, WORK
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--at", type=float, default=79.9); ap.add_argument("--xd", type=float, default=0.3)
 ap.add_argument("--var", nargs="*", default=[]); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--lf2", action="store_true", help="sec 118: built load law, RES Q sign, plant identity by CALL order, centred phasors"); ap.add_argument("--ref"); ap.add_argument("--attrib", type=float, help="r of the reference state for the source-group attribution"); ap.add_argument("--ref-work"); ap.add_argument("--work", help="PSCAD work folder (default C:\\PSCAD_work\\<run minus stage suffix>)")
@@ -93,7 +93,7 @@ def map_calls(work):
         calls.append((d, float(v[o]), float(v[o + 5]), float(v[o + 8])))     # Sbase, P0, Ph0
     assert len(order) == len(calls), f"{len(order)} instances in the map, {len(calls)} calls"
     return order, calls
-work = A.work or os.path.join(r"C:\PSCAD_work", re.sub(r"(c|c1|c2)$", "", A.run))
+work = A.work or os.path.join(WORK, re.sub(r"(c|c1|c2)$", "", A.run))
 order, calls = map_calls(work)
 LF = json.load(open(os.path.join(HERE, "catsplit_lf.json"), encoding="utf-8"))
 GBUS = {660.0: "G1 Almaraz II term", 1045.0: "G2 Cat nuclear A term", 1692.0: "G3 Cat nuclear B term", 570.0: "G4 N thermal term",
@@ -114,7 +114,7 @@ for i, (d, sb, p0, ph0) in zip(order, calls):
         sys.exit(f"{i}: pre-event POUT {c[i + ':POUT'][pre].mean():.3f} vs P0/Sbase {p0 / sb:.3f}: run is not the latest build of {work}")
 if late:                                                         # c2 run: every unit's POUT at the restart must equal the same
     if not A.ref: sys.exit("a run starting after r 76 needs --ref <its c1 run> (identity cross-check at the restart)")
-    rw = A.ref_work or os.path.join(r"C:\PSCAD_work", re.sub(r"(c|c1|c2)$", "", A.ref))
+    rw = A.ref_work or os.path.join(WORK, re.sub(r"(c|c1|c2)$", "", A.ref))
     tr_, cr = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.ref), "v2"); rr = tr_ - A.t0
     ro, rc = map_calls(rw); RU = {(d, p0, ubus(d, p0, ph0)): i for i, (d, sb, p0, ph0) in zip(ro, rc)}
     w0, w1 = r[0] + 0.005, min(r[0] + 0.04, rr[-1])              # overlap with the c1 run (c1 runs to its snapshot + 0.05 s)

@@ -7,7 +7,7 @@ report: data/targets_fig3-7a.csv cum_imbalance_MW (Fig 3-7a; its value at r 76.2
 import argparse, csv, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from legacy_out import load
+from legacy_out import load, WORK
 ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); A = ap.parse_args()
 rows = list(csv.DictReader(open(os.path.join(HERE, "..", "..", "data", "targets_fig3-7a.csv"), encoding="utf-8")))
 cols = list(rows[0].keys()); tk = "r_s" if "r_s" in cols else cols[0]
@@ -18,7 +18,7 @@ rep0 = np.interp(76.2, RT, RI)
 print("r      | report " + " ".join(f"{a:>10s}" for a in A.runs))
 res = {}
 for run in A.runs:
-    work = os.path.join(r"C:\PSCAD_work", re.sub(r"c$", "", run), "v2.gf81_x86")
+    work = os.path.join(WORK, re.sub(r"c$", "", run), "v2.gf81_x86")
     mp = open(os.path.join(work, "v2.map"), encoding="latin-1").read(); order = []
     for x in re.findall(r'Path="Main.0..(RES_Plant.\d+.):', mp):
         if x not in order: order.append(x)

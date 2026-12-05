@@ -9,8 +9,21 @@ import glob, os, re, sys
 import numpy as np
 import xml.etree.ElementTree as ET
 
+# S31 sec 124: the PSCAD work root. PSCAD_WORK (env) wins; else C:\PSCAD_work if it exists (the owner's machine); else the
+# repository mirror data/pscad_work (build files exported by export_records.py). Run records missing on disk are read from
+# data/records/<run>.npz (export_records.py), so every analysis tool works without PSCAD. PSCAD_RECORDS_ONLY=1 forces the
+# exported records (to test a setup without PSCAD).
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+WORK = os.environ.get("PSCAD_WORK") or (r"C:\PSCAD_work" if os.path.isdir(r"C:\PSCAD_work") else os.path.join(REPO, "data", "pscad_work"))
+RECORDS = os.path.join(REPO, "data", "records")
+
 
 def load(folder, case):
+    if os.environ.get("PSCAD_RECORDS_ONLY") or not os.path.exists(os.path.join(folder, f"{case}.infx")):   # sec 124: exported record
+        npz = os.path.join(RECORDS, os.path.basename(os.path.normpath(folder)) + ".npz")
+        if os.path.exists(npz):
+            d = np.load(npz, allow_pickle=False)
+            return d["t"].astype(float), {n: d["data"][k].astype(float) for k, n in enumerate(d["names"])}
     root = ET.parse(os.path.join(folder, f"{case}.infx")).getroot()
     names = []
     for a in root.iter("Analog"):

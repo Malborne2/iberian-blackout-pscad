@@ -1,0 +1,216 @@
+work: C:\PSCAD_work\v19b
+start: 1796311662
+Advanced 14335 -> 14335 (remove_time_offset on)
+stage: launch (limit 300 s)
+PSCAD ip_address: 127.0.0.1
+stage: load (limit 300 s)
+SnapAbs 12
+run parameters: {'time_duration': 12.05, 'time_step': 20.0, 'sample_step': 1000.0, 'PlotType': 'OUT', 'StartType': 'STANDARD', 'SnapType': 'ONLY_ONCE', 'SnapTime': 12.0, 'snapshot_filename': 'v19ba.snp'}
+stage: build (limit 900 s)
+build warning x4: A previous declaration 'B_MAD' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_N' as a bus exists. This signal at this point will be bound to the bus.
+build warning x5: A previous declaration 'B_VAL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CAC' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_PT_S' as a bus exists. This signal at this point will be bound to the bus.
+build warning x5: A previous declaration 'B_WAN' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CYL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_PT_N' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_SCE' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_FR' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_NW' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_SE' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_MA_B' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_MA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_BAD_TS' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_WAN_TS' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_CYL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_ARA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_PT' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_Morocco_term' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_ARA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_BAD' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CAT' as a bus exists. This signal at this point will be bound to the bus.
+build warning x1: A previous declaration 'B_GRA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x55: Signal 'ZERO' type conversion may lose accuracy at connection 'R'
+build warning x2: Signal 'L2N' type conversion may lose accuracy at connection 'nhold1'
+build warning x2: Signal 'L2Q' type conversion may lose accuracy at connection 'nhold1'
+build warning x2: Signal 'ExInit' type conversion may lose accuracy at connection 'nhold1'
+build warning x1: Signal 'RQ' type conversion may lose accuracy at connection 'R'
+build warning x2: Signal 'S2M' type conversion may lose accuracy
+build warning x2: Signal 'L2N' type conversion may lose accuracy
+build warning x2: Signal 'ExInit' type conversion may lose accuracy
+build warning x1: Signal 'ONE' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_43' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_47' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_39' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'g2' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g6' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g4' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g5' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g3' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g1' type conversion may lose accuracy at connection 'APUL'
+build warning x1: In 'Main.f' at Line '7477':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_NW = VF_NW**-4.0
+                            1
+build warning x1: In 'Main.f' at Line '7519':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_N = VF_N**-4.0
+                          1
+build warning x1: In 'Main.f' at Line '7573':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_PT_N = VF_PT_N**-4.0
+                                1
+build warning x1: In 'Main.f' at Line '7631':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CYL = VF_CYL**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '7685':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_ARA = VF_ARA**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '7751':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CAT = VF_CAT**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '7822':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CAC = VF_CAC**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '7860':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_MAD = VF_MAD**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '7898':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_VAL = VF_VAL**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '7940':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_PT_S = VF_PT_S**-4.0
+                                1
+build warning x1: In 'Main.f' at Line '7978':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_BAD = VF_BAD**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8028':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_SCE = VF_SCE**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8066':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_SE = VF_SE**-4.0
+                            1
+build warning x1: In 'Main.f' at Line '8108':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_WAN = VF_WAN**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8166':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_GRA = VF_GRA**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8211':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_MA = VF_MA**-4.0
+                            1
+stage: rebuild + solver start (limit 600 s)
+solver: pinned 31164 mask 1 prio High
+ gui 34752 mask 16776960 after 4 s
+solver writing after 10 s (t = 0.030 s)
+health: t = 0.24 s, machine frequency spread 0.0 mHz
+[   61 s wall] simulated 0.24 s
+health: t = 0.48 s, machine frequency spread 0.0 mHz
+health: t = 0.73 s, machine frequency spread 0.0 mHz
+health: t = 1.01 s, machine frequency spread 0.0 mHz
+[  246 s wall] simulated 1.01 s
+health: t = 1.29 s, machine frequency spread 0.0 mHz
+health: t = 1.58 s, machine frequency spread 0.0 mHz
+health: t = 1.82 s, machine frequency spread 0.0 mHz
+health: t = 2.11 s, machine frequency spread 0.0 mHz
+[  482 s wall] simulated 2.11 s
+health: t = 2.40 s, machine frequency spread 0.0 mHz
+health: t = 2.67 s, machine frequency spread 0.0 mHz
+health: t = 2.96 s, machine frequency spread 0.0 mHz
+health: t = 3.25 s, machine frequency spread 0.0 mHz
+[  726 s wall] simulated 3.25 s
+health: t = 3.53 s, machine frequency spread 0.0 mHz
+health: t = 3.84 s, machine frequency spread 0.0 mHz
+health: t = 4.13 s, machine frequency spread 0.0 mHz
+[  909 s wall] simulated 4.13 s
+health: t = 4.41 s, machine frequency spread 0.0 mHz
+health: t = 4.65 s, machine frequency spread 0.0 mHz
+balance at t = 4.89 s (pre-release, 19 units): 1 gross, 0 small
+RUN FAILED: pre-release balance, gross start-up offset: Main(0)\SyncUnit(11) DVR +0.1437
+  error: The simulation process for 'v2' has stopped unexpectedly.
+Please review runtime messages for details.
+  warning x4: Outputs at the begining and at the end of ramp are the same.
+EMTDC OUTPUT (tail):
+3        7.4272266666666586E-002   4.0579833333333287E-002   1.1067199999999988        2.9708866666666636E-002  0.18260850000000001     
+   2.7667999999999973        7.4272266666666586E-002   4.0579833333333287E-002   1.1067199999999988        2.9708866666666636E-002  0.18260850000000001     
+Diode:      Safety off: SS#  1   Br# 1249
+GTO:        Safety off: SS#  1   Br# 1034
+Diode:      Safety off: SS#  1   Br# 1081
+Diode:      Safety off: SS#  1   Br#  919
+Diode:      Safety off: SS#  1   Br#  964
+Voltage chatter:        SS#  1 Node#  159
+Voltage chatter:        SS#  1 Node#  146
+Voltage chatter:        SS#  1 Node#  129
+Voltage chatter:        SS#  1 Node#  177
+Current chatter:        SS#  1   Br#  628
+Current chatter:        SS#  1   Br# 1171
+Voltage chatter:        SS#  1 Node#  161
+Current chatter:        SS#  1   Br#  601
+Voltage chatter:        SS#  1 Node#  178
+Current chatter:        SS#  1   Br#  989
+Voltage chatter:        SS#  1 Node#  152
+Voltage chatter:        SS#  1 Node#  121
+Current chatter:        SS#  1   Br# 1145
+Current chatter:        SS#  1   Br# 1146
+Current chatter:        SS#  1   Br#  629
+Voltage chatter:        SS#  1 Node#  153
+Diode:      Safety off: SS#  1   Br# 1204
+Voltage chatter:        SS#  1 Node#   29
+Current chatter:        SS#  1   Br#  983
+Diode:      Safety off: SS#  1   Br# 1120
+Current chatter:        SS#  1   Br# 1130
+Diode:      Safety off: SS#  1   Br# 1300
+Voltage chatter:        SS#  1 Node#  127
+Diode:      Safety off: SS#  1   Br# 1012
+Current chatter:        SS#  1   Br# 1262
+Current chatter:        SS#  1   Br# 1253
+Current chatter:        SS#  1   Br#  616
+Voltage chatter:        SS#  1 Node#  175
+Current chatter:        SS#  1   Br#  586
+Current chatter:        SS#  1   Br#  593
+Voltage chatter:        SS#  1 Node#  164
+Current chatter:        SS#  1   Br# 1151
+Voltage chatter:        SS#  1 Node#   28
+Current chatter:        SS#  1   Br# 1139
+Current chatter:        SS#  1   Br#  617
+Diode:      Safety off: SS#  1   Br#  871
+Diode:      Safety off: SS#  1   Br# 1093
+Voltage chatter:        SS#  1 Node#  156
+Voltage chatter:        SS#  1 Node#  148
+Current chatter:        SS#  1   Br#  598
+Voltage chatter:        SS#  1 Node#  149
+Diode:      Safety off: SS#  1   Br#  868
+Voltage chatter:        SS#  1 Node#  151
+Current chatter:        SS#  1   Br# 1127
+Voltage chatter:        SS#  1 Node#  169
+Voltage chatter:        SS#  1 Node#  158
+Current chatter:        SS#  1   Br#  602
+Current chatter:        SS#  1   Br#  603
+Current chatter:        SS#  1   Br#  588
+Diode:      Safety off: SS#  1   Br# 1255
+Current chatter:        SS#  1   Br#  914
+Current chatter:        SS#  1   Br# 1298
+Voltage chatter:        SS#  1 Node#  167
+Voltage chatter:        SS#  1 Node#  122
+Current chatter:        SS#  1   Br# 1313
+Current chatter:        SS#  1   Br# 1247
+Current chatter:        SS#  1   Br# 1265
+The simulation process for 'v2' has stopped unexpectedly.
+Please review runtime messages for details.
+
+outputs of the failed run copied to C:\PSCAD_work\v2_runs\v19ba
+stage: quit (limit 120 s)

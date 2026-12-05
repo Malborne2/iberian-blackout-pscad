@@ -1,0 +1,3 @@
+v18g2c_d140 cpu 2: 0 sets, ['cmp:170=140', 'cmp:90=90']
+v18g2c_d120 cpu 4: 0 sets, ['cmp:170=120', 'cmp:90=90']
+v18g2c_r120 cpu 6: 0 sets, ['cmp:170=170', 'cmp:90=120']

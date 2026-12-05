@@ -45,11 +45,13 @@ Criterion: speed of G2 minus the median speed of the other Iberian SyncUnits (pu
 import argparse, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", required=True)
+ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", help="build folder (default <PSCAD work root>/<run without its stage suffix>)")
 ap.add_argument("--from", dest="x0", type=float, default=79.6); ap.add_argument("--to", type=float, default=81.3)
 ap.add_argument("--var", nargs="*", default=[]); ap.add_argument("--dt", type=float, default=0.1, help="print step [s]")
 ap.add_argument("--quiet", action="store_true", help="levers: summary line only")
 ap.add_argument("--fig", help="sec 118: save a figure (G2 and Iberian speeds, CAT 400 kV) of the base vs PSCAD and each variant"); A = ap.parse_args()
+if not A.work:                                                   # sec 124: default build folder under the work root
+    from legacy_out import WORK as _W; A.work = os.path.join(_W, re.sub(r"(c|c1|c2)$", "", A.run))
 sys.argv = [sys.argv[0], A.run, "--work", A.work, "--at", str(A.x0), "--xd", "0.6"]
 import slip_centre_op as S
 S.RESMAP_CALLS = True; S.resmap(); S.centre_phasors(A.x0, A.to)                       # sec 118: centred 1 kHz phasors (resmap first: it reads r 76)

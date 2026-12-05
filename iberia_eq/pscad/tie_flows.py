@@ -12,12 +12,12 @@ Report [FR] Fig 3-15 p.136 (read off the figure, +/- 100 MW): Vic-Baixas -650 MW
 import argparse, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from legacy_out import load
+from legacy_out import load, WORK
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--from", dest="a", type=float, default=76.0)
 ap.add_argument("--to", type=float, default=81.6); ap.add_argument("--dt", type=float, default=0.1); ap.add_argument("--t0", type=float, default=12.0)
 ap.add_argument("--work", help="PSCAD case folder for the pi-section data (default C:\\PSCAD_work\\v18g2)"); A = ap.parse_args()
-bx = open(os.path.join(A.work or r"C:\PSCAD_work\v18g2", "v2.pscx"), encoding="utf-8").read()
+bx = open(os.path.join(A.work or os.path.join(WORK, "v18g2"), "v2.pscx"), encoding="utf-8").read()
 def zline(nm):
     b = [x for x in re.findall(r'<User [^>]*defn="master:pi_section".*?</User>', bx, flags=re.S) if f'<param name="Name" value="{nm}"' in x][0]
     V = dict(re.findall(r'<param name="(\w+)" value="([^"]*)"', b)); return float(V["Rp1"]) + 1j * 2 * np.pi * 50 * float(V["Lp1"])

@@ -1,0 +1,8 @@
+02:37:06 variant v20xg2 of v20x from b2 (C:\PSCAD_work\v2_runs\v20xb1\v20xb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0515']
+02:37:06 set RES_Plant|Sbase=394.44|Vt1=1.0515:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0515'}
+
+02:37:06 launched v20xg2b (attempt 1): --from C:\PSCAD_work\v2_runs\v20xb1\v20xb1.snp --dur 88.05 --snap 88.0
+02:42:08 launched v20xg2b (attempt 2): --from C:\PSCAD_work\v2_runs\v20xb1\v20xb1.snp --dur 88.05 --snap 88.0
+03:36:56 v20xg2b done
+03:36:56 v20xg2: b2 done

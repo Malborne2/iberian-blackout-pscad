@@ -21,10 +21,12 @@ G2 / G3 rotor angle vs G1 (> 180 deg = Catalonia slips), RES / pump / Morocco / 
 import argparse, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", required=True)
+ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", help="build folder (default <PSCAD work root>/<run without its stage suffix>)")
 ap.add_argument("--from", dest="x0", type=float, default=76.1); ap.add_argument("--to", type=float, default=81.4)
 ap.add_argument("--spec"); ap.add_argument("--name"); ap.add_argument("--pre-from", default="v18"); ap.add_argument("--cmp")
 ap.add_argument("--var", nargs="*", default=[]); ap.add_argument("--events", action="store_true"); ap.add_argument("--vtrace", action="store_true"); A = ap.parse_args()
+if not A.work:                                                   # sec 124: default build folder under the work root
+    from legacy_out import WORK as _W; A.work = os.path.join(_W, re.sub(r"(c|c1|c2)$", "", A.run))
 sys.argv = [sys.argv[0], A.run, "--work", A.work, "--at", str(A.x0), "--xd", "0.6"]
 import slip_centre_op as S
 from legacy_out import load

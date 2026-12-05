@@ -1,0 +1,10 @@
+18:04:36 variant v18g2c_d140 of v18g2 from c (C:\PSCAD_work\v2_runs\v18g2b\v18g2b.snp); sets: []
+18:04:36 live cmp:170=140:
+C:\PSCAD_work\v18g2c_d140\v2.pscx: master:compare X 170 -> 140 on 2
+
+18:04:36 live cmp:90=90:
+C:\PSCAD_work\v18g2c_d140\v2.pscx: master:compare X 90 -> 90 on 2
+
+18:04:36 launched v18g2c_d140c (attempt 1): --from C:\PSCAD_work\v2_runs\v18g2b\v18g2b.snp --dur 96.5
+18:34:29 v18g2c_d140c done
+18:34:29 v18g2c_d140: c done

@@ -1,0 +1,22 @@
+21:34:35 variant v18g2c_sp05 of v18g2 from c (C:\PSCAD_work\v2_runs\v18g2b\v18g2b.snp); sets: ['RES_Plant|Sbase=1536.67|Tt2=0.6', 'RES_Plant|Sbase=3988.89|Tt2=0.9', 'RES_Plant|Sbase=1421.11|Tt2=1.2', 'RES_Plant|Sbase=1541.67|Tt2=1.5', 'RES_Plant|Sbase=2978.89|Tt2=1.8', 'RES_Plant|Sbase=1497.78|Tt2=2.1']
+21:34:35 set RES_Plant|Sbase=1536.67|Tt2=0.6:
+RES_Plant: 1 instance(s) matching {'Sbase': '1536.67'} set {'Tt2': '0.6'}
+
+21:34:36 set RES_Plant|Sbase=3988.89|Tt2=0.9:
+RES_Plant: 1 instance(s) matching {'Sbase': '3988.89'} set {'Tt2': '0.9'}
+
+21:34:36 set RES_Plant|Sbase=1421.11|Tt2=1.2:
+RES_Plant: 1 instance(s) matching {'Sbase': '1421.11'} set {'Tt2': '1.2'}
+
+21:34:36 set RES_Plant|Sbase=1541.67|Tt2=1.5:
+RES_Plant: 1 instance(s) matching {'Sbase': '1541.67'} set {'Tt2': '1.5'}
+
+21:34:36 set RES_Plant|Sbase=2978.89|Tt2=1.8:
+RES_Plant: 1 instance(s) matching {'Sbase': '2978.89'} set {'Tt2': '1.8'}
+
+21:34:36 set RES_Plant|Sbase=1497.78|Tt2=2.1:
+RES_Plant: 1 instance(s) matching {'Sbase': '1497.78'} set {'Tt2': '2.1'}
+
+21:34:36 launched v18g2c_sp05c (attempt 1): --from C:\PSCAD_work\v2_runs\v18g2b\v18g2b.snp --dur 96.5
+22:05:12 v18g2c_sp05c done
+22:05:12 v18g2c_sp05: c done

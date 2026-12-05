@@ -6,3 +6,6 @@ v18g2c_k3 cpu 4: 11 sets, []
 v18g2c_k4 cpu 5: 12 sets, []
 v18g2c_k5 cpu 6: 12 sets, []
 09:03:08 k batch done
+v18g2c_t815 cpu 0: 13 sets, []
+v18g2c_t819 cpu 1: 13 sets, []
+v18g2c_t815n cpu 2: 12 sets, []

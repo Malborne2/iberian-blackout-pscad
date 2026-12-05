@@ -140,14 +140,11 @@ just past one pole slip. Topology changes at the border give at most 10 %.
 | `cat_split_fig.py` | f(CAT) vs f(MAD) figure |
 | `make_stagec.py` | new keys `pss=`, `rvt=` |
 
-## 8. What the next agent needs (no PSCAD on its side)
-- Records are **not** in the repo: run folders `C:\PSCAD_work\v2_runs\<run>` (~0.17 GB each) and build folders
-  `C:\PSCAD_work\<run>\v2.gf81_x86` (Main.f, v2.map) are on the owner's machine.
-- The offline tools need, per run: the record and its build's Main.f / v2.map.
-- Minimum set: v18g2c_r1ac, v18g2c_npc, v18g2c_tv803c, v18g2c_n16_24c, v18g2c_rc1c, and the build folders v18g2c_r1a,
-  v18g2c_np, v18g2c_n16_24. The owner can export them (zip, ~1.5 GB, or a channel subset to .npz, ~30 MB per run) to a shared
-  location.
-- Without records, Option A's power-balance decomposition and Option B's re-reduction (OSM data + `reduce_fullnet.py`) can
-  still be prepared as code.
-- Rules: AGENTS.md (branch `agent/<name>/<topic>`, signed RUNLOG entries, SOURCES before numbers, no AI attribution in commits).
-  PSCAD pre-flight (snap_gate, lever on the active path, written prediction): RUNLOG §113.
+## 8. Data and tools for the next agent (updated, RUNLOG §124)
+- **Exported to the repository:** `data/records/*.npz` (r1a, np, npt4, tv803, tv805, n16_24, e3c, r2d, rc1, rc6 and the
+  r 55–76 prefix v18g2b; all channels), `data/pscad_work/` (their build files, the v18g2 and v6j12cs cases, the stage-C
+  snapshot v18g2b.snp), and every build log.
+- All tools fall back to these automatically when `C:\PSCAD_work` is absent.
+- How to use each tool, and how to run PSCAD locally from these files: `iberia_eq/pscad/TOOLS_GUIDE.md`.
+- Rules: AGENTS.md (§6 covers working without PSCAD; branch `agent/<name>/<topic>`, signed RUNLOG entries, SOURCES before
+  numbers, no AI attribution in commits). PSCAD pre-flight: RUNLOG §113.

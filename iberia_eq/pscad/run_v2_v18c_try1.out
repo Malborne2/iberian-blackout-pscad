@@ -1,0 +1,5 @@
+work: C:\PSCAD_work\v18
+start: 1796307803
+Advanced 14303 -> 14303 (remove_time_offset off: time continues from the snapshot)
+stage: launch (limit 300 s)
+RUN FAILED: stage 'launch' took more than 300 s (hung launch / dialog / solver not starting)

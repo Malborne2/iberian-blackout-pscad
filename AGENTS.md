@@ -18,6 +18,10 @@ your first change; follow it on every change.
 | `EXECUTOR_PROMPT.md` | **frozen**, do not edit | nobody |
 | `Resources/` | reference documents | owner |
 | `notes/` | text extracts of the references | anyone |
+| `iberia_eq/CATALONIA_OPTIONS.md` | the open Catalonia problem: evidence, rejected levers, node budget, options A–E | anyone; outcomes go in RUNLOG |
+| `iberia_eq/pscad/TOOLS_GUIDE.md` | how to use every analysis / offline / run tool, with and without PSCAD | anyone who adds a tool |
+| `data/records/` | exported PSCAD run records (`<run>.npz`, all channels) for offline work | `export_records.py` |
+| `data/pscad_work/` | exported build files (`Main.f`, `v2.map`, module code), the current case `.pscx` and the stage-C snapshot | `export_records.py` |
 
 **Authority of sources:** the ENTSO-E *Final Report* (`Resources/Final Report …pdf`, code [FR]) is the reference. The
 Spanish committee report [CA] and the papers are supplementary (SOURCES.md §12). Never put a number in a model
@@ -89,3 +93,24 @@ Who did what is recorded only in the signed RUNLOG entries.
 The working PSCAD cases (`C:\PSCAD_work\s25 … s28`, snapshots `.snp`, outputs `.psout`) are **outside** this
 repository on the owner's machine. Copies of the reference cases live under `stage*/`. When you build a new case
 from a committed script, commit the script and the resulting `.pscx` (not the build folder) and record the path.
+
+The current v2 cases live in `C:\PSCAD_work\<case>` and their run records in `C:\PSCAD_work\v2_runs\<run>` (owner's machine).
+
+## 6. Working without PSCAD (or before you have it set up)
+
+- The key runs are exported to the repository (`data/records`, `data/pscad_work`). Every analysis and offline tool in
+  `iberia_eq/pscad` reads them automatically when `C:\PSCAD_work` is absent:
+  - `legacy_out.WORK` = env `PSCAD_WORK`, else `C:\PSCAD_work`, else `data/pscad_work`;
+  - records fall back to `data/records/<run>.npz`;
+  - `PSCAD_RECORDS_ONLY=1` forces the exported data.
+- Read `iberia_eq/pscad/TOOLS_GUIDE.md` first. Check your setup with
+  `python iberia_eq\pscad\slip_check.py v18g2c_npc v18g2c_tv803c`; the expected output is in the guide.
+- To run PSCAD yourself: install PSCAD 5.1 (Educational licence limits: 200 nodes, 64 pages) and `mhi.pscad`. Copy the case
+  and snapshot from `data/pscad_work` into `C:\PSCAD_work` as the guide says, then use `make_stagec.py` / `queue_runner.py`.
+  Same pre-flight rules (RUNLOG §113) and at most 7 parallel runs.
+- When the owner's machine produces a run others need: `python iberia_eq\pscad\export_records.py --runs <run> --builds <work>`.
+  Commit the `.npz` (keep each file under 50 MB; GitHub refuses 100 MB), the build files and the `build_<run>.*` logs.
+  Record this in RUNLOG.
+- Offline results must still be validated in PSCAD before they count (owner rule: twin and offline results must carry to
+  PSCAD). `fullnet_swing.py` is validated for lever screening (RUNLOG §120). `fullnet_dyn.py` is **not** valid for changed RES
+  cascades (§121).
