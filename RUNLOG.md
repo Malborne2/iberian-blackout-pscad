@@ -15571,3 +15571,11 @@ Owner: run the cascade redesign in PSCAD and screen topology offline in parallel
   p.133 "at least"); r1a 0.05 / 0.68 / 2.1 / 5.5 (10.6 at 80.5); rc1 -0.05 / 5.4 / 10.5 / 10.4. The aggregate stages (fitted in
   sec 116 around late named relays) fire 3x too early once the relays move to report times. The model needs about twice the
   report's loss for the report's frequency path; inertia is not why (model Iberian H S 117.9 GWs, [FR] Table 2-4 KE 119,474 MWs).
+
+### 123. Handover plan: Catalonia options (2026-12-05, agent: claude-main)
+Owner: no new runs; compile the state and all options for another agent (no PSCAD on its side). Written
+`iberia_eq/CATALONIA_OPTIONS.md`: problem, validated findings (§118-§122), rejected levers, node budget (v17g 180 / v18 183 of 200;
+the CAT split cost 3 nodes; 17 free ~ 5 buses; 49 / 64 pages), options A (cascade recalibration to the report loss budget, offline
+power-balance decomposition first), B (detailed Catalonia / NE, re-reduction + offline screening + one cold chain), C (G3 PSS off,
+embedded KA), D (RES FRT, definition change), E (documented turbine-cut emulation), recommended order, tool list, data the other
+agent needs (records are outside the repository).
