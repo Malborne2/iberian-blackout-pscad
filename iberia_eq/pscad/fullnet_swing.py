@@ -8,6 +8,10 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         ldz (1: loads constant Z), qcat (Mvar shunt at CAT)            (slip_centre_op.state)
         pa (Spanish load P exponent, built 0.8), vfmin (its low-voltage clamp, built 0.5), lcat (1: only CAT / CAT-S)
         hc / ec  H / EMF scale of the Catalan units (G2, G3, E3-CAT); hib  H scale of all other Iberian units
+        eavr (embedded E3-CAT / E3-VAL get an AVR: field forcing dE/dt = min(fmax 0.3 pu/s, eavr (1 - V)); eall 1: all E1-E3);
+        fx (same extra forcing on G2 / G3, beyond the replayed PSCAD AVR)
+        rtr / rset (r: RES plants at the rset bus group trip: 1 ARA, 2 ARA+VAL, 3 ARA+VAL+CYL, 4 VAL)
+        pkeep (r: Ebro / Duero pumps stay online until this time; report 13a / 13b staged 12:33:20.13-20.51)
         g3e (G3 EMF magnitude = G2's x g3e: G3 without the VREF run-down of its Q-hold loop, sec 118)
         efix (1: every EMF magnitude held at its start value; default: replayed from the record = excitation as in PSCAD)
         tve (r: E3-CAT turbine power removed for good at this time)
@@ -50,6 +54,8 @@ HS = [(float(v[(o := 0 if d == "SyncUnit" else 1) + 4]), float(v[o])) for d, a i
       for v in [[x.strip() for x in a.split(",")]]]
 UH = {i: hs for i, hs in zip(S.order, HS)}
 CATB = ("G2 Cat nuclear A term", "G3 Cat nuclear B term", "CAT"); NUC = CATB[:2]
+PK = ("PS-ARA", "PS-CYL")
+RTB = {1: ("ARA",), 2: ("ARA", "VAL"), 3: ("ARA", "VAL", "CYL"), 4: ("VAL",)}   # rtr / rset: RES plant buses tripped                                        # Ebro / Duero pump motors
 EMB = (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0)              # embedded units E1-E3 (P0), as make_stagec 'emb'
 UB = {i: b for i, d, p0, sb, b in S.units}; UP = {i: p0 for i, d, p0, sb, b in S.units}
 k0, k1 = int(np.searchsorted(S.r, A.x0)), int(np.searchsorted(S.r, A.to))
@@ -73,12 +79,18 @@ def sim(var):
     var = dict(var, mz=1.0, lf2=1.0); S.k = k0; S.A.xd = var.get("xd", 0.6); Bc = S.build(var); Bo = None
     if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
-    dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
+    last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     for kk in range(k0, k1):
         kmx = int(np.searchsorted(S.r, var["tma"])) if var.get("tma") else kma   # option tma: Morocco tie opening time (r)
         B = Bo if (Bo is not None and kk >= kmx) else Bc
         net, BI, Ya, idx, ice, iib, ires, Vm, src, nres, rsrc = S.state(var, B, kk, vload=vmod); ids = list(S.state.ids)
         inj = np.zeros(len(Ya), complex); ys = {}
+        for n_, ((b_, E_, y_), i_) in enumerate(zip(src, ids)):     # option pkeep: Ebro / Duero pumps held online until r pkeep
+            if b_ not in PK: continue
+            if abs(S.ch(i_ + ":POUT", kk)) > 0.02 and i_ not in pmh: last[i_] = (E_, S.ch(i_ + ":TMECH", kk))
+            elif var.get("pkeep") and S.r[kk] < var["pkeep"] and i_ in last:
+                src[n_] = (b_, last[i_][0], y_); pmh[i_] = last[i_][1]
+            else: pmh.pop(i_, None)
         for (b, E, y), i in zip(src, ids):
             if i not in th:                                      # start state (or a unit coming back): recorded angle / speed
                 th[i] = np.angle(E); w[i] = S.c[i + ":Wspd"][kk] / W0; E0[i] = abs(E)
@@ -88,9 +100,14 @@ def sim(var):
             mag = E0[i] if var.get("efix") else abs(E) * (var.get("ec", 1.0) if b in CATB else 1.0)
             if var.get("g3e") and b == "G3 Cat nuclear B term":   # G3 EMF magnitude as G2's (x g3e): G3 without its VREF run-down
                 mag = abs(next(E_ for (b_, E_, y_) in src if b_ == "G2 Cat nuclear A term")) * var["g3e"]
+            if vmod and ((var.get("eavr") and UP[i] in EMB and (b in ("CAT", "VAL") or var.get("eall"))) or (var.get("fx") and b in NUC)):
+                g_ = var.get("eavr", 0.0) if UP[i] in EMB else var["fx"]   # field forcing: dE/dt = min(fmax, g (1 - V)), pu/s
+                dE[i] = dE.get(i, 0.0) + (S.r[kk + 1] - S.r[kk]) * min(var.get("fmax", 0.3), g_ * max(0.0, 1.0 - abs(vmod[b])))
+            mag += dE.get(i, 0.0)
             ys[i] = (b, y, mag * np.exp(1j * th[i])); inj[idx(b)] += y * ys[i][2]
         for (ri, rnm, rb, rS), (b, I) in zip(S.resmap(), rsrc):  # RES: current angle held against the model's local bus
             I = I * (np.exp(1j * (np.angle(vmod[b]) - np.angle(Vm[b]))) if vmod else 1.0)
+            if var.get("rtr") and S.r[kk] >= var["rtr"] and rb in RTB.get(int(var.get("rset", 1)), ()): I = 0.0 * I   # option: NE RES trip at r rtr
             if var.get("uvt") and vmod:                          # option: RES undervoltage trip (below the FRT curve), latched
                 if abs(vmod[b]) < var["uvt"]: ut[ri] = ut.get(ri, S.r[kk])
                 elif ri not in utrip: ut.pop(ri, None)
@@ -121,7 +138,7 @@ def sim(var):
         for i, (b, y, E) in ys.items():
             Pe = (E * np.conj(y * (E - V[idx(b)]))).real * SB / sb[i]
             if i not in dpm: dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0
-            Pm = S.ch(i + ":TMECH", kk) * w[i] + dpm[i]
+            Pm = (pmh[i] if i in pmh else S.ch(i + ":TMECH", kk)) * w[i] + dpm[i]
             if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
             if b == "CAT" and var.get("tve") and S.r[kk] >= var["tve"]: Pm = 0.0  # same for E3-CAT (embedded, P0 535)
             if b in NUC and (var.get("plu") or var.get("opc")):  # steam-valve closing of the Catalan nuclear turbines (sec 118)

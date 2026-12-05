@@ -15470,3 +15470,21 @@ Owner: think the whole picture through before more PSCAD iterations; find the re
 - **Consequences:** stage-C value sweeps cannot fix Catalonia (sec 117: 20 / 20 runs slip; offline: no value lever holds);
   path 2 (corridors x0.5) is dropped: the corrected model shows corridors alone do not keep Catalonia (cor05 / cor03 slip), so
   the v20x driver refit (sec 117) is not worth a chain.
+
+### 119. More plausible levers offline: none holds Catalonia (2026-12-05, agent: claude-main)
+Owner: no realistic fix yet (the G2 / G3 turbine cut at r 80.3 has no trigger); RES tripped and had no FRT (report: PF control,
+Nordex paper); try more plausible levers. `fullnet_swing.py` new options: eavr / eall (embedded units E3-CAT / E3-VAL or all
+E1-E3 get an AVR: field forcing dE/dt = min(fmax 0.3 pu/s, eavr (1 - V)); in PSCAD they run KA 2 = fixed field, a S30 damping
+[fit]; KA is FROZEN in the snapshot), fx (extra forcing on G2 / G3), pkeep (Ebro / Duero pumps held online; the model sheds each
+group at once at r 80.23 / 80.27, report 13a / 13b staged 20.13-20.51), rtr / rset (NE RES plants ARA / VAL / CYL tripped).
+Record check: of the generators only G3 runs its VREF down (PSS, sec 118); embedded VREF ~2.5 constant (fixed field).
+G2 / G3 rotor angle vs G1, max (base r1a 1,096 / 1,074 deg):
+| lever | max deg | | lever | max deg |
+|---|---|---|---|---|
+| eavr 5 (E3 CAT / VAL) | 1,067 | | pkeep 80.4 / 80.51 / 80.7 | 1,100 / 1,109 / 1,129 |
+| eavr 5 all E1-E3 | 1,155 | | NE RES trip ARA @80.2 / ARA+VAL @80.2 / +CYL @80.0 | 1,064 / 1,036 / 1,008 |
+| fx 5 (G2 / G3 forcing) | 688 | | G3 no PSS proxy (g3e) | 961 |
+| g3e + eavr + CAT load V^2 + fx | 517 | | + pkeep 80.51 | 271 / 302 |
+v18g2c_n16_24c base (`--work C:/PSCAD_work/v18g2c_n16_24`): 973 deg; realistic stack 263 / 286 (one slip, just past 180);
+turbine cut r 80.3 in step (89 / 78). Reading: every plausible local voltage / timing lever helps a little; stacked they bring
+Catalonia to the edge (one slip) but not in step. No single missing effect explains the report in this equivalent.
