@@ -1,0 +1,16 @@
+07:38:48 queue iberia_eq/pscad/jobs_s122.txt: 7 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+07:38:48 start RC1 cpu 0
+07:38:48 start RC2 cpu 1
+07:38:48 start RC3 cpu 2
+07:38:48 start RC4 cpu 3
+07:38:48 start RC5 cpu 4
+07:38:48 start RC6 cpu 5
+07:38:48 start RC7 cpu 6
+08:20:09 end   RC7 exit 0 (41 min)
+08:33:41 end   RC3 exit 0 (55 min)
+08:34:01 end   RC4 exit 0 (55 min)
+08:35:02 end   RC2 exit 0 (56 min)
+08:35:02 end   RC6 exit 0 (56 min)
+08:35:22 end   RC1 exit 0 (57 min)
+08:35:22 end   RC5 exit 0 (57 min)
+08:35:23 queue finished

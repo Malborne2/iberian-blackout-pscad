@@ -15561,3 +15561,13 @@ Owner: run the cascade redesign in PSCAD and screen topology offline in parallel
   | frsplit 2 + corridors x0.5 | 1,024 | 769 |
   CE slip kept in all (80.56-80.66). No border / hub topology keeps Catalonia: the 5-h topology chain is not justified by
   these. With sec 118-120 (corridors, ties, CE strength) the remaining lever is the cascade itself (the batch above).
+- **Batch result** (08:20-08:35, all exit 0; `python iberia_eq\pscad\slip_check.py v18g2c_rc1c .. v18g2c_rc7c`, new script: rotor
+  angles from Wspd, the fullnet criterion on the record): f < 49.5 at r 78.45-78.64 in all (report 80.18, r1a 80.16), f < 49
+  78.9-80.3, CE slip 79.94-81.05, France 79.77-80.35 (rc5 none); **Catalonia slips in all 7** (G2 / G3 to 54-56 Hz, E3-CAT to
+  64 Hz by r 82; `speed_split.py --units`). night_summary's dcatmax (0.13-0.41 Hz in rc4-rc6) is not valid here: it reads the CAT
+  bus PMU, which follows the collapsed bus, not the Catalan machines; use slip_check.py.
+- **Why everything is early:** new `iberia_eq/pscad/res_budget.py` (RES_Plant P lost since r 76.2 vs Fig 3-7a accumulated
+  imbalance, data/targets_fig3-7a.csv): report 0.58 / 1.65 / 2.85 / 3.82 GW at r 76.5 / 78.0 / 79.0 / 79.5 (lower bound, [FR]
+  p.133 "at least"); r1a 0.05 / 0.68 / 2.1 / 5.5 (10.6 at 80.5); rc1 -0.05 / 5.4 / 10.5 / 10.4. The aggregate stages (fitted in
+  sec 116 around late named relays) fire 3x too early once the relays move to report times. The model needs about twice the
+  report's loss for the report's frequency path; inertia is not why (model Iberian H S 117.9 GWs, [FR] Table 2-4 KE 119,474 MWs).
