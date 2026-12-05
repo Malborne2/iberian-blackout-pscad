@@ -1,0 +1,64 @@
+21:13:21 queue iberia_eq/pscad/jobs_s116.txt: 31 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+21:13:21 start P0
+21:13:21 start CH cpu 0
+21:13:21 start G_n10_26 cpu 1
+21:13:21 start G_n13_24 cpu 2
+21:13:21 start G_n13_26 cpu 3
+21:13:21 start G_n16_24 cpu 4
+21:13:21 start G_n16_26 cpu 5
+21:13:21 start G_n10_24k cpu 6
+21:13:41 end   P0 exit 0 (0 min)
+22:01:25 end   G_n10_24k exit 0 (48 min)
+22:01:25 start G_n10_26k cpu 6
+22:22:04 end   G_n13_24 exit 0 (69 min)
+22:22:04 end   G_n16_26 exit 0 (69 min)
+22:22:05 start G_n13_24k cpu 2
+22:22:05 start G_n13_26k cpu 5
+22:22:25 end   G_n10_26 exit 0 (69 min)
+22:22:25 start G_n16_24k cpu 1
+22:22:45 end   G_n13_26 exit 0 (69 min)
+22:22:47 start G_n16_26k cpu 3
+22:23:47 end   G_n16_24 exit 0 (70 min)
+22:45:50 end   G_n10_26k exit 0 (44 min)
+23:01:03 end   G_n13_26k exit 0 (39 min)
+23:16:55 end   G_n16_24k exit 0 (54 min)
+23:17:35 end   G_n13_24k exit 0 (56 min)
+23:17:35 end   G_n16_26k exit 0 (55 min)
+23:17:35 start PK1
+23:17:55 end   PK1 exit 0 (0 min)
+23:17:56 start R1a cpu 1
+23:17:56 start R1b cpu 2
+23:17:56 start R1c cpu 3
+23:17:56 start R1d cpu 4
+23:55:49 end   R1d exit 0 (38 min)
+00:09:21 end   R1c exit 0 (51 min)
+00:09:42 end   R1a exit 0 (52 min)
+00:10:02 end   R1b exit 0 (52 min)
+00:10:02 start PK2
+00:10:22 end   PK2 exit 0 (0 min)
+00:10:22 start R2a cpu 1
+00:10:22 start R2b cpu 2
+00:10:22 start R2c cpu 3
+00:10:22 start R2d cpu 4
+00:46:30 end   R2d exit 0 (36 min)
+01:02:43 end   R2a exit 0 (52 min)
+01:02:43 end   R2b exit 0 (52 min)
+01:02:43 end   R2c exit 0 (52 min)
+01:02:43 start PK3
+01:03:03 end   PK3 exit 0 (0 min)
+02:37:05 end   CH exit 0 (324 min)
+02:37:05 start B2X cpu 0
+03:37:05 end   B2X exit 0 (60 min)
+03:37:06 start X_b cpu 0
+03:37:06 start X_bk cpu 1
+03:37:06 start X_e3c cpu 2
+03:37:06 start X_bt1 cpu 3
+03:37:06 start X_bt2 cpu 4
+04:15:53 end   X_bt2 exit 0 (39 min)
+04:31:19 end   X_b exit 0 (54 min)
+04:33:21 end   X_e3c exit 0 (56 min)
+04:33:21 end   X_bt1 exit 0 (56 min)
+04:34:42 end   X_bk exit 0 (58 min)
+04:34:42 start FIN
+04:35:02 end   FIN exit 0 (0 min)
+04:35:02 queue finished

@@ -15385,3 +15385,21 @@ Expected timeline: grid ~2.2 h, r1 ~1.1 h, r2 ~1.1 h; chain a + b1 ~3.3 h, b2 ~1
   v18g2c_e3cc, v18g2c_e3cc1, v18g2c_k0c2 (offline-model references), v17gb, the small old settle folders, the running s116 runs;
   work folders s29, lt6, _old_cases, v6j12*, v17, v17g, v18, v18g2, v18g2c_e3c, v18g2c_k0. Free 36 -> 56 GB.
   Dashboard (run_dashboard.py) is up on the Tailscale address http://100.106.88.76:8765 and lists the 7 live runs.
+
+### 117. Overnight batch s116 results: timing fitted, Catalonia still slips; v20x cascade never starts (2026-12-05, agent: claude-main)
+Queue `jobs_s116.txt` ran 21:13 -> 04:35, every job exit 0 (log iberia_eq\pscad\jobs_s116.log; table night_s116_report.txt,
+night_s116.csv; `python iberia_eq\pscad\night_report.py`).
+- **Path 1 timing (v18g2, 20 stage-C runs):** best v18g2c_r1a (agg2 dV 24 / Tt2 1.6 s, agg3 Tt3 0.7 s, rest e3c): f < 49.5 / 49 /
+  48 at 80.12 / 80.70 / 82.43 (report 80.18 / 80.60 / 82.04), BRKFR 81.50 (81.40), Morocco BRKMA 80.23 (80.47). Next n16_24
+  (Tt3 1.0): 80.06 / 80.89 / 82.35, BRKFR 81.65. Longer Tt2 delays the crossings as predicted; Kiq 0 (k runs) delays the cascade
+  1-3 s (f < 49.5 at 80.7-83.1) and is out. Overlay figs/overlay_v18g2c_r1ac.png: frequency matches the report to r 82.
+- **Catalonia not fixed:** `speed_split.py` on a 0.25 s grid r 80.5-84: max |f(CAT) - f(MAD)| 4.2-6.1 Hz in all 20 runs; r1a pole
+  slips from r 80.6 (figs/catsplit_v18g2c_r1ac.png, new `cat_split_fig.py`), WAN 400 kV beats 420-500 kV. Stage-C values cannot
+  hold Catalonia (agrees with sec 115 swing model). **Scoring flaw:** the night score used f(CAT) - f(MAD) at r 82 only, which in
+  r1a falls on a slip-cycle zero (0.03 Hz). Fixed: night_summary.py now penalises dcatmax = max |dcat| over r 80.5-84 (0.25 s grid).
+- **Path 2 (corridor x0.5, v20x) gave no information:** chain + b2 + 5 stage-C runs ran, but the stage-B drivers never fired:
+  R2_Badajoz4a at r 84.33 (v18: 77.74), Spain 400 kV stays ~431-438 kV (report 446), RES lost flat 1100 MW, frequency flat, no
+  France swing (figs/overlay_v20xg2c_bt2c.png). Cause: the Badajoz / Segovia ... driver relays are absolute kV thresholds tuned on
+  v18; the corridor x0.5 case sits ~5 kV lower in the r 76-79 rise. Granada at r 55.02 is not the cause (v18g2 does the same, sec
+  110). Pre-flight miss: checked France flow and CAT voltage offline, not that the driver thresholds are reached in the new case.
+  v20x needs the driver thresholds (or its voltage rise) refitted before any stage-C run on it.
