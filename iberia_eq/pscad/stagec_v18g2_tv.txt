@@ -1,0 +1,11 @@
+# S31 sec 118: validation of the whole-network swing model (fullnet_swing.py) on a decisive lever, not a fix. r1a values plus
+# G2 / G3 turbine power removed for good (Ptrip = -P0 / Sbase) at r 80.3 / 80.5. Prediction (fullnet, r1a): tv803 in step (G2 / G3
+# rotor angle vs G1 max 89 / 146 deg), tv805 one pole slip then resynchronised (473 / 466 deg). snap_gate: Ttrip / Ptrip LIVE.
+v18g2c_tv803 | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.6 agg3=23.68:0.7 trip=1045/-0.8550,1692/-0.7890@80.3
+v18g2c_tv805 | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.6 agg3=23.68:0.7 trip=1045/-0.8550,1692/-0.7890@80.5
+# G3 without its PSS ([FR] p.~67 regional table: East nuclear 2,740 / 3,030 MW "NO PSS"; the G3 PSSK 25 was a damping [fit], S30
+# sec 26). Its speed-input PSS saturates at -0.1 VREF in the r 77-80 frequency decline: G3 absorbs ~0.33 pu as Catalonia sags.
+# Prediction: G3 Q ~ -0.05 pu at r 79.5 (r1a -0.33), CAT_S +10-20 kV at r 79.5-80; np alone still slips (fullnet proxy g3e),
+# npt4 (turbine power off at r 80.4) in step (proxy 110 / 119 deg), where r1a + r 80.4 alone slips (418 / 398 deg).
+v18g2c_np   | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.6 agg3=23.68:0.7 pss=1692:0
+v18g2c_npt4 | agg1=200:0.2000:2.947 agg2=24.00:0.5500:1.6 agg3=23.68:0.7 pss=1692:0 trip=1045/-0.8550,1692/-0.7890@80.4

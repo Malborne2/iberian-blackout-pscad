@@ -1,0 +1,199 @@
+r"""Whole-network driven swing model of the Iberia - CE slip (S31 sec 118): every synchronous machine swings, so Iberia's own
+motion answers a lever (catalonia_swing.py, sec 115, replays it). Seconds per variant, no PSCAD run.
+
+usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--from 79.6] [--to 81.3] [--var "name:key=val,.." ...]
+  keys: catfr / ccs / aracs / csval / arac / nfr / cew  line X scale (slip_centre_op.build)
+        hvdc (1: HVDC as VSC constant P, current-limited, [FR] p.136), hvq (capacitive current [Mvar at 1 pu] of AC voltage support
+        at the Spanish end, 405 kV set-point, full at 5 % below; a current injection, not a shunt)
+        ldz (1: loads constant Z), qcat (Mvar shunt at CAT)            (slip_centre_op.state)
+        pa (Spanish load P exponent, built 0.8), vfmin (its low-voltage clamp, built 0.5), lcat (1: only CAT / CAT-S)
+        hc / ec  H / EMF scale of the Catalan units (G2, G3, E3-CAT); hib  H scale of all other Iberian units
+        g3e (G3 EMF magnitude = G2's x g3e: G3 without the VREF run-down of its Q-hold loop, sec 118)
+        efix (1: every EMF magnitude held at its start value; default: replayed from the record = excitation as in PSCAD)
+        tve (r: E3-CAT turbine power removed for good at this time)
+        tma (r: Morocco tie opens at this time instead of the recorded BRKMA; the report: 80.47)
+        tvc (r: G2 / G3 turbine power removed for good at this time, as make_stagec trip=1045/-0.855,1692/-0.789@r)
+        plu (power-load unbalance trigger, pu: Pm - Pe above it), opc (over-speed trigger, pu speed, e.g. 1.03): the Catalan nuclear
+        turbines' steam valves close (time constant vtc 0.15 s) for vct 1.0 s (opc: while above), then reopen (vto 5 s);
+        [FR] p.175: the slip's swing closed the steam valves of Golfech twice within 1 s (over-speed protection)
+        emof (embedded units E1-E3 trip above this frequency [Hz] after emd 0.2 s: distribution interface protection)
+        uvt / uvd (RES plants trip, latched, when their bus V stays below uvt pu for uvd s (default 0.15): FRT-curve trips)
+        frt (RES dip support: reactive current frt x (0.9 - V) pu of the plant rating below 0.9 pu, |I| <= 1.1 pu; P.O. 12.3-style)
+        xd (machine reactance behind the EMF, default 0.6), D (damper torque, pu power per pu speed against the local bus
+        frequency, 20 ms filter; default 0), init (1: EMF angles adjusted at the start so that Pe = POUT; default 0),
+        pmfix (default 1: the start residual Pe - POUT of each unit is added to its Pm for the whole window, so the start
+        accelerations equal the recorded ones; the slip is an unstable trajectory and 0.05 pu residuals grow, sec 118)
+Model, every recorded sample (1 ms), slip_centre_op.state(mz=1): network as built (Morocco tie out once BRKMA opens), loads by
+the PSCAD law at the model voltage with the recorded shedding factor (M_ES x PVF, M_PT), every SyncUnit / PumpUnit (Iberian, CEW,
+CEE, Morocco) as an EMF behind xd 0.6 (sec 115 validation) whose magnitude is replayed from the record (P, Q, V at the unit) and
+whose angle follows the swing equation dw/dt = (Pm - Pe) / 2H (H, Sbase from the build's Main.f; Pm = recorded TMECH x speed:
+governors and turbine trips replayed); units the record shows off (|S| < 1e-3 pu) drop out. RES plants: recorded current
+magnitude, angle held against the model's local bus voltage (grid-following; trips replayed).
+Validation (no --var): unit speeds, 400 kV voltages and the tie flows CAT-FR (Vic) / N-FR against the PSCAD record.
+Criterion: speed of G2 minus the median speed of the other Iberian SyncUnits (pumps, CE, Morocco excluded) and the back-swing export through CAT-FR (report Vic +2,180 MW at r 80.55, [FR] Fig 3-15).
+"""
+import argparse, os, re, sys
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", required=True)
+ap.add_argument("--from", dest="x0", type=float, default=79.6); ap.add_argument("--to", type=float, default=81.3)
+ap.add_argument("--var", nargs="*", default=[]); ap.add_argument("--dt", type=float, default=0.1, help="print step [s]")
+ap.add_argument("--quiet", action="store_true", help="levers: summary line only")
+ap.add_argument("--fig", help="sec 118: save a figure (G2 and Iberian speeds, CAT 400 kV) of the base vs PSCAD and each variant"); A = ap.parse_args()
+sys.argv = [sys.argv[0], A.run, "--work", A.work, "--at", str(A.x0), "--xd", "0.6"]
+import slip_centre_op as S
+S.RESMAP_CALLS = True; S.resmap(); S.centre_phasors(A.x0, A.to)                       # sec 118: centred 1 kHz phasors (resmap first: it reads r 76)
+W0 = 2 * np.pi * 50; SB, VB = S.SB, S.VB
+# H and Sbase per instance from Main.f (map order = CALL order, as slip_centre_op.map_calls)
+bf = os.path.join(A.work, "v2.gf81_x86"); fsrc = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
+HS = [(float(v[(o := 0 if d == "SyncUnit" else 1) + 4]), float(v[o])) for d, a in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fsrc, flags=re.S)
+      for v in [[x.strip() for x in a.split(",")]]]
+UH = {i: hs for i, hs in zip(S.order, HS)}
+CATB = ("G2 Cat nuclear A term", "G3 Cat nuclear B term", "CAT"); NUC = CATB[:2]
+EMB = (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0)              # embedded units E1-E3 (P0), as make_stagec 'emb'
+UB = {i: b for i, d, p0, sb, b in S.units}; UP = {i: p0 for i, d, p0, sb, b in S.units}
+k0, k1 = int(np.searchsorted(S.r, A.x0)), int(np.searchsorted(S.r, A.to))
+kma = next((kk for kk in range(k0, k1) if S.c["BRKMA"][kk] > 0.5), None)
+
+def lines(net):
+    Z = {}
+    for _, ln in net.line.iterrows():
+        nm = ln["name"]
+        if nm in ("CAT-FR", "FR-N"):
+            zb = net.bus.vn_kv[ln.from_bus] ** 2 / SB
+            Z[nm] = ((ln.r_ohm_per_km + 1j * ln.x_ohm_per_km) * ln.length_km / ln.parallel / zb, net.bus.name[ln.from_bus], net.bus.name[ln.to_bus])
+    return Z
+def tie(Z, V):                                                   # MW, P > 0 = Spain -> France at the Spanish end
+    out = {}
+    for nm, (z, fb, tb) in Z.items():
+        sp, fr = (fb, tb) if tb == "FR" else (tb, fb); i = (V(sp) - V("FR")) / z; out[nm] = (V(sp) * np.conj(i)).real * SB
+    return out
+
+def sim(var):
+    var = dict(var, mz=1.0, lf2=1.0); S.k = k0; S.A.xd = var.get("xd", 0.6); Bc = S.build(var); Bo = None
+    if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
+    Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
+    dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
+    for kk in range(k0, k1):
+        kmx = int(np.searchsorted(S.r, var["tma"])) if var.get("tma") else kma   # option tma: Morocco tie opening time (r)
+        B = Bo if (Bo is not None and kk >= kmx) else Bc
+        net, BI, Ya, idx, ice, iib, ires, Vm, src, nres, rsrc = S.state(var, B, kk, vload=vmod); ids = list(S.state.ids)
+        inj = np.zeros(len(Ya), complex); ys = {}
+        for (b, E, y), i in zip(src, ids):
+            if i not in th:                                      # start state (or a unit coming back): recorded angle / speed
+                th[i] = np.angle(E); w[i] = S.c[i + ":Wspd"][kk] / W0; E0[i] = abs(E)
+                h, s_ = UH[i]; H[i] = h * (var.get("hc", 1.0) if b in CATB else var.get("hib", 1.0) if b not in ("CEW", "CEE") else 1.0); sb[i] = s_
+                if b in CATB: E0[i] *= var.get("ec", 1.0)
+            if i in off: Ya[idx(b), idx(b)] -= y; continue        # tripped embedded unit (interface protection): out of the network
+            mag = E0[i] if var.get("efix") else abs(E) * (var.get("ec", 1.0) if b in CATB else 1.0)
+            if var.get("g3e") and b == "G3 Cat nuclear B term":   # G3 EMF magnitude as G2's (x g3e): G3 without its VREF run-down
+                mag = abs(next(E_ for (b_, E_, y_) in src if b_ == "G2 Cat nuclear A term")) * var["g3e"]
+            ys[i] = (b, y, mag * np.exp(1j * th[i])); inj[idx(b)] += y * ys[i][2]
+        for (ri, rnm, rb, rS), (b, I) in zip(S.resmap(), rsrc):  # RES: current angle held against the model's local bus
+            I = I * (np.exp(1j * (np.angle(vmod[b]) - np.angle(Vm[b]))) if vmod else 1.0)
+            if var.get("uvt") and vmod:                          # option: RES undervoltage trip (below the FRT curve), latched
+                if abs(vmod[b]) < var["uvt"]: ut[ri] = ut.get(ri, S.r[kk])
+                elif ri not in utrip: ut.pop(ri, None)
+                if ri in ut and S.r[kk] - ut[ri] >= var.get("uvd", 0.15): utrip.add(ri)
+                if ri in utrip: I = 0.0 * I
+            if var.get("frt") and vmod:                          # option: grid-code dip support, Iq = frt (0.9 - V) pu, |I| <= 1.1
+                v_ = abs(vmod[b]); iq = var["frt"] * max(0.0, 0.9 - v_)
+                if iq > 0 and S.ch(ri + ":TRIP", kk) < 0.5:
+                    ip = abs(I) * SB / rS; iq = min(iq, np.sqrt(max(0.0, 1.1 ** 2 - ip ** 2)))
+                    I = I + 1j * iq * rS / SB * np.exp(1j * np.angle(vmod[b]))   # capacitive: leads V by 90 deg
+            inj[idx(b)] += I
+        if var.get("hvq") and vmod:                              # HVDC AC voltage support at Santa Llogaia (CAT), 405 kV set-point:
+            v_ = abs(vmod["CAT"]); iq = var["hvq"] / SB * min(1.0, max(0.0, (405.0 / 400.0 - v_) / 0.05))   # current, full 5 % below
+            inj[idx("CAT")] += 1j * iq * np.exp(1j * np.angle(vmod["CAT"]))
+        if kk == k0 and var.get("init", 0.0):                   # consistent start: EMF angles so that Pe = recorded POUT (the
+            for it in range(40):                                 # PMU / 20 ms means lag a moving system by 1-3 deg, sec 118)
+                V = np.linalg.solve(Ya, inj); dmax = 0.0
+                for i, (b, y, E) in ys.items():
+                    Pe = (E * np.conj(y * (E - V[idx(b)]))).real * SB / sb[i]
+                    d = 0.7 * (S.ch(i + ":POUT", kk) - Pe) * sb[i] / SB / max(abs(E) * abs(V[idx(b)]) * abs(y), 1e-6)
+                    th[i] += d; dmax = max(dmax, abs(d)); inj[idx(b)] += y * E * (np.exp(1j * d) - 1); ys[i] = (b, y, E * np.exp(1j * d))
+                if dmax < 1e-5: break
+            print(f"  start: EMF angles adjusted ({it + 1} iterations, last step {np.degrees(dmax):.4f} deg); shifts vs record [deg]: "
+                  + " ".join(f"{UB[i][:8]} {np.degrees(th[i] - np.angle(E_)):+.1f}" for (b_, E_, y_), i in zip(src, ids)))
+        V = np.linalg.solve(Ya, inj); Vb = lambda nm: V[idx(nm)]
+        vmod = {nm: V[idx(nm)] for nm in BI}
+        dt = S.r[kk + 1] - S.r[kk]
+        for i, (b, y, E) in ys.items():
+            Pe = (E * np.conj(y * (E - V[idx(b)]))).real * SB / sb[i]
+            if i not in dpm: dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0
+            Pm = S.ch(i + ":TMECH", kk) * w[i] + dpm[i]
+            if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
+            if b == "CAT" and var.get("tve") and S.r[kk] >= var["tve"]: Pm = 0.0  # same for E3-CAT (embedded, P0 535)
+            if b in NUC and (var.get("plu") or var.get("opc")):  # steam-valve closing of the Catalan nuclear turbines (sec 118)
+                st = vc.setdefault(i, {"m": 1.0, "t": None})
+                if st["t"] is None and ((var.get("plu") and Pm - Pe > var["plu"]) or (var.get("opc") and w[i] > var["opc"])):
+                    st["t"] = S.r[kk]                            # trigger: power-load unbalance or over-speed
+                closed = st["t"] is not None and (S.r[kk] - st["t"] < var.get("vct", 1.0) or (var.get("opc") and w[i] > var["opc"]))
+                st["m"] += dt * ((0.0 - st["m"]) / var.get("vtc", 0.15) if closed else (1.0 - st["m"]) / var.get("vto", 5.0))
+                Pm *= st["m"]
+            a_ = np.angle(V[idx(b)])                             # damper torque against the local bus frequency (option D, pu)
+            if i in ab: wb[i] += (1 + np.angle(np.exp(1j * (a_ - ab[i]))) / (W0 * dt) - wb[i]) * dt / 0.02
+            else: wb[i] = w[i]
+            ab[i] = a_; Pd = var.get("D", 0.0) * (w[i] - wb[i])
+            w[i] += dt * (Pm - Pe - Pd) / (2 * H[i]); th[i] += W0 * (w[i] - 1) * dt
+            if var.get("emof") and UP[i] in EMB and w[i] * 50 > var["emof"]:   # embedded over-frequency interface trip (delay emd)
+                ot[i] = ot.get(i, S.r[kk])
+                if S.r[kk] - ot[i] >= var.get("emd", 0.2): off.add(i)
+            else: ot.pop(i, None)
+        out.append((S.r[kk], {i: w[i] * 50 for i in ys}, {nm: abs(Vb(nm)) * VB for nm in ("CAT", "CAT-S", "FR", "N", "ARA", "MAD")},
+                    np.angle(Vb("MAD")), tie(Z, Vb), {i: th[i] for i in ys}))
+    return out, Z
+
+def rec_speed(i, x): return np.interp(x, S.r, S.c[i + ":Wspd"]) / W0 * 50
+def rec_V(b, x): q = S.Q[S.NB.get(b, b.replace("-", "_"))]; return np.interp(x, q["t"] - S.A.t0 - S.TSHIFT, q["V"])
+def rec_tie(Z, x): return tie(Z, lambda nm: S.ph(S.NB.get(nm, nm.replace("-", "_")) if nm != "FR" else "FR", x))
+G2 = next(i for i, b in UB.items() if b == "G2 Cat nuclear A term"); G3 = next(i for i, b in UB.items() if b == "G3 Cat nuclear B term")
+E3 = next(i for i, b in UB.items() if b == "CAT"); G1 = next(i for i, b in UB.items() if b == "G1 Almaraz II term")
+G4 = next(i for i, b in UB.items() if b == "G4 N thermal term"); CEW = next(i for i, b in UB.items() if b == "CEW")
+SHOW = [("G2", G2), ("G3", G3), ("E3cat", E3), ("G4 N", G4), ("G1 CAC", G1), ("CEW", CEW)]
+
+def fmad(out):                                                   # model MAD bus frequency [Hz] from its voltage angle (20 ms)
+    T = np.array([o[0] for o in out]); a = np.unwrap([o[3] for o in out]); f = 50 + np.gradient(a, T) / (2 * np.pi)
+    return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
+
+FIG = []
+for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
+    out, Z = sim(var); T, fm = fmad(out)
+    IBU = [i for i, b in UB.items() if b not in CATB + ("CEW", "CEE", "Morocco term") and not b.startswith("PS-")]
+    fib = np.array([np.nanmedian([o[1].get(i, np.nan) for i in IBU]) for o in out])   # median speed of the other Iberian units
+    dg = np.array([o[1].get(G2, np.nan) for o in out]) - fib
+    j1 = np.searchsorted(T, 80.4); j2 = np.searchsorted(T, 80.75)
+    vic = max((o[4]["CAT-FR"] for o in out[j1:j2]), default=np.nan); hen = max((o[4]["FR-N"] for o in out[j1:j2]), default=np.nan)
+    mx = np.nanmax(np.abs(dg[np.searchsorted(T, 80.2):])) if len(T) and T[-1] > 80.2 else np.nan
+    ag = np.degrees(np.unwrap([o[5].get(G2, np.nan) - o[5].get(G1, np.nan) for o in out])); ag -= ag[0]   # rotor angle vs G1 (Almaraz)
+    a3 = np.degrees(np.unwrap([o[5].get(G3, np.nan) - o[5].get(G1, np.nan) for o in out])); a3 -= a3[0]
+    slip = max(np.nanmax(np.abs(ag)), np.nanmax(np.abs(a3)))
+    print(f"\n{nm:10s}: G2 / G3 rotor angle vs G1: max {np.nanmax(np.abs(ag)):4.0f} / {np.nanmax(np.abs(a3)):4.0f} deg, end {ag[-1]:+5.0f} / {a3[-1]:+5.0f};"
+          f" f(G2) - f(Iberian units) end {dg[-1]:+5.2f} Hz -> {'IN STEP' if slip < 180 else 'POLE SLIP'}")
+    print(f"{'':12s}max |f(G2) - f(Iberian units)| r 80.2-{A.to:g} {mx:5.2f} Hz; first back-swing "
+          f"r 80.4-80.75 max export CAT-FR {vic:5.0f} / N-FR {hen:5.0f} MW (report Vic +2,180, Hernani + Arkale +2,600)")
+    FIG.append((nm, T, np.array([o[1].get(G2, np.nan) for o in out]), fib, np.array([o[2]["CAT"] for o in out]), max(np.nanmax(np.abs(ag)), np.nanmax(np.abs(a3)))))
+    if A.quiet and nm != "base": continue
+    print("   r    | f model/PSCAD: " + " ".join(f"{s:>12s}" for s, _ in SHOW) + " |  fMAD | V kV model/PSCAD: CAT  CAT-S  FR  N  ARA  MAD | CAT-FR  N-FR MW model/PSCAD")
+    for x in np.arange(A.x0 + A.dt, A.to - 1e-9, A.dt):
+        j = min(int(np.searchsorted(T, x)), len(out) - 1); o = out[j]; rt = rec_tie(Z, x)
+        f_ = " ".join(f"{o[1].get(i, np.nan):5.2f}/{rec_speed(i, x):5.2f}" for _, i in SHOW)
+        v_ = " ".join(f"{o[2][b]:3.0f}/{rec_V(b, x):3.0f}" for b in ("CAT", "CAT-S", "FR", "N", "ARA", "MAD"))
+        t_ = " ".join(f"{o[4][b]:5.0f}/{rt[b]:5.0f}" for b in ("CAT-FR", "FR-N"))
+        print(f"  {x:6.2f} | {f_} | {fm[j]:5.2f} | {v_} | {t_}")
+
+if A.fig:                                                        # sec 118: one panel per quantity, PSCAD record = black dashed
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(2, 1, figsize=(10, 7.5), sharex=True); T0 = FIG[0][1]
+    ibr = np.array([np.nanmedian([rec_speed(i, x) for i in UB if UB[i] not in CATB + ("CEW", "CEE", "Morocco term") and not UB[i].startswith("PS-")]) for x in T0])
+    ax[0].plot(T0, [rec_speed(G2, x) for x in T0], "k--", lw=1.6, label="PSCAD r1a: G2 (Catalan nuclear)")
+    ax[0].plot(T0, ibr, color="0.55", ls="--", lw=1.4, label="PSCAD r1a: other Iberian units (median)")
+    ax[1].plot(T0, [rec_V("CAT", x) for x in T0], "k--", lw=1.6, label="PSCAD r1a")
+    for nm, T, g2, fb, vc, sl in FIG:
+        lab = f"offline {nm} ({'in step' if sl < 180 else 'pole slip'}, max {sl:.0f} deg)"
+        l, = ax[0].plot(T, g2, lw=1.2, label=lab); ax[1].plot(T, vc, lw=1.2, color=l.get_color(), label=lab)
+    ax[0].set_ylabel("speed [Hz]"); ax[0].set_ylim(47.5, 53.5); ax[0].legend(fontsize=7.5, loc="upper left")
+    ax[1].set_ylabel("CAT 400 kV [kV]"); ax[1].set_ylim(0, 450); ax[1].legend(fontsize=7.5, loc="lower left")
+    for x in ax: x.grid(alpha=0.3)
+    ax[1].set_xlabel("report time [s after 12:32:00]"); ax[0].set_title(f"Whole-network swing model vs PSCAD ({A.run}) and levers")
+    fig.tight_layout(); fig.savefig(A.fig, dpi=110); print(A.fig)

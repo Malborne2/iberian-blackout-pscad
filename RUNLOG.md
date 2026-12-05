@@ -15403,3 +15403,70 @@ night_s116.csv; `python iberia_eq\pscad\night_report.py`).
   v18; the corridor x0.5 case sits ~5 kV lower in the r 76-79 rise. Granada at r 55.02 is not the cause (v18g2 does the same, sec
   110). Pre-flight miss: checked France flow and CAT voltage offline, not that the driver thresholds are reached in the new case.
   v20x needs the driver thresholds (or its voltage rise) refitted before any stage-C run on it.
+
+### 118. Catalonia root-cause analysis: offline tools corrected, whole-network swing model, G3 PSS contradicts the report (2026-12-05, agent: claude-main)
+Owner: think the whole picture through before more PSCAD iterations; find the real root cause; offline tools allowed.
+- **Report evidence used** ([FR] p.131-136, p.175; `stage0/render_pages.py 132 133 135 136`):
+  - Fig 3-15 per line (P > 0 Spain -> France): Vic-Baixas -650 MW, -2,550 at r 79.85, **+2,180 at 80.55**, -2,580 at 81.0, +2,380 at 81.35;
+    Hernani 400 -200 / -1,700 / +2,150 / -1,850 / +2,200; Arkale 220 -250 / -530 / +450 / -580; HVDC 2 x ~500 MW, short dips.
+    The model's CAT-FR (Vic) never exports in the back-swing (`tie_flows.py v18g2c_r1ac`: -150 ... -1,000 MW): Catalonia has
+    already gone with CE.
+  - Fig 3-14: Santa Llogaia 405 kV until ~12:33:17.5, below 360 kV from ~r 79.3 (axis floor): the real border sagged too.
+  - Fig 3-10: Can Jardi (Barcelona) fell *faster* than the other Spanish PMUs in r 80.0-80.5 (48.8 vs 49.0 Hz at 80.5), then
+    lagged 0.2-0.4 Hz, then followed: Catalonia was marginal in reality too, but braked by the Vic export swing.
+  - p.175: the swing closed the steam valves of a French nuclear unit (Golfech) twice within 1 s (over-speed protection).
+  - p.~67 (text line 4790) regional table: East nuclear 2,740 / 3,030 MW **"NO PSS"** (= G2 + G3), SW nuclear "NO PSS".
+- **Three errors in slip_centre_op.py (sec 114) found and fixed** (option `lf2`, old behaviour kept as default; `--lf2` CLI):
+  1. RES reactive sign: Q = -(VQ ID - VD IQ) (plants absorb, RES Kpf -0.15); the tool injected ~+2.9 Gvar instead.
+  2. RES plant identity: VD matching swapped plants on one bus (A3_CAC <-> R8_Caceres, A2_BAD <-> a Badajoz relay plant);
+     now `RESMAP_CALLS` = map order + CALL RES_PlantDyn trip label (3rd argument) and Sbase (4th).
+  3. Loads: RES / DSP of plant-less zones are netted into the PSCAD loads (MAD 1,237, NW 461, N 48, CAT 513, PT-N 1,788 MW);
+     the HVDC is R = 160 ohm x VF^2 (constant P down to VF 0.5, not constant Z); pumps constant R; recorded MZ (M_ES x PVF, M_PT).
+  Plus `centre_phasors()`: 1 kHz 3-cycle phasors re-stamped at the window centre (pmu() lags 30 ms; 1-3 deg in a slip).
+  Check: static network vs PSCAD at r 76.3 / 79.0 / 79.6 / 80.0 within ~5 kV, angles within 0.3 deg at r 76.2, every
+  Iberian unit's Pe - POUT <= 0.06 pu. **Sec 114/115 conclusions are void** (xd 0.6 "validated", "no Catalan lever helps",
+  corridors x0.5 + EMF x1.2 borderline -> the reason for path 2, sec 116).
+- **New `iberia_eq/pscad/fullnet_swing.py`**: every synchronous machine swings (classical, EMF magnitude replayed from the
+  record, xd 0.6, H / Sbase from Main.f, Pm = recorded TMECH x speed + the start residual Pe - POUT), RES currents recorded
+  and held against the model's local bus angle, loads by the built law at the model voltage, Morocco tie out at BRKMA.
+  Validation on v18g2c_r1ac (`python iberia_eq\pscad\fullnet_swing.py v18g2c_r1ac --work C:\PSCAD_work\v18g2c_r1a --from 79.6 --to 81.4`):
+  Iberian speeds within 0.05 Hz to r 80.8 (G4 49.49 / 49.53 at r 80.0, 48.99 / 48.98 at 80.6), Catalan runaway reproduced
+  ~0.1 s early (slightly pessimistic), N-FR back-swing 1,048 / 1,097 MW. Criterion: G2 / G3 rotor angle vs G1 (Almaraz);
+  > 180 deg = pole slip. Figure `figs/fullnet_r1a_levers.png`.
+- **Static slip centre (corrected tool, `slip_centre_op.py v18g2c_r1ac --work .. --at 79.6 --lf2`)**: rigid rotation of CE
+  puts the minimum at FR (the border) in every variant (CE line x3, Catalan corridors x0.3, CAT-FR x2), CAT >= 200 kV: the
+  geometry agrees with the report. From the r 80.0 state the minimum is already at CAT for 150-180 deg: Catalonia weakens as
+  a voltage source between r 79.6 and 80.0.
+- **Levers in fullnet_swing (r1a, r 79.6-81.4; base G2 / G3 max 1,096 / 1,074 deg = 3 pole slips)**: no single lever and no
+  plausible combination keeps Catalonia in step: Catalan corridors x0.5 / x0.3, ARA-CAT_S x0.5, CAT-CAT_S x0.3, CAT-FR x0.5 / x2,
+  FR-N x2, CE line x0.5 / x2 / x3, Catalan H x1.5, Catalan EMF x1.1 / x1.2, Iberian H x1.5, xd 0.3 / 0.4, damper D 5 / 15,
+  HVDC constant P at 1.1 / 2.2 pu current (INELFE 2 x 1,000 MW), HVDC Q support 1-2 Gvar, Morocco tie at r 80.47 / 80.6,
+  Spanish load P exponent 0 / 1 / 2 / 2.5 and clamp 0.3 / 0.7 (constant P at CAT is worse), RES under-voltage trips
+  (0.5-0.7 pu), embedded over-frequency trip 51-51.5 Hz, E3-CAT turbine off, turbine valve closing on power-load unbalance
+  0.2-0.5 pu or over-speed 102-103 % (realistic triggers act at r ~80.5: Pm - Pe > 0.3 pu at r 80.51 in PSCAD) -> one pole
+  slip then resynchronised. A RES dip-support (FRT Iq) test was discarded: at V -> 0 the injected current's phase is noise.
+  **Only G2 / G3 turbine power removed by r 80.3 holds** (tvc 80.2 / 80.3: max 126-153 deg; 80.4 / 80.5: one slip). Margin
+  ranking (latest removal time that still holds): constant-Z loads (pa 2) 80.5; G3 EMF as G2 (no VREF run-down) 80.4;
+  corridors x0.5 / EMF x1.1 almost 80.4; CE line, CAT-FR, H, HVDC, RES trips: no gain. Only local voltage support adds margin.
+- **Mechanism, as now understood:** in r 80.0-80.5 the slip centre passes the FR / CAT border. Real Catalonia was braked
+  (Vic import -2.55 GW -> export +2.18 GW, Can Jardi decelerating fastest), which needs Catalan voltages kept up. In the
+  model the Catalan voltage collapses (CAT 140 kV at r 80.4), the Catalan load and the Vic transfer vanish, G2 / G3 keep full
+  turbine power and accelerate (G2 flat at 49.6 Hz while Iberia falls), so the centre moves into Catalonia (positive
+  feedback). Turbine protection cannot be the real explanation: G2's own speed is flat until r 80.45, nothing local trips.
+- **G3 PSS contradicts the report:** G3 is the only Catalan unit with a PSS (PSSK 25, speed input, Tw 10 s; a damping [fit],
+  S30 sec 26-27, from "[FR] p.220: one nuclear unit has a PSS"); the event-state table says the Catalan (and SW) nuclear had no
+  PSS. During the r 77-80 frequency decline the washout passes the speed drift, the PSS saturates at -0.1: G3 VREF 1.051 ->
+  0.947, Q -0.05 -> -0.33 pu (~-700 Mvar) exactly while CAT_S sags 404 -> 350 kV, although its own Q loop asks for more Q
+  (QERR +0.04 -> +0.45). G2 (same settings, no PSS) stays at VREF 1.045. PSSK is LIVE (snap_gate): testable from v18g2b.snp.
+- **PSCAD runs launched** (spec `iberia_eq\pscad\stagec_v18g2_tv.txt`, r1a values; `queue_runner.py iberia_eq\pscad\jobs_s118.txt
+  --slots 2 --cpus 0,1` and `jobs_s118b.txt --slots 4 --cpus 2,3`; summaries in night_s118.csv; make_stagec key `pss=P0:v` new):
+  | run | change | fullnet prediction |
+  |---|---|---|
+  | v18g2c_tv803 | G2 / G3 turbine power off at r 80.3 (validation) | in step (89 / 146 deg) |
+  | v18g2c_tv805 | same at r 80.5 (validation) | one slip, then resynchronised (473 / 466 deg) |
+  | v18g2c_np | G3 PSSK 0 (sourced fix) | G3 Q ~ -0.05 pu at r 79.5; still slips (proxy g3e) |
+  | v18g2c_npt4 | G3 PSSK 0 + turbine power off at r 80.4 | in step (proxy 110 / 119 deg); r1a + 80.4 alone slips |
+  tv803 / tv805 test whether fullnet's lever predictions carry to PSCAD; np tests the sourced fix.
+- **Consequences:** stage-C value sweeps cannot fix Catalonia (sec 117: 20 / 20 runs slip; offline: no value lever holds);
+  path 2 (corridors x0.5) is dropped: the corrected model shows corridors alone do not keep Catalonia (cor05 / cor03 slip), so
+  the v20x driver refit (sec 117) is not worth a chain.

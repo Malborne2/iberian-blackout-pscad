@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); IEQ = os.path.dirname(HERE); 
 from legacy_out import load
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--at", type=float, default=79.9); ap.add_argument("--xd", type=float, default=0.3)
-ap.add_argument("--var", nargs="*", default=[]); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--ref"); ap.add_argument("--attrib", type=float, help="r of the reference state for the source-group attribution"); ap.add_argument("--ref-work"); ap.add_argument("--work", help="PSCAD work folder (default C:\\PSCAD_work\\<run minus stage suffix>)")
+ap.add_argument("--var", nargs="*", default=[]); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--lf2", action="store_true", help="sec 118: built load law, RES Q sign, plant identity by CALL order, centred phasors"); ap.add_argument("--ref"); ap.add_argument("--attrib", type=float, help="r of the reference state for the source-group attribution"); ap.add_argument("--ref-work"); ap.add_argument("--work", help="PSCAD work folder (default C:\\PSCAD_work\\<run minus stage suffix>)")
 A = ap.parse_args()
 SB = 100.0; VB = 400.0; ZB = VB ** 2 / SB; W = 2 * np.pi * 50
 
@@ -36,8 +36,18 @@ Q = {}
 for b in buses:                                                  # drop the PMU warm-up NaNs (np.unwrap would carry them on)
     q = pmu(t, c[f"V_{b}[1]"], c[f"V_{b}[2]"], c[f"V_{b}[3]"], cycles=3); ok = np.isfinite(q["V"]) & np.isfinite(q["ang"]) & np.isfinite(q["f"])
     Q[b] = {kk: v[ok] for kk, v in q.items()}
+TSHIFT = 0.0                                                     # sec 118: callers set the PMU window lag to centre the phasors
+def centre_phasors(lo, hi):
+    """sec 118: full-rate (1 kHz) 3-cycle phasors over r lo..hi, re-stamped at the window centre (pmu() stamps the window end:
+    a 30 ms lag against the centred 20-sample POUT / QOUT means, 1-3 deg in a fast slip)."""
+    global TSHIFT
+    m = (r >= lo - 0.1) & (r <= hi + 0.1)
+    for b in buses:
+        q = pmu(t[m], c[f"V_{b}[1]"][m], c[f"V_{b}[2]"][m], c[f"V_{b}[3]"][m], cycles=3, rate=1.0 / (t[1] - t[0])); ok = np.isfinite(q["V"]) & np.isfinite(q["ang"]) & np.isfinite(q["f"])
+        Q[b] = {kk: v[ok] for kk, v in q.items()}
+    TSHIFT = (3 / 50.0 - (t[1] - t[0])) / 2
 def ph(b, x=A.at):                                               # complex pu phasor (LL kV / 400) at r x
-    q = Q[b]; tt = q["t"] - A.t0; return np.interp(x, tt, q["V"]) / VB * np.exp(1j * np.interp(x, tt, np.unwrap(q["ang"])))
+    q = Q[b]; tt = q["t"] - A.t0 - TSHIFT; return np.interp(x, tt, q["V"]) / VB * np.exp(1j * np.interp(x, tt, np.unwrap(q["ang"])))
 def fbus(b, x0, x1):
     q = Q[b]; tt = q["t"] - A.t0; m = (tt >= x0) & (tt <= x1); return tt[m], q["f"][m]
 def m20(x, n=20): return np.convolve(np.pad(x, (n // 2, n - n // 2 - 1), mode="edge"), np.ones(n) / n, mode="valid")
@@ -138,10 +148,29 @@ def build(var):
     return net, BI, Ya, idx, iw, ie, zw
 
 _RES = None
+RESMAP_CALLS = False                                             # sec 118: callers set True for the exact identity below
 def resmap():
-    """RES_Plant instance -> (plant, bus, Sbase): plant buses from the build log, by VD against the bus V at the run start."""
+    """RES_Plant instance -> (plant, bus, Sbase): plant buses from the build log, by VD against the bus V at the run start.
+    RESMAP_CALLS (sec 118): by the build itself instead: v2.map instance order = Main.f CALL order, and each CALL RES_PlantDyn
+    carries the plant's trip label T_<name> (3rd argument) and Sbase (4th). The VD match swaps plants on one bus (A3_CAC <->
+    R8_Caceres, A2_BAD <-> a Badajoz relay plant): wrong MW once the small plants trip."""
     global _RES
     if _RES is not None: return _RES
+    if RESMAP_CALLS:
+        bf = os.path.join(work, "v2.gf81_x86"); mp = open(os.path.join(bf, "v2.map"), encoding="latin-1").read(); order = []
+        for x in re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):', mp):
+            if x not in order: order.append(x)
+        fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
+        cl = [[v.strip() for v in a.split(",")] for a in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n", fs, flags=re.S)]
+        assert len(cl) == len(order), f"{len(order)} RES_Plant instances in the map, {len(cl)} calls"
+        blog = open(os.path.join(HERE, f"build_{A.run}.out"), encoding="utf-8", errors="replace").read()
+        PL = {m.group(1): (m.group(2), float(m.group(4))) for m in re.finditer(r"RES (\S+)\s+at (\S+)\s+([\d.]+) MW\s+S\s+([\d.]+)", blog)}
+        _RES = []
+        for i, v in zip(order, cl):
+            nm = v[2][2:]; bus, S_ = PL[nm]
+            assert abs(S_ - float(v[3])) < 0.1, f"{i} {nm}: Sbase {v[3]} vs build log {S_}"
+            _RES.append((i, nm, bus, S_))
+        return _RES
     blog = open(os.path.join(HERE, f"build_{A.run}.out"), encoding="utf-8", errors="replace").read() if os.path.exists(os.path.join(HERE, f"build_{A.run}.out")) else ""
     PL = {m.group(1): (m.group(2), float(m.group(4))) for m in re.finditer(r"RES (\S+)\s+at (\S+)\s+([\d.]+) MW\s+S\s+([\d.]+)", blog)}
     _RES, used = [], set()
@@ -171,15 +200,37 @@ def state(var, B=None, kk=None, skip=(), vload=None):
     Ifr = np.conj((pf + 1j * qf) / SB / Vm["FR"])               # FR -> CEW
     Vm["CEW"] = Vm["FR"] - zw * Ifr
     # loads: constant admittance at the measured V, PSCAD exponents around the base load flow
+    if var.get("lf2") and not hasattr(state, "net_res"):        # sec 118: RES / DSP of zones without a RES_Plant are netted into
+        pz = {bus for _, _, bus, _ in resmap()} | {"BAD", "WAN"}   # the load in PSCAD (build_v2.py NET, PLANT_ZONES)
+        state.net_res = {}
+        for _, s_ in net.sgen.iterrows():
+            if s_["name"].startswith(("RES ", "DSP ")) and (z := s_["name"].split()[-1]) not in pz:
+                p0_, q0_ = state.net_res.get(z, (0.0, 0.0)); state.net_res[z] = (p0_ + s_.p_mw, q0_ + s_.q_mvar)
+        print("lf2: RES netted into loads", {z: round(v_[0]) for z, v_ in state.net_res.items()})
     for i, ld in net.load.iterrows():
         b = net.bus.name[ld.bus]; v = abs((vload or {}).get(b, Vm[b])); v0 = net.res_bus.vm_pu[ld.bus]   # vload: caller's model V
         vf = min(1.5, max(0.5, v))                                # PSCAD: VF = REALPOLE(VPU, 0.02 s) limited to 0.5 .. 1.5 pu
+        if var.get("lf2"):                                       # sec 118: loads exactly as Main.f of the v18 builds
+            nm_ = ld["name"]
+            if nm_.startswith("Load "):                          # net load (RES netted), P ~ V^2 VF^-1.2, Q ~ V^2 VF^4, x MZ
+                np_, nq_ = state.net_res.get(nm_.split()[-1], (0.0, 0.0)); p, q = (ld.p_mw - np_) * (v / v0) ** 2 * (vf / v0) ** -1.2, (ld.q_mvar - nq_) * (v / v0) ** 2 * (vf / v0) ** 4
+                if var.get("pa") is not None and (not var.get("lcat") or b in ("CAT", "CAT-S")) and not b.startswith(("PT", "MA")):
+                    vf2 = min(1.5, max(var.get("vfmin", 0.5), v))   # sec 118 option: P ~ V^2 VF^(pa - 2), clamp vfmin (Spanish loads)
+                    p = (ld.p_mw - np_) * (v / v0) ** 2 * (vf2 / v0) ** (var["pa"] - 2.0)
+                if var.get("mz"):
+                    ctry = "MA" if b in ("MA", "MA-B") else "PT" if b.startswith("PT") else "ES"
+                    p, q = (s_ * (1.0 if ctry == "MA" else ch("M_PT", kk) if ctry == "PT" else ch("M_ES", kk) * ch("PVF_CAT" if b == "CAT" else "PVF_MAD", kk)) for s_ in (p, q))
+            elif nm_ == "HVDC to FR":                            # R = 160 ohm x VF^2 / MHV: constant P down to VF 0.5
+                p, q = ld.p_mw * (ch("MHV", kk) if "MHV" in c else 1.0) * v ** 2 / vf ** 2, 0.0
+                if var.get("hvdc"): p = ld.p_mw * (ch("MHV", kk) if "MHV" in c else 1.0) * min(1.0, var["hvdc"] * v)   # VSC current limit: hvdc = Imax x rating / P (2 x 1000 MW at 1,000 MW: 2.2)
+            else: p, q = ld.p_mw * v ** 2, ld.q_mvar * v ** 2     # pumps: constant R (shunt_rl)
+            Ya[idx(b), idx(b)] += (p - 1j * q) / SB / v ** 2; continue
         if var.get("ldz"): p, q = ld.p_mw * (v / v0) ** 2, ld.q_mvar * (v / v0) ** 2
         else: p, q = ld.p_mw * (v / v0) ** 2 * (vf / v0) ** -1.2, ld.q_mvar * (v / v0) ** 2 * (vf / v0) ** 4   # G ~ VF^-1.2, B ~ VF^4
-        if ld["name"] == "HVDC to FR": p, q = ld.p_mw * (v / v0) ** 2, 0.0
+        if ld["name"] == "HVDC to FR": p, q = ld.p_mw * (v / v0) ** 2, 0.0   # (old model; lf2 = the built law: constant P)
         Ya[idx(b), idx(b)] += (p - 1j * q) / SB / v ** 2
     if var.get("qcat"): Ya[idx("CAT"), idx("CAT")] += 1j * var["qcat"] / SB
-    inj_ce, inj_ib = np.zeros(n, complex), np.zeros(n, complex); src = []
+    inj_ce, inj_ib = np.zeros(n, complex), np.zeros(n, complex); src = []; state.ids = []   # sec 118: unit id per src entry
     xt = {net.bus.name[tr.lv_bus]: tr.vk_percent / 100 * SB / tr.sn_mva for _, tr in net.trafo.iterrows()}
     Iw = Ifr                                                     # KCL at CEW: from FR + CEW unit = to CEE
     for i, d, p0, sb, b in sorted(units, key=lambda u: u[4] == "CEE"):
@@ -197,12 +248,12 @@ def state(var, B=None, kk=None, skip=(), vload=None):
             if b == "CEW": Iw = Iw + I
         y = 1 / (1j * A.xd * SB / sb); E = Vt + I / y
         if not np.isfinite(E): sys.exit(f"source {i} at {b}: EMF not finite (s {s}, Vt {Vt})")
-        Ya[idx(b), idx(b)] += y; (inj_ce if b in ("CEW", "CEE") else inj_ib)[idx(b)] += y * E; src.append((b, E, y))
+        Ya[idx(b), idx(b)] += y; (inj_ce if b in ("CEW", "CEE") else inj_ib)[idx(b)] += y * E; src.append((b, E, y)); state.ids.append(i)
     # RES: current injections (rotate with the Iberian side)
     ires = np.zeros(n, complex); nres = 0; rsrc = []
     for i, nm, bus, S in resmap():
         VD, VQ, ID, IQ = (ch(i + f":{q_}", kk) for q_ in ("VD", "VQ", "ID", "IQ"))
-        s = ((VD * ID + VQ * IQ) + 1j * (VQ * ID - VD * IQ)) * S / SB
+        s = ((VD * ID + VQ * IQ) + 1j * (VQ * ID - VD * IQ) * (-1.0 if var.get("lf2") else 1.0)) * S / SB   # sec 118: Q sign (RES Kpf -0.15 absorbs)
         if not np.isfinite(s / Vm[bus]): sys.exit(f"RES {i} ({nm} at {bus}): injection not finite (s {s}, V {Vm[bus]})")
         ires[idx(bus)] += np.conj(s / Vm[bus]); nres += 1; rsrc.append((bus, np.conj(s / Vm[bus])))
     return net, BI, Ya, idx, inj_ce, inj_ib, ires, Vm, src, nres, rsrc
@@ -253,7 +304,9 @@ def attrib(x0):
     show(f"all Iberian sources as r {x0}", inj([(b, d0[b][0] * th, y) if b not in ("CEW", "CEE") and b in d0 else (b, E, y) for b, E, y in src1], [(b, I * th) for b, I in rs0]))
 
 if __name__ == "__main__":
+    L2 = {"lf2": 1.0, "mz": 1.0} if A.lf2 else {}
+    if A.lf2: RESMAP_CALLS = True; resmap(); centre_phasors(A.at - 0.2, A.at + 0.2)
     if A.attrib is not None: attrib(A.attrib); sys.exit()
-    run("base", {})
+    run("base", dict(L2))
     for v in A.var:
-        nm, kv = v.split(":"); run(nm, {kk: float(s) for kk, s in (x.split("=") for x in kv.split(","))})
+        nm, kv = v.split(":"); run(nm, dict(L2, **{kk: float(s) for kk, s in (x.split("=") for x in kv.split(","))}))

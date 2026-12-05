@@ -1,0 +1,3 @@
+# S31 sec 118: G3 without PSS (sourced fix) and the margin test (stage C from v18g2b.snp)
+NP  | 1 | - | python iberia_eq/pscad/make_stagec.py --base v18g2 --pre-from v18 --cpus {cpu} --spec iberia_eq/pscad/stagec_v18g2_tv.txt --only v18g2c_np && python iberia_eq/pscad/night_summary.py v18g2c_npc --name v18g2c_np --spec stagec_v18g2_tv.txt --prefix v18g2b --csv iberia_eq/pscad/night_s118.csv
+NPT4 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v18g2 --pre-from v18 --cpus {cpu} --spec iberia_eq/pscad/stagec_v18g2_tv.txt --only v18g2c_npt4 && python iberia_eq/pscad/night_summary.py v18g2c_npt4c --name v18g2c_npt4 --spec stagec_v18g2_tv.txt --prefix v18g2b --csv iberia_eq/pscad/night_s118.csv
