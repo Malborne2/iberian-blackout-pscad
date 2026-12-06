@@ -417,6 +417,53 @@ The static tool reads ≈ 10 % high in absolute kV here, so only differences are
 - The small Vic export in the back-swing follows from the collapsed CAT voltage (146–210 kV during the swing, cmA3): the
   same CAT sag under the import as §3. That points again at the units' reactive control (cmF), not at the tie.
 
+### 13. Fidelity status; offline bound on unit voltage control; batch cmF queued (2026-12-06, agent: claude-mac)
+**Fidelity of the best run cmD6 vs the report:**
+- **Matched:** Catalonia with Iberia, CE slip; BRKFR 81.67 (81.40); f < 49.5 / 49 / 48 at 79.86 / 80.79 / 82.18
+  (80.18 / 80.60 / 82.04); AC import peak 4,601 (4,609); Hernani + Arkale +2,054 at 80.8 (+2,150 at 80.6); Morocco 80.22
+  (80.47).
+- **Off:**
+  - named relays 0.3–1.4 s early;
+  - 400 kV maximum 13–19 kV high at r 77–79;
+  - import build-up too fast (−4.0 GW at r 78 vs ≈ −1.5);
+  - RES lost early;
+  - Vic back-swing +805 (+2,180; CAT sag);
+  - voltage 465–500+ kV after r 79.6 (440–462);
+  - f after separation too low (overvoltage RES trips);
+  - E3-CAT runs to 52–53 Hz.
+- Most of these follow from the voltage being too high from r 77 on.
+
+**New tool** `iberia_eq/pscad/avr_bound.py <run> --units .. [--qlim pu]`: static bound at the recorded states (slip_centre_op
+--lf2, xd 0.45). The chosen units' EMF magnitudes are iterated until their terminal is back at its r 76.2 voltage, with a
+capability cap |ΔQ| ≤ qlim × Sbase. Output `off_avr_bound_cmA3.txt` (cmA3).
+
+| held units (qlim 0.3) | WAN at r 78 / 79 / 79.5 | BAD-TS | SCE | extra Q |
+|---|---|---|---|---|
+| none (recorded) | 445 / 456 / 455 | 461 / 471 / 471 | 456 / 466 / 466 | — |
+| G4–G7 (the Q-hold units) | 439 / 448 / 448 | 454 / 463 / 464 | 449 / 457 / 458 | 0.4–0.7 Gvar |
+| **G1 + G8** | **434 / 444 / 446** | **446 / 456 / 459** | **443 / 452 / 455** | ≈ 0.45 Gvar |
+| embedded E1–E3 | 431 / 436 / 439 | 442 / 449 / 454 | 436 / 443 / 447 | 0.4–0.7 Gvar |
+
+**Reading:**
+- The model's excess (13–19 kV) is of the same size as these levers.
+- **Embedded AVR is rejected on physics:** Spanish distribution-connected cogeneration runs at fixed PF, which gives less
+  support than the model's fixed field.
+- **G1 (Almaraz) + G8 (Portugal) with a pure AVR after r 76** is the plausible lever: voltage control instead of the slow
+  Q-hold loop; `kiq` is LIVE.
+- The relays are early because the voltage is high, so lowering it should move them toward the report times too.
+
+**Batch cmF** (`stagec_v18g2_cmF.txt` / `jobs_cmF.txt`, queued behind cmE), all on cmD6:
+- F1 kiq G1, G8 = 0;
+- F2 = F1 + krt 100 (G4–G7 Q-hold × 400 → × 100);
+- F3 krt 100;
+- F4 krt 0;
+- F5 / F6 = F1 / F2 with the aggregate shift +8 kV.
+
+**Predictions:**
+- F1 / F2: 400 kV maximum −9…−15 kV at r 78–79.5, named relays later (toward Table 3-3), import build-up slower.
+- Risk: the cascade becomes too weak (no CE slip, as cmB). F5 / F6 compensate with earlier aggregates.
+- F3 / F4: smaller effect (2–9 kV).
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
