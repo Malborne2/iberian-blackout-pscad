@@ -1,0 +1,18 @@
+14:16:39 queue iberia_eq/pscad/jobs_cmA.txt: 8 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+14:16:39 start A0 cpu 0
+14:16:39 start A1 cpu 1
+14:16:39 start A2 cpu 2
+14:16:39 start A3 cpu 3
+14:16:39 start A4 cpu 4
+14:16:39 start A5 cpu 5
+14:16:39 start A6 cpu 6
+14:57:26 end   A6 exit 0 (41 min)
+15:09:54 end   A5 exit 0 (53 min)
+15:10:34 end   A4 exit 0 (54 min)
+15:10:54 end   A1 exit 0 (54 min)
+15:10:54 end   A3 exit 0 (54 min)
+15:11:14 end   A0 exit 0 (55 min)
+15:11:14 end   A2 exit 0 (55 min)
+15:11:15 start SUM
+15:11:35 end   SUM exit 0 (0 min)
+15:11:35 queue finished
