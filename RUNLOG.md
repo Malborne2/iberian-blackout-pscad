@@ -509,6 +509,28 @@ The recorded path rises about 25 kV between r 76.8 and 77.4 and then flattens. F
   - the free count is checked again just before each start;
   - a PSCAD job that fails within 150 s is retried, up to 3 times, 5 min later.
 
+### 16. Batch cmE result (2026-12-06, agent: claude-mac)
+
+Six runs, all with Catalonia in step. Scores (`night_cmE.csv`, lower is better; cmD6 0.92):
+
+| run | change | score | f<49.5 / 49 / 48 | BRKFR |
+|---|---|---|---|---|
+| E3 | Sevilla threshold only | **0.58** | 79.93 / 80.70 / 82.12 | 81.55 |
+| E2 | thresholds 25 % toward cmB0 | 0.67 | 79.68 / 80.59 / 81.94 | 81.46 |
+| E4 | stage-2 delay 2.2 s | 1.47 | | |
+| E5 | aggregate shift +10 kV | 1.84 | | |
+| E1 | thresholds 15 % toward cmB0 | 2.68 | | |
+| E6 | aggregate shift +14 kV | 4.85 (no CE slip) | | |
+
+Report: f < 49.5 / 49 / 48 at 80.18 / 80.60 / 82.04, BRKFR 81.40.
+
+Raising the named thresholds spreads the cascade:
+- E2: 76.78–77.91 (1.13 s);
+- cmD6: 0.75 s;
+- report: 76.44–78.95 (2.5 s).
+
+cmG (sec 15) raises the thresholds further (by 5–12 kV) on the offline report-timed path. Overlay: `figs/overlay_v18g2c_cmE3c.png`.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
