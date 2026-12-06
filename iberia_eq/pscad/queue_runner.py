@@ -69,6 +69,8 @@ while True:
         j["state"] = "run"; j["t0"] = time.time(); log(f"start {j['id']}" + (f" cpu {j['cpu']}" if j["slot"] else ""))
     waiting = [j for j in J if j["state"] == "wait"]
     if not any(j["state"] == "run" for j in J):
+        if any(ready(j) for j in waiting):                      # S32 (claude-mac): ready but no free slot (another queue's
+            time.sleep(20); continue                             # solvers hold them): wait instead of finishing
         if waiting:
             for j in waiting: log(f"skip  {j['id']}: dependencies never met {[d for d in j['deps'] if not (d.startswith('job:') or os.path.exists(d))]}")
         log("queue finished"); break
