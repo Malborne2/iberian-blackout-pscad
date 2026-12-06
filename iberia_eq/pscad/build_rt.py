@@ -40,9 +40,9 @@ ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1
 ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12", help="sec 104: base case folder (v6j12cs = Catalonia split, patch_catsplit.py)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 A = ap.parse_args(); N = A.name
-LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
+LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), N); PX = os.path.join(WORK, "v2.pscx"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 AT = f"{A.a_from}a" if A.a_from else f"{N}a"; W0, W1 = map(float, A.pre.split(","))
-if A.a_from and not os.path.exists(WORK): shutil.copytree(os.path.join(r"C:\PSCAD_work", A.a_from), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout"))
+if A.a_from and not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.a_from), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout"))
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
     r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)

@@ -152,6 +152,13 @@ def build(var):
                 ys = 1 / z; ysh = 1j * W * ln.c_nf_per_km * 1e-9 * ln.length_km * ln.parallel * zb / 2
                 a_, b_ = L[ln.from_bus], L[ln.to_bus]
                 Y[a_, a_] -= ys + ysh; Y[b_, b_] -= ys + ysh; Y[a_, b_] += ys; Y[b_, a_] += ys
+    if var.get("frsep") and "BRKFR" in c and c["BRKFR"][k] > 0.5:   # S32 (claude-mac, opt-in frsep=1): France ties open after separation
+        for i, ln in net.line.iterrows():
+            if ln["name"] in ("CAT-FR", "FR-N", "CAT-VIC"):
+                zb = net.bus.vn_kv[ln.from_bus] ** 2 / SB; z = (ln.r_ohm_per_km + 1j * ln.x_ohm_per_km) * ln.length_km / ln.parallel / zb
+                ys = 1 / z; ysh = 1j * W * ln.c_nf_per_km * 1e-9 * ln.length_km * ln.parallel * zb / 2
+                a_, b_ = L[ln.from_bus], L[ln.to_bus]
+                Y[a_, a_] -= ys + ysh; Y[b_, b_] -= ys + ysh; Y[a_, b_] += ys; Y[b_, a_] += ys
     # France as built: FR - L_CEW - CEW - L_CEE - CEE (ext_grid removed: its admittance is not in Ybus)
     Ya = np.zeros((n0 + 2, n0 + 2), complex); Ya[:n0, :n0] = Y; iw, ie = n0, n0 + 1; ifr = L[BI["FR"]]
     zw = (0.16 + 1j * 16.0 * var.get("cew", 1.0)) / ZB; ze = (0.65 + 1j * 65.0) / ZB
@@ -249,6 +256,12 @@ def state(var, B=None, kk=None, skip=(), vload=None):
         if ld["name"] == "HVDC to FR": p, q = ld.p_mw * (v / v0) ** 2, 0.0   # (old model; lf2 = the built law: constant P)
         Ya[idx(b), idx(b)] += (p - 1j * q) / SB / v ** 2
     if var.get("qcat"): Ya[idx("CAT"), idx("CAT")] += 1j * var["qcat"] / SB
+    if var.get("dsoshed"):                                       # S32 (claude-mac): the fitted distribution shunts (Qdso) leave with
+        mes_ = ch("M_ES", kk); mpt_ = ch("M_PT", kk)             # the shed load (LFDD): admittance x (1 - M) taken out of Ybus
+        for i, sh in net.shunt.iterrows():
+            if not sh["name"].startswith("Qdso"): continue
+            b = net.bus.name[sh.bus]; m_ = mpt_ if b.startswith("PT") else mes_
+            Ya[idx(b), idx(b)] -= var["dsoshed"] * (1 - m_) * (sh.p_mw - 1j * sh.q_mvar) / SB
     inj_ce, inj_ib = np.zeros(n, complex), np.zeros(n, complex); src = []; state.ids = []   # sec 118: unit id per src entry
     xt = {net.bus.name[tr.lv_bus]: tr.vk_percent / 100 * SB / tr.sn_mva for _, tr in net.trafo.iterrows()}
     Iw = Ifr                                                     # KCL at CEW: from FR + CEW unit = to CEE

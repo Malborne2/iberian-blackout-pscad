@@ -195,6 +195,60 @@ One entry per session. Every number is measured or read back, never assumed.
 
 The post-separation overvoltage (defect 2) is left for the next batch.
 
+### 6. Post-separation overvoltage: the distribution shunts are not shed with the load; patch and cold chain planned (2026-12-06, agent: claude-mac)
+
+**Symptom (cmA3, `post_sep_timeline.py v18g2c_cmA3c --from 79.4 --to 82.6`, new tool):**
+- After BRKFR (r 81.41), WAN 400 kV climbs 473 → 525 (r 81.7) → 557 kV (r 82.5); report Carmona 457–463 kV.
+- The plants' filtered voltage reaches 1.28–1.44 pu. Aggregate stages 2 / 3 trip about 5 GW more RES (RES lost 7.9 → 13.7 GW
+  by r 83), and f falls to 47 Hz at r 82.3 (report ≈ 47.9).
+- The climb follows the LFDD steps: M_ES 0.88 → 0.83 → 0.78 → 0.69 at r 81.0 / 81.6 / 81.7 / 82.0.
+
+**Cause (`build_v2.py`):**
+- Loads are `v2:varrlc0` R / L divided by `MZ_<bus>` (= M_ES × rooftop-PV factor).
+- Every pandapower shunt of a bus (Cint, Reac and the fitted distribution shunt Qdso) is lumped into one fixed
+  `master:varrlc` `CSH_<bus>` that LFDD does not touch.
+- Qdso is net −6.0 Gvar in Spain (CAT −1,759, N −970, VAL −962, MAD −644, ARA −642, SCE −571 Mvar) and −1.5 Gvar in Portugal.
+- After 31 % shedding ≈ 1.9 Gvar of feeder charging stays connected while the matching inductive load is gone. Feeders
+  disconnected by LFDD take their cables with them [inf, physical].
+
+**Offline size:** `slip_centre_op.py v18g2c_cmA3c --lf2 --xd 0.6 --at <r> --var sep:frsep=1 sepdso:frsep=1,dsoshed=1`. New
+opt-in keys:
+- `frsep` = France ties out of Ybus after BRKFR (missing so far);
+- `dsoshed` = Qdso × (1 − M).
+
+| r | MAD as built / DSO shed / PSCAD | SCE as built / DSO shed / PSCAD |
+|---|---|---|
+| 81.7 | 518 / 497 / 497 | 552 / 529 / 525 |
+| 82.0 | 536 / 503 / 491 | 573 / 536 / 524 |
+| 82.3 | 549 / 514 / 505 | 593 / 555 / 540 |
+
+The static tool reads 5–10 % high at these states; the effect is −20…−35 kV. That is half of the overshoot, before the
+feedback through fewer OV trips.
+
+**Patch:** `iberia_eq/pscad/patch_dsoshed.py --pscx <case>`, controls only, no new electrical node.
+- `CSH_<bus>` C = hardlimit(C_fix + C_dso × M_ES (M_PT in Portugal), 0.05 C_tot, 10 C_tot), with C_dso from Qdso of
+  `cal_s29/base_vk3_net.p` and C_fix = C_tot − C_dso. Records CSHs_CAT / CSHs_MAD.
+- With M = 1 the case is unchanged, so a chain on the patched case must reproduce v18g2 to the digit until the first LFDD
+  step (r ≈ 80.3).
+- Tested on a copy of v6j12cs: 15 shunts split. CAT 40.74 µF = 5.74 + 35.00 × M; PT_S C_fix < 0, so the floor binds only
+  at M < 0.06.
+- **Risks:**
+  - The first time step may see the floor before the control settles (a v19a-type start-up chatter risk, S31 §105): check
+    stage A.
+  - Shedding CAT's distribution capacitance from r 80.3 lowers the CAT voltage while it sags, which may work against
+    Catalonia staying in step. The stage-C comparison with cmB will show it.
+
+**Chain** (after cmB; ≤ 7 PSCAD runs):
+1. copy `C:\PSCAD_work\v6j12cs` → `claude-mac\v6j12csd`, `patch_dsoshed.py`;
+2. `build_rt.py --name v21d --src C:\PSCAD_work\claude-mac\v6j12csd` with the v18 options of S31 §104 and `--b-end 67.05`
+   (A + B1);
+3. `make_stagec.py --base v21d --from b2 --through --pre-from v21d` with `v21dg2 | gra=420.6` (as v18g2), giving
+   `v21dg2b.snp`;
+4. stage C with the best cmB values.
+
+New opt-in env `PSCAD_RUNROOT` in `build_rt.py` and `make_replay.py` (work folders). The settle record `v6i_b20s` is copied
+to my run root.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"

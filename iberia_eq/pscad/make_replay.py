@@ -25,7 +25,7 @@ ap.add_argument("--pre", default="26,28", help="pre-event voltage window of the 
 a = ap.parse_args(); PRE = tuple(float(x) for x in a.pre.split(","))
 T0, TW, TC = a.t0, a.tw, 76.0                                    # same time map as build_v2 --replay (S30 sec 21)
 def MT(r): return T0 + r / TW if r < TC else T0 + TC / TW + (r - TC)
-DST = os.path.join(r"C:\PSCAD_work", a.name); os.makedirs(DST, exist_ok=True); PSCX = os.path.join(DST, "v2.pscx")
+DST = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), a.name); os.makedirs(DST, exist_ok=True); PSCX = os.path.join(DST, "v2.pscx")
 shutil.copy(os.path.join(a.src, "v2.pscx"), PSCX); rep = open(os.path.join(DST, "replay_settings.txt"), "w")
 def R(*x): print(*x); print(*x, file=rep)
 R(f"variant {a.name} from {a.src}, settle {a.settle} (pre-event window {PRE[0]}-{PRE[1]} s), t0 = {T0} s = 12:32:00, tw {TW}")
