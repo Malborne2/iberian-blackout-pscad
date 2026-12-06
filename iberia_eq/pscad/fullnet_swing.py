@@ -30,7 +30,7 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         uvt / uvd (RES plants trip, latched, when their bus V stays below uvt pu for uvd s (default 0.15): FRT-curve trips)
         frt (RES dip support: reactive current frt x (0.9 - V) pu of the plant rating below 0.9 pu, |I| <= 1.1 pu; P.O. 12.3-style)
         xd (machine reactance behind the EMF, default 0.6), D (damper torque, pu power per pu speed against the local bus
-        frequency, 20 ms filter; default 0), init (1: EMF angles adjusted at the start so that Pe = POUT; default 0),
+        frequency, 20 ms filter; default 0; dce = D of the CE units CEW / CEE, default = D), init (1: EMF angles adjusted at the start so that Pe = POUT; default 0),
         pmfix (default 1: the start residual Pe - POUT of each unit is added to its Pm for the whole window, so the start
         accelerations equal the recorded ones; the slip is an unstable trajectory and 0.05 pu residuals grow, sec 118)
 Model, every recorded sample (1 ms), slip_centre_op.state(mz=1): network as built (Morocco tie out once BRKMA opens), loads by
@@ -175,7 +175,8 @@ def sim(var):
             a_ = np.angle(V[idx(b)])                             # damper torque against the local bus frequency (option D, pu)
             if i in ab: wb[i] += (1 + np.angle(np.exp(1j * (a_ - ab[i]))) / (W0 * dt) - wb[i]) * dt / 0.02
             else: wb[i] = w[i]
-            ab[i] = a_; Pd = var.get("D", 0.0) * (w[i] - wb[i])
+            Dk = var.get("dce", var.get("D", 0.0)) if b in ("CEW", "CEE") else var.get("D", 0.0)   # S32 (claude-mac): dce = D of the CE units
+            ab[i] = a_; Pd = Dk * (w[i] - wb[i])
             w[i] += dt * (Pm - Pe - Pd) / (2 * H[i]); th[i] += W0 * (w[i] - 1) * dt
             if var.get("emof") and UP[i] in EMB and w[i] * 50 > var["emof"]:   # embedded over-frequency interface trip (delay emd)
                 ot[i] = ot.get(i, S.r[kk])

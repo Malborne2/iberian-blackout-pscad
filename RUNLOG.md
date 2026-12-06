@@ -296,6 +296,56 @@ own analysis job: `sc_ / ce_ / rb_ / tf_` + overlay.
 **Separating result:** the relay-time error and the CE-slip presence along D1–D3. Catalonia (`slip_check`) only where the CE
 slip exists.
 
+### 10. Offline Catalonia model calibrated (12 / 12 PSCAD verdicts) and lever screen (2026-12-06, agent: claude-mac)
+**Calibration** (`fullnet_calib.py`, records with `PSCAD_RECORDS_ONLY=1 PSCAD_WORK=data/pscad_work`). Tables:
+`fullnet_calib.txt` (grid 1: D 0–20 × xd 0.6 / 0.45), `fullnet_calib_grid2.txt` (D 20–50 × xd 0.3–0.45) and
+`fullnet_calib_grid3.txt` (D 40–70 × xd 0.45 / 0.5 × dce 0 / 50; scores also the CE-slip time).
+
+12 records: e3c is left out, because its exported build files belong to a later rebuild of that folder (unit identity check
+fails: SyncUnit(3) POUT 0.497 vs P0 / Sbase 0.354).
+
+| setting | verdicts right | mean \|log10\| max-angle ratio | CE-slip time error | CE presence |
+|---|---|---|---|---|
+| D 0, xd 0.6 (tool default, S31 §115) | 7 / 12 | 0.457 | — | — |
+| D 20, xd 0.45 | 11 / 12 | 0.277 | — | — |
+| **D 50, xd 0.45** | **12 / 12** | **0.111–0.114** | 0.20 s | 12 / 12 |
+| D 40 / D 70, xd 0.45 | 11 / 12 / 9 / 12 | 0.20 / 0.27 | 0.19 / 0.21 s | 12 / 12 |
+
+**Findings:**
+- The old default predicted pole slips for all five PSCAD in-step runs (cmA2 / A3 / A5, npt4, tv803). The S31 §119–122
+  lever rejections were made with that default and should be read as pessimistic.
+- **Use D = 50, xd = 0.45** (keys on the command line; the tool defaults are unchanged).
+- The damping of the CE units (new key `dce`) does not matter.
+- **Physical reading:** xd 0.45 ≈ transient reactance; D = 50 pu power per pu slip is the damper-winding asynchronous torque
+  that the classical model lacked.
+- **Limits:**
+  - The optimum is sharp (D 40 → 11 / 12, D 70 → 9 / 12).
+  - The CE slip comes ≈ 0.2 s early on average (0.4 s on cmA3), so tie-flow amplitudes in the report's fixed window
+    (r 80.4–80.75) are not comparable.
+  - **Valid for the Catalonia verdict and margin, not for tie-flow amplitudes.**
+- **Tool bug, older than this session:** `vic` / `frsplit` variants crash in the validation print (KeyError VIC / FRW:
+  unrecorded buses); variants listed after them in one call are lost.
+
+**Lever screen** (calibrated; G2 max angle vs G1; files `fullnet_scr{1,2,3}_*.txt`):
+
+| lever | cmA3 | cmA5 | cmA2 |
+|---|---|---|---|
+| calibrated base | 46° | 24° | 63° |
+| dsoshed = 1 (patch of §6) | 45° | 24° | 51° |
+| Morocco tie at the report time r 80.47 (tma) | 32° | 14° | 34° |
+| embedded AVR (eavr 5) | 39° | 23° | 59° |
+| embedded over-frequency trip 51.5 Hz (emof) | 46° | 24° | 63° |
+| CAT-FR X × 0.7 / × 1.3 | 30 / 62° | 20 / 36° | 35° / **slip** |
+| Catalan H × 1.2 | 69° | 32° | **slip** |
+| HVDC as VSC const P (hvdc 1) / 2.2 | 32 / 60° | 14 / 38° | — |
+| HVDC AC voltage support 500 / 1000 Mvar | 100° / **slip** | 39 / 65° | — |
+
+**Reading:**
+- The DSO-shed chain (§6) does not endanger Catalonia.
+- Morocco at the report time is the largest report-faithful margin gain. In the model it trips at 79.91 (cmA3) because the
+  Iberian frequency crosses 49.4 Hz early. This follows from the timing, which is fixed by the cascade (cmD).
+- HVDC voltage support worsens the margin.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
