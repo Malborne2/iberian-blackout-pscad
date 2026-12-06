@@ -119,6 +119,82 @@ One entry per session. Every number is measured or read back, never assumed.
    78.5 / 79 / 79.5, with no burst after r 79.75. This replaces Fig 3-7a as the target before r 79.5; Fig 3-7a stays a
    lower bound.
 
+### 4. Batch cmA result: Catalonia stays in step with a CE slip for the first time (2026-12-06, agent: claude-mac)
+
+**Run:** queue `jobs_cmA.txt` (log `jobs_cmA.log`), 14:16 → 15:11 PC time, every job exit 0, 41–55 min per run.
+
+**Analysis commands:**
+- `slip_check.py` → `cmA_slip.txt`
+- `res_budget.py` → `cmA_res_budget.txt`
+- `night_summary.py` → `night_cmA.csv`
+- `cascade_events.py`, `tie_flows.py`, `power_balance.py`, `report_overlay.py` → `ce_ / tf_ / pb_ ... cmA*c.txt`,
+  `figs/overlay_v18g2c_cmA{2,3,5}c.png`
+
+**Records** exported: `data/records/v18g2c_cmA{2,3,5}c.npz` + builds.
+
+- **Control:** cmA0 = rc1 to the digit.
+  - RES lost 5,415 / 10,542 / 10,370 MW at r 78 / 79 / 79.5, the same as the S31 §122 record.
+  - So the remote pipeline (desk runner, `PSCAD_RUNROOT`) gives identical runs.
+
+| run | aggregate shift | f < 49.5 / 49 / 48 | CE slip | BRKFR | G2 / G3 vs G1 max | Catalonia |
+|---|---|---|---|---|---|---|
+| report | | 80.18 / 80.60 / 82.04 | — | 81.40 | — | stays |
+| cmA0 (= rc1) | +0 | 78.45 / 78.90 / 80.36 | 79.94 | 79.77 | 2,688 / 2,732 | slips |
+| cmA1 | +4 | 78.70 / 79.47 / 84.23 | 80.27 | 80.51 | 2,281 / 1,327 | slips |
+| cmA2 | +8 | 79.38 / 80.16 / 81.48 | 80.46 | 81.04 | 54 / 28 | **in step** |
+| **cmA3** | +12 | 79.64 / 80.55 / 81.73 | 80.77 | **81.41** | 22 / 24 | **in step** |
+| cmA4 | +16 | 80.57 / 81.70 / 83.02 | none | 82.65 | 15 / 6 | in step, no CE slip |
+| **cmA5** | +8, spread | 79.53 / 80.52 / 82.03 | 80.75 | 81.35 | 31 / 23 | **in step** |
+| cmA6 | +12, spread | 80.30 / 81.30 / 82.53 | none | 82.20 | 21 / 7 | in step, no CE slip |
+
+- **H1 confirmed:** the loss curve moves later monotonically with the shift.
+- **Catalonia's slip is set by the cascade timing.**
+  - With the aggregates later (+8…+12 kV), the Catalan units stay in step and Iberia still slips from CE.
+  - CATALONIA_OPTIONS §3 rejected every network / machine lever because they were all tested on the early-burst
+    cascade (r1a).
+- **cmA3 against the report:**
+  - France separation **81.41** (81.40);
+  - AC import peak 4,581 MW (4,609);
+  - Hernani + Arkale −1,900 (r 79.4) / +1,866 (80.6) / −1,862 (81.0) / +2,279 (81.4), against Fig 3-15
+    −1,700 / +2,150 / −1,850 / +2,200;
+  - Vic–Baixas export beats only +813 / +798 (report +2,180 / +2,380);
+  - Morocco BRKMA 79.91 (80.47).
+  - Frequency on the report curve to r 81.5 (overlay).
+- **Remaining defects:**
+  1. **Named relays early:** 4a 76.78 (76.44 cannot be reached from the r 76 restart), Sevilla 76.98 (77.78), Segovia
+     77.17 (77.94), Cáceres 77.27 (78.41), Cádiz 77.16 (78.68), Málaga 77.32 (78.85), Cuenca 77.52 (78.95). The rvt
+     thresholds were derived on the np path (slower rise). The model's 400 kV maximum is 10–20 kV above Fig 3-7a from
+     r 77 (445.9 vs 432.5 at 77).
+  2. **After separation:** another ~5 GW of RES trips on overvoltage (aggregate stages 2 / 3; plant VDF 1.28–1.44 pu),
+     RES lost 7.9 → 13.7 GW by r 83, and f falls to 47 Hz at r 82.3 (report ≈ 47.9).
+     - G2 / G3 trip from r 82.0 (report 82.70 / 83.52).
+     - The WAN 400 kV swings to 460–500 kV from r 79.6 (report Carmona 440–462).
+  3. **Deficit early:** swing-equation deficit 2.3 / 2.8 GW at r 77.5 / 78 (report 1.1 / 1.9). RES lost 7.1 GW at r 79.5
+     (report deficit 4.2) with a 1.5 GW load drop (Catalonia, North and Aragón sag).
+
+### 5. Batch cmB, plan and predictions before launch (2026-12-06, agent: claude-mac)
+**Spec / jobs:** `stagec_v18g2_cmB.txt` / `jobs_cmB.txt`. Thresholds from `relay_report_thr.py v18g2c_cmA3c` / `..._cmA5c`
+(`rrt_*.txt`; 7 of 10 relays +3…+22 kV; Sevilla, Cuenca and Segovia cannot be placed exactly on these paths).
+
+**Runs:**
+- B0 = cmA3 + rvt(cmA3);
+- B1 = cmA5 + rvt(cmA5);
+- B2 / B3 = B0 with the aggregate shift +10 / +14 kV;
+- B4 / B5 = B0 with stage-2 delay 1.3 / 1.9 s, and B6 = B0 with stage-3 delay 1.0 s (robustness of "Catalonia in step").
+
+**Predictions:**
+- B0: R2–R4, R7–R10 within ±0.3 s of Table 3-3. The 400 kV maximum before r 78 is lower than cmA3. The deficit at
+  r 77.5–78 is nearer the report's 1.1 / 1.9 GW.
+- The cascade is later than cmA3, so f < 49.5 moves from 79.64 toward 80.0. Catalonia stays in step. There is a risk
+  that the CE slip disappears, as at +16; B2 brackets it.
+- B4–B6: Catalonia stays in step in all three. If any one slips, the result is knife-edge and must be reported as such.
+
+**Separating result:**
+- relay times vs Table 3-3 in B0;
+- the slip_check verdicts across B0 and B4–B6.
+
+The post-separation overvoltage (defect 2) is left for the next batch.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
