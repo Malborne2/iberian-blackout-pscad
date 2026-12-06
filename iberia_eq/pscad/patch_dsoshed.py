@@ -32,12 +32,35 @@ sjT = [u for u in us if u.get("defn") == "master:sumjct" and pv(u)["F"].get("val
 hlT = [u for u in us if u.get("defn") == "master:hardlimit"][0]; pgT = [u for u in us if u.get("defn") == "master:pgb"][0]; lT = labs[0]
 for nm, t in (("gain", gT), ("const", cT), ("hardlimit", hlT)):
     print(f"template {nm}: params {sorted(pv(t))}")
-ymax = max(xy(u)[1] for u in us); nid = [1_510_000_000]; x0, y0 = 30, ymax + 14
+# Placement (S32 sec 6, first v21da build failed): blocks below the content push the later chain patches (patch_oos / drs /
+# drvshape, placed at ymax + 12) past the canvas bottom, where they overlap. So the blocks go into an EMPTY rectangle inside
+# the current extents (components and wire vertices / segments count as occupied, 3-cell margin), 3 columns x 5 rows.
+occ = set()
+def mark(x, y, m=3):
+    for dx in range(-m, m + 1):
+        for dy in range(-m, m + 1): occ.add((x + dx, y + dy))
+for u in sch.iter():
+    if u.get("x") is None or u.get("y") is None: continue
+    bx, by = int(u.get("x")) // G, int(u.get("y")) // G; mark(bx, by)
+    for v in u.iter("vertex"):                               # wires: vertices relative to the wire origin; mark the path
+        pts = [(bx + int(v.get("x")) // G, by + int(v.get("y")) // G)]
+        for px, py in pts: mark(px, py, 1)
+    vs = [(bx + int(v.get("x")) // G, by + int(v.get("y")) // G) for v in u.iter("vertex")]
+    for (ax, ay), (cx, cy) in zip(vs, vs[1:]):
+        for t in range(max(abs(cx - ax), abs(cy - ay)) + 1):
+            k = t / max(1, max(abs(cx - ax), abs(cy - ay))); mark(round(ax + k * (cx - ax)), round(ay + k * (cy - ay)), 1)
+XS = [xy(u)[0] for u in us]; YS = [xy(u)[1] for u in us]
+CW, RH, NC, NR = 40, 7, 3, 5                                  # cell width / row height (grid), 3 columns x 5 rows
+BW, BH = CW * NC + 4, RH * NR + 6
+def free(x, y): return all((i, j) not in occ for i in range(x - 4, x + BW) for j in range(y - 4, y + BH))
+spot = next(((x, y) for y in range(min(YS) + 6, max(YS) - BH, 4) for x in range(min(XS) + 6, max(XS) - BW, 4) if free(x, y)), None)
+if spot is None: raise SystemExit(f"no free {BW} x {BH} rectangle inside the canvas extents: place by hand")
+x00, y00 = spot; nid = [1_510_000_000]
 def put(tmpl, x, y, **kv):
     e = copy.deepcopy(tmpl); nid[0] += 1; e.set("id", str(nid[0])); e.set("x", str(x * G)); e.set("y", str(y * G)); q = pv(e)
     for k, v in kv.items(): q[k].set("value", str(v))
     sch.append(e); return e
-print(f"{len(csh)} bus shunts CSH_*; blocks from ({x0}, {y0})")
+print(f"{len(csh)} bus shunts CSH_*; free {BW} x {BH} rectangle at grid ({x00}, {y00}) inside x {min(XS)}-{max(XS)}, y {min(YS)}-{max(YS)}")
 row = 0
 for u in sorted(csh, key=lambda u: pv(u)["Name"].get("value")):
     sb = pv(u)["Name"].get("value")[4:]; bus = sb.replace("_", "-") if sb.startswith("PT") or sb in ("CAT_S",) else sb
@@ -48,7 +71,7 @@ for u in sorted(csh, key=lambda u: pv(u)["Name"].get("value")):
     cd = -QD[bus] * 1e6 / (W * 400.0 ** 2) * a.frac; cf = ctot - cd; m = "M_PT" if sb.startswith("PT") else "M_ES"
     print(f"  {sb:5s} C_tot {ctot:8.4f} uF = C_fix {cf:8.4f} + C_dso {cd:8.4f} x {m}   (Qdso {QD[bus]:+7.1f} Mvar)")
     if ctot * 0.05 > cf + cd * 0.05: print(f"     note: at M = 0.05 the floor 0.05 C_tot binds")
-    y = y0 + 6 * row; row += 1
+    x0 = x00 + 4 + CW * (row // NR); y = y00 + 4 + RH * (row % NR); row += 1
     put(lT, x0 - 2, y, Name=m); put(gT, x0, y, G=f"{cd:.6g}"); put(lT, x0 + 2, y, Name=f"CSHd_{sb}")
     put(cT, x0 + 6, y + 2, Value=f"{cf:.6g}"); put(lT, x0 + 8, y + 2, Name=f"CSHf_{sb}")
     put(sjT, x0 + 14, y, D="1", F="1"); put(lT, x0 + 12, y, Name=f"CSHd_{sb}"); put(lT, x0 + 14, y + 2, Name=f"CSHf_{sb}"); put(lT, x0 + 16, y, Name=f"CSHx_{sb}")
