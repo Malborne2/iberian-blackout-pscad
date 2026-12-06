@@ -71,6 +71,54 @@ One entry per session. Every number is measured or read back, never assumed.
 - the summary job writes `cmA_slip.txt`, `cmA_res_budget.txt` and `cmA_agg_rise.txt`;
 - the offline part of A (power-balance decomposition) runs on the Mac in parallel.
 
+### 3. Option A, offline part: where the lost RES power goes, and the report's real deficit (2026-12-06, agent: claude-mac)
+
+**New tool** `iberia_eq/pscad/power_balance.py <run> [<run> ...]`, on the exported records
+(`PSCAD_RECORDS_ONLY=1 PSCAD_WORK=data/pscad_work`). Outputs: `iberia_eq/pscad/pb_<run>.txt`, all run in parallel on the Mac.
+- **Per run:** changes since r 76.2 of
+  - RES lost;
+  - the Iberian units' inertial release (Σ (POUT − TMECH) Sbase) and their governors;
+  - pump shedding;
+  - net import from France (PFR + HVDC, HVDC = 1000 MW × (V_CAT / V_CAT,76.2)²);
+  - Morocco (unit POUT change while the tie is closed, +750 MW after BRKMA);
+  - load + losses as the residual.
+- **Swing-equation deficit:** D = import + 2 KE / f0 × (−df/dt) over ±0.25 s.
+  - Checked on the model (KE 117.9 GWs, S31 §122): it tracks the true RES loss + load − Morocco − governor within
+    ≈ ±0.7 GW up to r 79.5. It is not valid after the CE slip.
+  - Applied to the report: Fig 1-10 f_iberia, Fig 4-91 PMU net exchange, KE 119,474 MWs (Table 2-4).
+
+**Results (MW):**
+
+| r | report: swing deficit | report: Fig 3-7a (lower bound) | r1a: swing deficit | r1a: RES lost | npt4: RES lost |
+|---|---|---|---|---|---|
+| 78.0 | 1,853 | 1,652 | 844 | 682 | 534 |
+| 78.5 | 2,645 | 1,865 | 1,439 | 1,959 | 1,928 |
+| 79.0 | 3,769 | 2,845 | 2,428 | 2,105 | 2,146 |
+| 79.25 | 4,127 | 3,547 | 3,236 | 3,380 | 4,725 |
+| 79.5 | 4,185 | 3,821 | 4,380 | 5,479 | 5,430 |
+| 80.0 | 3,185 | — | 5,148 | 5,431 | 5,835 |
+| 80.25 | 2,629 | — | 6,345 | 10,314 | 8,532 |
+
+**Findings:**
+1. **Up to r 79.5 the model does not need 2× the report's deficit.**
+   - The report's own frequency and tie flow imply a deficit of 3.8–4.2 GW at r 79.0–79.5, 0.4–0.9 GW above Fig 3-7a
+     ([FR] p.133 calls it "at least").
+   - r1a needs 4.4–5.3 GW (RES lost + load change − Morocco) for the same frequency, about 1.1–1.3×, within the method
+     uncertainty.
+   - **The "2× loss" of S31 §122 comes from comparing with the Fig 3-7a lower bound, and from after r 79.75:** the model
+     adds the 5 GW stage-2 burst at r 80.09, while the report's implied deficit *falls* (import → back-swing export).
+2. **The model's deficit builds later than the report's:** r1a 0.84 / 1.44 / 2.43 GW at r 78 / 78.5 / 79, against the
+   report's 1.85 / 2.65 / 3.77.
+3. **When the RES loss runs ahead (rc1, rc6, e3c), Catalonia, the North and Aragón sag first.**
+   - Catalonia 400 kV falls to a fraction of nominal by r 79.0 in rc1, and 15 % (r1a) to 25 % by r 79.75–80.0.
+   - The residual (load + losses) drops by 3–7 GW: e3c −6.8 GW at r 79.25–79.75 with 12.3 GW of RES lost.
+   - Voltage-dependent load cancels part of any extra RES loss, so an early or large cascade needs still more RES lost
+     for the same frequency.
+   - The same Catalonia sag under the French import precedes the Catalan slip (S31 §113: CAT 395 vs MAD 440 kV at r 79).
+4. **Target for the recalibration:** deficit ≈ the report's swing-implied curve, about 1.9 / 2.6 / 3.8 / 4.2 GW at r 78 /
+   78.5 / 79 / 79.5, with no burst after r 79.75. This replaces Fig 3-7a as the target before r 79.5; Fig 3-7a stays a
+   lower bound.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
