@@ -1,0 +1,11 @@
+19:55:57 queue iberia_eq/pscad/jobs_cmC.txt: 8 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+19:56:18 start C1 cpu 0
+19:57:18 end   C1 exit 1 (1 min)
+19:57:19 skip  C2: dependencies never met ['C:/PSCAD_work/claude-mac/v2_runs/v21db1/v21db1.snp']
+19:57:19 skip  CMP: dependencies never met []
+19:57:19 skip  cA3: dependencies never met ['C:/PSCAD_work/claude-mac/v2_runs/v21dg2b/v21dg2b.snp']
+19:57:19 skip  cA5: dependencies never met ['C:/PSCAD_work/claude-mac/v2_runs/v21dg2b/v21dg2b.snp']
+19:57:19 skip  cB0: dependencies never met ['C:/PSCAD_work/claude-mac/v2_runs/v21dg2b/v21dg2b.snp']
+19:57:19 skip  cB1: dependencies never met ['C:/PSCAD_work/claude-mac/v2_runs/v21dg2b/v21dg2b.snp']
+19:57:19 skip  SUMC: dependencies never met []
+19:57:19 queue finished

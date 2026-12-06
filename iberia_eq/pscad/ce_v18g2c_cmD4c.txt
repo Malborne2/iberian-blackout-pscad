@@ -1,0 +1,32 @@
+v18g2c_cmD4c: t 67.00 .. 96.50 s = report 55.00 .. 84.50 s (t0 12, tw 1)
+trips (report time):
+    55.02  R1_Granada
+    76.78  R3_Badajoz4b
+    76.78  R2_Badajoz4a
+    77.27  R4_Badajoz5b1
+    78.20  R5_Segovia
+    78.35  R11_Cuenca
+    79.91  R6_Sevilla
+    80.09  R9_Cadiz
+    80.09  R10_Malaga
+    80.10  R7_BadajozTS3
+    80.18  R8_Caceres
+    80.41  BRKM3
+    81.70  BRKM1
+    83.25  BRKMA
+    84.39  BRKFR
+  f < 49.5: 81.51   (report 80.18)
+  f < 49.0: 84.26   (report 80.6)
+  f < 48.0: never   (report 82.04)
+report time | 400 kV max model / report | AC tie PFR (0.2 s mean)
+    0.00 |  427.7 /  409.7 |    -645
+   56.00 |  428.7 /  421.2 |   -1212
+   57.50 |  432.5 /  423.4 |   -1132
+   76.00 |  436.2 /  427.8 |   -1306
+   77.00 |  444.3 /  432.5 |   -1416
+   78.00 |  448.6 /  441.4 |   -2744
+   79.00 |  445.2 /  444.8 |   -2880
+   79.62 |  449.5 /  446.2 |   -2818
+   80.50 |  463.8 /  445.8 |   -3496
+   81.50 |  466.9 /  445.8 |   -4169
+peak AC import before separation: 4563 MW (report 4,609 at 79.62)
