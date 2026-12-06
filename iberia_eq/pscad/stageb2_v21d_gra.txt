@@ -1,0 +1,2 @@
+# RUNLOG S32 sec 6 (claude-mac): v21d (patch_dsoshed on v6j12cs, v18 options) from r 55 with Granada 420.6 kV as v18g2
+v21dg2 | gra=420.6
