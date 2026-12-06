@@ -1,0 +1,9 @@
+26 synchronous units: G4 N thermal term(570), NW(1520), N(760), CEW(-795), G8 PT conventional term(600), CEE(0), G5 N hydro term(290), CYL(760), PS-PT(-381), PS-PT(-450), PS-PT(-438), PS-PT(-470), PS-PT(-359), PS-CYL(-1049), G2 Cat nuclear A term(1045), G3 Cat nuclear B term(1692), CAT(535), G1 Almaraz II term(660), PS-ARA(-1017), G7 E CCGT term(330), VAL(535), BAD(621), SCE(1035), WAN(414), G6 SW CCGT term(320), Morocco term(4033.4)
+attribution at r 80.0 (group set back to r 79.0, turned -53 deg with Iberia): 400 kV kV
+                                       FR    CAT  CAT-S      N    ARA    MAD    WAN BAD-TS    SCE
+  as at r --at                         79    224    305    323    391    443    505    496    504
+  CE (CEW, CEE) as r 79.0             141    249    324    339    405    453    511    503    511
+  Catalan units (G2, G3, E3-CAT) as r 79.0     82    210    281    319    382    438    502    493    501
+  other Iberian units as r 79.0        83    216    297    304    376    423    485    475    485
+  RES injections as r 79.0             79    229    311    331    399    454    531    522    529
+  all Iberian sources as r 79.0        86    207    278    308    374    428    510    500    509

@@ -323,7 +323,7 @@ def attrib(x0):
         for b, I in res_set: v[idx(b)] += I
         return v
     d0 = {b: (E, y) for b, E, y in src0}
-    sel = ["FR", "CAT", "CAT-S", "N", "ARA", "MAD"]
+    sel = ["FR", "CAT", "CAT-S", "N", "ARA", "MAD", "WAN", "BAD-TS", "SCE"]   # S32 (claude-mac): + the southern buses (overvoltage)
     print(f"attribution at r {A.at} (group set back to r {x0}, turned {np.degrees(np.angle(th)):.0f} deg with Iberia): 400 kV kV")
     print(f"{'':34s} " + " ".join(f"{b:>6s}" for b in sel))
     def show(nm, v):
@@ -334,6 +334,11 @@ def attrib(x0):
         show(f"{nm} as r {x0}", inj(sw, rs1))
     show(f"RES injections as r {x0}", inj(src1, [(b, I * th) for b, I in rs0]))
     show(f"all Iberian sources as r {x0}", inj([(b, d0[b][0] * th, y) if b not in ("CEW", "CEE") and b in d0 else (b, E, y) for b, E, y in src1], [(b, I * th) for b, I in rs0]))
+    if os.environ.get("ATTRIB_UNITS") == "1":                    # S32 (claude-mac): per unit, its EMF magnitude set back to r x0
+        E1 = {b: E for b, E, y in src1}
+        for sb_ in [b for b, E, y in src1 if b not in ("CEW", "CEE") and b in d0]:
+            sw_m = [(b, abs(d0[b][0]) * np.exp(1j * np.angle(E)) if b == sb_ else E, y) for b, E, y in src1]
+            show(f"{sb_[:16]} |E| r{x0:g} ({abs(E1[sb_]) - abs(d0[sb_][0]):+.3f})", inj(sw_m, rs1))
 
 if __name__ == "__main__":
     L2 = {"lf2": 1.0, "mz": 1.0} if A.lf2 else {}

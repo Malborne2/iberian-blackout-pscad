@@ -386,6 +386,37 @@ Figure: `figs/overlay_v18g2c_cmD6c.png`.
 - E5 earlier, E6 later; E6 may lose the CE slip (+16 did, cmA4).
 - Catalonia in step wherever the CE slip exists.
 
+### 12. Offline: where the overvoltage from r 79.6 comes from; the Vic share is not a reactance problem (2026-12-06, agent: claude-mac)
+**Attribution** (`slip_centre_op.py v18g2c_cmA3c --lf2 --xd 0.45 --at 79.5 / 80.0 / 80.6 --attrib 79.0`; the attribution
+print now includes WAN / BAD-TS / SCE; `ATTRIB_UNITS=1` adds per-unit EMF-magnitude rows; files `off_attr_*.txt`).
+The static tool reads ≈ 10 % high in absolute kV here, so only differences are used.
+
+| set back to r 79.0 | WAN at r 79.5 / 80.0 / 80.6 (kV, static) |
+|---|---|
+| as recorded | 469 / 505 / 496 |
+| CE units | 470 / 511 / 507 |
+| Catalan units | 469 / 502 / 497 |
+| **other Iberian units** | **457 / 485 / 488** |
+| RES injections | 483 / 531 / 490 |
+
+- Per unit, the EMF magnitudes alone move WAN by ≤ 1 kV each (G3 −3 kV at CAT).
+- So the 12–20 kV of "other Iberian units" is their **angles**, i.e. the flow pattern: as the import collapses and the
+  southern export falls between r 79 and 80, the long southern corridors shed their I²X and the voltage jumps. This is
+  the S28 "P-relief" effect (§5: ΔV per trip 1.5–2.6× the report).
+- In PSCAD it is barely countered after r 76, because the units' Q-hold loop (post-76 gain × 400 on G4–G7, `krt`) holds
+  their Q, not their voltage.
+- S31 §117: Kiq 0 delayed the cascade 1–3 s, with the old relays / aggregates.
+- **Lever for PSCAD (cmF):** `krt` 200 / 100 / 0 on the best base, part of it with an earlier aggregate setting to keep
+  the timing.
+
+**Vic share of the back-swing** (`fullnet_swing.py --to 81.4`, D 50, xd 0.45, `off_split_*.txt`):
+- On cmA3 the Vic share of the first back-swing export rises with a lower CAT-FR X: × 1 13 %, × 0.7 28 %, × 0.5 39 %,
+  × 0.4 42 %, × 0.5 with N-FR × 1.5 46 % (report ≈ 50 %). Catalonia margin 46 → 15–20°.
+- **But the pre-event split contradicts it.** At r 76 the model sends 81 % of the AC flow over Vic (−1,038 of −1,277 MW),
+  the report 59 % (Fig 3-15: Vic −650, Hernani + Arkale −450). A lower CAT-FR X would make that worse. **Rejected.**
+- The small Vic export in the back-swing follows from the collapsed CAT voltage (146–210 kV during the swing, cmA3): the
+  same CAT sag under the import as §3. That points again at the units' reactive control (cmF), not at the tie.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
