@@ -464,6 +464,51 @@ capability cap |ΔQ| ≤ qlim × Sbase. Output `off_avr_bound_cmA3.txt` (cmA3).
 - Risk: the cascade becomes too weak (no CE slip, as cmB). F5 / F6 compensate with earlier aggregates.
 - F3 / F4: smaller effect (2–9 kV).
 
+### 14. Offline: can the named relays trip at their report times on a given voltage path? (2026-12-06, agent: claude-mac)
+
+`vpath_check.py` (new): on a `fullnet_swing.py` per-bus dump (`FULLNET_DUMP`), margin of each named relay = V(t_rep) − max V over
+[76.2, t_rep − 0.15]. A margin above 0 means some threshold trips the relay at its Table 3-3 time. cmD6, r 76.1–80.0, D 50, xd 0.45:
+
+| path | sum of negative margins |
+|---|---|
+| recorded (PSCAD) | −13.9 kV (Sevilla −7.1) |
+| calibrated replay | −31.6 kV |
+| + AVR on G1, G8 (`avrg1`, `avrg8`) | −64.1 kV |
+| + AVR on G1, G8, G4–G7 | −72.4 kV |
+| AVR on all G1–G8 | about −27 kV (with the old rshift table) |
+
+Unit voltage control makes the path less monotone, not more, so it is dropped as the timing lever.
+The recorded path rises about 25 kV between r 76.8 and 77.4 and then flattens. Fig 3-7a rises steadily (433 / 441 / 445 at r 77 / 78 / 79).
+
+### 15. Offline: report-timed cascade is self-consistent; thresholds for batch cmG; queue hardening (2026-12-06, agent: claude-mac)
+
+- **Bug fixed:** `rshift` used the shift table of an older run (sec 121). For cmD6 that moved the Badajoz plants about 1 s too early, so the −11 kV
+  noted in my working was invalid. `fullnet_swing.py` now computes the shifts from the run's own record: P below 10 % minus the Table 3-3 time.
+  For cmD6: 4a +0.35, 4b −0.03, 5b1 −0.56, Sevilla −0.78, Segovia −0.77, BadTS3 −1.11, Cáceres −1.13, Cádiz −1.51, Málaga −1.52, Cuenca −1.43 s.
+- **With every named plant at its report time** (`rshift=1`), the closed-loop path has margins of −0.6 kV in total (only Sevilla −0.5 and Cuenca −0.1).
+  The Table 3-3 cascade is consistent with the grid's own voltage response. The PSCAD timing error is therefore in the thresholds only.
+- **New key `rres`:** the current of tripped RES plants is scaled. With `rres=0`, no Rf–Cf filter residue is left (the S30 §25 known limitation:
+  a tripped plant goes from absorbing about 0.15 P to injecting about 0.1 P).
+  - Report-timed + `rres=0`: margins −3.5 kV; 400 kV max 448 / 452 / 457 at r 78 / 78.5 / 79, against 454 / 460 / 465 without it.
+  - Fig 3-7a: 441 / 442 / 445.
+  - The filter residue therefore accounts for about 6–8 kV of the remaining overvoltage. It is a candidate structural fix: a node-free
+    reduction of `CSH_<bus>` by the tripped plants' Cf, an extension of `patch_dsoshed.py`.
+- **`relay_offline_thr.py` (new):** named-relay thresholds from the report-timed offline path. Plant VDF = model bus V + the recorded plant-to-bus
+  offset; VMF = lag(Trel); threshold at t_rep − Tt1, kept above the earlier held maximum. cmD6 → rvt raised by 5–12 kV, except 4a, which is kept.
+  - Sevilla cannot trip at 77.78 on this path (−4.5 kV) and will trip later.
+  - The margins are only 0.4–2 kV, hence the ±1 kV variants.
+- **Batch cmG** (`stagec_v18g2_cmG.txt`, `jobs_cmG.txt`, restart from v18g2b.snp):
+  - G1: offline thresholds;
+  - G2 / G3: −1 / +1 kV;
+  - G4: G1 + `kiq=660,600:0`.
+  - The cmF5 rerun is in the same queue.
+- **F5 was refused** (exit 0 in 1 min, no `.infx`). The cmF and cmF3r queues each started solvers in the same 20 s, and 8 v2.exe were already running.
+  The PC runs 8 solvers at once (F1–F4, F6, E1, E2 and v21d seen together).
+  `queue_runner.py` changes:
+  - every queue writes its starts to one shared file (`<PSCAD_WORK>/queue_starts.txt`), and recent starts from all queues count as busy;
+  - the free count is checked again just before each start;
+  - a PSCAD job that fails within 150 s is retried, up to 3 times, 5 min later.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"

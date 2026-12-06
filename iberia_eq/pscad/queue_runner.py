@@ -41,6 +41,13 @@ if A.dry:
     for j in J: print(f"{j['id']:12s} slot {j['slot']} deps {j['deps']}\n    {j['cmd'][:220]}")
     sys.exit(0)
 early = []
+# S32 sec 15 (claude-mac): starts of every queue go to one shared file, so parallel queues see each other's young jobs
+# (F5 refused: two queues started solvers in the same 20 s); a PSCAD job that fails within 150 s is retried (up to 3 times,
+# 5 min later) instead of being lost: a refused 8th solver or a licence hiccup must not kill an unattended night.
+STARTS = os.path.join(os.environ.get("PSCAD_WORK", ROOT), "queue_starts.txt")
+def young_all():
+    try: return sum(1 for x in open(STARTS) if time.time() - float(x.split()[0]) < 180)
+    except Exception: return 0
 log(f"queue {A.jobs}: {len(J)} jobs, {A.slots} slots, cpus {A.cpus}")
 while True:
     for j in J:                                                  # finished jobs
@@ -48,6 +55,9 @@ while True:
             rc = j["p"].returncode; j["state"] = "done" if rc == 0 else "failed"
             if j["slot"]: busy.pop(j["cpu"], None)
             log(f"end   {j['id']} exit {rc} ({(time.time() - j['t0']) / 60:.0f} min)")
+            if j["slot"] and rc != 0 and time.time() - j["t0"] < 150 and j.get("retry", 0) < 3:
+                j["retry"] = j.get("retry", 0) + 1; j["state"] = "wait"; j["nb"] = time.time() + 300
+                log(f"retry {j['id']} ({j['retry']}/3) in 5 min: failed within 150 s (refused solver?)"); continue
             if j["slot"]: early.append(rc != 0 and time.time() - j["t0"] < 120)
             if len(early) >= 3 and all(early[:3]) and len(early) == 3:   # first 3 PSCAD jobs all failed within 2 min: systematic
                 log("first 3 PSCAD jobs failed within 2 min: queue aborted (check the q_*.log of those jobs)")
@@ -55,15 +65,17 @@ while True:
                     if x["state"] == "run": x["p"].kill()
                 sys.exit(1)
     running = [j for j in J if j["state"] == "run" and j["slot"]]
-    young = sum(1 for j in running if time.time() - j["t0"] < 180)   # S32 (claude-mac): a job's v2.exe appears only after its
-    free = A.slots - max(len(running), v2exe() + young)               # build (~1 min): count recent starts as busy (F3 overcommit)
+    young = max(sum(1 for j in running if time.time() - j["t0"] < 180), young_all())   # S32 (claude-mac): a job's v2.exe appears
+    free = A.slots - max(len(running), v2exe() + young)               # only after its build (~1 min): recent starts count as busy
     for j in J:
-        if j["state"] != "wait" or not ready(j): continue
+        if j["state"] != "wait" or not ready(j) or time.time() < j.get("nb", 0): continue
         if j["slot"]:
             if free <= 0: continue
             cpu = next((c for c in cpus if c not in busy), None)
             if cpu is None: continue
+            if free <= 0 or v2exe() + young_all() >= A.slots: continue   # re-check just before the start (other queues)
             busy[cpu] = j["id"]; j["cpu"] = cpu; free -= 1; cmd = j["cmd"].replace("{cpu}", cpu)
+            open(STARTS, "a").write(f"{time.time():.0f} {stem}:{j['id']}\n")
         else:
             cmd = j["cmd"]
         j["p"] = subprocess.Popen([BASH, "-c", cmd], cwd=ROOT, stdout=open(os.path.join(HERE, f"q_{stem}_{j['id']}.log"), "w"), stderr=subprocess.STDOUT)

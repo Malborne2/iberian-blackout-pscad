@@ -15,6 +15,7 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         rtr / rset (r: RES plants at the rset bus group trip: 1 ARA, 2 ARA+VAL, 3 ARA+VAL+CYL, 4 VAL)
         rshift (1: named relay plants R2-R11 moved to their report times, Table 3-3), bshift (s: the stage-3 burst plants
         A4_SCE / A2_BAD / A8_PTS / A3_CAC moved by this, > 0 earlier, < 0 later), bspread (1: burst spread over r 80.1-81.0),
+        rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
         bfrac (with bfrz: this share of the recorded burst step is kept, 0..1)
         bfrz (r: burst plants hold their output of that time: no r 80.09 stage-2 step; report +~1 GW over r 79.7-80.56)
         pkeep (r: Ebro / Duero pumps stay online until this time; report 13a / 13b staged 12:33:20.13-20.51)
@@ -66,6 +67,21 @@ PK = ("PS-ARA", "PS-CYL")
 BURST = ("A4_SCE", "A2_BAD", "A8_PTS", "A3_CAC")                 # stage-3 burst at r 80.08-80.10 (r1a, ~4.6 GW in 20 ms)
 SHIFT = {"R2_Badajoz4a": 1.30, "R3_Badajoz4b": 1.13, "R4_Badajoz5b1": 0.59, "R7_BadajozTS3": 0.75, "R5_Segovia": 1.10,
          "R8_Caceres": 0.71, "R6_Sevilla": 1.56, "R11_Cuenca": 0.40, "R10_Malaga": 0.54, "R9_Cadiz": 0.81}   # model - report [s]
+# S32 sec 15 (claude-mac): the table above is the shift of an older run (sec 121); rshift now uses this run's own trip times:
+# first sample after r --from where the plant's P falls below 10 % of its start value, minus the Table 3-3 time
+REPT = {"R2_Badajoz4a": 76.443, "R3_Badajoz4b": 76.82, "R4_Badajoz5b1": 77.52, "R6_Sevilla": 77.78, "R5_Segovia": 77.94,
+        "R7_BadajozTS3": 78.36, "R8_Caceres": 78.41, "R9_Cadiz": 78.68, "R10_Malaga": 78.846, "R11_Cuenca": 78.951}
+def _ptrip(ri, rS):
+    p = lambda k: (S.ch(ri + ":VD", k) * S.ch(ri + ":ID", k) + S.ch(ri + ":VQ", k) * S.ch(ri + ":IQ", k)) * rS
+    k_0 = int(np.searchsorted(S.r, A.x0)); p0 = p(k_0)
+    if p0 < 5: return None
+    for k_ in range(k_0, len(S.r) - 1, 5):
+        if p(k_) < 0.1 * p0: return S.r[k_]
+    return None
+for ri_, rnm_, rb_, rS_ in S.resmap():
+    if rnm_ in REPT:
+        tt_ = _ptrip(ri_, rS_); SHIFT[rnm_] = (tt_ - REPT[rnm_]) if tt_ is not None else 0.0
+print("rshift table (record trip - report) [s]: " + " ".join(f"{k.split('_')[1]} {v:+.2f}" for k, v in SHIFT.items()))
 BSPR = {}
 RTB = {1: ("ARA",), 2: ("ARA", "VAL"), 3: ("ARA", "VAL", "CYL"), 4: ("VAL",)}   # rtr / rset: RES plant buses tripped                                        # Ebro / Duero pump motors
 EMB = (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0)              # embedded units E1-E3 (P0), as make_stagec 'emb'
@@ -141,6 +157,8 @@ def sim(var):
                 if var.get("bfrac") is not None and var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]:
                     I = I + var["bfrac"] * (Irec - I)            # bfrac: share of the burst step kept
             else: I = Irec
+            if var.get("rres") is not None and S.ch(ri + ":TRIP", k2 if sh_ else kk) > 0.5:   # S32 sec 15: residual (capacitive)
+                I = I * var["rres"]                              # current of a tripped plant scaled (0: no residue on the grid)
             if var.get("rtr") and S.r[kk] >= var["rtr"] and rb in RTB.get(int(var.get("rset", 1)), ()): I = 0.0 * I   # option: NE RES trip at r rtr
             if var.get("uvt") and vmod:                          # option: RES undervoltage trip (below the FRT curve), latched
                 if abs(vmod[b]) < var["uvt"]: ut[ri] = ut.get(ri, S.r[kk])
