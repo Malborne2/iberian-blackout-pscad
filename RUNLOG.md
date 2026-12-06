@@ -346,6 +346,46 @@ fails: SyncUnit(3) POUT 0.497 vs P0 / Sbase 0.354).
   Iberian frequency crosses 49.4 Hz early. This follows from the timing, which is fixed by the cascade (cmD).
 - HVDC voltage support worsens the margin.
 
+### 11. Batch cmD result; cmE planned around the new best run D6 (2026-12-06, agent: claude-mac)
+**Run:** `jobs_cmD.txt`, 20:22 → 21:31 PC time, all exit 0. Analysis: `sc_ / ce_ / rb_ / tf_*cmD*c.txt`, `night_cmD.csv`.
+Figure: `figs/overlay_v18g2c_cmD6c.png`.
+
+| run | change on cmA3 | f < 49.5 / 49 / 48 | CE slip | BRKFR | Sevilla relay (77.78) | Catalonia | score |
+|---|---|---|---|---|---|---|---|
+| D1 | relays 25 % toward cmB0 | 79.56 / 81.79 / 82.56 | 81.11 | 81.94 | 77.17 | in step | 2.87 |
+| D2 | relays 50 % | 82.00 / 83.19 / 84.33 | none | 84.10 | 79.91 | (no CE slip) | 9.40 |
+| D3 | relays 75 % | 81.35 / 83.88 / — | none | 83.92 | 79.69 | (no CE slip) | 9.97 |
+| D4 | cmA5 + 50 % toward cmB1 | 81.51 / 84.26 / — | none | 84.39 | 79.91 | (no CE slip) | 10.98 |
+| D5 | stage-2 delay 1.3 s | 79.51 / 81.57 / 82.28 | 81.03 | 81.74 | 76.98 | in step | 2.22 |
+| **D6** | **stage-2 delay 1.9 s** | **79.86 / 80.79 / 82.18** | **81.01** | **81.67** | 76.98 | **in step (19°)** | **0.92 (best)** |
+
+**Findings:**
+- **"Catalonia in step with a CE slip" is robust** to the stage-2 delay (1.3 / 1.6 / 1.9 s: D5, cmA3, D6) and to a 25 %
+  relay shift (D1).
+- **The relay cliff lies between 25 % and 50 % and is set by Sevilla (550 MW).**
+  - At 25 % it trips at 77.17, at 50 % at 79.91 (report 77.78).
+  - At WAN-TS the voltage sits on a plateau of ≈ 436–438 kV between r 77.2 and 79.9, so ≈ 3 kV of threshold moves the trip
+    by ≈ 3 s.
+  - The report's Sevilla trip voltage, 437.7 kV (Table 3-3), is on that plateau.
+- **D6:**
+  - frequency on the report curve to ≈ r 82;
+  - first France back-swing ≈ 0.1 s late, second ≈ 0.3 s late;
+  - Morocco 80.22 (80.47);
+  - remaining: the voltage overshoot after r 79.6 (DSO-shed chain, §6) and the f fall after r 82.
+
+**Batch cmE** (`stagec_v18g2_cmE.txt` / `jobs_cmE.txt`, 6 runs on D6):
+- E1 / E2: relays 15 / 25 % toward cmB0;
+- E3: Sevilla alone at 35 % (where is the cliff?);
+- E4: stage-2 delay 2.2 s;
+- E5 / E6: aggregate shift +10 / +14 kV.
+
+**Predictions:**
+- E1 / E2: relays 0.1–0.4 s later, CE slip kept.
+- E3: either Sevilla ≈ 77.5–78 or the cliff (≈ 79.9) with the CE slip lost.
+- E4: f crossings slightly later.
+- E5 earlier, E6 later; E6 may lose the CE slip (+16 did, cmA4).
+- Catalonia in step wherever the CE slip exists.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
