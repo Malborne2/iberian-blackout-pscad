@@ -13,7 +13,7 @@ import argparse, os, shutil, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load, REPO
-SRC = r"C:\PSCAD_work"; DST = os.path.join(REPO, "data", "pscad_work"); REC = os.path.join(REPO, "data", "records")
+SRC = os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"); DST = os.path.join(REPO, "data", "pscad_work"); REC = os.path.join(REPO, "data", "records")
 ap = argparse.ArgumentParser(); ap.add_argument("--runs", nargs="*", default=[]); ap.add_argument("--builds", nargs="*", default=[])
 ap.add_argument("--pscx", nargs="*", default=[]); ap.add_argument("--snap", nargs="*", default=[]); A = ap.parse_args()
 os.makedirs(REC, exist_ok=True)
