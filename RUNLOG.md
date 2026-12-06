@@ -30,6 +30,47 @@ One entry per session. Every number is measured or read back, never assumed.
     7-run cap;
   - a claims line in STATUS before any batch.
 
+### 2. Option A, PSCAD part: aggregate-threshold scan with report-timed relays — plan written before launch (2026-12-06, agent: claude-mac)
+
+**Why** (CATALONIA_OPTIONS.md §5 A; S31 §120, §122):
+- With the named relays at their Table 3-3 times (rc1), the zone aggregates fire far too early. Offline reading of the
+  rc1 record: `python iberia_eq/pscad/agg_rise.py v18g2c_rc1c v18g2c_npc` (new tool, filtered-voltage rise per plant in
+  kV vs time).
+  - The aggregates' rise is +24…33 kV already at r 77.5–78. Stage 3 (+23.68 kV, 0.7 s) fires at r 77.5; stage 2
+    (+24 kV, 1.6 s) at r 78.4.
+  - With the late relays (np), the same +24 kV is reached only at r 79–79.5.
+- Report loss budget (Fig 3-7a, `res_budget.py`): 0.58 / 1.65 / 2.85 / 3.82 GW at r 76.5 / 78 / 79 / 79.5. The named
+  relays alone (≈ 2.6 GW, Table 3-3) cover most of it before r 79.5, so the aggregates should contribute little before
+  ≈ r 79.5.
+
+**Batch** (`iberia_eq/pscad/stagec_v18g2_cmA.txt`, jobs `jobs_cmA.txt`):
+- Stage C (r 76 → 84.5) from `v18g2b.snp`, values only. Every variant is rc1 (G3 PSSK 0, `rvt` report-timed relays)
+  with the aggregates' stage-2 / stage-3 thresholds raised together:
+  - cmA0 +0 = rc1 exactly. Control: it must reproduce `data/records/v18g2c_rc1c.npz`, which validates this pipeline
+    (remote runner, `PSCAD_RUNROOT`);
+  - cmA1–A4: +4 / +8 / +12 / +16 kV;
+  - cmA5 / cmA6: +8 / +12 kV with the rc6 per-zone stage-2 delays (BAD 1.6, CAC 2.1, PT_S 2.6, SCE 3.1 s).
+- Gate: all keys are LIVE (Vt / Tt / Share / PSSK / rvt, already run in S31 §116 / §122). `make_stagec --dry` runs
+  `snap_gate` before launch.
+- Paths: new opt-in env `PSCAD_RUNROOT` (case / work folders) and `PSCAD_RUNS` (run records) in `stage_variant.py`,
+  `make_stagec.py`, `run_v2.py` and the analysis tools; defaults unchanged. My runs are under
+  `C:\PSCAD_work\claude-mac\`, with base `v18g2` and `v2_runs\v18g2b` copied there.
+
+**Hypotheses and predictions:**
+- **H1:** the RES-loss curve moves later monotonically with the shift. At some shift (expected +8…+12 kV, above the
+  rc1 plateau of ≈ +33 kV over the trip voltage) it follows Fig 3-7a to r 79.5 within ±0.7 GW.
+- **H2 (the "2× loss" question):** at that shift, the frequency crossings come late (f < 49.5 after r 80.5) if the
+  model's frequency response really needs twice the report's loss. If instead they land near 80.18 / 80.60, the "2×" was
+  an artefact of the early aggregates.
+- **Separating result:** f < 49.5 / 49 time of the run whose loss curve matches the report best.
+- At +16 kV the cascade may stall (no CE slip). That is informative: it bounds the scan.
+- Catalonia is judged with `slip_check.py` (rotor angle G2 / G3 vs G1). It is not expected to hold.
+
+**Scoring:**
+- `night_summary.py` → `night_cmA.csv`;
+- the summary job writes `cmA_slip.txt`, `cmA_res_budget.txt` and `cmA_agg_rise.txt`;
+- the offline part of A (power-balance decomposition) runs on the Mac in parallel.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"

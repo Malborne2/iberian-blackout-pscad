@@ -12,7 +12,7 @@ from legacy_out import load
 ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--from", dest="a", type=float, default=79.6)
 ap.add_argument("--to", type=float, default=81.4); A = ap.parse_args()
 for run in A.runs:
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", run), "v2"); r = t - 12; W = {}; U = []
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2"); r = t - 12; W = {}; U = []
     for u in sorted({k.split(':')[0] for k in c if k.endswith(':Wspd') and k.startswith('SyncUnit')}):
         p = np.mean(c[u + ':POUT'][(r > 76.1) & (r < 76.6)]); U.append((u, p))
         for nm, pv, tol in (("G2", 0.855, 0.01), ("G3", 0.789, 0.01), ("G1", 0.64, 0.03)):

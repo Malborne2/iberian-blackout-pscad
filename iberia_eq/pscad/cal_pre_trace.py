@@ -24,7 +24,7 @@ VLF = {key(n): 400.0 * v for n, v in zip(net.bus.name, net.res_bus.vm_pu)}
 SKIP = {"PT_N", "PT_S", "PS_PT", "FR"}
 fig, ax = plt.subplots(4, 1, figsize=(11, 12), sharex=True)
 for tg in a.tags:
-    rd = os.path.join(r"C:\PSCAD_work\v2_runs", tg); t, c = load(rd, "v2")
+    rd = os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tg); t, c = load(rd, "v2")
     wk = next(ln.split(":", 1)[1].strip() for ln in open(os.path.join(rd, "run.log"), errors="replace") if ln.startswith("work:"))
     M = instance_map(os.path.join(wk, "v2.gf81_x86"), os.path.join(HERE, f"build_{os.path.basename(wk)}.out"), os.path.join(rd, "v2.infx"))
     edges = np.arange(0.5, t[-1] + 1e-9, 0.5); tb = edges[:-1] + 0.25

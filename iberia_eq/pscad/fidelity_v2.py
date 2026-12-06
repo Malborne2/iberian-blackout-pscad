@@ -57,7 +57,7 @@ for x in csv.DictReader(open(os.path.join(DATA, "events.csv"), encoding="utf-8")
     EV.append(dict(cl=x["cluster"], c=x["country"], t=tt, ty=x["type"], d=x["description"], mw=mw))
 
 # ------------------------------------------------------------------ model data
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 TC = 76.0                                                   # inverse of the replay time map (S30 sec 21): report r from model m
 def RT(m): m = np.asarray(m, dtype=float); return np.where(m < a.t0 + TC / a.tw, (m - a.t0) * a.tw, TC + (m - a.t0 - TC / a.tw))
 tr = RT(t)

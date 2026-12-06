@@ -12,7 +12,7 @@ from legacy_out import load
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--t0", type=float, default=12.0)
 ap.add_argument("--xlim", type=float, nargs=2, default=[79.0, 84.5]); a = ap.parse_args()
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.run), "v2")
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.run), "v2")
 F = {}
 for b in ("CAT", "MAD"):
     q = pmu(t, c[f"V_{b}[1]"], c[f"V_{b}[2]"], c[f"V_{b}[3]"], cycles=3); F[b] = (q["t"] - a.t0, q["f"])

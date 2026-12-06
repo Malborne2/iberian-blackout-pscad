@@ -30,7 +30,7 @@ A = ap.parse_args()
 SB = 100.0; VB = 400.0; ZB = VB ** 2 / SB; W = 2 * np.pi * 50
 
 # ---------------- recorded state
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.run), "v2"); r = t - A.t0; k = int(np.searchsorted(r, A.at))
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.run), "v2"); r = t - A.t0; k = int(np.searchsorted(r, A.at))
 buses = sorted({n[2:-3] for n in c if n.startswith("V_") and n.endswith("[1]")})
 Q = {}
 for b in buses:                                                  # drop the PMU warm-up NaNs (np.unwrap would carry them on)
@@ -115,7 +115,7 @@ for i, (d, sb, p0, ph0) in zip(order, calls):
 if late:                                                         # c2 run: every unit's POUT at the restart must equal the same
     if not A.ref: sys.exit("a run starting after r 76 needs --ref <its c1 run> (identity cross-check at the restart)")
     rw = A.ref_work or os.path.join(WORK, re.sub(r"(c|c1|c2)$", "", A.ref))
-    tr_, cr = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.ref), "v2"); rr = tr_ - A.t0
+    tr_, cr = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.ref), "v2"); rr = tr_ - A.t0
     ro, rc = map_calls(rw); RU = {(d, p0, ubus(d, p0, ph0)): i for i, (d, sb, p0, ph0) in zip(ro, rc)}
     w0, w1 = r[0] + 0.005, min(r[0] + 0.04, rr[-1])              # overlap with the c1 run (c1 runs to its snapshot + 0.05 s)
     for i, d, p0, sb, b in units:

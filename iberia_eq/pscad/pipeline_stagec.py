@@ -22,7 +22,7 @@ def npscad(): return subprocess.run(["tasklist"], capture_output=True, text=True
 base = None
 while base is None:
     for b in a.bases.split(","):
-        if os.path.exists(os.path.join(r"C:\PSCAD_work\v2_runs", f"{b}b", f"{b}b.snp")): base = b; break
+        if os.path.exists(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), f"{b}b", f"{b}b.snp")): base = b; break
     time.sleep(60)
 time.sleep(60)
 C7 = "agg1=20.00:0.1192:3.757 agg2=28.00:0.2500:1.292 agg3=54.82:0.359 nuc=47.914:46.457:46.457 krt=132:3.31"

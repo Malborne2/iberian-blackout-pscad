@@ -9,7 +9,7 @@ NAMES = {"R1_Granada": "394.44", "R2_Badajoz4a": "646.67", "R3_Badajoz4b": "161.
          "R9_Cadiz": "170.00", "R8_Caceres": "87.22", "R5_Segovia": "130.00", "R10_Malaga": "171.11", "R11_Cuenca": "588.89"}
 cand = {sb: None for sb in NAMES.values()}
 for tag in sys.argv[1:]:
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tag), "v2"); inst = [k.split(":")[0] for k in c if k.endswith(":TRIP")]
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tag), "v2"); inst = [k.split(":")[0] for k in c if k.endswith(":TRIP")]
     for nm, sb in NAMES.items():
         if f"T_{nm}" not in c or not (c[f"T_{nm}"] > 0.5).any(): continue
         m = {i for i in inst if np.max(np.abs(c[i + ":TRIP"] - c[f"T_{nm}"])) < 1e-6}

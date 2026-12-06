@@ -24,7 +24,7 @@ net = pp.from_pickle(a.net); key = lambda b: b.replace("-", "_").replace(" ", "_
 VLF = {key(n): 400.0 * v for n, v in zip(net.bus.name, net.res_bus.vm_pu)}
 PT = {"PT_N", "PT_S", "PS_PT"}; out = []; fig, ax = plt.subplots(1, 2, figsize=(14, 6), gridspec_kw=dict(width_ratios=[3, 1]))
 for k_, tg in enumerate(a.tags):
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tg), "v2"); w0, w1 = a.win
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tg), "v2"); w0, w1 = a.win
     if t[-1] < w1 - 0.01: w0, w1 = t[-1] - (w1 - w0), t[-1]
     rows = []
     for ch in c:
@@ -44,12 +44,12 @@ for k_, tg in enumerate(a.tags):
     out.append("   bus        PSCAD    LF   diff [kV]")
     out += [f"   {b:9s} {v:6.1f} {vl:6.1f} {v - vl:+6.2f}" for b, v, vl in rows]
     # units (instance -> unit from the build's Main.f, map_instances.py) and RES plants: P, Q against the load flow
-    wk = next((ln.split(":", 1)[1].strip() for ln in open(os.path.join(r"C:\PSCAD_work\v2_runs", tg, "run.log"), errors="replace")
+    wk = next((ln.split(":", 1)[1].strip() for ln in open(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tg, "run.log"), errors="replace")
                if ln.startswith("work:")), None)
     blog = os.path.join(HERE, f"build_{os.path.basename(wk)}.out") if wk else None
     if wk and os.path.exists(blog):
         from map_instances import instance_map
-        M = instance_map(os.path.join(wk, "v2.gf81_x86"), blog, os.path.join(r"C:\PSCAD_work\v2_runs", tg, "v2.infx"))
+        M = instance_map(os.path.join(wk, "v2.gf81_x86"), blog, os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tg, "v2.infx"))
         ULF = {}; cal0 = {}
         for ln in open(blog, errors="replace"):
             if ln.startswith("calibration file:"): cal0 = json.load(open(ln.split(":", 1)[1].strip()))

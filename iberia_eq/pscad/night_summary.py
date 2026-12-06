@@ -29,7 +29,7 @@ try:
         row["dcat815"], row["dcat82"], row["dcat83"] = D.get(81.5, ""), D.get(82.0, ""), D.get(83.0, "")
         row["dcatmax"] = max(abs(v) for v in D.values())
     from legacy_out import load
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.run), "v2"); r = t - 12.0
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.run), "v2"); r = t - 12.0
     F = np.array([c[k] for k in c if k.startswith("SyncUnit(") and k.endswith(":Wspd")]) / (2 * np.pi)
     j = np.searchsorted(r, 79.5); ib = np.abs(F[:, j] - np.median(F[:, j])) < 0.3; fm = np.median(F[ib], axis=0)
     for key, (a_, b_) in (("rocof_80_803", (80.0, 80.3)), ("rocof_803_806", (80.3, 80.6))):

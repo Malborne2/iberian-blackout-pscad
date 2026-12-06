@@ -18,7 +18,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--ref")
 ap.add_argument("--t1", type=float); a = ap.parse_args()
 
 def run(tag):
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tag), "v2")
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tag), "v2")
     n = max(1, int(round(0.02 / (t[1] - t[0])))); k = np.ones(n) / n
     sm = lambda x: np.convolve(np.pad(x, (n // 2, n - 1 - n // 2), mode="edge"), k, mode="valid")
     vb = {}

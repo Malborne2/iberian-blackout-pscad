@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from legacy_out import load
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
-tm, tb = sys.argv[1:3]; R = r"C:\PSCAD_work\v2_runs"
+tm, tb = sys.argv[1:3]; R = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 def get(tag):
     t, d = load(os.path.join(R, tag), "v2")
     k = {n.split(":")[-1].split("\\")[-1].upper(): n for n in d}

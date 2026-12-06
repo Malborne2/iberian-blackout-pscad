@@ -27,7 +27,7 @@ ap.add_argument("--meas0", action="store_true")     # S31 sec 69: named relays o
                                                     # (MeasSide 1) reads 2-3 kV above the bus positive sequence (harmonics), VDF matches it within 0.2 kV
 ap.add_argument("--resume", action="store_true")    # S31 sec 69: wait for a stage 1 started by an earlier orchestrator instead of starting it       # S31 sec 66 (v9): out-of-step trip of BRKFR from angle MAD - CEW (patch_oos.py), time trip parked
 A = ap.parse_args(); N = A.name
-LOG = os.path.join(HERE, f"build_{os.environ.get('BV8LOG', 'v8')}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = r"C:\PSCAD_work\v2_runs"
+LOG = os.path.join(HERE, f"build_{os.environ.get('BV8LOG', 'v8')}.log"); WORK = os.path.join(r"C:\PSCAD_work", N); PX = os.path.join(WORK, "v2.pscx"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
     r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)

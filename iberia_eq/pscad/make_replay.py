@@ -37,7 +37,7 @@ if a.nuclear:                       # Table 3-1: 41a 12:33:22.702 1,045 MW; 41c 
     for p0, s, ts in ((1045.0, 1222.2, 82.702), (660.0, 1111.1, 83.515), (1692.0, 2144.4, 83.590)):
         sup("SyncUnit", [f"P0={p0}"], [f"Ttrip={MT(ts):.3f}", f"Ptrip={-p0 / s:.4f}"])
 if a.relays:
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.settle), "v2")
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.settle), "v2")
     def vpre(b):
         r = pmu(t, *(c[f"V_{b}[{k}]"] for k in (1, 2, 3)), cycles=3); w = (r["t"] >= PRE[0]) & (r["t"] <= PRE[1]); return float(r["V"][w].mean())
     # plant (Sbase in the case) : (model bus, report V at trip [kV, 400 kV equiv.], report pre-event V [kV], event, Tt1)
@@ -60,7 +60,7 @@ if a.relays:
 if a.agg:                           # S31 sec 39: the Table 3-1 losses not on the 11 named plants (events 5a3, 5b2-4, 6a1/2/5/6/9,
     # 8a, 8b: about 1.7 GW), pro rata on the southern zone aggregates; stage thresholds relative to the bus's own pre-event V
     # (VDF of a plant follows its POI bus voltage in pu: v6i_b20s GRA plants VD 1.0355 = GRA 414.2 kV); stage 1 stays parked
-    if not a.relays: t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.settle), "v2")
+    if not a.relays: t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.settle), "v2")
     def vpre2(b):
         r = pmu(t, *(c[f"V_{b}[{k}]"] for k in (1, 2, 3)), cycles=3); w = (r["t"] >= PRE[0]) & (r["t"] <= PRE[1]); return float(r["V"][w].mean())
     d2, s2, d3, s3 = (float(x) for x in a.agg.split(":"))

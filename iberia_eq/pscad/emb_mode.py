@@ -18,7 +18,7 @@ ap.add_argument("--pout", type=float)   # follow the unit whose mean POUT [pu] i
 a = ap.parse_args()
 fig, ax = plt.subplots(2, 1, figsize=(10, 7))
 for tag in a.tags:
-    t, d = load(os.path.join(r"C:\PSCAD_work\v2_runs", tag), "v2")
+    t, d = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tag), "v2")
     ws = {re.search(r"SyncUnit\((\d+)\)", n).group(1): n for n in d if "SyncUnit(" in n and n.endswith(":Wspd")}
     def ch(k, q): return d[ws[k].replace(":Wspd", ":" + q)] if ws[k].replace(":Wspd", ":" + q) in d else None
     m = t >= a.t0; tt = t[m]

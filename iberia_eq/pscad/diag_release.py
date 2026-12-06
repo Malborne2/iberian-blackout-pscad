@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=4.6)
 ap.add_argument("--t1", type=float, default=5.8); ap.add_argument("--dt", type=float, default=0.04)
 ap.add_argument("--build", default="build_v2.out"); a = ap.parse_args()
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 units, res, fr = [], [], {}
 for ln in open(os.path.join(HERE, a.build), encoding="utf-8", errors="replace"):
     s = ln.strip()

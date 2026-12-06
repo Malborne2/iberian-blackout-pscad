@@ -16,7 +16,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("tags", nargs="+"); ap.add_argum
 BUS = ["SCE", "WAN_TS", "BAD_TS", "GRA", "NW"]; W0, W1 = (1.5, 1.95), (4.0, 6.0)
 fig, ax = plt.subplots(2, 1, figsize=(11, 8), sharex=True)
 for tg in a.tags:
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tg), "v2"); out = []
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tg), "v2"); out = []
     for k, b in enumerate(BUS):
         r = pmu(t, *(c[f"V_{b}[{j}]"] for j in (1, 2, 3))); s0 = (r["t"] >= W0[0]) & (r["t"] < W0[1]); s1 = (r["t"] >= W1[0]) & (r["t"] < W1[1])
         out.append(f"{b} {r['V'][s0].mean():.1f}->{r['V'][s1].mean():.1f} ({r['V'][s1].mean() - r['V'][s0].mean():+.1f}) p-p {np.ptp(r['V'][s0]):.1f}->{np.ptp(r['V'][s1]):.1f}")

@@ -149,7 +149,7 @@ def done_run():
     return not subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name='v2.exe'\" | ? { $_.ExecutablePath -eq '"
                                + os.path.join(BUILD, "v2.exe").replace("/", "\\") + "' } | % { $_.ProcessId }"], capture_output=True, text=True).stdout.strip()
 def kill():
-    dst = os.path.join(r"C:\PSCAD_work\v2_runs", f"{a.tag}_partial"); os.makedirs(dst, exist_ok=True)
+    dst = os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), f"{a.tag}_partial"); os.makedirs(dst, exist_ok=True)
     for f in glob.glob(os.path.join(BUILD, "v2_*.out")) + [os.path.join(BUILD, "v2.infx")]: shutil.copy(f, dst)
     subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name='v2.exe'\" | ? { $_.ExecutablePath -eq '"
                     + os.path.join(BUILD, "v2.exe").replace("/", "\\") + "' } | % { Stop-Process -Id $_.ProcessId -Force }"], capture_output=True)

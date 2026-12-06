@@ -24,7 +24,7 @@ for run in A.runs:
         if x not in order: order.append(x)
     fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(work, "Main.f"), encoding="latin-1").read())
     sb = [float(v.split(",")[3]) for v in re.findall(r"CALL RES_PlantDyn.(.*?).\s*\n", fs, flags=re.S)]
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", run), "v2"); r = t - 12
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2"); r = t - 12
     P = sum((c[i + ":VD"] * c[i + ":ID"] + c[i + ":VQ"] * c[i + ":IQ"]) * s for i, s in zip(order, sb))
     P = np.convolve(P, np.ones(20) / 20, mode="same"); p0 = np.interp(76.2, r, P)
     res[run] = [p0 - np.interp(x, r, P) for x in TS]

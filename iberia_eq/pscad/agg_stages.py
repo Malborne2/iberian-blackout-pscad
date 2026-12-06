@@ -12,7 +12,7 @@ from legacy_out import load
 ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--t0", type=float, default=12.0)
 ap.add_argument("--pre", type=float, nargs=2, default=[76.0, 76.5]); a = ap.parse_args()
 for run in a.runs:
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", run), "v2"); r = t - a.t0
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2"); r = t - a.t0
     inst = sorted({k.split(":")[0] for k in c if k.endswith(":STGSH")}, key=lambda s: int(s[s.index("(") + 1:-1]))
     pre = (r >= a.pre[0]) & (r <= a.pre[1])
     print(f"{run}: inst | VDF pre / max / rise | STGSH end | steps (r: STGSH)")

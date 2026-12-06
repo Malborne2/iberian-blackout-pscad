@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from legacy_out import load
 
 ap = argparse.ArgumentParser(); ap.add_argument("--f", default="tst_f3"); ap.add_argument("--v", default="tst_v3"); a = ap.parse_args()
-R = r"C:\PSCAD_work\v2_runs"
+R = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 LOAD_ES, LOAD_PT = 25240.0, 5865.0                    # as build_v2.py
 ES = [(49.0, 0.040), (48.8, 0.056), (48.6, 0.053), (48.4, 0.051), (48.2, 0.044), (48.0, 0.043), (49.3, 588.0 / LOAD_ES)]
 PT = [(49.0, 315), (48.8, 293), (48.6, 315), (48.4, 323), (48.2, 282), (48.0, 427), (49.2, 218), (49.8, -321), (49.5, -575)]

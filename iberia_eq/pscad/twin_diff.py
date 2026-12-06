@@ -10,7 +10,7 @@ from legacy_out import load
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--twin", required=True); ap.add_argument("--times", default="0,5,10,15,20")
 ap.add_argument("--buses", default="WAN,BAD_TS,BAD,CAC,GRA,SCE,MAD,VAL"); a = ap.parse_args()
-src = a.run if os.path.isabs(a.run) else os.path.join(r"C:\PSCAD_work\v2_runs", a.run)
+src = a.run if os.path.isabs(a.run) else os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.run)
 t, c = load(src, "v2"); r = t - 12
 d = np.load(os.path.join(HERE, "..", "rms", "sweep", f"cal_{a.twin}.npz"), allow_pickle=True)
 tr = d["t"] - 12; tb = [str(b).replace("-", "_") for b in d["buses"]]; TV = d["V"] * (400 if d["V"].max() < 5 else 1)

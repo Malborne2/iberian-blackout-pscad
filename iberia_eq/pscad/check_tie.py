@@ -18,7 +18,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("tags", nargs="+"); ap.add_argum
 fig, ax = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
 for k_, tg in enumerate(a.tags):
     ts = a.tstep[min(k_, len(a.tstep) - 1)]
-    t, d = load(os.path.join(r"C:\PSCAD_work\v2_runs", tg), "v2")
+    t, d = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tg), "v2")
     n = max(1, int(round(0.02 / (t[1] - t[0])))); P = np.convolve(d["PFR"], np.ones(n) / n, "same")   # 20 ms mean
     W = np.array([d[k] for k in d if k.startswith("SyncUnit") and k.endswith(":Wspd")]) / (2 * np.pi)
     sp = W.max(0) - W.min(0); i0 = np.searchsorted(t, ts)

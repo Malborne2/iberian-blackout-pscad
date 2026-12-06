@@ -14,7 +14,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("tags", nargs="+"); ap.add_argum
 a = ap.parse_args()
 res = {}
 for tag in a.tags:
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tag), "v2"); res[tag] = {}
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tag), "v2"); res[tag] = {}
     for k in c:
         m = re.match(r"V_(.+)\[1\]$", k)
         if not m: continue

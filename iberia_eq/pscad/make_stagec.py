@@ -55,7 +55,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
             sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Vt1={float(v_):.4f}")
     if "gra" in P: sets.append(f"RES_Plant|Sbase=394.44|Vt1={float(P['gra']) / 400:.4f}")   # sec 93: Granada relay threshold [kV]
     if "xl" in P:                                               # sec 112: scale R / L (positive and zero sequence) of named pi sections
-        bx = open(os.path.join(r"C:\PSCAD_work", a.base, "v2.pscx"), encoding="utf-8").read()
+        bx = open(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), a.base, "v2.pscx"), encoding="utf-8").read()
         for ns in P["xl"].split(","):
             nm, sc = ns.split(":"); blk = [b for b in re.findall(r'<User [^>]*defn="master:pi_section".*?</User>', bx, flags=re.S)
                                           if f'<param name="Name" value="{nm}"' in b]
@@ -69,7 +69,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
     if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)
         d1_, d2_ = P["drs"].split(":"); live += [f"cmp:170={d1_}", f"cmp:90={d2_}"]
-    bad = snap_gate.check(os.path.join(r"C:\PSCAD_work", a.base, "v2.gf81_x86"), sets, os.path.join(r"C:\PSCAD_work", a.base, "v2.pscx"))
+    bad = snap_gate.check(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), a.base, "v2.gf81_x86"), sets, os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), a.base, "v2.pscx"))
     if bad: sys.exit(f"{name}: snap_gate refuses (cannot act after the snapshot restore, sec 113):\n  " + "\n  ".join(bad))
     cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else []) + (["--snapbase", a.snapbase] if a.snapbase else [])
     for s in sets: cmd += ["--set", s]

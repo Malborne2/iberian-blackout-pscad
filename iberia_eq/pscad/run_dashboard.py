@@ -23,7 +23,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8765
 ap.add_argument("--done-min", type=float, default=30.0); ap.add_argument("--clear", action="store_true")
 ap.add_argument("--host", default="127.0.0.1")   # e.g. the Tailscale IP to view it from the phone (tailnet only)
 a = ap.parse_args([] if __name__ != "__main__" else None)
-RUNS, WORK = r"C:\PSCAD_work\v2_runs", r"C:\PSCAD_work"
+RUNS, WORK = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), r"C:\PSCAD_work"
 
 def last_t(out):
     try:

@@ -18,7 +18,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--win", nargs=2, type=float); ap.add_argument("--timeline", type=float)
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 w0, w1 = a.win or (max(0.0, t[-1] - 2.0), t[-1]); m = (t >= w0) & (t <= w1)
 print(f"{a.tag}: {len(t)} samples to {t[-1]:.2f} s; window {w0:.2f}-{w1:.2f} s")
 net = pp.from_pickle(os.path.join(os.path.dirname(HERE), "cal_s29", "base_vk3_net.p"))

@@ -11,7 +11,7 @@ from legacy_out import load
 
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=30.0); ap.add_argument("--tw", type=float, default=5.0)
 a = ap.parse_args()
-t, d = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, d = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 TC = 76.0; tc = a.t0 + TC / a.tw
 def RT(x): return (x - a.t0) * a.tw if x < tc else TC + (x - tc)
 T = {n.split(":")[-1]: d[n] for n in d if re.search(r"(^|:)T_", n)}

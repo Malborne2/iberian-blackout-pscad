@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--buses", nargs="+", default=["BAD_TS", "PT_S", "WAN", "SE", "CAT", "NW"])
 ap.add_argument("--win", nargs=2, type=float, default=(20.0, 21.0)); ap.add_argument("--spec", nargs=2, type=float, default=(10.0, 26.0))
 a = ap.parse_args()
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 fig, ax = plt.subplots(2, 1, figsize=(11, 8))
 for b in a.buses:
     if f"V_{b}[1]" not in c: continue

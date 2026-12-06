@@ -13,7 +13,7 @@ from legacy_out import load
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--win", type=float, nargs=2, required=True)
 ap.add_argument("--bus", default="WAN"); ap.add_argument("--t0", type=float, default=12.0); a = ap.parse_args()
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.run), "v2"); r = t - a.t0
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.run), "v2"); r = t - a.t0
 q = pmu(t, c[f"V_{a.bus}[1]"], c[f"V_{a.bus}[2]"], c[f"V_{a.bus}[3]"], cycles=3); qr = q["t"] - a.t0
 g = np.arange(a.win[0], a.win[1], 0.005)
 def comp(x, tx):

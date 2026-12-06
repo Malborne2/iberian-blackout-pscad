@@ -36,9 +36,9 @@ def rd(name):
     rows = list(csv.DictReader(open(os.path.join(DATA, name), encoding="utf-8")))
     return {k: np.array([float(r[k]) if r[k] not in ("", None) else np.nan for r in rows]) for k in rows[0] if k != "source"}
 F37, F37b, F110, F35, F489, F490, F491 = (rd(f"targets_fig{n}.csv") for n in ("3-7a", "3-7b", "1-10", "3-5", "4-89", "4-90", "4-91"))
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 for pfx in (a.prefix.split(",") if a.prefix else []):            # same build; S31 sec 70: comma list of earlier stages, latest first
-    tp, cp = load(os.path.join(r"C:\PSCAD_work\v2_runs", pfx), "v2"); m = tp < t[0]
+    tp, cp = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), pfx), "v2"); m = tp < t[0]
     c = {k: np.r_[cp[k][m], c[k]] for k in c if k in cp}; t = np.r_[tp[m], t]
 def RT(m): m = np.asarray(m, float); return np.where(m < a.t0 + 76 / a.tw, (m - a.t0) * a.tw, 76 + (m - a.t0 - 76 / a.tw))
 r = RT(t)

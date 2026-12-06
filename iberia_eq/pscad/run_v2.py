@@ -38,7 +38,7 @@ if os.path.exists(LOCK):                                              # wrote in
     if alive: print(f"REFUSED: {a.work} is in use by run_v2 PID {opid}"); raise SystemExit(6)
 open(LOCK, "w").write(f"{os.getpid()} {a.tag}")
 import atexit; atexit.register(lambda: os.path.exists(LOCK) and open(LOCK).read().split()[0] == str(os.getpid()) and os.remove(LOCK))
-OUTD = os.path.join(r"C:\PSCAD_work\v2_runs", a.tag); os.makedirs(OUTD, exist_ok=True)
+OUTD = os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag); os.makedirs(OUTD, exist_ok=True)
 BUILD = os.path.join(a.work, "v2.gf81_x86")
 
 

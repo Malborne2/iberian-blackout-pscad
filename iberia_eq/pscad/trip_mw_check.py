@@ -13,7 +13,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--pre", nargs=2, type=float, default=(0.40, 0.50))
 ap.add_argument("--post", nargs=2, type=float, default=(0.70, 1.10)); a = ap.parse_args()
-t, d = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, d = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 inst = sorted({n.split(":")[0] for n in d if "RES_Plant" in n and n.endswith(":ID")})
 pre = (t > a.pre[0]) & (t < a.pre[1]); post = (t > a.post[0]) & (t < a.post[1]); bad = 0
 fig, ax = plt.subplots(figsize=(10, 4.5))

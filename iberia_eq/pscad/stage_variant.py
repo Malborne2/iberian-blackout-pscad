@@ -23,7 +23,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add
 ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True); ap.add_argument("--set", action="append", default=[])
 ap.add_argument("--through", action="store_true"); ap.add_argument("--snapbase", help="sec 112: variant whose c1 snapshot --from c2 uses")
 ap.add_argument("--live", action="append", default=[], help="sec 84: live compare/gain values via set_live.py, e.g. 'cmp:120=150' or 'gain:-0.03=-0.05'"); A = ap.parse_args()
-RUNS = r"C:\PSCAD_work\v2_runs"; WORK = os.path.join(r"C:\PSCAD_work", A.name); PX = os.path.join(WORK, "v2.pscx"); LOG = os.path.join(HERE, f"build_{A.name}.log")
+RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.name); PX = os.path.join(WORK, "v2.pscx"); LOG = os.path.join(HERE, f"build_{A.name}.log")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
     r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)
@@ -41,7 +41,7 @@ SNAP = {"b1": (f"{A.base}a", "67.05", "67.0", f"{A.name}b1"), "b2": (f"{A.base}b
         "c1": (f"{A.base}b", "92.05", "92.0", f"{A.name}c1"), "c2": (f"{A.snapbase or A.base}c1", "94.5", None, f"{A.name}c2")}
 src = os.path.join(RUNS, SNAP[A.frm][0], f"{SNAP[A.frm][0]}.snp")
 if not os.path.exists(src): sys.exit(f"no snapshot {src}")
-if not os.path.exists(WORK): shutil.copytree(os.path.join(r"C:\PSCAD_work", A.base), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout", "run_v2.lock"))
+if not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout", "run_v2.lock"))
 log(f"variant {A.name} of {A.base} from {A.frm} ({src}); sets: {A.set}")
 for s in A.set:
     d, m, kv = s.split("|"); step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", d, "--match", m, "--set", *kv.split(",")], f"set {s}")

@@ -205,7 +205,7 @@ def fmt(cr, tce, a2, a3):
     s = lambda v: f"{v:6.2f}" if v else "   -  "
     return f"f<49.5/49/48 {s(cr[0])} {s(cr[1])} {s(cr[2])} | CE slip {s(tce)} | G2/G3 max {a2:5.0f}/{a3:5.0f} deg -> {'IN STEP' if max(a2, a3) < 180 else 'SLIP'}"
 def rec_metrics(run):                                            # the same metrics from a PSCAD record (units matched by Sbase / P0 at r 76)
-    t, cc = load(os.path.join(r"C:\PSCAD_work\v2_runs", run), "v2"); rr = t - 12; m = (rr >= A.x0) & (rr <= A.to)
+    t, cc = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2"); rr = t - 12; m = (rr >= A.x0) & (rr <= A.to)
     W = {}
     for u in sorted({k.split(':')[0] for k in cc if k.endswith(':Wspd') and k.startswith('SyncUnit')}):
         p = np.mean(cc[u + ':POUT'][(rr > 76.1) & (rr < 76.6)])

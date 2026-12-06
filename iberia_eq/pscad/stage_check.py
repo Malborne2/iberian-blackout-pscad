@@ -15,9 +15,9 @@ from legacy_out import load
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--prefix", default=""); ap.add_argument("--twin"); ap.add_argument("--tol", type=float, default=2.0)
 a = ap.parse_args()
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 for p in [x for x in a.prefix.split(",") if x]:
-    tp, cp = load(os.path.join(r"C:\PSCAD_work\v2_runs", p), "v2"); m = tp < t[0]; c = {k: np.r_[cp[k][m], c[k]] for k in c if k in cp}; t = np.r_[tp[m], t]
+    tp, cp = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), p), "v2"); m = tp < t[0]; c = {k: np.r_[cp[k][m], c[k]] for k in c if k in cp}; t = np.r_[tp[m], t]
 r = t - 12; rend = float(r[-1]); rb = 55.0 if rend < 60 else 76.0
 D = os.path.join(HERE, "..", "..", "data")
 def rd(n):

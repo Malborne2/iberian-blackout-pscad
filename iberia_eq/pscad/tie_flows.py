@@ -22,7 +22,7 @@ def zline(nm):
     b = [x for x in re.findall(r'<User [^>]*defn="master:pi_section".*?</User>', bx, flags=re.S) if f'<param name="Name" value="{nm}"' in x][0]
     V = dict(re.findall(r'<param name="(\w+)" value="([^"]*)"', b)); return float(V["Rp1"]) + 1j * 2 * np.pi * 50 * float(V["Lp1"])
 Z = {"CAT-FR": zline("L11"), "N-FR": zline("L17")}
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.run), "v2"); r = t - A.t0
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.run), "v2"); r = t - A.t0
 Q = {b: pmu(t, c[f"V_{b}[1]"], c[f"V_{b}[2]"], c[f"V_{b}[3]"], cycles=3) for b in ("CAT", "N", "FR")}
 def ph(b, x):                                                    # complex phase-to-neutral voltage [kV]
     q = Q[b]; ok = np.isfinite(q["V"]) & np.isfinite(q["ang"]); tt = q["t"][ok] - A.t0

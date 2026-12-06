@@ -20,7 +20,7 @@ for x in re.findall(r'Path="Main.0..(RES_Plant.\d+.):', mp):
     if x not in order: order.append(x)
 fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
 cl = [[v.strip() for v in a.split(",")] for a in re.findall(r"CALL RES_PlantDyn.(.*?).\s*\n", fs, flags=re.S)]
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.run), "v2"); r = t - 12; m = r >= 76.0; rr = r[m]; dt = rr[1] - rr[0]
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.run), "v2"); r = t - 12; m = r >= 76.0; rr = r[m]; dt = rr[1] - rr[0]
 keys = []
 for i, v in zip(order, cl):
     nm = v[2][2:]

@@ -9,7 +9,7 @@ from legacy_out import load
 
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--step", type=float, default=0.25); ap.add_argument("--t1", type=float, default=6.0)
 a = ap.parse_args()
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2")
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 res = sorted({k.split(":")[0] for k in c if k.startswith("RES_Plant(")}, key=lambda s: int(re.search(r"\d+", s).group()))
 syn = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")}, key=lambda s: int(re.search(r"\d+", s).group()))
 print("SyncUnit channels:", sorted({k.split(":")[1] for k in c if k.startswith("SyncUnit(0)")}))

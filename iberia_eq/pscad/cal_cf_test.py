@@ -32,7 +32,7 @@ for it in range(30):
     n2.load.loc[ex, "p_mw"] = (P0 * vr ** 0.8)[ex]; n2.load.loc[ex, "q_mvar"] = (Q0 * vr ** 4.1)[ex]
     pp.runpp(n2, init="results", max_iteration=50)
 V1 = {key(n): 400 * v for n, v in zip(n2.bus.name, n2.res_bus.vm_pu)}
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", a.tag), "v2"); VP = {}
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2"); VP = {}
 for ch in c:
     m = re.match(r"V_(.+)\[1\]$", ch)
     if m and m.group(1) in V0:

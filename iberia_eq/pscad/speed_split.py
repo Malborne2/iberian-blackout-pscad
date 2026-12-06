@@ -12,7 +12,7 @@ from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--times", type=float, nargs="+", default=[80.5, 81.2, 82.0, 83.0, 84.0])
 ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--units", action="store_true", help="print each unit's row"); a = ap.parse_args()
 for run in a.runs:
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", run), "v2"); r = t - a.t0
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2"); r = t - a.t0
     names = sorted(n for n in c if n.endswith(":Wspd") and n.startswith("SyncUnit"))
     W = {n: np.asarray(c[n]) for n in names}                                # Wspd in rad/s (stage C starts at r 76)
     times = [x for x in a.times if x <= r[-1]]

@@ -15,7 +15,7 @@ from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--win", type=float, nargs=2, default=[80.5, 81.6])
 ap.add_argument("--t0", type=float, default=12.0); a = ap.parse_args()
 for run in a.runs:
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", run), "v2")
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2")
     buses = sorted({n[2:-3] for n in c if n.startswith("V_") and n.endswith("[1]")})
     Q = {}
     for b in buses:

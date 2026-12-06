@@ -14,7 +14,7 @@ from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--from", dest="a", type=float, default=79.0)
 ap.add_argument("--to", type=float, default=81.3); ap.add_argument("--dt", type=float, default=0.1); ap.add_argument("--t0", type=float, default=12.0)
 A = ap.parse_args()
-t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", A.run), "v2"); r = t - A.t0
+t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.run), "v2"); r = t - A.t0
 def m20(x, n=20): return np.convolve(np.pad(x, (n // 2, n - n // 2 - 1), mode="edge"), np.ones(n) / n, mode="valid")
 pre = (r > 76) & (r < 76.5); G = {}
 for u in sorted({k.split(":")[0] for k in c if k.endswith(":Wspd") and k.startswith("SyncUnit")}):

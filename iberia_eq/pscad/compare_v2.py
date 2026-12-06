@@ -17,7 +17,7 @@ ap.add_argument("--t", nargs=2, type=float, default=(5.0, 20.0)); a = ap.parse_a
 cols = plt.get_cmap("tab10")
 fig, ax = plt.subplots(len(a.buses) + 1, 1, figsize=(11, 3.2 * (len(a.buses) + 1)), sharex=True)
 for j, tag in enumerate(a.tags):
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tag), "v2"); m = (t >= a.t[0]) & (t <= a.t[1])
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tag), "v2"); m = (t >= a.t[0]) & (t <= a.t[1])
     for i, b in enumerate(a.buses):
         r = pmu(t, *(c[f"V_{b}[{k}]"] for k in (1, 2, 3)), cycles=a.cycles); w = (r["t"] >= a.t[0]) & (r["t"] <= a.t[1])
         ax[i].plot(r["t"][w], r["V"][w], color=cols(j), lw=1.0, label=f"{tag}  (std {r['V'][w].std():.2f} kV)")

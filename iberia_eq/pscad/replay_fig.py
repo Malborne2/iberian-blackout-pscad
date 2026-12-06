@@ -25,7 +25,7 @@ def RT(m): m = np.asarray(m, dtype=float); return np.where(m < a.t0 + TC / a.tw,
 cols = plt.get_cmap("tab10")
 fig, ax = plt.subplots(4, 1, figsize=(12, 14), sharex=True)
 for j, tag in enumerate(a.tags):
-    t, c = load(os.path.join(r"C:\PSCAD_work\v2_runs", tag), "v2"); tr = RT(t); col = cols(j)
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), tag), "v2"); tr = RT(t); col = cols(j)
     def g(n): return next((c[k] for k in c if k == n or k.endswith(":" + n)), None)
     pfr, mhv = g("PFR"), g("MHV")
     if pfr is not None:
