@@ -55,7 +55,8 @@ while True:
                     if x["state"] == "run": x["p"].kill()
                 sys.exit(1)
     running = [j for j in J if j["state"] == "run" and j["slot"]]
-    free = A.slots - max(len(running), v2exe())
+    young = sum(1 for j in running if time.time() - j["t0"] < 180)   # S32 (claude-mac): a job's v2.exe appears only after its
+    free = A.slots - max(len(running), v2exe() + young)               # build (~1 min): count recent starts as busy (F3 overcommit)
     for j in J:
         if j["state"] != "wait" or not ready(j): continue
         if j["slot"]:

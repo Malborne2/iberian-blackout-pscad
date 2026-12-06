@@ -70,6 +70,7 @@ BSPR = {}
 RTB = {1: ("ARA",), 2: ("ARA", "VAL"), 3: ("ARA", "VAL", "CYL"), 4: ("VAL",)}   # rtr / rset: RES plant buses tripped                                        # Ebro / Duero pump motors
 EMB = (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0)              # embedded units E1-E3 (P0), as make_stagec 'emb'
 UB = {i: b for i, d, p0, sb, b in S.units}; UP = {i: p0 for i, d, p0, sb, b in S.units}
+AVRK = {660.0: "avrg1", 1045.0: "avrg2", 1692.0: "avrg3", 570.0: "avrg4", 290.0: "avrg5", 320.0: "avrg6", 330.0: "avrg7", 600.0: "avrg8"}   # S32 AVR keys
 k0, k1 = int(np.searchsorted(S.r, A.x0)), int(np.searchsorted(S.r, A.to))
 kma = next((kk for kk in range(k0, k1) if S.c["BRKMA"][kk] > 0.5), None)
 
@@ -93,6 +94,7 @@ def sim(var):
     var = dict(var, mz=1.0, lf2=1.0); S.k = k0; S.A.xd = var.get("xd", 0.6); Bc = S.build(var); Bo = None
     if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
+    avref = {}
     last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     for kk in range(k0, k1):
         kmx = int(np.searchsorted(S.r, var["tma"])) if var.get("tma") else kma   # option tma: Morocco tie opening time (r)
@@ -117,6 +119,14 @@ def sim(var):
             if vmod and ((var.get("eavr") and UP[i] in EMB and (b in ("CAT", "VAL") or var.get("eall"))) or (var.get("fx") and b in NUC)):
                 g_ = var.get("eavr", 0.0) if UP[i] in EMB else var["fx"]   # field forcing: dE/dt = min(fmax, g (1 - V)), pu/s
                 dE[i] = dE.get(i, 0.0) + (S.r[kk + 1] - S.r[kk]) * min(var.get("fmax", 0.3), g_ * max(0.0, 1.0 - abs(vmod[b])))
+            # S32 (claude-mac): pure AVR on chosen units on top of the replayed excitation. Keys avrg<n> = 1 for G1..G8 (P0 660, 1045,
+            # 1692, 570, 290, 320, 330, 600), avrk (pu EMF per s per pu V, default 5), avrf (field rate limit pu/s, default 0.5),
+            # avrq (|dQ| cap, pu of Sbase, default 0.3): dE/dt = clip(avrk (V_term(start) - V_term), +-avrf), frozen at the Q cap.
+            if vmod and var.get(AVRK.get(UP[i], "_")):
+                vr = avref.setdefault(i, abs(vmod[b])); qrec = (E * np.conj(y * (E - vmod[b]))).imag
+                Eh = (mag + dE.get(i, 0.0)) * np.exp(1j * th[i]); qh = (Eh * np.conj(y * (Eh - vmod[b]))).imag
+                step = (S.r[kk + 1] - S.r[kk]) * float(np.clip(var.get("avrk", 5.0) * (vr - abs(vmod[b])), -var.get("avrf", 0.5), var.get("avrf", 0.5)))
+                if abs(qh - qrec) * SB / sb[i] < var.get("avrq", 0.3) or np.sign(step) != np.sign(qh - qrec): dE[i] = dE.get(i, 0.0) + step
             mag += dE.get(i, 0.0)
             ys[i] = (b, y, mag * np.exp(1j * th[i])); inj[idx(b)] += y * ys[i][2]
         for (ri, rnm, rb, rS), (b, I) in zip(S.resmap(), rsrc):  # RES: current angle held against the model's local bus
@@ -184,6 +194,9 @@ def sim(var):
             else: ot.pop(i, None)
         out.append((S.r[kk], {i: w[i] * 50 for i in ys}, {nm: abs(Vb(nm)) * VB for nm in ("CAT", "CAT-S", "FR", "N", "ARA", "MAD")},
                     np.angle(Vb("MAD")), tie(Z, Vb), {i: th[i] for i in ys}))
+        if DUMP is not None and (kk - k0) % 10 == 0:              # S32 (claude-mac): every 400 kV bus |V| (kV) every 10 ms
+            DUMP.setdefault("_t", []).append(S.r[kk])
+            for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
     return out, Z
 
 def rec_speed(i, x): return np.interp(x, S.r, S.c[i + ":Wspd"]) / W0 * 50
@@ -199,8 +212,13 @@ def fmad(out):                                                   # model MAD bus
     return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
 
 FIG = []
+DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
 for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
+    DUMP = {} if os.environ.get("FULLNET_DUMP") else None
     out, Z = sim(var); T, fm = fmad(out)
+    if DUMP is not None:                                          # model and recorded |V| per bus -> <FULLNET_DUMP>_<variant>.npz
+        tt = np.array(DUMP.pop("_t")); rec = {f"rec_{b}": np.array([rec_V(b, x) for x in tt]) for b in DBUS if S.NB.get(b, b.replace("-", "_")) in S.Q}
+        np.savez(f"{os.environ['FULLNET_DUMP']}_{nm}.npz", t=tt, **{f"mod_{b}": np.array(v) for b, v in DUMP.items()}, **rec)
     IBU = [i for i, b in UB.items() if b not in CATB + ("CEW", "CEE", "Morocco term") and not b.startswith("PS-")]
     fib = np.array([np.nanmedian([o[1].get(i, np.nan) for i in IBU]) for o in out])   # median speed of the other Iberian units
     dg = np.array([o[1].get(G2, np.nan) for o in out]) - fib
