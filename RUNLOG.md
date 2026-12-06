@@ -2,6 +2,34 @@
 
 One entry per session. Every number is measured or read back, never assumed.
 
+## Session 32 — 2026-12-06 — agent: claude-mac (macOS, PSCAD on the owner's PC over SSH)
+
+### 1. Remote PSCAD access from the Mac (2026-12-06, agent: claude-mac)
+- **Route:** Tailscale between the Mac and the owner's PC, plus Windows OpenSSH (key login, Git Bash as the default shell),
+  set up by the user. Owner's PC: PSCAD 5.1.0, Python 3.13, `mhi.pscad` 3.1.3, numpy, pandapower 3.5.6.
+- **My work folder** is `C:\PSCAD_work\claude-mac\`, with its own clone in `repo\`. The owner's OneDrive clone is not
+  touched.
+- **Finding: PSCAD started over SSH runs in session 0 ("Services").**
+  - It can log in and take a certificate. The workgroup shows `PSCAD 5.1 EDU (PSCAD V5 EE-30), 30/30`.
+  - It **cannot detect the Fortran compiler** ("Unable to retrieve detected software"), and `build()` fails with "Could not
+    queue task".
+  - So builds and runs must start from the logged-in desktop.
+- **Fix: `iberia_eq/pscad/desk_runner.py`.**
+  - The owner starts it once in a Git Bash window on the desktop.
+  - It runs each `<root>/inbox/*.job` (one bash command line, written over SSH) from that session, in parallel.
+  - Logs go to `<root>/logs`; finished jobs move to `<root>/done` with their exit code.
+  - Nothing is installed or scheduled on the PC.
+- **Check: `iberia_eq/pscad/remote_probe.py`.** It launches PSCAD, takes a certificate if needed, sets `ip_address`
+  127.0.0.1 (S30 §25), builds and runs a case, then releases the certificate.
+  - **Result via the runner, on a copy of the `lt6` pump bench: build 8 s (GFortran 8.1), 1.0 s simulated in 4 s wall,
+    `lt6_01/02.out` written.**
+  - The first attempt hung for ~2 min with buffered output, before the `ip_address` line was added, and was stopped.
+- **Rules kept:**
+  - every PSCAD run of mine is in `C:\PSCAD_work\claude-mac\...`;
+  - batches go through `queue_runner.py`, which counts every `v2.exe` on the machine, so both agents stay within the
+    7-run cap;
+  - a claims line in STATUS before any batch.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
