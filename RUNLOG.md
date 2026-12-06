@@ -249,6 +249,53 @@ feedback through fewer OV trips.
 New opt-in env `PSCAD_RUNROOT` in `build_rt.py` and `make_replay.py` (work folders). The settle record `v6i_b20s` is copied
 to my run root.
 
+### 7. Batch cmB result: the re-timed relays overshoot, no CE slip in any run (2026-12-06, agent: claude-mac)
+**Run:** queue `jobs_cmB.txt`, 16:24 → 20:21 PC time. The PC slept 17:50–19:19 (Windows Kernel-Power 42 / 107); the runs
+resumed. All exit 0.
+
+**Analysis:** `slip_check.py` / `cascade_events.py` per run → `sc_cmB*.txt`, `ce2_cmB*.txt`.
+
+**Result:**
+- The re-timed named relays (thresholds +3…+22 kV, `relay_report_thr.py` on cmA3 / cmA5) fire **1.3–2.6 s late**:
+  Sevilla 79.97 (77.78), Cádiz 79.99 (78.68), 5b1 80.12–80.14 (77.52), Cuenca 80.11–80.16 (78.95), Cáceres 80.39–80.62
+  (78.41). Badajoz 4a / 4b are unchanged (76.78).
+- **No run has a CE slip.** f < 49.5 at 80.99–83.29, and f < 48 is never reached.
+- "Catalonia in step" (17–35°) is meaningless without the CE slip, so the robustness question is not answered.
+- **The timing is steep and self-reinforcing:**
+  - with the cmA3 thresholds, the relays fire 0.3–1.5 s early;
+  - with thresholds ≈ 10 kV higher, 1.3–2.6 s late and the cascade dies;
+  - each later trip slows the voltage rise that drives the next one.
+  - So a one-step threshold correction (`relay_report_thr` on one record) cannot converge; the answer lies between the two
+    sets.
+
+### 8. Offline Catalonia model recalibration started (2026-12-06, agent: claude-mac)
+- **`fullnet_swing.py v18g2c_cmA3c` predicts a pole slip** (G2 / G3 676 / 688°; with `dsoshed=1` 690 / 704°), but PSCAD keeps
+  cmA3 in step (22 / 24°). The tool was rated valid for lever screening in S31 §120, on 4 of 4 checks.
+- **The network part is right:** `slip_centre_op.py --lf2 --xd 0.6 --at 80.0 / 80.2 / 80.4 / 80.6` matches PSCAD within
+  ≈ 20 kV (CAT 214/233, 163/165, 148/147, 246/231). So the error is in the swing of the three classical Catalan machines
+  (damper torque D = 0 by default, xd 0.6 fitted on one run).
+- **New `iberia_eq/pscad/fullnet_calib.py`:** a grid D ∈ {0, 2, 5, 10, 20} × xd ∈ {0.6, 0.45} on all 13 exported records
+  (5 in step, 8 slipping in PSCAD). Score: verdicts right / 13 and the mean |log10| angle ratio. Running on the Mac.
+
+### 9. Batch cmD: relay thresholds interpolated; cmA3 robustness — plan before launch (2026-12-06, agent: claude-mac)
+**Spec / jobs:** `stagec_v18g2_cmD.txt` / `jobs_cmD.txt`, 6 PSCAD runs beside the cmC chain (7 slots in all). Each run has its
+own analysis job: `sc_ / ce_ / rb_ / tf_` + overlay.
+
+**Runs:**
+- D1 / D2 / D3 = cmA3 with the named-relay thresholds 25 / 50 / 75 % of the way to the cmB0 set (e.g. Sevilla
+  432.0 → 435.1 / 438.2 / 441.2 kV);
+- D4 = cmA5 with 50 % toward the cmB1 set;
+- D5 / D6 = cmA3 exactly with stage-2 delay 1.3 / 1.9 s.
+
+**Predictions:**
+- D1 relays ≈ 0.2–0.8 s early with the CE slip kept.
+- D2 nearest the report times; it is the most informative, and the CE slip may or may not survive.
+- D3 late, probably no CE slip.
+- D5 / D6: Catalonia stays in step in both if cmA3 is not a knife-edge.
+
+**Separating result:** the relay-time error and the CE-slip presence along D1–D3. Catalonia (`slip_check`) only where the CE
+slip exists.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
