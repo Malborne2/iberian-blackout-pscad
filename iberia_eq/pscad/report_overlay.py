@@ -167,7 +167,7 @@ if a.score:   # S32 sec 30 (claude-mac): report-error metrics of this run, one l
         i = np.flatnonzero((fm < lv) & (r > 76)); M[f"f{lv:g}"] = r[i[0]] - rt if len(i) else np.nan
     i = np.flatnonzero((c["BRKFR"] > 0.5) & (r > 76)) if "BRKFR" in c else []; M["brk"] = r[i[0]] - 81.40 if len(i) else np.nan
     for x_ in (78, 79, 80, 81): M[f"lg{x_}"] = np.interp(x_, r, loss) - np.interp(x_, F37["t_sim_s"], F37["cum_imbalance_MW"])
-    ex = sm(c["PFR"] + 1000.0 * c["MHV"]); m = (F491["t_sim_s"] >= 76) & (F491["t_sim_s"] <= 81.4)
-    M["exr"] = np.sqrt(np.mean((np.interp(F491["t_sim_s"][m], r, ex) - F491["P_pmu_MW"][m]) ** 2))
+    ex = sm(c["PFR"] + 1000.0 * c["MHV"]); m = (F491["t_sim_s"] >= 76) & (F491["t_sim_s"] <= 81.4) & np.isfinite(F491["P_pmu_MW"])
+    M["exr"] = np.nan if not m.any() else np.sqrt(np.mean((np.interp(F491["t_sim_s"][m], r, ex) - F491["P_pmu_MW"][m]) ** 2))
     open(a.score, "a", encoding="utf-8").write(a.tag + " " + " ".join(f"{k}={v:.3f}" for k, v in M.items()) + "\n")
     print("score:", a.tag, {k: round(float(v), 2) for k, v in M.items()})
