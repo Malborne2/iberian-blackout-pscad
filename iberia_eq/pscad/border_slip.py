@@ -9,9 +9,9 @@ the first time |angle| > 120 deg (OOS) and the first wrap through 180 deg (pole 
 import os, sys, numpy as np
 d, run, *vs = sys.argv[1:]; vs = vs or ["b0"]
 def ev(t, a):
-    o = np.flatnonzero(np.abs(a) > 120); w = np.flatnonzero((np.abs(np.diff(a)) > 180) & (t[1:] > 78))
-    return (t[o[0]] if len(o) else np.nan), (t[w[0] + 1] if len(w) else np.nan)
-print(f"border_slip.py {run}: angle MAD - CEW [deg] model / record; OOS = |angle| > 120, slip = wrap through 180")
+    o = np.flatnonzero(np.abs(a) > 120); w = np.flatnonzero((np.abs(a) > 170) & (t > 78))     # |angle| > 170: the recorded AMC is a 20-sample mean, so its
+    return (t[o[0]] if len(o) else np.nan), (t[w[0]] if len(w) else np.nan)   # wrap is smeared (no clean 180 jump)
+print(f"border_slip.py {run}: angle MAD - CEW [deg] model / record; OOS = |angle| > 120, slip = |angle| > 170")
 for v in vs:
     p = os.path.join(d, f"{run}_{v}.npz")
     if not os.path.exists(p): print(f"{v:10s} no dump"); continue
