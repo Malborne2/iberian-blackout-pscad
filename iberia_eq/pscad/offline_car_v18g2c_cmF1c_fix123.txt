@@ -1,0 +1,11 @@
+offline_car.py v18g2c_cmF1c (fullnet_swing D 50 xd 0.45, r 76.1-83.7); CAR = 0.9859 x WAN; Fig 3-7b as printed
+variant            CAR-F37b r78-80      r80-81.4    r81.4-83.7   max77  max78   f49.5  f49   f48 (model - report s)   levers
+(report)                                                        442.5  451.4
+b0                  -15.1 / 18.7    +1.5 / 18.3   +62.3 / 66.8    460.3  460.1   -1.36  -1.01  -1.42   
+rsh_bf5              -3.8 /  7.8    +1.5 / 22.9   +63.2 / 67.5    448.3  460.8   -0.56  -0.39  -0.74   rshift=1,bfrz=79.7,bfrac=0.5
+dso                 -14.1 / 17.9    +2.2 / 17.2   +48.1 / 52.3    460.3  461.3   -1.36  -1.02  -1.43   dsoshed=1
+dso_rr0             -18.5 / 21.8    -3.5 / 16.8   +43.7 / 48.3    452.2  454.3   -1.36  -0.97  -1.40   dsoshed=1,rres=0
+rsh_bf5_dso          -3.0 /  7.5    +2.1 / 22.1   +49.2 / 53.2    448.3  462.0   -0.56  -0.39  -0.74   rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1
+rsh_bf5_dso_rr0      -6.4 /  9.2    -3.1 / 22.0   +44.2 / 48.8    445.0  454.4   -0.52  -0.39  -0.69   rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1,rres=0
+rsh_bf0_dso_rr0      -6.1 /  8.7    -3.5 / 20.9   +40.8 / 44.9    445.0  454.4   -0.52  -0.39  -0.40   rshift=1,bfrz=79.7,bfrac=0,dsoshed=1,rres=0
+rsh_pk_bf5_dso_rr0   -6.4 /  9.2    -2.3 / 21.9   +44.3 / 48.9    445.0  454.4   -0.52  -0.39  -0.70   rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5,dsoshed=1,rres=0

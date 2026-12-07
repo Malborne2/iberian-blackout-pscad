@@ -713,6 +713,24 @@ scope, then carry the settings to PSCAD):
 variable-C route needs a breaker-switched alternative; if it departs too, the B1 stage is the cause and v24 = v6j12csk2 +
 dsoshed + rescf with the f6 twin settings is the next cold chain.
 
+**Combined offline test of fixes 1-3** (`offline_car.py v18g2c_cmF1c --work ...\v18g2c_cmF1 --only ...`, env PSCAD_RUNS /
+PSCAD_WORK = my roots; `offline_car_v18g2c_cmF1c_fix123.txt`, `figs/offline_car_fix123_best.png`). CAR proxy - Fig 3-7b mean / RMS kV:
+
+| variant | r 78-80 | r 80-81.4 | r 81.4-83.7 | f48 (s vs report) |
+|---|---|---|---|---|
+| b0 (as recorded) | -15.1 / 18.7 | +1.5 / 18.3 | +62.3 / 66.8 | -1.42 |
+| timing (rshift, bfrac 0.5) | -3.8 / 7.8 | +1.5 / 22.9 | +63.2 / 67.5 | -0.74 |
+| DSO shed | -14.1 / 17.9 | +2.2 / 17.2 | +48.1 / 52.3 | -1.43 |
+| DSO shed + Cf out | -18.5 / 21.8 | -3.5 / 16.8 | +43.7 / 48.3 | -1.40 |
+| timing + DSO shed + Cf out | -6.4 / 9.2 | -3.1 / 22.0 | +44.2 / 48.8 | -0.69 |
+| same, burst fully removed (bfrac 0) | -6.1 / 8.7 | -3.5 / 20.9 | +40.8 / 44.9 | -0.40 |
+
+- Timing fixes r 78-80 and the frequency (49 / 48 Hz within 0.4 s); the DSO shed is the only lever on r 81.4-83.7
+  (-14 kV), Cf out adds -4 kV. Together the post-81.4 excess falls from +62 to +41 kV: a third, not closed.
+- The figure shows the remainder: the r 80.2 dip (WAN ~400 kV) is still there, and after r 81.5 a growing ~0.6 s swing
+  rides on the rise. The replay keeps the recorded RES trips and unit states, so the over-voltage trip feedback (fewer
+  trips at a lower voltage) cannot show here; PSCAD has to test it.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
