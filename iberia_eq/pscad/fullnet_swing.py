@@ -277,12 +277,12 @@ def sim(var):
             if i not in dpm:                                     # sec 29: loss=1: PSCAD's SyncUnit carries a constant loss TMECH w - POUT
                 dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0   # (U4 fit: CEW / CEE 0.0030, Iberian 0.0045-0.0056
                 if var.get("loss") and (i + ":TMECH") in S.c:    # pu, D ~ 0, rms 3e-5 pu); without it the model reads it as accelerating torque
-                    if var["loss"] >= 3:
-                        k2_ = int(np.searchsorted(S.r, S.r[kk] + 0.3)); sl_ = slice(kk, k2_)
+                    if var["loss"] >= 3:                         # loss from the steady pre-event window r 76.1-76.4 (a later start is
+                        ka_ = int(np.searchsorted(S.r, 76.1)); sl_ = slice(ka_, int(np.searchsorted(S.r, 76.4)))   # not in equilibrium)
                         LOSS3[i] = [0.0, 0, -float(np.mean(S.c[i + ":TMECH"][sl_] * S.c[i + ":Wspd"][sl_] / W0 - S.c[i + ":POUT"][sl_]))]
                         dpm[i] += LOSS3[i][2]
-                    elif var["loss"] >= 2:                         # loss 2: Pm = TMECH w - (record mean of TMECH w - POUT over the first 0.3 s),
-                        k2_ = int(np.searchsorted(S.r, S.r[kk] + 0.3)); sl_ = slice(kk, k2_)   # no single-sample model Pe offset
+                    elif var["loss"] >= 2:                         # loss 2: Pm = TMECH w - (record mean of TMECH w - POUT over r 76.1-76.4),
+                        sl_ = slice(int(np.searchsorted(S.r, 76.1)), int(np.searchsorted(S.r, 76.4)))   # no single-sample model Pe offset
                         dpm[i] = -float(np.mean(S.c[i + ":TMECH"][sl_] * S.c[i + ":Wspd"][sl_] / W0 - S.c[i + ":POUT"][sl_]))
                     else: dpm[i] -= S.ch(i + ":TMECH", kk) * S.c[i + ":Wspd"][kk] / W0 - S.ch(i + ":POUT", kk)
             if var.get("loss", 0) >= 3 and i in LOSS3:       # loss 3: record-mean loss + the model's own Pe - POUT offset averaged over
