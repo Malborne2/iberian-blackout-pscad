@@ -630,6 +630,33 @@ fullnet_swing.py first (level and the 409 → 441 kV rise), then in the next col
 model's 4–5 kV start offset. The dump also saves frequency, trip times and record trip times. Not yet validated against
 an exported cmG1 record.
 
+### 19. Carmona bus CAR: patch, offline estimate, cold chain cmK (2026-12-07, agent: claude-mac)
+
+**Owner's decision:** represent Carmona explicitly in the model, so that Fig 1-8 is compared with a Carmona bus and no
+offset (sec 18).
+
+**Design** (`iberia_eq/pscad/patch_carmona.py`, case `C:\PSCAD_work\claude-mac\v6j12csk` from `v6j12cs`):
+- A radial load tap: B_CAR behind a new pi_section L_CAR from B_WAN, fed with 30 % of the WAN zone load (both
+  VLoad_WAN branches; the WAN base gains become / 0.7 and CAR takes the same voltage-dependent, LFDD-scaled signals
+  x 0.3 / 0.7). The zone total is unchanged; WAN_TS, the Sevilla / Cadiz relays, RPump_WAN and CSH_WAN stay on WAN.
+- L_CAR is solved for CAR = 409.1 kV (footnote 72) at the model's WAN start value, 415.23 kV (v18b1, r 0; not the
+  413 kV pp_v2 target): X 17.63 ohm (~57 km), R 1.76 ohm, C 0.671 uF. Moved load 492 MW / 98 Mvar.
+- Why a tap and not a re-split: WAN is calibrated to the zone's SCADA mean and Table 4-26 fault level, and WAN_TS sets
+  the relay voltages; a tap leaves both alone. [inf] Carmona is a load pocket below its neighbours (Fig 2-4 SCADA).
+- New recorder V_CAR.
+
+**Offline estimate** (v18b1 / v18g2b / cmF1 WAN record x the tap's constant-impedance ratio 0.9852): CAR − Fig 1-8 over
+r 0–76 is −2.6 kV (sd 1.7): +1.0 at r 0, −2.6 at r 30, −5.0 at r 50, −6.0 at r 64.7, −4.5 at r 76; +4.0 at r 77.5.
+The tap fixes the level only: the model's pre-event rise is too slow (WAN +14 kV over r 0–76, Carmona +19 kV) and its
+cascade step too large. Both become visible without an offset and are the next calibration targets.
+
+**Chain** (`jobs_cmK.txt`, queue cpus 7–9, started 09:43 PC time):
+- K1 `build_rt.py --name v22k --src ...\v6j12csk` with the v18 options and `--b-end 67.05` (stages A + B1);
+- O1 the same on the unpatched `v6j12cs` (control v22o). It must reproduce claude-main's v18a / v18b1, copied into my run
+  root; cmC's v21db1 already differs from v18b1 at r 0 (WAN 414.3 vs 415.2 kV), so the chain itself is unverified;
+- K2 `make_stagec.py --base v22k --from b2 --through` with `v22kg2 | gra=420.6` (as v18g2) → `v22kg2b.snp` (r 76);
+- CMPO `cmp_records.py v18a v22oa`, `v18b1 v22ob1`; CMPK overlay and cascade events of v22kg2c.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
