@@ -1,0 +1,6 @@
+v23g2c_U1c               WANmin   437 @ 81.30  WANmax   450 @ 82.60  OOS  83.21  BRKFR     -   LFDD  84.32  f48  83.89
+v23g2c_U2c               WANmin   437 @ 79.60  WANmax   512 @ 81.54  OOS  80.40  BRKFR  81.41  LFDD  80.72  f48  80.99
+v23g2c_U4c               WANmin   434 @ 81.02  WANmax   557 @ 83.40  OOS  80.66  BRKFR  82.59  LFDD  81.80  f48  81.45
+v23g2c_U3c               WANmin   438 @ 80.62  WANmax   445 @ 82.58  OOS     -   BRKFR     -   LFDD     -   f48  84.45
+v23g2c_U5c               WANmin   436 @ 81.00  WANmax   486 @ 83.06  OOS  82.94  BRKFR     -   LFDD  83.87  f48  83.57
+v23g2c_U6c               WANmin   440 @ 79.80  WANmax   484 @ 83.24  OOS  81.76  BRKFR  83.90  LFDD  83.19  f48  82.70

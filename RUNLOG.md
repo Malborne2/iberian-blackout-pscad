@@ -862,6 +862,29 @@ Owner: no more offline / twin runs unless they add value; size the post-r 76 lev
   ~1 kV offset there = cold-settle spread of any rebuild -> accept v24r by hand (marker with this reason) and restart v25r;
   v24c clean = the reactor shifts the level -> drop the reactor route, keep the breaker route.
 
+### 28. cmU result, U4 accepted; offline replay cannot time U4's slip; next lever = named-relay timing (2026-12-07, agent: claude-mac)
+**cmU (all from v23g2b.snp, done 22:23).** slip_check's default window ends at r 81.4 and read late CE slips as none; redone to
+r 84.4 (`sc_cmU_w.txt`; jobs_cmUo SW job added, queue restarted 22:15):
+- U1 CE slip 83.77, U2 80.63 but Catalonia slips (8,337 deg), U3 none, **U4 81.88 with Catalonia in step (41 / 64 deg)**,
+  U5 83.16, U6 82.16 (107 deg). f < 49.5 / 49 / 48: U4 80.59 / 81.68 / 83.14 (report 80.18 / 80.60 / 82.04); BRKFR 82.59 (81.40).
+- **U4 accepted as the best run:** `v25_stagec_keys.txt` and BASELINE_stagec.txt get its rvt (D6 named-relay thresholds).
+**Correction (my claim to the owner of a 1.1 GW shortfall):** the overlay's lost-generation panel omits the zone aggregates on
+staged runs. From U4's record (RES P lost since r 76.2 vs the Fig 3-7a increment): r 77 164 / 722, r 78 2,424 / 1,652, r 79
+3,649 / 2,845, r 79.5 3,628 / 3,821 MW. U4 loses as much as the report, front-loaded; nli is the wrong lever for U4.
+**Offline (fullnet_swing / offline_car):** new levers lfsh (LFDD follows the model frequency) and frmod (France ties open s after
+the model's own CE slip); columns catmx / CEslip / FRopen. Bug fixed: frsep never switched in fullnet (the BRKFR test sat in
+slip_centre_op.build, seen once at build time). Replay of U4 (`offline_car_v23g2c_U4c_val*.txt`): within ~1 kV / 0.04 Hz to
+r 79.5, then the model sags (WAN 427 vs 451 kV at r 80, RES P -1.3 GW) and slips from CE at r 80.0 in every variant
+(D 20 / 50 / 100, xd 0.3 / 0.45 / 0.6, with / without frsep, lfsh); PSCAD 81.88. **The offline model cannot time U4's slip;
+not used to choose post-r 79.5 settings.** The cmUo nli sizing on U1 / U4 / U5 / U6 is therefore moot.
+**Where U4 is wrong (record, valid part of the replay):** the named relays trip early (record - Table 3-3): Badajoz 4a +0.62,
+4b +0.24, 5b1 -0.30, TS3 -0.86, Segovia -0.47, Caceres -0.87, Sevilla -0.51, Cuenca -1.16, Malaga -1.25, Cadiz -1.24 s.
+The r 78.4-79.0 group trips at ~77.5-77.7, so U4 loses nothing new over r 79-79.5 (report +1 GW there) and the import sits at
+its ~3.6 GW maximum for ~0.8 s before the back-swing (report: turns at r 79.6).
+`relay_report_thr.py v23g2c_U4c`: full fit +3.6..+14 kV (rvt=170:1.1091,611.11:1.1087,171.11:1.1167,120:1.1383,131.11:1.1212,
+161.11:1.0824,646.67:1.0790,588.89:1.1079,87.22:1.1197,130:1.0651). Sec 7 / 9: a full one-step fit overshoots (the cascade
+dies), so the next batch interpolates (proposed cmW, not launched).
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
