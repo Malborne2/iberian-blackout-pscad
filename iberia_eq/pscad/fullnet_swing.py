@@ -182,7 +182,7 @@ def sim(var):
                 if abs(qh - qrec) * SB / sb[i] < var.get("avrq", 0.3) or np.sign(step) != np.sign(qh - qrec): dE[i] = dE.get(i, 0.0) + step
             mag += dE.get(i, 0.0)
             ys[i] = (b, y, mag * np.exp(1j * th[i])); inj[idx(b)] += y * ys[i][2]
-        rp_ = 0.0                                                # S32 sec 23: model RES P [MW] (dump mod_resP)
+        rp_ = 0.0; rr_ = 0.0                                     # S32 sec 23: model / recorded RES P [MW] (dump mod_resP / mod_recResP)
         for (ri, rnm, rb, rS), (b, I) in zip(S.resmap(), rsrc):  # RES: current angle held against the model's local bus
             sh_ = SHIFT.get(rnm, 0.0) * var.get("rshift", 0.0) + (var.get("bshift", 0.0) * BSPR.get(rnm, 1.0) + var.get("boff", 0.0) if rnm in BURST else 0.0)
             if rnm in rst and RTREC.get(rnm) is not None:            # sec 18: closed-loop named relay
@@ -204,6 +204,7 @@ def sim(var):
                     st_["tm"] = st_["tm"] + dtr if st_["vmf"] > P_["Vt1"] else 0.0
                     if st_["tm"] >= P_["Tt1"] - 1e-9: st_["trip"] = t_
             if var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]: sh_ = var["bfrz"] - S.r[kk]   # burst plants frozen at r bfrz
+            rr_ += (Vm[b] * np.conj(I)).real * SB
             Irec = I * (np.exp(1j * (np.angle(vmod[b]) - np.angle(Vm[b]))) if vmod else 1.0)
             if sh_:                                              # retimed plant: its recorded output from r + shift (> 0 = earlier)
                 k2 = min(max(int(np.searchsorted(S.r, S.r[kk] + sh_)), 0), len(S.r) - 1); V2 = S.ph(S.NB.get(b, b.replace("-", "_")), S.r[k2])
@@ -273,6 +274,7 @@ def sim(var):
             DUMP.setdefault("_t", []).append(S.r[kk])
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
             DUMP.setdefault("resP", []).append(rp_)
+            DUMP.setdefault("recResP", []).append(rr_)
     RTRIP.clear(); RTRIP.update({k: v["trip"] for k, v in rst.items()})
     return out, Z
 
