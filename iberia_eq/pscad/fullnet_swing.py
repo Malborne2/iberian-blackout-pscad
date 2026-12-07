@@ -305,6 +305,10 @@ def sim(var):
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
             DUMP.setdefault("resP", []).append(rp_)
             DUMP.setdefault("recResP", []).append(rr_)
+            ib_ = [i_ for i_ in ys if UB[i_] not in ("CEW", "CEE", "Morocco term")]   # sec 29: Iberian machine P, model / record [MW]
+            DUMP.setdefault("sumPe", []).append(sum(PEU.get(i_, 0.0) * sb[i_] for i_ in ib_))
+            DUMP.setdefault("recSumPe", []).append(sum(S.ch(i_ + ":POUT", kk) * sb[i_] for i_ in ib_))
+            DUMP.setdefault("sumPm", []).append(sum(((pmh[i_] if i_ in pmh else S.ch(i_ + ":TMECH", kk)) * w[i_] + dpm.get(i_, 0.0)) * sb[i_] for i_ in ib_))
             for i_, b_ in UB.items():                            # sec 29: per-unit model / recorded speed [Hz] and P [pu own base]
                 if b_ in ("CEW", "CEE") or b_ in NUC or b_ == "G1 Almaraz II term":
                     k_ = b_.split()[0]

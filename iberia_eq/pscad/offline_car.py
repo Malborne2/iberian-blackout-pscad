@@ -24,7 +24,8 @@ Lost generation (S32 sec 23): model RES P lost since r --from (fullnet_swing dum
 the same span, at r 78 / 79 / 80 (< 0: the model has lost less than the report by then); a nli ramp counts as lost generation.
   lfsh 1   LFDD shedding follows the model frequency; frmod s  France ties open s after the model's CE slip (S32 sec 28).
   loss 1   constant SyncUnit loss (TMECH w - POUT at the start) out of Pm (S32 sec 29).
-Columns catmx (max G2 / G3 angle vs G1, deg; < 180 = Catalonia in step), CEslip (model CEW vs G1 +180 deg), FRopen (frmod).
+Columns catmx (max G2 / G3 angle vs G1, deg; < 180 = Catalonia in step), CEslip (model CEW vs G1 +180 deg from r --from), FRopen
+(frmod), CE79.6 mod/rec (+180 deg counted from r 79.6 as slip_check.py, model / the PSCAD record on the same grid; sec 29).
   nli MW (nl0, nl1)  net load increase over r nl0..nl1 (embedded generation trips; Fig 3-7a counts it in the imbalance) (S32 sec 23).
 """
 import argparse, os, re, subprocess, sys
@@ -73,7 +74,7 @@ for nm in VARS:
     for a_, b_ in ((78, 80), (80, 81.4), (81.4, 83.7)):
         m = (t7 >= a_) & (t7 < b_) & (t7 <= t[ok][-1]); e = np.interp(t7[m], t[ok], car[ok]) - v7[m]
         st.append(f"{e.mean():+6.1f} /{np.sqrt((e ** 2).mean()):5.1f}" if m.any() else "     -       ")
-    bus = [k for k in d.files if k.startswith("mod_") and k not in ("mod_resP", "mod_recResP") and not k.startswith(("mod_uw_", "mod_upe_", "mod_ur"))]; V = np.vstack([d[k] for k in bus])
+    bus = [k for k in d.files if k.startswith("mod_") and k not in ("mod_resP", "mod_recResP") and not k.startswith(("mod_uw_", "mod_upe_", "mod_ur", "mod_sum", "mod_recSum"))]; V = np.vstack([d[k] for k in bus])
     mx = [np.nanmax(V[:, (t >= a_) & (t < b_)]) if ((t >= a_) & (t < b_)).any() else np.nan for a_, b_ in ((76.5, 77.5), (77.5, 78.5))]
     ft, fm = d["f_t"], d["f_mad"]; fx = [cross(ft, fm, lv) - rt for lv, rt in REPF.items()]
     lg = ["  -  "] * len(LGT)
@@ -84,9 +85,15 @@ for nm in VARS:
     lg_ = open(os.path.join(A.dump, f"{A.run}_{nm}.log"), encoding="utf-8").read() if os.path.exists(os.path.join(A.dump, f"{A.run}_{nm}.log")) else ""
     mm = re.search(rf"^{re.escape(nm)}\s*: G2 / G3 rotor angle vs G1: max\s+(\d+) /\s+(\d+) deg.*?CE vs Iberia \+180 deg at (r [\d.]+|never)(?:.*?ties open \(frmod\) r ([\d.]+))?", lg_, re.M)
     if mm: sl = f"{max(int(mm.group(1)), int(mm.group(2))):6d}  {mm.group(3).replace('r ', '').replace('never', '  -  '):>6s} {(mm.group(4) or '  -  '):>6s}"
+    if "mod_uw_CEW" in d.files:                              # sec 29: CE slip as slip_check.py (CEW - G1 angle from r 79.6, +180 deg),
+        def _ce(src):                                        # model and the PSCAD record on the same 10 ms grid
+            m_ = t >= 79.6; a_ = np.degrees(np.cumsum((d[f"mod_{src}_CEW"] - d[f"mod_{src}_G1"])[m_] * 2 * np.pi * np.gradient(t)[m_]))
+            j_ = np.flatnonzero(a_ > 180); return f"{t[m_][j_[0]]:.2f}" if len(j_) else "  -  "
+        sl += f" {_ce('uw'):>6s}/{_ce('urw'):<6s}"
+    else: sl += "      -/-     "
     rows.append(f"{nm:18s} {sl}  {st[0]}  {st[1]}  {st[2]}   {mx[0]:6.1f} {mx[1]:6.1f}   " + "  ".join(f"{x:+5.2f}" for x in fx) + "   " + " ".join(lg) + f"   {VARS[nm]}")
 hdr = (f"offline_car.py {A.run} (fullnet_swing D 50 xd 0.45, r {A.x0}-{A.to}); CAR = {K:.4f} x WAN; Fig 3-7b as printed\n"
-       f"{'variant':18s} {'catmx':>6s} {'CEslip':>6s} {'FRopen':>6s}  {'CAR-F37b r78-80':>14s}  {'r80-81.4':>12s}  {'r81.4-83.7':>12s}   max77  max78   f49.5  f49   f48 (model - report s)   lost-Fig3-7a r78 r79 r80 [MW]   levers\n"
-       f"{'(report)':18s} {'<180':>6s} {'':>6s} {'81.40':>6s}  {'':>14s}  {'':>12s}  {'':>12s}   442.5  451.4")
+       f"{'variant':18s} {'catmx':>6s} {'CEslip':>6s} {'FRopen':>6s} {'CE79.6 mod/rec':>14s}  {'CAR-F37b r78-80':>14s}  {'r80-81.4':>12s}  {'r81.4-83.7':>12s}   max77  max78   f49.5  f49   f48 (model - report s)   lost-Fig3-7a r78 r79 r80 [MW]   levers\n"
+       f"{'(report)':18s} {'<180':>6s} {'':>6s} {'81.40':>6s} {'':>14s}  {'':>14s}  {'':>12s}  {'':>12s}   442.5  451.4")
 txt = hdr + "\n" + "\n".join(rows); print(txt)
 open(A.out or os.path.join(HERE, f"offline_car_{A.run}.txt"), "w", encoding="utf-8").write(txt + "\n")
