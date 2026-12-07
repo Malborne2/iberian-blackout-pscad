@@ -1,0 +1,2 @@
+# RUNLOG S32 sec 19 (claude-mac): v22k (patch_carmona on v6j12cs, v18 options) from r 55 with Granada 420.6 kV as v18g2
+v22kg2 | gra=420.6
