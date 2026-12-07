@@ -848,6 +848,15 @@ Owner: close the gap left in sec 25 (build_rt options copied by hand between job
   refused; BX without --dg refused (525.0 vs 456.0); old kiq + `--deviate kiq-twin` passes and prints the deviation.
 - Running builds (v24r / v24c B1) are past the check; the queued v25 AX / BX pass it.
 
+### 27. Offline sizing queued behind cmU (2026-12-07, agent: claude-mac)
+Owner: no more offline / twin runs unless they add value; size the post-r 76 levers on the cmU records automatically.
+- Why only this: the sec 23 sizing (dsoshed, nli, burst) was done on records where Catalonia slips; the first record with
+  Catalonia in step and the Carmona bus re-bases it, and decides the v25 stage-C keys before v25 CX (~06:00-07:00).
+  Twin work stops: it found the gain cause (sec 23); only v25 B1 can confirm the x 1.43 correction in PSCAD.
+- `offline_after_batch.py` (new): from sc_cmU.txt, the runs in step WITH a CE slip; offline_car.py on each (b0, dsoshed,
+  dsoshed + nli 500 / 1000 / 1500, nli 1000 over 76.5-80) and offline_fig.py. `jobs_cmUo.txt` (W waits for P1-P6 of cmU),
+  queue started 21:19 on cpu 16. Output: offline_after_sc_cmU.txt, offline_car_<run>_sz.txt, figs/offline_<run>_sz_dso_n10.png.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
