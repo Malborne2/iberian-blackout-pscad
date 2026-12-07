@@ -12,6 +12,7 @@ Each variant reruns the twin (tw_car.sh, as lsq_car.py does) with ONE f6 lever c
   kd6*      G6 / G7 droop x 0.5 / 2
 Prints, per variant, WAN and CAR at r 20 / 30 / 40 / 50 / 56 / 65 / 70 / 75 minus the f6 base, next to PSCAD - f6:
 the variant whose difference has PSCAD's shape (0 to r 30, -2 at r 50, -3 at r 65-75 on WAN) names the cause.
+Round 2 (S32 sec 23): --var adds variants (lever scale factors).
 Runs on the PC (tw_car.sh, ~5-8 min per run). Writes sweep/twin_gap.txt.
 """
 import argparse, os, subprocess, sys
@@ -19,7 +20,7 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.path.insert(0, os.path.join(H, "..", "pscad"))
 ap = argparse.ArgumentParser(); ap.add_argument("--run", action="store_true"); ap.add_argument("--jobs", type=int, default=8)
-ap.add_argument("--only", default=""); ap.add_argument("--pscad", default="v23b1,v23g2b,v23g2c")
+ap.add_argument("--only", default=""); ap.add_argument("--var", default="", help="extra variants 'n=G1*0.8,G6B*0.8;n2=...'"); ap.add_argument("--pscad", default="v23b1,v23g2b,v23g2c")
 ap.add_argument("--runs-root", default=os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-mac\v2_runs")); a = ap.parse_args()
 F6 = dict(G1=0.0048932, G6B=0.0184066, KQ2=0.00350167, KD6=1.54832, GRA=13.2535, KD1=0.464496, X=10.1328, RF=54.1696, DRV=502.812)
 def var(**kw): q = dict(F6); q.update(kw); return q
@@ -27,6 +28,12 @@ V = {"base": var(), "drvp2": var(RF=52.5, DRV=521.9)}
 for s in (0.6, 0.8, 1.25): V[f"kiq{s:g}"] = var(G1=F6["G1"] * s, G6B=F6["G6B"] * s, KQ2=F6["KQ2"] * s)
 for g in ("G1", "G6B", "KQ2"): V[f"{g.lower()}0.7"] = var(**{g: F6[g] * 0.7})
 for s in (0.5, 2.0): V[f"kd6{s:g}"] = var(KD6=F6["KD6"] * s)
+for s_ in filter(None, a.var.split(";")):                       # extra: "name=G1*0.8,G6B*0.8" (scale) or "name=RF=52.5" (value)
+    n_, v_ = s_.split("=", 1); q_ = dict(F6)
+    for x in v_.split(","):
+        k_, o_ = (x.split("*") + [None])[:2] if "*" in x else (x.split("=")[0], None)
+        q_[k_] = F6[k_] * float(o_) if o_ else float(x.split("=")[1])
+    V[n_] = q_
 if a.only: V = {k: v for k, v in V.items() if k in a.only.split(",")}
 def run(item):
     tag, q = item; e = dict(os.environ)
