@@ -1,75 +1,86 @@
-r"""Levenberg-Marquardt fit of the twin's Carmona bus CAR against Fig 1-8 as printed, r 0-76 (RUNLOG S32 sec 20, claude-mac).
+r"""Levenberg-Marquardt fit of the twin's Carmona bus CAR against Fig 1-8 as printed (RUNLOG S32 sec 20, claude-mac).
 
-usage: python iberia_eq/rms/lsq_car.py --name c1 [--iters 6] [--jobs 9] [--p0 G1,G6B,KQ2,KD6,GRA,KD1,X] [--k 0.3]
+usage: python iberia_eq/rms/lsq_car.py --name c1 [--iters 6] [--jobs 9] [--levers G1,G6B,...] [--p0 name=value,...] [--k 0.3]
+       [--pre] [--extra "..."]
 Model: tw_car.sh (em3.sh, v18 settings) with --tap CAR:WAN:k:X (rms_replay.py; the PSCAD form is patch_carmona.py).
-Levers: G1 Q-hold gain, G6 / G7 gain, other units' gain, G6 droop, Granada relay dV [kV], G1 droop, tap reactance X [ohm]
-(sets the CAR level; the moved load share k is fixed).
-Residuals [kV]: CAR - Fig 1-8 mean over 13 windows (r 0-6, 6-12, ..., 66-72, 72-76: level and shape of the pre-event rise);
-half weight: GRA at r 57.2 - 420.9 (Granada 417.9 + 3 kV Caparacena offset), BAD-TS r 70 - 434.0, BAD r 70 - 430.2,
-CAC r 76.42 - 431.72; times x 2 kV/s: Granada trip - 57.22, Badajoz 4a - 76.44.
-Each evaluation runs to r 77.5 (TEND 89.5). Per iteration: base + one finite-difference run per lever (parallel), three
-damped steps (parallel); the best becomes the new base. Log sweep/lsqc_<name>.log.
+Levers (--levers picks a subset; the others stay at their --p0 / default value):
+  G1 G1 Q-hold gain, G6B G6 / G7 gain, KQ2 other units' gain, KD6 G6 droop, KD1 G1 droop, GRA Granada relay dV [kV],
+  X tap reactance [ohm] (CAR level; the moved load share k is fixed), RF driver-shape end time r_full [s] (--drv-shape fig3-5:RF),
+  DRV pre-event RES ramp [MW] (rms_replay --ramp; with --dg the driver total), PV0 / PV1 rooftop-PV band [kV] (--pv-dv).
+Residuals [kV]: CAR - Fig 1-8 mean over windows of 6 s (r 0-6, ..., 66-72, 72-76: level and shape of the pre-event rise).
+Default (full): plus, at half weight, GRA at r 57.2 - 420.9, BAD-TS r 70 - 434.0, BAD r 70 - 430.2, CAC r 76.42 - 431.72, and
+times x 2 kV/s: Granada trip - 57.22, Badajoz 4a - 76.44; each run to r 77.5 (TEND 89.5).
+--pre: only the windows before Granada (r 0-57, last window 54-57), runs to r 58 (TEND 70): the smooth part, free of relay
+timing jumps; use it first, then a full fit of the relay levers.
+Per iteration: base + one finite-difference run per lever (parallel), three damped steps (parallel); the best becomes the new
+base. Log sweep/lsqc_<name>.log.
 """
 import argparse, os, re, subprocess, sys, time
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from carmona_ref import fig18
+#        name   default   lo       hi      log    FD step (in log or linear units)
+LEV = {"G1": (0.003883, 0.0025, 0.006, True, 0.03), "G6B": (0.020288, 0.008, 0.06, True, 0.05),
+       "KQ2": (0.010048, 0.001, 0.03, True, 0.05), "KD6": (1.269, 0.5, 3.0, True, 0.10), "GRA": (12.92, 10.0, 16.0, False, 0.3),
+       "KD1": (0.05, 0.02, 1.5, True, 0.10), "X": (10.0, 1.0, 40.0, True, 0.08), "RF": (57.0, 40.0, 70.0, False, 1.5),
+       "DRV": (500.0, 150.0, 1500.0, True, 0.10), "PV0": (9.0, 3.0, 15.0, False, 0.8), "PV1": (21.0, 12.0, 30.0, False, 1.5)}
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--iters", type=int, default=6); ap.add_argument("--jobs", type=int, default=9)
 ap.add_argument("--k", type=float, default=0.3); ap.add_argument("--extra", default=""); ap.add_argument("--p0", default="")
-ap.add_argument("--tend", default="89.5")
-ap.add_argument("--rf", action="store_true", help="lever RF: driver-shape end time r_full (--drv-shape fig3-5:RF, default 57)")
-ap.add_argument("--drv", action="store_true", help="lever DRV: pre-event RES ramp + net load increase [MW] (rms_replay --ramp, default 500)"); a = ap.parse_args()
-NAMES = ["G1", "G6B", "KQ2", "KD6", "GRA", "KD1", "X"]; LOGP = [True, True, True, True, False, True, True]
-P0 = np.array([0.003883, 0.020288, 0.010048, 1.269, 12.92, 0.05, 10.0])
-LO = np.array([0.0025, 0.008, 0.001, 0.5, 10.0, 0.02, 1.0]); HI = np.array([0.006, 0.06, 0.03, 3.0, 16.0, 1.5, 40.0])
-if a.rf:
-    NAMES.append("RF"); LOGP.append(False); P0 = np.r_[P0, 57.0]; LO = np.r_[LO, 40.0]; HI = np.r_[HI, 70.0]
-if a.drv:
-    NAMES.append("DRV"); LOGP.append(True); P0 = np.r_[P0, 500.0]; LO = np.r_[LO, 150.0]; HI = np.r_[HI, 1500.0]
-if a.p0: P0 = np.array([float(x) for x in a.p0.split(",")])
+ap.add_argument("--levers", default="G1,G6B,KQ2,KD6,GRA,KD1,X"); ap.add_argument("--pre", action="store_true")
+ap.add_argument("--tend"); a = ap.parse_args()
+TEND = a.tend or ("70" if a.pre else "89.5")
+VAL = {n: v[0] for n, v in LEV.items()}
+for kv in filter(None, a.p0.split(",")): n, v = kv.split("="); VAL[n] = float(v)
+FIT = a.levers.split(","); LO = np.array([LEV[n][1] for n in FIT]); HI = np.array([LEV[n][2] for n in FIT])
+LOGP = [LEV[n][3] for n in FIT]; STEP = np.array([LEV[n][4] for n in FIT])
 to_u = lambda p: np.array([np.log(x) if lg else x for x, lg in zip(p, LOGP)])
 to_p = lambda u: np.clip(np.array([np.exp(x) if lg else x for x, lg in zip(u, LOGP)]), LO, HI)
-STEP = np.array([0.03, 0.05, 0.05, 0.10, 0.3, 0.10, 0.08] + ([1.5] if a.rf else []) + ([0.10] if a.drv else []))
 LOG = os.path.join(H, "sweep", f"lsqc_{a.name}.log")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n"); print(m, flush=True)
 tc, vc = fig18()
-WIN = [(x, x + 6) for x in range(0, 72, 6)] + [(72, 76)]
-def resid(tag, full=False):
+WIN = [(x, x + 6) for x in range(0, 54, 6)] + [(54, 57)] if a.pre else [(x, x + 6) for x in range(0, 72, 6)] + [(72, 76)]
+NW = len(WIN)
+def resid(tag):
     try: d = np.load(os.path.join(H, "sweep", f"cal_{tag}.npz"), allow_pickle=True)
     except Exception: return None
     r = d["t"] - 12; b = list(d["buses"]); V = d["V"] * (400 if d["V"].max() < 5 else 1); v = lambda n: V[:, b.index(n)]
-    if r[-1] < 76.5: return None
+    if r[-1] < WIN[-1][1] + 0.5: return None
     R = [float(np.mean(np.interp(tc[(tc >= a_) & (tc < b_)], r, v("CAR")) - vc[(tc >= a_) & (tc < b_)])) for a_, b_ in WIN]
+    if a.pre: return np.array(R)
     R += [0.5 * (np.interp(57.2, r, v("GRA")) - 420.9), 0.5 * (np.interp(70, r, v("BAD-TS")) - 434.0), 0.5 * (np.interp(70, r, v("BAD")) - 430.2),
           0.5 * (np.interp(76.42, r, v("CAC")) - 431.72)]
     txt = open(os.path.join(H, "sweep", f"cal_{tag}.log"), encoding="utf-8", errors="replace").read()
     g = re.search(r"r +([0-9.]+) s\): relay R1_Granada", txt); f4 = re.search(r"r +([0-9.]+) s\): relay R2_Badajoz4a", txt)
     R += [2 * ((float(g.group(1)) if g else 60.0) - 57.22), 2 * ((float(f4.group(1)) if f4 else 78.0) - 76.44)]
     return np.array(R)
+def full(p):
+    q = dict(VAL); q.update(zip(FIT, p)); return q
 def run(tag, p):
-    pv = dict(zip(NAMES, p)); e = dict(os.environ)
-    e.update(G1=f"{p[0]:.6f}", G6B=f"{p[1]:.5f}", KQ2=f"{p[2]:.6f}", GRA=f"{p[4]:.2f}", TEND=a.tend,
-                                   USET2=f"G6_SW_CCGT=Kdrp={p[3]:.3f}+G1_Almaraz_II=Kdrp={p[5]:.3f}")
-    subprocess.run(["sh", "tw_car.sh", tag, f"--tap CAR:WAN:{a.k}:{p[6]:.3f} " + (f"--drv-shape fig3-5:{pv['RF']:.2f} " if a.rf else "") + (f"--ramp {pv['DRV']:.1f} " if a.drv else "") + a.extra], cwd=H, env=e, capture_output=True)
+    q = full(p); e = dict(os.environ)
+    e.update(G1=f"{q['G1']:.6f}", G6B=f"{q['G6B']:.5f}", KQ2=f"{q['KQ2']:.6f}", GRA=f"{q['GRA']:.2f}", TEND=TEND,
+             USET2=f"G6_SW_CCGT=Kdrp={q['KD6']:.3f}+G1_Almaraz_II=Kdrp={q['KD1']:.3f}")
+    ex = (f"--tap CAR:WAN:{a.k}:{q['X']:.3f} --drv-shape fig3-5:{q['RF']:.2f} --ramp {q['DRV']:.1f} "
+          f"--pv-dv {q['PV0']:.2f} {q['PV1']:.2f} {a.extra}")
+    subprocess.run(["sh", "tw_car.sh", tag, ex], cwd=H, env=e, capture_output=True)
     return resid(tag)
 def batch(items):
     with ThreadPoolExecutor(a.jobs) as ex: return list(ex.map(lambda it: run(*it), items))
-fmt = lambda p: ", ".join(f"{n} {x:.6g}" for n, x in zip(NAMES, p))
-u = to_u(P0); lam = 1.0
-log(f"start {a.name}: k {a.k}, p0 {fmt(P0)}; windows {WIN}")
+fmt = lambda p: ", ".join(f"{n} {x:.6g}" for n, x in full(p).items())
+u = to_u(np.array([VAL[n] for n in FIT])); lam = 1.0
+log(f"start {a.name}: k {a.k}, fit {FIT}, {'pre (r 0-57)' if a.pre else 'full'}, TEND {TEND}, p0 {fmt(to_p(u))}")
 for it in range(a.iters):
     items = [(f"{a.name}_i{it}_base", to_p(u))] + [(f"{a.name}_i{it}_d{j}", to_p(u + STEP * np.eye(len(u))[j])) for j in range(len(u))]
     res = batch(items); r0 = res[0]
     if r0 is None: log("base run failed"); break
     J = np.array([(rj - r0) / STEP[j] if rj is not None else np.zeros_like(r0) for j, rj in enumerate(res[1:])]).T
-    log(f"iter {it}: base {fmt(to_p(u))} |r| {np.linalg.norm(r0):.2f} CAR rms {np.sqrt(np.mean(r0[:13] ** 2)):.2f}  r = {np.round(r0, 2).tolist()}")
+    log(f"iter {it}: base {fmt(to_p(u))} |r| {np.linalg.norm(r0):.2f} CAR rms {np.sqrt(np.mean(r0[:NW] ** 2)):.2f}  r = {np.round(r0, 2).tolist()}")
     steps = []
     for lm in (lam * 0.3, lam, lam * 3):
         du = np.linalg.solve(J.T @ J + lm * np.diag(np.diag(J.T @ J) + 1e-6), -J.T @ r0); steps.append((lm, u + du))
     res2 = batch([(f"{a.name}_i{it}_s{k}", to_p(uu)) for k, (lm, uu) in enumerate(steps)])
     norms = [np.linalg.norm(rr) if rr is not None else 1e9 for rr in res2]; k = int(np.argmin(norms))
     log(f"   steps |r| = {np.round(norms, 2).tolist()} (lambda {[round(s[0], 3) for s in steps]})")
-    if norms[k] < np.linalg.norm(r0): u = steps[k][1]; lam = steps[k][0]; log(f"   accepted {a.name}_i{it}_s{k}: {fmt(to_p(u))}  CAR rms {np.sqrt(np.mean(res2[k][:13] ** 2)):.2f}  r = {np.round(res2[k], 2).tolist()}")
+    if norms[k] < np.linalg.norm(r0): u = steps[k][1]; lam = steps[k][0]; log(f"   accepted {a.name}_i{it}_s{k}: {fmt(to_p(u))}  CAR rms {np.sqrt(np.mean(res2[k][:NW] ** 2)):.2f}  r = {np.round(res2[k], 2).tolist()}")
     else: lam *= 4; log("   no improvement; lambda x 4")
 log(f"done: {fmt(to_p(u))}")
