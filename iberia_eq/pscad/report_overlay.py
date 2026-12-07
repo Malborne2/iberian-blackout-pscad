@@ -33,6 +33,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", 
 ap.add_argument("--xlim", type=float, nargs=2, default=[50.0, 86.0]); ap.add_argument("--build")
 ap.add_argument("--zoom", type=float, help="S32 sec 22 (owner): panels 2-5 (Fig 3-7b, frequency, imbalance, France) from this r to --xlim end; panel 1 (Fig 1-8) keeps --xlim; writes overlay_<tag>_z.png")
 ap.add_argument("--prefix", help="cold run whose snapshot <tag> restarted from (e.g. rp6k): supplies the part before the snapshot")
+ap.add_argument("--score", help="S32 sec 30: append one line of report-error metrics to this file (response_surface.py)")
 ap.add_argument("--full", action="store_true", help="sec 101: all report / model curves (default: one report curve and one model curve per panel, owner)"); a = ap.parse_args()
 DATA = os.path.join(HERE, "..", "..", "data")
 def rd(name):
@@ -151,3 +152,22 @@ for tt, lab in EV:
     if ax[1].get_xlim()[0] <= tt <= ax[1].get_xlim()[1]: ax[1].text(tt + 0.1, 498, lab, fontsize=7, color="#555", va="top")
 ax[0].set_title(f"{a.tag} against the Final Report (model t0 {a.t0:g} s, report 0-76 s compressed {a.tw:g}x)")
 out = os.path.join(HERE, "figs", f"overlay_{a.tag}{'_z' if a.zoom else ''}.png"); fig.tight_layout(); fig.savefig(out, dpi=100); print(out)
+
+if a.score:   # S32 sec 30 (claude-mac): report-error metrics of this run, one line (response_surface.py reads them)
+    car = VB["CAR"] if "CAR" in VB else 0.9913 * VB["WAN"]          # offline_car / sec 22: CAR = 0.9913 x WAN in builds without the bus
+    def werr(rt, rv, lo, hi):
+        m = (rt >= lo) & (rt < hi) & (rt <= r[-1]); e = np.interp(rt[m], r, car) - rv[m]
+        return (e.mean(), np.sqrt((e ** 2).mean())) if m.any() else (np.nan, np.nan)
+    t18, v18 = CRF.fig18(); t7b, v7b = CRF.fig37b(); M = {}
+    M["e18"], M["r18"] = werr(t18, v18, 0, 78.8)
+    for nm, lo, hi in (("a", 78, 80), ("b", 80, 81.4), ("c", 81.4, 83.7)): M["e" + nm], M["r" + nm] = werr(t7b, v7b, lo, hi)
+    mk = (r >= 80) & (r <= 83.7); M["pk"] = car[mk].max() - v7b[(t7b >= 80) & (t7b <= 83.7)].max()
+    fm = F.mean(0)
+    for lv, rt in ((49.5, 80.18), (49.0, 80.60), (48.0, 82.04)):
+        i = np.flatnonzero((fm < lv) & (r > 76)); M[f"f{lv:g}"] = r[i[0]] - rt if len(i) else np.nan
+    i = np.flatnonzero((c["BRKFR"] > 0.5) & (r > 76)) if "BRKFR" in c else []; M["brk"] = r[i[0]] - 81.40 if len(i) else np.nan
+    for x_ in (78, 79, 80, 81): M[f"lg{x_}"] = np.interp(x_, r, loss) - np.interp(x_, F37["t_sim_s"], F37["cum_imbalance_MW"])
+    ex = sm(c["PFR"] + 1000.0 * c["MHV"]); m = (F491["t_sim_s"] >= 76) & (F491["t_sim_s"] <= 81.4)
+    M["exr"] = np.sqrt(np.mean((np.interp(F491["t_sim_s"][m], r, ex) - F491["P_pmu_MW"][m]) ** 2))
+    open(a.score, "a", encoding="utf-8").write(a.tag + " " + " ".join(f"{k}={v:.3f}" for k, v in M.items()) + "\n")
+    print("score:", a.tag, {k: round(float(v), 2) for k, v in M.items()})
