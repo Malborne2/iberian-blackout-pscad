@@ -323,6 +323,9 @@ def sim(var):
             DUMP.setdefault("_t", []).append(S.r[kk])
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
             DUMP.setdefault("resP", []).append(rp_)
+            if "CEW" in BI: DUMP.setdefault("amc", []).append(np.degrees(np.angle(Vb("MAD") / Vb("CEW"))))   # sec 30: border angle MAD - CEW
+            DUMP.setdefault("recAmc", []).append(S.ch("AMC", kk) if "AMC" in S.c else np.nan)                 # (PSCAD OOS / DRS input, AMC)
+            DUMP.setdefault("recPfr", []).append(S.ch("PFR", kk) if "PFR" in S.c else np.nan)
             DUMP.setdefault("recResP", []).append(rr_)
             ib_ = [i_ for i_ in ys if UB[i_] not in ("CEW", "CEE", "Morocco term")]   # sec 29: Iberian machine P, model / record [MW]
             DUMP.setdefault("sumPe", []).append(sum(PEU.get(i_, 0.0) * sb[i_] for i_ in ib_))
