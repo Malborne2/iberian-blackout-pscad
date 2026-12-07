@@ -1,0 +1,3 @@
+# RUNLOG S32 sec 29 (claude-mac): cmW W6 -> W7 in its own queue (7 slots; jobs_cmW counted v24c's solver and held W6)
+W7 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v23g2 --pre-from v23 --cpus {cpu} --spec iberia_eq/pscad/stagec_v23g2_cmW.txt --only v23g2c_W7
+P6 | 0 | job:W7 | python iberia_eq/pscad/report_overlay.py v23g2c_W7c --tw 1 --xlim 0 85 --zoom 70 --prefix v23g2b,v23b1 > /dev/null; python iberia_eq/pscad/cascade_events.py v23g2c_W7c --tw 1 --prefix v23g2b > iberia_eq/pscad/ce_v23g2c_W7c.txt; python iberia_eq/pscad/slip_check.py v23g2c_W7c --to 84.4 >> iberia_eq/pscad/sc_cmW.txt; python iberia_eq/pscad/post80_balance.py v23g2c_W7c --summary >> iberia_eq/pscad/p80_cmW.txt
