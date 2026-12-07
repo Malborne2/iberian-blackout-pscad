@@ -102,13 +102,13 @@ def _carm(x, rt, rv, lab, lo, hi):
     m = s & (r >= lo) & (r <= hi)
     if "CAR" in VB:                                              # S32 sec 22: runs with the Carmona bus (patch_carmona.py)
         x.plot(r[m], VB["CAR"][m], color="#117a65", lw=1.6, label="Model: CAR (Carmona bus)")
-    if "WAN" in VB:
+    if "WAN" in VB and "CAR" not in VB:                          # owner (S32 sec 22): with a CAR bus, no WAN / offset workaround
         x.plot(r[m], VB["WAN"][m], color=CM, lw=1.3, label="Model: WAN (Carmona zone bus)")
         x.plot(r[m], VB["WAN"][m] - _ZO, color=CM, lw=1.0, ls="--", label=f"Model: WAN - {_ZO:.1f} kV (zone 413 vs Carmona 409.1 kV at 12:32:00)")
     x.set_ylabel("400 kV voltage [kV]")
 x = ax[0]; _t, _v = CRF.fig18()
 _carm(x, _t, _v, "Report: Carmona 400 kV (Fig 1-8, as printed; ends r 78.8)", -1e9, 78.8)
-x.plot([64.66, 76.42, 77.52], [425.51, 427.59, 432.02], "k*", ms=10, label="[FR] Fig 3-27/3-28 Carmona PMU read-outs")
+x.plot([64.66, 76.42, 77.52], [425.51, 427.59, 432.02], "k*", ms=10, label="Final Report Figs 3-27 / 3-28: Carmona PMU values")
 if a.full: x.plot(F37["t_sim_s"], F37["Vmax_400kV"], color="#999", lw=1.0, label="Report: Fig 3-7a")
 x.set_ylim(400, 470)
 x = ax[1]; _t, _v = CRF.fig37b()
@@ -116,7 +116,7 @@ _carm(x, _t, _v, 'Report: Fig 3-7b as printed ("400 kV maximum", Carmona level; 
 _t, _v = CRF.fig499(); _m = _t >= 70
 x.plot(_t[_m], _v[_m], ".", color="#8e44ad", ms=4, alpha=0.6, label="Report: Fig 4-99 Carmona PMU (raster ~1.1 s/px, level check)")
 x.plot(r[s & (r >= 70)], Vmax[s & (r >= 70)], color="#5d6d7e", lw=0.9, ls=":", label="Model: 400 kV maximum over all buses")
-x.plot([77.0, 78.0], [442.5, 451.4], "*", color="#5d6d7e", ms=12, label="[FR] p.123 PMU network maximum (text) - compare with model maximum")
+x.plot([77.0, 78.0], [442.5, 451.4], "*", color="#5d6d7e", ms=12, label="Final Report p.123: network-wide 400 kV maximum (any bus, not Carmona) - compare with the dotted model maximum")
 if a.full and "MAD" in VB: x.plot(r[s], VB["MAD"][s], color="#a569bd", lw=1.0, ls="--", label="Model: MAD (La Cereal proxy)")
 x.set_ylim(400, 500)
 x = ax[2]
