@@ -285,7 +285,7 @@ def state(var, B=None, kk=None, skip=(), vload=None):
         else:
             Vt = Vm[b]; I = np.conj(s / Vt)
             if b == "CEW": Iw = Iw + I
-        y = 1 / (1j * A.xd * SB / sb); E = Vt + I / y
+        y = 1 / (1j * (var.get("xdce", A.xd) if b in ("CEW", "CEE") else A.xd) * SB / sb); E = Vt + I / y   # sec 29: xdce = CE units' own xd
         if not np.isfinite(E): sys.exit(f"source {i} at {b}: EMF not finite (s {s}, Vt {Vt})")
         Ya[idx(b), idx(b)] += y; (inj_ce if b in ("CEW", "CEE") else inj_ib)[idx(b)] += y * E; src.append((b, E, y)); state.ids.append(i)
     # RES: current injections (rotate with the Iberian side)

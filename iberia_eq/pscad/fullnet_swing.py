@@ -24,6 +24,7 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
         dsoshed (1: Qdso x (1 - M_ES / M_PT) out of Ybus, passed to slip_centre_op.state; S32 sec 6, 22)
         lfsh (1: LFDD shedding M_ES / M_PT follows the model frequency, not the record's time; S32 sec 28)
+        xdce (pu: EMF reactance of the CE units CEW / CEE, default = xd; S32 sec 29)
         loss (1: constant SyncUnit loss TMECH w - POUT at the start taken out of Pm; S32 sec 29)
         frmod (s: France ties open this long after the model's own CE slip; S32 sec 28; frsep 1 = at the recorded BRKFR)
         bfrac (with bfrz: this share of the recorded burst step is kept, 0..1)
