@@ -256,6 +256,10 @@ def sim(var):
                     I = I + 1j * iq * rS / SB * np.exp(1j * np.angle(vmod[b]))   # capacitive: leads V by 90 deg
             inj[idx(b)] += I
             rp_ += ((vmod[b] if vmod else Vm[b]) * np.conj(I)).real * SB
+        for vb_, key_ in (("FR", "vfr"), ("N", "vn"), ("CAT", "vcat")):   # sec 29 diagnostic: reactive current that holds |V| at the record
+            if var.get(key_) and vmod:                           # (gain key_ pu current per pu V error): is the border voltage the cause?
+                vr_ = abs(S.ph(S.NB.get(vb_, vb_.replace("-", "_")) if vb_ != "FR" else "FR", S.r[kk]))
+                inj[idx(vb_)] += 1j * var[key_] * (vr_ - abs(vmod[vb_])) * np.exp(1j * np.angle(vmod[vb_]))
         if var.get("hvq") and vmod:                              # HVDC AC voltage support at Santa Llogaia (CAT), 405 kV set-point:
             v_ = abs(vmod["CAT"]); iq = var["hvq"] / SB * min(1.0, max(0.0, (405.0 / 400.0 - v_) / 0.05))   # current, full 5 % below
             inj[idx("CAT")] += 1j * iq * np.exp(1j * np.angle(vmod["CAT"]))
