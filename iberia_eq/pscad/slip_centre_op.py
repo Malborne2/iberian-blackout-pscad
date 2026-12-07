@@ -247,6 +247,12 @@ def state(var, B=None, kk=None, skip=(), vload=None):
                     ctry = "MA" if b in ("MA", "MA-B") else "PT" if b.startswith("PT") else "ES"
                     mpt = var["_mpt"] if "_mpt" in var else ch("M_PT", kk); mes = var["_mes"] if "_mes" in var else ch("M_ES", kk)   # sec 121: model LFDD
                     p, q = (s_ * (1.0 if ctry == "MA" else mpt if ctry == "PT" else mes * ch("PVF_CAT" if b == "CAT" else "PVF_MAD", kk)) for s_ in (p, q))
+                if var.get("nli") and not b.startswith(("PT", "MA")) and kk is not None:   # S32 sec 23: net load increase (embedded
+                    if not hasattr(state, "nlsum"):              # generation tripping, [FR] Fig 3-7a "generation loss + net load
+                        state.nlsum = sum(l_.p_mw - state.net_res.get(l_["name"].split()[-1], (0.0, 0.0))[0] for _, l_ in net.load.iterrows()
+                                          if l_["name"].startswith("Load ") and not net.bus.name[l_.bus].startswith(("PT", "MA")))
+                    x_ = min(1.0, max(0.0, (r[kk] - var.get("nl0", 77.0)) / max(var.get("nl1", 79.6) - var.get("nl0", 77.0), 1e-3)))
+                    p += var["nli"] * x_ * (ld.p_mw - np_) / state.nlsum * (v / v0) ** 2 * (vf / v0) ** -2   # constant P (embedded gen)
             elif nm_ == "HVDC to FR":                            # R = 160 ohm x VF^2 / MHV: constant P down to VF 0.5
                 p, q = ld.p_mw * (ch("MHV", kk) if "MHV" in c else 1.0) * v ** 2 / vf ** 2, 0.0
                 if var.get("hvdc"): p = ld.p_mw * (ch("MHV", kk) if "MHV" in c else 1.0) * min(1.0, var["hvdc"] * v)   # VSC current limit: hvdc = Imax x rating / P (2 x 1000 MW at 1,000 MW: 2.2)

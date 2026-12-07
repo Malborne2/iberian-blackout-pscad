@@ -21,7 +21,8 @@ Levers (report bounds only):
   dsoshed 1  distribution shunts (Qdso) leave with the LFDD-shed load (slip_centre_op.state, patch_dsoshed.py) (S32 sec 6, 22).
   boff s (+ bshift / bspread)  stage-3 burst plants earlier (Fig 3-7a: 891 -> 4771 MW over r 76-80, progressive) (S32 sec 23).
 Lost generation (S32 sec 23): model RES P lost since r --from (fullnet_swing dump mod_resP) minus the Fig 3-7a increment over
-the same span, at r 78 / 79 / 80 (< 0: the model has lost less than the report by then).
+the same span, at r 78 / 79 / 80 (< 0: the model has lost less than the report by then); a nli ramp counts as lost generation.
+  nli MW (nl0, nl1)  net load increase over r nl0..nl1 (embedded generation trips; Fig 3-7a counts it in the imbalance) (S32 sec 23).
 """
 import argparse, os, re, subprocess, sys
 import numpy as np
@@ -74,7 +75,8 @@ for nm in VARS:
     ft, fm = d["f_t"], d["f_mad"]; fx = [cross(ft, fm, lv) - rt for lv, rt in REPF.items()]
     lg = ["  -  "] * len(LGT)
     if "mod_resP" in d.files:                                # S32 sec 23: RES lost since r --from minus the Fig 3-7a increment [MW]
-        rp = d["mod_resP"]; x0 = float(A.x0); lg = [f"{(rp[0] - np.interp(x, t, rp)) - (np.interp(x, T7A, V7A) - np.interp(x0, T7A, V7A)):+5.0f}" for x in LGT]
+        kv = dict(x.split("=") for x in VARS[nm].split(",") if "=" in x); nl = float(kv.get("nli", 0)); n0, n1 = float(kv.get("nl0", 77)), float(kv.get("nl1", 79.6))
+        rp = d["mod_resP"]; x0 = float(A.x0); lg = [f"{(rp[0] - np.interp(x, t, rp)) + nl * min(1, max(0, (x - n0) / (n1 - n0))) - (np.interp(x, T7A, V7A) - np.interp(x0, T7A, V7A)):+5.0f}" for x in LGT]
     rows.append(f"{nm:18s} {st[0]}  {st[1]}  {st[2]}   {mx[0]:6.1f} {mx[1]:6.1f}   " + "  ".join(f"{x:+5.2f}" for x in fx) + "   " + " ".join(lg) + f"   {VARS[nm]}")
 hdr = (f"offline_car.py {A.run} (fullnet_swing D 50 xd 0.45, r {A.x0}-{A.to}); CAR = {K:.4f} x WAN; Fig 3-7b as printed\n"
        f"{'variant':18s} {'CAR-F37b r78-80':>14s}  {'r80-81.4':>12s}  {'r81.4-83.7':>12s}   max77  max78   f49.5  f49   f48 (model - report s)   lost-Fig3-7a r78 r79 r80 [MW]   levers\n"

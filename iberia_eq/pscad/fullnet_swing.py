@@ -8,6 +8,8 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         frsplit (x: French hub split into Baixas / Argia, each to CE through x 16 ohm; frl: Baixas-Argia ohm), vic (f: Vic border
         node at fraction f of CAT-FR from CAT, the HVDC load moved there)                        (slip_centre_op.build, sec 122)
         ldz (1: loads constant Z), qcat (Mvar shunt at CAT)            (slip_centre_op.state)
+        nli (MW: net load increase on the Spanish loads, pro rata, constant P, ramped over r nl0 77 .. nl1 79.6: embedded
+        generation tripping, [FR] Fig 3-7a 'generation loss + net load increase'; S32 sec 23)  (slip_centre_op.state)
         pa (Spanish load P exponent, built 0.8), vfmin (its low-voltage clamp, built 0.5), lcat (1: only CAT / CAT-S)
         hc / ec  H / EMF scale of the Catalan units (G2, G3, E3-CAT); hib  H scale of all other Iberian units
         eavr (embedded E3-CAT / E3-VAL get an AVR: field forcing dE/dt = min(fmax 0.3 pu/s, eavr (1 - V)); eall 1: all E1-E3);
