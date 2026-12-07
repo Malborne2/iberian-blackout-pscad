@@ -12,6 +12,8 @@ type and a fixed C; the shed share of the distribution charging (Qdso, cal_s29/b
   --mode breaker: CSH_<bus> C = C_tot - 3 b C_dso (still a fixed value) and three fixed blocks b C_dso (b = 0.1033, the
      model's final LFDD share 0.31 / 3), each behind a master:breaker3 that opens when M <= 1 - (k - 0.5) b
      (0.948 / 0.845 / 0.742): fixed elements only, a 0.1 C_dso step resolution. Closed: RON 0.005 ohm in series.
+     LICENSE LIMIT (S32 sec 22): 200 electrical nodes; v6j12cs has ~183, each block adds 3 (v24b with 12 x 3 blocks: 291,
+     refused). So: --blocks 1 --buses CAT,PT_S,N,VAL,ARA (15 nodes, ~70 % of the capacitive Qdso, opens at M <= 0.845).
 M = M_ES (Spanish buses) / M_PT (PT_N, PT_S). Connections: an electrical node label DSO_<bus> on CSH_<bus>'s bus terminal
 (the end of its wire from the bus) and on the new branch, which sits with its controls in an empty rectangle of Main.
 Both need a new cold stage A; check: stage A + B1 identical to v18b1 (cmp_records.py) before any stage C.
@@ -19,10 +21,13 @@ Both need a new cold stage A; check: stage A + B1 identical to v18b1 (cmp_record
 import argparse, copy, math, os
 import xml.etree.ElementTree as ET
 import pandapower as pp
-G = 18; W = 2 * math.pi * 50; B = 0.31 / 3
+G = 18; W = 2 * math.pi * 50
 HERE = os.path.dirname(os.path.abspath(__file__)); IEQ = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mode", choices=("reactor", "breaker"), required=True)
-ap.add_argument("--qmin", type=float, default=0.01); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+ap.add_argument("--qmin", type=float, default=0.01); ap.add_argument("--dry", action="store_true")
+ap.add_argument("--blocks", type=int, default=3, help="breaker mode: blocks per bus (3 nodes each)")
+ap.add_argument("--buses", help="comma list of buses to patch (default all with capacitive Qdso)"); a = ap.parse_args()
+B = 0.31 / a.blocks
 net = pp.from_pickle(os.path.join(IEQ, "cal_s29", "base_vk3_net.p"))
 QD = {net.bus.name[sh.bus]: sh.q_mvar for _, sh in net.shunt.iterrows() if sh["name"].startswith("Qdso")}   # + absorbing
 root = ET.parse(a.pscx).getroot(); main = [d for d in root.iter("Definition") if d.get("name") == "Main"][0]; sch = main.find("schematic")
@@ -55,7 +60,7 @@ for u in sch.iter():
         for t in range(n_ + 1): mark(round(ax + t / n_ * (cx - ax)), round(ay + t / n_ * (cy - ay)), 1)
 XS = [int(u.get("x")) // G for u in us]; YS = [int(u.get("y")) // G for u in us]
 RW, RH = (44 if a.mode == "reactor" else 58), 7
-rows = [u for u in csh if nm(u)[4:].replace("_", "-") in QD or nm(u)[4:] in QD]
+rows = [u for u in csh if (nm(u)[4:].replace("_", "-") in QD or nm(u)[4:] in QD) and (not a.buses or nm(u)[4:] in a.buses.split(","))]
 NC = 3; NR = -(-len(rows) // NC); BW, BH = (RW + 4) * NC + 4, RH * NR + 6
 free = lambda x, y: all((i, j) not in occ for i in range(x - 4, x + BW) for j in range(y - 4, y + BH))
 spot = next(((x, y) for y in range(min(YS) + 6, max(YS) - BH, 4) for x in range(min(XS) + 6, max(XS) - BW, 4) if free(x, y)), None)
@@ -89,10 +94,10 @@ for u in rows:
         put(grT, x0 + 35, y)
         print(f"  {sb:5s} Qc {qc:7.1f} Mvar ({m}): reactor L = {400.0 ** 2 / W:.1f} / Qs H, {lmax:.4g} H at M = 1")
     else:
-        cnew = ctot - 3 * B * cd
-        if cnew <= 0: print(f"  {sb}: C_tot {ctot:.4f} - 3 b C_dso {3 * B * cd:.4f} <= 0: skipped"); continue
+        cnew = ctot - a.blocks * B * cd
+        if cnew <= 0: print(f"  {sb}: C_tot {ctot:.4f} - n b C_dso {a.blocks * B * cd:.4f} <= 0: skipped"); continue
         pv(u)["C"].set("value", f"{cnew:.6g}")
-        for k in (1, 2, 3):
+        for k in range(1, a.blocks + 1):
             xk = x0 + 18 * (k - 1); thr = 1 - (k - 0.5) * B
             put(lT, xk, y, Name=m); put(cmT, xk + 2, y, X=f"{thr:.4f}", OH="0.0", OL="1.0"); put(lT, xk + 4, y, Name=f"BDSO{k}_{sb}")
             put(ndT, xk + 6, y + 3, Name=f"DSO_{sb}")
@@ -100,6 +105,7 @@ for u in rows:
             cap = copy.deepcopy(u); nid[0] += 1; cap.set("id", str(nid[0])); cap.set("x", str((xk + 10) * G)); cap.set("y", str((y + 3) * G))
             pv(cap)["Name"].set("value", f"CDSO{k}_{sb}"); pv(cap)["C"].set("value", f"{B * cd:.6g}"); sch.append(cap)
             put(grT, xk + 12, y + 3)
-        print(f"  {sb:5s} CSH {ctot:.4f} -> {cnew:.4f} uF + 3 x {B * cd:.4f} uF behind breakers ({m} <= 0.948 / 0.845 / 0.742)")
+        print(f"  {sb:5s} CSH {ctot:.4f} -> {cnew:.4f} uF + {a.blocks} x {B * cd:.4f} uF behind breakers ({m} <= "
+              + " / ".join(f"{1 - (k - 0.5) * B:.3f}" for k in range(1, a.blocks + 1)) + ")")
 if a.dry: print("dry run: nothing written"); raise SystemExit(0)
 open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print("written", a.pscx)
