@@ -18,6 +18,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
                     the embedded units E1-E3 (1520, 760, 1035, 621, 414, 535); Kiq 0 = pure AVR from r 76 (Q-hold loop frozen)
 Each variant: stage_variant.py --from c (restart from <base>b.snp at t 88 = r 76), one CPU each, in parallel.
 Values only (module parameters and live compares); the snapshot stays valid (skill P10.4).
+BASELINE_stagec.txt (S32 sec 25): every spec line must carry the accepted stage-C keys listed there, or name them in drop=.
 """
 import argparse, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import snap_gate
@@ -30,9 +31,19 @@ PRE = {m.group(1): float(m.group(3)) for m in re.finditer(r"aggregate Sbase ([\d
 ZSB = {m.group(2).rstrip(":"): m.group(1) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog)}
 if len(PRE) != 10: sys.exit(f"{len(PRE)} aggregate pre-event values in build_{a.base}.log (expected 10)")
 cpus = a.cpus.split(","); procs = []
+# S32 sec 25 (claude-mac): accepted stage-C state. A spec line must carry every BASELINE_stagec.txt key or list it in drop=.
+BASE = {l.split("|")[0].strip(): l.split("|")[1].strip() for l in open(os.path.join(HERE, "BASELINE_stagec.txt"), encoding="utf-8")
+        if l.strip() and not l.startswith("#")}
 for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() and not l.startswith("#")):
     name, kv = (x.strip() for x in ln.split("|", 1)); P = dict(x.split("=", 1) for x in kv.split())
     if a.only and name != a.only: continue
+    drop = set(P.pop("drop", "").split(",")) - {""}
+    miss = [k_ for k_ in BASE if k_ not in P and k_ not in drop]
+    if miss: sys.exit(f"{name}: spec leaves out accepted stage-C keys {miss} (BASELINE_stagec.txt, RUNLOG S32 sec 25): add them, "
+                      f"or write drop={','.join(miss)} on the line if leaving them out is the test")
+    for k_ in BASE:
+        if k_ in P and P[k_] != BASE[k_]: print(f"{name}: {k_}={P[k_]} deviates from the baseline {BASE[k_]}")
+    if drop: print(f"{name}: baseline keys dropped on purpose: {sorted(drop)}")
     sets, live = [], []
     if any(x in P for x in ("agg1", "agg2", "agg3")):
         d1, s1, t1 = (float(x) for x in P["agg1"].split(":")); d2, s2, t2 = (float(x) for x in P["agg2"].split(":")); d3, t3 = (float(x) for x in P["agg3"].split(":"))

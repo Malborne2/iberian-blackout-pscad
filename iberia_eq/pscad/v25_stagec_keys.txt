@@ -1,0 +1,2 @@
+# RUNLOG S32 sec 24-25: stage-C keys appended to the v25 B2 / C spec (v23_b2_spec.py --extra-file). Baseline now; cmU winner later.
+agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.9 agg3=35.68:0.7 pss=1692:0
