@@ -272,7 +272,10 @@ def sim(var):
             if i not in dpm:                                     # sec 29: loss=1: PSCAD's SyncUnit carries a constant loss TMECH w - POUT
                 dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0   # (U4 fit: CEW / CEE 0.0030, Iberian 0.0045-0.0056
                 if var.get("loss") and (i + ":TMECH") in S.c:    # pu, D ~ 0, rms 3e-5 pu); without it the model reads it as accelerating torque
-                    dpm[i] -= S.ch(i + ":TMECH", kk) * S.c[i + ":Wspd"][kk] / W0 - S.ch(i + ":POUT", kk)
+                    if var["loss"] >= 2:                         # loss 2: Pm = TMECH w - (record mean of TMECH w - POUT over the first 0.3 s),
+                        k2_ = int(np.searchsorted(S.r, S.r[kk] + 0.3)); sl_ = slice(kk, k2_)   # no single-sample model Pe offset
+                        dpm[i] = -float(np.mean(S.c[i + ":TMECH"][sl_] * S.c[i + ":Wspd"][sl_] / W0 - S.c[i + ":POUT"][sl_]))
+                    else: dpm[i] -= S.ch(i + ":TMECH", kk) * S.c[i + ":Wspd"][kk] / W0 - S.ch(i + ":POUT", kk)
             Pm = (pmh[i] if i in pmh else S.ch(i + ":TMECH", kk)) * w[i] + dpm[i]
             if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
             if b == "CAT" and var.get("tve") and S.r[kk] >= var["tve"]: Pm = 0.0  # same for E3-CAT (embedded, P0 535)
