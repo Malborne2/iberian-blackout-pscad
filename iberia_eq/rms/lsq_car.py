@@ -17,14 +17,17 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from carmona_ref import fig18
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--iters", type=int, default=6); ap.add_argument("--jobs", type=int, default=9)
 ap.add_argument("--k", type=float, default=0.3); ap.add_argument("--extra", default=""); ap.add_argument("--p0", default="")
-ap.add_argument("--tend", default="89.5"); a = ap.parse_args()
+ap.add_argument("--tend", default="89.5")
+ap.add_argument("--rf", action="store_true", help="8th lever RF: driver-shape end time r_full (--drv-shape fig3-5:RF, default 57)"); a = ap.parse_args()
 NAMES = ["G1", "G6B", "KQ2", "KD6", "GRA", "KD1", "X"]; LOGP = [True, True, True, True, False, True, True]
 P0 = np.array([0.003883, 0.020288, 0.010048, 1.269, 12.92, 0.05, 10.0])
 LO = np.array([0.0025, 0.008, 0.001, 0.5, 10.0, 0.02, 1.0]); HI = np.array([0.006, 0.06, 0.03, 3.0, 16.0, 1.5, 40.0])
+if a.rf:
+    NAMES.append("RF"); LOGP.append(False); P0 = np.r_[P0, 57.0]; LO = np.r_[LO, 40.0]; HI = np.r_[HI, 70.0]
 if a.p0: P0 = np.array([float(x) for x in a.p0.split(",")])
 to_u = lambda p: np.array([np.log(x) if lg else x for x, lg in zip(p, LOGP)])
 to_p = lambda u: np.clip(np.array([np.exp(x) if lg else x for x, lg in zip(u, LOGP)]), LO, HI)
-STEP = np.array([0.03, 0.05, 0.05, 0.10, 0.3, 0.10, 0.08])
+STEP = np.array([0.03, 0.05, 0.05, 0.10, 0.3, 0.10, 0.08] + ([1.5] if a.rf else []))
 LOG = os.path.join(H, "sweep", f"lsqc_{a.name}.log")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n"); print(m, flush=True)
 tc, vc = fig18()
@@ -44,7 +47,7 @@ def resid(tag, full=False):
 def run(tag, p):
     e = dict(os.environ); e.update(G1=f"{p[0]:.6f}", G6B=f"{p[1]:.5f}", KQ2=f"{p[2]:.6f}", GRA=f"{p[4]:.2f}", TEND=a.tend,
                                    USET2=f"G6_SW_CCGT=Kdrp={p[3]:.3f}+G1_Almaraz_II=Kdrp={p[5]:.3f}")
-    subprocess.run(["sh", "tw_car.sh", tag, f"--tap CAR:WAN:{a.k}:{p[6]:.3f} {a.extra}"], cwd=H, env=e, capture_output=True)
+    subprocess.run(["sh", "tw_car.sh", tag, f"--tap CAR:WAN:{a.k}:{p[6]:.3f} " + (f"--drv-shape fig3-5:{p[7]:.2f} " if a.rf else "") + a.extra], cwd=H, env=e, capture_output=True)
     return resid(tag)
 def batch(items):
     with ThreadPoolExecutor(a.jobs) as ex: return list(ex.map(lambda it: run(*it), items))
