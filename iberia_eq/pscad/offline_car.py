@@ -19,6 +19,9 @@ Levers (report bounds only):
              the AC voltage); bounded by the 2 x 1000 MW converter rating;
   rres x     current of tripped RES plants (0: no capacitive residue after a trip; 1: as recorded) (S32 sec 15);
   dsoshed 1  distribution shunts (Qdso) leave with the LFDD-shed load (slip_centre_op.state, patch_dsoshed.py) (S32 sec 6, 22).
+  boff s (+ bshift / bspread)  stage-3 burst plants earlier (Fig 3-7a: 891 -> 4771 MW over r 76-80, progressive) (S32 sec 23).
+Lost generation (S32 sec 23): model RES P lost since r --from (fullnet_swing dump mod_resP) minus the Fig 3-7a increment over
+the same span, at r 78 / 79 / 80 (< 0: the model has lost less than the report by then).
 """
 import argparse, os, re, subprocess, sys
 import numpy as np
@@ -27,8 +30,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 from carmona_ref import fig37b
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", required=True); ap.add_argument("--from", dest="x0", default="76.1")
 ap.add_argument("--to", default="83.7"); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--out")
-ap.add_argument("--dump", default=os.path.join(HERE, "offcar")); ap.add_argument("--only", help="comma list of variant names"); A = ap.parse_args()
-K = 409.36 / 415.23
+ap.add_argument("--dump", default=os.path.join(HERE, "offcar")); ap.add_argument("--only", help="comma list of variant names")
+ap.add_argument("--k", type=float, default=409.36 / 415.23, help="CAR / WAN ratio (S32 sec 23: 0.9913 for the X 9 ohm tap, car_tap_fit.py)")
+ap.add_argument("--vars", default="", help="extra variants 'name=key=v,key=v;name2=...' (S32 sec 23)"); A = ap.parse_args()
+K = A.k
 DX = "D=50,xd=0.45"
 VARS = {"b0": "", "rsh": "rshift=1", "pk13a": "pkeep=80.13", "pk13b": "pkeep=80.51", "bf0": "bfrz=79.7,bfrac=0", "bf5": "bfrz=79.7,bfrac=0.5",
         "hv5": "hvq=500", "hv10": "hvq=1000", "rr0": "rres=0", "rr5": "rres=0.5",
@@ -38,6 +43,7 @@ VARS = {"b0": "", "rsh": "rshift=1", "pk13a": "pkeep=80.13", "pk13b": "pkeep=80.
         "dso": "dsoshed=1", "dso_rr0": "dsoshed=1,rres=0", "rsh_dso": "rshift=1,dsoshed=1", "rsh_bf5_dso": "rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1",
         "rsh_bf5_dso_rr0": "rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1,rres=0", "rsh_bf0_dso_rr0": "rshift=1,bfrz=79.7,bfrac=0,dsoshed=1,rres=0",
         "rsh_pk_bf5_dso_rr0": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5,dsoshed=1,rres=0"}
+for s_ in filter(None, A.vars.split(";")): n_, v_ = s_.split("=", 1); VARS[n_] = v_
 if A.only: VARS = {k: v for k, v in VARS.items() if k in A.only.split(",")}
 os.makedirs(A.dump, exist_ok=True)
 def run(nm):
@@ -48,6 +54,9 @@ def run(nm):
     open(os.path.join(A.dump, f"{A.run}_{nm}.log"), "w", encoding="utf-8").write(r.stdout + r.stderr)
 with ThreadPoolExecutor(A.jobs) as ex: list(ex.map(run, VARS))
 t7, v7 = fig37b()
+import csv
+_r = list(csv.DictReader(open(os.path.join(HERE, "..", "..", "data", "targets_fig3-7a.csv"), encoding="utf-8")))
+T7A = np.array([float(x["t_sim_s"]) for x in _r]); V7A = np.array([float(x["cum_imbalance_MW"]) for x in _r]); LGT = (78.0, 79.0, 80.0)
 REPF = {49.5: 80.18, 49.0: 80.60, 48.0: 82.04}
 def cross(t, f, lv):
     i = np.where(f < lv)[0]; return float(t[i[0]]) if len(i) else np.nan
@@ -60,12 +69,15 @@ for nm in VARS:
     for a_, b_ in ((78, 80), (80, 81.4), (81.4, 83.7)):
         m = (t7 >= a_) & (t7 < b_) & (t7 <= t[ok][-1]); e = np.interp(t7[m], t[ok], car[ok]) - v7[m]
         st.append(f"{e.mean():+6.1f} /{np.sqrt((e ** 2).mean()):5.1f}" if m.any() else "     -       ")
-    bus = [k for k in d.files if k.startswith("mod_")]; V = np.vstack([d[k] for k in bus])
+    bus = [k for k in d.files if k.startswith("mod_") and k != "mod_resP"]; V = np.vstack([d[k] for k in bus])
     mx = [np.nanmax(V[:, (t >= a_) & (t < b_)]) if ((t >= a_) & (t < b_)).any() else np.nan for a_, b_ in ((76.5, 77.5), (77.5, 78.5))]
     ft, fm = d["f_t"], d["f_mad"]; fx = [cross(ft, fm, lv) - rt for lv, rt in REPF.items()]
-    rows.append(f"{nm:18s} {st[0]}  {st[1]}  {st[2]}   {mx[0]:6.1f} {mx[1]:6.1f}   " + "  ".join(f"{x:+5.2f}" for x in fx) + f"   {VARS[nm]}")
+    lg = ["  -  "] * len(LGT)
+    if "mod_resP" in d.files:                                # S32 sec 23: RES lost since r --from minus the Fig 3-7a increment [MW]
+        rp = d["mod_resP"]; x0 = float(A.x0); lg = [f"{(rp[0] - np.interp(x, t, rp)) - (np.interp(x, T7A, V7A) - np.interp(x0, T7A, V7A)):+5.0f}" for x in LGT]
+    rows.append(f"{nm:18s} {st[0]}  {st[1]}  {st[2]}   {mx[0]:6.1f} {mx[1]:6.1f}   " + "  ".join(f"{x:+5.2f}" for x in fx) + "   " + " ".join(lg) + f"   {VARS[nm]}")
 hdr = (f"offline_car.py {A.run} (fullnet_swing D 50 xd 0.45, r {A.x0}-{A.to}); CAR = {K:.4f} x WAN; Fig 3-7b as printed\n"
-       f"{'variant':18s} {'CAR-F37b r78-80':>14s}  {'r80-81.4':>12s}  {'r81.4-83.7':>12s}   max77  max78   f49.5  f49   f48 (model - report s)   levers\n"
+       f"{'variant':18s} {'CAR-F37b r78-80':>14s}  {'r80-81.4':>12s}  {'r81.4-83.7':>12s}   max77  max78   f49.5  f49   f48 (model - report s)   lost-Fig3-7a r78 r79 r80 [MW]   levers\n"
        f"{'(report)':18s} {'':>14s}  {'':>12s}  {'':>12s}   442.5  451.4")
 txt = hdr + "\n" + "\n".join(rows); print(txt)
 open(A.out or os.path.join(HERE, f"offline_car_{A.run}.txt"), "w", encoding="utf-8").write(txt + "\n")

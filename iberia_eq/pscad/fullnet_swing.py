@@ -15,6 +15,8 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         rtr / rset (r: RES plants at the rset bus group trip: 1 ARA, 2 ARA+VAL, 3 ARA+VAL+CYL, 4 VAL)
         rshift (1: named relay plants R2-R11 moved to their report times, Table 3-3), bshift (s: the stage-3 burst plants
         A4_SCE / A2_BAD / A8_PTS / A3_CAC moved by this, > 0 earlier, < 0 later), bspread (1: burst spread over r 80.1-81.0),
+        boff (s: extra shift of all four burst plants, > 0 earlier; with bshift / bspread: plant k at boff + k bshift; S32 sec 23,
+        Fig 3-7a: the report's imbalance grows 891 -> 4771 MW over r 76-80, the model's burst is one 4.6 GW step at r 80.09),
         relay (1: closed-loop named relays R2-R11, rs = n: n-th spec of env RELAY_SPECS, S32 sec 18; env RELAY_BASE = the dump
         of the plain replay with the same D / xd: the relays then see record + (model - replay), so the model's own bias cancels)
         rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
@@ -178,8 +180,9 @@ def sim(var):
                 if abs(qh - qrec) * SB / sb[i] < var.get("avrq", 0.3) or np.sign(step) != np.sign(qh - qrec): dE[i] = dE.get(i, 0.0) + step
             mag += dE.get(i, 0.0)
             ys[i] = (b, y, mag * np.exp(1j * th[i])); inj[idx(b)] += y * ys[i][2]
+        rp_ = 0.0                                                # S32 sec 23: model RES P [MW] (dump mod_resP)
         for (ri, rnm, rb, rS), (b, I) in zip(S.resmap(), rsrc):  # RES: current angle held against the model's local bus
-            sh_ = SHIFT.get(rnm, 0.0) * var.get("rshift", 0.0) + (var.get("bshift", 0.0) * BSPR.get(rnm, 1.0) if rnm in BURST else 0.0)
+            sh_ = SHIFT.get(rnm, 0.0) * var.get("rshift", 0.0) + (var.get("bshift", 0.0) * BSPR.get(rnm, 1.0) + var.get("boff", 0.0) if rnm in BURST else 0.0)
             if rnm in rst and RTREC.get(rnm) is not None:            # sec 18: closed-loop named relay
                 st_ = rst[rnm]; tr_ = RTREC[rnm]; t_ = S.r[kk]
                 if st_["trip"] is None: sh_ = 0.0 if t_ < tr_ - 0.03 else (tr_ - 0.03 - t_)
@@ -222,6 +225,7 @@ def sim(var):
                     ip = abs(I) * SB / rS; iq = min(iq, np.sqrt(max(0.0, 1.1 ** 2 - ip ** 2)))
                     I = I + 1j * iq * rS / SB * np.exp(1j * np.angle(vmod[b]))   # capacitive: leads V by 90 deg
             inj[idx(b)] += I
+            rp_ += ((vmod[b] if vmod else Vm[b]) * np.conj(I)).real * SB
         if var.get("hvq") and vmod:                              # HVDC AC voltage support at Santa Llogaia (CAT), 405 kV set-point:
             v_ = abs(vmod["CAT"]); iq = var["hvq"] / SB * min(1.0, max(0.0, (405.0 / 400.0 - v_) / 0.05))   # current, full 5 % below
             inj[idx("CAT")] += 1j * iq * np.exp(1j * np.angle(vmod["CAT"]))
@@ -266,6 +270,7 @@ def sim(var):
         if DUMP is not None and (kk - k0) % 10 == 0:              # S32 (claude-mac): every 400 kV bus |V| (kV) every 10 ms
             DUMP.setdefault("_t", []).append(S.r[kk])
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
+            DUMP.setdefault("resP", []).append(rp_)
     RTRIP.clear(); RTRIP.update({k: v["trip"] for k, v in rst.items()})
     return out, Z
 
