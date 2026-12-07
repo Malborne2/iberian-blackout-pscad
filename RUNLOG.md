@@ -809,6 +809,19 @@ models in parallel and only then take the settings to one new PSCAD run.
   in step). The post-r 80 swings are the CATALONIA_OPTIONS.md problem, now reached with report-timed relays. cmT ran with the
   G3 PSS on (no pss= key); CATALONIA_OPTIONS §5 C: G3 PSS off is sourced ([FR] East nuclear "NO PSS").
 
+### 24. Review: why Catalonia slips again on the Carmona case; batch cmU (2026-12-07, agent: claude-mac)
+Owner: check the earlier work (Catalonia was in step in some runs) before a long PSCAD batch.
+- Review of S32 sec 4-20: Catalonia stayed in step with an Iberia-CE slip in cmA2 / A3 / A5, D1 / D5 / D6, all of cmE, cmF:
+  the aggregates later (D6A: agg1 off, agg2 36 kV / 0.55 / 1.9 s, agg3 35.68 kV / 0.7 s) and the G3 PSS off (pss=1692:0,
+  [FR] East nuclear "NO PSS"). cmA0 (= rc1, original aggregates) slipped (2,688 deg).
+- **Regression (claude-mac):** the v23 Carmona chain's stage-B2 / C spec (`v23_b2_spec.py`) carried only the Granada threshold,
+  so v23g1-3 and cmT T2 / T4 / T6 ran the build's original aggregates (23.68 / 28.50 / 53.93 kV) with the G3 PSS on. T2's
+  slip (680 deg, sec 23) is that configuration, not a new problem. The queued v25 chains have the same gap: their SX step
+  must get the cmU winner's keys before CX starts (~06:00-07:00).
+- `stagec_v23g2_cmU.txt` / `jobs_cmU.txt`, from v23g2b.snp, cpus 11-15, started 21:07 (v25 waits on the v24 gates):
+  U1 T2 relays + D6A + PSS off; U2 T2 + PSS off; U3 T2 + D6A; U4 cmD6 exactly (its v18 relay thresholds); U5 U1 with stage-2
+  delay 1.6 s (= cmA3); U6 U1 with the aggregates 4 kV earlier. Scored by slip_check (sc_cmU.txt), cascade_events, overlay.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
