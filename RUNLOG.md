@@ -740,6 +740,23 @@ Options: (a) keep CSH fixed and add per bus a variable reactor that cancels (1 -
 blocks behind breakers opened at the LFDD steps; both need a stage A + B1 identity check against v18b1 first (~5 h).
 v23: W ended 16:33 (v23b1 done), G wrote gra 421.18 / 421.58 / 421.98, B2C started 16:34 (cpus 10-12).
 
+**v23 B2 / C result (Carmona case, f6), Fig 1-8 + Fig 3-7b view** (`report_overlay.py --zoom 70`, new; CAR only when the case
+has the bus, owner): g1 (gra 421.18) Granada 55.14 (at the restart), 4a 77.90, 49.5 / 48 Hz 81.19 / 82.02, BRKFR 82.41;
+g2 (421.58) Granada 57.22 (on time), 4a 79.28 (+2.8 s), 48 Hz 84.24; g3 later still. WAN min / max r 79.5-83.5: 432-437 /
+481-498 (v18 cm runs 400-440 / 527-572). Model CAR 3-5 kV under Fig 1-8 over r 40-76 and 10-25 kV under Fig 3-7b after r 76.
+- `car_tap_fit.py v23g2c --prefix v23g2b,v23b1`: the WAN - CAR drop is 6.3 / 6.6 / 7.3 / 7.0 kV at r 0 / 40 / 70 / 78, so X
+  shifts the level, not the slope; best X for Fig 1-8 8.9 ohm (RMS 2.40 kV vs 3.87 at 16.84); Fig 3-7b stays -10..-14 kV
+  for any X (the late cascade). New case `claude-mac\v6j12csk3` = patch_carmona.py --x 9.0 (new option); the gated v25
+  chains (jobs_cmV_r / _c) were restarted on it at 19:39 (they had only their wait jobs running).
+- Offline on the v23 records (`offline_car_v23g1c.txt`, `_v23g2c.txt`, `_rshdso.txt`), CAR proxy - Fig 3-7b mean / RMS:
+  g1 b0 -11.6/11.7, -5.9/9.6, +11.0/22.8; rshift + dsoshed -4.1/4.3, -4.9/8.9, -7.9/22.8 (49.5 Hz +0.78 s);
+  g2 b0 -17.6/17.6, -14.4/14.5, -15.3/22.7; rshift + dsoshed -1.4/3.1, -7.8/8.6, -12.4/20.4. On the Carmona records the
+  post-r 81.4 overshoot is gone (+11 / -15 instead of +62); rres=0 now overcorrects (g1 -27 kV) and bfrz/bfrac (burst
+  held) makes the frequency later: fix 2 and the burst lever do not fit these records. Timing is the main lever.
+- Batch cmT (fix 3 on the Carmona case): `relay_offline_thr.py v23g2c offcar/v23g2c_rsh.npz --delay 2 / 4 / 6`
+  (thresholds 0 .. -14 kV, Tt1 0.34-1.60 s), `stagec_v23g2_cmT.txt`, from v23g2b.snp, cpus 11 / 12, started 19:35.
+- Identity gate tolerance 1.0 kV: v24ra (reactor) vs v18a up to 0.86 kV in stage A (electrically null change).
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"

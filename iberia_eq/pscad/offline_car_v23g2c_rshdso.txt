@@ -1,0 +1,4 @@
+offline_car.py v23g2c (fullnet_swing D 50 xd 0.45, r 76.1-83.7); CAR = 0.9859 x WAN; Fig 3-7b as printed
+variant            CAR-F37b r78-80      r80-81.4    r81.4-83.7   max77  max78   f49.5  f49   f48 (model - report s)   levers
+(report)                                                        442.5  451.4
+rsh_dso              -1.4 /  3.1    -7.8 /  8.6   -12.4 / 20.4    449.0  458.0   +2.10  +2.41  +1.31   rshift=1,dsoshed=1
