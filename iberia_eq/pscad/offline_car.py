@@ -22,6 +22,8 @@ Levers (report bounds only):
   boff s (+ bshift / bspread)  stage-3 burst plants earlier (Fig 3-7a: 891 -> 4771 MW over r 76-80, progressive) (S32 sec 23).
 Lost generation (S32 sec 23): model RES P lost since r --from (fullnet_swing dump mod_resP) minus the Fig 3-7a increment over
 the same span, at r 78 / 79 / 80 (< 0: the model has lost less than the report by then); a nli ramp counts as lost generation.
+  lfsh 1   LFDD shedding follows the model frequency; frmod s  France ties open s after the model's CE slip (S32 sec 28).
+Columns catmx (max G2 / G3 angle vs G1, deg; < 180 = Catalonia in step), CEslip (model CEW vs G1 +180 deg), FRopen (frmod).
   nli MW (nl0, nl1)  net load increase over r nl0..nl1 (embedded generation trips; Fig 3-7a counts it in the imbalance) (S32 sec 23).
 """
 import argparse, os, re, subprocess, sys
@@ -77,9 +79,13 @@ for nm in VARS:
     if "mod_resP" in d.files:                                # S32 sec 23: RES lost since r --from minus the Fig 3-7a increment [MW]
         kv = dict(x.split("=") for x in VARS[nm].split(",") if "=" in x); nl = float(kv.get("nli", 0)); n0, n1 = float(kv.get("nl0", 77)), float(kv.get("nl1", 79.6))
         rp = d["mod_resP"]; x0 = float(A.x0); lg = [f"{(rp[0] - np.interp(x, t, rp)) + nl * min(1, max(0, (x - n0) / (n1 - n0))) - (np.interp(x, T7A, V7A) - np.interp(x0, T7A, V7A)):+5.0f}" for x in LGT]
-    rows.append(f"{nm:18s} {st[0]}  {st[1]}  {st[2]}   {mx[0]:6.1f} {mx[1]:6.1f}   " + "  ".join(f"{x:+5.2f}" for x in fx) + "   " + " ".join(lg) + f"   {VARS[nm]}")
+    sl = "      -       -      -  "                          # sec 28: Catalonia max angle, model CE slip, frmod tie opening (log)
+    lg_ = open(os.path.join(A.dump, f"{A.run}_{nm}.log"), encoding="utf-8").read() if os.path.exists(os.path.join(A.dump, f"{A.run}_{nm}.log")) else ""
+    mm = re.search(rf"^{re.escape(nm)}\s*: G2 / G3 rotor angle vs G1: max\s+(\d+) /\s+(\d+) deg.*?CE vs Iberia \+180 deg at (r [\d.]+|never)(?:.*?ties open \(frmod\) r ([\d.]+))?", lg_, re.M)
+    if mm: sl = f"{max(int(mm.group(1)), int(mm.group(2))):6d}  {mm.group(3).replace('r ', '').replace('never', '  -  '):>6s} {(mm.group(4) or '  -  '):>6s}"
+    rows.append(f"{nm:18s} {sl}  {st[0]}  {st[1]}  {st[2]}   {mx[0]:6.1f} {mx[1]:6.1f}   " + "  ".join(f"{x:+5.2f}" for x in fx) + "   " + " ".join(lg) + f"   {VARS[nm]}")
 hdr = (f"offline_car.py {A.run} (fullnet_swing D 50 xd 0.45, r {A.x0}-{A.to}); CAR = {K:.4f} x WAN; Fig 3-7b as printed\n"
-       f"{'variant':18s} {'CAR-F37b r78-80':>14s}  {'r80-81.4':>12s}  {'r81.4-83.7':>12s}   max77  max78   f49.5  f49   f48 (model - report s)   lost-Fig3-7a r78 r79 r80 [MW]   levers\n"
-       f"{'(report)':18s} {'':>14s}  {'':>12s}  {'':>12s}   442.5  451.4")
+       f"{'variant':18s} {'catmx':>6s} {'CEslip':>6s} {'FRopen':>6s}  {'CAR-F37b r78-80':>14s}  {'r80-81.4':>12s}  {'r81.4-83.7':>12s}   max77  max78   f49.5  f49   f48 (model - report s)   lost-Fig3-7a r78 r79 r80 [MW]   levers\n"
+       f"{'(report)':18s} {'<180':>6s} {'':>6s} {'81.40':>6s}  {'':>14s}  {'':>12s}  {'':>12s}   442.5  451.4")
 txt = hdr + "\n" + "\n".join(rows); print(txt)
 open(A.out or os.path.join(HERE, f"offline_car_{A.run}.txt"), "w", encoding="utf-8").write(txt + "\n")

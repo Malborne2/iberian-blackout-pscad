@@ -153,7 +153,7 @@ def build(var):
                 ys = 1 / z; ysh = 1j * W * ln.c_nf_per_km * 1e-9 * ln.length_km * ln.parallel * zb / 2
                 a_, b_ = L[ln.from_bus], L[ln.to_bus]
                 Y[a_, a_] -= ys + ysh; Y[b_, b_] -= ys + ysh; Y[a_, b_] += ys; Y[b_, a_] += ys
-    if var.get("frsep") and "BRKFR" in c and c["BRKFR"][k] > 0.5:   # S32 (claude-mac, opt-in frsep=1): France ties open after separation
+    if (var.get("frsep") and "BRKFR" in c and c["BRKFR"][k] > 0.5) or var.get("_fropen"):   # S32 (claude-mac, opt-in frsep=1): France ties open after separation; _fropen: model-timed (fullnet frmod, sec 28)
         for i, ln in net.line.iterrows():
             if ln["name"] in ("CAT-FR", "FR-N", "CAT-VIC"):
                 zb = net.bus.vn_kv[ln.from_bus] ** 2 / SB; z = (ln.r_ohm_per_km + 1j * ln.x_ohm_per_km) * ln.length_km / ln.parallel / zb
@@ -264,7 +264,7 @@ def state(var, B=None, kk=None, skip=(), vload=None):
         Ya[idx(b), idx(b)] += (p - 1j * q) / SB / v ** 2
     if var.get("qcat"): Ya[idx("CAT"), idx("CAT")] += 1j * var["qcat"] / SB
     if var.get("dsoshed"):                                       # S32 (claude-mac): the fitted distribution shunts (Qdso) leave with
-        mes_ = ch("M_ES", kk); mpt_ = ch("M_PT", kk)             # the shed load (LFDD): admittance x (1 - M) taken out of Ybus
+        mes_ = var["_mes"] if "_mes" in var else ch("M_ES", kk); mpt_ = var["_mpt"] if "_mpt" in var else ch("M_PT", kk)   # sec 28: lfsh             # the shed load (LFDD): admittance x (1 - M) taken out of Ybus
         for i, sh in net.shunt.iterrows():
             if not sh["name"].startswith("Qdso"): continue
             b = net.bus.name[sh.bus]; m_ = mpt_ if b.startswith("PT") else mes_

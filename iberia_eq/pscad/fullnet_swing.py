@@ -23,6 +23,8 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         of the plain replay with the same D / xd: the relays then see record + (model - replay), so the model's own bias cancels)
         rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
         dsoshed (1: Qdso x (1 - M_ES / M_PT) out of Ybus, passed to slip_centre_op.state; S32 sec 6, 22)
+        lfsh (1: LFDD shedding M_ES / M_PT follows the model frequency, not the record's time; S32 sec 28)
+        frmod (s: France ties open this long after the model's own CE slip; S32 sec 28; frsep 1 = at the recorded BRKFR)
         bfrac (with bfrz: this share of the recorded burst step is kept, 0..1)
         bfrz (r: burst plants hold their output of that time: no r 80.09 stage-2 step; report +~1 GW over r 79.7-80.56)
         pkeep (r: Ebro / Duero pumps stay online until this time; report 13a / 13b staged 12:33:20.13-20.51)
@@ -149,7 +151,20 @@ def sim(var):
     avref = {}
     RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
     last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
+    # S32 sec 28 (claude-mac): lfsh 1 = LFDD follows the MODEL frequency: M_ES / M_PT taken at the record time where the record's
+    # running-minimum Iberian median frequency first reaches the model's (load shedding is frequency-triggered, so a variant that
+    # falls faster sheds earlier); frmod s = France ties open s after the model's own CE slip (CEW vs G1 +180 deg), as the record's
+    # DRS / BRKFR lag behind its slip (U4: 82.59 - 81.88 = 0.71 s), instead of never (default) or at the recorded BRKFR (frsep).
+    IBU_ = [i for i, b in UB.items() if b not in CATB + ("CEW", "CEE", "Morocco term") and not b.startswith("PS-") and (i + ":Wspd") in S.c]
+    if var.get("lfsh"):
+        frec = np.nanmedian(np.vstack([S.c[i + ":Wspd"] for i in IBU_]), axis=0) / W0 * 50; fmin = np.minimum.accumulate(frec[k0:])
+    SEP.clear(); ac0 = None
     for kk in range(k0, k1):
+        if var.get("lfsh") and w:
+            fm_ = np.nanmedian([w[i] * 50 for i in IBU_ if i in w]); j_ = np.flatnonzero(fmin <= fm_)
+            kr = k0 + (int(j_[0]) if len(j_) else len(fmin) - 1); kr = max(kr, k0)
+            var["_mes"] = S.ch("M_ES", kr) if "M_ES" in S.c else 1.0; var["_mpt"] = S.ch("M_PT", kr) if "M_PT" in S.c else 1.0
+        if var.get("frmod") is not None and SEP.get("open") is not None and S.r[kk] >= SEP["open"]: var["_fropen"] = 1.0
         kmx = int(np.searchsorted(S.r, var["tma"])) if var.get("tma") else kma   # option tma: Morocco tie opening time (r)
         B = Bo if (Bo is not None and kk >= kmx) else Bc
         net, BI, Ya, idx, ice, iib, ires, Vm, src, nres, rsrc = S.state(var, B, kk, vload=vmod); ids = list(S.state.ids)
@@ -268,6 +283,11 @@ def sim(var):
                 ot[i] = ot.get(i, S.r[kk])
                 if S.r[kk] - ot[i] >= var.get("emd", 0.2): off.add(i)
             else: ot.pop(i, None)
+        if CEW in th and G1 in th:                               # sec 28: model CE slip time (CEW vs G1 +180 deg) and frmod opening
+            ac_ = np.degrees(th[CEW] - th[G1]); ac0 = ac_ if ac0 is None else ac0
+            if SEP.get("slip") is None and ac_ - ac0 > 180:
+                SEP["slip"] = S.r[kk]
+                if var.get("frmod") is not None: SEP["open"] = S.r[kk] + var["frmod"]
         out.append((S.r[kk], {i: w[i] * 50 for i in ys}, {nm: abs(Vb(nm)) * VB for nm in ("CAT", "CAT-S", "FR", "N", "ARA", "MAD")},
                     np.angle(Vb("MAD")), tie(Z, Vb), {i: th[i] for i in ys}))
         if DUMP is not None and (kk - k0) % 10 == 0:              # S32 (claude-mac): every 400 kV bus |V| (kV) every 10 ms
@@ -290,7 +310,7 @@ def fmad(out):                                                   # model MAD bus
     T = np.array([o[0] for o in out]); a = np.unwrap([o[3] for o in out]); f = 50 + np.gradient(a, T) / (2 * np.pi)
     return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
 
-FIG = []
+FIG = []; SEP = {}
 DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
 for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
     DUMP = {} if os.environ.get("FULLNET_DUMP") else None
@@ -314,7 +334,7 @@ for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x
     tce = next((T[j] for j in range(len(T)) if ac[j] > 180), None)
     print(f"\n{nm:10s}: G2 / G3 rotor angle vs G1: max {np.nanmax(np.abs(ag)):4.0f} / {np.nanmax(np.abs(a3)):4.0f} deg, end {ag[-1]:+5.0f} / {a3[-1]:+5.0f};"
           f" f(G2) - f(Iberian units) end {dg[-1]:+5.2f} Hz -> {'IN STEP' if slip < 180 else 'POLE SLIP'}; CE vs Iberia +180 deg at "
-          f"{'r %.2f' % tce if tce else 'never (no CE slip: not the report)'}")
+          f"{'r %.2f' % tce if tce else 'never (no CE slip: not the report)'}" + (f"; ties open (frmod) r {SEP['open']:.2f}" if SEP.get("open") else ""))
     print(f"{'':12s}max |f(G2) - f(Iberian units)| r 80.2-{A.to:g} {mx:5.2f} Hz; first back-swing "
           f"r 80.4-80.75 max export CAT-FR {vic:5.0f} / N-FR {hen:5.0f} MW (report Vic +2,180, Hernani + Arkale +2,600)")
     FIG.append((nm, T, np.array([o[1].get(G2, np.nan) for o in out]), fib, np.array([o[2]["CAT"] for o in out]), max(np.nanmax(np.abs(ag)), np.nanmax(np.abs(a3)))))
