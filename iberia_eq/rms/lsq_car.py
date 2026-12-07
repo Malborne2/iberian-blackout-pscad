@@ -14,7 +14,8 @@ Report bounds (owner, S32 sec 20: no lever may contradict the report):
   tripped by r 57 = 525 MW = [FR] p.122 / p.289 (317 MW net load + 208 MW wind / solar), with the LV-PV share near the
   ~77 MW of Fig 4-80. Moving the band alone (p1 pushed it to 15 / 30) would drop the 69 MW and break that total.
   Gains / droops / GRA are model parameters with no report value (fitted); X sets the Carmona level ([inf] tap length).
-Residuals [kV]: CAR - Fig 1-8 mean over windows of 6 s (r 0-6, ..., 66-72, 72-76: level and shape of the pre-event rise).
+Residuals [kV]: CAR - Fig 1-8 mean over windows of 6 s (r 0-6, ..., 66-72, 72-76: level and shape of the pre-event rise);
+full mode: 3 s windows over r 48-60 (around Granada, owner: the part after r 48 needs more weight).
 Default (full): plus, at half weight, GRA at r 57.2 - 420.9, BAD-TS r 70 - 434.0, BAD r 70 - 430.2, CAC r 76.42 - 431.72, and
 times x 2 kV/s: Granada trip - 57.22, Badajoz 4a - 76.44; each run to r 77.5 (TEND 89.5).
 --pre: only the windows before Granada (r 0-57, last window 54-57), runs to r 58 (TEND 70): the smooth part, free of relay
@@ -46,7 +47,8 @@ to_p = lambda u: np.clip(np.array([np.exp(x) if lg else x for x, lg in zip(u, LO
 LOG = os.path.join(H, "sweep", f"lsqc_{a.name}.log")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n"); print(m, flush=True)
 tc, vc = fig18()
-WIN = [(x, x + 6) for x in range(0, 54, 6)] + [(54, 57)] if a.pre else [(x, x + 6) for x in range(0, 72, 6)] + [(72, 76)]
+WIN = ([(x, x + 6) for x in range(0, 54, 6)] + [(54, 57)] if a.pre else
+       [(x, x + 6) for x in range(0, 48, 6)] + [(x, x + 3) for x in range(48, 60, 3)] + [(x, x + 6) for x in range(60, 72, 6)] + [(72, 76)])
 NW = len(WIN)
 def resid(tag):
     try: d = np.load(os.path.join(H, "sweep", f"cal_{tag}.npz"), allow_pickle=True)
