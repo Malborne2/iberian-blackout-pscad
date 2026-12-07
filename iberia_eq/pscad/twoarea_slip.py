@@ -18,7 +18,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
 ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--from", dest="x0", type=float, default=78.5)
-ap.add_argument("--to", type=float, default=83.0); ap.add_argument("--out"); A = ap.parse_args()
+ap.add_argument("--to", type=float, default=83.0); ap.add_argument("--out"); ap.add_argument("--debug", action="store_true"); A = ap.parse_args()
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"); WORK = os.environ.get("PSCAD_WORK", r"C:\PSCAD_work")
 W0 = 2 * np.pi * 50
 
@@ -53,6 +53,12 @@ def extract(run):
     j = np.flatnonzero(d > np.pi); ts = r[j[0]] if len(j) else None
     return dict(r=r, wI=wI, wC=wC, Pt=Pt, V=vfr * vn, AI=AI, AC=AC, d=d, k0=k0, ts=ts, HS_I=HS_I, HS_C=HS_C, dt=dt)
 
+if A.debug:
+    for run in A.runs:
+        x = extract(run); r = x["r"]; print(run, "HS_I", round(x["HS_I"]), "HS_C", round(x["HS_C"]), "ts", x["ts"])
+        for t0 in np.arange(A.x0, A.to, 0.5):
+            j = np.searchsorted(r, t0); print(f"  r {t0:.1f} wI {x['wI'][j]*50:.3f} wC {x['wC'][j]*50:.3f} d {np.degrees(x['d'][j]):6.0f} Pt {x['Pt'][j]:6.0f} V {x['V'][j]:.4g} AI {x['AI'][j]:7.0f}")
+    sys.exit(0)
 R = {}
 for run in A.runs:
     try: R[run] = extract(run)
