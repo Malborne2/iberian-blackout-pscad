@@ -53,7 +53,9 @@ without an entry in SOURCES.md.
 10. **Carry the accepted state forward** (owner, 2026-12-07, RUNLOG S32 sec 24-25). A new chain, case or batch starts
    from the **best accepted run**, not from the build defaults. Settings that live only in stage C are listed in
    `iberia_eq/pscad/BASELINE_stagec.txt`; `make_stagec.py` refuses a spec line that leaves one out unless the line says
-   `drop=<key>` (a deliberate test). Accepting a new setting = update that file in the same commit as the RUNLOG entry.
+   `drop=<key>` (a deliberate test). Build options: `iberia_eq/pscad/BASELINE_build.txt`; `build_rt.py` refuses any
+   option (given or default) that differs, unless `--deviate <opt>` names it. Accepting a new setting = update the
+   baseline file in the same commit as the RUNLOG entry.
    Before designing a new chain, read the RUNLOG's latest accepted settings and diff the new spec against the best run's.
    After every stage-C batch, check every acceptance criterion the best run met (Catalonia `slip_check.py`, cascade times,
    Fig 1-8 / 3-7b), not only the one the batch targets: a regression must show up in the first result, not hours later.

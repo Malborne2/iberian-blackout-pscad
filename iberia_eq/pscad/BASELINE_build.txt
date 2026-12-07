@@ -1,0 +1,29 @@
+# Accepted build_rt.py model options: the current state of the cold chain (RUNLOG S32 sec 26, agent claude-mac).
+# build_rt.py compares the EFFECTIVE value of every option below (given or default) with this file and refuses a difference
+# that the command line does not name in --deviate <opt>[,<opt>] (a deliberate test). Column A = the cold stage (--a-only, or
+# a full run's own cold stage); column B = stage B (--a-from); "on" / "off" for switches, "-" for not set.
+# Source of the values: the v25 chain (jobs_cmV_r / _c, AX / BX lines, 2026-12-07) = v23 (Carmona case, p2 twin settings
+# for the cold stage, f6 for B1) + the owner-approved Q-hold gain correction (sec 23: G1 / G6B x 1.43).
+# Not checked (per run, not model state): --name --cpu --src --a-from --a-only --b-end --from55 --no-b1.
+# Update this file in the same commit as the RUNLOG entry that accepts a new build setting.
+# option | A | B | accepted in
+k6 | on | on | S31 sec 80
+drv-shape | on | on | S31 sec 86
+drv-rfull | 52.5 | 52.5 | S32 sec 20 (p2); the twin f6 has 54.17, twin_gap drvp2: < 0.5 kV to r 65 (sec 23)
+drv-ramp | 521.9 | 521.9 | S32 sec 20 (p2); f6 502.8
+kiq-twin | 0.00738777,0.025406,0.00617165 | 0.00699728,0.0263214,0.00350167 | S32 sec 20-23: p2 (A) / f6 (B1), G1 and G6B x 1.43 (sec 23, owner)
+g1-kdrp | 0.286 | 0.4645 | S32 sec 20 (p2 / f6)
+g6-kdrp | 1.659 | 1.5483 | S32 sec 20 (p2 / f6)
+granada-dv | 10.7 | 10.7 | S32 sec 21 (the B2 restart sets gra itself)
+krt | 400.0 | 400.0 | v18
+ramp | 2.34 | 2.34 | v18
+uel | -0.45:2 | -0.45:2 | v18
+agg1 | 23.68:2.947 | 23.68:2.947 | v18 build; stage C replaces it (BASELINE_stagec.txt)
+agg2 | 28.50:0.2213:1.360:53.93:0.6695:0.219 | 28.50:0.2213:1.360:53.93:0.6695:0.219 | v18 build; stage C replaces it
+ce-params | v6j_x16 | v6j_x16 | S31 sec 84
+nuc-uf | 1045=47.884,660=46.718,1692=46.718 | 1045=47.884,660=46.718,1692=46.718 | v18
+dg | 456.0 | 456.0 | S32 sec 20 ([FR] 317 + 208 - 69 MW)
+pv-dv | 9:21 | 9:21 | S32 sec 20 (rooftop-PV band)
+drs | 170:90:0.05:2 | 170:90:0.05:2 | S31 sec 85
+g1 | 0.00178 | 0.00178 | default (unused when --kiq-twin is set)
+pre | 6,12 | 6,12 | default

@@ -42,7 +42,25 @@ ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1
 ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12", help="sec 104: base case folder (v6j12cs = Catalonia split, patch_catsplit.py)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
+ap.add_argument("--deviate", default="", help="S32 sec 26: options allowed to differ from BASELINE_build.txt (a deliberate test), comma list")
 A = ap.parse_args(); N = A.name
+def _baseline_check():                                             # S32 sec 26 (claude-mac): accepted build state (BASELINE_build.txt)
+    col = 2 if A.a_from else 1; dev = set(A.deviate.split(",")) - {""}; bad = []
+    def norm(v):
+        if v is True: return "on"
+        if v is False: return "off"
+        if v is None: return "-"
+        try: return repr(round(float(v), 9))
+        except (TypeError, ValueError): return ",".join(repr(round(float(x), 9)) if x.replace(".", "").replace("-", "").isdigit() else x for x in str(v).split(","))
+    for ln in open(os.path.join(HERE, "BASELINE_build.txt"), encoding="utf-8"):
+        if not ln.strip() or ln.startswith("#"): continue
+        f = [x.strip() for x in ln.split("|")]; opt = f[0]; want = f[col]
+        have = getattr(A, opt.replace("-", "_"))
+        if norm(have) != norm(True if want == "on" else False if want == "off" else None if want == "-" else want):
+            (print if opt in dev else bad.append)(f"--{opt} {have} (baseline {'B' if col == 2 else 'A'}: {want})" + ("  [deviation allowed]" if opt in dev else ""))
+    if bad: sys.exit("build_rt.py: options differ from the accepted build state (BASELINE_build.txt, RUNLOG S32 sec 26):\n  " + "\n  ".join(bad)
+                     + "\nname them in --deviate if the difference is the test")
+_baseline_check()
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), N); PX = os.path.join(WORK, "v2.pscx"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 AT = f"{A.a_from}a" if A.a_from else f"{N}a"; W0, W1 = map(float, A.pre.split(","))
 if A.a_from and not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.a_from), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout"))

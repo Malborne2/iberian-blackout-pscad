@@ -837,6 +837,17 @@ Owner: find the structural cause and prevent it.
 - Not covered yet: build-time options (build_rt flags) are copied by hand between jobs files; a chain's B1 options are
   compared with the best chain's by eye. Next: a build-options baseline checked the same way.
 
+### 26. Build-options guard (2026-12-07, agent: claude-mac)
+Owner: close the gap left in sec 25 (build_rt options copied by hand between jobs files).
+- `iberia_eq/pscad/BASELINE_build.txt`: the accepted value of every build_rt model option for the cold stage (A) and stage B,
+  from the v25 AX / BX lines (v23 settings + the sec 23 gain correction), each with its source.
+- `build_rt.py` compares the effective value (given or default) of each option with the baseline right after parsing and
+  exits on any difference not named in the new `--deviate <opt>[,..]`. Default-valued options are checked too: leaving
+  out `--dg` silently gave 525 MW instead of 456.
+- Test (isolated parse + check, the jobs files' own lines): v25r / v25c AX and BX pass; old kiq refused; BX without --drs
+  refused; BX without --dg refused (525.0 vs 456.0); old kiq + `--deviate kiq-twin` passes and prints the deviation.
+- Running builds (v24r / v24c B1) are past the check; the queued v25 AX / BX pass it.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
