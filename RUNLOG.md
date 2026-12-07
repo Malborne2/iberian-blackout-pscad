@@ -778,8 +778,11 @@ models in parallel and only then take the settings to one new PSCAD run.
   5b1 77.20, Segovia 77.59; 49.5 / 49 / 48 Hz 79.99 / 80.67 / 81.41 (report 80.18 / 80.60 / 82.04), BRKFR 81.52; network max
   r 77 / 78 443.9 / 450.6 (442.5 / 451.4). Cascade timing fixed. Left: OOS at r 80.40 and swings after r 80.5 (WAN max
   522 kV), RES loss r 78-80 ~2.2 GW vs ~3.7-4.7 GW (Fig 3-7a), France import peak -1.6 GW at r 79 vs -3.5.
-- **Lost generation is late, not small** (post80_balance v23g2c): RES P r 76.5 -> 80 -1.85 GW (report imbalance +3.88 GW),
-  then -5.9 GW more by r 81.5. Offline (`offline_car.py`, new: --k CAR/WAN 0.9913 for X 9, --vars, lost-generation score =
+- **Lost generation is late, not small** (offline loss score below; v23g2c b0 -1569 / -2728 / -3123 MW vs Fig 3-7a at
+  r 78 / 79 / 80, the burst after r 80). CORRECTION (same day): post80_balance.py's RES P column is mis-scaled on staged
+  runs (instance / Sbase order differs per build: on T2 it shows a 1.37 GW drop over r 76.5-77 where only Badajoz 4b, 145 MW,
+  trips; fullnet's replayed RES P shows 147 MW, and its model and recorded sums agree within 0.1 GW); do not use it for MW.
+  The overlay's index-free loss (named trips + RF groups) leaves out the zone aggregates A1-A8 (stage-3 burst). Offline (`offline_car.py`, new: --k CAR/WAN 0.9913 for X 9, --vars, lost-generation score =
   model RES loss since r 76.1 - Fig 3-7a increment; fullnet_swing: dump mod_resP, lever boff = burst plants earlier;
   slip_centre_op: lever nli = net load increase, Spanish loads pro rata, constant P, ramp r nl0 77 .. nl1 79.6):
   - boff (burst earlier) fixes the 49.5 Hz time on g2 but drives swings after r 81.4 (CAR RMS 50-100 kV) and does not close
