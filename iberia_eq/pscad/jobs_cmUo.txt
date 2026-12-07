@@ -1,4 +1,7 @@
 # RUNLOG S32 sec 27 (claude-mac): offline sizing behind batch cmU (owner: run it automatically when cmU ends). W waits for the
 # six post-processing jobs P1-P6 of jobs_cmU.txt (each ends with slip_check -> sc_cmU.txt), then offline_after_batch.py.
+# SW (sec 28): slip_check's default window ends at r 81.4, so late CE slips (U1 83.77, U4 81.88, U5 83.16) read as none;
+# SW redoes the check to r 84.4 (end of record) into sc_cmU_w.txt and OS sizes from that.
 W | 0 | - | until [ "$(grep -c 'end   P[1-6] ' iberia_eq/pscad/jobs_cmU.log)" -ge 6 ]; do sleep 60; done
-OS | 0 | job:W | cd iberia_eq/pscad && python offline_after_batch.py --sc sc_cmU.txt --runs v23g2c_U1c,v23g2c_U2c,v23g2c_U3c,v23g2c_U4c,v23g2c_U5c,v23g2c_U6c --jobs 8 > offline_after_cmU.out 2>&1
+SW | 0 | job:W | export PSCAD_RUNS=C:/PSCAD_work/claude-mac/v2_runs; python iberia_eq/pscad/slip_check.py v23g2c_U1c v23g2c_U2c v23g2c_U3c v23g2c_U4c v23g2c_U5c v23g2c_U6c --to 84.4 > iberia_eq/pscad/sc_cmU_w.txt
+OS | 0 | job:SW | cd iberia_eq/pscad && python offline_after_batch.py --sc sc_cmU_w.txt --runs v23g2c_U1c,v23g2c_U2c,v23g2c_U3c,v23g2c_U4c,v23g2c_U5c,v23g2c_U6c --jobs 8 > offline_after_cmU.out 2>&1
