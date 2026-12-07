@@ -1,17 +1,22 @@
-r"""Carmona voltage reference for the model's WAN zone bus (S31 sec 86). Shared by score_all, volt_match, lsq_block12.
+r"""Carmona voltage references (S31 sec 86; revised S32 sec 18 after the claude-mac audit of every Carmona figure).
 
-ref() -> (t [s after 12:32:00], V [kV]) to compare with the model's WAN bus voltage.
-Sources ([FR], digitised in data/targets_fig*.csv):
-  Fig 1-8 (p.15, PDF vectors, digitise_fig1_8.py), r 0-78.8: Carmona 400 kV; agrees with Fig 3-5 (p.127, REE PMU) to
-    +0.06 kV mean (sd 0.5) over r 0-63.8, with footnote 72 (p.224: 409.1 kV at 12:32:00) and with Fig 4-78 (p.287, REE).
-  Fig 1-10 (p.16), r > 78.8 only: reads +5.95 kV (sd 0.84) above Fig 1-8 over r 50-78 at every instant, while the
-    WAMS Carmona channel ES-ONA4DRO (Figs 2-44, 2-62) agrees with the REE series: Fig 1-10 carries a constant bias, so
-    it is used with that bias removed (shape only, after r 78.8).
-  Zone offset: WAN is the Seville-zone equivalent (Guillena, Don Rodrigo, ...); its pre-event target is the Fig 2-4 SCADA
-    zone mean 413 kV (pp_v2 VT); Carmona read 409.1 kV: Carmona = WAN - 3.9 kV [inf: constant during the event]. Carmona
-    sits below every neighbouring model bus at r 0 (GRA 412, BAD 413, SCE 417): a load pocket with no model bus or line
-    point equivalent, so the comparison is WAN against Carmona + 3.9 kV.
-env CARMONA_REF=fig110 restores the sec 79 reference (Fig 3-5 + 5.8 kV before r 50, Fig 1-10 after).
+Two report figures, each used as printed and never stitched together (owner's decision, S32 sec 18):
+  fig18()  Fig 1-8 (p.15, PDF vectors, data/targets_fig1-8.csv), r 0-78.8: Carmona 400 kV. Anchors: the three Carmona PMU
+           cursor values printed in Figs 3-27/3-28 (p.149: 425.51 kV at r 64.66, 427.59 at 76.42, 432.02 at 77.52) read
+           +0.0 / +0.0 / +0.7 kV on Fig 1-8; footnote 72 and the Fig 2-4 SCADA give 409.1 kV at r 0; Figs 3-7a, 4-78 and
+           the Fig 4-99 PMU trace agree to +0.15 / +0.11 / +0.5 kV before the cascade (rms/carmona_audit/reconcile.py).
+  fig37b() Fig 3-7b (p.129, data/targets_fig3-7b.csv), r 70-83.6, the only vector trace after r 78.8 at the Carmona level.
+           Captioned "400 kV maximum", but it is not the network maximum: [FR] p.123 gives the PMU maximum 442.5 kV at
+           12:33:17 and 451.4 kV at 12:33:18, about 10 kV above it; it matches the Fig 3-27/3-28 Carmona read-outs to
+           +0.2 / +0.3 kV and Fig 1-8 before the cascade (Fig 3-7a: +0.15 kV), but runs about 2 kV above Fig 1-8 during
+           r 76.3-78.8. Compare it with the model's Carmona bus, not with the model's network maximum.
+  Fig 1-10's voltage (p.16) reads a constant +5.7 kV (sd 0.3) above all of these and is no longer used for voltage;
+  Fig 3-6's upper trace carries the same offset.
+Model side, not a figure correction: ZOFF = 413.0 - 409.1. WAN is the Seville-zone equivalent, initialised to the Fig 2-4
+  SCADA zone mean 413 kV (pp_v2 VT), Carmona read 409.1 kV. Overlays draw WAN as is and WAN - ZOFF; the report curves are
+  never shifted.
+ref() -> (t, V) = Fig 1-8 + ZOFF, r 0-78.8 only (the WAN target used by score_all, volt_match, lsq_block12, stage_check,
+  fidelity_v2; none of them reads past r 78.8). env CARMONA_REF=fig110 restores the sec 79 reference.
 """
 import csv, os
 import numpy as np
@@ -28,10 +33,17 @@ def ref():
         m35 = A35["t_sim_s"] < 50
         return (np.r_[A35["t_sim_s"][m35], B110["t_sim_s"][mb & (B110["t_sim_s"] >= 50)]],
                 np.r_[A35["V_carmona_kV"][m35] + csh, B110["V_carmona_kV"][mb & (B110["t_sim_s"] >= 50)]])
-    F18 = _rd("1-8"); te = F18["t_sim_s"].max()
-    ov = (B110["t_sim_s"] >= 50) & (B110["t_sim_s"] <= 78) & mb
-    bias = float(np.mean(B110["V_carmona_kV"][ov] - np.interp(B110["t_sim_s"][ov], F18["t_sim_s"], F18["V_carmona_kV"])))
-    m = mb & (B110["t_sim_s"] > te)
-    return np.r_[F18["t_sim_s"], B110["t_sim_s"][m]], np.r_[F18["V_carmona_kV"], B110["V_carmona_kV"][m] - bias] + ZOFF
+    t, v = fig18(); return t, v + ZOFF
+def fig18():
+    """Fig 1-8 as digitised, less the points that fall on the chart's dashed event markers (r 78.00: 425.8 kV in a
+    432 kV plateau): a point more than 2.5 kV from the median of its 7 neighbours is dropped."""
+    F = _rd("1-8"); t, v = F["t_sim_s"], F["V_carmona_kV"]
+    k = np.array([abs(v[i] - np.median(v[max(0, i - 3):i + 4])) < 2.5 for i in range(len(v))]); return t[k], v[k]
+def fig37b():
+    F = _rd("3-7b"); return F["t_sim_s"], F["Vmax_400kV"]
+def fig499():
+    """Fig 4-99 Carmona PMU trace (raster, about 1.1 s per pixel; level check only), from rms/carmona_audit."""
+    d = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "carmona_audit", "carmona_reconcile.npz"))
+    return d["F499_t"], d["F499_v"]
 if __name__ == "__main__":
-    t, v = ref(); print(" ".join(f"r {x:g}: {np.interp(x, t, v):.1f}" for x in (0, 30, 50, 57, 70, 76, 77, 78, 79, 80)))
+    t, v = ref(); print(f"Fig 1-8 + ZOFF r {t[0]:g}..{t[-1]:g}; Fig 3-7b r {fig37b()[0][0]:g}..{fig37b()[0][-1]:g}"); print(" ".join(f"r {x:g}: {np.interp(x, t, v):.1f}" for x in (0, 30, 50, 57, 70, 76, 77, 78)))

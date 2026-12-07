@@ -5,8 +5,10 @@ Report data (data/targets_*.csv, digitised earlier, RUNLOG stage 0 sec 3; time i
   Fig 3-7a / 3-7b (p.129)  400 kV maximum voltage; accumulated imbalance (generation loss + net load increase)
   Fig 1-10 (p.16)          Carmona 400 kV voltage; Iberian and CE frequency (50-95 s)
   Fig 3-5  (p.127)         Carmona 400 kV voltage
-  Carmona benchmark (sec 86): rms/carmona_ref.py = Fig 1-8 (+ Fig 1-10 minus its +5.95 kV bias after r 78.8) + 3.9 kV
-                           zone offset, compared with the model's WAN zone bus
+  Carmona (S32 sec 18, owner): two panels, each report figure as printed, never stitched (rms/carmona_ref.py):
+    panel 1 Fig 1-8 (p.15) Carmona, r 0-78.8;  panel 2 Fig 3-7b (p.129), r 70-83.7, a Carmona-level trace (not the
+    network maximum: [FR] p.123 PMU maxima 442.5 / 451.4 kV at r 77 / 78 are drawn against the model maximum instead).
+    Model: WAN zone bus as is, and WAN - ZOFF (3.9 kV, WAN starts at the 413 kV zone mean, Carmona at 409.1 kV).
   Fig 4-89 / 4-90 (p.299)  PMU frequency; La Cereal (north of Madrid) voltage in pu
 Model (report time r = (t - t0) * tw for r < 76 s, then real time):
   400 kV maximum over the Spanish buses (PMU, 3 cycles); bus WAN as the Carmona proxy; bus MAD as the La Cereal proxy
@@ -90,22 +92,31 @@ ins = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")}); F = np.
 ib = np.abs(F[:, -1] - np.median(F[:, -1])) < 1.0                    # Iberian machines: CE and Morocco stay apart after the separation
 print(f"{ib.sum()} Iberian machines of {len(ins)} (left out: {[i for i, b in zip(ins, ib) if not b]})"); F = F[ib]
 # ---- figure
-fig, ax = plt.subplots(4, 1, figsize=(12, 15), sharex=True)
+fig, ax = plt.subplots(5, 1, figsize=(12, 18), sharex=True)
 CR, CM = "#c0392b", "#1f4e79"
 s = (r >= a.xlim[0] - 2) & (r <= a.xlim[1])
-x = ax[0]
-if a.full: x.plot(F37["t_sim_s"], F37["Vmax_400kV"], color=CR, lw=2.2, label="Report: 400 kV maximum (Fig 3-7a)")
-if a.full: x.plot(F37b["t_sim_s"], F37b["Vmax_400kV"], color=CR, lw=2.2, ls=":", label="Report: 400 kV maximum (Fig 3-7b)")
-sys.path.insert(0, os.path.join(HERE, "..", "rms")); from carmona_ref import ref as _cref, ZOFF as _ZO; _tc, _vc = _cref()   # sec 86 benchmark
-x.plot(_tc, _vc, color="#e67e22", lw=1.6, label=f"Report: Carmona (Fig 1-8; Fig 1-10 - bias after r 78.8) + {_ZO:.1f} kV zone offset")
-if a.full: x.plot(F490["t_sim_s"], F490["V_pmu_pu"] * 400, color="#8e44ad", lw=1.4, label="Report: La Cereal PMU (Fig 4-90)")
-if a.full: x.plot(r[s], Vmax[s], color=CM, lw=1.3, label="Model: 400 kV maximum")
-if "WAN" in VB: x.plot(r[s], VB["WAN"][s], color=CM, lw=1.3, label="Model: WAN (Carmona zone)")
+sys.path.insert(0, os.path.join(HERE, "..", "rms")); import carmona_ref as CRF; _ZO = CRF.ZOFF   # S32 sec 18
+def _carm(x, rt, rv, lab, lo, hi):
+    x.plot(rt, rv, color=CR, lw=2.2, label=lab)
+    m = s & (r >= lo) & (r <= hi)
+    if "WAN" in VB:
+        x.plot(r[m], VB["WAN"][m], color=CM, lw=1.3, label="Model: WAN (Carmona zone bus)")
+        x.plot(r[m], VB["WAN"][m] - _ZO, color=CM, lw=1.0, ls="--", label=f"Model: WAN - {_ZO:.1f} kV (zone 413 vs Carmona 409.1 kV at 12:32:00)")
+    x.set_ylabel("400 kV voltage [kV]")
+x = ax[0]; _t, _v = CRF.fig18()
+_carm(x, _t, _v, "Report: Carmona 400 kV (Fig 1-8, as printed; ends r 78.8)", -1e9, 78.8)
+x.plot([64.66, 76.42, 77.52], [425.51, 427.59, 432.02], "k*", ms=10, label="[FR] Fig 3-27/3-28 Carmona PMU read-outs")
+if a.full: x.plot(F37["t_sim_s"], F37["Vmax_400kV"], color="#999", lw=1.0, label="Report: Fig 3-7a")
+x.set_ylim(400, 470)
+x = ax[1]; _t, _v = CRF.fig37b()
+_carm(x, _t, _v, 'Report: Fig 3-7b as printed ("400 kV maximum", Carmona level; r 70-83.7)', 70, 1e9)
+_t, _v = CRF.fig499(); _m = _t >= 70
+x.plot(_t[_m], _v[_m], ".", color="#8e44ad", ms=4, alpha=0.6, label="Report: Fig 4-99 Carmona PMU (raster ~1.1 s/px, level check)")
+x.plot(r[s & (r >= 70)], Vmax[s & (r >= 70)], color="#5d6d7e", lw=0.9, ls=":", label="Model: 400 kV maximum over all buses")
+x.plot([77.0, 78.0], [442.5, 451.4], "*", color="#5d6d7e", ms=12, label="[FR] p.123 PMU network maximum (text) - compare with model maximum")
 if a.full and "MAD" in VB: x.plot(r[s], VB["MAD"][s], color="#a569bd", lw=1.0, ls="--", label="Model: MAD (La Cereal proxy)")
-if a.full: x.plot([77.0, 78.0], [442.5, 451.4], "*", color=CR, ms=12, label="[FR] p.123 system maximum (text)")
-if a.full: x.plot([76.443, 76.68], [432.78, 440.0], "^", color="#555", ms=7, label="[FR] Cáceres TS3 PMU (text)")
-x.set_ylabel("400 kV voltage [kV]"); x.set_ylim(380, 500)
-x = ax[1]
+x.set_ylim(400, 500)
+x = ax[2]
 x.plot(F110["t_sim_s"], F110["f_iberia_Hz"], color=CR, lw=2.2, label="Report: Iberian frequency (Fig 1-10)")
 if a.full: x.plot(F110["t_sim_s"], F110["f_CE_Hz"], color="#7f8c8d", lw=1.6, label="Report: CE frequency (Fig 1-10)")
 if a.full: x.plot(F489["t_sim_s"], F489["f_pmu_Hz"], color="#e67e22", lw=1.4, label="Report: PMU frequency (Fig 4-89)")
@@ -115,12 +126,12 @@ for f_ in (49.5, 49.0, 48.0): x.axhline(f_, color="#aaa", lw=0.6, ls=":")
 if a.full: x.plot([80.18, 80.5, 80.6, 80.76, 81.0, 81.38, 81.82, 82.04], [49.5, 49.3, 49.0, 48.8, 48.6, 48.4, 48.2, 48.0], "*", color=CR, ms=9,
        label="[FR] p.197-200 threshold crossings (text)")
 x.set_ylabel("frequency [Hz]"); x.set_ylim(47.0, 50.6)
-x = ax[2]
+x = ax[3]
 x.plot(F37["t_sim_s"], F37["cum_imbalance_MW"], color=CR, lw=2.2, label="Report: accumulated imbalance (Fig 3-7a)")
 if a.full: x.plot(F37b["t_sim_s"], F37b["cum_imbalance_MW"], color=CR, lw=2.2, ls=":", label="Report: accumulated imbalance (Fig 3-7b)")
 x.plot(r[s], loss[s], color=CM, lw=1.3, label="Model: RES generation lost since 12:32:00 (drivers + trips)")
 x.set_ylabel("MW"); x.set_ylim(-200, 7000)
-x = ax[3]
+x = ax[4]
 # Fig 3-5's P_exchange (4.1 -> 3.2 GW) is not the France AC tie (about 1 GW export before 12:32), so it is not drawn here
 x.plot(F491["t_sim_s"], F491["P_pmu_MW"], color=CR, lw=2.2, label="Report: Spain-France net exchange AC + HVDC, PMU (Fig 4-91)")
 if a.full: x.plot([80.26, 80.52], [0, 5587], "*", color=CR, ms=10, label="[CA] p.105 zero / export peak (text)")
@@ -133,6 +144,6 @@ EV = [(57.22, "3"), (76.46, "4a"), (77.78, "5a2"), (78.95, "6b"), (79.62, "imp. 
 for x in ax:
     x.grid(alpha=0.3); x.legend(fontsize=7, loc="upper left", ncol=2); x.set_xlim(*a.xlim)
     for tt, lab in EV: x.axvline(tt, color="#999", lw=0.6, ls="--")
-for tt, lab in EV: ax[0].text(tt + 0.1, 495, lab, fontsize=7, color="#555", va="top")
+for tt, lab in EV: ax[1].text(tt + 0.1, 498, lab, fontsize=7, color="#555", va="top")
 ax[0].set_title(f"{a.tag} against the Final Report (model t0 {a.t0:g} s, report 0-76 s compressed {a.tw:g}x)")
 out = os.path.join(HERE, "figs", f"overlay_{a.tag}.png"); fig.tight_layout(); fig.savefig(out, dpi=100); print(out)

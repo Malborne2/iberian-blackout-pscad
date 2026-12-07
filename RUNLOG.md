@@ -571,6 +571,65 @@ cmG (sec 15) raises the thresholds further (by 5–12 kV) on the offline report-
 - H3: H1 + `kiq=660,600:0`;
 - H4: 2 kV, with Cádiz from H1.
 
+### 18. Carmona voltage audit; two separate voltage references; offline closed-loop relays (2026-12-07, agent: claude-mac)
+
+**Owner's request:** check the previous Carmona reference (Fig 1-8 + Fig 1-10 minus a bias after r 78.8, + 3.9 kV zone
+offset, sec 86 of S31) against the report itself, and use report figures as printed, with as little processing as possible.
+
+**Method** (`iberia_eq/rms/carmona_audit/`): `extract.py` (pymupdf, run on the PC) takes the vector traces of Figs 1-8,
+1-10, 3-7a, 3-7b and 4-78 with axis fits from the tick labels, and the native rasters of Figs 3-6 and 4-99; `compare.py`
+cleans them; `reconcile.py` compares every Carmona trace with values printed as numbers.
+Figure: `iberia_eq/pscad/figs/report/carmona_reconcile.png` (and `carmona_audit.png`).
+
+**Anchors printed as numbers:**
+- Figs 3-27/3-28 (p.149) PMU cursor read-outs "1:CARMONA": 425.51 kV at r 64.66, 427.59 at r 76.42, 432.02 at r 77.52;
+- footnote 72 (p.224) and Fig 2-4 SCADA: 409.1 kV at r 0;
+- [FR] p.123: PMU network maximum 442.5 kV at 12:33:17 and 451.4 kV at 12:33:18.
+
+**Results** (figure minus anchor, or minus Fig 1-8 before the cascade, kV):
+
+| Figure | Span (r) | at the 3 PMU read-outs | vs Fig 1-8, r < 76.3 |
+|---|---|---|---|
+| Fig 1-8 (REE, vector) | 0–78.8 | +0.0 / +0.0 / +0.7 | — |
+| Fig 4-78 (REE, 10 s) | −120–78 | +0.1 / +2.1 / +4.5 | +0.11 (sd 0.39) |
+| Fig 4-99 PMU (raster, ~1.1 s/px) | −420–83.5 | +0.3 / +3.0 / −0.2 | +0.52 (sd 0.60) |
+| Fig 3-7a / 3-7b | 0–79.6 / 70–83.7 | +0.2 / +0.2 / +0.3 (3-7b) | +0.15 (sd 0.51) |
+| Fig 1-10 | 50–83.8 | +6.0 / +5.0 / +5.6 | +5.74 (sd 0.29) |
+| Fig 3-6 upper trace (raster) | 52–76 | — | Fig 1-10 + 0.62 (sd 0.48) |
+
+(The +2–4.5 kV at r 76.42 / 77.52 for the coarse traces are timing on the 4a / 5 steps.)
+
+**Conclusions:**
+- Fig 1-8 is the Carmona voltage; Fig 1-10's voltage (and Fig 3-6's upper trace) carry a constant +5.7 kV. S31 sec 86's
+  finding is confirmed with independent anchors; Fig 1-10's frequency is unaffected and stays a target.
+- Fig 3-7 ("400 kV maximum") is not the network maximum: it is about 10 kV below the p.123 PMU maxima and equals Carmona
+  to 0.2–0.3 kV at the read-outs. During r 76.3–78.8 it runs +1.9 kV (sd 1.8) above Fig 1-8. Earlier comparisons of the
+  model's maximum over all buses with Fig 3-7 (vpath_check.py, report_overlay.py) overstated the model's overvoltage.
+- No figure gives Carmona at good resolution after r 78.8. Fig 3-7b is the only vector trace at the Carmona level there.
+- ZOFF = 3.9 kV is model-side: WAN is the six-substation Seville-zone hub initialised to the SCADA zone mean 413 kV.
+
+**Owner's decision:** two separate references, each as printed, never stitched:
+- panel 1: Fig 1-8, r 0–78.8;
+- panel 2: Fig 3-7b, r 70–83.7 (Fig 4-99 as a level check; the p.123 maxima against the model maximum).
+
+**Code:**
+- `rms/carmona_ref.py`: `fig18()` (drops the one point on a dashed event marker, r 78.00), `fig37b()`, `fig499()`;
+  `ref()` = Fig 1-8 + ZOFF, r 0–78.8 only (the Fig 1-10 tail and its bias are gone; the scorers that use it read r < 78.8).
+- `report_overlay.py`: voltage now in two panels; model WAN drawn as is and as WAN − ZOFF. Rendered for cmF1:
+  `figs/overlay_v18g2c_cmF1c.png`. Before the cascade WAN is about +3 kV above Fig 1-8 (WAN − ZOFF about −1 kV) with the
+  same slow rise; from r 76.5 WAN rises earlier and higher (445 vs 432 kV at r 77), the relay-timing problem of sec 17.
+- `offline_overlay.py`: same two references.
+
+**Next (proposal to the owner, not built):** a small Carmona bus (CAR) on the WAN–SCE corridor, with a local load sized
+for 409.1 kV at r 0, to replace ZOFF without moving WAN, WAN-TS or the Sevilla / Cádiz relay buses; test offline in
+fullnet_swing.py first (level and the 409 → 441 kV rise), then in the next cold chain.
+
+**Offline closed-loop relays** (`fullnet_swing.py`, uncommitted until now): `relay=1` runs the RES_Plant stage-1 relay
+(X2COMP, XONDLAY, latch; Vt1, Tt1, Trel read from the build's Main.f) per named plant, with settings from RELAY_SPECS
+(`rvt=.. rtt=..`). `RELAY_BASE=<dump>` gives the counterfactual VDF: record + model − model replay, which removes the
+model's 4–5 kV start offset. The dump also saves frequency, trip times and record trip times. Not yet validated against
+an exported cmG1 record.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"

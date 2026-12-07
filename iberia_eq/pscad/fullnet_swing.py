@@ -15,6 +15,8 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         rtr / rset (r: RES plants at the rset bus group trip: 1 ARA, 2 ARA+VAL, 3 ARA+VAL+CYL, 4 VAL)
         rshift (1: named relay plants R2-R11 moved to their report times, Table 3-3), bshift (s: the stage-3 burst plants
         A4_SCE / A2_BAD / A8_PTS / A3_CAC moved by this, > 0 earlier, < 0 later), bspread (1: burst spread over r 80.1-81.0),
+        relay (1: closed-loop named relays R2-R11, rs = n: n-th spec of env RELAY_SPECS, S32 sec 18; env RELAY_BASE = the dump
+        of the plain replay with the same D / xd: the relays then see record + (model - replay), so the model's own bias cancels)
         rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
         bfrac (with bfrz: this share of the recorded burst step is kept, 0..1)
         bfrz (r: burst plants hold their output of that time: no r 80.09 stage-2 step; report +~1 GW over r 79.7-80.56)
@@ -82,6 +84,35 @@ for ri_, rnm_, rb_, rS_ in S.resmap():
     if rnm_ in REPT:
         tt_ = _ptrip(ri_, rS_); SHIFT[rnm_] = (tt_ - REPT[rnm_]) if tt_ is not None else 0.0
 print("rshift table (record trip - report) [s]: " + " ".join(f"{k.split('_')[1]} {v:+.2f}" for k, v in SHIFT.items()))
+# S32 sec 18 (claude-mac): closed-loop named relays (key relay=1; rs=n picks the n-th spec of env RELAY_SPECS, ';'-separated
+# "rvt=Sbase:pu,.. rtt=Sbase:s,..", 0 = the build's own Vt1 / Tt1). As RES_Plant.f stage 1: VMF = lag(VDF, Trel) > Vt1 into a
+# resetting on-delay Tt1, latched. Plant VDF = model bus |V| + (recorded VDF - recorded bus |V|) at the record time replayed. Before
+# its model trip a plant replays its record up to 30 ms before its recorded trip and then holds that state; after the model trip
+# it replays its record from the recorded trip on (the trip transient moved to the model trip time). Aggregates stay as recorded.
+_bf = os.path.join(A.work, "v2.gf81_x86"); _mp = open(os.path.join(_bf, "v2.map"), encoding="latin-1").read(); _ord = []
+for _x in re.findall(r'Path="Main.0..(RES_Plant.\d+.):', _mp):
+    if _x not in _ord: _ord.append(_x)
+_fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(_bf, "Main.f"), encoding="latin-1").read())
+RPAR = {}
+for _i, _v in zip(_ord, [[x.strip() for x in a_.split(",")] for a_ in re.findall(r"CALL RES_PlantDyn.(.*?).\s*\n", _fs, flags=re.S)]):
+    if _v[2][2:] in REPT: RPAR[_v[2][2:]] = {"Sb": float(_v[3]), "Vt1": float(_v[14]), "Tt1": float(_v[15]), "Trel": float(_v[28])}
+RTREC = {}
+for ri_, rnm_, rb_, rS_ in S.resmap():
+    if rnm_ in REPT:
+        _tt = S.c.get("T_" + rnm_); RTREC[rnm_] = float(S.r[np.argmax(_tt > 0.5)]) if _tt is not None and (_tt > 0.5).any() else None
+RSPECS = [None] + [x.strip() for x in os.environ.get("RELAY_SPECS", "").split(";") if x.strip()]
+def relay_params(n):
+    P = {k: dict(v) for k, v in RPAR.items()}
+    if n and RSPECS[n]:
+        for part in RSPECS[n].split():
+            key, val = part.split("="); f_ = {"rvt": "Vt1", "rtt": "Tt1"}[key]
+            for sv in val.split(","):
+                sb_, x_ = sv.split(":")
+                for k in P:
+                    if abs(P[k]["Sb"] - float(sb_)) < 0.01: P[k][f_] = float(x_)
+    return P
+RTRIP = {}
+RBASE = np.load(os.environ["RELAY_BASE"]) if os.environ.get("RELAY_BASE") else None   # sec 18: the model's own replay (same D, xd)
 BSPR = {}
 RTB = {1: ("ARA",), 2: ("ARA", "VAL"), 3: ("ARA", "VAL", "CYL"), 4: ("VAL",)}   # rtr / rset: RES plant buses tripped                                        # Ebro / Duero pump motors
 EMB = (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0)              # embedded units E1-E3 (P0), as make_stagec 'emb'
@@ -111,6 +142,7 @@ def sim(var):
     if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
     avref = {}
+    RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
     last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     for kk in range(k0, k1):
         kmx = int(np.searchsorted(S.r, var["tma"])) if var.get("tma") else kma   # option tma: Morocco tie opening time (r)
@@ -147,6 +179,24 @@ def sim(var):
             ys[i] = (b, y, mag * np.exp(1j * th[i])); inj[idx(b)] += y * ys[i][2]
         for (ri, rnm, rb, rS), (b, I) in zip(S.resmap(), rsrc):  # RES: current angle held against the model's local bus
             sh_ = SHIFT.get(rnm, 0.0) * var.get("rshift", 0.0) + (var.get("bshift", 0.0) * BSPR.get(rnm, 1.0) if rnm in BURST else 0.0)
+            if rnm in rst and RTREC.get(rnm) is not None:            # sec 18: closed-loop named relay
+                st_ = rst[rnm]; tr_ = RTREC[rnm]; t_ = S.r[kk]
+                if st_["trip"] is None: sh_ = 0.0 if t_ < tr_ - 0.03 else (tr_ - 0.03 - t_)
+                else: sh_ = tr_ - st_["trip"]
+                if sh_ == 0.0: sh_ = 1e-9
+                if vmod and st_["trip"] is None:
+                    kh = min(max(int(np.searchsorted(S.r, t_ + sh_)), 0), len(S.r) - 1)
+                    if RBASE is not None and ("mod_" + b) in RBASE.files:   # counterfactual delta on the record (model bias cancels)
+                        vdf = (abs(S.ph(S.NB.get(b, b.replace("-", "_")), t_)) + abs(vmod[b]) - np.interp(t_, RBASE["t"], RBASE["mod_" + b]) / VB
+                               + S.ch(ri + ":VDF", kh) - abs(S.ph(S.NB.get(b, b.replace("-", "_")), S.r[kh])))
+                    else: vdf = abs(vmod[b]) + S.ch(ri + ":VDF", kh) - abs(S.ph(S.NB.get(b, b.replace("-", "_")), S.r[kh]))
+                    dtr = S.r[kk + 1] - S.r[kk]; P_ = RP[rnm]
+                    if os.environ.get("RELAY_DEBUG") and (kk - k0) in (1, 2, 50, 99):
+                        print(f"  dbg {t_:.3f} {rnm:14s} bus {b:10s} |Vmod| {abs(vmod[b]):.4f} |Vrec| {abs(S.ph(S.NB.get(b, b.replace('-', '_')), S.r[kh])):.4f} "
+                              f"VDFrec {S.ch(ri + ':VDF', kh):.4f} VMFrec {S.ch(ri + ':VMF', kh) if (ri + ':VMF') in S.c else float('nan'):.4f} Vt1 {P_['Vt1']:.4f}")
+                    st_["vmf"] = vdf if st_["vmf"] is None else st_["vmf"] + (vdf - st_["vmf"]) * dtr / max(P_["Trel"], dtr)
+                    st_["tm"] = st_["tm"] + dtr if st_["vmf"] > P_["Vt1"] else 0.0
+                    if st_["tm"] >= P_["Tt1"] - 1e-9: st_["trip"] = t_
             if var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]: sh_ = var["bfrz"] - S.r[kk]   # burst plants frozen at r bfrz
             Irec = I * (np.exp(1j * (np.angle(vmod[b]) - np.angle(Vm[b]))) if vmod else 1.0)
             if sh_:                                              # retimed plant: its recorded output from r + shift (> 0 = earlier)
@@ -215,6 +265,7 @@ def sim(var):
         if DUMP is not None and (kk - k0) % 10 == 0:              # S32 (claude-mac): every 400 kV bus |V| (kV) every 10 ms
             DUMP.setdefault("_t", []).append(S.r[kk])
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
+    RTRIP.clear(); RTRIP.update({k: v["trip"] for k, v in rst.items()})
     return out, Z
 
 def rec_speed(i, x): return np.interp(x, S.r, S.c[i + ":Wspd"]) / W0 * 50
@@ -234,9 +285,12 @@ DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD
 for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
     DUMP = {} if os.environ.get("FULLNET_DUMP") else None
     out, Z = sim(var); T, fm = fmad(out)
+    if RTRIP: print(f"{nm}: named relays model / record / report: " + "; ".join(f"{k.split('_')[1]} {('%.2f' % v) if v else '-'}/{RTREC[k]:.2f}/{REPT[k]:.2f}" for k, v in sorted(RTRIP.items(), key=lambda kv: REPT[kv[0]])))
     if DUMP is not None:                                          # model and recorded |V| per bus -> <FULLNET_DUMP>_<variant>.npz
         tt = np.array(DUMP.pop("_t")); rec = {f"rec_{b}": np.array([rec_V(b, x) for x in tt]) for b in DBUS if S.NB.get(b, b.replace("-", "_")) in S.Q}
-        np.savez(f"{os.environ['FULLNET_DUMP']}_{nm}.npz", t=tt, **{f"mod_{b}": np.array(v) for b, v in DUMP.items()}, **rec)
+        np.savez(f"{os.environ['FULLNET_DUMP']}_{nm}.npz", t=tt, **{f"mod_{b}": np.array(v) for b, v in DUMP.items()}, **rec,
+                 f_t=T, f_mad=fm, rec_f_t=S.fbus("MAD", A.x0, A.to)[0], rec_f=S.fbus("MAD", A.x0, A.to)[1], **{f"trip_{k}": (v if v else np.nan) for k, v in RTRIP.items()},
+                 **{f"rectrip_{k}": (v if v else np.nan) for k, v in RTREC.items()})   # sec 18: frequency and relay trips
     IBU = [i for i, b in UB.items() if b not in CATB + ("CEW", "CEE", "Morocco term") and not b.startswith("PS-")]
     fib = np.array([np.nanmedian([o[1].get(i, np.nan) for i in IBU]) for o in out])   # median speed of the other Iberian units
     dg = np.array([o[1].get(G2, np.nan) for o in out]) - fib
