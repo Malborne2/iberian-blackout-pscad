@@ -28,12 +28,13 @@ for k, (tg, lb) in enumerate(zip(a.tags, labels)):
     car = V[:, b.index("CAR")] if "CAR" in b else V[:, b.index("WAN")]
     ax[0].plot(r[r <= 78.8], car[r <= 78.8], color=c, lw=1.4, label=f"Twin {lb}: {'CAR' if 'CAR' in b else 'WAN (no CAR bus)'}")
     if a.wan and "CAR" in b: ax[0].plot(r[r <= 78.8], V[r <= 78.8, b.index("WAN")], color=c, lw=0.8, ls=":", label=f"Twin {lb}: WAN")
-    e = np.interp(t8, r, car) - v8
+    e = np.where(t8 <= r[-1], np.interp(t8, r, car) - v8, np.nan)   # no extrapolation past the run's end
     ax[1].plot(t8, e, color=c, lw=1.2, label=lb)
     ax[2].plot(r[r >= 70], car[r >= 70], color=c, lw=1.4, label=f"Twin {lb}: CAR")
     st = []
     for a_, b_ in W:
-        m = (t8 >= a_) & (t8 < b_); st.append(f"r {a_:g}-{b_:g}: {e[m].mean():+5.2f} / {np.sqrt((e[m] ** 2).mean()):4.2f}")
+        m = (t8 >= a_) & (t8 < b_) & np.isfinite(e)
+        st.append(f"r {a_:g}-{b_:g}: {e[m].mean():+5.2f} / {np.sqrt((e[m] ** 2).mean()):4.2f}" if m.any() else f"r {a_:g}-{b_:g}: (not run)")
     print(f"{tg}: CAR - Fig 1-8 mean / RMS [kV]  " + "   ".join(st))
 ax[0].set_xlim(-2, 80); ax[0].set_ylim(402, 450); ax[0].set_ylabel("kV"); ax[0].set_title("Carmona 400 kV: twin CAR bus vs Fig 1-8 (r = s after 12:32:00)")
 ax[1].axhline(0, color="k", lw=0.6); ax[1].set_xlim(-2, 80); ax[1].set_ylim(-8, 8); ax[1].set_ylabel("CAR - Fig 1-8 [kV]")
