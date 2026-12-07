@@ -1,7 +1,7 @@
 r"""Carmona 400 kV bus (CAR) as a radial load tap of the WAN zone (RUNLOG S32 sec 19, agent claude-mac; owner's decision).
 
 usage: python iberia_eq/pscad/patch_carmona.py --src C:\PSCAD_work\v6j12cs --dst C:\PSCAD_work\claude-mac\v6j12csk
-       [--k 0.30] [--vwan 415.23] [--vcar 409.1] [--rx 0.1] [--dry]
+       [--k 0.30] [--vwan 415.23] [--vcar 409.1] [--rx 0.1] [--x ohm] [--dry]
 Why (S32 sec 18): Fig 1-8 (Carmona, 400 kV) is the report's most reliable voltage trace, anchored by the Carmona PMU values
 printed in Figs 3-27 / 3-28 and the 409.1 kV of footnote 72. The model has no Carmona node: WAN is the six-substation
 Seville-zone hub (Guillena, Don Rodrigo, Arcos, Pinar del Rey, Tarifa, Huelva; SCADA 408-414 kV) and starts at 415.2 kV
@@ -21,7 +21,8 @@ import xml.etree.ElementTree as ET
 G = 18; W = 2 * math.pi * 50
 ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True); ap.add_argument("--dst", required=True)
 ap.add_argument("--k", type=float, default=0.30); ap.add_argument("--vwan", type=float, default=415.23); ap.add_argument("--vcar", type=float, default=409.1)
-ap.add_argument("--rx", type=float, default=0.1); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+ap.add_argument("--rx", type=float, default=0.1); ap.add_argument("--dry", action="store_true")
+ap.add_argument("--x", type=float, help="S32 sec 22: line X [ohm] given directly (car_tap_fit.py on the v23 record: 8.9; the solved value from --vcar was 16.84), instead of solving for --vcar"); a = ap.parse_args()
 prm = lambda u: {p.get("name"): p for p in u.iter("param")}
 val = lambda u, k: prm(u)[k].get("value")
 src = os.path.join(a.src, "v2.pscx"); root = ET.parse(src).getroot()
@@ -45,7 +46,7 @@ def vcar(X):
 lo, hi = 0.1, 200.0
 for _ in range(60):
     mid = (lo + hi) / 2; lo, hi = (mid, hi) if vcar(mid) > a.vcar else (lo, mid)
-X = (lo + hi) / 2; Rl = a.rx * X; Cl = 0.0118 * X / 0.31
+X = a.x if a.x else (lo + hi) / 2; Rl = a.rx * X; Cl = 0.0118 * X / 0.31
 Pm, Qm = a.vcar ** 2 * a.k / R0, a.vcar ** 2 * a.k / (W * L0)
 print(f"moved load {a.k:.2f} of WAN: {Pm:.0f} MW, {Qm:.0f} Mvar at {a.vcar} kV; L_CAR X {X:.2f} ohm (~{X / 0.31:.0f} km), R {Rl:.2f} ohm, "
       f"C {Cl:.3f} uF; CAR {vcar(X):.2f} kV at WAN {a.vwan} kV")
