@@ -4,6 +4,7 @@ turn against Iberia, starting from the recorded state just before the first slip
 usage: python iberia_eq\pscad\slip_centre_op.py <run> [--at 79.9] [--xd 0.3] [--var "name:key=scale,.."] [--t0 12]
        keys: catfr (L11 CAT-FR), ccs (CAT-CAT_S), aracs (ARA-CAT_S), csval (CAT_S-VAL), arac (ARA-CAT), nfr (FR-N),
              cew (L_CEW 16 ohm), qcat (extra capacitive Mvar at CAT, value in Mvar), ldz (loads as constant admittance: 1)
+             frsep (France ties open after BRKFR: 1), dsoshed (Qdso x (1 - M) removed: 1), rres (tripped RES plants' current x value: 0)
 Model (all from the run's own channels at r = --at, 3-cycle PMU phasors):
 - network: the pandapower split net (slip_centre_lf.split_net: cal_s29/base_vk3_net.p + CAT_S), lines / trafos / shunts as Ybus;
   France as built in PSCAD: FR -(L_CEW 16 ohm)- CEW machine -(L_CEE 65 ohm)- CEE machine (the pandapower ext_grid is removed).
@@ -286,6 +287,8 @@ def state(var, B=None, kk=None, skip=(), vload=None):
     for i, nm, bus, S in resmap():
         VD, VQ, ID, IQ = (ch(i + f":{q_}", kk) for q_ in ("VD", "VQ", "ID", "IQ"))
         s = ((VD * ID + VQ * IQ) + 1j * (VQ * ID - VD * IQ) * (-1.0 if var.get("lf2") else 1.0)) * S / SB   # sec 118: Q sign (RES Kpf -0.15 absorbs)
+        if var.get("rres") is not None and ch(i + ":TRIP", kk) > 0.5: s = s * var["rres"]   # S32 sec 22 (claude-mac): tripped plant's
+        # terminal current (its filter Cf only) scaled; 0 = the inverter's filter leaves with the inverter (fix 2)
         if not np.isfinite(s / Vm[bus]): sys.exit(f"RES {i} ({nm} at {bus}): injection not finite (s {s}, V {Vm[bus]})")
         ires[idx(bus)] += np.conj(s / Vm[bus]); nres += 1; rsrc.append((bus, np.conj(s / Vm[bus])))
     return net, BI, Ya, idx, inj_ce, inj_ib, ires, Vm, src, nres, rsrc
