@@ -856,6 +856,11 @@ Owner: no more offline / twin runs unless they add value; size the post-r 76 lev
 - `offline_after_batch.py` (new): from sc_cmU.txt, the runs in step WITH a CE slip; offline_car.py on each (b0, dsoshed,
   dsoshed + nli 500 / 1000 / 1500, nli 1000 over 76.5-80) and offline_fig.py. `jobs_cmUo.txt` (W waits for P1-P6 of cmU),
   queue started 21:19 on cpu 16. Output: offline_after_sc_cmU.txt, offline_car_<run>_sz.txt, figs/offline_<run>_sz_dso_n10.png.
+- 21:28 v24rb1 done; gate (identity_gate.py v18b1 v24rb1): FAIL, worst 1.67 kV (BAD), WAN +0.49 / +0.89 / +1.07 / +1.21 /
+  +1.17 / +1.23 over r 0-55 in 10 s windows: a level offset that stops growing after r 30 (the failed varrlc patch drifted
+  to +5..+8.5 and kept growing); stage A already +0.33..+0.86. v25r skipped. Decision deferred to v24c (~00:30): a similar
+  ~1 kV offset there = cold-settle spread of any rebuild -> accept v24r by hand (marker with this reason) and restart v25r;
+  v24c clean = the reactor shifts the level -> drop the reactor route, keep the breaker route.
 
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
