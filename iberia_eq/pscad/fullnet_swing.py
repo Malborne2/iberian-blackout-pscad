@@ -155,7 +155,7 @@ def sim(var):
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
     avref = {}
     RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
-    last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
+    LOSS3.clear(); last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     # S32 sec 28 (claude-mac): lfsh 1 = LFDD follows the MODEL frequency: M_ES / M_PT taken at the record time where the record's
     # running-minimum Iberian median frequency first reaches the model's (load shedding is frequency-triggered, so a variant that
     # falls faster sheds earlier); frmod s = France ties open s after the model's own CE slip (CEW vs G1 +180 deg), as the record's
@@ -272,10 +272,17 @@ def sim(var):
             if i not in dpm:                                     # sec 29: loss=1: PSCAD's SyncUnit carries a constant loss TMECH w - POUT
                 dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0   # (U4 fit: CEW / CEE 0.0030, Iberian 0.0045-0.0056
                 if var.get("loss") and (i + ":TMECH") in S.c:    # pu, D ~ 0, rms 3e-5 pu); without it the model reads it as accelerating torque
-                    if var["loss"] >= 2:                         # loss 2: Pm = TMECH w - (record mean of TMECH w - POUT over the first 0.3 s),
+                    if var["loss"] >= 3:
+                        k2_ = int(np.searchsorted(S.r, S.r[kk] + 0.3)); sl_ = slice(kk, k2_)
+                        LOSS3[i] = [0.0, 0, -float(np.mean(S.c[i + ":TMECH"][sl_] * S.c[i + ":Wspd"][sl_] / W0 - S.c[i + ":POUT"][sl_]))]
+                        dpm[i] += LOSS3[i][2]
+                    elif var["loss"] >= 2:                         # loss 2: Pm = TMECH w - (record mean of TMECH w - POUT over the first 0.3 s),
                         k2_ = int(np.searchsorted(S.r, S.r[kk] + 0.3)); sl_ = slice(kk, k2_)   # no single-sample model Pe offset
                         dpm[i] = -float(np.mean(S.c[i + ":TMECH"][sl_] * S.c[i + ":Wspd"][sl_] / W0 - S.c[i + ":POUT"][sl_]))
                     else: dpm[i] -= S.ch(i + ":TMECH", kk) * S.c[i + ":Wspd"][kk] / W0 - S.ch(i + ":POUT", kk)
+            if var.get("loss", 0) >= 3 and i in LOSS3:       # loss 3: record-mean loss + the model's own Pe - POUT offset averaged over
+                if S.r[kk] < S.r[k0] + 0.3: LOSS3[i][0] += Pe - S.ch(i + ":POUT", kk); LOSS3[i][1] += 1   # the first 0.3 s (one
+                elif LOSS3[i][1]: dpm[i] = LOSS3[i][0] / LOSS3[i][1] + LOSS3[i][2]; LOSS3[i][1] = 0    # sample is +-100 MW noisy)
             Pm = (pmh[i] if i in pmh else S.ch(i + ":TMECH", kk)) * w[i] + dpm[i]
             if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
             if b == "CAT" and var.get("tve") and S.r[kk] >= var["tve"]: Pm = 0.0  # same for E3-CAT (embedded, P0 535)
@@ -334,7 +341,7 @@ def fmad(out):                                                   # model MAD bus
     T = np.array([o[0] for o in out]); a = np.unwrap([o[3] for o in out]); f = 50 + np.gradient(a, T) / (2 * np.pi)
     return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
 
-FIG = []; SEP = {}; PEU = {}
+FIG = []; SEP = {}; PEU = {}; LOSS3 = {}
 DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
 for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
     DUMP = {} if os.environ.get("FULLNET_DUMP") else None
