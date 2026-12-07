@@ -267,7 +267,7 @@ def sim(var):
         vmod = {nm: V[idx(nm)] for nm in BI}
         dt = S.r[kk + 1] - S.r[kk]
         for i, (b, y, E) in ys.items():
-            Pe = (E * np.conj(y * (E - V[idx(b)]))).real * SB / sb[i]
+            Pe = (E * np.conj(y * (E - V[idx(b)]))).real * SB / sb[i]; PEU[i] = Pe
             if i not in dpm: dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0
             Pm = (pmh[i] if i in pmh else S.ch(i + ":TMECH", kk)) * w[i] + dpm[i]
             if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
@@ -301,6 +301,13 @@ def sim(var):
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
             DUMP.setdefault("resP", []).append(rp_)
             DUMP.setdefault("recResP", []).append(rr_)
+            for i_, b_ in UB.items():                            # sec 29: per-unit model / recorded speed [Hz] and P [pu own base]
+                if b_ in ("CEW", "CEE") or b_ in NUC or b_ == "G1 Almaraz II term":
+                    k_ = b_.split()[0]
+                    DUMP.setdefault(f"uw_{k_}", []).append(w.get(i_, np.nan) * 50); DUMP.setdefault(f"upe_{k_}", []).append(PEU.get(i_, np.nan))
+                    DUMP.setdefault(f"urw_{k_}", []).append(S.c[i_ + ":Wspd"][kk] / W0 * 50 if (i_ + ":Wspd") in S.c else np.nan)
+                    DUMP.setdefault(f"urp_{k_}", []).append(S.ch(i_ + ":POUT", kk)); DUMP.setdefault(f"urq_{k_}", []).append(S.ch(i_ + ":QOUT", kk))
+                    DUMP.setdefault(f"urt_{k_}", []).append(S.ch(i_ + ":TMECH", kk) if (i_ + ":TMECH") in S.c else np.nan)
     RTRIP.clear(); RTRIP.update({k: v["trip"] for k, v in rst.items()})
     return out, Z
 
@@ -316,7 +323,7 @@ def fmad(out):                                                   # model MAD bus
     T = np.array([o[0] for o in out]); a = np.unwrap([o[3] for o in out]); f = 50 + np.gradient(a, T) / (2 * np.pi)
     return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
 
-FIG = []; SEP = {}
+FIG = []; SEP = {}; PEU = {}
 DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
 for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
     DUMP = {} if os.environ.get("FULLNET_DUMP") else None
