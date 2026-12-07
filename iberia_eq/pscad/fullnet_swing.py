@@ -24,6 +24,7 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
         dsoshed (1: Qdso x (1 - M_ES / M_PT) out of Ybus, passed to slip_centre_op.state; S32 sec 6, 22)
         lfsh (1: LFDD shedding M_ES / M_PT follows the model frequency, not the record's time; S32 sec 28)
+        resp (1: RES hold recorded P / Q at the model voltage, current x V_rec / V_mod <= rescap, default 1.2; sec 29)
         xdce (pu: EMF reactance of the CE units CEW / CEE, default = xd; S32 sec 29)
         loss (1: constant SyncUnit loss TMECH w - POUT at the start taken out of Pm; S32 sec 29)
         frmod (s: France ties open this long after the model's own CE slip; S32 sec 28; frsep 1 = at the recorded BRKFR)
@@ -237,6 +238,9 @@ def sim(var):
                 if var.get("bfrac") is not None and var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]:
                     I = I + var["bfrac"] * (Irec - I)            # bfrac: share of the burst step kept
             else: I = Irec
+            if var.get("resp") and vmod and abs(vmod[b]) > 1e-3:  # sec 29: RES as P / Q control (PSCAD RES_Plant): the recorded S at the
+                vr_ = abs(V2) if sh_ else abs(Vm[b])            # model voltage, current scaled by V(record) / V(model), capped at
+                I = I * min(vr_ / abs(vmod[b]), var.get("rescap", 1.2))   # rescap x its recorded value (default 1.2)
             if var.get("rres") is not None and S.ch(ri + ":TRIP", k2 if sh_ else kk) > 0.5:   # S32 sec 15: residual (capacitive)
                 I = I * var["rres"]                              # current of a tripped plant scaled (0: no residue on the grid)
             if var.get("rtr") and S.r[kk] >= var["rtr"] and rb in RTB.get(int(var.get("rset", 1)), ()): I = 0.0 * I   # option: NE RES trip at r rtr
