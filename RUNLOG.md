@@ -657,6 +657,62 @@ cascade step too large. Both become visible without an offset and are the next c
 - K2 `make_stagec.py --base v22k --from b2 --through` with `v22kg2 | gra=420.6` (as v18g2) → `v22kg2b.snp` (r 76);
 - CMPO `cmp_records.py v18a v22oa`, `v18b1 v22ob1`; CMPK overlay and cascade events of v22kg2c.
 
+### 20. Batch cmH result; Carmona bus in the twin and its calibration against Fig 1-8 (2026-12-07, agent: claude-mac)
+
+**cmH** (sec 17, delay design; `cascade_events.py v18g2c_cmH<k>c --tw 1 --prefix v18g2b` -> `ce_v18g2c_cmH<k>c.txt`, `night_cmH.csv`):
+
+| run | 4a | 4b | 5b1 | Segovia | Sevilla | Cáceres | Málaga | Cuenca | TS3 | Cádiz | f<49.5 | BRKFR | score |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| report | 76.44 | 76.82 | 77.52 | 77.94 | 77.78 | 78.41 | 78.85 | 78.95 | 78.36 | 78.68 | 80.18 | 81.40 | |
+| H1 (4 kV) | 76.44 | 76.82 | 77.53 | 77.67 | 78.32 | 78.65 | 78.61 | 79.92 | 79.25 | 80.08 | 81.34 | 83.81 | 8.93 |
+| H2 (6 kV) | 76.44 | 76.82 | 77.53 | 77.78 | 77.78 | 78.14 | 78.61 | 78.74 | 79.17 | 80.42 | 81.24 | 83.81 | 7.53 |
+| H3 (H1 + kiq 0) | 76.44 | 76.82 | 77.53 | 77.67 | 78.32 | 78.65 | 78.61 | 79.92 | 79.24 | 80.08 | 80.81 | 83.64 | 8.75 |
+| H4 (2 kV) | 76.44 | 76.82 | 77.47 | 77.60 | 79.31 | 78.63 | 80.11 | 80.24 | 80.18 | 81.26 | 81.60 | 83.96 | 9.35 |
+
+- The delay design places the named relays: H2 has 8 of 10 within 0.3 s (Sevilla on time, was 77.2 or 79.6); TS3 +0.8 s
+  and Cádiz +1.7 s remain late.
+- The collapse is now about 1 s late (f < 49.5 at 81.2 vs 80.18; BRKFR 83.8 vs 81.40): with the cascade spread over 2.5 s
+  the early generation loss is smaller. cmF1 (all ten bunched, 0.58) still scores best. Next for stage C: H2's relays with
+  larger / earlier zone-aggregate stages.
+
+**Twin with the Carmona bus** (owner: calibrate CAR on the twin first against Fig 1-8, offline model after the twin's
+scope, then carry the settings to PSCAD):
+- `rms_replay.py --tap NEW:PARENT:k:X[:R[:C]]`: the patch_carmona.py tap (share k of the parent's "Load" elements, same
+  exponential law at the new bus, pi line, rooftop-PV band kept with the parent zone). `tw_car.sh` = em3.sh with the
+  v18 settings (G1 0.003883, G6/G7 0.020288, others 0.010048, G6 Kdrp 1.269, G1 Kdrp 0.05, Granada 12.92, krt 400,
+  ramp 2.34, v18 aggregate stages, `--dg 456 --pv-dv 9 21 --drv-shape fig3-5`, DES v6j_x16).
+- Baseline (`car_fig.py car_b0 car_t0`): twin WAN − Fig 1-8 = +4.4 / +3.4 / +3.5 kV over r 0–30 / 30–57 / 57–76 (the
+  shape is close; WAN starts at 413.7 kV, PSCAD v18 at 415.2). With the tap at X 17.63 (the PSCAD value) the twin's CAR
+  is −1.8 / −3.1 / −3.6: the twin's WAN load carries more Q (108 vs 98 Mvar moved), so the same line drops 7.7 kV.
+  Granada trips at r 58.62 (57.22).
+- Fit `lsq_car.py` (LM, 7 levers incl. X; residuals: CAR − Fig 1-8 in 13 windows of 6 s over r 0–76, half-weight GRA /
+  BAD-TS / BAD / CAC points, Granada and 4a times), run c1 from X 9.
+
+### 22. Fixes 1 and 2 for the post-r 80 overshoot: checks and offline size (2026-12-07, agent: claude-mac)
+
+**Fix 1 (DSO shunts shed with LFDD, `patch_dsoshed.py`), why cmC failed:**
+- The pipeline is deterministic: `cmp_records.py v18a v22oa` (control O1, unpatched v6j12cs) is IDENTICAL on r -12..0.05.
+- The patched v21da departs from v22oa at r -11.83 (t 0.17 s). CSHs_CAT 40.74 / CSHs_MAD 17.655 (= C_tot) throughout, so
+  the capacitance is right; window means (PMU 400 kV) differ by < 0.5 kV to r -2 and by -0.2 .. -1.0 kV over r -2..0.
+  The variable-C element (varrlc with a signal C) is not bit-identical to the fixed one.
+- Over B1 the difference grows: v21db1 - v18b1 window means WAN +0.2 / +0.9 / +1.5 / +2.1 / +4.1 / +5.2 kV (r 0-10 ... 50-55),
+  GRA +1.5 ... +8.5 kV, MAD +0.5 ... +4.5. Too large for numerical drift, but the B1 control v22ob1 (same command) is still
+  running (r 24 at 14:00); it decides whether the patch or B1 is the cause. v21dg2 B2/C had collapsed already (cascade
+  r 64-68), so its stage-C runs say nothing about the overshoot.
+- Offline size (`slip_centre_op.py v18g2c_cmA3c --lf2 --xd 0.6`, `off_fix12_<r>.txt`): 400 kV island with frsep=1 vs
+  frsep=1,dsoshed=1: MAD 518/497, 536/503, 549/514; SCE 552/529, 573/536, 593/555 at r 81.7 / 82.0 / 82.3 (-20 .. -38 kV).
+
+**Fix 2 (tripped plant's filter Cf, new key `rres` in `slip_centre_op.py`, new `patch_rescf.py`):**
+- Cf is a runtime branch (master:rtcbranch, C = imported Cf, ~0.059 pu of Sbase); a tripped plant keeps it.
+- rres=0 alone: 0 .. -3 kV (MAD 518/518, 536/535, 549/550; SCE 552/550, 573/570, 593/593); both: = fix 1 within 3 kV.
+  Only 11 of 21 plants have tripped in cmA3 by r 82. Small; cheap to include in the next cold chain.
+- `patch_rescf.py`: RES_Plant definition only, CfX = Cf (1 - 0.99 TRIP), the three filter branches take CfX. Applied to a
+  copy (`claude-mac\tst_rescf`): 3 branches changed, blocks placed, re-run refused (already patched). Not built yet.
+
+**Next:** when v22ob1 ends, `meancmp`/`cmp_records.py v18b1 v22ob1`. If it equals v18b1, fix 1 itself shifts B1 and the
+variable-C route needs a breaker-switched alternative; if it departs too, the B1 stage is the cause and v24 = v6j12csk2 +
+dsoshed + rescf with the f6 twin settings is the next cold chain.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
