@@ -17,7 +17,8 @@ Levers (report bounds only):
              a progressive loss, not the model's 4.6 GW step in 20 ms);
   hvq Mvar   HVDC (Santa Llogaia) AC voltage support, capacitive current at the Spanish end ([FR] p.136: the VSC HVDC supported
              the AC voltage); bounded by the 2 x 1000 MW converter rating;
-  rres x     current of tripped RES plants (0: no capacitive residue after a trip; 1: as recorded) (S32 sec 15).
+  rres x     current of tripped RES plants (0: no capacitive residue after a trip; 1: as recorded) (S32 sec 15);
+  dsoshed 1  distribution shunts (Qdso) leave with the LFDD-shed load (slip_centre_op.state, patch_dsoshed.py) (S32 sec 6, 22).
 """
 import argparse, os, re, subprocess, sys
 import numpy as np
@@ -32,7 +33,11 @@ DX = "D=50,xd=0.45"
 VARS = {"b0": "", "rsh": "rshift=1", "pk13a": "pkeep=80.13", "pk13b": "pkeep=80.51", "bf0": "bfrz=79.7,bfrac=0", "bf5": "bfrz=79.7,bfrac=0.5",
         "hv5": "hvq=500", "hv10": "hvq=1000", "rr0": "rres=0", "rr5": "rres=0.5",
         "rsh_pk": "rshift=1,pkeep=80.51", "rsh_bf5": "rshift=1,bfrz=79.7,bfrac=0.5", "rsh_rr0": "rshift=1,rres=0",
-        "rsh_pk_bf5": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5", "rsh_pk_bf5_hv5": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5,hvq=500"}
+        "rsh_pk_bf5": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5", "rsh_pk_bf5_hv5": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5,hvq=500",
+        # S32 sec 22: the three post-r 80 fixes together (3 timing = rshift + bfrz/bfrac, 1 = dsoshed, 2 = rres 0)
+        "dso": "dsoshed=1", "dso_rr0": "dsoshed=1,rres=0", "rsh_bf5_dso": "rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1",
+        "rsh_bf5_dso_rr0": "rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1,rres=0", "rsh_bf0_dso_rr0": "rshift=1,bfrz=79.7,bfrac=0,dsoshed=1,rres=0",
+        "rsh_pk_bf5_dso_rr0": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5,dsoshed=1,rres=0"}
 if A.only: VARS = {k: v for k, v in VARS.items() if k in A.only.split(",")}
 os.makedirs(A.dump, exist_ok=True)
 def run(nm):

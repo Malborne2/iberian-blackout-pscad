@@ -18,6 +18,7 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         relay (1: closed-loop named relays R2-R11, rs = n: n-th spec of env RELAY_SPECS, S32 sec 18; env RELAY_BASE = the dump
         of the plain replay with the same D / xd: the relays then see record + (model - replay), so the model's own bias cancels)
         rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
+        dsoshed (1: Qdso x (1 - M_ES / M_PT) out of Ybus, passed to slip_centre_op.state; S32 sec 6, 22)
         bfrac (with bfrz: this share of the recorded burst step is kept, 0..1)
         bfrz (r: burst plants hold their output of that time: no r 80.09 stage-2 step; report +~1 GW over r 79.7-80.56)
         pkeep (r: Ebro / Duero pumps stay online until this time; report 13a / 13b staged 12:33:20.13-20.51)
