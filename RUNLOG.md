@@ -952,6 +952,25 @@ Next offline: a reduced border-voltage (FR / N / CAT reactive balance) model fit
 - The v25 tuning batch gets two aggregate variants to shorten the slip lag:
   - T5 = W1 relays + U6's aggregates (agg2 32 / agg3 31.68; Catalonia held at 107 deg in U6);
   - T6 = halfway between W1 and U6 (34 / 33.68).
+- **Offline model, border angle** (sec 30). fullnet_swing now dumps the model angle MAD - CEW (CEW is the extra node idx('CEW'))
+  next to the recorded AMC; `border_slip.py` compares the OOS times (|angle| > 120) and the slip times (|angle| > 170; the
+  recorded AMC is a 20-sample mean).
+  - **From r 78.0 with the recorded trips (b0)**, it tracks both records to r 80 within a few degrees:
+
+    | Run | OOS, model / record | Slip, model / record |
+    |---|---|---|
+    | U4 | 80.48 / 80.64 | 80.80 / 81.16 |
+    | W1 | 79.93 / 80.07 | 80.20 / 80.47 |
+
+    The run-to-run difference is right: 0.60 s offline against 0.69 s in PSCAD. loss=3 makes it worse (0.7-1.0 s early).
+    So the offline model is usable for **questions after r 78**: aggregates, dsoshed, the post-peak deficit.
+  - **Closed-loop named relays from r 76.1 on U4's record** (`relay_validate_cmX.sh`):
+    - W1's thresholds give 8 of 10 trips within 0.06 s of the W1 record (Malaga +0.54 s, Cuenca +0.24 s);
+    - W4's thresholds put TS3 and Cadiz about 1 s late (record 77.6);
+    - the identity case (U4's own thresholds) slips at 80.15 against the record's 81.16;
+    - the predicted slip order (U4 first) is the reverse of PSCAD's (U4 last), and W2's cascade death is not seen.
+    **It cannot rank relay-threshold variants.** The model drifts between r 78.5 and 80 once it is run from r 76. The cmX predictions
+    from this run (rX1-rX6 slip 80.06-80.56) are logged but not trusted.
 
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
