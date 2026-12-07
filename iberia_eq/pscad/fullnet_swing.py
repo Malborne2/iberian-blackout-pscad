@@ -147,6 +147,10 @@ def sim(var):
     if var.get("bspread"): BSPR.update({"A4_SCE": 0.0, "A2_BAD": 1.0, "A8_PTS": 2.0, "A3_CAC": 3.0}); var = dict(var, bshift=var.get("bshift", -0.3))
     var = dict(var, mz=1.0, lf2=1.0); S.k = k0; S.A.xd = var.get("xd", 0.6); Bc = S.build(var); Bo = None
     if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
+    Bs = Bso = None                                              # sec 28: France ties open (slip_centre_op.build reads _fropen; the
+    if var.get("frmod") is not None or var.get("frsep"):         # record BRKFR test there is only seen at build time, so frsep never
+        Bs = S.build(dict(var, _fropen=1.0))                     # switched in fullnet before: both now switch B here)
+        if kma is not None: S.k = kma; Bso = S.build(dict(var, _fropen=1.0)); S.k = k0
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
     avref = {}
     RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
@@ -164,9 +168,11 @@ def sim(var):
             fm_ = np.nanmedian([w[i] * 50 for i in IBU_ if i in w]); j_ = np.flatnonzero(fmin <= fm_)
             kr = k0 + (int(j_[0]) if len(j_) else len(fmin) - 1); kr = max(kr, k0)
             var["_mes"] = S.ch("M_ES", kr) if "M_ES" in S.c else 1.0; var["_mpt"] = S.ch("M_PT", kr) if "M_PT" in S.c else 1.0
-        if var.get("frmod") is not None and SEP.get("open") is not None and S.r[kk] >= SEP["open"]: var["_fropen"] = 1.0
+        sep_ = Bs is not None and ((var.get("frmod") is not None and SEP.get("open") is not None and S.r[kk] >= SEP["open"])
+                                   or (var.get("frsep") and var.get("frmod") is None and "BRKFR" in S.c and S.c["BRKFR"][kk] > 0.5))
         kmx = int(np.searchsorted(S.r, var["tma"])) if var.get("tma") else kma   # option tma: Morocco tie opening time (r)
         B = Bo if (Bo is not None and kk >= kmx) else Bc
+        if sep_: B = Bso if (Bso is not None and kk >= kmx) else Bs
         net, BI, Ya, idx, ice, iib, ires, Vm, src, nres, rsrc = S.state(var, B, kk, vload=vmod); ids = list(S.state.ids)
         inj = np.zeros(len(Ya), complex); ys = {}
         for n_, ((b_, E_, y_), i_) in enumerate(zip(src, ids)):     # option pkeep: Ebro / Duero pumps held online until r pkeep

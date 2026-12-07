@@ -1,2 +1,3 @@
-# RUNLOG S32 sec 24-25: stage-C keys appended to the v25 B2 / C spec (v23_b2_spec.py --extra-file). Baseline now; cmU winner later.
-agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.9 agg3=35.68:0.7 pss=1692:0
+# RUNLOG S32 sec 24-25, 28: stage-C keys appended to the v25 B2 / C spec (v23_b2_spec.py --extra-file). = cmU U4 (sec 28, best run:
+# CE slip r 81.88 with Catalonia in step): D6A aggregates, G3 PSS off, the D6 named-relay thresholds (v18, sec 122).
+agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.9 agg3=35.68:0.7 pss=1692:0 rvt=170:1.0907,611.11:1.0801,171.11:1.0991,120:1.1150,131.11:1.0862,161.11:1.0831,646.67:1.0807,588.89:1.0989,87.22:1.0948,130:1.0434
