@@ -1,0 +1,6 @@
+v23g2c_W1c         f<49.5/49/48  79.98  81.00  82.56 | CE slip  81.08 | G2/G3 vs G1 max    53/   45 deg -> CATALONIA IN STEP
+v23g2c_W7c         f<49.5/49/48  80.42  83.40    -   | CE slip  81.42 | G2/G3 vs G1 max  4840/ 1904 deg -> Catalonia slips
+v23g2c_W4c         f<49.5/49/48  80.31  81.39  82.83 | CE slip  81.51 | G2/G3 vs G1 max    48/   41 deg -> CATALONIA IN STEP
+v23g2c_W3c         f<49.5/49/48  82.51  84.14    -   | CE slip  83.37 | G2/G3 vs G1 max    65/   25 deg -> CATALONIA IN STEP
+v23g2c_W2c         f<49.5/49/48  82.94    -      -   | CE slip  84.31 | G2/G3 vs G1 max    41/   17 deg -> CATALONIA IN STEP
+v23g2c_W5c         f<49.5/49/48  80.29  81.39  82.99 | CE slip  81.41 | G2/G3 vs G1 max    73/   37 deg -> CATALONIA IN STEP

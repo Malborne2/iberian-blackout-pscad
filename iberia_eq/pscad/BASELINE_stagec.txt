@@ -9,4 +9,4 @@ agg1 | 200:0.2000:2.947 | S32 sec 4, 11 (cmA3, cmD6) | aggregate stage 1 off; wi
 agg2 | 36.00:0.5500:1.9 | S32 sec 11 (cmD6, best score 0.92; E3 / F1 0.58 on it) | stage 2 at +36 kV over the pre-event V, delay 1.9 s
 agg3 | 35.68:0.7 | S32 sec 4, 11 | stage 3 at +35.68 kV, 0.7 s
 pss | 1692:0 | S32 sec 4; CATALONIA_OPTIONS sec 5 C | G3 PSS off: [FR] East nuclear units "NO PSS"; the PSS saturates and absorbs ~700 Mvar in the decline
-rvt | 170:1.0907,611.11:1.0801,171.11:1.0991,120:1.1150,131.11:1.0862,161.11:1.0831,646.67:1.0807,588.89:1.0989,87.22:1.0948,130:1.0434 | S32 sec 28 (cmU U4, best run) | D6 named-relay stage-1 thresholds (v18, sec 122 report trip times); with the T2 thresholds + delays (U1, U3, U5, U6) the CE slip comes 0.3-1.9 s later
+rvt | 170:1.0953,611.11:1.0873,171.11:1.1035,120:1.1208,131.11:1.0950,161.11:1.0829,646.67:1.0803,588.89:1.1012,87.22:1.1010,130:1.0488 | S32 sec 29 (cmW W1, best run; was U4 / D6, sec 28) | named-relay stage-1 thresholds 25 % from D6 toward relay_report_thr on U4 (Table 3-3); 40 % kills the cascade (W2), 100 % on the late group slips Catalonia (W7)

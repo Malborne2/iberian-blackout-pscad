@@ -885,6 +885,31 @@ its ~3.6 GW maximum for ~0.8 s before the back-swing (report: turns at r 79.6).
 161.11:1.0824,646.67:1.0790,588.89:1.1079,87.22:1.1197,130:1.0651). Sec 7 / 9: a full one-step fit overshoots (the cascade
 dies), so the next batch interpolates (proposed cmW, not launched).
 
+### 29. cmW result, W1 accepted; offline model work; the separation is a border voltage collapse (2026-12-07/08, agent: claude-mac)
+**cmW (from v23g2b.snp, U4 + named-relay thresholds part way to relay_report_thr on U4; 22:50-23:48).** W6 ran as W7 from its own
+queue (the cmW queue was launched with --slots 6 and counted v24c's solver: 5 runs; always launch with --slots 7 and size the
+batch by --cpus). slip_check to r 84.4 (`sc_cmW.txt`, W5 line re-added: P4 / P5 appended at the same moment).
+| run | change | f<49.5/49/48 | CE slip | BRKFR | Catalonia |
+| U4 | D6 | 80.59/81.68/83.14 | 81.88 | 82.59 | 41/64 |
+| **W1** | all 25 % | **79.98/81.00/82.56** | **81.08** | **81.89** | **53/45** |
+| W2 | all 40 % | 82.94/-/- | 84.31 | - | 41/17 (cascade dies: Sevilla, TS3, Caceres, Cadiz at 80.1-80.3) |
+| W3 | all 55 % | 82.51/84.14/- | 83.37 | - | 65/25 (same, 79.7-80.0) |
+| W4 | late group 40 % | 80.31/81.39/82.83 | 81.51 | 82.30 | 48/41 |
+| W5 | late group 70 % | 80.29/81.39/82.99 | 81.41 | 82.34 | 73/37 |
+| W7 | late group 100 % | 80.42/83.40/- | 81.42 | 82.97 | slips 4,840 deg (late group at 78.66-78.85, on the report) |
+(report 80.18 / 80.60 / 82.04, BRKFR 81.40.) The cliff of sec 7 sits between 25 and 40 % for all relays. W1 accepted:
+v25_stagec_keys.txt and BASELINE_stagec.txt rvt = W1. Remaining in W1: the r 82.5+ overvoltage (WAN max 558) and the r 0-76 offset.
+**Offline model (fullnet_swing):** new levers / fixes loss (=3: SyncUnit loss TMECH w - POUT from r 76.1-76.4, fitted D ~ 0,
+0.003 pu CE / ~0.005 pu Iberian), frsep / frmod switch during the run (bug), xdce, resp (RES P / Q control), vfr / vn / vcat
+(diagnostic holds), dumps of key-unit speed / P / dpm / damper torque and Iberian machine P sums; offline_car CE slip from r 79.6
+for model and record. None makes the U4 replay slip on time: from r 76.1 / 78.0 / 79.0 it slips at ~80.3 / 80.5 / 80.8-80.9 vs
+the record's 81.6 (same metric, 10 ms grid). Valid to ~r 79.5 (1 kV, 0.02 Hz).
+**twoarea_slip.py (new):** U4's record (inertia-weighted Iberia, CEW, PFR, V_FR x V_N): from r 78.5 to 81.0 the CE - Iberia angle
+moves only -16 deg while V_FR V_N falls to 0.28 of its r 80 value and the import from 4.6 to 1.8 GW. The tie stops carrying power
+because the border voltage collapses, not because the angle passes 90 deg; a classical two-area model cannot hold (dropped).
+slip_check's CE slip (CEW vs G1) partly measures G1's own swing: rank runs by BRKFR and the exchange (report observables).
+Next offline: a reduced border-voltage (FR / N / CAT reactive balance) model fitted on the cmU / cmW records.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
