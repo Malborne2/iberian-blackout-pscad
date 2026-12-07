@@ -31,6 +31,7 @@ from legacy_out import load
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=5.0)
 ap.add_argument("--xlim", type=float, nargs=2, default=[50.0, 86.0]); ap.add_argument("--build")
+ap.add_argument("--zoom", type=float, help="S32 sec 22 (owner): panels 2-5 (Fig 3-7b, frequency, imbalance, France) from this r to --xlim end; panel 1 (Fig 1-8) keeps --xlim; writes overlay_<tag>_z.png")
 ap.add_argument("--prefix", help="cold run whose snapshot <tag> restarted from (e.g. rp6k): supplies the part before the snapshot")
 ap.add_argument("--full", action="store_true", help="sec 101: all report / model curves (default: one report curve and one model curve per panel, owner)"); a = ap.parse_args()
 DATA = os.path.join(HERE, "..", "..", "data")
@@ -92,13 +93,15 @@ ins = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")}); F = np.
 ib = np.abs(F[:, -1] - np.median(F[:, -1])) < 1.0                    # Iberian machines: CE and Morocco stay apart after the separation
 print(f"{ib.sum()} Iberian machines of {len(ins)} (left out: {[i for i, b in zip(ins, ib) if not b]})"); F = F[ib]
 # ---- figure
-fig, ax = plt.subplots(5, 1, figsize=(12, 18), sharex=True)
+fig, ax = plt.subplots(5, 1, figsize=(12, 18), sharex=not a.zoom)
 CR, CM = "#c0392b", "#1f4e79"
 s = (r >= a.xlim[0] - 2) & (r <= a.xlim[1])
 sys.path.insert(0, os.path.join(HERE, "..", "rms")); import carmona_ref as CRF; _ZO = CRF.ZOFF   # S32 sec 18
 def _carm(x, rt, rv, lab, lo, hi):
     x.plot(rt, rv, color=CR, lw=2.2, label=lab)
     m = s & (r >= lo) & (r <= hi)
+    if "CAR" in VB:                                              # S32 sec 22: runs with the Carmona bus (patch_carmona.py)
+        x.plot(r[m], VB["CAR"][m], color="#117a65", lw=1.6, label="Model: CAR (Carmona bus)")
     if "WAN" in VB:
         x.plot(r[m], VB["WAN"][m], color=CM, lw=1.3, label="Model: WAN (Carmona zone bus)")
         x.plot(r[m], VB["WAN"][m] - _ZO, color=CM, lw=1.0, ls="--", label=f"Model: WAN - {_ZO:.1f} kV (zone 413 vs Carmona 409.1 kV at 12:32:00)")
@@ -142,8 +145,9 @@ if a.full: x.plot([79.62], [-4609], "v", color=CR, ms=10, label="[CA] AC import 
 x.set_ylabel("France exchange [MW]"); x.set_xlabel("report time [s after 12:32:00]")
 EV = [(57.22, "3"), (76.46, "4a"), (77.78, "5a2"), (78.95, "6b"), (79.62, "imp. peak"), (81.5, "FR sep.")]
 for x in ax:
-    x.grid(alpha=0.3); x.legend(fontsize=7, loc="upper left", ncol=2); x.set_xlim(*a.xlim)
+    x.grid(alpha=0.3); x.legend(fontsize=7, loc="upper left", ncol=2); x.set_xlim(*(a.xlim if (x is ax[0] or not a.zoom) else (a.zoom, a.xlim[1])))
     for tt, lab in EV: x.axvline(tt, color="#999", lw=0.6, ls="--")
-for tt, lab in EV: ax[1].text(tt + 0.1, 498, lab, fontsize=7, color="#555", va="top")
+for tt, lab in EV:
+    if ax[1].get_xlim()[0] <= tt <= ax[1].get_xlim()[1]: ax[1].text(tt + 0.1, 498, lab, fontsize=7, color="#555", va="top")
 ax[0].set_title(f"{a.tag} against the Final Report (model t0 {a.t0:g} s, report 0-76 s compressed {a.tw:g}x)")
-out = os.path.join(HERE, "figs", f"overlay_{a.tag}.png"); fig.tight_layout(); fig.savefig(out, dpi=100); print(out)
+out = os.path.join(HERE, "figs", f"overlay_{a.tag}{'_z' if a.zoom else ''}.png"); fig.tight_layout(); fig.savefig(out, dpi=100); print(out)
