@@ -41,6 +41,7 @@ ap.add_argument("--pv-dv", help="sec 84: rooftop-PV band dv0:dv1 kV over the hel
 ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1 + 2a/2b ramp MW (patch_v8 --dg); 448 = 525 - 77 MW LV PV left to the PV band")
 ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12", help="sec 104: base case folder (v6j12cs = Catalonia split, patch_catsplit.py)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
+ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
 A = ap.parse_args(); N = A.name
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), N); PX = os.path.join(WORK, "v2.pscx"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 AT = f"{A.a_from}a" if A.a_from else f"{N}a"; W0, W1 = map(float, A.pre.split(","))
@@ -100,6 +101,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     o = step([os.path.join(HERE, "set_live.py"), "--pscx", PX, "--cmp", "12.0=95.960"], "HVDC block at 12 + 83.96")
     if "on 1" not in o: log("HVDC compare not set: stopped"); sys.exit(1)
     run(f"{N}a", ["--dur", "12.05", "--snap", "12.0"])
+if A.a_only: log(f"{N}: cold stage only (--a-only)"); sys.exit(0)
 from legacy_out import load
 from pmu import pmu
 t, c = load(os.path.join(RUNS, AT), "v2"); w = (t >= W0) & (t < W1); log(f"relay thresholds from {AT}, window {W0:g}-{W1:g} s")
@@ -124,6 +126,9 @@ if A.granada_dv is not None:                                       # sec 78: Gra
 B1 = f"{A.from55}b1" if A.from55 else f"{N}b1"
 if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}"], f"stage-B Kiq {kiq} on P0 {p0}")
+    if A.a_from:                                                    # S32 sec 20: droops are values too (stage-A block skipped with --a-from)
+        sup("SyncUnit", "P0=320.0", [f"Kdrp={A.g6_kdrp}"], f"stage-B G6 Kdrp {A.g6_kdrp}")
+        if A.g1_kdrp: sup("SyncUnit", "P0=660.0", [f"Kdrp={A.g1_kdrp}"], f"stage-B G1 Kdrp {A.g1_kdrp}")
     if A.no_b1:
         run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
     else:
