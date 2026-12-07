@@ -18,7 +18,8 @@ Residuals [kV]: CAR - Fig 1-8 mean over windows of 6 s (r 0-6, ..., 66-72, 72-76
 full mode: 3 s windows over r 48-60 (around Granada, owner: the part after r 48 needs more weight).
 Default (full): plus, at half weight, GRA at r 57.2 - 420.9, BAD-TS r 70 - 434.0, BAD r 70 - 430.2, CAC r 76.42 - 431.72, and
 times x 2 kV/s: Granada trip - 57.22, Badajoz 4a - 76.44; and 2 x max(0, max BAD-TS over r 60-76 - 434.6 kV): a smooth form of
-"4a (pick-up 434.9 kV at BAD-TS) did not trip before r 76.44" ([FR] Table 3-1), since the trip time alone jumps between runs.
+"4a (pick-up 434.9 kV at BAD-TS) did not trip before r 76.44" ([FR] Table 3-1), since the trip time alone jumps between runs;
+and 3 x (GRA at r 57.22 - Granada relay threshold): the smooth form of "Granada tripped at 12:32:57.22" (event 3).
 Each run to r 77.5 (TEND 89.5).
 --pre: only the windows before Granada (r 0-57, last window 54-57), runs to r 58 (TEND 70): the smooth part, free of relay
 timing jumps; use it first, then a full fit of the relay levers.
@@ -65,6 +66,8 @@ def resid(tag):
     g = re.search(r"r +([0-9.]+) s\): relay R1_Granada", txt); f4 = re.search(r"r +([0-9.]+) s\): relay R2_Badajoz4a", txt)
     R += [2 * ((float(g.group(1)) if g else 60.0) - 57.22), 2 * ((float(f4.group(1)) if f4 else 78.0) - 76.44)]
     m_ = (r >= 60) & (r < 76); R += [2 * max(0.0, float(v("BAD-TS")[m_].max()) - 434.6)]   # 4a must not pick up before r 76.44
+    gt = re.search(r"relay R1_Granada \(([0-9.]+) > ([0-9.]+) kV\)", txt)                   # smooth Granada: GRA reaches the threshold at r 57.22
+    R += [3 * (float(np.interp(57.22, r, v("GRA"))) - float(gt.group(2))) if gt else 3 * -2.0]
     return np.array(R)
 def full(p):
     q = dict(VAL); q.update(zip(FIT, p)); return q
