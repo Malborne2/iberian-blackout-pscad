@@ -35,7 +35,7 @@ VARS = {"b0": "", "rsh": "rshift=1", "pk13a": "pkeep=80.13", "pk13b": "pkeep=80.
         "rsh_pk": "rshift=1,pkeep=80.51", "rsh_bf5": "rshift=1,bfrz=79.7,bfrac=0.5", "rsh_rr0": "rshift=1,rres=0",
         "rsh_pk_bf5": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5", "rsh_pk_bf5_hv5": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5,hvq=500",
         # S32 sec 22: the three post-r 80 fixes together (3 timing = rshift + bfrz/bfrac, 1 = dsoshed, 2 = rres 0)
-        "dso": "dsoshed=1", "dso_rr0": "dsoshed=1,rres=0", "rsh_bf5_dso": "rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1",
+        "dso": "dsoshed=1", "dso_rr0": "dsoshed=1,rres=0", "rsh_dso": "rshift=1,dsoshed=1", "rsh_bf5_dso": "rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1",
         "rsh_bf5_dso_rr0": "rshift=1,bfrz=79.7,bfrac=0.5,dsoshed=1,rres=0", "rsh_bf0_dso_rr0": "rshift=1,bfrz=79.7,bfrac=0,dsoshed=1,rres=0",
         "rsh_pk_bf5_dso_rr0": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5,dsoshed=1,rres=0"}
 if A.only: VARS = {k: v for k, v in VARS.items() if k in A.only.split(",")}
