@@ -52,6 +52,8 @@ ap.add_argument("--unnamed-late", action="store_true")         # S31 sec 58: add
                                                                # (12:33:20.02-21.50, 1,478 MW; [FR] p.120-123) to --unnamed
 ap.add_argument("--unnamed-scale", type=float, default=1.0)     # S31 sec 63: x on the group-form losses (tripped plants take no share of a group factor)
 ap.add_argument("--unnamed-group", default="")                  # S31 sec 63: apply --unnamed losses pro rata on this RES group factor (PSCAD form: RF_S)
+ap.add_argument("--tap", nargs="*", default=[])                 # S32 sec 19-20: NEW:PARENT:k:X_ohm[:R_ohm[:C_uF]] -- radial load tap: share k of PARENT's
+                                                               # "Load" elements behind a line (PSCAD patch_carmona.py; CAR = Carmona)
 ap.add_argument("--split", nargs="*", default=[])               # S31 sec 65: NEWBUS:PARENT:X_ohm:plant1,plant2 -- move plants to a new 400 kV bus
                                                                # behind X (e.g. the three Badajoz substations of Table 3-3 instead of one BAD-TS)
 ap.add_argument("--oos-beats", type=int, default=1)             # S31 sec 66: slips before the trip ([FR] p.182-183 DRS: two beats); trip when the
@@ -102,6 +104,27 @@ for sp_ in a.split:                                             # S31 sec 65: sp
         if r_["name"] in pl_.split(","): r_["ib"] = n_; r_["bus"] = nb_; S_ += r_["mw"] / 100.0 * (1 + 1j * r_["Kpf"])
     Vn_ = Vp_ + np.conj(S_ / Vp_) / y_; C["Vlf"][nb_] = abs(Vn_); C["Alf"][nb_] = float(np.degrees(np.angle(Vn_)))
     print(f"split: {nb_} behind {x_} ohm from {par_} with {pl_}: V {abs(Vn_) * 400:.1f} kV ({abs(Vp_) * 400:.1f} at {par_})")
+TAPS = {}
+for tp_ in a.tap:                                               # S32 sec 20: radial load tap (patch_carmona.py form)
+    f_ = tp_.split(":"); nb_, par_, k_, x_ = f_[0], f_[1], float(f_[2]), float(f_[3])
+    r_ = float(f_[4]) if len(f_) > 4 else 0.1 * x_; c_ = float(f_[5]) if len(f_) > 5 else 0.0118 * x_ / 0.31
+    zb_ = 400.0 ** 2 / 100.0; n_ = len(C["buses"]); ip_ = C["ix"][par_]; y_ = zb_ / (r_ + 1j * x_); bh_ = 1j * 2 * np.pi * 50 * c_ * 1e-6 * zb_ / 2
+    Yn = np.zeros((n_ + 1, n_ + 1), complex); Yn[:n_, :n_] = C["Y"]; Yn[ip_, ip_] += y_; Yn[n_, n_] += y_; Yn[ip_, n_] -= y_; Yn[n_, ip_] -= y_
+    C["Y"] = Yn; C["shunt"] = np.append(C["shunt"], bh_); C["shunt"][ip_] += bh_; C["buses"] = list(C["buses"]) + [nb_]; C["ix"][nb_] = n_
+    vp_ = C["Vlf"][par_]; Vp_ = vp_ * np.exp(1j * np.radians(C["Alf"][par_]))
+    mv_ = [e for e in C["expl"] if e["bus"] == ip_ and e["name"].startswith("Load ")]
+    S0_ = sum(k_ * (e["P"] * vp_ ** e["al"] + 1j * e["Q"] * vp_ ** e["be"]) for e in mv_)      # moved load at the parent's load-flow V
+    Vn_ = Vp_
+    for _ in range(50):                                         # fixed point: V_new = V_par - Z (I_load - I_charge)
+        vn_ = abs(Vn_); Sl_ = sum(k_ * (e["P"] * vp_ ** e["al"] * (vn_ / vp_) ** e["al"] + 1j * e["Q"] * vp_ ** e["be"] * (vn_ / vp_) ** e["be"]) for e in mv_)
+        Vn_ = Vp_ - (np.conj(Sl_ / Vn_) - bh_ * Vn_) / y_
+    vn_ = abs(Vn_); C["Vlf"][nb_] = vn_; C["Alf"][nb_] = float(np.degrees(np.angle(Vn_)))
+    for e in mv_:
+        ne_ = dict(e); ne_["bus"] = n_; ne_["P"] = k_ * e["P"]; ne_["Q"] = k_ * e["Q"]      # same exponential law, at its own bus V
+        ne_["name"] = e["name"] + " tap " + nb_; C["expl"].append(ne_); e["P"] *= (1 - k_); e["Q"] *= (1 - k_)
+    TAPS[nb_] = par_
+    print(f"tap: {nb_} behind {r_:.2f}+j{x_:.2f} ohm, C {c_:.3f} uF from {par_}: {k_:.2f} of {len(mv_)} load(s) = {S0_.real * 100:.0f} MW / {S0_.imag * 100:.0f} Mvar; "
+          f"V {vn_ * 400:.1f} kV ({vp_ * 400:.1f} at {par_})")
 for nkv in a.uset:
     nm_, k_, v_ = nkv.split("=")
     for u_ in C["units"]:
@@ -157,6 +180,8 @@ blog = open(os.path.join(HERE, "..", "pscad", f"build_{os.path.basename(a.work.r
 for m_ in _re.finditer(r"rooftop PV (\S+)\s*: load\s+([\d.]+) MW, trips\s+([\d.]+) MW", blog): PV[m_.group(1)] = (float(m_.group(2)), float(m_.group(3)))
 bix = {b: i for i, b in enumerate(C["buses"])}
 pvb = {b: [k for k, e in enumerate(sm.E) if e["bus"] == bix[b] and not e["name"].startswith("HVDC")] for b in PV if b in bix}
+for nb_, par_ in TAPS.items():                                   # S32 sec 20: the tapped share keeps its zone's rooftop-PV band
+    if par_ in pvb: pvb[par_] += [k for k, e in enumerate(sm.E) if e["bus"] == bix[nb_] and not e["name"].startswith("HVDC")]
 pvs = {b: 0.0 for b in pvb}; pvref = {}; base_lm = sm.lm.copy(); pvlog = []
 print(f"rooftop PV: {'on' if a.pv == 'on' else 'off'}, {sum(v[1] for v in PV.values()):.0f} MW on {len(pvb)} buses, band +{a.pv_dv[0]:g}..+{a.pv_dv[1]:g} kV")
 def hook(x, t):
