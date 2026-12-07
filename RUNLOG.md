@@ -803,6 +803,11 @@ models in parallel and only then take the settings to one new PSCAD run.
   Kiq G1 / G6B x 1.43 (A and B1), net load increase ~1-1.5 GW over r 77-79.6 (as an RF_S ramp, like the 317 MW net load
   step), burst: 25 % or spread (two stage-C variants). Overlay caveat: its staged lost-generation curve omits the zone
   aggregates; use offline_fig.py for MW.
+- Owner approved the gain correction: jobs_cmV_r / _c AX --kiq-twin 0.00738777,0.025406,0.00617165 and BX
+  0.00699728,0.0263214,0.00350167 (G1 / G6B x 1.43, KQ2 unchanged); both queues restarted 21:00 (only W was running).
+- `slip_check.py v23g2c_T2c v23g2c`: T2 CE slip r 80.64, G2 / G3 vs G1 680 / 662 deg -> Catalonia slips (v23g2c: no CE slip,
+  in step). The post-r 80 swings are the CATALONIA_OPTIONS.md problem, now reached with report-timed relays. cmT ran with the
+  G3 PSS on (no pss= key); CATALONIA_OPTIONS §5 C: G3 PSS off is sourced ([FR] East nuclear "NO PSS").
 
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
