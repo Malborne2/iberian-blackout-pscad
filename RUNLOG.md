@@ -731,6 +731,15 @@ PSCAD_WORK = my roots; `offline_car_v18g2c_cmF1c_fix123.txt`, `figs/offline_car_
   rides on the rise. The replay keeps the recorded RES trips and unit states, so the over-voltage trip feedback (fewer
   trips at a lower voltage) cannot show here; PSCAD has to test it.
 
+**Fix 1 verdict (control v22ob1 done 15:53).** `cmp_records.py v18b1 v22ob1`: IDENTICAL on r 0-55.05; window means 0.00 kV
+everywhere. The pipeline reproduces claude-main's chain to the digit, so the v21db1 shift (WAN +5.2, GRA +8.5 kV by r 50-55,
+with M_ES = 1 and CSHs = C_tot throughout) comes from the patch itself: a master:varrlc whose C is a signal is not equivalent
+to the fixed one in EMTDC. `patch_dsoshed.py` as built is not usable. Note: `patch_rescf.py` does not change an element type
+(the filter rtcbranch C was already the signal Cf), so this finding does not carry over to fix 2.
+Options: (a) keep CSH fixed and add per bus a variable reactor that cancels (1 - M) Qdso (open at M = 1); (b) fixed C_dso
+blocks behind breakers opened at the LFDD steps; both need a stage A + B1 identity check against v18b1 first (~5 h).
+v23: W ended 16:33 (v23b1 done), G wrote gra 421.18 / 421.58 / 421.98, B2C started 16:34 (cpus 10-12).
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
