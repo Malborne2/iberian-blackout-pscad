@@ -910,6 +910,49 @@ because the border voltage collapses, not because the angle passes 90 deg; a cla
 slip_check's CE slip (CEW vs G1) partly measures G1's own swing: rank runs by BRKFR and the exchange (report observables).
 Next offline: a reduced border-voltage (FR / N / CAT reactive balance) model fitted on the cmU / cmW records.
 
+### 30. cmX launched (owner's call), v25 tuning queued, scoring + response surface, the border pole slip (2026-12-08, agent: claude-mac)
+- Owner (00:00): run cmX now on the free slots, even though it only refines timing. `stagec_v23g2_cmX.txt` / `jobs_cmX.txt`, from
+  v23g2b.snp, cpus 11-16. Thresholds follow rvt = D6 + f (fit - D6): X1-X4 have all relays at f 0.15 / 0.20 / 0.30 / 0.35, and X5 / X6
+  are W1 plus the late group at f 0.55 / 0.70. X4's first PSCAD instance hung in "launch"; the runner retried it at the 300 s limit,
+  and attempt 2 has been running since 00:06.
+- The v25 tuning queue (`jobs_cmT25.txt`, `stagec_v25cg2_tune.txt`, T1-T6) is waiting for v25cg2b.snp plus `end OV` in jobs_cmV_c.log.
+  make_stagec reads the spec when each job starts, so T1-T4 (= X2 / X3 / X5 / X6 for now) get revised after cmX.
+- `report_overlay.py --score FILE` appends one line of report errors per run:
+  - Carmona vs Fig 1-8 and Fig 3-7b (3 windows), plus the r 80-83.7 peak;
+  - f crossings and BRKFR;
+  - lost generation at r 78-81. This uses the staged index-free loss, which still omits the zone aggregates (sec 28);
+  - the exchange RMS r 76-81.4, the exchange zero crossing (report 80.26) and the export peak (report 5,587 MW at 80.52, [CA] p.105);
+  - **border pole slips** sl1 / sl2, the times the angle MAD - CEW (AMC) wraps through 180 deg.
+  Results for the 12 U / W runs are in `score_UW.txt`.
+- **The model separates the way the report does**:
+  - the import reaches the tie limit, about 4.5-4.6 GW in every separating run (report 4,609 MW at 79.62);
+  - AMC passes 120 deg (OOS), then pole slip 1, then the DRS trips BRKFR about 0.25 s after pole slip 2;
+  - the slip period sl2 - sl1 is about 1.1 s, against about 1.0 s in the report (export peak 80.52 -> ties 81.40).
+  The timing that is left is the lag from the import peak to slip 1:
+
+  | Run | Import peak (r) | Slip 1 lag | Notes |
+  |---|---|---|---|
+  | Report | 79.62 | about 0.7 s | |
+  | U2 | | 0.7 s | BRKFR 81.41, but Catalonia slips |
+  | W1 | 79.57 | 0.95 s | |
+  | U4 | | 1.2 s | |
+
+  The lag is set by how fast the Iberian deficit grows past the tie limit, which is the timing of the zone-aggregate trips.
+- **Two mismatches that relay timing does not touch**, in every separating run:
+  - the export swing at slip 1 peaks at only about 3.3 GW (report 5.6 GW);
+  - Carmona after BRKFR runs +33 to +44 kV over Fig 3-7b (r 81.4-83.7). This is the post-separation overvoltage that dsoshed
+    targets (v25c).
+- A cascade-energy rule (named-trip MW x s reaching a threshold) does not predict sl1: leave-one-out RMS is 1.15 s. Earlier trips do
+  not mean an earlier slip (U4 trips before W1 but slips 0.7 s later), so the border slip is not a function of the trip energy alone.
+- `response_surface.py` fits a linear model in (fa, fl) on the completed-cascade runs U4 / W1 / W4 / W5 (4 runs, 3 parameters: a weak
+  fit, and the cascade dies at fa >= 0.40). The **pre-registered** cmX prediction is in `rs_cmX_prereg.txt`:
+  - X3-X6 give sl1 about 80.3-80.4, BRKFR +0.2-0.4 s and the exchange zero within 0.1 s;
+  - ec gets worse, +45 to +48 kV;
+  - X3 / X4 also move the import peak earlier, and W1 already has it on time.
+- The v25 tuning batch gets two aggregate variants to shorten the slip lag:
+  - T5 = W1 relays + U6's aggregates (agg2 32 / agg3 31.68; Catalonia held at 107 deg in U6);
+  - T6 = halfway between W1 and U6 (34 / 33.68).
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
