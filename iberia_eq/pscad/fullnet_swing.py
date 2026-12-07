@@ -302,7 +302,7 @@ def sim(var):
             if i in ab: wb[i] += (1 + np.angle(np.exp(1j * (a_ - ab[i]))) / (W0 * dt) - wb[i]) * dt / 0.02
             else: wb[i] = w[i]
             Dk = var.get("dce", var.get("D", 0.0)) if b in ("CEW", "CEE") else var.get("D", 0.0)   # S32 (claude-mac): dce = D of the CE units
-            ab[i] = a_; Pd = Dk * (w[i] - wb[i])
+            ab[i] = a_; Pd = Dk * (w[i] - wb[i]); PDU[i] = Pd
             w[i] += dt * (Pm - Pe - Pd) / (2 * H[i]); th[i] += W0 * (w[i] - 1) * dt
             if var.get("emof") and UP[i] in EMB and w[i] * 50 > var["emof"]:   # embedded over-frequency interface trip (delay emd)
                 ot[i] = ot.get(i, S.r[kk])
@@ -328,6 +328,7 @@ def sim(var):
                 if b_ in ("CEW", "CEE") or b_ in NUC or b_ == "G1 Almaraz II term":
                     k_ = b_.split()[0]
                     DUMP.setdefault(f"uw_{k_}", []).append(w.get(i_, np.nan) * 50); DUMP.setdefault(f"upe_{k_}", []).append(PEU.get(i_, np.nan))
+                    DUMP.setdefault(f"udp_{k_}", []).append(dpm.get(i_, np.nan)); DUMP.setdefault(f"upd_{k_}", []).append(PDU.get(i_, np.nan))
                     DUMP.setdefault(f"urw_{k_}", []).append(S.c[i_ + ":Wspd"][kk] / W0 * 50 if (i_ + ":Wspd") in S.c else np.nan)
                     DUMP.setdefault(f"urp_{k_}", []).append(S.ch(i_ + ":POUT", kk)); DUMP.setdefault(f"urq_{k_}", []).append(S.ch(i_ + ":QOUT", kk))
                     DUMP.setdefault(f"urt_{k_}", []).append(S.ch(i_ + ":TMECH", kk) if (i_ + ":TMECH") in S.c else np.nan)
@@ -346,7 +347,7 @@ def fmad(out):                                                   # model MAD bus
     T = np.array([o[0] for o in out]); a = np.unwrap([o[3] for o in out]); f = 50 + np.gradient(a, T) / (2 * np.pi)
     return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
 
-FIG = []; SEP = {}; PEU = {}; LOSS3 = {}
+FIG = []; SEP = {}; PEU = {}; LOSS3 = {}; PDU = {}
 DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
 for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
     DUMP = {} if os.environ.get("FULLNET_DUMP") else None

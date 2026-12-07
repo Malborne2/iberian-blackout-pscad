@@ -74,7 +74,7 @@ for nm in VARS:
     for a_, b_ in ((78, 80), (80, 81.4), (81.4, 83.7)):
         m = (t7 >= a_) & (t7 < b_) & (t7 <= t[ok][-1]); e = np.interp(t7[m], t[ok], car[ok]) - v7[m]
         st.append(f"{e.mean():+6.1f} /{np.sqrt((e ** 2).mean()):5.1f}" if m.any() else "     -       ")
-    bus = [k for k in d.files if k.startswith("mod_") and k not in ("mod_resP", "mod_recResP") and not k.startswith(("mod_uw_", "mod_upe_", "mod_ur", "mod_sum", "mod_recSum"))]; V = np.vstack([d[k] for k in bus])
+    bus = [k for k in d.files if k.startswith("mod_") and k not in ("mod_resP", "mod_recResP") and not k.startswith(("mod_uw_", "mod_upe_", "mod_ur", "mod_udp_", "mod_upd_", "mod_sum", "mod_recSum"))]; V = np.vstack([d[k] for k in bus])
     mx = [np.nanmax(V[:, (t >= a_) & (t < b_)]) if ((t >= a_) & (t < b_)).any() else np.nan for a_, b_ in ((76.5, 77.5), (77.5, 78.5))]
     ft, fm = d["f_t"], d["f_mad"]; fx = [cross(ft, fm, lv) - rt for lv, rt in REPF.items()]
     lg = ["  -  "] * len(LGT)
