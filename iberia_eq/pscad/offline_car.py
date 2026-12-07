@@ -1,0 +1,66 @@
+r"""Offline (fullnet_swing.py) sweep of report-bounded cascade levers for the Carmona level after r 78 (RUNLOG S32 sec 20, claude-mac).
+
+usage: python iberia_eq/pscad/offline_car.py <run> --work <build folder> [--from 76.1] [--to 83.7] [--jobs 4] [--out <txt>]
+Each variant: one fullnet_swing.py process (D 50, xd 0.45: the S32 sec 8 calibration) with FULLNET_DUMP, all in parallel.
+CAR is not in the offline network (it starts from a pre-Carmona PSCAD record): CAR = 0.9859 x WAN, the ratio of the v23 PSCAD tap
+at r 0 (409.36 / 415.23 kV, patch_carmona.py). An approximation: the tap ratio drifts with the load and the WAN level.
+Score per variant:
+  CAR proxy - Fig 3-7b as printed (carmona_ref.fig37b) mean / RMS over r 78-80, 80-81.4, 81.4-83.7;
+  model maximum over the dumped 400 kV buses near r 77 / 78 vs the [FR] p.123 PMU network maxima 442.5 / 451.4 kV
+    (max over r 76.5-77.5 and 77.5-78.5);
+  MAD frequency crossing 49.5 / 49 / 48 Hz vs the report 80.18 / 80.60 / 82.04 (cascade_events.py reference times).
+  BRKFR / BRKMA are replayed from the record (not model outputs).
+Levers (report bounds only):
+  rshift 1   named relays R2-R11 at their Table 3-3 times ([FR] Table 3-3);
+  pkeep r    Ebro / Duero pumps held online until r: 80.13 / 80.51 = pump trips 13a / 13b, 12:33:20.13-20.51 ([FR] Table 3-1);
+  bfrz r + bfrac x   stage-3 burst plants hold from r 79.7, keeping x of the recorded step ([FR]: +~1 GW over r 79.7-80.56,
+             a progressive loss, not the model's 4.6 GW step in 20 ms);
+  hvq Mvar   HVDC (Santa Llogaia) AC voltage support, capacitive current at the Spanish end ([FR] p.136: the VSC HVDC supported
+             the AC voltage); bounded by the 2 x 1000 MW converter rating;
+  rres x     current of tripped RES plants (0: no capacitive residue after a trip; 1: as recorded) (S32 sec 15).
+"""
+import argparse, os, re, subprocess, sys
+import numpy as np
+from concurrent.futures import ThreadPoolExecutor
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "rms"))
+from carmona_ref import fig37b
+ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", required=True); ap.add_argument("--from", dest="x0", default="76.1")
+ap.add_argument("--to", default="83.7"); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--out")
+ap.add_argument("--dump", default=os.path.join(HERE, "offcar")); ap.add_argument("--only", help="comma list of variant names"); A = ap.parse_args()
+K = 409.36 / 415.23
+DX = "D=50,xd=0.45"
+VARS = {"b0": "", "rsh": "rshift=1", "pk13a": "pkeep=80.13", "pk13b": "pkeep=80.51", "bf0": "bfrz=79.7,bfrac=0", "bf5": "bfrz=79.7,bfrac=0.5",
+        "hv5": "hvq=500", "hv10": "hvq=1000", "rr0": "rres=0", "rr5": "rres=0.5",
+        "rsh_pk": "rshift=1,pkeep=80.51", "rsh_bf5": "rshift=1,bfrz=79.7,bfrac=0.5", "rsh_rr0": "rshift=1,rres=0",
+        "rsh_pk_bf5": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5", "rsh_pk_bf5_hv5": "rshift=1,pkeep=80.51,bfrz=79.7,bfrac=0.5,hvq=500"}
+if A.only: VARS = {k: v for k, v in VARS.items() if k in A.only.split(",")}
+os.makedirs(A.dump, exist_ok=True)
+def run(nm):
+    v = f"{nm}:{DX}" + (f",{VARS[nm]}" if VARS[nm] else "")
+    e = dict(os.environ); e["FULLNET_DUMP"] = os.path.join(A.dump, A.run); e["PYTHONIOENCODING"] = "utf-8"
+    r = subprocess.run([sys.executable, os.path.join(HERE, "fullnet_swing.py"), A.run, "--work", A.work, "--from", A.x0, "--to", A.to, "--quiet", "--var", v],
+                       capture_output=True, text=True, env=e)
+    open(os.path.join(A.dump, f"{A.run}_{nm}.log"), "w", encoding="utf-8").write(r.stdout + r.stderr)
+with ThreadPoolExecutor(A.jobs) as ex: list(ex.map(run, VARS))
+t7, v7 = fig37b()
+REPF = {49.5: 80.18, 49.0: 80.60, 48.0: 82.04}
+def cross(t, f, lv):
+    i = np.where(f < lv)[0]; return float(t[i[0]]) if len(i) else np.nan
+rows = []
+for nm in VARS:
+    p = os.path.join(A.dump, f"{A.run}_{nm}.npz")
+    if not os.path.exists(p): rows.append(f"{nm:18s} (no dump: see {A.run}_{nm}.log)"); continue
+    d = np.load(p); t = d["t"]; car = K * d["mod_WAN"]; ok = np.isfinite(car)
+    st = []
+    for a_, b_ in ((78, 80), (80, 81.4), (81.4, 83.7)):
+        m = (t7 >= a_) & (t7 < b_) & (t7 <= t[ok][-1]); e = np.interp(t7[m], t[ok], car[ok]) - v7[m]
+        st.append(f"{e.mean():+6.1f} /{np.sqrt((e ** 2).mean()):5.1f}" if m.any() else "     -       ")
+    bus = [k for k in d.files if k.startswith("mod_")]; V = np.vstack([d[k] for k in bus])
+    mx = [np.nanmax(V[:, (t >= a_) & (t < b_)]) if ((t >= a_) & (t < b_)).any() else np.nan for a_, b_ in ((76.5, 77.5), (77.5, 78.5))]
+    ft, fm = d["f_t"], d["f_mad"]; fx = [cross(ft, fm, lv) - rt for lv, rt in REPF.items()]
+    rows.append(f"{nm:18s} {st[0]}  {st[1]}  {st[2]}   {mx[0]:6.1f} {mx[1]:6.1f}   " + "  ".join(f"{x:+5.2f}" for x in fx) + f"   {VARS[nm]}")
+hdr = (f"offline_car.py {A.run} (fullnet_swing D 50 xd 0.45, r {A.x0}-{A.to}); CAR = {K:.4f} x WAN; Fig 3-7b as printed\n"
+       f"{'variant':18s} {'CAR-F37b r78-80':>14s}  {'r80-81.4':>12s}  {'r81.4-83.7':>12s}   max77  max78   f49.5  f49   f48 (model - report s)   levers\n"
+       f"{'(report)':18s} {'':>14s}  {'':>12s}  {'':>12s}   442.5  451.4")
+txt = hdr + "\n" + "\n".join(rows); print(txt)
+open(A.out or os.path.join(HERE, f"offline_car_{A.run}.txt"), "w", encoding="utf-8").write(txt + "\n")
