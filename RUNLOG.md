@@ -791,6 +791,18 @@ models in parallel and only then take the settings to one new PSCAD run.
     error at r 78 / 79 / 80 -639 / -936 / -1513 MW -> nli 1000: -241 / -113 / -323, CAR - Fig 3-7b r 78-80 / 80-81.4 /
     81.4-83.7 -2.7 / -11.6 / -7.0 (from -1.7 / -2.4 / -5.4); g2 nli 1500: -190 / -438 / -710 MW, CAR +0.2 / -7.7 / -20.9.
     The load increase closes the energy gap but lowers the post-r 80 voltage (offline_car_v23g1c_nli.txt, _v23g2c_nli.txt).
+- Offline on the timing-fixed record T2 (`offline_car_v23g2c_T2c*.txt`; build folder check moved to r 75.5-76 since 4a now
+  trips at 76.34; `offline_fig.py` new). Replay t_b0: network max 444.7 / 451.0 (442.5 / 451.4), CAR r 78-80 -6.2 kV, loss vs
+  Fig 3-7a -730 / -1242 / +2921 MW at r 78 / 79 / 80 (too little by r 79, the stage-3 burst at r 79.5 ~3 GW too big).
+  dsoshed: r 81.4-83.7 +25.9 -> +7.2 kV (fix 1 confirmed). Burst kept at 25 % (bfrz 79.4, bfrac 0.25 = ~1.15 GW, the
+  [FR] "+~1 GW over r 79.7-80.56") + nli 1000: loss -327 / -453 / +347 MW, CAR +0.1 / -6.1 kV mean after r 80, but the
+  frequency then stalls near 49.3 Hz after r 80 (report 47.5 by r 83). Burst spread later instead (bspread, bshift -0.3..-0.5,
+  boff -0.3): frequency fall kept (f49 +0.07, f48 -0.6 s), loss -1.1 GW at r 79-80, CAR r 80-81.4 +14 kV. Neither removes the
+  20-30 kV RMS swings after r 80: they are the out-of-step slip of the record (OOS r 80.40), which the replay inherits.
+- Proposed settings for the next PSCAD run (not launched): X 9 ohm (v6j12csk3), fix 1 dsoshed, fix 3 T2 relay thresholds,
+  Kiq G1 / G6B x 1.43 (A and B1), net load increase ~1-1.5 GW over r 77-79.6 (as an RF_S ramp, like the 317 MW net load
+  step), burst: 25 % or spread (two stage-C variants). Overlay caveat: its staged lost-generation curve omits the zone
+  aggregates; use offline_fig.py for MW.
 
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
