@@ -1,0 +1,4 @@
+# RUNLOG S32 sec 27 (claude-mac): offline sizing behind batch cmU (owner: run it automatically when cmU ends). W waits for the
+# six post-processing jobs P1-P6 of jobs_cmU.txt (each ends with slip_check -> sc_cmU.txt), then offline_after_batch.py.
+W | 0 | - | until [ "$(grep -c 'end   P[1-6] ' iberia_eq/pscad/jobs_cmU.log)" -ge 6 ]; do sleep 60; done
+OS | 0 | job:W | cd iberia_eq/pscad && python offline_after_batch.py --sc sc_cmU.txt --runs v23g2c_U1c,v23g2c_U2c,v23g2c_U3c,v23g2c_U4c,v23g2c_U5c,v23g2c_U6c --jobs 8 > offline_after_cmU.out 2>&1
