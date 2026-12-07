@@ -107,7 +107,7 @@ def ubus(d, p0, ph0):
     cand = [b for b, v in LF.items() if abs(np.radians(v["va"]) - ph0) < 2e-5 and " term" not in b]
     return cand[0] if len(cand) == 1 else None
 late = r[0] > 77.0                                               # a c2 run (starts r 80): identity window = its first 50 ms
-pre = (r <= r[0] + 0.05) if late else (r >= 76.0) & (r <= 76.5); TP = r[0] + 0.025 if late else 76.25; units = []
+pre = (r <= r[0] + 0.05) if late else (r >= 75.5) & (r <= 76.0); TP = r[0] + 0.025 if late else 76.25; units = []   # S32 sec 23: identity window r 75.5-76 (was 76-76.5: report-timed relays, 4a at 76.34, move pumps inside it)
 for i, (d, sb, p0, ph0) in zip(order, calls):
     b = ubus(d, p0, ph0); units.append((i, d, p0, sb, b))
     if not late and p0 not in (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0, 660.0, 330.0, 320.0, 290.0, -795.0) \

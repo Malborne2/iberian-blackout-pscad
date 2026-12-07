@@ -757,6 +757,38 @@ g2 (421.58) Granada 57.22 (on time), 4a 79.28 (+2.8 s), 48 Hz 84.24; g3 later st
   (thresholds 0 .. -14 kV, Tt1 0.34-1.60 s), `stagec_v23g2_cmT.txt`, from v23g2b.snp, cpus 11 / 12, started 19:35.
 - Identity gate tolerance 1.0 kV: v24ra (reactor) vs v18a up to 0.86 kV in stage A (electrically null change).
 
+### 23. Root cause of the slower r 30-76 rise; fix 2 dropped; cmT result; offline lost-generation round (2026-12-07, agent: claude-mac)
+Owner: drop fix 2 (Carmona removed the overshoot it targeted); find the cause of the slower rise; iterate on twin and offline
+models in parallel and only then take the settings to one new PSCAD run.
+- Fix 2 (patch_rescf, tripped RES filter C) removed from jobs_cmV_r / _c (PX step); both queue runners killed and relaunched
+  (cmV_r_queue2 / cmV_c_queue2; only the W waits were running). Fix 1 (dsoshed, reactor / breaker) and X 9 ohm stay.
+- **Twin vs PSCAD v23, r 0-76** (twin f6 = lsq_car f6_i1_s1, time base r = t - 12). The CAR deficit has two parts:
+  (a) the tap X 16.84 ohm gives ~2.6 kV extra WAN-CAR drop (fixed in v6j12csk3, X 9); (b) the network itself rises less:
+  PSCAD - f6 at WAN, r 20 / 30 / 40 / 50 / 56 / 65 / 70 / 75: +2.0 +0.7 -0.1 -1.9 -1.7 -3.1 -2.2 -2.5 kV (GRA -1.2 .. -3.7
+  from r 40). Ruled out: tie flow PFR / QFR (same as the twin's), shedding (M_ES = 1, MHV = 1), driver shape / ramp
+  (`twin_gap.py` drvp2, RF 52.5 / DRV 521.9 as B1 actually ran: < 0.5 kV to r 65).
+- `iberia_eq/rms/twin_gap.py` (new): one f6 lever changed per twin run (sweep/twin_gap_r1.txt, _r2.txt). Shapes, WAN r 40-75:
+  kiq x 0.8 -0.5 -1.6 -1.0 -2.5 -0.7 -2.1; G1 + G6B x 0.7 (s07) -0.7 -1.9 -1.5 -4.6 -1.5 -1.6 (GRA -1.0 -2.3 -1.7 -4.8 -2.4
+  -3.0): the best match of PSCAD's shape; KQ2 x 0.7 alone ~0 before r 65; kd6 x 2 -0.3 -1.3 -0.6 -3.7 -3.1 -1.2.
+  Per-unit Q (qcmp, B1 only, r 1 -> 50): G6 SW CCGT absorbs 97 Mvar more in PSCAD vs 64 in the twin, embedded SCE 76 vs 24,
+  pumps PS-CYL / PS-ARA ~80 Mvar less each. Conclusion: PSCAD's Q-hold on G1 and G6 / G7 acts ~30 % weaker than the twin's
+  (the single /1.8 twin -> PSCAD Kiq factor of build_rt sec 73 does not hold for the slow r 30-76 drift). Next PSCAD run:
+  --kiq-twin G1 and G6B x 1.43 (KQ2 unchanged). Kiq has no report value (fitted parameter); bounded by Fig 1-8 only.
+- **cmT (fix 3, relay delays on the Carmona case)**: T2 / T4 (`ce_v23g2c_T2c.txt`) 4a 76.34 (report 76.44), 4b 76.72,
+  5b1 77.20, Segovia 77.59; 49.5 / 49 / 48 Hz 79.99 / 80.67 / 81.41 (report 80.18 / 80.60 / 82.04), BRKFR 81.52; network max
+  r 77 / 78 443.9 / 450.6 (442.5 / 451.4). Cascade timing fixed. Left: OOS at r 80.40 and swings after r 80.5 (WAN max
+  522 kV), RES loss r 78-80 ~2.2 GW vs ~3.7-4.7 GW (Fig 3-7a), France import peak -1.6 GW at r 79 vs -3.5.
+- **Lost generation is late, not small** (post80_balance v23g2c): RES P r 76.5 -> 80 -1.85 GW (report imbalance +3.88 GW),
+  then -5.9 GW more by r 81.5. Offline (`offline_car.py`, new: --k CAR/WAN 0.9913 for X 9, --vars, lost-generation score =
+  model RES loss since r 76.1 - Fig 3-7a increment; fullnet_swing: dump mod_resP, lever boff = burst plants earlier;
+  slip_centre_op: lever nli = net load increase, Spanish loads pro rata, constant P, ramp r nl0 77 .. nl1 79.6):
+  - boff (burst earlier) fixes the 49.5 Hz time on g2 but drives swings after r 81.4 (CAR RMS 50-100 kV) and does not close
+    the r 78-79 shortfall: the missing loss is not the burst (offline_car_v23g1c_lg.txt, _v23g2c_lg.txt).
+  - nli (Fig 3-7a counts "generation loss + net load increase"; embedded generation tripping): g1 + rshift + dsoshed, loss
+    error at r 78 / 79 / 80 -639 / -936 / -1513 MW -> nli 1000: -241 / -113 / -323, CAR - Fig 3-7b r 78-80 / 80-81.4 /
+    81.4-83.7 -2.7 / -11.6 / -7.0 (from -1.7 / -2.4 / -5.4); g2 nli 1500: -190 / -438 / -710 MW, CAR +0.2 / -7.7 / -20.9.
+    The load increase closes the energy gap but lowers the post-r 80 voltage (offline_car_v23g1c_nli.txt, _v23g2c_nli.txt).
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
