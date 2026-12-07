@@ -6,7 +6,14 @@ Model: tw_car.sh (em3.sh, v18 settings) with --tap CAR:WAN:k:X (rms_replay.py; t
 Levers (--levers picks a subset; the others stay at their --p0 / default value):
   G1 G1 Q-hold gain, G6B G6 / G7 gain, KQ2 other units' gain, KD6 G6 droop, KD1 G1 droop, GRA Granada relay dV [kV],
   X tap reactance [ohm] (CAR level; the moved load share k is fixed), RF driver-shape end time r_full [s] (--drv-shape fig3-5:RF),
-  DRV pre-event RES ramp [MW] (rms_replay --ramp; with --dg the driver total), PV0 / PV1 rooftop-PV band [kV] (--pv-dv).
+  DRV pre-event RES ramp [MW] (rms_replay --ramp; with --dg the driver total).
+Report bounds (owner, S32 sec 20: no lever may contradict the report):
+  DRV 450-550 MW: [FR] p.13 "large RES generators in Spain decreased by approximately 500 MW" from 12:32:00 to 12:32:48;
+  RF 48-57 s: the same sentence (decline over 48 s) and the Fig 3-5 export decline, which levels off by r 57;
+  the rooftop-PV band stays at 9 / 21 kV and --dg at 456 MW (not levers): with them the pre-event loss is 456 + 69 MW
+  tripped by r 57 = 525 MW = [FR] p.122 / p.289 (317 MW net load + 208 MW wind / solar), with the LV-PV share near the
+  ~77 MW of Fig 4-80. Moving the band alone (p1 pushed it to 15 / 30) would drop the 69 MW and break that total.
+  Gains / droops / GRA are model parameters with no report value (fitted); X sets the Carmona level ([inf] tap length).
 Residuals [kV]: CAR - Fig 1-8 mean over windows of 6 s (r 0-6, ..., 66-72, 72-76: level and shape of the pre-event rise).
 Default (full): plus, at half weight, GRA at r 57.2 - 420.9, BAD-TS r 70 - 434.0, BAD r 70 - 430.2, CAC r 76.42 - 431.72, and
 times x 2 kV/s: Granada trip - 57.22, Badajoz 4a - 76.44; each run to r 77.5 (TEND 89.5).
@@ -23,8 +30,8 @@ from carmona_ref import fig18
 #        name   default   lo       hi      log    FD step (in log or linear units)
 LEV = {"G1": (0.003883, 0.0025, 0.006, True, 0.03), "G6B": (0.020288, 0.008, 0.06, True, 0.05),
        "KQ2": (0.010048, 0.001, 0.03, True, 0.05), "KD6": (1.269, 0.5, 3.0, True, 0.10), "GRA": (12.92, 10.0, 16.0, False, 0.3),
-       "KD1": (0.05, 0.02, 1.5, True, 0.10), "X": (10.0, 1.0, 40.0, True, 0.08), "RF": (57.0, 40.0, 70.0, False, 1.5),
-       "DRV": (500.0, 150.0, 1500.0, True, 0.10), "PV0": (9.0, 3.0, 15.0, False, 0.8), "PV1": (21.0, 12.0, 30.0, False, 1.5)}
+       "KD1": (0.05, 0.02, 1.5, True, 0.10), "X": (10.0, 1.0, 40.0, True, 0.08), "RF": (57.0, 48.0, 57.0, False, 1.5),
+       "DRV": (500.0, 450.0, 550.0, True, 0.05)}
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--iters", type=int, default=6); ap.add_argument("--jobs", type=int, default=9)
 ap.add_argument("--k", type=float, default=0.3); ap.add_argument("--extra", default=""); ap.add_argument("--p0", default="")
 ap.add_argument("--levers", default="G1,G6B,KQ2,KD6,GRA,KD1,X"); ap.add_argument("--pre", action="store_true")
@@ -61,7 +68,7 @@ def run(tag, p):
     e.update(G1=f"{q['G1']:.6f}", G6B=f"{q['G6B']:.5f}", KQ2=f"{q['KQ2']:.6f}", GRA=f"{q['GRA']:.2f}", TEND=TEND,
              USET2=f"G6_SW_CCGT=Kdrp={q['KD6']:.3f}+G1_Almaraz_II=Kdrp={q['KD1']:.3f}")
     ex = (f"--tap CAR:WAN:{a.k}:{q['X']:.3f} --drv-shape fig3-5:{q['RF']:.2f} --ramp {q['DRV']:.1f} "
-          f"--pv-dv {q['PV0']:.2f} {q['PV1']:.2f} {a.extra}")
+          f"{a.extra}")
     subprocess.run(["sh", "tw_car.sh", tag, ex], cwd=H, env=e, capture_output=True)
     return resid(tag)
 def batch(items):
