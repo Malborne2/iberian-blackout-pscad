@@ -822,6 +822,21 @@ Owner: check the earlier work (Catalonia was in step in some runs) before a long
   U1 T2 relays + D6A + PSS off; U2 T2 + PSS off; U3 T2 + D6A; U4 cmD6 exactly (its v18 relay thresholds); U5 U1 with stage-2
   delay 1.6 s (= cmA3); U6 U1 with the aggregates 4 kV earlier. Scored by slip_check (sc_cmU.txt), cascade_events, overlay.
 
+### 25. Cause of the sec 24 regression and the guard against it (2026-12-07, agent: claude-mac)
+Owner: find the structural cause and prevent it.
+- Cause: (1) the accepted model state was split: the Catalonia fixes (D6 aggregates, G3 PSS off) existed only as stage-C keys
+  in per-batch spec files and RUNLOG prose, so a new cold chain inherits none of them; (2) `make_stagec.py` silently keeps the
+  build value of any key a spec leaves out; (3) the v23 chain was designed as "one change (the Carmona bus) against the build"
+  instead of against the best run (cmD6 / F1), without re-reading the accepted settings; (4) no check of the criteria the best
+  run met: slip_check was not run on v23 (v23g2c "in step" only because it had no CE slip), so the slip surfaced at T2.
+- Guard: `iberia_eq/pscad/BASELINE_stagec.txt` (accepted stage-C keys with their sources); `make_stagec.py` exits on a spec
+  line without them unless `drop=<keys>` names them (tested on the PC: missing -> refused, drop -> allowed and printed,
+  a different value -> printed as a deviation). v25: `v25_stagec_keys.txt` = the baseline now, appended to its B2 / C spec by
+  `v23_b2_spec.py --extra-file` (tested: all three v25 lines carry the keys). cmU U2 / U3 spec lines now say drop=.
+  Every stage-C post-processing job runs slip_check (cmU does). AGENTS.md rule 10.
+- Not covered yet: build-time options (build_rt flags) are copied by hand between jobs files; a chain's B1 options are
+  compared with the best chain's by eye. Next: a build-options baseline checked the same way.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"
