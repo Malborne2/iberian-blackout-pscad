@@ -23,6 +23,7 @@ Levers (report bounds only):
 Lost generation (S32 sec 23): model RES P lost since r --from (fullnet_swing dump mod_resP) minus the Fig 3-7a increment over
 the same span, at r 78 / 79 / 80 (< 0: the model has lost less than the report by then); a nli ramp counts as lost generation.
   lfsh 1   LFDD shedding follows the model frequency; frmod s  France ties open s after the model's CE slip (S32 sec 28).
+  loss 1   constant SyncUnit loss (TMECH w - POUT at the start) out of Pm (S32 sec 29).
 Columns catmx (max G2 / G3 angle vs G1, deg; < 180 = Catalonia in step), CEslip (model CEW vs G1 +180 deg), FRopen (frmod).
   nli MW (nl0, nl1)  net load increase over r nl0..nl1 (embedded generation trips; Fig 3-7a counts it in the imbalance) (S32 sec 23).
 """

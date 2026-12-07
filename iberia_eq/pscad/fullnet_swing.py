@@ -24,6 +24,7 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
         dsoshed (1: Qdso x (1 - M_ES / M_PT) out of Ybus, passed to slip_centre_op.state; S32 sec 6, 22)
         lfsh (1: LFDD shedding M_ES / M_PT follows the model frequency, not the record's time; S32 sec 28)
+        loss (1: constant SyncUnit loss TMECH w - POUT at the start taken out of Pm; S32 sec 29)
         frmod (s: France ties open this long after the model's own CE slip; S32 sec 28; frsep 1 = at the recorded BRKFR)
         bfrac (with bfrz: this share of the recorded burst step is kept, 0..1)
         bfrz (r: burst plants hold their output of that time: no r 80.09 stage-2 step; report +~1 GW over r 79.7-80.56)
@@ -268,7 +269,10 @@ def sim(var):
         dt = S.r[kk + 1] - S.r[kk]
         for i, (b, y, E) in ys.items():
             Pe = (E * np.conj(y * (E - V[idx(b)]))).real * SB / sb[i]; PEU[i] = Pe
-            if i not in dpm: dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0
+            if i not in dpm:                                     # sec 29: loss=1: PSCAD's SyncUnit carries a constant loss TMECH w - POUT
+                dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0   # (U4 fit: CEW / CEE 0.0030, Iberian 0.0045-0.0056
+                if var.get("loss") and (i + ":TMECH") in S.c:    # pu, D ~ 0, rms 3e-5 pu); without it the model reads it as accelerating torque
+                    dpm[i] -= S.ch(i + ":TMECH", kk) * S.c[i + ":Wspd"][kk] / W0 - S.ch(i + ":POUT", kk)
             Pm = (pmh[i] if i in pmh else S.ch(i + ":TMECH", kk)) * w[i] + dpm[i]
             if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
             if b == "CAT" and var.get("tve") and S.r[kk] >= var["tve"]: Pm = 0.0  # same for E3-CAT (embedded, P0 535)
