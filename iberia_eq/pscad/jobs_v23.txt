@@ -1,0 +1,6 @@
+# RUNLOG S32 sec 21 (claude-mac): v23 (Carmona case, f6 twin settings) B2 + C with three Granada thresholds from v23b1,
+# then the report overlay and cascade events of each. Starts when v23b1.snp exists (B1 is run by inbox/v23b1.job).
+W | 0 | - | until [ -f C:/PSCAD_work/claude-mac/v2_runs/v23b1/v23b1.snp ] && grep -q 'v23b1 done' iberia_eq/pscad/build_v23.log; do sleep 60; done
+G | 0 | job:W | python iberia_eq/pscad/v23_b2_spec.py
+B2C | 1 | job:G | python iberia_eq/pscad/make_stagec.py --base v23 --from b2 --through --pre-from v23 --cpus 10,11,12 --spec iberia_eq/pscad/stageb2_v23_gra.txt
+OV | 0 | job:B2C | for v in v23g1 v23g2 v23g3; do python iberia_eq/pscad/report_overlay.py ${v}c --tw 1 --xlim 0 85 --prefix ${v}b,v23b1 > /dev/null; python iberia_eq/pscad/cascade_events.py ${v}c --tw 1 --prefix ${v}b > iberia_eq/pscad/ce_${v}c.txt; python iberia_eq/pscad/post80_balance.py ${v}c --summary >> iberia_eq/pscad/p80_v23.txt; done
