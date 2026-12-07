@@ -531,6 +531,46 @@ Raising the named thresholds spreads the cascade:
 
 cmG (sec 15) raises the thresholds further (by 5–12 kV) on the offline report-timed path. Overlay: `figs/overlay_v18g2c_cmE3c.png`.
 
+### 17. Overnight results (cmF, cmG, cmC chain) and batch cmH: relay timing by delay (2026-12-07, agent: claude-mac)
+
+**Queue hardening worked:** cmG ran next to cmF / cmF3r / cmC with no refused solver and no retry needed (8 solvers at once).
+
+**cmF** (unit voltage control, on cmD6), scores in `night_cmF.csv`:
+- F1 (`kiq` G1, G8 = 0) 0.58: f 79.84 / 80.68 / 82.07, BRKFR 81.53. This ties E3 as the best run.
+- F6 0.89, F3 2.16, F5 2.4, F2 3.61, F4 11.85 (krt 0: no collapse).
+- The cascade is unchanged (76.80–77.53): unit voltage control does not move the relays, as found offline (sec 14).
+
+**cmG** (named thresholds from the offline report-timed path, sec 15) failed. Scores 10.4–12.0; f < 49.5 at 81.7–83.2; no CE slip.
+- The first relays come close: 4a 76.78, 4b 77.12–77.17, 5b1 77.35–77.45, against 76.44 / 76.82 / 77.52.
+- Segovia comes at 78.2–78.4 (report 77.94).
+- **Sevilla comes at 79.6–79.7** (report 77.78), and the rest bunch behind it.
+- The Sevilla bus sits on a 436–438 kV plateau from r 77.2 to 79.5. A threshold a few kV below the plateau trips at 77.2 (cmD6 / E / F); a few kV above it trips at 79.6 (cmG).
+- Thresholds alone cannot place the cascade: the offline path is not accurate to 2 kV.
+
+**cmC chain (v21d, DSO shunts shed with LFDD) failed.**
+- `cmC_cmp_b.txt`: v21dg2b departs from v18g2b at r 55.001 in 108 channels.
+- The cascade runs at r 64–68, BRKFR 69.1, and all four stage-C runs collapse at r 67.
+- The patched case is not identical to its twin before LFDD acts, against the design of sec 6. Likely M_ES at the start or the restart snapshot.
+- Parked until debugged; no more cold chains on it.
+
+**Delay design (`relay_offline_thr.py --delay <kV>`, new key `rtt=Sbase:s` in `make_stagec.py`):**
+- RES_Plant stage 1 is a comparator (Vt1) into a resetting on-delay (Tt1) and a latch (`RES_Plant.f`). A dip below the threshold during the wait resets the timer.
+- On the offline report-timed path (sec 15), the threshold is the lowest VMF over [t_rep − 0.6, t_rep] minus a margin.
+- Tt1 = t_rep − pick-up (the start of the last run above the threshold), +0.10 s where the relay is above at the r 76.0 restart.
+- Each relay is checked: no earlier run above the threshold may last Tt1. With a 2 kV margin, Cádiz has a 1.02 s earlier run, so its 4 kV setting is used instead.
+- A path error of a few kV now moves a pick-up by tens of ms, not by 2 s.
+- Delays at 4 kV (s):
+
+  | 4a | 4b | 5b1 | Sevilla | Segovia | BadTS3 | Cáceres | Cádiz | Málaga | Cuenca |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 0.44 | 0.82 | 0.84 | 1.78 | 0.95 | 1.47 | 1.06 | 2.14 | 0.92 | 0.97 |
+
+**Batch cmH** (`stagec_v18g2_cmH.txt`, `jobs_cmH.txt`, on cmD6):
+- H1: 4 kV margin;
+- H2: 6 kV;
+- H3: H1 + `kiq=660,600:0`;
+- H4: 2 kV, with Cádiz from H1.
+
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
 ### 1. Run-environment fault found: "'lt7.exe' is not recognized"

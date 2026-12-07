@@ -14,6 +14,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("dump"); ap.add_argument("--work"); ap.add_argument("--eps", type=float, default=0.0002)
+ap.add_argument("--delay", type=float, help="kV: delay design (sec 17): threshold = min VMF over [t_rep - --win, t_rep] - this margin, "
+                "Tt1 = t_rep - pick-up time (start of the last run above the threshold); prints rvt= and rtt=")
+ap.add_argument("--win", type=float, default=0.6)
 A = ap.parse_args()
 from legacy_out import WORK as _W
 A.work = A.work or os.path.join(_W, re.sub(r"(c|c1|c2)$", "", A.run))
@@ -43,6 +46,18 @@ for i, v in zip(order, cl):
         off = np.where(np.isnan(off), off[~np.isnan(off)][0], off)   # (the offset is near constant before the trip)
     vdf = d["mod_" + b][m] / 400.0 + off; vmf = np.zeros_like(vdf); vmf[0] = vdf[0]
     for k in range(1, len(vdf)): vmf[k] = vmf[k - 1] + (vdf[k] - vmf[k - 1]) * dt / max(trel, dt)
+    if A.delay is not None:                                      # sec 17: delay design, robust to a few kV of path error
+        k1 = int(np.searchsorted(tt, tr)); k0 = int(np.searchsorted(tt, max(tt[0], tr - A.win)))
+        thr = float(vmf[k0:k1 + 1].min()) - A.delay / 400.0; kc = k1
+        while kc > 0 and vmf[kc - 1] > thr: kc -= 1
+        tpu = tt[kc]; ttn = max(0.1, tr - tpu)
+        run = 0.0; early = 0.0                                   # longest earlier run above thr (must stay < Tt1)
+        for k in range(kc - 1):
+            run = run + dt if vmf[k] > thr else 0.0; early = max(early, run)
+        keys.append((f"{Sb:g}:{thr:.4f}", f"{Sb:g}:{ttn:.2f}"))
+        print(f"{nm:14s} Vt1 {vt1:.4f} -> {thr:.4f} ({(thr - vt1) * 400:+5.1f} kV), Tt1 {tt1:.2f} -> {ttn:.2f} (pick-up {tpu:.2f}, report {tr}); "
+              f"longest earlier run above {early:.2f} s{'  ** too long' if early >= ttn else ''}; record trip {trec if trec is None else round(trec, 2)}")
+        continue
     kr = int(np.searchsorted(tt, tr - tt1)); thr = vmf[kr] - A.eps
     n = max(1, int(round(tt1 / dt))); held = max((vmf[k:k + n].min() for k in range(0, max(1, kr - n))), default=-1)
     thr = max(thr, held + A.eps); tm = 0.0; trip = None
@@ -52,4 +67,5 @@ for i, v in zip(order, cl):
     keys.append(f"{Sb:g}:{thr:.4f}")
     print(f"{nm:14s} Sb {Sb:7.2f} Tt1 {tt1:.2f} Vt1 {vt1:.4f} -> {thr:.4f} ({(thr - vt1) * 400:+5.1f} kV); record trip {trec if trec is None else round(trec, 2)}, "
           f"offline-path trip {trip if trip is None else round(trip, 2)} (report {tr}); margin above earlier held max {(vmf[kr] - held) * 400:+.1f} kV")
-print("rvt=" + ",".join(keys))
+if A.delay is not None: print("rvt=" + ",".join(k[0] for k in keys) + " rtt=" + ",".join(k[1] for k in keys))
+else: print("rvt=" + ",".join(keys))
