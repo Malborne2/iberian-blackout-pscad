@@ -169,5 +169,13 @@ if a.score:   # S32 sec 30 (claude-mac): report-error metrics of this run, one l
     for x_ in (78, 79, 80, 81): M[f"lg{x_}"] = np.interp(x_, r, loss) - np.interp(x_, F37["t_sim_s"], F37["cum_imbalance_MW"])
     ex = sm(c["PFR"] + 1000.0 * c["MHV"]); m = (F491["t_sim_s"] >= 76) & (F491["t_sim_s"] <= 81.4) & np.isfinite(F491["P_pmu_MW"])
     M["exr"] = np.nan if not m.any() else np.sqrt(np.mean((np.interp(F491["t_sim_s"][m], r, ex) - F491["P_pmu_MW"][m]) ** 2))
+    # border pole slips (S32 sec 30): AMC = angle MAD - CEW [deg] wraps through +-180 at each slip; report: exchange zero 80.26,
+    # export peak 5,587 MW at 80.52 ([CA] p.105) = slip 1; ties open 81.40 (slip 2). sl1 / sl2 = model slip times (absolute r).
+    if "AMC" in c:
+        am = c["AMC"]; k_ = np.flatnonzero((np.abs(np.diff(am)) > 180) & (r[1:] > 78))
+        k_ = [k for j, k in enumerate(k_) if j == 0 or r[k] - r[k_[j - 1]] > 0.2]
+        M["sl1"] = r[k_[0]] if len(k_) else np.nan; M["sl2"] = r[k_[1]] if len(k_) > 1 else np.nan
+    m = (r > 79.6) & (r < 81.3); i = np.flatnonzero(m & (ex > 0)); M["ex0"] = r[i[0]] - 80.26 if len(i) else np.nan
+    M["expk"] = ex[m].max() - 5587.0; M["expt"] = r[m][np.argmax(ex[m])] - 80.52
     open(a.score, "a", encoding="utf-8").write(a.tag + " " + " ".join(f"{k}={v:.3f}" for k, v in M.items()) + "\n")
     print("score:", a.tag, {k: round(float(v), 2) for k, v in M.items()})
