@@ -17215,3 +17215,19 @@ iberia_eq/pscad/s33_pick.py`. Never `git stash -u` or `git clean` (AGENTS sec 7)
   ~150-250 MW for ~0.5 s at r 80.75-81.0, ~ +200 MW overshoot after r 82; report has 802 MW at the import peak, model ~985.
   Frequency effect ~0.02-0.05 Hz, not ~20 % of the 0.7 Hz gap. **The slow / shallow slip is the AC back-swing** (sec 19 cause 2).
 - Fixed: power_balance.py now uses the build law (V^2 / VF^2 x MHV). tie_flows.py still prints the old V^2 law (to fix).
+
+### 21. Analysis tools take the HVDC power from the record; HVDC model kept; corrected record (2026-12-08 23:40, agent: claude-mac)
+- Owner: tools must use real model data before any claim. New `iberia_eq/pscad/hvdc_model.py` `hvdc_mw(t, c)`: the build_v2.py
+  law P = 1,000 x V^2 / VF^2 x MHV from the recorded V_CAT and MHV. Now used by power_balance.py, tie_flows.py (both had the wrong
+  1,000 x (V/V0)^2 law), report_overlay.py, fidelity_v2.py, replay_fig.py (all plotted 1,000 x MHV, hiding the r 80.75-81.0 dip).
+  Copied to the PC run root C:\PSCAD_work\claude-main\repo (old copies were identical to the pre-fix commit).
+- Checked on v26c4c: tie_flows HVDC column 992 / 986 / 976 / 959 / 897 / 606 / 470 / 908 / 1,018 MW at r 79.0-81.5 (0.25 s),
+  same as hv_check.py and power_balance.
+- **Decision (owner):** HVDC model already matches the report within ~0.05 Hz; no remodel, no cold chain for it. Sec 19's HVDC
+  paragraph and its "~20 % of the gap" are withdrawn (sec 20); AGENTS.md sec 8 and STATUS.md corrected.
+- New balance with the correct HVDC (v26c4c, MW change since r 76.2): at r 80.75 / 81.0 RES lost 7,206 / 7,210; pump shed
+  3,809 / 4,115; load -3,089 / -3,575; inertia 417 / 1,358; swing deficit 1,072 / 855 vs the report's 5,760 / 3,859. So in the
+  slip the model's deficit collapses because pumps and voltage-dependent load drop ~7 GW, while V_CAT is 130-160 kV and the FR
+  border bus 78-176 kV (report: Santa Llogaia below the 360 kV axis floor).
+- Trap re-found: `xl=` impedance changes are frozen in the stage-C snapshot (S31 sec 112); the gate check refuses them. The
+  L11 / L_CEW part of the next idea needs a cold chain; values-only levers are kiq / kdrp / krt.

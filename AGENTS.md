@@ -198,19 +198,22 @@ Full detail: RUNLOG.md S33 sec 12-19. Logs: `iberia_eq/pscad/logs_s33/`; figures
   its own build folder; the wrong map gave the b / e runs (Badajoz 4b at 76.0-76.3, cascade diverged).
 - Fitting unreported thresholds / delays is fidelity-OK; forced trips (F0) are a fitting tool only.
 
-**Tools changed.** `power_balance.py`: the pump column now uses the pumps' electrical P (it read 0 before; the model does shed
+**Tools changed.** `hvdc_model.py` (new, shared HVDC law from the record) used by power_balance, tie_flows,
+report_overlay, fidelity_v2, replay_fig. `power_balance.py`: the pump column now uses the pumps' electrical P (it read 0 before; the model does shed
 ~3.7-4.1 GW of pumps by r 80.5).
 
 **Open fidelity gaps (for both agents).**
 1. **Slip 1 too slow and shallow** (every run): export peak ~3.4 GW vs 5.59 GW; slip centre in Catalonia (V_CAT ~0.4).
-   - a. **HVDC modelled as a V^2 resistor** at CAT (1,000 MW x (V/V0)^2 x MHV): carries only 120-310 MW during the slip. The report
-     ([CA] p.105, [FR] HVDC section) has a constant 2 x 500 MW export until 12:33:24. ~20 % of the frequency gap. Fix = constant-P
-     (current-limited) law; probably a build change -> cold chain, so prove it by analysis first. `report_overlay.py` plots
-     PFR + 1000 x MHV and hides this.
+   - a. **HVDC: modelled correctly enough, no change needed** (corrected in RUNLOG S33 sec 20-21). The build law is
+     P = 1,000 MW x V^2 / VF^2 x MHV: constant 1,000 MW down to 0.5 pu, blocked at r 83.96 as in the report. In C4 it carries
+     960-990 MW to r 80.25, 897 at 80.5, 606 / 470 at 80.75 / 81.0 (V_CAT < 0.5 pu); effect on f ~0.02-0.05 Hz. An earlier note
+     here (120-310 MW, ~20 % of the gap) came from a wrong law in power_balance.py, now fixed. **All tools must take the HVDC
+     power from `hvdc_model.hvdc_mw(t, c)`**, never 1,000 x MHV or 1,000 x (V/V0)^2.
    - b. **AC back-swing / slip-centre voltage** (~70 % of the gap): impedance split L11 CAT-FR / L_CEW vs the internal ARA-CAT-VAL
-     path; NE voltage support (G2/G3 AVR, `krt` Q-hold on G4-G7). Values-only tests on C4: `xl=L11:0.8/1.3`, `xl=L_CEW:..`,
-     `kiq` / `kdrp` on 1045 / 1692. Bound reactances by SOURCES sec 12.3.
-   - c. **Load voltage law** in the dips (P ~ V^0.8, clamp 0.5): balance residual 1.5-4.4 GW at r 80.5-81.
+     path; NE voltage support (G2/G3 AVR, `krt` Q-hold on G4-G7). Reactances (`xl`) are frozen in the snapshot (S31 sec 112):
+     they need a cold chain. Values-only levers that act in stage C: `kiq` / `kdrp` on 1045 / 1692, `krt`.
+   - c. **Deficit collapses in the slip:** C4 at r 80.75-81.0 has swing deficit 0.9-1.1 GW vs the report's 3.9-5.8 GW;
+     the offsets are pump shedding 3.8-4.1 GW and a load drop of 3.1-3.6 GW (P ~ V^0.8, clamp 0.5, V_CAT 0.33 pu).
 2. **Carmona after separation** (Fig 3-7b rc RMS ~38-43 kV).
 3. **`krt` mid-run time switch** (flagged forcing): needs a state-triggered gain = build change + cold chain.
 4. Not modelled: Portuguese DG 1.07 GW and the 165 MW CCGT trip.
