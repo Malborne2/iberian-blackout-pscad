@@ -1,0 +1,1 @@
+v23g2c_X4c               WANmin   426 @ 81.48  WANmax   492 @ 82.84  OOS  80.99  BRKFR  83.46  LFDD  82.78  f48  82.06
