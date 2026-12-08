@@ -360,6 +360,9 @@ def sim(var):
                 if S.r[kk] < S.r[k0] + 0.3: LOSS3[i][0] += Pe - S.ch(i + ":POUT", kk); LOSS3[i][1] += 1   # the first 0.3 s (one
                 elif LOSS3[i][1]: dpm[i] = LOSS3[i][0] / LOSS3[i][1] + LOSS3[i][2]; LOSS3[i][1] = 0    # sample is +-100 MW noisy)
             Pm = (pmh[i] if i in pmh else S.ch(i + ":TMECH", kk)) * w[i] + dpm[i]
+            if var.get("cefb") and b in ("CEW", "CEE") and (i + ":Wspd") in S.c:   # S33 sec 6: CE speed held to the record
+                Pm += var["cefb"] * (S.c[i + ":Wspd"][kk] / W0 - w[i])   # (pu P per pu speed; 2H / cefb = tracking time constant; a 1-sample
+                                                                          # loss offset of +-0.003 pu x 50 GVA drifted CE +36 mHz by r 78)
             if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
             if b == "CAT" and var.get("tve") and S.r[kk] >= var["tve"]: Pm = 0.0  # same for E3-CAT (embedded, P0 535)
             if b in NUC and (var.get("plu") or var.get("opc")):  # steam-valve closing of the Catalan nuclear turbines (sec 118)
