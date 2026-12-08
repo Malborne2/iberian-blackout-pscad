@@ -17042,3 +17042,31 @@ post-separation issues?
   - y3 path: refit trip times 78.72 / 78.84 / 78.92, exact.
   - y4 / y6 paths: Malaga / Cuenca can reach only 79.2-82.7. The earlier Cadiz trip should pull them in.
   - Runs: z1 = y4 + refit, z2 = y6 + refit, z3 = y3 + refit; z4 / z5 = y4 / y3 + Cadiz only; z6 / z7 = z1 / z3 with agg2 Tt 2.2.
+
+### 16. Step back: round 9, the post-79.5 deficit, approaches A + B (2026-12-08 19:15-20:10, agent: claude-mac)
+- **Owner:** r6 is still the best; judge new runs against it on the curve scores. Iterating relay thresholds has not beaten it, so
+  step back. Approved: A (offline diagnosis of r 79.5 -> separation) + B (forced-path fit). A network change only if the twin /
+  offline model or analysis proves it superior (a cold settle + all stages is very long).
+- **Round 9** (v26z1-z7; z6 still running at the time of writing): none beats r6. Best z2: BRKFR 82.19, f49 +0.65 s.
+  - **z3 is the key run:** all ten named relays within 0.5 s of Table 3-3 (Cadiz / Malaga / Cuenca 78.72 / 78.84 / 78.90, within
+    0.05 s), yet CE slip 82.02 and BRKFR 83.43 (report ~80.3 / 81.40).
+  - The same happened in S32 cmH and round 8 (y4): relays on time -> collapse 1-2 s late. r6 / cmF1 score best because their early
+    relay burst front-loads the loss.
+- **Where z3 parts from the report** (power_balance.py, MW since r 76.2):
+  - Up to r 79.5 z3 matches: import change 3377 (report 3379), swing deficit 4440 (report 4185).
+  - After r 79.5 z3's RES loss stays flat at 5.4-5.5 GW to r 81.5, while r6 climbs 5.5 -> 8.0 GW. The report's deficit holds at
+    3.6-3.9 GW through r 81 while its frequency falls to 48.5 Hz. z3's balance residual ("load") drops by 3.5-4.4 GW, with no LFDD
+    (M_ES = 1), and its frequency recovers to 49.67 Hz at r 81.
+  - z3's Fig 3-7b over r 80-81.4 is 21.6 kV low (r6 12.5 kV high). The voltage after r 79.5 is too low for the second-wave
+    overvoltage trips (zone aggregates stage 2 / 3), which in r6 come early from its burst.
+  - Hypothesis: with the named relays on time, the zone aggregates (fitted on early-relay paths) are now set too high. That is a
+    fit of unreported thresholds, not a network change.
+- **A, interface strength, offline** (fullnet_swing.py on v26y4c, r 79-82, CE vs Iberia +180 deg; base 81.23, PSCAD sl1 81.01):
+  - catfr 1.5 -> 81.06; nfr 1.5 -> 81.15; cew 1.5 -> 81.21; cew 2 -> no CE slip; catfr + nfr 1.5 -> 80.99; + cew 1.5 -> 80.94.
+  - A 50 % stronger tie impedance moves the slip only 0.2-0.3 s (report needs ~0.9 s), and the Catalan units slip more. **The
+    interface is not the main missing piece; no network change is justified by it.**
+  - More levers (nli, hvdc, tma, ldz, catfr 2, rres, uvt) are being screened.
+- **B:** forced-path fitting run v26f0 (CPU 7, commit afbab7e): all ten relays at their Table 3-3 times via Vt1 0.90 + Tt1 =
+  report - 76. A fitting tool only. z3 already reaches almost the same relay times emergently, so B is now mainly a check.
+- **Next:** offline aggregate screen on v26z3c (aggv26.sh: agg2 dV 30-36 kV, agg3 Tt 0.5-0.7), then a PSCAD batch on z3's relays
+  with the best aggregate settings.
