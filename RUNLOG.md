@@ -16974,3 +16974,27 @@ post-separation issues?
   - w1: H = half-way u7 -> F (damped, after rounds 1-2 overshot with full refits); w2: F.
   - Carmona after separation (gap 3) and krt realism (gap 4): `krt=100:2.34` (w3 on H, w5 on u7) and `krt=1:2.34` (= no Q-hold boost;
     w4 on H, w6 on u7) instead of the baseline x 400 switched in at r 76.
+
+### 13. Round 6 results; krt is the r 76-80 voltage driver; round 7 (2026-12-08 16:30-17:00, agent: claude-mac)
+- **Round 6** (v26w1-w6; score_s33q.txt, sc_s33q.txt, ce_v26w*c.txt in logs_s33/): none beats u7.
+  - Relay refit, halfway (w1) or full (w2): Badajoz 4a / 4b unchanged (76.70 / 76.84), but Sevilla goes 1.0965 -> 1.1028 / 1.1091 and
+    trips at 79.6. After that, TS3, Malaga, Caceres and Cuenca trip at 79.8-84.0, BRKFR is 83.99 / 83.70, and f < 49.5 comes at 81.3 / 82.2.
+    The refit overshoots again, as in rounds 1-2: every threshold fitted on one path moves the next path late.
+  - krt 100 (w3 on H, w5 on u7): the relays trip later and closer together (w5: 5b1 77.30, then the rest 78.58-78.78, report
+    77.52-78.95). BRKFR is 82.91 / 83.33 and f is 1-3 s late.
+  - krt 1 = no post-76 boost (w4 on H, w6 on u7): only Badajoz 4a / 4b / 5b1 trip on time, Sevilla trips at 79.2-83.8, and there is no
+    separation or under-frequency by r 84.4. Fig 3-7b is 9-11 kV low over r 78-81.4 (ea / eb -9 / -14 kV).
+  - **Finding (gap 4):** the post-76 Q-hold boost on G4-G7 is what produces the r 76-80 voltage rise that drives the relay cascade. It
+    cannot simply be dropped. Its replacement must keep this behaviour (units holding Q, so they stop absorbing, as the voltage rises)
+    but be triggered by state rather than by time. A SyncUnit change is structural: the snapshot becomes invalid, and the chain must
+    rerun from stage A (about 6.5 h, then 1.6 h for B2). Planned once the relay and lost-generation fits settle. SyncUnit Q per unit
+    (units matched across builds by P / Q at r 76): u7 and w6 differ by at most 0.1-0.2 pu by r 78; the path difference (relay trips)
+    mixes in.
+  - u2 (round 5, 36 / 0.7, Sevilla 1.0985): Segovia 78.19, Malaga 78.20, Caceres 78.28, TS3 78.41, Sevilla / Cadiz 78.92, Cuenca 80.05;
+    BRKFR 83.44.
+- **Round 7** (stagec_v26x.txt, jobs_s33q7.txt, CPUs 0-6, 16:55; commit 6f57e49), on v26g0608 from u7:
+  - Q = a quarter step u7 -> F on 5b1, Segovia, TS3, Caceres, Malaga and Cuenca, with Sevilla = Cadiz kept at 1.0965 (x2) or 1.0968 (x3).
+    x1 is u7 with Sevilla = Cadiz 1.0968.
+  - x4 is u7 with krt 200.
+  - Lost generation (spread the aggregate loss toward r 79.6): x5 has agg3 Tt 0.6 -> 1.2 and x6 has agg2 Tt 1.9 -> 2.5, both on u7.
+    x7 is Q with agg3 Tt 1.2.
