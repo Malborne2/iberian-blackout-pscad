@@ -1,0 +1,4 @@
+# S33 sec 16 (claude-mac): approach B, a FITTING TOOL ONLY, never a result. All ten named relays tripped at their Table 3-3 times
+# (Vt1 0.90 pu, always exceeded after r 76, + stage-1 delay Tt1 = report - 76). The record gives the voltage path of a report-timed
+# cascade; thresholds + delays fitted on it make an emergent run follow the same path. Aggregates / breakers / slip stay emergent (r6 settings).
+v26f0 | agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.9 agg3=35.68:0.6 pss=1692:0 rvt=646.67:0.9000,161.11:0.9000,131.11:0.9000,611.11:0.9000,130:0.9000,120:0.9000,87.22:0.9000,170:0.9000,171.11:0.9000,588.89:0.9000 rtt=646.67:0.443,161.11:0.820,131.11:1.520,611.11:1.780,130:1.940,120:2.360,87.22:2.410,170:2.680,171.11:2.846,588.89:2.951
