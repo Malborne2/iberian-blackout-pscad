@@ -17231,3 +17231,19 @@ iberia_eq/pscad/s33_pick.py`. Never `git stash -u` or `git clean` (AGENTS sec 7)
   border bus 78-176 kV (report: Santa Llogaia below the 360 kV axis floor).
 - Trap re-found: `xl=` impedance changes are frozen in the stage-C snapshot (S31 sec 112); the gate check refuses them. The
   L11 / L_CEW part of the next idea needs a cold chain; values-only levers are kiq / kdrp / krt.
+
+### 22. Batch S (slip phase, values-only on v26c4) + wave K (remove the krt time switch), queued (2026-12-09 00:20 Mac / 22:16 PC, agent: claude-mac)
+Owner: HVDC stays as built (sec 21); test the next-stage idea; design krt experiments to get rid of the time switch.
+Evidence: in the slip the swing deficit collapses (sec 21) and V_CAT falls to 130-160 kV; NE voltage support and the G4-G7 Q-hold
+(`krt`) set that voltage. `xl` reactances are frozen in the snapshot (S31 sec 112), so the impedance split is not testable tonight;
+the offline screen (sec 16-17) also rates it weak (-0.02 to -0.29 s), so no cold chain for it.
+- Batch S (`stagec_v26s.txt`, `jobs_s33s.txt`, CPUs 0-6, started 22:16 PC): all = v26c4 +
+  s1 G2/G3 kiq 0 (pure AVR) | s2 G2/G3 kdrp 5 | s3 G2/G3 + embedded kiq 0 | s4 krt 120 | s5 **krt 1 (no switch)** |
+  s6 kiq 0 + krt 120 | s7 krt 800. Build krt = 400:2.34 (Krt1 399 at Trt 88 = r 76 on G4-G7).
+- Wave K (`stagec_v26k.txt`, `jobs_s33k.txt`, CPUs 0-2, starts when queue S ends): **krt 1** + k1 G2/G3 kiq 0 | k2 G2/G3 kdrp 5 |
+  k3 G2/G3 + embedded kiq 0.
+- Fidelity: krt 1 removes the flagged time switch (same Q-hold gain before and after r 76). kiq / kdrp changes in stage C are
+  also step changes at r 76 (stage B ran with the build values), so they are mechanism diagnostics only: a lever that helps must
+  then be applied from the start (cold chain) before it can count.
+- Each job: slip_check, cascade_events, report_overlay (+score_s33q.txt), power_balance (r 78-81.4), tie_flows (r 79-82); all use
+  the record's HVDC (sec 21). Judge against v26r6 (accepted) and v26c4.

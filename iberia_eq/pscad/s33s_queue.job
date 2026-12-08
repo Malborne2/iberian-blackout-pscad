@@ -1,0 +1,1 @@
+export PSCAD_RUNROOT="C:\PSCAD_work\claude-main" PSCAD_RUNS="C:\PSCAD_work\claude-main\v2_runs" PSCAD_WORK="C:\PSCAD_work\claude-main"; python -u iberia_eq/pscad/queue_runner.py iberia_eq/pscad/jobs_s33s.txt --slots 7 --cpus 0,1,2,3,4,5,6

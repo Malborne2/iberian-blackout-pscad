@@ -1,0 +1,1 @@
+while [ -e /c/PSCAD_work/claude-main/running/s33s_queue.job ]; do sleep 60; done; export PSCAD_RUNROOT="C:\PSCAD_work\claude-main" PSCAD_RUNS="C:\PSCAD_work\claude-main\v2_runs" PSCAD_WORK="C:\PSCAD_work\claude-main"; python -u iberia_eq/pscad/queue_runner.py iberia_eq/pscad/jobs_s33k.txt --slots 3 --cpus 0,1,2
