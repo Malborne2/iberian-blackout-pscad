@@ -19,6 +19,7 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         A4_SCE / A2_BAD / A8_PTS / A3_CAC moved by this, > 0 earlier, < 0 later), bspread (1: burst spread over r 80.1-81.0),
         boff (s: extra shift of all four burst plants, > 0 earlier; with bshift / bspread: plant k at boff + k bshift; S32 sec 23,
         Fig 3-7a: the report's imbalance grows 891 -> 4771 MW over r 76-80, the model's burst is one 4.6 GW step at r 80.09),
+        rforce (1: named relays that the record never trips are tripped (current 0) at their Table 3-3 time + rfoff s; S33 sec 7)
         relay (1: closed-loop named relays R2-R11, rs = n: n-th spec of env RELAY_SPECS, S32 sec 18; env RELAY_BASE = the dump
         of the plain replay with the same D / xd: the relays then see record + (model - replay), so the model's own bias cancels)
         rres (x: current of tripped RES plants, TRIP = 1, scaled by x; 0 = the plant leaves no capacitive residue, S32 sec 15)
@@ -289,6 +290,8 @@ def sim(var):
                 if var.get("bfrac") is not None and var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]:
                     I = I + var["bfrac"] * (Irec - I)            # bfrac: share of the burst step kept
             else: I = Irec
+            if var.get("rforce") and rnm in REPT and RTREC.get(rnm) is None and S.r[kk] >= REPT[rnm] + var.get("rfoff", 0.0):
+                I = 0j                                               # S33 sec 7: named relay untripped in the record (held), forced at Table 3-3 + rfoff
             if rnm in ast_ and vmod:                                 # S33 sec 6: closed-loop zone aggregate
                 st_ = ast_[rnm]; P_ = AP[rnm]; t_ = S.r[kk]; dtr = S.r[kk + 1] - S.r[kk]; bn_ = S.NB.get(b, b.replace("-", "_"))
                 if RBASE is not None and ("mod_" + b) in RBASE.files:
