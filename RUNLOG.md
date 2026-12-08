@@ -16998,3 +16998,30 @@ post-separation issues?
   - x4 is u7 with krt 200.
   - Lost generation (spread the aggregate loss toward r 79.6): x5 has agg3 Tt 0.6 -> 1.2 and x6 has agg2 Tt 1.9 -> 2.5, both on u7.
     x7 is Q with agg3 Tt 1.2.
+
+### 14. Round 7 results; lost generation is a timing gap; round 8 (2026-12-08 17:10-17:25, agent: claude-mac)
+- **Round 7** (v26x1-x7): none beats u7.
+  - x1 (Sevilla = Cadiz 1.0968) is the same path as u7, with BRKFR 81.87.
+  - x6 (agg2 Tt 2.5) keeps u7's relays, gives f -0.19 / +0.48 / +1.2 and BRKFR 81.85.
+  - x4 (krt 200) puts TS3 / Caceres / Malaga / Cuenca on time (78.32-78.56), but Sevilla / Cadiz trip at 78.42 and BRKFR is 83.24.
+  - x2 / x3 / x7 (quarter step): 5b1 moves 77.14 -> 77.22 and Segovia to 78.28. Sevilla then trips at 79.0-79.1 with the same
+    threshold, and BRKFR is 83.4-84.4.
+  - x5 (agg3 Tt 1.2): BRKFR 84.16.
+- **Fragility:** Sevilla's VMF sits on a plateau of about 1.097 after the Badajoz trips. A 0.08 s shift of 5b1 moves Sevilla by 1.7 s;
+  1.0968 -> 1.0975 moves it from 77.3 to 78.7. The early relays (4a, 4b, 5b1, Sevilla, Segovia) therefore stay at u7 from now on.
+- **Lost generation (gap 1), with inertia rechecked** (`power_balance.py v26u7c`, since r 76.2, MW):
+  - RES lost: 682 / 1493 / 2450 / 3637 / 4404 at r 77 / 77.5 / 78 / 78.5 / 79.
+  - Swing deficit D_est: 782 / 1583 / 2638 / 3556 / 3882 (report 565 / 1060 / 1853 / 2645 / 3769).
+  - Report Fig 3-7a (a lower bound): 722 / 878 / 1652 / 1865 / 2845.
+  - D_est closes on the true RES loss within 0.5 GW up to r 79, so the model's KE (117.9 vs the report's 119.5 GWs) is right.
+  - The overlay's 3.6 GW cap counts only tripped nameplate (named trips + group factors). The physical RES loss reaches the report's
+    level by r 79 (4.4 GW; report swing deficit 3.8 GW) and exceeds it after.
+  - The real error is timing: 0.8-1.0 GW too early at r 77.5-78.5, from the early relays. Gap 1 thus folds into gap 2.
+- **Round 8** (stagec_v26y.txt, jobs_s33q8.txt, CPUs 0-6, 17:20): u7 plus the v26u7c prefix refit F, but only on relays that trip
+  after Sevilla on the u7 path (F is valid there up to the first changed trip).
+  - y1: Cadiz F (1.1171, its own threshold, though it shares Sevilla's bus).
+  - y2: y1 + Malaga, Cuenca F.
+  - y3 / y4: y2 + TS3, Caceres at 1/4 / 1/2 step.
+  - y5: Cadiz, Malaga 1/2 step, Cuenca F.
+  - y6 / y7: y2 / y3 with agg2 Tt 2.2.
+  - power_balance.py now runs in every job (pb_<run>.txt).
