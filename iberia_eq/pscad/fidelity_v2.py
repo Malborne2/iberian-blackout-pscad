@@ -25,6 +25,7 @@ import argparse, csv, json, os, re, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rms"))   # sec 86: carmona_ref
 from legacy_out import load
+from hvdc_model import hvdc_mw
 from pmu import pmu
 from scipy.optimize import linear_sum_assignment
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -72,6 +73,7 @@ tmad, Vmad, fmad = PV["MAD"]                               # La Cereal 400 kV (n
 inst = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")})
 Fm = np.array([c[f"{i}:Wspd"] for i in inst]) / (2 * np.pi); Fmean = Fm.mean(axis=0)
 pfr, mhv = g("PFR"), g("MHV")
+hvm = hvdc_mw(t, c) if mhv is not None else None
 M(f"# Fidelity of `{a.tag}` against the Final Report\n\nmodel samples to t = {t[-1]:.2f} s (report time {tr[-1]:.2f} s); t0 = {a.t0} s = 12:32:00\n")
 
 # RES instance -> plant (rating) by amplitude(IsrcA)/ID in a pre-event window
@@ -151,7 +153,7 @@ SIG = [("PRIMARY",) + sig_metrics("Iberian frequency [Hz] (Fig 1-10)", F110["t_s
        ("PRIMARY",) + sig_metrics("Frequency at La Cereal vs PMU [Hz] (Fig 4-89; model MAD)", F489["t_sim_s"], F489["f_pmu_Hz"], tmad, fmad),
        ("PRIMARY",) + sig_metrics("Accumulated loss + net load increase [MW] (Fig 3-7a)", F37["t_sim_s"], F37["cum_imbalance_MW"], tr, MCUM)]
 if pfr is not None:
-    SIG.append(("PRIMARY",) + sig_metrics("Spain-France P vs PMU [MW] (Fig 4-91, + = ES->FR)", F491["t_sim_s"], F491["P_pmu_MW"], tr, pfr + 1000.0 * mhv))
+    SIG.append(("PRIMARY",) + sig_metrics("Spain-France P vs PMU [MW] (Fig 4-91, + = ES->FR)", F491["t_sim_s"], F491["P_pmu_MW"], tr, pfr + hvm))
 SIG += [("SECONDARY",) + sig_metrics("400 kV maximum voltage RISE from 12:32:00 [kV]", F37["t_sim_s"], F37["Vmax_400kV"] - np.nanmean(F37["Vmax_400kV"][r0]),
                                      tp, Vmax - (Vmax[m0].mean() if m0.any() else Vmax[0])),
         ("SECONDARY",) + sig_metrics("Voltage at La Cereal vs PMU [pu] (Fig 4-90; model MAD)", F490["t_sim_s"], F490["V_pmu_pu"], tmad, Vmad / 400.0),
@@ -236,7 +238,7 @@ for gname, gmw in (("RF_N", 2622.0), ("RF_S", 12943.0), ("RF_O", 5025.0)):   # M
 ax[3].plot(tr, drv + np.interp(tr, xs, mcum(xs)), color=CM, lw=1.6, label="Model: forced drivers (2a/2b + 270 MW ramp) + relay trips")
 ax[3].set_ylabel("accumulated loss [MW]"); ax[3].legend(loc="upper left")
 if pfr is not None:
-    n = 1000; tot = np.convolve(pfr + 1000.0 * mhv, np.ones(n) / n, mode="same")
+    n = 1000; tot = np.convolve(pfr + hvm, np.ones(n) / n, mode="same")
     ax[4].plot(tr, tot, color=CM, lw=1.4, label="Model: Spain->France AC + HVDC (0.2 s mean)")
 ax[4].plot(F491["t_sim_s"], F491["P_pmu_MW"], "o", color=CR, ms=4, label="Report PMU: Spain-France P (Fig 4-91)")
 ax[4].plot(F491["t_sim_s"], F491["P_sim_MW"], "-", color=CS, lw=1.2, label="Report simulation (Fig 4-91)")
@@ -275,7 +277,7 @@ ax[1].plot(F490["t_sim_s"], F490["V_sim_pu"], "-", color=CS, lw=1.2, label="[FR]
 ax[1].plot(tmad, Vmad / 400.0, color=CM, lw=1.4, label="Model: MAD (La Cereal zone)"); ax[1].set_ylabel("voltage at La Cereal [pu]")
 ax[2].plot(F491["t_sim_s"], F491["P_pmu_MW"], "o-", color=CR, ms=4, lw=1.5, label="PMU (Fig 4-91)")
 ax[2].plot(F491["t_sim_s"], F491["P_sim_MW"], "-", color=CS, lw=1.2, label="[FR] simulation")
-if pfr is not None: ax[2].plot(tr, pfr + 1000.0 * mhv, color=CM, lw=1.0, label="Model: AC + HVDC")
+if pfr is not None: ax[2].plot(tr, pfr + hvm, color=CM, lw=1.0, label="Model: AC + HVDC")
 ax[2].set_ylabel("Spain->France [MW]"); ax[2].set_xlabel("report time [s after 12:32:00]")
 for a_ in ax: a_.set_xlim(75.5, 84); a_.legend(loc="lower left"); evlines(a_)
 ax[0].set_title("Collapse window 12:33:15.5 - 12:33:24: model vs PMU and vs the report's own simulation", fontsize=13)

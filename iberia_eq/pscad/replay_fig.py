@@ -13,6 +13,7 @@ import argparse, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from legacy_out import load
+from hvdc_model import hvdc_mw
 from pmu import pmu
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
@@ -31,7 +32,7 @@ for j, tag in enumerate(a.tags):
     if pfr is not None:
         ax[0].plot(tr, pfr, color=col, lw=0.6, alpha=0.5, label=f"{tag}: AC tie")
         if mhv is not None:
-            n = 1000; tot = np.convolve(pfr + 1000.0 * mhv, np.ones(n) / n, mode="same")
+            n = 1000; tot = np.convolve(pfr + hvdc_mw(t, c), np.ones(n) / n, mode="same")
             ax[0].plot(tr, tot, color=col, lw=1.6, label=f"{tag}: AC + HVDC (0.2 s mean)")
     V = []
     for k in c:

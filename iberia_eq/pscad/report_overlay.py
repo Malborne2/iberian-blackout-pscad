@@ -28,6 +28,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
+from hvdc_model import hvdc_mw
 from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=5.0)
 ap.add_argument("--xlim", type=float, nargs=2, default=[50.0, 86.0]); ap.add_argument("--build")
@@ -140,7 +141,7 @@ x = ax[4]
 x.plot(F491["t_sim_s"], F491["P_pmu_MW"], color=CR, lw=2.2, label="Report: Spain-France net exchange AC + HVDC, PMU (Fig 4-91)")
 if a.full: x.plot([80.26, 80.52], [0, 5587], "*", color=CR, ms=10, label="[CA] p.105 zero / export peak (text)")
 if a.full: x.plot(r[s], sm(c["PFR"])[s], color=CM, lw=1.0, alpha=0.5, label="Model: AC tie PFR (0.2 s mean)")
-x.plot(r[s], sm(c["PFR"] + 1000.0 * c["MHV"])[s], color=CM, lw=1.4, label="Model: net AC + HVDC (HVDC 1,000 MW export x MHV)")
+x.plot(r[s], sm(c["PFR"] + hvdc_mw(t, c))[s], color=CM, lw=1.4, label="Model: net AC + HVDC (HVDC = model law V^2/VF^2 x MHV)")
 if a.full: x.plot([79.62], [-3807], "*", color=CR, ms=10, label="[CA] p.105 net import peak 3,807 MW (text)")
 if a.full: x.plot([79.62], [-4609], "v", color=CR, ms=10, label="[CA] AC import peak 12:33:19.62")
 x.set_ylabel("France exchange [MW]"); x.set_xlabel("report time [s after 12:32:00]")
@@ -167,7 +168,7 @@ if a.score:   # S32 sec 30 (claude-mac): report-error metrics of this run, one l
         i = np.flatnonzero((fm < lv) & (r > 76)); M[f"f{lv:g}"] = r[i[0]] - rt if len(i) else np.nan
     i = np.flatnonzero((c["BRKFR"] > 0.5) & (r > 76)) if "BRKFR" in c else []; M["brk"] = r[i[0]] - 81.40 if len(i) else np.nan
     for x_ in (78, 79, 80, 81): M[f"lg{x_}"] = np.interp(x_, r, loss) - np.interp(x_, F37["t_sim_s"], F37["cum_imbalance_MW"])
-    ex = sm(c["PFR"] + 1000.0 * c["MHV"]); m = (F491["t_sim_s"] >= 76) & (F491["t_sim_s"] <= 81.4) & np.isfinite(F491["P_pmu_MW"])
+    ex = sm(c["PFR"] + hvdc_mw(t, c)); m = (F491["t_sim_s"] >= 76) & (F491["t_sim_s"] <= 81.4) & np.isfinite(F491["P_pmu_MW"])
     M["exr"] = np.nan if not m.any() else np.sqrt(np.mean((np.interp(F491["t_sim_s"][m], r, ex) - F491["P_pmu_MW"][m]) ** 2))
     # border pole slips (S32 sec 30): AMC = angle MAD - CEW [deg] wraps through +-180 at each slip; report: exchange zero 80.26,
     # export peak 5,587 MW at 80.52 ([CA] p.105) = slip 1; ties open 81.40 (slip 2). sl1 / sl2 = model slip times (absolute r).

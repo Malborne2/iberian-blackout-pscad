@@ -24,6 +24,7 @@ import argparse, csv, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load, WORK
+from hvdc_model import hvdc_mw
 ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--t0", type=float, default=12.0)
 ap.add_argument("--at", type=float, nargs="+", default=[76.5, 77.0, 77.5, 78.0, 78.5, 79.0, 79.25, 79.5, 79.75, 80.0, 80.25, 80.5])
 A = ap.parse_args()
@@ -81,13 +82,7 @@ for run in A.runs:
     # HVDC (S33 sec 20 fix): build_v2.py makes it R = 160 ohm x VF_CAT^2 / MHV, VF = meter (20 ms) + realpole (20 ms) clamped
     # 0.5..1.5, so P = 1000 x V^2 / VF^2 x MHV: constant 1,000 MW down to 0.5 pu, then 4,000 x V^2; blocked by MHV at r 83.96,
     # not at BRKFR. (Before: 1000 x (V/V0)^2 x (1 - BRKFR), which understated it during the slip.) |V| = sqrt(va^2+vb^2+vc^2)
-    vpu = np.sqrt(sum(c[f"V_CAT[{k}]"] ** 2 for k in (1, 2, 3))) / 400.0
-    a_ = (t[1] - t[0]) / (0.02 + t[1] - t[0]); vm = vpu.copy()
-    for _ in range(2):
-        y = vm.copy()
-        for j in range(1, len(y)): y[j] = y[j - 1] + a_ * (vm[j] - y[j - 1])
-        vm = y
-    hv = S(1000.0 * vpu ** 2 / np.clip(vm, 0.5, 1.5) ** 2 * c["MHV"])
+    hv = S(hvdc_mw(t, c))
     netx = S(c["PFR"]) + hv
     f = np.median(np.array([c[i + ":Wspd"] for i, _ in syn]), axis=0) / (2 * np.pi)
     d0 = lambda y, x: np.interp(x, r, y) - np.interp(R0, r, y)
