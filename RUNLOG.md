@@ -992,6 +992,16 @@ Next offline: a reduced border-voltage (FR / N / CAT reactive balance) model fit
 - The v25 tuning batch (`stagec_v25cg2_tune.txt`) was revised. All six runs keep W1's relays and vary the zone aggregates:
   - T1-T5: agg2 / agg3 dV 35/34.68, 34/33.68, 33/32.68, 32/31.68 and 30/29.68;
   - T6: 32 / 31.68 with agg3 Tt 0.5.
+- **01:21 v24c gate FAIL; v24r accepted by hand; v25r restarted (decision rule of sec 27):**
+  - v24ca vs v18a: worst 1.24 kV;
+  - v24cb1 vs v18b1: about 1 kV to r 40, then still growing at r 50-55: WAN +1.88, MAD +2.40, BAD +2.67, GRA +3.81 kV;
+  - v24r's offset stops growing at about +1.2 kV after r 30.
+
+  So the roughly 1 kV level offset is the cold-settle spread of any rebuild, and the breaker blocks add a growing drift. The breaker
+  route (v25c) is dropped.
+  - `gate_v24r.ok` was written by hand (with this reason), and `jobs_cmV_r.txt` was relaunched.
+  - The v25 tuning queue was killed (it waited on v25cg2b) and repointed to v25r: `jobs_cmT25.txt`, `stagec_v25rg2_tune.txt`,
+    waiting on v25rg2b.snp and `end OV` in jobs_cmV_r.log.
 
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
