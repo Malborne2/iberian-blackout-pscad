@@ -16863,3 +16863,31 @@ post-separation issues?
   The report slip (~80.3) needs 37-38 (outside the validated 32-36 band).
 - **Q batch** (jobs_s33q.txt, stagec_v26q.txt, CPUs 0-5, 12:18): v26g0660 + PICK rvt, aggregates q1 35, q2 36, q3 37, q4 38 (Tt3 0.7),
   q5 36 / 0.5, q6 37 / 0.5. Question: does a later slip (37-38) and the refit relays change the post-separation collapse?
+
+### 8. Q rounds 1-2 on v26g0660, v26g0608, round 3 (2026-12-08 13:04-13:47, agent: claude-mac)
+- **Round 1** (q1-q6, PICK rvt refit on v26g0660c): the refit raised R4-R11 by 5-9 kV (the held-max guard on 0660c's spiky path).
+  Badajoz 4a / 4b trip 77.10 / 76.95, the rest 0.6-1.5 s late. Slip 82.6-83.8, BRKFR 84.1-84.3 (q1 35, q5 36 / 0.5), none in q2-q4 / q6.
+  Catalonia in step in all six; the frequency now falls too slowly. Offline order kept (lower dV earlier), absolute times 2.5 s late
+  because the relays changed.
+- **Round 2** (q7-q12, rvt refit on v26q1c, 4-8 kV lower for R5-R11; score_s33q.txt / sc_s33q.txt):
+
+  | Run | Aggregates | Slip | BRKFR - 81.40 | f49.5 / 49 / 48 (model - report s) | Fig 3-7b rms 78-80 / 80-81.4 / 81.4-83.7 | Catalonia |
+  |---|---|---|---|---|---|---|
+  | q8 | 36 / 0.7 | 80.53 | +0.44 | -0.19 / +0.37 / +0.58 | 2.6 / 15.0 / 43.8 | in step |
+  | q7 | 35 / 0.7 | 80.46 | +0.70 | -0.23 / +0.64 / +0.99 | 1.9 / 19.8 / 45.9 | in step |
+  | q9 | 37 / 0.7 | 80.71 | +0.79 | +0.04 / +0.70 / +1.08 | 2.4 / 13.9 / 44.8 | in step |
+  | q10 | 36 / 0.5 | 80.14 | +0.35 | -0.37 / +0.11 / - | 4.9 / 10.2 / 19.2 | slips |
+  | q11 | 33 / 0.7 | 79.95 | +0.20 | -0.46 / +1.59 / - | 8.4 / 16.0 / 36.4 | slips |
+  | q12 | 30 / 0.7 | 79.52 | -0.61 | -1.07 / -0.63 / - | 6.2 / 25.9 / 42.6 | slips |
+  | W1 (ref) | | 80.52 | +0.49 | -0.21 / +0.41 / +0.51 | 7.1 / 12.1 / 51.7 | in step |
+
+  **q8 is the best run so far**: W1's timing with Fig 3-7b r 78-80 rms 2.6 kV (W1 7.1), r 81.4-83.7 43.8 (W1 51.7), frequency on
+  Fig 1-10 through r 83.5, import ramp and export swing (3.3 GW, report 4.4) on time. But its chain has Granada at 65.88. Not made
+  the baseline: the Granada-correct chain v26g0608 is being tuned (round 3). Remaining failure in all: Carmona 480-500 kV after
+  separation (report 455-462). q10 (36 / 0.5) has the best exchange and post-separation Carmona but Catalonia slips: Tt3 0.5 vs 0.7
+  is the switch between the two.
+- **v26g0608** (Granada 1.0608, relays held): Granada 57.12 (report 57.22), no named relay before r 76.4, Fig 1-8 fine. PICKR refit
+  on its untripped stage C: R4-R11 within 0.1-0.5 s of Table 3-3; Badajoz 4a / 4b 77.13 / 77.23 (report 76.44 / 76.82): their local
+  voltage is higher just after r 76 than at the report time on this path, so no threshold gives the report time.
+- **Round 3** (jobs_s33q3.txt, stagec_v26r.txt, CPUs 0-6, 13:46): v26g0608 + PICKR rvt, aggregates r1 35, r2 36, r3 37 (Tt3 0.7),
+  r4 36 / 0.5, r5 35 / 0.5, r6 36 / 0.6, r7 37 / 0.5.
