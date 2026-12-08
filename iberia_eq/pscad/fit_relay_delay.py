@@ -4,6 +4,7 @@
 # first trip is at t_rep (no earlier run above Vt1 lasting Td) with the largest margin to an early trip.
 import os,re,sys,numpy as np
 sys.path.insert(0,"iberia_eq/pscad"); from legacy_out import load
+# work MUST be the build of <run> itself: RES_Plant channel numbering differs between builds (S33 sec 18)
 run,pref,work=sys.argv[1:4]; MARG=float(os.environ.get("MARG","0.0005"))
 REP={"R2_Badajoz4a":76.443,"R3_Badajoz4b":76.82,"R4_Badajoz5b1":77.52,"R6_Sevilla":77.78,"R5_Segovia":77.94,"R7_BadajozTS3":78.36,"R8_Caceres":78.41,"R9_Cadiz":78.68,"R10_Malaga":78.846,"R11_Cuenca":78.951}
 bf=os.path.join(work,"v2.gf81_x86"); mp=open(os.path.join(bf,"v2.map"),encoding="latin-1").read()
