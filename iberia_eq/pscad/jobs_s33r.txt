@@ -1,0 +1,8 @@
+# S33 sec 7 (claude-mac): B2 rerun on the Granada fit (1.0605 -> r 56.71, 1.0620 -> 59.43: 1.0608 -> ~57.2) with the named relays
+# R2-R11 held (+0.05 pu on the build Vt1) in B2 and C: in every chain that tripped Granada by r 63 the build relays tripped at
+# r 73.4-75.6 (report 76.44+). C then gives an untripped r 76-84.5 record for relay_report_thr (exact), PICK tag r (no T batch:
+# s33_pickr.hold; aggregates pre-ranked offline first). Restarts from v26g0600b1.snp (r 55, B1 identical in all chains).
+# Run from C:\PSCAD_work\claude-main\repo with PSCAD_RUNROOT / RUNS / WORK = C:\PSCAD_work\claude-main.
+H0608 | 1 | - | python iberia_eq/pscad/stage_variant.py --base v26g0600 --from b2 --through --name v26g0608 --cpu {cpu} --set "RES_Plant|Sbase=394.44|Vt1=1.0608" --set "SyncUnit|P0=1692.0|PSSK=0" --set "RES_Plant|Sbase=646.67|Vt1=1.1366" --set "RES_Plant|Sbase=161.11|Vt1=1.1459" --set "RES_Plant|Sbase=131.11|Vt1=1.1566" --set "RES_Plant|Sbase=130.0|Vt1=1.1087" --set "RES_Plant|Sbase=611.11|Vt1=1.1418" --set "RES_Plant|Sbase=120.0|Vt1=1.1684" --set "RES_Plant|Sbase=87.22|Vt1=1.1593" --set "RES_Plant|Sbase=170.0|Vt1=1.1478" --set "RES_Plant|Sbase=171.11|Vt1=1.1641" --set "RES_Plant|Sbase=588.89|Vt1=1.1539"
+A0608 | 0 | job:H0608 | python iberia_eq/pscad/cascade_events.py v26g0608c --tw 1 --prefix v26g0608b,v26g0600b1 > iberia_eq/pscad/ce_v26g0608c.txt; python iberia_eq/pscad/report_overlay.py v26g0608c --tw 1 --xlim 0 85 --zoom 70 --prefix v26g0608b,v26g0600b1 --score iberia_eq/pscad/score_s33g.txt > /dev/null; python iberia_eq/pscad/slip_check.py v26g0608c --to 84.4 >> iberia_eq/pscad/sc_s33g.txt
+PICKR | 0 | job:A0608 | python iberia_eq/pscad/s33_pick.py --runs v26g0608 --wait --tag r > iberia_eq/pscad/s33_pickr.txt 2>&1

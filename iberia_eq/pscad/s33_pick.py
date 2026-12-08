@@ -11,6 +11,7 @@ import argparse, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--runs", nargs="*", default=[f"v26g{v}" for v in ("0600", "0620", "0640", "0660", "0680", "0700")])
 ap.add_argument("--wait", nargs="*", default=["v26g0605"], help="S33 sec 5 (claude-mac): extra chains from another queue; wait up to 3 h for their ce file")
+ap.add_argument("--tag", default="", help="S33 sec 7 (claude-mac): suffix for a second pick (v26<tag>1.., stagec_v26_tune<tag>.txt, s33_pick_base<tag>.txt, s33_pick<tag>.ok)")
 A = ap.parse_args()
 import time
 for w_ in A.wait:                                                # sec 5: v26g0605 runs in queue jobs_s33h.txt (CPU 7, from v26g0600b1.snp)
@@ -42,8 +43,10 @@ AG = [("T1", "35.00", "34.68", "0.7"), ("T2", "34.00", "33.68", "0.7"), ("T3", "
 L = [f"# S33 sec 3 (claude-main): post-separation tuning on {best} (best Granada chain, s33_pick.py). Named-relay thresholds refit on",
      f"# {best}c's own path (relay_report_thr.py); T1-T6 = the aggregate variants of claude-mac's v25 tune batch (S32 sec 30), T7 = D6."]
 for nm, d2, d3, t3 in AG:
-    L.append(f"v26{nm.lower()} | agg1=200:0.2000:2.947 agg2={d2}:0.5500:1.9 agg3={d3}:{t3} pss=1692:0 {rvt[0]}")
-open(os.path.join(HERE, "stagec_v26_tune.txt"), "w", encoding="utf-8").write("\n".join(L) + "\n")
-open(os.path.join(HERE, "s33_pick_base.txt"), "w").write(best)
-open(os.path.join(HERE, "s33_pick.ok"), "w").write(best + "\n")
-print("written stagec_v26_tune.txt:\n" + "\n".join(L))
+    L.append(f"v26{A.tag + nm[1:] if A.tag else nm.lower()} | agg1=200:0.2000:2.947 agg2={d2}:0.5500:1.9 agg3={d3}:{t3} pss=1692:0 {rvt[0]}")
+open(os.path.join(HERE, f"stagec_v26_tune{A.tag}.txt"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+open(os.path.join(HERE, f"s33_pick_base{A.tag}.txt"), "w").write(best)
+if os.path.exists(os.path.join(HERE, f"s33_pick{A.tag}.hold")):   # S33 sec 7 (claude-mac): spec written, T batch held (no .ok)
+    print(f"s33_pick{A.tag}.hold present: no .ok written, T batch not started")
+else: open(os.path.join(HERE, f"s33_pick{A.tag}.ok"), "w").write(best + "\n")
+print(f"written stagec_v26_tune{A.tag}.txt:\n" + "\n".join(L))
