@@ -17101,3 +17101,16 @@ post-separation issues?
   - b1: delays >= 0.3 s; Malaga 1.10, Cuenca 1.12, Sevilla 0.86, Cadiz 0.70.
   - b2: shortest delays.
   - Emergent validation runs b1 / b2 (stagec_v26b.txt, CPU 7, commit 275d304).
+
+### 18. Approach B, first validation failed (fit read the wrong channel map); refit; c1-c4 (2026-12-08 21:15-21:30, agent: claude-mac)
+- **b1, e1-e3:** Badajoz 4b tripped at 76.30, before 4a. After that the cascade left F0's path: Sevilla after r 82, separation after
+  84 or none (e1 BRKFR 84.48; Catalonia slips in b1 / e1). b2 (same fault) is running out on CPU 7.
+- **Cause:** fit_relay_delay.py read v26f0c with v26z3's build map. The RES_Plant channel numbering differs between stage-C builds:
+  VDF at r 76.05, before any trip, is 1.0818 (z3 map) vs 1.0919 (f0 map) for "4b". The same trap as sec 10; fit_relay_delay.py now says
+  the build must be the record's own.
+- **Refit with v26f0's map:** all ten within 0.03 s of Table 3-3 on F0's path.
+  - c1 (delays >= 0.3 s): 4a 1.0885 / 0.42, 4b 1.0952 / 0.30, 5b1 1.1179 / 0.60, Sevilla 1.0883 / 1.10, Segovia 1.0476 / 0.30,
+    TS3 1.1355 / 0.30, Caceres 1.1201 / 0.30, Cadiz 1.1040 / 0.70, Malaga 1.1073 / 1.10, Cuenca 1.1019 / 1.16.
+  - c2: shortest delays.
+  - c3 / c4: c1 + agg2 34.5 / agg3 Tt 0.5.
+  - stagec_v26c.txt, jobs_s33c.txt, CPUs 0-3.
