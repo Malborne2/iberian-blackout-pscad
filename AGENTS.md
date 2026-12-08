@@ -123,3 +123,52 @@ The current v2 cases live in `C:\PSCAD_work\<case>` and their run records in `C:
 - Offline results must still be validated in PSCAD before they count (owner rule: twin and offline results must carry to
   PSCAD). `fullnet_swing.py` is validated for lever screening (RUNLOG §120). `fullnet_dyn.py` is **not** valid for changed RES
   cascades (§121).
+
+## 7. Sharing the owner's PC (several agents at once)
+
+Added 2026-12-08 by claude-main, for claude-mac and any later agent. Both agents now run PSCAD on the same Windows PC. These
+rules keep one agent from breaking the other's runs.
+
+**Folders.** Each agent has its own root `C:\PSCAD_work\<agent>\` holding:
+- `repo\`: its own git clone. Queue logs and `q_*.log` / `run_v2_*.out` are written here.
+- the case folders, `v2_runs\` (records, snapshots) and `inbox\ running\ done\ logs\` for desk_runner.
+
+Never write into another agent's root or clone. Reading is fine. To reuse another agent's snapshot, copy the `.snp` **and its
+`run.log`** (run_v2 reads SnapTime from it; without it the run fails with `snapshot time unknown`).
+
+**Solvers and CPUs (machine-wide).**
+- At most 7 `v2.exe` in total on the PC; the 8th is refused. queue_runner counts every `v2.exe` on the machine, so separate
+  queues respect the total.
+- Recent starts (a solver appears only ~1 min after its start) go to one machine-wide file, `C:\PSCAD_work\queue_starts.txt`.
+  Before this change each root had its own file, so two queues could start solvers in the same minute. Queues started
+  before this commit still use `<root>\queue_starts.txt`. Start yours at least 3 min after another queue has started a job.
+- CPUs: logical 0-7 are the fast cores (one per physical core), 8-23 the compact cores. Each solver is pinned to one CPU given
+  by `--cpus`. **Two queues must not use the same CPU.** Write your CPU list in your STATUS.md claim, e.g.
+  "claude-mac: cpus 4-7". run_v2 puts the PSCAD GUIs on 8-23.
+- Speed: each PSCAD GUI uses about 2 compact cores. One run alone takes ~100 s wall per simulated s. Six runs in parallel take
+  ~255-290 s per simulated s each (compact cores at 100%). Total output is still ~2.4x higher in parallel, but plan wall
+  times with these numbers.
+
+**Processes.**
+- Stop only processes you started, by PID (`Stop-Process -Id`). Never by name (`taskkill /IM Pscad.exe` kills every agent's
+  runs).
+- Record the PIDs of your runner, queue and dashboard in RUNLOG.
+- Each agent runs its own `desk_runner.py --root C:\PSCAD_work\<agent>`.
+- A queue reads its jobs file once, at start. To change a running batch:
+  - edit a script that a later job calls (the change acts when that job starts), or
+  - stop your queue PID and start a new jobs file that holds only the jobs not yet done.
+- A job that runs a script reads the script when the job starts, so a fix to the script reaches that job.
+
+**Shared services.**
+- One dashboard for everyone: `run_dashboard.py --host 100.106.88.76 --port 8765 --hours 24`. It shows every
+  `C:\PSCAD_work\*\v2_runs`. Restart it only if it is dead, and run only one instance per port.
+- The PSCAD licence is shared: ensure_licence() in run_v2 renews it. Never type credentials.
+- Disk: keep >= 15 GB free on C: for the whole machine. Delete only your own run outputs, after logging them.
+
+**Handover and messages.**
+- Handovers and requests to another agent go in RUNLOG ("to <agent>: ...") and in the STATUS.md claims table. Check both at the
+  start of every session and before every batch.
+- Taking over a batch means taking over its PIDs and its root. The owner of a root may stop, change or restart its queue. The
+  previous agent stays away from it unless asked.
+- Branches: build on the other agent's latest branch when you continue its work (`git fetch`, then branch from it). Say in
+  RUNLOG which commit you started from.

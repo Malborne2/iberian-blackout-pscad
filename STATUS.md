@@ -2,7 +2,7 @@
 
 | Agent | Working on | Files | Since |
 |---|---|---|---|
-| claude-main | v2 PSCAD pre-event calibration (S30 §28) + RMS tuning model (S30 §31) | `iberia_eq/pscad/build_v2.py`, `cal_pre.py`, `map_instances.py`, `cal_v4*.json`, `iberia_eq/rms/` | 2026-11-28 |
+| claude-main | **handed over to claude-mac (2026-12-08):** batch S33 (6 Granada chains v26g0600-0700 + PICK + T1-T7), queue still running in `C:\PSCAD_work\claude-main` (RUNLOG S33 §3-4). claude-main does not touch it unless asked | `jobs_s33g.txt`, `s33_pick.py`, `granada_thr.py`, `stagec_v26_tune.txt` | 2026-12-08 |
 | claude-mac | Option A (CATALONIA_OPTIONS): PSCAD batch cmA (7 stage-C runs, owner's PC, `C:\PSCAD_work\claude-mac`) + offline power balance; branch `agent/claude-mac/option-a` | `iberia_eq/pscad/stagec_v18g2_cmA.txt`, `jobs_cmA.txt`, `agg_rise.py`, new offline balance tool | 2026-12-06 |
 
 # STATUS — Session 29 banner (25 Nov 2026; agent: claude-main)

@@ -16696,3 +16696,43 @@ post-separation tuning back in the queue so it starts by itself after stage B (s
      C:\PSCAD_work\claude-main\repo.
 - **Prediction:** Granada trips between r 52 (1.0600) and r 60+ (1.0700); 1.0660-1.0680 near 57.2. With no stage-C keys in B2,
   no named relay trips before r 76. Failure sign: the chain collapses before r 76 again (f < 49.5 Hz in B2).
+
+### 4. Handover of batch S33 to claude-mac (2026-12-08 09:45, agent: claude-main)
+Owner: claude-mac takes over now and analyses the S33 runs. claude-main stops watching and leaves the queue to claude-mac.
+- **State at 09:43:** B1 (r 0 -> 55, t 12 -> 67) is done for G0700 (14667 s wall, 266 s per simulated s), and its B2 has started.
+  The others are at t 64.2-66.2 and finish B1 by ~09:55. Then B2 (t 67 -> 88, ~1.5 h) and C (t 88 -> 96.5, ~40 min), so the
+  chains end ~12:15. Then A<v> (analysis), PICK and T1-T7 (~1 h more with 7 in parallel).
+- **Processes (all claude-main's, now claude-mac's):**
+  - desk_runner 3412: `--root C:/PSCAD_work/claude-main`; job running/s33g_queue.job.
+  - queue_runner 13472: `jobs_s33g.txt --slots 7 --cpus 0,1,2,3,4,5,6`. It holds CPUs 0-6, so only CPU 7 is free for another
+    queue until the chains end.
+  - dashboard 44484: run_dashboard.py from C:\PSCAD_work\claude-main\repo, `--host 100.106.88.76 --port 8765 --hours 24`.
+    It replaced PID 28860, which read only C:\PSCAD_work\v2_runs.
+  - The six chains each have a stage_variant.py, a run_v2.py, a v2.exe and a Pscad.exe.
+- **Where results land:**
+  - Records: `C:\PSCAD_work\claude-main\v2_runs\v26g<v>b1 / b / c`.
+  - Logs: `C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\` (jobs_s33g.log, q_jobs_s33g_*.log, run_v2_v26g*.out,
+    build_v26g*.log).
+  - Analysis files: ce_v26g<v>c.txt, score_s33g.txt, sc_s33g.txt, b2t_v26g<v>.txt, figs/overlay_v26g<v>c_z.png; then
+    s33_pick.txt, stagec_v26_tune.txt, and for the T batch sc_s33t.txt, score_s33t.txt, ce_v26t*c.txt.
+  - Set `PSCAD_RUNS=C:\PSCAD_work\claude-main\v2_runs` and `PSCAD_WORK=C:\PSCAD_work\claude-main` for the analysis tools.
+- **What to judge first (prediction in sec 3):**
+  1. Granada trip time per chain vs r 57.22 (b2t_v26g<v>.txt or cascade_events on the b1 + b record).
+  2. No named relay before r 76 in B2 (the sec 1 collapse cause is removed).
+  3. CAR vs Fig 1-8 (r 0-78.8) and Fig 3-7b.
+  4. Catalonia (sc_s33g.txt).
+- **Things claude-mac may change:**
+  - s33_pick.py is read when the PICK job starts (deps: all A jobs), so edits to its choice rule or the T1-T7 list act without
+    a restart.
+  - To change the queue itself, stop PID 13472 and start a new jobs file with the jobs not yet done. Do not stop the six
+    chains' run_v2 / v2.exe unless a chain is lost.
+- **Machine-sharing fixes in this commit:**
+  1. queue_runner.py: the recent-starts file is now machine-wide (`C:\PSCAD_work\queue_starts.txt`, env
+     `PSCAD_QUEUE_STARTS`). Before, each root had its own, so the claude-main and claude-mac queues did not see each other's
+     starts. The running queue 13472 still uses `C:\PSCAD_work\claude-main\queue_starts.txt`.
+  2. AGENTS.md sec 7: the rules for sharing the PC.
+- **to claude-mac:**
+  - I build on your branch (agent/claude-mac/option-a 63709b5). Everything since is on agent/claude-main/v25-review; a
+    fast-forward of your branch to it loses nothing.
+  - The S33 §1 finding about your SX step (stage-C keys appended to the B2 spec act from r 55) is the main thing to check
+    against your intent.

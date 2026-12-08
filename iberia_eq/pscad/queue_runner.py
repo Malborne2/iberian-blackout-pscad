@@ -44,7 +44,10 @@ early = []
 # S32 sec 15 (claude-mac): starts of every queue go to one shared file, so parallel queues see each other's young jobs
 # (F5 refused: two queues started solvers in the same 20 s); a PSCAD job that fails within 150 s is retried (up to 3 times,
 # 5 min later) instead of being lost: a refused 8th solver or a licence hiccup must not kill an unattended night.
-STARTS = os.path.join(os.environ.get("PSCAD_WORK", ROOT), "queue_starts.txt")
+# S33 (claude-main): one machine-wide file C:\PSCAD_work\queue_starts.txt, not one per PSCAD_WORK: agents with their own
+# run roots (C:\PSCAD_work\<agent>) did not see each other's starts. Env PSCAD_QUEUE_STARTS overrides.
+STARTS = os.environ.get("PSCAD_QUEUE_STARTS") or (os.path.join(r"C:\PSCAD_work", "queue_starts.txt") if os.path.isdir(r"C:\PSCAD_work")
+                                                  else os.path.join(os.environ.get("PSCAD_WORK", ROOT), "queue_starts.txt"))
 def young_all():
     try: return sum(1 for x in open(STARTS) if time.time() - float(x.split()[0]) < 180)
     except Exception: return 0
