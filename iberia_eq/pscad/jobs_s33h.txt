@@ -1,0 +1,5 @@
+# S33 sec 5 (claude-mac): Granada 1.0605 between the two bracket chains that can hit r 57.22 (B1 VMF 1.0586 at r 55, +0.0008 pu/s:
+# 1.0600 -> ~56.8, 1.0620 -> ~59.5). B1 is identical in all chains (Granada untripped), so it restarts from v26g0600b1.snp (r 55).
+# Run from C:\PSCAD_work\claude-main\repo with PSCAD_RUNROOT / RUNS / WORK = C:\PSCAD_work\claude-main; s33_pick.py waits for ce_v26g0605c.txt.
+H0605 | 1 | - | python iberia_eq/pscad/stage_variant.py --base v26g0600 --from b2 --through --name v26g0605 --cpu {cpu} --set "RES_Plant|Sbase=394.44|Vt1=1.0605" --set "SyncUnit|P0=1692.0|PSSK=0"
+A0605 | 0 | job:H0605 | python iberia_eq/pscad/cascade_events.py v26g0605c --tw 1 --prefix v26g0605b,v26g0600b1 > iberia_eq/pscad/ce_v26g0605c.txt; python iberia_eq/pscad/report_overlay.py v26g0605c --tw 1 --xlim 0 85 --zoom 70 --prefix v26g0605b,v26g0600b1 --score iberia_eq/pscad/score_s33g.txt > /dev/null; python iberia_eq/pscad/slip_check.py v26g0605c --to 84.4 >> iberia_eq/pscad/sc_s33g.txt; python iberia_eq/pscad/b2_trace.py v26g0600b1 v26g0605b --dt 2 > iberia_eq/pscad/b2t_v26g0605.txt

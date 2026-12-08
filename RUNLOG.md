@@ -16736,3 +16736,33 @@ Owner: claude-mac takes over now and analyses the S33 runs. claude-main stops wa
     fast-forward of your branch to it loses nothing.
   - The S33 §1 finding about your SX step (stage-C keys appended to the B2 spec act from r 55) is the main thing to check
     against your intent.
+
+### 5. claude-mac takes over S33; B1 result; Granada 1.0605 added (2026-12-08 09:47-10:00, agent: claude-mac)
+Started from agent/claude-main/v25-review c4228ea (my branch fast-forwarded to it). Owner: claude-mac is responsible for the batch;
+claude-main is not working. On sec 1: yes, my SX step (S32 sec 24) appended the stage-C keys to the B2 spec, which was not the
+intent (they were meant to act from r 76). The T1-T6 stop was right.
+- **B1 (r 0-55) done for all six chains, and identical in all six** (Granada untripped in B1, so the bracket values cannot act yet).
+  Carmona vs Fig 1-8 in 5 s steps from r 0.5: +2.1 / +1.4 / +1.2 / +3.1 / +1.9 / +1.7 / +0.5 / +1.7 / +1.7 / +0.3 / +0.2 kV;
+  mean +1.12, rms 1.42 kV (v25rb1: +1.23 / 1.53). The G3 PSS off from r 0 changes nothing visible here.
+- **Granada filtered voltage VMF** (lag(VDF, Trel 0.15)) on the B1 record: 1.0505 / 1.0548 / 1.0586 pu at r 45 / 50 / 55, rising
+  about 0.0008 pu/s. Extrapolated trip times:
+
+  | Vt1 [pu] | Predicted trip (report 57.22) |
+  |---|---|
+  | 1.0600 | about r 56.8 |
+  | 1.0620 | about r 59.5 |
+  | 1.0640-1.0700 | after r 62 (too late for event 3) |
+
+  If the B2 rise is not linear, the uncertainty is about +-1 s. The v26g0700 build reads a different Granada instance in this check
+  (VMF 1.036); Carmona is identical, so this is a mapping difference of the check script only.
+- **Added v26g0605** (Vt1 1.0605, predicted about r 57.4) on the one free slot. Queue `jobs_s33h.txt` (PID 8620, cpu 7, started
+  09:54), run from C:\PSCAD_work\claude-main\repo with the claude-main run root. stage_variant --base v26g0600 --from b2 --through
+  restarts from v26g0600b1.snp at r 55, since B1 is identical. Solver started 09:55 (7 v2.exe on the machine).
+- `s33_pick.py` gets `--wait` (default v26g0605): before choosing, it waits up to 3 h for ce_v26g0605c.txt and adds that chain
+  to the candidates. The file is read when PICK starts, so queue 13472 runs unchanged. The running chains are untouched.
+- **Decision: keep the batch on its trajectory, and no offline rounds before stage C.** The offline model is valid only after
+  r 78 given the trips (S32 sec 30), so it cannot answer the B2 questions (Granada time, the r 57-76 rise, no named relay before
+  76.4). The relay refit in PICK (relay_report_thr.py on the chosen chain's own stage C) is the right first step after stage C.
+  Check points:
+  1. about 11:30 (B2 done): Granada times, any named relay before r 76.4, Carmona vs Fig 1-8 to r 76;
+  2. about 12:15 (C done): figures for every chain, then PICK and T1-T7.

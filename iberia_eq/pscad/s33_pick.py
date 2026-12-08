@@ -10,7 +10,13 @@ Writes s33_pick_base.txt (the chosen chain, the base for make_stagec --base) and
 import argparse, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--runs", nargs="*", default=[f"v26g{v}" for v in ("0600", "0620", "0640", "0660", "0680", "0700")])
+ap.add_argument("--wait", nargs="*", default=["v26g0605"], help="S33 sec 5 (claude-mac): extra chains from another queue; wait up to 3 h for their ce file")
 A = ap.parse_args()
+import time
+for w_ in A.wait:                                                # sec 5: v26g0605 runs in queue jobs_s33h.txt (CPU 7, from v26g0600b1.snp)
+    f_ = os.path.join(HERE, f"ce_{w_}c.txt"); t0_ = time.time()
+    while not os.path.exists(f_) and time.time() - t0_ < 3 * 3600: time.sleep(60)
+    if w_ not in A.runs: A.runs.append(w_)
 NAMED = ("R2_Badajoz4a", "R3_Badajoz4b", "R4_Badajoz5b1", "R5_Segovia", "R6_Sevilla", "R7_BadajozTS3", "R8_Caceres", "R9_Cadiz", "R10_Malaga", "R11_Cuenca")
 cand = []
 for run in A.runs:

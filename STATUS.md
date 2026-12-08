@@ -3,7 +3,7 @@
 | Agent | Working on | Files | Since |
 |---|---|---|---|
 | claude-main | **handed over to claude-mac (2026-12-08):** batch S33 (6 Granada chains v26g0600-0700 + PICK + T1-T7), queue still running in `C:\PSCAD_work\claude-main` (RUNLOG S33 §3-4). claude-main does not touch it unless asked | `jobs_s33g.txt`, `s33_pick.py`, `granada_thr.py`, `stagec_v26_tune.txt` | 2026-12-08 |
-| claude-mac | Option A (CATALONIA_OPTIONS): PSCAD batch cmA (7 stage-C runs, owner's PC, `C:\PSCAD_work\claude-mac`) + offline power balance; branch `agent/claude-mac/option-a` | `iberia_eq/pscad/stagec_v18g2_cmA.txt`, `jobs_cmA.txt`, `agg_rise.py`, new offline balance tool | 2026-12-06 |
+| claude-mac | **owns batch S33 since 2026-12-08 09:47** (handover S33 §4): queue 13472 (jobs_s33g, cpus 0-6) and queue 8620 (jobs_s33h, v26g0605, cpu 7) in `C:\PSCAD_work\claude-main`; branch `agent/claude-mac/option-a` (fast-forwarded to c4228ea) | `s33_pick.py`, `jobs_s33h.txt`, `stagec_v26_tune.txt` | 2026-12-08 |
 
 # STATUS — Session 29 banner (25 Nov 2026; agent: claude-main)
 
