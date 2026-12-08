@@ -16766,3 +16766,63 @@ intent (they were meant to act from r 76). The T1-T6 stop was right.
   Check points:
   1. about 11:30 (B2 done): Granada times, any named relay before r 76.4, Carmona vs Fig 1-8 to r 76;
   2. about 12:15 (C done): figures for every chain, then PICK and T1-T7.
+
+### 6. Offline model: closed-loop zone aggregates, T6 changed, the r 76-78 drift (2026-12-08 10:00-10:55, agent: claude-mac)
+Owner: improve the offline model with the data we have, aggregates first, then the drift, then check on v26.
+- **Aggregate logic** (RES_Plant.f):
+  - stage 1 trips on VMF = lag(VDF, Trel) > Vt1 for Tt1; stages 2 / 3 trip on VDF > Vt2 / Vt3 for Tt2 / Tt3 (resetting on-delays,
+    latched);
+  - STGSH = Share1 (1 - T1) + Share2 (1 - T2) + Share3 (1 - T3) multiplies the plant's current reference, and STGSH is recorded.
+
+  Run open-loop on the recorded VDF with each case's own Main.f values, this logic reproduces every recorded STGSH drop of U1, U2
+  and W1 within 0.01-0.1 s (`aggopen.py` check). The logic is exact.
+- **fullnet_swing `aggcl=1, as=n`** (env AGG_SPECS: `case:<build folder>` or make_stagec agg keys with AGG_PRE = build log):
+  - per aggregate, VDF_model = model |V| - base-replay |V| + recorded VDF (RELAY_BASE, as the named relays);
+  - the stage logic as above;
+  - current = recorded current x model share / recorded STGSH (held per unit of share while the record is fully tripped);
+  - filter and timers initialised from the record's own last 10 s before the start. Without this, W1's stage 3, crossed at
+    r 77.61, tripped 0.4 s late from a start at r 78.
+  - Stage trips are printed and dumped (atrip_<zone>_<stage>).
+- **Fix to the closed-loop named relays:** a relay that the record trips before the start now stays tripped. Before, a start at
+  r 78 re-tripped the Badajoz relays at 80-83.
+- **Validation from U1's record** (start r 78, named relays as recorded, U2 / U5 / U6 differ from U1 only in the aggregates;
+  `aggval2.sh`). The model slips 1.11 s early on U1 itself (b0 82.61 vs 83.72); with that offset removed:
+
+  | Run | Predicted / PSCAD slip |
+  |---|---|
+  | U1 | 83.63 / 83.78 |
+  | U5 | 83.48 / 83.38 |
+  | U6 | 81.85 / 82.28 |
+  | U2 | 82.39 / 80.60 |
+
+  The first aggregate trips match within 0.2 s (U1, U5) and 0.4 s (U6). U2 fails: the build's own aggregates trip stage 1 on
+  VMF, 1.4 s late in the model. **So the closed-loop aggregates are valid for dV in about 32-36 with stage 1 parked (agg1 200),
+  which is the T1-T7 family; they are not valid for the build-default aggregates.**
+- **Pre-ranking T1-T7 on W1's record** (start r 78, AGG_PRE build_v23.log; identity k7 = plain replay 80.19 vs 80.20; offset
+  +0.27 s). Bias-corrected slip, with W1 PSCAD at 80.47 and the report about 80.3:
+
+  | Aggregates (agg2 / agg3 dV, Tt3) | Predicted slip |
+  |---|---|
+  | 36 / 35.68, 0.7 (T7) | 80.46 |
+  | 36 / 35.68, 0.5 | 80.22 |
+  | 35 (T1) | 80.13 |
+  | 34 (T2) | 80.06 |
+  | 33 (T3) | 79.99 |
+  | 32 (T4) | 79.91 |
+  | 34 / 0.5 | 79.92 |
+  | 32 / 0.5 (old T6) | 79.74 |
+  | 30 (T5) | 79.74 |
+  | 28 | 79.65 |
+
+  The ranking is monotonic in dV. On a W1-like path only 36 / 0.5 and 35 land near the report; the v26 path differs (relays refit
+  on the correct rise), so the T range is kept wide. **T6 changed to 36 / 35.68 Tt3 0.5** (s33_pick.py; PICK reads it at start).
+- **The r 76-78 drift** (U4, plain replay from r 76.1 slips 80.00 against 80.80 from r 78 and 81.16 in PSCAD; `drift.py`):
+  - CE speed ran high (CEW +36 mHz at r 78): the CE loss offset is taken from one noisy start sample (+-0.003 pu x 50 GVA). New
+    option `cefb` (CE speed held to the record, Pm += cefb (w_rec - w)): CEW +19 mHz at r 78, slip 80.17 (+0.17 s only).
+  - What remains is the Iberian balance. At r 78 the model's Iberian synchronous units deliver 9,375 MW against 8,950 recorded,
+    after a +1..+4 kV voltage overshoot at r 78 (from -2..-6 kV at r 77). They fall behind (-19..-23 mHz at r 79), and CAT / N
+    collapse early (-23 / -15 kV at r 79). **Not fixed**: the RES current and load voltage response from r 76.4 is the next place
+    to look. Closed-loop relays with cefb still rank W1 < W2 < W4 < W5 < U4 against PSCAD's W1 < W5 < W4 < U4 (W2 dies), and the
+    identity relays trip 0.17-0.5 s late (frozen-record hold before the trip).
+  - **Relay thresholds are therefore fitted open-loop on the PSCAD record (relay_report_thr.py, as PICK does), not ranked
+    offline.**
