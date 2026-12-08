@@ -16954,3 +16954,23 @@ post-separation issues?
   time switch, and the sec 400-410 analysis ties it to the post-separation overvoltage (Q held, not V). To replace with a
   deviation-dependent gain. Open gaps: lost generation 3.6 vs 4.7 GW (recheck inertia too), relay burst, Carmona after separation,
   krt.
+
+### 12. Round 5 results; round 6 (2026-12-08 15:45-15:55, agent: claude-mac)
+- **Round 5** (v26u1-u7 on v26g0608; logs in score_s33q.txt / sc_s33q.txt / ce_v26u*c.txt):
+  - **u7** (Sevilla = Cadiz 1.0965, aggregates 36 / 0.6) is the best: the r6 relay burst (77.13-77.45) is gone. R2-R11 trip at 4a 76.70,
+    4b 76.84, 5b1 77.14, Sevilla / Cadiz 77.31, TS3 77.51, Caceres 77.55, Segovia 77.67, Malaga 77.70, Cuenca 78.07 (report 76.44-78.95):
+    order close, the later relays 0.3-1.1 s early. BRKFR 81.35 (report 81.40), f<49.5 / 49 / 48 -0.71 / -0.18 / +0.11 s, ra / rb / rc
+    6.1 / 14.2 / 43.9 kV, exr 1709 MW, slip 79.92, Catalonia in step. Lost generation now steps up with the relays, but still caps at
+    3.6 GW by ~r 78.1 (report 4.7 GW by 79.6). Not yet proposed as the new baseline (r6 stays in BASELINE_stagec.txt).
+  - u1, u3-u6 (Sevilla 1.0975-1.0985): Sevilla trips at 78.68-78.89, separation late (BRKFR 82.88-83.47). u2 (36 / 0.7, 1.0985, rerun
+    on CPU 7 after two PSCAD launch hangs): Segovia 78.19, Malaga 78.20, Caceres 78.28, TS3 78.41, Sevilla / Cadiz 78.92, Cuenca 80.05,
+    BRKFR 83.44 (late).
+  - The Sevilla / Cadiz bus VMF is very sensitive to the earlier trips: on the u7 path it rises steadily (1.0972 at 77.3, 1.1134 at 78.0,
+    1.1172 at 78.4) instead of peaking at 1.0991 as on the round-4 path. The prefix refit on v26u7c (`relay_report_thr.py --prefix
+    v26g0608b`) gives F: Cadiz 1.1171, Sevilla 1.1091, Malaga 1.1314, TS3 1.1524, 5b1 1.1323, 4b 1.0919, 4a 1.0893, Cuenca 1.1195 (just
+    under its r 78.4 peak 1.1201; the plain fit 1.1202 trips at 81.77), Caceres 1.1396, Segovia 1.0627. Badajoz 4a cannot reach 76.44
+    on this path (earliest 76.83 at its fitted threshold; u7 has it at 76.70).
+- **Round 6** (stagec_v26w.txt, jobs_s33q6.txt, CPUs 0-5, 15:50; commit 0153d9c), all with aggregates 36 / 0.6 on v26g0608:
+  - w1: H = half-way u7 -> F (damped, after rounds 1-2 overshot with full refits); w2: F.
+  - Carmona after separation (gap 3) and krt realism (gap 4): `krt=100:2.34` (w3 on H, w5 on u7) and `krt=1:2.34` (= no Q-hold boost;
+    w4 on H, w6 on u7) instead of the baseline x 400 switched in at r 76.
