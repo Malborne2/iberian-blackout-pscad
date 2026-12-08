@@ -122,6 +122,43 @@ def relay_params(n):
                     if abs(P[k]["Sb"] - float(sb_)) < 0.01: P[k][f_] = float(x_)
     return P
 RTRIP = {}
+# S33 sec 6 (claude-mac): closed-loop zone aggregates (key aggcl=1; as=n picks the n-th spec of env AGG_SPECS, ';'-separated; a spec is
+# either "case:<build folder>" (that case's Main.f values: Vt1-3 / Tt1-3 / Share1-3) or "agg1=dV:share:Tt agg2=dV:share:Tt agg3=dV:Tt"
+# as make_stagec.py (dV over the pre-event V from env AGG_PRE, a build log with "aggregate Sbase X at BUS: pre V")). As RES_Plant.f:
+# stage 1 = VMF (lag Trel) > Vt1 for Tt1, stages 2 / 3 = VDF > Vt2 / Vt3 for Tt2 / Tt3 (resetting on-delays, latched); the plant
+# current is the recorded one x (model remaining share) / (recorded STGSH), held per unit of share while the record is fully tripped.
+def _agg_from(fs_txt, mp_txt):
+    o_ = []
+    for x_ in re.findall(r'Path="Main.0..(RES_Plant.\d+.):', mp_txt):
+        if x_ not in o_: o_.append(x_)
+    out_ = {}
+    for i_, v_ in zip(o_, [[x.strip() for x in a_.split(",")] for a_ in re.findall(r"CALL RES_PlantDyn.(.*?).\s*\n", fs_txt, flags=re.S)]):
+        if float(v_[20]) >= 2: out_[v_[2][2:]] = {"Sb": float(v_[3]), "Vt": [float(v_[14]), float(v_[16]), float(v_[18])],
+                                                  "Tt": [float(v_[15]), float(v_[17]), float(v_[19])],
+                                                  "sh": [float(v_[21]), float(v_[22]), float(v_[23])], "Trel": float(v_[28])}
+    return out_
+APAR = _agg_from(_fs, _mp)
+ASPECS = [None] + [x.strip() for x in os.environ.get("AGG_SPECS", "").split(";") if x.strip()]
+def agg_params(n):
+    P = {k: {kk: (list(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()} for k, v in APAR.items()}
+    if not n or not ASPECS[n]: return P
+    sp = ASPECS[n]
+    if sp.startswith("case:"):
+        bf_ = os.path.join(sp[5:], "v2.gf81_x86")
+        Q = _agg_from(re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf_, "Main.f"), encoding="latin-1").read()), open(os.path.join(bf_, "v2.map"), encoding="latin-1").read())
+        for k in P:
+            if k in Q: P[k].update({q: Q[k][q] for q in ("Vt", "Tt", "sh")})
+        return P
+    blog_ = open(os.environ["AGG_PRE"], encoding="utf-8", errors="replace").read()
+    PRE_ = {float(m.group(1)): float(m.group(3)) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog_)}
+    K = dict(x.split("=", 1) for x in sp.split())
+    d1, s1, t1 = (float(x) for x in K["agg1"].split(":")); d2, s2, t2 = (float(x) for x in K["agg2"].split(":")); d3, t3 = (float(x) for x in K["agg3"].split(":"))
+    for k in P:
+        pre = next((v for sb_, v in PRE_.items() if abs(sb_ - P[k]["Sb"]) < 0.01), None)
+        if pre is None: continue
+        P[k].update(Vt=[(pre + d1) / 400, (pre + d2) / 400, (pre + d3) / 400], Tt=[t1, t2, t3], sh=[s1, s2, max(0.0, 1 - s1 - s2)])
+    return P
+ATRIP = {}
 RBASE = np.load(os.environ["RELAY_BASE"]) if os.environ.get("RELAY_BASE") else None   # sec 18: the model's own replay (same D, xd)
 BSPR = {}
 RTB = {1: ("ARA",), 2: ("ARA", "VAL"), 3: ("ARA", "VAL", "CYL"), 4: ("VAL",)}   # rtr / rset: RES plant buses tripped                                        # Ebro / Duero pump motors
@@ -157,6 +194,8 @@ def sim(var):
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
     avref = {}
     RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
+    AP = agg_params(int(var.get("as", 0))) if var.get("aggcl") else {}; ast_ = {k: {"vmf": None, "tm": [0.0] * 3, "tr": [None] * 3, "iu": None} for k in AP}
+    ATRIP.clear()
     LOSS3.clear(); last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     # S32 sec 28 (claude-mac): lfsh 1 = LFDD follows the MODEL frequency: M_ES / M_PT taken at the record time where the record's
     # running-minimum Iberian median frequency first reaches the model's (load shedding is frequency-triggered, so a variant that
@@ -238,6 +277,22 @@ def sim(var):
                 if var.get("bfrac") is not None and var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]:
                     I = I + var["bfrac"] * (Irec - I)            # bfrac: share of the burst step kept
             else: I = Irec
+            if rnm in ast_ and vmod:                                 # S33 sec 6: closed-loop zone aggregate
+                st_ = ast_[rnm]; P_ = AP[rnm]; t_ = S.r[kk]; dtr = S.r[kk + 1] - S.r[kk]; bn_ = S.NB.get(b, b.replace("-", "_"))
+                if RBASE is not None and ("mod_" + b) in RBASE.files:
+                    vdf = abs(vmod[b]) - np.interp(t_, RBASE["t"], RBASE["mod_" + b]) / VB + S.ch(ri + ":VDF", kk)
+                else: vdf = abs(vmod[b]) + S.ch(ri + ":VDF", kk) - abs(S.ph(bn_, t_))
+                st_["vmf"] = vdf if st_["vmf"] is None else st_["vmf"] + (vdf - st_["vmf"]) * dtr / max(P_["Trel"], dtr)
+                for q_, x_ in enumerate((st_["vmf"], vdf, vdf)):
+                    if st_["tr"][q_] is None:
+                        st_["tm"][q_] = st_["tm"][q_] + dtr if x_ > P_["Vt"][q_] else 0.0
+                        if st_["tm"][q_] >= P_["Tt"][q_] - 1e-9: st_["tr"][q_] = t_
+                smod = sum(sh * (1.0 if tr is None else 0.0) for sh, tr in zip(P_["sh"], st_["tr"]))
+                srec = S.ch(ri + ":STGSH", kk) if (ri + ":STGSH") in S.c else 1.0
+                rot = np.exp(1j * np.angle(vmod[b]))
+                if srec > 0.05: st_["iu"] = I / srec / rot
+                I = (st_["iu"] if st_["iu"] is not None else 0.0) * smod * rot
+                ATRIP[rnm] = list(st_["tr"])
             if var.get("resp") and vmod and abs(vmod[b]) > 1e-3:  # sec 29: RES as P / Q control (PSCAD RES_Plant): the recorded S at the
                 vr_ = abs(V2) if sh_ else abs(Vm[b])            # model voltage, current scaled by V(record) / V(model), capped at
                 I = I * min(vr_ / abs(vmod[b]), var.get("rescap", 1.2))   # rescap x its recorded value (default 1.2)
@@ -359,12 +414,14 @@ DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD
 for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
     DUMP = {} if os.environ.get("FULLNET_DUMP") else None
     out, Z = sim(var); T, fm = fmad(out)
+    if ATRIP: print(f"{nm}: aggregates model stage trips 1/2/3: " + "; ".join(f"{k} " + "/".join(("%.2f" % x) if x else "-" for x in v) for k, v in sorted(ATRIP.items())))
     if RTRIP: print(f"{nm}: named relays model / record / report: " + "; ".join(f"{k.split('_')[1]} {('%.2f' % v) if v else '-'}/{RTREC[k]:.2f}/{REPT[k]:.2f}" for k, v in sorted(RTRIP.items(), key=lambda kv: REPT[kv[0]])))
     if DUMP is not None:                                          # model and recorded |V| per bus -> <FULLNET_DUMP>_<variant>.npz
         tt = np.array(DUMP.pop("_t")); rec = {f"rec_{b}": np.array([rec_V(b, x) for x in tt]) for b in DBUS if S.NB.get(b, b.replace("-", "_")) in S.Q}
         np.savez(f"{os.environ['FULLNET_DUMP']}_{nm}.npz", t=tt, **{f"mod_{b}": np.array(v) for b, v in DUMP.items()}, **rec,
                  f_t=T, f_mad=fm, rec_f_t=S.fbus("MAD", A.x0, A.to)[0], rec_f=S.fbus("MAD", A.x0, A.to)[1], **{f"trip_{k}": (v if v else np.nan) for k, v in RTRIP.items()},
-                 **{f"rectrip_{k}": (v if v else np.nan) for k, v in RTREC.items()})   # sec 18: frequency and relay trips
+                 **{f"rectrip_{k}": (v if v else np.nan) for k, v in RTREC.items()},
+                 **{f"atrip_{k}_{q + 1}": (x if x else np.nan) for k, v in ATRIP.items() for q, x in enumerate(v)})   # sec 18: frequency and relay trips
     IBU = [i for i, b in UB.items() if b not in CATB + ("CEW", "CEE", "Morocco term") and not b.startswith("PS-")]
     fib = np.array([np.nanmedian([o[1].get(i, np.nan) for i in IBU]) for o in out])   # median speed of the other Iberian units
     dg = np.array([o[1].get(G2, np.nan) for o in out]) - fib
