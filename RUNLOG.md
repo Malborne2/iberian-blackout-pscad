@@ -17025,3 +17025,20 @@ post-separation issues?
   - y5: Cadiz, Malaga 1/2 step, Cuenca F.
   - y6 / y7: y2 / y3 with agg2 Tt 2.2.
   - power_balance.py now runs in every job (pb_<run>.txt).
+
+### 15. Round 8 results; sequential late-relay refit; round 9 (2026-12-08 17:55-18:05, agent: claude-mac)
+- **Round 8** (v26y1-y7, pb_v26y*c.txt now in logs_s33/). The early relays (R2-R8) are unchanged from u7 and stay on time in all runs.
+  Cadiz on its own threshold (1.1171) trips at 78.84-79.37 (report 78.68); Malaga at 79.0-79.5 (78.85); Cuenca 82.3-84.3 (78.95).
+  - y4 (TS3 / Caceres 1/2 step): R2-R8 at 76.70 / 76.84 / 77.14 / 77.31 / 77.75 / 78.23 / 78.28. Table 3-3: 76.44 / 76.82 / 77.52 /
+    77.78 / 77.94 / 78.41 / 78.36, all within 0.5 s.
+  - Lost-generation pace matches the report on y4: swing deficit 1935 / 2390 MW at r 78 / 78.5 (report 1853 / 2645; u7 2638 / 3556).
+    Gap 1 is closed in timing while the relays are on time.
+  - Separation is late, because the trailing relays are late: BRKFR 82.2 (y1, y2, y5, y6), 82.7 (y4), 83.3-83.4 (y3, y7).
+  - f < 49.5 is within 0.2 s in y3 / y4 / y6 / y7 (-0.03 / +0.19 / -0.08 / +0.18). f < 49 is 0.5-2.7 s late.
+  - y2 slips Catalonia. Ranked: y6, y4, y5, y1, y2, y3, y7. None beats u7 on separation / f49 / f48. y4 / y6 are better on relay times
+    and loss pace.
+- **Round 9** (stagec_v26z.txt, jobs_s33q9.txt, CPUs 0-6, 17:55): prefix refit (relay_report_thr --prefix v26g0608b) of Cadiz /
+  Malaga / Cuenca only, on each round-8 path:
+  - y3 path: refit trip times 78.72 / 78.84 / 78.92, exact.
+  - y4 / y6 paths: Malaga / Cuenca can reach only 79.2-82.7. The earlier Cadiz trip should pull them in.
+  - Runs: z1 = y4 + refit, z2 = y6 + refit, z3 = y3 + refit; z4 / z5 = y4 / y3 + Cadiz only; z6 / z7 = z1 / z3 with agg2 Tt 2.2.
