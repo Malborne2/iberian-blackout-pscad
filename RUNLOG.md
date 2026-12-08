@@ -17201,3 +17201,17 @@ iberia_eq/pscad/s33_pick.py`. Never `git stash -u` or `git clean` (AGENTS sec 7)
 - Fig 3-15: the AC ties fall to 0 MW at 12:33:21; "the HVDC continued exporting energy from Spain to France until 12:33:24", then
   dropped to zero after the Santa Llogaia voltage collapse. So the link is a constant-power export through both slips (802 MW at the
   import peak is the only reported dip), and our V^2 resistor (123-310 MW at r 80.5-81) is the modelling error, not the report.
+
+### 20. Correction to sec 19: the HVDC is (almost) constant power in the model; my V^2 numbers came from the analysis tool (2026-12-08 23:10, agent: claude-mac)
+- build_v2.py makes the HVDC an exponential branch with alpha 0: R = 160 ohm x VF_CAT^2 / MHV, VF = bus meter (20 ms) + realpole
+  (20 ms) clamped 0.5..1.5. So P = 1,000 x V^2 / VF^2 x MHV: constant 1,000 MW down to V 0.5 pu, 4,000 x V^2 below; blocked by MHV
+  at r 83.96 (as the report).
+- power_balance.py (and tie_flows.py) assumed 1,000 x (V / V0)^2 and power_balance also zeroed it at BRKFR. Sec 19's 779 / 612 / 494
+  / 308 / 153 / 123 MW were that tool's numbers, **not the model's**.
+- Model HVDC in v26c4c, recomputed from V_CAT and MHV (pc_copies/hv_check.py): 992 / 986 / 976 / 959 / 897 MW at r 79.0 / 79.5 /
+  80.0 / 80.25 / 80.5; 606 / 470 MW at r 80.75 / 81.0 (V_CAT 0.39 / 0.34 < clamp); 908-1,018 at 81.25-81.5; 840-1,230 MW after
+  separation (VF lag overshoot); mean 942 MW over r 79-83.9. V_CAT < 0.5 pu for 22 % of r 79-83.9.
+- Real VSC (2 x 1,000 MW, current-limited): 1,000 MW down to 0.5 pu, then ~2,000 x V (800 MW at 0.4). Model shortfall vs that:
+  ~150-250 MW for ~0.5 s at r 80.75-81.0, ~ +200 MW overshoot after r 82; report has 802 MW at the import peak, model ~985.
+  Frequency effect ~0.02-0.05 Hz, not ~20 % of the 0.7 Hz gap. **The slow / shallow slip is the AC back-swing** (sec 19 cause 2).
+- Fixed: power_balance.py now uses the build law (V^2 / VF^2 x MHV). tie_flows.py still prints the old V^2 law (to fix).

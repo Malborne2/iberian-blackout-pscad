@@ -10,7 +10,7 @@ Changes from r 76.2 (20-sample means), MW, + = more supply to Iberia:
   gov       Iberian units' mechanical power change (TMECH x Sbase; governors + scheduled trips)
   pump      pump load shed: PumpUnit electrical POUT change (less pumping = + supply; tripped motors -> 0). Before S33 sec 16
             this column was the motors' mechanical load TMECH (constant), so it read 0 while the pumps were shed
-  impFR     net import from France (-(PFR + HVDC), HVDC = 1000 x (V_CAT / V_CAT(76))^2 as tie_flows.py)
+  impFR     net import from France (-(PFR + HVDC), HVDC = 1000 x V^2 / VF^2 x MHV, the build_v2.py law)
   impMA     import from Morocco: Morocco unit POUT change while the tie is closed; +750 after BRKMA (the export stops)
   load      what the Iberian load + losses took extra = RESlost-free balance residual:
             load = inert + gov + pump + impFR + impMA - RESlost   (consumption change; + = consumes more)
@@ -78,10 +78,16 @@ for run in A.runs:
     # output; the pre-event export ES -> MA is 750 MW (Fig 2-22 target met by the v2 load flow), so after BRKMA opens the
     # import change is +750 (the export stops)
     Pmor = S(sum(c[i + ":POUT"] * sb for i, sb in mor)); brk = S(c["BRKMA"]) > 0.5
-    # HVDC: a resistor at CAT drawing 1000 MW x (V/V0)^2; |V| from the instantaneous phase voltages (va^2+vb^2+vc^2 is
-    # constant for a balanced set), then smoothed
-    vk = S(np.sqrt(sum(c[f"V_CAT[{k}]"] ** 2 for k in (1, 2, 3))))
-    hv = 1000.0 * (vk / np.interp(R0, r, vk)) ** 2 * (1 - S(c["BRKFR"]))
+    # HVDC (S33 sec 20 fix): build_v2.py makes it R = 160 ohm x VF_CAT^2 / MHV, VF = meter (20 ms) + realpole (20 ms) clamped
+    # 0.5..1.5, so P = 1000 x V^2 / VF^2 x MHV: constant 1,000 MW down to 0.5 pu, then 4,000 x V^2; blocked by MHV at r 83.96,
+    # not at BRKFR. (Before: 1000 x (V/V0)^2 x (1 - BRKFR), which understated it during the slip.) |V| = sqrt(va^2+vb^2+vc^2)
+    vpu = np.sqrt(sum(c[f"V_CAT[{k}]"] ** 2 for k in (1, 2, 3))) / 400.0
+    a_ = (t[1] - t[0]) / (0.02 + t[1] - t[0]); vm = vpu.copy()
+    for _ in range(2):
+        y = vm.copy()
+        for j in range(1, len(y)): y[j] = y[j - 1] + a_ * (vm[j] - y[j - 1])
+        vm = y
+    hv = S(1000.0 * vpu ** 2 / np.clip(vm, 0.5, 1.5) ** 2 * c["MHV"])
     netx = S(c["PFR"]) + hv
     f = np.median(np.array([c[i + ":Wspd"] for i, _ in syn]), axis=0) / (2 * np.pi)
     d0 = lambda y, x: np.interp(x, r, y) - np.interp(R0, r, y)
