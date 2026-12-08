@@ -17070,3 +17070,34 @@ post-separation issues?
   report - 76. A fitting tool only. z3 already reaches almost the same relay times emergently, so B is now mainly a check.
 - **Next:** offline aggregate screen on v26z3c (aggv26.sh: agg2 dV 30-36 kV, agg3 Tt 0.5-0.7), then a PSCAD batch on z3's relays
   with the best aggregate settings.
+
+### 17. Pump shedding check, F0 forced-path run, diagnostic batch D, approach B fit (2026-12-08 20:10-20:50, agent: claude-mac)
+- **Pump shedding is modelled** (7 PumpUnit motors, under-frequency stages 49.8-49.3 Hz): z3 sheds 0.68 / 2.89 / 3.71 GW by r 79 / 80 /
+  80.5, r6 1.00 / 3.62 / 4.12 GW. The report ledger has ~4 GW by r 80.8. power_balance.py's "pump" column read 0: it was the motors'
+  constant mechanical load, and the shedding sat in "inert". Fixed (a49d3d1), totals unchanged.
+- **Not modelled after r 79.5:** the 165 MW combined-cycle trip (r 80.10, cause not given) and the 1.07 GW Portuguese DSO-side
+  distributed generation (r 81.0, a report estimate). PV / wind after r 79.5 comes only from the zone aggregates and the rooftop band
+  (voltage-driven). UFLS 49.0-48.4 Hz and pumps are modelled.
+- **Correction to sec 16:** slip_check's "CE slip" is another criterion. By the overlay score, z3's first slip is at 80.52 (report:
+  exchange zero 80.26, export peak 80.52), on time. Its second slip is at 82.97 and BRKFR at 83.43, late (report 81.40).
+- **F0** (v26f0c, forced fitting tool, never a result: all ten relays at Table 3-3 times):
+  - First slip 80.86, second slip 81.99, BRKFR 82.25 (+0.85 s); f -> 49.5 / 49 / 48 +0.25 / +0.78 / +0.94 s.
+  - Fig 3-7b RMS 4.1 / 9.3 / 42.9 kV (r6 4.8 / 16.8 / 38.4); exr 2074.
+  - Swing deficit 1.50 / 2.63 / 3.17 / 3.87 / 4.06 / 3.44 GW at r 78 / 78.5 / 79 / 79.5 / 80 / 80.5 (report 1.85 / 2.65 / 3.77 / 4.19
+    / 3.19 / 3.64). It is 0.3-0.6 GW short over r 79-79.5, where the ledger has ~1.6 GW of PV / wind steps (78.95-79.41). F0's aggregates
+    trip later, 2.2 GW at r 80.0-80.5.
+  - With exact report relay times the model is only ~0.4-0.5 s late at the first slip. Most of z3's 2 s came from 4a-TS3 tripping
+    0.2-0.5 s early. During the slip, voltages dip 5-20 % (CAT 0.42, N 0.77 of their r 80 value).
+- **Diagnostic batch D** (z3 relays, lower aggregate thresholds, stagec_v26d.txt): none beats r6.
+  - d1 (agg2 35, agg3 34.68 / 0.7), d2 (34 / 33.68 / 0.7), d3 (agg3 Tt 0.5): the RES loss after r 79.5 returns (7.4-7.8 GW by r 80.5)
+    and BRKFR moves to 82.00-82.39. But the earlier aggregate trips move Cadiz / Malaga late (78.9-79.4), Cuenca never trips, and
+    Catalonia slips.
+  - d4 (agg2 35 only) = z3. d5 (agg3 34.68 only): BRKFR 83.24. d6 (agg2 34.5): BRKFR 82.61, Catalonia in step.
+  - In every run, including r6, the balance residual (load + losses) falls by 1.7-4.4 GW during the slip, r 80.5-81. In runs where the
+    voltage dips at the slip, it is 3-4.4 GW; in r6, where the voltage swings 5-14 % high, 1.7-2.1 GW. The frequency then falls less.
+    Next check: the load voltage law (P exponent 0.8, low-voltage clamp 0.5) against what the report implies.
+- **Approach B fit** (new fit_relay_delay.py): threshold + stage-1 delay per relay on F0's path (VMF from v26g0608b, on-delay
+  simulated on the record). All ten trip within 0.03 s of Table 3-3.
+  - b1: delays >= 0.3 s; Malaga 1.10, Cuenca 1.12, Sevilla 0.86, Cadiz 0.70.
+  - b2: shortest delays.
+  - Emergent validation runs b1 / b2 (stagec_v26b.txt, CPU 7, commit 275d304).
