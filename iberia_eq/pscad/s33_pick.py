@@ -35,8 +35,10 @@ o = subprocess.run([sys.executable, os.path.join(HERE, "relay_report_thr.py"), f
 print(o.stdout[-2500:], o.stderr[-800:])
 rvt = [l for l in o.stdout.splitlines() if l.startswith("rvt=")]
 if not rvt: sys.exit("relay_report_thr gave no rvt")
+# S33 sec 6 (claude-mac): T6 32 / 31.68 Tt3 0.5 -> 36 / 35.68 Tt3 0.5. Offline closed-loop aggregates on W1 (fullnet_swing aggcl) put
+# the old T6 on the same border slip as T5 (79.74 each, bias-corrected) and 36 / 0.5 at 80.22, between T7 (80.46) and T1 (80.13).
 AG = [("T1", "35.00", "34.68", "0.7"), ("T2", "34.00", "33.68", "0.7"), ("T3", "33.00", "32.68", "0.7"), ("T4", "32.00", "31.68", "0.7"),
-      ("T5", "30.00", "29.68", "0.7"), ("T6", "32.00", "31.68", "0.5"), ("T7", "36.00", "35.68", "0.7")]
+      ("T5", "30.00", "29.68", "0.7"), ("T6", "36.00", "35.68", "0.5"), ("T7", "36.00", "35.68", "0.7")]
 L = [f"# S33 sec 3 (claude-main): post-separation tuning on {best} (best Granada chain, s33_pick.py). Named-relay thresholds refit on",
      f"# {best}c's own path (relay_report_thr.py); T1-T6 = the aggregate variants of claude-mac's v25 tune batch (S32 sec 30), T7 = D6."]
 for nm, d2, d3, t3 in AG:
