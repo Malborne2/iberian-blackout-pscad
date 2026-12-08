@@ -971,6 +971,27 @@ Next offline: a reduced border-voltage (FR / N / CAT reactive balance) model fit
     - the predicted slip order (U4 first) is the reverse of PSCAD's (U4 last), and W2's cascade death is not seen.
     **It cannot rank relay-threshold variants.** The model drifts between r 78.5 and 80 once it is run from r 76. The cmX predictions
     from this run (rX1-rX6 slip 80.06-80.56) are logged but not trusted.
+- **cmX result** (00:44-00:57; `score_cmX.txt`, `sc_cmX_X*.txt`, `p80_cmX_X*.txt`, `rs_cmX_check.txt`). Catalonia stays in step in all six
+  runs, and all six separate later than W1 (BRKFR 81.89):
+
+  | Run | f | BRKFR | f < 49.5 / 49 / 48 | Notes |
+  |---|---|---|---|---|
+  | X1 | 0.15 | 82.87 | 80.40 / 82.00 / 83.45 | |
+  | X2 | 0.20 | 82.84 | | |
+  | X3 | 0.30 | 82.74 | 80.22 / 82.67 / 83.60 | best of the batch |
+  | X4 | 0.35 | 83.46 | | |
+  | X5 | W1 + late group 0.55 | 84.18 | | |
+  | X6 | W1 + late group 0.70 | 84.05 | | |
+
+  - **The pre-registered surface failed.** It predicted BRKFR +0.2-0.75 s; the runs came in at +1.3 to +2.8 s. Both f 0.20 and 0.30
+    miss by about 1 s while 0.25 (W1) hits, so W1 is a narrow sweet spot: the separation time is not a smooth function of the relay
+    thresholds. Relay-threshold tuning is closed as a lever, and W1 stays the accepted state.
+  - X3's figure: the exchange first swings 0.6 s late and with a smaller amplitude (+3.4 against +4.4 GW). The frequency holds about
+    49.5 Hz over r 80-81.3 where the report falls to 48.5 Hz. Above r 81.5 Carmona runs to 480-500 kV (the overvoltage that dsoshed
+    targets).
+- The v25 tuning batch (`stagec_v25cg2_tune.txt`) was revised. All six runs keep W1's relays and vary the zone aggregates:
+  - T1-T5: agg2 / agg3 dV 35/34.68, 34/33.68, 33/32.68, 32/31.68 and 30/29.68;
+  - T6: 32 / 31.68 with agg3 Tt 0.5.
 
 ## Session 30 — 2026-11-25 — agent: claude-main (Windows, PSCAD): v2 PSCAD build, step 1 — AVR bench (change A)
 
