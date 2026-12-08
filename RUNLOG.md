@@ -16642,3 +16642,25 @@ Fig 3-7b r 70-83.7; the old Fig 1-10 tail / bias / 3.9 kV offset rejected), sec 
      split B2 / C).
   3. Refit the named-relay thresholds on v25's own r 55-76 path (relay_report_thr.py). The lowered W1 values were a fix for
      v23's slow rise and should move back toward the Table 3-3 voltages now that the rise is right.
+
+### 2. T1-T6 stopped; how to tune the early relays (2026-12-08, agent: claude-main)
+- Owner: stop T1-T6. Stopped by PID: the queue runner (34208, jobs_cmT25.txt), the six make_stagec / stage_variant / run_v2
+  drivers, the six v2.exe solvers (v25rg2_T1..T6) and the six orphaned PSCAD automation instances those drivers had launched.
+  0 v2.exe and 0 Pscad.exe left. The T runs' folders and partial records are left in place.
+- **Tool validity for relay tuning before r 76-79:**
+  - Twin (rms): valid before the loss of synchronism. But its 400 kV path differs from PSCAD by 2-4 kV (S32 sec 20 / 23), and
+    a named relay's trip time moves ~0.5-1 s per kV on the slow rise. Good for direction and sensitivity, not for absolute
+    thresholds.
+  - fullnet_swing / fullnet_dyn closed-loop relays: drift once run from r 76 and cannot rank threshold variants (S32 sec 30,
+    S31 sec 121).
+  - Open-loop fit on a PSCAD record (relay_report_thr.py) is exact for the **first** relay to trip: no trip time changes the
+    path before the first trip. Each later relay needs the path with the earlier ones at their report times, so it is
+    approximate and is checked in PSCAD.
+- **Recommended sequence** (PSCAD only from snapshots, values only, snap_gate checked):
+  1. Granada: estimate the B1 threshold offline from the Granada plant's VMF on v25rb1 / v25rg2b so that it trips at r 57.22.
+     Then `stage_variant.py --base v25r --from b1 --through` (r 0 -> 76 from v25ra.snp, ~2.5 h), 2-3 Granada values in parallel.
+     Stage B2 must keep the build's relay / aggregate settings (no --extra-file stage-C keys).
+  2. On that clean r 55-76 record: relay_report_thr.py for the named relays. Badajoz 4a first; it is exact.
+  3. Short stage-C1 runs (r 76 -> 80 from the new r 76 snapshot, ~15 min, 7 in parallel), 2-3 rounds, on the remaining relay
+     thresholds and then the aggregates. Score with cascade_events (Table 3-3 times) and res_budget (Fig 3-7a).
+  4. Full stage C (r 76 -> 84.5) on the best values: Catalonia (slip_check), Fig 3-7b, separation timing.
