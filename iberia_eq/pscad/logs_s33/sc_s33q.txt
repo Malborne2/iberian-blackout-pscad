@@ -22,3 +22,16 @@ v26s4c             f<49.5/49/48  82.63  84.11    -   | CE slip  84.11 | G2/G3 vs
 v26s5c             f<49.5/49/48  81.75  83.46    -   | CE slip  83.21 | G2/G3 vs G1 max    48/   23 deg -> CATALONIA IN STEP
 v26s2c             f<49.5/49/48  84.28    -      -   | CE slip    -   | G2/G3 vs G1 max    36/   24 deg -> CATALONIA IN STEP
 v26s1c             f<49.5/49/48  82.54  83.21    -   | CE slip  82.94 | G2/G3 vs G1 max   740/  369 deg -> Catalonia slips
+v26u1c             f<49.5/49/48  81.40  82.40  83.73 | CE slip  82.15 | G2/G3 vs G1 max    43/   27 deg -> CATALONIA IN STEP
+v26u7c             f<49.5/49/48  79.50  80.40  82.14 | CE slip  80.60 | G2/G3 vs G1 max    62/   25 deg -> CATALONIA IN STEP
+v26u3c             f<49.5/49/48  81.29  82.28  83.61 | CE slip  82.09 | G2/G3 vs G1 max    42/   27 deg -> CATALONIA IN STEP
+v26u4c             f<49.5/49/48  81.25  82.48  84.16 | CE slip  82.16 | G2/G3 vs G1 max    51/   26 deg -> CATALONIA IN STEP
+v26u5c             f<49.5/49/48  80.80  82.02  83.27 | CE slip  81.84 | G2/G3 vs G1 max    46/   23 deg -> CATALONIA IN STEP
+v26u6c             f<49.5/49/48  81.37  82.55  84.23 | CE slip  82.27 | G2/G3 vs G1 max    51/   28 deg -> CATALONIA IN STEP
+v26u2c             f<49.5/49/48  81.22  82.55    -   | CE slip  82.14 | G2/G3 vs G1 max    65/   32 deg -> CATALONIA IN STEP
+v26w5c             f<49.5/49/48  81.44  83.55  84.09 | CE slip  81.61 | G2/G3 vs G1 max    53/   53 deg -> CATALONIA IN STEP
+v26w3c             f<49.5/49/48  81.25  82.09  83.62 | CE slip  81.78 | G2/G3 vs G1 max    37/   34 deg -> CATALONIA IN STEP
+v26w1c             f<49.5/49/48  81.28  84.02    -   | CE slip  81.92 | G2/G3 vs G1 max    69/   27 deg -> CATALONIA IN STEP
+v26w2c             f<49.5/49/48  82.20  82.83  84.15 | CE slip  82.34 | G2/G3 vs G1 max    71/   25 deg -> CATALONIA IN STEP
+v26w6c             f<49.5/49/48  84.44    -      -   | CE slip    -   | G2/G3 vs G1 max    19/   15 deg -> CATALONIA IN STEP
+v26w4c             f<49.5/49/48    -      -      -   | CE slip    -   | G2/G3 vs G1 max     7/    8 deg -> CATALONIA IN STEP
