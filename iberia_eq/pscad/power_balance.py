@@ -5,10 +5,11 @@ for the report's frequency path (S31 sec 122)?
 usage: python iberia_eq/pscad/power_balance.py <run> [<run> ...] [--at 76.5 77 ... ] [--t0 12]
 Changes from r 76.2 (20-sample means), MW, + = more supply to Iberia:
   RESlost   RES_Plant P lost ((VD ID + VQ IQ) x Sbase, as res_budget.py)
-  inert     Iberian synchronous units, electrical minus mechanical power change (sum (POUT - TMECH) x Sbase): kinetic energy
-            released; PumpUnit motors are included (their inertia also brakes)
+  inert     Iberian synchronous generators, electrical minus mechanical power change (sum (POUT - TMECH) x Sbase): kinetic
+            energy released (S33 sec 16: pump motors moved to 'pump'; before, pump shedding was hidden in this column)
   gov       Iberian units' mechanical power change (TMECH x Sbase; governors + scheduled trips)
-  pump      pump load shed (PumpUnit POUT change: less pumping = + supply)
+  pump      pump load shed: PumpUnit electrical POUT change (less pumping = + supply; tripped motors -> 0). Before S33 sec 16
+            this column was the motors' mechanical load TMECH (constant), so it read 0 while the pumps were shed
   impFR     net import from France (-(PFR + HVDC), HVDC = 1000 x (V_CAT / V_CAT(76))^2 as tie_flows.py)
   impMA     import from Morocco: Morocco unit POUT change while the tie is closed; +750 after BRKMA (the export stops)
   load      what the Iberian load + losses took extra = RESlost-free balance residual:
@@ -88,7 +89,7 @@ for run in A.runs:
     print("        r     | RESlost  inert   gov  pump  impFR  impMA |  load | f      | inert+gov per GW lost")
     for x in A.at:
         if x > r[-1]: continue
-        rl = -d0(P_res, x); inert = d0(Pe_s - Pm_s, x) + d0(Pe_p - Pm_p, x); gov = d0(Pm_s, x); pump = d0(Pm_p, x)
+        rl = -d0(P_res, x); inert = d0(Pe_s - Pm_s, x); gov = d0(Pm_s, x); pump = d0(Pe_p, x)   # S33 sec 16: pumps by electrical P (sum unchanged)
         imp = -d0(netx, x); ima = 750.0 if np.interp(x, r, brk) > 0.5 else d0(Pmor, x); ld = inert + gov + pump + imp + ima - rl
         print(f"        {x:6.2f} | {rl:7.0f} {inert:6.0f} {gov:5.0f} {pump:5.0f} {imp:6.0f} {ima:6.0f} | {ld:5.0f} | {np.interp(x, r, f):6.3f} |"
               f" {(inert + gov) / max(rl, 1) * 1000:6.0f}")
