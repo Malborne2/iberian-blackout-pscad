@@ -1,0 +1,13 @@
+00:03:05 queue iberia_eq/pscad/jobs_cmT25.txt: 13 jobs, 7 slots, cpus 11,12,13,14,15,16
+00:03:06 start WT
+01:24:26 queue iberia_eq/pscad/jobs_cmT25.txt: 13 jobs, 7 slots, cpus 11,12,13,14,15,16
+01:24:27 start WT
+01:25:34 queue iberia_eq/pscad/jobs_cmT25.txt: 13 jobs, 7 slots, cpus 11,12,13,14,15,16
+01:25:34 start WT
+05:10:53 end   WT exit 0 (225 min)
+05:10:54 start T1 cpu 11
+05:10:54 start T2 cpu 12
+05:10:54 start T3 cpu 13
+05:10:54 start T4 cpu 14
+05:10:55 start T5 cpu 15
+05:10:55 start T6 cpu 16

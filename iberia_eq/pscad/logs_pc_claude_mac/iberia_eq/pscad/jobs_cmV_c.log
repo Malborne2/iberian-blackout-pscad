@@ -1,0 +1,20 @@
+19:12:04 queue iberia_eq/pscad/jobs_cmV_c.txt: 8 jobs, 7 slots, cpus 7
+19:12:04 start W
+19:39:34 queue iberia_eq/pscad/jobs_cmV_c.txt: 8 jobs, 7 slots, cpus 7
+19:39:35 start W
+19:54:59 queue iberia_eq/pscad/jobs_cmV_c.txt: 8 jobs, 7 slots, cpus 7
+19:54:59 start W
+21:00:02 queue iberia_eq/pscad/jobs_cmV_c.txt: 8 jobs, 7 slots, cpus 7
+21:00:02 start W
+21:09:31 queue iberia_eq/pscad/jobs_cmV_c.txt: 8 jobs, 7 slots, cpus 7
+21:09:31 start W
+01:21:39 end   W exit 0 (252 min)
+01:21:39 start GT
+01:21:59 end   GT exit 1 (0 min)
+01:21:59 skip  PX: dependencies never met ['iberia_eq/pscad/gate_v24c.ok']
+01:21:59 skip  AX: dependencies never met ['iberia_eq/pscad/prep_v25c.ok']
+01:21:59 skip  BX: dependencies never met ['C:/PSCAD_work/claude-mac/v2_runs/v25ca/v25ca.snp']
+01:21:59 skip  SX: dependencies never met ['C:/PSCAD_work/claude-mac/v2_runs/v25cb1/v25cb1.snp']
+01:21:59 skip  CX: dependencies never met ['iberia_eq/pscad/stageb2_v25c_gra.txt']
+01:21:59 skip  OV: dependencies never met []
+01:21:59 queue finished

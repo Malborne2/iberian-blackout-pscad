@@ -1,0 +1,6 @@
+22:24:08 queue iberia_eq/pscad/jobs_cmF3r.txt: 2 jobs, 7 slots, cpus 3
+22:36:39 start F3r cpu 3
+00:17:26 end   F3r exit 0 (101 min)
+00:17:26 start S3r
+00:17:46 end   S3r exit 0 (0 min)
+00:17:46 queue finished

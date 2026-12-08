@@ -1,0 +1,13 @@
+v18g2b vs v21dg2b: 120 common channels (only in ref 0, only in run 2); r 55.001-76.050
+first departure at r 55.001 (108 channels depart > 0.001); earliest:
+   r   55.001  AMC                          max rel dev 12.3
+   r   55.001  PFR                          max rel dev 4.99
+   r   55.001  PVF_MAD                      max rel dev 1.72
+   r   55.001  PVr_CAT                      max rel dev 114
+   r   55.001  PVr_MAD                      max rel dev 381
+   r   55.001  QFR                          max rel dev 29.3
+   r   55.001  T_R1_Granada                 max rel dev 1
+   r   55.001  V_ARA[1]                     max rel dev 0.98
+   r   55.001  V_ARA[2]                     max rel dev 0.996
+   r   55.001  V_ARA[3]                     max rel dev 0.993
+max relative deviation per group: bus V 3.07, other 1e+06

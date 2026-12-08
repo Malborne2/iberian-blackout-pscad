@@ -1,0 +1,6 @@
+22:53:58 queue iberia_eq/pscad/jobs_cmW7.txt: 2 jobs, 7 slots, cpus 16
+22:53:58 start W7 cpu 16
+23:38:55 end   W7 exit 0 (45 min)
+23:38:55 start P6
+23:39:35 end   P6 exit 0 (1 min)
+23:39:36 queue finished

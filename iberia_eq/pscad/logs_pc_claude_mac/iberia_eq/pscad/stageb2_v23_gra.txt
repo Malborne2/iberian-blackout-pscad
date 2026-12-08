@@ -1,0 +1,4 @@
+# RUNLOG S32 sec 21 (claude-mac): v23 (Carmona case, f6 twin settings) from r 55; Granada from v23b1 (v23_b2_spec.py)
+v23g1 | gra=421.18
+v23g2 | gra=421.58
+v23g3 | gra=421.98

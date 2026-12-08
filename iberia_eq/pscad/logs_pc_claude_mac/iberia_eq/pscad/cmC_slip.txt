@@ -1,0 +1,4 @@
+v21dg2c_cA3c       f<49.5/49/48  76.00  76.00  76.00 | CE slip    -   | G2/G3 vs G1 max 15835/ 4312 deg -> Catalonia slips
+v21dg2c_cA5c       f<49.5/49/48  76.00  76.00  76.00 | CE slip    -   | G2/G3 vs G1 max 15835/ 4312 deg -> Catalonia slips
+v21dg2c_cB0c       f<49.5/49/48  76.00  76.00  76.00 | CE slip    -   | G2/G3 vs G1 max 15835/ 4312 deg -> Catalonia slips
+v21dg2c_cB1c       f<49.5/49/48  76.00  76.00  76.00 | CE slip    -   | G2/G3 vs G1 max 15835/ 4312 deg -> Catalonia slips

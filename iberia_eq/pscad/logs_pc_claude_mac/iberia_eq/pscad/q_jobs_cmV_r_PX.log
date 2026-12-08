@@ -1,0 +1,17 @@
+mode reactor: 15 bus shunts; free 148 x 41 rectangle at grid (309, 9)
+  ARA   Qc   642.0 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  BAD   Qc   313.4 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  CAC   Qc   299.4 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  CAT   Qc  1759.3 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  CYL   Qc    64.5 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  GRA   Qc   299.7 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  MAD   Qc   643.6 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  N     Qc   969.6 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  NW: Qdso +478.0 Mvar not capacitive: skipped
+  PT_N  Qc   135.3 Mvar (M_PT): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  PT_S  Qc  1388.5 Mvar (M_PT): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  SCE   Qc   571.1 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  SE: Qdso +9.9 Mvar not capacitive: skipped
+  VAL   Qc   962.4 Mvar (M_ES): reactor L = 509.3 / Qs H, 5.093e+04 H at M = 1
+  WAN: Qdso +21.6 Mvar not capacitive: skipped
+written C:/PSCAD_work/claude-mac/v6j12csk2r/v2.pscx

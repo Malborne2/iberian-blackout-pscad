@@ -1,0 +1,31 @@
+v26g0600: end r 84.50, Granada 56.4, named before 76.4: ['R2_Badajoz4a', 'R3_Badajoz4b', 'R4_Badajoz5b1', 'R6_Sevilla', 'R7_BadajozTS3', 'R8_Caceres', 'R9_Cadiz']
+v26g0620: end r 84.50, Granada 59.43, named before 76.4: ['R2_Badajoz4a', 'R3_Badajoz4b', 'R4_Badajoz5b1', 'R6_Sevilla', 'R7_BadajozTS3', 'R9_Cadiz']
+v26g0640: end r 84.50, Granada 62.71, named before 76.4: ['R2_Badajoz4a', 'R3_Badajoz4b', 'R4_Badajoz5b1', 'R6_Sevilla', 'R7_BadajozTS3']
+v26g0660: end r 84.50, Granada 65.88, named before 76.4: []
+v26g0680: end r 84.50, Granada 72.8, named before 76.4: ['R2_Badajoz4a', 'R3_Badajoz4b', 'R4_Badajoz5b1']
+v26g0700: end r 84.50, Granada 76.82, named before 76.4: []
+v26g0605: end r 84.50, Granada 56.71, named before 76.4: ['R2_Badajoz4a', 'R3_Badajoz4b', 'R4_Badajoz5b1', 'R6_Sevilla', 'R7_BadajozTS3', 'R8_Caceres', 'R9_Cadiz']
+best chain: v26g0660
+R9_Cadiz       Sb  170.00 Vt1 1.0978 -> 1.1103 (+5.0 kV); trip on record 78.736 (report 78.68, was )
+R6_Sevilla     Sb  611.11 Vt1 1.0918 -> 1.1095 (+7.1 kV); trip on record 77.773 (report 77.78, was )
+R10_Malaga     Sb  171.11 Vt1 1.1141 -> 1.1265 (+4.9 kV); trip on record 78.846 (report 78.846, was )
+R7_BadajozTS3  Sb  120.00 Vt1 1.1184 -> 1.1394 (+8.4 kV); trip on record 78.541 (report 78.36, was )
+R4_Badajoz5b1  Sb  131.11 Vt1 1.1066 -> 1.1286 (+8.8 kV); trip on record 77.518 (report 77.52, was )
+R3_Badajoz4b   Sb  161.11 Vt1 1.0959 -> 1.0893 (-2.7 kV); trip on record 77.034 (report 76.82, was )
+R2_Badajoz4a   Sb  646.67 Vt1 1.0866 -> 1.0881 (+0.6 kV); trip on record 77.046 (report 76.443, was )
+R11_Cuenca     Sb  588.89 Vt1 1.1039 -> 1.1224 (+7.4 kV); trip on record 78.94 (report 78.951, was )
+R8_Caceres     Sb   87.22 Vt1 1.1093 -> 1.1222 (+5.2 kV); trip on record 78.382 (report 78.41, was )
+R5_Segovia     Sb  130.00 Vt1 1.0587 -> 1.0626 (+1.6 kV); trip on record 77.906 (report 77.94, was )
+rvt=170:1.1103,611.11:1.1095,171.11:1.1265,120:1.1394,131.11:1.1286,161.11:1.0893,646.67:1.0881,588.89:1.1224,87.22:1.1222,130:1.0626
+ 
+s33_pick.hold present: no .ok written, T batch not started
+written stagec_v26_tune.txt:
+# S33 sec 3 (claude-main): post-separation tuning on v26g0660 (best Granada chain, s33_pick.py). Named-relay thresholds refit on
+# v26g0660c's own path (relay_report_thr.py); T1-T6 = the aggregate variants of claude-mac's v25 tune batch (S32 sec 30), T7 = D6.
+v26t1 | agg1=200:0.2000:2.947 agg2=35.00:0.5500:1.9 agg3=34.68:0.7 pss=1692:0 rvt=170:1.1103,611.11:1.1095,171.11:1.1265,120:1.1394,131.11:1.1286,161.11:1.0893,646.67:1.0881,588.89:1.1224,87.22:1.1222,130:1.0626
+v26t2 | agg1=200:0.2000:2.947 agg2=34.00:0.5500:1.9 agg3=33.68:0.7 pss=1692:0 rvt=170:1.1103,611.11:1.1095,171.11:1.1265,120:1.1394,131.11:1.1286,161.11:1.0893,646.67:1.0881,588.89:1.1224,87.22:1.1222,130:1.0626
+v26t3 | agg1=200:0.2000:2.947 agg2=33.00:0.5500:1.9 agg3=32.68:0.7 pss=1692:0 rvt=170:1.1103,611.11:1.1095,171.11:1.1265,120:1.1394,131.11:1.1286,161.11:1.0893,646.67:1.0881,588.89:1.1224,87.22:1.1222,130:1.0626
+v26t4 | agg1=200:0.2000:2.947 agg2=32.00:0.5500:1.9 agg3=31.68:0.7 pss=1692:0 rvt=170:1.1103,611.11:1.1095,171.11:1.1265,120:1.1394,131.11:1.1286,161.11:1.0893,646.67:1.0881,588.89:1.1224,87.22:1.1222,130:1.0626
+v26t5 | agg1=200:0.2000:2.947 agg2=30.00:0.5500:1.9 agg3=29.68:0.7 pss=1692:0 rvt=170:1.1103,611.11:1.1095,171.11:1.1265,120:1.1394,131.11:1.1286,161.11:1.0893,646.67:1.0881,588.89:1.1224,87.22:1.1222,130:1.0626
+v26t6 | agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.9 agg3=35.68:0.5 pss=1692:0 rvt=170:1.1103,611.11:1.1095,171.11:1.1265,120:1.1394,131.11:1.1286,161.11:1.0893,646.67:1.0881,588.89:1.1224,87.22:1.1222,130:1.0626
+v26t7 | agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.9 agg3=35.68:0.7 pss=1692:0 rvt=170:1.1103,611.11:1.1095,171.11:1.1265,120:1.1394,131.11:1.1286,161.11:1.0893,646.67:1.0881,588.89:1.1224,87.22:1.1222,130:1.0626

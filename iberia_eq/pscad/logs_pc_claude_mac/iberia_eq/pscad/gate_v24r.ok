@@ -1,0 +1,1 @@
+accepted by hand 2026-12-08 01:30 (claude-mac, RUNLOG S32 sec 30): v24rb1 offset ~+1.2 kV stops growing after r 30 = cold-settle spread; v24c gate failed with a growing drift (GRA +3.81 kV r 50-55), so the reactor route is kept

@@ -1,0 +1,6 @@
+C:\PSCAD_work\claude-mac\repo\iberia_eq\pscad\report_overlay.py:71: RuntimeWarning: Mean of empty slice.
+  vd = c[i + ":VD"][pre].mean(); best = None
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+C:\PSCAD_work\claude-mac\repo\iberia_eq\pscad\report_overlay.py:76: RuntimeWarning: Mean of empty slice.
+  d = abs(VB[b][pre].mean() / 400 - vd)

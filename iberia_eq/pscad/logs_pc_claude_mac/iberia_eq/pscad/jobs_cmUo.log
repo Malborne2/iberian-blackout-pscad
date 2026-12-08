@@ -1,0 +1,10 @@
+21:19:44 queue iberia_eq/pscad/jobs_cmUo.txt: 2 jobs, 7 slots, cpus 16
+21:19:44 start W
+22:15:37 queue iberia_eq/pscad/jobs_cmUo.txt: 3 jobs, 7 slots, cpus 16
+22:15:37 start W
+22:23:42 end   W exit 0 (8 min)
+22:23:42 start SW
+22:24:02 end   SW exit 0 (0 min)
+22:24:02 start OS
+22:41:57 end   OS exit 0 (18 min)
+22:41:57 queue finished

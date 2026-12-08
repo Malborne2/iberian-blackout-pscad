@@ -1,0 +1,23 @@
+05:30:42 variant v26g0660 of v25r from b1 (C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0660', 'SyncUnit|P0=1692.0|PSSK=0']
+05:30:42 set RES_Plant|Sbase=394.44|Vt1=1.0660:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0660'}
+
+05:30:42 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+05:30:42 launched v26g0660b1 (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp --dur 67.05 --snap 67.0
+05:31:19 v26g0660b1 failed (see C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_v2_v26g0660b1.out): v26g0660 stopped
+05:36:27 variant v26g0660 of v25r from b1 (C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0660', 'SyncUnit|P0=1692.0|PSSK=0']
+05:36:27 set RES_Plant|Sbase=394.44|Vt1=1.0660:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0660'}
+
+05:36:27 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+05:36:27 launched v26g0660b1 (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp --dur 67.05 --snap 67.0
+09:46:51 v26g0660b1 done
+09:46:52 launched v26g0660b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0660b1\v26g0660b1.snp --dur 88.05 --snap 88.0
+11:31:56 v26g0660b done
+11:31:56 launched v26g0660c (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0660b\v26g0660b.snp --dur 96.5
+12:05:33 v26g0660c done
+12:05:33 v26g0660: b1 b2 c done

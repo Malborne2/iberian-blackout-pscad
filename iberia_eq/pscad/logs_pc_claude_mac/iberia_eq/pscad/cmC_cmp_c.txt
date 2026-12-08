@@ -1,0 +1,13 @@
+v18g2c vs v21dg2c: 120 common channels (only in ref 0, only in run 2); r 76.001-84.500
+first departure at r 76.001 (110 channels depart > 0.001); earliest:
+   r   76.001  AMC                          max rel dev 0.994
+   r   76.001  BRKFR                        max rel dev 1
+   r   76.001  BRKM1                        max rel dev 1
+   r   76.001  BRKM3                        max rel dev 1
+   r   76.001  BRKMA                        max rel dev 1
+   r   76.001  DR1                          max rel dev 1
+   r   76.001  DR2                          max rel dev 1
+   r   76.001  DRS                          max rel dev 1
+   r   76.001  DS1                          max rel dev 1
+   r   76.001  DS2                          max rel dev 1
+max relative deviation per group: bus V 0.974, other 381

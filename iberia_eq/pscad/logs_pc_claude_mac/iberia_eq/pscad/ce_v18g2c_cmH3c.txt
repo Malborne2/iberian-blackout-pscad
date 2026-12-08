@@ -1,0 +1,13 @@
+    55.02  R1_Granada
+    76.44  R2_Badajoz4a
+    76.82  R3_Badajoz4b
+    77.53  R4_Badajoz5b1
+    77.67  R5_Segovia
+    78.32  R6_Sevilla
+    78.61  R10_Malaga
+    78.65  R8_Caceres
+    79.24  R7_BadajozTS3
+    79.92  R11_Cuenca
+    80.08  R9_Cadiz
+    83.64  BRKFR
+  f < 49.5: 80.81   (report 80.18)

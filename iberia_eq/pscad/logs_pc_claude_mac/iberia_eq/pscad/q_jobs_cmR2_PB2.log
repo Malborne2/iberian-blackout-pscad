@@ -1,0 +1,7 @@
+mode breaker: 5 bus shunts; free 190 x 20 rectangle at grid (309, 9)
+  ARA   CSH 21.5358 -> 17.5766 uF + 1 x 3.9592 uF behind breakers (M_ES <= 0.845)
+  CAT   CSH 40.7395 -> 29.8892 uF + 1 x 10.8503 uF behind breakers (M_ES <= 0.845)
+  N     CSH 24.0987 -> 18.1192 uF + 1 x 5.9795 uF behind breakers (M_ES <= 0.845)
+  PT_S  CSH 26.1320 -> 17.5685 uF + 1 x 8.5635 uF behind breakers (M_PT <= 0.845)
+  VAL   CSH 24.6314 -> 18.6961 uF + 1 x 5.9353 uF behind breakers (M_ES <= 0.845)
+written C:/PSCAD_work/claude-mac/v6j12csb/v2.pscx

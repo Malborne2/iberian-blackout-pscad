@@ -1,0 +1,8 @@
+12:06:38 queue iberia_eq/pscad/jobs_s33r.txt: 3 jobs, 7 slots, cpus 7
+12:06:38 start H0608 cpu 7
+13:41:27 end   H0608 exit 0 (95 min)
+13:41:27 start A0608
+13:42:28 end   A0608 exit 0 (1 min)
+13:42:28 start PICKR
+13:42:48 end   PICKR exit 0 (0 min)
+13:42:48 queue finished

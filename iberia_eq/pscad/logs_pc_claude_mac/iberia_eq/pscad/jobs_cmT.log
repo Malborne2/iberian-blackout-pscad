@@ -1,0 +1,14 @@
+19:35:33 queue iberia_eq/pscad/jobs_cmT.txt: 6 jobs, 7 slots, cpus 11,12
+19:35:34 start T2 cpu 11
+19:35:34 start T4 cpu 12
+20:08:22 end   T4 exit 0 (33 min)
+20:08:23 start O4
+20:08:23 start T6 cpu 12
+20:09:03 end   T2 exit 0 (33 min)
+20:09:03 end   O4 exit 0 (1 min)
+20:09:04 start O2
+20:09:44 end   O2 exit 0 (1 min)
+20:45:35 end   T6 exit 0 (37 min)
+20:45:35 start O6
+20:46:16 end   O6 exit 0 (1 min)
+20:46:16 queue finished

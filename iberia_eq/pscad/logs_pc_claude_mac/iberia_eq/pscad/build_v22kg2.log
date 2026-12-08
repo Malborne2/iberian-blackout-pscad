@@ -1,0 +1,9 @@
+14:03:48 variant v22kg2 of v22k from b2 (C:\PSCAD_work\claude-mac\v2_runs\v22kb1\v22kb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0515']
+14:03:48 set RES_Plant|Sbase=394.44|Vt1=1.0515:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0515'}
+
+14:03:48 launched v22kg2b (attempt 1): --from C:\PSCAD_work\claude-mac\v2_runs\v22kb1\v22kb1.snp --dur 88.05 --snap 88.0
+14:56:40 v22kg2b done
+14:56:40 launched v22kg2c (attempt 1): --from C:\PSCAD_work\claude-mac\v2_runs\v22kg2b\v22kg2b.snp --dur 96.5
+15:16:18 v22kg2c done
+15:16:18 v22kg2: b2 c done

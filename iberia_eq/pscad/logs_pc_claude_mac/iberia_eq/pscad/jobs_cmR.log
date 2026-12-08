@@ -1,0 +1,23 @@
+18:57:40 queue iberia_eq/pscad/jobs_cmR.txt: 6 jobs, 7 slots, cpus 7,8
+18:57:41 start PR
+18:57:41 start PB
+18:58:01 end   PR exit 0 (0 min)
+18:58:01 end   PB exit 0 (0 min)
+18:58:01 start R1 cpu 7
+18:58:01 start B1 cpu 8
+18:59:02 end   B1 exit 1 (1 min)
+18:59:02 retry B1 (1/3) in 5 min: failed within 150 s (refused solver?)
+19:04:06 start B1 cpu 8
+19:04:26 end   B1 exit 1 (0 min)
+19:04:26 retry B1 (2/3) in 5 min: failed within 150 s (refused solver?)
+19:09:30 start B1 cpu 8
+19:09:50 end   B1 exit 1 (0 min)
+19:09:50 retry B1 (3/3) in 5 min: failed within 150 s (refused solver?)
+19:14:54 start B1 cpu 8
+19:15:14 end   B1 exit 1 (0 min)
+19:15:14 start CB
+19:15:34 end   CB exit 1 (0 min)
+21:28:17 end   R1 exit 0 (150 min)
+21:28:17 start CR
+21:28:37 end   CR exit 0 (0 min)
+21:28:37 queue finished

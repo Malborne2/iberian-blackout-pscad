@@ -1,0 +1,17 @@
+mode breaker: 15 bus shunts; free 190 x 41 rectangle at grid (309, 9)
+  ARA   CSH 21.5358 -> 17.5766 uF + 3 x 1.3197 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  BAD   CSH 8.8615 -> 6.9285 uF + 3 x 0.6443 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  CAC   CSH 12.1428 -> 10.2965 uF + 3 x 0.6154 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  CAT   CSH 40.7395 -> 29.8892 uF + 3 x 3.6168 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  CYL   CSH 12.0607 -> 11.6628 uF + 3 x 0.1326 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  GRA   CSH 11.1434 -> 9.2952 uF + 3 x 0.6161 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  MAD   CSH 17.6555 -> 13.6859 uF + 3 x 1.3232 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  N     CSH 24.0987 -> 18.1192 uF + 3 x 1.9932 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  NW: Qdso +478.0 Mvar not capacitive: skipped
+  PT_N  CSH 37.2211 -> 36.3869 uF + 3 x 0.2781 uF behind breakers (M_PT <= 0.948 / 0.845 / 0.742)
+  PT_S  CSH 26.1320 -> 17.5685 uF + 3 x 2.8545 uF behind breakers (M_PT <= 0.948 / 0.845 / 0.742)
+  SCE   CSH 16.4785 -> 12.9564 uF + 3 x 1.1740 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  SE: Qdso +9.9 Mvar not capacitive: skipped
+  VAL   CSH 24.6314 -> 18.6961 uF + 3 x 1.9784 uF behind breakers (M_ES <= 0.948 / 0.845 / 0.742)
+  WAN: Qdso +21.6 Mvar not capacitive: skipped
+written C:/PSCAD_work/claude-mac/v6j12csb/v2.pscx

@@ -1,0 +1,8 @@
+15:06:44 queue iberia_eq/pscad/jobs_s33q5.txt: 7 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+15:06:44 start U1 cpu 0
+15:06:44 start U2 cpu 1
+15:06:44 start U3 cpu 2
+15:06:45 start U4 cpu 3
+15:06:45 start U5 cpu 4
+15:06:45 start U6 cpu 5
+15:06:45 start U7 cpu 6

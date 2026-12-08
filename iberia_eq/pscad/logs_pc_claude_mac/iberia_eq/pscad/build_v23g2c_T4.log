@@ -1,0 +1,64 @@
+19:35:34 variant v23g2c_T4 of v23g2 from c (C:\PSCAD_work\claude-mac\v2_runs\v23g2b\v23g2b.snp); sets: ['RES_Plant|Sbase=170|Vt1=1.1056', 'RES_Plant|Sbase=611.11|Vt1=1.0883', 'RES_Plant|Sbase=171.11|Vt1=1.0989', 'RES_Plant|Sbase=120|Vt1=1.1118', 'RES_Plant|Sbase=131.11|Vt1=1.0905', 'RES_Plant|Sbase=161.11|Vt1=1.0680', 'RES_Plant|Sbase=646.67|Vt1=1.0615', 'RES_Plant|Sbase=588.89|Vt1=1.0863', 'RES_Plant|Sbase=87.22|Vt1=1.0881', 'RES_Plant|Sbase=130|Vt1=1.0312', 'RES_Plant|Sbase=170|Tt1=0.91', 'RES_Plant|Sbase=611.11|Tt1=0.85', 'RES_Plant|Sbase=171.11|Tt1=1.48', 'RES_Plant|Sbase=120|Tt1=0.97', 'RES_Plant|Sbase=131.11|Tt1=0.79', 'RES_Plant|Sbase=161.11|Tt1=0.72', 'RES_Plant|Sbase=646.67|Tt1=0.34', 'RES_Plant|Sbase=588.89|Tt1=1.35', 'RES_Plant|Sbase=87.22|Tt1=1.03', 'RES_Plant|Sbase=130|Tt1=1.14']
+19:35:35 set RES_Plant|Sbase=170|Vt1=1.1056:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1056'}
+
+19:35:35 set RES_Plant|Sbase=611.11|Vt1=1.0883:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.0883'}
+
+19:35:35 set RES_Plant|Sbase=171.11|Vt1=1.0989:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.0989'}
+
+19:35:35 set RES_Plant|Sbase=120|Vt1=1.1118:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1118'}
+
+19:35:35 set RES_Plant|Sbase=131.11|Vt1=1.0905:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.0905'}
+
+19:35:35 set RES_Plant|Sbase=161.11|Vt1=1.0680:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.0680'}
+
+19:35:35 set RES_Plant|Sbase=646.67|Vt1=1.0615:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0615'}
+
+19:35:35 set RES_Plant|Sbase=588.89|Vt1=1.0863:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.0863'}
+
+19:35:35 set RES_Plant|Sbase=87.22|Vt1=1.0881:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.0881'}
+
+19:35:35 set RES_Plant|Sbase=130|Vt1=1.0312:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0312'}
+
+19:35:35 set RES_Plant|Sbase=170|Tt1=0.91:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Tt1': '0.91'}
+
+19:35:36 set RES_Plant|Sbase=611.11|Tt1=0.85:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Tt1': '0.85'}
+
+19:35:36 set RES_Plant|Sbase=171.11|Tt1=1.48:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Tt1': '1.48'}
+
+19:35:36 set RES_Plant|Sbase=120|Tt1=0.97:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Tt1': '0.97'}
+
+19:35:36 set RES_Plant|Sbase=131.11|Tt1=0.79:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Tt1': '0.79'}
+
+19:35:36 set RES_Plant|Sbase=161.11|Tt1=0.72:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Tt1': '0.72'}
+
+19:35:36 set RES_Plant|Sbase=646.67|Tt1=0.34:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Tt1': '0.34'}
+
+19:35:36 set RES_Plant|Sbase=588.89|Tt1=1.35:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Tt1': '1.35'}
+
+19:35:36 set RES_Plant|Sbase=87.22|Tt1=1.03:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Tt1': '1.03'}
+
+19:35:36 set RES_Plant|Sbase=130|Tt1=1.14:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Tt1': '1.14'}
+
+19:35:36 launched v23g2c_T4c (attempt 1): --from C:\PSCAD_work\claude-mac\v2_runs\v23g2b\v23g2b.snp --dur 96.5
+20:08:11 v23g2c_T4c done
+20:08:11 v23g2c_T4: c done

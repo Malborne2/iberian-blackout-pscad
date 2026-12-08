@@ -1,0 +1,10 @@
+13:25:28 queue iberia_eq/pscad/jobs_v23.txt: 4 jobs, 7 slots, cpus 10,11,12
+13:25:28 start W
+16:33:50 end   W exit 0 (188 min)
+16:33:50 start G
+16:34:10 end   G exit 0 (0 min)
+16:34:11 start B2C cpu 10
+19:10:49 end   B2C exit 0 (157 min)
+19:10:50 start OV
+19:12:10 end   OV exit 0 (1 min)
+19:12:10 queue finished

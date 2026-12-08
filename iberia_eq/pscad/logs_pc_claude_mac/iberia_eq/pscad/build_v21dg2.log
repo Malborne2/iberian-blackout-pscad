@@ -1,0 +1,9 @@
+02:20:33 variant v21dg2 of v21d from b2 (C:\PSCAD_work\claude-mac\v2_runs\v21db1\v21db1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0515']
+02:20:33 set RES_Plant|Sbase=394.44|Vt1=1.0515:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0515'}
+
+02:20:33 launched v21dg2b (attempt 1): --from C:\PSCAD_work\claude-mac\v2_runs\v21db1\v21db1.snp --dur 88.05 --snap 88.0
+03:11:25 v21dg2b done
+03:11:25 launched v21dg2c (attempt 1): --from C:\PSCAD_work\claude-mac\v2_runs\v21dg2b\v21dg2b.snp --dur 96.5
+03:27:47 v21dg2c done
+03:27:47 v21dg2: b2 c done

@@ -1,0 +1,13 @@
+v18a vs v24ra: 120 common channels (only in ref 0, only in run 0); r -12.000-0.050
+first departure at r -11.930 (80 channels depart > 0.001); earliest:
+   r  -11.930  V_BAD_TS[1]                  max rel dev 0.204
+   r  -11.930  V_BAD_TS[2]                  max rel dev 0.24
+   r  -11.930  V_BAD_TS[3]                  max rel dev 0.244
+   r  -11.929  V_ARA[1]                     max rel dev 0.0855
+   r  -11.929  V_PT_S[1]                    max rel dev 0.106
+   r  -11.929  V_PT_S[3]                    max rel dev 0.107
+   r  -11.929  V_WAN_TS[1]                  max rel dev 0.156
+   r  -11.929  V_WAN_TS[2]                  max rel dev 0.163
+   r  -11.929  V_WAN_TS[3]                  max rel dev 0.148
+   r  -11.927  V_ARA[3]                     max rel dev 0.0739
+max relative deviation per group: bus V 0.244, other 0.142

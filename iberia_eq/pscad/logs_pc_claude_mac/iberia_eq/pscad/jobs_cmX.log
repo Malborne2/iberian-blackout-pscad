@@ -1,0 +1,26 @@
+00:00:41 queue iberia_eq/pscad/jobs_cmX.txt: 12 jobs, 7 slots, cpus 11,12,13,14,15,16
+00:00:41 start X1 cpu 11
+00:00:42 start X2 cpu 12
+00:00:42 start X3 cpu 13
+00:00:42 start X4 cpu 14
+00:00:42 start X5 cpu 15
+00:00:43 start X6 cpu 16
+00:44:32 end   X6 exit 0 (44 min)
+00:44:32 start P6
+00:44:52 end   P6 exit 0 (0 min)
+00:45:32 end   X1 exit 0 (45 min)
+00:45:33 start P1
+00:46:13 end   P1 exit 0 (1 min)
+00:54:18 end   X3 exit 0 (54 min)
+00:54:18 start P3
+00:54:38 end   X2 exit 0 (54 min)
+00:54:38 end   X5 exit 0 (54 min)
+00:54:38 start P2
+00:54:38 start P5
+00:54:58 end   P3 exit 0 (1 min)
+00:55:18 end   P2 exit 0 (1 min)
+00:55:18 end   P5 exit 0 (1 min)
+00:57:19 end   X4 exit 0 (57 min)
+00:57:20 start P4
+00:57:40 end   P4 exit 0 (0 min)
+00:57:40 queue finished

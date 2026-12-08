@@ -1,0 +1,26 @@
+21:07:40 queue iberia_eq/pscad/jobs_cmU.txt: 12 jobs, 7 slots, cpus 11,12,13,14,15
+21:07:40 start U1 cpu 11
+21:07:40 start U2 cpu 12
+21:07:40 start U3 cpu 13
+21:07:41 start U4 cpu 14
+21:07:41 start U5 cpu 15
+21:49:24 end   U1 exit 0 (42 min)
+21:49:24 start P1
+21:49:25 start U6 cpu 11
+21:50:05 end   P1 exit 0 (1 min)
+21:55:07 end   U2 exit 0 (47 min)
+21:55:07 start P2
+21:55:48 end   P2 exit 0 (1 min)
+21:57:29 end   U4 exit 0 (50 min)
+21:57:29 start P4
+21:58:09 end   P4 exit 0 (1 min)
+21:58:50 end   U3 exit 0 (51 min)
+21:58:50 start P3
+21:59:10 end   P3 exit 0 (0 min)
+21:59:10 end   U5 exit 0 (51 min)
+21:59:10 start P5
+21:59:50 end   P5 exit 0 (1 min)
+22:22:44 end   U6 exit 0 (33 min)
+22:22:44 start P6
+22:23:04 end   P6 exit 0 (0 min)
+22:23:04 queue finished
