@@ -196,6 +196,16 @@ def sim(var):
     RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
     AP = agg_params(int(var.get("as", 0))) if var.get("aggcl") else {}; ast_ = {k: {"vmf": None, "tm": [0.0] * 3, "tr": [None] * 3, "iu": None} for k in AP}
     ATRIP.clear()
+    for ri_, rnm_, rb_, rS_ in (S.resmap() if ast_ else ()):     # S33 sec 6: aggregate filter / timers from the record's own history
+        if rnm_ not in ast_ or (ri_ + ":VDF") not in S.c: continue   # (start r 78: W1's stage 3 crossed at 77.61, a zero timer tripped 0.4 s late)
+        P_ = AP[rnm_]; st_ = ast_[rnm_]; ka_ = max(0, int(np.searchsorted(S.r, S.r[k0] - 10.0))); vd_ = S.c[ri_ + ":VDF"]; vm_ = float(vd_[ka_])
+        for k_ in range(ka_ + 1, k0 + 1):
+            d_ = S.r[k_] - S.r[k_ - 1]; vm_ += (vd_[k_] - vm_) * min(1.0, d_ / max(P_["Trel"], d_))
+            for q_, x_ in enumerate((vm_, vd_[k_], vd_[k_])):
+                if st_["tr"][q_] is None:
+                    st_["tm"][q_] = st_["tm"][q_] + d_ if x_ > P_["Vt"][q_] else 0.0
+                    if st_["tm"][q_] >= P_["Tt"][q_] - 1e-9: st_["tr"][q_] = float(S.r[k_])
+        st_["vmf"] = vm_
     for k_, st_ in rst.items():                                  # S33 sec 6: a relay the record has tripped before the start stays tripped
         if RTREC.get(k_) is not None and RTREC[k_] <= S.r[k0]: st_["trip"] = RTREC[k_]   # (else the model re-tripped it later)
     LOSS3.clear(); last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
