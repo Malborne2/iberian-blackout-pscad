@@ -16826,3 +16826,40 @@ Owner: improve the offline model with the data we have, aggregates first, then t
     identity relays trip 0.17-0.5 s late (frozen-record hold before the trip).
   - **Relay thresholds are therefore fitted open-loop on the PSCAD record (relay_report_thr.py, as PICK does), not ranked
     offline.**
+
+### 7. v26 results, the B2 rerun, the Q batch on v26g0660 (2026-12-08 11:15-12:20, agent: claude-mac)
+Owner asked: run the rerun and the T batch in parallel; plan the T timing and settings from the results so far; offline model for the
+post-separation issues?
+- **B2 (r 55-76), all chains** (`b2chk.py`; trips from the T_<name> channels):
+
+  | Chain | Granada (57.22) | Named relays before r 76.4 | CAR - Fig 1-8 r 55-76 mean / rms |
+  |---|---|---|---|
+  | 0600 | 56.40 | 7 from 73.40 | +1.29 / 2.52 |
+  | 0605 | 56.71 | 7 from 73.42 | +1.24 / 2.64 |
+  | 0620 | 59.43 | 6 from 75.56 | +0.29 / 1.34 |
+  | 0640 | 62.71 | 5 from 74.99 | -0.05 / 1.79 |
+  | 0660 | 65.88 | none | -0.70 / 1.41 |
+  | 0680 | 72.80 | 3 from 75.10 | -1.31 / 2.07 |
+  | 0700 | 76.82 | none | -1.68 / 1.95 |
+
+  Granada Vt1 maps cleanly (1.0605 -> 56.71, 1.0620 -> 59.43; my sec 5 VMF extrapolation said 57.4: 0.7 s off). The build's
+  named-relay thresholds (B2 keeps them, sec 1) trip Badajoz 4a / 4b / 5b1 1-3 s early on every chain that trips Granada by r 63.
+- **Stage C** (score_s33g.txt; Fig 3-7b rms r 78-80 / 80-81.4 / 81.4-83.7, border slip, BRKFR): 0660 5.5 / 25 / 79, 80.07, 80.93;
+  0700 10.5 / 17 / 101, 80.78, 81.52; the early-relay chains 16-29 / 31-50 / 79-134 with slip 78.4-78.9. 0660 is on Fig 1-8 to r 78,
+  on Fig 3-7b to r 80, Fig 3-7a steps on time to 3.6 GW, import ramp to -3.5 GW right, export swing 2.6 GW (report 4.4) 0.3 s
+  early. All chains: after separation the frequency falls through 47 Hz by r 81.5 (report plateau 48.5) and Catalonia slips
+  (G2 / G3 vs G1 > 8000 deg). PICK chose 0660 and refit rvt (s33_pick.txt); s33_pick.hold kept the T batch from starting.
+- **Map check** (`mapchk2.py`): RES_Plant(n) numbering changes between builds. A stage-B record read with the folder's later
+  stage-C map pairs 6 of 21 plants wrongly (0605b); records and their own build pair 21 / 21 (W1c, 0605c). Trip times above are read
+  from the T_<name> channels, not RES_Plant(n).
+- **B2 rerun v26g0608** (jobs_s33r.txt, CPU 7, started 12:06): Granada 1.0608 (fit -> ~57.2), named relays R2-R11 held (+0.05 pu
+  on the build Vt1) in B2 and C, so C is an untripped record for relay_report_thr (exact); then PICK tag r (s33_pickr.hold: no T).
+- **Offline model after separation: not usable.** Plain replay of W1 from r 80.0: CAR -20..-50 kV, CAT / N -100..-330 kV vs the
+  PSCAD record after r 81.5; from r 82.0: 100-290 kV off within 0.5 s. It is valid r ~78 to the border slip only.
+- **fullnet_swing `rforce`**: named relays untripped in the record (v26g0608c, relays held) are switched off at their Table 3-3
+  times. Offline pre-ranking only (the record has no relay cascade); PSCAD runs keep emergent relays with refit thresholds.
+- **Offline aggregate ranking on v26g0660c** (aggval_v26.sh; b0 79.87 vs record 80.03, +0.16 s): 38 -> 80.35, 37 -> 80.20,
+  36 (D6, = 0660) -> 80.03, 35 -> 79.97, 34 -> 79.94, 33 -> 79.92, 36 / 0.5 -> 79.82, 35 / 0.5 -> 79.73, 32 -> 79.72, 30 -> 79.58.
+  The report slip (~80.3) needs 37-38 (outside the validated 32-36 band).
+- **Q batch** (jobs_s33q.txt, stagec_v26q.txt, CPUs 0-5, 12:18): v26g0660 + PICK rvt, aggregates q1 35, q2 36, q3 37, q4 38 (Tt3 0.7),
+  q5 36 / 0.5, q6 37 / 0.5. Question: does a later slip (37-38) and the refit relays change the post-separation collapse?
