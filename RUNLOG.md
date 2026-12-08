@@ -16891,3 +16891,26 @@ post-separation issues?
   voltage is higher just after r 76 than at the report time on this path, so no threshold gives the report time.
 - **Round 3** (jobs_s33q3.txt, stagec_v26r.txt, CPUs 0-6, 13:46): v26g0608 + PICKR rvt, aggregates r1 35, r2 36, r3 37 (Tt3 0.7),
   r4 36 / 0.5, r5 35 / 0.5, r6 36 / 0.6, r7 37 / 0.5.
+
+### 9. Round 3 on v26g0608: new best v26r6; round 4 (2026-12-08 14:22-14:30, agent: claude-mac)
+- **Round 3** (v26g0608 + PICKR rvt; score_s33q.txt / sc_s33q.txt; all seven Catalonia in step where slip_check ran, r3 line missing):
+
+  | Run | Aggregates | Slip | BRKFR - 81.40 | f49.5 / 49 / 48 (model - report s) | Fig 3-7b rms 78-80 / 80-81.4 / 81.4-83.7 | exchange rms |
+  |---|---|---|---|---|---|---|
+  | **r6** | 36 / 0.6 | 80.12 | **-0.005** | -0.35 / -0.05 / +0.11 | 4.8 / 16.8 / 38.4 | **910** |
+  | r2 | 36 / 0.7 | 80.30 | +0.19 | -0.21 / +0.13 / +0.31 | 3.7 / 15.8 / 41.1 | 1250 |
+  | r1 | 35 / 0.7 | 80.29 | +0.19 | -0.22 / +0.13 / +0.31 | 3.8 / 15.8 / 40.9 | 1238 |
+  | r7 | 37 / 0.5 | 80.34 | +0.18 | -0.24 / +0.14 / +0.20 | 3.9 / 17.0 / 40.0 | 1376 |
+  | r3 | 37 / 0.7 | 80.42 | +0.36 | -0.15 / +0.30 / +0.46 | 3.5 / 14.7 / 44.9 | 1829 |
+  | r4 | 36 / 0.5 | 79.76 | +0.04 | -0.70 / +0.71 / +0.23 | 11.2 / 23.9 / 40.9 | 2127 |
+  | r5 | 35 / 0.5 | 79.72 | -0.09 | -0.78 / +0.01 / +0.07 | 9.4 / 24.1 / 39.1 | 2444 |
+  | W1 | | 80.52 | +0.49 | -0.21 / +0.41 / +0.51 | 7.1 / 12.1 / 51.7 | 1951 |
+
+  **v26r6 is the best run so far** on the Granada-correct chain (57.12): ties open 81.39, frequency on Fig 1-10 to r 82.5, both
+  export swings (3.4 GW at 80.5, 3.2 GW at 81.3) and the import ramp on time, Catalonia in step. Wrong: R2-R11 all trip at
+  77.13-77.45 (report 76.44-78.95), so Fig 3-7a jumps to 3.6 GW at 77.4 and Carmona spikes to 443 kV there; Carmona 480-500 kV after
+  separation (report 455-462). Proposed as the new accepted state (owner to confirm; BASELINE files not changed yet).
+- **Relay refit oscillates**: on 0660 PICK's rvt was high (cascade late), the q1 refit low; on 0608 the untripped-record refit gives
+  the r 77.1-77.45 avalanche and the r6 refit raises R5-R11 by 10-21 kV again (Badajoz 4a / 4b cannot move below 77.13 / 77.26).
+- **Round 4** (stagec_v26s.txt, jobs_s33q4.txt, CPUs 0-6): s1 / s2 full r6 refit with 36 / 0.6 and 36 / 0.7; s3-s7 half-way
+  (damped) rvt with 36 / 0.6, 36 / 0.7, 36 / 0.5, 35 / 0.6, 37 / 0.6.
