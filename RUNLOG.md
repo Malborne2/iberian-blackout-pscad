@@ -17114,3 +17114,18 @@ post-separation issues?
   - c2: shortest delays.
   - c3 / c4: c1 + agg2 34.5 / agg3 Tt 0.5.
   - stagec_v26c.txt, jobs_s33c.txt, CPUs 0-3.
+- **c1-c4 result (21:48): approach B works.** c1 / c3 / c4 relays, emergent: 4a 76.42, 4b 76.79, 5b1 77.48, Sevilla 77.74, Segovia 77.90,
+  TS3 78.31, Caceres 78.34, Cadiz 78.62, Malaga 78.81, Cuenca 78.91. Table 3-3: 76.443 / 76.82 / 77.52 / 77.78 / 77.94 / 78.36 / 78.41 /
+  78.68 / 78.846 / 78.951, all within 0.05 s. The relay burst gap is closed without forcing; c2 (short delays) is close too. Scores vs r6:
+
+  | run | BRKFR | sl1 / sl2 | f49.5 / f49 / f48 | ra / rb / rc kV | exr | lg78 | Catalonia |
+  |---|---|---|---|---|---|---|---|
+  | r6 | 81.39 | 80.12 / 81.14 | -0.35 / -0.05 / +0.11 | 4.8 / 16.8 / 38.4 | 910 | +1080 | in step |
+  | c4 (agg3 Tt 0.5) | 82.14 | 80.72 / 81.86 | +0.12 / +0.66 / +0.84 | 3.9 / 8.8 / 43.4 | 2009 | +54 | in step |
+  | c1 | 82.23 | 80.78 / 81.96 | +0.21 / +0.76 / +0.95 | 3.9 / 10.1 / 42.8 | 2032 | +54 | in step |
+  | c3 (agg2 34.5) | 82.25 | 80.73 / 81.96 | +0.18 / +0.78 / +1.07 | 3.9 / 12.0 / 42.3 | 1997 | +54 | in step |
+  | c2 | 82.85 | 80.91 / 82.48 | +0.12 / +2.18 / +1.72 | 4.2 / 22.4 / 37.9 | 1990 | +55 | in step |
+
+  c4 beats r6 on the relays, Fig 3-7b over r 78-81.4, f49.5 and the loss pace. It is worse on f49 / f48, separation (+0.74 s), the
+  exchange and r 81.4-83.7. The remaining gap is a uniform ~0.6-0.7 s lateness from the first slip on (sl1 80.72 vs r6 80.12).
+  Not yet a new best by the rule (owner to decide).
