@@ -16933,3 +16933,24 @@ post-separation issues?
   5b1 1.1166, TS3 1.1268, Caceres 1.1089, Segovia 1.0557 (prefix refit on v26s6c), Malaga 1.1108 / Cuenca 1.1112 (under their plateau),
   Sevilla = Cadiz 1.0985 (u1, u2, u5, u6), 1.0975 (u3, u4), 1.0965 (u7) under the r 77.7 peak; aggregates 36 / 0.6 (u1, u3, u7), 36 / 0.7
   (u2, u4), 35 / 0.6 (u5), 37 / 0.6 (u6). Cadiz trips with Sevilla (shared bus): ~1 s early, 170 MW.
+
+### 11. Disk cleanup of non-viable run outputs; fidelity review of v26r6 (2026-12-08 15:20-15:45, agent: claude-mac)
+- **Logged first** (commit 4d60b25): iberia_eq/pscad/logs_s33/ (all S33 score / slip_check / cascade_events / b2_trace / build logs,
+  queue logs, PICK outputs), figs_s33/ (48 overlay figures), logs_pc_claude_mac/ (the claude-mac PC clone's uncommitted S32 logs,
+  offline dumps left out).
+- **Deleted on the PC (owner-approved, own roots only)**, 54 -> 80 GB free:
+  - claude-main root (batch S33, owned since sec 5): records / snapshots / build folders of v26g0600b, 0600c, 0605, 0620, 0640, 0660,
+    0680, 0700 chains, v26q1-q12, v26r1-r5, r7, v26s1-s7 (75 items).
+  - claude-mac root: v18g2c_cm* (S32 sweeps), v21dg2c_cA3 / cA5 / cB0 / cB1, v23g2c_T2 / T4 / T6, U1-U6, X1-X6, W2-W7, the v25rg1-3
+    chains and v25rg2_T1-T6 (149 items).
+  - Kept: v26r6 (accepted), v26g0608 b / c and build (base chain), v26g0600b1 + v26g0600 build (r 55 restart point), v26u1-u7 (round 5),
+    W1 and the v23 / v18 / v21 / v22 / v24 / v25ra snapshot chains.
+- **Fidelity review of v26r6** (owner asked): no forced trips or events after r 76 (relays, aggregates, breakers, pole slip, tie
+  trip all emergent; `rforce` was offline ranking only). The B2 relay hold does not change the path: with the accepted rvt active
+  in B2 no named relay would trip before r 76 (Badajoz 4a / 4b margins 1.5 / 2.3 mV; channels matched across the B2 / C boundary,
+  `rvtb2b.py`). Calibrated (owner: acceptable, the report gives no settings): Granada Vt1, rvt, aggregates. Scripted before r 76:
+  events 1 + 2a / 2b (`--dg 456`, ramp over the minute) and the Fig 3-5-shaped RES driver; emergent: the rooftop-PV band.
+  **Time-switched controller: `krt`** (G4-G7 Q-hold integral gain x 400 ramped in at t 88 = r 76, S31 sec 80): not realistic as a
+  time switch, and the sec 400-410 analysis ties it to the post-separation overvoltage (Q held, not V). To replace with a
+  deviation-dependent gain. Open gaps: lost generation 3.6 vs 4.7 GW (recheck inertia too), relay burst, Carmona after separation,
+  krt.
