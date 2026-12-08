@@ -1,0 +1,3 @@
+v25rg1c                  WANmin    10 @ 80.56  WANmax   208 @ 83.42  OOS  76.00  BRKFR  76.00  LFDD  76.00  f48  76.00
+v25rg2c                  WANmin    10 @ 80.56  WANmax   208 @ 83.42  OOS  76.00  BRKFR  76.00  LFDD  76.00  f48  76.00
+v25rg3c                  WANmin    10 @ 80.56  WANmax   208 @ 83.42  OOS  76.00  BRKFR  76.00  LFDD  76.00  f48  76.00

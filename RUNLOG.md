@@ -16602,3 +16602,43 @@ Owner: arm the next agent with all tools, data and a usage guide; update AGENTS.
     `fullnet_swing.py v18g2c_npc --var t803:tvc=80.3` all run.
 - New `iberia_eq/pscad/TOOLS_GUIDE.md` (data, paths, every tool with a command, local PSCAD setup, traps). AGENTS.md: table
   rows for the new folders / documents and §6 "Working without PSCAD". CATALONIA_OPTIONS.md §8 updated.
+
+## Session 33 — 2026-12-08 — agent: claude-main (Windows, analysis only; review of claude-mac S32 and the v25r chain)
+
+### 1. v25r result: Carmona follows Fig 1-8 to r 60; the chain collapses in stage B2 at r 63-76 (2026-12-08, agent: claude-main)
+Owner: claude-mac is offline; review its GitHub work (branch agent/claude-mac/option-a, S32 sec 1-30) and analyse the overnight
+v25r chain in C:\PSCAD_work\claude-mac. No PSCAD run started (owner). Read: S32 sec 18 (two references as printed: Fig 1-8 r 0-78.8,
+Fig 3-7b r 70-83.7; the old Fig 1-10 tail / bias / 3.9 kV offset rejected), sec 19 (Carmona bus CAR, radial tap from WAN), sec 23
+(Kiq G1 / G6B x 1.43), sec 24-26 (BASELINE_stagec / build guards), sec 30 (v25 tuning batch).
+- Chain (jobs_cmV_r.log):
+  - AX v25ra 01:24-01:46, then BX v25rb1 until 03:19;
+  - SX writes stageb2_v25r_gra.txt (v23_b2_spec.py --extra-file v25_stagec_keys.txt);
+  - CX make_stagec --from b2 --through: v25rg1 / g2 / g3 (gra 429.8 / 430.2 / 430.6), until 05:04;
+  - OV: overlays (figs/overlay_v25rg*c_z.png), ce_v25rg*c.txt, p80_v25r.txt.
+  The tuning batch T1-T6 (jobs_cmT25.txt) started at 05:10 from v25rg2b.snp.
+- **r 0-60 (stages A, B1, early B2): the Carmona bus is on Fig 1-8 as printed, no offset.** New `iberia_eq/pscad/b2_trace.py
+  v25rb1 v25rg2b` (PSCAD_RUNS=C:\PSCAD_work\claude-mac\v2_runs), CAR - Fig 1-8 in 5 s steps from r 0.5 to 50.5: +2.4 / +1.5 /
+  +1.7 / +3.5 / +1.2 / +2.1 / +1.6 / +1.7 / +0.9 / +0.4 / 0.0 kV; then +3.0 at r 55.5 and +0.1 at 60.5. The Kiq x 1.43
+  correction (sec 23) gives the report's slow rise.
+- **The early collapse:**
+  - Granada trips at r 51.57, in stage B1 (report 57.22). Its B1 relay is pre + 10.7 kV (`--granada-dv`), crossed earlier on the
+    faster rise, which is now the correct one.
+  - From r 63.23 the named relays trip in stage B2: R2 / R3 / R4 at 63.2-63.5, then others at 65.4-69.5. The aggregates trip at
+    65-72.
+  - Import 4.4-4.6 GW by r 69.5-71.5, f < 49.5 at r 70.4, Morocco tie 72.34, France ties 74.51, f 47.1 at r 75.5.
+  - CAR is +13.5 / +16.2 / +54 kV over Fig 1-8 at r 65.5 / 70.5 / 75.5.
+  - All three Granada variants are identical (ce_v25rg*c.txt).
+- **Cause:** SX appends the stage-C keys (v25_stagec_keys.txt: W1 rvt, D6 aggregates, pss) to the **B2** spec, so they act from
+  r 55, not r 76. The W1 rvt values are absolute thresholds. They were lowered (sec 29) so the relays trip on v23's slower rise
+  when applied at r 76, and on v25's correct rise they are crossed 13 s early. The aggregate keys (pre + 36 / 35.68 kV) also act
+  from r 55.
+- **Consequence:** T1-T6 (running since 05:10) restart from v25rg2b.snp, a collapsed state (f 47.1 Hz, ties open at r 76), so they
+  cannot give useful results. Flagged to the owner; I did not stop them (claude-mac's queue).
+- **Catalonia and the stage-C criteria cannot be judged on v25:** the event is over before r 76. slip_check's G1 match also fails
+  on these records, because G1's r 76 POUT differs after the collapse.
+- **Next (proposal, not run):**
+  1. B1: a Granada threshold that trips at 57.22 on the v25 path (refit --granada-dv, or use gra on B2 with Granada not in B1).
+  2. B2: the build's own relay / aggregate settings, with the stage-C keys only from r 76 (drop --extra-file on the B2 spec, or
+     split B2 / C).
+  3. Refit the named-relay thresholds on v25's own r 55-76 path (relay_report_thr.py). The lowered W1 values were a fix for
+     v23's slow rise and should move back toward the Table 3-3 voltages now that the rise is right.
