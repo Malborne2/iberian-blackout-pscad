@@ -10,7 +10,9 @@ import argparse, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
-ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", help="build folder (default <PSCAD work root>/<run without its stage suffix>)"); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--work", help="build folder (default <PSCAD work root>/<run without its stage suffix>)")
+ap.add_argument("--prefix", help="S33 sec 10 (claude-mac): stage-B record (e.g. v26g0608b) whose VDF before r 76 initialises VMF; without it VMF starts at the first raw VDF sample of the stage-C record (r 76.05), a start-up transient the guard then treats as a level already seen")
+A = ap.parse_args()
 if not A.work:                                                   # sec 124: default build folder under the work root
     from legacy_out import WORK as _W; A.work = os.path.join(_W, re.sub(r"(c|c1|c2)$", "", A.run))
 REPT = {"R2_Badajoz4a": 76.443, "R3_Badajoz4b": 76.820, "R4_Badajoz5b1": 77.520, "R7_BadajozTS3": 78.360, "R5_Segovia": 77.940,
@@ -22,11 +24,16 @@ fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-
 cl = [[v.strip() for v in a.split(",")] for a in re.findall(r"CALL RES_PlantDyn.(.*?).\s*\n", fs, flags=re.S)]
 t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.run), "v2"); r = t - 12; m = r >= 76.0; rr = r[m]; dt = rr[1] - rr[0]
 keys = []
+PB = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.prefix), "v2") if A.prefix else None
 for i, v in zip(order, cl):
     nm = v[2][2:]
     if nm not in REPT: continue
     Sb, vt1, tt1, trel = float(v[3]), float(v[14]), float(v[15]), float(v[28])
     vdf = c[i + ":VDF"][m]; vmf = np.zeros_like(vdf); vmf[0] = vdf[0]
+    if A.prefix:                                                 # sec 10: VMF carried through the prefix's last 2 s (as the PSCAD filter is)
+        pb = PB[1][i + ":VDF"]; pr = PB[0] - 12; jm = (pr >= rr[0] - 2.0) & (pr < rr[0]); x_ = pb[jm][0]
+        for v_ in pb[jm][1:]: x_ = x_ + (v_ - x_) * dt / max(trel, dt)
+        vmf[0] = x_ + (vdf[0] - x_) * dt / max(trel, dt)
     for k in range(1, len(vdf)): vmf[k] = vmf[k - 1] + (vdf[k] - vmf[k - 1]) * dt / max(trel, dt)
     kr = int(np.searchsorted(rr, REPT[nm] - tt1)); thr = vmf[kr] - 0.0002
     # highest level held for tt1 before: running min over tt1 windows
