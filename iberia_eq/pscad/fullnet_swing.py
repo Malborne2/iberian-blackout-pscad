@@ -196,6 +196,8 @@ def sim(var):
     RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
     AP = agg_params(int(var.get("as", 0))) if var.get("aggcl") else {}; ast_ = {k: {"vmf": None, "tm": [0.0] * 3, "tr": [None] * 3, "iu": None} for k in AP}
     ATRIP.clear()
+    for k_, st_ in rst.items():                                  # S33 sec 6: a relay the record has tripped before the start stays tripped
+        if RTREC.get(k_) is not None and RTREC[k_] <= S.r[k0]: st_["trip"] = RTREC[k_]   # (else the model re-tripped it later)
     LOSS3.clear(); last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     # S32 sec 28 (claude-mac): lfsh 1 = LFDD follows the MODEL frequency: M_ES / M_PT taken at the record time where the record's
     # running-minimum Iberian median frequency first reaches the model's (load shedding is frequency-triggered, so a variant that
