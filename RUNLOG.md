@@ -16914,3 +16914,22 @@ post-separation issues?
   the r 77.1-77.45 avalanche and the r6 refit raises R5-R11 by 10-21 kV again (Badajoz 4a / 4b cannot move below 77.13 / 77.26).
 - **Round 4** (stagec_v26s.txt, jobs_s33q4.txt, CPUs 0-6): s1 / s2 full r6 refit with 36 / 0.6 and 36 / 0.7; s3-s7 half-way
   (damped) rvt with 36 / 0.6, 36 / 0.7, 36 / 0.5, 35 / 0.6, 37 / 0.6.
+
+### 10. v26r6 accepted; relay fit start-up fix; round 4 result; round 5 (2026-12-08 14:35-15:15, agent: claude-mac)
+- **Owner accepted v26r6 as the best run.** BASELINE_stagec.txt (this commit): agg3 35.68:0.6 (was 0.7), rvt = PICKR's v26g0608c refit,
+  base chain v26g0608 (header note). W1's values are in the file's history.
+- **Badajoz 4a / 4b could not be fitted below 77.13 / 77.26: a start-up transient of the fitting tool, not the model.**
+  relay_report_thr.py set VMF to the first raw VDF sample of the stage-C record (r 76.05, VDF jitter +-0.002 pu); the 0.15 s lag then
+  decays for ~0.5 s and the guard ("never trip before the report time on this path") read that as a level already seen. PSCAD's own
+  filter continues from B2. New opt-in `--prefix <stage-B record>`: VMF runs through the B2 record's last 2 s first. Default unchanged
+  (PICK and earlier fits identical); it reads the B2 record only and the rvt it gives act from r 76 (make_stagec --from c). On
+  v26g0608c: Badajoz 4a 1.0883 -> 76.38 (report 76.44), 4b 1.0918 -> 76.81 (76.82). The model's Badajoz voltage is flat at r 76.4
+  where Fig 3-7b rises ~5 kV (a real but small difference).
+- **Round 4** (s1-s7): none beats r6. Full r6 refit (s1 / s2): R5-R11 at 80-83.7, BRKFR 84.2 / none. Half-way (s3-s7): R4-R11 spread
+  77.43-78.39 as in Table 3-3, but Sevilla / Cadiz at 79.7-81.7 (report 77.78 / 78.68): separation late (s5 84.35) or none; s6 (35 / 0.6)
+  slips Catalonia. Cause (`vmf76.py` on v26s6c): Sevilla and Cadiz share one bus VDF, which peaks at 1.0991 pu at r 77.7 after the
+  Badajoz trips and then falls; the refit puts the threshold on that peak. Malaga / Cuenca likewise sit just above their r 78.5 plateau.
+- **Round 5** (stagec_v26u.txt, jobs_s33q5.txt, CPUs 0-6, 15:15): rvt per relay from the round-4 path: Badajoz 4a / 4b 1.0893 / 1.0919,
+  5b1 1.1166, TS3 1.1268, Caceres 1.1089, Segovia 1.0557 (prefix refit on v26s6c), Malaga 1.1108 / Cuenca 1.1112 (under their plateau),
+  Sevilla = Cadiz 1.0985 (u1, u2, u5, u6), 1.0975 (u3, u4), 1.0965 (u7) under the r 77.7 peak; aggregates 36 / 0.6 (u1, u3, u7), 36 / 0.7
+  (u2, u4), 35 / 0.6 (u5), 37 / 0.6 (u6). Cadiz trips with Sevilla (shared bus): ~1 s early, 170 MW.
