@@ -24,6 +24,15 @@ ap.add_argument("--done-min", type=float, default=30.0); ap.add_argument("--clea
 ap.add_argument("--host", default="127.0.0.1")   # e.g. the Tailscale IP to view it from the phone (tailnet only)
 a = ap.parse_args([] if __name__ != "__main__" else None)
 RUNS, WORK = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), r"C:\PSCAD_work"
+def run_roots():
+    """S33 (claude-main): every run root, so the per-agent roots (C:\\PSCAD_work\\<agent>\\v2_runs) show too."""
+    roots = [r for r in os.environ.get("PSCAD_RUNS", "").split(";") if r] + [os.path.join(WORK, "v2_runs")]
+    roots += glob.glob(os.path.join(WORK, "*", "v2_runs"))
+    out = []
+    for r in roots:
+        k = os.path.normcase(os.path.abspath(r))
+        if os.path.isdir(k) and k not in out: out.append(k)
+    return out
 
 def last_t(out):
     try:
@@ -53,7 +62,7 @@ def hidden():
 
 def runs(filtered=True):
     now = time.time(); res = []; lv = live_tags()
-    for log in glob.glob(os.path.join(RUNS, "*", "run.log")):
+    for log in [l for r in run_roots() for l in glob.glob(os.path.join(r, "*", "run.log"))]:
         try:                                                 # a run folder may be deleted while scanning
             w_ = re.search(r"^work: (.+)$", open(log, encoding="utf-8", errors="replace").read(), re.M)
             o_ = os.path.join(w_.group(1).strip(), "v2.gf81_x86", "v2_01.out") if w_ else ""
@@ -98,7 +107,7 @@ def runs(filtered=True):
             return True
         res = [r for r in res if keep(r)]
     started = [r["t0"] for r in res if "t0" in r]
-    for bl in glob.glob(os.path.join(WORK, "*", "build_v2.log")):
+    for bl in glob.glob(os.path.join(WORK, "*", "build_v2.log")) + glob.glob(os.path.join(WORK, "*", "*", "build_v2.log")):
         if now - os.path.getmtime(bl) < 600 and not any(s > os.path.getmtime(bl) for s in started):
             last = open(bl, encoding="utf-8", errors="replace").read().strip().split("\n")[-1][:120]
             res.append(dict(tag="generating " + os.path.basename(os.path.dirname(bl)), state="generating", t=None, dur=None,
