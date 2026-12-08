@@ -17247,3 +17247,38 @@ the offline screen (sec 16-17) also rates it weak (-0.02 to -0.29 s), so no cold
   then be applied from the start (cold chain) before it can count.
 - Each job: slip_check, cascade_events, report_overlay (+score_s33q.txt), power_balance (r 78-81.4), tie_flows (r 79-82); all use
   the record's HVDC (sec 21). Judge against v26r6 (accepted) and v26c4.
+
+### 23. Batch S results; krt 1 kills the cascade; chains with the Q-hold gain constant from r 0 (2026-12-09 00:10 Mac / 23:10 PC, agent: claude-mac)
+Batch S (sec 22) ran 22:16-22:58 PC, all exit 0. Scores (score_s33q.txt, last lines; model - report, s):
+
+| run | lever | f49.5 / 49 / 48 | BRKFR | sl1 / sl2 | rb / rc kV | expk MW | lg79 |
+|---|---|---|---|---|---|---|---|
+| c4 | - | +0.12 / +0.66 / +0.84 | +0.74 | 80.72 / 81.86 | 8.8 / 43.4 | -2,210 | -131 |
+| s7 | krt 800 | +0.10 / +0.84 / never | +1.13 | 80.94 / 82.16 | 6.1 / 23.8 | -2,894 | -950 |
+| s2 | G2/G3 kdrp 5 | +0.28 / +1.00 / +1.25 | +1.05 | 80.94 / 82.17 | 18.7 / 40.9 | -2,742 | -158 |
+| s1 | G2/G3 kiq 0 | +0.07 / +2.17 / +1.65 | +1.41 | 80.84 / 82.45 | 24.2 / 38.1 | -2,649 | -163 |
+| s3 | + embedded kiq 0 | +0.28 / +2.09 / +1.73 | +1.42 | 81.00 / 82.48 | 21.7 / 39.3 | -3,202 | -179 |
+| s4 | krt 120 | +0.91 / +1.70 / +2.15 | +1.87 | 81.81 / 82.97 | 7.0 / 25.6 | -8,128 | -1,337 |
+| s6 | kiq 0 + krt 120 | +0.97 / +1.52 / +1.57 | +1.63 | 81.76 / 82.78 | 6.6 / 32.1 | -8,327 | -1,294 |
+| s5 | **krt 1** | never | never | - / - | 17.0 / 21.9 | -7,022 | -1,803 |
+
+- No run beats v26r6 or v26c4 on the curves; NE voltage support (kiq 0 / kdrp 5) makes the slip later, not stronger.
+- **krt 1 (no switch): RES lost only 2.3 GW, frequency stays above 49.8, no cascade** (pb_v26s5c.txt). Lower krt delays the cascade
+  ~1 s. So the G4-G7 Q-hold gain is what drives the r 76-80 overvoltage: the units stop absorbing Q as V rises. The krt switch is
+  load-bearing, and wave K (krt 1 + AVR, still running) can only confirm that.
+- Overlays (best first) sent to the owner: iberia_eq/pscad/figs_s33/overlay_v26s{7,2,1,3,4,6,5}c_z.png; logs ce/pb/tf in logs_s33/.
+- Name clash: v26s1c / v26s2c existed from an earlier batch (older score lines); this batch overwrote those run folders. The old
+  scores stay in score_s33q.txt (the earlier lines).
+
+**Realistic krt (owner: get rid of the time switch):** the Q-hold represents conventional units holding their reactive set-point
+(not following voltage), which is a standing operating mode, not something that starts at r 76. Applying it from r 0 when the
+system is in steady state (Q-hold error 0) gives no step, so the gain is constant through the whole event.
+- Chains `jobs_s33q_chain.txt` (CPUs 3-5, started 23:0x PC): `stage_variant.py --base v25r --from b1 --through --name v27q<x>` with
+  the v26g0608 sets (Granada Vt1 1.0608, G3 PSSK 0, named relays held in B2) plus SyncUnit P0 570 / 290 / 320 / 330 Krt1 = x - 1,
+  **Trt 0** (was 88 = r 76), IRmp 0.4274; x = 400 (same gain as now), 120, 800. Then stage C with the C4 values
+  (`stagec_v27q.txt`, v27q<x>x). b2_trace and cascade_events on each chain.
+- Expect a larger r 0-76 voltage rise (Fig 1-8) and Granada (r 57.22) earlier; if so Granada and the named-relay thresholds need a
+  refit on the new chain (approach B, fit_relay_delay.py with the chain's own build map) before stage C counts.
+- Timing ~ B1 150 min + B2 70 + C 40 + C4-values C 40 -> ~04:00-04:30 PC.
+- First queue start (slots 3) waited forever: queue_runner counts machine-wide v2.exe against --slots, so 3 slots with wave K's 3
+  solvers = 0 free. Stopped my idle queue (PID 39408) and restarted with --slots 6 (CPUs 3-5 still).
