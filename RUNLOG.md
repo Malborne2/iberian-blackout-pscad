@@ -16664,3 +16664,35 @@ Fig 3-7b r 70-83.7; the old Fig 1-10 tail / bias / 3.9 kV offset rejected), sec 
   3. Short stage-C1 runs (r 76 -> 80 from the new r 76 snapshot, ~15 min, 7 in parallel), 2-3 rounds, on the remaining relay
      thresholds and then the aggregates. Score with cascade_events (Table 3-3 times) and res_budget (Fig 3-7a).
   4. Full stage C (r 76 -> 84.5) on the best values: Catalonia (slip_check), Fig 3-7b, separation timing.
+
+### 3. Batch S33: six Granada chains, then post-separation tuning on the best one (2026-12-08, agent: claude-main)
+Owner: start the offline part and the PSCAD runs, use claude-mac's runner and queue, run in parallel; put the stopped T1-T6
+post-separation tuning back in the queue so it starts by itself after stage B (settings may change).
+- **Offline, Granada:** `python iberia_eq\pscad\granada_thr.py` on v25rb1 + v25rg2b (the B1 + B2 records). Built Vt1 1.0569 pu
+  (422.8 kV), Tt1 0.02 s, Trel 0.15 s; recorded trip r 51.57. Threshold for a trip at r 57.22 (report): 1.0688 pu (427.5 kV) on
+  the recorded path. The path after the v25 trip is different, so the fit is exact only up to the first trip. Hence a sweep, not
+  one value.
+- **Chains (jobs_s33g.txt, commit a0cddb3):** G<v>: `stage_variant.py --base v25r --from b1 --through --name v26g<v>` with
+  `RES_Plant|Sbase=394.44|Vt1=1.<v>` and `SyncUnit|P0=1692.0|PSSK=0` (the G3 PSS off, S27 sec 120), for v = 0600, 0620, 0640,
+  0660, 0680, 0700. They run B1, B2 and C from v25ra.snp (r 0). B2 uses the build's own relay and aggregate settings, with no
+  stage-C keys, which fixes the sec 1 cause. A<v>: cascade_events, report_overlay (`--score score_s33g.txt`), slip_check
+  (sc_s33g.txt), b2_trace.
+- **PICK, then T1-T7:** `s33_pick.py` chooses the completed chain (to r 84.4) with no named relay before r 76.4 and Granada
+  closest to r 57.22. It refits rvt with relay_report_thr.py on that chain's own stage-C record and writes stagec_v26_tune.txt:
+  T1-T6 = claude-mac's v25 aggregate variants (S32 sec 30; agg2/agg3 dV 35/34.68 ... 30/29.68, T6 Tt3 0.5), T7 = D6
+  (36/35.68). All carry agg1=200:0.2000:2.947, pss=1692:0 and the refit rvt. They run as `make_stagec --base <best> --pre-from
+  v25r` from the chain's own r 76 snapshot. Changed from the stopped batch: a clean base (not the collapsed v25rg2b), rvt refit on
+  the correct rise, T7 added.
+- **Runner (claude-mac's design):** desk_runner.py `--root C:\PSCAD_work\claude-main` (PID 3412) runs inbox/s33g_queue.job:
+  `queue_runner.py iberia_eq/pscad/jobs_s33g.txt --slots 7 --cpus 0,1,2,3,4,5,6` (PID 13472, with PSCAD_RUNROOT / PSCAD_RUNS /
+  PSCAD_WORK = C:\PSCAD_work\claude-main). Log: iberia_eq/pscad/jobs_s33g.log.
+- **Start-up faults:**
+  1. 05:30, all six failed: `RUN FAILED: snapshot time unknown (no run.log with SnapTime next to the .snp)`. I had copied
+     v25ra.snp without its run.log. I copied claude-mac's v2_runs/v25ra/run.log (SnapTime 12.0); the queue retried at 05:36.
+  2. G0680 hung at the PSCAD launch for 300 s; stage_variant's own retry started it at 05:41:53. All six solvers have run
+     since 05:42.
+  3. The owner's dashboard (run_dashboard.py) read only C:\PSCAD_work\v2_runs. It now scans every C:\PSCAD_work\*\v2_runs
+     (commit fc6e02b). I restarted it with the same arguments (`--host 100.106.88.76 --port 8765 --hours 24`) from
+     C:\PSCAD_work\claude-main\repo.
+- **Prediction:** Granada trips between r 52 (1.0600) and r 60+ (1.0700); 1.0660-1.0680 near 57.2. With no stage-C keys in B2,
+  no named relay trips before r 76. Failure sign: the chain collapses before r 76 again (f < 49.5 Hz in B2).
