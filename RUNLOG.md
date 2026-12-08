@@ -17129,3 +17129,75 @@ post-separation issues?
   c4 beats r6 on the relays, Fig 3-7b over r 78-81.4, f49.5 and the loss pace. It is worse on f49 / f48, separation (+0.74 s), the
   exchange and r 81.4-83.7. The remaining gap is a uniform ~0.6-0.7 s lateness from the first slip on (sl1 80.72 vs r6 80.12).
   Not yet a new best by the rule (owner to decide).
+
+### 19. C4 analysis: the slip is too slow and too shallow; HVDC modelled as a V^2 load; handover (2026-12-08 22:00-22:40, agent: claude-mac)
+**C4 (v26c4c) before the slip matches the report** (power_balance.py v26c4c v26r6c, MW since r 76.2):
+- Swing deficit C4 / report: 3.39 / 3.77 GW at r 79.0, 3.94 / 4.19 at 79.5. Import change: 2.86 / 3.21 at 79.0, 3.37 / 3.38 at 79.5.
+  Frequency: 49.74 / 49.77 Hz at 79.0, 49.65 / 49.69 at 79.5, 49.59 / 49.60 at 80.0.
+- Peak AC import 4,534 MW (report 4,609 at r 79.62). Loss pace lg78 +54 MW (r6 +1,080).
+- Gaps 1 (lost generation, now a timing question only, sec 14) and 2 (relay burst / timing) are closed in C4.
+
+**Slips**: report slip 1 = export peak 80.52 ([CA] p.105), slip 2 = Vic-Baixas trip 81.40 (0.88 s apart). (Correction to sec 16-18,
+where "CE slip" from slip_check was compared: use the overlay score's sl1 / sl2.)
+- C4: 80.72 / 81.86 (+0.20 / +0.46; 1.14 s apart).
+- r6: 80.12 / 81.14 (-0.40 / -0.26; 1.02 s apart).
+- C4's error grows during the slip. Frequency at r 80.5 / 81.0 is 49.43 / 49.22 Hz (report 49.27 / 48.52), and f49 / f48 / BRKFR are
+  +0.66 / +0.84 / +0.74 s.
+
+**The slip is too shallow in every run** (C4, r6, F0, all rounds):
+- Net export peak is model ~3.4 GW vs report 5.59 GW (expk -2.2 GW in all three).
+- The AC tie alone (PFR, 0.2 s mean): C4 import max 4.09 GW, export max 2.38 GW at r 81.11; r6 3.94 / 2.36 GW.
+- Report ([FR] p.132-133): the tie's peak transfer was ~4.6 GW import (90 deg) and ~5.6 GW export (270 deg). The model's swing is
+  asymmetric: its transfer capacity drops between the import and export phases.
+- At the model's export peak, V_CAT is 0.41 (C4) / 0.43 (r6) of its r 76 value. Before the slip C4's Catalonia already sags (V_CAT
+  0.88 / 0.78 / 0.70 at r 79.5 / 80.0 / 80.25); N and ARA sag too while the south rises ~6 %. The slip centre sits in Catalonia.
+
+**HVDC is wrong during the slip (new finding, a modelling error):**
+- [CA] p.105 (SOURCES sec 12.5): INELFE in Pmode 1 at a constant 1,000 MW (2 x 500) export from 12:11; 802 MW at the import peak;
+  blocked at r 83.96 on Santa Llogaia voltage collapse.
+- PSCAD models it as a resistor at CAT drawing 1,000 MW x (V_CAT / V0)^2 (x MHV for the block). In C4 it carries 779 / 612 / 494 /
+  308 / 153 / 123 MW at r 79.5 / 80.0 / 80.25 / 80.5 / 80.75 / 81.0.
+- report_overlay.py plots PFR + 1,000 x MHV (a constant 1,000), so the figure hides the shortfall; power_balance.py uses the V^2 law.
+- Effect: Iberia keeps up to ~0.9 GW that it should export during the slip. That shrinks its deficit, so the frequency falls more
+  slowly. Estimate: ~0.7 GW x f0 / (2 KE 117.9 GWs) ~ 0.15 Hz/s, i.e. ~20 % of the 0.7 Hz frequency gap at r 81.0.
+- The larger part (~70 %) is the AC back-swing, 2.2 GW short (~0.47 Hz/s).
+
+**Candidate causes and fixes**, to test in this order:
+1. **HVDC as constant power** (Pmode 1, current-limited VSC, block at r 83.96 as now).
+   - Supported by [CA] p.105; offline lever `fullnet_swing.py hvdc=1` exists.
+   - Before slip 1 it moves the slip by only +0.07 s offline (V_CAT ~0.8-0.9 there), so the effect is during the slip, where the
+     offline model is not valid. It needs a PSCAD check.
+   - The load is a varrlc whose R / L is divided by MHV. A constant-power law needs MHV = (V0 / V)^2 capped by the current limit, a
+     signal change in the case. Probably structural (snapshot invalid, cold chain), so verify first on a stage-C-only patch if the
+     snapshot survives, else by an analysis of the slip energy.
+2. **AC back-swing amplitude / slip-centre voltage** (Catalonia collapses to ~0.4):
+   - The impedance split between the Spanish internal path (ARA-CAT, CAT-CAT_S, CAT_S-VAL) and the tie / CE side (L11 CAT-FR,
+     FR-N, L_CEW 16 ohm) sets where the slip centre sits.
+   - Voltage support in the north-east: G2 / G3 AVR, E3-CAT, and the `krt` Q-hold on G4-G7, which holds Q instead of V through the
+     slip.
+   - Quick values-only PSCAD tests on C4: `xl=L11:0.8 / 1.3`, `xl=L_CEW:...`, `kiq` / `kdrp` on 1045 / 1692. Bound any reactance
+     change by the line data (SOURCES sec 12.3 path table) before it counts.
+3. **Load voltage law during the dips** (P ~ V^0.8, clamp 0.5): the balance residual falls 1.5 GW (C4) to 4.4 GW (z3) at r 80.5-81.
+   Check against [FR] / [CA] demand behaviour.
+
+**Not yet addressed:** gap 3 (Carmona after separation, rc 43 kV) and gap 4 (`krt` time switch, needs a state-triggered gain = build
+change + cold chain).
+
+**Best runs:**
+- **v26r6** (BASELINE_stagec.txt) is still the accepted best on the curve scores.
+- **v26c4** is the proposed working base: emergent relays on Table 3-3 times, closest pre-slip match. Spec line v26c4 in
+  stagec_v26c.txt; base chain v26g0608; restart `make_stagec.py --base v26g0608 --pre-from v25r --spec
+  iberia_eq/pscad/stagec_v26c.txt --only v26c4`. Owner to decide whether it replaces r6 in BASELINE_stagec.txt.
+- Records on the PC: C:\PSCAD_work\claude-main\v2_runs\v26c4c, v26f0c, v26r6c, v26z3c, v26c1c-c3c (not exported to data/records).
+- Build logs and all run logs / figures: iberia_eq/pscad/logs_s33/, figs_s33/.
+
+**Handover note for the PC run root** (C:\PSCAD_work\claude-main\repo, branch agent/claude-main/v25-review at c4228ea): it holds
+uncommitted run logs and identical copies of the S33 scripts / specs, which are committed on agent/claude-mac/option-a. Before
+`git pull --ff-only` there, remove the untracked spec / job copies and `git checkout -- iberia_eq/pscad/power_balance.py
+iberia_eq/pscad/s33_pick.py`. Never `git stash -u` or `git clean` (AGENTS sec 7).
+
+**Addendum to sec 19 (22:50, claude-mac): [FR] "Behaviour of the HVDC link"** (notes/Final_Report... text l. 9989):
+- Setpoints at 12:32:00: 2 x 500 MW Spain -> France (PMODE1, fixed P); AC voltage setpoints 405 kV (Spain) / 395 kV (France).
+- Fig 3-15: the AC ties fall to 0 MW at 12:33:21; "the HVDC continued exporting energy from Spain to France until 12:33:24", then
+  dropped to zero after the Santa Llogaia voltage collapse. So the link is a constant-power export through both slips (802 MW at the
+  import peak is the only reported dip), and our V^2 resistor (123-310 MW at r 80.5-81) is the modelling error, not the report.

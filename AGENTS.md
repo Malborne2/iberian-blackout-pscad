@@ -172,3 +172,52 @@ Never write into another agent's root or clone. Reading is fine. To reuse anothe
   previous agent stays away from it unless asked.
 - Branches: build on the other agent's latest branch when you continue its work (`git fetch`, then branch from it). Say in
   RUNLOG which commit you started from.
+
+## 8. Current state and open work (S33, claude-mac, 2026-12-08)
+
+Full detail: RUNLOG.md S33 sec 12-19. Logs: `iberia_eq/pscad/logs_s33/`; figures: `figs_s33/`.
+
+**Best runs.**
+- **Accepted best: v26r6** (`BASELINE_stagec.txt`). Beat it on the curve scores before you call anything a new best: f crossings
+  (Fig 1-10), France exchange (Fig 4-91), Fig 3-7b RMS, BRKFR, slip times. Fixing one gap while the curves get worse is a step,
+  not a new best.
+- **Proposed working base: v26c4** (owner to decide). All ten Table 3-3 relays trip emergently within 0.05 s of the report times,
+  and deficit / import / frequency match the report to r 80 (peak import 4,534 vs 4,609 MW). Its weakness is after r 80.
+  - Restart: `make_stagec.py --base v26g0608 --pre-from v25r --spec iberia_eq/pscad/stagec_v26c.txt --only v26c4`.
+
+| Run | BRKFR | slip 1 / 2 | f 49.5 / 49 / 48 error (s) | Fig 3-7b RMS ra / rb / rc |
+|---|---|---|---|---|
+| report | 81.40 | 80.52 / 81.40 | 0 | - |
+| v26r6 | 81.39 | 80.12 / 81.14 | -0.35 / -0.05 / +0.11 | 4.8 / 16.8 / 38.4 |
+| v26c4 | 82.14 | 80.72 / 81.86 | +0.12 / +0.66 / +0.84 | 3.9 / 8.8 / 43.4 |
+
+**Method that works for the relays (approach B).**
+- `iberia_eq/pscad/fit_relay_delay.py <run> <stage-B prefix record> <build folder of <run>>` fits a threshold (rvt) and stage-1
+  delay (rtt) per RES_Plant relay so the resetting on-delay trips at the Table 3-3 time on that run's own voltage.
+- **Channel-map trap:** RES_Plant channel numbers differ between builds, even between stage-C variants. Always read a record with
+  its own build folder; the wrong map gave the b / e runs (Badajoz 4b at 76.0-76.3, cascade diverged).
+- Fitting unreported thresholds / delays is fidelity-OK; forced trips (F0) are a fitting tool only.
+
+**Tools changed.** `power_balance.py`: the pump column now uses the pumps' electrical P (it read 0 before; the model does shed
+~3.7-4.1 GW of pumps by r 80.5).
+
+**Open fidelity gaps (for both agents).**
+1. **Slip 1 too slow and shallow** (every run): export peak ~3.4 GW vs 5.59 GW; slip centre in Catalonia (V_CAT ~0.4).
+   - a. **HVDC modelled as a V^2 resistor** at CAT (1,000 MW x (V/V0)^2 x MHV): carries only 120-310 MW during the slip. The report
+     ([CA] p.105, [FR] HVDC section) has a constant 2 x 500 MW export until 12:33:24. ~20 % of the frequency gap. Fix = constant-P
+     (current-limited) law; probably a build change -> cold chain, so prove it by analysis first. `report_overlay.py` plots
+     PFR + 1000 x MHV and hides this.
+   - b. **AC back-swing / slip-centre voltage** (~70 % of the gap): impedance split L11 CAT-FR / L_CEW vs the internal ARA-CAT-VAL
+     path; NE voltage support (G2/G3 AVR, `krt` Q-hold on G4-G7). Values-only tests on C4: `xl=L11:0.8/1.3`, `xl=L_CEW:..`,
+     `kiq` / `kdrp` on 1045 / 1692. Bound reactances by SOURCES sec 12.3.
+   - c. **Load voltage law** in the dips (P ~ V^0.8, clamp 0.5): balance residual 1.5-4.4 GW at r 80.5-81.
+2. **Carmona after separation** (Fig 3-7b rc RMS ~38-43 kV).
+3. **`krt` mid-run time switch** (flagged forcing): needs a state-triggered gain = build change + cold chain.
+4. Not modelled: Portuguese DG 1.07 GW and the 165 MW CCGT trip.
+
+**No topology change is justified** by the evidence so far (offline: tie reactance x1.5 moves slip 1 by only -0.02 to -0.29 s).
+Network changes need a cold settle + all stages; do them only if the twin / offline model / analysis shows they are clearly better.
+
+**PC.** Records: `C:\PSCAD_work\claude-main\v2_runs\v26c4c, v26f0c, v26r6c, v26z3c, v26c1c-c3c`. Before `git pull --ff-only` in
+`C:\PSCAD_work\claude-main\repo`, see the handover note at the end of RUNLOG S33 sec 19. claude-mac's S33 queues are finished
+(no v2.exe solvers running at 22:50).

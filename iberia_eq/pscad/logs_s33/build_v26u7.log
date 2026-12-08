@@ -63,3 +63,5 @@ RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1089'}
 RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0557'}
 
 15:06:49 launched v26u7c (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0608b\v26g0608b.snp --dur 96.5
+15:40:54 v26u7c done
+15:40:54 v26u7: c done
