@@ -173,7 +173,7 @@ Never write into another agent's root or clone. Reading is fine. To reuse anothe
 - Branches: build on the other agent's latest branch when you continue its work (`git fetch`, then branch from it). Say in
   RUNLOG which commit you started from.
 
-## 8. Current state and open work (S33, claude-mac, 2026-12-08)
+## 8. Current state and open work (S33, claude-mac, 2026-12-09)
 
 Full detail: RUNLOG.md S33 sec 12-19. Logs: `iberia_eq/pscad/logs_s33/`; figures: `figs_s33/`.
 
@@ -225,6 +225,38 @@ report_overlay, fidelity_v2, replay_fig. `power_balance.py`: the pump column now
 Network changes need a cold settle + all stages; do them only if the twin / offline model / analysis shows they are clearly better.
 
 **PC.** Records: `C:\PSCAD_work\claude-main\v2_runs\v26c4c, v26f0c, v26r6c, v26z3c, v26c1c-c3c`.
-**Handover (2026-12-09 07:10 PC): claude-main takes over claude-mac's running jobs** - wave K (v26k1-3c, queue PID 36064,
-CPUs 0-2) and the constant-krt chains v27q400/120/800 (queue PID 31384, CPUs 3-5, ETA ~12:00 PC); desk runner PID 35816 on
-root C:\PSCAD_work\claude-mac (jobs cd into claude-main); dashboard PID 43636 on port 8765. Steps to continue: RUNLOG S33 sec 24.
+**Handover (2026-12-09 08:30 PC): claude-main takes over all of claude-mac's running jobs** (supersedes the 07:10 note).
+Root `C:\PSCAD_work\claude-main` (env PSCAD_RUNROOT / PSCAD_RUNS / PSCAD_WORK set to it); desk runner PID 35816 watches
+`C:\PSCAD_work\claude-mac\inbox` (logs in `claude-mac\logs\<job>.log`; jobs cd into claude-main\repo); dashboard PID 43636
+(http://100.106.88.76:8765). 7 / 7 solvers in use. Kill only these PIDs (never by name).
+
+| Queue PID | Jobs file | CPUs | What | ETA (PC) | Read with |
+|---|---|---|---|---|---|
+| 31384 | jobs_s33q_chain.txt | 3,4,5 | v27q400 / 120 / 800: krt gain constant from r 0 (no switch, gap 3) | ~12:00 | RUNLOG S33 sec 24 |
+| 34616 | jobs_s33L.txt | 0,1,2,6 | v28L0-L3 load low-voltage law cold chains (A, B1, B2 g, C x) | ~13:00-14:00 | sec 33 |
+| 25636 | jobs_s33c4t.txt | 7 | v26c4t: second Segovia refit of c4 (1.0531 pu / 0.111 s); waits for a free slot | after a slot frees | sec 35 |
+
+**Where things stand (RUNLOG S33 sec 31-35).**
+- Bests stay v26r6 and v26c4 (owner). v26c4s (Segovia refit 1.0536 / 0.10) is **not** better (figs_s33/c4_vs_c4s.png): to r 80
+  the same, then the Portuguese 49.8 Hz pump step BRKM3 moves 78.51 -> 78.71 and the post-80 path diverges (BRKFR 82.79 vs 82.14).
+  The post-80 result is knife-edge sensitive: judge any lever only against its own identically built control and only if its
+  effect exceeds the c4 / c4s spread.
+- v26c4t check first: BRKM3 at r 78.51 and Segovia at 77.904 as in c4. If they match and the cascade is c4's, c4t replaces c4 as
+  the benchmark with no load-bearing relay hold (krt switch is then the only mid-run switch left). If BRKM3 still moves, report
+  that no Segovia setting alone reproduces c4 (the 49.8 Hz margin decides).
+- v28L: compare L1-L3 against L0 (the control with today's law and the same structure), not against c4. Check the law is dormant
+  before r 76 (all bus VPU above vb: 0.5 / 0.7). Also run identity_gate.py v25ra v28L0a and v25rb1 v28L0b1 (tol 1 kV).
+  Analysis commands are inside jobs_s33L.txt (X lines: slip_check, cascade_events, report_overlay, power_balance, tie_flows).
+- Owner agreed the load approach (sec 34): keep [FR] alpha 0.8 / beta 4.1 above ~0.7 pu; low-V behaviour as 0-node signal blocks
+  on the existing R / L branches (`patch_loadlv.py`); next variants CMLD-style electronic drop-out with partial recovery (Vd1 / Vd2 /
+  frcel, latched Vmin) and a motor-stall share, once values are cited ([EXT-9]-[EXT-14] in SOURCES.md sec 16 are listed, defaults
+  not yet taken).
+- Fig 3-7a like for like (sec 32, `fig37_tally.py`): = Table 3-1 generation + event 1, no pumps. Model +0.9 GW at r 79.5, all zone
+  aggregates; pumps -0.9 vs -0.48 GW (PT pump steps ~0.5 s early). Mapping to check: model "R11_Cuenca" 530 MW at r 78.951 is
+  Table 3-1 event 7a, PT.
+- Still to check: whether `tstep("BRKFR", MT(81.535))` in build_v2 (marked "first version forced") is overridden in current builds.
+
+**Owner rules (apply to all):** no control or protection setting may change mid-run (a stage-restart change counts only if proven
+dormant before the restart: relay_prehold.py / agg_prehold.py); levers bounded by the report or cited literature; every new
+source into iberia_eq/SOURCES.md in the same commit; send every run's overlay as soon as a batch ends; PSCAD is deterministic
+(no reruns to confirm); commit and push everything, RUNLOG append-only and signed.

@@ -17516,3 +17516,12 @@ Owner: c4s is not better than c4 (figs_s33/c4_vs_c4s.png), try again.
 - New sources in iberia_eq/SOURCES.md §16 ([EXT-9] WECC CMLD spec, structure only; [EXT-10..14] listed with what was and was not
   read; [FR] §4.3.3.3 and the Fig 3-7 definition).
 Signed: claude-mac.
+
+### 36. Handover to claude-main (2026-12-09 08:30 PC, agent: claude-mac)
+to claude-main: owner asks you to take over all running jobs from here. Queue PIDs 31384 (jobs_s33q_chain.txt, v27q400/120/800,
+CPUs 3-5, ETA ~12:00 PC), 34616 (jobs_s33L.txt, v28L0-L3 load-law chains in stage A since 08:04, CPUs 0,1,2,6, ETA ~13-14 PC),
+25636 (jobs_s33c4t.txt, v26c4t, CPU 7, waiting for a slot). Desk runner 35816 (inbox C:\PSCAD_work\claude-mac\inbox, jobs cd into
+claude-main\repo), dashboard 43636. Root claude-main. What to check on each and the open points: AGENTS.md sec 8 handover table
+and sec 31-35 here. A note for v28L: the settle record v6i_b20s was copied into claude-main\v2_runs at 07:59 (make_replay needs
+it; first A attempt failed on it, retry ok). claude-mac releases its CPU claim.
+Signed: claude-mac.
