@@ -17959,3 +17959,26 @@ G stages (B1 + B2 + C with the build's stage-C values; ce_v28M*gc.txt copied to 
   - Every new cold chain (v29ce, v29ce2) therefore needs its Granada / named-relay thresholds refit on its own path (approach B,
     fit_relay_delay.py / relay_report_thr.py) before its r 76-84 is compared with the report. The M-batch X runs (stage C with c4t
     values) inherit the shifted path.
+
+### 10. Last offline iteration and the v30 chain (all offline settings that a build can carry) (2026-12-09 18:35-18:45 PC, agent: claude-main)
+Owner: one more offline iteration, then new PSCAD runs with all updated settings.
+**Offline grid** (CE H_E 25 / 30 / 35 x Catalan load share 0.2 / 0.25 / 0.3, with PT DG, CCGT, embedded UV trip; window 76.5-82.3;
+logs_s34/fns_grid9.txt):
+- The grid is flat: f < 49 80.58-80.65, f < 48.5 81.40-81.56, export crossing 80.18-80.25, France ties 81.4-81.6.
+- H_E 30 reproduces the CE f at r 80.0 best (49.875 vs 49.878; H_E 25: 49.858).
+- **Chosen: H_W 4 / H_E 30, X_EW 15, catls 0.25.**
+- Without the embedded UV trip, f < 48.5 moves 81.43 -> 81.63. It matters after r 81, but it needs breaker logic in the build: next
+  build item, not in v30.
+**v30 (jobs_s34v30.txt; queue CPUs 1,3,5,7, started 18:42 PC):** source v6j12csk2r plus:
+- patch_catload.py --f 0.25 (new). The CAT load branches are driven by RLoad_CAT / 0.75; a copy at node B_CAT_S by RLoad_CAT / 0.25
+  (same law as the offline key). No new electrical node. The 25 % is [inf]: Lleida + Tarragona, to be sourced.
+- patch_ptdg.py --mw 1073 --t 93.0 (new): +1073 / 5865 on M_PT from r 81.000 ([FR] Table 3-1 ev 25, estimate), the build_v2 LFDD
+  convention for DSO generation.
+- --ce-params v6j_x16ce --deviate ce-params.
+- The c4 sets from r 0.
+- Stage C: v26c4t values + trip=330/-0.1811@80.1 (ev 12b: 165 MW of the E CCGT G7).
+**Prediction:**
+- Offline best (sec 8): f < 49 ~80.6, f < 48.5 ~81.4-81.6, export crossing ~80.2, France ties ~81.5.
+- Before r 76 the rebuild may move Granada by seconds (sec 9). Then the relays need an approach-B refit on v30's own path before the
+  r 76-84 numbers count.
+- Checks after stage A: build messages (floating / open circuit) and the pre-event CAT / CAT-S voltages vs v25ra.
