@@ -17802,3 +17802,49 @@ logs_s34/fns_report_ce_candidates.txt). Candidate H_W 4 / H_E 50 (KE 200 / 2,500
 **Plan, calibration (offline / twin only):** fit H_W, H_E, X_EW and a CE primary response to Bassecourt with the replay (window
 76.5-80.5, record-driven) and check the twin mode (frequency within 10 %). Then one PSCAD cold chain with --ce-params. Kept: X_IW
 16 ohm and the pre-event exchange.
+
+### 6. CE equivalent calibrated offline; its PSCAD cold chain; the load-law batch re-predicted (2026-12-09 16:55-17:15 PC, agent: claude-main)
+Owner: calibrate, then run PSCAD; are the load-law runs still useful?
+**Calibration** (fullnet_swing, c4t record r 76.5-80.3, keys hw / he / xew / cegov; score ce_cal_score.py vs Bassecourt; grid H_W 4 / 6,
+H_E 30 / 40 / 50 on 50 GVA, X_EW 15 / 25 ohm, FCR 15 GW/Hz with an 8 s lag):
+- Best H_E 30 (KE_E 1.5 TWs), RMS 3.2-4.0 mHz. The current CE scores 31.9 mHz. H_E 40-50 is too stiff (-36 to -52 mHz vs -68).
+- Twin (twin_ce_check.py): H_W 4 / H_E 30 / X_EW 15 gives the inter-area mode at **0.200 Hz**, Iberia share 0.65, zeta 5.7 %.
+  X_EW 25 gives 0.18 Hz.
+- **Chosen: H_W 4 s, H_E 30 s, X_EW 15 ohm, Kgov_W 1.76 / Kgov_E 13.24 pu (FCR 15 GW/Hz shared by KE), Tgov 8 s, GovLim 0.06.**
+  File iberia_eq/rms/v6j_x16ce_params.json; SOURCES sec 17.
+- The PSCAD CEW today runs Kgov 40 / Tgov 1 s (unit_params override), 2.1 GW of its 3 GW cap already used at the pre-event
+  49.948 Hz: the "saturated governor".
+- **Offline effect (c4t, window 76.5-81.5):**
+
+  | quantity | base | calibrated CE | report |
+  |---|---|---|---|
+  | CE f at r 80.0 | 49.808 | 49.891 | 49.878 |
+  | f < 49.5 | 80.27 | 80.21 | 80.24 |
+  | export zero crossing | 80.40 | 80.19 | 80.27 |
+  | first export peak | 2.77 GW @ 80.82 | 3.20 GW @ 80.54 | 3.42 GW @ 80.54 |
+  | f < 49 | 80.94 | 80.71 | 80.62 |
+
+  Catalonia stays in step.
+**Load law, re-predicted with the repaired replay** (dumps lod; same window). These are predictions for batch M (sec 1), which keeps
+running as a direct test of them:
+
+| variant | like | prediction |
+|---|---|---|
+| constant P down to 0.3 pu | M2 / M3 | **Catalonia pole slip** (943 deg): not the report |
+| constant I down to 0.3 pu | M1 | f falls slower (f < 49 not reached by 81.5): wrong direction |
+| constant P down to 0.5 pu | | f < 49 -0.45 s, but f < 49.5 at 79.98 (report 80.24): the cascade shifts before r 80 |
+
+- So the load law is not the fix. The calibrated CE is the first sourced lever that moves the slip toward the report without
+  breaking anything else.
+**PSCAD:**
+- jobs_s34ce.txt: cold chain v29ce on the c4 path (source v6j12csk2r, today's load law, --ce-params v6j_x16ce --deviate ce-params:
+  the build guard refused the deviation until it was named).
+  - A and the case build, then G = B1 + B2 + C with the c4 sets from r 0, then X = stage C with the v26c4t values.
+- The build log confirms: L_CEE 65 -> 15 ohm, H 5.84 / 4.2 -> 4 / 30, Kgov 40 / 3 -> 1.76 / 13.24, Tgov 1 -> 8 s.
+- CPU 8, desk runner 35816, started 17:10 PC; ETA ~23:30 PC.
+- **Prediction** (deltas on c4t):
+  - CE f at r 80.0 ~49.89;
+  - export zero crossing ~80.47 (c4t 80.68);
+  - f < 49 ~81.0 (81.25);
+  - Catalonia in step.
+  - r 76-80 moves a little (CE f there now follows Bassecourt): the named relays may shift by tens of ms. Compare with v26c4tc.
