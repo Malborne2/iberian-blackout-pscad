@@ -1,0 +1,35 @@
+             f_CE@80.0  fIb@80.5  fIb@81.0  f<49.5  f<49.0 | AC export: 0-cross  peak MW @ r | f<48.5  f<48.0
+report         49.878    49.265    48.520   80.24   80.62 |    80.27     3416 @ 80.54 |  81.35   82.02
+base           49.771    49.381    49.070   80.25   81.13 |    80.50     2674 @ 80.93 |  82.18     nan
+  (PSCAD)      49.766    49.430    49.203   80.32   81.25 |    80.68     2478 @ 81.08 |  82.25     nan
+e25c20         49.859    49.219    48.667   80.20   80.65 |    80.24     3392 @ 80.62 |  81.46   82.26
+e25c25         49.858    49.221    48.649   80.20   80.65 |    80.25     3456 @ 80.63 |  81.45   82.25
+e25c30         49.858    49.209    48.634   80.20   80.64 |    80.25     3548 @ 80.61 |  81.45   82.24
+e30c20         49.875    49.185    48.683   80.20   80.63 |    80.22     3438 @ 80.59 |  81.44   82.19
+e30c25         49.876    49.163    48.673   80.19   80.61 |    80.20     3586 @ 80.57 |  81.43   82.20
+e30c25n        49.876    49.162    48.739   80.19   80.61 |    80.20     3596 @ 80.56 |  81.63     nan
+e30c30         49.875    49.159    48.655   80.19   80.60 |    80.21     3624 @ 80.58 |  81.41   82.17
+e35c20         49.887    49.161    48.687   80.19   80.61 |    80.19     3496 @ 80.57 |  81.42   82.19
+e35c25         49.889    49.123    48.669   80.18   80.58 |    80.18     3611 @ 80.56 |  81.40   82.17
+e35c30         49.888    49.132    48.738   80.19   80.60 |    80.19     3701 @ 80.55 |  81.56   82.26
+base      : G2 / G3 rotor angle vs G1: max  101 /   75 deg, end   +54 /   +26; f(G2) - f(Iberian units) end +0.20 Hz -> IN STEP; CE vs Iberi
+e25c20    : G2 / G3 rotor angle vs G1: max   88 /   53 deg, end   -10 /   -16; f(G2) - f(Iberian units) end +0.82 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.46 / 80.646; DRS beats 80.30 80.64 81.25 81.54 ; France ties 81.54 / 82.134; 
+e25c25    : G2 / G3 rotor angle vs G1: max   87 /   51 deg, end    -5 /   -13; f(G2) - f(Iberian units) end +0.84 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.46 / 80.646; DRS beats 80.31 80.65 81.24 81.53 ; France ties 81.53 / 82.134; 
+e25c30    : G2 / G3 rotor angle vs G1: max   87 /   51 deg, end    +2 /   -11; f(G2) - f(Iberian units) end +0.89 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.45 / 80.646; DRS beats 80.31 80.65 81.23 81.52 ; France ties 81.52 / 82.134; 
+base      : G2 / G3 rotor angle vs G1: max  101 /   75 deg, end   +54 /   +26; f(G2) - f(Iberian units) end +0.20 Hz -> IN STEP; CE vs Iberi
+e30c20    : G2 / G3 rotor angle vs G1: max   86 /   50 deg, end    -5 /   -14; f(G2) - f(Iberian units) end +0.87 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.46 / 80.646; DRS beats 80.28 80.62 81.21 81.50 ; France ties 81.50 / 82.134; 
+e30c30    : G2 / G3 rotor angle vs G1: max   85 /   47 deg, end   +11 /    -6; f(G2) - f(Iberian units) end +0.90 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.45 / 80.646; DRS beats 80.28 80.61 81.18 81.46 ; France ties 81.46 / 82.134; 
+e30c25n   : G2 / G3 rotor angle vs G1: max  106 /   66 deg, end   -29 /   -15; f(G2) - f(Iberian units) end +0.20 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.44 / 80.646; DRS beats 80.27 80.61 81.22 81.54 ; France ties 81.54 / 82.134; 
+base      : G2 / G3 rotor angle vs G1: max  101 /   75 deg, end   +54 /   +26; f(G2) - f(Iberian units) end +0.20 Hz -> IN STEP; CE vs Iberi
+e35c20    : G2 / G3 rotor angle vs G1: max   86 /   49 deg, end    +3 /   -11; f(G2) - f(Iberian units) end +0.90 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.46 / 80.646; DRS beats 80.25 80.59 81.17 81.46 ; France ties 81.46 / 82.134; 
+e35c25    : G2 / G3 rotor angle vs G1: max   85 /   47 deg, end   +16 /    -3; f(G2) - f(Iberian units) end +0.87 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.44 / 80.646; DRS beats 80.23 80.57 81.14 81.42 ; France ties 81.43 / 82.134; 
+e35c30    : G2 / G3 rotor angle vs G1: max   96 /   56 deg, end    -3 /   -13; f(G2) - f(Iberian units) end +1.02 Hz -> IN STEP; CE vs Iberi
+              Morocco tie 80.43 / 80.646; DRS beats 80.25 80.59 81.18 81.50 ; France ties 81.50 / 82.134; 
