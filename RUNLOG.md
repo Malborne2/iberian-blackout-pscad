@@ -18064,3 +18064,18 @@ run (v26c4t) before r 76 is stopped, not waited for.
 
   - v29cef vs c4t gives the CE effect, v31 vs c4t the network and events effect, and v30c the two together. run_guard watches the B
     stages.
+
+### 15. Watchers that notify the agent; old queue stopped (2026-12-09 22:10-22:20 PC, agent: claude-main)
+- Owner: the guard stop (v29ce, 20:48) and v30's four stage-A failures reached me only when the owner asked. run_guard and the queues
+  only write logs, and nothing I had running read them.
+- **New iberia_eq/pscad/run_notify.sh** `<queue logs>`: tail -F of run_guard.log, the queue logs and run_v2_*.out. One line per event:
+  guard DEVIATES, `end <job> exit N`, retry, skip, RUN FAILED, Traceback. Run it under the agent's monitor tool right after every launch,
+  and re-arm it at each 30 min expiry while runs are live.
+- **jobs_s34s14 queue (PID 10088) stopped (process only, not its tree):**
+  - After the failed old A31 it started the old B31 (no --ce-params; fails at the option check).
+  - Its X31 would then have run make_stagec on v31 during the real v31's stage A.
+  - A30 (build_rt PID 36152) and X29 (make_stagec PID 14228) keep running.
+  - B30 / X30 are requeued in jobs_s34s14c.txt (CPU 1); B30 waits for v2_runs/v30ca/v30ca.snp.
+- **Lesson:** queue_runner runs a job when its dependency job ends with any exit code. Never leave stale lines in a live queue: stop that
+  queue and requeue the good lines.
+- **v31 stage A:** pre-release balance OK at t 4.86 s. The split load flow (sec 14) fixes v30a's failure.
