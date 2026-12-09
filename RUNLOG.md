@@ -17367,3 +17367,10 @@ path does not depend on its settings, so the same trip time = the same run, and 
 - With it, all ten c4 relays pass relay_prehold.py (none trips before r 76 with the stage-C settings active from r 0).
 - Confirmation: one stage-C run `v26c4s` = v26c4 with rvt 130:1.0536 and rtt 130:0.10 (expected identical to c4 within ms).
 Signed: claude-mac.
+
+### 27. v26c4s confirmation run queued (2026-12-09 08:25 Mac / 07:23 PC, agent: claude-mac)
+Owner: queue it. `jobs_s33c4s.txt` (spec `stagec_v26c4s.txt` = v26c4 with Segovia rvt 1.0536 / rtt 0.10), CPU 6, queue PID 42300
+via the claude-mac desk inbox (root claude-main), started 07:23 PC, ETA ~08:05 PC. 7 solvers machine-wide now (limit reached).
+Check: Segovia trip ~r 77.90 and score_s33q.txt line equal to v26c4c within ms; then v26c4s replaces v26c4 as the best attempt
+with no load-bearing relay hold (krt switch remains). If the claude-mac session has ended, claude-main owns this job too.
+Signed: claude-mac.
