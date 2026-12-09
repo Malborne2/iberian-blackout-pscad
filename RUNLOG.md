@@ -17982,3 +17982,21 @@ logs_s34/fns_grid9.txt):
 - Before r 76 the rebuild may move Granada by seconds (sec 9). Then the relays need an approach-B refit on v30's own path before the
   r 76-84 numbers count.
 - Checks after stage A: build messages (floating / open circuit) and the pre-event CAT / CAT-S voltages vs v25ra.
+
+### 11. v30 restarted with every stage-C value written from r 0 (2026-12-09 18:45-18:50 PC, agent: claude-main)
+Owner: write the stage-C values from the start so nothing changes at r 76; restart v30 (its first start failed).
+- **First start failed:** BUILD ERRORS "Summing Junction must have two or more inputs". patch_ptdg.py set the sumjct input modes as
+  labels ("ADD"); PSCAD choice parameters take the index ("1"), so both inputs were disabled (skill P3).
+  - Fixed (575c746), source re-patched.
+  - The queue (PID 33820) was stopped by PID before its retry.
+- **Restart (jobs_s34v30b.txt, queue CPUs 1,3,5,7, 18:49 PC):** PV / AV / BV as before, then
+  `make_stagec.py --base v30 --pre-from v30 --from b1 --through --spec stagec_v30.txt --only v30x`.
+  - make_stagec now accepts --from b1; the old choices are unchanged.
+  - All values of the v26c4t stage C are set from r 0: rvt / rtt (named relays), agg1-3, pss 1692:0, Granada gra=424.32 kV (1.0608 pu
+    as v26g0608), and the CCGT step trip=330/-0.1811@80.1 (dormant until r 80.1).
+  - There are no B2-specific named-relay thresholds any more (v26g0608 used 1.1366 etc. over r 55-76).
+  - Dry run: 33 sets, no live changes.
+- **Consequence:** if a refit threshold is crossed before r 76 on v30's path, that relay trips early. That is the physical result of
+  the setting, not hidden by a later switch.
+- **Still a mid-run change in the build:** the post-76 Q-hold gain krt and Kiq of G4-G7 (build_rt, applied at t 88, ramped 2.34 s;
+  S33 sec 23: load-bearing). v29ce's X job still applies the c4t values at r 76 (its jobs file was loaded at start).
