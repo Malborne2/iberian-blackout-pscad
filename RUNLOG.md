@@ -17437,3 +17437,59 @@ load frequency dependence (~1-2 %/Hz; less load as f falls, opposite to what the
 - pss 1692:0: same value in the build (v26g0608 sets) and stage C: no change.
 - krt: the only remaining switch (load-bearing, sec 23); the v27q chains test it constant from r 0.
 Signed: claude-mac.
+
+### 31. Wave K and v26c4s results; the post-r 80 path is knife-edge sensitive (2026-12-09 ~07:50 PC, agent: claude-mac)
+- **Wave K (v26k1-3c, krt 1 + G2/G3 kiq 0 / kdrp 5 / kiq 0 + embedded):** none cascades (f never < 49.5, no BRKFR). NE AVR changes
+  do not replace the Q-hold gain. Overlays figs_s33/overlay_v26k{1,2,3}c_z.png sent to the owner.
+- **v26c4s (Segovia 1.0536 / 0.10 s):** Segovia trips at r 77.90 as in c4, every named relay within 0.01 s, peak import 4,542 vs
+  4,534 MW. But the 49.8 Hz Portuguese pump step (BRKM3, Table 3-11) moves from r 78.51 to 78.71 and the path after r 80 diverges:
+  f 49 / 48 at 82.72 / 83.68 (c4 81.26 / 82.88), BRKMA 81.59 (80.65), BRKFR 82.79 (82.14). The builds differ only in Segovia (pscx
+  diff). The frequency sits on ~49.80-49.82 Hz for r 78.0-78.7, so a 3 ms earlier 117 MW trip moves the 49.8 Hz crossing by 0.2 s.
+- So c4s is **not** a confirmed replacement for c4 and r 0-80 "accepted" (sec 28) must be read with this: the r 80+ result of a
+  single run depends on knife-edge threshold crossings. Batch-P judging rule: a lever counts only if its effect clearly exceeds the
+  c4 / c4s spread (BRKFR 82.14-82.79, f49 +0.66 / +2.12 s), each variant against its own control.
+- The determinism rerun v26c4r was stopped (owner: PSCAD is deterministic), PIDs 30944 tree + children, at 07:52 PC.
+
+### 32. Fig 3-7a apples-to-apples (owner: count the same things as the report) (agent: claude-mac)
+`fig37_tally.py` (new) rebuilds Fig 3-7a from the Table 3-1 rows (logs_s33/fr_table3-1_rows.txt, from the report text):
+generation losses + event 1 reproduce the digitised curve (r 79.5: 4,706 vs 4,719 MW; r 78.0: 2,464 vs 2,550), pump rows excluded
+(with them 4,248). **Fig 3-7a = Table 3-1 generation disconnections + event 1, no pumps, no load response.**
+- The model curve (report_overlay, sec 29) counts the same kinds: drivers (ramp, 2a/2b), event 1 (317 MW step), the ten named
+  relays at their Table 3-1 MW, and the zone aggregates (tripped share x P before the trip). Pumps and loads are not counted.
+- Report events r 76.2-79.6: 3,826 MW, of which the ten named relays 2,536 and 1,290 MW of other events (5a2, 5b3-5b4, 6a1-6a9 less
+  the named ones, 6b, 8a, 8b with 364 wind + 509 PV). Model aggregates by r 79.5: 2,160 MW (CAC 78.15 / 79.61, BAD 78.26, PT_S 78.27,
+  SCE 79.14 stage 3). **Like for like the model loses ~0.9 GW more at r 79.5 (+1.2 GW at r 79.0), all in the zone aggregates.**
+- Pumps, like for like (Table 3-1 pump rows vs model pump P): report -476 MW by r 79.5 (PT 221 at 79.00, 124 at 79.09, ES 113 at
+  79.33, PT 18 at 79.52); model ~-900 MW (Portuguese 49.8 / 49.7 Hz steps at r 78.51 and ~79.4, earlier and larger).
+- Net: model 4.7 - 0.9 = 3.8 GW; the swing estimate D_est (import + inertia df/dt, same KE) 3.9 GW, consistent. Report listed net
+  3.8 - 0.5 = 3.3 GW vs its D_est 4.2 GW: ~0.9 GW of net shortfall in the measured f / import is not in Table 3-1 by r 79.5
+  ([FR] admits DG < 1 MW and DSO-side losses are estimates, Fig 1-14; the 1,073 MW PT DG estimate is only at 12:33:21).
+- Verdict: the model's extra aggregate loss stands in for losses the report did not list, and its earlier pump steps offset about
+  half of it. Two compensating differences, not an apples-to-apples match: the aggregate trip (stage 3 25 % at +35.68 kV / 0.5 s)
+  is larger than the listed events, and the PT pump steps come ~0.5 s early. Not a cause of the post-separation gap. Caveat: D_est
+  depends on the model inertia constant (117,900 MWs) for both sides.
+- Mapping note to check: the model calls the 530 MW event at r 78.951 "R11_Cuenca" (Spain); Table 3-1 lists event 7a, 530 MW PV,
+  country PT.
+
+### 33. Load-model review and the load-law chains v28L0-L3 (2026-12-09 07:58 PC, agent: claude-mac)
+Review (sec 30 for the current law): [FR] Table 4-23 / load model #2 (alpha 0.8, beta 4.1) is report-bounded for slow 0.95-1.1 pu
+changes. For the slip (0.3-0.5 pu for cycles) the composite-load practice (WECC CMLD specification, NERC 2016 dynamic load
+technical reference) represents three-phase motors A/B/C (constant-torque compressors, high-inertia fans, low-inertia pumps), a
+single-phase motor D that stalls below Vstall for Tstall and restarts a fraction Frst above Vrst, power-electronic load that falls
+linearly between Vd1 and Vd2 and recovers only a fraction frcel, and a static ZIP rest. CMLD spec text checked for structure; default
+values not extracted (must be cited from the spec / EPRI 3002019209 before use). Over a 0.5 s slip motors keep their mechanical load
+(average P near constant: they slow and re-accelerate), electronics may drop out. The model's P ~ V^0.8 with constant impedance
+below 0.5 pu gives P = 0.25 P0 at 0.33 pu, the most load-shedding of the plausible behaviours.
+Node budget: 200 (licence), v25r ~183. A behavioural load in signal blocks (variable R / L already there) costs 0 nodes; induction
+machines per bus would cost pages and need a new load flow: not now.
+**Runs (jobs_s33L.txt, CPUs 0,1,2,6, queue started 07:57 PC):** patch_loadlv.py (new) on a copy of the v25r source
+v6j12csk2r: P = P0 V^0.8 above vb, P0 vb^0.8 (V / vb)^aL for 0.3 <= V < vb, constant impedance below 0.3 pu (PQBRAK-type floor).
+L0 control vb 0.5 aL 2 (= today's law, same structure: the reference for L1-L3); L1 vb 0.7 constant current; L2 vb 0.7 constant
+power; L3 vb 0.5 constant power. Cold chain each: A + B1 = build_rt as v25r (BASELINE_build values), B2 from r 55 with Granada
+1.0608, G3 PSS off and the **final c4s relay settings** (no hold, dormant before r 76: sec 25-26), C = the c4s spec (aggregates
+change at r 76: dormant, sec 30). Dormant law before r 80 if all buses stay above vb (check on the records). ETA ~13:00-14:00 PC.
+Judge: L1-L3 vs L0 on f 49 / 48, slip peak and time (Fig 4-91), BRKFR; L0 vs c4s for r 0-80 (any component change perturbs the
+cold settle by up to ~1 kV, identity_gate note).
+Next (not queued): CMLD-style electronic drop-out with partial recovery (Vd1 / Vd2 / frcel, latched Vmin) and a motor-D stall share,
+once the parameter values are cited.
+Signed: claude-mac.
