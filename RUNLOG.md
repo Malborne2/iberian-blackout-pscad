@@ -17411,7 +17411,7 @@ Starts when slots free (7 / 7 now). Signed: claude-mac.
 
 ### 30. Fig 3-7a vs frequency; load-model review; no other load-bearing r 76 switch in c4s (2026-12-09 10:10 Mac / 09:10 PC, agent: claude-mac)
 **Why the model loses more RES than Fig 3-7a and still matches f.** Fig 3-7 is an event tally: event 1 (317 MW) + the generation
-disconnections listed in Table 3-1 ([FR] p.~130, footnote 27), not a measured power. The frequency follows the net shortfall:
+disconnections listed in Table 3-1 ([FR] p.129, footnote 27), not a measured power. The frequency follows the net shortfall:
 D_est = import change + inertia x (-df/dt) (power_balance, same KE on both): 3.94 GW model vs 4.19 GW report at r 79.5. So the
 measured f and Fig 4-91 import imply ~4.2 GW net shortfall while the tally gives 3.8 GW since r 76.2: the tally is a lower bound
 (small DG < 1 MW not fully listed, [FR] Fig 1-14). Model since r 76.2 at 79.5: RES P down 4.4 GW (record), Portuguese pumps
