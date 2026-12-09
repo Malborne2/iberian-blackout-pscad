@@ -7,3 +7,13 @@
 06:59:31 start Q400 cpu 3
 06:59:31 start Q120 cpu 4
 06:59:31 start Q800 cpu 5
+13:01:22 end   Q400 exit 0 (362 min)
+13:08:48 start X400 cpu 3
+13:26:05 end   Q120 exit 0 (387 min)
+13:28:27 start X120 cpu 4
+13:29:28 end   Q800 exit 0 (390 min)
+13:31:50 start X800 cpu 5
+13:43:19 end   X400 exit 0 (35 min)
+13:57:50 end   X120 exit 0 (29 min)
+14:01:33 end   X800 exit 0 (30 min)
+14:01:33 queue finished

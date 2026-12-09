@@ -18051,7 +18051,7 @@ run (v26c4t) before r 76 is stopped, not waited for.
     when the chain is analysed.
 - **Batch M X runs:** stopped with their queues at 18:52 (sec 12); nothing more to analyse.
 - **Figure:** `python iberia_eq/pscad/fig_s34s14.py` -> iberia_eq/pscad/figs_s34/s34s14_failures.png.
-- **Launched (22:53 PC):**
+- **Launched (21:53 PC):**
   - jobs_s34s14.txt, queue CPUs 0-2 (desk job s34s14_queue.job).
   - jobs_s34s14b.txt, CPU 3: v31 with `--ce-params v6j_x16`, the build baseline. The first queue had read the v31 lines
     without it and its A31 retries stop at the option check.

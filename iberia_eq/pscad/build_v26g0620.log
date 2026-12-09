@@ -15,3 +15,9 @@ RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0620'}
 SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
 
 05:36:26 launched v26g0620b1 (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp --dur 67.05 --snap 67.0
+09:45:46 v26g0620b1 done
+09:45:46 launched v26g0620b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0620b1\v26g0620b1.snp --dur 88.05 --snap 88.0
+11:31:16 v26g0620b done
+11:31:16 launched v26g0620c (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0620b\v26g0620b.snp --dur 96.5
+12:06:18 v26g0620c done
+12:06:18 v26g0620: b1 b2 c done

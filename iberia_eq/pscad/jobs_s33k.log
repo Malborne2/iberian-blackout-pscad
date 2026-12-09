@@ -6,3 +6,7 @@
 06:59:31 start K1 cpu 0
 06:59:31 start K2 cpu 1
 06:59:31 start K3 cpu 2
+07:33:42 end   K1 exit 0 (34 min)
+07:34:22 end   K3 exit 0 (35 min)
+07:37:24 end   K2 exit 0 (38 min)
+07:37:25 queue finished

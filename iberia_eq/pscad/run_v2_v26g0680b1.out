@@ -407,3 +407,21 @@ health: t = 64.21 s, machine frequency spread 3.6 mHz
 health: t = 64.42 s, machine frequency spread 1.7 mHz
 health: t = 64.69 s, machine frequency spread 3.0 mHz
 health: t = 64.91 s, machine frequency spread 3.7 mHz
+health: t = 65.10 s, machine frequency spread 1.6 mHz
+[14465 s wall] simulated 65.10 s
+health: t = 65.31 s, machine frequency spread 1.6 mHz
+health: t = 65.49 s, machine frequency spread 2.6 mHz
+health: t = 65.68 s, machine frequency spread 3.4 mHz
+health: t = 65.89 s, machine frequency spread 2.3 mHz
+health: t = 66.06 s, machine frequency spread 2.1 mHz
+[14761 s wall] simulated 66.06 s
+health: t = 66.25 s, machine frequency spread 2.4 mHz
+health: t = 66.45 s, machine frequency spread 1.7 mHz
+health: t = 66.64 s, machine frequency spread 3.1 mHz
+health: t = 66.83 s, machine frequency spread 4.3 mHz
+health: t = 67.02 s, machine frequency spread 2.6 mHz
+[15067 s wall] simulated 67.02 s
+solver speed: 273.7 s wall per simulated s (from the first sample, build excluded)
+run done: 55.05 s simulated (12 -> 67.05 s) in 15075 s wall (273.8 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\claude-main\v2_runs\v26g0680b1

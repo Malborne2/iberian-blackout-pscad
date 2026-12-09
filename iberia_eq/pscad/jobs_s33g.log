@@ -20,3 +20,31 @@
 05:36:26 start G0640 cpu 2
 05:36:27 start G0660 cpu 3
 05:36:47 start G0680 cpu 4
+11:57:53 end   G0700 exit 0 (387 min)
+11:57:53 start A0700
+11:58:54 end   A0700 exit 0 (1 min)
+12:05:39 end   G0660 exit 0 (389 min)
+12:05:39 start A0660
+12:06:20 end   G0620 exit 0 (390 min)
+12:06:20 start A0620
+12:06:40 end   A0660 exit 0 (1 min)
+12:07:21 end   A0620 exit 0 (1 min)
+12:09:02 end   G0680 exit 0 (392 min)
+12:09:02 start A0680
+12:09:42 end   G0640 exit 0 (393 min)
+12:09:43 start A0640
+12:10:03 end   A0680 exit 0 (1 min)
+12:10:23 end   G0600 exit 0 (394 min)
+12:10:23 start A0600
+12:10:43 end   A0640 exit 0 (1 min)
+12:11:03 end   A0600 exit 0 (1 min)
+12:11:03 start PICK
+12:11:23 end   PICK exit 0 (0 min)
+12:11:24 skip  T1: dependencies never met ['iberia_eq/pscad/s33_pick.ok']
+12:11:24 skip  T2: dependencies never met ['iberia_eq/pscad/s33_pick.ok']
+12:11:24 skip  T3: dependencies never met ['iberia_eq/pscad/s33_pick.ok']
+12:11:24 skip  T4: dependencies never met ['iberia_eq/pscad/s33_pick.ok']
+12:11:24 skip  T5: dependencies never met ['iberia_eq/pscad/s33_pick.ok']
+12:11:24 skip  T6: dependencies never met ['iberia_eq/pscad/s33_pick.ok']
+12:11:24 skip  T7: dependencies never met ['iberia_eq/pscad/s33_pick.ok']
+12:11:24 queue finished
