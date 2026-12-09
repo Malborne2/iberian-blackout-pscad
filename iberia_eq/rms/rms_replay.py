@@ -31,6 +31,7 @@ ap.add_argument("--init-json", help="S34 sec 19: start state from the PSCAD reco
 ap.add_argument("--res-cf", action="store_true", help="S34 sec 19: RES filter Cf as a network branch (PSCAD: rtcbranch, converter-side current control; S32 sec 22), not inside the current loop")
 ap.add_argument("--vref", default="state", choices=("state", "lf"), help="S34 sec 20: AVR reference at the 2 s hand-over: state (twin default) or lf = from P0 / Q0 / V0 / Ph0 as PSCAD (icTyp 1)")
 ap.add_argument("--dispatch-json", help="S34 sec 20: unit P / Q targets at the 5 s release from the PSCAD record (twin_init_from_pscad.py json): PMH = P (Pmec trim 0), QH = Q")
+ap.add_argument("--agg-pre-log", help="S34 sec 22: zone-aggregate pre-event voltages from a PSCAD build log (lines 'aggregate Sbase S at BUS: pre V'), as PSCAD's thresholds; default the twin's own r -1.5..0 mean")
 ap.add_argument("--blog", help="S34 sec 19: build_v2 log of the root build (e.g. iberia_eq/pscad/build_v6j12.out); default build_<work tag>.out"); ap.add_argument("--kqf", type=float, default=0.0)
 ap.add_argument("--kpod", type=float, default=0.4); ap.add_argument("--tend", type=float, default=35.5); ap.add_argument("--t0", type=float, default=20.0)
 ap.add_argument("--tw", type=float, default=5.0); ap.add_argument("--ramp", type=float, default=270.0); ap.add_argument("--ramp-end", type=float, default=57.0)
@@ -267,7 +268,14 @@ for spec in a.agg:
     zs, dv, sh, tt = spec.split(":")
     for z in zs.split(","):
         if z in RN: AGG.append(dict(i=RN.index(z), dv=float(dv), sh=float(sh), tt=float(tt), tm=0.0, done=False))
-agg_pre = {}
+agg_pre = {}; AGG_PRE_LOG = {}
+if a.agg_pre_log:                                               # S34 sec 22: PSCAD's own pre-event values (make_stagec / build_rt use the same lines)
+    import re as _re2
+    _bl = open(a.agg_pre_log if os.path.isabs(a.agg_pre_log) else os.path.join(HERE, "..", "pscad", a.agg_pre_log), encoding="utf-8", errors="replace").read()
+    for m_ in _re2.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", _bl):
+        sb_ = float(m_.group(1)); j_ = next((k for k, r_ in enumerate(C["res"]) if abs(r_["S"] - sb_) < 0.06), None)
+        if j_ is not None and any(g_["i"] == j_ for g_ in AGG): AGG_PRE_LOG[j_] = float(m_.group(3)); agg_pre[j_] = [float(m_.group(3))]
+    print("aggregate pre-event V from " + os.path.basename(a.agg_pre_log) + ": " + ", ".join(f"{RN[k]} {v:.1f}" for k, v in AGG_PRE_LOG.items()))
 uft = {}; ufd = set(); mz = {"ES": 1.0, "PT": 1.0}; ibr = [i for i, u in enumerate(C["units"]) if u.get("kind") != "ce" and u["name"] != "Morocco"]
 casc = []
 if a.cascade:
@@ -279,7 +287,8 @@ def cascade_step(x, t):
     V = np.abs(sm.Vcur) * 400.0; dt_ = 0.01
     if MT(0) - 1.5 <= t < MT(0):
         for i in rly: rpre.setdefault(i, []).append(V[rbus[i]])
-        for g_ in AGG: agg_pre.setdefault(g_["i"], []).append(V[bix[C["res"][g_["i"]]["bus"]]])
+        for g_ in AGG:
+            if g_["i"] not in AGG_PRE_LOG: agg_pre.setdefault(g_["i"], []).append(V[bix[C["res"][g_["i"]]["bus"]]])
         return False
     if t < MT(0): return False
     if a.kiq_rt != 1.0 and t >= MT(76.0) and a.kiq_rt_ramp > 0:          # S31 sec 79: ramped multiplier

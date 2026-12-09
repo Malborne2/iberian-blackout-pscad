@@ -18305,3 +18305,29 @@ Catalonia-split case (since S31 sec 116).
      ramp 2.34 from r 76, nuclear UF, DRS, HVDC block 83.96.
   2. First with the record's trip times forced (`--rtimes`), to validate the network response, then emergent.
   3. Then the twin can screen the krt alternatives (sec 18) at 3-5 min per run.
+
+### 23. RMS twin realignment, part 5: r 55-84.5 with the record's named trip times (2026-12-10 00:00-00:35 PC, agent: claude-main)
+- **Command (forced named trips at v26c4tc's times; everything else emergent with the c4t stage-C values):**
+  sec 22 command +
+  `--tend 96.5 --cascade --report-times --rtimes R1_Granada=57.12,R2_Badajoz4a=76.42,R3_Badajoz4b=76.79,R4_Badajoz5b1=77.48,
+  R6_Sevilla=77.74,R5_Segovia=77.90,R7_BadajozTS3=78.31,R8_Caceres=78.35,R9_Cadiz=78.62,R10_Malaga=78.81,R11_Cuenca=78.91
+  --rly-abs <all eleven>=999 --agg <A1..A9>:200:0.2:2.947 <..>:36.0:0.55:1.9 <..>:35.68:0.25:0.5 --agg-pre-log build_v25r.log
+  --kiq-rt 400 --kiq-rt-units G4_N_thermal,G5_N_hydro,G6_SW_CCGT,G7_E_CCGT --kiq-rt-ramp 2.34
+  --nuc-uf 47.5:0.2:G2=47.884,G1=46.718,G3=46.718 --oos 170 --oos-beats 2 --oos-delay 0.05`
+  - Log / npz: iberia_eq/pscad/twin_s34/tw_full_c4t_forced2.*; 4.5 min.
+- **Two traps found:**
+  1. Without `--rly-abs ... 999`, the twin's own named relays (default thresholds) trip from r 59.3 and the twin collapses at
+     r 74. The forced times do not park the emergent relays.
+  2. The twin's aggregate thresholds used its own r -1.5..0 bus voltages (2-5 kV below PSCAD's). New `--agg-pre-log <build log>`
+     takes PSCAD's pre-event values (the same lines make_stagec reads). Before the fix, stage 3 tripped from r 77.1 (PSCAD ~78.3).
+- **Result vs v26g0600b1 + v26g0608b + v26c4tc** (twin_dyn_cmp.py, 0.2 s means):
+  - r 60-76.5: within 0-2 kV (CAT -4 / -5).
+  - r 77-78: within +-3 kV in the south, frequency within 0.03 Hz.
+  - From r 78.5: the twin's stage-3 aggregates trip at r 78.0-78.9 and the south runs +7 to +10 kV high. CAT collapses about
+    1 s early (348 vs 382 kV at r 79; twin CAT 197 at r 79.5 vs PSCAD 357), and the twin separates earlier.
+- **Status:** the twin reproduces PSCAD's c4t chain to about r 78.3 with the record's named trip times. It is usable now for
+  pre-event and cascade-start questions (r 0-78) at ~4.5 min per run.
+- **Next for the twin:**
+  1. The slip phase: CAT's -5 kV pre-event offset (sec 21) is the prime suspect for the early Catalan collapse.
+  2. Emergent named relays with the c4t rvt / rtt (Trel 0.15, MeasSide 0 = module VDF).
+  3. Then screen the krt alternatives (sec 18) and the per-plant Q in the twin.
