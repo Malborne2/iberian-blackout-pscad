@@ -17716,3 +17716,89 @@ CAT. This is the 0.15-0.45 s lead after r 80.3. Verdicts and deltas hold; absolu
   2. RMS twin: inter-area mode and r 0-79.6 with each set.
   3. fullnet_swing (hce + a CE governor key) on c4t r 79.6-82: deltas on the slip.
   4. Only then one PSCAD cold chain with --ce-params.
+
+### 4. Offline replay made reliable for the slip phase (2026-12-09 18:30-20:30 PC, agent: claude-main)
+Owner: fix the remaining drift so the tool can study the slip without cold PSCAD chains. All fixes are in fullnet_swing.py /
+slip_centre_op.py as new defaults; `legacy=1` keeps the old model. Diagnosis tools: per-unit angle / speed / Pe / Pm errors in the
+dump; net_check.py (static solve, every bus and machine vs the record); pump_state.py.
+1. **Tripped pump motors stayed in the network** (bug).
+   - A disconnected PumpUnit records |S| ~0.003 pu of its own base (residual at the open breaker). That is above the 1e-3 pu
+     (100 MVA) "off" rule, so each tripped motor stayed in as a free EMF, coasting down to 39-47 Hz (angle errors +100-170 deg at
+     PS-PT).
+   - New key poff 0.02 (own base) for PumpUnits.
+   - Result: bus-V error on c4t 13.6 / 17.1 -> 2.1 / 5.6 kV (r 79.6-80.5 / 80.5-81). This also removed a compensation that had hidden
+     items 2-3.
+2. **Morocco's EMF was wrong behind its 15 % transformer.**
+   - state() took a unit's current as conj(S / V_HV) instead of conj(S / V_terminal). That is harmless behind 3 % transformers,
+     ~10 % off behind Morocco's 15 % / 5.6 GVA.
+   - net_check at r 79.6: Morocco unit static P +341 MW, MA +14.6 kV; every other bus within 1-5 kV.
+   - New key vtx: use the recorded terminal phasor where it exists (V_Morocco_term). Static error now +27 MW, MA 352.4 / 351.7 kV.
+   - The exact solve for all term units was tried and dropped: it made the Catalan EMFs follow the recorded slip and broke the
+     v18 lever t803.
+   - The extra 0.2-0.6 GW from Morocco had propped up Iberia's frequency in the replay (pinning Morocco to the record, pinma,
+     showed it).
+3. **Damper torque D 3** (pu per pu speed vs the local bus): G2 / G3 had run off after r 81 with D 0.
+   - Per-unit X'd / X''d from Main.f (key xdu; Iberian 0.319 / 0.285, CE / Morocco / pumps 0.169 / 0.135) was tested: no gain
+     over xd 0.25, so not default.
+   - A 40 ms voltage filter on the load / HVDC laws (vff) was tested: worse, so opt-in.
+- **Validation** (fns_validate.sh, D 0 / 3 / 6; logs_s34/val_n*.txt, fns_validate_scores_n*.txt): **9 / 9** verdicts at each D.
+  - Bus-V error: 2.0-3.9 kV (r 79.6-80.5) and 4.8-17 kV (80.5-81.4) on all six records (old: 26-54 / 148-198 kV).
+  - Speed error: 0.025-0.05 / 0.05-0.22 Hz.
+  - D 3 is the default.
+- **c4t, window 76.5-81.5:** f < 49.5 at 80.27 vs PSCAD 80.32; the export zero crossing 80.40 vs 80.68.
+- **Remaining limit:** after ~r 81 the Catalan voltages recover more slowly than in PSCAD (E3-CAT runaway phase, CAT sink). Use the
+  tool for deltas and verdicts to ~r 81.5.
+
+### 5. Is a two-machine CE equivalent enough? ENTSO-E CE model (2026-12-09 19:30-20:45 PC, agent: claude-main)
+Owner: can the ENTSO-E CE model be used? Study whether two machines can represent the needed CE dynamics before any calibration.
+**ENTSO-E CE dynamic model v2** (public report 4 June 2024; text extract notes/ENTSOE_CE_Dynamic_Model_v2_user_manual.txt):
+- A full TYNDP-2027 network in PowerFactory / PSS/E, released to legal entities under a request form with non-disclosure.
+- Focus: frequency stability and inter-area modes. E-C-W 0.28 Hz, W Europe-Turkey 0.1 Hz, N-S 0.37 Hz. Validated on the 1.8 GW
+  Turkey outage and the 3 GW Chooz reference outage.
+- Not usable in PSCAD Educational (200 nodes). At most it is a source for a reduced equivalent (needs a PowerFactory / PSS/E
+  licence and the NDA). The [FR] oscillation studies used it (p.232).
+**What CE must do in this replay:**
+- (a) Respond to the multi-GW Iberian import over r 76-80 as Bassecourt did ([FR] p.16: -59 mHz at r 80.0 for +3.3 GW).
+- (b) Keep the border (French) machine stiff, which sets the slip rate.
+- (c) Optionally give the ~0.2 Hz pre-event mode with Iberia in it (SOURCES sec 12.6; not part of the 12:32 replay).
+**Study** (ce_modes.py, ce_modes3.py, a two-mass grid logs_s34/ce_modes2_grid.txt; linear chain with Iberia as one 118 GWs mass;
+FCR 15 GW/Hz with a 8 s lag, load 3 GW/Hz):
+- Current equivalent (CEW 292 / CEE 210 GWs, 65 ohm, governor capped ~1 GW): CE centre -244 mHz at r 80.0 vs Bassecourt -59. 4x too
+  soft.
+- Total KE ~2.5-2.7 TWs puts the CE centre on Bassecourt (RMS 4-5 mHz) for any split. This matches the inertia-only estimate from
+  Bassecourt and the import ramp.
+- Two masses can meet (a)+(b)+(c) together: W 200-300 GWs, E 2,400 GWs, X_EW 40 ohm gives a 0.20 Hz mode (Iberia share
+  0.39-0.52), CE centre -57 to -59 mHz, border mass -6 to -57 mHz. So **the two-machine structure is enough; the parameters are
+  wrong.** Three masses also work (ce_modes3.py) and are not needed.
+- Why the twin fit (S31 sec 10) went small: it fitted only the inter-area frequency (0.20 / 0.18 / 0.17 Hz) with a weak link,
+  which pushed the CE masses down.
+**Full twin check** (iberia_eq/rms/twin_ce_check.py; logs_s34/twin_ce_check.txt):
+
+| CE | inter-area mode | Iberia share |
+|---|---|---|
+| current | 0.210 Hz, zeta 2.0 % | 0.21 |
+| KE_E 2,400 / X_EW 40 | 0.156 Hz | 0.48 |
+| X_EW 15-25 ohm, KE_W 100-300, KE_E 2,400-2,600 | 0.174-0.195 Hz | 0.54-0.79 |
+
+- Damping comes out at 6.8-8.7 %; the report has light damping at 12:19. So a stiff CE gives the right frequency response and a
+  ~0.19 Hz mode, but more damping than the 12:19 event. Damping is set by the PSS / governor recipe and does not enter the replay.
+- The twin linearisation also shows an unstable 0.98 Hz local mode (Re +1.38) with every CE, current included: a twin issue, not
+  a CE one; to look at separately.
+**Effect on the slip, offline** (fullnet_swing on c4t from r 76.5; new keys hw / he / xew / cegov / cedl / cetg;
+logs_s34/fns_report_ce_candidates.txt). Candidate H_W 4 / H_E 50 (KE 200 / 2,500 GWs), X_EW 15 ohm:
+
+| quantity | base replay | stiff CE | report |
+|---|---|---|---|
+| CE f at r 80.0 | 49.807 | 49.925 | 49.878 |
+| export zero crossing | 80.40 | 80.12 | 80.27 |
+| export peak | 2.76 GW @ 80.82 | 3.30 GW @ 80.48 | 3.42 GW AC @ 80.54 |
+| f < 49 | 80.94 | 80.65 | 80.62 |
+
+- Iberia stays in step.
+- FCR + load response alone, with today's inertia: about -0.08 s. **Inertia is the lever.**
+- Applied as deltas to PSCAD c4t: f < 49 81.25 -> ~80.96, export crossing 80.68 -> ~80.40. About half of the f49 gap. The rest is the
+  Catalan voltage collapse (sec 3).
+- The candidate CE is slightly too stiff (49.925 vs 49.878): the calibration target is between.
+**Plan, calibration (offline / twin only):** fit H_W, H_E, X_EW and a CE primary response to Bassecourt with the replay (window
+76.5-80.5, record-driven) and check the twin mode (frequency within 10 %). Then one PSCAD cold chain with --ce-params. Kept: X_IW
+16 ohm and the pre-event exchange.

@@ -77,7 +77,12 @@ file < 50 MB).
   ```
   python iberia_eq\pscad\fullnet_swing.py v18g2c_npc --quiet --var t803:tvc=80.3
   ```
-  **S34 sec 2 (2026-12-09): new defaults xd 0.25 and RES as P / Q control (resp 1, rescap 2); `legacy=1` restores the old model.**
+  **S34 sec 4 (2026-12-09): defaults xd 0.25, RES as P / Q control (resp 1, rescap 2), tripped pumps out (poff 0.02), recorded
+  Morocco terminal voltage (vtx 1), damper torque D 3; `legacy=1` restores the old model.** Bus-voltage error vs the record
+  2-4 kV (r 79.6-80.5) and 5-17 kV (80.5-81.4) on all six validation records, 9 / 9 verdicts (logs_s34/fns_validate_scores_n3.txt).
+  New CE keys hw / he / xew / cegov / cedl / cetg (start the window at r 76.5 for CE levers). Diagnostics: pine3 / pinma / pince /
+  pinpump, net_check.py (static, every bus and machine), fns_diag.py, pump_state.py.
+  (S34 sec 2 history: xd 0.25 and resp were the first fix.)
   The old model (xd 0.6, RES constant current) predicted a pole slip on every PSCAD record where Catalonia stays in step
   (v18g2c_tv803c, v26c4tc, v26c4sc, v26r6c). The new defaults give 9 / 9 correct verdicts (`bash iberia_eq/pscad/fns_validate.sh
   "" new`) and bus-voltage errors of 10-20 kV to r 81.4. Several variants go after ONE `--var` (`--var "a:k=v" "b:k=v"`; a second

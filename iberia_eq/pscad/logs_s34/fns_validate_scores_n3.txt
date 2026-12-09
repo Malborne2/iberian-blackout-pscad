@@ -1,0 +1,48 @@
+== v18g2c_r1ac
+base      : G2 / G3 rotor angle vs G1: max  909 /  881 deg, end  +909 /  +881; f(G2) - f(Iberian units) end +3.92 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.66
+m         : G2 / G3 rotor angle vs G1: max  905 /  879 deg, end  +905 /  +879; f(G2) - f(Iberian units) end +3.88 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.66
+t803      : G2 / G3 rotor angle vs G1: max   57 /   86 deg, end   -57 /   -86; f(G2) - f(Iberian units) end -0.23 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.65
+t805      : G2 / G3 rotor angle vs G1: max  219 /  277 deg, end  +219 /  +277; f(G2) - f(Iberian units) end +0.82 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.66
+== v18g2c_npc
+base      : G2 / G3 rotor angle vs G1: max  509 /  450 deg, end  +509 /  +450; f(G2) - f(Iberian units) end +2.47 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.66
+m         : G2 / G3 rotor angle vs G1: max  460 /  422 deg, end  +460 /  +422; f(G2) - f(Iberian units) end +2.28 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.65
+t804      : G2 / G3 rotor angle vs G1: max  112 /   95 deg, end  -112 /   -95; f(G2) - f(Iberian units) end +0.03 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.65
+== v18g2c_tv803c
+base      : G2 / G3 rotor angle vs G1: max   55 /   82 deg, end   -55 /   -82; f(G2) - f(Iberian units) end -0.22 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.65
+m         : G2 / G3 rotor angle vs G1: max   56 /   80 deg, end   -56 /   -80; f(G2) - f(Iberian units) end -0.22 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.65
+== v26c4tc
+base      : G2 / G3 rotor angle vs G1: max   92 /   55 deg, end   +92 /   +55; f(G2) - f(Iberian units) end +0.34 Hz -> IN STEP; CE vs Iberia +180 deg at r 81.12
+m         : G2 / G3 rotor angle vs G1: max   87 /   53 deg, end   +87 /   +52; f(G2) - f(Iberian units) end +0.28 Hz -> IN STEP; CE vs Iberia +180 deg at r 81.12
+== v26c4sc
+base      : G2 / G3 rotor angle vs G1: max   50 /   32 deg, end   +50 /   +32; f(G2) - f(Iberian units) end +0.10 Hz -> IN STEP; CE vs Iberia +180 deg at r 81.23
+m         : G2 / G3 rotor angle vs G1: max   48 /   30 deg, end   +48 /   +30; f(G2) - f(Iberian units) end +0.08 Hz -> IN STEP; CE vs Iberia +180 deg at r 81.22
+== v26r6c
+base      : G2 / G3 rotor angle vs G1: max   66 /   42 deg, end   -51 /   -41; f(G2) - f(Iberian units) end +0.60 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.59
+m         : G2 / G3 rotor angle vs G1: max   63 /   40 deg, end   -46 /   -40; f(G2) - f(Iberian units) end +0.55 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.58
+-- v18g2c_r1ac
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.034    3.1       0     539               0.223   11.1       0    1256
+m                         0.031    3.1       0     542               0.214   11.1       0    1255
+t803                      0.131    3.9       0     592               2.124   28.1       0    2059
+t805                      0.031    3.1       0     542               1.307   43.8       0    2385
+-- v18g2c_npc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.041    3.3       0     455               0.144    4.8       0     389
+m                         0.039    3.4       0     459               0.082    5.3       0     423
+t804                      0.049    3.4       0     466               1.465   34.5       0    1623
+-- v18g2c_tv803c
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.035    3.1       0     526               0.129    5.9       0     646
+m                         0.033    3.1       0     529               0.127    7.5       0     701
+-- v26c4tc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.038    2.0       0     314               0.151   10.0       0     641
+m                         0.037    2.1       0     318               0.133    9.6       0     659
+-- v26c4sc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.025    2.6       0     301               0.051    5.1       0     502
+m                         0.025    2.6       0     302               0.057    5.5       0     540
+-- v26r6c
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.056    3.9       0     492               0.217   17.1       0    1512
+m                         0.051    3.8       0     482               0.190   15.7       0    1358

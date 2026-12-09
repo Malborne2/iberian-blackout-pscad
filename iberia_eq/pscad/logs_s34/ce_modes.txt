@@ -1,0 +1,8 @@
+report: import rise +3.29 GW at r 79.6; Bassecourt -59 mHz at r 80.0
+candidate                            | modes f Hz (zeta %, Iberia share)                         | CE COI / W / E mHz at r 80.0 | rms vs Bassecourt mHz
+current (twin fit)                   | 0.072 (13.2, 0.19)  0.260 (0.1, 0.26)  0.449 (0.1, 0.55) |  -244 /  -216 /  -284 | 101.2
+KE x5, same X                        | 0.124 (2.1, 0.05)  0.378 (0.1, 0.90) |   -62 /   -95 /   -28 |   4.6
+KE 2.5 TWs, X_EW 300                 | 0.060 (5.7, 0.04)  0.377 (0.1, 0.91) |   -62 /  -116 /    -7 |   4.6
+KE 2.5 TWs W-heavy, X_EW 200         | 0.075 (4.5, 0.08)  0.384 (0.1, 0.88) |   -61 /  -148 /   -11 |   4.5
+KE 2.5 TWs, Iberia in W, X_EW 400    | 0.061 (8.8, 0.13)  0.395 (0.2, 0.83) |   -59 /  -221 /    -7 |   4.4
+figure figs/ce_modes.png

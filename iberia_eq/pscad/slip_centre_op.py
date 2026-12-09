@@ -162,7 +162,7 @@ def build(var):
                 Y[a_, a_] -= ys + ysh; Y[b_, b_] -= ys + ysh; Y[a_, b_] += ys; Y[b_, a_] += ys
     # France as built: FR - L_CEW - CEW - L_CEE - CEE (ext_grid removed: its admittance is not in Ybus)
     Ya = np.zeros((n0 + 2, n0 + 2), complex); Ya[:n0, :n0] = Y; iw, ie = n0, n0 + 1; ifr = L[BI["FR"]]
-    zw = (0.16 + 1j * 16.0 * var.get("cew", 1.0)) / ZB; ze = (0.65 + 1j * 65.0) / ZB
+    zw = (0.16 + 1j * 16.0 * var.get("cew", 1.0)) / ZB; ze = (0.01 + 1j) * var["xew"] / ZB if var.get("xew") else (0.65 + 1j * 65.0) / ZB   # S34 sec 5: xew [ohm]
     br = ((ifr, iw, zw), (iw, ie, ze))
     if var.get("frsplit"):                                       # each hub half to CE through frsplit x 16 ohm (parallel = 16 at 2)
         ifw = L[BI["FRW"]]; br = ((ifr, iw, zw * var["frsplit"]), (ifw, iw, zw * var["frsplit"]), (iw, ie, ze))
@@ -236,6 +236,7 @@ def state(var, B=None, kk=None, skip=(), vload=None):
     for i, ld in net.load.iterrows():
         b = net.bus.name[ld.bus]; v = abs((vload or {}).get(b, Vm[b])); v0 = net.res_bus.vm_pu[ld.bus]   # vload: caller's model V
         vf = min(1.5, max(0.5, v))                                # PSCAD: VF = REALPOLE(VPU, 0.02 s) limited to 0.5 .. 1.5 pu
+        if var.get("_vf") is not None and b in var["_vf"]: vf = min(1.5, max(0.5, var["_vf"][b]))   # S34 sec 4: caller's filtered V (meter + pole)
         if var.get("lf2"):                                       # sec 118: loads exactly as Main.f of the v18 builds
             nm_ = ld["name"]
             if nm_.startswith("Load "):                          # net load (RES netted), P ~ V^2 VF^-1.2, Q ~ V^2 VF^4, x MZ
@@ -277,15 +278,24 @@ def state(var, B=None, kk=None, skip=(), vload=None):
         if b in skip: continue
         s = (ch(i + ":POUT", kk) + 1j * ch(i + ":QOUT", kk)) * sb / SB
         if abs(s) < 1e-3: continue                               # off (breaker / trip)
+        if var.get("poff") and i.startswith("PumpUnit") and abs(s) * SB / sb < var["poff"]: continue   # S34 sec 4 (claude-main): a
+        # tripped pump motor records |S| ~ 0.003 pu of its own base (residual current at the open breaker): above 1e-3 on 100 MVA, so it
+        # stayed in the network as a free-running EMF coasting down to 39-47 Hz; poff (own-base pu, e.g. 0.02) takes it out
         if b.endswith(" term"):                                  # unit transformer: terminal V from the HV bus
             hv = net.bus.name[net.trafo.hv_bus[net.trafo.lv_bus == BI[b]].iloc[0]]; Vh = Vm[hv]
             I = np.conj(s / Vh); Vt = Vh + 1j * xt[b] * I
+            if var.get("vtx") and b in Vm and b != hv:           # S34 sec 4 (claude-main): S is the TERMINAL power: where the terminal is
+                Vt = Vm[b]; I = np.conj(s / Vt)                  # recorded (Morocco term, 15 % transformer: the one-step conj(s / Vh) form
+                # was ~10 % off, +341 MW static error) use it. Units behind 3 % transformers keep the one-step form (<= 20 MW): the exact
+                # solve there made the replayed Catalan EMFs follow the recorded slip and broke the v18 lever check t803 (S34 sec 4)
         elif b == "CEE":
             Vt = Vm["CEW"] - (0.65 + 1j * 65.0) / ZB * Iw; I = np.conj(s / Vt); Vm["CEE"] = Vt
         else:
             Vt = Vm[b]; I = np.conj(s / Vt)
             if b == "CEW": Iw = Iw + I
-        y = 1 / (1j * (var.get("xdce", A.xd) if b in ("CEW", "CEE") else A.xd) * SB / sb); E = Vt + I / y   # sec 29: xdce = CE units' own xd
+        xd_ = var.get("xdce", A.xd) if b in ("CEW", "CEE") else A.xd   # sec 29: xdce = CE units' own xd
+        if var.get("_xdu") and i in var["_xdu"] and not (b in ("CEW", "CEE") and "xdce" in var): xd_ = var["_xdu"][i]   # S34 sec 4: per-unit X'd / X''d
+        y = 1 / (1j * xd_ * SB / sb); E = Vt + I / y
         if not np.isfinite(E): sys.exit(f"source {i} at {b}: EMF not finite (s {s}, Vt {Vt})")
         Ya[idx(b), idx(b)] += y; (inj_ce if b in ("CEW", "CEE") else inj_ib)[idx(b)] += y * E; src.append((b, E, y)); state.ids.append(i)
     # RES: current injections (rotate with the Iberian side)

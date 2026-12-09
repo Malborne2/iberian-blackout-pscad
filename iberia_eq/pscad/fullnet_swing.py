@@ -41,7 +41,10 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         turbines' steam valves close (time constant vtc 0.15 s) for vct 1.0 s (opc: while above), then reopen (vto 5 s);
         [FR] p.175: the slip's swing closed the steam valves of Golfech twice within 1 s (over-speed protection)
         emof (embedded units E1-E3 trip above this frequency [Hz] after emd 0.2 s: distribution interface protection)
+        pine3 / pinma / pince / pinpump (1: that unit follows its recorded EMF angle and speed: replay element, no own swing)
         e3out (r: E3-CAT out of the network), emuv / emud (embedded units trip below emuv pu for emud s, default 0.15)
+        hw / he (H of CEW / CEE [s, 50 GVA]), xew (CEW-CEE reactance [ohm], built 65), cegov / cedl / cetg (CE primary response
+        [GW/Hz] / load self-regulation [GW/Hz] / FCR lag [s], shared by KE, replacing the replayed CE TMECH)
         hce (H scale of the CE units CEW / CEE), cerep (pu P per pu speed: CE speed pulled to the report's Fig 1-10 f_CE; diagnostic)
         (S34 sec 2: for c4-path runs use resp=1,rescap=2,xd=0.25 in every variant; the defaults xd 0.6 / constant RES current
         do not reproduce v26c4tc: see fns_validate.sh)
@@ -79,6 +82,11 @@ bf = os.path.join(A.work, "v2.gf81_x86"); fsrc = re.sub(r"&\s*\n\s*&", "", open(
 HS = [(float(v[(o := 0 if d == "SyncUnit" else 1) + 4]), float(v[o])) for d, a in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fsrc, flags=re.S)
       for v in [[x.strip() for x in a.split(",")]]]
 UH = {i: hs for i, hs in zip(S.order, HS)}
+# S34 sec 4 (claude-main): each machine's own transient / subtransient reactance (own base): SyncUnit CALL arguments 24 / 25
+# (XmD1 = X'd, XmD2 = X''d); PumpUnit machines are fixed in PumpUnit.f (SYNCMC3P2: X'd 0.169, X''d 0.135)
+XDU = [((float(v[24]), float(v[25])) if d == "SyncUnit" else (0.169, 0.135)) for d, a in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fsrc, flags=re.S)
+       for v in [[x.strip() for x in a.split(",")]]]
+XDU = {i: x for i, x in zip(S.order, XDU)}
 CATB = ("G2 Cat nuclear A term", "G3 Cat nuclear B term", "CAT"); NUC = CATB[:2]
 PK = ("PS-ARA", "PS-CYL")
 BURST = ("A4_SCE", "A2_BAD", "A8_PTS", "A3_CAC")                 # stage-3 burst at r 80.08-80.10 (r1a, ~4.6 GW in 20 ms)
@@ -188,12 +196,13 @@ def tie(Z, V):                                                   # MW, P > 0 = S
     return out
 
 def sim(var):
-    BSPR.clear()
+    BSPR.clear(); CEG.clear()
     if var.get("bspread"): BSPR.update({"A4_SCE": 0.0, "A2_BAD": 1.0, "A8_PTS": 2.0, "A3_CAC": 3.0}); var = dict(var, bshift=var.get("bshift", -0.3))
     # S34 sec 2 (claude-main): new defaults xd 0.25 (EMF behind the transient reactance in the fast slip) and RES as P / Q control
     # (resp 1, rescap 2): 9 / 9 PSCAD verdicts (fns_validate.sh), the old xd 0.6 / constant-current RES failed every in-step record.
     # legacy=1 restores the old model (RUNLOG S31 sec 118-124, S32, S33 numbers).
-    if not var.get("legacy"): var = dict({"xd": 0.25, "resp": 1.0, "rescap": 2.0}, **var)
+    if not var.get("legacy"): var = dict({"xd": 0.25, "resp": 1.0, "rescap": 2.0, "poff": 0.02, "vtx": 1.0, "D": 3.0}, **var)   # S34 sec 4: + poff, vtx, D 3
+    if var.get("xdu"): var = dict(var, _xdu={i: x[int(var["xdu"]) - 1] for i, x in XDU.items()})   # S34 sec 4: per-unit X'd (1) / X''d (2)
     var = dict(var, mz=1.0, lf2=1.0); S.k = k0; S.A.xd = var.get("xd", 0.6); Bc = S.build(var); Bo = None
     if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
     Bs = Bso = None                                              # sec 28: France ties open (slip_centre_op.build reads _fropen; the
@@ -248,8 +257,13 @@ def sim(var):
             if i not in th:                                      # start state (or a unit coming back): recorded angle / speed
                 th[i] = np.angle(E); w[i] = S.c[i + ":Wspd"][kk] / W0; E0[i] = abs(E)
                 h, s_ = UH[i]; H[i] = h * (var.get("hc", 1.0) if b in CATB else var.get("hib", 1.0) if b not in ("CEW", "CEE") else var.get("hce", 1.0)); sb[i] = s_
+                if b == "CEW" and var.get("hw"): H[i] = var["hw"]    # S34 sec 5: CE inertia per machine [s on its own 50 GVA base]
+                if b == "CEE" and var.get("he"): H[i] = var["he"]
                 if b in CATB: E0[i] *= var.get("ec", 1.0)
             if i in off: Ya[idx(b), idx(b)] -= y; continue        # tripped embedded unit (interface protection): out of the network
+            if ((var.get("pinma") and b == "Morocco term") or (var.get("pince") and b in ("CEW", "CEE"))
+                    or (var.get("pinpump") and i.startswith("PumpUnit")) or (var.get("pine3") and b == "CAT")):   # S34 sec 4 diagnostic: unit pinned to its recorded EMF angle
+                th[i] = np.angle(E); w[i] = S.c[i + ":Wspd"][kk] / W0 if (i + ":Wspd") in S.c else w[i]   # and speed (no own swing)
             mag = E0[i] if var.get("efix") else abs(E) * (var.get("ec", 1.0) if b in CATB else 1.0)
             if var.get("g3e") and b == "G3 Cat nuclear B term":   # G3 EMF magnitude as G2's (x g3e): G3 without its VREF run-down
                 mag = abs(next(E_ for (b_, E_, y_) in src if b_ == "G2 Cat nuclear A term")) * var["g3e"]
@@ -353,6 +367,9 @@ def sim(var):
                   + " ".join(f"{UB[i][:8]} {np.degrees(th[i] - np.angle(E_)):+.1f}" for (b_, E_, y_), i in zip(src, ids)))
         V = np.linalg.solve(Ya, inj); Vb = lambda nm: V[idx(nm)]
         vmod = {nm: V[idx(nm)] for nm in BI}
+        if var.get("vff"):                                       # S34 sec 4: load / HVDC laws see a filtered |V| as in PSCAD (bus meter
+            vfl = var.setdefault("_vf", {})                      # 20 ms + realpole 20 ms ~ one 40 ms lag, vff = time constant [s])
+            for nm_, v_ in vmod.items(): vfl[nm_] = abs(v_) if nm_ not in vfl else vfl[nm_] + (abs(v_) - vfl[nm_]) * min(1.0, (S.r[kk + 1] - S.r[kk]) / var["vff"])
         dt = S.r[kk + 1] - S.r[kk]
         for i, (b, y, E) in ys.items():
             Pe = (E * np.conj(y * (E - V[idx(b)]))).real * SB / sb[i]; PEU[i] = Pe
@@ -376,6 +393,13 @@ def sim(var):
                                                                           # loss offset of +-0.003 pu x 50 GVA drifted CE +36 mHz by r 78)
             if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
             if b == "CAT" and var.get("tve") and S.r[kk] >= var["tve"]: Pm = 0.0  # same for E3-CAT (embedded, P0 535)
+            if var.get("cegov") is not None and b in ("CEW", "CEE"):   # S34 sec 5: CE primary response instead of the replayed TMECH:
+                st_ = CEG.setdefault(i, {"p0": S.ch(i + ":TMECH", k0) * S.c[i + ":Wspd"][k0] / W0 + dpm[i], "w0": w[i], "g": 0.0})
+                kes_ = {UB[j]: H[j] * sb[j] for j in H if UB[j] in ("CEW", "CEE")}; sh_ = H[i] * sb[i] / sum(kes_.values())
+                R_ = (var["cegov"] + var.get("cedl", 0.0)) * sh_ * 1000.0 / sb[i]   # pu of own base per Hz (FCR + load self-regulation)
+                df_ = (w[i] - st_["w0"]) * 50.0                     # Hz since the window start; first-order lag cetg (default 8 s) for FCR,
+                st_["g"] += dt * (-(var["cegov"] * sh_ * 1000.0 / sb[i]) * df_ - st_["g"]) / var.get("cetg", 8.0)   # load term instantaneous
+                Pm = st_["p0"] + st_["g"] - var.get("cedl", 0.0) * sh_ * 1000.0 / sb[i] * df_
             if var.get("cerep") and b in ("CEW", "CEE"):         # S34 sec 2 (claude-main): CE speed pulled to the REPORT's CE frequency
                 Pm += var["cerep"] * (float(np.interp(S.r[kk], *FCE_REP)) / 50.0 - w[i])   # (Fig 1-10 f_CE): what Iberia does if CE
                                                                                             # behaves as measured (diagnostic, not a lever)
@@ -419,6 +443,14 @@ def sim(var):
             DUMP.setdefault("recFIb", []).append(np.nanmedian([S.c[i_ + ":Wspd"][kk] / W0 * 50 for i_ in w if UB[i_] not in CATB + ("CEW", "CEE", "Morocco term")
                                                                and not UB[i_].startswith("PS-") and (i_ + ":Wspd") in S.c]))
             DUMP.setdefault("recFCE", []).append(np.nanmean([S.c[i_ + ":Wspd"][kk] / W0 * 50 for i_ in w if UB[i_] in ("CEW", "CEE") and (i_ + ":Wspd") in S.c]))
+            for (b_, E_, y_), i_ in zip(src, ids):                # S34 sec 4: per-unit EMF angle error replay - record, both
+                if i_ in ys:                                      # relative to their own MAD voltage [deg]
+                    k_ = "ae_" + i_.replace("(", "").replace(")", "") + "_" + b_.replace(" ", "_")
+                    DUMP.setdefault(k_, []).append(np.degrees(np.angle((ys[i_][2] / Vb("MAD")) / (E_ / Vm["MAD"]))))
+                    DUMP.setdefault("we" + k_[2:], []).append((w[i_] - S.c[i_ + ":Wspd"][kk] / W0) * 50.0 if (i_ + ":Wspd") in S.c else np.nan)   # speed err Hz
+                    DUMP.setdefault("pe" + k_[2:], []).append((PEU.get(i_, np.nan) - S.ch(i_ + ":POUT", kk)) * sb[i_])   # Pe err MW
+                    DUMP.setdefault("pm" + k_[2:], []).append(((pmh[i_] if i_ in pmh else S.ch(i_ + ":TMECH", kk)) * w[i_] + dpm.get(i_, 0.0)
+                                                              - (S.ch(i_ + ":TMECH", kk) * S.c[i_ + ":Wspd"][kk] / W0 if (i_ + ":TMECH") in S.c else np.nan)) * sb[i_])
             DUMP.setdefault("amc", []).append(np.degrees(np.angle(Vb("MAD") / Vb("CEW"))))   # sec 30: border angle MAD - CEW
             DUMP.setdefault("recAmc", []).append(S.ch("AMC", kk) if "AMC" in S.c else np.nan)                 # (PSCAD OOS / DRS input, AMC)
             DUMP.setdefault("recPfr", []).append(S.ch("PFR", kk) if "PFR" in S.c else np.nan)
@@ -450,7 +482,7 @@ def fmad(out):                                                   # model MAD bus
     T = np.array([o[0] for o in out]); a = np.unwrap([o[3] for o in out]); f = 50 + np.gradient(a, T) / (2 * np.pi)
     return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
 
-FIG = []; SEP = {}; PEU = {}; LOSS3 = {}; PDU = {}
+FIG = []; SEP = {}; PEU = {}; LOSS3 = {}; PDU = {}; CEG = {}
 import csv as _csv                                               # S34 sec 2: report CE frequency (Fig 1-10 f_CE) for key cerep
 _rows = list(_csv.DictReader(open(os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "targets_fig1-10.csv"), encoding="utf-8")))
 FCE_REP = tuple(np.array(v) for v in zip(*[(float(r_["t_sim_s"]), float(r_["f_CE_Hz"])) for r_ in _rows if r_["f_CE_Hz"] and r_["t_sim_s"]]))
