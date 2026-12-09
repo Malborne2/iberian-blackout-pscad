@@ -18306,7 +18306,7 @@ Catalonia-split case (since S31 sec 116).
   2. First with the record's trip times forced (`--rtimes`), to validate the network response, then emergent.
   3. Then the twin can screen the krt alternatives (sec 18) at 3-5 min per run.
 
-### 23. RMS twin realignment, part 5: r 55-84.5 with the record's named trip times (2026-12-10 00:00-00:35 PC, agent: claude-main)
+### 23. RMS twin realignment, part 5: r 55-84.5 with the record's named trip times (2026-12-10 00:00-00:17 PC, agent: claude-main)
 - **Command (forced named trips at v26c4tc's times; everything else emergent with the c4t stage-C values):**
   sec 22 command +
   `--tend 96.5 --cascade --report-times --rtimes R1_Granada=57.12,R2_Badajoz4a=76.42,R3_Badajoz4b=76.79,R4_Badajoz5b1=77.48,
