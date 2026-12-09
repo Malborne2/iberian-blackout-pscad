@@ -17282,3 +17282,47 @@ system is in steady state (Q-hold error 0) gives no step, so the gain is constan
 - Timing ~ B1 150 min + B2 70 + C 40 + C4-values C 40 -> ~04:00-04:30 PC.
 - First queue start (slots 3) waited forever: queue_runner counts machine-wide v2.exe against --slots, so 3 slots with wave K's 3
   solvers = 0 free. Stopped my idle queue (PID 39408) and restarted with --slots 6 (CPUs 3-5 still).
+
+### 24. Overnight stop, restart at 06:59 PC, handover of the running jobs to claude-main (2026-12-09 08:10 Mac / 07:10 PC, agent: claude-mac)
+**What happened overnight.** At 23:16 PC all six solvers (wave K v26k1-3c, chains v27q400/120/800b1) and both queue runners
+stopped together with no error in any log; the PC did not reboot (event log clean). The owner's desk runner (PID 30356) stayed
+alive but frozen: it never moved the dead jobs to done/ and ignored new inbox files. Likely cause: input into its console
+window (a text selection pauses it; Ctrl+C reaches every process attached to it). Nothing ran from 23:16 to 06:59 PC.
+- The owner closed it and started a new runner at ~06:58 PC. It watches the **default root `C:\PSCAD_work\claude-mac`**, so the
+  requeued jobs sit there and `cd /c/PSCAD_work/claude-main/repo &&` first (runs, records and jobs logs stay in claude-main).
+- Stale entries `C:\PSCAD_work\claude-main\running\s33k_queue.job`, `s33qc2_queue.job` are from the dead runner: ignore them.
+- Dashboard was dead; restarted at 07:01 PC: http://100.106.88.76:8765 (tailnet), `run_dashboard.py --hours 24`.
+
+**Running now (restarted 06:59 PC; full reruns, nothing reused from the dead runs):**
+
+| What | PID | CPUs | Jobs | Log | ETA PC |
+|---|---|---|---|---|---|
+| desk runner (owner) | 35816 | - | root C:\PSCAD_work\claude-mac | - | - |
+| dashboard | 43636 | - | port 8765 | - | - |
+| queue wave K | 36064 | 0-2 | `jobs_s33k.txt`: K1-K3 = v26k1-3c (stage C from v26c4 build: krt 1 + G2/G3 kiq 0 / kdrp 5 / kiq 0 + embedded) | `jobs_s33k.log`, claude-mac\logs\s33k2_queue.log | ~07:40 |
+| queue krt chains | 31384 | 3-5 | `jobs_s33q_chain.txt`: Q400/Q120/Q800 (B1 -> B2 -> C chains v27q<x>, krt constant from r 0) then X400/X120/X800 (stage C with C4 values, `stagec_v27q.txt`) | `jobs_s33q_chain.log`, claude-mac\logs\s33qc3_queue.log | Q ~11:00, X ~12:00 |
+
+Only my two queue PIDs (36064, 31384) and their children belong to this batch; from now on **claude-main owns them** (stop by
+PID only, never by name). 6 solvers on CPUs 0-5, so 1 machine-wide slot is left (limit 7).
+
+**To claude-main: how to continue.**
+1. Wave K (when `queue finished` in jobs_s33k.log): read `score_s33q.txt` (last lines v26k1-3c), `pb_v26k*c.txt`, `ce_v26k*c.txt`.
+   Expectation from sec 23 (v26s5c): krt 1 kills the cascade (RES lost ~2.3 GW, f > 49.8); K tests whether NE AVR changes (kiq
+   0 / kdrp 5) restore it without the switch. If none cascades, the switch question is settled by the chains, not by K.
+   Send the owner every overlay best first (`figs/overlay_v26k{1,2,3}c_z.png`), copy to figs_s33/ and logs to logs_s33/.
+2. Chains: when Q<x> ends, check `b2t_v27q<x>.txt` and `ce_v27q<x>*.txt`: (a) the r 0-76 voltage rise vs Fig 1-8 (Carmona overlay,
+   `report_overlay.py`), (b) Granada trip time vs report r 57.22, (c) named-relay trip times vs Table 3-3, (d) whether the cascade
+   still forms. krt constant from r 0 is the fidelity-clean form (no mid-run switch, sec 22-23); x = 400 is the current gain.
+3. If Granada / relays are early or late on a chain, refit them on that chain with approach B (AGENTS sec 8): forced F0-style run,
+   `fit_relay_delay.py <run> <stage-B record> <that chain's own build folder>`, then a stage-C run with the fitted rvt / rtt.
+   Mind the channel-map trap (each build has its own RES_Plant map).
+4. Judge every result against v26r6 (accepted) and v26c4 on the curve scores (f crossings, Fig 4-91, Fig 3-7b RMS, BRKFR,
+   slips). A chain that is close to c4 with no time switch is a fidelity gain even if the scores are equal: report it so.
+5. HVDC is modelled correctly (sec 20-21): every tool takes the HVDC power from `hvdc_model.hvdc_mw(t, c)`.
+6. The PC run copy `C:\PSCAD_work\claude-main\repo` is on branch agent/claude-main/v25-review with many local changes; the
+   analysis tools in it are identical to origin/main (checked 07:05 PC: fidelity_v2, power_balance, replay_fig,
+   report_overlay, tie_flows, s33_pick, stage_variant, make_stagec, queue_runner, hvdc_model). Do not stash/clean it while the
+   queues run (AGENTS sec 7); jobs logs and b2t_/ce_ files are written there, commit them from there or copy them out.
+7. Owner decisions still open: adopt v26c4 as the working base; adopt a constant-krt chain if it holds the cascade.
+
+claude-mac stops here (owner's request). Signed: claude-mac.

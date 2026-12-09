@@ -1,0 +1,8 @@
+22:59:34 queue iberia_eq/pscad/jobs_s33k.txt: 3 jobs, 3 slots, cpus 0,1,2
+22:59:35 start K1 cpu 0
+22:59:35 start K2 cpu 1
+22:59:35 start K3 cpu 2
+06:59:30 queue iberia_eq/pscad/jobs_s33k.txt: 3 jobs, 3 slots, cpus 0,1,2
+06:59:31 start K1 cpu 0
+06:59:31 start K2 cpu 1
+06:59:31 start K3 cpu 2

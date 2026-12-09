@@ -1,0 +1,9 @@
+23:03:58 queue iberia_eq/pscad/jobs_s33q_chain.txt: 6 jobs, 3 slots, cpus 3,4,5
+23:05:31 queue iberia_eq/pscad/jobs_s33q_chain.txt: 6 jobs, 6 slots, cpus 3,4,5
+23:05:32 start Q400 cpu 3
+23:05:32 start Q120 cpu 4
+23:05:32 start Q800 cpu 5
+06:59:30 queue iberia_eq/pscad/jobs_s33q_chain.txt: 6 jobs, 6 slots, cpus 3,4,5
+06:59:31 start Q400 cpu 3
+06:59:31 start Q120 cpu 4
+06:59:31 start Q800 cpu 5

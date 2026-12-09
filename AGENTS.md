@@ -215,12 +215,14 @@ report_overlay, fidelity_v2, replay_fig. `power_balance.py`: the pump column now
    - c. **Deficit collapses in the slip:** C4 at r 80.75-81.0 has swing deficit 0.9-1.1 GW vs the report's 3.9-5.8 GW;
      the offsets are pump shedding 3.8-4.1 GW and a load drop of 3.1-3.6 GW (P ~ V^0.8, clamp 0.5, V_CAT 0.33 pu).
 2. **Carmona after separation** (Fig 3-7b rc RMS ~38-43 kV).
-3. **`krt` mid-run time switch** (flagged forcing): needs a state-triggered gain = build change + cold chain.
+3. **`krt` mid-run time switch** (flagged forcing): batch S showed it is load-bearing (krt 1 = no cascade, RUNLOG S33 sec 23).
+   Under test: the same gain constant from r 0 (chains v27q<x>, Trt 0), which has no switch; see RUNLOG S33 sec 24.
 4. Not modelled: Portuguese DG 1.07 GW and the 165 MW CCGT trip.
 
 **No topology change is justified** by the evidence so far (offline: tie reactance x1.5 moves slip 1 by only -0.02 to -0.29 s).
 Network changes need a cold settle + all stages; do them only if the twin / offline model / analysis shows they are clearly better.
 
-**PC.** Records: `C:\PSCAD_work\claude-main\v2_runs\v26c4c, v26f0c, v26r6c, v26z3c, v26c1c-c3c`. Before `git pull --ff-only` in
-`C:\PSCAD_work\claude-main\repo`, see the handover note at the end of RUNLOG S33 sec 19. claude-mac's S33 queues are finished
-(no v2.exe solvers running at 22:50).
+**PC.** Records: `C:\PSCAD_work\claude-main\v2_runs\v26c4c, v26f0c, v26r6c, v26z3c, v26c1c-c3c`.
+**Handover (2026-12-09 07:10 PC): claude-main takes over claude-mac's running jobs** - wave K (v26k1-3c, queue PID 36064,
+CPUs 0-2) and the constant-krt chains v27q400/120/800 (queue PID 31384, CPUs 3-5, ETA ~12:00 PC); desk runner PID 35816 on
+root C:\PSCAD_work\claude-mac (jobs cd into claude-main); dashboard PID 43636 on port 8765. Steps to continue: RUNLOG S33 sec 24.

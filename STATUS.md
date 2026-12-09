@@ -3,7 +3,7 @@
 | Agent | Working on | Files | Since |
 |---|---|---|---|
 | claude-main | **handed over to claude-mac (2026-12-08):** batch S33 (6 Granada chains v26g0600-0700 + PICK + T1-T7), queue still running in `C:\PSCAD_work\claude-main` (RUNLOG S33 §3-4). claude-main does not touch it unless asked | `jobs_s33g.txt`, `s33_pick.py`, `granada_thr.py`, `stagec_v26_tune.txt` | 2026-12-08 |
-| claude-mac | **S33 runs finished (2026-12-08 22:50), no queue running.** Accepted best v26r6; proposed base v26c4; open gaps in AGENTS.md §8 and RUNLOG S33 §19 (slip too slow/shallow: AC back-swing, pump shed + load drop; HVDC checked OK, S33 sec 20-21). Next step awaits the owner (C4 slip-phase values-only batch). Branch `agent/claude-mac/option-a` | `stagec_v26c.txt`, `fit_relay_delay.py`, `power_balance.py` | 2026-12-08 |
+| claude-mac | **Stopped, handed over to claude-main (2026-12-09 07:10 PC).** Running in claude-main's run root: wave K (v26k1-3c, queue PID 36064, CPUs 0-2) and constant-krt chains v27q400/120/800 (queue PID 31384, CPUs 3-5, ETA ~12:00 PC); desk runner PID 35816 (root claude-mac), dashboard PID 43636. Continue from RUNLOG S33 sec 24 / AGENTS §8. Accepted best v26r6; proposed base v26c4. Branch `agent/claude-mac/option-a` | none (claude-main owns the jobs) | 2026-12-09 |
 
 # STATUS — Session 29 banner (25 Nov 2026; agent: claude-main)
 
