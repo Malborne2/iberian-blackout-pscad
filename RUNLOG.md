@@ -18272,3 +18272,11 @@ Catalonia-split case (since S31 sec 116).
      drop. Candidates: the E2 units' Q (PSCAD absorbs less on BAD / SCE / WAN? record E2 Q -139 / -117 / -37 Mvar) and the RES Pref
      per plant in the south.
   2. Then dispatch on, then the dynamic segments (r 0-55 CAR vs Fig 1-8 and the c4t record, r 55-76, r 76-84.5 forced, then emergent).
+- **Addendum (00:00): the comparison metric.**
+  - The PSCAD three-phase RMS includes the converters' switching ripple and reads up to ~5 kV high at the RES buses (BAD-TS RMS
+    419.1 vs fundamental 413.5 kV).
+  - twin_static_cmp.py now uses the fundamental positive-sequence phasor (pmu.py, 3 cycles) and also prints the angle vs FR.
+  - Same twin run (c4t, xd2, vref lf, tap, split) vs v25ra: mean -2.7 kV, rms 3.3 kV, max -5.9 kV (SCE); angles within +0.4 to
+    +1.1 deg (Morocco +2.1, CAT-S +1.6). The south and CAT are 3-6 kV low, the north 1-3 kV.
+  - The flows match. The remaining offset is a Q balance of a few hundred Mvar. Good enough to start the dynamic segments; the
+    southern offset stays an open item (sec 21 next 1).
