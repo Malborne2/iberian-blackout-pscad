@@ -17408,3 +17408,32 @@ load drops 1.5-3.2 GW (P ~ V^expo, meter clamp 0.5 pu, V_CAT ~0.33) and pumps sh
 - Not used: CAC / BAD / PT_S stage-2 timing (CAC trips at 79.61, inside the accepted part); xl (frozen in the snapshot).
 - Judge on r >= 80: f 49 / 48 crossings, Fig 4-91 slip peak (4.4 GW at 80.5) and its time, BRKFR 81.40, Fig 3-7b after 80.
 Starts when slots free (7 / 7 now). Signed: claude-mac.
+
+### 30. Fig 3-7a vs frequency; load-model review; no other load-bearing r 76 switch in c4s (2026-12-09 10:10 Mac / 09:10 PC, agent: claude-mac)
+**Why the model loses more RES than Fig 3-7a and still matches f.** Fig 3-7 is an event tally: event 1 (317 MW) + the generation
+disconnections listed in Table 3-1 ([FR] p.~130, footnote 27), not a measured power. The frequency follows the net shortfall:
+D_est = import change + inertia x (-df/dt) (power_balance, same KE on both): 3.94 GW model vs 4.19 GW report at r 79.5. So the
+measured f and Fig 4-91 import imply ~4.2 GW net shortfall while the tally gives 3.8 GW since r 76.2: the tally is a lower bound
+(small DG < 1 MW not fully listed, [FR] Fig 1-14). Model since r 76.2 at 79.5: RES P down 4.4 GW (record), Portuguese pumps
+Table 3-11 trip at 49.8 / 49.7 Hz (BRKM3 r 78.51) and shed 0.9 GW. Overlay numbers 5.8 vs 4.7 GW are from 12:32:00 (base 1.1 vs 0.9).
+Open: whether the extra ~0.6 GW is real (unlisted DG) or a compensating error elsewhere; not checked.
+
+**Load model review.** build_v2: P ~ V^0.8, Q ~ V^4.1 (exponential), voltage = meter + 20 ms pole, clamped 0.5-1.5 (below 0.5 pu
+the load is constant impedance, P ~ V^2). No frequency dependence. Source: [FR] sec 4.3.3.3 (p.291-295) Table 4-23, load model #2
+(1/3 each residential / commercial / industrial summer): alpha (1.2+0.99+0.18)/3 = 0.79, beta (2.9+3.5+6.0)/3 = 4.13, fitted by the
+report against DSO measurements 09:00-12:33 (slow, 0.95-1.1 pu). Report-bounded for r 0-80. Not validated for deep fast dips
+(0.3-0.5 pu for cycles in the slip): there motors decelerate / stall (current up), power electronics ride through or drop out,
+contactors drop out (< ~0.5-0.7 pu). Standard practice: composite dynamic load (WECC CMLD) or a low-voltage breakpoint. Missing:
+load frequency dependence (~1-2 %/Hz; less load as f falls, opposite to what the slip needs).
+- Batch P load runs = a low-voltage segment of the load law, active from r 0 by build (no switch); dormant before r 80 since all
+  buses stay > 0.9 pu. Variants to cover both directions: constant current / constant power below 0.7 pu; electronic drop-out
+  share below 0.5 pu. Bounds from literature, to be cited before running.
+
+**Owner rule (2026-12-09): no control or protection setting may change mid-run.** Audit of v26c4s stage-C sets (r 76):
+- rvt / rtt: Segovia was load-bearing, fixed in c4s (sec 26-27); other nine not (relay_prehold).
+- agg1-3 (zone aggregates): not load-bearing. With the stage-C stages active from r 0 none trips before r 76 (`agg_prehold.py`,
+  new, log logs_s33/agg_prehold_c4.txt; closest CAC +34.1 kV vs +35.68, PT_S +31.5). No aggregate trips under the build stages in
+  B1 / B2 either (only Granada event 3 at r 57.12, set from the build).
+- pss 1692:0: same value in the build (v26g0608 sets) and stage C: no change.
+- krt: the only remaining switch (load-bearing, sec 23); the v27q chains test it constant from r 0.
+Signed: claude-mac.
