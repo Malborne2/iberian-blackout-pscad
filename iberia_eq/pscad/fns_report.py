@@ -22,12 +22,13 @@ def score(t, fib, fce, ex):
     k = lambda x: float(np.interp(x, t, fib)); z = np.flatnonzero((ex[:-1] < 0) & (ex[1:] >= 0) & (t[:-1] > 79.5))
     tz = float(t[z[0]]) if len(z) else np.nan
     m = (t > (tz if np.isfinite(tz) else 79.5)) & (t < (tz + 1.0 if np.isfinite(tz) else 82)); jp = np.argmax(np.where(m, ex, -np.inf))
-    return (float(np.interp(80.0, t, fce)), k(80.5), k(81.0), cross(t, fib, 49.5), cross(t, fib, 49.0), tz, float(ex[jp]), float(t[jp]))
-hdr = f"{'':12s} f_CE@80.0  fIb@80.5  fIb@81.0  f<49.5  f<49.0 | AC export: 0-cross  peak MW @ r"
+    return (float(np.interp(80.0, t, fce)), k(80.5), k(81.0), cross(t, fib, 49.5), cross(t, fib, 49.0), tz, float(ex[jp]), float(t[jp]),
+            cross(t, fib, 48.5), cross(t, fib, 48.0))
+hdr = f"{'':12s} f_CE@80.0  fIb@80.5  fIb@81.0  f<49.5  f<49.0 | AC export: 0-cross  peak MW @ r | f<48.5  f<48.0"
 print(hdr)
-tr = np.linspace(79.0, 82.0, 3001)
+tr = np.linspace(79.0, 82.3, 3301)
 rep = score(tr, np.interp(tr, *fib_r), np.interp(tr, *fce_r), np.interp(tr, *ex_r) - A.hvdc)
-fmt = lambda s: f"  {s[0]:7.3f}   {s[1]:7.3f}   {s[2]:7.3f}  {s[3]:6.2f}  {s[4]:6.2f} |   {s[5]:6.2f}   {s[6]:6.0f} @ {s[7]:5.2f}"
+fmt = lambda s: f"  {s[0]:7.3f}   {s[1]:7.3f}   {s[2]:7.3f}  {s[3]:6.2f}  {s[4]:6.2f} |   {s[5]:6.2f}   {s[6]:6.0f} @ {s[7]:5.2f} | {s[8]:6.2f}  {s[9]:6.2f}"
 print(f"{'report':12s}" + fmt(rep))
 for f in sorted(glob.glob(A.tag + "_*.npz")):
     d = np.load(f)

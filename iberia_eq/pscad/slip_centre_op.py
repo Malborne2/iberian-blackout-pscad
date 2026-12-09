@@ -248,6 +248,13 @@ def state(var, B=None, kk=None, skip=(), vload=None):
                     ctry = "MA" if b in ("MA", "MA-B") else "PT" if b.startswith("PT") else "ES"
                     mpt = var["_mpt"] if "_mpt" in var else ch("M_PT", kk); mes = var["_mes"] if "_mes" in var else ch("M_ES", kk)   # sec 121: model LFDD
                     p, q = (s_ * (1.0 if ctry == "MA" else mpt if ctry == "PT" else mes * ch("PVF_CAT" if b == "CAT" else "PVF_MAD", kk)) for s_ in (p, q))
+                for key_, t_key, dflt_, pt_ in (("ptdg", "ptdgt", 81.0, True), ("ccl", "cct", 80.1, False)):   # S34 sec 7 (claude-main):
+                    if var.get(key_) and kk is not None and r[kk] >= var.get(t_key, dflt_) and b.startswith("PT") == pt_ and not b.startswith("MA"):
+                        if not hasattr(state, "lsum_" + key_):    # [FR] Table 3-1 ev 25: PT distributed generation 1,073 MW at 12:33:21.000
+                            setattr(state, "lsum_" + key_, sum(l_.p_mw for _, l_ in net.load.iterrows() if l_["name"].startswith("Load ")   # (est.);
+                                    and net.bus.name[l_.bus].startswith("PT") == pt_ and not net.bus.name[l_.bus].startswith("MA")))   # ev 12b:
+                        p += var[key_] * ld.p_mw / getattr(state, "lsum_" + key_) * (v / v0) ** 2 * (vf / v0) ** -2   # CCGT 165 MW at 20.100:
+                                                                                                         # step, constant P, pro rata
                 if var.get("nli") and not b.startswith(("PT", "MA")) and kk is not None:   # S32 sec 23: net load increase (embedded
                     if not hasattr(state, "nlsum"):              # generation tripping, [FR] Fig 3-7a "generation loss + net load
                         state.nlsum = sum(l_.p_mw - state.net_res.get(l_["name"].split()[-1], (0.0, 0.0))[0] for _, l_ in net.load.iterrows()

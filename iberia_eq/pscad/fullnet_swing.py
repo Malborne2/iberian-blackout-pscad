@@ -45,6 +45,10 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         e3out (r: E3-CAT out of the network), emuv / emud (embedded units trip below emuv pu for emud s, default 0.15)
         hw / he (H of CEW / CEE [s, 50 GVA]), xew (CEW-CEE reactance [ohm], built 65), cegov / cedl / cetg (CE primary response
         [GW/Hz] / load self-regulation [GW/Hz] / FCR lag [s], shared by KE, replacing the replayed CE TMECH)
+        cl (1: closed-loop protections from the model's own meters: pump UF stages, LFDD ES / PT, Morocco tie 49.4 Hz, France ties by the
+        DRS two-beat counter on MAD - CEW; prints model / record event times. Start the window before the first event, e.g. r 76.5)
+        ptdg / ptdgt (MW lost as Portuguese DG at r, default 81.0: [FR] Table 3-1 ev 25, 1,073 MW est.), ccl / cct (MW CCGT trip, Spanish loads,
+        default r 80.1: ev 12b, 165 MW): constant-P load steps, pro rata
         hce (H scale of the CE units CEW / CEE), cerep (pu P per pu speed: CE speed pulled to the report's Fig 1-10 f_CE; diagnostic)
         (S34 sec 2: for c4-path runs use resp=1,rescap=2,xd=0.25 in every variant; the defaults xd 0.6 / constant RES current
         do not reproduce v26c4tc: see fns_validate.sh)
@@ -201,12 +205,13 @@ def sim(var):
     # S34 sec 2 (claude-main): new defaults xd 0.25 (EMF behind the transient reactance in the fast slip) and RES as P / Q control
     # (resp 1, rescap 2): 9 / 9 PSCAD verdicts (fns_validate.sh), the old xd 0.6 / constant-current RES failed every in-step record.
     # legacy=1 restores the old model (RUNLOG S31 sec 118-124, S32, S33 numbers).
-    if not var.get("legacy"): var = dict({"xd": 0.25, "resp": 1.0, "rescap": 2.0, "poff": 0.02, "vtx": 1.0, "D": 3.0}, **var)   # S34 sec 4: + poff, vtx, D 3
+    if not var.get("legacy"): var = dict({"xd": 0.25, "resp": 1.0, "rescap": 2.0, "poff": 0.02, "vtx": 1.0, "D": 3.0, **({"loss": 3.0} if A.x0 <= 77.0 else {})}, **var)   # S34 sec 4 + 7: poff, vtx, D 3;
+    # loss 3 (record-mean start offsets) only for windows that start in the steady pre-cascade state (r <= 77): from r 79.6 it doubled the V error
     if var.get("xdu"): var = dict(var, _xdu={i: x[int(var["xdu"]) - 1] for i, x in XDU.items()})   # S34 sec 4: per-unit X'd (1) / X''d (2)
     var = dict(var, mz=1.0, lf2=1.0); S.k = k0; S.A.xd = var.get("xd", 0.6); Bc = S.build(var); Bo = None
     if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
     Bs = Bso = None                                              # sec 28: France ties open (slip_centre_op.build reads _fropen; the
-    if var.get("frmod") is not None or var.get("frsep"):         # record BRKFR test there is only seen at build time, so frsep never
+    if var.get("frmod") is not None or var.get("frsep") or var.get("cl"):         # record BRKFR test there is only seen at build time, so frsep never
         Bs = S.build(dict(var, _fropen=1.0))                     # switched in fullnet before: both now switch B here)
         if kma is not None: S.k = kma; Bso = S.build(dict(var, _fropen=1.0)); S.k = k0
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
@@ -235,6 +240,10 @@ def sim(var):
     if var.get("lfsh"):
         frec = np.nanmedian(np.vstack([S.c[i + ":Wspd"] for i in IBU_]), axis=0) / W0 * 50; fmin = np.minimum.accumulate(frec[k0:])
     SEP.clear(); ac0 = None
+    CL.clear()
+    if var.get("cl"):                                            # S34 sec 7 (claude-main): closed-loop protections (build_v2 ufstage logic)
+        f0_ = float(np.nanmedian([S.c[i + ":Wspd"][k0] / W0 * 50 for i in IBU_]))
+        CL.update(fb={b: f0_ for b in CLB}, ab={}, tm={}, pump={}, last={}, ufs={}, ma=None, drs=0, drt=0.0, fr=None, ev={})
     for kk in range(k0, k1):
         if var.get("lfsh") and w:
             fm_ = np.nanmedian([w[i] * 50 for i in IBU_ if i in w]); j_ = np.flatnonzero(fmin <= fm_)
@@ -243,10 +252,22 @@ def sim(var):
         sep_ = Bs is not None and ((var.get("frmod") is not None and SEP.get("open") is not None and S.r[kk] >= SEP["open"])
                                    or (var.get("frsep") and var.get("frmod") is None and "BRKFR" in S.c and S.c["BRKFR"][kk] > 0.5))
         kmx = int(np.searchsorted(S.r, var["tma"])) if var.get("tma") else kma   # option tma: Morocco tie opening time (r)
+        if var.get("cl"):                                        # S34 sec 7: Morocco tie / France ties / LFDD from the model's own meters
+            kmx = CL["ma"] if CL["ma"] is not None else 10 ** 9
+            sep_ = Bs is not None and CL["fr"] is not None and kk >= CL["fr"]
+            for c_, lst in (("ES", LFES), ("PT", LFPT)):
+                var["_mes" if c_ == "ES" else "_mpt"] = max(0.05, 1.0 - sum(fr_ for j_, (thr_, fr_) in enumerate(lst) if CL["ufs"].get((c_, j_))))
         B = Bo if (Bo is not None and kk >= kmx) else Bc
         if sep_: B = Bso if (Bso is not None and kk >= kmx) else Bs
-        net, BI, Ya, idx, ice, iib, ires, Vm, src, nres, rsrc = S.state(var, B, kk, vload=vmod); ids = list(S.state.ids)
+        net, BI, Ya, idx, ice, iib, ires, Vm, src, nres, rsrc = S.state(dict(var, poff=0.0) if var.get("cl") else var, B, kk, vload=vmod); ids = list(S.state.ids)
         inj = np.zeros(len(Ya), complex); ys = {}
+        if var.get("cl"):                                        # S34 sec 7: pumps run until THEIR model meter trips them
+            for n_, ((b_, E_, y_), i_) in enumerate(zip(src, ids)):
+                if not i_.startswith("PumpUnit"): continue
+                if CL["pump"].get(i_) is not None: off.add(i_); continue
+                sb_ = UH[i_][1]
+                if abs(S.ch(i_ + ":POUT", kk) + 1j * S.ch(i_ + ":QOUT", kk)) > 0.02: CL["last"][i_] = (E_, S.ch(i_ + ":TMECH", kk)); pmh.pop(i_, None)
+                elif i_ in CL["last"]: src[n_] = (b_, CL["last"][i_][0], y_); pmh[i_] = CL["last"][i_][1]
         for n_, ((b_, E_, y_), i_) in enumerate(zip(src, ids)):     # option pkeep: Ebro / Duero pumps held online until r pkeep
             if b_ not in PK: continue
             if abs(S.ch(i_ + ":POUT", kk)) > 0.02 and i_ not in pmh: last[i_] = (E_, S.ch(i_ + ":TMECH", kk))
@@ -367,6 +388,32 @@ def sim(var):
                   + " ".join(f"{UB[i][:8]} {np.degrees(th[i] - np.angle(E_)):+.1f}" for (b_, E_, y_), i in zip(src, ids)))
         V = np.linalg.solve(Ya, inj); Vb = lambda nm: V[idx(nm)]
         vmod = {nm: V[idx(nm)] for nm in BI}
+        if var.get("cl"):
+            dtc = S.r[kk + 1] - S.r[kk]
+            for b_ in CLB:                                       # bus frequency meters: d(angle)/dt, 20 ms lag (PSCAD freq meter)
+                a_ = np.angle(vmod[b_])
+                if b_ in CL["ab"]:
+                    fr_ = 50.0 + np.angle(np.exp(1j * (a_ - CL["ab"][b_]))) / (2 * np.pi * dtc)
+                    CL["fb"][b_] += (fr_ - CL["fb"][b_]) * min(1.0, dtc / 0.02)
+                CL["ab"][b_] = a_
+            def uf(key, f_, thr_, dly_):                         # latched: below thr for dly s
+                if CL["ev"].get(key) is not None: return True
+                CL["tm"][key] = CL["tm"].get(key, 0.0) + dtc if f_ < thr_ else 0.0
+                if CL["tm"][key] >= dly_ - 1e-9: CL["ev"][key] = float(S.r[kk]); return True
+                return False
+            for i_ in w:
+                if i_.startswith("PumpUnit") and CL["pump"].get(i_) is None and round(abs(UP[i_])) in PUMPTHR:
+                    if uf(("pump", i_), CL["fb"][UB[i_]], PUMPTHR[round(abs(UP[i_]))], 0.15): CL["pump"][i_] = kk + 1
+            for c_, lst, fb_ in (("ES", LFES, "MAD"), ("PT", LFPT, "PT-N")):
+                for j_, (thr_, fr_) in enumerate(lst):
+                    if uf((c_, j_), CL["fb"][fb_], thr_, 0.15): CL["ufs"][(c_, j_)] = True
+            if CL["ma"] is None and kma is not None and uf("MA", CL["fb"]["MA"], 49.4, 0.05): CL["ma"] = kk + 1
+            am_ = abs(np.degrees(np.angle(vmod["MAD"] / Vb("CEW"))))   # DRS two-beat counter (patch_drs.py: 170 / 90 deg, 2 beats)
+            want_ = am_ > 170.0 if CL["drs"] in (0, 2) else am_ < 90.0
+            CL["drt"] = CL["drt"] + dtc if want_ else 0.0
+            if CL["drs"] < 4 and CL["drt"] >= (0.05 if CL["drs"] == 3 else 0.01):
+                CL["drs"] += 1; CL["drt"] = 0.0; CL["ev"][("DRS", CL["drs"])] = float(S.r[kk])
+                if CL["drs"] == 4 and CL["fr"] is None: CL["fr"] = kk + 1
         if var.get("vff"):                                       # S34 sec 4: load / HVDC laws see a filtered |V| as in PSCAD (bus meter
             vfl = var.setdefault("_vf", {})                      # 20 ms + realpole 20 ms ~ one 40 ms lag, vff = time constant [s])
             for nm_, v_ in vmod.items(): vfl[nm_] = abs(v_) if nm_ not in vfl else vfl[nm_] + (abs(v_) - vfl[nm_]) * min(1.0, (S.r[kk + 1] - S.r[kk]) / var["vff"])
@@ -436,7 +483,7 @@ def sim(var):
             DUMP.setdefault("_t", []).append(S.r[kk])
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
             DUMP.setdefault("resP", []).append(rp_)
-            DUMP.setdefault("tieAC", []).append(sum(tie(Z, Vb).values()))   # S34 sec 2: AC export Spain -> France [MW] (model)
+            DUMP.setdefault("tieAC", []).append(0.0 if sep_ else sum(tie(Z, Vb).values()))   # S34 sec 2: AC export Spain -> France [MW] (0 once the ties are open)
             DUMP.setdefault("fIb", []).append(np.nanmedian([w[i_] * 50 for i_ in w if UB[i_] not in CATB + ("CEW", "CEE", "Morocco term")
                                                             and not UB[i_].startswith("PS-")]))   # Iberian median speed [Hz]
             DUMP.setdefault("fCE", []).append(np.nanmean([w[i_] * 50 for i_ in w if UB[i_] in ("CEW", "CEE")]))
@@ -482,7 +529,13 @@ def fmad(out):                                                   # model MAD bus
     T = np.array([o[0] for o in out]); a = np.unwrap([o[3] for o in out]); f = 50 + np.gradient(a, T) / (2 * np.pi)
     return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
 
-FIG = []; SEP = {}; PEU = {}; LOSS3 = {}; PDU = {}; CEG = {}
+FIG = []; SEP = {}; PEU = {}; LOSS3 = {}; PDU = {}; CEG = {}; CL = {}
+CLB = ("PS-CYL", "PS-ARA", "PS-PT", "MAD", "PT-N", "MA")         # S34 sec 7: buses with a frequency meter (build_v2 ufstage inputs)
+PUMPTHR = {1049: 49.5, 1017: 49.5, 381: 49.8, 450: 49.7, 438: 49.6, 470: 49.5, 359: 49.3}   # pump P0 -> UF threshold (build_v2)
+_LES, _LPT = 25240.0, 5865.0
+LFES = [(49.0, 0.040), (48.8, 0.056), (48.6, 0.053), (48.4, 0.051), (48.2, 0.044), (48.0, 0.043), (49.3, 588.0 / _LES)]
+LFPT = [(49.0, 315 / _LPT), (48.8, 293 / _LPT), (48.6, 315 / _LPT), (48.4, 323 / _LPT), (48.2, 282 / _LPT), (48.0, 427 / _LPT), (49.2, 218 / _LPT),
+        (49.8, -321 / _LPT), (49.5, -575 / _LPT)]
 import csv as _csv                                               # S34 sec 2: report CE frequency (Fig 1-10 f_CE) for key cerep
 _rows = list(_csv.DictReader(open(os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "targets_fig1-10.csv"), encoding="utf-8")))
 FCE_REP = tuple(np.array(v) for v in zip(*[(float(r_["t_sim_s"]), float(r_["f_CE_Hz"])) for r_ in _rows if r_["f_CE_Hz"] and r_["t_sim_s"]]))
@@ -514,6 +567,21 @@ for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x
           f"{'r %.2f' % tce if tce else 'never (no CE slip: not the report)'}" + (f"; ties open (frmod) r {SEP['open']:.2f}" if SEP.get("open") else ""))
     print(f"{'':12s}max |f(G2) - f(Iberian units)| r 80.2-{A.to:g} {mx:5.2f} Hz; first back-swing "
           f"r 80.4-80.75 max export CAT-FR {vic:5.0f} / N-FR {hen:5.0f} MW (report Vic +2,180, Hernani + Arkale +2,600)")
+    if var.get("cl"):                                            # S34 sec 7: model event times vs the record
+        def rt_(ch_, thr_=0.5):
+            if ch_ not in S.c: return None
+            j_ = np.flatnonzero(S.c[ch_][k0:k1] > thr_); return float(S.r[k0 + j_[0]]) if len(j_) else None
+        pe_ = []
+        for i_ in sorted(i for i in UB if i.startswith("PumpUnit")):
+            s_ = np.hypot(S.c[i_ + ":POUT"][k0:k1], S.c[i_ + ":QOUT"][k0:k1]); j_ = np.flatnonzero(s_ < 0.02)
+            rec_ = float(S.r[k0 + j_[0]]) if len(j_) and s_[0] >= 0.02 else None
+            mod_ = CL["ev"].get(("pump", i_))
+            pe_.append(f"{UB[i_]}({abs(UP[i_]):.0f}) {('%.2f' % mod_) if mod_ else '-'}/{('%.2f' % rec_) if rec_ else ('on' if s_[0] >= 0.02 else 'off')}")
+        lf_ = " ".join(f"{c_}{thr_:g} {CL['ev'][(c_, j_)]:.2f}" for c_, lst in (("ES", LFES), ("PT", LFPT)) for j_, (thr_, fr_) in enumerate(lst) if CL["ev"].get((c_, j_)))
+        print(f"{'':12s}cl events model / record: pumps " + "; ".join(pe_))
+        print(f"{'':12s}  Morocco tie {('%.2f' % CL['ev']['MA']) if CL['ev'].get('MA') else '-'} / {rt_('BRKMA')}; DRS beats "
+              + " ".join(f"{CL['ev'][('DRS', q_)]:.2f}" for q_ in (1, 2, 3, 4) if CL["ev"].get(("DRS", q_))) + f" (record DS1 {rt_('DS1')} DR1 {rt_('DR1')} DS2 {rt_('DS2')} DR2 {rt_('DR2')});"
+              + f" France ties {('%.2f' % S.r[CL['fr']]) if CL['fr'] is not None and CL['fr'] < len(S.r) else '-'} / {rt_('BRKFR')}; LFDD {lf_}")
     FIG.append((nm, T, np.array([o[1].get(G2, np.nan) for o in out]), fib, np.array([o[2]["CAT"] for o in out]), max(np.nanmax(np.abs(ag)), np.nanmax(np.abs(a3)))))
     if A.quiet and nm != "base": continue
     print("   r    | f model/PSCAD: " + " ".join(f"{s:>12s}" for s, _ in SHOW) + " |  fMAD | V kV model/PSCAD: CAT  CAT-S  FR  N  ARA  MAD | CAT-FR  N-FR MW model/PSCAD")

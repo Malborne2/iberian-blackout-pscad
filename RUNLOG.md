@@ -17848,3 +17848,58 @@ running as a direct test of them:
   - f < 49 ~81.0 (81.25);
   - Catalonia in step.
   - r 76-80 moves a little (CE f there now follows Bassecourt): the named relays may shift by tens of ms. Compare with v26c4tc.
+
+### 7. Offline replay with closed-loop protections; iteration on the remaining gap (2026-12-09 17:20-18:15 PC, agent: claude-main)
+Owner: more room to improve the offline model? Then iterate on the problem with it.
+**What was missing:** every protection action was replayed from the record at its recorded time (pumps, LFDD, Morocco tie, France ties).
+A lever that moves f or the angle could not move them, including the 49.8 Hz pump knife-edge (S33 sec 31).
+**New key `cl` (fullnet_swing.py):**
+- Bus-frequency meters on the replay's own bus angles (20 ms lag) at PS-CYL, PS-ARA, PS-PT, MAD, PT-N, MA.
+- build_v2 ufstage logic: pumps M1 / M2 49.5 Hz, PT M3-M7 49.8 / 49.7 / 49.6 / 49.5 / 49.3 Hz, 0.15 s; LFDD ES (F_MAD) and PT (F_PT_N)
+  stages with their shed fractions; Morocco tie 49.4 Hz / 50 ms.
+- France ties: the DRS two-beat counter on the replay's MAD - CEW angle (170 / 90 deg; 10 / 10 / 10 / 50 ms).
+- A pump runs on its last recorded EMF and torque until its own meter trips it.
+- Prints model / record event times.
+**Start-offset fix:** loss=3 (record-mean SyncUnit loss over r 76.1-76.4 plus the replay's own offset over its first 0.3 s, S32 sec 29)
+is now the default for windows starting at r <= 77.
+- From r 76.5 it removed a CE speed drift of +30 / +48 mHz at r 79.5 / 80.1, caused by a one-sample pmfix offset on 50 GVA machines:
+  now +1 / +6 mHz.
+- Errors 0.014 / 0.027 / 0.076 Hz and 1.4 / 5.3 / 8.0 kV (r 76.5-79.6 / 79.6-80.5 / 80.5-81).
+- From r 79.6 it doubled the V error (logs_s34/fns_validate_scores_L3.txt; verdicts still 9 / 9), so it is not used there.
+- Tested and not adopted: CE X'd (xdce 0.169 / 0.135) and per-unit xdu, no gain.
+**Closed-loop validation on c4t (window 76.5-82.3; logs_s34/fns_cl_events_v3.txt), model / PSCAD:**
+
+| event | replay | PSCAD |
+|---|---|---|
+| PT pumps | 78.63-80.1 | 78.50-79.96 |
+| Morocco tie | 80.55 | 80.65 |
+| DRS beats | 80.55 / 80.97 / 81.71 / 82.00 | 80.63 / 81.09 / 81.84 / 82.13 |
+| France ties | 82.00 | 82.13 |
+| f < 49.5 / 49 | 80.25 / 81.14 | 80.32 / 81.25 |
+| export crossing | 80.47 | 80.68 |
+
+So the replay now reproduces PSCAD's post-80 timeline within ~0.1-0.2 s from an early start.
+**Iteration** (logs_s34/fns_report_iter_v3.txt; new keys ptdg / ccl = [FR] Table 3-1 losses the model lacks: ev 25 PT distributed
+generation 1,073 MW at 12:33:21.000 (estimate), ev 12b CCGT 165 MW at 12:33:20.100; emuv = embedded under-voltage interface trip
+0.5 pu / 0.15 s [inf]):
+
+| variant | f<49.5 | f<49 | export crossing | export peak | f<48.5 | France ties |
+|---|---|---|---|---|---|---|
+| c4t (cl) | 80.25 | 81.14 | 80.47 | 2.71 GW @ 80.91 | 82.18 | 82.00 |
+| + calibrated CE | 80.22 | 80.73 | 80.23 | 3.15 GW @ 80.59 | - | 81.77 |
+| + PT DG / CCGT | 80.21 | 80.71 | 80.22 | 3.14 @ 80.58 | 81.64 | 81.66 |
+| + embedded UV trip | 80.21 | **80.70** | **80.22** | 3.07 @ 80.57 | **81.53** | **81.60** |
+| report | 80.24 | 80.62 | 80.27 | ~3.4 AC @ 80.54 | 81.35 | 81.40 |
+
+- DG / CCGT alone: f49 -0.10 s, France -0.10 s. UV trip alone: -0.12 / -0.11 s. HVDC as a current-limited VSC (hvdc 1.1 / 2.2): no
+  gain (sec 6 runs).
+- Figure figs/fns_v3_cedguv.png: f matches Fig 1-10 to r 80.7 and the first export swing matches Fig 4-91 in time and size.
+- Remaining gap:
+  - a plateau ~0.25 Hz high over r 80.8-81.4;
+  - the return swing imports -3.7 vs -4.9 GW;
+  - CE swings more than Bassecourt in the slip.
+- Fixed: the dumped tie flow after separation (now 0).
+**Status:** v29ce (calibrated CE, PSCAD) passed stage A at 17:58, case build BC next. Batch M continues.
+**Next for PSCAD:** once v29ce confirms the CE prediction, a stage-C variant on its r 76 snapshot with the PT DG / CCGT steps and the
+embedded UV interface trip. Not dormant before r 80? Both act after r 80.1, so they are stage-C values only if the build has the
+hooks. The DG step needs a build hook (cold chain).

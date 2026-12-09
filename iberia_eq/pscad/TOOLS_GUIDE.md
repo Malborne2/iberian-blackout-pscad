@@ -83,6 +83,11 @@ file < 50 MB).
   New CE keys hw / he / xew / cegov / cedl / cetg (start the window at r 76.5 for CE levers). Diagnostics: pine3 / pinma / pince /
   pinpump, net_check.py (static, every bus and machine), fns_diag.py, pump_state.py.
   (S34 sec 2 history: xd 0.25 and resp were the first fix.)
+  **S34 sec 7: `cl=1` closes the protection loops** (pump UF stages, LFDD ES / PT, Morocco tie, France ties by the DRS two-beat counter)
+  on the replay's own bus-frequency meters and prints model / record event times. Use a window from r 76.5 (then loss 3, record-mean
+  start offsets, is the default): on c4t it reproduces PSCAD's events to ~0.1 s (Morocco 80.55 / 80.65, DRS 80.55-82.00 / 80.63-82.13,
+  f < 49 81.14 / 81.25). New event keys: ptdg / ccl (report losses not in the model), emuv / emof (embedded interface trips).
+  Figure: fns_fig.py dumps/<tag>_<variant>.npz.
   The old model (xd 0.6, RES constant current) predicted a pole slip on every PSCAD record where Catalonia stays in step
   (v18g2c_tv803c, v26c4tc, v26c4sc, v26r6c). The new defaults give 9 / 9 correct verdicts (`bash iberia_eq/pscad/fns_validate.sh
   "" new`) and bus-voltage errors of 10-20 kV to r 81.4. Several variants go after ONE `--var` (`--var "a:k=v" "b:k=v"`; a second
