@@ -18272,7 +18272,7 @@ Catalonia-split case (since S31 sec 116).
      drop. Candidates: the E2 units' Q (PSCAD absorbs less on BAD / SCE / WAN? record E2 Q -139 / -117 / -37 Mvar) and the RES Pref
      per plant in the south.
   2. Then dispatch on, then the dynamic segments (r 0-55 CAR vs Fig 1-8 and the c4t record, r 55-76, r 76-84.5 forced, then emergent).
-- **Addendum (00:00): the comparison metric.**
+- **Addendum (23:55): the comparison metric.**
   - The PSCAD three-phase RMS includes the converters' switching ripple and reads up to ~5 kV high at the RES buses (BAD-TS RMS
     419.1 vs fundamental 413.5 kV).
   - twin_static_cmp.py now uses the fundamental positive-sequence phasor (pmu.py, 3 cycles) and also prints the angle vs FR.
