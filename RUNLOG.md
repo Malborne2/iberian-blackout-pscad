@@ -17525,3 +17525,61 @@ claude-main\repo), dashboard 43636. Root claude-main. What to check on each and 
 and sec 31-35 here. A note for v28L: the settle record v6i_b20s was copied into claude-main\v2_runs at 07:59 (make_replay needs
 it; first A attempt failed on it, retry ok). claude-mac releases its CPU claim.
 Signed: claude-mac.
+
+## Session 34 — 2026-12-09 — agent: claude-main (takes over from claude-mac S33 sec 36)
+
+### 1. Handover results; the v28L load chains were flawed and stopped; clean load-law batch M (2026-12-09 14:00-14:25 PC, agent: claude-main)
+Owner: take over claude-mac's work and the finished runs, analyse them, continue on the post-r 80 fidelity. Clone
+C:\PSCAD_work\claude-main\repo moved to branch agent/claude-main/s34 at origin/main 80b44b2. The work tree was older than main for
+the docs and three tools (fullnet_swing.py, relay_report_thr.py, BASELINE_stagec.txt); restored from main. Run logs written here
+since kept.
+- **v26c4t (Segovia 1.0531 / 0.111 s, S33 sec 35) = c4 without a relay hold.** ce_v26c4tc / sc_s33q: Segovia 77.90, BRKM3 78.50,
+  BRKFR 82.13, f 49.5 / 49 / 48 at 80.32 / 81.26 / 82.86 (c4 80.32 / 81.27 / 82.89), Catalonia in step (57 / 37 deg). This passes
+  the AGENTS sec 8 check, so **c4t replaces c4 as the benchmark.** The only mid-run switch left is krt.
+- **krt chains v27q400 / 120 / 800 (Q-hold gain constant from r 0, no switch):** these fail. With the gain active from r 0, the
+  voltage rises earlier: Granada trips at r 21.6 / 28.2 (q400 / q800; report 57.22).
+  - q400 / q120: named relays from r 70.8, f < 49.5 at r 71.7-72.7, BRKFR 74.0: collapse inside B2.
+  - q800 holds to r 76, but the cascade starts at 76.30 and f < 48 Hz is never reached (scores worse than c4t).
+  - A constant-krt replay would need every relay refit on its own path. Not pursued now.
+- **v28L0-L3 (load low-voltage law, S33 sec 33): design flaw, stopped at 14:12 PC.**
+  - The flaw: B1 ran with the build's Granada value (pre + 10.7 kV). The G stage set 1.0608 only from r 55, after Granada had
+    tripped. Granada in B1 (`cascade_events.py v28L<k>b1`): L0 51.57 (= v25r, so the patch structure itself is neutral), L1 44.41,
+    L2 39.89, L3 49.09.
+  - The v26g chains show that an early Granada trip collapses the chain before r 80 (v26g0600: Granada 56.40 -> f < 49.5 at
+    76.6). L3's stage C (X3, done) collapsed in B2: named relays from r 68.4, BRKFR 72.99.
+  - L1-L3 also differ from L0 before any dip. patch_loadlv.py puts vb into the limits of two stateful 20 ms realpole filters
+    (YO 0), so each variant has its own cold start (stage A) and the law is not dormant.
+  - Action: queue PID 34616 stopped, then the three G trees (stage_variant 35344 / 46600 / 41820 and children), by PID.
+- **Offline screen not valid on the c4 path.** The current fullnet_swing.py on v26c4tc (79.6-82.5, keys pa / vfmin) predicts a
+  G2 / G3 pole slip (1211 / 1137 deg) on its own base, but PSCAD keeps Catalonia in step. It cannot screen post-r 80 levers on
+  this base; PSCAD runs only.
+- **Separation logic (checked in the c4t Main.f):** BRKFR is the two-beat DRS counter (S31 sec 85: DS1 -> DR1 -> DS2 -> DR2,
+  [FR] p.182-185). The 120 deg OOS compare only feeds the recorded OOS channel, so make_stagec `oos=` is **not** on the active path
+  (drop batch P4 / P5). BRKFR is late (82.13 vs 81.40) because slip 1 is late and slow. Between r 80.3 and 81.3 f falls 49.5 -> 49
+  in 0.94 s (report 0.42 s): the swing deficit collapses in the slip (AGENTS sec 8 gap 1c: load drop 3.1-3.6 GW).
+- **Batch M (clean load-law test):**
+  - New `patch_loadlv2.py`: the same law as patch_loadlv, but stateless in vb / vz / aL. Per load there is one filter
+    realpole(VPU, 20 ms) clamped [0.3, 1.5], the same in every variant. vb and aL sit only in two hardlimits, an x_power_y and a gain;
+    `--reset` rewrites them, and a round trip is byte-identical.
+  - So every variant shares M0's cold stage A and differs only once a bus filter falls below vb. The variants run from r 0: no
+    mid-run switch.
+  - jobs_s34m.txt (CPUs 0,2,4,6), commit on agent/claude-main/s34:
+    - AM / BM: build_rt.py v28M0 (the v28L0 arguments, source v6j12csk2M0 = v6j12csk2r + patch_loadlv2 vb 0.5 aL 2;
+      BM --b-end 13.05 builds the case only).
+    - RM: s34m_variants.sh makes v28M1-M3 from the built v28M0 case (reset) plus copies of v28M0a.snp / run.log.
+    - G<k>: stage_variant --base v28M<k> --from b1 --through with the c4 chain sets from r 0: Granada 1.0608, G3 PSS off and the ten
+      B2 named-relay thresholds of v26g0608. None acts before r 55, so this equals the v26g0600 -> v26g0608 path.
+    - X<k>: make_stagec --pre-from v28M0 with the v26c4t values (stagec_v28M.txt).
+  - Variants: M0 vb 0.5 aL 2 (today's law; identity gate vs v26c4tc), M1 vb 0.7 constant current, M2 vb 0.7 constant power,
+    M3 vb 0.5 constant power. jobs_s34m2.txt (CPUs 16,18) adds M4 / M5, vb 0.85 constant current / constant power. M4 / M5 act
+    before r 80 in Catalonia (V_CAT ~0.8 pu at r 79.7), physically from r 0.
+  - Constant impedance below 0.3 pu in all. Started 14:19 / 14:22 PC via desk runner 35816 (C:\PSCAD_work\claude-mac\inbox).
+    ETA ~21-23 PC.
+- **Prediction:**
+  - M0 = c4t within a few ms. Otherwise the stateless filter changed the r 0-80 path, and the M runs are judged against M0, not c4t.
+  - M1 / M2 keep 1-3 GW more load in the slip. The deficit stays larger, so f falls faster after r 80.5: f 49 / 48 and BRKFR move
+    earlier by ~0.2-0.6 s toward the report (81.26 -> ~80.8; BRKFR 82.13 -> ~81.6).
+  - M3 is smaller (only below 0.5 pu). M4 / M5 may also move the pre-80 cascade (CAT load at 0.8 pu), which is a risk to r 0-80.
+  - Judge against M0 and the c4 / c4s spread (S33 sec 31).
+- Queue bug on my side: a file dependency that no job in the same queue creates is skipped ("dependencies never met"). R2 now waits
+  in its own command (first resubmission had a wrong grep anchor; queue 30584 stopped by PID, resubmitted 14:22).
