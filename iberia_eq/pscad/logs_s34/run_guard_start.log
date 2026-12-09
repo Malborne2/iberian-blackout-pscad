@@ -1,0 +1,9 @@
+18:51:58 run_guard start: tol 1.0 s, every 60 s, dry True, exempt []
+18:52:00 v28M4gb: DEVIATES from c4t before r 76: Granada at r 63.40 (c4t 57.12, tol 1.0) -> would stop
+18:52:01 v28M5gb: DEVIATES from c4t before r 76: Granada at r 66.12 (c4t 57.12, tol 1.0) -> would stop
+18:52:02 v29cegb1: ok to r 11.6
+18:52:21 run_guard start: tol 1.0 s, every 60 s, dry False, exempt []
+18:52:23 v28M4gb: DEVIATES from c4t before r 76: Granada at r 63.40 (c4t 57.12, tol 1.0) -> stopping PID 31044 tree
+18:52:24 v28M5gb: DEVIATES from c4t before r 76: Granada at r 66.12 (c4t 57.12, tol 1.0) -> stopping PID 33968 tree
+18:52:26 v29cegb1: ok to r 11.7
+18:53:27 v29cegb1: ok to r 12.0

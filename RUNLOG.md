@@ -18000,3 +18000,20 @@ Owner: write the stage-C values from the start so nothing changes at r 76; resta
   the setting, not hidden by a later switch.
 - **Still a mid-run change in the build:** the post-76 Q-hold gain krt and Kiq of G4-G7 (build_rt, applied at t 88, ramped 2.34 s;
   S33 sec 23: load-bearing). v29ce's X job still applies the c4t values at r 76 (its jobs file was loaded at start).
+
+### 12. Event watchdog run_guard.py (owner rule); batch M stopped (2026-12-09 18:50-18:55 PC, agent: claude-main)
+Owner rule: a running chain whose trajectory-changing events (trips) come too early, too late or not at all compared with the best
+run (v26c4t) before r 76 is stopped, not waited for.
+- **New iberia_eq/pscad/run_guard.py:**
+  - Every 60 s it reads only the trip-flag columns of each live B1 / B2 stage (tags *b1 / *b) and compares them with c4t's chain,
+    where Granada at r 57.12 is the only event before r 76.
+  - Rules: Granada within r 57.12 +- 1.0 s (late = not tripped by r 58.12); no named relay, aggregate, pump, Morocco or France
+    breaker trip before r 76.
+  - A violation stops the stage driver's process tree by PID. Log: iberia_eq/pscad/run_guard.log.
+- **Tested on records:** v26g0608b passes (Granada r 57.125); v28M0gb / M1gb / M2gb are flagged (Granada 63.89 / 67.23 / 69.05).
+- **Started 18:52 PC** (desk-runner job run_guard.job, PID 31100).
+  - It stopped v28M4gb (Granada r 63.40, PID 31044 tree) and v28M5gb (r 66.12, PID 33968 tree).
+  - The two batch-M queues (PIDs 45800, 40640) were then stopped by PID with their remaining X runs: stage C on deviating paths.
+- **Batch M is closed.** Results: sec 9; the low-voltage load law is not the fix.
+- **Rule in AGENTS.md sec 7; owner memory saved.**
+- **Running:** v29ce (B1, CPU 8, guard ok), v30 (stage A, CPU 1), run_guard.
