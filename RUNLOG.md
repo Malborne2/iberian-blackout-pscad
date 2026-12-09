@@ -18281,7 +18281,7 @@ Catalonia-split case (since S31 sec 116).
   - The flows match. The remaining offset is a Q balance of a few hundred Mvar. Good enough to start the dynamic segments; the
     southern offset stays an open item (sec 21 next 1).
 
-### 22. RMS twin realignment, part 4: the pre-event rise r 0-55 (2026-12-10 00:00-00:10 PC, agent: claude-main)
+### 22. RMS twin realignment, part 4: the pre-event rise r 0-55 (2026-12-09 23:55-24:00 PC, agent: claude-main)
 - **Twin command (the c4t chain's B1 equivalent; 3 min for r 0-55):**
   `python iberia_eq/rms/rms_replay.py C:/PSCAD_work/claude-main/v26c4t --net ../pscad/catsplit_net.p --blog ../pscad/build_v6j12.out
   --design c4t --src xd2 --vref lf --tap CAR:WAN:0.3:9.0:0.9:0.343 --split BAD-TS2:BAD:14:R3_Badajoz4b BAD-TS3:BAD:14:R7_BadajozTS3
