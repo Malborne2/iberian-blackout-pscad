@@ -18102,3 +18102,40 @@ run (v26c4t) before r 76 is stopped, not waited for.
     without another overnight run.
 - krt from r 0 is not retried: S33 (v27q) showed early voltage rise and collapse in B2 with every gain. With Granada forced it would
   still need every relay refit.
+
+### 17. What the krt switch does, from the record; alternatives (2026-12-09 23:00-23:30 PC, agent: claude-main)
+- **New iberia_eq/pscad/q_hold_check.py** `<B1> <B2> <C> --works <builds> --at ...`:
+  - P / Q / DVR of G4-G7 along a chain.
+  - Each stage is its own build, and PSCAD renumbers SyncUnit(n) per build; a build folder keeps only its last map. So the last
+    record is mapped from its build (v2.map order = Main.f call order), and earlier records by state continuity at the snapshot
+    handover (POUT / QOUT / DVR / TMECH, Hungarian assignment; mismatch <= 0.014 pu).
+  - Without this, Q traces stitched across stages belong to different units (first attempt).
+- **M0 chain (v28M0gb1 / gb / gc; krt 400 ramped from r 76):**
+
+  | r | G4 (570) Q | G5 (290) Q | G6 (320) Q | G7 (330) Q | sum Mvar |
+  |---|---|---|---|---|---|
+  | 1 | -220 | -12 | -50 | +37 | -245 |
+  | 40 | -340 | -138 | -159 | -23 | -660 |
+  | 76 | -393 | -179 | -189 | -23 | -784 |
+  | 77.5 | -347 | -109 | -137 | -1 | -594 |
+  | 78.5 | -235 | -16 | -178 | +13 | -416 |
+
+  - Before r 76 the slow Q-hold lets the AVRs absorb more as the voltage rises (-245 -> -784 Mvar).
+  - After the switch the fast loop pulls Q back toward the pre-event setpoint. About 370 Mvar of absorption is released in
+    ~2.5 s, and that drives the r 76-79 rise.
+  - So krt models "the units stop absorbing during the fast rise" with a clock.
+- **What the report says ([FR] sec 2.6.5, notes lines 6575-6600, 6680-6702, 1905-1910):**
+  - Spanish units >= 50 MW have a reactive power control loop (RPCL, a PI on Q to a reference) above the AVR, with a typical
+    response time of ~10 s (AVR: seconds).
+  - Under P.O. 7.4 the Q reference depends on the voltage band 405-410 kV.
+  - Capability (rotor current, internal angle) can stop Q short of the reference.
+  - The fault tree lists conventional units not reaching Q-reference, with no dynamic specification.
+- **Alternatives (constant parameters from r 0, no clock):**
+  1. RPCL at the report's ~10 s response time from r 0. The v27q chains (S33) only tried gains x120-x800, which are far faster.
+     Needs the gain <-> response-time map of the SyncUnit Q-hold (twin step test), then a cold chain.
+  2. Capability / UEL limit on G4-G7 near the r 76 Q levels: state-triggered (absorption stops when the limit is reached).
+     It holds rather than releases Q, so the push is smaller; to be tested.
+  3. Q-hold dead band (RPCL acts only when |Q - Qref| exceeds a band): weak in the slow drift, strong once the deviation is
+     large. A state trigger with the krt behaviour.
+  - All three are screened in the RMS twin first (it models the AVR / Q-hold; offline fullnet_swing replays excitation and cannot).
+    The twin's unstable 0.98 Hz local mode is checked first.
