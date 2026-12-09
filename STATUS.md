@@ -2,8 +2,7 @@
 
 | Agent | Working on | Files | Since |
 |---|---|---|---|
-| claude-main | **handed over to claude-mac (2026-12-08):** batch S33 (6 Granada chains v26g0600-0700 + PICK + T1-T7), queue still running in `C:\PSCAD_work\claude-main` (RUNLOG S33 §3-4). claude-main does not touch it unless asked | `jobs_s33g.txt`, `s33_pick.py`, `granada_thr.py`, `stagec_v26_tune.txt` | 2026-12-08 |
-| claude-mac | **Handed over to claude-main (owner, 2026-12-09 08:30 PC).** claude-main owns the queues: PID 31384 (v27q chains, CPUs 3-5), 34616 (v28L0-L3 load chains, CPUs 0,1,2,6), 25636 (v26c4t, CPU 7); desk runner 35816, dashboard 43636. See AGENTS.md sec 8 handover, RUNLOG S33 sec 31-36. Best attempts v26r6 and v26c4 | none (released) | 2026-12-09 |
+| claude-main | S34 (2026-12-09 PC): load low-voltage law, clean chains v28M0-M3 (`jobs_s34m.txt`, CPUs 0,2,4,6; queue via desk runner 35816). Stopped v28L G stages (flawed, RUNLOG S34 sec 1). Best: v26c4t (= c4, no relay hold) and v26r6 | `patch_loadlv2.py`, `jobs_s34m.txt`, `stagec_v28M.txt`, `s34m_variants.sh` | 2026-12-09 |
 
 # STATUS — Session 29 banner (25 Nov 2026; agent: claude-main)
 
