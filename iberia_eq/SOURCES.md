@@ -740,3 +740,15 @@ supporting).
   r 77.902 (offline; PSCAD c4 77.904) with no trip before r 76 (pre-76 peak 1.0496) and the threshold crossing where the
   filtered voltage rises fastest (52 mpu/s). The report gives the trip time (Table 3-3 5a1 12:33:17.94, [FR] p.144), not the
   setting.
+
+## 17. Continental-Europe equivalent, calibrated (2026-12-09, agent: claude-main; RUNLOG S34 sec 5-6)
+
+| Value | Used | Source | Status |
+|---|---|---|---|
+| CE frequency response to the Iberian import | target: Bassecourt (CH) f_CE, -59 mHz by r 80.0 for +3.3 GW | [FR] p.16 Fig 1-10 (Bassecourt), Fig 4-91 (exchange, PMU) | measured, digitised |
+| CE inertia CEW / CEE | H 4 / 30 s on 50 GVA (KE 200 / 1,500 GWs) | fitted to the row above (fullnet_swing, RMS 3.3 mHz); was H 5.84 / 4.2 (twin fit to the mode only, S31 sec 10) | [fit] |
+| CEW-CEE reactance X_EW | 15 ohm (was 65) | fitted together with the inertia so that the twin's Iberia-CE mode stays at 0.200 Hz | [fit] |
+| Inter-area mode with Iberia | ~0.2 Hz (12:19-12:22) | [FR] p.11; sec 12.6 | measured (report text) |
+| CE primary response (FCR) | 15 GW/Hz total = 3,000 MW at 200 mHz, shared by KE (Kgov 1.76 / 13.24 pu on 50 GVA), Tgov 8 s, GovLim 6 % | Regulation (EU) 2017/1485 (SO GL) Annex V, CE: reference incident 3,000 MW, full FCR at +-200 mHz, full activation <= 30 s | standard value; Tgov [inf] |
+| ENTSO-E CE dynamic model v2 | not used (full TYNDP-2027 network, PowerFactory / PSS/E, NDA) | ENTSO-E public report 4 June 2024 (notes/ENTSOE_CE_Dynamic_Model_v2_user_manual.txt): E-C-W 0.28 Hz, W Europe-Turkey 0.1 Hz, N-S 0.37 Hz modes | reference |
+Kept: X_IW 16 ohm, the pre-event tie flow P_t 795 MW / Q_t 320 Mvar (v6j_x16). File: iberia_eq/rms/v6j_x16ce_params.json.
