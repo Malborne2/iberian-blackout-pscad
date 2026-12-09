@@ -9,4 +9,4 @@ cd "$(dirname "$0")"
 logs=(run_guard.log)
 for q in "$@"; do logs+=("$(basename "$q")"); done
 tail -n0 -F "${logs[@]}" run_v2_*.out 2>/dev/null | grep --line-buffered -E \
-  "DEVIATES|end +[^ ]+ exit [0-9]+|retry |skip |RUN FAILED|stopped unexpectedly|Traceback"
+  "DEVIATES|end +[^ ]+ exit [0-9]+|retry |skip |queue finished|RUN FAILED|stopped unexpectedly|Traceback"
