@@ -17939,3 +17939,23 @@ Owner: what more can we iterate offline tonight; can the offline settings go int
   - PT DG 1,073 MW at r 81.000 and CCGT 165 MW at r 80.100 ([FR] Table 3-1 ev 25 / 12b) as build steps;
   - optionally the embedded under-voltage interface trip.
   - Pre-flight: identity of r 0-76 within ~2-7 kV at CAT; named relays checked on the new path.
+
+### 9. Batch M G stages: offline load-law predictions confirmed; a cold rebuild moves Granada by seconds (2026-12-09 18:35 PC, agent: claude-main)
+G stages (B1 + B2 + C with the build's stage-C values; ce_v28M*gc.txt copied to logs_s34/). Comparable among themselves, not with c4t:
+
+| chain | load law | Granada | f < 49.5 / 49 | BRKFR | Catalonia |
+|---|---|---|---|---|---|
+| M0 | today's | **63.89** | 80.30 / 80.80 | 81.68 | in step |
+| M1 | constant I below 0.7 pu | 67.23 | never / never | - | in step |
+| M2 | constant P below 0.7 pu | 69.05 | 81.71 / 81.97 | 82.88 | slips (slip_check G2 / G3 vs G1 4,374 / 4,361 deg) |
+
+- The sec 6 offline predictions hold qualitatively: constant P at low voltage makes Catalonia slip, and constant current slows the
+  fall (f never below 49.5 Hz).
+- The load law is not the fix (sec 6-8).
+- **Rebuild sensitivity:**
+  - M0 (today's law, stateless patch) has Carmona within +-1 kV of Fig 1-8 over r 0-75.5 (b2_trace v28M0gb1 v28M0gb; c4: +2.4 ... 0 kV).
+  - But Granada trips at r 63.89, not 57.12 (v26g0608 / c4t). A cold rebuild moves the settle by ~1-3 kV, and the Granada threshold
+    (fitted on the c4 path) then trips seconds later. The cascade times follow.
+  - Every new cold chain (v29ce, v29ce2) therefore needs its Granada / named-relay thresholds refit on its own path (approach B,
+    fit_relay_delay.py / relay_report_thr.py) before its r 76-84 is compared with the report. The M-batch X runs (stage C with c4t
+    values) inherit the shifted path.
