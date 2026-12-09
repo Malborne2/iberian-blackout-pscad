@@ -56,7 +56,7 @@ def put(tmpl, gx, gy, **kv):
 sx, sy = int(sT.get("x")), int(sT.get("y"))                      # sumjct port offsets from an existing one: D (x-2), F (y+2), OUT (x+2)
 put(lT, x0, y0, Name="TR"); put(cT, x0 + 2, y0, X=f"{a.t:.3f}", OL="0.0", OH="1.0"); put(lT, x0 + 4, y0, Name="PTDGs")
 put(lT, x0 + 6, y0, Name="PTDGs"); put(gT, x0 + 8, y0, G=f"{a.mw / a.load:.6g}"); put(lT, x0 + 10, y0, Name="PTDGg")
-put(lT, x0 + 12, y0, Name="M_PTx"); put(sT, x0 + 14, y0, D="ADD", F="ADD"); put(lT, x0 + 14, y0 + 2, Name="PTDGg"); put(lT, x0 + 16, y0, Name="M_PTy")
+put(lT, x0 + 12, y0, Name="M_PTx"); put(sT, x0 + 14, y0, D="1", F="1")   # choice params take the index (skill P3): 1 = ADD; put(lT, x0 + 14, y0 + 2, Name="PTDGg"); put(lT, x0 + 16, y0, Name="M_PTy")
 pv(hin[0])["Name"].set("value", "M_PTy")
 print(f"PT DG step: +{a.mw:g} MW / {a.load:g} = +{a.mw / a.load:.4f} on M_PT from t {a.t:.3f} s; limiter input M_PTx -> M_PTy; blocks at grid ({x0}, {y0})")
 if a.dry: print("dry run: nothing written"); raise SystemExit(0)
