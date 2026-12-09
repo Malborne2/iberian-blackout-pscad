@@ -17493,3 +17493,11 @@ cold settle by up to ~1 kV, identity_gate note).
 Next (not queued): CMLD-style electronic drop-out with partial recovery (Vd1 / Vd2 / frcel, latched Vmin) and a motor-D stall share,
 once the parameter values are cited.
 Signed: claude-mac.
+
+### 34. Owner: load-model approach agreed; c4 vs c4s side by side before a Segovia refit (agent: claude-mac)
+- Owner accepts the recommendation (sec 33): keep the report's law (alpha 0.8, beta 4.1) above ~0.7 pu and model the low-voltage
+  behaviour with signal blocks on the existing variable R / L branches (0 nodes). Test variants from the load-modelling literature
+  (CMLD-style electronic drop-out with partial recovery, motor stall / restart shares, constant I / P segments) as long as they stay
+  cheap in the node budget.
+- figs_s33/c4_vs_c4s.png sent; the owner decides whether c4s is close enough before a second Segovia fit is tried.
+Signed: claude-mac.
