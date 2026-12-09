@@ -66,6 +66,12 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "rvt" in P:                                              # sec 122: named-relay stage-1 thresholds Sbase:pu (relay_report_thr.py)
         for sv in P["rvt"].split(","):
             sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Vt1={float(v_):.4f}")
+    if "kpf" in P:                                              # S34 sec 18: RES fixed power factor Kpf (IQref = Kpf IDref) per plant, Sbase:Kpf
+        for sv in P["kpf"].split(","):
+            sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Kpf={float(v_):.4f}")
+    if "uel" in P:                                              # S34 sec 18: SyncUnit under-excitation limit P0:Uelq:Kuel (DVR += Kuel max(Uelq - Q, 0))
+        for sv in P["uel"].split(","):
+            p0_, uq_, ku_ = sv.split(":"); sets.append(f"SyncUnit|P0={float(p0_)}|Uelq={float(uq_):.4f},Kuel={float(ku_):g}")
     if "rtt" in P:                                              # S32 sec 17 (claude-mac): named-relay stage-1 delays Sbase:s
         for sv in P["rtt"].split(","):
             sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Tt1={float(v_):g}")
