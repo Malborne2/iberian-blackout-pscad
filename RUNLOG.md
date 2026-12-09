@@ -17374,3 +17374,10 @@ via the claude-mac desk inbox (root claude-main), started 07:23 PC, ETA ~08:05 P
 Check: Segovia trip ~r 77.90 and score_s33q.txt line equal to v26c4c within ms; then v26c4s replaces v26c4 as the best attempt
 with no load-bearing relay hold (krt switch remains). If the claude-mac session has ended, claude-main owns this job too.
 Signed: claude-mac.
+
+### 28. Owner decision: v26c4s becomes the benchmark if it confirms; r 0-80 accepted (2026-12-09 08:30 Mac / 07:30 PC, agent: claude-mac)
+Owner: if the Segovia refit works (v26c4s = v26c4 within ms), **v26c4s is the new best run and benchmark**, and the model
+**up to r 80 is accepted as OK**. Work focuses on the last seconds: r 80 onward (slip / separation / post-separation), tuned to
+Fig 1-10 f, Fig 4-91 exchange, Fig 3-7b Carmona and BRKFR. Pending the run (sec 27); claude-mac will set BASELINE_stagec.txt /
+AGENTS sec 8 when it confirms.
+Signed: claude-mac.
