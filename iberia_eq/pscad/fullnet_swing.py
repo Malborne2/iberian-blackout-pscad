@@ -41,6 +41,7 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         turbines' steam valves close (time constant vtc 0.15 s) for vct 1.0 s (opc: while above), then reopen (vto 5 s);
         [FR] p.175: the slip's swing closed the steam valves of Golfech twice within 1 s (over-speed protection)
         emof (embedded units E1-E3 trip above this frequency [Hz] after emd 0.2 s: distribution interface protection)
+        e3out (r: E3-CAT out of the network), emuv / emud (embedded units trip below emuv pu for emud s, default 0.15)
         hce (H scale of the CE units CEW / CEE), cerep (pu P per pu speed: CE speed pulled to the report's Fig 1-10 f_CE; diagnostic)
         (S34 sec 2: for c4-path runs use resp=1,rescap=2,xd=0.25 in every variant; the defaults xd 0.6 / constant RES current
         do not reproduce v26c4tc: see fns_validate.sh)
@@ -395,6 +396,11 @@ def sim(var):
                 ot[i] = ot.get(i, S.r[kk])
                 if S.r[kk] - ot[i] >= var.get("emd", 0.2): off.add(i)
             else: ot.pop(i, None)
+            if var.get("e3out") and b == "CAT" and S.r[kk] >= var["e3out"]: off.add(i)   # S34 sec 3: E3-CAT out of the network at r e3out
+            if var.get("emuv") and UP[i] in EMB and vmod and abs(vmod[b]) < var["emuv"]:   # S34 sec 3: embedded under-voltage interface
+                ut_ = ot.setdefault(("uv", i), S.r[kk])                                    # trip: V below emuv pu for emud s (default 0.15)
+                if S.r[kk] - ut_ >= var.get("emud", 0.15): off.add(i)
+            elif var.get("emuv"): ot.pop(("uv", i), None)
         if CEW in th and G1 in th:                               # sec 28: model CE slip time (CEW vs G1 +180 deg) and frmod opening
             ac_ = np.degrees(th[CEW] - th[G1]); ac0 = ac_ if ac0 is None else ac0
             if SEP.get("slip") is None and ac_ - ac0 > 180:
@@ -422,7 +428,7 @@ def sim(var):
             DUMP.setdefault("recSumPe", []).append(sum(S.ch(i_ + ":POUT", kk) * sb[i_] for i_ in ib_))
             DUMP.setdefault("sumPm", []).append(sum(((pmh[i_] if i_ in pmh else S.ch(i_ + ":TMECH", kk)) * w[i_] + dpm.get(i_, 0.0)) * sb[i_] for i_ in ib_))
             for i_, b_ in UB.items():                            # sec 29: per-unit model / recorded speed [Hz] and P [pu own base]
-                if b_ in ("CEW", "CEE") or b_ in NUC or b_ == "G1 Almaraz II term":
+                if b_ in ("CEW", "CEE") or b_ in NUC or b_ in ("G1 Almaraz II term", "CAT"):   # S34: + E3-CAT (bus CAT)
                     k_ = b_.split()[0]
                     DUMP.setdefault(f"uw_{k_}", []).append(w.get(i_, np.nan) * 50); DUMP.setdefault(f"upe_{k_}", []).append(PEU.get(i_, np.nan))
                     DUMP.setdefault(f"udp_{k_}", []).append(dpm.get(i_, np.nan)); DUMP.setdefault(f"upd_{k_}", []).append(PDU.get(i_, np.nan))

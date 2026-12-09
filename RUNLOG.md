@@ -17645,3 +17645,74 @@ figures figs/slip_budget_v26c4tc.png, figs/ce_freq_c4t.png, figs/slip_profile_c4
   So the two together close ~70 % of the 0.63 s f49 gap. The load lever is what batch M tests in PSCAD.
 - **Next (owner decision):** recalibrate the CE equivalent to the report's own CE response (Fig 1-10 f_CE vs Fig 4-91 exchange),
   via --ce-params in a cold chain. It changes r 76-80 slightly (CE f there is the same data), so the owner decides.
+
+### 3. Deeper: why the CE equivalent sags, where the slip centre is and how it moves, E3-CAT runaway (2026-12-09 16:30-18:30 PC, agent: claude-main)
+Owner: "CE too soft" is not yet a cause: find why. Explain the slip centre. Explain the calibration; offline / twin first.
+New tools: ce_units.py, fns_diag.py, slip_path.py, bus_freq.py, slip_centre_fig.py. fullnet_swing keys: e3out, emuv / emud. The dump
+now holds E3-CAT (uw_CAT / urw_CAT).
+
+**Why the model's CE sags (ce_units.py v26c4tc):**
+- **What is compared.** The report's CE frequency is the Bassecourt (CH) PMU, deep in CE ([FR] p.16). The model's CE is two
+  machines: CEW (west, 16 ohm behind the French hub) and CEE (east, 65 ohm further).
+- **Who carries the import.** CEW: its Pe rises +2.33 GW by r 79.6, against CEE's +0.84 GW. The weak W - E link concentrates the
+  import on one 50 GVA / H 5.84 s machine (KE 292 GWs).
+- **Governors.**
+  - CEW's governor saturates at r 79.0 (DPGOV +0.0196 pu = +970 MW) and gives nothing more.
+  - CEE's governor (Kgov 3) gives +130 MW by r 81.
+  - So the remaining shortfall comes out of rotor energy: CEW 49.78 Hz at r 79.6, 49.74 at 80.2.
+- **Even the deep unit is low.** CEE is 49.79 / 49.76 Hz at r 80.0 / 80.2 vs Bassecourt 49.88. The whole CE equivalent is too
+  soft: total KE 0.5 TWs, an effective ~1 GW primary response, no fast load / inertia spreading.
+- **Origin.** The equivalent was fitted in the twin to the 0.2 Hz inter-area mode (S31 sec 10). That fixes the mode frequency and
+  damping, not CE's frequency response to a multi-GW border step. The report's own studies use the full ENTSO-E CE dynamic model
+  ([FR] p.232).
+- **Effect on the timeline.**
+  - Iberia's frequency tracks Fig 1-10 to r 80.2, so the slower angle advance between the loss of synchronism and 180 deg comes
+    from the CE side.
+  - Border angle MAD - CEW: 90 deg at ~79.7 in PSCAD (report: loss of synchronism at 79.62); 180 deg at ~80.68 (report ~80.27).
+  - Average slip rate 0.25 vs 0.38 Hz.
+  - Offline: CE pulled to Bassecourt (cerep) moves the export crossing to 80.20 (report 80.27) and the export peak to 3.0 GW at
+    80.59 (report 3.4 GW AC at 80.54); f < 49 moves -0.10 s.
+  - So this explains the late START of the slip. It is not the whole post-80.3 gap.
+
+**Where the slip centre is (slip_path.py, slip_centre_op rotation, slip_centre_fig.py; figs/slip_centre_v26c4tc.png):**
+- **Location.** Thevenin reactance from the French hub FR into CE is 16.9 ohm, into Iberia 19-21 ohm. With equal EMFs the voltage
+  zero at 180 deg lies ~1-2 ohm on the Iberian side of FR: **at the border**, as the report implies (RTE border relays saw the
+  voltage fall too far; Fig 3-10 border RoCoF).
+- **The recorded profile.** The minimum is at FR from r 79.6 to 80.85, at 0.70 / 0.45 / 0.24 / 0.19 / 0.32 pu. At r 81.0 / 81.2
+  it moves to CAT (0.35 / 0.45 pu).
+- **Asymmetry.** The CE end (CEW) holds ~0.95 pu 16 ohm behind FR, while the Iberian side sags along its whole length (MAD 1.0,
+  ARA 0.8, CAT-S 0.5, CAT 0.35 at r 81.0). CAT is 30.4 ohm from FR but reaches the Spanish core only through CAT-S (8.6 ohm),
+  then ARA 28 / VAL 79 ohm. It carries 5.9 GW load + the HVDC, and lies on the steep side.
+- **The report test** (bus_freq.py, Fig 3-10: Can Jardi / Barcelona within ~0.1 Hz of Carmona):
+  - model CAT - CAR: up to 0.66 Hz (RMS 0.14), V min 0.31 pu;
+  - FR: 1.36 Hz, as the border substations (Hernani) did.
+  - So the model's Catalonia node is too close to the slip centre in its voltage behaviour.
+- **Rotation at r 80.85** (slip_centre_op --at 80.85): CAT is the lowest bus at every CE angle (128-232 kV). Constant-Z loads change
+  nothing; +500 Mvar at CAT gives +3 kV. Catalonia has become a local voltage sink.
+
+**E3-CAT runs away (speed_split.py v26c4tc --units).** SyncUnit(14) = E3-CAT (embedded 535 MW at CAT, fixed pf; the unit that
+pulled out in S27 sec 20). Speed 49.69 / 50.40 / 51.53 / 52.83 / 55.63 Hz at r 80.5 / 80.8 / 81.0 / 81.3 / 82.0, never tripped.
+- The repaired replay reproduces it (50.52 / 51.75 at 80.8 / 81.0).
+- Taking it out (e3out at 79.61 / 80.3 / 80.5, under-voltage interface trip emuv 0.5 / 0.7, over-frequency emof 50.5 / 51.5) lifts
+  the CAT minimum only 0.33 -> 0.36-0.37 pu. f < 49 moves -0.01 to -0.10 s (e3out 79.61: export crossing 80.28, -0.15 s).
+- So the runaway is a consequence of the CAT dip, not its cause. It is still unphysical (a distribution unit at 55 Hz) and
+  deepens the later dips.
+- **Network levers do not lift CAT.** aracs 0.5, csval 0.5 and vic 0.5 leave the CAT minimum at 0.33-0.36 pu and move timings
+  <= 0.05 s. catfr 1.5 pulls the centre into Catalonia (CAT 0.06-0.09 pu, Catalonia slips).
+
+**Replay limit, located (fns_diag.py on the 79.6 window):** to r 80.2 the border angle and machine P agree within 5-10 deg / 0.1-0.6
+GW. At the same angle the replay imports up to 1.5 GW less (r 80.2: -1.9 vs -3.4 GW), with Iberian voltages 10-40 kV lower around
+CAT. This is the 0.15-0.45 s lead after r 80.3. Verdicts and deltas hold; absolute post-80.3 timing does not yet.
+
+**Calibration proposal (owner: offline / twin first):**
+- **What:** the CE equivalent: CE inertia (H_W, H_E), primary response (Kgov, Tgov, GovLim of CEW / CEE) and the W - E split
+  (X_EW). Kept: X_IW 16 ohm and the pre-event tie flow.
+- **Targets:**
+  1. Bassecourt f (Fig 1-10) against the border exchange (Fig 4-91) over r 76-80.2.
+  2. The 0.2 Hz inter-area mode (frequency, damping) the twin was fitted to (S31 sec 10).
+  3. The pre-event exchange.
+- **Steps:**
+  1. ce_fit-style CE-only model driven by the report exchange (fast, finds candidate sets).
+  2. RMS twin: inter-area mode and r 0-79.6 with each set.
+  3. fullnet_swing (hce + a CE governor key) on c4t r 79.6-82: deltas on the slip.
+  4. Only then one PSCAD cold chain with --ce-params.
