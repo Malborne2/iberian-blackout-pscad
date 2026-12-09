@@ -18212,7 +18212,7 @@ Catalonia-split case (since S31 sec 116).
   cold-start artefacts. Then each segment (r 0-55 drivers, Granada, r 55-76, r 76-84.5 cascade) is validated against the c4t
   chain.
 
-### 20. RMS twin realignment, part 2: what moves the static state (2026-12-09 23:35-00:15 PC, agent: claude-main)
+### 20. RMS twin realignment, part 2: what moves the static state (2026-12-09 23:35-23:45 PC, agent: claude-main)
 - **Correction to sec 19:** "twin within 2 kV of PSCAD" was wrong.
   - v29cea at t 11.9 sits in an oscillation dip (BAD-TS 408.6 kV); at t 4.9-10 the same bus is 417-419.
   - The two PSCAD stage-A records v25ra (c4t chain) and v29cea agree within 1-2 kV at t 4.9 / 6 / 8 / 10 s.
