@@ -17583,3 +17583,65 @@ since kept.
   - Judge against M0 and the c4 / c4s spread (S33 sec 31).
 - Queue bug on my side: a file dependency that no job in the same queue creates is skipped ("dependencies never met"). R2 now waits
   in its own command (first resubmission had a wrong grep anchor; queue 30584 stopped by PID, resubmitted 14:22).
+
+### 2. Offline tool repaired; why f falls too slowly after r 80: a CE equivalent that is too soft, then the Catalan voltage collapse (2026-12-09 14:30-16:30 PC, agent: claude-main)
+Owner: why is the offline tool unusable on c4t, can it be fixed from the run data; is the load law really the problem?
+
+**fullnet_swing.py repaired (new defaults xd 0.25, resp 1, rescap 2; `legacy=1` = old):**
+- On v26c4tc the old replay (xd 0.6, RES constant current) slips G2 / G3 (812 deg), while PSCAD stays in step (57 / 37 deg).
+  - The static network matches PSCAD at r 79.6 within 1-5 kV / 1 deg (`slip_centre_op.py v26c4tc --at 79.6 --lf2`).
+  - The dump (FULLNET_DUMP) shows the cause: replay RES P falls away from the record (13.0 vs 13.5 GW at r 79.95, 7.9 vs 11.4 GW
+    at 80.85). RES at constant current loses P as the replay voltage sags; PSCAD's RES_Plant holds P / Q. This feeds back, and G2
+    runs away.
+- Sweep (new `fns_score.py`: RMS replay - record of unit speeds, bus V, RES P, machine P per window): resp 1 + xd 0.25 cuts the bus-V
+  error from 37 / 105 / 253 kV to 14 / 17 / 46 kV (windows 79.6-80.5 / 80.5-81 / 81-82). The EMF sits behind the transient
+  reactance in a fast slip; xd 0.6 was a slow-swing fit (S31 sec 115).
+- `fns_validate.sh` (new; logs_s34/val_*.txt, fns_validate_scores.txt):
+  - Old defaults: they predict a slip on **every in-step record** (tv803c 255 deg, c4t, c4s, r6). The "4 / 4" of S31 sec 120
+    only tested levers from slipping bases. claude-mac's cmA3c miss (S32) is the same fault.
+  - xd 0.25: 9 / 9 verdicts. r1a and np slip; tv803c, c4t, c4s and r6 stay in step; the levers t803 in step, t805 slip,
+    t804 in step.
+  - xd 0.2 is equally right, with a larger c4s speed error.
+- **Limit:** on c4t after r 80.3 the replayed Iberian frequency runs ahead of PSCAD (f < 49 at 80.79 vs 81.25, window from 79.6).
+  Read timing effects as variant - base deltas.
+- New keys `hce` (CE inertia scale) and `cerep` (CE speed pulled to the report's f_CE, a diagnostic). The dump now holds tieAC,
+  fIb, fCE, recFIb, recFCE.
+- New `fns_report.py`: report-side score per variant.
+- TOOLS_GUIDE updated. Dumps are git-ignored (iberia_eq/pscad/dumps/).
+
+**Why f falls too slowly after r 80 (v26c4tc). Tools: slip_profile.py, load_drop.py, ce_freq.py, ce_fit.py, slip_budget_fig.py;
+figures figs/slip_budget_v26c4tc.png, figs/ce_freq_c4t.png, figs/slip_profile_c4t_r6.png.**
+1. **The CE equivalent is too soft: the primary cause.** Iberia's frequency tracks Fig 1-10 to r 80.2 (49.559 vs 49.522). The
+   model's CE units sag to 49.75 Hz; the report's CE dips only to 49.88 (ce_freq.py).
+   - So the slip rate f_Ib - f_CE is 55-70 % of the report's: -0.19 vs -0.28 Hz at r 80.0, -0.19 vs -0.36 at 80.2.
+   - The border angle reaches 90 / 180 deg later. The import -> export crossing is at r 80.68 (PSCAD AC) vs ~80.27 (report), and
+     the first export peak is 2.5 GW at r 81.08 vs ~3.4 GW AC at 80.54. Iberia keeps importing longer, which holds its frequency
+     up.
+   - ce_fit.py: for a +3.2 GW import rise the report's CE dips 50-60 mHz (fit ~55-100 GW/Hz fast response), the model's 140-200 mHz
+     (no effective fast response; 2 x 50 GVA, H 5.84 / 4.2, Kgov 40 / 3, Tgov 8 s, GovLim 6 %).
+   - The CE values were fitted in the RMS twin (S31 sec 10) and have no report source.
+2. **The slip centre sits inside Catalonia: the amplifier.**
+   - Most Spanish 400 kV buses stay at 0.95-1.15 pu in the slip (median 1.03 vs Fig 4-90 1.10; Carmona 452 vs 452 kV
+     mean, r 80-82).
+   - Only the north-east dips: CAT 0.34, CAT_S 0.51, N 0.72, ARA 0.78 pu at r 81.
+   - load_drop.py (built law at the recorded V): load since r 79.0 is -2.8 / -4.6 / -5.2 GW at r 80.5 / 80.75 / 81.0. CAT alone is
+     -1.5 / -2.7 / -2.9 GW, all from voltage; UFLS / PV is ~0.
+   - The report counts no such load loss: at r 80.56 the imbalance is >= 6,150 MW, with 5,750 MW generation lost, 2,500 + 2,100 MW
+     pumps shed and 5,440 MW export ([FR] p.133).
+   - The INELFE HVDC at Santa Llogaia exported until 12:33:24 ([FR] p.136), so Catalonia's voltage did not collapse for long.
+   - The model at r 80.5 still imports 0.3 GW (the slip is late, item 1), and the deep CAT dip also limits the back-swing
+     export.
+3. **The load law below 0.5 pu (constant Z) only acts where the voltage collapses.** It is a symptom amplifier, not the cause.
+- **Offline lever deltas** (fullnet_swing, new defaults, window 79.0-82.0; logs_s34/fns_report_c4t_levers.txt; f < 49 time vs the
+  base 80.64; PSCAD c4t 81.25, report 80.62):
+
+  | lever | f < 49 shift | export zero-crossing shift |
+  |---|---|---|
+  | CE f as measured (cerep) | -0.24 s | -0.24 s |
+  | CE inertia x3 / x6 | -0.09 / -0.13 s | |
+  | Spanish loads constant P down to 0.7 pu (pa 0, vfmin 0.7) | -0.36 s | -0.21 s |
+  | both | -0.44 s | -0.38 s |
+
+  So the two together close ~70 % of the 0.63 s f49 gap. The load lever is what batch M tests in PSCAD.
+- **Next (owner decision):** recalibrate the CE equivalent to the report's own CE response (Fig 1-10 f_CE vs Fig 4-91 exchange),
+  via --ce-params in a cold chain. It changes r 76-80 slightly (CE f there is the same data), so the owner decides.

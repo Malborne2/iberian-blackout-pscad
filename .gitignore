@@ -27,3 +27,4 @@ run_dashboard_tailnet.log
 iberia_eq/rms/sweep/*.npz
 iberia_eq/rms/sweep/cmaq_*/
 iberia_eq/rms/*.npz
+iberia_eq/pscad/dumps/

@@ -41,6 +41,9 @@ usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--fr
         turbines' steam valves close (time constant vtc 0.15 s) for vct 1.0 s (opc: while above), then reopen (vto 5 s);
         [FR] p.175: the slip's swing closed the steam valves of Golfech twice within 1 s (over-speed protection)
         emof (embedded units E1-E3 trip above this frequency [Hz] after emd 0.2 s: distribution interface protection)
+        hce (H scale of the CE units CEW / CEE), cerep (pu P per pu speed: CE speed pulled to the report's Fig 1-10 f_CE; diagnostic)
+        (S34 sec 2: for c4-path runs use resp=1,rescap=2,xd=0.25 in every variant; the defaults xd 0.6 / constant RES current
+        do not reproduce v26c4tc: see fns_validate.sh)
         uvt / uvd (RES plants trip, latched, when their bus V stays below uvt pu for uvd s (default 0.15): FRT-curve trips)
         frt (RES dip support: reactive current frt x (0.9 - V) pu of the plant rating below 0.9 pu, |I| <= 1.1 pu; P.O. 12.3-style)
         xd (machine reactance behind the EMF, default 0.6), D (damper torque, pu power per pu speed against the local bus
@@ -186,6 +189,10 @@ def tie(Z, V):                                                   # MW, P > 0 = S
 def sim(var):
     BSPR.clear()
     if var.get("bspread"): BSPR.update({"A4_SCE": 0.0, "A2_BAD": 1.0, "A8_PTS": 2.0, "A3_CAC": 3.0}); var = dict(var, bshift=var.get("bshift", -0.3))
+    # S34 sec 2 (claude-main): new defaults xd 0.25 (EMF behind the transient reactance in the fast slip) and RES as P / Q control
+    # (resp 1, rescap 2): 9 / 9 PSCAD verdicts (fns_validate.sh), the old xd 0.6 / constant-current RES failed every in-step record.
+    # legacy=1 restores the old model (RUNLOG S31 sec 118-124, S32, S33 numbers).
+    if not var.get("legacy"): var = dict({"xd": 0.25, "resp": 1.0, "rescap": 2.0}, **var)
     var = dict(var, mz=1.0, lf2=1.0); S.k = k0; S.A.xd = var.get("xd", 0.6); Bc = S.build(var); Bo = None
     if kma is not None: S.k = kma; Bo = S.build(var); S.k = k0
     Bs = Bso = None                                              # sec 28: France ties open (slip_centre_op.build reads _fropen; the
@@ -239,7 +246,7 @@ def sim(var):
         for (b, E, y), i in zip(src, ids):
             if i not in th:                                      # start state (or a unit coming back): recorded angle / speed
                 th[i] = np.angle(E); w[i] = S.c[i + ":Wspd"][kk] / W0; E0[i] = abs(E)
-                h, s_ = UH[i]; H[i] = h * (var.get("hc", 1.0) if b in CATB else var.get("hib", 1.0) if b not in ("CEW", "CEE") else 1.0); sb[i] = s_
+                h, s_ = UH[i]; H[i] = h * (var.get("hc", 1.0) if b in CATB else var.get("hib", 1.0) if b not in ("CEW", "CEE") else var.get("hce", 1.0)); sb[i] = s_
                 if b in CATB: E0[i] *= var.get("ec", 1.0)
             if i in off: Ya[idx(b), idx(b)] -= y; continue        # tripped embedded unit (interface protection): out of the network
             mag = E0[i] if var.get("efix") else abs(E) * (var.get("ec", 1.0) if b in CATB else 1.0)
@@ -368,6 +375,9 @@ def sim(var):
                                                                           # loss offset of +-0.003 pu x 50 GVA drifted CE +36 mHz by r 78)
             if b in NUC and var.get("tvc") and S.r[kk] >= var["tvc"]: Pm = 0.0   # PSCAD Ttrip / Ptrip = -P0 / Sbase at r tvc
             if b == "CAT" and var.get("tve") and S.r[kk] >= var["tve"]: Pm = 0.0  # same for E3-CAT (embedded, P0 535)
+            if var.get("cerep") and b in ("CEW", "CEE"):         # S34 sec 2 (claude-main): CE speed pulled to the REPORT's CE frequency
+                Pm += var["cerep"] * (float(np.interp(S.r[kk], *FCE_REP)) / 50.0 - w[i])   # (Fig 1-10 f_CE): what Iberia does if CE
+                                                                                            # behaves as measured (diagnostic, not a lever)
             if b in NUC and (var.get("plu") or var.get("opc")):  # steam-valve closing of the Catalan nuclear turbines (sec 118)
                 st = vc.setdefault(i, {"m": 1.0, "t": None})
                 if st["t"] is None and ((var.get("plu") and Pm - Pe > var["plu"]) or (var.get("opc") and w[i] > var["opc"])):
@@ -396,6 +406,13 @@ def sim(var):
             DUMP.setdefault("_t", []).append(S.r[kk])
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
             DUMP.setdefault("resP", []).append(rp_)
+            DUMP.setdefault("tieAC", []).append(sum(tie(Z, Vb).values()))   # S34 sec 2: AC export Spain -> France [MW] (model)
+            DUMP.setdefault("fIb", []).append(np.nanmedian([w[i_] * 50 for i_ in w if UB[i_] not in CATB + ("CEW", "CEE", "Morocco term")
+                                                            and not UB[i_].startswith("PS-")]))   # Iberian median speed [Hz]
+            DUMP.setdefault("fCE", []).append(np.nanmean([w[i_] * 50 for i_ in w if UB[i_] in ("CEW", "CEE")]))
+            DUMP.setdefault("recFIb", []).append(np.nanmedian([S.c[i_ + ":Wspd"][kk] / W0 * 50 for i_ in w if UB[i_] not in CATB + ("CEW", "CEE", "Morocco term")
+                                                               and not UB[i_].startswith("PS-") and (i_ + ":Wspd") in S.c]))
+            DUMP.setdefault("recFCE", []).append(np.nanmean([S.c[i_ + ":Wspd"][kk] / W0 * 50 for i_ in w if UB[i_] in ("CEW", "CEE") and (i_ + ":Wspd") in S.c]))
             DUMP.setdefault("amc", []).append(np.degrees(np.angle(Vb("MAD") / Vb("CEW"))))   # sec 30: border angle MAD - CEW
             DUMP.setdefault("recAmc", []).append(S.ch("AMC", kk) if "AMC" in S.c else np.nan)                 # (PSCAD OOS / DRS input, AMC)
             DUMP.setdefault("recPfr", []).append(S.ch("PFR", kk) if "PFR" in S.c else np.nan)
@@ -428,6 +445,9 @@ def fmad(out):                                                   # model MAD bus
     return T, np.convolve(np.pad(f, (10, 9), mode="edge"), np.ones(20) / 20, mode="valid")
 
 FIG = []; SEP = {}; PEU = {}; LOSS3 = {}; PDU = {}
+import csv as _csv                                               # S34 sec 2: report CE frequency (Fig 1-10 f_CE) for key cerep
+_rows = list(_csv.DictReader(open(os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "targets_fig1-10.csv"), encoding="utf-8")))
+FCE_REP = tuple(np.array(v) for v in zip(*[(float(r_["t_sim_s"]), float(r_["f_CE_Hz"])) for r_ in _rows if r_["f_CE_Hz"] and r_["t_sim_s"]]))
 DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
 for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
     DUMP = {} if os.environ.get("FULLNET_DUMP") else None

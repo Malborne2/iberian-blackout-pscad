@@ -1,0 +1,149 @@
+######## old
+== v18g2c_r1ac
+base      : G2 / G3 rotor angle vs G1: max 1096 / 1074 deg, end +1096 / +1074; f(G2) - f(Iberian units) end +3.92 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+m         : G2 / G3 rotor angle vs G1: max 1096 / 1074 deg, end +1096 / +1074; f(G2) - f(Iberian units) end +3.92 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+t803      : G2 / G3 rotor angle vs G1: max   89 /  146 deg, end   +74 /  +122; f(G2) - f(Iberian units) end -0.32 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.62
+t805      : G2 / G3 rotor angle vs G1: max  473 /  466 deg, end  +473 /  +466; f(G2) - f(Iberian units) end -0.03 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+== v18g2c_npc
+base      : G2 / G3 rotor angle vs G1: max  847 /  850 deg, end  +847 /  +850; f(G2) - f(Iberian units) end +3.20 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.56
+m         : G2 / G3 rotor angle vs G1: max  847 /  850 deg, end  +847 /  +850; f(G2) - f(Iberian units) end +3.20 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.56
+t804      : G2 / G3 rotor angle vs G1: max  180 /  164 deg, end  +125 /  +112; f(G2) - f(Iberian units) end -1.14 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.56
+== v18g2c_tv803c
+base      : G2 / G3 rotor angle vs G1: max  255 /  283 deg, end  +255 /  +283; f(G2) - f(Iberian units) end +0.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+m         : G2 / G3 rotor angle vs G1: max  255 /  283 deg, end  +255 /  +283; f(G2) - f(Iberian units) end +0.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+== v26c4tc
+base      : G2 / G3 rotor angle vs G1: max  369 /  381 deg, end  +369 /  +381; f(G2) - f(Iberian units) end +1.47 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.03
+m         : G2 / G3 rotor angle vs G1: max  369 /  381 deg, end  +369 /  +381; f(G2) - f(Iberian units) end +1.47 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.03
+== v26c4sc
+base      : G2 / G3 rotor angle vs G1: max  274 /  264 deg, end  +274 /  +264; f(G2) - f(Iberian units) end +1.26 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.08
+m         : G2 / G3 rotor angle vs G1: max  274 /  264 deg, end  +274 /  +264; f(G2) - f(Iberian units) end +1.26 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.08
+== v26r6c
+base      : G2 / G3 rotor angle vs G1: max  692 /  704 deg, end  +692 /  +704; f(G2) - f(Iberian units) end +2.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.57
+m         : G2 / G3 rotor angle vs G1: max  692 /  704 deg, end  +692 /  +704; f(G2) - f(Iberian units) end +2.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.57
+-- v18g2c_r1ac
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.092   29.0     573     746               0.531  148.2    3027    5351
+m                         0.092   29.0     573     746               0.531  148.2    3027    5351
+t803                      0.099   27.4     529     707               1.749  123.3    2705    4608
+t805                      0.092   29.0     573     746               1.118  131.7    2694    5160
+-- v18g2c_npc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.132   53.8    1264    1628               0.834  148.7    3703    4249
+m                         0.132   53.8    1264    1628               0.834  148.7    3703    4249
+t804                      0.105   53.6    1257    1610               1.004  162.2    4255    5275
+-- v18g2c_tv803c
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.090   28.4     552     754               0.908  155.5    3183    6299
+m                         0.090   28.4     552     754               0.908  155.5    3183    6299
+-- v26c4tc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.071   36.8     864    1013               1.010  170.1    4833    6561
+m                         0.071   36.8     864    1013               1.010  170.1    4833    6561
+-- v26c4sc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.039   26.6     616     625               0.701  149.9    5096    6338
+m                         0.039   26.6     616     625               0.701  149.9    5096    6338
+-- v26r6c
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.132   50.3    1306    2195               1.860  197.8    4943    7947
+m                         0.132   50.3    1306    2195               1.860  197.8    4943    7947
+######## x25
+== v18g2c_r1ac
+base      : G2 / G3 rotor angle vs G1: max 1096 / 1074 deg, end +1096 / +1074; f(G2) - f(Iberian units) end +3.92 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+m         : G2 / G3 rotor angle vs G1: max 1123 / 1097 deg, end +1123 / +1097; f(G2) - f(Iberian units) end +5.21 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.53
+t803      : G2 / G3 rotor angle vs G1: max   52 /   63 deg, end   -36 /   -61; f(G2) - f(Iberian units) end -0.35 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.53
+t805      : G2 / G3 rotor angle vs G1: max  557 /  540 deg, end  +557 /  +540; f(G2) - f(Iberian units) end +1.64 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.53
+== v18g2c_npc
+base      : G2 / G3 rotor angle vs G1: max  847 /  850 deg, end  +847 /  +850; f(G2) - f(Iberian units) end +3.20 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.56
+m         : G2 / G3 rotor angle vs G1: max  517 /  485 deg, end  +517 /  +485; f(G2) - f(Iberian units) end +2.55 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.44
+t804      : G2 / G3 rotor angle vs G1: max  109 /   98 deg, end  -104 /   -86; f(G2) - f(Iberian units) end +0.23 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.44
+== v18g2c_tv803c
+base      : G2 / G3 rotor angle vs G1: max  255 /  283 deg, end  +255 /  +283; f(G2) - f(Iberian units) end +0.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+m         : G2 / G3 rotor angle vs G1: max   54 /   71 deg, end   -46 /   -71; f(G2) - f(Iberian units) end -0.35 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.53
+== v26c4tc
+base      : G2 / G3 rotor angle vs G1: max  369 /  381 deg, end  +369 /  +381; f(G2) - f(Iberian units) end +1.47 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.03
+m         : G2 / G3 rotor angle vs G1: max  113 /   68 deg, end  +113 /   +63; f(G2) - f(Iberian units) end +0.11 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.89
+== v26c4sc
+base      : G2 / G3 rotor angle vs G1: max  274 /  264 deg, end  +274 /  +264; f(G2) - f(Iberian units) end +1.26 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.08
+m         : G2 / G3 rotor angle vs G1: max   39 /   23 deg, end   +17 /    +1; f(G2) - f(Iberian units) end -0.49 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.90
+== v26r6c
+base      : G2 / G3 rotor angle vs G1: max  692 /  704 deg, end  +692 /  +704; f(G2) - f(Iberian units) end +2.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.57
+m         : G2 / G3 rotor angle vs G1: max   86 /   53 deg, end   -55 /   -41; f(G2) - f(Iberian units) end +0.27 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.51
+-- v18g2c_r1ac
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.092   29.0     573     746               0.531  148.2    3027    5351
+m                         0.072    9.8       0     471               0.393   39.0       0    3445
+t803                      0.174    9.4       0     559               2.443   36.5       0    3536
+t805                      0.072    9.8       0     471               1.178   38.5       0    3734
+-- v18g2c_npc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.132   53.8    1264    1628               0.834  148.7    3703    4249
+m                         0.147   14.2       0     766               0.508   27.6       0    2662
+t804                      0.173   14.2       0     783               1.937   34.1       0    2653
+-- v18g2c_tv803c
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.090   28.4     552     754               0.908  155.5    3183    6299
+m                         0.072    9.6       0     472               0.339   29.0       0    3462
+-- v26c4tc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.071   36.8     864    1013               1.010  170.1    4833    6561
+m                         0.034   13.6       0     278               0.255   20.0       0    2851
+-- v26c4sc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.039   26.6     616     625               0.701  149.9    5096    6338
+m                         0.043   13.3       0     269               0.497   26.3       0    2381
+-- v26r6c
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.132   50.3    1306    2195               1.860  197.8    4943    7947
+m                         0.058   18.7       0     832               0.401   33.4       0    2383
+######## x20
+== v18g2c_r1ac
+base      : G2 / G3 rotor angle vs G1: max 1096 / 1074 deg, end +1096 / +1074; f(G2) - f(Iberian units) end +3.92 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+m         : G2 / G3 rotor angle vs G1: max 1089 / 1063 deg, end +1089 / +1063; f(G2) - f(Iberian units) end +5.03 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.53
+t803      : G2 / G3 rotor angle vs G1: max   46 /   62 deg, end   -40 /   -62; f(G2) - f(Iberian units) end -0.48 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.53
+t805      : G2 / G3 rotor angle vs G1: max  496 /  483 deg, end  +496 /  +483; f(G2) - f(Iberian units) end +1.11 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.53
+== v18g2c_npc
+base      : G2 / G3 rotor angle vs G1: max  847 /  850 deg, end  +847 /  +850; f(G2) - f(Iberian units) end +3.20 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.56
+m         : G2 / G3 rotor angle vs G1: max  472 /  434 deg, end  +472 /  +434; f(G2) - f(Iberian units) end +2.71 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.44
+t804      : G2 / G3 rotor angle vs G1: max   80 /   75 deg, end   -69 /   -58; f(G2) - f(Iberian units) end +0.33 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.44
+== v18g2c_tv803c
+base      : G2 / G3 rotor angle vs G1: max  255 /  283 deg, end  +255 /  +283; f(G2) - f(Iberian units) end +0.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+m         : G2 / G3 rotor angle vs G1: max   57 /   76 deg, end   -57 /   -76; f(G2) - f(Iberian units) end -0.49 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.53
+== v26c4tc
+base      : G2 / G3 rotor angle vs G1: max  369 /  381 deg, end  +369 /  +381; f(G2) - f(Iberian units) end +1.47 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.03
+m         : G2 / G3 rotor angle vs G1: max   89 /   60 deg, end   +85 /   +49; f(G2) - f(Iberian units) end -0.04 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.85
+== v26c4sc
+base      : G2 / G3 rotor angle vs G1: max  274 /  264 deg, end  +274 /  +264; f(G2) - f(Iberian units) end +1.26 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.08
+m         : G2 / G3 rotor angle vs G1: max   33 /   26 deg, end   +33 /   +26; f(G2) - f(Iberian units) end +0.15 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.75
+== v26r6c
+base      : G2 / G3 rotor angle vs G1: max  692 /  704 deg, end  +692 /  +704; f(G2) - f(Iberian units) end +2.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.57
+m         : G2 / G3 rotor angle vs G1: max   73 /   52 deg, end   -42 /   -51; f(G2) - f(Iberian units) end +0.65 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.50
+-- v18g2c_r1ac
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.092   29.0     573     746               0.531  148.2    3027    5351
+m                         0.080    7.8       0     539               0.358   34.1       0    3466
+t803                      0.187    7.5       0     624               2.437   32.1       0    3422
+t805                      0.080    7.8       0     539               1.299   42.1       0    3886
+-- v18g2c_npc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.132   53.8    1264    1628               0.834  148.7    3703    4249
+m                         0.171   11.1       0     971               0.601   20.8       0    2413
+t804                      0.198   11.2       0     986               1.877   28.8       0    2753
+-- v18g2c_tv803c
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.090   28.4     552     754               0.908  155.5    3183    6299
+m                         0.079    7.7       0     539               0.345   24.9       0    3573
+-- v26c4tc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.071   36.8     864    1013               1.010  170.1    4833    6561
+m                         0.052   13.2       0     348               0.329   20.0       0    2993
+-- v26c4sc
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.039   26.6     616     625               0.701  149.9    5096    6338
+m                         0.144   16.7       0     625               0.631   27.0       0    3786
+-- v26r6c
+variant      [79.6-80.5]  w Hz   V kV  res MW   pe MW  [80.5-81.4]  w Hz   V kV  res MW   pe MW
+base                      0.132   50.3    1306    2195               1.860  197.8    4943    7947
+m                         0.062   19.2       0     799               0.374   29.9       0    2782
+
+[exited with code 0]

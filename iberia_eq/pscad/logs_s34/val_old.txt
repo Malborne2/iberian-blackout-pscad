@@ -1,0 +1,21 @@
+== v18g2c_r1ac
+base      : G2 / G3 rotor angle vs G1: max 1096 / 1074 deg, end +1096 / +1074; f(G2) - f(Iberian units) end +3.92 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+m         : G2 / G3 rotor angle vs G1: max 1096 / 1074 deg, end +1096 / +1074; f(G2) - f(Iberian units) end +3.92 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+t803      : G2 / G3 rotor angle vs G1: max   89 /  146 deg, end   +74 /  +122; f(G2) - f(Iberian units) end -0.32 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.62
+t805      : G2 / G3 rotor angle vs G1: max  473 /  466 deg, end  +473 /  +466; f(G2) - f(Iberian units) end -0.03 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+== v18g2c_npc
+base      : G2 / G3 rotor angle vs G1: max  847 /  850 deg, end  +847 /  +850; f(G2) - f(Iberian units) end +3.20 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.56
+m         : G2 / G3 rotor angle vs G1: max  847 /  850 deg, end  +847 /  +850; f(G2) - f(Iberian units) end +3.20 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.56
+t804      : G2 / G3 rotor angle vs G1: max  180 /  164 deg, end  +125 /  +112; f(G2) - f(Iberian units) end -1.14 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.56
+== v18g2c_tv803c
+base      : G2 / G3 rotor angle vs G1: max  255 /  283 deg, end  +255 /  +283; f(G2) - f(Iberian units) end +0.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+m         : G2 / G3 rotor angle vs G1: max  255 /  283 deg, end  +255 /  +283; f(G2) - f(Iberian units) end +0.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.62
+== v26c4tc
+base      : G2 / G3 rotor angle vs G1: max  369 /  381 deg, end  +369 /  +381; f(G2) - f(Iberian units) end +1.47 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.03
+m         : G2 / G3 rotor angle vs G1: max  369 /  381 deg, end  +369 /  +381; f(G2) - f(Iberian units) end +1.47 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.03
+== v26c4sc
+base      : G2 / G3 rotor angle vs G1: max  274 /  264 deg, end  +274 /  +264; f(G2) - f(Iberian units) end +1.26 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.08
+m         : G2 / G3 rotor angle vs G1: max  274 /  264 deg, end  +274 /  +264; f(G2) - f(Iberian units) end +1.26 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 81.08
+== v26r6c
+base      : G2 / G3 rotor angle vs G1: max  692 /  704 deg, end  +692 /  +704; f(G2) - f(Iberian units) end +2.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.57
+m         : G2 / G3 rotor angle vs G1: max  692 /  704 deg, end  +692 /  +704; f(G2) - f(Iberian units) end +2.60 Hz -> POLE SLIP; CE vs Iberia +180 deg at r 80.57

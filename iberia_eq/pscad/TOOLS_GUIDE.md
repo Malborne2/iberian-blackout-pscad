@@ -66,7 +66,7 @@ file < 50 MB).
   voltage collapses. Always pass `--lf2`; without it you get the pre-§118 errors. Keys: catfr, ccs, aracs, csval, arac, nfr,
   cew (line X scale), qcat, frsplit/frl, vic.
 - **`fullnet_swing.py <run> [--from 79.6 --to 81.4] [--quiet] [--fig f.png] --var "name:k=v,.."`**: whole-network swing replay.
-  Every machine swings, everything else replays the record. Validated on 4 PSCAD lever runs (§120). Use it to screen any change
+  Every machine swings, everything else replays the record. Validated on 4 PSCAD lever runs (§120); re-validated with new defaults in S34 sec 2 (9 / 9). Use it to screen any change
   to network, machines, HVDC, loads, protection, or the *timing* of recorded events, before PSCAD. Criterion line:
   `G2 / G3 rotor angle vs G1 max .. -> IN STEP / POLE SLIP; CE vs Iberia +180 deg at r ..`. **Both must hold:** Catalonia in
   step and a CE slip (a lever that stops the CE slip is not the report). Keys are in the docstring (`--help` / file header).
@@ -77,6 +77,17 @@ file < 50 MB).
   ```
   python iberia_eq\pscad\fullnet_swing.py v18g2c_npc --quiet --var t803:tvc=80.3
   ```
+  **S34 sec 2 (2026-12-09): new defaults xd 0.25 and RES as P / Q control (resp 1, rescap 2); `legacy=1` restores the old model.**
+  The old model (xd 0.6, RES constant current) predicted a pole slip on every PSCAD record where Catalonia stays in step
+  (v18g2c_tv803c, v26c4tc, v26c4sc, v26r6c). The new defaults give 9 / 9 correct verdicts (`bash iberia_eq/pscad/fns_validate.sh
+  "" new`) and bus-voltage errors of 10-20 kV to r 81.4. Several variants go after ONE `--var` (`--var "a:k=v" "b:k=v"`; a second
+  `--var` replaces the first). Limits: after r 80.3 the replayed Iberian frequency runs 0.25-0.45 s ahead of PSCAD on c4t, so
+  read timing effects as variant - base deltas. Scores: `FULLNET_DUMP=dumps/<tag> python ... ; python fns_score.py dumps/<tag>`
+  (vs the record) and `python fns_report.py dumps/<tag>` (vs the report: f crossings, CE f, export crossing / peak).
+  New keys: hce (CE inertia scale), cerep (CE speed pulled to the report's Fig 1-10 f_CE, diagnostic).
+- Slip-phase analysis (S34 sec 2): `slip_profile.py <run>` (bus voltages vs Fig 4-90 / 1-10), `load_drop.py <run>` (load change per
+  bus by the built law), `ce_freq.py <run>` (CE frequency vs Fig 1-10, slip rate), `ce_fit.py --run <run>` (CE stiffness implied by
+  the report vs the model), `slip_budget_fig.py <run>` (figure).
 - **`fullnet_dyn.py <run> [--spec <spec> --name <variant> --cmp <PSCAD run>] [--events] [--vtrace]`**: delta-mode model with
   governors, UFLS / pumps / Morocco, and RES stage relays modelled. It reproduces its own record exactly, but it **cannot predict
   a changed RES cascade** (§121): stage timers reset on millisecond swings at each trip. Use PSCAD for cascade changes.
