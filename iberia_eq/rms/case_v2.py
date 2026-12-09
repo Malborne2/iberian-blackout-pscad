@@ -53,6 +53,13 @@ def load_case(work, net_path=None, blog=None):
     blog = blog or os.path.join(PSC, f"build_{tag}.out")
     net = pp.from_pickle(net_path or os.path.join(HERE, "..", "cal_s29", "base_vk3_net.p"))
     V = dict(zip(net.bus.name, net.res_bus.vm_pu)); A = dict(zip(net.bus.name, net.res_bus.va_degree))
+    # S34 sec 23: build_v2 normalised every load (G = P0 VF^(alpha-2) / vlf^alpha) and constant-Z element with the BASE load-flow
+    # voltages; the patches (Catalonia split, CAT-S load) moved bus voltages but not those coefficients. So the coefficients use the
+    # base voltages (VB_) also when net_path is a patched network.
+    VB_ = V
+    if net_path:
+        _nb = pp.from_pickle(os.path.join(HERE, "..", "cal_s29", "base_vk3_net.p")); pp.runpp(_nb)
+        VB_ = {**V, **dict(zip(_nb.bus.name, _nb.res_bus.vm_pu))}
     log = open(blog, encoding="utf-8", errors="replace").read().splitlines()
     ins = _instances(os.path.join(work, "v2.pscx"))
     # ---- buses: drop the unit terminal buses whose transformer is lumped into the machine
@@ -99,7 +106,7 @@ def load_case(work, net_path=None, blog=None):
         bus = BN[ld.bus]; z = ld["name"].split()[-1]
         P_, Q_ = net.res_load.at[i_, "p_mw"], net.res_load.at[i_, "q_mvar"]
         if ld["name"].startswith("Load ") and z in NET: P_ -= NET[z][0]; Q_ -= NET[z][1]
-        vlf = V[bus]
+        vlf = VB_[bus]
         if bus in metb and (ld["name"].startswith("Load ") or ld["name"].startswith("HVDC")):
             al, be = (0.0, 0.0) if ld["name"].startswith("HVDC") else (ALPHA, BETA)
             expl.append(dict(bus=ix[bus], P=max(P_, 0.0) / vlf ** al / SB if P_ > 1.0 else 0.0,

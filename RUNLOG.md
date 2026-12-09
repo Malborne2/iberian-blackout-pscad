@@ -18331,3 +18331,19 @@ Catalonia-split case (since S31 sec 116).
   1. The slip phase: CAT's -5 kV pre-event offset (sec 21) is the prime suspect for the early Catalan collapse.
   2. Emergent named relays with the c4t rvt / rtt (Trel 0.15, MeasSide 0 = module VDF).
   3. Then screen the krt alternatives (sec 18) and the per-plant Q in the twin.
+- **Addendum, part 5b (00:17-00:40):**
+  - **Load coefficients:** build_v2 normalised every load and constant-Z element with the BASE load-flow voltages; the patches moved
+    bus voltages but not those coefficients. case_v2 now uses the base voltages when net_path is a patched network. CAT load
+    4,339 / 1,108 -> 4,275 / 1,027 (= PSCAD VLoad_CAT X0). CAT pre-event offset -5 -> -3 kV.
+  - **PSCAD aggregate stage times in c4t** (STGSH of v26c4tc, own build map), stage 3 (share 0.25 at +35.68 kV): CAC 78.15,
+    BAD 78.26, PTS 78.27, SCE 79.06, WAN 81.16, GRA 81.81, SE 82.70, VAL 82.82, CYL 82.92, ARA 83.33. Stage 2: CAC 79.61,
+    BAD / PTS 80.19, WAN 82.56, SCE 83.98.
+  - **New `--agg-trel`** (lag on the aggregate measurement, PSCAD Trel 0.15 / MeasSide 0). With 0.15 the twin's stage 3:
+    CAC 78.13, PTS 78.23, BAD 78.31 (on PSCAD's to 0.05 s); SE 78.31, SCE 78.45, GRA 79.00 still early.
+  - The twin now matches the c4t chain to r 78.5: south within +-3 kV, f within 0.03 Hz. At r 79 the south is +7 to +9 kV and
+    CAT -15. The twin's Catalan slip and the collapse come about 1 s early.
+  - Remaining twin gaps:
+    1. SE / SCE / GRA aggregate measurement (VDF is the module's internal |V|; check the plant's terminal vs bus V in PSCAD
+       for these zones).
+    2. CAT-S -5 kV.
+    3. The slip phase.

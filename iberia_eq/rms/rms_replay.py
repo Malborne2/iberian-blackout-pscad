@@ -31,6 +31,7 @@ ap.add_argument("--init-json", help="S34 sec 19: start state from the PSCAD reco
 ap.add_argument("--res-cf", action="store_true", help="S34 sec 19: RES filter Cf as a network branch (PSCAD: rtcbranch, converter-side current control; S32 sec 22), not inside the current loop")
 ap.add_argument("--vref", default="state", choices=("state", "lf"), help="S34 sec 20: AVR reference at the 2 s hand-over: state (twin default) or lf = from P0 / Q0 / V0 / Ph0 as PSCAD (icTyp 1)")
 ap.add_argument("--dispatch-json", help="S34 sec 20: unit P / Q targets at the 5 s release from the PSCAD record (twin_init_from_pscad.py json): PMH = P (Pmec trim 0), QH = Q")
+ap.add_argument("--agg-trel", type=float, default=0.0, help="S34 sec 23: first-order lag [s] on the zone-aggregate measurement (PSCAD Trel 0.15, MeasSide 0); 0 = instantaneous (old)")
 ap.add_argument("--agg-pre-log", help="S34 sec 22: zone-aggregate pre-event voltages from a PSCAD build log (lines 'aggregate Sbase S at BUS: pre V'), as PSCAD's thresholds; default the twin's own r -1.5..0 mean")
 ap.add_argument("--blog", help="S34 sec 19: build_v2 log of the root build (e.g. iberia_eq/pscad/build_v6j12.out); default build_<work tag>.out"); ap.add_argument("--kqf", type=float, default=0.0)
 ap.add_argument("--kpod", type=float, default=0.4); ap.add_argument("--tend", type=float, default=35.5); ap.add_argument("--t0", type=float, default=20.0)
@@ -304,7 +305,8 @@ def cascade_step(x, t):
     for g_ in AGG:                                                      # zone-aggregate stages: trip a share of the plant
         i = g_["i"]; b_ = bix[C["res"][i]["bus"]]
         if g_["done"] or i in rtrip: continue
-        g_["tm"] = g_["tm"] + dt_ if V[b_] > np.mean(agg_pre[i]) + g_["dv"] else 0.0
+        g_["vf"] = g_.get("vf", V[b_]) + (dt_ / a.agg_trel * (V[b_] - g_.get("vf", V[b_])) if a.agg_trel > 0 else V[b_] - g_.get("vf", V[b_]))   # S34 sec 23: PSCAD VMF = lag(VDF, Trel)
+        g_["tm"] = g_["tm"] + dt_ if g_["vf"] > np.mean(agg_pre[i]) + g_["dv"] else 0.0
         if g_["tm"] >= g_["tt"]:
             g_["done"] = True; sm.rfac[i] = max(0.0, sm.rfac[i] - g_["sh"])
             casc.append((t, f"aggregate {RN[i]} stage +{g_['dv']:g} kV: -{g_['sh'] * C['res'][i]['mw']:.0f} MW ({V[b_]:.1f} kV)"))
