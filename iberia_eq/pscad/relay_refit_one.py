@@ -3,6 +3,7 @@
 # depend on its settings, so a setting that reproduces the trip time reproduces the run exactly, and the r 76 hold is no
 # longer load-bearing for it. Reads each record with its own build folder (channel-map trap).
 # usage: python relay_refit_one.py NAME VMIN stageC_rec:build stageB_rec:build [...]   VMIN = lowest allowed Vt1 (pu)
+# env: DV (Vt1 step, 0.0005), DT (Tt1 step, 0.02), TOL (trip-time tolerance s, 0.005), MARGIN (pu over the pre-76 max, 0.0005)
 import os,re,sys,numpy as np
 sys.path.insert(0,"iberia_eq/pscad"); from legacy_out import load
 name,vmin=sys.argv[1],float(sys.argv[2]); root=os.environ.get("PSCAD_RUNROOT",r"C:\PSCAD_work\claude-main")
@@ -26,14 +27,16 @@ def first_trip(r,y,dt,vt,td):
         if run>=td-1e-9: return r[k]
     return None
 rc,yc,dtc,vt0,td0,trc=vmf_of(sys.argv[3]); t_now=first_trip(rc,yc,dtc,vt0,td0)
-print(f"{name}: stage-C settings Vt1 {vt0:.4f} Tt1 {td0:.2f} -> trip r {t_now}")
+print(f"{name}: stage-C settings Vt1 {vt0:.4f} Tt1 {td0:.2f} -> trip r {t_now:.4f} (record sample {dtc*1000:g} ms)")
 B=[vmf_of(x) for x in sys.argv[4:]]; mx=max(b[1][b[0]<76].max() for b in B); print(f"max VMF before r 76 (stage B): {mx:.4f}")
 m=(rc>=76.0)&(rc<=t_now+1e-9); print(f"VMF r 76 -> {t_now:.2f}: min {yc[m].min():.4f} max {yc[m].max():.4f}")
+DV,DT,TOL,MG=(float(os.environ.get(k,d)) for k,d in (("DV","0.0005"),("DT","0.02"),("TOL","0.005"),("MARGIN","0.0005")))
 ok=[]
-for vt in np.arange(max(vmin,mx+0.0005),yc[m].max(),0.0005):
-    for td in np.arange(0.02,3.01,0.02):
+for vt in np.arange(max(vmin,mx+MG),yc[m].max(),DV):
+    for td in np.arange(DT,3.01,DT):
         tt=first_trip(rc,yc,dtc,vt,td)
-        if tt is not None and abs(tt-t_now)<=0.005 and all(first_trip(b[0][b[0]<76],b[1][b[0]<76],b[2],vt,td) is None for b in B):
+        if tt is not None and abs(tt-t_now)<=TOL and all(first_trip(b[0][b[0]<76],b[1][b[0]<76],b[2],vt,td) is None for b in B):
             ok.append((vt,td,tt))
-print(f"{len(ok)} settings reproduce the trip within 5 ms with no trip before r 76")
-for vt,td,tt in ok[:12]: print(f"  Vt1 {vt:.4f}  Tt1 {td:.2f}  trip r {tt:.3f}")
+ok.sort(key=lambda q:(abs(q[2]-t_now),-q[0]))
+print(f"{len(ok)} settings reproduce the trip within {TOL*1000:g} ms with no trip before r 76 (best first)")
+for vt,td,tt in ok[:15]: print(f"  Vt1 {vt:.4f}  Tt1 {td:.3f}  trip r {tt:.4f}  ({(tt-t_now)*1000:+.1f} ms)")

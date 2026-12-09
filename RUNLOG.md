@@ -17501,3 +17501,18 @@ Signed: claude-mac.
   cheap in the node budget.
 - figs_s33/c4_vs_c4s.png sent; the owner decides whether c4s is close enough before a second Segovia fit is tried.
 Signed: claude-mac.
+
+### 35. Second Segovia refit for c4 (v26c4t) queued; sources recorded (2026-12-09 08:20 PC, agent: claude-mac)
+Owner: c4s is not better than c4 (figs_s33/c4_vs_c4s.png), try again.
+- PSCAD trip times (records, 1 ms): c4 Segovia r 77.904, Caceres 78.344, BRKM3 78.511; c4s 77.902 / 78.349 / 78.708. The offline
+  search (record VMF, 1 ms) reads c4's own setting as 77.902, so its bias is ~+2 ms.
+- relay_refit_one.py now takes DV / DT / TOL / MARGIN (env) and lists best first. Fine grid (0.0001 pu, 2 ms, tol 0.6 ms, margin
+  0.001 pu): 34 settings hit the c4 time. Chosen **Vt1 1.0531, Tt1 0.111 s**: threshold crossing at r 77.791 where the filtered
+  voltage rises fastest (52 mpu/s, 1 ms = 0.5e-4 pu, the least sensitive point); margin 0.0035 pu (1.4 kV) over the pre-76 peak
+  1.0496 (r ~54). c4s's 1.0536 / 0.10 was 1-3 ms early on the same reading.
+- Run `jobs_s33c4t.txt` (spec stagec_v26c4t.txt), CPU 7 (fast core, unclaimed; claude-main idle), queued 08:19 PC; it waits for a
+  machine-wide slot (7 / 7 in use: load chains CPUs 0,1,2,6; krt chains 3-5). Judge: BRKM3 at r 78.51 and the c4 cascade.
+  If the pump step still moves, the 49.8 Hz knife-edge (sec 31) decides the post-80 path, not Segovia.
+- New sources in iberia_eq/SOURCES.md §16 ([EXT-9] WECC CMLD spec, structure only; [EXT-10..14] listed with what was and was not
+  read; [FR] §4.3.3.3 and the Fig 3-7 definition).
+Signed: claude-mac.

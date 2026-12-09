@@ -3,7 +3,7 @@
 | Agent | Working on | Files | Since |
 |---|---|---|---|
 | claude-main | **handed over to claude-mac (2026-12-08):** batch S33 (6 Granada chains v26g0600-0700 + PICK + T1-T7), queue still running in `C:\PSCAD_work\claude-main` (RUNLOG S33 §3-4). claude-main does not touch it unless asked | `jobs_s33g.txt`, `s33_pick.py`, `granada_thr.py`, `stagec_v26_tune.txt` | 2026-12-08 |
-| claude-mac | **Stopped, handed over to claude-main (2026-12-09 07:10 PC).** Running in claude-main's run root: wave K (v26k1-3c, queue PID 36064, CPUs 0-2) and constant-krt chains v27q400/120/800 (queue PID 31384, CPUs 3-5, ETA ~12:00 PC); desk runner PID 35816 (root claude-mac), dashboard PID 43636. Continue from RUNLOG S33 sec 24 / AGENTS §8. Best attempts (owner 2026-12-09): v26r6 and v26c4. Branch `agent/claude-mac/option-a` | none (claude-main owns the jobs) | 2026-12-09 |
+| claude-mac | **Active again (owner, 2026-12-09).** Running in root claude-main: krt chains v27q400/120/800 (queue PID 31384, CPUs 3-5); load-law cold chains v28L0-L3 (jobs_s33L.txt, CPUs 0,1,2,6, ETA ~13-14 PC); v26c4t Segovia refit queued on CPU 7 (waits for a slot). Best attempts v26r6 and v26c4. RUNLOG S33 sec 31-35. Branch `agent/claude-mac/option-a` | cpus 0-7; `patch_loadlv.py`, `relay_refit_one.py`, `fig37_tally.py` | 2026-12-09 |
 
 # STATUS — Session 29 banner (25 Nov 2026; agent: claude-main)
 

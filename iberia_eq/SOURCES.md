@@ -701,3 +701,42 @@ supporting).
   and the centre); Cádiz (6a7, 220 kV reading 248.2 kV) offset 26.6 kV at 400 kV instead of 37.3 kV: the 220 kV level
   rose more than 400 kV in the minute (Portugal +5.5 % vs +3 %, [FR] p.137); a ratio 1.4 is used (between 1 and
   Portugal's 1.83) [fit].
+
+## 16. Load behaviour, event tally and Segovia refit (2026-12-09, agent: claude-mac; RUNLOG S33 §30-35)
+
+- **Load voltage dependency** ([FR] §4.3.3.3, p.291-295) — **exact**: exponential model P = P0 (V/V0)^alpha,
+  Q = Q0 (V/V0)^beta; Table 4-23 typical exponents (residential summer 1.2 / 2.9, winter 1.5 / 3.2; commercial summer
+  0.99 / 3.5, winter 1.3 / 3.1; industrial 0.18 / 6.0); load model #2 = 1/3 residential, commercial, industrial (summer)
+  -> alpha 0.79, beta 4.13 (the model's 0.8 / 4.1). Fitted by the report on DSO / REE measurements 09:00-12:33
+  (Zaragoza, Barcelona, Sevilla, Madrid; Fig 4-85 to 4-88), i.e. slow changes near 1 pu.
+- **Fig 3-7 definition** ([FR] p.129, footnote 27) — **exact**: "Net load increase and accumulated generation loss is based
+  on the events reported in Table 3-1"; event 1 (317 MW) shown as one step at 12:32:00. Checked by tally (`fig37_tally.py`,
+  rows from Table 3-1 p.~115-123 in `iberia_eq/pscad/logs_s33/fr_table3-1_rows.txt`): generation rows + event 1 reproduce
+  the digitised curve; pump rows are not counted.
+- **Pump disconnection** ([FR] Table 3-9 Spain, Table 3-11 Portugal) — used as already in build_v2 (49.5 / 49.3 Hz Spain;
+  49.8-49.3 Hz Portugal, one unit per step).
+- **[EXT-9]** WECC Load Modeling Task Force, *WECC Composite Load Model (CMLD) Specification* (final),
+  https://www.wecc.org/sites/default/files/documents/meeting/2024/WECC%20Comp%20Load%20Model%20Specification_final.pdf ,
+  fetched 2026-12-09 (text extracted with PDFKit). Used for **structure only**: substation transformer + feeder; motors
+  A (constant-torque compressors, cannot restart soon after stalling), B (can restart), C, single-phase motor D (run /
+  stall states via Vstall / Tstall, restart of a fraction Frst above Vrst for Trst; stalled P, Q ~ V^2), power-electronic
+  load with Vd1 (starts to drop) / Vd2 (all dropped) / frcel (fraction that recovers, latched on the minimum voltage
+  Vmin), static ZIP remainder; under-voltage relays Vtr1 / Ttr1, contactor Vc1off / Vc2off. **No default values taken**
+  (not in the extracted text): cite them before use.
+- **[EXT-10]** EPRI, *Technical reference on the composite load model* (3002019209),
+  https://restservice.epri.com/publicdownload/000000003002019209/0/Product — listed by search, not read.
+- **[EXT-11]** NERC Load Modeling Task Force, *Technical Reference Document: Dynamic Load Modeling* (Dec 2016),
+  https://nerc.com/comm/PC/LoadModelingTaskForceDL/Dynamic%20Load%20Modeling%20Tech%20Ref%202016-11-14%20-%20FINAL.PDF —
+  link returned HTTP 404 on 2026-12-09; not read.
+- **[EXT-12]** Power-electronic load response to voltage dips, measurements at 0.5 pu (TU Dortmund),
+  https://ar5iv.arxiv.org/html/2207.03965 — search summary only: many PE loads disconnect at low voltage. Not read in full.
+- **[EXT-13]** Evidence-graded review of data-centre load models, https://arxiv.org/pdf/2611.27169 — search summary only:
+  IT-equipment drop-out thresholds ~0.5-0.7 pu depending on sag duration. Not read in full.
+- **[EXT-14]** PES GM 2026 paper PESGM2026-000684, https://index.mirasmart.com/PESGM2026/PDFfiles/PESGM2026-000684.pdf —
+  search summary only: shallow-sag band 0.5-0.8 pu with consumption ~ proportional to V; below 0.5 pu UPS or trip.
+- Used in the model (patch_loadlv.py, RUNLOG S33 §33): the low-voltage segment values vb 0.5 / 0.7, aL 0 / 1 / 2 and the
+  0.3 pu constant-impedance floor are **[inf] test values** bracketing the behaviours above, not fitted or cited values.
+- **Segovia (R5) refit** [fit, MODEL]: Vt1 1.0531 pu, Tt1 0.111 s, chosen on the v26c4c record so the trip stays at
+  r 77.902 (offline; PSCAD c4 77.904) with no trip before r 76 (pre-76 peak 1.0496) and the threshold crossing where the
+  filtered voltage rises fastest (52 mpu/s). The report gives the trip time (Table 3-3 5a1 12:33:17.94, [FR] p.144), not the
+  setting.
