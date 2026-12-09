@@ -17903,3 +17903,39 @@ generation 1,073 MW at 12:33:21.000 (estimate), ev 12b CCGT 165 MW at 12:33:20.1
 **Next for PSCAD:** once v29ce confirms the CE prediction, a stage-C variant on its r 76 snapshot with the PT DG / CCGT steps and the
 embedded UV interface trip. Not dormant before r 80? Both act after r 80.1, so they are stage-C values only if the build has the
 hooks. The DG step needs a build hook (cold chain).
+
+### 8. Offline: the remaining plateau is the Catalan load lumped on the border bus; HVDC voltage support is not a lever (2026-12-09 18:20-18:50 PC, agent: claude-main)
+Owner: what more can we iterate offline tonight; can the offline settings go into v29 now?
+- **Into v29 now:**
+  - v29 is past its cold stage, so only values can change. Of the offline items only the 165 MW CCGT trip is a value (SyncUnit
+    Ttrip / Ptrip via make_stagec trip).
+  - PT DG 1,073 MW, the embedded UV interface trip, HVDC voltage control and a different Catalan load placement need build blocks,
+    i.e. a new cold chain.
+  - v29 stays the clean CE-only test (attribution). The combination goes to a second chain once batch M frees slots (~19:30-20:00).
+- **HVDC AC voltage control** ([FR] p.136: 405 kV set-point at the Spanish end; key hvq 300 / 600 / 1000 Mvar, on the best
+  combination of sec 7):
+  - f < 49 -0.04 / -0.04 / -0.04 s, France ties +-0.04 s.
+  - CAT minimum 0.38 / 0.36 / 0.34 pu: the current support at 0.35 pu is too small.
+  - Not a lever.
+- **Catalan load placement** (new slip_centre_op key catls: share of the CAT zone load moved to CAT-S):
+  - The S31 sec 116 Catalonia split (reduce_fullnet --cat-split 1.5) put every Catalan substation west of 1.5 E into CAT-S (Asco,
+    Vandellos, the Tarragona and Lleida area) but left ALL Catalan load (5,889 MW) on CAT, the border-side bus 30.4 ohm from the
+    French hub. A reduction inconsistency.
+  - Lleida + Tarragona are roughly a quarter of Catalan demand: **[inf], to be sourced** (provincial demand) before any build uses
+    it.
+  - Results, logs_s34/fns_hvq_catls.txt, fns_ls25.txt; figure figs/fns_best_ls25.png:
+
+    | variant | f<49.5 | f<49 | f<48.5 | f<48 | export crossing | export peak | France ties |
+    |---|---|---|---|---|---|---|---|
+    | best of sec 7 + catls 0.25 | 80.19 | **80.61** | 81.43 | 82.20 | 80.20 | 3.59 GW @ 80.57 | **81.47** |
+    | report | 80.24 | 80.62 | 81.35 | 82.02 | 80.27 | ~3.4 AC @ 80.54 | 81.40 |
+
+  - Mean f over r 80.8-81.4 48.66 (report ~48.5; sec 7 best 48.77). catls 0.3 / 0.6 / 0.9 give 48.64 / 48.68 / 48.62.
+  - Before r 80, catls 0.25 changes CAT by +2 to +7 kV (r 79: 379 vs 377 kV). catls 0.6 / 0.9: +14 / +22 kV.
+  - catls 0.25 alone without the CE: f < 49 only 80.95 (c4t 81.14). **CE calibration and load placement work as a pair.**
+- **Proposed second PSCAD chain v29ce2** (owner decision: it changes the network reduction and touches r 76-80):
+  - v6j_x16ce CE;
+  - 25 % of the Catalan zone load at CAT-S (new base load flow; value to be sourced);
+  - PT DG 1,073 MW at r 81.000 and CCGT 165 MW at r 80.100 ([FR] Table 3-1 ev 25 / 12b) as build steps;
+  - optionally the embedded under-voltage interface trip.
+  - Pre-flight: identity of r 0-76 within ~2-7 kV at CAT; named relays checked on the new path.

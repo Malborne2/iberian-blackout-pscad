@@ -1,0 +1,42 @@
+base      : G2 / G3 rotor angle vs G1: max  101 /   75 deg, end   +54 /   +26; f(G2) - f(Iberian units) end +0.20 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.55
+best      : G2 / G3 rotor angle vs G1: max   92 /   60 deg, end   -38 /   -23; f(G2) - f(Iberian units) end +0.23 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.31
+              Morocco tie 80.47 / 80.646; DRS beats 80.29 80.65 81.29 81.60 (record DS1 80.633 DR1 81.089 DS2 81.838 DR2 82.134); France ties 81.60 / 82.134; LFDD ES49 80.88 ES48.8 81.11 ES48.6 81.77 ES48.4 81.93 ES48.2 82.27 ES49.3 80.60 PT49 80.90 PT48.8 81.26 PT48.6 81.76 PT48.4 81.93 PT49.2 80.80 PT49.8 78.83 PT49.5 80.49
+q300      : G2 / G3 rotor angle vs G1: max  100 /   66 deg, end   -38 /   -18; f(G2) - f(Iberian units) end -0.40 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.31
+              Morocco tie 80.48 / 80.646; DRS beats 80.29 80.66 81.33 81.64 (record DS1 80.633 DR1 81.089 DS2 81.838 DR2 82.134); France ties 81.64 / 82.134; LFDD ES49 80.91 ES48.8 81.15 ES48.6 81.81 ES48.4 82.00 ES49.3 80.63 PT49 80.96 PT48.8 81.15 PT48.6 81.81 PT48.4 81.99 PT49.2 80.79 PT49.8 78.82 PT49.5 80.50
+base      : G2 / G3 rotor angle vs G1: max  101 /   75 deg, end   +54 /   +26; f(G2) - f(Iberian units) end +0.20 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.55
+q600      : G2 / G3 rotor angle vs G1: max  107 /   70 deg, end   -43 /   -22; f(G2) - f(Iberian units) end -0.27 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.25
+              Morocco tie 80.44 / 80.646; DRS beats 80.23 80.60 81.26 81.57 (record DS1 80.633 DR1 81.089 DS2 81.838 DR2 82.134); France ties 81.57 / 82.134; LFDD ES49 80.84 ES48.8 81.14 ES48.6 81.74 ES48.4 81.94 ES49.3 80.59 PT49 80.90 PT48.8 81.30 PT48.6 81.74 PT48.4 81.94 PT49.2 80.74 PT49.8 78.63 PT49.5 80.41
+q1000     : G2 / G3 rotor angle vs G1: max  121 /   81 deg, end   -15 /    -1; f(G2) - f(Iberian units) end -1.17 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.23
+              Morocco tie 80.44 / 80.646; DRS beats 80.21 80.59 81.26 81.57 (record DS1 80.633 DR1 81.089 DS2 81.838 DR2 82.134); France ties 81.57 / 82.134; LFDD ES49 80.84 ES48.8 81.39 ES48.6 81.74 ES49.3 80.58 PT49 80.90 PT48.8 81.23 PT48.6 81.74 PT48.4 81.93 PT49.2 80.74 PT49.8 78.77 PT49.5 80.33
+base      : G2 / G3 rotor angle vs G1: max  101 /   75 deg, end   +54 /   +26; f(G2) - f(Iberian units) end +0.20 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.55
+best      : G2 / G3 rotor angle vs G1: max   92 /   60 deg, end   -38 /   -23; f(G2) - f(Iberian units) end +0.23 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.31
+              Morocco tie 80.47 / 80.646; DRS beats 80.29 80.65 81.29 81.60 (record DS1 80.633 DR1 81.089 DS2 81.838 DR2 82.134); France ties 81.60 / 82.134; LFDD ES49 80.88 ES48.8 81.11 ES48.6 81.77 ES48.4 81.93 ES48.2 82.27 ES49.3 80.60 PT49 80.90 PT48.8 81.26 PT48.6 81.76 PT48.4 81.93 PT49.2 80.80 PT49.8 78.83 PT49.5 80.49
+ls30      : G2 / G3 rotor angle vs G1: max   85 /   47 deg, end   +11 /    -6; f(G2) - f(Iberian units) end +0.90 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.30
+              Morocco tie 80.45 / 80.646; DRS beats 80.28 80.61 81.18 81.46 (record DS1 80.633 DR1 81.089 DS2 81.838 DR2 82.134); France ties 81.46 / 82.134; LFDD ES49 80.77 ES48.8 80.95 ES48.6 81.63 ES48.4 81.80 ES48.2 82.01 ES49.3 80.57 PT49 80.78 PT48.8 80.95 PT48.6 81.28 PT48.4 81.81 PT48.2 82.17 PT49.2 80.61 PT49.8 78.78 PT49.5 80.33
+base      : G2 / G3 rotor angle vs G1: max  101 /   75 deg, end   +54 /   +26; f(G2) - f(Iberian units) end +0.20 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.55
+ls60      : G2 / G3 rotor angle vs G1: max   97 /   59 deg, end   +27 /    +1; f(G2) - f(Iberian units) end +1.00 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.28
+              Morocco tie 80.42 / 80.646; DRS beats 80.26 80.58 81.15 81.44 (record DS1 80.633 DR1 81.089 DS2 81.838 DR2 82.134); France ties 81.45 / 82.134; LFDD ES49 80.72 ES48.8 80.90 ES48.6 81.63 ES48.4 81.84 ES48.2 82.16 ES49.3 80.51 PT49 80.73 PT48.8 80.90 PT48.6 81.78 PT48.4 82.00 PT49.2 80.68 PT49.8 78.75 PT49.5 80.33
+ls90      : G2 / G3 rotor angle vs G1: max   92 /   63 deg, end   +59 /   +27; f(G2) - f(Iberian units) end +0.32 Hz -> IN STEP; CE vs Iberia +180 deg at r 80.25
+              Morocco tie 80.39 / 80.646; DRS beats 80.22 80.54 81.07 81.35 (record DS1 80.633 DR1 81.089 DS2 81.838 DR2 82.134); France ties 81.35 / 82.134; LFDD ES49 80.67 ES48.8 80.84 ES48.6 81.54 ES48.4 81.74 ES48.2 82.06 ES49.3 80.49 PT49 80.69 PT48.8 80.84 PT48.6 81.01 PT48.4 81.89 PT48.2 82.21 PT49.2 80.53 PT49.8 78.57 PT49.5 80.32
+             f_CE@80.0  fIb@80.5  fIb@81.0  f<49.5  f<49.0 | AC export: 0-cross  peak MW @ r | f<48.5  f<48.0
+report         49.878    49.265    48.520   80.24   80.62 |    80.27     3416 @ 80.54 |  81.35   82.02
+base           49.771    49.381    49.070   80.25   81.13 |    80.50     2674 @ 80.93 |  82.18     nan
+  (PSCAD)      49.766    49.430    49.203   80.32   81.25 |    80.68     2478 @ 81.08 |  82.25     nan
+best           49.874    49.244    48.762   80.21   80.70 |    80.22     3066 @ 80.57 |  81.53     nan
+q1000          49.889    49.186    48.836   80.18   80.66 |    80.16     3089 @ 80.52 |  81.53     nan
+q300           49.876    49.285    48.797   80.21   80.73 |    80.23     3040 @ 80.58 |  81.59     nan
+q600           49.884    49.202    48.808   80.19   80.66 |    80.17     3103 @ 80.53 |  81.54     nan
+             f_CE@80.0  fIb@80.5  fIb@81.0  f<49.5  f<49.0 | AC export: 0-cross  peak MW @ r | f<48.5  f<48.0
+report         49.878    49.265    48.520   80.24   80.62 |    80.27     3416 @ 80.54 |  81.35   82.02
+base           49.771    49.381    49.070   80.25   81.13 |    80.50     2674 @ 80.93 |  82.18     nan
+  (PSCAD)      49.766    49.430    49.203   80.32   81.25 |    80.68     2478 @ 81.08 |  82.25     nan
+best           49.874    49.244    48.762   80.21   80.70 |    80.22     3066 @ 80.57 |  81.53     nan
+ls30           49.875    49.159    48.655   80.19   80.60 |    80.21     3624 @ 80.58 |  81.41   82.17
+ls60           49.876    49.095    48.665   80.18   80.56 |    80.20     3932 @ 80.54 |  81.50   82.22
+ls90           49.878    48.995    48.645   80.15   80.50 |    80.18     4145 @ 80.50 |  81.42   82.17
+             f_CE@80.0  fIb@80.5  fIb@81.0  f<49.5  f<49.0 | AC export: 0-cross  peak MW @ r | f<48.5  f<48.0
+report         49.878    49.265    48.520   80.24   80.62 |    80.27     3416 @ 80.54 |  81.35   82.02
+base           49.771    49.381    49.070   80.25   81.13 |    80.50     2674 @ 80.93 |  82.18     nan
+  (PSCAD)      49.766    49.430    49.203   80.32   81.25 |    80.68     2478 @ 81.08 |  82.25     nan
+ls25           49.876    49.163    48.673   80.19   80.61 |    80.20     3586 @ 80.57 |  81.43   82.20
+ls25only       49.766    49.343    48.959   80.25   80.95 |    80.50     2872 @ 80.91 |  81.99     nan

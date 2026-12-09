@@ -265,6 +265,9 @@ def state(var, B=None, kk=None, skip=(), vload=None):
                 p, q = ld.p_mw * (ch("MHV", kk) if "MHV" in c else 1.0) * v ** 2 / vf ** 2, 0.0
                 if var.get("hvdc"): p = ld.p_mw * (ch("MHV", kk) if "MHV" in c else 1.0) * min(1.0, var["hvdc"] * v)   # VSC current limit: hvdc = Imax x rating / P (2 x 1000 MW at 1,000 MW: 2.2)
             else: p, q = ld.p_mw * v ** 2, ld.q_mvar * v ** 2     # pumps: constant R (shunt_rl)
+            if var.get("catls") and b == "CAT" and nm_.startswith("Load "):   # S34 sec 8 (claude-main): share catls of the Catalan zone load
+                f_ = var["catls"]; y_ = (p - 1j * q) / SB / v ** 2              # sits behind CAT-S (closer to the Spanish core) instead of at the
+                Ya[idx("CAT"), idx("CAT")] += (1 - f_) * y_; Ya[idx("CAT-S"), idx("CAT-S")] += f_ * y_; continue   # border bus (offline test)
             Ya[idx(b), idx(b)] += (p - 1j * q) / SB / v ** 2; continue
         if var.get("ldz"): p, q = ld.p_mw * (v / v0) ** 2, ld.q_mvar * (v / v0) ** 2
         else: p, q = ld.p_mw * (v / v0) ** 2 * (vf / v0) ** -1.2, ld.q_mvar * (v / v0) ** 2 * (vf / v0) ** 4   # G ~ VF^-1.2, B ~ VF^4
