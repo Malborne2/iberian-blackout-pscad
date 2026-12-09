@@ -17326,3 +17326,33 @@ PID only, never by name). 6 solvers on CPUs 0-5, so 1 machine-wide slot is left 
 7. Owner decisions still open: adopt v26c4 as the working base; adopt a constant-krt chain if it holds the cascade.
 
 claude-mac stops here (owner's request). Signed: claude-mac.
+
+### 25. Owner: keep v26r6 AND v26c4 as the best attempts; relay-hold check corrects sec 11 (2026-12-09 08:40 Mac / 07:40 PC, agent: claude-mac)
+**Owner decision:** both v26r6 and v26c4 are kept as the best attempts so far (r6: slip / separation timing and f after r 80;
+c4: emergent Table 3-3 relay trips, Carmona rise r 76-80 and the lost-generation curve; its France swing is ~0.3-0.6 s late).
+
+**Relay-hold check (`relay_prehold.py`, new; log `logs_s33/relay_prehold_c4_r6.txt`).** B1 / B2 ran with the ten named relays
+held (Vt1 +0.05 pu); the fitted rvt / rtt become active only at r 76 (stage C). Question: with the stage-C settings active from
+r 0, would any named relay trip before r 76? Read on the stage records v26g0600b1 (r 0-55) and v26g0608b (r 55-76), each with its
+own build folder; VMF = lag(VDF, Trel 0.15 s); trip = VMF > Vt1 for >= Tt1 continuously.
+
+| relay | Vt1 c4 / r6 | max VMF r < 76 | time above, c4 / r6 (s) | Tt1 c4 / r6 | early trip c4 / r6 |
+|---|---|---|---|---|---|
+| R5 Segovia | 1.0476 / 1.0409 | 1.0496 | 1.31 / 8.92 | 0.30 / 0.10 | **r 54.04 / r 46.23** |
+| R6 Sevilla | 1.0883 / 1.0858 | 1.0895 | 0.91 / 2.72 | 1.10 / 0.10 | no / **r 73.38** |
+| R9 Cadiz | 1.1040 / 1.0861 | 1.0920 | 0 / 7.07 | 0.70 / 0.10 | no / **r 69.03** |
+| other 7 | - | - | 0 / 0 | - | no / no |
+
+- **Correction of sec 11:** "with the accepted rvt active in B2 no named relay would trip before r 76" is wrong for v26r6: Cadiz
+  and Sevilla would trip in B2 and Segovia already in B1 (that check covered B2 only and missed these). So the r 76 hold switch is
+  load-bearing for 3 relays in r6 and for 1 relay (Segovia, threshold 0.8 kV under the r ~54 peak) in c4. Flag as a mid-run
+  parameter switch, like krt.
+- Fidelity of the two bests, after r 76: all trips, aggregates, breakers, pole slip and tie trip emergent in both (no forced trip;
+  F0 runs were fitting tools only). Flagged switches at r 76: krt (both), named-relay hold (r6: 3 relays, c4: Segovia).
+- Fix options (next agent): raise c4 Segovia Vt1 above 1.0496 + margin and refit its delay so it still trips at 77.94 (or a
+  longer delay); then the c4 hold is no longer load-bearing. For a clean chain, run the relays unheld from r 0 (v27q chains
+  keep the hold: their stage C must be checked with relay_prehold.py too).
+- Note (correction of my chat wording to the owner): r6's lost-generation step at ~77.1-77.5 is the ten relays tripping together
+  (emergent, thresholds too close), not a forced trip.
+
+Signed: claude-mac.

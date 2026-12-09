@@ -181,7 +181,7 @@ Full detail: RUNLOG.md S33 sec 12-19. Logs: `iberia_eq/pscad/logs_s33/`; figures
 - **Accepted best: v26r6** (`BASELINE_stagec.txt`). Beat it on the curve scores before you call anything a new best: f crossings
   (Fig 1-10), France exchange (Fig 4-91), Fig 3-7b RMS, BRKFR, slip times. Fixing one gap while the curves get worse is a step,
   not a new best.
-- **Proposed working base: v26c4** (owner to decide). All ten Table 3-3 relays trip emergently within 0.05 s of the report times,
+- **Owner (2026-12-09): v26r6 and v26c4 are both kept as the best attempts.** v26c4: All ten Table 3-3 relays trip emergently within 0.05 s of the report times,
   and deficit / import / frequency match the report to r 80 (peak import 4,534 vs 4,609 MW). Its weakness is after r 80.
   - Restart: `make_stagec.py --base v26g0608 --pre-from v25r --spec iberia_eq/pscad/stagec_v26c.txt --only v26c4`.
 
@@ -214,6 +214,8 @@ report_overlay, fidelity_v2, replay_fig. `power_balance.py`: the pump column now
      they need a cold chain. Values-only levers that act in stage C: `kiq` / `kdrp` on 1045 / 1692, `krt`.
    - c. **Deficit collapses in the slip:** C4 at r 80.75-81.0 has swing deficit 0.9-1.1 GW vs the report's 3.9-5.8 GW;
      the offsets are pump shedding 3.8-4.1 GW and a load drop of 3.1-3.6 GW (P ~ V^0.8, clamp 0.5, V_CAT 0.33 pu).
+1d. **Named-relay hold switch at r 76** (RUNLOG S33 sec 25, `relay_prehold.py`): with the stage-C rvt / rtt active from r 0,
+   r6 would trip Segovia / Cadiz / Sevilla before r 76, c4 Segovia (r 54.0). Check every new stage C with it.
 2. **Carmona after separation** (Fig 3-7b rc RMS ~38-43 kV).
 3. **`krt` mid-run time switch** (flagged forcing): batch S showed it is load-bearing (krt 1 = no cascade, RUNLOG S33 sec 23).
    Under test: the same gain constant from r 0 (chains v27q<x>, Trt 0), which has no switch; see RUNLOG S33 sec 24.
