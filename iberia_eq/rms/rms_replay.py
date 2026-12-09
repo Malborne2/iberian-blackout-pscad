@@ -27,6 +27,8 @@ from rms_sim import Sim
 ap = argparse.ArgumentParser(); ap.add_argument("work"); ap.add_argument("--design", default="v4")
 ap.add_argument("--net", help="S34 sec 19: pandapower net of the case (e.g. iberia_eq/pscad/catsplit_net.p for the Catalonia-split cases); default cal_s29 base")
 ap.add_argument("--src", default="stiff", choices=("stiff", "xd2"), help="S34 sec 19: unit start as rms_sim (xd2 = EMF behind Xd'' at the load-flow current: each unit at its own P0 / Q0)")
+ap.add_argument("--init-json", help="S34 sec 19: start state from the PSCAD record (iberia_eq/pscad/twin_init_from_pscad.py): unit P / Q by P0/Sbase/Ph0, CE tie P / Q; use with --src xd2")
+ap.add_argument("--res-cf", action="store_true", help="S34 sec 19: RES filter Cf as a network branch (PSCAD: rtcbranch, converter-side current control; S32 sec 22), not inside the current loop")
 ap.add_argument("--blog", help="S34 sec 19: build_v2 log of the root build (e.g. iberia_eq/pscad/build_v6j12.out); default build_<work tag>.out"); ap.add_argument("--kqf", type=float, default=0.0)
 ap.add_argument("--kpod", type=float, default=0.4); ap.add_argument("--tend", type=float, default=35.5); ap.add_argument("--t0", type=float, default=20.0)
 ap.add_argument("--tw", type=float, default=5.0); ap.add_argument("--ramp", type=float, default=270.0); ap.add_argument("--ramp-end", type=float, default=57.0)
@@ -97,7 +99,22 @@ for e in a.extra:
     g, r, mw = e.split(":"); E2.setdefault(g, []).append((float(r), float(mw)))
 
 from design import apply_design_case, apply_design
-C = load_case(a.work, net_path=a.net, blog=a.blog); apply_design_case(C, a.design)
+C = load_case(a.work, net_path=a.net, blog=a.blog); CEO = None
+if a.init_json:                                                 # S34 sec 19: each unit starts at its PSCAD P / Q (xd2 start), CE at the PSCAD tie
+    import json as _js
+    IJ = _js.load(open(a.init_json if os.path.isabs(a.init_json) else os.path.join(HERE, "..", "pscad", a.init_json), encoding="utf-8"))
+    used = set()
+    for u in C["units"]:
+        k_ = next((k for k in IJ["units"] if k not in used and abs(float(k.split("/")[0]) - u["P0"]) < 0.6 and abs(float(k.split("/")[1]) - u["S"]) < 1.0
+                   and abs(float(k.split("/")[2]) - u["Ph0"]) < 2e-4), None)
+        if k_ is None: continue
+        used.add(k_); u["P0"], u["Q0"] = IJ["units"][k_]; u["Pmec"] = 0.0          # the PSCAD state already includes the build's Pmec trim
+    print(f"init from {IJ['rec']} @ t {IJ['at']}: {len(used)} units at the PSCAD P / Q; tie {IJ['tie'][0]:.0f} MW / {IJ['tie'][1]:.0f} Mvar")
+    CEO = dict(P_t=IJ["tie"][0], Q_t=IJ["tie"][1])
+if a.res_cf:                                                    # S34 sec 19: Rf-Cf of each plant on its bus, constant Z (rms_sim --cf 1)
+    for r_ in C["res"]: C["shunt"][r_["ib"]] += r_["ycf"]
+    print(f"RES filter Cf in the network: {sum(r_['ycf'].imag for r_ in C['res']) * 100:.0f} Mvar at 1 pu")
+apply_design_case(C, a.design, ce_over=CEO)
 for sp_ in a.split:                                             # S31 sec 65: split a bus; new bus V from the moved plants' load-flow injection
     nb_, par_, x_, pl_ = sp_.split(":"); n_ = len(C["buses"]); y_ = 1.0 / (1j * float(x_) / (400.0 ** 2 / 100.0)); ip_ = C["ix"][par_]
     Yn = np.zeros((n_ + 1, n_ + 1), complex); Yn[:n_, :n_] = C["Y"]; Yn[ip_, ip_] += y_; Yn[n_, n_] += y_; Yn[ip_, n_] -= y_; Yn[n_, ip_] -= y_

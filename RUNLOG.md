@@ -18211,3 +18211,32 @@ Catalonia-split case (since S31 sec 116).
 - **Decision:** the twin starts from PSCAD's r 0 state (snapshot record: unit P / Q / V, frequency, tie) instead of copying the
   cold-start artefacts. Then each segment (r 0-55 drivers, Granada, r 55-76, r 76-84.5 cascade) is validated against the c4t
   chain.
+
+### 20. RMS twin realignment, part 2: what moves the static state (2026-12-09 23:35-00:15 PC, agent: claude-main)
+- **Correction to sec 19:** "twin within 2 kV of PSCAD" was wrong.
+  - v29cea at t 11.9 sits in an oscillation dip (BAD-TS 408.6 kV); at t 4.9-10 the same bus is 417-419.
+  - The two PSCAD stage-A records v25ra (c4t chain) and v29cea agree within 1-2 kV at t 4.9 / 6 / 8 / 10 s.
+  - Compare with a >= 0.5 s window.
+- **The PSCAD r 0 state as a twin start** (new iberia_eq/pscad/twin_init_from_pscad.py; rms_replay `--init-json`, design.py
+  `ce_over`):
+  - Unit P / Q from the record are keyed by P0 / Sbase / Ph0, mapped by build map plus state continuity; init_c4t.json is
+    from v25ra at t 11.95.
+  - Not usable as it stands: the source angles still come from the design load flow, so the units cannot deliver the
+    PSCAD P (tie 395 -> 255 MW). A twin load flow with these injections would be needed. Kept as an option.
+- **Cold start, case-faithful (design c4t, --src xd2, catsplit_net.p) vs v25ra:**
+  - Over t 1.9-11.9 the twin is 7-8 kV low on average, 13-18 kV low at BAD-TS / WAN-TS / CAT / CAT-S.
+  - The drop happens during the RES ramp-in (t 0.3-1.5 s), when the twin's RES absorb 3,089 Mvar (Kpf -0.15).
+  - PSCAD's RES absorb the same at the converter: dq channels, v29cefxb1 r 0.5, 19,839 MW / 2,954 Mvar (Q/P 0.149).
+- **RES filter Cf** (new rms_replay `--res-cf`: each plant's Rf-Cf on its bus, 1,342 Mvar at 1 pu; S32 sec 22: Cf is a runtime
+  branch in PSCAD):
+  - Mean +2.1 kV, rms 6.3 kV.
+  - The south swings to +6 to +9 kV (PT-S +10); CAT / CAT-S remain -11 / -14 kV.
+  - Cf has the right size to matter but the twin's plant interface (which current is controlled; where Q is measured) does not
+    yet match PSCAD's module.
+- **Open items for the twin static state:**
+  1. RES plant interface: read the RES_Plant definition (controlled current: converter side or POI; Cf / Rf placement) and
+     transcribe it exactly; check with a single-plant PSCAD bench if needed.
+  2. Catalonia -11 to -14 kV: CAT zone load (PSCAD X0 37.4 ohm = 4,117 MW at 392 kV vs the twin's 4,274 MW net), the HVDC Q
+     model at CAT, the CAT shunt (CSH_CAT).
+  3. Then dynamic segments against the c4t chain: r 0-55 drivers (CAR vs Fig 1-8), Granada, r 55-76, r 76-84.5 cascade with
+     forced (record) trip times first, then the emergent relays.

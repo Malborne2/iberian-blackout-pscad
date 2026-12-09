@@ -20,12 +20,13 @@ def params(design):
     return json.load(open(os.path.join(HERE, f"{design}_params.json"), encoding="utf-8")) if design != "v4" else {}
 
 
-def apply_design_case(C, design):
-    """Case-level changes (before Sim is built): the CE equivalent."""
+def apply_design_case(C, design, ce_over=None):
+    """Case-level changes (before Sim is built): the CE equivalent. ce_over: add_ce keyword overrides (S34 sec 19: P_t / Q_t from
+    the PSCAD record, rms_replay --init-json)."""
     P = params(design)
     if P.get("ce"):
         from ce_equiv import add_ce
-        add_ce(C, **{k: v for k, v in P["ce"].items() if not k.startswith("_")})
+        add_ce(C, **{**{k: v for k, v in P["ce"].items() if not k.startswith("_")}, **(ce_over or {})})
     # S31 sec 22: the design file must describe the case, not silently override it. Each design unit parameter is
     # compared with the case's instance value (published SyncUnit / PumpUnit parameters); differences are printed as
     # TWIN DESIGN != CASE and kept in C["design_vs_case"]. The design value is used (design studies), but a twin result
