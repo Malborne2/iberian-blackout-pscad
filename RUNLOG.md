@@ -18331,7 +18331,7 @@ Catalonia-split case (since S31 sec 116).
   1. The slip phase: CAT's -5 kV pre-event offset (sec 21) is the prime suspect for the early Catalan collapse.
   2. Emergent named relays with the c4t rvt / rtt (Trel 0.15, MeasSide 0 = module VDF).
   3. Then screen the krt alternatives (sec 18) and the per-plant Q in the twin.
-- **Addendum, part 5b (00:17-00:40):**
+- **Addendum, part 5b (00:17-00:29):**
   - **Load coefficients:** build_v2 normalised every load and constant-Z element with the BASE load-flow voltages; the patches moved
     bus voltages but not those coefficients. case_v2 now uses the base voltages when net_path is a patched network. CAT load
     4,339 / 1,108 -> 4,275 / 1,027 (= PSCAD VLoad_CAT X0). CAT pre-event offset -5 -> -3 kV.
