@@ -18026,3 +18026,41 @@ run (v26c4t) before r 76 is stopped, not waited for.
 - **build_rt copies --src on every attempt** (the error changed between attempts), so the queue retry used the fixed source: stage A
   solving since 18:58:48 PC (CPU 1).
 - **Lesson:** after any patch, check every new block's port labels on the file before queueing (done here only after the failure).
+
+### 14. v29ce and v30 stopped: Granada relay peak-trip and a load split without a new load flow; chains v30c / v31 / v29cef (2026-12-09 21:20-22:00 PC, agent: claude-main)
+- **v29ce (jobs_s34ce.txt):** run_guard stopped B1 v29cegb1 at 20:48: Granada tripped by its relay at r 51.30 (c4t 57.12). GC and XC then
+  had no snapshot and failed (their post-processing tracebacks in q_jobs_s34ce_XC.log are a consequence).
+  - `gra_offset.py v29cegb1 C:/PSCAD_work/claude-main/v29ceg --ref v26g0600b1,v26g0608b --ref-work ...v26g0600,...v26g0608 --rms`:
+    the GRA bus RMS of v29ceg runs within +-4 kV of c4t's chain (r 31-51 mean +0.6 kV, trend +0.05 kV/s). The relay (424.32 kV,
+    Tt1 0.02 s, Trel 0.15) trips on the first oscillation peak over the level; c4t crossed at r 57.12 by chance. A threshold refit
+    on a path that is this close cannot fix the trip time to better than several seconds.
+  - Decision: the comparison chains force Granada at the report time r 57.22 (the build_rt default, relay parked). This isolates
+    the change under test (CE calibration, load split) from the peak-trip. New make_stagec key `graf=r` (Tforce 12 + r, Vt1 1.5).
+    Emergent Granada stays a later fidelity item (needs a slower relay model, e.g. the [CA] p.90-93 setting with its measurement).
+- **v30 (jobs_s34v30b.txt):** stage A failed four times at run_v2's pre-release balance: `Main(0)\SyncUnit(8) DVR +0.2479`.
+  - `prerelease_dump.py C:/PSCAD_work/claude-main/v2_runs/v30a`: SyncUnit(8) = E3 CAT (535 MW, 594.4 MVA) runs at -0.96 pu
+    (-570 MW) and -0.57 pu Q from t 0.3 s; its UEL drives DVR past 0.15.
+  - Cause: patch_catload.py moved 25 % of the CAT zone load (~1.0 GW at the PSCAD settle) to CAT-S, but every unit still started at
+    the angles of the unsplit load flow (catsplit_lf.json). Stage A holds the units as sources at those angles, so the unit next to
+    the change (E3 on CAT) absorbs the shift. The patch_ptdg chain is wired right (M_PTy = M_PTx + PTDGg -> limiter).
+  - Fix: `catsplit_lf.py --catls 0.25 --out catsplit_lf_ls25.json` (zone load "Load CAT" only; HVDC and pump loads stay on CAT;
+    the reference json is reproduced exactly without --catls). CAT 0.9813 -> 1.0135 pu (+1.35 deg), CAT-S 0.993 -> 0.996
+    (-2.25 deg), rest of Iberia about -1.2 deg. `patch_lfstate.py --old catsplit_lf.json --new catsplit_lf_ls25.json` moves V0 / Ph0
+    of 24 units (CE units kept: they sit behind their own source line, FR is the slack).
+  - Note: the CAT pre-event voltage rises 392.5 -> 405.4 kV with the load split. Check against the report's Catalan voltages
+    when the chain is analysed.
+- **Batch M X runs:** stopped with their queues at 18:52 (sec 12); nothing more to analyse.
+- **Figure:** `python iberia_eq/pscad/fig_s34s14.py` -> iberia_eq/pscad/figs_s34/s34s14_failures.png.
+- **Launched (22:53 PC):**
+  - jobs_s34s14.txt, queue CPUs 0-2 (desk job s34s14_queue.job).
+  - jobs_s34s14b.txt, CPU 3: v31 with `--ce-params v6j_x16`, the build baseline. The first queue had read the v31 lines
+    without it and its A31 retries stop at the option check.
+
+  | chain | CE | CAT load on CAT-S | PT DG 1,073 MW @ 81.0 | CCGT 165 MW @ 80.1 | stage-C values | Granada |
+  |---|---|---|---|---|---|---|
+  | v30c | calibrated (v6j_x16ce) | 25 % + split load flow | yes | yes | c4t, from r 0 | forced r 57.22 |
+  | v31 | old (v6j_x16) | 25 % + split load flow | yes | yes | c4t, from r 0 | forced r 57.22 |
+  | v29cef | calibrated | no | no | no | c4t, from r 0 (stage A / build of v29ce) | forced r 57.22 |
+
+  - v29cef vs c4t gives the CE effect, v31 vs c4t the network and events effect, and v30c the two together. run_guard watches the B
+    stages.
