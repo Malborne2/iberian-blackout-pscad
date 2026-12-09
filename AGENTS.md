@@ -159,6 +159,14 @@ Never write into another agent's root or clone. Reading is fine. To reuse anothe
   - stop your queue PID and start a new jobs file that holds only the jobs not yet done.
 - A job that runs a script reads the script when the job starts, so a fix to the script reaches that job.
 
+**Event watchdog (owner rule, 2026-12-09).** Runs whose trajectory-changing events depart from the best run before r 76 are
+stopped, not waited for. `iberia_eq/pscad/run_guard.py` runs continuously (desk-runner job `run_guard.job`):
+- **Stage scope:** it judges every live B1 / B2 stage (tags ending b1 / b) against v26c4t's chain.
+- **Rules:** Granada within r 57.12 +- 1.0 s; no other trip flag before r 76.
+- **Action:** on a violation it stops the stage's driver tree by PID and logs to `run_guard.log`.
+- **Exemptions:** a deliberately different chain is exempted with `--exempt <tag>` (say so in RUNLOG).
+- **Moving reference:** when the best run changes, update `--gra` and the docstring.
+
 **Shared services.**
 - One dashboard for everyone: `run_dashboard.py --host 100.106.88.76 --port 8765 --hours 24`. It shows every
   `C:\PSCAD_work\*\v2_runs`. Restart it only if it is dead, and run only one instance per port.

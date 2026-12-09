@@ -1,0 +1,83 @@
+r"""Event watchdog for running PSCAD chains (RUNLOG S34 sec 12, agent claude-main; owner rule 2026-12-09).
+
+usage: python iberia_eq\pscad\run_guard.py [--every 60] [--tol 1.0] [--dry] [--exempt tag,tag] [--once]
+Owner rule: a run whose trajectory-changing events depart from the best run (v26c4t) before r 76 is stopped instead of waited for.
+Every --every s, for each LIVE run_v2.py stage of the B1 (r 0-55) or B2 (r 55-76) kind (tag ending b1 / b; cold stages *a and stage
+C *c are not judged), the trip flags written so far are read from the run's work folder (only the output files holding them) and
+compared with c4t's own chain (B1 v26g0600b1, B2 v26g0608b; c4t has exactly one event before r 76: Granada at r 57.12):
+  1. Granada (T_R1_Granada) must trip within r 57.12 +- tol (default 1.0 s); not tripped by r 57.12 + tol = late;
+  2. no other trip flag (named relays T_R2..R11, zone aggregates T_A*, pump breakers BRKM*, Morocco tie BRKMA, France ties BRKFR)
+     may be set before r 76.
+A violation stops the stage's driver process tree (stage_variant.py / make_stagec.py and its run_v2.py / PSCAD / v2.exe) by PID
+(taskkill /T), never by name. --dry only reports. Log: iberia_eq/pscad/run_guard.log.
+"""
+import argparse, glob, os, re, subprocess, sys, time
+import xml.etree.ElementTree as ET
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser(); ap.add_argument("--every", type=float, default=60.0); ap.add_argument("--tol", type=float, default=1.0)
+ap.add_argument("--dry", action="store_true"); ap.add_argument("--exempt", default=""); ap.add_argument("--once", action="store_true")
+ap.add_argument("--gra", type=float, default=57.12, help="reference Granada trip, report time (v26g0608b / v26c4t)"); A = ap.parse_args()
+RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); LOG = os.path.join(HERE, "run_guard.log")
+EX = set(x for x in A.exempt.split(",") if x); STOPPED = set()
+def log(m):
+    line = time.strftime("%H:%M:%S ") + m; print(line, flush=True); open(LOG, "a", encoding="utf-8").write(line + "\n")
+def procs():
+    """(pid, ppid, cmdline) of every python process (PowerShell CIM)."""
+    ps = ("Get-CimInstance Win32_Process -Filter \"name='python.exe'\" | ForEach-Object { \"$($_.ProcessId)`t$($_.ParentProcessId)`t$($_.CommandLine)\" }")
+    out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True).stdout
+    return [(int(p[0]), int(p[1]), p[2]) for p in (ln.split("\t", 2) for ln in out.splitlines()) if len(p) == 3 and p[0].isdigit()]
+def trip_channels(work):
+    """{channel: (file, column)} for the trip flags of a work folder (infx order = column order across v2_NN.out)."""
+    bf = work if os.path.exists(os.path.join(work, "v2.infx")) else os.path.join(work, "v2.gf81_x86"); root = ET.parse(os.path.join(bf, "v2.infx")).getroot(); names = []
+    for a in root.iter("Analog"):
+        nm = re.sub(r"^Main\(0\)[:\\]", "", a.get("name")); d = int(a.get("dim", "1"))
+        names += [nm] if d == 1 else [f"{nm}[{k + 1}]" for k in range(d)]
+    files = sorted(glob.glob(os.path.join(bf, "v2_[0-9][0-9].out"))); out, k = {}, 0
+    for f in files:
+        with open(f) as fh: fh.readline(); first = fh.readline().split()
+        ncol = len(first) - 1
+        for c in range(ncol):
+            if k < len(names) and (names[k].startswith("T_") or names[k] in ("BRKM1", "BRKM3", "BRKMA", "BRKFR")): out[names[k]] = (f, c + 1)
+            k += 1
+    return out
+def first_trips(work):
+    """{flag: first time t [s] it is > 0.5} from the files written so far."""
+    ch = trip_channels(work); by = {}
+    for nm, (f, c) in ch.items(): by.setdefault(f, []).append((nm, c))
+    res, tmax = {}, 0.0
+    for f, lst in by.items():
+        try: a = np.genfromtxt(f, skip_header=1, usecols=[0] + [c for _, c in lst], invalid_raise=False)
+        except Exception: continue
+        if a.ndim < 2 or not len(a): continue
+        tmax = max(tmax, float(a[-1, 0]))
+        for j, (nm, c) in enumerate(lst):
+            hit = np.flatnonzero(a[:, j + 1] > 0.5); res[nm] = float(a[hit[0], 0]) if len(hit) else None
+    return res, tmax
+def judge(tag, work):
+    tr, tmax = first_trips(work); r_now = tmax - 12.0; why = []
+    g = tr.get("T_R1_Granada")
+    if g is not None and abs(g - 12.0 - A.gra) > A.tol: why.append(f"Granada at r {g - 12:.2f} (c4t {A.gra}, tol {A.tol})")
+    if g is None and r_now > A.gra + A.tol: why.append(f"Granada not tripped by r {r_now:.2f} (c4t {A.gra})")
+    for nm, t in sorted(tr.items()):
+        if nm == "T_R1_Granada" or t is None: continue
+        if t - 12.0 < 76.0: why.append(f"{nm} at r {t - 12:.2f} before r 76 (c4t: none)")
+    return why, r_now, g
+log(f"run_guard start: tol {A.tol} s, every {A.every:g} s, dry {A.dry}, exempt {sorted(EX)}")
+while True:
+    P = procs(); runs = [(pid, ppid, re.search(r"run_v2\.py\"?\s+(\S+)", cl).group(1), cl) for pid, ppid, cl in P if re.search(r"run_v2\.py\"?\s+(\S+)", cl)]
+    for pid, ppid, tag, cl in runs:
+        if tag in EX or tag in STOPPED or not (tag.endswith("b1") or (tag.endswith("b") and not tag.endswith("ab"))): continue
+        w = re.search(r"--work\s+(\S+)", cl)
+        if not w: continue
+        try: why, r_now, g = judge(tag, w.group(1))
+        except Exception as e: log(f"{tag}: not readable yet ({type(e).__name__})"); continue
+        if not why:
+            log(f"{tag}: ok to r {r_now:.1f}" + (f" (Granada r {g - 12:.2f})" if g else "")); continue
+        driver = next(((p, cl2) for p, pp, cl2 in P if p == ppid), None)
+        tgt = driver[0] if driver and re.search(r"stage_variant\.py|make_stagec\.py|build_rt\.py", driver[1]) else pid
+        log(f"{tag}: DEVIATES from c4t before r 76: {'; '.join(why)} -> " + ("would stop" if A.dry else f"stopping PID {tgt} tree"))
+        if not A.dry:
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(tgt)], capture_output=True); STOPPED.add(tag)
+    if A.once: break
+    time.sleep(A.every)
