@@ -17356,3 +17356,14 @@ own build folder; VMF = lag(VDF, Trel 0.15 s); trip = VMF > Vt1 for >= Tt1 conti
   (emergent, thresholds too close), not a forced trip.
 
 Signed: claude-mac.
+
+### 26. c4 Segovia refit removes the last load-bearing relay hold (offline, from the record) (2026-12-09 08:55 Mac / 07:55 PC, agent: claude-mac)
+Owner: the r 76 relay-threshold switch is forcing like krt; remove it. `relay_refit_one.py` (new): searches Vt1 / Tt1 of one relay
+that never trips on the stage-B records (r 0-76) and trips at the same time as in the stage-C record. Before the relay trips the
+path does not depend on its settings, so the same trip time = the same run, and the hold is no longer load-bearing.
+- R5 Segovia on v26c4c (current 1.0476 / 0.30 s, trips r 77.902; pre-76 max VMF 1.0496): 8 settings reproduce the trip within 5 ms
+  with no early trip, Vt1 1.0501-1.0571 with Tt1 0.20-0.02 s. Chosen: **Vt1 1.0536, Tt1 0.10** (trips r 77.899, 3 ms early;
+  margin 0.0040 pu = 1.6 kV over the r ~54 peak; 0.10 s = the build delay).
+- With it, all ten c4 relays pass relay_prehold.py (none trips before r 76 with the stage-C settings active from r 0).
+- Confirmation: one stage-C run `v26c4s` = v26c4 with rvt 130:1.0536 and rtt 130:0.10 (expected identical to c4 within ms).
+Signed: claude-mac.
