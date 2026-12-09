@@ -29,6 +29,8 @@ ap.add_argument("--net", help="S34 sec 19: pandapower net of the case (e.g. iber
 ap.add_argument("--src", default="stiff", choices=("stiff", "xd2"), help="S34 sec 19: unit start as rms_sim (xd2 = EMF behind Xd'' at the load-flow current: each unit at its own P0 / Q0)")
 ap.add_argument("--init-json", help="S34 sec 19: start state from the PSCAD record (iberia_eq/pscad/twin_init_from_pscad.py): unit P / Q by P0/Sbase/Ph0, CE tie P / Q; use with --src xd2")
 ap.add_argument("--res-cf", action="store_true", help="S34 sec 19: RES filter Cf as a network branch (PSCAD: rtcbranch, converter-side current control; S32 sec 22), not inside the current loop")
+ap.add_argument("--vref", default="state", choices=("state", "lf"), help="S34 sec 20: AVR reference at the 2 s hand-over: state (twin default) or lf = from P0 / Q0 / V0 / Ph0 as PSCAD (icTyp 1)")
+ap.add_argument("--dispatch-json", help="S34 sec 20: unit P / Q targets at the 5 s release from the PSCAD record (twin_init_from_pscad.py json): PMH = P (Pmec trim 0), QH = Q")
 ap.add_argument("--blog", help="S34 sec 19: build_v2 log of the root build (e.g. iberia_eq/pscad/build_v6j12.out); default build_<work tag>.out"); ap.add_argument("--kqf", type=float, default=0.0)
 ap.add_argument("--kpod", type=float, default=0.4); ap.add_argument("--tend", type=float, default=35.5); ap.add_argument("--t0", type=float, default=20.0)
 ap.add_argument("--tw", type=float, default=5.0); ap.add_argument("--ramp", type=float, default=270.0); ap.add_argument("--ramp-end", type=float, default=57.0)
@@ -153,7 +155,18 @@ if a.load_beta > 0:                                             # keep Q at the 
     for e_ in C["expl"]:
         if e_["be"] > 0 and not e_["name"].endswith("MA"):
             e_["Q"] = e_["Q"] * C["Vlf"][C["buses"][e_["bus"]]] ** (e_["be"] - a.load_beta); e_["be"] = a.load_beta
-sm = Sim(C, a.dt, src=a.src); sm.TQH = a.qhold_t; sm.dt_quiet = float(a.dt_quiet.split(":")[0]) if a.dt_quiet else None; sm.tq = (MT(float(a.dt_quiet.split(":")[1])), MT(float(a.dt_quiet.split(":")[2]))) if a.dt_quiet else (0, 0); sm.UELQ = None if not a.uel else np.where(np.array([u["name"][:1] in ("G", "E") for u in C["units"]]) | (len(a.uel.split(":")) < 3), float(a.uel.split(":")[0]), -99.0); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
+sm = Sim(C, a.dt, src=a.src); sm.vref_mode = a.vref
+if a.dispatch_json:
+    import json as _js
+    DJ = _js.load(open(a.dispatch_json if os.path.isabs(a.dispatch_json) else os.path.join(HERE, "..", "pscad", a.dispatch_json), encoding="utf-8"))
+    sm.PMH_T = np.full(sm.nu, np.nan); sm.QH_T = np.full(sm.nu, np.nan); used_ = set()
+    for i_, u in enumerate(C["units"][:sm.nu]):
+        k_ = next((k for k in DJ["units"] if k not in used_ and abs(float(k.split("/")[0]) - u["P0"]) < 0.6 and abs(float(k.split("/")[1]) - u["S"]) < 1.0
+                   and abs(float(k.split("/")[2]) - u["Ph0"]) < 2e-4), None)
+        if k_ is None: continue
+        used_.add(k_); sm.PMH_T[i_] = DJ["units"][k_][0] / u["S"]; sm.QH_T[i_] = DJ["units"][k_][1] / u["S"]
+    print(f"dispatch from {DJ['rec']} @ t {DJ['at']}: {len(used_)} units (PMH, QH at release)")
+sm.TQH = a.qhold_t; sm.dt_quiet = float(a.dt_quiet.split(":")[0]) if a.dt_quiet else None; sm.tq = (MT(float(a.dt_quiet.split(":")[1])), MT(float(a.dt_quiet.split(":")[2]))) if a.dt_quiet else (0, 0); sm.UELQ = None if not a.uel else np.where(np.array([u["name"][:1] in ("G", "E") for u in C["units"]]) | (len(a.uel.split(":")) < 3), float(a.uel.split(":")[0]), -99.0); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
 DRV = None

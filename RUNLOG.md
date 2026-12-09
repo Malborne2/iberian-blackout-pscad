@@ -18240,3 +18240,35 @@ Catalonia-split case (since S31 sec 116).
      model at CAT, the CAT shunt (CSH_CAT).
   3. Then dynamic segments against the c4t chain: r 0-55 drivers (CAR vs Fig 1-8), Granada, r 55-76, r 76-84.5 cascade with
      forced (record) trip times first, then the emergent relays.
+
+### 21. RMS twin realignment, part 3: static state within ~3 kV outside the south (2026-12-09 23:45-00:35 PC, agent: claude-main)
+- **Network data audit** (new iberia_eq/rms/twin_net_audit.py `<case> --net <pickle>`):
+  - All 35 pi sections of v26c4t equal the twin's catsplit_net lines (R / X / C).
+  - The bus loads (VLoad X0) and capacitive shunts (CSH_*) equal the twin's within a few MW / Mvar, except CAT (+60 MW / +80 Mvar in the
+    twin) and WAN (the twin had no Carmona tap).
+  - PSCAD-only elements: L_CAR (Carmona tap, 30 % of the WAN load) and L31b / L31c (BAD-TS2 / TS3). The twin has them as `--tap`
+    and `--split`.
+- **RES plant interface:** the PSCAD module controls the POI current (Isrc = ICx - ILx; build_resplant.py), so Cf is inside the loop
+  as the twin assumes. `--res-cf` (sec 20) is therefore not physical; kept off.
+- **Fixes:**
+  1. Designs c4t / c4tce: `pref_factor_reset` false. PSCAD keeps the build's per-plant Pref factors (0.95-0.98). Twin RES 19,876 MW
+     vs PSCAD 19,839 (dq channels).
+  2. New `rms_replay.py --vref lf` (rms_sim vref_mode "lf"): AVR reference from the load-flow P0 / Q0 / V0 / Ph0, as PSCAD's
+     icTyp 1. With the xd2 start the hand-over state had sagged during the RES ramp-in, and the twin captured a 3-17 kV low reference.
+- **Result** (design c4t, `--src xd2 --vref lf --tap CAR:WAN:0.3:9.0:0.9:0.343 --split BAD-TS2:BAD:14:R3_Badajoz4b
+  BAD-TS3:BAD:14:R7_BadajozTS3`, catsplit_net.p, vs v25ra at t 11.9, 0.5 s window):
+  - Mean -3.3 kV, rms 4.3 kV.
+  - North, Portugal, Madrid, CAT-S and the tie (445 / 177 vs 395 / 217) within 1-3 kV.
+  - South -5 to -7 kV (GRA, WAN, BAD, SCE, CAR); BAD-TS / WAN-TS -10 / -11 kV (pure RES buses).
+- **Dispatch:**
+  - PSCAD's units settle 90-150 MW above the twin's in the south and centre (E2 SCE 1,211 vs 1,062; E1 N 909 vs 766; E3 CAT 632
+    vs 531; G7 434 vs 345). The build's Pmec trims were computed for PSCAD's own release state.
+  - New `--dispatch-json` (rms_sim PMH_T: the PSCAD P as a 5 -> 7 s trim, PSCAD form). With it the E2 embedded units (KA 2;
+    E2 SCE at 1.05 pu of its 1,150 MVA) lose synchronism at t 9-10 s: the twin's low southern voltage leaves them short of
+    synchronising torque.
+  - So the southern voltage offset and the dispatch must be closed together. Kept as an option, off.
+- **Next for the twin:**
+  1. The southern offset: compare branch flows (the twin's vs the record's PFR / bus angles from the PMU phasors) to locate the extra
+     drop. Candidates: the E2 units' Q (PSCAD absorbs less on BAD / SCE / WAN? record E2 Q -139 / -117 / -37 Mvar) and the RES Pref
+     per plant in the south.
+  2. Then dispatch on, then the dynamic segments (r 0-55 CAR vs Fig 1-8 and the c4t record, r 55-76, r 76-84.5 forced, then emergent).

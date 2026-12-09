@@ -310,6 +310,9 @@ class Sim:
             if not s.held and t >= T_L2N - 1e-12:
                 It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It)
                 s.PMH = x["PMf"].copy(); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.held = True
+                if getattr(s, "PMH_T", None) is not None:              # S34 sec 20: dispatch targets from the PSCAD record (P, Q in pu of S; nan = keep)
+                    m_ = ~np.isnan(s.PMH_T); s.Pmec = np.where(m_, np.nan_to_num(s.PMH_T) - s.PMH, s.Pmec)   # PSCAD form: the trim ramps 5 -> 7 s
+                    if getattr(s, "QH_SET", False): m_ = ~np.isnan(s.QH_T); s.QH[m_] = s.QH_T[m_]
             if getattr(s, "TQH", 0.0) > T_L2N and not getattr(s, "qheld", False) and t >= s.TQH - 1e-12:   # S31 sec 67 (patch_qhold.py)
                 It = s.mcur(x, V[s.ib])[0]; Se = V[s.ib] * np.conj(It); s.QH = Se.imag.copy(); s.VH = np.abs(V[s.ib]).copy(); s.qheld = True
             if rec:

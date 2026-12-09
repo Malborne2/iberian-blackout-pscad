@@ -5,8 +5,9 @@
   "kpod": 0.0,
   "TC": 0.02,
   "TVDF": 0.008,
-  "pref_factor_reset": true,
-  "_src": "TC inf (current-loop closed-loop time), TVDF = module VDF realpole 8 ms"
+  "pref_factor_reset": false,
+  "_src": "TC inf (current-loop closed-loop time), TVDF = module VDF realpole 8 ms",
+  "_c4t": "S34 sec 20: PSCAD keeps the build's per-plant Pref factors (RES lines 'Pref factor f' in build_v6j12.out): no reset"
  },
  "loads": {
   "kpf": 0.0,
