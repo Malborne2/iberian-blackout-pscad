@@ -88,7 +88,12 @@ if a.prefix:   # S31 sec 70: staged runs are separate builds and PSCAD renumbers
     PG = {"N": 2622.0, "S": 12943.0, "O": 5025.0}; MW = {"R1_Granada": 355, "R2_Badajoz4a": 582, "R3_Badajoz4b": 145, "R4_Badajoz5b1": 118,
           "R7_BadajozTS3": 108, "R6_Sevilla": 550, "R9_Cadiz": 153, "R8_Caceres": 78.5, "R5_Segovia": 117, "R10_Malaga": 154, "R11_Cuenca": 530}
     lt = sum(MW[n] * (c[f"T_{n}"] > 0.5) for n in MW if f"T_{n}" in c) + sum(PG[g] * (1 - c[f"RF_{g}"]) for g in PG if f"RF_{g}" in c)
-    loss = sm(lt.astype(float)); print("staged run: index-free loss (named trips + group factors)")
+    # S33 sec 29 (claude-mac): + zone-aggregate stage trips (T_A* stay 0; STGSH holds the share in service), from the run's own
+    # stage record and build (res_loss.py). Before: left out, so the model curve went flat at ~r 79 while aggregates kept tripping.
+    import res_loss; tq, cq = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
+    rq, aq, rows = res_loss.agg_tripped_mw(a.tag, res_loss.build_of(a.tag), tq, cq)
+    lt = lt.astype(float) + np.interp(t, tq, aq, left=0.0)
+    loss = sm(lt); print(f"staged run: index-free loss (named trips + group factors + {len(rows)} tripping zone aggregates)")
 print(f"{len(amap)} of {len(inst)} RES instances mapped; RES at 12:32:00 {Ptot[k0]:.0f} MW")
 # ---- frequency
 ins = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")}); F = np.array([c[i + ":Wspd"] for i in ins]) / (2 * np.pi)

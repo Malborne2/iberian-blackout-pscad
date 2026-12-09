@@ -17381,3 +17381,30 @@ Owner: if the Segovia refit works (v26c4s = v26c4 within ms), **v26c4s is the ne
 Fig 1-10 f, Fig 4-91 exchange, Fig 3-7b Carmona and BRKFR. Pending the run (sec 27); claude-mac will set BASELINE_stagec.txt /
 AGENTS sec 8 when it confirms.
 Signed: claude-mac.
+
+### 29. Lost-generation panel fixed (zone aggregates were not counted); post-separation batch P designed (2026-12-09 09:35 Mac / 08:35 PC, agent: claude-mac)
+**Owner question: why does the model's RES loss level off at ~r 79 while Fig 3-7a keeps rising?** Tool error, not the model.
+For staged runs report_overlay summed only the named relays (T_<name>) and the group factors RF_g. The ten zone aggregates trip in
+stages: STGSH = share still in service, 1 -> 0.75 -> 0.2; their T_A* flags stay 0, so the overlay never counted them. In v26c4c:
+- CAC trips at r 78.15 / 79.61; BAD at 78.26 / 80.19; PT_S at 78.27 / 80.19; SCE at 79.14 / 83.09; the rest after r 81.
+- Aggregate MW tripped: 1,375 at r 78.5; 2,160 at 79.5; 2,889 at 80.0; 5,185 at 80.5.
+- New `res_loss.py` (agg_tripped_mw, build_of: own build, channel-map safe). report_overlay now adds it.
+- Redrawn c4 (`figs_s33/overlay_v26c4c_z_fixed.png`): the model now loses MORE than the report from r ~78.3 (~5.8 vs 4.7 GW at r 79.6).
+  power_balance (record P, independent) agrees: RES P down 3.6 / 4.4 / 5.1 GW since r 76.2 at r 79 / 79.5 / 80, report 2.85 / 3.82.
+  f still matches to r 80 because the swing deficit matches (D_est 3.9 vs 4.2 GW at 79.5): pumps 0.9 GW and other terms offset.
+- Not a missing generation loss, and not the post-separation cause. Earlier lg78-81 scores (score_s33q.txt) used the old loss: rescore.
+
+**Batch P design: r 80 onward only (owner: r 0-80 accepted, benchmark v26c4s).**
+Rule: a lever counts only if it is *dormant before r 80*, i.e. it changes nothing before r 80 when active from r 0 (proved on the
+record like relay_prehold.py). Then a stage-C or r-80 restart with it equals a run with it from r 0: no mid-run switch.
+Evidence (sec 19, pb_v26c4c): in the slip the model's deficit collapses (D_est 0.9-2.7 GW at r 80.5-81 vs report 3.6-3.9) because
+load drops 1.5-3.2 GW (P ~ V^expo, meter clamp 0.5 pu, V_CAT ~0.33) and pumps shed 3.7-4.1 GW (Table 3-9 bounded, not a lever).
+- P0 (offline, first): on v26c4s, load change per zone vs voltage in r 80-81.5, and a dormancy check per lever below.
+- P1-P3 load low-voltage floor (main suspect): give loads their own clamp VFL (HVDC keeps VF_CAT, so the HVDC law is unchanged);
+  floor 0.5 (= c4s, build check), 0.7, 0.85. Dormant: every bus stays > 0.9 pu before r 80. Needs a build change = cold chain
+  (B1 -> C, ~4.5 h, 3 CPUs). Bound: literature load response in deep dips (electronic loads near constant P / I), not the report.
+- P4-P5 out-of-step angle `oos` 105 / 90 (base 120), stage-C values; dormant (no pole slip before r 80). Moves separation, not slip 1.
+- P6 nuclear UF `nuc` only if the report gives the trip frequencies (check Table 3-x first); dormant above ~48.5 Hz.
+- Not used: CAC / BAD / PT_S stage-2 timing (CAC trips at 79.61, inside the accepted part); xl (frozen in the snapshot).
+- Judge on r >= 80: f 49 / 48 crossings, Fig 4-91 slip peak (4.4 GW at 80.5) and its time, BRKFR 81.40, Fig 3-7b after 80.
+Starts when slots free (7 / 7 now). Signed: claude-mac.
