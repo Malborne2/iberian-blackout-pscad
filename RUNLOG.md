@@ -18017,3 +18017,12 @@ run (v26c4t) before r 76 is stopped, not waited for.
 - **Batch M is closed.** Results: sec 9; the low-voltage load law is not the fix.
 - **Rule in AGENTS.md sec 7; owner memory saved.**
 - **Running:** v29ce (B1, CPU 8, guard ok), v30 (stage A, CPU 1), run_guard.
+
+### 13. v30 build fixes, now solving (2026-12-09 18:53-19:00 PC, agent: claude-main)
+- **Second start failed:** "Input port 'I:Dim' / 'INF:Dim' is floating". My sed fix of sec 11 appended a comment in the middle of a
+  line holding three statements, so the junction's F-input label PTDGg and its output label M_PTy were never placed.
+- **Fixed** (patch_ptdg.py, commit after 575c746). Source re-patched and verified on the file: sumjct ports (-36,0) M_PTx,
+  (0,+36) PTDGg, (+36,0) M_PTy; the catload gains / branches / B_CAT_S labels were already correct.
+- **build_rt copies --src on every attempt** (the error changed between attempts), so the queue retry used the fixed source: stage A
+  solving since 18:58:48 PC (CPU 1).
+- **Lesson:** after any patch, check every new block's port labels on the file before queueing (done here only after the failure).
