@@ -18079,3 +18079,26 @@ run (v26c4t) before r 76 is stopped, not waited for.
 - **Lesson:** queue_runner runs a job when its dependency job ends with any exit code. Never leave stale lines in a live queue: stop that
   queue and requeue the good lines.
 - **v31 stage A:** pre-release balance OK at t 4.86 s. The split load flow (sec 14) fixes v30a's failure.
+
+### 16. Overnight additions: offline catls sensitivity, relays-held stage C per chain (2026-12-09 22:45-23:00 PC, agent: claude-main)
+- Owner: keep the overnight runs; add other useful runs in the free slots.
+- **Offline sensitivity of the [inf] Catalan load share** (fullnet_swing v26c4tc, r 76.5-82.3, the sec 8 settings `cl=1,hw=4,he=30,xew=15,
+  cegov=15,ptdg=1073,ccl=165,emuv=0.5` + catls; logs_s34/fns_catls_sens.txt):
+
+  | catls | LFDD 49 Hz | France ties | DRS beats | max export CAT-FR |
+  |---|---|---|---|---|
+  | 0 | 80.88 | 81.60 | 80.29 / 80.65 / 81.29 | 919 MW |
+  | 0.15 | 80.80 | 81.51 | 80.27 / 80.62 / 81.21 | 1,038 MW |
+  | 0.25 | 80.77 | 81.47 | 80.27 / 80.60 / 81.18 | 1,189 MW |
+  | 0.40 | 80.75 | 81.51 | 80.27 / 80.60 / 81.19 | 1,407 MW |
+
+  - Most of the effect comes between 0 and 0.15. Above that the share barely matters for times (within 0.05 s).
+  - No PSCAD chains for other shares: they would not discriminate. The 0.25 value still needs its source.
+- **Relays-held stage C (approach B) per new chain** (stagec_s34hold.txt, jobs_s34hold.txt, CPUs 2 / 4 / 5):
+  - v30chx / v31hx / v29cefhx restart from their chain's r 76 snapshot, with the ten named relays held (Vt1 1.5); everything else is
+    the chain's value.
+  - Each job waits in its own command for the snapshot, then runs relay_report_thr.py (-> rrt_<run>.txt) and cascade_events.
+  - Purpose: if a chain's emergent relays leave Table 3-3, their thresholds can be refit on that chain's own path the next day
+    without another overnight run.
+- krt from r 0 is not retried: S33 (v27q) showed early voltage rise and collapse in B2 with every gain. With Granada forced it would
+  still need every relay refit.
