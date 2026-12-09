@@ -18140,7 +18140,7 @@ run (v26c4t) before r 76 is stopped, not waited for.
   - All three are screened in the RMS twin first (it models the AVR / Q-hold; offline fullnet_swing replays excitation and cannot).
     The twin's unstable 0.98 Hz local mode is checked first.
 
-### 18. A sourced replacement candidate for krt: per-plant Q at trip ([FR] sec 3.2.1.3); screens (2026-12-09 23:30-00:15 PC, agent: claude-main)
+### 18. A sourced replacement candidate for krt: per-plant Q at trip ([FR] sec 3.2.1.3); screens (2026-12-09 23:00-23:15 PC, agent: claude-main)
 - **Screening tool choice:**
   - The RMS twin was last aligned with PSCAD at S31 (v8-v10); the current model (c4t values, CE, aggregates) has moved on, so a
     twin screen would first need a full realignment.
@@ -18191,7 +18191,7 @@ run (v26c4t) before r 76 is stopped, not waited for.
   - Judged against v26c4tc (krt 400) and v26s5c (krt 1, no cascade): Table 3-3 relay times, f crossings, BRKFR, Carmona.
   - The best two then run from r 0 (stage A of the v30c / v31 cold chains or of v26g0600).
 
-### 19. RMS twin realignment with the current PSCAD model, part 1 (2026-12-10 00:15-00:50 PC, agent: claude-main)
+### 19. RMS twin realignment with the current PSCAD model, part 1 (2026-12-09 23:15-23:35 PC, agent: claude-main)
 Owner: align the twin with the updated best run so it is ready for calibration tests. The twin had not been run on any
 Catalonia-split case (since S31 sec 116).
 - **Network:** `catsplit_lf.py --net-out catsplit_net.p` (and `--catls 0.25 --net-out catsplit_net_ls25.p`) saves the split network.
