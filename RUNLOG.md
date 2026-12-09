@@ -18139,3 +18139,54 @@ run (v26c4t) before r 76 is stopped, not waited for.
      large. A state trigger with the krt behaviour.
   - All three are screened in the RMS twin first (it models the AVR / Q-hold; offline fullnet_swing replays excitation and cannot).
     The twin's unstable 0.98 Hz local mode is checked first.
+
+### 18. A sourced replacement candidate for krt: per-plant Q at trip ([FR] sec 3.2.1.3); screens (2026-12-09 23:30-00:15 PC, agent: claude-main)
+- **Screening tool choice:**
+  - The RMS twin was last aligned with PSCAD at S31 (v8-v10); the current model (c4t values, CE, aggregates) has moved on, so a
+    twin screen would first need a full realignment.
+  - Batch S (S33 sec 23) already measured the post-76 sensitivity in PSCAD: krt 1 gives no cascade, krt 120 is late.
+  - So the screens are PSCAD restarts at r 55 from c4t's own snapshot (v26g0600b1.snp), about 1.5 h each.
+- **Option 1 (RPCL ~10 s) dropped as a Spanish source:**
+  - The [FR] RPCL / SVR text (notes lines 6575-6600) describes the French scheme (units >= 50 MW in RTE's SVR).
+  - Spanish units follow P.O. 7.4 voltage references with no real-time setpoints ([FR] p.220).
+  - In Kiq terms it would be about x10 on G4 / G5 (Kiq 0.0019, tau ~100 s at Q sensitivity ~5 pu/pu) and x1.4 on G6 / G7
+    (Kiq 0.0146). Batch S already shows that is too weak.
+- **Option 2 (fast constant Q from r 0) rejected:** b2_trace of v27q120 / q400 puts CAR +6 to +12 kV over Fig 1-8 by r 40-50, while
+  the c4 chain is within +2 kV. The drivers are the sourced 0.5 GW RES change, so the slow pre-76 absorption is right.
+- **The report's push:**
+  - [FR] p.220 attributes the rise to RES disconnections (fixed power factor absorption lost) and to conventional units that did
+    not reach Q-reference. It describes no conventional release of absorption.
+  - New iberia_eq/pscad/res_q_at_trip.py (`v26c4tc --work .../v26c4t`): converter P / Q of each named plant 0.2-0.4 s before its
+    trip, model vs [FR] sec 3.2.1.3.
+
+  | plant (event) | model Q/P | [FR] MW / Mvar | [FR] Q/P |
+  |---|---|---|---|
+  | R1 Granada (3) | 0.15 | 355 / 165 | 0.465 |
+  | R2 Badajoz 4a | 0.151 | 582 / 165 | 0.284 |
+  | R3 Badajoz 4b | 0.153 | 145 / 37 | 0.255 |
+  | R4 Badajoz 5b1 | 0.140 | 118 / 22 | 0.186 |
+  | R5 Segovia (5a1 + 5a3) | 0.142 | 116.9 / 38.8 | 0.332 |
+  | R6 Sevilla (5a2) | 0.153 | 550 / 195 | 0.355 |
+  | R7 Badajoz TS3 (5b4) | 0.154 | 71.9 / 16 | 0.223 |
+  | R8 Caceres (5b3) | 0.145 | 37.5 / 7 | 0.187 |
+
+  - Every plant has Kpf -0.15 in the model. The seven trips after r 76 lose 232 Mvar in the model and 481 Mvar in the report:
+    about 250 Mvar of push is missing (plus ~110 Mvar at Granada).
+  - The krt switch releases ~370 Mvar from G4-G7 over r 76-79 (sec 17). krt very likely stands in for this missing per-plant Q.
+  - Note: the model value is converter-side; the [FR] value is at the transmission substation and includes the plants'
+    transformer / collector absorption. Either way the model is short.
+- **Screens** (stagec_s34q.txt, jobs_s34q.txt, CPUs 6-9, started 23:11):
+  - All four: c4t values from r 55, Granada forced r 57.22, restart from v26g0600b1.snp.
+
+  | run | krt | named plants Kpf = [FR] Q/P, South aggregates -0.112 (South total unchanged) | G4-G7 UEL hold at c4t r 75.8 Q [fit] |
+  |---|---|---|---|
+  | v32q1x | 1 (no switch) | yes | no |
+  | v32q2x | 120 | yes | no |
+  | v32q3x | 1 | no | yes |
+  | v32q4x | 1 | yes | yes |
+
+  - New make_stagec keys: `kpf=Sbase:Kpf,..` (RES fixed power factor) and `uel=P0:Uelq:Kuel,..`.
+  - The South aggregates (WAN, BAD, CAC, SCE, GRA; ~9.35 GW) go to -0.112 so the extra ~354 Mvar on the named plants does not
+    change the calibrated South total (Fig 4-2).
+  - Judged against v26c4tc (krt 400) and v26s5c (krt 1, no cascade): Table 3-3 relay times, f crossings, BRKFR, Carmona.
+  - The best two then run from r 0 (stage A of the v30c / v31 cold chains or of v26g0600).
