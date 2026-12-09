@@ -18190,3 +18190,24 @@ run (v26c4t) before r 76 is stopped, not waited for.
     change the calibrated South total (Fig 4-2).
   - Judged against v26c4tc (krt 400) and v26s5c (krt 1, no cascade): Table 3-3 relay times, f crossings, BRKFR, Carmona.
   - The best two then run from r 0 (stage A of the v30c / v31 cold chains or of v26g0600).
+
+### 19. RMS twin realignment with the current PSCAD model, part 1 (2026-12-10 00:15-00:50 PC, agent: claude-main)
+Owner: align the twin with the updated best run so it is ready for calibration tests. The twin had not been run on any
+Catalonia-split case (since S31 sec 116).
+- **Network:** `catsplit_lf.py --net-out catsplit_net.p` (and `--catls 0.25 --net-out catsplit_net_ls25.p`) saves the split network.
+  `rms_replay.py --net <pickle> --blog iberia_eq/pscad/build_v6j12.out` feeds it to case_v2.
+  - case_v2.load_case with net_path matches units by S / P0 and by Ph0 = this network's bus angle (patch_lfstate rule).
+  - G2 / G3 land on CAT-S; E3 VAL / CAT stay apart. All 17 units + 7 pumps carry the case values (Kiq, Kdrp, PSS; G3 PSS 0).
+- **Designs c4t / c4tce** (iberia_eq/rms/c4t_params.json, c4tce_params.json):
+  - = v6j_x16 / v6j_x16ce blocks with NO unit_params, so every unit value comes from the case .pscx.
+  - CE as PSCAD: L_CEW 0.16 + j16 ohm, L_CEE 0.65 + j65 (R_frac 0.01). New add_ce `Tgov_W`: c4t CE-West Tgov 1.0 s, CE-East 8 s.
+- **Unit start:** the replay's stiff start splits P arbitrarily between units on one bus (G4 1,018 MW vs P0 570).
+  New `rms_replay.py --src xd2` (rms_sim option: EMF behind Xd'' at its own P0 / Q0) puts every unit at its P0.
+- **Static check** (new iberia_eq/pscad/twin_static_cmp.py; twin c4tce + xd2 on v29cefx vs PSCAD stage A v29cea at t 11.9):
+  - Bus voltages within 2 kV mean (+1.5), rms 2.6 kV. Morocco terminal / MA are +6 to +8 kV.
+  - Tie flow: twin 361 MW, PSCAD 538.
+  - Cause of the tie gap: PSCAD's stage A still drifts at 12 s (f 49.991 -> 49.973 Hz over 6-12 s, tie 457 -> 538); the twin is
+    flat at 49.995. PSCAD releases the CE machines at Tstart 0.5 s, the Iberian units at 5 s; the twin releases all at 5 s.
+- **Decision:** the twin starts from PSCAD's r 0 state (snapshot record: unit P / Q / V, frequency, tie) instead of copying the
+  cold-start artefacts. Then each segment (r 0-55 drivers, Granada, r 55-76, r 76-84.5 cascade) is validated against the c4t
+  chain.

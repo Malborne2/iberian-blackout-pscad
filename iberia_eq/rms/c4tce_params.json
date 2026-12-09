@@ -1,0 +1,44 @@
+{
+ "_doc": "S34 sec 19 (claude-main): twin of the PSCAD c4t chain. = v6j_x16ce (ce / res / loads / pss blocks) with NO unit_params: every unit value comes from the case .pscx (the design must describe the case). Source design doc: DERIVED by make_v6_params.py {'name': 'v6h_m60_t15', 'ka': 80.0, 'nuc': 'ac1c', 'nonpss': 'ac1c', 'kpss': 20.0, 't1': 0.391, 't2': 0.02, 'kpss_pt': 20.0, 'kpump': -10.0, 'kma': 40.0, 'groups': ['ccgt=20:0.25:0.02', 'ptp=-10:0.2:0.02', 'ma=60:0.262:0.02'], 'uset': ['E1 N embedded NW=KA=2', 'E1 N embe",
+ "res": {
+  "power_control": true,
+  "kpod": 0.0,
+  "TC": 0.02,
+  "TVDF": 0.008,
+  "pref_factor_reset": true,
+  "_src": "TC inf (current-loop closed-loop time), TVDF = module VDF realpole 8 ms"
+ },
+ "loads": {
+  "kpf": 0.0,
+  "kqf": -1.0,
+  "_src": "mirror of the PSCAD R-L loads: P independent of f, Q of L ~ 1/f"
+ },
+ "pss": {
+  "units": [],
+  "Kpss": 0.0,
+  "Tw": 10.0,
+  "T1": 0.365,
+  "T2": 0.05,
+  "T3": 0.365,
+  "T4": 0.05,
+  "_src": "per-unit PSS values are in unit_params (S31)"
+ },
+ "ce": {
+  "X_IW": 16.0,
+  "X_EW": 15.0,
+  "X_inf": 0.0,
+  "H_W": 4.0,
+  "H_E": 30.0,
+  "S_W": 50000.0,
+  "S_E": 50000.0,
+  "Kgov_W": 1.76,
+  "Kgov_E": 13.24,
+  "Tgov": 8.0,
+  "GovLim": 0.06,
+  "P_t": 795.0,
+  "Q_t": 320.0,
+  "_src": "S34 sec 6 (claude-main): CE equivalent calibrated to Bassecourt (Fig 1-10 f_CE) against the measured exchange (Fig 4-91) r 76.5-80.2 with fullnet_swing (RMS 3.3 mHz) and checked in the twin (inter-area 0.200 Hz, Iberia share 0.65); FCR 15 GW/Hz (3,000 MW at 200 mHz, EU SO GL Annex V) shared by KE; KE 200 / 1,500 GWs; X_IW 16 and P_t kept from v6j_x16. Previous: S31 sec 10 refit under the v5 damping set (fit, best of 24-point grid g1); P_t 795 (S31 sec 13, T7: settled tie 500 MW in the RMS twin; scan 500/650/750/850 -> 359/430/478/526 MW)",
+  "R_frac": 0.01
+ },
+ "unit_params": {}
+}

@@ -128,6 +128,14 @@ def load_case(work, net_path=None, blog=None):
         Vl, al = float(m.group(6)), np.radians(float(m.group(7)))        # pairs with equal S, P0 (E1 N / CYL, E3 VAL / CAT) differ in V0, Ph0
         cand = [p for p in sinst if abs(_num(p["Sbase"]) - S) < 1.0 and abs(_num(p["P0"]) - P0) < 1.0
                 and abs(_num(p["V0"]) - Vl) < 2e-4 and abs(_num(p["Ph0"]) - al) < 2e-4]
+        if not cand and net_path:                                    # S34 sec 19: a patched network (Catalonia split, CAT-S load) moved
+            # every V0 / Ph0. Match by S / P0, then by Ph0 = the bus angle of this network's load flow (patch_lfstate.py rule);
+            # the unit's bus is that bus (G2 / G3: CAT -> CAT-S).
+            for p in sinst:
+                if abs(_num(p["Sbase"]) - S) >= 1.0 or abs(_num(p["P0"]) - P0) >= 1.0 or any(u_["prm"] is p for u_ in units): continue
+                hit = [b for b in buses if abs(np.radians(A[b]) - _num(p["Ph0"])) < 2e-4]
+                if bus in hit or (bus == "CAT" and "CAT-S" in hit):
+                    cand = [p]; bus = bus if bus in hit else "CAT-S"; break
         if not cand: raise ValueError(f"no SyncUnit instance for {nm} (S {S}, P0 {P0})")
         units.append(dict(name=nm, kind="unit", bus=bus, prm=cand[0]))
     for m_, bus, mw in _pumps():

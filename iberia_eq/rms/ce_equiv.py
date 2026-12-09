@@ -18,7 +18,7 @@ from case_v2 import SB, VB, ZB
 
 
 def add_ce(C, S_W=100000.0, H_W=4.0, S_E=100000.0, H_E=4.0, X_IW=20.0, X_EW=60.0, Kgov_W=3.0, Kgov_E=3.0, Tgov=5.0,
-           GovLim=0.03, P_t=500.0, Q_t=320.0, R_frac=0.0, X_inf=0.0, inf_at_W=0.0):
+           GovLim=0.03, P_t=500.0, Q_t=320.0, R_frac=0.0, X_inf=0.0, inf_at_W=0.0, Tgov_W=None):
     b = C["buses"]; n = len(b); iFR = C["ifr"]
     Y = np.zeros((n + 2, n + 2), complex); Y[:n, :n] = C["Y"]
     sh = np.zeros(n + 2, complex); sh[:n] = C["shunt"]
@@ -36,7 +36,7 @@ def add_ce(C, S_W=100000.0, H_W=4.0, S_E=100000.0, H_E=4.0, X_IW=20.0, X_EW=60.0
     base = dict(Ra=0.002, Td01=4.3, Td02=0.032, Tq01=0.85, Tq02=0.05, Xd=1.79, Xd1=0.169, Xd2=0.135, Xq=1.71, Xq1=0.228, Xq2=0.2,
                 KA=80.0, KF=0.03, TF=1.0, XC=0.0, Kdrp=0.0, Kiq=0.0, Pmec=0.0, Tgov=Tgov, GovLim=GovLim, kind="ce")
     C["units"].append(dict(base, name="CE-West", bus="CEW", ib=iW, S=S_W, H=H_W, P0=SW.real, Q0=SW.imag, V0=abs(VW),
-                           Ph0=np.angle(VW), Kgov=Kgov_W))
+                           Ph0=np.angle(VW), Kgov=Kgov_W, Tgov=Tgov if Tgov_W is None else Tgov_W))   # S34 sec 19: PSCAD c4t CE-West Tgov 1.0
     C["units"].append(dict(base, name="CE-East", bus="CEE", ib=iE, S=S_E, H=H_E, P0=0.0, Q0=0.0, V0=abs(VE),
                            Ph0=np.angle(VE), Kgov=Kgov_E))
     if X_inf > 0:                                                    # rest of CE: stiff 50 Hz source behind X_inf at CE-East

@@ -24,7 +24,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from case_v2 import load_case
 from rms_sim import Sim
 
-ap = argparse.ArgumentParser(); ap.add_argument("work"); ap.add_argument("--design", default="v4"); ap.add_argument("--kqf", type=float, default=0.0)
+ap = argparse.ArgumentParser(); ap.add_argument("work"); ap.add_argument("--design", default="v4")
+ap.add_argument("--net", help="S34 sec 19: pandapower net of the case (e.g. iberia_eq/pscad/catsplit_net.p for the Catalonia-split cases); default cal_s29 base")
+ap.add_argument("--src", default="stiff", choices=("stiff", "xd2"), help="S34 sec 19: unit start as rms_sim (xd2 = EMF behind Xd'' at the load-flow current: each unit at its own P0 / Q0)")
+ap.add_argument("--blog", help="S34 sec 19: build_v2 log of the root build (e.g. iberia_eq/pscad/build_v6j12.out); default build_<work tag>.out"); ap.add_argument("--kqf", type=float, default=0.0)
 ap.add_argument("--kpod", type=float, default=0.4); ap.add_argument("--tend", type=float, default=35.5); ap.add_argument("--t0", type=float, default=20.0)
 ap.add_argument("--tw", type=float, default=5.0); ap.add_argument("--ramp", type=float, default=270.0); ap.add_argument("--ramp-end", type=float, default=57.0)
 ap.add_argument("--dg", type=float, default=0.0); ap.add_argument("--e2scale", type=float, default=1.0)
@@ -94,7 +97,7 @@ for e in a.extra:
     g, r, mw = e.split(":"); E2.setdefault(g, []).append((float(r), float(mw)))
 
 from design import apply_design_case, apply_design
-C = load_case(a.work); apply_design_case(C, a.design)
+C = load_case(a.work, net_path=a.net, blog=a.blog); apply_design_case(C, a.design)
 for sp_ in a.split:                                             # S31 sec 65: split a bus; new bus V from the moved plants' load-flow injection
     nb_, par_, x_, pl_ = sp_.split(":"); n_ = len(C["buses"]); y_ = 1.0 / (1j * float(x_) / (400.0 ** 2 / 100.0)); ip_ = C["ix"][par_]
     Yn = np.zeros((n_ + 1, n_ + 1), complex); Yn[:n_, :n_] = C["Y"]; Yn[ip_, ip_] += y_; Yn[n_, n_] += y_; Yn[ip_, n_] -= y_; Yn[n_, ip_] -= y_
@@ -133,7 +136,7 @@ if a.load_beta > 0:                                             # keep Q at the 
     for e_ in C["expl"]:
         if e_["be"] > 0 and not e_["name"].endswith("MA"):
             e_["Q"] = e_["Q"] * C["Vlf"][C["buses"][e_["bus"]]] ** (e_["be"] - a.load_beta); e_["be"] = a.load_beta
-sm = Sim(C, a.dt); sm.TQH = a.qhold_t; sm.dt_quiet = float(a.dt_quiet.split(":")[0]) if a.dt_quiet else None; sm.tq = (MT(float(a.dt_quiet.split(":")[1])), MT(float(a.dt_quiet.split(":")[2]))) if a.dt_quiet else (0, 0); sm.UELQ = None if not a.uel else np.where(np.array([u["name"][:1] in ("G", "E") for u in C["units"]]) | (len(a.uel.split(":")) < 3), float(a.uel.split(":")[0]), -99.0); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
+sm = Sim(C, a.dt, src=a.src); sm.TQH = a.qhold_t; sm.dt_quiet = float(a.dt_quiet.split(":")[0]) if a.dt_quiet else None; sm.tq = (MT(float(a.dt_quiet.split(":")[1])), MT(float(a.dt_quiet.split(":")[2]))) if a.dt_quiet else (0, 0); sm.UELQ = None if not a.uel else np.where(np.array([u["name"][:1] in ("G", "E") for u in C["units"]]) | (len(a.uel.split(":")) < 3), float(a.uel.split(":")[0]), -99.0); sm.KUEL = float(a.uel.split(":")[1]) if a.uel else 0.0; sm.rK = sm.rK * a.kpf_scale; sm.KPOD = a.kpod; sm.LOAD_KQF = a.kqf; apply_design(sm, a.design)
 mw = np.array([r["mw"] for r in C["res"]]); PG = {g: mw[sm.rgrp == g].sum() for g in ("N", "S", "O")}; PALL = mw.sum()
 print(f"RES groups MW {', '.join(f'{g} {v:.0f}' for g, v in PG.items())}; ramp {a.ramp} MW over {a.ramp_end} s; E2 x {a.e2scale}; dg {a.dg} MW at r = 0")
 DRV = None
@@ -176,7 +179,7 @@ sm.iref = iref
 # rising (T 0.05 s) across V_ref + dv0 .. dv1 kV; zone load factor 1 + PV_MW / P_load * fraction (lost PV = more net load)
 import re as _re
 PV = {}
-blog = open(os.path.join(HERE, "..", "pscad", f"build_{os.path.basename(a.work.rstrip(chr(92) + '/'))}.out"), encoding="utf-8", errors="replace").read()
+blog = open(a.blog or os.path.join(HERE, "..", "pscad", f"build_{os.path.basename(a.work.rstrip(chr(92) + '/'))}.out"), encoding="utf-8", errors="replace").read()
 for m_ in _re.finditer(r"rooftop PV (\S+)\s*: load\s+([\d.]+) MW, trips\s+([\d.]+) MW", blog): PV[m_.group(1)] = (float(m_.group(2)), float(m_.group(3)))
 bix = {b: i for i, b in enumerate(C["buses"])}
 pvb = {b: [k for k, e in enumerate(sm.E) if e["bus"] == bix[b] and not e["name"].startswith("HVDC")] for b in PV if b in bix}
