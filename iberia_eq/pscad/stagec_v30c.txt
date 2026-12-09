@@ -1,0 +1,3 @@
+# S34 sec 14 (claude-main): v30 rebuilt with the split load flow (catsplit_lf.py --catls 0.25, patch_lfstate.py). Values from r 0 (make_stagec
+# --from b1 --through): the v26c4t stage-C values, the CCGT step (dormant until r 80.1), Granada forced at the report time r 57.22 (graf).
+v30cx | agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.9 agg3=35.68:0.5 pss=1692:0 rvt=170:1.1040,611.11:1.0883,171.11:1.1073,120:1.1355,131.11:1.1179,161.11:1.0952,646.67:1.0885,588.89:1.1019,87.22:1.1201,130:1.0531 rtt=170:0.70,611.11:1.10,171.11:1.10,120:0.30,131.11:0.60,161.11:0.30,646.67:0.42,588.89:1.16,87.22:0.30,130:0.111 trip=330/-0.1811@80.1 graf=57.22

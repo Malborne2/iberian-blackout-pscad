@@ -12,6 +12,7 @@ import argparse, csv, os, copy, json
 import pandapower as pp
 HERE = os.path.dirname(os.path.abspath(__file__)); IEQ = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--fit", default=os.path.join(IEQ, "corridor_x_fit_open_cs.csv"))
+ap.add_argument("--catls", type=float, default=0.0, help="S34 sec 14: share of the CAT bus load moved to CAT-S (patch_catload.py --f; offline key catls)")
 ap.add_argument("--out", default="catsplit_lf.json", help="sec 116: output file name (in iberia_eq/pscad); default the reference state"); a = ap.parse_args()
 X = {tuple(sorted((r["zone_a"], r["zone_b"]))): float(r["x_fit_ohm"]) for r in csv.DictReader(open(a.fit, encoding="utf-8"))}
 net0 = pp.from_pickle(os.path.join(IEQ, "cal_s29", "base_vk3_net.p")); pp.runpp(net0)
@@ -30,6 +31,11 @@ r_x = net.line.at[ara, "r_ohm_per_km"] / net.line.at[ara, "x_ohm_per_km"]
 for nm, fb, tb in (("CAT-CAT-S", BI["CAT"], cs), ("ARA-CAT", BI["ARA"], BI["CAT"])):
     x = X[tuple(sorted((net.bus.name[fb], net.bus.name[tb])))]
     pp.create_line_from_parameters(net, fb, tb, length_km=1.0, r_ohm_per_km=r_x * x, x_ohm_per_km=x, c_nf_per_km=0.0, max_i_ka=10.0, name=nm)
+if a.catls:                                                     # S34 sec 14: same P / Q share of every CAT load on CAT-S
+    for i, ld in net.load[(net.load.bus == BI["CAT"]) & (net.load.name == "Load CAT")].iterrows():   # the zone load only (VLoad_CAT); not HVDC / pump
+        pp.create_load(net, cs, p_mw=ld.p_mw * a.catls, q_mvar=ld.q_mvar * a.catls, name=f"{ld['name']} CAT-S")
+        print(f"load {ld['name']}: {ld.p_mw:.0f} MW / {ld.q_mvar:.0f} Mvar, {a.catls:g} of it moved to CAT-S")
+        net.load.at[i, "p_mw"] *= 1 - a.catls; net.load.at[i, "q_mvar"] *= 1 - a.catls
 pp.runpp(net)
 out = {}
 print(f"{'bus':22s} {'V0':>7s} {'ang0':>7s} {'V':>7s} {'ang':>7s} {'dang':>6s}")

@@ -7,6 +7,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   nuc=G2:G1:G3      nuclear under-frequency [Hz] (P0 1045 / 660 / 1692 = G2 / G1 / G3 in the twin)
   oos=deg           out-of-step angle (live compare X, base 120)
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
+  graf=r            Granada forced at report time r (Tforce 12 + r, relay parked; S34 sec 14). Use instead of gra
   rtt=Sbase:s,..    named-relay stage-1 delays (S32 sec 17, relay_offline_thr.py --delay)
   rvt=Sbase:pu,..   named-relay stage-1 thresholds (sec 122: report trip times, relay_report_thr.py)
   drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
@@ -68,6 +69,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "rtt" in P:                                              # S32 sec 17 (claude-mac): named-relay stage-1 delays Sbase:s
         for sv in P["rtt"].split(","):
             sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Tt1={float(v_):g}")
+    if "graf" in P: sets.append(f"RES_Plant|Sbase=394.44|Tforce={12.0 + float(P['graf']):.3f},Vt1=1.5")   # S34 sec 14: Granada forced at r, relay parked
     if "gra" in P: sets.append(f"RES_Plant|Sbase=394.44|Vt1={float(P['gra']) / 400:.4f}")   # sec 93: Granada relay threshold [kV]
     if "xl" in P:                                               # sec 112: scale R / L (positive and zero sequence) of named pi sections
         bx = open(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), a.base, "v2.pscx"), encoding="utf-8").read()
