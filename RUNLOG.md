@@ -18280,3 +18280,28 @@ Catalonia-split case (since S31 sec 116).
     +1.1 deg (Morocco +2.1, CAT-S +1.6). The south and CAT are 3-6 kV low, the north 1-3 kV.
   - The flows match. The remaining offset is a Q balance of a few hundred Mvar. Good enough to start the dynamic segments; the
     southern offset stays an open item (sec 21 next 1).
+
+### 22. RMS twin realignment, part 4: the pre-event rise r 0-55 (2026-12-10 00:00-00:10 PC, agent: claude-main)
+- **Twin command (the c4t chain's B1 equivalent; 3 min for r 0-55):**
+  `python iberia_eq/rms/rms_replay.py C:/PSCAD_work/claude-main/v26c4t --net ../pscad/catsplit_net.p --blog ../pscad/build_v6j12.out
+  --design c4t --src xd2 --vref lf --tap CAR:WAN:0.3:9.0:0.9:0.343 --split BAD-TS2:BAD:14:R3_Badajoz4b BAD-TS3:BAD:14:R7_BadajozTS3
+  --t0 12 --tw 1 --tend 67 --drv-shape fig3-5:52.5 --ramp 521.9 --dg 456 --e2scale 0 --pv on --pv-dv 9 21 --rly-dv R1_Granada=200
+  --out ../pscad/twin_s34/tw_b1_c4t.npz`
+  - Drivers as build_rt / patch_drvshape: (ramp + dg) x the Fig 3-5 shape to r 52.5, pro rata on all RES. Unit gains from the case.
+- **vs the c4t chain's B1** (new iberia_eq/pscad/twin_dyn_cmp.py, fundamental phasors, 1 s means):
+
+  | r | CAR twin / PSCAD | WAN | SCE | CAT | MAD | f twin / PSCAD |
+  |---|---|---|---|---|---|---|
+  | 2 | 407.4 / 409.6 | -2 | -3 | -5 | -0 | 50.000 / 49.990 |
+  | 20 | 408.7 / 411.5 | -3 | -4 | -6 | -1 | 49.995 / 49.986 |
+  | 40 | 414.7 / 417.1 | -3 | -3 | -5 | -0 | 49.977 / 49.968 |
+  | 54 | 420.0 / 420.9 | -1 | -2 | -5 | +1 | 49.968 / 49.963 |
+
+  - The twin reproduces the rise: CAR +12.6 kV over r 2-54 vs +11.3 in PSCAD. The offset shrinks from -3 to -1 kV; the north is
+    within 1 kV; the frequency decline matches to ~0.01 Hz.
+  - CAT stays -5 to -6 kV (open item: CAT load / HVDC Q / CSH_CAT).
+- **Next:**
+  1. r 55-84.5 with the c4t stage-C settings: Granada forced 57.22, named relays rvt / rtt, zone aggregates (3 stages), krt 400
+     ramp 2.34 from r 76, nuclear UF, DRS, HVDC block 83.96.
+  2. First with the record's trip times forced (`--rtimes`), to validate the network response, then emergent.
+  3. Then the twin can screen the krt alternatives (sec 18) at 3-5 min per run.
