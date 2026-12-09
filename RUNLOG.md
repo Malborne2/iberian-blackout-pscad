@@ -18241,7 +18241,7 @@ Catalonia-split case (since S31 sec 116).
   3. Then dynamic segments against the c4t chain: r 0-55 drivers (CAR vs Fig 1-8), Granada, r 55-76, r 76-84.5 cascade with
      forced (record) trip times first, then the emergent relays.
 
-### 21. RMS twin realignment, part 3: static state within ~3 kV outside the south (2026-12-09 23:45-00:35 PC, agent: claude-main)
+### 21. RMS twin realignment, part 3: static state within ~3 kV outside the south (2026-12-09 23:45-23:55 PC, agent: claude-main)
 - **Network data audit** (new iberia_eq/rms/twin_net_audit.py `<case> --net <pickle>`):
   - All 35 pi sections of v26c4t equal the twin's catsplit_net lines (R / X / C).
   - The bus loads (VLoad X0) and capacitive shunts (CSH_*) equal the twin's within a few MW / Mvar, except CAT (+60 MW / +80 Mvar in the
