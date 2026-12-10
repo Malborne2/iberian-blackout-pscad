@@ -18700,3 +18700,58 @@ Catalonia-split case (since S31 sec 116).
   mechanism: krt's voltage rise also raises the voltage-dependent load (P ~ V^0.8), which deepens the deficit. Without it the deficit
   builds more slowly.
   - The krt 60 bracket (sec 38 C) and power_balance on k1 vs k2 will separate the voltage-driven load from the trip-driven deficit.
+
+### 40. Granada emergent in the twin: a Granada TS bus + the sourced relay (2026-12-10 21:00-21:40 log clock, agent: claude-main)
+- **Target:** new iberia_eq/rms/digitise_fig4_10.py -> data/targets_fig4-10.csv (19 SCADA points of [FR] Fig 4-10, p.225; read
+  ~0.4 kV below the printed labels, label-centre calibration). Report: 399.2 kV at r -4, 400.2 at r 12, 404.3 at r 32, 417.3 at r 56
+  (+18 kV, back-loaded).
+- **Model vs target** (new fig_granada_path.py, figs_s34/granada_path_t1 / t2):
+  - The model's GRA is a zone hub: c4t 412.4 kV at r 12, 423.7 at r 56 (+11.3), 8-12 kV high and too flat.
+  - The real "400 kV TS1 Granada" is one collector substation whose plants absorb 165 Mvar (Q/P 0.46).
+  - The other zones already have TS buses (BAD-TS, WAN-TS); Granada has none.
+- **Twin, Granada TS bus** (`--split GRA-TS:GRA:X:R1_Granada --res-kpf R1_Granada=-0.465`, i.e. the sourced Q at trip):
+  - 15-20 ohm tracks Fig 4-10 within ~1 kV over r 0-50.
+  - The sourced relay is put on the TS bus: [FR] 3.2.1.3.1, 242 kV (1.10 pu) on the 220 kV side, no delay = 417.9 kV at 400 kV at the
+    trip instant. Twin options GRA_ABS / GRA_FORCE in tw_c4t.sh. The twin's zero-delay timer trips at once, so 10 ms is used.
+  - Emergent trips: 10 ohm r 55.03, **11 ohm r 56.83**, 13 ohm r 59.87, 15 ohm r 61.94 (report 57.14).
+    11 ohm = report time -0.3 s, with the r 0-30 level ~+4 kV over the target (the last-25 s slope is still short).
+  - figs_s34/granada_emergent.png.
+- **For PSCAD (next cold chain):** a GRA-TS node (new nodelabel + pi section ~11 ohm, R1_Granada moved, +3 nodes), R1 Kpf -0.465, the
+  relay on the TS bus at 417.9 kV, MeasSide 0, Tt1 ~0, no Tforce. X is [fit] (the substation's network is not in the report).
+
+### 41. Step 2: krt replacement screens in the twin (2026-12-10 21:15-21:45 log clock, agent: claude-main)
+- **Twin vs PSCAD on krt** (figs_s34/twin_vs_pscad_krt_f.png, forced named trips at report times, per-plant Q):
+  - The twin shows the direction (krt deepens the fall) but overstates it. Twin krt 1 falls like PSCAD krt 120; twin krt 400 reaches
+    49.0 Hz by r 79.7.
+  - So the twin is used for the voltage side (r 76-78.5); frequency verdicts come from PSCAD.
+- **Dead-band Q-hold** (new rms_sim QDB / KDB, two-slope `dDVR = Kiq e + Kiq KDB dz(e, QDB)`): rejected.
+  - Twin max |e| on G4 / G5 / G6 / G7: r 57-76 0.138 / 0.185 / 0.266 / 0.211 pu; r 76-77 0.152 / 0.204 / 0.296 / 0.234.
+  - The error grows smoothly with no jump at the cascade, so any band is a knife-edge time switch (the q3 UEL failure again).
+- **Constant faster Q-hold on G4-G7 from r 0, no switch** (Kiq x5 / x10 / x20, forced named trips; figs_s34/twin_qhold_screen.png):
+  - Carmona r 0-57 unchanged; r 58-70 +3-5 kV above Fig 1-8.
+  - Relay voltage rise at the report trip times vs the report: no-switch leaves Segovia -23, Cuenca -16, Malaga -9 kV.
+    x5-x10 lift the remote relays toward the report but overshoot the Badajoz zone (+8 to +20).
+  - Frequency: x10-x20 like krt 400 up to r 80.
+  - Earlier failures (twin t5 / t6, v27q) used thresholds fitted on the krt-400 path; with approach B this objection goes. Candidate
+    for a PSCAD chain: Q-hold x5-x10 from r 0, approach-B relays, then check the fitted thresholds against the report (sec 38 A).
+
+### 42. Step 3: the missing island deficit is the late Table 3-1 losses (2026-12-10 21:20-21:50 log clock, agent: claude-main)
+- **Offline replay on v33k2exc** (fullnet_swing --from 76.5, cl=1; dumps/s34b_*, logs_s34/fns_s34b_deficit*.txt,
+  figs_s34/offline_late_losses.png):
+
+  | variant | f<49 | f<48.5 | f<48 | France ties |
+  |---|---|---|---|---|
+  | report | 80.62 | 81.35 | 82.02 | 81.40 |
+  | base (k2) | 81.74 | - | - | 81.63 (record 81.65) |
+  | b1 + CCGT 165 @80.1 + PT DG 1,073 @81.0 | 81.35 | 82.23 | - | 81.53 |
+  | b2 b1 + late Table 3-1 losses 2.2 GW spread r 80.0-81.5 | 80.68 | 81.55 | - | 81.38 |
+  | b3 b1 + the same over r 80.0-80.5 | 80.55 | 81.32 | 82.22 | 81.27 |
+  | b5 b3 + catls 0.25 | 80.40 | 81.28 | - | 81.22 |
+
+  - The replay's absolute times are ~0.4-0.9 s off the record here (base f<49 81.74 vs record 80.87); the shifts are what count.
+  - The late unnamed Table 3-1 losses (r 80.02-81.50, 2,198 MW incl. the CCGT; built x0 in every k6 chain because the zone aggregates
+    "stand in" for them) are the missing deficit. With them the frequency follows the report's sharp drop and the 48 Hz fall.
+- **PSCAD test from the r 76 snapshots** (values only):
+  - New patch_unscale.py (sets the UN<j> gains of losses at r >= r0 to -uscale MW / P_S).
+  - stage_variant `PATCH|script|args` hook; make_stagec key `unlate=s@r0`; snap_gate accepts the patch.
+  - Runs (jobs_s34L.txt, CPUs 2-4): v33k1L (k1 = no krt + losses), v33k2L60 / v33k2L120 (krt 60 / 120 + losses), uscale 1.5 (as S31).

@@ -54,6 +54,8 @@ class Sim:
         s.S, s.H, s.P0, s.Q0, s.V0, s.Ph0 = g("S"), g("H"), g("P0") / g("S"), g("Q0") / g("S"), g("V0"), g("Ph0")
         s.Pmec, s.Kgov, s.Tgov, s.GovLim = g("Pmec"), g("Kgov"), g("Tgov"), g("GovLim")
         s.KA, s.KF, s.TF, s.XC, s.Kdrp, s.Kiq = g("KA"), g("KF"), g("TF"), g("XC"), g("Kdrp"), g("Kiq")
+        gd = lambda k, d: np.array([u.get(k, d) for u in U], float)
+        s.QDB, s.KDB = gd("QDB", 9.0), gd("KDB", 0.0)   # S34b sec 41: Q-hold dead band (pu of S) and extra gain beyond it (off by default)
         s.Xd, s.Xd1, s.Xd2, s.Xq, s.Xq1, s.Xq2, s.Ra = g("Xd"), g("Xd1"), g("Xd2"), g("Xq"), g("Xq1"), g("Xq2"), g("Ra")
         s.Td01, s.Td02, s.Tq01, s.Tq02 = g("Td01"), g("Td02"), g("Tq01"), g("Tq02")
         if C.get("nq1"): s.Xq1 = s.Xq.copy()                                   # S31 sec 19: PSCAD Nqaxw 1 (one q damper) = 5th order
@@ -267,7 +269,7 @@ class Sim:
             dx["w"] = (Tm - Te / x["w"]) / (2 * s.H)
             dx["d"] = WB * (x["w"] - 1)
             e = (s.QH - Q) - s.Kdrp * (np.abs(Vt) - s.VH)
-            dv = s.Kiq * e
+            dv = s.Kiq * e + s.Kiq * s.KDB * np.sign(e) * np.maximum(np.abs(e) - s.QDB, 0.0)   # S34b sec 41: two-slope Q-hold
             dx["DVR"] = np.where((x["DVR"] >= 0.15) & (dv > 0) | (x["DVR"] <= -0.15) & (dv < 0), 0.0, dv)
             if t < getattr(s, "TQH", 0.0): dx["DVR"] = 0.0 * dv                     # S31 sec 67: Q-hold released at TQH
         g_ = (s.Kgov * (1 - x["w"]) - x["DPG"]) / s.Tgov
