@@ -1,0 +1,21 @@
+21:53:35 queue iberia_eq/pscad/jobs_s34s14.txt: 9 jobs, 7 slots, cpus 0,1,2
+21:53:35 start P30
+21:53:35 start P31
+21:53:36 start X29 cpu 0
+21:53:56 end   P30 exit 0 (0 min)
+21:53:56 end   P31 exit 0 (0 min)
+21:53:56 start A30 cpu 1
+21:53:56 start A31 cpu 2
+21:54:16 end   A31 exit 1 (0 min)
+21:54:16 retry A31 (1/3) in 5 min: failed within 150 s (refused solver?)
+21:59:31 start A31 cpu 2
+21:59:51 end   A31 exit 1 (0 min)
+21:59:51 retry A31 (2/3) in 5 min: failed within 150 s (refused solver?)
+22:04:55 start A31 cpu 2
+22:05:15 end   A31 exit 1 (0 min)
+22:05:15 retry A31 (3/3) in 5 min: failed within 150 s (refused solver?)
+22:10:19 start A31 cpu 2
+22:10:39 end   A31 exit 1 (0 min)
+22:10:40 start B31 cpu 2
+22:11:00 end   B31 exit 1 (0 min)
+22:11:00 retry B31 (1/3) in 5 min: failed within 150 s (refused solver?)

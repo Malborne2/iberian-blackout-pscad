@@ -1,0 +1,11 @@
+R9_Cadiz       Sb  170.00 Vt1 1.5000 -> 1.1030 (-158.8 kV); trip on record 78.677 (report 78.68, was )
+R6_Sevilla     Sb  611.11 Vt1 1.5000 -> 1.0882 (-164.7 kV); trip on record 78.92 (report 77.78, was )
+R10_Malaga     Sb  171.11 Vt1 1.5000 -> 1.0984 (-160.6 kV); trip on record 78.842 (report 78.846, was )
+R7_BadajozTS3  Sb  120.00 Vt1 1.5000 -> 1.1340 (-146.4 kV); trip on record 78.357 (report 78.36, was )
+R4_Badajoz5b1  Sb  131.11 Vt1 1.5000 -> 1.1165 (-153.4 kV); trip on record 78.377 (report 77.52, was )
+R3_Badajoz4b   Sb  161.11 Vt1 1.5000 -> 1.0970 (-161.2 kV); trip on record 76.819 (report 76.82, was )
+R2_Badajoz4a   Sb  646.67 Vt1 1.5000 -> 1.0851 (-166.0 kV); trip on record 76.891 (report 76.443, was )
+R11_Cuenca     Sb  588.89 Vt1 1.5000 -> 1.0920 (-163.2 kV); trip on record 78.945 (report 78.951, was )
+R8_Caceres     Sb   87.22 Vt1 1.5000 -> 1.1213 (-151.5 kV); trip on record 78.407 (report 78.41, was )
+R5_Segovia     Sb  130.00 Vt1 1.5000 -> 1.0534 (-178.6 kV); trip on record 78.156 (report 77.94, was )
+rvt=170:1.1030,611.11:1.0882,171.11:1.0984,120:1.1340,131.11:1.1165,161.11:1.0970,646.67:1.0851,588.89:1.0920,87.22:1.1213,130:1.0534

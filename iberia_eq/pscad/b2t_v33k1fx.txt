@@ -1,0 +1,42 @@
+v33k1fxb1: r 0.00-55.05
+  r   0.5 f 49.991 PFR     436 RES(sum VD ID pu)  18.70 plants tripped  0 mean STGSH 1.00 | CAR 411.1 kV, Fig 1-8 408.8, diff  +2.3
+  r   2.5 f 49.987 PFR     385 RES(sum VD ID pu)  18.71 plants tripped  0 mean STGSH 1.00 | CAR 410.0 kV, Fig 1-8 410.3, diff  -0.4
+  r   4.5 f 49.992 PFR     322 RES(sum VD ID pu)  17.90 plants tripped  0 mean STGSH 1.00 | CAR 411.5 kV, Fig 1-8 409.5, diff  +2.0
+  r   6.5 f 49.989 PFR     394 RES(sum VD ID pu)  18.15 plants tripped  0 mean STGSH 1.00 | CAR 410.3 kV, Fig 1-8 409.4, diff  +0.9
+  r   8.5 f 49.990 PFR     355 RES(sum VD ID pu)  17.41 plants tripped  0 mean STGSH 1.00 | CAR 410.3 kV, Fig 1-8 409.1, diff  +1.2
+  r  10.5 f 49.991 PFR     354 RES(sum VD ID pu)  18.06 plants tripped  0 mean STGSH 1.00 | CAR 411.7 kV, Fig 1-8 410.4, diff  +1.3
+  r  12.5 f 49.987 PFR     347 RES(sum VD ID pu)  17.90 plants tripped  0 mean STGSH 1.00 | CAR 410.6 kV, Fig 1-8 409.3, diff  +1.3
+  r  14.5 f 49.987 PFR     276 RES(sum VD ID pu)  17.99 plants tripped  0 mean STGSH 1.00 | CAR 411.9 kV, Fig 1-8 409.2, diff  +2.7
+  r  16.5 f 49.987 PFR     297 RES(sum VD ID pu)  17.95 plants tripped  0 mean STGSH 1.00 | CAR 412.1 kV, Fig 1-8 410.2, diff  +1.9
+  r  18.5 f 49.986 PFR     250 RES(sum VD ID pu)  17.90 plants tripped  0 mean STGSH 1.00 | CAR 411.1 kV, Fig 1-8 409.7, diff  +1.4
+  r  20.5 f 49.985 PFR     203 RES(sum VD ID pu)  18.76 plants tripped  0 mean STGSH 1.00 | CAR 412.6 kV, Fig 1-8 411.1, diff  +1.5
+  r  22.5 f 49.983 PFR     170 RES(sum VD ID pu)  18.30 plants tripped  0 mean STGSH 1.00 | CAR 412.4 kV, Fig 1-8 411.2, diff  +1.2
+  r  24.5 f 49.981 PFR      92 RES(sum VD ID pu)  18.55 plants tripped  0 mean STGSH 1.00 | CAR 412.3 kV, Fig 1-8 411.3, diff  +1.0
+  r  26.5 f 49.980 PFR       8 RES(sum VD ID pu)  18.00 plants tripped  0 mean STGSH 1.00 | CAR 413.6 kV, Fig 1-8 412.5, diff  +1.1
+  r  28.5 f 49.977 PFR     -87 RES(sum VD ID pu)  17.53 plants tripped  0 mean STGSH 1.00 | CAR 414.3 kV, Fig 1-8 412.0, diff  +2.2
+  r  30.5 f 49.975 PFR    -137 RES(sum VD ID pu)  17.40 plants tripped  0 mean STGSH 1.00 | CAR 415.4 kV, Fig 1-8 413.7, diff  +1.7
+  r  32.5 f 49.975 PFR    -201 RES(sum VD ID pu)  17.63 plants tripped  0 mean STGSH 1.00 | CAR 415.0 kV, Fig 1-8 413.6, diff  +1.3
+  r  34.5 f 49.973 PFR    -268 RES(sum VD ID pu)  17.93 plants tripped  0 mean STGSH 1.00 | CAR 415.5 kV, Fig 1-8 415.0, diff  +0.5
+  r  36.5 f 49.971 PFR    -321 RES(sum VD ID pu)  17.86 plants tripped  0 mean STGSH 1.00 | CAR 415.8 kV, Fig 1-8 415.5, diff  +0.4
+  r  38.5 f 49.969 PFR    -420 RES(sum VD ID pu)  17.91 plants tripped  0 mean STGSH 1.00 | CAR 417.0 kV, Fig 1-8 415.5, diff  +1.6
+  r  40.5 f 49.968 PFR    -493 RES(sum VD ID pu)  17.04 plants tripped  0 mean STGSH 1.00 | CAR 417.5 kV, Fig 1-8 416.8, diff  +0.7
+  r  42.5 f 49.967 PFR    -528 RES(sum VD ID pu)  16.79 plants tripped  0 mean STGSH 1.00 | CAR 418.2 kV, Fig 1-8 417.9, diff  +0.3
+  r  44.5 f 49.967 PFR    -575 RES(sum VD ID pu)  17.41 plants tripped  0 mean STGSH 1.00 | CAR 418.7 kV, Fig 1-8 418.0, diff  +0.7
+  r  46.5 f 49.967 PFR    -575 RES(sum VD ID pu)  17.63 plants tripped  0 mean STGSH 1.00 | CAR 419.3 kV, Fig 1-8 419.3, diff  +0.0
+  r  48.5 f 49.966 PFR    -599 RES(sum VD ID pu)  17.96 plants tripped  0 mean STGSH 1.00 | CAR 419.4 kV, Fig 1-8 419.0, diff  +0.3
+  r  50.5 f 49.963 PFR    -667 RES(sum VD ID pu)  16.84 plants tripped  0 mean STGSH 1.00 | CAR 419.9 kV, Fig 1-8 420.3, diff  -0.4
+  r  52.5 f 49.962 PFR    -720 RES(sum VD ID pu)  17.28 plants tripped  0 mean STGSH 1.00 | CAR 420.6 kV, Fig 1-8 420.3, diff  +0.3
+  r  54.5 f 49.962 PFR    -753 RES(sum VD ID pu)  17.20 plants tripped  0 mean STGSH 1.00 | CAR 421.6 kV, Fig 1-8 421.6, diff  +0.0
+v33k1fxb: r 55.00-76.05
+  r  55.5 f 49.963 PFR    -772 RES(sum VD ID pu)  18.14 plants tripped  0 mean STGSH 1.00 | CAR 422.1 kV, Fig 1-8 421.5, diff  +0.6
+  r  57.5 f 49.944 PFR    -861 RES(sum VD ID pu)  17.14 plants tripped  1 mean STGSH 0.95 | CAR 425.4 kV, Fig 1-8 422.0, diff  +3.4
+  r  59.5 f 49.946 PFR   -1204 RES(sum VD ID pu)  16.51 plants tripped  1 mean STGSH 0.95 | CAR 426.0 kV, Fig 1-8 425.1, diff  +0.8
+  r  61.5 f 49.943 PFR   -1173 RES(sum VD ID pu)  16.70 plants tripped  1 mean STGSH 0.95 | CAR 424.5 kV, Fig 1-8 424.1, diff  +0.4
+  r  63.5 f 49.949 PFR   -1335 RES(sum VD ID pu)  17.18 plants tripped  1 mean STGSH 0.95 | CAR 426.9 kV, Fig 1-8 425.5, diff  +1.5
+  r  65.5 f 49.950 PFR   -1294 RES(sum VD ID pu)  16.26 plants tripped  1 mean STGSH 0.95 | CAR 426.9 kV, Fig 1-8 425.6, diff  +1.3
+  r  67.5 f 49.948 PFR   -1315 RES(sum VD ID pu)  16.61 plants tripped  1 mean STGSH 0.95 | CAR 426.0 kV, Fig 1-8 426.4, diff  -0.4
+  r  69.5 f 49.950 PFR   -1379 RES(sum VD ID pu)  17.30 plants tripped  1 mean STGSH 0.95 | CAR 428.2 kV, Fig 1-8 425.9, diff  +2.3
+  r  71.5 f 49.948 PFR   -1366 RES(sum VD ID pu)  16.18 plants tripped  1 mean STGSH 0.95 | CAR 428.6 kV, Fig 1-8 426.7, diff  +1.8
+  r  73.5 f 49.948 PFR   -1406 RES(sum VD ID pu)  16.70 plants tripped  1 mean STGSH 0.95 | CAR 428.5 kV, Fig 1-8 426.9, diff  +1.6
+  r  75.5 f 49.948 PFR   -1425 RES(sum VD ID pu)  16.68 plants tripped  1 mean STGSH 0.95 | CAR 429.4 kV, Fig 1-8 427.4, diff  +2.0
+    RES_Plant(0): STGSH steps [57.22], TRIP at [57.22]

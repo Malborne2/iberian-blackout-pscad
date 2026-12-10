@@ -1,0 +1,20 @@
+aggregate pre-event V from build_v25r.log: A1_WAN 412.8, A2_BAD 412.8, A3_CAC 405.4, A4_SCE 416.8, A5_GRA 412.1, A6_CYL 406.1, A7_VAL 413.2, A7b_SE_R12 408.6, A8_PTS 401.2, A9_ARA 410.5
+numerical collapse at t = 78.719 s (ValueError); run ended, series kept
+57.13 relay R1_Granada FORCED at report time 57.12
+60.93 relay R3_Badajoz4b (438.9 > 437.1 kV)
+61.15 relay R2_Badajoz4a (438.3 > 436.0 kV)
+63.22 aggregate A3_CAC stage +35.68 kV: -347 MW (449.7 kV)
+63.27 aggregate A2_BAD stage +35.68 kV: -346 MW (457.1 kV)
+63.27 relay R7_BadajozTS3 (455.6 > 452.0 kV)
+63.29 aggregate A8_PTS stage +35.68 kV: -670 MW (446.2 kV)
+63.30 relay R4_Badajoz5b1 (457.0 > 447.4 kV)
+63.32 relay R5_Segovia (422.5 > 421.8 kV)
+63.34 aggregate A4_SCE stage +35.68 kV: -898 MW (460.3 kV)
+63.37 aggregate A5_GRA stage +35.68 kV: -320 MW (455.6 kV)
+63.55 relay R9_Cadiz (450.6 > 440.1 kV)
+63.56 aggregate A7b_SE_R12 stage +35.68 kV: -337 MW (453.3 kV)
+63.57 relay R8_Caceres (458.1 > 449.3 kV)
+63.79 relay R10_Malaga (458.4 > 443.7 kV)
+63.82 relay R6_Sevilla (452.4 > 436.8 kV)
+63.85 aggregate A1_WAN stage +35.68 kV: -428 MW (454.4 kV)
+64.70 aggregate A8_PTS stage +36 kV: -1475 MW (427.5 kV)

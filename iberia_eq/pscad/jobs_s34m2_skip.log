@@ -1,0 +1,9 @@
+14:20:43 queue iberia_eq/pscad/jobs_s34m2.txt: 5 jobs, 7 slots, cpus 16,18
+14:20:44 skip  R2: dependencies never met ['C:/PSCAD_work/claude-main/v2_runs/v28M3a/v28M3a.snp']
+14:20:44 skip  G4: dependencies never met []
+14:20:44 skip  X4: dependencies never met []
+14:20:44 skip  G5: dependencies never met []
+14:20:44 skip  X5: dependencies never met []
+14:20:44 queue finished
+14:21:15 queue iberia_eq/pscad/jobs_s34m2.txt: 5 jobs, 7 slots, cpus 16,18
+14:21:16 start R2

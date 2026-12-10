@@ -1,0 +1,2 @@
+v28M2xc            f<49.5/49/48  82.31  83.66    -   | CE slip  82.81 | G2/G3 vs G1 max  1069/ 1076 deg -> Catalonia slips
+v28M1xc            f<49.5/49/48  82.17    -      -   | CE slip  82.72 | G2/G3 vs G1 max   769/  793 deg -> Catalonia slips

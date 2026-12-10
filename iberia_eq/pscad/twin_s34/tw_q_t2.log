@@ -1,0 +1,51 @@
+split: BAD-TS2 behind 14 ohm from BAD with R3_Badajoz4b: V 411.6 kV (412.3 at BAD)
+split: BAD-TS3 behind 14 ohm from BAD with R7_BadajozTS3: V 411.8 kV (412.3 at BAD)
+tap: CAR behind 0.90+j9.00 ohm, C 0.343 uF from WAN: 0.30 of 1 load(s) = 483 MW / 108 Mvar; V 409.6 kV (413.2 at WAN)
+RES groups MW N 2622, S 12943, O 5025; ramp 521.9 MW over 57.0 s; E2 x 0.0; dg 456.0 MW at r = 0
+driver shape from Fig 3-5: export 4182 -> 3311 MW by r 52.5; share at r 10/20/30/40/50: 0.07 / 0.16 / 0.53 / 0.85 / 0.92
+rooftop PV: on, 667 MW on 13 buses, band +9..+21 kV
+aggregate pre-event V from build_v25r.log: A1_WAN 412.8, A2_BAD 412.8, A3_CAC 405.4, A4_SCE 416.8, A5_GRA 412.1, A6_CYL 406.1, A7_VAL 413.2, A7b_SE_R12 408.6, A8_PTS 401.2, A9_ARA 410.5
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+event at 95.960 s: hvdc off 
+C:\PSCAD_work\claude-main\repo\iberia_eq\rms\rms_sim.py:168: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 96.312 s (ValueError); run ended, series kept
+   69.130 s (r  57.13 s): relay R1_Granada FORCED at report time 57.12
+   88.000 s (r  76.00 s): Kiq x 120 ramped over 2.34 s from r 76
+   88.780 s (r  76.78 s): relay R3_Badajoz4b (437.6 > 437.1 kV)
+   89.240 s (r  77.24 s): relay R2_Badajoz4a (438.4 > 436.0 kV)
+   89.950 s (r  77.95 s): aggregate A3_CAC stage +35.68 kV: -347 MW (445.6 kV)
+   89.970 s (r  77.97 s): aggregate A8_PTS stage +35.68 kV: -670 MW (440.1 kV)
+   89.980 s (r  77.98 s): aggregate A2_BAD stage +35.68 kV: -346 MW (451.0 kV)
+   90.050 s (r  78.05 s): relay R4_Badajoz5b1 (452.0 > 447.4 kV)
+   90.080 s (r  78.08 s): aggregate A4_SCE stage +35.68 kV: -898 MW (454.4 kV)
+   90.180 s (r  78.18 s): relay R5_Segovia (423.3 > 421.8 kV)
+   90.370 s (r  78.37 s): pump M3 (49.8 Hz)
+   90.370 s (r  78.37 s): LFDD PT 49.8 Hz -0.055
+   90.420 s (r  78.42 s): relay R7_BadajozTS3 (461.2 > 452.0 kV)
+   90.420 s (r  78.42 s): relay R6_Sevilla (447.0 > 436.8 kV)
+   90.460 s (r  78.46 s): relay R8_Caceres (460.9 > 449.3 kV)
+   90.550 s (r  78.55 s): relay R10_Malaga (459.6 > 443.7 kV)
+   90.580 s (r  78.58 s): aggregate A5_GRA stage +35.68 kV: -320 MW (462.7 kV)
+   90.640 s (r  78.64 s): aggregate A7b_SE_R12 stage +35.68 kV: -337 MW (456.5 kV)
+   90.750 s (r  78.75 s): pump M4 (49.7 Hz)
+   90.820 s (r  78.82 s): relay R9_Cadiz (456.1 > 440.1 kV)
+   90.830 s (r  78.83 s): aggregate A7_VAL stage +35.68 kV: -454 MW (450.5 kV)
+   90.900 s (r  78.90 s): aggregate A1_WAN stage +35.68 kV: -428 MW (456.7 kV)
+   91.080 s (r  79.08 s): pump M5 (49.6 Hz)
+   91.360 s (r  79.36 s): aggregate A3_CAC stage +36 kV: -763 MW (450.1 kV)
+   91.380 s (r  79.38 s): aggregate A8_PTS stage +36 kV: -1475 MW (451.0 kV)
+   91.400 s (r  79.40 s): aggregate A2_BAD stage +36 kV: -761 MW (453.1 kV)
+   91.500 s (r  79.50 s): aggregate A4_SCE stage +36 kV: -1975 MW (442.9 kV)
+   91.570 s (r  79.57 s): pump M1 (49.5 Hz)
+   91.570 s (r  79.57 s): pump M2 (49.5 Hz)
+   91.570 s (r  79.57 s): pump M6 (49.5 Hz)
+   91.570 s (r  79.57 s): LFDD PT 49.5 Hz -0.098
+   91.610 s (r  79.61 s): Morocco tie open (49.4 Hz): branch MA-B - MA opened, Morocco runs as its own island
+   91.910 s (r  79.91 s): pump M7 (49.3 Hz)
+   91.910 s (r  79.91 s): LFDD ES 49.3 Hz +0.023
+   92.180 s (r  80.18 s): LFDD PT 49.2 Hz +0.037
+   92.620 s (r  80.62 s): LFDD ES 49.0 Hz +0.040
+   92.620 s (r  80.62 s): LFDD PT 49.0 Hz +0.054
+rooftop PV tripped [MW] at r 30 / 57 / 76 / 79.6 / end: 0 / 122 / 347 / 515 / 624
+written ../pscad/twin_s34/tw_q_t2.npz

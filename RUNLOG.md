@@ -18592,3 +18592,23 @@ Catalonia-split case (since S31 sec 116).
   - Malaga 77.10 and Cuenca 77.68 are early (report 78.85 / 78.95).
   - BRKM3 78.59, BRKM1 80.69, BRKMA 82.12. f<49.5 / 49 / 48: 80.49 / 82.88 / 83.94. BRKFR 83.25 (report 81.40).
   - The corrected rerun v33k1ex2 (CPU 7) gives the clean result.
+
+### 36. Paused for the owner's PC shutdown; resume queue (2026-12-10 06:07-06:15 PC, agent: claude-main)
+- Owner: shut down in 15 min. Pause all jobs, save the queue, commit everything, clean up the logged old experiments in both run
+  roots, start no new runs.
+- **Stopped by PID (queue runners with their trees):** k3 (B2 forced path at r 69.5), k4 (B1 r 19.8), v35ces (B1 r 19.4), K1B (not
+  started). No PSCAD / v2.exe left. run_guard, the dashboard and desk_runner were left as they were.
+- **Resume:** `iberia_eq/pscad/jobs_s34resume.txt` (desk job as before, CPUs 0,1,6,7):
+  - K3R: k3 resumes at r 55 from v34k3fxb1.snp, then the approach-B steps.
+  - K4R: k4 from r 0.
+  - XSR: v35ces stage C from r 0 (v35cesa.snp).
+  - K1B: k1 emergent rerun with the corrected fit.
+- **Results committed:** event / score / relay-fit / trace / power-balance files, overlays, twin logs and init files, job and build
+  logs of S34 (181 files, 2.3 MB). The twin .npz arrays (235 MB) stay on the PC (iberia_eq/pscad/twin_s34/); every one is
+  reproducible from the commands in sec 19-26 and 29.
+- **Results so far, for the next session:**
+  - k2 (per-plant Q + krt 120): cascade and separation within 0.25 s of the report (sec 33).
+  - k1 (per-plant Q, no krt): self-sustained cascade to separation, separation 1.85 s late with the wrong 4a fit (sec 35); rerun
+    pending.
+  - v31ex: old-CE network changes leave the late phase unchanged (sec 31).
+  - Calibrated CE needs a slow stiffness term (sec 29); v35ces tests it.

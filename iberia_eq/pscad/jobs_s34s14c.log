@@ -1,0 +1,10 @@
+22:11:42 queue iberia_eq/pscad/jobs_s34s14c.txt: 2 jobs, 7 slots, cpus 1
+22:11:43 skip  B30: dependencies never met ['C:/PSCAD_work/claude-main/v2_runs/v30ca/v30ca.snp']
+22:11:43 skip  X30: dependencies never met []
+22:11:43 queue finished
+22:42:13 queue iberia_eq/pscad/jobs_s34s14c.txt: 2 jobs, 7 slots, cpus 1
+22:42:14 start B30 cpu 1
+22:46:36 end   B30 exit 0 (4 min)
+22:46:37 start X30 cpu 1
+02:32:54 end   X30 exit 1 (226 min)
+02:32:54 queue finished

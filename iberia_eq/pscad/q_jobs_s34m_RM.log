@@ -1,0 +1,13 @@
+reset 16 loads: vb 0.7 aL 1.0 vz 0.3 (exponent 1, gain 1.42857)
+written C:/PSCAD_work/claude-main/v28M1/v2.pscx
+reset 16 loads: vb 0.7 aL 0.0 vz 0.3 (exponent 2, gain 2.04082)
+written C:/PSCAD_work/claude-main/v28M2/v2.pscx
+reset 16 loads: vb 0.5 aL 0.0 vz 0.3 (exponent 2, gain 4)
+written C:/PSCAD_work/claude-main/v28M3/v2.pscx
+reset 16 loads: vb 0.5 aL 2.0 vz 0.3 (exponent 0, gain 1)
+written C:/PSCAD_work/claude-main/v28M0/v2.pscx
+v28M0a
+v28M0b1
+v28M1a
+v28M2a
+v28M3a

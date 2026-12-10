@@ -1,0 +1,3 @@
+build_rt.py: options differ from the accepted build state (BASELINE_build.txt, RUNLOG S32 sec 26):
+  --ce-params None (baseline A: v6j_x16)
+name them in --deviate if the difference is the test

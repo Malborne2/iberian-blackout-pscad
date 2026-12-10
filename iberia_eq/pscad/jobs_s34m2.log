@@ -1,0 +1,13 @@
+14:22:00 queue iberia_eq/pscad/jobs_s34m2.txt: 5 jobs, 7 slots, cpus 16,18
+14:22:00 start R2
+14:42:12 end   R2 exit 0 (20 min)
+14:42:13 start G4 cpu 16
+14:42:13 start G5 cpu 18
+18:52:43 end   G4 exit 1 (251 min)
+18:52:43 end   G5 exit 1 (251 min)
+18:52:44 start X4 cpu 16
+18:52:44 start X5 cpu 18
+18:53:04 end   X4 exit 1 (0 min)
+18:53:04 retry X4 (1/3) in 5 min: failed within 150 s (refused solver?)
+18:53:04 end   X5 exit 1 (0 min)
+18:53:04 retry X5 (1/3) in 5 min: failed within 150 s (refused solver?)

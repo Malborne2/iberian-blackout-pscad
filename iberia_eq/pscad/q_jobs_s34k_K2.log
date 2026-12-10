@@ -1,0 +1,12 @@
+v33k2fx: agg3=35.68:0.5 deviates from the baseline 35.68:0.6
+v33k2fx: rvt=170:1.1040,611.11:1.0883,171.11:1.1073,120:1.1355,131.11:1.1179,161.11:1.0952,646.67:1.0885,588.89:1.1019,87.22:1.1201,130:1.0531 deviates from the baseline 170:1.0861,611.11:1.0858,171.11:1.0930,120:1.0985,131.11:1.0937,161.11:1.0942,646.67:1.0910,588.89:1.0859,87.22:1.0808,130:1.0409
+v33k2fx cpu 6: 59 sets, []
+v33k2ex: agg3=35.68:0.5 deviates from the baseline 35.68:0.6
+v33k2ex: rvt=170:1.1030,611.11:1.0882,171.11:1.0984,120:1.1340,131.11:1.1165,161.11:1.0970,646.67:1.0851,588.89:1.0920,87.22:1.1213,130:1.0534 deviates from the baseline 170:1.0861,611.11:1.0858,171.11:1.0930,120:1.0985,131.11:1.0937,161.11:1.0942,646.67:1.0910,588.89:1.0859,87.22:1.0808,130:1.0409
+v33k2ex cpu 6: 49 sets, []
+C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\report_overlay.py:73: RuntimeWarning: Mean of empty slice.
+  vd = c[i + ":VD"][pre].mean(); best = None
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\report_overlay.py:78: RuntimeWarning: Mean of empty slice.
+  d = abs(VB[b][pre].mean() / 400 - vd)

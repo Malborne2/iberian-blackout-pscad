@@ -1,0 +1,5 @@
+  RLoad_CAT: CAT branch -> RLoad_CATm (/ 0.75), new CAT-S branch RLoad_CATs (/ 0.25) at (4194, 234); X0 37.4258 -> 49.9011 / 149.703
+  LLoad_CAT: CAT branch -> LLoad_CATm (/ 0.75), new CAT-S branch LLoad_CATs (/ 0.25) at (4194, 378); X0 0.495862 -> 0.661149 / 1.98345
+written C:/PSCAD_work/claude-main/v6j12csk2V30/v2.pscx
+PT DG step: +1073 MW / 5865 = +0.1829 on M_PT from t 93.000 s; limiter input M_PTx -> M_PTy; blocks at grid (121, 9)
+written C:/PSCAD_work/claude-main/v6j12csk2V30/v2.pscx
