@@ -18783,3 +18783,26 @@ Catalonia-split case (since S31 sec 116).
   Option A (sec 6 step 1-2) is effectively done, so the next step is B (detailed Catalonia / NE network) + C.
 - **Node budget now:** 186 used + Granada TS 3 = 189. B needs <= 12 nodes, so 1-3 nodes must be freed (CATALONIA_OPTIONS sec 4
   candidates), or B is reduced to 3 buses.
+
+### 45. L1 / L60: krt is what pulls Catalonia out; no-krt runs never slip from CE (2026-12-11 00:02-00:20 log clock, agent: claude-main)
+- **Runs** (jobs_s34L.txt, all from the r 76 snapshots + unlate 1.5@80). Figure: figs_s34/late_losses_L.png.
+
+  | run | f<49.5 / 49 / 48 | CE slip | BRKFR | Catalonia |
+  |---|---|---|---|---|
+  | report | 80.18-80.24 / 80.6 / 82.04 | ~80.3 | 81.40 | in step |
+  | v33k1Lc (no krt) | 80.50 / 81.68 / 83.23 | none | 82.44 | in step (38 / 13 deg) |
+  | v33k2L60c | 79.81 / 80.75 / - | 80.76 | 81.48 | slips (681 / 684) |
+  | v33k2L120c | 79.85 / 80.66 / - | 80.71 | 81.41 | slips (768 / 783) |
+
+- **The sec 44 bisect is answered by the runs themselves:** on the k chain, krt 60 / 120 make Catalonia slip and krt 0 holds it.
+  (c4t held at krt 400 on the v26 base: another path, not reproducible with per-plant Q.)
+- **L1 shape:** smooth fall after separation, slope like the report, all ~1 s late.
+- **L1 RES loss budget** (res_budget.py; report = Fig 3-7a imbalance): the loss is not short.
+  - r 79.0: 4,520 MW vs report 2,845.
+  - r 80.0: 5,222 MW vs 3,873.
+- **L1 named relays** are on report times (ce_v33k1Lc.txt). AC import peak 4,483 MW (report 4,609).
+- **What L1 lacks** is the Iberia-CE loss of synchronism at ~r 80.3: Iberia stays tied to CE until the ties open at 82.44.
+  - Hypothesis: the CE equivalent is too soft (~15 GW/Hz vs ~40 implied, S34 sec 2), so CE sinks with Iberia and the angle never
+    runs away.
+  - Offline screen: fullnet_swing on v33k1Lc with cegov 25 / 40 / 60 and hce 2 (logs_s34/fns_s34c_cegov.txt).
+  - The PSCAD test of the same idea is XSR (v35ces, cold chain, running).
