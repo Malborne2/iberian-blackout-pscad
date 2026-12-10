@@ -18468,3 +18468,16 @@ Catalonia-split case (since S31 sec 116).
     path. Not pursued over k1 / k2.
 - **Disk (02:05):** 27 GB free, falling about 3.5 GB/h with eight solvers. Deleted the closed batch M's B1 / B2 records
   (v28M0-5gb1, v28M0-3gb) and the stopped M4 / M5 builds (owner disk rule). The batch-M stage-C records and the q screens are kept.
+
+### 28. v31 stopped by run_guard; restarted as approach B from its r 55 snapshot (2026-12-10 02:13-02:16 PC, agent: claude-main)
+- **02:13:26:** run_guard stopped v31xb (B2). Badajoz 4a (T_R2) tripped at r 74.40, before r 76, under c4t's rvt (435.4 kV)
+  written from r 0.
+  - v31 = old CE + 25 % CAT load on CAT-S (split load flow) + PT DG + CCGT step.
+  - On this path the BAD-TS voltage reaches 4a's level about 2 s before c4t's did. c4t's thresholds were fitted on c4t's own path
+    (S33 sec 18), so they do not carry to a changed network.
+- **Restart (jobs_s34v31f.txt, CPU 3, 02:14):** approach B from v31xb1.snp (r 55).
+  1. make_stagec --base v31x --from b2 --through with the v31 values plus rforce (named plants at Table 3-3 times) -> v31fx.
+  2. relay_report_thr -> approach_b_next -> emergent stage C v31ex from v31fx's r 76 snapshot.
+  - The hold job H31 (sec 16) waits for a v31xb snapshot that will not come. Harmless; to be stopped in the morning.
+- **Expect the same on v30c / v29cef** (c4t rvt from r 0 on changed paths). v29cef is at r ~70 with no early trip yet. Any early
+  trip gets the same restart (from its own r 55 snapshot).
