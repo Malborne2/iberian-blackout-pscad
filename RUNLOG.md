@@ -18461,3 +18461,8 @@ Catalonia-split case (since S31 sec 116).
     voltages at the report times.
   - So the fair PSCAD test is the approach-B chain k1 (sec 25), which refits the relays on its own path. It is running.
 - q4 (per-plant Q + UEL hold) is still in stage C.
+- **q4 (per-plant Q + UEL hold, krt 1), 01:23:**
+  - Unlike q3 it passed r 76 (the per-plant Q lowers the pre-76 voltage enough).
+  - Cascade 4b / 4a 79.47 / 79.94 (about 3 s late), complete; BRKM3 81.47; f<49.5 / 49 82.32 / 83.26; BRKFR 84.06.
+  - Between q1 (no cascade by 84.5) and q2. The UEL hold adds push but is [fit] (G7 at zero absorption) and risks the pre-76
+    path. Not pursued over k1 / k2.
