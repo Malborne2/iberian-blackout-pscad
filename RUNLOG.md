@@ -18586,3 +18586,9 @@ Catalonia-split case (since S31 sec 116).
   kept only as a record of the wrong fit.
 - Also: the first refit files were cut at 110 characters when written (tee | cut) and lost the last rvt entries. Regenerated in full
   before the rerun started.
+- **v33k1exc (old fit; 4a threshold wrong, sec 35), 06:06:**
+  - **No krt at all, and the cascade sustains itself to separation:** 4a 76.42, 4b 76.79, 5b1 77.31, Sevilla 77.78, Segovia 77.94,
+    TS3 78.21, Caceres 78.35, Cadiz 78.67.
+  - Malaga 77.10 and Cuenca 77.68 are early (report 78.85 / 78.95).
+  - BRKM3 78.59, BRKM1 80.69, BRKMA 82.12. f<49.5 / 49 / 48: 80.49 / 82.88 / 83.94. BRKFR 83.25 (report 81.40).
+  - The corrected rerun v33k1ex2 (CPU 7) gives the clean result.
