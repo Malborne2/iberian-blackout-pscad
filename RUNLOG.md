@@ -18848,3 +18848,14 @@ Catalonia-split case (since S31 sec 116).
 - **What remains:** the report's slip cycle is faster (second import peak 80.95 vs model ~81.3) and its Iberian dive (1.1 Hz in
   0.7 s) is missing. The Iberian side during the slip (RES / load behaviour at the slip voltage dip) is the second half. This
   matches the sec 6 estimate on c4t ("about half the f49 gap").
+
+### 48. k3 emergent (v34k3exc): same picture as L1 (2026-12-10 22:20 log clock, agent: claude-main)
+- K3R finished (123 min).
+- **v34k3exc** = v31 network (CAT load split, PT DG, CCGT) + per-plant Q + approach-B relays, no krt, no late losses.
+- Named relays on Table 3-3 (ce_v34k3exc.txt).
+- f < 49.5 / 49 / 48: 80.79 / 81.75 / 83.73 (report 80.18 / 80.6 / 82.04).
+- BRKM3 78.92, BRKM1 80.93, BRKMA 81.63, BRKFR 82.61 (report 81.40).
+- **Catalonia in step:** G2 / G3 at 48.34 / 48.42 Hz with the island (island_osc). One 535 MW embedded unit runs away (62.7 Hz).
+- **CE side as L1** (ce_slip_verify): f_CE 49.757 at r 80.0 (report 49.878), Iberia-CE angle -97 deg (report -142), no slip.
+- **Reading:** a no-krt run is clean but late by the same CE-inertia mechanism (sec 46-47).
+- figs_s34/k3_vs_L1.png, figs_s34/ce_slip_k3.png.
