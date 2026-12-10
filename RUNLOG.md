@@ -18649,3 +18649,42 @@ Catalonia-split case (since S31 sec 116).
   | K3R | k3 forced path, then fit, then emergent | r 55 | ~1.5-2 h |
   | XSR | v35ces (CE + slow stiffness, sec 32) | r 0 | ~3 h |
   | K4R | k4 (v31 network + per-plant Q + krt 120) | r 0 | ~3-3.5 h; if cut, it resumes from its r 55 snapshot |
+
+### 38. While the resume runs go: relay settings vs the report, the island deficit, Granada, krt bracket, Catalan load share (2026-12-10 20:25-21:10 PC, agent: claude-main)
+- **A. Fitted relay thresholds vs the report's measured trip voltages** (rise over the pre-event voltage, model vs report; build_v25r
+  make_replay lines):
+
+  | relay group | v31ex (krt 400, old Q) | k2 (krt 120, per-plant Q) | k1 (krt 1, per-plant Q) |
+  |---|---|---|---|
+  | Badajoz 4a / 4b / 5b1 / TS3, Caceres | -2.6 ... +1.2 kV | -3.4 ... +3.5 kV | -3.6 ... +1.1 kV |
+  | Sevilla | -4.6 | -5.0 | -5.0 |
+  | Malaga (GRA) / Cuenca (VAL) / Segovia (CYL) | -5.1 / -10.6 / -17.2 | -8.4 / -13.8 / -20.6 | -12.8 / -18.2 / -20.9 |
+
+  - Mean |error| 5.8 / 7.1 / 8.3 kV. Cadiz is not comparable (its report value is on the 220 kV side).
+  - The Badajoz / Caceres zone matches the report with or without the switch. The remote relays (on the GRA / VAL / CYL buses)
+    need lower thresholds the less krt there is.
+  - Those buses carry G6 (GRA), G7 (VAL), G5 (CYL), the Q-hold units krt acts on. So the report's wide-area rise requires those units
+    to stop absorbing; the per-plant Q covers the Badajoz zone only. This points the krt replacement at G4-G7's own behaviour.
+- **B. Island deficit (power_balance.py v33k2exc, since r 76.2):**
+  - RES lost 7.0-7.7 GW from r 80 (about the report's cumulative loss).
+  - The island load falls 3.7-8.5 GW, so the swing deficit stays near 0 +- 1.5 GW after separation (report D_est 2.4-3.9 GW).
+  - Cause: Catalonia collapses (k2 PMU: CAT 110-210 kV and CAT-S 160-240 kV over r 79.5-84; N 260-370 kV) and takes its 4.3 GW load
+    with it: the sec 8 "Catalan load lumped on the border bus" sink.
+  - k3 / k4 (running) carry the CAT-S load split. A k2-snapshot run cannot add it (structure). The PT DG 1,073 MW and CCGT 165 MW
+    losses are also absent from k2 and present in k4.
+- **G. Granada (event 3), towards an emergent trip:**
+  - Report ([FR] 3.2.1.3.1): the owner's overvoltage relay on the 220 kV side of the 400/220 kV evacuation transformer trips at
+    242 kV (1.10 pu), no delay; the 400 kV substation read 417.9 kV at the trip. Fig 4-10: 400.6 kV at 12:32:12 -> 417.2 at
+    12:32:56 (22.6 kV/min). [CA] p.42-43: overvoltage on the transformer's secondary.
+  - c4t chain, Granada fundamental (PMU): 412.4 kV at r 12, 423.7 at r 56, i.e. 15.5 kV/min, +6.5 to +12 kV above the report. The 1 s
+    ripple is +-0.5 kV.
+    - Correction to sec 14: the trip-time sensitivity is not peak chatter (that was the converter ripple in the three-phase RMS);
+      it is this path: at 0.26-0.38 kV/s, 1 kV of path error = 2.6-4 s.
+  - With the per-plant Q (k1) Granada is ~1 kV lower; the slope is unchanged (15.2 kV/min).
+  - The sourced relay mapped onto the 400 kV path trips at ~r 50-52 (report-pre offset) or not by r 57 (Fig 4-10 offset). Making
+    Granada emergent needs the GRA-area pre-event rise calibrated first (level and slope vs Fig 4-10). That is a pre-event change,
+    so a cold chain.
+  - The report's own GRA points disagree (409.0 at 12:32:00, 400.6 at 12:32:12); Fig 4-10 has to be digitised before fitting.
+- **C. krt bracket from v33k2fx's r 76 snapshot (jobs_s34c60.txt, CPUs 2-3, started 21:05):** v33k2e60 (krt 60) and v33k2e120 (krt 120),
+  both with the corrected relay fit (sec 35).
+- **E. Catalan load share sourced:** 23.8 % (ICAEN 2024, SOURCES sec 18), vs the model's 0.25.

@@ -752,3 +752,16 @@ supporting).
 | CE primary response (FCR) | 15 GW/Hz total = 3,000 MW at 200 mHz, shared by KE (Kgov 1.76 / 13.24 pu on 50 GVA), Tgov 8 s, GovLim 6 % | Regulation (EU) 2017/1485 (SO GL) Annex V, CE: reference incident 3,000 MW, full FCR at +-200 mHz, full activation <= 30 s | standard value; Tgov [inf] |
 | ENTSO-E CE dynamic model v2 | not used (full TYNDP-2027 network, PowerFactory / PSS/E, NDA) | ENTSO-E public report 4 June 2024 (notes/ENTSOE_CE_Dynamic_Model_v2_user_manual.txt): E-C-W 0.28 Hz, W Europe-Turkey 0.1 Hz, N-S 0.37 Hz modes | reference |
 Kept: X_IW 16 ohm, the pre-event tie flow P_t 795 MW / Q_t 320 Mvar (v6j_x16). File: iberia_eq/rms/v6j_x16ce_params.json.
+
+## 18. Catalan load placement: share of Lleida + Tarragona (2026-12-10, agent: claude-main; RUNLOG S34b sec 38)
+- **Value: 23.8 %** of Catalan final electricity consumption in 2024 is in the provinces of Lleida + Tarragona (the CAT-S side:
+  Ascó, Vandellòs, Tarragona / Lleida area). 2023: 23.9 %; 2019: 22.5 %.
+- **GWh 2024:** Barcelona 25,252.7; Girona 4,231.3; Lleida 2,216.2; Tarragona 6,996.0; total 38,696.2.
+  - Tarragona industry 4,047 GWh, 58 % of the province; that is why its share is above its population share.
+- **Source:** Generalitat de Catalunya / ICAEN, open dataset "Consum d'energia elèctrica per municipis i sectors de Catalunya"
+  (analisi.transparenciacatalunya.cat, id 8idm-becu). Municipal kWh summed by province and year, verified by query on 2026-12-10:
+  `resource/8idm-becu.json?$select=any,provincia,sum(consum_kwh)&$group=any,provincia`.
+- **Caveat:** metered final consumption. Network losses and customers connected directly to the transmission grid are not in it
+  (total below REE's Catalan busbar demand). Used as the distribution of load across the grid connection points.
+- **Use:** model key catls / patch_catload.py --f. The 0.25 used since S34 sec 10 ([inf]) is within 1.2 points of the sourced 0.238.
+  Keep 0.25 in running chains; use 0.24 in new builds.
