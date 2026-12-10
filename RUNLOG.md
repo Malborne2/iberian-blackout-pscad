@@ -18482,7 +18482,7 @@ Catalonia-split case (since S31 sec 116).
 - **Expect the same on v30c / v29cef** (c4t rvt from r 0 on changed paths). v29cef is at r ~70 with no early trip yet. Any early
   trip gets the same restart (from its own r 55 snapshot).
 
-### 29. Calibrated CE: too soft for the pre-event minute; v29cef stopped by run_guard, v30c lost to a file race (2026-12-10 02:31-02:55 PC, agent: claude-main)
+### 29. Calibrated CE: too soft for the pre-event minute; v29cef stopped by run_guard, v30c lost to a file race (2026-12-10 02:31-02:39 PC, agent: claude-main)
 - **02:31:14:** run_guard stopped v29cefxb (B2). Pump M3 (BRKM3, UF 49.8 Hz) tripped at r 74.36, before r 76.
 - **Frequency paths** (MAD PMU, 1 s means):
 
