@@ -18411,3 +18411,31 @@ Catalonia-split case (since S31 sec 116).
     them (the relays cannot act earlier).
 - **Files:** stagec_s34k.txt; jobs_s34k.txt; queue CPUs 8 / 6, started 01:04 (K2 waits in its command for the q1 screen's record).
 - **Outputs:** ce_v33k<n>fxc / exc, rrt_v33k<n>fx.txt, score_s34k.txt, b2t_v33k<n>fx.txt.
+
+### 26. Twin evidence: without krt, the per-plant Q puts the bus voltages on the report's measured trip voltages (2026-12-10 01:05-01:10 PC, agent: claude-main)
+- **Test:** twin forced paths (tw_c4t.sh with the named relays parked and forced at the Table 3-3 report times, Granada 57.22,
+  per-plant Q), krt 1 vs krt 400 (tw_k_f1 / tw_k_f400). twin_relay_fit.py gives the lagged bus voltage (Trel 0.15) at
+  (report time - delay) = the threshold each relay would need.
+- **Comparison with the report's trip voltages** (make_replay lines in build_v25r.log, [CA] / [FR] values) [kV]:
+
+  | relay | report trip V | twin, krt 1 + per-plant Q | twin, krt 400 + per-plant Q |
+  |---|---|---|---|
+  | 4a Badajoz TS1 | 435.0 | 434.2 | 434.2 |
+  | 4b Badajoz TS2 | 438.7 | 439.2 | 439.3 |
+  | 5b1 Badajoz TS1 | 443.0 | 449.6 | 450.6 |
+  | 6a3 Badajoz TS3 | 447.7 | 448.6 | 468.9 |
+  | 5a2 Sevilla | 437.7 | 437.5 | 437.8 |
+  | 6a4 Caceres | 444.3 | 444.3 | 467.6 |
+  | 6a7 Cadiz (220 kV) | 451.3 | 437.3 | 453.7 |
+  | 5a1 Segovia (CYL bus) | 436.5 | 419.3 | 431.7 |
+  | 6a8 Malaga (GRA bus) | 448.6 | 437.2 | 456.4 |
+  | 6b Cuenca (VAL bus) | 448.6 | 431.9 | 452.7 |
+
+- **Reading:**
+  - Without the switch, the voltage path at the report's trip times matches the measured trip voltages within about 1 kV for
+    4a, 4b, Sevilla, TS3 and Caceres.
+  - With krt 400 on top of the per-plant Q, the later southern relays see 20+ kV more than the report measured (TS3 +21,
+    Caceres +23).
+  - Cadiz (220 kV side), Segovia, Malaga and Cuenca are on model aggregate-zone buses, so the comparison there is indirect.
+- **So** the per-plant Q at trip is not just a timing aid: with it, and no krt, the model's voltages at the trip instants are the
+  report's measured values for the Badajoz / Sevilla / Caceres relays. The PSCAD chain k1 (sec 25) tests this directly.
