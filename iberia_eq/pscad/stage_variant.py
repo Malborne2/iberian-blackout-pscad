@@ -44,7 +44,10 @@ if not os.path.exists(src): sys.exit(f"no snapshot {src}")
 if not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout", "run_v2.lock"))
 log(f"variant {A.name} of {A.base} from {A.frm} ({src}); sets: {A.set}")
 for s in A.set:
-    d, m, kv = s.split("|"); step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", d, "--match", m, "--set", *kv.split(",")], f"set {s}")
+    d, m, kv = s.split("|")
+    if d == "PATCH":                                            # S34b sec 42: value patch script on the variant's pscx (PATCH|script.py|args)
+        step([os.path.join(HERE, m), "--pscx", PX, *kv.split()], f"patch {s}"); continue
+    step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", d, "--match", m, "--set", *kv.split(",")], f"set {s}")
 for s in A.live:
     kind, kv = s.split(":", 1); step([os.path.join(HERE, "set_live.py"), "--pscx", PX, f"--{kind}", f" {kv}"], f"live {s}")   # set_live fails if none matched
 order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through and A.frm in order else [A.frm]
