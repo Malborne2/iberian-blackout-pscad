@@ -18690,3 +18690,13 @@ Catalonia-split case (since S31 sec 116).
 - **E. Catalan load share sourced:** 23.8 % (ICAEN 2024, SOURCES sec 18), vs the model's 0.25.
 - **Clock note (S34b):** the owner is travelling. The PC clock is set to the new timezone, and the Python run logs (queue, run_guard,
   run_v2) still print the old one: log clock = PC clock - 2 h. S34b times are on the log clock.
+
+### 39. k1 with the corrected relay fit: switch-free cascade on time, frequency and separation 1.4-1.8 s late (2026-12-10 20:53 log clock, agent: claude-main)
+- v33k1ex2c (per-plant Q, krt 1, relays from rrt_v33k1fx_fix.txt; ce_v33k1ex2c.txt, figs/overlay_v33k1ex2c_z.png):
+  - Named relays 76.44 / 76.82 / 77.50 / 77.78 / 78.27 / 78.37 / 78.67 / 78.85 / 78.87 on Table 3-3; Segovia 77.09 (77.94).
+  - BRKM3 78.95, BRKM1 81.09, BRKMA 81.98.
+  - f < 49.5 / 49 / 48: 81.62 / 83.11 / 84.03 (report 80.18 / 80.6 / 82.04). BRKFR 83.17 (report 81.40; k2 81.65).
+- **Reading:** without krt the relay cascade is on time, but the frequency fall and the separation lag by 1.4-1.8 s. A candidate
+  mechanism: krt's voltage rise also raises the voltage-dependent load (P ~ V^0.8), which deepens the deficit. Without it the deficit
+  builds more slowly.
+  - The krt 60 bracket (sec 38 C) and power_balance on k1 vs k2 will separate the voltage-driven load from the trip-driven deficit.
