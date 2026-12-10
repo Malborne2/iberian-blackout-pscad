@@ -25,13 +25,26 @@ cl = [[v.strip() for v in a.split(",")] for a in re.findall(r"CALL RES_PlantDyn.
 t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.run), "v2"); r = t - 12; m = r >= 76.0; rr = r[m]; dt = rr[1] - rr[0]
 keys = []
 PB = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), A.prefix), "v2") if A.prefix else None
+PMAP = {}                                                        # S34 sec 35 (claude-main): the prefix record is another build and PSCAD
+if PB is not None:                                               # renumbers RES_Plant(n) per build: map prefix plants to this record's
+    from scipy.optimize import linear_sum_assignment             # by state continuity at the snapshot (VDF, ID, IQ)
+    pt_ = PB[0] - 12; r0_ = rr[0]
+    up = sorted({k.split(":")[0] for k in PB[1] if k.startswith("RES_Plant(") and k.endswith(":VDF")})
+    uc = sorted({k.split(":")[0] for k in c if k.startswith("RES_Plant(") and k.endswith(":VDF")})
+    def st_(cc, tt, u, side):
+        n_ = min(len(tt), *(len(cc[f"{u}:{q}"]) for q in ("VDF", "ID", "IQ")))
+        w_ = (tt[:n_] >= r0_ - 0.05) & (tt[:n_] < r0_) if side < 0 else (tt[:n_] >= r0_) & (tt[:n_] < r0_ + 0.05)
+        return np.array([np.mean(np.asarray(cc[f"{u}:{q}"][:n_])[w_]) for q in ("VDF", "ID", "IQ")])
+    cost = np.array([[np.abs(st_(PB[1], pt_, a_, -1) - st_(c, r, b_, +1)).sum() for b_ in uc] for a_ in up])
+    ri_, ci_ = linear_sum_assignment(cost); PMAP = {uc[j]: up[i_] for i_, j in zip(ri_, ci_)}
+    print(f"prefix {A.prefix} mapped to this record by continuity: max state mismatch {cost[ri_, ci_].max():.4f}")
 for i, v in zip(order, cl):
     nm = v[2][2:]
     if nm not in REPT: continue
     Sb, vt1, tt1, trel = float(v[3]), float(v[14]), float(v[15]), float(v[28])
     vdf = c[i + ":VDF"][m]; vmf = np.zeros_like(vdf); vmf[0] = vdf[0]
     if A.prefix:                                                 # sec 10: VMF carried through the prefix's last 2 s (as the PSCAD filter is)
-        pb = PB[1][i + ":VDF"]; pr = PB[0] - 12; jm = (pr >= rr[0] - 2.0) & (pr < rr[0]); x_ = pb[jm][0]
+        pb = PB[1][PMAP.get(i, i) + ":VDF"]; pr = PB[0] - 12; jm = (pr >= rr[0] - 2.0) & (pr < rr[0]); x_ = pb[jm][0]
         for v_ in pb[jm][1:]: x_ = x_ + (v_ - x_) * dt / max(trel, dt)
         vmf[0] = x_ + (vdf[0] - x_) * dt / max(trel, dt)
     for k in range(1, len(vdf)): vmf[k] = vmf[k - 1] + (vdf[k] - vmf[k - 1]) * dt / max(trel, dt)
