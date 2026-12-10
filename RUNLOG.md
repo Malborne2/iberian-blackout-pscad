@@ -18561,3 +18561,9 @@ Catalonia-split case (since S31 sec 116).
   - After separation the Iberian frequency stays above 49 Hz. The island's fall is too mild: deficit too small or load relief too
     large (LFDD, load voltage law, DSO generation).
   - Same post-separation item as before (sec 8: the calibrated CE + CAT load placement deepen it; PT DG / CCGT losses add to it).
+
+### 34. k4: k2's switch level on v31's network (2026-12-10 05:12 PC, agent: claude-main)
+- k4 = v31 network (25 % CAT load on CAT-S + split load flow, PT DG 1,073 MW at r 81.0, CCGT 165 MW at r 80.1, old CE) + per-plant Q
+  + krt 120, approach B from r 0 (v31a.snp).
+  - Tests whether the late Table 3-1 losses deepen k2's too-mild post-separation fall (sec 33).
+  - stagec_s34k4.txt, jobs_s34k4.txt, CPU 6, started 05:12.
