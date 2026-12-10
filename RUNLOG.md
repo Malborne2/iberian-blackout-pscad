@@ -18567,3 +18567,22 @@ Catalonia-split case (since S31 sec 116).
   + krt 120, approach B from r 0 (v31a.snp).
   - Tests whether the late Table 3-1 losses deepen k2's too-mild post-separation fall (sec 33).
   - stagec_s34k4.txt, jobs_s34k4.txt, CPU 6, started 05:12.
+
+### 35. relay_report_thr.py read the B2 prefix with the stage-C channel map; fixed; k1 emergent rerun (2026-12-10 05:40-05:50 PC, agent: claude-main)
+- **Symptom:** the k1 fit gave Badajoz 4a 1.0389 pu (415.6 kV; report trip 435.0, k2 1.0851). Such a threshold would have tripped
+  before r 76 in a run from r 0.
+- **Cause:** the `--prefix` (B2) record initialises VMF, but it was read with the stage-C build's RES_Plant(n) map. PSCAD renumbers
+  per build: 4a's VDF at r 76.02 is 432.2 kV in its own stage-C record and 412.7 kV under the wrong index in B2. (The S33 sec 18
+  trap, here inside the tool.)
+- **Fix:** prefix plants mapped to the record's plants by state continuity at the snapshot (VDF, ID, IQ; Hungarian assignment;
+  max mismatch 0.025 / 0.015).
+- **Refits:** rrt_v33k1fx_fix / v33k2fx_fix / v31fx_fix.txt.
+  - k1: 4a 1.0389 -> 1.0851, Segovia 1.0534 -> 1.0442; the rest equal.
+  - k2: Segovia 1.0534 -> 1.0450; the rest equal.
+  - v31: the same pattern.
+  - So the k2 (sec 33) and v31ex (sec 31) results stand except Segovia (its timing in those runs: k2 77.94, v31ex 77.90, both on
+    the report).
+- **k1 emergent rerun v33k1ex2** (stagec_v33k1e2.txt, jobs_s34k1b.txt, CPU 7) starts when v33k1exc (old fit) ends. v33k1exc is
+  kept only as a record of the wrong fit.
+- Also: the first refit files were cut at 110 characters when written (tee | cut) and lost the last rvt entries. Regenerated in full
+  before the rerun started.
