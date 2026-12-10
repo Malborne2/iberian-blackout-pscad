@@ -18764,3 +18764,22 @@ Catalonia-split case (since S31 sec 116).
 - Idea (not done): set unit Q to the report split, rebalance with reactors to keep the PMU voltages, check UEL headroom.
   Units near their absorption limit would stop absorbing more in the rise, a sourced alternative to the fast Q-hold.
   Pinned by the owner for later; page crops in figs_s34/fr_q2-8*_edge.png.
+
+### 44. L120 result; the post-separation "oscillation" is the Catalan pole slip (2026-12-10 23:55-00:20 log clock, agent: claude-main)
+- **v33k2L120c** (krt 120 + unlate 1.5@80, sec 42): BRKFR 81.41 (report 81.40; e120 81.67). f < 49.5 / 49: 79.85 / 80.66
+  (report 80.24 / 80.62). Frequency bottoms at 48.8-49.0 and rebounds; the report falls to 48.5 at r 81
+  (figs_s34/late_losses_L120.png; score_s34k.txt).
+- **Owner:** both runs swing far too much after separation, so the result is not good.
+- **Diagnosis** (new island_osc.py, window r 81.6-84.4, map from the run's own build):
+  - One dominant 3.93 Hz component in every Iberian unit. G2 (1,045) and G3 (1,692) run at 52.7 Hz mean, in phase with each
+    other and ~125 deg from the rest at 48.78 Hz.
+  - Slip 52.70 - 48.78 = 3.92 Hz = the oscillation frequency. The "island oscillation" is the beat of the Catalan nuclear units
+    slipping poles against the island, not a control mode.
+  - E3-CAT (535) runs away first (r 80.0, to 63 Hz, 11.78 Hz component); G2/G3 leave at r 80.5.
+  - slip_check: e120 650/654 deg, L120 768/783 deg -> Catalonia slips in both. The mean of the other Iberian units wobbles only
+    about +-0.15 Hz; the bus PMU frequency is contaminated by the slip.
+  - figs_s34/island_slip_L120.png.
+- **Status:** CATALONIA_OPTIONS.md sec 1 problem, unchanged by report-timed relays, per-plant Q, krt or the late losses.
+  Option A (sec 6 step 1-2) is effectively done, so the next step is B (detailed Catalonia / NE network) + C.
+- **Node budget now:** 186 used + Granada TS 3 = 189. B needs <= 12 nodes, so 1-3 nodes must be freed (CATALONIA_OPTIONS sec 4
+  candidates), or B is reduced to 3 buses.
