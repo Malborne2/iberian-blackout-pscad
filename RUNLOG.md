@@ -18466,3 +18466,5 @@ Catalonia-split case (since S31 sec 116).
   - Cascade 4b / 4a 79.47 / 79.94 (about 3 s late), complete; BRKM3 81.47; f<49.5 / 49 82.32 / 83.26; BRKFR 84.06.
   - Between q1 (no cascade by 84.5) and q2. The UEL hold adds push but is [fit] (G7 at zero absorption) and risks the pre-76
     path. Not pursued over k1 / k2.
+- **Disk (02:05):** 27 GB free, falling about 3.5 GB/h with eight solvers. Deleted the closed batch M's B1 / B2 records
+  (v28M0-5gb1, v28M0-3gb) and the stopped M4 / M5 builds (owner disk rule). The batch-M stage-C records and the q screens are kept.
