@@ -18439,3 +18439,25 @@ Catalonia-split case (since S31 sec 116).
   - Cadiz (220 kV side), Segovia, Malaga and Cuenca are on model aggregate-zone buses, so the comparison there is indirect.
 - **So** the per-plant Q at trip is not just a timing aid: with it, and no krt, the model's voltages at the trip instants are the
   report's measured values for the Badajoz / Sevilla / Caceres relays. The PSCAD chain k1 (sec 25) tests this directly.
+
+### 27. PSCAD screens q1 / q2: with c4t's relay thresholds the per-plant Q needs a third of the switch (2026-12-10 01:21-01:30 PC, agent: claude-main)
+- Restart at r 55 from v26g0600b1.snp; c4t stage-C values written from r 55; Granada forced r 57.22. The named-relay thresholds are
+  c4t's rvt, fitted on the krt-400 path, so they favour that path. ce_v32q<k>xc.txt.
+
+  | run | first relays (4b / 4a) | last named | BRKM3 | f<49.5 / 49 / 48 | BRKFR | peak import |
+  |---|---|---|---|---|---|---|
+  | c4t (krt 400, old Q) | 76.79 / 76.42 | Cuenca 78.91 | 78.50 | 80.31 / 81.26 / 82.85 | 82.13 | 4,532 MW |
+  | q1 (per-plant Q, krt 1) | 80.38 / 80.84 | Segovia 84.13 | 83.91 | never | - | 2,202 MW |
+  | q2 (per-plant Q, krt 120) | 77.90 / 78.18 | Cuenca 80.51 | 80.04 | 81.02 / 83.71 / never | 83.31 | 4,529 MW |
+  | report | 76.82 / 76.44 | Cuenca 78.95 | - | 80.18 / 80.6 / 82.04 | 81.40 | 4,609 MW |
+
+- **Twin predictions (sec 24) vs PSCAD:**
+  - Same order: q1 late and weak, q2 complete and about 1.5 s late.
+  - PSCAD is later than the twin (q1 4 s vs 1.5-2 s), partly because these thresholds come from the krt-400 path (the twin
+    screens used twin-fitted thresholds).
+- **What decides it:** with a fixed relay set, the per-plant Q alone does not push 4a over c4t's threshold (fitted to 435.4 kV
+  plus delay on c4t's path) until r 80.4.
+  - Sec 26 (twin) shows that with no krt and the per-plant Q, 4a / 4b / Sevilla / TS3 / Caceres sit on the report's measured trip
+    voltages at the report times.
+  - So the fair PSCAD test is the approach-B chain k1 (sec 25), which refits the relays on its own path. It is running.
+- q4 (per-plant Q + UEL hold) is still in stage C.
