@@ -18631,3 +18631,21 @@ Catalonia-split case (since S31 sec 116).
     - the case sources (v6j12cs*);
     - claude-mac's repo clone.
   - Free disk 28 -> ~57 GB.
+
+## Session 34b — 2026-12-10 evening — agent: claude-main
+
+### 37. Resume after the PC restart; 4 h window (2026-12-10 20:15-20:25 PC, agent: claude-main)
+- Owner: resume the runs; about 4 h of PC time.
+- After the reboot nothing from S34 was running (desk_runner, run_guard, dashboard, queues).
+- Restarted from this session (desktop session; no desk-runner inbox needed):
+  - queue_runner on jobs_s34resume.txt (CPUs 7,0,1,6);
+  - run_guard (--every 60 --tol 1.0);
+  - run_dashboard (100.106.88.76:8765; its /api lists v33k1ex2, v34k3fx, v34k4fx, v35cesx).
+- All four solvers past launch by 20:18:
+
+  | job | what | resumes at | estimate (4 parallel) |
+  |---|---|---|---|
+  | K1B | k1 emergent rerun, corrected relay fit (sec 35) | r 76 | ~0.5 h |
+  | K3R | k3 forced path, then fit, then emergent | r 55 | ~1.5-2 h |
+  | XSR | v35ces (CE + slow stiffness, sec 32) | r 0 | ~3 h |
+  | K4R | k4 (v31 network + per-plant Q + krt 120) | r 0 | ~3-3.5 h; if cut, it resumes from its r 55 snapshot |

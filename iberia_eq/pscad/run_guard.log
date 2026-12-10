@@ -1859,3 +1859,13 @@
 06:06:18 v35cesxb1: ok to r 19.4
 06:06:19 v34k3fxb: ok to r 69.5 (Granada r 57.22)
 06:06:20 v34k4fxb1: ok to r 19.8
+20:16:29 run_guard start: tol 1.0 s, every 60 s, dry False, exempt []
+20:17:32 v35cesxb1: not readable yet (FileNotFoundError)
+20:17:32 v34k3fxb: ok to r -12.0
+20:17:32 v34k4fxb1: ok to r -12.0
+20:18:35 v35cesxb1: ok to r 0.2
+20:18:36 v34k3fxb: ok to r 55.0
+20:18:37 v34k4fxb1: ok to r 0.0
+20:19:40 v35cesxb1: ok to r 0.4
+20:19:41 v34k3fxb: ok to r 55.2
+20:19:41 v34k4fxb1: ok to r 0.2
