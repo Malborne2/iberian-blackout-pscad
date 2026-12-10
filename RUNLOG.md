@@ -18535,3 +18535,14 @@ Catalonia-split case (since S31 sec 116).
   - This is consistent with sec 8 offline: "catls 0.25 alone without the CE: f<49 only 80.95; CE calibration and load placement
     work as a pair".
   - The late-phase gain needs the calibrated CE, which in turn needs its slow stiffness (sec 29) to hold the pre-event frequency.
+
+### 32. CE with slow stiffness in PSCAD: cold chain v35ces (2026-12-10 04:11 PC, agent: claude-main)
+- **Design rms/v6j_x16ces_params.json** = v6j_x16ce (S34 sec 6 calibrated CE) + CE-East Kgov 13.24 -> 38.24 with Tgov 30 s (unit_params,
+  which update_ce_pscad.py applies). CE-West unchanged (Kgov 1.76, Tgov 8).
+  - Static stiffness ~40 GW/Hz, the sec 29 estimate from [FR] 3.1.2.1.2 (-20 mHz by 12:32:55) and the Fig 3-5 export decline.
+  - CE-East's governor gain at the 0.2 Hz mode is ~1.0 vs ~1.3 before, so the fast fit should hold. [fit]; check against Fig 1-10 /
+    4-91 when stage C exists.
+- **Chain v35ces (jobs_s34ces.txt, CPU 1, 04:11):** source v6j12csk2r, build as v29ce with `--ce-params v6j_x16ces --deviate
+  ce-params`; stage C values as v29cef (c4t values from r 0, Granada forced 57.22; stagec_v35ces.txt).
+  - Pass criteria: f at r 55 / 57 / 76 near the report's 49.98 / 49.94 / ~49.9 Hz, no pump trip before r 76 (run_guard).
+  - Then the slip phase vs v29cef offline predictions (f<49 80.61, f<48 82.20, France 81.47 with catls etc.).
