@@ -18859,3 +18859,26 @@ Catalonia-split case (since S31 sec 116).
 - **CE side as L1** (ce_slip_verify): f_CE 49.757 at r 80.0 (report 49.878), Iberia-CE angle -97 deg (report -142), no slip.
 - **Reading:** a no-krt run is clean but late by the same CE-inertia mechanism (sec 46-47).
 - figs_s34/k3_vs_L1.png, figs_s34/ce_slip_k3.png.
+
+### 49. Paused at the r 55 snapshots; resume point (2026-12-10 23:46 log clock, agent: claude-main)
+- **Owner:** let XSR and K4R reach r 55, then pause; next session starts from these snapshots.
+- New pause_after_stage.sh stopped each chain by PID right after `outputs copied` for stage B1:
+  - XSR: v35cesxb1, 23:41;
+  - K4R: v34k4fxb1, 23:46.
+  - The queue runner, run_guard, the dashboard and the old watcher tails were also stopped by PID. No v2.exe left; disk 60 GB free.
+- **Snapshots** (C:\PSCAD_work\claude-main\v2_runs):
+  - v35cesxb1\v35cesxb1.snp: calibrated CE, c4t path, r 55.
+  - v34k4fxb1\v34k4fxb1.snp: k4 forced path, r 55.
+  - Resume either with make_stagec `--from b2 --through` on the same spec, as K3R did (jobs_s34resume.txt).
+- **XSR pre-event frequency (MAD PMU, 1 s means):**
+
+  | r | 5 | 20 | 40 | 54 |
+  |---|---|---|---|---|
+  | XSR (v6j_x16ces) | 49.965 | 49.971 | 49.936 | **49.930** |
+  | k1 chain (old CE) | 49.993 | 49.985 | 49.967 | 49.963 |
+  | v29cef (v6j_x16ce) | 49.967 | 49.959 | 49.910 | 49.887 |
+  | report | ~50.0 | | | **~49.98** |
+
+  - The slow CE stiffness (Kgov_E 38.24, Tgov 30) halves the inertia-only sag but leaves 50 mHz at r 54.
+  - Next: fit CE minute-scale stiffness offline to [FR] Fig 3-5 / 3.1.2.1.2 before any PSCAD time. Then the fix chain
+    stagec_s36.txt on that CE build (sec 46).

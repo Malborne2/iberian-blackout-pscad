@@ -1,0 +1,8 @@
+20:16:59 queue iberia_eq/pscad/jobs_s34resume.txt: 4 jobs, 7 slots, cpus 7,0,1,6
+20:17:00 start K3R cpu 7
+20:17:00 start K4R cpu 0
+20:17:00 start XSR cpu 1
+20:17:01 start K1B cpu 6
+20:52:50 end   K1B exit 0 (36 min)
+22:20:20 end   K3R exit 0 (123 min)
+23:41:52 end   XSR exit 1 (205 min)

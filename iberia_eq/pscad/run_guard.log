@@ -1932,3 +1932,378 @@
 20:42:21 v35cesxb1: ok to r 5.3
 20:42:22 v34k3fxb: ok to r 59.9 (Granada r 57.22)
 20:42:23 v34k4fxb1: ok to r 4.9
+20:43:26 v35cesxb1: ok to r 5.6
+20:43:27 v34k3fxb: ok to r 60.1 (Granada r 57.22)
+20:43:28 v34k4fxb1: ok to r 5.2
+20:44:31 v35cesxb1: ok to r 5.8
+20:44:32 v34k3fxb: ok to r 60.4 (Granada r 57.22)
+20:44:33 v34k4fxb1: ok to r 5.4
+20:45:36 v35cesxb1: ok to r 6.1
+20:45:37 v34k3fxb: ok to r 60.6 (Granada r 57.22)
+20:45:38 v34k4fxb1: ok to r 5.6
+20:46:41 v35cesxb1: ok to r 6.3
+20:46:42 v34k3fxb: ok to r 60.8 (Granada r 57.22)
+20:46:43 v34k4fxb1: ok to r 5.9
+20:47:46 v35cesxb1: ok to r 6.6
+20:47:48 v34k3fxb: ok to r 61.1 (Granada r 57.22)
+20:47:49 v34k4fxb1: ok to r 6.1
+20:48:51 v35cesxb1: ok to r 6.9
+20:48:52 v34k3fxb: ok to r 61.4 (Granada r 57.22)
+20:48:53 v34k4fxb1: ok to r 6.4
+20:49:56 v35cesxb1: ok to r 7.2
+20:49:57 v34k3fxb: ok to r 61.7 (Granada r 57.22)
+20:49:58 v34k4fxb1: ok to r 6.7
+20:51:02 v35cesxb1: ok to r 7.6
+20:51:03 v34k3fxb: ok to r 62.0 (Granada r 57.22)
+20:51:04 v34k4fxb1: ok to r 7.0
+20:52:08 v35cesxb1: ok to r 7.9
+20:52:09 v34k3fxb: ok to r 62.3 (Granada r 57.22)
+20:52:10 v34k4fxb1: ok to r 7.3
+20:53:14 v35cesxb1: ok to r 8.2
+20:53:15 v34k3fxb: ok to r 62.7 (Granada r 57.22)
+20:53:16 v34k4fxb1: ok to r 7.6
+20:54:19 v35cesxb1: ok to r 8.5
+20:54:20 v34k3fxb: ok to r 63.2 (Granada r 57.22)
+20:54:21 v34k4fxb1: ok to r 7.9
+20:55:24 v35cesxb1: ok to r 8.8
+20:55:25 v34k3fxb: ok to r 63.6 (Granada r 57.22)
+20:55:27 v34k4fxb1: ok to r 8.3
+20:56:30 v35cesxb1: ok to r 9.2
+20:56:31 v34k3fxb: ok to r 64.0 (Granada r 57.22)
+20:56:33 v34k4fxb1: ok to r 8.5
+20:57:37 v35cesxb1: ok to r 9.5
+20:57:39 v34k3fxb: ok to r 64.4 (Granada r 57.22)
+20:57:40 v34k4fxb1: ok to r 8.9
+20:58:44 v35cesxb1: ok to r 9.8
+20:58:45 v34k3fxb: ok to r 64.9 (Granada r 57.22)
+20:58:46 v34k4fxb1: ok to r 9.2
+20:59:49 v35cesxb1: ok to r 10.1
+20:59:50 v34k3fxb: ok to r 65.2 (Granada r 57.22)
+20:59:51 v34k4fxb1: ok to r 9.4
+21:00:55 v35cesxb1: ok to r 10.4
+21:00:56 v34k3fxb: ok to r 65.6 (Granada r 57.22)
+21:00:57 v34k4fxb1: ok to r 9.7
+21:02:01 v35cesxb1: ok to r 10.7
+21:02:02 v34k3fxb: ok to r 66.0 (Granada r 57.22)
+21:02:04 v34k4fxb1: ok to r 10.0
+21:03:07 v35cesxb1: ok to r 11.0
+21:03:09 v34k3fxb: ok to r 66.5 (Granada r 57.22)
+21:03:10 v34k4fxb1: ok to r 10.3
+21:04:14 v35cesxb1: ok to r 11.3
+21:04:15 v34k3fxb: ok to r 66.9 (Granada r 57.22)
+21:04:16 v34k4fxb1: ok to r 10.6
+21:05:20 v35cesxb1: ok to r 11.6
+21:05:22 v34k3fxb: ok to r 67.4 (Granada r 57.22)
+21:05:23 v34k4fxb1: ok to r 11.0
+21:06:27 v35cesxb1: ok to r 12.0
+21:06:28 v34k3fxb: ok to r 67.8 (Granada r 57.22)
+21:06:29 v34k4fxb1: ok to r 11.3
+21:07:33 v35cesxb1: ok to r 12.3
+21:07:34 v34k3fxb: ok to r 68.2 (Granada r 57.22)
+21:07:35 v34k4fxb1: ok to r 11.6
+21:08:39 v35cesxb1: ok to r 12.6
+21:08:40 v34k3fxb: ok to r 68.6 (Granada r 57.22)
+21:08:41 v34k4fxb1: ok to r 11.8
+21:09:45 v35cesxb1: ok to r 12.9
+21:09:46 v34k3fxb: ok to r 69.0 (Granada r 57.22)
+21:09:48 v34k4fxb1: ok to r 12.1
+21:10:51 v35cesxb1: ok to r 13.2
+21:10:52 v34k3fxb: ok to r 69.4 (Granada r 57.22)
+21:10:54 v34k4fxb1: ok to r 12.4
+21:11:57 v35cesxb1: ok to r 13.5
+21:11:58 v34k3fxb: ok to r 69.8 (Granada r 57.22)
+21:11:59 v34k4fxb1: ok to r 12.7
+21:13:02 v35cesxb1: ok to r 13.8
+21:13:03 v34k3fxb: ok to r 70.2 (Granada r 57.22)
+21:13:04 v34k4fxb1: ok to r 13.0
+21:14:08 v35cesxb1: ok to r 14.1
+21:14:10 v34k3fxb: ok to r 70.6 (Granada r 57.22)
+21:14:11 v34k4fxb1: ok to r 13.3
+21:15:14 v35cesxb1: ok to r 14.5
+21:15:16 v34k3fxb: ok to r 71.0 (Granada r 57.22)
+21:15:17 v34k4fxb1: ok to r 13.6
+21:16:21 v35cesxb1: ok to r 14.8
+21:16:22 v34k3fxb: ok to r 71.4 (Granada r 57.22)
+21:16:23 v34k4fxb1: ok to r 13.9
+21:17:27 v35cesxb1: ok to r 15.1
+21:17:28 v34k3fxb: ok to r 71.9 (Granada r 57.22)
+21:17:29 v34k4fxb1: ok to r 14.2
+21:18:32 v35cesxb1: ok to r 15.3
+21:18:33 v34k3fxb: ok to r 72.2 (Granada r 57.22)
+21:18:34 v34k4fxb1: ok to r 14.5
+21:19:37 v35cesxb1: ok to r 15.6
+21:19:38 v34k3fxb: ok to r 72.6 (Granada r 57.22)
+21:19:39 v34k4fxb1: ok to r 14.7
+21:20:43 v35cesxb1: ok to r 15.8
+21:20:44 v34k3fxb: ok to r 72.9 (Granada r 57.22)
+21:20:46 v34k4fxb1: ok to r 14.9
+21:21:49 v35cesxb1: ok to r 16.1
+21:21:51 v34k3fxb: ok to r 73.3 (Granada r 57.22)
+21:21:52 v34k4fxb1: ok to r 15.2
+21:22:57 v35cesxb1: ok to r 16.4
+21:22:58 v34k3fxb: ok to r 73.7 (Granada r 57.22)
+21:22:59 v34k4fxb1: ok to r 15.5
+21:24:03 v35cesxb1: ok to r 16.6
+21:24:04 v34k3fxb: ok to r 73.9 (Granada r 57.22)
+21:24:05 v34k4fxb1: ok to r 15.7
+21:25:10 v35cesxb1: ok to r 16.8
+21:25:12 v34k3fxb: ok to r 74.2 (Granada r 57.22)
+21:25:13 v34k4fxb1: ok to r 15.9
+21:26:17 v35cesxb1: ok to r 17.2
+21:26:19 v34k3fxb: ok to r 74.6 (Granada r 57.22)
+21:26:20 v34k4fxb1: ok to r 16.2
+21:27:24 v35cesxb1: ok to r 17.5
+21:27:25 v34k3fxb: ok to r 75.0 (Granada r 57.22)
+21:27:26 v34k4fxb1: ok to r 16.5
+21:28:30 v35cesxb1: ok to r 17.7
+21:28:31 v34k3fxb: ok to r 75.4 (Granada r 57.22)
+21:28:32 v34k4fxb1: ok to r 16.8
+21:29:36 v35cesxb1: ok to r 18.0
+21:29:37 v34k3fxb: ok to r 75.8 (Granada r 57.22)
+21:29:39 v34k4fxb1: ok to r 17.0
+21:30:41 v35cesxb1: ok to r 18.3
+21:30:42 v34k4fxb1: ok to r 17.3
+21:31:45 v35cesxb1: ok to r 18.6
+21:31:46 v34k4fxb1: ok to r 17.6
+21:32:49 v35cesxb1: ok to r 18.8
+21:32:51 v34k4fxb1: ok to r 17.8
+21:33:54 v35cesxb1: ok to r 19.1
+21:33:55 v34k4fxb1: ok to r 18.1
+21:34:59 v35cesxb1: ok to r 19.4
+21:35:00 v34k4fxb1: ok to r 18.4
+21:36:04 v35cesxb1: ok to r 19.7
+21:36:05 v34k4fxb1: ok to r 18.7
+21:37:10 v35cesxb1: ok to r 20.0
+21:37:11 v34k4fxb1: ok to r 18.9
+21:38:15 v35cesxb1: ok to r 20.3
+21:38:16 v34k4fxb1: ok to r 19.2
+21:39:20 v35cesxb1: ok to r 20.5
+21:39:22 v34k4fxb1: ok to r 19.4
+21:40:26 v35cesxb1: ok to r 20.8
+21:40:27 v34k4fxb1: ok to r 19.6
+21:41:31 v35cesxb1: ok to r 21.0
+21:41:32 v34k4fxb1: ok to r 19.9
+21:42:36 v35cesxb1: ok to r 21.3
+21:42:37 v34k4fxb1: ok to r 20.1
+21:43:41 v35cesxb1: ok to r 21.6
+21:43:42 v34k4fxb1: ok to r 20.4
+21:44:46 v35cesxb1: ok to r 22.0
+21:44:47 v34k4fxb1: ok to r 20.7
+21:45:51 v35cesxb1: ok to r 22.3
+21:45:52 v34k4fxb1: ok to r 21.0
+21:46:56 v35cesxb1: ok to r 22.6
+21:46:57 v34k4fxb1: ok to r 21.3
+21:48:01 v35cesxb1: ok to r 22.9
+21:48:02 v34k4fxb1: ok to r 21.6
+21:49:06 v35cesxb1: ok to r 23.2
+21:49:07 v34k4fxb1: ok to r 21.9
+21:50:11 v35cesxb1: ok to r 23.5
+21:50:12 v34k4fxb1: ok to r 22.2
+21:51:16 v35cesxb1: ok to r 23.8
+21:51:17 v34k4fxb1: ok to r 22.5
+21:52:22 v35cesxb1: ok to r 24.1
+21:52:23 v34k4fxb1: ok to r 22.7
+21:53:27 v35cesxb1: ok to r 24.4
+21:53:29 v34k4fxb1: ok to r 23.0
+21:54:33 v35cesxb1: ok to r 24.8
+21:54:35 v34k4fxb1: ok to r 23.3
+21:55:38 v35cesxb1: ok to r 25.1
+21:55:39 v34k4fxb1: ok to r 23.6
+21:56:41 v35cesxb1: ok to r 25.4
+21:56:43 v34k4fxb1: ok to r 24.0
+21:57:46 v35cesxb1: ok to r 25.6
+21:57:47 v34k4fxb1: ok to r 24.2
+21:58:50 v35cesxb1: ok to r 25.9
+21:58:52 v34k4fxb1: ok to r 24.4
+21:59:55 v35cesxb1: ok to r 26.2
+21:59:56 v34k4fxb1: ok to r 24.7
+22:00:59 v35cesxb1: ok to r 26.5
+22:01:00 v34k4fxb1: ok to r 25.0
+22:02:04 v35cesxb1: ok to r 26.8
+22:02:05 v34k4fxb1: ok to r 25.3
+22:03:08 v35cesxb1: ok to r 27.1
+22:03:09 v34k4fxb1: ok to r 25.6
+22:04:12 v35cesxb1: ok to r 27.3
+22:04:13 v34k4fxb1: ok to r 25.8
+22:05:17 v35cesxb1: ok to r 27.6
+22:05:18 v34k4fxb1: ok to r 26.0
+22:06:21 v35cesxb1: ok to r 27.8
+22:06:22 v34k4fxb1: ok to r 26.3
+22:07:26 v35cesxb1: ok to r 28.0
+22:07:27 v34k4fxb1: ok to r 26.5
+22:08:30 v35cesxb1: ok to r 28.3
+22:08:31 v34k4fxb1: ok to r 26.7
+22:09:35 v35cesxb1: ok to r 28.5
+22:09:36 v34k4fxb1: ok to r 26.9
+22:10:39 v35cesxb1: ok to r 28.7
+22:10:41 v34k4fxb1: ok to r 27.1
+22:11:46 v35cesxb1: ok to r 29.0
+22:11:48 v34k4fxb1: ok to r 27.4
+22:12:51 v35cesxb1: ok to r 29.2
+22:12:52 v34k4fxb1: ok to r 27.6
+22:13:55 v35cesxb1: ok to r 29.4
+22:13:56 v34k4fxb1: ok to r 27.8
+22:15:01 v35cesxb1: ok to r 29.7
+22:15:02 v34k4fxb1: ok to r 28.1
+22:16:07 v35cesxb1: ok to r 30.0
+22:16:08 v34k4fxb1: ok to r 28.4
+22:17:11 v35cesxb1: ok to r 30.3
+22:17:13 v34k4fxb1: ok to r 28.6
+22:18:16 v35cesxb1: ok to r 30.5
+22:18:17 v34k4fxb1: ok to r 28.9
+22:19:20 v35cesxb1: ok to r 30.8
+22:19:21 v34k4fxb1: ok to r 29.2
+22:20:24 v35cesxb1: ok to r 31.1
+22:20:25 v34k4fxb1: ok to r 29.4
+22:21:27 v35cesxb1: ok to r 31.5
+22:21:28 v34k4fxb1: ok to r 29.8
+22:22:30 v35cesxb1: ok to r 31.8
+22:22:31 v34k4fxb1: ok to r 30.1
+22:23:34 v35cesxb1: ok to r 32.2
+22:23:36 v34k4fxb1: ok to r 30.5
+22:24:39 v35cesxb1: ok to r 32.5
+22:24:40 v34k4fxb1: ok to r 30.8
+22:25:44 v35cesxb1: ok to r 32.9
+22:25:45 v34k4fxb1: ok to r 31.1
+22:26:48 v35cesxb1: ok to r 33.2
+22:26:49 v34k4fxb1: ok to r 31.5
+22:27:53 v35cesxb1: ok to r 33.6
+22:27:54 v34k4fxb1: ok to r 31.8
+22:28:58 v35cesxb1: ok to r 34.0
+22:29:00 v34k4fxb1: ok to r 32.2
+22:30:03 v35cesxb1: ok to r 34.3
+22:30:05 v34k4fxb1: ok to r 32.5
+22:31:09 v35cesxb1: ok to r 34.7
+22:31:10 v34k4fxb1: ok to r 32.9
+22:32:13 v35cesxb1: ok to r 35.0
+22:32:14 v34k4fxb1: ok to r 33.2
+22:33:16 v35cesxb1: ok to r 35.4
+22:33:17 v34k4fxb1: ok to r 33.6
+22:34:19 v35cesxb1: ok to r 35.8
+22:34:20 v34k4fxb1: ok to r 33.9
+22:35:23 v35cesxb1: ok to r 36.1
+22:35:24 v34k4fxb1: ok to r 34.3
+22:36:26 v35cesxb1: ok to r 36.5
+22:36:27 v34k4fxb1: ok to r 34.6
+22:37:29 v35cesxb1: ok to r 36.9
+22:37:31 v34k4fxb1: ok to r 35.0
+22:38:34 v35cesxb1: ok to r 37.2
+22:38:36 v34k4fxb1: ok to r 35.3
+22:39:39 v35cesxb1: ok to r 37.6
+22:39:41 v34k4fxb1: ok to r 35.7
+22:40:45 v35cesxb1: ok to r 38.0
+22:40:46 v34k4fxb1: ok to r 36.0
+22:41:50 v35cesxb1: ok to r 38.3
+22:41:52 v34k4fxb1: ok to r 36.4
+22:42:56 v35cesxb1: ok to r 38.7
+22:42:57 v34k4fxb1: ok to r 36.7
+22:44:01 v35cesxb1: ok to r 39.0
+22:44:03 v34k4fxb1: ok to r 37.1
+22:45:06 v35cesxb1: ok to r 39.4
+22:45:08 v34k4fxb1: ok to r 37.4
+22:46:12 v35cesxb1: ok to r 39.8
+22:46:14 v34k4fxb1: ok to r 37.8
+22:47:18 v35cesxb1: ok to r 40.1
+22:47:19 v34k4fxb1: ok to r 38.0
+22:48:24 v35cesxb1: ok to r 40.3
+22:48:25 v34k4fxb1: ok to r 38.3
+22:49:30 v35cesxb1: ok to r 40.5
+22:49:32 v34k4fxb1: ok to r 38.5
+22:50:36 v35cesxb1: ok to r 40.7
+22:50:38 v34k4fxb1: ok to r 38.7
+22:51:41 v35cesxb1: ok to r 40.9
+22:51:42 v34k4fxb1: ok to r 38.9
+22:52:46 v35cesxb1: ok to r 41.1
+22:52:48 v34k4fxb1: ok to r 39.1
+22:53:52 v35cesxb1: ok to r 41.3
+22:53:54 v34k4fxb1: ok to r 39.3
+22:54:58 v35cesxb1: ok to r 41.5
+22:55:00 v34k4fxb1: ok to r 39.5
+22:56:03 v35cesxb1: ok to r 41.7
+22:56:05 v34k4fxb1: ok to r 39.7
+22:57:09 v35cesxb1: ok to r 41.9
+22:57:11 v34k4fxb1: ok to r 39.9
+22:58:16 v35cesxb1: ok to r 42.1
+22:58:17 v34k4fxb1: ok to r 40.1
+22:59:21 v35cesxb1: ok to r 42.4
+22:59:23 v34k4fxb1: ok to r 40.3
+23:00:28 v35cesxb1: ok to r 42.6
+23:00:30 v34k4fxb1: ok to r 40.5
+23:01:34 v35cesxb1: ok to r 42.8
+23:01:36 v34k4fxb1: ok to r 40.7
+23:02:41 v35cesxb1: ok to r 43.0
+23:02:43 v34k4fxb1: ok to r 40.9
+23:03:48 v35cesxb1: ok to r 43.2
+23:03:49 v34k4fxb1: ok to r 41.2
+23:04:54 v35cesxb1: ok to r 43.4
+23:04:56 v34k4fxb1: ok to r 41.4
+23:06:00 v35cesxb1: ok to r 43.7
+23:06:01 v34k4fxb1: ok to r 41.6
+23:07:06 v35cesxb1: ok to r 43.9
+23:07:08 v34k4fxb1: ok to r 41.8
+23:08:12 v35cesxb1: ok to r 44.2
+23:08:14 v34k4fxb1: ok to r 42.1
+23:09:23 v35cesxb1: ok to r 44.4
+23:09:25 v34k4fxb1: ok to r 42.4
+23:10:29 v35cesxb1: ok to r 44.8
+23:10:31 v34k4fxb1: ok to r 42.7
+23:11:35 v35cesxb1: ok to r 45.2
+23:11:37 v34k4fxb1: ok to r 43.1
+23:12:41 v35cesxb1: ok to r 45.6
+23:12:42 v34k4fxb1: ok to r 43.4
+23:13:46 v35cesxb1: ok to r 45.9
+23:13:48 v34k4fxb1: ok to r 43.8
+23:14:52 v35cesxb1: ok to r 46.3
+23:14:54 v34k4fxb1: ok to r 44.1
+23:15:59 v35cesxb1: ok to r 46.6
+23:16:00 v34k4fxb1: ok to r 44.5
+23:17:05 v35cesxb1: ok to r 47.0
+23:17:06 v34k4fxb1: ok to r 44.8
+23:18:11 v35cesxb1: ok to r 47.3
+23:18:13 v34k4fxb1: ok to r 45.2
+23:19:17 v35cesxb1: ok to r 47.7
+23:19:19 v34k4fxb1: ok to r 45.5
+23:20:23 v35cesxb1: ok to r 48.1
+23:20:25 v34k4fxb1: ok to r 45.9
+23:21:29 v35cesxb1: ok to r 48.4
+23:21:31 v34k4fxb1: ok to r 46.2
+23:22:35 v35cesxb1: ok to r 48.8
+23:22:37 v34k4fxb1: ok to r 46.5
+23:23:41 v35cesxb1: ok to r 49.2
+23:23:43 v34k4fxb1: ok to r 46.9
+23:24:47 v35cesxb1: ok to r 49.5
+23:24:48 v34k4fxb1: ok to r 47.2
+23:25:52 v35cesxb1: ok to r 49.9
+23:25:54 v34k4fxb1: ok to r 47.6
+23:26:58 v35cesxb1: ok to r 50.2
+23:27:00 v34k4fxb1: ok to r 47.9
+23:28:04 v35cesxb1: ok to r 50.6
+23:28:06 v34k4fxb1: ok to r 48.3
+23:29:10 v35cesxb1: ok to r 51.0
+23:29:12 v34k4fxb1: ok to r 48.6
+23:30:16 v35cesxb1: ok to r 51.3
+23:30:18 v34k4fxb1: ok to r 49.0
+23:31:22 v35cesxb1: ok to r 51.7
+23:31:24 v34k4fxb1: ok to r 49.3
+23:32:28 v35cesxb1: ok to r 52.0
+23:32:30 v34k4fxb1: ok to r 49.7
+23:33:34 v35cesxb1: ok to r 52.4
+23:33:36 v34k4fxb1: ok to r 50.0
+23:34:39 v35cesxb1: ok to r 52.7
+23:34:40 v34k4fxb1: ok to r 50.3
+23:35:44 v35cesxb1: ok to r 53.1
+23:35:46 v34k4fxb1: ok to r 50.7
+23:36:51 v35cesxb1: ok to r 53.4
+23:36:53 v34k4fxb1: ok to r 51.0
+23:37:55 v35cesxb1: ok to r 53.8
+23:37:56 v34k4fxb1: ok to r 51.4
+23:38:59 v35cesxb1: ok to r 54.2
+23:39:01 v34k4fxb1: ok to r 51.7
+23:40:03 v35cesxb1: ok to r 54.5
+23:40:04 v34k4fxb1: ok to r 52.1
+23:41:09 v35cesxb1: ok to r 54.9
+23:41:11 v34k4fxb1: ok to r 52.4
+23:42:15 v34k4fxb1: ok to r 52.9
+23:43:17 v34k4fxb1: ok to r 53.5
+23:44:22 v34k4fxb1: ok to r 54.0
+23:45:26 v34k4fxb1: ok to r 54.6
