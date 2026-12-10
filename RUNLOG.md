@@ -18514,3 +18514,11 @@ Catalonia-split case (since S31 sec 116).
   1. Twin CE start balance, then screen the slow-stiffness CE against the report's frequency points (r 55 / 57 / 76).
   2. Check that the 0.2 Hz mode / slip timing stays with fullnet_swing (cegov keys).
   3. Then a cold chain.
+
+### 30. k3: the integrated switch-free candidate on the old CE (2026-12-10 02:40 PC, agent: claude-main)
+- **k3 =** v31's network (old CE, 25 % CAT load on CAT-S with the split load flow, PT DG 1,073 MW at r 81.0, CCGT 165 MW at
+  r 80.1) + the per-plant Q + krt 1.
+  - Approach B from r 0 on v31's stage A (v31a.snp); same procedure as k1 / k2 (sec 25).
+  - stagec_s34k3.txt, jobs_s34k3.txt, CPU 0, started 02:40.
+- **Running now:** k1 / k2 (B1), v31f (B2 forced path), k3 (B1).
+- The hold jobs H29 / H30 / H31 (sec 16) wait for snapshots that will not come (their chains were stopped); to be stopped by PID.
