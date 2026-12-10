@@ -8,7 +8,7 @@ Z=A1_WAN,A2_BAD,A3_CAC,A4_SCE,A5_GRA,A6_CYL,A7_VAL,A7b_SE_R12,A8_PTS,A9_ARA
 # Twin values (sec 24, twin_relay_fit.py on tw_full_c4t_forced4: c4t's trip times on the twin's own path), default; RABS env overrides.
 ABS="${RABS:---rly-abs R2_Badajoz4a=435.98 R3_Badajoz4b=437.11 R4_Badajoz5b1=447.38 R6_Sevilla=436.84 R5_Segovia=421.80 R7_BadajozTS3=451.96 R8_Caceres=449.26 R9_Cadiz=440.12 R10_Malaga=443.72 R11_Cuenca=443.30} R1_Granada=999"
 DEL="--rly-tdel R9_Cadiz=0.70 R6_Sevilla=1.10 R10_Malaga=1.10 R7_BadajozTS3=0.30 R4_Badajoz5b1=0.60 R3_Badajoz4b=0.30 R2_Badajoz4a=0.42 R11_Cuenca=1.16 R8_Caceres=0.30 R5_Segovia=0.111"
-python rms_replay.py C:/PSCAD_work/claude-main/v26c4t --net ../pscad/catsplit_net.p --blog ../pscad/build_v6j12.out --design ${DES:-c4t} --src xd2 --vref lf \
+python rms_replay.py ${CASE:-C:/PSCAD_work/claude-main/v26c4t} --net ../pscad/catsplit_net.p --blog ../pscad/build_v6j12.out --design ${DES:-c4t} --src xd2 --vref lf \
   --tap CAR:WAN:0.3:9.0:0.9:0.343 --split BAD-TS2:BAD:14:R3_Badajoz4b BAD-TS3:BAD:14:R7_BadajozTS3 --t0 12 --tw 1 --tend ${TEND:-96.5} \
   --drv-shape fig3-5:52.5 --ramp 521.9 --dg 456 --e2scale 0 --pv on --pv-dv 9 21 --cascade --report-times --rtimes R1_Granada=57.12 --rt-only R1_Granada \
   $ABS $DEL --rly-trel 0.15 --rly-bus R5_Segovia=CYL R11_Cuenca=VAL \

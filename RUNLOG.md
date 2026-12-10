@@ -18481,3 +18481,36 @@ Catalonia-split case (since S31 sec 116).
   - The hold job H31 (sec 16) waits for a v31xb snapshot that will not come. Harmless; to be stopped in the morning.
 - **Expect the same on v30c / v29cef** (c4t rvt from r 0 on changed paths). v29cef is at r ~70 with no early trip yet. Any early
   trip gets the same restart (from its own r 55 snapshot).
+
+### 29. Calibrated CE: too soft for the pre-event minute; v29cef stopped by run_guard, v30c lost to a file race (2026-12-10 02:31-02:55 PC, agent: claude-main)
+- **02:31:14:** run_guard stopped v29cefxb (B2). Pump M3 (BRKM3, UF 49.8 Hz) tripped at r 74.36, before r 76.
+- **Frequency paths** (MAD PMU, 1 s means):
+
+  | r | 5 | 20 | 40 | 54 | 60 | 70 | 74 |
+  |---|---|---|---|---|---|---|---|
+  | v29cef (calibrated CE) | 49.967 | 49.959 | 49.910 | 49.887 | 49.873 | 49.837 | 49.835 |
+  | c4t chain (old CE) | 49.991 | 49.987 | 49.969 | 49.963 | 49.950 | 49.951 | 49.949 |
+  | v30c (calibrated CE + split) B1 | 49.969 | 49.960 | 49.916 | 49.892 | | | |
+
+  - [FR] sec 3.1.2.1.2 (p.~128, Fig 3-8): ~50 Hz before 12:32:00, 49.98 Hz by 12:32:55, 49.94 after event 3 (r 57), ~49.9 after
+    event 4 (r 76), ~49.8 after event 5. c4t follows this; the calibrated CE runs ~90 mHz low by r 54.
+- **Reading:**
+  - Fig 3-5 shows the export falling ~870 MW over r 0-52 while the frequency drops only ~20 mHz. That means ~40 GW/Hz of effective
+    stiffness over tens of seconds: CE FCR + aFRR + load self-regulation.
+  - The old CE (Kgov 40 on 50 GVA) had that. The calibrated CE (S34 sec 6: H 4 / 30 s, X_EW 15, FCR ~15 GW/Hz, Tgov 8) was fitted
+    to the fast dynamics (0.2 Hz mode, slip) only.
+  - So the CE equivalent needs both: the calibrated fast part plus a slow stiffness term (e.g. CE-East Kgov ~38 with a slow
+    Tgov 30-60 s, or an explicit aFRR integral).
+  - Twin designs c4tce_s30 / c4tce_s60 (new add_ce `Tgov_E`) were prepared. The calibrated-CE twin on the v29cefx case is not usable
+    yet: it falls to 49.85 Hz by r 20 and collapses at r 23 (PSCAD 49.96). The twin's CE start balance (design P_t 795 MW vs the
+    actual ~445 MW tie) has to be fixed first.
+- **v30c lost:** reading its LIVE build folder (frequency check) locked v2_44.out while run_v2 moved the outputs at the end of B1:
+  PermissionError, chain ended (02:32:54). Its B1 path was the same as v29cef's (49.892 at r 54), so it would have hit the same
+  pump trip. Lesson: never read a live build folder (owner memory, run-env traps).
+- **Consequence:**
+  - The calibrated-CE chains (v29cef, v30c) wait for a CE with slow stiffness.
+  - The krt question continues on the old-CE path: k1 / k2 (sec 25) and v31 approach B (sec 28).
+- **Next:**
+  1. Twin CE start balance, then screen the slow-stiffness CE against the report's frequency points (r 55 / 57 / 76).
+  2. Check that the 0.2 Hz mode / slip timing stays with fullnet_swing (cegov keys).
+  3. Then a cold chain.
