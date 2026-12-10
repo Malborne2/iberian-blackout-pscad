@@ -44,6 +44,9 @@ def check(fold, sets, pscx=None):
     bad, cache = [], {}
     for s in sets:
         d, match, kv = s.split("|")
+        if d == "PATCH":                                        # S34b sec 42: value patches. patch_unscale.py sets master:gain G values
+            if match != "patch_unscale.py": bad.append(f"{s}: unknown patch script, not checked")   # (signal blocks act after a restore)
+            continue
         KV = dict(x.split("=", 1) for x in kv.split(","))
         base = base_values(pscx, d, match) if pscx else []
         for k, v in KV.items():
