@@ -18394,3 +18394,20 @@ Catalonia-split case (since S31 sec 116).
   - v32q1x / q2x / q4x were past r 75 without an early trip at 00:41.
 - **Twin predictions to check against PSCAD when the screens end:** q1 (Kpf, krt 1): complete cascade about 1.5-2 s late; q2 (Kpf,
   krt 120): close to c4t; q4 (Kpf + UEL): probably an early trip like q3.
+
+### 25. krt-free chains from r 0 with the per-plant Q, approach B (2026-12-10 01:00-01:05 PC, agent: claude-main)
+- Owner: screen the krt alternatives, then run the best two; if none works, look for other calibrations.
+- **Choice of the two (sec 24 twin screens; PSCAD screens q1 / q2 / q4 in stage C):**
+  - k1 = per-plant Q, krt 1: fully switch-free, sourced.
+  - k2 = per-plant Q, krt 120: the twin's c4t-like timing with a third of the switch.
+  - The UEL hold is out (q3 tripped 4a at r 74.2). A constant faster Q-hold is out (twin t5 / t6).
+- **Procedure (as c4t was made, S33 sec 17-18):** chain from r 0 on c4t's stage A (v25ra.snp; Kpf / krt / Tforce are values,
+  the snapshot stays valid):
+  1. Forced path: make_stagec --from b1 --through with the c4t values, the per-plant Q (kpf), Granada forced at r 57.22, and the
+     ten named plants forced at their Table 3-3 times. New key `rforce=Sbase:r,..` (Tforce 12 + r, relay parked; applied after rvt).
+  2. relay_report_thr.py on that record -> rvt.
+  3. New approach_b_next.py writes the emergent spec (fitted rvt, no rforce). Stage C from the chain's own r 76 snapshot.
+  - The fitted thresholds sit above every level VMF held before r 76, so restarting at r 76 with them equals a run from r 0 with
+    them (the relays cannot act earlier).
+- **Files:** stagec_s34k.txt; jobs_s34k.txt; queue CPUs 8 / 6, started 01:04 (K2 waits in its command for the q1 screen's record).
+- **Outputs:** ce_v33k<n>fxc / exc, rrt_v33k<n>fx.txt, score_s34k.txt, b2t_v33k<n>fx.txt.
