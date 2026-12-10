@@ -18347,3 +18347,50 @@ Catalonia-split case (since S31 sec 116).
        for these zones).
     2. CAT-S -5 kV.
     3. The slip phase.
+
+### 24. The twin as a krt screen: emergent relays fitted to c4t; per-plant Q halves the needed switch (2026-12-10 00:30-01:00 PC, agent: claude-main)
+- **Runner iberia_eq/pscad/twin_s34/tw_c4t.sh** `<tag> "<extra>"`:
+  - The sec 19-23 settings, with the named relays emergent (c4t rtt, Trel 0.15, Granada forced r 57.12).
+  - Twin thresholds from new iberia_eq/rms/twin_relay_fit.py (approach B on the twin's own forced path tw_full_c4t_forced4).
+    Within -2.2 to +2.5 kV of c4t's rvt x 400; both lists are in the script.
+  - Measurement check on v26c4tc at r 76.1-76.35: the relays' VDF x 400 equals the bus fundamental within 0.3 kV (BAD-TS plants
+    +4.3 kV).
+- **Baseline tw_c4t_emerg2 (krt 400)** relay times vs c4t:
+
+  | relay | twin | c4t |
+  |---|---|---|
+  | 4a | 76.98 | 76.42 |
+  | 4b | 77.04 | 76.79 |
+  | Segovia | 77.56 | 77.90 |
+  | 5b1 | 77.87 | 77.48 |
+  | Sevilla | 78.16 | 77.74 |
+  | Malaga | 78.54 | 78.81 |
+  | Caceres | 78.62 | 78.35 |
+  | TS3 | 78.69 | 78.31 |
+  | Cadiz | 79.10 | 78.62 |
+  | Cuenca | 79.13 | 78.91 |
+
+  - Within about +-0.5 s: usable as a relative screen.
+- **New twin options:** `--res-kpf name=Kpf` (per plant, from t 0); `--uset` now accepts _ for spaces (before, names with
+  underscores silently matched nothing).
+- **Screens (from r 0, all with the twin-fitted relays):**
+
+  | twin run | krt | per-plant Q (sec 18 Kpf, South aggregates -0.112) | constant Q-hold on G4-G7 | named-relay cascade | pump M1 (49.5) |
+  |---|---|---|---|---|---|
+  | t3 | 1 | no | 1x | 4a / 4b 77.0, then 5b1 79.6 ... Segovia 81.9: weak | 84.06 |
+  | t1 | 1 | yes | 1x | 4b 76.78, 4a 77.28, rest 79.5-80.4: complete, ~1.5-2 s late | 81.34 |
+  | t2 | 120 | yes | 1x | 5b1 78.05, Segovia 78.18, TS3 / Sevilla 78.42, Caceres 78.46, Malaga 78.55, Cadiz 78.82: ~c4t | (collapse 84.3) |
+  | t4 | 400 | yes | 1x | 77.6-78.7: faster than c4t | 78.99 |
+  | t5 | 1 | yes | Kiq x10 from r 0 | 4b / 4a at r 61, collapse r 66.7 | - |
+  | t6 | 1 | yes | Kiq x30 from r 0 | 4b / 4a at r 59.5, cascade from r 61.7 | - |
+
+  - The sourced per-plant Q brings back a complete cascade without any switch (t1 vs t3), about 1.5-2 s late.
+  - With it, krt 120 gives the c4t timing (t2), so the switch needed drops from x400 to about x120.
+  - A constant faster Q-hold from r 0 fails at any gain (t5 / t6, as v27q in PSCAD): it releases absorption right after Granada.
+  - The load-Q exponent is not a lever: beta 4.1 is the report's Table 4-23 fit (SOURCES).
+- **PSCAD screens (sec 18):**
+  - v32q3x (UEL hold alone) was stopped by run_guard at 00:37: Badajoz 4a tripped at r 74.20, before 76. The limit already acts
+    while the units approach their r 76 Q level.
+  - v32q1x / q2x / q4x were past r 75 without an early trip at 00:41.
+- **Twin predictions to check against PSCAD when the screens end:** q1 (Kpf, krt 1): complete cascade about 1.5-2 s late; q2 (Kpf,
+  krt 120): close to c4t; q4 (Kpf + UEL): probably an early trip like q3.

@@ -31,6 +31,7 @@ ap.add_argument("--init-json", help="S34 sec 19: start state from the PSCAD reco
 ap.add_argument("--res-cf", action="store_true", help="S34 sec 19: RES filter Cf as a network branch (PSCAD: rtcbranch, converter-side current control; S32 sec 22), not inside the current loop")
 ap.add_argument("--vref", default="state", choices=("state", "lf"), help="S34 sec 20: AVR reference at the 2 s hand-over: state (twin default) or lf = from P0 / Q0 / V0 / Ph0 as PSCAD (icTyp 1)")
 ap.add_argument("--dispatch-json", help="S34 sec 20: unit P / Q targets at the 5 s release from the PSCAD record (twin_init_from_pscad.py json): PMH = P (Pmec trim 0), QH = Q")
+ap.add_argument("--res-kpf", nargs="*", default=[], help="S34 sec 24: per-plant fixed power factor name=Kpf (e.g. R1_Granada=-0.465), from t 0")
 ap.add_argument("--agg-trel", type=float, default=0.0, help="S34 sec 23: first-order lag [s] on the zone-aggregate measurement (PSCAD Trel 0.15, MeasSide 0); 0 = instantaneous (old)")
 ap.add_argument("--agg-pre-log", help="S34 sec 22: zone-aggregate pre-event voltages from a PSCAD build log (lines 'aggregate Sbase S at BUS: pre V'), as PSCAD's thresholds; default the twin's own r -1.5..0 mean")
 ap.add_argument("--blog", help="S34 sec 19: build_v2 log of the root build (e.g. iberia_eq/pscad/build_v6j12.out); default build_<work tag>.out"); ap.add_argument("--kqf", type=float, default=0.0)
@@ -152,12 +153,14 @@ for tp_ in a.tap:                                               # S32 sec 20: ra
 for nkv in a.uset:
     nm_, k_, v_ = nkv.split("=")
     for u_ in C["units"]:
-        if u_["name"] == nm_: u_[k_] = float(v_)
+        if u_["name"] in (nm_, nm_.replace("_", " ")): u_[k_] = float(v_)   # S34 sec 24: _ for spaces (shell-safe)
 if a.load_beta > 0:                                             # keep Q at the load-flow voltage: coefficient x vlf^(old - new)
     for e_ in C["expl"]:
         if e_["be"] > 0 and not e_["name"].endswith("MA"):
             e_["Q"] = e_["Q"] * C["Vlf"][C["buses"][e_["bus"]]] ** (e_["be"] - a.load_beta); e_["be"] = a.load_beta
 sm = Sim(C, a.dt, src=a.src); sm.vref_mode = a.vref
+for kv_ in a.res_kpf:                                           # S34 sec 24: per-plant Kpf ([FR] sec 3.2.1.3 Q / P at trip)
+    k_, v_ = kv_.split("="); j_ = [r_["name"] for r_ in C["res"]].index(k_); sm.rK[j_] = float(v_)
 if a.dispatch_json:
     import json as _js
     DJ = _js.load(open(a.dispatch_json if os.path.isabs(a.dispatch_json) else os.path.join(HERE, "..", "pscad", a.dispatch_json), encoding="utf-8"))
