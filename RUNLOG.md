@@ -18546,3 +18546,18 @@ Catalonia-split case (since S31 sec 116).
   ce-params`; stage C values as v29cef (c4t values from r 0, Granada forced 57.22; stagec_v35ces.txt).
   - Pass criteria: f at r 55 / 57 / 76 near the report's 49.98 / 49.94 / ~49.9 Hz, no pump trip before r 76 (run_guard).
   - Then the slip phase vs v29cef offline predictions (f<49 80.61, f<48 82.20, France 81.47 with catls etc.).
+
+### 33. k2 (per-plant Q, krt 120, approach B): cascade and separation on the report; the post-separation fall too weak (2026-12-10 05:06 PC, agent: claude-main)
+- **Forced path v33k2fx** (named plants at Table 3-3 times): f<49.5 80.19, BRKM3 78.53, BRKM1 80.28, BRKMA 81.10, BRKFR 82.55.
+- **Relay fit** (rrt_v33k2fx.txt): 4b / TS3 / Caceres / Cadiz / Malaga / Cuenca exactly on the record. 4a, 5b1, Sevilla and
+  Segovia were raised above levels held earlier, so they fit late (76.89 / 78.38 / 78.92 / 78.16).
+- **Emergent v33k2exc** (fitted relays, krt 120, from v33k2fx's r 76 snapshot):
+  - Named relays 76.44 / 76.82 / 77.50 / 77.78 / 77.94 / 78.24 / 78.34 / 78.63 / 78.76 / 78.90: all within 0.12 s of Table 3-3.
+  - BRKM3 78.50, BRKM1 79.56, BRKMA 80.42.
+  - **BRKFR 81.65 (report 81.40; c4t 82.13).** f < 49.5 80.09 (report 80.18).
+  - f < 49 / 48: never by r 84.5 (report 80.6 / 82.04).
+- **Reading:**
+  - With the sourced per-plant Q, a third of the switch (x120) gives the cascade and the separation within 0.25 s.
+  - After separation the Iberian frequency stays above 49 Hz. The island's fall is too mild: deficit too small or load relief too
+    large (LFDD, load voltage law, DSO generation).
+  - Same post-separation item as before (sec 8: the calibrated CE + CAT load placement deepen it; PT DG / CCGT losses add to it).
