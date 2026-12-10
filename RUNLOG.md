@@ -18612,3 +18612,22 @@ Catalonia-split case (since S31 sec 116).
     pending.
   - v31ex: old-CE network changes leave the late phase unchanged (sec 31).
   - Calibrated CE needs a slow stiffness term (sec 29); v35ces tests it.
+- **Cleanup (06:15; owner: the logged old experiments, both roots):**
+  - claude-main, deleted:
+    - v27q krt-from-r-0 chains (S33);
+    - v28L load-law batch (S33 sec 33);
+    - the rest of batch M (S34 sec 9 / 12): builds and stage A;
+    - the v29ce / v30 / v30c chains (sec 14 / 29);
+    - v31xb1 (superseded by v31f);
+    - the q-screen B2 records and the q3 build;
+    - the batch-M and v30 sources.
+  - claude-mac, deleted: the S32-S33 chains' B1 / B2 / stage-A records (v18b1, v21d*, v22k*, v22o*, v23*, v24c*, v24r*).
+  - Kept:
+    - every stage-C record;
+    - c4t's chain (v26g0600b1 / v26g0608b, v25ra / v25rb1);
+    - v6i_b20s;
+    - v18g2b / v18g2c (TOOLS_GUIDE);
+    - everything the resume queue needs (v31a, v34k3fxb1, v35cesa, v33k1fx*);
+    - the case sources (v6j12cs*);
+    - claude-mac's repo clone.
+  - Free disk 28 -> ~57 GB.
