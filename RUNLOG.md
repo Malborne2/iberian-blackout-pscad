@@ -18568,7 +18568,7 @@ Catalonia-split case (since S31 sec 116).
   - Tests whether the late Table 3-1 losses deepen k2's too-mild post-separation fall (sec 33).
   - stagec_s34k4.txt, jobs_s34k4.txt, CPU 6, started 05:12.
 
-### 35. relay_report_thr.py read the B2 prefix with the stage-C channel map; fixed; k1 emergent rerun (2026-12-10 05:40-05:50 PC, agent: claude-main)
+### 35. relay_report_thr.py read the B2 prefix with the stage-C channel map; fixed; k1 emergent rerun (2026-12-10 05:40-05:45 PC, agent: claude-main)
 - **Symptom:** the k1 fit gave Badajoz 4a 1.0389 pu (415.6 kV; report trip 435.0, k2 1.0851). Such a threshold would have tripped
   before r 76 in a run from r 0.
 - **Cause:** the `--prefix` (B2) record initialises VMF, but it was read with the stage-C build's RES_Plant(n) map. PSCAD renumbers
