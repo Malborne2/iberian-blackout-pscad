@@ -18650,7 +18650,7 @@ Catalonia-split case (since S31 sec 116).
   | XSR | v35ces (CE + slow stiffness, sec 32) | r 0 | ~3 h |
   | K4R | k4 (v31 network + per-plant Q + krt 120) | r 0 | ~3-3.5 h; if cut, it resumes from its r 55 snapshot |
 
-### 38. While the resume runs go: relay settings vs the report, the island deficit, Granada, krt bracket, Catalan load share (2026-12-10 20:25-21:10 PC, agent: claude-main)
+### 38. While the resume runs go: relay settings vs the report, the island deficit, Granada, krt bracket, Catalan load share (2026-12-10 20:25-22:38 PC, agent: claude-main)
 - **A. Fitted relay thresholds vs the report's measured trip voltages** (rise over the pre-event voltage, model vs report; build_v25r
   make_replay lines):
 
@@ -18685,6 +18685,6 @@ Catalonia-split case (since S31 sec 116).
     Granada emergent needs the GRA-area pre-event rise calibrated first (level and slope vs Fig 4-10). That is a pre-event change,
     so a cold chain.
   - The report's own GRA points disagree (409.0 at 12:32:00, 400.6 at 12:32:12); Fig 4-10 has to be digitised before fitting.
-- **C. krt bracket from v33k2fx's r 76 snapshot (jobs_s34c60.txt, CPUs 2-3, started 21:05):** v33k2e60 (krt 60) and v33k2e120 (krt 120),
+- **C. krt bracket from v33k2fx's r 76 snapshot (jobs_s34c60.txt, CPUs 2-3, started ~22:35):** v33k2e60 (krt 60) and v33k2e120 (krt 120),
   both with the corrected relay fit (sec 35).
 - **E. Catalan load share sourced:** 23.8 % (ICAEN 2024, SOURCES sec 18), vs the model's 0.25.
