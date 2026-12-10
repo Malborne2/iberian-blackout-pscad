@@ -18830,3 +18830,21 @@ Catalonia-split case (since S31 sec 116).
     approach_b_next -> v36k1e, then stage C from v36k1f's r 76. About 5 h.
   - Gate it on XSR's pre-event frequency (r 55 / 57 / 76 vs 49.98 / 49.94 / ~49.9 Hz).
 - **Offline CE inertia screen on L1** (hce 2 / 3 / 3.5 / 5; logs_s34/fns_s34h_hce.txt): running.
+
+### 47. Offline CE inertia screen on L1: half the fix (2026-12-10 ~22:30 log clock, agent: claude-main)
+- fullnet_swing v33k1Lc --from 76.5 (resp 1, rescap 2, xd 0.25, cl 1), hce 2 / 3 / 3.5 / 5 (logs_s34/fns_s34h_hce.txt,
+  dumps/s34h_*, new fig_ce_inertia.py -> figs_s34/ce_inertia_screen_L1.png):
+
+  | variant | f_CE @80.0 | f<49 | export zero / peak | f<48.5 |
+  |---|---|---|---|---|
+  | report | 49.878 | 80.62 | 80.27 / 3,416 @ 80.54 | 81.35 |
+  | base (CE as built) | 49.793 | 81.51 | 80.50 / 2,720 @ 80.98 | 82.29 |
+  | hce 2 | 49.868 | 81.02 | 80.31 / 2,969 @ 80.76 | 82.47 |
+  | hce 3.5 | 49.902 | 80.98 | 80.27 / 3,032 @ 80.72 | 82.47 |
+
+- CE frequency on the report from hce ~2-3. The export zero crossing lands on the report; the first back-swing peak is ~0.2 s late.
+  f<49 is ~0.5 s earlier.
+- Catalonia: max |w_G2/G3 - w_G4| 1.39-1.44 vs base 1.30 (base = in step in PSCAD), so no new slip.
+- **What remains:** the report's slip cycle is faster (second import peak 80.95 vs model ~81.3) and its Iberian dive (1.1 Hz in
+  0.7 s) is missing. The Iberian side during the slip (RES / load behaviour at the slip voltage dip) is the second half. This
+  matches the sec 6 estimate on c4t ("about half the f49 gap").
