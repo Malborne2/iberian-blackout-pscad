@@ -18806,3 +18806,27 @@ Catalonia-split case (since S31 sec 116).
     runs away.
   - Offline screen: fullnet_swing on v33k1Lc with cegov 25 / 40 / 60 and hce 2 (logs_s34/fns_s34c_cegov.txt).
   - The PSCAD test of the same idea is XSR (v35ces, cold chain, running).
+
+### 46. Verified: L1's ~1 s lag = a late Iberia-CE slip from too little CE inertia; the fix chain is prepared, not run (2026-12-10 22:10 log clock, agent: claude-main)
+- **New tools:** ce_slip_verify.py (f Iberia / f CE, AC tie, Iberia-CE angle vs [FR] Fig 1-10 / 4-91) and ce_sysid.py (CE response
+  identified from tie power -> f_CE, report vs run). Figures: figs_s34/ce_slip_verify.png, figs_s34/ce_sysid_L1.png.
+- **L1 vs report:**
+  - Up to r 80.0 the Iberian side matches: f within 0.02 Hz, AC import peak 4,473 vs 4,389 MW at 79.62.
+  - The model's CE sinks 0.08-0.11 Hz too far: 49.764 vs 49.878 at r 80.0.
+  - Iberia-CE angle drift from r 76.5: L1 -98 deg at r 80.0 vs report -142 (report -179 at 80.3).
+  - The tie back-swing (report +3.3 GW export at 80.54) comes ~0.75 s late in L1.
+- **CE response, same ~3 GW tie input (r 76.5-79.7):** report CE -63 mHz, model -151 mHz. The report tie through the model's CE gives
+  -137 mHz.
+  - Fitted inertia: report M 66-71 GWs/Hz; model 7-30 (build: CEW 50 GVA H 5.84 + CEE 50 GVA H 4.2 = 502 GWs, M 20).
+  - Governor gain alone makes it worse offline (cegov 25 / 40: f_CE at 80.0 49.729 / 49.747 vs replay 49.793; logs_s34/fns_s34c_cegov.txt).
+- **Correction to my chat reply** ("XSR will not fix the timing"): v35ces (sec 32) already holds the inertia raise of S34 sec 6
+  (H_W 4 / H_E 30 s, X_EW 15 ohm, KE ~1.7 TWs) plus slow stiffness. So XSR does test this fix, but on the c4t path.
+- **Limit:** a slip on time is necessary, not sufficient. After the slip the report falls 1.1 Hz in 0.7 s; L120 slips about on
+  time and does not, because Catalonia slips away and the Catalan load collapses (sec 44).
+- **Fix chain prepared, not run** (owner: no more cold chains this session):
+  - stagec_s36.txt: v36k1f = the k1 forced-path keys (per-plant Q, rforce, krt 1, graf 57.22) + unlate 1.5@80.
+  - Base v35ces (calibrated CE build, stage-A snapshot v35cesa); dry run on 60 sets clean.
+  - Chain as K4R: make_stagec --base v35ces --pre-from v35ces --from b1 --through --only v36k1f, then relay_report_thr,
+    approach_b_next -> v36k1e, then stage C from v36k1f's r 76. About 5 h.
+  - Gate it on XSR's pre-event frequency (r 55 / 57 / 76 vs 49.98 / 49.94 / ~49.9 Hz).
+- **Offline CE inertia screen on L1** (hce 2 / 3 / 3.5 / 5; logs_s34/fns_s34h_hce.txt): running.
