@@ -18688,3 +18688,5 @@ Catalonia-split case (since S31 sec 116).
 - **C. krt bracket from v33k2fx's r 76 snapshot (jobs_s34c60.txt, CPUs 2-3, started 20:38):** v33k2e60 (krt 60) and v33k2e120 (krt 120),
   both with the corrected relay fit (sec 35).
 - **E. Catalan load share sourced:** 23.8 % (ICAEN 2024, SOURCES sec 18), vs the model's 0.25.
+- **Clock note (S34b):** the owner is travelling. The PC clock is set to the new timezone, and the Python run logs (queue, run_guard,
+  run_v2) still print the old one: log clock = PC clock - 2 h. S34b times are on the log clock.
