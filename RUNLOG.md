@@ -18755,3 +18755,12 @@ Catalonia-split case (since S31 sec 116).
   - New patch_unscale.py (sets the UN<j> gains of losses at r >= r0 to -uscale MW / P_S).
   - stage_variant `PATCH|script|args` hook; make_stagec key `unlate=s@r0`; snap_gate accepts the patch.
   - Runs (jobs_s34L.txt, CPUs 2-4): v33k1L (k1 = no krt + losses), v33k2L60 / v33k2L120 (krt 60 / 120 + losses), uscale 1.5 (as S31).
+
+### 43. Pinned: report per-area conventional Q as a pre-event lever (2026-12-10, agent: claude-main)
+- [FR] Figs 2-84/85/86 (and 1-11) resolve ~1 min (3.5 h on ~700 px, line ~15 px), Fig 2-89 has 3-min samples. No seconds-rate
+  conventional-unit Q for 12:32-12:33 in [FR], so the fast Q-hold gain (sec 41) cannot be sourced; it stays [fit].
+- Rough eye read of the curve ends (12:30-12:32) vs k2 at r 10: NW (G4+G5) ~-350..-400 vs -286; E/NE (G2+G3+G7) ~-500..-650 vs
+  +119 (QOUT; the pscx Q0 of G2/G3 is -246/-372, unexplained); centre/SW (G1+G6) ~-200..-300 vs G6 -52.
+- Idea (not done): set unit Q to the report split, rebalance with reactors to keep the PMU voltages, check UEL headroom.
+  Units near their absorption limit would stop absorbing more in the rise, a sourced alternative to the fast Q-hold.
+  Pinned by the owner for later; page crops in figs_s34/fr_q2-8*_edge.png.
