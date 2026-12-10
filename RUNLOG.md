@@ -18522,3 +18522,16 @@ Catalonia-split case (since S31 sec 116).
   - stagec_s34k3.txt, jobs_s34k3.txt, CPU 0, started 02:40.
 - **Running now:** k1 / k2 (B1), v31f (B2 forced path), k3 (B1).
 - The hold jobs H29 / H30 / H31 (sec 16) wait for snapshots that will not come (their chains were stopped); to be stopped by PID.
+
+### 31. v31ex: the old-CE network changes on report relay times; the late phase is unchanged (2026-12-10 03:48 PC, agent: claude-main)
+- v31ex = v31 (old CE, 25 % CAT load on CAT-S + split load flow, PT DG, CCGT step, krt 400) with approach-B relays fitted on its own
+  forced path (rrt_v31fx.txt), emergent stage C from v31fx's r 76 snapshot. ce_v31exc.txt.
+  - Named relays within 0.2 s of Table 3-3: 4a 76.44, 4b 76.82, 5b1 77.50, Sevilla 77.77, Segovia 77.90, TS3 78.15, Caceres 78.25,
+    Cadiz 78.55, Malaga 78.78, Cuenca 78.91. BRKM3 78.73, BRKM1 80.37, BRKMA 81.23.
+  - f < 49.5 / 49 / 48: 80.24 / 81.44 / 83.42 (report 80.18 / 80.6 / 82.04; c4t 80.31 / 81.26 / 82.85). BRKFR 82.31 (report 81.40,
+    c4t 82.13).
+- **Reading:**
+  - On the old CE the load split, PT DG and CCGT step do not bring the late phase closer; f < 48 is 0.6 s later than c4t.
+  - This is consistent with sec 8 offline: "catls 0.25 alone without the CE: f<49 only 80.95; CE calibration and load placement
+    work as a pair".
+  - The late-phase gain needs the calibrated CE, which in turn needs its slow stiffness (sec 29) to hold the pre-event frequency.
