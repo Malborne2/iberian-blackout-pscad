@@ -19315,3 +19315,23 @@ Catalonia-split case (since S31 sec 116).
   90 deg. For an injection that ABSORBS reactive power, so every earlier frt screen (sec 56 / 58, fns_s34d36) tested inductive
   current. Fixed to `-1j` (capacitive). Re-screen running (fns_s34frt).
   - The S32 sec 29 diagnostic keys vfr / vn / vcat use the same form: their conclusions need a recheck.
+
+### 69. v36 / v36g emergent: CE 80 / 8 s holds Catalonia, the best run so far (2026-12-14 ~21:15, agent: claude-main)
+- Both chains done (C36 340 min, C36g 327 min). Named relays on Table 3-3 in both (v36: 76.44 ... 78.90). figs_s34/v36_emergent_freq.png,
+  v36_emergent_lacereal.png, v36_ce.png, v36g_ce.png.
+
+  | run | f<49.5 | f<49 | f<48 | BRKM1 / BRKMA / BRKFR | Catalonia |
+  |---|---|---|---|---|---|
+  | report | 80.18 | 80.6 | 82.04 | ~80.1-80.5 / 80.23-80.47 / 81.40 | in step |
+  | L1 (old CE) | 80.50 | 81.68 | 83.25 | 80.66 / 81.41 / 82.44 | in step |
+  | v36 (CE 60 / 8) | 80.40 | 82.05 | never | 80.17 / 80.43 / 82.00 | slips (G2 / G3 55.9 / 54.1 Hz) |
+  | **v36g (CE 80 / 8)** | 80.44 | **81.54** | **82.64** | 80.49 / 80.70 / **81.95** | **in step** (G2 / G3 47.15 / 47.20; one E3 535 runs away) |
+
+- **v36g, CE side** (ce_slip_verify): f_CE 49.908 / 49.882 / 49.921 at r 79 / 79.6 / 80.0 (report 49.907 / 49.886 / 49.878).
+  - Angle -155 deg at r 80.3 (report -179); export peak 2.1 GW at ~80.8 (report 3.3 @ 80.54).
+  - After the slip f_CE overshoots to 50.18 (report 49.95).
+- **Reading:** the stiffer CE governor (80) is the better pick. It holds Catalonia where 60 lost it, and gives the smoothest,
+  closest post-separation fall so far. Still: f < 49 ~0.9 s late, the back-swing too weak, the CE overshoot after the slip.
+- **Queued on the v36g build** (jobs_s34c36gv.txt, global cap 8):
+  - GU10: v36g emergent with late losses x1.0 (double count), from v36gk1f's r 76.
+  - GA5: v36g + alpha 0.5 + late losses x1.0 from r 0 (full approach-B chain).
