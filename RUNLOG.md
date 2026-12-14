@@ -19148,3 +19148,25 @@ Catalonia-split case (since S31 sec 116).
   - The GRA-TS node and a GRA-SE flow correction go into the next base-load-flow / cold-chain revision, together with whatever
     the v36 / v37 runs require.
   - Emergent Granada at the sourced 417.9 kV would trip ~3-5 s late with the node alone.
+
+### 60. Loss reference past r 80 (Fig 3-7b); the cascade is early, not only big (2026-12-14 ~18:45, agent: claude-main)
+- Owner: fix the GRA-SE flow in the base load flow (a subagent works on it: GRA-TS node + Fig 2-4 flow, all S29 targets kept);
+  keep iterating offline; run significant improvements in PSCAD.
+- **Shedding is not the post-slip gap:** build_v2 already sheds the actual Table 3-10 / 3-13 fractions (ES 4.0 / 5.6 / 5.3 /
+  5.1 / 4.4 / 4.3 %, the 588 MW 49.3 Hz pump step, PT steps), and pumps / Morocco follow the sourced steps.
+- **Fig 3-7b** (data/targets_fig3-7b.csv, cumulative imbalance to r 83.7) is now the reference past r 79.8.
+  - loss_budget_t31.py prints it, and res_budget.py runs to r 82.5.
+  - Since r 76.2, report Fig 3-7b vs L1 (late losses x1.5) vs k3 (none), MW:
+
+  | r | 79.0 | 79.5 | 80.5 | 81.0 | 81.5 | 82.0 |
+  |---|---|---|---|---|---|---|
+  | Fig 3-7b | 2,626 | 3,828 | 5,360 | 5,914 | 7,107 | 7,223 |
+  | L1 | 4,520 | 4,500 | 6,613 | 6,811 | 7,187 | 7,609 |
+  | k3 | 4,466 | 4,421 | 5,218 | 5,208 | 5,138 | 5,380 |
+
+  - The model's aggregate burst comes ~1.8 GW early (r 78.5-79.5). The report's loss arrives at r 80-81.5 (incl. the PT DG
+    1,073 MW at 81.0).
+  - Totals: L1 about right by r 81.5 (via the double count); k3 ~2 GW short. v37 (k3 network + late losses x1.0) should land
+    near the report total.
+- **Offline, running:** burst reshaping (bshift -0.3 / -0.5, bfrz 79 bfrac 0.7, + ptdg) on C2 + pa 0.5 / 0.3
+  (fns_s34sh / sh3): does the load-exponent lever remove the need for the early burst?

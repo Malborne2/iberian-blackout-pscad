@@ -12,13 +12,15 @@ NAMED = [(76.443, 582), (76.820, 145), (77.368, 22.87), (77.520, 118), (77.780, 
          (78.680, 127.5), (78.846, 154), (78.951, 530)]                       # Table 3-3 rows on the 11 named relay plants (4a .. 6b)
 src = open(os.path.join(HERE, "patch_v8.py"), encoding="utf-8").read()
 UN = eval(re.search(r"^UNNAMED = (\[.*?\])\n", src, flags=re.S | re.M).group(1))
-TS = np.arange(76.5, 81.01, 0.5)
+TS = np.arange(76.5, 82.51, 0.5)
 cum = lambda L, x: sum(mw for rr, mw in L if rr <= x)
 f37 = [(float(r["t_sim_s"]), float(r["cum_imbalance_MW"])) for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "data", "targets_fig3-7a.csv"), encoding="utf-8")) if r.get("cum_imbalance_MW")]
 f37 = np.array(f37).T; f0 = np.interp(76.2, *f37)
+f3b = np.array([(float(r["t_sim_s"]), float(r["cum_imbalance_MW"])) for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "data", "targets_fig3-7b.csv"), encoding="utf-8")) if r.get("cum_imbalance_MW")]).T
+b0 = np.interp(76.2, *f3b)                                       # S34c sec 60: Fig 3-7b (imbalance to r 83.7) as the post-r 79.8 reference
 out = subprocess.run([sys.executable, os.path.join(HERE, "res_budget.py"), *sys.argv[1:]], capture_output=True, text=True).stdout.splitlines()
 rows = {float(l.split("|")[0]): l.split("|")[1].split()[1:] for l in out if re.match(r"^\s*\d+\.\d+ \|", l)}
-print(f"{'r':>6s} | {'named':>6s} {'unnamed':>7s} {'T3-1 sum':>8s} | {'Fig3-7a':>7s} | " + " ".join(f"{a:>11s}" for a in sys.argv[1:]))
+print(f"{'r':>6s} | {'named':>6s} {'unnamed':>7s} {'T3-1 sum':>8s} | {'Fig3-7a':>7s} {'Fig3-7b':>7s} | " + " ".join(f"{a:>11s}" for a in sys.argv[1:]))
 for x in TS:
     n, u = cum(NAMED, x), cum(UN, x); fig = np.interp(x, *f37) - f0 if x <= f37[0].max() else float("nan")
-    print(f"{x:6.2f} | {n:6.0f} {u:7.0f} {n + u:8.0f} | {fig:7.0f} | " + " ".join(f"{float(v):11.0f}" for v in rows.get(round(x, 2), [])))
+    print(f"{x:6.2f} | {n:6.0f} {u:7.0f} {n + u:8.0f} | {fig:7.0f} {np.interp(x, *f3b) - b0:7.0f} | " + " ".join(f"{float(v):11.0f}" for v in rows.get(round(x, 2), [])))
