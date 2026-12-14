@@ -19682,3 +19682,30 @@ Catalonia-split case (since S31 sec 116).
   - A physical candidate: a ramp-tracking (PSS2B-type) PSS input. It is a rebuild and may change pre-event voltages.
 - **No excitation setting goes to PSCAD yet.** Missing: closed-loop relays / aggregates in the offline window. relay=1 from
   r 76.1 gave no trips before r 81.4. Next step: fix that, then re-check the PSS-off pair end to end.
+
+### 86. v37 r 76 screens analysed; CE source-voltage test launched (2026-12-15 ~01:15 machine time, agent: claude-main)
+- Screens from the v37k3f r 76 snapshot (stagec_v37s.txt), scored with report_overlay --score (logs_s34/score_v37s.txt,
+  figs_s34/score_v37s.png).
+  - The pre-event Carmona error is 3.8 kV in all of them (stage C cannot change it).
+
+  | run | lever | dip win b | win c | f<49 err | France sep err | exch RMS |
+  |---|---|---|---|---|---|---|
+  | v37k3ec | base | 21.3 | 35.8 | 0.22 | 0.21 | 1.07 GW |
+  | v37pqc | PSS off G3 + G2/G4-G8 + Kiq 0 | 38.3 | 41.9 | -0.53 | -0.53 | 2.82 |
+  | v37q0c | Kiq 0 (G1, G4-G8) | 19.0 | 40.8 | 0.35 | 0.33 | 1.77 |
+  | v37u0c | unnamed late losses x0 | 25.7 | 44.1 | 0.41 | 0.42 | 1.39 |
+  | v37u15c | unnamed late losses x1.5 | 20.2 | 32.0 | 0.17 | 0.15 | 0.91 |
+  | v37b7c | aggregate stage-2 share 0.385 | 25.6 | 30.4 | 0.21 | 0.12 | 1.15 |
+
+- **Readings:**
+  - PSS off: the cascade comes ~0.8 s early (f<49.5 0.96 s early). This confirms the sec 85 offline finding: excitation
+    levers that lift the voltage trip the over-voltage relays early.
+  - Kiq 0: dip -2 kV, but the frequency is late. Not a fix.
+  - x1.5 late losses: best on most terms, but x1.5 double-counts (sec 52). Not adoptable without a source.
+  - b7: later f, but the loss excess at r 79 is worse.
+  - **No stage-C lever fixes the dip.** The dip needs the closed-loop offline model (sec 85 step 1, subagent working).
+- **CE source-voltage test** (pre-event Carmona +3-5 kV, sec 83):
+  - New option update_ce_pscad.py --vscale / build_rt.py --ce-vscale (default 1 = unchanged).
+  - In the v37 cold chain the France hub settles at 392.5 kV (load flow 389.9; c4t 387.6).
+  - Cold stage A only, v37 configuration, V0 x 0.99 / x 0.98 (jobs_s34c86.txt: v37cv99, v37cv98). Measure the hub V, tie Q and
+    Carmona at r 0 against v37a, then pick the value for the overnight v38 chain.
