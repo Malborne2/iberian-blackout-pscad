@@ -19189,3 +19189,7 @@ Catalonia-split case (since S31 sec 116).
   cannot answer that; PSCAD must.
 - **Queued:** v37a3s = v37a3 emergent + agg2 share 0.385 from its r 76 snapshot (jobs_s34c37v.txt). It starts after v37a3's
   emergent spec exists and the v36 variants are done (max 8 PSCAD runs).
+- **Owner: run it now instead of queuing.** v37a3s cannot start before v37a3 reaches r 76, so the same idea runs now on the finished
+  v36 build: **v36s3** (stagec_s36s.txt, jobs_s34c36s.txt, CPU 6) = v36 forced-path keys + alpha 0.3 (from r 0) + agg2 share
+  0.385 + unlate 1.0@80, then approach B.
+- The v36 r 76 variant queue was restarted with --slots 2 (CPUs 5, 7), so at most 8 PSCAD runs are live when everything overlaps.
