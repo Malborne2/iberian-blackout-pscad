@@ -29,7 +29,11 @@ ap.add_argument("--weights", default="equal", choices=["equal", "degree"])
 ap.add_argument("--ref", default="MAD")
 ap.add_argument("--cat-split", type=float, help="S31 sec 104: CAT substations west of this longitude form zone CAT-S (Asco, Vandellos); "
                 "corridors to/from CAT-S follow the physical boundary lines. Output corridor_x_fit[_open]_cs.csv")
+ap.add_argument("--split-sub", default=None, help="S34 granada_node: SUBSTR:ZONE, substations whose name contains SUBSTR form a new zone "
+                "ZONE (e.g. 'neja:GRA-TS' = Hueneja); its corridors follow the physical boundary lines, and parent-zone corridors left "
+                "without a physical line are dropped. Output corridor_x_fit[_open]_<zone>.csv. Default: off (old behaviour)")
 a = ap.parse_args()
+SPLIT = a.split_sub.split(":", 1) if a.split_sub else None
 X_KM = 0.253
 OPEN = [("Pierola", "Sentmenat"), ("Cofrentes", "Muela"), ("Fuendetodos", "Mezquita"), ("Mezquita", "Morella")]
 
@@ -40,6 +44,7 @@ for r in L:
         z = r[f"zone_{e}"]
         if z == "PT": z = "PT-N" if float(r[f"lat_{e}"]) >= 39.9 else "PT-S"
         if z == "CAT" and a.cat_split and float(r[f"lon_{e}"]) < a.cat_split: z = "CAT-S"
+        if SPLIT and SPLIT[0] in r[f"name_{e}"]: SPLIT_PARENT = z; z = SPLIT[1]
         zone[r[e]] = z
 removed = []
 G = nx.MultiGraph()
@@ -80,6 +85,12 @@ if a.cat_split:                                                 # sec 104: CAT p
     for u, v in G.edges():
         p = tuple(sorted((zone[u], zone[v])))
         if p[0] != p[1] and ("CAT" in p or "CAT-S" in p): PAIRS.add(p)
+if SPLIT:                                                       # granada_node: new zone's pairs from its physical lines
+    phys = {tuple(sorted((zone[u], zone[v]))) for u, v in G.edges() if zone[u] != zone[v]}
+    dropped = sorted(p for p in PAIRS if SPLIT_PARENT in p and p not in phys)
+    PAIRS = {p for p in PAIRS if p not in dropped} | {p for p in phys if SPLIT[1] in p}
+    print(f"split {SPLIT[0]!r} -> zone {SPLIT[1]} (parent {SPLIT_PARENT}): pairs {sorted(p for p in PAIRS if SPLIT[1] in p)}; "
+          f"dropped (no physical line left): {dropped or 'none'}")
 PAIRS = sorted(p for p in PAIRS if p[0] in zi and p[1] in zi)
 iso = [z for z in ZONES if not any(z in p for p in PAIRS)]
 print("zones:", ZONES, "| corridors:", len(PAIRS), "| zones without a corridor:", iso or "none")
@@ -157,13 +168,14 @@ for r in csv.DictReader(open(os.path.join(HERE, "corridors_v2.csv"), encoding="u
     if "FR" in (za, zb): continue
     if "PT" in (za, zb): z = zb if za == "PT" else za; za, zb = z, PTMAP[z]
     nc_v2[tuple(sorted((za, zb)))] += int(r["circuits"])
-out = os.path.join(HERE, f"corridor_x_fit{'_open' if a.open else ''}{'_cs' if a.cat_split else ''}.csv")
+out = os.path.join(HERE, f"corridor_x_fit{'_open' if a.open else ''}{'_cs' if a.cat_split else ''}"
+                         f"{'_' + SPLIT[1].replace('-', '').lower() if SPLIT else ''}.csv")
 with open(out, "w", newline="", encoding="utf-8") as f:
     wr = csv.writer(f); wr.writerow(["zone_a", "zone_b", "x_fit_ohm", "x_hub_ohm", "ratio"])
     print(f"{'corridor':12s} {'X fit':>8s} {'X hub':>8s} {'fit/hub':>8s}   (ohm; hub = pp_v2 base: 1.0 x centroid km, >=2 circuits, PT SW ties x2.6)")
     for p, bb in zip(PAIRS, b):
         nc = max(nc_v2.get(p, 3 if p == ("PT-N", "PT-S") else 1), 2)
-        if "CAT-S" in p: wr.writerow([p[0], p[1], f"{1 / bb:.2f}", "", ""]); print(f"{p[0]:>4s}-{p[1]:<6s} {1 / bb:8.1f}"); continue
+        if "CAT-S" in p or (SPLIT and SPLIT[1] in p): wr.writerow([p[0], p[1], f"{1 / bb:.2f}", "", ""]); print(f"{p[0]:>4s}-{p[1]:<6s} {1 / bb:8.1f}"); continue
         km = 250.0 if p == ("PT-N", "PT-S") else gc(CEN[p[0]], CEN[p[1]]) * (2.6 if ("PT" in p[0] + p[1] and set(p) & {"CAC", "BAD", "WAN"}) else 1.0)
         xh = X_KM * km / nc
         wr.writerow([p[0], p[1], f"{1 / bb:.2f}", f"{xh:.2f}", f"{(1 / bb) / xh:.2f}"])

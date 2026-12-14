@@ -1,0 +1,54 @@
+
+======== A. full 400 kV network (lines_full_v2.csv, Table 2-12 Pierola-Sentmenat open)
+GRA zone: Baza(deg 1), S6(deg 1), Promotores Caparacena(deg 5), Caparacena(deg 4), Cártama(deg 1), Archidona(deg 3), Tajo la Encantada(deg 4), Huéneja(deg 2)
+  Huéneja - Caparacena [GRA]: 72.8 km x1, X 18.4 ohm, charging 40 Mvar
+  Huéneja - Tabernas [SE]: 58.8 km x1, X 14.9 ohm, charging 33 Mvar
+effective X (ohm): Huéneja-GRA mean 18.7 | Huéneja-SE mean 22.2 | Caparacena-GRA mean 5.5 | GRA mean-SE mean 25.2 | Huéneja-Caparacena 16.2 | Huéneja-Tabernas 13.4
+zonal fit (corridor_x_fit_open_grats.csv): GRA - GRA-TS 29.1 ohm, GRA-TS - SE 39.1 ohm (sum 68.2; unsplit GRA-SE 54.2)
+
+======== B. Fig 2-4 chain, physical lines: Caparacena 409 kV - Huéneja - Tabernas 404 kV (end voltages fixed)
+  in  428 MW (Fig 2-4: 428) -> Huéneja  402.2 kV, out to Tabernas   780 MW (Fig 2-4: 791), Cap-Tab angle  6.83 deg
+  in  328 MW (Fig 2-4: 428) -> Huéneja  402.4 kV, out to Tabernas   681 MW (Fig 2-4: 791), Cap-Tab angle  5.66 deg
+  in  228 MW (Fig 2-4: 428) -> Huéneja  402.6 kV, out to Tabernas   582 MW (Fig 2-4: 791), Cap-Tab angle  4.48 deg
+  in  128 MW (Fig 2-4: 428) -> Huéneja  402.7 kV, out to Tabernas   483 MW (Fig 2-4: 791), Cap-Tab angle  3.31 deg
+  same flows, plant at Q = 0: Huéneja 405.5 kV (so the plant's -165 Mvar alone pulls it 3.4 kV down)
+
+======== C. pandapower: base_vk3_net.p + GRA-TS node
+base (unsplit, exponential loads):
+  base_vk3 (no TS)                 GRA  412.0  TS    nan  TS-GRA  +nan  SE  408.4  MAD  405.2 | GRA->TS   1345  TS->SE    nan MW | ang GRA-MAD 31.69
+  GRA-SE 1345 MW (Fig 2-4 Huéneja->Tabernas 791, Tabernas->Litoral 917)
+  +TS, hubs free                   GRA  411.6  TS  394.6  TS-GRA -17.1  SE  406.7  MAD  404.6 | GRA->TS    909  TS->SE   1246 MW | ang GRA-MAD 32.89
+  +TS, GRA/SE hubs held at base    GRA  412.0  TS  395.5  TS-GRA -16.5  SE  408.4  MAD  404.8 | GRA->TS    913  TS->SE   1250 MW | ang GRA-MAD 32.80
+  +TS physical X 18.4/14.9, held   GRA  412.0  TS  403.5  TS-GRA  -8.5  SE  408.4  MAD  406.7 | GRA->TS   1355  TS->SE   1687 MW | ang GRA-MAD 26.30
+  +TS, Granada plant left at hub   GRA  412.0  TS  399.7  TS-GRA -12.3  SE  408.4  MAD  404.5 | GRA->TS   1199  TS->SE   1169 MW | ang GRA-MAD 33.83
+  Thevenin X (dV/dQ, 50 Mvar probe, loads + units as solved): GRA hub 4.8 ohm, GRA-TS 21.7 ohm
+
+quasi-static sweeps from '+TS, held' (r 12 state); PSCAD k1 r 12 -> 56: GRA +11.9 kV, GRA-MAD angle -4.6 deg, GRA-SE angle -3.4 deg
+  (i) transfer cut     0 MW        GRA  412.0  TS  395.5  TS-GRA -16.5  SE  408.4  MAD  404.8 | GRA->TS    913  TS->SE   1250 MW | ang GRA-MAD 32.80
+  (i) transfer cut   500 MW        GRA  413.3  TS  399.4  TS-GRA -13.9  SE  411.3  MAD  408.0 | GRA->TS    826  TS->SE   1167 MW | ang GRA-MAD 30.20
+  (i) transfer cut  1000 MW        GRA  414.5  TS  402.8  TS-GRA -11.7  SE  413.9  MAD  410.9 | GRA->TS    741  TS->SE   1085 MW | ang GRA-MAD 27.75
+  (i) transfer cut  1500 MW        GRA  415.6  TS  405.9  TS-GRA  -9.7  SE  416.2  MAD  413.5 | GRA->TS    657  TS->SE   1003 MW | ang GRA-MAD 25.42
+  (ii) Qdso  -100 Mvar/zone        GRA  415.0  TS  400.3  TS-GRA -14.7  SE  414.1  MAD  408.7 | GRA->TS    903  TS->SE   1241 MW | ang GRA-MAD 31.77
+  (ii) Qdso  -200 Mvar/zone        GRA  418.1  TS  405.1  TS-GRA -13.0  SE  419.8  MAD  412.6 | GRA->TS    893  TS->SE   1232 MW | ang GRA-MAD 30.77
+  (ii) Qdso  -300 Mvar/zone        GRA  421.1  TS  409.9  TS-GRA -11.2  SE  425.6  MAD  416.4 | GRA->TS    882  TS->SE   1222 MW | ang GRA-MAD 29.79
+  (iii) r56 emulation: cut 910 MW, Qdso -324 GRA  423.9  TS  416.8  TS-GRA  -7.0  SE  431.4  MAD  422.3 | GRA->TS    725  TS->SE   1070 MW | ang GRA-MAD 25.44
+  -> (iii): hub +11.9 kV, TS +21.4 kV: extra rise of the TS node +9.5 kV (report needs Granada +17.2 vs model hub +11..13: ~+5)
+
+======== D. PSCAD record-driven T-node (v33k1fxb1,v33k1fxb): hubs as recorded, plant 355 MW / -165 Mvar at TS
+   r     hub  TS fit TS phys Fig4-10 | GRA-SE MW (54 ohm)
+  12   411.6   394.2   397.5   400.2 |               1308
+  32   415.5   399.8   403.2   404.4 |               1253
+  45   419.4   404.5   407.9   411.4 |               1222
+  50   421.8   406.7   409.9   414.1 |               1212
+  54   422.2   407.4   410.6   416.3 |               1206
+  56   422.8   408.1   411.4   417.4 |               1205
+  chain-flow level (TS->SE at r 12), recorded angle change kept:
+    X fit  TS->SE r12   791 -> r56   681 MW: TS r12  400.1 (Fig 4-10 400.2), offset to hub -11.4; rise r12->56 +13.1 (hub +11.3, report +17.2); r56  413.2 (417.4)
+    X fit  TS->SE r12  1000 -> r56   907 MW: TS r12  397.2 (Fig 4-10 400.2), offset to hub -14.3; rise r12->56 +13.5 (hub +11.3, report +17.2); r56  410.8 (417.4)
+    X fit  TS->SE r12  1167 -> r56  1087 MW: TS r12  394.2 (Fig 4-10 400.2), offset to hub -17.3; rise r12->56 +13.9 (hub +11.3, report +17.2); r56  408.1 (417.4)
+    X phys TS->SE r12   791 -> r56   515 MW: TS r12  406.3 (Fig 4-10 400.2), offset to hub  -5.2; rise r12->56 +12.3 (hub +11.3, report +17.2); r56  418.6 (417.4)
+    X phys TS->SE r12  1000 -> r56   738 MW: TS r12  405.7 (Fig 4-10 400.2), offset to hub  -5.9; rise r12->56 +12.5 (hub +11.3, report +17.2); r56  418.2 (417.4)
+    X phys TS->SE r12  2280 -> r56  2117 MW: TS r12  397.5 (Fig 4-10 400.2), offset to hub -14.1; rise r12->56 +13.9 (hub +11.3, report +17.2); r56  411.4 (417.4)
+  rise r12->56: hub +11.3, TS(fit) +13.9, report +17.2 kV; offset TS-hub r12 -17.3, r56 -14.7
+  rise r12->56: hub +11.3, TS(phys) +13.9, report +17.2 kV; offset TS-hub r12 -14.1, r56 -11.4
+figure: iberia_eq\pscad\figs_s34\granada_node.png

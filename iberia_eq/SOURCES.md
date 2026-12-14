@@ -763,6 +763,17 @@ Kept: X_IW 16 ohm, the pre-event tie flow P_t 795 MW / Q_t 320 Mvar (v6j_x16). F
 
 Design file: iberia_eq/rms/v6j_x16cef_params.json.
 
+### 17.2 Granada TS1 node (2026-12-14, agent: claude-main / subagent; RUNLOG S34c sec 59)
+
+| Quantity | Value | Basis | Code |
+|---|---|---|---|
+| TS1-Granada substation | Huéneja 400 kV | Fig 2-4 ([FR] p.37, east zoom): Huéneja one generation infeed 363 MW vs Table 3-3 event 3 355 MW; PV / wind / thermo-solar mix (Marquesado plants) | [inf] |
+| Huéneja voltage 12:32:00 | ~403 kV (blurred label) | Fig 2-4 | [read] |
+| Granada plant at trip | 355 MW, -165 Mvar | [CA] p.42 | [CA] |
+| Chain Archidona - Caparacena - Huéneja - Tabernas - Litoral | flows 300 / 428 / 791 / 917 MW; 409 / 403 / 404 / 406 kV | Fig 2-4 | [read] |
+| Physical lines | Caparacena-Huéneja 72.8 km (18.4 ohm, 40 Mvar), Huéneja-Tabernas 58.8 km (14.9 ohm, 33 Mvar) | lines_full_v2.csv, 0.253 ohm/km, 11 nF/km | [EXT-3] |
+| Reduced node GRA-TS | X GRA-GRA-TS 29.1 ohm, GRA-TS-SE 39.1 ohm (replaces GRA-SE 54.2), R 0.119 X | reduce_fullnet.py --open --split-sub "neja:GRA-TS" (PTDF fit rms 0.025) | [fit] |
+
 ## 18. Catalan load placement: share of Lleida + Tarragona (2026-12-10, agent: claude-main; RUNLOG S34b sec 38)
 - **Value: 23.8 %** of Catalan final electricity consumption in 2024 is in the provinces of Lleida + Tarragona (the CAT-S side:
   Ascó, Vandellòs, Tarragona / Lleida area). 2023: 23.9 %; 2019: 22.5 %.

@@ -19125,3 +19125,26 @@ Catalonia-split case (since S31 sec 116).
   - The report lies between alpha 0.5 and 0.3; the PSCAD chains v37a5 / v37a3 bracket it.
   - Nearly all of the effect comes from the Catalan loads: their relief in the Catalan collapse is what holds the frequency.
   - With eavr 0.3 added (pa03e), the export peak overshoots to 3,656 MW.
+
+### 59. Granada TS1 node from the full network: level yes, extra rise partly (2026-12-14 ~18:30, agent: claude-main; work by a subagent of this session)
+- New iberia_eq/granada_node.py; reduce_fullnet.py gains optional `--split-sub SUBSTR:ZONE` (default unchanged).
+  Outputs: corridor_x_fit_open_grats.csv; logs_s34/granada_node.txt, granada_reduce_open_*.txt; figs_s34/granada_node.png.
+  SOURCES sec 17.2.
+- **TS1-Granada = Huéneja [inf]:** Fig 2-4 shows one 363 MW infeed (Table 3-3: 355 MW) and ~403 kV. It is a pass-through
+  node of the GRA-SE chain, not a radial stub.
+  - Physical check: Caparacena 409 / Tabernas 404 kV, Fig 2-4 flows and the plant (355 MW / -165 Mvar) give 402.2 kV.
+- **Reduced node:** GRA - GRA-TS 29.1 ohm, GRA-TS - SE 39.1 ohm (replaces GRA-SE 54.2), charging 40 / 33 Mvar, R1_Granada on
+  GRA-TS; +1 bus = +3 PSCAD nodes. dV/dQ 21.7 ohm at GRA-TS vs 4.8 ohm at the hub.
+- **Record-driven estimate** (k1 hub phasors, one middle node):
+  - Chain at the Fig 2-4 flow (791 MW): TS 400.1 kV at r 12 (report 400.2). Rise +13.1 kV vs the hub's +11.3 (report +17.2);
+    417.4 kV at r 56 needs ~4 kV more. It tracks Fig 4-10 within ~1 kV to r 40, then falls behind.
+  - The model's own chain flow (1,167-1,345 MW, base load flow GRA->SE vs ~791-917 in Fig 2-4) puts TS ~6 kV low. That is a
+    pre-event corridor-flow error of its own (Fig 2-4 flows were checks only, S29).
+- **Reading:**
+  - The node explains the level and ~30-45 % of the extra rise (+1.8 to +2.6 kV).
+  - The remaining ~4 kV is back-loaded (r 32-56). It needs a late local effect (taps, plant Q, event-2b RES) or a larger
+    chain-flow drop (~370 MW vs ~110 in the model). At 21.7 ohm, 100 Mvar less absorption = +5.4 kV.
+- **Decision:** Granada stays forced (graf 57.22) in the current chains.
+  - The GRA-TS node and a GRA-SE flow correction go into the next base-load-flow / cold-chain revision, together with whatever
+    the v36 / v37 runs require.
+  - Emergent Granada at the sourced 417.9 kV would trip ~3-5 s late with the node alone.
