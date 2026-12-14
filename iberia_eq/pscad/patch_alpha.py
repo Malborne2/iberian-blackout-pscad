@@ -32,5 +32,10 @@ for u in [u for u in us if u.get("defn") == "master:x_power_y" and pv(u)["y"].ge
     if len(gains) != 1: raise SystemExit(f"{len(gains)} gains read {out[0]}")
     pv(u)["y"].set("value", f"{2 - a.alpha:.4f}"); gq = pv(gains[0])["G"]; g0 = float(gq.get("value")); gq.set("value", f"{g0 * VLF[bus] ** (a.alpha - a.old):.6g}"); n += 1
 print(f"load P exponent {a.old:g} -> {a.alpha:g} on {n} branches (gain x vlf^{a.alpha - a.old:+.2f})")
-if n == 0: sys.exit("no load P branches found (y = %s, label XR...)" % yold)
+if n == 0:                                                       # S34c sec 67: an emergent stage copies the forced path's already
+    ynew = f"{2 - a.alpha:.4f}"                                  # patched case; the same alpha there is not an error
+    done = [u for u in us if u.get("defn") == "master:x_power_y" and pv(u)["y"].get("value") == ynew
+            and any(s and s.startswith("XR") for s in LAB.get((xy(u)[0] + 2, xy(u)[1]), []))]
+    if done: print(f"already at alpha {a.alpha:g} on {len(done)} branches: nothing to do"); sys.exit(0)
+    sys.exit("no load P branches found (y = %s, label XR...)" % yold)
 if not a.dry: open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print("written", a.pscx)

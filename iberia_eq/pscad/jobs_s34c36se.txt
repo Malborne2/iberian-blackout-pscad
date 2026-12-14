@@ -1,0 +1,2 @@
+# S34c sec 67 (claude-main): rerun of v36s3's emergent stage after the patch_alpha fix (second application on the forced path's patched copy stopped it).
+E36 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v36s3f --pre-from v36 --cpus {cpu} --spec iberia_eq/pscad/stagec_v36s3e.txt --only v36s3e; python iberia_eq/pscad/cascade_events.py v36s3ec --tw 1 --prefix v36s3fb,v36s3fb1 > iberia_eq/pscad/ce_v36s3ec.txt; python iberia_eq/pscad/report_overlay.py v36s3ec --tw 1 --xlim 0 85 --zoom 70 --prefix v36s3fb,v36s3fb1 --score iberia_eq/pscad/score_s34k.txt > /dev/null
