@@ -19647,3 +19647,12 @@ Catalonia-split case (since S31 sec 116).
   - the aggregate burst size (b7 screen);
   - the tripped-plant filter removal;
   - embedded-unit over-frequency protection.
+
+### 84. Revert of sec 82: c4t (v26c4tc) stays the current best; krt restored (2026-12-15 ~02:15, agent: claude-main)
+- Owner: v37 is not better overall (sec 83 scorecard); keep c4t as the current best and revert the sec 82 change.
+- Restored to their state before commit 8d20277: STATUS.md, BASELINE_stagec.txt (base chain v26g0608, accepted v26r6 keys),
+  build_rt.py (--krt default 800, no --legacy-krt) and make_stagec.py (krt key accepted).
+  - The sec 82 RUNLOG text stays (append-only); this entry supersedes it.
+  - The v37 overlays and the scorecard stay as records.
+- Owner's order of work: (1) Granada substation node (emergent Granada) first; (2) then calibrate the v37 chain with the twin
+  toward c4t (pre-event Carmona via the CE source voltage, sec 83; the dip later).

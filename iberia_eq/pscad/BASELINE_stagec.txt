@@ -4,17 +4,12 @@
 # Why: the v23 Carmona chain carried only gra, so it ran the build's original aggregates with the G3 PSS on and Catalonia
 # slipped again (sec 24): four hours of runs on a configuration the RUNLOG had already rejected (cmA0, sec 4).
 # Update this file in the same commit as the RUNLOG entry that accepts a new setting; each line names its source.
-# Base chain since S34c sec 82 (owner): v37 = build_rt as v31 (catls 0.25 split load flow, PT DG, CCGT) + --ce-params v6j_x16cef
-# (calibrated CE, SOURCES 17 / 17.1), no krt; approach B (forced path v37k3f, emergent v37k3e). Best run: v37k3ec (RUNLOG S34c sec 79, 81).
+# Base chain (S33 sec 10): make_stagec --base v26g0608 --pre-from v25r. v26g0608 = stage_variant of v25r from v26g0600b1.snp (r 55):
+# Granada Vt1 1.0608 (trip r 57.12, report 57.22), G3 PSSK 0, named relays R2-R11 held at the build Vt1 + 0.05 pu in B2 (the build's
+# own thresholds trip them at r 73-75.6); stage C replaces them with rvt below. Accepted run: v26r6 (jobs_s33q3.txt).
 # key | value | accepted in | why
-agg1 | 200:0.2000:2.947 | S34c sec 79-82 (v37k3ec, owner-accepted best) | S32 sec 4, 11: aggregate stage 1 off (zone aggregates fitted to frequency; ~1.7-1.9 GW early at r 79-80, S34c sec 80-81: to recalibrate)
-agg2 | 36.00:0.5500:1.9 | S34c sec 79-82 (v37k3ec, owner-accepted best) | S32 sec 11: stage 2 at +36 kV, share 0.55, 1.9 s [fit]
-agg3 | 35.68:0.5 | S34c sec 79-82 (v37k3ec, owner-accepted best) | v37 (S34c sec 79): stage 3 +35.68 kV, 0.5 s [fit]
-pss | 1692:0 | S34c sec 79-82 (v37k3ec, owner-accepted best) | [FR] East nuclear units "NO PSS" (G3 PSS off)
-rvt | 170:1.1018,611.11:1.0955,171.11:1.0963,120:1.1306,131.11:1.1231,161.11:1.1048,646.67:1.0932,588.89:1.0820,87.22:1.1154,130:1.0468 | S34c sec 79-82 (v37k3ec, owner-accepted best) | approach B fit on v37k3f (relay_report_thr.py, rrt_v37k3f.txt): Table 3-3 times
-rtt | 170:0.70,611.11:1.10,171.11:1.10,120:0.30,131.11:0.60,161.11:0.30,646.67:0.42,588.89:1.16,87.22:0.30,130:0.111 | S34c sec 79-82 (v37k3ec, owner-accepted best) | S32 sec 17 delay design [fit]
-trip | 330/-0.1811@80.1 | S34c sec 79-82 (v37k3ec, owner-accepted best) | [FR] Table 3-1 event 12b CCGT 165 MW at r 80.1 (scheduled)
-graf | 57.22 | S34c sec 79-82 (v37k3ec, owner-accepted best) | Granada forced at r 57.22 (its hub relay tripped ~6 s early on the per-plant-Q path, S34; emergent needs the GRA-TS node, S34c sec 59 / 63)
-kpf | 394.44:-0.465,646.67:-0.284,161.11:-0.255,131.11:-0.186,130:-0.332,611.11:-0.355,120:-0.223,87.22:-0.187,1902.22:-0.112,1536.67:-0.112,1541.67:-0.112,3988.89:-0.112,1421.11:-0.112 | S34c sec 79-82 (v37k3ec, owner-accepted best) | [FR] 3.2.1.3 per-plant Q/P at trip; South aggregates -0.112 (Fig 4-2 total)
-krt | 1:2.34 | S34c sec 79-82 (v37k3ec, owner-accepted best) | neutral (x1): the post-76 Q-hold switch is REMOVED (S34c sec 82)
-unlate | 1.0@80 | S34c sec 79-82 (v37k3ec, owner-accepted best) | [FR] Table 3-1 unnamed losses at r >= 80, x1.0 (S34b sec 42; x1.5 double count removed, S34c sec 52)
+agg1 | 200:0.2000:2.947 | S32 sec 4, 11 (cmA3, cmD6) | aggregate stage 1 off; with agg2 / agg3 the zone aggregates trip later: Catalonia in step with the CE slip (cmA0 slipped, 2,688 deg)
+agg2 | 36.00:0.5500:1.9 | S32 sec 11 (cmD6, best score 0.92; E3 / F1 0.58 on it) | stage 2 at +36 kV over the pre-event V, delay 1.9 s
+agg3 | 35.68:0.6 | S33 sec 10 (v26r6, best run, owner-accepted; was 0.7 from S32 sec 4, 11) | stage 3 at +35.68 kV, 0.6 s: 0.7 separates +0.19 s late (r2), 0.5 slips 0.4 s early (r4)
+pss | 1692:0 | S32 sec 4; CATALONIA_OPTIONS sec 5 C | G3 PSS off: [FR] East nuclear units "NO PSS"; the PSS saturates and absorbs ~700 Mvar in the decline
+rvt | 170:1.0861,611.11:1.0858,171.11:1.0930,120:1.0985,131.11:1.0937,161.11:1.0942,646.67:1.0910,588.89:1.0859,87.22:1.0808,130:1.0409 | S33 sec 10 (v26r6, best run, owner-accepted; was W1, S32 sec 29) | named-relay stage-1 thresholds = relay_report_thr.py on the untripped v26g0608c (relays held in B2 / C); R2-R11 then trip together at r 77.13-77.45 (report 76.44-78.95): being refined

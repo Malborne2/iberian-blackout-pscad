@@ -14,7 +14,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   rtt=Sbase:s,..    named-relay stage-1 delays (S32 sec 17, relay_offline_thr.py --delay)
   rvt=Sbase:pu,..   named-relay stage-1 thresholds (sec 122: report trip times, relay_report_thr.py)
   drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
-  krt=x:ramp        REMOVED (S34c sec 82): only the neutral krt=1 is accepted (old specs); the post-76 Q-hold switch is gone
+  krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
   trip=P0/Ptrip,..@r  scheduled turbine trip (SyncUnit Ttrip = 12 + r, Ptrip) of the units with these P0 (sec 112)
   xl=NAME:scale,..  scale R / L of named pi sections (sec 112: L11 = CAT-FR, L_CEW = CE source line)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
@@ -58,7 +58,6 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         for p0, hz in zip(("1045", "660", "1692"), P["nuc"].split(":")): sets.append(f"SyncUnit|P0={p0}.0|Wuf={2 * 3.14159265 * float(hz):.3f}")
     if "krt" in P:
         x, rp = (float(v) for v in P["krt"].split(":"))
-        if x != 1.0: raise SystemExit(f"{name}: krt={P['krt']}: the post-76 Q-hold switch was removed (S34c sec 82); only the neutral krt=1 is accepted")
         for p0 in ("570", "290", "320", "330"): sets.append(f"SyncUnit|P0={p0}.0|Krt1={x - 1:g},IRmp={1 / rp:.4f}")
     for k_ in ("kiq", "kdrp", "kgov", "pss"):                   # sec 103: Catalonia split tests; sec 118: pss = PSSK
         if k_ in P:
