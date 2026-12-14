@@ -19448,3 +19448,7 @@ Catalonia-split case (since S31 sec 116).
   pure AVR, LIVE) + late losses x1.0, from v36gk1f's r 76 snapshot (stagec_v36gq0.txt, jobs_s34c36gq0.txt, ~30 min).
   - If PSCAD confirms the offline gain, the final form for a cold chain is a Q-hold freeze in voltage dips from r 0
     (SyncUnit change), not a mid-run gain switch.
+- **v36gu10c** (v36g emergent + late losses x1.0): Catalonia in step.
+  - f<49.5 / 49 / 48 80.49 / 81.81 / 82.84; BRKFR 82.10; Cuenca 77.70 (early), Málaga 78.85.
+  - Removing the x1.5 double count costs ~0.25 s, as expected: the extra loss compensated the sag's load relief. The deficit has
+    to come from the voltage fix (v36gq0 screen, running since 21:38).
