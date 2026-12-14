@@ -19752,3 +19752,16 @@ Catalonia-split case (since S31 sec 116).
   - If it trips before r 56, raise dv by (57.2 - r) / 2.2 kV in a B2 restart (stage_variant --from b2, Granada Vt1); if it
     has not tripped by r 58, lower dv the same way.
   - Catalonia should stay in step as in v37k3ec (node change is local; check sc_s34c38.txt).
+
+### 88. Overnight chains launched: v38 (v37 + Granada node, emergent) and v38v (+ CE source voltage x 0.99) (2026-12-15 01:30 machine time, agent: claude-main)
+- Owner: the overnight run takes Granada and the good parts of v37 (no krt, calibrated CE, Catalonia in step).
+- v38 = jobs_s34c38.txt as prepared in sec 87:
+  - build_rt --grats (patch_grats.py), Granada relay on GRA_TS at pre + 13.9 kV (granada_dv_fit: predicted r 57.10);
+  - krt 1, v6j_x16cef;
+  - stage C = v37k3f / v37k3e without graf.
+- v38v = jobs_s34c38v.txt: the same A / B with --ce-vscale 0.99. Its stage C is added after B, to avoid a name clash with v38k3f.
+  - Pick: the chain whose pre-event Carmona (r 0-55) is closer to Fig 1-8; the CE tests v37cv99 / v37cv98 (sec 86, rerun
+    staggered after an mhi launch clash) give the sensitivity.
+- run_guard compares Granada with c4t (57.12, tol 1.0 s). If Granada misses r 56-58, restart B2 with a corrected Granada Vt1.
+- Not in the build yet: the tripped-plant filter capacitor fix and the embedded over-frequency trip (no build options exist).
+  The dip fix waits for the closed-loop offline model (sec 85; subagent, relays now match the record within 0.02 s).
