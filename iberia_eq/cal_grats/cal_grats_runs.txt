@@ -1,0 +1,63 @@
+GRA-TS (TS1-Granada = Huéneja) node + GRA->SE flow correction in the pre-event base load flow
+RUNLOG S34c sec 61 (agent claude-main, work by a subagent), 2026-12-14. Offline pandapower only.
+Inputs: S29 base state iberia_eq/pp_v2_state_s29_vk3.pkl (copied, never written), corridor_x_fit_open_grats.csv
+(reduce_fullnet.py --open --split-sub "neja:GRA-TS", RUNLOG S34c sec 59), lines_full_v2.csv km, SOURCES sec 17.2.
+
+New flags (all default off = S29 behaviour; default verified: default_check.txt = cal_s29/base_vk3.txt line for line,
+apart from the DRIFTCHK lines added after that log was written):
+  pp_v2.py  GRATS=1          bus GRA-TS; GRA-SE (54.2 ohm) -> GRA-GRA-TS 29.1 + GRA-TS-SE 39.1 ohm (R 0.119 X, X file
+                             corridor_x_fit_open_grats.csv for all corridors), charging 72.85 / 58.82 km x 11 nF/km = 40 / 33 Mvar,
+                             72.85 km taken out of 'Cint GRA'; sgen 'RESTS GRA' 355 MW (GRATS_P) at Q/P -0.465 (GRATS_KQ) on
+                             GRA-TS, taken out of 'RES GRA'; trip gate E3 trips that plant and reads dV at GRA-TS (hub printed);
+                             Fig 2-4 checks GRA->GRA-TS 428, GRA-TS->SE 791 replace GRA->SE 900; state saves bus names.
+                             Needs CORR_X=fit, OPEN_LINES=1.
+            GRATS_FLOW=<MW>  with DISPATCH=1: soft target on GRA-TS->SE, weight GRATS_FW (MW per unit, default 100), reached by
+                             the existing zero-sum per-area dispatch knobs (penalty DSP_W 0.2 GW).
+  base_v2.py --grats         adds GRATS=1 GRATS_FLOW=791 GRATS_FW=50 (candidate base; the S29 base is unchanged).
+
+Commands (repo root, PYTHONIOENCODING=utf-8):
+  python iberia_eq/base_v2.py --state pp_v2_state_defcheck.pkl --log iberia_eq/cal_grats/default_check.txt     (state file deleted after)
+  python iberia_eq/base_v2.py --env GRATS=1 DUMP_NET=iberia_eq/cal_grats/grats0_net.p --state pp_v2_state_grats0.pkl --log iberia_eq/cal_grats/grats0.txt
+  python iberia_eq/base_v2.py --env GRATS=1 GRATS_FLOW=791 GRATS_FW=100 DUMP_NET=iberia_eq/cal_grats/grats_f100_net.p --state pp_v2_state_grats_f100.pkl --log iberia_eq/cal_grats/grats_f100.txt
+  python iberia_eq/base_v2.py --env GRATS=1 GRATS_FLOW=791 GRATS_FW=25 DUMP_NET=iberia_eq/cal_grats/grats_f25_net.p --state pp_v2_state_grats_f25.pkl --log iberia_eq/cal_grats/grats_f25.txt
+  python iberia_eq/base_v2.py --grats --env DUMP_NET=iberia_eq/cal_grats/base_grats_net.p --state pp_v2_state_grats_f50.pkl --log iberia_eq/cal_grats/grats_f50.txt
+  python iberia_eq/grats_accept.py cal_s29/base_vk3_net.p cal_grats/grats0_net.p cal_grats/grats_f100_net.p cal_grats/base_grats_net.p cal_grats/grats_f25_net.p > iberia_eq/cal_grats/grats_accept.txt
+  python iberia_eq/grats_flow.py --net cal_grats/grats0_net.p > iberia_eq/cal_grats/grats_flow_grats0.txt
+  python iberia_eq/grats_flow.py --net cal_grats/base_grats_net.p > iberia_eq/cal_grats/grats_flow_f50.txt
+Every run is a resume from a fresh copy of the S29 base state (~1 s each).
+
+Acceptance (S29 base -> node only -> candidate f50; f100 / f25 = weaker / stronger flow weight):
+                                      S29 vk3     grats0     f100      f50 (cand.)  f25        target
+  max |V err| Fig 2-4 zones [kV]       2.82        2.84       2.82      2.78         2.75       S29 tol ~2.8
+  GRA-TS V [kV]                        -           395.8      397.3     399.6        401.7      ~403 Fig 2-4 / 400.2 Fig 4-10
+  GRA->GRA-TS [MW]                     -           899        818       683          538        428 (Caparacena->Huéneja)
+  GRA-TS->SE [MW] (GRA->SE in S29)     1,345       1,237      1,159     1,029        887        791 (Huéneja->Tabernas)
+  CAC->MAD                             4,443       4,466      4,412     4,322        4,226      3,227
+  BAD->CAC                             1,865       1,885      1,853     1,801        1,744      1,850
+  VAL->ARA                             970         952        954       955          955        0
+  CAC->CYL                             1,362       1,373      1,371     1,367        1,363      1,200
+  borders PT / FR / MA                 2123/1294/786  2124/1292/789  2127/1287/798  2132/1277/812  2138/1268/827   2100/1360/750
+  tie Q FR / PT / MA                   309/269/-332   309/269/-333   310/268/-332   311/265/-331   311/262/-330   300/100/-360
+  unit Q 400 kV N / SW / E             -409/-130/-594 -408/-130/-593 -409/-131/-594 -410/-132/-594 -410/-134/-594  -400/-150/-600
+  Spanish TSO-DSO Q [Mvar]             -1,288      -1,359     -1,262    -1,133       -1,040     -1,000..-1,800
+  Fig 4-2 RES Q / reactors / PO7.4     2269/1378/105  2386/1378/105  2386/1378/106  2386/1377/107  2386/1377/107  2297/1300/74
+  trip max-V rise 4a+4b [kV]           +5.05       +5.21      +5.15     +5.07        +5.02      +4.9
+  trip local BAD-TS [kV]               +10.13      +10.27     +10.22    +10.16       +10.12     (Table 3-3 local ~+10)
+  Granada trip dV (plant bus) kV/Gvar  +1.18 / 25 (GRA, 48 Mvar)  +9.52 / 58  +9.25 / 56  +8.83 / 54  +8.43 / 51   18-42 (3-7 kV per 165 Mvar)
+  Granada trip dV at GRA hub           +1.18       +1.29      +1.21     +1.09        +0.97
+  drift France / VAL / BAD-TS (PV)     -769/+1.4/+3.1  -770/+1.4/+3.2  -770/+1.4/+3.1  -769/+1.3/+2.9  -768/+1.3/+2.8
+  fault level BAD / WAN                -8 / -5 %   -8 / -5 %  -8 / -5 %  -8 / -5 %   -7 / -5 %
+  LS cost                              74.2        75.4       83.6      96.8         110.6
+  dispatch shifts (MW) GRA / MAD       +82 / +587  +58 / +631 -196/+771 -618/+1002   -1072/+1250
+  others (f50)  WAN -177 SCE -108 BAD -91 CAC -7 VAL -167 SE +63 CAT +105 CYL -30 NW -89 N -239 ARA +359
+Fig 2-41 area totals of RES+DSP (SW 12,834 / E 4,206 / N 3,130 MW) identical in all nets; demand per area within +5 MW
+(Spanish demand scale knob) - grats_accept.txt.
+
+Why GRA->SE is too high (grats_flow_*.txt): SE is balanced (net +72 MW in grats0, +307 in f50); it receives 1.19 GW from
+GRA-TS and passes 1.26 GW on to VAL, which passes 0.95 GW to ARA (Fig 2-4: 0) and 0.82 GW to CAT. The corridor carries a
+south -> east-coast -> Aragón/Catalonia transit, not SE's own import. Area-preserving sensitivities of GRA-TS->SE (MW per MW):
+GRA->MAD 0.29-0.30, GRA->CAC 0.21, GRA->BAD 0.18, GRA->SCE/WAN 0.15, SE demand->CAT (FLOW2 'fse') 0.11-0.12, VAL->SE 0.07,
+CAT->VAL 0.05, N-area shifts 0.02-0.03. Fig 2-4's 791 needs ~1.5 GW GRA->MAD alone or ~3.9 GW of 'fse'. In f50 the GRA zone is
+already net -19 MW and still sends 683 MW east, fed by SCE 464 + WAN 238: the transit is set by the south->north-east angle
+(same family as CAC->MAD +1.1 GW and VAL->ARA +0.95 GW), not by GRA dispatch. Full correction is not reachable with small
+shifts; f50 is the candidate compromise (flow -316 MW vs S29, GRA-TS 399.6 kV vs Fig 4-10 400.2).

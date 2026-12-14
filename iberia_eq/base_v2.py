@@ -18,6 +18,7 @@ BASE_ENV = {"FAST": "1", "OBJ": "2", "TRIPCAL": "1", "PT_TIE_SW": "2.6", "CORR":
             # S29 sec 8-10: network-derived corridor X, Madrid at real demand, small area-preserving dispatch shifts for the
             # borders, trip gate as a check (system maximum, like Fig 3-7a), Spanish unit connection X 3 %
             "TRIPCAL": "0", "CORR_X": "fit", "MADFIX": "1", "DISPATCH": "1", "DSP_PTSPLIT": "0", "DSP_W": "0.2", "MADW": "200", "VKG": "3"}
+GRATS_ENV = {"GRATS": "1", "GRATS_FLOW": "791", "GRATS_FW": "50"}   # --grats (S35 candidate, not the base until adopted)
 BASE_ARGS = ["--frsc", "1500", "--kres", "0.2", "--route", "1.0", "--flowcal", "--mincirc", "2", "--vkg", "5"]
 
 ap = argparse.ArgumentParser()
@@ -25,9 +26,11 @@ ap.add_argument("--cold", action="store_true", help="full continuation from scra
 ap.add_argument("--state", default=None, help="state file to write (default: a scratch copy of the base state)")
 ap.add_argument("--env", nargs="*", default=[], help="extra KEY=VALUE flags on top of the base")
 ap.add_argument("--log", default=None, help="write stdout+stderr to this file as well")
+ap.add_argument("--grats", action="store_true", help="S35 candidate: + GRATS_ENV (GRA-TS node, Granada plant on it, GRA-TS->SE soft target; "
+                "RUNLOG S34c sec 63); default off = the S29 base")
 a, extra = ap.parse_known_args()
 
-env = {**os.environ, **BASE_ENV, **dict(kv.split("=", 1) for kv in a.env)}   # later entries override (base flags can be switched off)
+env = {**os.environ, **BASE_ENV, **(GRATS_ENV if a.grats else {}), **dict(kv.split("=", 1) for kv in a.env)}   # later entries override (base flags can be switched off)
 if a.cold:
     env.pop("RESUME", None)
     env["STATE"] = a.state or "pp_v2_state_cold.pkl"
@@ -38,7 +41,7 @@ else:
         shutil.copy(os.path.join(HERE, BASE_STATE), os.path.join(HERE, work))
     env["STATE"] = work; env["RESUME"] = "1"
 cmd = [sys.executable, os.path.join(HERE, "pp_v2.py")] + BASE_ARGS + extra
-print("env:", " ".join(f"{k}={env[k]}" for k in sorted(set(BASE_ENV) | {kv.split('=')[0] for kv in a.env} | {"STATE"} | ({"RESUME"} if "RESUME" in env else set()))))
+print("env:", " ".join(f"{k}={env[k]}" for k in sorted(set(BASE_ENV) | (set(GRATS_ENV) if a.grats else set()) | {kv.split('=')[0] for kv in a.env} | {"STATE"} | ({"RESUME"} if "RESUME" in env else set()))))
 print("cmd:", " ".join(cmd), flush=True)
 p = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
 out = p.stdout + p.stderr

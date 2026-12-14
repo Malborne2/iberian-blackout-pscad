@@ -19193,3 +19193,28 @@ Catalonia-split case (since S31 sec 116).
   v36 build: **v36s3** (stagec_s36s.txt, jobs_s34c36s.txt, CPU 6) = v36 forced-path keys + alpha 0.3 (from r 0) + agg2 share
   0.385 + unlate 1.0@80, then approach B.
 - The v36 r 76 variant queue was restarted with --slots 2 (CPUs 5, 7), so at most 8 PSCAD runs are live when everything overlaps.
+
+### 63. Base load flow with the Granada TS node and the GRA-SE flow target: candidate, not adopted (2026-12-14 ~19:30, agent: claude-main; work by a subagent of this session)
+- New pp_v2 flags (default off): GRATS=1 (bus GRA-TS, GRA-SE 54.2 ohm -> 29.1 + 39.1 ohm, charging 40 / 33 Mvar from physical km,
+  sgen "RESTS GRA" 355 MW at Q/P -0.465 on GRA-TS; trip gate E3 at GRA-TS), GRATS_FLOW / GRATS_FW (soft corridor target through
+  the zero-sum DISPATCH knobs). base_v2.py `--grats` (GRATS_FLOW 791, FW 50).
+  - A default run reproduces cal_s29/base_vk3.txt line for line (cal_grats/default_check.txt).
+- New grats_flow.py (corridor sensitivities), grats_accept.py (side-by-side checks). States pp_v2_state_grats{0,_f100,_f50,_f25}.pkl,
+  nets cal_grats/*_net.p; commands and full table: iberia_eq/cal_grats/cal_grats_runs.txt. S29 base files unchanged.
+- **Candidate f50 vs S29:**
+  - GRA-TS 399.6 kV (Fig 4-10 400.2; Fig 2-4 ~403).
+  - GRA-TS -> SE 1,029 MW (S29 GRA -> SE 1,345; Fig 2-4 791). Zone V max error 2.78 kV (2.82).
+  - Borders, unit Q and the 4a+4b gate unchanged within ~25 MW / 2 Mvar / 0.1 kV.
+  - Granada trip step at its own bus 54 kV/Gvar (band 18-42; hub 7).
+  - Dispatch shifts GRA -618 / MAD +1,002 MW, beyond S29's 0.6 GW.
+- **Why the corridor is high:** it carries transit, not SE's import. The south's export runs along the east coast (SE -> VAL 1.26 GW,
+  VAL -> ARA 0.95 GW vs 0 in Fig 2-4, VAL -> CAT 0.82 GW); CAC -> MAD is 1.1 GW high too.
+  - Every area-preserving lever is weak (0.03-0.30 MW of corridor per MW shifted); 791 MW would need ~1.5 GW GRA -> MAD or ~3.9 GW
+    of FLOW2 fse.
+- **Decision:** not adopted for PSCAD now.
+  - The GRA-SE excess belongs to a wider south -> north / east-coast corridor-distribution error of the reduced network (VAL-ARA,
+    CAC-MAD); fixing GRA-SE alone needs out-of-rule shifts.
+  - The node is right and stays available (GRATS=1, ~node-only state grats0). A base revision should take on the corridor
+    distribution as a whole (PTDF fit weights / which corridors the reduction keeps), then add the node, then rebuild.
+  - Rebuild notes from the subagent: build_v2 / build_v2_grid need a --net option; R1_Granada moves to GRA-TS with its own Kpf;
+    the A5_GRA aggregate Sbase changes (AGG map keyed on 1421.11); the Granada relay reads V_GRA_TS (pre 399.6 kV); +3 nodes (189 / 200).

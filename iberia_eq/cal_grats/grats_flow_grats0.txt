@@ -1,0 +1,22 @@
+corridor GRA-TS->SE: 1237 MW (Fig 2-4 Huéneja->Tabernas 791; Tabernas->Litoral 917) | GRA->GRA-TS 899 (Caparacena->Huéneja 428)
+
+1. balances (MW, + = export)
+  SE   load   1279  RES+DSP+emb   1351  units      0  net    +72 | ->GRA-TS -1191  ->VAL +1263
+  VAL  load   2275  RES+DSP+emb   2875  units    330  net   +930 | ->ARA +952  ->CAT +822  ->MAD +408  ->SE -1251
+  CAT  load   5890  RES+DSP+emb   1050  units   2730  net  -2110 | ->ARA -1193  ->FR -139  ->VAL -778
+  GRA  load   1071  RES+DSP+emb   1409  units    320  net   +657 | ->GRA-TS +899  ->SCE -223  ->WAN -18
+  MAD  load   2662  RES+DSP+emb   1282  units      0  net  -1381 | ->ARA +1557  ->CAC -4266  ->CYL +1734  ->VAL -406
+  East area (VAL+SE+CAT) import over its corridors: MAD->VAL -406  ARA->VAL -924  GRA-TS->SE +1237  ARA->CAT +1222  FR->CAT +140
+
+2. sensitivity of GRA-TS->SE to a 100 MW net-injection shift (from zone loses, to zone gains); MW needed for 791
+   GRA -> WAN : d flow  -14.8 MW per 100 MW  (-0.148)  ->   +3020 MW of shift for 791
+   GRA -> SCE : d flow  -15.1 MW per 100 MW  (-0.151)  ->   +2945 MW of shift for 791
+   GRA -> BAD : d flow  -17.9 MW per 100 MW  (-0.179)  ->   +2483 MW of shift for 791
+   GRA -> CAC : d flow  -21.2 MW per 100 MW  (-0.212)  ->   +2101 MW of shift for 791
+   GRA -> MAD : d flow  -29.1 MW per 100 MW  (-0.291)  ->   +1531 MW of shift for 791
+   CAT -> SE  : d flow  -11.3 MW per 100 MW  (-0.113)  ->   +3933 MW of shift for 791
+   CAT -> VAL : d flow   -4.5 MW per 100 MW  (-0.045)  ->   +9902 MW of shift for 791
+   VAL -> SE  : d flow   -6.8 MW per 100 MW  (-0.068)  ->   +6530 MW of shift for 791
+   ARA -> CYL : d flow   +2.9 MW per 100 MW  (+0.029)  ->  -15230 MW of shift for 791
+   ARA -> N   : d flow   +2.2 MW per 100 MW  (+0.022)  ->  -20462 MW of shift for 791
+   ARA -> NW  : d flow   +3.2 MW per 100 MW  (+0.032)  ->  -13892 MW of shift for 791

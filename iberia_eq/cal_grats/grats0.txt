@@ -1,0 +1,121 @@
+CORR_X=fit: 28 corridor reactances from corridor_x_fit_open_grats.csv
+corridor lengths (OSM border-line mean km -> hub-to-hub 1.2 x centroid km):
+    ARA-CAT   x3->3:    92 ->   324
+    ARA-MAD   x3->3:    92 ->   278
+    ARA-N     x3->3:    59 ->   516
+    ARA-VAL   x1->2:    77 ->   349
+    BAD-CAC   x3->3:   155 ->   190
+    BAD-PT-S  x1->2:    81 ->   413
+    BAD-WAN   x3->3:   105 ->   165
+    CAC-CYL   x2->2:   171 ->   463
+    CAC-MAD   x6->6:   193 ->   327
+    CAC-PT-N  x1->2:    25 ->  5516
+    CAC-SCE   x3->3:   150 ->   175
+    CAT-FR    x1->2:    92 ->   240
+    CAT-VAL   x1->2:   155 ->   707
+    CYL-MAD   x6->6:   127 ->   271
+    CYL-N     x3->3:   136 ->   228
+    CYL-NW    x7->7:   151 ->   261
+    CYL-PT-N  x1->2:     5 ->   318
+     FR-N     x3->3:    13 ->   394
+    GRA-SCE   x1->2:    67 ->   319
+    GRA-SE    x1->2:    59 ->   234
+    GRA-WAN   x2->2:    80 ->   342
+    MAD-VAL   x4->4:   104 ->   183
+      N-NW    x5->5:   125 ->   412
+     NW-PT-N  x3->3:    61 ->   228
+   PT-S-WAN   x1->2:    58 ->   499
+    SCE-WAN   x4->4:   175 ->   235
+     SE-VAL   x4->4:    63 ->   156
+    CAC-PT-S  x1->2:    80 ->   279
+GRATS: GRA-SE -> GRA-GRA-TS 29.1 ohm / GRA-TS-SE 39.1 ohm; GRA internal charging -72.8 circuit-km; Granada plant 355 MW at Q/P -0.465 on GRA-TS
+OPEN_LINES (fit mode): CAT internal charging -82 circuit-km (Pierola-Sentmenat); reactances from the reduced network
+resumed from pp_v2_state.pkl
+  resume-final least_squares: nfev 5, max |V err| 2.84 kV, max other err 310 (MW/Mvar) | njev 5, resid calls 196, load flows 197 (0.2 s of 0.6 s wall), cost 75.43
+fastpf vs pandapower at the final state: max dV 4.4e-16 pu, max d gen Q 1.4e-07 Mvar; total load flows 198 in 0.2 s, fallbacks 0
+drift check 12:32:00->57 (static): France export 1292 -> 522 (-770; report -1,030), PT +10, MA +4 MW | VAL (Olmedilla) +1.4 kV (report +15), BAD-TS (S.Servan) +3.2 kV (report +13) | max 416.7 at SCE -> 419.3 at SCE (report 421.8 at 12:32:57)
+   zone dV: GRA +0.9  WAN +2.4  BAD +3.0  CAC +2.2  SCE +2.6  MAD +2.2  CYL +0.6  NW +0.4  N +1.5  ARA +0.8  CAT +0.2  VAL +1.4  SE +2.1  BAD-TS +3.2  WAN-TS +2.4  GRA-TS +2.6
+trip gate: 4a+4b at BAD-TS +10.27 kV (target 4.9), Granada at GRA-TS +9.52 kV = 58 kV/Gvar (report 18-42); unit connection X 3.00 %
+   GRATS: Granada trip (355 MW, 165 Mvar absorption lost) at the GRA hub +1.29 kV = 8 kV/Gvar; old-style figure at GRA-TS on the S29 48 Mvar basis 199 kV/Gvar
+trip gate, like Fig 3-7a (maximum Spanish 400 kV voltage): 416.7 kV at SCE -> 418.9 kV at SCE -> 424.1 kV at SCE | rise over 4a+4b +5.21 kV (report +4.9: 427.8 -> 432.7)
+calibration pass 3: 5 rounds; Portuguese load x0.883, Spanish demand x0.948
+DSO shunts at 1 pu (Mvar, + absorbing): GRA -305  WAN +25  BAD -316  CAC -316  SCE -576  MAD -654  CYL -69  NW +479  N -969  ARA -640  CAT -1755  VAL -954  SE -33  PT-S -1396  PT-N -139
+unit Q at 400 kV per area: N -408 (target -400)  SW -130 (target -150)  E -593 (target -600)
+Spanish distribution exchange: P 23412 MW, Q -1359 Mvar (load +4967, DSO shunts -6326); Fig 4-84 (400 kV interface only, ~8.7 GW): Q -1,000 ... -1,800 Mvar
+zone  V[kV] target  demand   RES
+GRA     412.0    412    1046   1706
+WAN     413.5    413    1569   2560
+BAD     412.6    412     261   2538
+CAC     405.0    406     174   1692
+SCE     416.7    417    1079   3687
+MAD     405.2    405    2635    650
+CYL     405.9    405    1101   1010
+NW      404.6    405    2967    496
+N       408.6    409    2970    255
+ARA     410.9    410    1221   1370
+CAT     399.9    400    4789    233
+VAL     412.5    413    2014   2449
+SE      408.4    408    1258   1524
+PS-CYL  405.0              0      0
+PS-ARA  410.0              0      0
+PS-PT   398.0              0      0
+PT-N    400.8    398       0      0
+PT-S    402.3    401       0      0
+FR      390.0              0      0
+MA-B    412.8              0      0
+MA      380.0              0      0
+BAD-TS  411.3              0      0
+WAN-TS  413.3              0      0
+GRA-TS  395.8              0      0
+
+borders ES->PT   2124 MW (target ~2,100) | ES->MA   789 (~750) | ES->FR AC   292 + HVDC 1000 =  1292 (target 1360)
+   tie CAT-FR     x2   240 km  P   -139 MW  Q   +124
+   tie FR-N       x3   394 km  P   -426 MW  Q   -161
+   Morocco unit P 4031 MW, Moroccan load 4799 MW
+   Portugal ties ES->PT: WAN +771  BAD +901  CAC +600  CYL +136  NW -283 | North area -> PT -148 (Fig 2-41: +200) | PT load north share 0.50
+GRA-TS (TS1-Granada = Hueneja): 395.8 kV (Fig 2-4 ~403 [read], Fig 4-10 400.2 at r 12) | GRA->GRA-TS +899 (Fig 2-4 Caparacena->Hueneja 428)  GRA-TS->SE +1237 (Hueneja->Tabernas 791; Tabernas->Litoral 917) | plant 355 MW -165 Mvar
+corridor flows vs Fig 2-4: CAC->MAD +4466 (3227)  BAD->CAC +1885 (1850)  VAL->ARA +952 (0)  CAC->CYL +1373 (1200)  GRA->GRA-TS +899 (428)  GRA-TS->SE +1237 (791)
+zone demand now: GRA 1046  WAN 1569  BAD 261  CAC 174  SCE 1079  MAD 2635  CYL 1101  NW 2967  N 2970  ARA 1221  CAT 4789  VAL 2014  SE 1258
+dispatch shifts (MW, + = more net injection): WAN -154  GRA +58  SCE -108  BAD -206  CAC -221  MAD +631  VAL -109  SE -173  CAT +282  CYL +1  NW -40  N -205  ARA +244
+PT ties vs Fig 2-4 split: NW->PT-N -283 (77)  CYL->PT-N +136 (492)  CAC->PT-S +478 (849)  BAD->PT-S +901 (99)  WAN->PT-S +771 (583)
+zone RES now:    GRA 1351  WAN 1857  BAD 1585  CAC 1692  SCE 3687  MAD 650  CYL 1010  NW 496  N 255  ARA 1370  CAT 233  VAL 2449  SE 1524
+Madrid net in-feed   1381 MW; SW corridor CAC+SCE -> MAD   4466 MW (Fig 2-4: 3,227 on the six circuits)
+generator Q [Mvar]: G1 -63  G2 -217  G3 -330  G4 -243  G5 -82  G6 -52  G7 +28  G8 -601  M1 -32  M2 -42  M3-7 -178  Morocco +811
+France slack P -1286 MW, Q -327 Mvar
+tie Q ES->X: FR +309 (target +300)  PT +269 (target +100)  MA -333 (target -360) | set-points FR 390.0 kV, MA 387.3 kV, PT 393.9 kV
+
+reactive balance Spain (Mvar):
+   generated: 400 kV corridor charging   5310   zone-internal 400 kV charging   7399
+   absorbed : reactors   2404  loads   4967  RES   2840 (P 20170, Q/P 0.141)  units   1033  DSO shunts  -6326  (+ = absorbing)
+
+reactive balance South-West (Mvar):
+   generated: 400 kV corridor charging   2216   zone-internal 400 kV charging   1855
+   absorbed : reactors    699  loads    947  RES   1762 (P 12184, Q/P 0.145)  units    114  DSO shunts  -1583  (+ = absorbing)
+
+series reactive losses I2X, all lines: 7823 Mvar (charging 6447); largest:
+   CAC-MAD      x6  327 km  P  +4466 MW  I2X  1684  charging  655 Mvar
+   PT-N-PT-S    x3  250 km  P  -2230 MW  I2X   989  charging  418 Mvar
+   CAC-CYL      x2  463 km  P  +1373 MW  I2X   685  charging  195 Mvar
+   CAC-SCE      x3  175 km  P  -2639 MW  I2X   636  charging  263 Mvar
+   GRA-TS-SE    x1  154 km  P  +1237 MW  I2X   383  charging   33 Mvar
+   CAT-VAL      x2  707 km  P   -778 MW  I2X   366  charging   89 Mvar
+   ARA-MAD      x3  278 km  P  -1516 MW  I2X   348  charging  158 Mvar
+   BAD-CAC      x3  190 km  P  +1885 MW  I2X   336  charging  269 Mvar
+   CYL-N        x3  228 km  P  +1590 MW  I2X   297  charging  233 Mvar
+   BAD-PT-S     x2  413 km  P   +901 MW  I2X   252  charging   46 Mvar
+   transformer reactive losses 775 Mvar
+Fig 4-2 South Spain 12:32:00: RES 2386 Mvar on 16807 MW (report 2,297 on 17,020) | reactors 1378 (1,300) | PO 7.4 units 105 (74)
+
+short-circuit (MVA, IEC 60909 max): zone  model  Table 4-26
+   MAD    27849    10555  (+164 %)
+   VAL    20559    11167  (+84 %)
+   N      18653    10158  (+84 %)
+   CAT    25467     9967  (+156 %)
+   NW     28850     9665  (+199 %)
+   WAN    11612    12271  (-5 %)
+   BAD     7744     8386  (-8 %)
+net saved to iberia_eq/cal_grats/grats0_net.p
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandapower\build_branch.py:1591: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  power_station_unit = trafo_df.power_station_unit.fillna(False).values.astype(bool)
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandapower\build_branch.py:1591: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  power_station_unit = trafo_df.power_station_unit.fillna(False).values.astype(bool)

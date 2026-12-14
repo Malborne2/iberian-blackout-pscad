@@ -38,7 +38,16 @@ ES = ["GRA", "WAN", "BAD", "CAC", "SCE", "MAD", "CYL", "NW", "N", "ARA", "CAT", 
 BUSES = ES + ["PS-CYL", "PS-ARA", "PS-PT", "PT-N", "PT-S", "FR", "MA-B", "MA"]   # MA-B: Moroccan end of the Strait cables
 TSX = {kv.split(":")[0]: float(kv.split(":")[1]) for kv in a.tsx.split(",") if kv}   # 400 kV substation buses of the event zones
 BUSES += [f"{z}-TS" for z in TSX]
+# GRATS=1 (S35, RUNLOG S34c sec 59, SOURCES 17.2): bus GRA-TS = TS1-Granada (Huéneja [inf]) splits the GRA-SE corridor into
+# GRA - GRA-TS (Caparacena-Huéneja) and GRA-TS - SE (Huéneja-Tabernas), X from corridor_x_fit_open_grats.csv, charging from
+# the physical km; the Granada plant (Table 3-3 event 3) sits at GRA-TS with its [CA] p.42 Q/P. Default 0 = S29 network.
+GRATS = os.environ.get("GRATS", "0") == "1"
+GRATS_P = float(os.environ.get("GRATS_P", 355.0))           # MW, Granada plant ([FR] Table 3-3 event 3; build_v2 R1_Granada)
+GRATS_KQ = float(os.environ.get("GRATS_KQ", -0.465))        # Q/P: absorbing 165 Mvar at 355 MW ([CA] p.42)
+GRATS_KM = (72.85, 58.82)                                   # Caparacena-Huéneja, Huéneja-Tabernas km (lines_full_v2.csv, OSM)
+if GRATS: BUSES += ["GRA-TS"]
 VB = lambda z: f"{z}-TS" if z in TSX else z                 # where a zone's Fig 2-4 voltage is measured
+TSB = [f"{z}-TS" for z in TSX] + (["GRA-TS"] if GRATS else [])   # Spanish 400 kV substation buses besides the hubs
 # MW of the Table 3-3 tripping plants per TS bus: BAD 4a 582 + 4b 145 + 5b1 118 + TS3 (5b4 72, 6a2 20, 6a3 16) 108;
 # WAN 5a2 550 + Cadiz 6a6/6a7 153 ([FR] p.144-145)
 TS_RES = {"BAD": 953.0, "WAN": 703.0}
@@ -150,6 +159,9 @@ CORR_X_FIT = os.environ.get("CORR_X", "hub") == "fit"
 XFIT = {}
 if CORR_X_FIT:
     fn_ = "corridor_x_fit_open.csv" if os.environ.get("OPEN_LINES", "0") == "1" else "corridor_x_fit.csv"
+    if GRATS:
+        if os.environ.get("OPEN_LINES", "0") != "1": raise SystemExit("GRATS=1 needs OPEN_LINES=1 (only the open-lines split fit exists)")
+        fn_ = "corridor_x_fit_open_grats.csv"               # reduce_fullnet.py --open --split-sub "neja:GRA-TS"
     XFIT = {tuple(sorted((r["zone_a"], r["zone_b"]))): float(r["x_fit_ohm"]) for r in csv.DictReader(open(os.path.join(HERE, fn_), encoding="utf-8"))}
     if ("CAC", "PT-S") not in pairs: pairs[("CAC", "PT-S")] = [1, 80.0]; OSM_KM[("CAC", "PT-S")] = 80.0   # Cedillo-Falagueira [inf length]
     print(f"CORR_X=fit: {len(XFIT)} corridor reactances from {fn_}")
@@ -173,6 +185,14 @@ for (za, zb), (nc, ckm) in pairs.items():
         zz = "PT" if z.startswith("PT") else z
         if zz in ties_ckm: ties_ckm[zz] += (PHYS_CKM[(za, zb)] if CHG_PHYS else ckm) / 2
 internal_ckm = {z: max(0.0, zkm[z] - ties_ckm.get(z, 0)) for z in zkm}
+if GRATS:                                                    # split GRA-SE at GRA-TS (charging totals kept, see the flag above)
+    if not CORR_X_FIT: raise SystemExit("GRATS=1 needs CORR_X=fit")
+    pairs.pop(("GRA", "SE"))                                 # its charging (Huéneja-Tabernas) becomes GRA-TS - SE's
+    for k_, km_ in zip((("GRA", "GRA-TS"), ("GRA-TS", "SE")), GRATS_KM):
+        pairs[k_] = [1, XFIT[k_] / X_KM]; PHYS_CKM[k_] = km_; OSM_KM[k_] = km_
+    internal_ckm["GRA"] = max(0.0, internal_ckm["GRA"] - GRATS_KM[0])   # Caparacena-Huéneja now an explicit line
+    print(f"GRATS: GRA-SE -> GRA-GRA-TS {XFIT[('GRA', 'GRA-TS')]:.1f} ohm / GRA-TS-SE {XFIT[('GRA-TS', 'SE')]:.1f} ohm; "
+          f"GRA internal charging -{GRATS_KM[0]:.1f} circuit-km; Granada plant {GRATS_P:.0f} MW at Q/P {GRATS_KQ} on GRA-TS")
 # Table 2-12 ([FR] p.114-115): 400 kV lines still open at 12:32 (opened for voltage control, closed later on 28/04).
 # Lengths [inf] = straight substation distance x 1.15 (OSM coordinates): Pierola-Sentmenat 26 -> 30 km (CAT),
 # Cofrentes-La Muela 11 -> 13 km (VAL), Fuendetodos-Mezquita 69 -> 79 km and Mezquita-Morella 57 -> 66 km (both ARA; Morella
@@ -240,6 +260,10 @@ for z in ES:
         pts = min(TS_RES.get(z, 0), RES[z])               # the report's tripping plants sit at the zone's TS bus (Table 3-3)
         pp.create_sgen(net, B[z], p_mw=RES[z] - pts, q_mvar=a.kpf * (RES[z] - pts), name=f"RES {z}")
         if pts > 0: pp.create_sgen(net, B[f"{z}-TS"], p_mw=pts, q_mvar=a.kpf * pts, name=f"RESTS {z}")
+        if GRATS and z == "GRA":                            # Granada plant out of the zone RES onto GRA-TS, own Q/P
+            i_ = net.sgen.index[net.sgen.name == "RES GRA"][0]; p_ = net.sgen.at[i_, "p_mw"] - GRATS_P
+            net.sgen.at[i_, "p_mw"] = p_; net.sgen.at[i_, "q_mvar"] = a.kpf * p_
+            pp.create_sgen(net, B["GRA-TS"], p_mw=GRATS_P, q_mvar=GRATS_KQ * GRATS_P, name="RESTS GRA")
 for z, p in PT_RES.items(): pp.create_sgen(net, B[z], p_mw=p, q_mvar=a.kpf * p, name=f"RES {z}")
 L = {}
 for z in ES: L[z] = pp.create_load(net, B[z], p_mw=DEM[z], q_mvar=a.q0 * DEM[z], name=f"Load {z}")
@@ -357,6 +381,8 @@ KNOB = {("CAC", "MAD"): ("dem", "WAN", "MAD"),      # more Madrid demand pulls t
         ("GRA", "SE"): ("dem", "CAT", "SE"),        # flow too high -> SE demand moves to Catalonia (E area)
         ("VAL", "ARA"): ("dem", "NW", "ARA"),       # flow too high -> Aragon demand moves to the NW (N area)
         ("CAC", "CYL"): ("res", "SCE", "CAC")}      # flow too high -> Caceres RES moves to SCE (SW area)
+if GRATS:   # Fig 2-4 chain Caparacena -> Huéneja 428, Huéneja -> Tabernas 791 MW (SOURCES 17.2) replace the zonal GRA->SE 900
+    FCHK = {k_: v_ for k_, v_ in FCHK.items() if k_ != ("GRA", "SE")}; FCHK.update({("GRA", "GRA-TS"): 428, ("GRA-TS", "SE"): 791})
 RESI = {n.split()[-1]: i_ for i_, n in zip(net.sgen.index, net.sgen.name) if n.startswith("RES ")}
 RESTS_I = {n.split()[-1]: i_ for i_, n in zip(net.sgen.index, net.sgen.name) if n.startswith("RESTS ")}
 
@@ -454,17 +480,20 @@ TRIPV = []
 
 def trip_dv():
     """Static dV (kV) at GRA for E3 (Granada 355 MW) and at BAD-TS for 4a+4b (727 MW) alone; state restored after."""
-    ig, ib = RESI["GRA"], RESTS_I["BAD"]; keep = net.sgen.loc[[ig, ib], ["p_mw", "q_mvar"]].values.copy()
+    ig, ib = (RESTS_I["GRA"] if GRATS else RESI["GRA"]), RESTS_I["BAD"]; keep = net.sgen.loc[[ig, ib], ["p_mw", "q_mvar"]].values.copy()
     Vk = FP.V.copy() if FP is not None else None; v0 = net.res_bus.vm_pu.values.copy()
     try:
-        net.sgen.at[ig, "p_mw"] -= 355; net.sgen.at[ig, "q_mvar"] -= a.kpf * 355; solve(full=True); v3 = net.res_bus.vm_pu.values.copy()
+        if GRATS: net.sgen.at[ig, "p_mw"] -= GRATS_P; net.sgen.at[ig, "q_mvar"] -= GRATS_KQ * GRATS_P   # the whole plant at GRA-TS
+        else: net.sgen.at[ig, "p_mw"] -= 355; net.sgen.at[ig, "q_mvar"] -= a.kpf * 355
+        solve(full=True); v3 = net.res_bus.vm_pu.values.copy()
         net.sgen.at[ib, "p_mw"] -= 727; net.sgen.at[ib, "q_mvar"] -= a.kpf * 727; solve(full=True); v4 = net.res_bus.vm_pu.values.copy()
     finally:
         net.sgen.loc[[ig, ib], ["p_mw", "q_mvar"]] = keep
         if Vk is not None: FP.V = Vk
         solve(full=True)
     TRIPV[:] = [v0, v3, v4]                                  # kept for the system-maximum check (S29 sec 10)
-    return 400 * (v3[B["GRA"]] - v0[B["GRA"]]), 400 * (v4[B["BAD-TS"]] - v3[B["BAD-TS"]])
+    gb = "GRA-TS" if GRATS else "GRA"                        # GRATS: dV at the plant's own bus (the hub dV is printed too)
+    return 400 * (v3[B[gb]] - v0[B[gb]]), 400 * (v4[B["BAD-TS"]] - v3[B["BAD-TS"]])
 
 
 PTSPLIT = os.environ.get("PTSPLIT", "0") == "1"             # knob: Portuguese load north share; target North -> PT 200 MW (S28)
@@ -476,6 +505,7 @@ PTSPLIT = os.environ.get("PTSPLIT", "0") == "1"             # knob: Portuguese l
 FLOW2 = os.environ.get("FLOW2", "0") == "1"
 F2 = {"fbad": 0.0, "fse": 0.0, "fcac": 0.0}                 # GW
 F2T = {"fbad": (("BAD", "CAC"), 1850), "fse": (("GRA", "SE"), 900), "fcac": (("CAC", "CYL"), 1200)}
+if GRATS: F2T["fse"] = (("GRA-TS", "SE"), 791)
 RESP0 = {z: net.sgen.at[RESI[z], "p_mw"] for z in ("BAD", "WAN", "CAC", "SCE")}
 P0_SE0, P0_CAT0 = P0["SE"], P0["CAT"]
 # DISPATCH=1: zero-sum net-injection shifts between the zones of each Fig 2-41 area (area totals unchanged) [liberty, user OK
@@ -488,6 +518,10 @@ DSP_W = float(os.environ.get("DSP_W", 0.5))                  # GW per unit of sh
 DGRP = [["WAN", "GRA", "SCE", "BAD", "CAC", "MAD"], ["VAL", "SE", "CAT"], ["CYL", "NW", "N", "ARA"]]
 DKN = [z for g in DGRP for z in g[:-1]]                     # 10 free knobs (GW)
 DSH = {z: 0.0 for g in DGRP for z in g}
+# GRATS_FLOW=<MW> (needs GRATS=1, DISPATCH=1): soft target on the GRA-TS -> SE flow (Fig 2-4 Huéneja -> Tabernas 791 MW), reached
+# with the same area-preserving dispatch knobs (penalty DSP_W); weight GRATS_FW MW per unit (S35)
+GRATS_FT = float(os.environ["GRATS_FLOW"]) if GRATS and DISPATCH and os.environ.get("GRATS_FLOW") else None
+GRATS_FW = float(os.environ.get("GRATS_FW", 100.0))
 DSG = {z: pp.create_sgen(net, B[z], p_mw=0.0, q_mvar=0.0, name=f"DSP {z}") for g in DGRP for z in g} if DISPATCH else {}
 # Fig 2-4 ties to Portugal at 12:32 [read]: Cartelle-Lindoso 102, Aldeadavila-Lagoaca 652, Cedillo-Falagueira 1,124,
 # Brovales-Alqueva ~131 (label unclear), P.Guzman-Tavira 772 -> shares of 2,781, applied to the 2,100 MW target
@@ -577,6 +611,7 @@ def resid(x):
         if DSP_PTSPLIT: r += [(flow(za_, {zb_}) - t_) / (200 if za_ == "BAD" else 100) for (za_, zb_), t_ in PTSH.items()]   # Fig 2-4 PT tie split
         else: r += [0.0] * len(PTSH)
         r += [DSH[z] / DSP_W for z in DSH]                                                                # 1 per DSP_W GW moved
+        if GRATS_FT is not None: r += [(flow("GRA-TS", {"SE"}) - GRATS_FT) / GRATS_FW]                  # GRATS_FLOW: Fig 2-4 Huéneja->Tabernas
     if PTSPLIT: r += [(flow("NW", {"PT-N"}) + flow("CYL", {"PT-N"}) - 200) / 50]       # Fig 2-41 exact: North -> Portugal 200 MW
     if OBJ2:                                                 # identifiability terms (S28): pin the null directions found by SVD=1
         for A, t in QAREA.items():                           # each unit's share of its area's Q, by |P| (as the S27 one-knob loop)
@@ -596,7 +631,7 @@ def resid(x):
 
 
 P0_MAD0, P0_WAN0 = P0["MAD"], P0["WAN"]
-NRES = len(VT) + len(QAREA) + 8 + (1 if a.flowcal else 0) + (1 if float(os.environ.get('MADREG', 0)) > 0 else 0) + len(KZ) + (1 if PTSPLIT else 0) + (2 if TRIPCAL else 0) + (3 if FLOW2 else 0) + ((len(PTSH) + len(DSH)) if DISPATCH else 0) + ((len(GEN_AREA) + 1 + len(CAL) + 1) if OBJ2 else 0)
+NRES = len(VT) + len(QAREA) + 8 + (1 if a.flowcal else 0) + (1 if float(os.environ.get('MADREG', 0)) > 0 else 0) + len(KZ) + (1 if PTSPLIT else 0) + (2 if TRIPCAL else 0) + (3 if FLOW2 else 0) + ((len(PTSH) + len(DSH) + (1 if GRATS_FT is not None else 0)) if DISPATCH else 0) + ((len(GEN_AREA) + 1 + len(CAL) + 1) if OBJ2 else 0)
 
 
 def calib_ls(tag=""):
@@ -662,11 +697,19 @@ if RESUME and not a.quick:                                # start from the saved
                         + ([[VKG[0] / 100]] if KNOB_VKG else []))
     setx(x_)
     import pandas as pd                                     # warm start from the saved solved voltages
-    net.res_bus = pd.DataFrame({"vm_pu": st["vm"], "va_degree": st["va"], "p_mw": 0.0, "q_mvar": 0.0}, index=net.bus.index)
+    vm_, va_ = np.asarray(st["vm"]), np.asarray(st["va"])
+    if "bus" in st:                                         # states saved with bus names (S35): map by name, new buses from GRA
+        nb_ = list(st["bus"]); g_ = nb_.index("GRA")
+        vm_ = np.array([vm_[nb_.index(n)] if n in nb_ else vm_[g_] for n in net.bus.name])
+        va_ = np.array([va_[nb_.index(n)] if n in nb_ else va_[g_] for n in net.bus.name])
+    elif GRATS and len(vm_) == len(net.bus) - 1:            # S29 state without GRA-TS: insert it with GRA's voltage
+        k_ = list(net.bus.name).index("GRA-TS"); g_ = list(net.bus.name).index("GRA")
+        vm_ = np.insert(vm_, k_, vm_[g_]); va_ = np.insert(va_, k_, va_[g_])
+    net.res_bus = pd.DataFrame({"vm_pu": vm_, "va_degree": va_, "p_mw": 0.0, "q_mvar": 0.0}, index=net.bus.index)
     net.converged = True
     solve(full=True); print("resumed from pp_v2_state.pkl", flush=True)
     NR += calib_ls("resume-final")
-    import pickle; pickle.dump({"x": getx(), "xnames": XNAMES(), "vkg": VKG[0], "P0": P0, "Q0": Q0, "vm": net.res_bus.vm_pu.values, "va": net.res_bus.va_degree.values}, open(STATE, "wb"))
+    import pickle; pickle.dump({"x": getx(), "xnames": XNAMES(), "vkg": VKG[0], "P0": P0, "Q0": Q0, "vm": net.res_bus.vm_pu.values, "va": net.res_bus.va_degree.values, **({"bus": list(net.bus.name)} if GRATS else {})}, open(STATE, "wb"))
 elif not a.quick:
     HUB_KM = {i_: net.line.at[i_, "length_km"] for i_ in net.line.index}
     OSMI = {i_: OSM_KM.get(tuple(net.line.at[i_, "name"].split("-", 1)) if net.line.at[i_, "name"].count("-") == 1 else None, HUB_KM[i_])
@@ -702,7 +745,7 @@ elif not a.quick:
             raise SystemExit(1)
     if TRIPCAL: KNOB_VKG = True                              # trip gate + vkg knob in the final fit only
     NR += calib_ls("final"); print(f"  final calibration: total evaluations {NR}", flush=True)
-    import pickle; pickle.dump({"x": getx(), "xnames": XNAMES(), "vkg": VKG[0], "P0": P0, "Q0": Q0, "vm": net.res_bus.vm_pu.values, "va": net.res_bus.va_degree.values}, open(STATE, "wb"))
+    import pickle; pickle.dump({"x": getx(), "xnames": XNAMES(), "vkg": VKG[0], "P0": P0, "Q0": Q0, "vm": net.res_bus.vm_pu.values, "va": net.res_bus.va_degree.values, **({"bus": list(net.bus.name)} if GRATS else {})}, open(STATE, "wb"))
 outer = NR
 if os.environ.get("SVD") == "1":                            # identifiability: SVD of the residual Jacobian at the final state (S28)
     x_ = getx(); r_ = resid(x_); h_ = 1e-4; Jm = np.zeros((len(r_), len(x_)))
@@ -737,7 +780,7 @@ if os.environ.get("DRIFTCHK", "1") == "1":                 # static 12:32:00 -> 
         z = net.sgen.at[i_, "name"].split()[-1]; p = net.sgen.at[i_, "p_mw"]
         zt = sum(net.sgen.at[j, "p_mw"] for j in ires_ if net.sgen.at[j, "name"].split()[-1] in (NOR_ if z in NOR_ else SOU_))
         cut = 270 * p / tot_ + (104 * p / zt if z in NOR_ | SOU_ else 0)
-        net.sgen.at[i_, "p_mw"] = p - cut; net.sgen.at[i_, "q_mvar"] = a.kpf * (p - cut)
+        net.sgen.at[i_, "p_mw"] = p - cut; net.sgen.at[i_, "q_mvar"] = (net.sgen.at[i_, "q_mvar"] / p if GRATS else a.kpf) * (p - cut)
     pes_ = sum(P0[z] for z in ES)
     for z in ES: P0[z] += 317 * keep_p[z] / pes_
     solve(full=True)
@@ -754,7 +797,7 @@ if os.environ.get("DRIFTCHK", "1") == "1":                 # static 12:32:00 -> 
             solve(full=True)
         print(f"   DRIFT_QHOLD (droop {KD_} Mvar/kV per GW): unit Q law met after {it_ + 1} iterations (max dQ {max(abs(v) for v in dq_.values()):.1f} Mvar)")
     v1_ = net.res_bus.vm_pu.values.copy(); f1_ = xfer()
-    SPB_ = [B[z] for z in ES] + [B[f"{z}-TS"] for z in TSX]; nmb_ = {B[z]: z for z in ES}; nmb_.update({B[f"{z}-TS"]: f"{z}-TS" for z in TSX})
+    SPB_ = [B[z] for z in ES] + [B[b_] for b_ in TSB]; nmb_ = {B[z]: z for z in ES}; nmb_.update({B[b_]: b_ for b_ in TSB})
     m0_, m1_ = max(SPB_, key=lambda b: v0_[b]), max(SPB_, key=lambda b: v1_[b])
     print(f"drift check 12:32:00->57 (static): France export {f0_[0]:.0f} -> {f1_[0]:.0f} ({f1_[0] - f0_[0]:+.0f}; report -1,030), "
           f"PT {f1_[1] - f0_[1]:+.0f}, MA {f1_[2] - f0_[2]:+.0f} MW | VAL (Olmedilla) {400 * (v1_[B['VAL']] - v0_[B['VAL']]):+.1f} kV (report +15), "
@@ -766,9 +809,14 @@ if os.environ.get("DRIFTCHK", "1") == "1":                 # static 12:32:00 -> 
     if Vk_ is not None: FP.V = Vk_
     solve(full=True)
 if TRIPCAL or os.environ.get("TRIPCHK", "1") == "1":
-    d3, d4 = trip_dv(); print(f"trip gate: 4a+4b at BAD-TS {d4:+.2f} kV (target {TRIP_T['E4']}), Granada at GRA {d3:+.2f} kV "
-                              f"= {d3 / (-a.kpf * 355) * 1000:.0f} kV/Gvar (report 18-42); unit connection X {VKG[0]:.2f} %")
-    SPB_ = [B[z] for z in ES] + [B[f"{z}-TS"] for z in TSX]; nm_ = {B[z]: z for z in ES}; nm_.update({B[f"{z}-TS"]: f"{z}-TS" for z in TSX})
+    d3, d4 = trip_dv(); q3_ = -(GRATS_KQ * GRATS_P if GRATS else a.kpf * 355)        # Mvar of absorption lost with the plant
+    print(f"trip gate: 4a+4b at BAD-TS {d4:+.2f} kV (target {TRIP_T['E4']}), Granada at {'GRA-TS' if GRATS else 'GRA'} {d3:+.2f} kV "
+          f"= {d3 / q3_ * 1000:.0f} kV/Gvar (report 18-42); unit connection X {VKG[0]:.2f} %")
+    if GRATS:
+        dh_ = 400 * (TRIPV[1][B["GRA"]] - TRIPV[0][B["GRA"]])
+        print(f"   GRATS: Granada trip (355 MW, {q3_:.0f} Mvar absorption lost) at the GRA hub {dh_:+.2f} kV = {dh_ / q3_ * 1000:.0f} kV/Gvar; "
+              f"old-style figure at GRA-TS on the S29 48 Mvar basis {d3 / (-a.kpf * 355) * 1000:.0f} kV/Gvar")
+    SPB_ = [B[z] for z in ES] + [B[b_] for b_ in TSB]; nm_ = {B[z]: z for z in ES}; nm_.update({B[b_]: b_ for b_ in TSB})
     mx_ = [max(SPB_, key=lambda b: v[b]) for v in TRIPV]
     print("trip gate, like Fig 3-7a (maximum Spanish 400 kV voltage): " + " -> ".join(f"{400 * v[b]:.1f} kV at {nm_[b]}" for v, b in zip(TRIPV, mx_))
           + f" | rise over 4a+4b {400 * (TRIPV[2][mx_[2]] - TRIPV[1][mx_[1]]):+.2f} kV (report +4.9: 427.8 -> 432.7)")
@@ -797,6 +845,10 @@ print(f"   Morocco unit P {net.gen.at[iMA, 'p_mw']:.0f} MW, Moroccan load {net.r
 print("   Portugal ties ES->PT: " + "  ".join(f"{z} {flow(z, {'PT-N', 'PT-S'}):+.0f}" for z in ES if abs(flow(z, {'PT-N', 'PT-S'})) > 0.5) +
       f" | North area -> PT {flow('NW', {'PT-N'}) + flow('CYL', {'PT-N'}):+.0f} (Fig 2-41: +200) | PT load north share {P0['PT-N'] / (P0['PT-N'] + P0['PT-S']):.2f}")
 sw_mad = flow("CAC", {"MAD"}) + flow("SCE", {"MAD"})
+if GRATS:
+    print(f"GRA-TS (TS1-Granada = Hueneja): {400 * net.res_bus.vm_pu[B['GRA-TS']]:.1f} kV (Fig 2-4 ~403 [read], Fig 4-10 400.2 at r 12) | "
+          f"GRA->GRA-TS {flow('GRA', {'GRA-TS'}):+.0f} (Fig 2-4 Caparacena->Hueneja 428)  GRA-TS->SE {flow('GRA-TS', {'SE'}):+.0f} "
+          f"(Hueneja->Tabernas 791; Tabernas->Litoral 917) | plant {net.res_sgen.p_mw[RESTS_I['GRA']]:.0f} MW {net.res_sgen.q_mvar[RESTS_I['GRA']]:+.0f} Mvar")
 print("corridor flows vs Fig 2-4: " + "  ".join(f"{k[0]}->{k[1]} {flow(k[0], {k[1]}):+.0f} ({t})" for k, t in {**FLOWT, **FCHK}.items()))
 print("zone demand now: " + "  ".join(f"{z} {P0[z] * scale.get(z, 1):.0f}" for z in ES))
 if DISPATCH:
@@ -811,11 +863,11 @@ if qt: print("tie Q ES->X: " + "  ".join(f"{k} {v:+.0f} (target {QTIE.get(k, 100
       f" | set-points FR {net.ext_grid.at[0, 'vm_pu'] * 400:.1f} kV, MA {net.gen.at[iMA, 'vm_pu'] * 400:.1f} kV, PT {net.gen.at[iPT, 'vm_pu'] * 400:.1f} kV")
 if os.environ.get("QBAL", "1") == "1":                      # reactive-power balance by source (RUNLOG S27 sec 35)
     import pandas as pd; qg_ = unitq()
-    SW_Z = ["GRA", "WAN", "BAD", "CAC", "SCE"]; ES_B = set(ES) | {f"{z}-TS" for z in TSX}
+    SW_Z = ["GRA", "WAN", "BAD", "CAC", "SCE"]; ES_B = set(ES) | set(TSB)
     bn = lambda b: net.bus.at[b, "name"]
     def qsum(df, res, pred, col="q_mvar"):
         return sum(res.at[i_, col] for i_ in df.index if pred(df.at[i_, "bus"], df.at[i_, "name"]))
-    for tag, zs in (("Spain", ES_B), ("South-West", set(SW_Z) | {f"{z}-TS" for z in TSX})):
+    for tag, zs in (("Spain", ES_B), ("South-West", set(SW_Z) | set(TSB))):
         lc = 0.0
         for i_ in net.line.index:                           # charging of the modelled 400 kV corridors, half to each end
             vf, vt = net.res_bus.vm_pu[net.line.at[i_, "from_bus"]], net.res_bus.vm_pu[net.line.at[i_, "to_bus"]]
@@ -841,7 +893,7 @@ if os.environ.get("QBAL", "1") == "1":                      # reactive-power bal
         print(f"   {net.line.at[i_, 'name']:12s} x{int(net.line.at[i_, 'parallel'])} {net.line.at[i_, 'length_km']:4.0f} km  P {net.res_line.at[i_, 'p_from_mw']:+6.0f} MW  I2X {i2x[i_]:5.0f}  charging {lc_all[i_]:4.0f} Mvar")
     qtr = (net.res_trafo.q_hv_mvar + net.res_trafo.q_lv_mvar).sum()
     print(f"   transformer reactive losses {qtr:.0f} Mvar")
-    SS = {"GRA", "WAN", "BAD", "CAC", "SCE", "MAD", "VAL", "SE", "BAD-TS", "WAN-TS"}   # Fig 4-2 "South Spain" = S + C + E
+    SS = {"GRA", "WAN", "BAD", "CAC", "SCE", "MAD", "VAL", "SE", "BAD-TS", "WAN-TS"} | set(TSB)   # Fig 4-2 "South Spain" = S + C + E
     rq = -qsum(net.sgen, net.res_sgen, lambda b, n: n.startswith("RES") and bn(b) in SS)
     rp = qsum(net.sgen, net.res_sgen, lambda b, n: n.startswith("RES") and bn(b) in SS, "p_mw")
     rx = qsum(net.shunt, net.res_shunt, lambda b, n: n.startswith("Reac") and bn(b) in SS)
