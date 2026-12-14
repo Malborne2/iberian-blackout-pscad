@@ -19005,3 +19005,20 @@ Catalonia-split case (since S31 sec 116).
     PF, no FRT); (b) the French border strength (FR hub passive, 16 ohm to CEW); (c) the late slip itself (CE inertia, v36).
   - v36 answers (c) first. Then (a) offline with fullnet_swing `frt` (sec S32 found it numerically fragile at V -> 0; needs a
     floor).
+
+### 54. La Cereal PMU digitised; the model's centre dip is later and deeper (2026-12-14 16:15-16:30, agent: claude-main)
+- **New iberia_eq/rms/digitise_fig4_90.py** (a subagent of this session; checked here).
+  - [FR] Fig 4-90 p.299 draws both traces as vector lines. The magenta PMU line is read from the PDF vectors (351 points,
+    r 75.99-82.99); axes from the gridlines; a 600 dpi raster check agrees to 0.10 mpu rms.
+  - data/targets_fig4-90.csv is rewritten with the old columns kept (V_pmu_pu, V_sim_pu; read by fidelity_v2.py, slip_profile.py,
+    stage0/check_digitised.py) plus V_lacereal_pu / V_lacereal_kV. Old vs new PMU: 0.8 mpu rms.
+  - Check figure figs_s34/fig4-90_digitised.png.
+  - PMU: 1.10 pu at r 78-79.6, minimum 1.049 pu (419.8 kV) at r 80.43, 1.128 at 80.87, 1.073 at 81.27, then 1.13-1.14.
+- **New fig_lacereal.py -> figs_s34/lacereal_vs_model.png** (model MAD hub vs the La Cereal PMU):
+  - L1 / k3 track the PMU within 2-8 kV up to r 80.5, including the start of the slip dip.
+  - The model's dip bottoms ~370 kV at r ~81.0 vs the PMU's 420 kV at r 80.43: ~0.6 s later and ~50 kV deeper. The Expert
+    Panel's own simulation dips to ~406 kV.
+  - L120 (krt 120) sags from r 79.4 and swings +-60 kV after the Catalan slip.
+- **Correction to sec 52 / 53 wording:** the real centre did dip (to 1.05 pu at the slip); "never collapsed" overstated it. The
+  model's dip is a later, deeper version of the same slip dip. The timing part is the CE (v36). The depth part (-50 kV) is the
+  open voltage-support question (sec 53 candidates).
