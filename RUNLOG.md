@@ -19709,3 +19709,46 @@ Catalonia-split case (since S31 sec 116).
   - In the v37 cold chain the France hub settles at 392.5 kV (load flow 389.9; c4t 387.6).
   - Cold stage A only, v37 configuration, V0 x 0.99 / x 0.98 (jobs_s34c86.txt: v37cv99, v37cv98). Measure the hub V, tie Q and
     Carmona at r 0 against v37a, then pick the value for the overnight v38 chain.
+
+### 87. Granada TS1 node in the v37 chain: emergent Granada prepared (chain v38, not launched) (2026-12-15, agent: claude-main; work by a subagent of this session)
+- Owner (via main session): build on v37, not plain c4t; Granada emergent on a physical node; prefix v38. Design: sec 59 / 63.
+- **Build route.** The chain cases are not written by build_v2 (v2sld -> v6j12 -> catsplit -> Carmona tap -> dsoshed2 -> v31
+  patches), so a `--net` in build_v2 / build_v2_grid would drop those patches; not added. The node is a build_rt patch instead:
+  - new patch_grats.py (in place after make_replay): L19 GRA->SE 54.2 ohm -> GRA->GRA_TS 29.1 ohm, C 0.801 uF (40 Mvar); new
+    L19T GRA_TS->SE 39.1 ohm (old C, 33 Mvar); CSH_GRA -0.801 uF (area charging kept); R1_Granada's busbar wire replaced by a
+    label B_GRA_TS measuring V_GRA_TS (its relay, MeasSide 0 = own terminal VDF, reads GRA_TS); recorder V_GRA_TS. Unit
+    Ph0 / V0 and the other corridors unchanged (cs+grats refit moves them <= 2 ohm: cal_grats/reduce_open_cs_grats.txt).
+  - build_rt.py `--grats` (default off; BASELINE_build.txt line `grats | off | off`, so a chain names it in --deviate): runs
+    patch_grats and reads the Granada relay pre from V_GRA_TS. `--generate-only`: write the stage-A case, stop before any run.
+- **Checks (no PSCAD):** `build_rt --generate-only` with the v37 options, default vs --grats (build_v38gen0.log /
+  build_v38gen1.log; folders deleted after):
+  - default case = v37's case parameter for parameter, except the values build_rt sets after stage A and Krt1 (krt 1 vs 400);
+  - --grats adds exactly L19T, 3 labels, the V_GRA_TS recorder; changes L19, CSH_GRA; removes R1's busbar wire. Definitions
+    unchanged; one new electrical node name (B_GRA_TS): 186 + 3 = 189 / 200 nodes, pages 49 / 64 (v37 map).
+  - grats_accept.py S29 vs grats0 (cal_grats/grats_accept_s34c87.txt): zone V max error 2.8 / 2.8 kV, borders and unit Q
+    within 3 MW / 1 Mvar (sec 63 table), GRA-TS 395.8 kV at -165 Mvar, GRA-TS->SE 1,237 MW (S29 GRA->SE 1,345).
+- **dv fit** (new granada_dv_fit.py, log granada_dv_fit.txt): open-loop T-node driven by the recorded GRA / SE hub phasors;
+  R1 P / Q from its trip-identified instance in B2 (RES_Plant(n) numbering changes run to run), Kpf -0.15 in stage A; relay
+  lag 0.15 s checked on c4t's hub relay (424.32 kV: r 57.10 vs PSCAD 57.125, +0.025 s added).
+
+  | chain records | stage-A TS pre | TS rise to r 57 | dv for r 57.22 | trip at that dv | slope |
+  |---|---|---|---|---|---|
+  | v37 (v37a, v37k3fb1, v37k3fb) | 397.7 kV | +13.9 kV | **13.9 kV** | r 57.10 | ~2.2 s/kV |
+  | c4t (v25ra, v26g0600b1, v26g0608b) | 398.8 kV | +15.5 kV | 14.85 kV | r 57.12 | ~2.7 s/kV |
+
+  - v37 at r 0 drops to 394.4 kV: Kpf -0.465 from r 0 (stage key) vs -0.15 in the stage-A window; the relay is relative.
+  - Records end at the chains' own Granada trip (57.125 / 57.22), so dv > 13.95 (v37) cannot be checked: the trip then moves
+    past r 57.22 at an unknown rate. The TS rise near r 57 is only ~0.4 kV/s, so 0.1 kV = ~0.2 s.
+- **Chain v38** (jobs_s34c38.txt, stagec_s38.txt):
+  - P38 copies v6j12csk2V31 to v6j12csk2V38.
+  - A38 / B38 = v37's build_rt lines + `--granada-dv 13.9 --krt 1 --grats --deviate ce-params,krt,granada-dv,grats`
+    (B38 --b-end 13.05).
+  - C38 = make_stagec --from b1 --through with v37k3f's line without graf (dry check on v37: 60 sets, snap_gate pass), then
+    relay_report_thr -> approach_b_next -> v38k3e, then cascade_events / slip_check / report_overlay.
+  - Extra build options go before --deviate on A38 and B38 (marked in the file).
+  - Launch: `python iberia_eq/pscad/queue_runner.py iberia_eq/pscad/jobs_s34c38.txt --slots 7` (claude-main env).
+- **Prediction:**
+  - Granada trips on its own relay at r 57.1 +- 0.3 (report 57.22).
+  - If it trips before r 56, raise dv by (57.2 - r) / 2.2 kV in a B2 restart (stage_variant --from b2, Granada Vt1); if it
+    has not tripped by r 58, lower dv the same way.
+  - Catalonia should stay in step as in v37k3ec (node change is local; check sc_s34c38.txt).

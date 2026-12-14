@@ -773,6 +773,8 @@ Design file: iberia_eq/rms/v6j_x16cef_params.json.
 | Chain Archidona - Caparacena - Huéneja - Tabernas - Litoral | flows 300 / 428 / 791 / 917 MW; 409 / 403 / 404 / 406 kV | Fig 2-4 | [read] |
 | Physical lines | Caparacena-Huéneja 72.8 km (18.4 ohm, 40 Mvar), Huéneja-Tabernas 58.8 km (14.9 ohm, 33 Mvar) | lines_full_v2.csv, 0.253 ohm/km, 11 nF/km | [EXT-3] |
 | Reduced node GRA-TS | X GRA-GRA-TS 29.1 ohm, GRA-TS-SE 39.1 ohm (replaces GRA-SE 54.2), R 0.119 X | reduce_fullnet.py --open --split-sub "neja:GRA-TS" (PTDF fit rms 0.025) | [fit] |
+| PSCAD node (patch_grats.py, S34c sec 87) | L19 GRA-SE -> GRA-GRA_TS 29.1 ohm, C 0.801 uF (72.85 km x 11 nF/km, 40 Mvar); new L19T GRA_TS-SE 39.1 ohm, C 0.647 uF kept (33 Mvar); CSH_GRA C -0.801 uF (area charging unchanged); R1_Granada on GRA_TS | rows above; pp_v2 GRATS | [fit] / [EXT-3] |
+| Granada relay rise on GRA_TS | dv 13.9 kV over the stage-A GRA_TS voltage (t 6-12 s), Trel 0.15 s, Tt1 0.02 s; predicted trip r 57.10 (report r 57.22, [FR] Table 3-3 event 3), ~2.2 s per kV | granada_dv_fit.py on the v37 chain records (open-loop T-node); on c4t's records the same fit gives 14.85 kV | [fit] |
 
 ## 18. Catalan load placement: share of Lleida + Tarragona (2026-12-10, agent: claude-main; RUNLOG S34b sec 38)
 - **Value: 23.8 %** of Catalan final electricity consumption in 2024 is in the provinces of Lleida + Tarragona (the CAT-S side:

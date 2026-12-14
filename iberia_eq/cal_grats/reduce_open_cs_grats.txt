@@ -1,0 +1,39 @@
+full network: 283 substations, 413 lines (main component, France dropped)
+removed (Table 2-12): Subestació de Sentmenat - Subestació de Pierola (41 km x2)
+NOT in the OSM line list (cannot be removed): Cofrentes-Muela, Fuendetodos-Mezquita, Mezquita-Morella
+split 'neja' -> zone GRA-TS (parent GRA): pairs [('GRA', 'GRA-TS'), ('GRA-TS', 'SE')]; dropped (no physical line left): [('GRA', 'SE')]
+zones: ['ARA', 'BAD', 'CAC', 'CAT', 'CAT-S', 'CYL', 'GRA', 'GRA-TS', 'MAD', 'N', 'NW', 'PT-N', 'PT-S', 'SCE', 'SE', 'VAL', 'WAN'] | corridors: 30 | zones without a corridor: none
+PTDF fit: rms error 0.024, max 0.111 (per unit transfer)
+transfer reactance to MAD (ohm, full / reduced): ARA 13.0/12.1  BAD 17.3/17.4  CAC 10.7/9.5  CAT 32.9/33.0  CAT-S 26.9/26.9  CYL 7.2/8.1  GRA 26.3/27.1  GRA-TS 35.3/31.5  N 15.0/15.1  NW 12.6/12.9  PT-N 16.5/17.4  PT-S 17.6/19.1  SCE 18.4/17.4  SE 15.7/16.4  VAL 8.7/8.6  WAN 18.3/18.5
+corridor        X fit    X hub  fit/hub   (ohm; hub = pp_v2 base: 1.0 x centroid km, >=2 circuits, PT SW ties x2.6)
+ ARA-CAT       130.5     14.0     9.30
+ ARA-CAT-S      28.2
+ ARA-MAD        23.6     23.7     0.99
+ ARA-N          47.2     22.2     2.13
+ ARA-VAL        40.5     29.1     1.39
+ BAD-CAC        16.0     11.4     1.40
+ BAD-PT-S       52.3     68.6     0.76
+ BAD-WAN        14.0     17.5     0.80
+ CAC-CYL        57.8     24.4     2.37
+ CAC-MAD        13.7     10.8     1.27
+ CAC-PT-N      668.7     75.7     8.84
+ CAC-PT-S       35.3     82.9     0.43
+ CAC-SCE        14.8     20.4     0.73
+ CAT-CAT-S       8.7
+CAT-S-VAL        79.0
+ CYL-MAD        11.5      7.9     1.46
+ CYL-N          19.0     19.0     1.00
+ CYL-NW          9.4      7.0     1.35
+ CYL-PT-N       40.0     32.2     1.24
+ GRA-GRA-TS     29.0
+ GRA-SCE        40.5     17.8     2.28
+ GRA-WAN        43.3     19.7     2.20
+GRA-TS-SE         39.0
+ MAD-VAL        11.6     14.4     0.80
+   N-NW         20.7     13.9     1.49
+  NW-PT-N       19.1     19.9     0.96
+PT-N-PT-S       29.7     21.1     1.41
+PT-S-WAN        63.3    111.4     0.57
+ SCE-WAN        14.9     13.3     1.12
+  SE-VAL        10.0     10.6     0.94
+written corridor_x_fit_open_cs_grats.csv

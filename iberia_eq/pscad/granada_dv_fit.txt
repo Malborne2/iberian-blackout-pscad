@@ -1,0 +1,141 @@
+# python iberia_eq/pscad/granada_dv_fit.py --dv 10:18:0.25
+
+==== chain c4t: A C:\PSCAD_work\claude-mac\v2_runs\v25ra, B v26g0600b1, v26g0608b; records valid to r 57.125
+  R1_Granada = RES_Plant(0) of v26g0608b (trip-identified): 324 MW / -49 Mvar at r 55-57, held from r 0; stage A 324 / -49
+  stage-A window t 6-12: hub 412.1 kV, TS 398.8 kV
+      r     hub      TS  TS-pre hub-pre   (0.5 s means)
+    0.0   413.4   399.9   +1.14   +1.37
+    1.0   412.0   398.6   -0.23   -0.07
+   12.0   412.1   399.2   +0.40   +0.04
+   32.0   416.2   404.8   +6.04   +4.12
+   45.0   420.3   409.7  +10.89   +8.24
+   50.0   422.1   411.3  +12.46   +9.99
+   54.0   423.2   412.6  +13.77  +11.14
+   55.5   423.7   413.1  +14.27  +11.67
+   56.0   423.8   413.2  +14.44  +11.76
+   56.5   424.2   413.5  +14.68  +12.15
+   57.0   424.9   414.3  +15.51  +12.80
+
+==== chain v37: A v37a, B v37k3fb1, v37k3fb; records valid to r 57.22
+  R1_Granada = RES_Plant(13) of v37k3fb (trip-identified): 325 MW / -152 Mvar at r 55-57, held from r 0; stage A 325 / -49
+  stage-A window t 6-12: hub 411.3 kV, TS 397.7 kV
+      r     hub      TS  TS-pre hub-pre   (0.5 s means)
+    0.0   411.7   394.4   -3.25   +0.36
+    1.0   412.5   395.2   -2.41   +1.13
+   12.0   414.1   396.9   -0.78   +2.73
+   32.0   417.3   401.3   +3.66   +5.98
+   45.0   422.5   407.3   +9.66  +11.20
+   50.0   424.7   409.6  +11.99  +13.37
+   54.0   425.5   410.5  +12.84  +14.22
+   55.5   425.9   410.9  +13.20  +14.61
+   56.0   426.2   411.1  +13.42  +14.84
+   56.5   426.4   411.3  +13.65  +15.03
+   57.0   426.5   411.5  +13.88  +15.22
+
+lag model on c4t's hub relay (424.32 kV): predicted r 57.1, PSCAD r 57.125 -> offset +0.025 s (added below)
+
+==== c4t: predicted Granada trip on GRA_TS vs dv (threshold = stage-A TS pre 398.8 kV + dv; offset +0.025 s)
+  dv  10.00 kV  thr  408.8 kV  trip r 41.94
+  dv  10.25 kV  thr  409.0 kV  trip r 43.9
+  dv  10.50 kV  thr  409.3 kV  trip r 44.74
+  dv  10.75 kV  thr  409.5 kV  trip r 45.07
+  dv  11.00 kV  thr  409.8 kV  trip r 45.22
+  dv  11.25 kV  thr  410.0 kV  trip r 46.1
+  dv  11.50 kV  thr  410.3 kV  trip r 46.28
+  dv  11.75 kV  thr  410.5 kV  trip r 47.2
+  dv  12.00 kV  thr  410.8 kV  trip r 48.12
+  dv  12.25 kV  thr  411.0 kV  trip r 48.66
+  dv  12.50 kV  thr  411.3 kV  trip r 50.26
+  dv  12.75 kV  thr  411.5 kV  trip r 50.8
+  dv  13.00 kV  thr  411.8 kV  trip r 51.48
+  dv  13.25 kV  thr  412.0 kV  trip r 52.54
+  dv  13.50 kV  thr  412.3 kV  trip r 53.7
+  dv  13.75 kV  thr  412.5 kV  trip r 53.98
+  dv  14.00 kV  thr  412.8 kV  trip r 54.95
+  dv  14.25 kV  thr  413.0 kV  trip r 55.46
+  dv  14.50 kV  thr  413.3 kV  trip r 56.26
+  dv  14.75 kV  thr  413.5 kV  trip r 56.92
+  dv  15.00 kV  thr  413.8 kV  trip r 57.23  (after the record end: not valid)
+  dv  15.25 kV  thr  414.0 kV  trip r 57.24  (after the record end: not valid)
+  dv  15.50 kV  thr  414.3 kV  trip r 57.24  (after the record end: not valid)
+  dv  15.75 kV  thr  414.5 kV  trip r 57.26  (after the record end: not valid)
+  dv  16.00 kV  thr  414.8 kV  trip r 57.26  (after the record end: not valid)
+  dv  16.25 kV  thr  415.0 kV  trip r 57.26  (after the record end: not valid)
+  dv  16.50 kV  thr  415.3 kV  trip r 57.28  (after the record end: not valid)
+  dv  16.75 kV  thr  415.5 kV  trip r 57.31  (after the record end: not valid)
+  dv  17.00 kV  thr  415.8 kV  trip r 57.31  (after the record end: not valid)
+  dv  17.25 kV  thr  416.0 kV  trip r 57.32  (after the record end: not valid)
+  dv  17.50 kV  thr  416.3 kV  trip r 57.36  (after the record end: not valid)
+  dv  17.75 kV  thr  416.5 kV  trip r 57.39  (after the record end: not valid)
+  dv  18.00 kV  thr  416.8 kV  trip r 57.4  (after the record end: not valid)
+  -> dv for r 57.22: 14.75 kV (threshold 413.5 kV); sensitivity near the target 2.70 s per kV (last valid record r 57.125, so dv above ~14.75 cannot be checked)
+
+==== v37: predicted Granada trip on GRA_TS vs dv (threshold = stage-A TS pre 397.7 kV + dv; offset +0.025 s)
+  dv  10.00 kV  thr  407.7 kV  trip r 46.0
+  dv  10.25 kV  thr  407.9 kV  trip r 46.42
+  dv  10.50 kV  thr  408.2 kV  trip r 46.62
+  dv  10.75 kV  thr  408.4 kV  trip r 47.57
+  dv  11.00 kV  thr  408.7 kV  trip r 48.5
+  dv  11.25 kV  thr  408.9 kV  trip r 48.78
+  dv  11.50 kV  thr  409.2 kV  trip r 49.64
+  dv  11.75 kV  thr  409.4 kV  trip r 49.8
+  dv  12.00 kV  thr  409.7 kV  trip r 50.26
+  dv  12.25 kV  thr  409.9 kV  trip r 51.02
+  dv  12.50 kV  thr  410.2 kV  trip r 51.36
+  dv  12.75 kV  thr  410.4 kV  trip r 52.39
+  dv  13.00 kV  thr  410.7 kV  trip r 54.36
+  dv  13.25 kV  thr  410.9 kV  trip r 55.68
+  dv  13.50 kV  thr  411.2 kV  trip r 56.1
+  dv  13.75 kV  thr  411.4 kV  trip r 56.92
+  dv  14.00 kV  thr  411.7 kV  trip r 57.31  (after the record end: not valid)
+  dv  14.25 kV  thr  411.9 kV  trip r 57.32  (after the record end: not valid)
+  dv  14.50 kV  thr  412.2 kV  trip r 57.32  (after the record end: not valid)
+  dv  14.75 kV  thr  412.4 kV  trip r 57.32  (after the record end: not valid)
+  dv  15.00 kV  thr  412.7 kV  trip r 57.34  (after the record end: not valid)
+  dv  15.25 kV  thr  412.9 kV  trip r 57.34  (after the record end: not valid)
+  dv  15.50 kV  thr  413.2 kV  trip r 57.34  (after the record end: not valid)
+  dv  15.75 kV  thr  413.4 kV  trip r 57.36  (after the record end: not valid)
+  dv  16.00 kV  thr  413.7 kV  trip r 57.36  (after the record end: not valid)
+  dv  16.25 kV  thr  413.9 kV  trip r 57.36  (after the record end: not valid)
+  dv  16.50 kV  thr  414.2 kV  trip r 57.39  (after the record end: not valid)
+  dv  16.75 kV  thr  414.4 kV  trip r 57.39  (after the record end: not valid)
+  dv  17.00 kV  thr  414.7 kV  trip r 57.4  (after the record end: not valid)
+  dv  17.25 kV  thr  414.9 kV  trip r 57.4  (after the record end: not valid)
+  dv  17.50 kV  thr  415.2 kV  trip r 57.42  (after the record end: not valid)
+  dv  17.75 kV  thr  415.4 kV  trip r 57.45  (after the record end: not valid)
+  dv  18.00 kV  thr  415.7 kV  trip r 57.46  (after the record end: not valid)
+  -> dv for r 57.22: 13.75 kV (threshold 411.4 kV); sensitivity near the target 3.24 s per kV (last valid record r 57.22, so dv above ~13.75 cannot be checked)
+
+# python iberia_eq/pscad/granada_dv_fit.py --chain v37 --dv 13.5:14.1:0.05
+==== v37: predicted Granada trip on GRA_TS vs dv (threshold = stage-A TS pre 397.7 kV + dv; offset +0.025 s)
+  dv  13.50 kV  thr  411.2 kV  trip r 56.1
+  dv  13.55 kV  thr  411.2 kV  trip r 56.53
+  dv  13.60 kV  thr  411.3 kV  trip r 56.56
+  dv  13.65 kV  thr  411.3 kV  trip r 56.59
+  dv  13.70 kV  thr  411.4 kV  trip r 56.74
+  dv  13.75 kV  thr  411.4 kV  trip r 56.92
+  dv  13.80 kV  thr  411.5 kV  trip r 56.96
+  dv  13.85 kV  thr  411.5 kV  trip r 57.0
+  dv  13.90 kV  thr  411.6 kV  trip r 57.1
+  dv  13.95 kV  thr  411.6 kV  trip r 57.31  (after the record end: not valid)
+  dv  14.00 kV  thr  411.7 kV  trip r 57.31  (after the record end: not valid)
+  dv  14.05 kV  thr  411.7 kV  trip r 57.31  (after the record end: not valid)
+  dv  14.10 kV  thr  411.8 kV  trip r 57.31  (after the record end: not valid)
+  -> dv for r 57.22: 13.90 kV (threshold 411.6 kV); sensitivity near the target 2.19 s per kV (last valid record r 57.22, so dv above ~13.90 cannot be checked)
+
+# python iberia_eq/pscad/granada_dv_fit.py --chain c4t --dv 14.5:15.1:0.05
+==== c4t: predicted Granada trip on GRA_TS vs dv (threshold = stage-A TS pre 398.8 kV + dv; offset +0.025 s)
+  dv  14.50 kV  thr  413.3 kV  trip r 56.26
+  dv  14.55 kV  thr  413.3 kV  trip r 56.28
+  dv  14.60 kV  thr  413.4 kV  trip r 56.31
+  dv  14.65 kV  thr  413.4 kV  trip r 56.4
+  dv  14.70 kV  thr  413.5 kV  trip r 56.81
+  dv  14.75 kV  thr  413.5 kV  trip r 56.92
+  dv  14.80 kV  thr  413.6 kV  trip r 56.92
+  dv  14.85 kV  thr  413.6 kV  trip r 57.12
+  dv  14.90 kV  thr  413.7 kV  trip r 57.2  (after the record end: not valid)
+  dv  14.95 kV  thr  413.7 kV  trip r 57.23  (after the record end: not valid)
+  dv  15.00 kV  thr  413.8 kV  trip r 57.23  (after the record end: not valid)
+  dv  15.05 kV  thr  413.8 kV  trip r 57.23  (after the record end: not valid)
+  dv  15.10 kV  thr  413.9 kV  trip r 57.23  (after the record end: not valid)
+  -> dv for r 57.22: 14.85 kV (threshold 413.6 kV); sensitivity near the target 2.73 s per kV (last valid record r 57.125, so dv above ~14.85 cannot be checked)

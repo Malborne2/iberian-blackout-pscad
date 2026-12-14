@@ -43,6 +43,9 @@ ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1
 ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12", help="sec 104: base case folder (v6j12cs = Catalonia split, patch_catsplit.py)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
+ap.add_argument("--grats", action="store_true", help="S34c sec 87: Granada TS1 node GRA_TS (patch_grats.py after make_replay; R1_Granada and its relay on "
+                "GRA_TS, Granada relay pre-event V read from V_GRA_TS). Default off (BASELINE_build.txt: name it in --deviate)")
+ap.add_argument("--generate-only", action="store_true", help="S34c sec 87: write the stage-A case (make_replay + patches + values) and stop before any PSCAD run (checks)")
 ap.add_argument("--deviate", default="", help="S32 sec 26: options allowed to differ from BASELINE_build.txt (a deliberate test), comma list")
 A = ap.parse_args(); N = A.name
 def _baseline_check():                                             # S32 sec 26 (claude-mac): accepted build state (BASELINE_build.txt)
@@ -92,6 +95,7 @@ NAMED = {"646.67": ("BAD_TS", 435.0 - 412.5), "161.11": ("BAD_TS", 438.7 - 412.5
 if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", A.src, "--t0", "12", "--tw", "1", "--pre", "10,11.4",
           "--relays", "--nuclear"], f"make_replay {N}")
+    if A.grats: step([os.path.join(HERE, "patch_grats.py"), "--pscx", PX], "patch_grats (GRA_TS node, S34c sec 87)")
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
     step([os.path.join(HERE, "patch_drivers.py"), "--pscx", PX, "--t0", "12", "--tw", "1"], "patch_drivers")
     step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1", "--dg", f"{A.dg:g}"] + (["--uscale", "0"] if A.k6 else []), "patch_v8")
@@ -119,6 +123,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     for sb in NAMED: sup("RES_Plant", f"Sbase={sb}", ["Trel=0.15", "MeasSide=0"], f"Trel 0.15, MeasSide 0 on Sbase {sb}")
     o = step([os.path.join(HERE, "set_live.py"), "--pscx", PX, "--cmp", "12.0=95.960"], "HVDC block at 12 + 83.96")
     if "on 1" not in o: log("HVDC compare not set: stopped"); sys.exit(1)
+    if A.generate_only: log(f"{N}: case written to {PX}, --generate-only: no run"); sys.exit(0)
     run(f"{N}a", ["--dur", "12.05", "--snap", "12.0"])
 if A.a_only: log(f"{N}: cold stage only (--a-only)"); sys.exit(0)
 from legacy_out import load
@@ -138,9 +143,11 @@ if A.k6:                                                            # sec 80: 2 
             f"Share3={s3:.4f}", f"Vt3={(pre + d3) / 400:.4f}", f"Tt3={t3:g}", "MeasSide=0", "Trel=0.15"],
             f"aggregate Sbase {sb} at {bus}: pre {pre:.1f}; {s2:.0%} at {pre + d2:.1f} kV / {t2:g} s, {s3:.0%} at {pre + d3:.1f} kV / {t3:g} s")
 if A.granada_dv is not None:                                       # sec 78: Granada (event 3) by its relay ([CA] p.90-93: instantaneous OV)
-    q = pmu(t, c["V_GRA[1]"], c["V_GRA[2]"], c["V_GRA[3]"], cycles=3); pg = float(np.mean(np.interp(t[w], q["t"], q["V"])))
+    gb = "GRA_TS" if A.grats else "GRA"                            # S34c sec 87: --grats, R1_Granada sits on GRA_TS
+    if f"V_{gb}[1]" not in c: log(f"no V_{gb} channel in {AT}: {N} stopped"); sys.exit(1)
+    q = pmu(t, c[f"V_{gb}[1]"], c[f"V_{gb}[2]"], c[f"V_{gb}[3]"], cycles=3); pg = float(np.mean(np.interp(t[w], q["t"], q["V"])))
     sup("RES_Plant", "Sbase=394.44", ["Tforce=1e9", f"Vt1={(pg + A.granada_dv) / 400:.4f}", "MeasSide=0", "Trel=0.15"],
-        f"Granada relay at GRA: pre {pg:.1f} + {A.granada_dv:g} = {pg + A.granada_dv:.1f} kV, Tforce off")
+        f"Granada relay at {gb}: pre {pg:.1f} + {A.granada_dv:g} = {pg + A.granada_dv:.1f} kV, Tforce off")
 # sec 79: stage B in two blocks with a snapshot at r 55 (t 67, before Granada): B1 12 -> 67.05 (tag <name>b1), B2 67 -> 88.05 (tag <name>b)
 B1 = f"{A.from55}b1" if A.from55 else f"{N}b1"
 if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):

@@ -4,7 +4,7 @@
 # a full run's own cold stage); column B = stage B (--a-from); "on" / "off" for switches, "-" for not set.
 # Source of the values: the v25 chain (jobs_cmV_r / _c, AX / BX lines, 2026-12-07) = v23 (Carmona case, p2 twin settings
 # for the cold stage, f6 for B1) + the owner-approved Q-hold gain correction (sec 23: G1 / G6B x 1.43).
-# Not checked (per run, not model state): --name --cpu --src --a-from --a-only --b-end --from55 --no-b1.
+# Not checked (per run, not model state): --name --cpu --src --a-from --a-only --b-end --from55 --no-b1 --generate-only.
 # Update this file in the same commit as the RUNLOG entry that accepts a new build setting.
 # option | A | B | accepted in
 k6 | on | on | S31 sec 80
@@ -27,3 +27,4 @@ pv-dv | 9:21 | 9:21 | S32 sec 20 (rooftop-PV band)
 drs | 170:90:0.05:2 | 170:90:0.05:2 | S31 sec 85
 g1 | 0.00178 | 0.00178 | default (unused when --kiq-twin is set)
 pre | 6,12 | 6,12 | default
+grats | off | off | S34c sec 87: Granada TS1 node (patch_grats.py), opt-in; a chain with it names grats in --deviate
