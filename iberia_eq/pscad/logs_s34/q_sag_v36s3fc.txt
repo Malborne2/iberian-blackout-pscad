@@ -1,0 +1,214 @@
+C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\slip_centre_op.py:114: RuntimeWarning: Mean of empty slice.
+  and abs(c[i + ":POUT"][pre].mean() - p0 / sb) > 0.03:
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+26 synchronous units: G4 N thermal term(570), NW(1520), N(760), CEW(-795), G8 PT conventional term(600), CEE(0), G5 N hydro term(290), CYL(760), PS-PT(-381), PS-PT(-450), PS-PT(-438), PS-PT(-470), PS-PT(-359), PS-CYL(-1049), G2 Cat nuclear A term(1045), G3 Cat nuclear B term(1692), CAT(535), G1 Almaraz II term(660), PS-ARA(-1017), G7 E CCGT term(330), VAL(535), BAD(621), SCE(1035), WAN(414), G6 SW CCGT term(320), Morocco term(4033.4)
+lf2: RES netted into loads {'MAD': 1237, 'NW': 461, 'N': 48, 'CAT': 513, 'PT-N': 1788}
+v36s3fc: Iberian reactive balance, Mvar (+ = produced in Iberia), centred 3-cycle phasors, build C:\PSCAD_work\claude-main\v36s3f
+  r                                           78.50    79.30    79.80    80.20    80.50    81.00
+  V MAD kV                                    435.8    433.1    422.8    374.3    329.2    366.6
+  V CAT kV                                    397.5    367.4    296.2    138.6     65.6    165.3
+  V N kV                                      419.3    398.3    356.9    272.4    238.2    343.4
+  V WAN kV                                    444.8    440.4    441.7    417.3    392.8    420.8
+  V FR kV                                     383.0    328.6    222.2     90.6    176.3    278.5
+  V Carmona (CAR) kV                          440.4    435.9    437.4    413.8    389.8    417.5
+  angle MAD - FR deg                           -4.5    -27.9    -54.7   -145.2    110.0    -11.7
+  PFR MW (+ export)                           -2628    -4232    -4015     -803     1337    -2205
+  RES P MW (all plants)                       15994    14200    12365    11801    11167    11545
+  zone load P MW (law)                        27836    27462    26201    21549    18527    22196
+  units sync (G1-G8)                          -3170    -3164    -2342     -239      322    -1447
+  units embedded (E1-E3)                      -1134     -890     -797     -125     -279    -3511
+  pumps (motor Q)                             -1608    -1084     -272       73      159      -19
+  unit trafo I2X                               -155     -169     -215     -273     -451     -288
+  RES running                                 -2153    -1892    -1604    -1663    -1528    -1308
+  RES tripped (filter residue)                   -3       13      -15       -4       -6       13
+  import FR (-QFR)                             -566     -410      186     1465     1997     1344
+  import MA                                   -1219    -1376    -1415    -1048     -725        0
+  line charging                                7030     6878     6596     5379     4463     5475
+  series I2X France path (CAT-FR, FR-N)        -827    -2683    -4988    -5435    -3559    -2672
+  series I2X Iberian lines                    -3351    -2409    -2332    -4833    -6850    -4941
+  series I2X pump trafos                       -130      -89      -56       -3       -3       -0
+  shunts Cint                                 10323    10048     9416     7371     5990     7510
+  shunts Reac                                 -2981    -2851    -2593    -1916    -1524    -1954
+  shunts Qdso                                  8709     8298     7448     5337     4199     5402
+  loads (V^6 law x MZ)                        -9037    -8261    -6897    -3896    -2297    -3934
+  MISMATCH (sum)                               -272      -42      119      191      -91     -328
+  CE side: V CEW kV                             377      373      375      377      377      379
+  CE side: I2X L_CEW Mvar                       788     2679     5233     5445     2973     1375
+  CE side: Q CEW unit Mvar                      671     2994     6493     7874     5472     2876
+  CE side: P CEW unit MW                       -488      361    -1043    -4127    -4129     4892
+  CE side: Q CEE unit Mvar                      366      754     1434     1241      174      221
+  CE side: P CEE unit MW                       3193     3980     5106     4860     2762    -2386
+
+  change from r 79.3 (Mvar; + = more Q available to Iberia):
+  units sync (G1-G8)                             -5        0      822     2925     3487     1718
+  units embedded (E1-E3)                       -244        0       93      765      611    -2621
+  pumps (motor Q)                              -524        0      812     1157     1243     1064
+  unit trafo I2X                                 14        0      -46     -104     -283     -119
+  RES running                                  -262        0      287      228      363      584
+  RES tripped (filter residue)                  -16        0      -28      -17      -19        0
+  import FR (-QFR)                             -156        0      596     1875     2407     1754
+  import MA                                     157        0      -39      329      651     1376
+  line charging                                 153        0     -281    -1498    -2415    -1402
+  series I2X France path (CAT-FR, FR-N)        1856        0    -2306    -2752     -876       11
+  series I2X Iberian lines                     -941        0       77    -2424    -4441    -2532
+  series I2X pump trafos                        -41        0       33       86       86       89
+  shunts Cint                                   275        0     -632    -2676    -4058    -2538
+  shunts Reac                                  -130        0      258      935     1327      897
+  shunts Qdso                                   411        0     -850    -2961    -4098    -2896
+  loads (V^6 law x MZ)                         -776        0     1364     4365     5964     4327
+
+  largest series-loss lines (Mvar absorbed):
+  FR-N                                          292     1318     2673     3775     2388      405
+  CAT-FR                                        535     1364     2315     1660     1172     2267
+  CAT-CAT-S                                     490      373      628     1576     1609      577
+  ARA-CAT-S                                      17       83      180      315      697      888
+  CYL-N                                          60       23      118      488      833      163
+  CAT-S-VAL                                      48       30       88      269      495      655
+  CAC-MAD                                       620      370      221      246      312      519
+  N-NW                                           11        7       70      343      587      103
+  PT-N-PT-S                                     416      148       70       52       65       28
+  ARA-CAT                                        34       22       76      253      256      373
+
+  units Q (Mvar, terminal):
+  G4 N thermal(570)                            -511     -519     -416      -42      233      216
+  NW(1520)                                     -268     -237     -197       13      -35     -646
+  N(760)                                        -69      -20       22       44     -255     -612
+  G8 PT conven(600)                            -832     -837     -835     -647     -615    -1157
+  G5 N hydro t(290)                            -320     -352     -270       68      334      296
+  CYL(760)                                     -105      -85      -65       68       32     -307
+  PS-PT(-381)                                  -113       -1       -1       -2       -2       -2
+  PS-PT(-450)                                  -134     -105       -1       -1       -2       -2
+  PS-PT(-438)                                  -130     -102      -58       -1       -2       -2
+  PS-PT(-470)                                  -140     -110      -63       -2       -2       -2
+  PS-PT(-359)                                  -106      -84      -48       86      173       -1
+  PS-CYL(-1049)                                -537     -410     -179       -3       -4       -5
+  G2 Cat nucle(1045)                            -91      -33       94      275      156      179
+  G3 Cat nucle(1692)                           -282     -134      378      983      836      688
+  CAT(535)                                     -155     -125     -100     -191      -97     -514
+  G1 Almaraz I(660)                            -505     -496     -505     -327     -237     -710
+  PS-ARA(-1017)                                -448     -271       78       -3       -4       -5
+  G7 E CCGT te(330)                            -285     -382     -386     -216     -106     -394
+  VAL(535)                                      -86      -66      -54       54       57     -447
+  BAD(621)                                     -213     -182     -194     -107      -60     -374
+  SCE(1035)                                    -180     -137     -160       -4       57     -427
+  WAN(414)                                      -58      -38      -49       -2       22     -183
+  G6 SW CCGT t(320)                            -344     -413     -402     -333     -278     -566
+
+  sync units: VREFO / EFD0ch (excitation signals, pu):
+  G4 N thermal t(570)                         1.033    1.033    1.033    1.033    1.033    1.033   EFD0ch 0.790 0.802 1.004 1.436 1.926 2.170
+  NW(1520)                                    2.415    2.415    2.415    2.415    2.415    2.415   EFD0ch 1.858 1.876 1.958 2.039 2.220 2.022
+  N(760)                                      2.710    2.710    2.710    2.709    2.709    3.261   EFD0ch 2.222 2.306 2.510 2.829 3.219 2.678
+  G8 PT conventi(600)                         1.036    1.008    1.004    0.963    0.903    1.392   EFD0ch 0.679 0.785 0.864 0.597 0.781 1.302
+  G5 N hydro ter(290)                         1.047    1.047    1.047    1.047    1.047    1.047   EFD0ch 0.728 0.683 0.861 1.313 1.980 2.249
+  CYL(760)                                    2.453    2.453    2.453    2.453    2.453    2.453   EFD0ch 1.891 1.895 1.975 2.010 2.330 2.085
+  G2 Cat nuclear(1045)                        1.040    1.040    1.041    1.041    1.041    1.042   EFD0ch 1.878 1.996 2.244 2.695 3.212 1.979
+  G3 Cat nuclear(1692)                        1.037    1.037    1.037    1.037    1.037    1.038   EFD0ch 1.704 1.948 2.527 3.177 3.709 2.819
+  CAT(535)                                    2.608    2.607    2.607    2.607    2.607    3.437   EFD0ch 2.154 2.308 2.617 2.999 2.335 2.980
+  G1 Almaraz II (660)                         1.122    1.109    1.124    1.102    1.102    1.480   EFD0ch 1.295 1.192 1.270 1.335 1.475 1.928
+  G7 E CCGT term(330)                         1.069    1.070    1.012    1.014    1.016    1.021   EFD0ch 0.786 0.664 0.800 0.919 1.686 2.472
+  VAL(535)                                    2.541    2.541    2.541    2.541    2.541    3.143   EFD0ch 1.962 1.908 2.045 2.109 2.451 3.077
+  BAD(621)                                    2.531    2.532    2.532    2.532    2.532    2.715   EFD0ch 1.996 1.822 1.867 2.000 2.030 2.381
+  SCE(1035)                                   2.703    2.703    2.703    2.703    2.703    2.704   EFD0ch 2.169 2.080 2.042 2.178 2.264 2.561
+  WAN(414)                                    2.740    2.740    2.740    2.740    2.740    2.743   EFD0ch 2.269 2.169 2.165 2.289 2.320 2.624
+  G6 SW CCGT ter(320)                         1.048    1.107    1.086    1.021    1.022    1.466   EFD0ch 0.779 0.761 0.869 0.825 0.969 1.990
+
+  zone load Q by bus (Mvar absorbed):
+  GRA                                           377      355      354      235      149      173
+  WAN                                           577      543      553      393      274      404
+  BAD                                           113      110      110       74       48       65
+  CAC                                            71       71       70       43       25       35
+  SCE                                           458      448      451      311      205      254
+  MAD                                          1156     1113      964      464      215      400
+  CYL                                           306      286      238      119       63      154
+  NW                                            826      757      616      317      182      442
+  N                                             804      590      306       60       27      237
+  ARA                                           350      310      220       53       12       46
+  CAT                                          1107      690      189        9        2       12
+  VAL                                           674      630      524      235       97      145
+  SE                                            429      404      350      171       77      109
+  PT-N                                          888      983      966      701      453      747
+  PT-S                                          903      971      988      712      468      712
+
+Part B: 400 kV voltages (kV) from the network solve (EMFs behind xd 0.25); groups set back to r 79.3
+  case                                            MAD    CAT      N    WAN    VAL     FR
+  EMF |E| pu (r ref -> r 79.8): G4 N therm 0.94->0.92, NW 1.01->0.99, N 1.03->0.95, CEW 0.95->0.97, G8 PT conv 0.90->0.90, G5 N hydro 0.97->0.96, CYL 1.04->1.02, PS-PT 1.00->1.02, PS-CYL 0.97->0.99, G2 Cat nuc 0.99->0.92, G3 Cat nuc 0.98->0.95, CAT 0.91->0.78, G1 Almaraz 1.03->1.02, PS-ARA 1.00->1.02, G7 E CCGT  0.98->0.95, VAL 1.08->1.06, BAD 1.10->1.10, SCE 1.14->1.13, WAN 1.11->1.11, G6 SW CCGT 0.98->0.98, Morocco te 0.88->0.88, CEE 1.82->2.28
+  r 79.8
+  recorded                                        423    296    357    442    420    222
+  solved (check)                                  425    300    358    441    422    222
+  CE EMFs at r ref angle vs Iberia (no slip growth)    434    339    391    443    429    313
+  Iberian unit |E| as r ref                       430    315    367    443    429    225
+  RES currents as r ref (turned)                  419    299    356    432    417    223
+  CE |E| x 1.05 (French side voltage up)          425    301    358    441    422    230
+  CE |E| x 1.10                                   425    301    358    441    423    238
+  sync G1-G8 |E| as r ref                         428    306    360    442    427    223
+  embedded E1-E3 |E| as r ref                     428    309    365    442    426    224
+  pump motors |E| as r ref                        423    299    357    440    421    222
+  load admittances at r ref V (law)               425    312    358    442    423    236
+  + 1764 Mvar cap. (Spanish loads) -> MAD 433     433    308    367    449    433    222
+  + 1000 Mvar cap. at FR only                     426    304    360    441    423    236
+  + 3000 Mvar cap. at FR only                     428    313    367    442    425    270
+  + 1000 Mvar cap. at CAT only                    426    315    359    441    423    222
+  + 3000 Mvar cap. at CAT only                    428    349    362    441    426    220
+  + 1000 Mvar cap. at MAD only                    443    302    362    445    432    222
+  + 3000 Mvar cap. at MAD only                    484    307    372    454    456    222
+  EMF |E| pu (r ref -> r 80.2): G4 N therm 0.94->0.89, NW 1.01->0.92, N 1.03->0.80, CEW 0.95->0.99, G8 PT conv 0.90->0.86, G5 N hydro 0.97->0.92, CYL 1.04->0.95, PS-PT 1.00->1.05, G2 Cat nuc 0.99->0.76, G3 Cat nuc 0.98->0.85, CAT 0.91->0.41, G1 Almaraz 1.03->0.97, G7 E CCGT  0.98->0.86, VAL 1.08->0.98, BAD 1.10->1.06, SCE 1.14->1.10, WAN 1.11->1.08, G6 SW CCGT 0.98->0.93, Morocco te 0.88->0.88, CEE 1.82->2.22
+  r 80.2
+  recorded                                        374    139    272    417    368     91
+  solved (check)                                  383    157    280    422    376     84
+  CE EMFs at r ref angle vs Iberia (no slip growth)    409    236    355    429    398    269
+  Iberian unit |E| as r ref                       417    204    319    440    413     64
+  RES currents as r ref (turned)                  368    153    273    400    360     87
+  CE |E| x 1.05 (French side voltage up)          382    155    278    422    376     95
+  CE |E| x 1.10                                   382    153    275    421    376    106
+  sync G1-G8 |E| as r ref                         400    179    292    430    397     76
+  embedded E1-E3 |E| as r ref                     400    182    307    432    393     73
+  pump motors |E| as r ref                        383    157    280    421    376     85
+  load admittances at r ref V (law)               387    208    288    425    385     96
+  + 10656 Mvar cap. (Spanish loads) -> MAD 433    433    178    332    471    437     63
+  + 1000 Mvar cap. at FR only                     383    156    279    422    376     90
+  + 3000 Mvar cap. at FR only                     382    155    277    422    376    102
+  + 1000 Mvar cap. at CAT only                    383    162    280    421    376     82
+  + 3000 Mvar cap. at CAT only                    383    172    281    421    376     79
+  + 1000 Mvar cap. at MAD only                    400    158    285    425    386     83
+  + 3000 Mvar cap. at MAD only                    439    161    295    433    407     78
+  EMF |E| pu (r ref -> r 80.5): G4 N therm 0.94->0.87, NW 1.01->0.85, N 1.03->0.66, CEW 0.95->0.97, G8 PT conv 0.90->0.80, G5 N hydro 0.97->0.92, CYL 1.04->0.88, PS-PT 1.00->1.04, G2 Cat nuc 0.99->0.66, G3 Cat nuc 0.98->0.79, CAT 0.91->0.21, G1 Almaraz 1.03->0.91, G7 E CCGT  0.98->0.78, VAL 1.08->0.88, BAD 1.10->1.00, SCE 1.14->1.05, WAN 1.11->1.03, G6 SW CCGT 0.98->0.87, Morocco te 0.88->0.89, CEE 1.82->1.43
+  r 80.5
+  recorded                                        329     66    238    393    317    176
+  solved (check)                                  344     80    253    401    332    168
+  CE EMFs at r ref angle vs Iberia (no slip growth)    379    180    322    414    363    260
+  Iberian unit |E| as r ref                       391     80    306    435    382    166
+  RES currents as r ref (turned)                  327     76    246    378    315    169
+  CE |E| x 1.05 (French side voltage up)          343     78    252    401    331    177
+  CE |E| x 1.10                                   342     75    250    401    330    186
+  sync G1-G8 |E| as r ref                         371    108    271    417    364    163
+  embedded E1-E3 |E| as r ref                     365     55    289    420    350    171
+  pump motors |E| as r ref                        344     80    253    401    332    168
+  load admittances at r ref V (law)               350    116    258    406    347    135
+  + 21929 Mvar cap. (Spanish loads) -> MAD 433    433    109    360    497    436    206
+  + 1000 Mvar cap. at FR only                     343     78    252    401    331    178
+  + 3000 Mvar cap. at FR only                     341     73    250    400    329    202
+  + 1000 Mvar cap. at CAT only                    344     83    254    401    332    169
+  + 3000 Mvar cap. at CAT only                    344     88    254    401    331    171
+  + 1000 Mvar cap. at MAD only                    359     81    258    404    340    169
+  + 3000 Mvar cap. at MAD only                    393     84    267    411    357    172
+  EMF |E| pu (r ref -> r 81): G4 N therm 0.94->0.99, NW 1.01->0.88, N 1.03->0.73, CEW 0.95->0.96, G8 PT conv 0.90->0.79, G5 N hydro 0.97->1.02, CYL 1.04->0.89, G2 Cat nuc 0.99->0.62, G3 Cat nuc 0.98->0.73, CAT 0.91->0.27, G1 Almaraz 1.03->0.88, G7 E CCGT  0.98->0.77, VAL 1.08->0.77, BAD 1.10->0.98, SCE 1.14->1.01, WAN 1.11->1.02, G6 SW CCGT 0.98->0.83, Morocco te 0.88->0.90, CEE 1.82->1.44
+  r 81
+  recorded                                        367    165    343    421    340    279
+  solved (check)                                  385    196    358    436    363    295
+  CE EMFs at r ref angle vs Iberia (no slip growth)    384    160    334    438    364    225
+  Iberian unit |E| as r ref                       437    250    406    484    423    315
+  RES currents as r ref (turned)                  347    184    339    396    318    288
+  CE |E| x 1.05 (French side voltage up)          386    198    361    436    364    305
+  CE |E| x 1.10                                   387    200    363    436    365    315
+  sync G1-G8 |E| as r ref                         402    226    364    452    386    295
+  embedded E1-E3 |E| as r ref                     420    222    400    468    400    314
+  pump motors |E| as r ref                        385    196    358    436    363    295
+  load admittances at r ref V (law)               393    246    368    442    376    325
+  + 9459 Mvar cap. (Spanish loads) -> MAD 433     433    227    412    491    417    305
+  + 1000 Mvar cap. at FR only                     387    200    363    436    364    313
+  + 3000 Mvar cap. at FR only                     390    211    373    437    366    356
+  + 1000 Mvar cap. at CAT only                    385    202    358    435    362    294
+  + 3000 Mvar cap. at CAT only                    382    215    356    434    360    291
+  + 1000 Mvar cap. at MAD only                    403    198    363    440    373    296
+  + 3000 Mvar cap. at MAD only                    443    204    374    449    395    299

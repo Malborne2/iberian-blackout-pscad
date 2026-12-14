@@ -1,0 +1,61 @@
+C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\slip_centre_op.py:114: RuntimeWarning: Mean of empty slice.
+  and abs(c[i + ":POUT"][pre].mean() - p0 / sb) > 0.03:
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+26 synchronous units: G4 N thermal term(570), NW(1520), N(760), CEW(-795), G8 PT conventional term(600), CEE(0), G5 N hydro term(290), CYL(760), PS-PT(-381), PS-PT(-450), PS-PT(-438), PS-PT(-470), PS-PT(-359), PS-CYL(-1049), G2 Cat nuclear A term(1045), G3 Cat nuclear B term(1692), CAT(535), G1 Almaraz II term(660), PS-ARA(-1017), G7 E CCGT term(330), VAL(535), BAD(621), SCE(1035), WAN(414), G6 SW CCGT term(320), Morocco term(4033.4)
+lf2: RES netted into loads {'MAD': 1237, 'NW': 461, 'N': 48, 'CAT': 513, 'PT-N': 1788}
+v36gk1ec: Iberian reactive balance, Mvar (+ = produced in Iberia), centred 3-cycle phasors, build C:\PSCAD_work\claude-main\v36gk1e
+  r                                           76.20    77.00    78.00    78.50    79.30
+  V MAD kV                                    424.3    431.7    433.4    434.8    435.7
+  V CAT kV                                    398.7    400.1    396.9    390.3    356.6
+  V N kV                                      416.6    419.8    417.7    413.1    389.3
+  V WAN kV                                    436.6    442.1    442.0    442.6    449.7
+  V FR kV                                     390.9    389.6    381.3    366.8    301.8
+  V Carmona (CAR) kV                          432.5    437.8    437.8    438.0    445.1
+  angle MAD - FR deg                            7.1      2.3     -5.4    -13.5    -37.0
+  PFR MW (+ export)                           -1609    -2001    -2736    -3441    -4478
+  zone load P MW (law)                        27424    27755    27741    27674    27426
+  units sync (G1-G8)                          -2097    -2622    -2968    -3135    -2958
+  units embedded (E1-E3)                       -883    -1039    -1077    -1039     -982
+  pumps (motor Q)                             -1662    -1648    -1638    -1483    -1023
+  unit trafo I2X                               -128     -141     -151     -154     -171
+  RES running                                 -2647    -2422    -2158    -2176    -1916
+  RES tripped (filter residue)                    7       77      155      178      269
+  import FR (-QFR)                             -465     -533     -553     -551     -309
+  import MA                                    -709     -995    -1222    -1330    -1502
+  line charging                                6722     6932     6958     6974     6996
+  series I2X France path (CAT-FR, FR-N)        -346     -498     -886    -1471    -3509
+  series I2X Iberian lines                    -5199    -4274    -3664    -3131    -2015
+  series I2X pump trafos                       -148     -138     -134     -132      -89
+  shunts Cint                                  9965    10217    10229    10225    10105
+  shunts Reac                                 -2889    -2957    -2955    -2942    -2860
+  shunts Qdso                                  8386     8621     8629     8591     8308
+  loads (V^6 law x MZ)                        -8123    -8777    -8790    -8730    -8433
+  MISMATCH (sum)                               -214     -196     -224     -305      -89
+  CE side: V CEW kV                             378      378      377      376      373
+  CE side: I2X L_CEW Mvar                       294      452      857     1444     3539
+  CE side: Q CEW unit Mvar                      -32       81      862     1642     4315
+  CE side: P CEW unit MW                       -586     -237     -712     -403     -135
+  CE side: Q CEE unit Mvar                       86      109      484      673     1131
+  CE side: P CEE unit MW                       2221     2296     3511     3935     4718
+
+  change from r 79.3 (Mvar; + = more Q available to Iberia):
+  units sync (G1-G8)                            861      336      -10     -177        0
+  units embedded (E1-E3)                         99      -57      -95      -57        0
+  pumps (motor Q)                              -639     -625     -615     -460        0
+  unit trafo I2X                                 43       30       20       18        0
+  RES running                                  -731     -506     -242     -260        0
+  RES tripped (filter residue)                 -262     -192     -114      -91        0
+  import FR (-QFR)                             -155     -224     -243     -241        0
+  import MA                                     793      507      280      172        0
+  line charging                                -274      -64      -38      -22        0
+  series I2X France path (CAT-FR, FR-N)        3163     3011     2623     2038        0
+  series I2X Iberian lines                    -3184    -2259    -1649    -1116        0
+  series I2X pump trafos                        -59      -49      -45      -43        0
+  shunts Cint                                  -140      111      123      119        0
+  shunts Reac                                   -29      -97      -95      -81        0
+  shunts Qdso                                    78      314      322      283        0
+  loads (V^6 law x MZ)                          310     -344     -357     -298        0
+
+Part B: 400 kV voltages (kV) from the network solve (EMFs behind xd 0.25); groups set back to r 79.3
+  case                                            MAD    CAT      N    WAN    VAL     FR
