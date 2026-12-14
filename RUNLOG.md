@@ -19656,3 +19656,29 @@ Catalonia-split case (since S31 sec 116).
   - The v37 overlays and the scorecard stay as records.
 - Owner's order of work: (1) Granada substation node (emergent Granada) first; (2) then calibrate the v37 chain with the twin
   toward c4t (pre-event Carmona via the CE source voltage, sec 83; the dip later).
+
+### 85. Offline excitation model (exc=1): pre-cascade response validated; the dip levers all trip relays early (2026-12-15 ~03:00, agent: claude-main; work by a subagent of this session)
+- New iberia_eq/pscad/exc_chain.py, exc_validate.py, exc_screen_rank.py, exc_screen_s34.sh; fullnet_swing.py key exc=1 (additive;
+  exc=1 with no lever = the plain replay, Madrid RMS 0.06 kV).
+  - Model: the SyncUnit.f chain, DVR = DVRI (Q-hold, +-0.15) + VSS (PSS) + UELS, AC1C exciter (VR clipped at 6.03 / -5.43),
+    Td0' 4.3 s flux. Parameters from Main.f / v2.map / SyncUnit.f. It runs as a deviation from the record-driven replay.
+  - DVR reconstruction vs the recorded channel: RMS <= 0.005 pu (G8 0.028).
+- **Validation on v36gu10c:**
+  - Kiq 0 (-> v36gq0c): no gain in either model or PSCAD (Madrid min -1.7 vs -0.3 kV). Pass.
+  - PSS off (-> v36gqpc): bus V before the cascade, r 77-78.5, +1.5...+9.6 kV model vs +1.1...+9.4 kV PSCAD. Pass.
+  - After the cascade: no pass. The PSS-off rise trips the over-voltage relays earlier in PSCAD (Malaga 77.59 vs 78.85,
+    Caceres 78.19 vs 78.41, BadajozTS3 78.16 vs 78.29), so the slip comes ~0.4 s earlier. The replay plays RES trips from the
+    record and cannot shift them.
+- **Replay start offset:**
+  - From r 76.1 the replay is +14 kV shallow at Madrid; caused by the loss=3 default for windows starting at or before r 77.
+  - From r 78.0: 367 vs 366 kV, RMS 4 kV. Use --from 78 (or loss=0) on stage-C records.
+- **Screen from r 78** (Madrid minimum change vs the replay):
+  - ka.E x5 +78 kV; PSS off +21.5; ka.T x2 +19; PSS limit 0.02 +16; ka.C x3 +9.
+  - Dip-only levers (PSS blocked / Q-hold frozen below V, VRMAX 9, Kiq 0) about 0: the exciters are not at ceiling in the dip.
+- **Finding:** every lever that lifts the dip also raises the pre-cascade voltage, which in PSCAD trips the over-voltage relays
+  early. The dip and the cascade timing are coupled through the excitation.
+  - Run-down mechanism: the G6-G8 PSS sits at its -0.1 limit through r 79-82, driven by the frequency ramp passing the 10 s
+    washout.
+  - A physical candidate: a ramp-tracking (PSS2B-type) PSS input. It is a rebuild and may change pre-event voltages.
+- **No excitation setting goes to PSCAD yet.** Missing: closed-loop relays / aggregates in the offline window. relay=1 from
+  r 76.1 gave no trips before r 81.4. Next step: fix that, then re-check the PSS-off pair end to end.

@@ -182,6 +182,23 @@ RTB = {1: ("ARA",), 2: ("ARA", "VAL"), 3: ("ARA", "VAL", "CYL"), 4: ("VAL",)}   
 EMB = (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0)              # embedded units E1-E3 (P0), as make_stagec 'emb'
 UB = {i: b for i, d, p0, sb, b in S.units}; UP = {i: p0 for i, d, p0, sb, b in S.units}
 AVRK = {660.0: "avrg1", 1045.0: "avrg2", 1692.0: "avrg3", 570.0: "avrg4", 290.0: "avrg5", 320.0: "avrg6", 330.0: "avrg7", 600.0: "avrg8"}   # S32 AVR keys
+# S34c sec 77 (claude-main): record-driven excitation model, key exc=1 (exc_chain.py). Each variant with exc=1 first runs its own
+# plain replay (same keys without the exc keys) and stores every exciter unit's terminal V, current and speed; the variant then
+# adds dE'q to the replayed EMF magnitude, from the PSCAD chain (Q-hold DVRI, PSS VSS, UEL, AC1C exciter, Td0' flux) driven by the
+# lever and by its own deviations from that replay. Lever keys (value per unit P0 '<key>.<P0>' or group '<key>.<T|C|E|P|A>',
+# exc_chain.GROUPS: T = G1, G4-G8; C = G2, G3; E = embedded E1-E3; P = G1, G6-G8; A = all): kiq (Q-hold gain Kiq), pssk (PSS
+# gain), pssl (PSS output limit, built 0.1), pssb (PSS output 0 while V_term < pssb pu), qfz (Q-hold integrator frozen while
+# V_term < qfz pu), kuel (UEL gain multiplier), ka (KA multiplier), vrmax (exciter VRMAX, built 6.03), efdmax (EFD cap);
+# exct0 (r: levers act from this time; default the window start). exc=1 alone reproduces the plain replay exactly.
+import exc_chain as XC
+EXCP = None; EXCS = {}
+EXK = ("kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "ka.", "vrmax.", "efdmax.")
+def isexc(k_): return k_ in ("exc", "exct0") or k_.startswith(EXK)
+def exc_prep():
+    global EXCP
+    if EXCP is None:
+        EXCP = {i: p for i, p in XC.unit_params(A.work).items() if p["P0"] in XC.GROUPS["A"] and i in UB}
+        for i, p in EXCP.items(): EXCS[i] = XC.prepare(S.c, i, p, S.r + S.A.t0)
 k0, k1 = int(np.searchsorted(S.r, A.x0)), int(np.searchsorted(S.r, A.to))
 kma = next((kk for kk in range(k0, k1) if S.c["BRKMA"][kk] > 0.5), None)
 
@@ -200,6 +217,11 @@ def tie(Z, V):                                                   # MW, P > 0 = S
     return out
 
 def sim(var):
+    global DUMP
+    EXREF = None                                                 # S34c sec 77: exc=1 -> own plain replay first (reference)
+    if var.get("exc") and not var.get("_exref"):
+        exc_prep(); d_ = DUMP; DUMP = None; EXREF = {}
+        sim(dict({k_: v_ for k_, v_ in var.items() if not isexc(k_)}, _exref=1.0, _exstore=EXREF)); DUMP = d_
     BSPR.clear(); CEG.clear()
     if var.get("bspread"): BSPR.update({"A4_SCE": 0.0, "A2_BAD": 1.0, "A8_PTS": 2.0, "A3_CAC": 3.0}); var = dict(var, bshift=var.get("bshift", -0.3))
     # S34 sec 2 (claude-main): new defaults xd 0.25 (EMF behind the transient reactance in the fast slip) and RES as P / Q control
@@ -216,6 +238,9 @@ def sim(var):
         if kma is not None: S.k = kma; Bso = S.build(dict(var, _fropen=1.0)); S.k = k0
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
     avref = {}
+    EXM = {}; EXD = {}; EXST = var.get("_exstore")              # S34c sec 77: exciter deviation models / their dE'q
+    if EXREF is not None:
+        EXM = {i: XC.DevUnit(EXCP[i], EXCS[i], S.r + S.A.t0, k0, var, var.get("exct0", S.r[k0]) + S.A.t0) for i in EXCP}
     RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
     AP = agg_params(int(var.get("as", 0))) if var.get("aggcl") else {}; ast_ = {k: {"vmf": None, "tm": [0.0] * 3, "tr": [None] * 3, "iu": None} for k in AP}
     ATRIP.clear()
@@ -299,7 +324,7 @@ def sim(var):
                 Eh = (mag + dE.get(i, 0.0)) * np.exp(1j * th[i]); qh = (Eh * np.conj(y * (Eh - vmod[b]))).imag
                 step = (S.r[kk + 1] - S.r[kk]) * float(np.clip(var.get("avrk", 5.0) * (vr - abs(vmod[b])), -var.get("avrf", 0.5), var.get("avrf", 0.5)))
                 if abs(qh - qrec) * SB / sb[i] < var.get("avrq", 0.3) or np.sign(step) != np.sign(qh - qrec): dE[i] = dE.get(i, 0.0) + step
-            mag += dE.get(i, 0.0)
+            mag += dE.get(i, 0.0) + EXD.get(i, 0.0)              # EXD: S34c sec 77 exc=1 (empty otherwise)
             ys[i] = (b, y, mag * np.exp(1j * th[i])); inj[idx(b)] += y * ys[i][2]
         rp_ = 0.0; rr_ = 0.0                                     # S32 sec 23: model / recorded RES P [MW] (dump mod_resP / mod_recResP)
         for (ri, rnm, rb, rS), (b, I) in zip(S.resmap(), rsrc):  # RES: current angle held against the model's local bus
@@ -388,6 +413,20 @@ def sim(var):
                   + " ".join(f"{UB[i][:8]} {np.degrees(th[i] - np.angle(E_)):+.1f}" for (b_, E_, y_), i in zip(src, ids)))
         V = np.linalg.solve(Ya, inj); Vb = lambda nm: V[idx(nm)]
         vmod = {nm: V[idx(nm)] for nm in BI}
+        if EXST is not None or EXM:                              # S34c sec 77: exc=1 -- terminal V, current (own base), speed per unit
+            st_ = {i_: (V[idx(b_)], y_ * (E_ - V[idx(b_)]) * SB / sb[i_], w[i_]) for i_, (b_, y_, E_) in ys.items() if i_ in EXCP}
+            if EXST is not None: EXST[kk] = st_
+            ref_ = EXREF.get(kk, {}) if EXM else {}
+            for i_, (vt_, it_, w_) in st_.items():
+                if i_ not in ref_ or i_ not in EXM: continue
+                vr_, ir_, wr_ = ref_[i_]; P_ = EXCP[i_]; sv_ = vt_ * np.conj(it_); sr_ = vr_ * np.conj(ir_)
+                EXD[i_] = EXM[i_].step(kk, S.r[kk + 1] - S.r[kk], abs(vt_) - abs(vr_),
+                                       XC.vc_of(P_, abs(vt_), sv_.real, sv_.imag) - XC.vc_of(P_, abs(vr_), sr_.real, sr_.imag),
+                                       sv_.imag - sr_.imag, w_ - wr_, XC.eq_ifd(P_, vt_, it_)[2] - XC.eq_ifd(P_, vr_, ir_)[2], None)
+            if DUMP is not None and EXM and (kk - k0) % 10 == 0:
+                for i_ in EXM:
+                    nm_ = XC.NAME.get(EXCP[i_]["P0"], "u").replace("/", "") + "_" + i_[9:-1]
+                    DUMP.setdefault("xdE_" + nm_, []).append(EXD.get(i_, 0.0)); DUMP.setdefault("xdref_" + nm_, []).append(EXM[i_].log.get("dref", 0.0))
         if var.get("cl"):
             dtc = S.r[kk + 1] - S.r[kk]
             for b_ in CLB:                                       # bus frequency meters: d(angle)/dt, 20 ms lag (PSCAD freq meter)
