@@ -19041,3 +19041,29 @@ Catalonia-split case (since S31 sec 116).
 - **Rule from here:** after the CE fix (v36), calibrate the cascade to the loss list (Table 3-1, plus at most the ~0.9 GW
   unlisted margin of item 3), not to the frequency. The early PT pump steps (item 3) are a third compensating item: open.
   jobs_s34c36v.txt (unlate 1.0 / 0, agg2 share 0.35 from v36's r 76) tests this first.
+
+### 56. Offline dip-depth screens on L1: no device lever closes the depth (2026-12-14 16:30-17:10, agent: claude-main)
+- fullnet_swing v33k1Lc --from 76.5. Base C = resp 1, rescap 2, xd 0.25, cl 1 + calibrated CE (hw 4, he 30, xew 15, cegov 62,
+  cetg 8). Logs logs_s34/fns_s34s1-3.txt; dumps s34s1-3; new fig_depth_screens.py -> figs_s34/depth_screens.png.
+
+  | variant | Madrid min | at r | CAT min | f<49 | export peak |
+  |---|---|---|---|---|---|
+  | report (La Cereal PMU) | 420 kV | 80.43 | - | 80.62 | 3,416 @ 80.54 |
+  | CE as built | 386.5 | 80.96 | 146 | 81.51 | 2,720 @ 80.98 |
+  | calibrated CE (C) | 388.2 | 80.64 | 143 | 81.09 | 3,041 @ 80.72 |
+  | C + frt 0.5 / 1 / 2 | 387.5 / 386.8 / 384.9 | 80.64 | 143-145 | 81.10 / 81.80 / 81.82 | ~3,030 |
+  | C + eavr 0.3 (all embedded) | 390.6 | 80.63 | 127 | 80.94 | 3,188 @ 80.70 |
+  | C + fx 0.3 (G2 / G3) | 390.4 | 80.64 | 156 | 80.94 | 3,139 @ 80.71 |
+  | C + cew 0.5 (French link) | 385.0 | 80.79 | 139 | 82.04 | 2,640 @ 80.86 |
+  | C + nfr / catfr 0.7 (border ties) | 369.2 | 81.08 | 129 | 82.01 | 2,900 @ 81.03 |
+
+- The CE fix moves the dip 0.3 s earlier; the depth stays ~30 kV short offline (PSCAD L1: 370 kV).
+- RES dip current: no effect (the south, where RES sits, stays above 0.9 pu).
+- Field forcing: +2 kV, f<49 -0.15 s.
+- Stronger border: later and deeper slip (worse).
+- No variant gives the report's 1.1 Hz dive (all plateau ~49.0 Hz at r 81).
+- The model's Madrid also runs 8-12 kV under the PMU from r 78 (431-440 vs 441-443 kV); its dip is -50 kV vs the PMU's -23.
+- Reading: depth and dive are not device settings. They point to the reduced network (Madrid / centre electrically too close to
+  the slip path) and the cascade composition.
+- Next, running: the calibrated CE on the k3 record (v31 network: catls 0.25 + CCGT + PT DG; S34 sec 7 found CE + catls work as a
+  pair). If better than L1, a v31-network chain with v6j_x16cef follows.
