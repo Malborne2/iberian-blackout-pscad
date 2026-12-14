@@ -19086,3 +19086,28 @@ Catalonia-split case (since S31 sec 116).
   v6j_x16cef. Forced path v37k3f = k3 keys (per-plant Q, rforce, trip 330 CCGT, krt 1, graf 57.22), rvt parked 1.2, plus
   unlate 1.0@80 (x1.0 after the sec 52 double count). Then approach B to v37k3e.
 - Running now: v36 (CPU 1), v36g (CPU 3), the v36 r 76 variants (waiting, CPUs 5-7), v37 (CPU 0).
+
+### 58. Offline optimisation sweeps; the load P exponent is the timing lever; v37 alpha chains queued (2026-12-14 ~17:30-18:15, agent: claude-main)
+- New fullnet_swing key `lx.<line>=s` (any line X / R scale, slip_centre_op.build) and fns_summary.py (one line per variant: f
+  crossings, export, Madrid / CAT minimum, Catalan speed spread). Base C2 = calibrated CE + catls 0.25 on v33k1Lc.
+- **Corridors** (logs_s34/fns_s34nA / nB): CYL-MAD, CYL-N, ARA-MAD, ARA-N, N-NW x0.7 / x1.4 and FR-N x1.3 move the Madrid minimum
+  by only -3.6 to +2.6 kV (385-392 vs 389). The reduced network is not the depth cause. FR-N x1.3 is slightly earlier (f<49
+  80.70) but CAT dips to 110 kV.
+- **Cascade burst** (fns_s34bu): bshift -0.5 / bspread / bfrac 0.6 all later (f<49 80.98-82.22). With the CE fixed, the replay
+  still leans on the oversized burst; the loss-list recalibration needs the demand side right first.
+- **Demand side** (fns_s34dm):
+  - pkeep 80.5, ldz, lfsh, vfmin 0.7 give results identical to C2 (no effect in this replay mode; not cleared).
+  - **pa 0.3 (Spanish load P exponent, built 0.8):** f<49.5 / 49 80.07 / 80.58 (report 80.24 / 80.62); export zero crossing /
+    peak 80.20 / 3,419 MW @ 80.58 (report 80.27 / 3,416 @ 80.54); Catalonia firmly in step (dw 0.32 / 0.35 Hz).
+  - f<48.5 is still 82.21 (report 81.35). Madrid minimum 381 kV @ 81.29.
+- **Source for alpha:** [FR] Table 4-23 gives 1.2 residential / 0.99 commercial / 0.18 industrial; load model #2 (equal mix,
+  Table 4-24) = 0.8 is the build value, fitted on slow TSO-DSO data. [inf] A lower effective exponent for sub-second dips
+  (constant-power electronics) is plausible; 0.3 is [fit].
+- **PSCAD:**
+  - New patch_alpha.py (x_power_y y = 2 - alpha and gain x vlf^(alpha - 0.8) on the 16 zone-load P branches, base load-flow
+    voltages as build_v2 normalised).
+  - make_stagec key `alpha=a` (PATCH hook; from b1 only); snap_gate accepts it.
+  - Chains v37a3 / v37a5 (stagec_s37a.txt = the v37 forced-path keys + alpha 0.3 / 0.5; jobs_s34c37a.txt, CPUs 2, 4) start from
+    v37's stage-A snapshot once v37's builds are done, then approach B.
+- Offline bracket pa 0.5 / 0.0 / 0.3 + lcat / 0.3 + eavr running (fns_s34pa).
+- Granada node from the full network: a subagent is working on it (offline, pandapower / reduce_fullnet).
