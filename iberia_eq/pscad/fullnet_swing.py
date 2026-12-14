@@ -366,7 +366,7 @@ def sim(var):
                 v_ = abs(vmod[b]); iq = var["frt"] * max(0.0, 0.9 - v_)
                 if iq > 0 and S.ch(ri + ":TRIP", kk) < 0.5:
                     ip = abs(I) * SB / rS; iq = min(iq, np.sqrt(max(0.0, 1.1 ** 2 - ip ** 2)))
-                    I = I + 1j * iq * rS / SB * np.exp(1j * np.angle(vmod[b]))   # capacitive: leads V by 90 deg
+                    I = I - 1j * iq * rS / SB * np.exp(1j * np.angle(vmod[b]))   # S34c sec 68: capacitive injection = current LAGGING V by 90 deg (S = V conj(I), Q > 0); was +1j (inductive)
             inj[idx(b)] += I
             rp_ += ((vmod[b] if vmod else Vm[b]) * np.conj(I)).real * SB
         for vb_, key_ in (("FR", "vfr"), ("N", "vn"), ("CAT", "vcat")):   # sec 29 diagnostic: reactive current that holds |V| at the record

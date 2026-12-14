@@ -19296,3 +19296,22 @@ Catalonia-split case (since S31 sec 116).
   right, the dip depth / Catalan voltage support during the slip is the main remaining fidelity error, and it decides the
   post-slip frequency (no dive) and Catalonia.
 - **Running:** offline depth levers on the v36s3fc record (frt 1 / 3, eavr, fx; fns_s34d36), where the dips now go below 0.9 pu.
+
+### 68. Queue slot trap; Wa5 emergent failed (old patch_alpha); slip-centre screen; frt sign error in fullnet_swing (2026-12-14 20:35-21:05, agent: claude-main)
+- **Dashboard:** Tailscale is back (100.106.88.76); run_dashboard also on 100.106.88.76:8765.
+- **queue_runner trap:** `--slots` is a MACHINE-WIDE cap (free = slots - max(own running, all v2.exe + young)). The rerun queue
+  (`--slots 1`) and the capped v36 variant queue (`--slots 2`) could never start while 4 solvers ran. Both were stopped and
+  relaunched with `--slots 8` (= the 8-run rule):
+  - jobs_s34c36se.txt: E36 (v36s3e) + E37a5 (v37a5e), CPUs 6, 7.
+  - jobs_s34c36v.txt: u10 / u0 / a35, CPUs 8-10; they still wait for v36's emergent spec.
+- **Wa5 (v37a5) exit 1:** its emergent stage (20:31) ran the pre-fix patch_alpha (fixed ~20:44). The forced path v37a5fc is
+  complete; the emergent stage is rerun as E37a5.
+- **Slip-centre screen on v36s3fc** (fns_s34sc; replay base Madrid minimum 321 kV vs PSCAD 325, so the replay reproduces the depth):
+  - Stronger Iberian sources (xd 0.15 / 0.10, xdce 0.25): 302 / 300 kV (deeper).
+  - Weaker French link (cew 1.5 / 2.0): 364 / 369 kV, but Catalonia slips (dw ~5 Hz) and the timing moves earlier.
+  - xd 0.15 + cew 1.5: 347 kV, Catalonia slips.
+  - None approaches the PMU's 420 kV.
+- **Bug found:** fullnet_swing's `frt` (RES dip support) added `+1j*iq*V/|V|` to the injection vector, i.e. a current leading V by
+  90 deg. For an injection that ABSORBS reactive power, so every earlier frt screen (sec 56 / 58, fns_s34d36) tested inductive
+  current. Fixed to `-1j` (capacitive). Re-screen running (fns_s34frt).
+  - The S32 sec 29 diagnostic keys vfr / vn / vcat use the same form: their conclusions need a recheck.
