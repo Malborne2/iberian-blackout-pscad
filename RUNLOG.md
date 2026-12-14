@@ -19419,3 +19419,8 @@ Catalonia-split case (since S31 sec 116).
   - eavr 0.5 all + fx 0.5 scores 6.69 (f<49 error 2.84 -> 0.56; Madrid 385 kV); embedded AVR stays rejected on physics (S32).
   - So excitation can close the voltage gap; the right setting lies between today's run-down and a full hold.
 - **Running:** four AVR sweeps on v36gk1ec (s34a1-a4: avrg on G1 / G4-G8, frt, pa, slip-centre combinations).
+- **v37a5ec** (v31 network + CE 60 / 8 + alpha 0.5 + late losses x1.0; emergent rerun): Catalonia in step (G2 / G3 47.8-47.9 Hz).
+  - f<49.5 80.29, f<49 81.10, f<48 83.02, BRKFR 81.94 (report 80.18 / 80.62 / 82.04 / 81.40). Best f<49 so far.
+  - Málaga 77.58 / Cuenca 77.76 early (report 78.85 / 78.95), as v36s3.
+  - Madrid dips to ~346 kV (v36g ~367; PMU 420). figs_s34/v37a5_3panel.png.
+- GA5 (v36g + alpha 0.5) first launch hung (> 300 s, 5 PSCAD instances / 4 solvers); run_v2 retried at 21:33.
