@@ -1,0 +1,2 @@
+# S34c (claude-main): XSR resumed from its r 55 snapshot (v35cesxb1, paused S34b sec 49); K4R dropped (krt 120 path).
+XSR2 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v35cesx --pre-from v35ces --from b2 --through --cpus {cpu} --spec iberia_eq/pscad/stagec_v35ces.txt --only v35cesx; python iberia_eq/pscad/cascade_events.py v35cesxc --tw 1 --prefix v35cesxb,v35cesxb1 > iberia_eq/pscad/ce_v35cesxc.txt; python iberia_eq/pscad/report_overlay.py v35cesxc --tw 1 --xlim 0 85 --zoom 70 --prefix v35cesxb,v35cesxb1 --score iberia_eq/pscad/score_s34s14.txt > /dev/null
