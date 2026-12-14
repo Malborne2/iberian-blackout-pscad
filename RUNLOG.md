@@ -19170,3 +19170,22 @@ Catalonia-split case (since S31 sec 116).
     near the report total.
 - **Offline, running:** burst reshaping (bshift -0.3 / -0.5, bfrz 79 bfrac 0.7, + ptdg) on C2 + pa 0.5 / 0.3
   (fns_s34sh / sh3): does the load-exponent lever remove the need for the early burst?
+
+### 61. Burst reshaping with the load exponent; PSCAD variant queued (2026-12-14 ~19:10, agent: claude-main)
+- fns_s34sh (C2 + pa 0.5) / sh3 (C2 + pa 0.3):
+
+  | variant | f<49.5 | f<49 | f<48.5 | export 0x / peak |
+  |---|---|---|---|---|
+  | report | 80.24 | 80.62 | 81.35 | 80.27 / 3,416 @ 80.54 |
+  | pa 0.5 | 80.17 | 80.67 | 82.27 | 80.26 / 3,424 @ 80.63 |
+  | pa 0.5 + bshift -0.3 / -0.5 | 80.46 / 80.63 | 81.06 / 81.37 | 82.09 / 82.28 | 2,747 @ 80.92 / 2,571 @ 81.12 |
+  | pa 0.5 + burst x0.7 after 79.0 | 80.21 | 80.72 | 82.46 | 80.26 / 3,357 @ 80.65 |
+  | pa 0.3 + bshift -0.3 / -0.5 (+ ptdg) | 80.38 / 80.54 | 80.95 / 81.14-81.16 | 81.95 / 81.96-82.12 | 2,722 @ 80.84 / ~2,570 @ 81.02 |
+  | **pa 0.3 + burst x0.7 after 79.0** | **80.09** | **80.63** | 82.36 | 80.21 / 3,337 @ 80.60 |
+
+- With alpha 0.3 the burst can shrink 30 % (toward the Table 3-1 / Fig 3-7b budget) and keep the slip timing. Shifting it
+  later breaks the timing.
+- The post-separation fall below 48.5 Hz stays ~0.6-1.0 s late in every variant. The replay is record-driven after r 81, so it
+  cannot answer that; PSCAD must.
+- **Queued:** v37a3s = v37a3 emergent + agg2 share 0.385 from its r 76 snapshot (jobs_s34c37v.txt). It starts after v37a3's
+  emergent spec exists and the v36 variants are done (max 8 PSCAD runs).
