@@ -19535,3 +19535,23 @@ Catalonia-split case (since S31 sec 116).
   - b7 (aggregate stage-2 share 0.385).
 - The excitation-model subagent was cut off by the usage limit and has been resumed with both PSCAD pairs (gq0, gqp) as validation
   targets.
+
+### 80. End-of-batch summary (auto job) and the loss budget of the best runs (2026-12-15 ~00:45, agent: claude-main)
+- jobs_s34c_final ran at 22:53 (commit 8119491): logs_s34/s34c_summary.txt (12 runs), figs_s34/s34c_freq.png / s34c_lacereal.png.
+  - Catalonia in step: L1, k3, v36g, v37, v37a5. Slips: v36 (CE 60 on the k1 network) and all its variants, and both
+    alpha 0.3 runs.
+  - Pre-event f at r 54: 49.969-49.976 for every calibrated-CE chain (report 49.98).
+- **Loss budget** (new fig_loss_budget.py -> figs_s34/loss_budget_v37.png), MW since r 76.2:
+
+  | r | Table 3-1 list | Fig 3-7b | v36g | v37 | v37a5 |
+  |---|---|---|---|---|---|
+  | 79.0 | 2,729 | 2,626 | 4,441 | 4,444 | 4,352 |
+  | 80.0 | 4,034 | 3,953 | 5,227 | 5,880 | 5,078 |
+  | 80.5 | 5,510 | 5,360 | 6,476 | 6,728 | 6,269 |
+  | 81.5 | 6,093 | 7,107 | 7,533 | 7,689 | 6,885 |
+
+  - Even the best run loses ~1.7-1.9 GW too much by r 79-80 (the zone-aggregate burst comes early), then sits ~0.6-1.4 GW
+    above Fig 3-7b.
+  - The early excess still compensates something (sec 55 rule); the v37 b7 screen (burst x0.7) tests how much of it the
+    calibrated-CE / Catalan-split network still needs.
+- v37 r 76 screens: pq and q0 started 00:35, u0 / u15 / b7 queued; GA5 still in its chain.
