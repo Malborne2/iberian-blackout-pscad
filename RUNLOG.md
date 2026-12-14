@@ -18941,3 +18941,48 @@ Catalonia-split case (since S31 sec 116).
   - Sign note: RES_Plant (VQ ID - VD IQ) > 0 is absorbing (plant 0 Q/P 0.463 vs its kpf -0.465).
 - **Parallel variants from v36's r 76 snapshot are queued in thought, not yet in files:** load law at low voltage, unlate scale
   (aggregates double count), constant Q-hold x5.
+
+### 52. Double count and Granada zone, in parallel; the missing dive = the model's north / Catalan voltage collapse (2026-12-14 15:10-15:45, agent: claude-main)
+- **Double count** (new loss_budget_t31.py; report = Table 3-3 named + the Table 3-1 losses not on named plants, the build's own
+  patch_v8 list; it matches Fig 3-7a within ~100 MW to r 79.5). Report vs v33k1Lc (L1), MW lost since r 76.2:
+
+  | r | 78.5 | 79.0 | 79.5 | 80.0 | 80.5 | 81.0 |
+  |---|---|---|---|---|---|---|
+  | report | 1,829 | 2,729 | 3,904 | 4,034 | 5,510 | 5,767 |
+  | L1 | 2,348 | 4,520 | 4,500 | 5,222 | 6,613 | 6,811 |
+
+  - The zone-aggregate stage-2 burst comes ~0.5 s early (+1.8 GW at r 79.0).
+  - From r 79.5 the model carries ~1 GW extra: the late losses x1.5 on top of what the aggregates already took.
+  - Yet L1's frequency falls slower than the report, so something on the demand side absorbs the deficit.
+- **Why** (new fig_dive_cause.py -> figs_s34/dive_cause_L1.png), L1 400 kV voltages at r 80.0 / 80.5 / 81.0:
+
+  | bus | 80.0 | 80.5 | 81.0 |
+  |---|---|---|---|
+  | Madrid | 425 | 412 | 376 kV |
+  | North | 361 | 322 | 272 kV |
+  | Catalonia | 314 | 239 | 132 kV |
+  | Carmona | 440 | 435 | 419 kV |
+  | report Carmona (Fig 1-10) | 448 | 441 | 457 kV |
+  | report La Cereal (north of Madrid, [FR] Fig 4-90 PMU) | ~1.08 | | |
+
+  - La Cereal stays 1.05-1.14 pu through r 77.5-82.7 (minimum 1.05 at ~r 80.6).
+  - The model's north / centre / Catalan voltage collapse (P ~ V^0.8, steep below 0.5 pu) sheds several GW of load. That load
+    relief is what holds L1's frequency up.
+  - The real centre stayed high, so its loads kept full demand and the frequency dived.
+  - The collapse starts at r ~79 in Catalonia / North, while ~4.5 GW is imported through the Catalan / northern ties. It deepens
+    at the late Iberia-CE slip, whose centre is inside Spain (the CATALONIA_OPTIONS problem).
+  - So item 2 (missing dive) and the Catalan slip are one problem: north / Catalan voltage support during the import peak and
+    the slip.
+- **Granada zone** (gra_ts_x.py, the k1 records, the twin tw_gra_e11):
+  - Rise r 12 -> 56: report Carmona +11.7, PSCAD +10.9 kV (right). Report Granada +17.2; PSCAD GRA hub +11.2; twin GRA-TS +13.0
+    (hub +12.6).
+  - Both models lack Granada's extra +6 kV over r 32-56. The TS link only shifts the level (twin ~4 kV), not the slope.
+  - [CA] p.89 / Grafico 39: south -> north transport fell before the trips, the lightly loaded south-north lines raised the
+    voltage, and the south-centre angle shrank. Granada sits at the end of the long Granada-Litoral chain (Fig 2-4), so one zone
+    hub cannot show its extra rise. A Granada node with its line impedance from the full network (+3 nodes) is the structural
+    fix.
+  - The base load flow targets the GRA hub at 412 kV (Fig 2-4 zone mean: Caparacena 409, Cabra 418, Tabernas 404); Fig 4-10's TS1
+    Granada reads 400 kV.
+- **Next** (owner to choose): (a) digitise Fig 4-90 (La Cereal V) as a new target; (b) diagnose the Catalan / north sag at the
+  r 79 import peak (line loading, reactive support, the slip centre); (c) r 76 variants of v36 for the double count (unlate 1.0 /
+  0, agg2 share lower).
