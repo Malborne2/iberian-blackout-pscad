@@ -2,7 +2,27 @@
 
 | Agent | Working on | Files | Since |
 |---|---|---|---|
-| claude-main | S34 (2026-12-09 PC): load low-voltage law, clean chains v28M0-M3 (`jobs_s34m.txt`, CPUs 0,2,4,6; queue via desk runner 35816). Stopped v28L G stages (flawed, RUNLOG S34 sec 1). Best: v26c4t (= c4, no relay hold) and v26r6 | `patch_loadlv2.py`, `jobs_s34m.txt`, `stagec_v28M.txt`, `s34m_variants.sh` | 2026-12-09 |
+| claude-main | S34c (2026-12-14): reference chain v36 (calibrated CE, k1, late losses) + CE bracket v36g + r 76 variants (`jobs_s34c36*.txt`, CPUs 1, 3, 5-7); offline dip-depth screens (fullnet_swing s34s1-3) | `stagec_s36*.txt`, `jobs_s34c36*.txt`, `rms/v6j_x16ce[fg]_params.json` | 2026-12-14 |
+
+# STATUS — Session 34c banner (14 Dec 2026; agent: claude-main; branch agent/claude-main/s34)
+
+- **Replay gate (PLAN sec 1d): not passed.** Pre-event (Carmona within 1 kV of Fig 1-8), named relays on Table 3-3 (approach B:
+  forced path, fitted thresholds, emergent run) and the Iberian side up to r 80 (f within 0.02 Hz, import peak 4.47 vs 4.61 GW)
+  match. After r 80 the switch-free runs (no krt) are ~1 s late: France separation 82.4 vs 81.40.
+- **Root causes found (RUNLOG S34b sec 44-48, S34c sec 50-54):**
+  1. CE equivalent: inertia ~3.4x too low (sysid on [FR] Fig 1-10 / 4-91) and the slow stiffness too slow. Fix = v6j_x16cef
+     (H 4 / 30 s, X_EW 15, CE-East Kgov 60 / Tgov 8 s; SOURCES sec 17.1), in PSCAD chain v36 (running).
+  2. The slip dip in central Spain is ~0.6 s late and ~50 kV deeper than the La Cereal PMU ([FR] Fig 4-90, digitised): the
+     timing part is (1); the depth part is open (RES dip current, border strength, unit forcing: offline screens running).
+  3. Cascade size: ~1 GW more loss than Table 3-1 after r 79.5 (late losses x1.5 on top of the zone aggregates), and the
+     aggregate burst ~0.5 s early: r 76 variants of v36 queued.
+  4. krt (the r 76 Q-hold switch) pulls Catalonia into a pole slip: abandoned; the k1 path (no krt) holds Catalonia in step.
+  5. Granada (event 3) still forced at r 57.22: PSCAD's GRA hub lacks Granada's own extra +6 kV rise ([CA] p.89, end of the
+     long Granada-Litoral chain); needs a Granada node (+3 nodes).
+- **Current best runs:** v33k1Lc (no krt + late losses; clean, ~1 s late), v34k3exc (same on the v31 network).
+- Run roots: C:\PSCAD_work\claude-main\v2_runs (records), dashboard `run_dashboard.py --port 8766`.
+
+---
 
 # STATUS — Session 29 banner (25 Nov 2026; agent: claude-main)
 
