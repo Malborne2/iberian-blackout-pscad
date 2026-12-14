@@ -19515,3 +19515,23 @@ Catalonia-split case (since S31 sec 116).
   4-2 / 4-3 2.3 Gvar) and would need a new load flow + rebuild.
 - **Kept:** effort on the PSS / excitation run-down (v36gqp screen, offline excitation model) and the slip geometry. Small
   physical fix for later: the tripped plant's filter should leave with it (rres=0 offline; a RES_Plant build change).
+
+### 79. PSS-off screen; v37 is the new best; v37 r 76 screens (2026-12-15 ~00:45, agent: claude-main)
+- **v36gqpc** (v36gu10c + Kiq 0 on G1, G4-G8 + PSSK 0 on G1, G2/G3, G6-G8, from r 76):
+  - f<49.5 / 49 / 48 80.07 / 81.53 / 82.34, BRKFR 81.64 (ref 80.49 / 81.81 / 82.84 / 82.10). Catalonia in step.
+  - Málaga / Cuenca 77.59 / 77.72 (early).
+  - Madrid dip ~372 kV (ref ~365), ~0.4 s earlier: the PSS-off units let the slip come earlier.
+  - Reading: neither the Q-hold (sec 76) nor the PSS sets the dip DEPTH; the PSS mainly affects timing. figs_s34/pss_screen_3panel.png.
+- **v37k3ec** (v31 network: catls 0.25 + PT DG + CCGT; CE 60 / 8 s; alpha 0.8; late losses x1.0; approach B; jobs_s34c37):
+  - f<49.5 **80.20** (report 80.18), f<49 **80.82** (80.62), f<48 **82.17** (82.04), BRKFR 81.61 (81.40).
+  - All named relays on Table 3-3 (Málaga 78.85, Cuenca 78.83). Catalonia in step (46.6-46.7 Hz).
+  - **New best.** The frequency follows the report's dive at r 80.3-80.6, then flattens at ~48.9 to r 81.4 (report 48.5).
+  - Madrid dips to ~362 kV at r 80.6, then recovers to ~450 at 80.9, as the PMU does. figs_s34/v37_3panel.png.
+- **v37a3ec / v37a3sc** (alpha 0.3; + burst x0.7): Málaga / Cuenca 77.58 / 77.82 (early); Catalonia slips (G2 / G3 52-56 Hz);
+  f<49 82.10 / 81.51, f<48 never. alpha 0.3 is rejected in PSCAD.
+- **Queued, r 76 screens on v37** (stagec_v37s.txt, jobs_s34c37s.txt, --slots 7, 25 min each):
+  - pq (PSS off + Kiq 0), q0 (Kiq 0);
+  - u0 / u15 (late losses x0 / x1.5);
+  - b7 (aggregate stage-2 share 0.385).
+- The excitation-model subagent was cut off by the usage limit and has been resumed with both PSCAD pairs (gq0, gqp) as validation
+  targets.

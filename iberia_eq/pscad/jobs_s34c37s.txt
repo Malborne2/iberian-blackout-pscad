@@ -1,0 +1,6 @@
+# S34c sec 79 (claude-main): five r 76 screens on v37 (stagec_v37s.txt).
+Spq | 1 | - | python iberia_eq/pscad/make_stagec.py --base v37k3f --pre-from v37 --cpus {cpu} --spec iberia_eq/pscad/stagec_v37s.txt --only v37pq; python iberia_eq/pscad/cascade_events.py v37pqc --tw 1 --prefix v37k3fb,v37k3fb1 > iberia_eq/pscad/ce_v37pqc.txt
+Sq0 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v37k3f --pre-from v37 --cpus {cpu} --spec iberia_eq/pscad/stagec_v37s.txt --only v37q0; python iberia_eq/pscad/cascade_events.py v37q0c --tw 1 --prefix v37k3fb,v37k3fb1 > iberia_eq/pscad/ce_v37q0c.txt
+Su0 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v37k3f --pre-from v37 --cpus {cpu} --spec iberia_eq/pscad/stagec_v37s.txt --only v37u0; python iberia_eq/pscad/cascade_events.py v37u0c --tw 1 --prefix v37k3fb,v37k3fb1 > iberia_eq/pscad/ce_v37u0c.txt
+Su15 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v37k3f --pre-from v37 --cpus {cpu} --spec iberia_eq/pscad/stagec_v37s.txt --only v37u15; python iberia_eq/pscad/cascade_events.py v37u15c --tw 1 --prefix v37k3fb,v37k3fb1 > iberia_eq/pscad/ce_v37u15c.txt
+Sb7 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v37k3f --pre-from v37 --cpus {cpu} --spec iberia_eq/pscad/stagec_v37s.txt --only v37b7; python iberia_eq/pscad/cascade_events.py v37b7c --tw 1 --prefix v37k3fb,v37k3fb1 > iberia_eq/pscad/ce_v37b7c.txt
