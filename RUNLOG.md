@@ -19335,3 +19335,21 @@ Catalonia-split case (since S31 sec 116).
 - **Queued on the v36g build** (jobs_s34c36gv.txt, global cap 8):
   - GU10: v36g emergent with late losses x1.0 (double count), from v36gk1f's r 76.
   - GA5: v36g + alpha 0.5 + late losses x1.0 from r 0 (full approach-B chain).
+
+### 70. Voltage and frequency together; the post-r 79.5 sag is the core error; corrected frt helps a little (2026-12-14 ~21:30, agent: claude-main)
+- Owner: green (v36g) is better but the report shape is not followed yet; why the focus moved from voltage to frequency; show
+  both in one three-panel figure.
+- New fig_3panel.py (Carmona vs Fig 1-8 / Fig 3-7b via carmona_ref; Madrid vs the La Cereal PMU and the Expert Panel
+  simulation; Iberian frequency vs Fig 1-10; B1 / B2 prefixes). figs_s34/v36_3panel.png (L1, v36, v36g).
+- **Reading:**
+  - r 76-79.3: Carmona rises with the report to ~445 kV, Madrid follows La Cereal within ~5 kV, the relays are on Table 3-3.
+    This is the earlier voltage work, and it holds.
+  - From r 79.5 the model sags while the report stays high. Report Carmona 447 -> 456 kV; La Cereal dips only to 420 at 80.43.
+    Model Carmona falls ~35 kV (to ~410 at r 80.5), Madrid 60-75 kV.
+  - The real collapse was an over-voltage collapse; the model goes the other way in r 79.5-81. The frequency error follows
+    from it (load relief in the sag).
+  - r 55-76: the CE chains sit ~5 kV above Fig 1-8 at Carmona (432 vs 427); L1 +2.
+- **frt re-screen with the sign fixed** (fns_s34frt, v36s3fc record): Madrid minimum 329.8 / 337.0 / 341.4 kV for frt 1 / 2 / 3
+  vs 320.6 base (PMU 420). It helps, a quarter of the gap; Catalonia stays in step.
+- **Next:** decompose the reactive balance of the r 79.3-80.5 sag (what consumes the Mvar while 4.4 GW is imported: corridor
+  I^2 X, load Q law, RES Q, unit Q) to find why the model sags where the report rose.
