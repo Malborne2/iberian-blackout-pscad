@@ -1,0 +1,267 @@
+Part 1. Report: RES absorption lost with the trips from r 76.0 ([FR] Table 3-1 / 3-3, sec 3.2.1.3)
+  named trips with Q: 484.8 Mvar / 1637.3 MW = 0.296 (+ event 3 Granada r 57.22: 165 / 355 = 0.465)
+    r  76.443  4a Badajoz TS1           582.0 MW  165.0 Mvar  Q/P 0.284
+    r  76.820  4b Badajoz TS2           145.0 MW   37.0 Mvar  Q/P 0.255
+    r  77.368  5a1 Segovia               22.9 MW   12.3 Mvar  Q/P 0.538
+    r  77.520  5b1 Badajoz TS1          118.0 MW   22.0 Mvar  Q/P 0.186
+    r  77.780  5a2 Sevilla TS1          550.0 MW  195.0 Mvar  Q/P 0.355
+    r  77.940  5a3 Segovia               94.0 MW   26.5 Mvar  Q/P 0.282
+    r  77.975  5b3 Caceres 220           37.5 MW    7.0 Mvar  Q/P 0.187
+    r  78.020  5b4 Badajoz TS3 220       71.9 MW   16.0 Mvar  Q/P 0.223
+    r  78.360  6a3 Badajoz TS3           16.0 MW    4.0 Mvar  Q/P 0.250
+
+  cumulative lost from r 76.0 (MW / Mvar; unreported Q at 0.135 / 0.2 / 0.3 Mvar/MW [inf])
+       r    P MW   Q low   Q cen  Q high   of which sourced Q
+   76.50     582     165     165     165                  165
+   77.00     727     202     202     202                  202
+   77.50     750     214     214     214                  214
+   78.00    1583     469     472     475                  465
+   78.50    1735     498     504     514                  485
+   79.00    2651     622     688     789                  485
+   79.30    3235     701     804     964                  485
+   79.50    3826     780     922    1141                  485
+   79.80    3826     780     922    1141                  485
+   80.00    3956     798     949    1181                  485
+   80.20    4749     905    1107    1418                  485
+   80.50    5267     975    1211    1574                  485
+   81.00    5524    1010    1262    1651                  485
+   81.50    5850    1053    1327    1749                  485
+
+Part 2. Model v36gk1ec: RES_Plant absorption (Mvar, > 0 absorbing) and P (MW); r 76.0 -> times
+  plant            bus       Kpf    P76    Q76   Q/P  trip r Qtripped  abs lost from r 76 at  76.50  77.00  77.50  78.00  78.50  79.00  79.30  79.50  79.80  80.00  80.20  80.50  81.00  81.50
+  R9_Cadiz         WAN-TS -0.150    139     21  0.15   78.68       18      -0     -1     -1      1      1     40     40     39     39     40     38     38     42     42
+  R6_Sevilla       WAN-TS -0.355    498    152  0.30   77.78       -0     -41    -28    -16    156    152    202    204    199    197    201    196    196    208    208
+  A5_GRA           GRA    -0.112   1161    148  0.13       -        -       7     -2      5     -3     20     16     24     13      9     24     21     52     32     67
+  R10_Malaga       GRA    -0.150    142     23  0.16   78.85       19      -0      1      4      3      1     42     42     42     41     41     40     39     42     44
+  R1_Granada       GRA    -0.465     -6     -2 -1.65   76.01        6       6      2      0     -2     -4     -3     -4     -5     -4     -1     -5      1     -3     -3
+  A1_WAN           WAN    -0.112   1559    174  0.11       -        -      24     33    -39     12    -27     -5    -32     33     -4    -16     11     20     13    101
+  R7_BadajozTS3    BAD-TS -0.223    100     25  0.25   78.29       16       3      3      1      2     41     41     41     41     41     41     40     39     42     42
+  R4_Badajoz5b1    BAD-TS -0.186    107     19  0.18   77.50       16       0     -0     14     36     36     36     36     36     36     35     35     34     37     37
+  R3_Badajoz4b     BAD-TS -0.255    133     37  0.28   76.82       19       3     55     55     56     56     56     56     56     56     55     54     53     57     58
+  R2_Badajoz4a     BAD-TS -0.284    526    146  0.28   76.44        4     141    201    201    202    202    204    202    203    203    201    198    197    206    207
+  A7b_SE_R12       SE     -0.150   1266    170  0.13       -        -      -6    -19    -15    -11    -23    -11    -25     -9    -40     -5     -9     43     15     51
+  A4_SCE           SCE    -0.112   3231    410  0.13       -        -     -51     76     17     59     -3    120    171    135    130    111    166    189    143    184
+  A2_BAD           BAD    -0.112   1254    140  0.11       -        -      -9     19     -5     19     29     28     16     37     27     34     43     53     31     82
+  A8_PTS           PT-S   -0.150   2483    392  0.16       -        -      67     24      3     33     60    114     83    119    110    132     85    119     90    136
+  A7_VAL           VAL    -0.150   1656    262  0.16       -        -      19     15     -9     22    -32     18      1     19     16      0      8      3      8     25
+  R11_Cuenca       VAL    -0.150    497     59  0.12   77.70       47     -12    -14    -11    106    107    106    106    104    103    100     97     94    100    102
+  A3_CAC           CAC    -0.112   1287    131  0.10       -        -     -29    -20     -9    -34     21     22     34      1     92    113     99    126     95    100
+  R8_Caceres       CAC    -0.187     73     13  0.18   78.41       13      -0     -1     -1      0     26     26     26     26     26     25     25     24     27     27
+  A9_ARA           ARA    -0.150   1474    218  0.15       -        -      11     -3    -16     -1    -13      6    -28     -4      1    -20    -11      8    -22     17
+  A6_CYL           CYL    -0.150    862    112  0.13       -        -     -21     -2    -17    -23    -15    -19     -8    -21    -17    -12    -19     -2    -17     -8
+  R5_Segovia       CYL    -0.332    109     34  0.31   77.09       14       0     -1     48     48     48     48     48     48     47     46     46     45     49     47
+  (Qtripped = Q produced by the tripped plant 0.3 s after its trip: the filter Cf left on the grid)
+
+  zone totals, lost from r 76.0: P MW / absorption Mvar (model) vs report central [low-high]
+  SW    P  model    508    652    670   1279   2033   2208   2217   2209   2896   2937   3156   3389   3526   3957
+        P  report   582    727    727   1466   1618   1787   2371   2962   2962   3093   3473   3991   4248   4574
+        Q  model     92    260    200    450    535    650    625    672    711    729    739    780    759    905
+        Q  rep c    165    202    202    433    466    499    616    734    734    760    837    940    992   1057
+        Q  rep lo   165    202    202    431    459    482    561    641    641    658    710    780    814    858
+        Q  rep hi   165    202    202    436    475    526    701    878    878    918   1032   1187   1264   1362
+  GRA   P  model     -9    -10     -3     -3     -3    138    125    127    152    149    234    343    391    651
+        P  report     0      0      0      0      0    154    154    154    154    154    154    154    154    154
+        Q  model     12      1     10     -3     18     55     62     50     46     63     56     91     71    108
+        Q  rep c      0      0      0      0      0     31     31     31     31     31     31     31     31     31
+        Q  rep lo     0      0      0      0      0     21     21     21     21     21     21     21     21     21
+        Q  rep hi     0      0      0      0      0     46     46     46     46     46     46     46     46     46
+  SE    P  model      7     15     18     44      9      9     21     24     10     21    159    255    268    329
+        P  report     0      0      0      0      0     63     63     63     63     63     63     63     63     63
+        Q  model     -6    -19    -15    -11    -23    -11    -25     -9    -40     -5     -9     43     15     51
+        Q  rep c      0      0      0      0      0     13     13     13     13     13     13     13     13     13
+        Q  rep lo     0      0      0      0      0      9      9      9      9      9      9      9      9      9
+        Q  rep hi     0      0      0      0      0     19     19     19     19     19     19     19     19     19
+  CYL   P  model      0     20    134    137    120    134    123    134    124    129    128    126    119    129
+        P  report     0      0     23    117    117    117    117    117    117    117    117    117    117    117
+        Q  model    -21     -3     31     25     34     30     40     27     30     34     27     43     32     40
+        Q  rep c      0      0     12     39     39     39     39     39     39     39     39     39     39     39
+        Q  rep lo     0      0     12     39     39     39     39     39     39     39     39     39     39     39
+        Q  rep hi     0      0     12     39     39     39     39     39     39     39     39     39     39     39
+  VAL   P  model      9     16      0    505    490    518    492    515    525    516    494    494    499    500
+        P  report     0      0      0      0      0    530    530    530    530    530    942    942    942    942
+        Q  model      7      1    -21    128     75    124    106    123    119    100    105     97    108    128
+        Q  rep c      0      0      0      0      0    106    106    106    106    106    188    188    188    188
+        Q  rep lo     0      0      0      0      0     72     72     72     72     72    127    127    127    127
+        Q  rep hi     0      0      0      0      0    159    159    159    159    159    283    283    283    283
+  SCE   P  model     24     -7    -17      8    -37    749    806    815    858    785   1041   1231   1317   1369
+        P  report     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  model    -51     76     17     59     -3    120    171    135    130    111    166    189    143    184
+        Q  rep c      0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep lo     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep hi     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+  ARA   P  model    -15      0    -27    -29      2    -13      3    -16     -7     -6    -28     -7    -17    -42
+        P  report     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  model     11     -3    -16     -1    -13      6    -28     -4      1    -20    -11      8    -22     17
+        Q  rep c      0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep lo     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep hi     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+  PT-S  P  model     -8    -40    -41    -29    -11    640    629    574    600    637    583    588    585    582
+        P  report     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  model     67     24      3     33     60    114     83    119    110    132     85    119     90    136
+        Q  rep c      0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep lo     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep hi     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+  ALL   P  model    516    646    733   1912   2603   4383   4416   4383   5159   5169   5766   6419   6690   7476
+        P  report   582    727    750   1583   1735   2651   3235   3826   3826   3956   4749   5267   5524   5850
+        Q  model    111    338    208    679    681   1089   1035   1113   1107   1144   1157   1370   1195   1568
+        Q  rep c    165    202    214    472    504    688    804    922    922    949   1107   1211   1262   1327
+        Q  rep lo   165    202    214    469    498    622    701    780    780    798    905    975   1010   1053
+        Q  rep hi   165    202    214    475    514    789    964   1141   1141   1181   1418   1574   1651   1749
+  total RES absorption (all plants, Mvar):   2684   2573   2346   2476   2005   2003   1595   1649   1571   1577   1540   1527   1314   1489   1116
+  total RES P (MW):                          18553  18037  17907  17820  16641  15950  14170  14137  14170  13394  13384  12787  12135  11863  11077
+
+Part 2. Model v36gu10c: RES_Plant absorption (Mvar, > 0 absorbing) and P (MW); r 76.0 -> times
+  plant            bus       Kpf    P76    Q76   Q/P  trip r Qtripped  abs lost from r 76 at  76.50  77.00  77.50  78.00  78.50  79.00  79.30  79.50  79.80  80.00  80.20  80.50  81.00  81.50
+  R9_Cadiz         WAN-TS -0.150    139     21  0.15   78.68       18      -0     -1     -1      1      1     40     40     39     39     40     38     37     42     43
+  R6_Sevilla       WAN-TS -0.355    498    152  0.30   77.78       -0     -41    -28    -16    156    152    202    204    199    197    201    195    194    207    210
+  A5_GRA           GRA    -0.112   1161    148  0.13       -        -       7     -2      5     -3     20     16     24     13      9     24     26     30     16     66
+  R10_Malaga       GRA    -0.150    142     23  0.16   78.85       19      -0      1      4      3      1     42     42     42     41     41     40     38     42     44
+  R1_Granada       GRA    -0.465     -6     -2 -1.65   76.01        6       6      2      0     -2     -4     -3     -4     -5     -4     -1     -3      1     -6     -1
+  A1_WAN           WAN    -0.112   1559    174  0.11       -        -      24     33    -39     12    -27     -5    -32     33     -4    -16      3     -2      3     98
+  R7_BadajozTS3    BAD-TS -0.223    100     25  0.25   78.29       16       3      3      1      2     41     41     41     41     41     41     40     39     42     42
+  R4_Badajoz5b1    BAD-TS -0.186    107     19  0.18   77.50       16       0     -0     14     36     36     36     36     36     36     35     35     34     37     38
+  R3_Badajoz4b     BAD-TS -0.255    133     37  0.28   76.82       19       3     55     55     56     56     56     56     56     56     55     54     53     56     57
+  R2_Badajoz4a     BAD-TS -0.284    526    146  0.28   76.44        4     141    201    201    202    202    204    202    203    203    201    198    195    205    207
+  A7b_SE_R12       SE     -0.150   1266    170  0.13       -        -      -6    -19    -15    -11    -23    -11    -25     -9    -40     -5    -24      1     -9      2
+  A4_SCE           SCE    -0.112   3231    410  0.13       -        -     -51     76     17     59     -3    120    171    135    130    111    173    164    163    188
+  A2_BAD           BAD    -0.112   1254    140  0.11       -        -      -9     19     -5     19     29     28     16     37     27     34     43     33     22     58
+  A8_PTS           PT-S   -0.150   2483    392  0.16       -        -      67     24      3     33     60    114     83    119    110    132     73    104    110    113
+  A7_VAL           VAL    -0.150   1656    262  0.16       -        -      19     15     -9     22    -32     18      1     19     16      0     14      9    -12     22
+  R11_Cuenca       VAL    -0.150    497     59  0.12   77.70       47     -12    -14    -11    106    107    106    106    104    103    100     97     92     99    105
+  A3_CAC           CAC    -0.112   1287    131  0.10       -        -     -29    -20     -9    -34     21     22     34      1     92    113     94    106     96    105
+  R8_Caceres       CAC    -0.187     73     13  0.18   78.41       13      -0     -1     -1      0     26     26     26     26     26     25     25     24     26     27
+  A9_ARA           ARA    -0.150   1474    218  0.15       -        -      11     -3    -16     -1    -13      6    -28     -4      1    -20    -21    -19    -13     33
+  A6_CYL           CYL    -0.150    862    112  0.13       -        -     -21     -2    -17    -23    -15    -19     -8    -21    -17    -12    -22    -14    -21    -22
+  R5_Segovia       CYL    -0.332    109     34  0.31   77.09       14       0     -1     48     48     48     48     48     48     47     46     46     45     49     48
+  (Qtripped = Q produced by the tripped plant 0.3 s after its trip: the filter Cf left on the grid)
+
+  zone totals, lost from r 76.0: P MW / absorption Mvar (model) vs report central [low-high]
+  SW    P  model    508    652    670   1279   2033   2208   2217   2209   2896   2937   3047   3211   3302   3838
+        P  report   582    727    727   1466   1618   1787   2371   2962   2962   3093   3473   3991   4248   4574
+        Q  model     92    260    200    450    535    650    625    672    711    729    724    711    735    885
+        Q  rep c    165    202    202    433    466    499    616    734    734    760    837    940    992   1057
+        Q  rep lo   165    202    202    431    459    482    561    641    641    658    710    780    814    858
+        Q  rep hi   165    202    202    436    475    526    701    878    878    918   1032   1187   1264   1362
+  GRA   P  model     -9    -10     -3     -3     -3    138    125    127    152    149    201    278    301    340
+        P  report     0      0      0      0      0    154    154    154    154    154    154    154    154    154
+        Q  model     12      1     10     -3     18     55     62     50     46     63     63     69     52    108
+        Q  rep c      0      0      0      0      0     31     31     31     31     31     31     31     31     31
+        Q  rep lo     0      0      0      0      0     21     21     21     21     21     21     21     21     21
+        Q  rep hi     0      0      0      0      0     46     46     46     46     46     46     46     46     46
+  SE    P  model      7     15     18     44      9      9     21     24     10     21    101    175    186    223
+        P  report     0      0      0      0      0     63     63     63     63     63     63     63     63     63
+        Q  model     -6    -19    -15    -11    -23    -11    -25     -9    -40     -5    -24      1     -9      2
+        Q  rep c      0      0      0      0      0     13     13     13     13     13     13     13     13     13
+        Q  rep lo     0      0      0      0      0      9      9      9      9      9      9      9      9      9
+        Q  rep hi     0      0      0      0      0     19     19     19     19     19     19     19     19     19
+  CYL   P  model      0     20    134    137    120    134    123    134    124    129    137    131    133    121
+        P  report     0      0     23    117    117    117    117    117    117    117    117    117    117    117
+        Q  model    -21     -3     31     25     34     30     40     27     30     34     24     31     27     27
+        Q  rep c      0      0     12     39     39     39     39     39     39     39     39     39     39     39
+        Q  rep lo     0      0     12     39     39     39     39     39     39     39     39     39     39     39
+        Q  rep hi     0      0     12     39     39     39     39     39     39     39     39     39     39     39
+  VAL   P  model      9     16      0    505    490    518    492    515    525    516    507    490    504    490
+        P  report     0      0      0      0      0    530    530    530    530    530    942    942    942    942
+        Q  model      7      1    -21    128     75    124    106    123    119    100    111    102     88    127
+        Q  rep c      0      0      0      0      0    106    106    106    106    106    188    188    188    188
+        Q  rep lo     0      0      0      0      0     72     72     72     72     72    127    127    127    127
+        Q  rep hi     0      0      0      0      0    159    159    159    159    159    283    283    283    283
+  SCE   P  model     24     -7    -17      8    -37    749    806    815    858    785    964   1118   1131   1252
+        P  report     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  model    -51     76     17     59     -3    120    171    135    130    111    173    164    163    188
+        Q  rep c      0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep lo     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep hi     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+  ARA   P  model    -15      0    -27    -29      2    -13      3    -16     -7     -6    -28    -20    -43    -24
+        P  report     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  model     11     -3    -16     -1    -13      6    -28     -4      1    -20    -21    -19    -13     33
+        Q  rep c      0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep lo     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep hi     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+  PT-S  P  model     -8    -40    -41    -29    -11    640    629    574    600    637    583    655    599    605
+        P  report     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  model     67     24      3     33     60    114     83    119    110    132     73    104    110    113
+        Q  rep c      0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep lo     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+        Q  rep hi     0      0      0      0      0      0      0      0      0      0      0      0      0      0
+  ALL   P  model    516    646    733   1912   2603   4383   4416   4383   5159   5169   5511   6038   6113   6844
+        P  report   582    727    750   1583   1735   2651   3235   3826   3826   3956   4749   5267   5524   5850
+        Q  model    111    338    208    679    681   1089   1035   1113   1107   1144   1122   1164   1153   1483
+        Q  rep c    165    202    214    472    504    688    804    922    922    949   1107   1211   1262   1327
+        Q  rep lo   165    202    214    469    498    622    701    780    780    798    905    975   1010   1053
+        Q  rep hi   165    202    214    475    514    789    964   1141   1141   1181   1418   1574   1651   1749
+  total RES absorption (all plants, Mvar):   2684   2573   2346   2476   2005   2003   1595   1649   1571   1577   1540   1562   1520   1531   1201
+  total RES P (MW):                          18553  18037  17907  17820  16641  15950  14170  14137  14170  13394  13384  13042  12516  12440  11709
+26 synchronous units: G4 N thermal term(570), NW(1520), N(760), CEW(-795), G8 PT conventional term(600), CEE(0), G5 N hydro term(290), CYL(760), PS-PT(-381), PS-PT(-450), PS-PT(-438), PS-PT(-470), PS-PT(-359), PS-CYL(-1049), G2 Cat nuclear A term(1045), G3 Cat nuclear B term(1692), CAT(535), G1 Almaraz II term(660), PS-ARA(-1017), G7 E CCGT term(330), VAL(535), BAD(621), SCE(1035), WAN(414), G6 SW CCGT term(320), Morocco term(4033.4)
+
+Part 3. Network solve on v36gk1ec (slip_centre_op.state, EMFs behind xd 0.25, lf2 loads); kV at 400 kV buses
+lf2: RES netted into loads {'MAD': 1237, 'NW': 461, 'N': 48, 'CAT': 513, 'PT-N': 1788}
+  r 79.3: recorded MAD   436 WAN   450 BAD   464 GRA   448 VAL   435 CAT   357 N   389
+          solved   MAD   435 WAN   448 BAD   462 GRA   447 VAL   435 CAT   354 N   388
+    1 Gvar lost absorption at ARA    : MAD  +6.9 WAN  +1.6 BAD  +2.0 GRA  +2.0 VAL  +6.6 CAT  +4.8 N  +4.7
+    1 Gvar lost absorption at BAD    : MAD  +4.8 WAN +11.9 BAD +23.1 GRA  +6.6 VAL  +3.3 CAT  +0.7 N  +1.7
+    1 Gvar lost absorption at BAD-TS : MAD  +4.8 WAN +11.8 BAD +23.0 GRA  +6.5 VAL  +3.3 CAT  +0.7 N  +1.7
+    1 Gvar lost absorption at CAC    : MAD  +7.2 WAN  +7.4 BAD +10.1 GRA  +5.6 VAL  +4.6 CAT  +1.1 N  +2.4
+    1 Gvar lost absorption at CYL    : MAD  +5.9 WAN  +1.8 BAD  +2.5 GRA  +1.7 VAL  +3.5 CAT  +1.2 N  +5.6
+    1 Gvar lost absorption at GRA    : MAD  +4.2 WAN  +9.5 BAD  +6.9 GRA +33.6 VAL  +5.6 CAT  +0.9 N  +1.4
+    1 Gvar lost absorption at PT-S   : MAD  +4.3 WAN  +7.5 BAD  +9.6 GRA  +4.3 VAL  +2.7 CAT  +0.6 N  +2.0
+    1 Gvar lost absorption at SCE    : MAD  +4.6 WAN +10.9 BAD  +9.0 GRA  +9.9 VAL  +3.6 CAT  +0.7 N  +1.5
+    1 Gvar lost absorption at SE     : MAD  +8.1 WAN  +3.5 BAD  +3.4 GRA  +8.9 VAL +16.9 CAT  +2.1 N  +2.4
+    1 Gvar lost absorption at VAL    : MAD  +9.0 WAN  +2.6 BAD  +3.0 GRA  +4.8 VAL +19.4 CAT  +2.4 N  +2.7
+    1 Gvar lost absorption at WAN    : MAD  +3.9 WAN +19.6 BAD +12.3 GRA  +9.4 VAL  +3.1 CAT  +0.6 N  +1.4
+    1 Gvar lost absorption at WAN-TS : MAD  +3.9 WAN +19.6 BAD +12.2 GRA  +9.4 VAL  +3.1 CAT  +0.6 N  +1.4
+    report-model deficit (low    )   -108 Mvar [SW -64, GRA -41, SE 33, CYL -1, VAL -35]: MAD  -0.5 WAN  -1.3 BAD  -1.3 GRA  -1.7 VAL  -0.6 CAT  -0.1 N  -0.2
+    report-model deficit (central)     -4 Mvar [SW -9, GRA -31, SE 37, CYL -1, VAL -0]: MAD  +0.1 WAN  -0.3 BAD  -0.2 GRA  -0.8 VAL  +0.4 CAT  +0.0 N  +0.0
+    report-model deficit (high   )    156 Mvar [SW 76, GRA -16, SE 43, CYL -1, VAL 53]: MAD  +1.1 WAN  +1.2 BAD  +1.4 GRA  +0.7 VAL  +1.9 CAT  +0.3 N  +0.3
+  r 79.8: recorded MAD   422 WAN   444 BAD   458 GRA   440 VAL   420 CAT   298 N   351
+          solved   MAD   422 WAN   443 BAD   456 GRA   439 VAL   420 CAT   294 N   349
+    1 Gvar lost absorption at ARA    : MAD  +7.2 WAN  +1.6 BAD  +2.1 GRA  +2.0 VAL  +6.8 CAT  +4.7 N  +4.9
+    1 Gvar lost absorption at BAD    : MAD  +4.9 WAN +12.1 BAD +23.5 GRA  +6.7 VAL  +3.4 CAT  +0.7 N  +1.7
+    1 Gvar lost absorption at BAD-TS : MAD  +4.9 WAN +12.0 BAD +23.3 GRA  +6.6 VAL  +3.4 CAT  +0.7 N  +1.7
+    1 Gvar lost absorption at CAC    : MAD  +7.4 WAN  +7.5 BAD +10.3 GRA  +5.7 VAL  +4.7 CAT  +1.0 N  +2.4
+    1 Gvar lost absorption at CYL    : MAD  +6.1 WAN  +1.9 BAD  +2.6 GRA  +1.7 VAL  +3.6 CAT  +1.1 N  +5.8
+    1 Gvar lost absorption at GRA    : MAD  +4.4 WAN  +9.8 BAD  +7.1 GRA +34.3 VAL  +5.7 CAT  +0.8 N  +1.4
+    1 Gvar lost absorption at PT-S   : MAD  +4.4 WAN  +7.7 BAD  +9.8 GRA  +4.3 VAL  +2.8 CAT  +0.5 N  +2.1
+    1 Gvar lost absorption at SCE    : MAD  +4.7 WAN +11.1 BAD  +9.1 GRA +10.1 VAL  +3.6 CAT  +0.7 N  +1.6
+    1 Gvar lost absorption at SE     : MAD  +8.4 WAN  +3.6 BAD  +3.5 GRA  +9.1 VAL +17.5 CAT  +2.0 N  +2.4
+    1 Gvar lost absorption at VAL    : MAD  +9.3 WAN  +2.7 BAD  +3.1 GRA  +4.9 VAL +20.0 CAT  +2.3 N  +2.7
+    1 Gvar lost absorption at WAN    : MAD  +4.0 WAN +19.9 BAD +12.4 GRA  +9.5 VAL  +3.1 CAT  +0.6 N  +1.4
+    1 Gvar lost absorption at WAN-TS : MAD  +4.0 WAN +19.8 BAD +12.4 GRA  +9.5 VAL  +3.1 CAT  +0.6 N  +1.4
+    report-model deficit (low    )    -86 Mvar [SW -71, GRA -25, SE 48, CYL 9, VAL -47]: MAD  -0.5 WAN  -1.2 BAD  -1.3 GRA  -1.2 VAL  -0.5 CAT  -0.1 N  -0.1
+    report-model deficit (central)     56 Mvar [SW 23, GRA -15, SE 53, CYL 9, VAL -13]: MAD  +0.4 WAN  +0.3 BAD  +0.4 GRA  +0.1 VAL  +0.7 CAT  +0.1 N  +0.2
+    report-model deficit (high   )    275 Mvar [SW 167, GRA 0, SE 59, CYL 9, VAL 40]: MAD  +1.8 WAN  +2.7 BAD  +3.0 GRA  +2.0 VAL  +2.5 CAT  +0.3 N  +0.6
+  r 80.2: recorded MAD   397 WAN   431 BAD   441 GRA   424 VAL   392 CAT   189 N   299
+          solved   MAD   396 WAN   431 BAD   440 GRA   423 VAL   391 CAT   179 N   294
+    1 Gvar lost absorption at ARA    : MAD  +7.7 WAN  +1.5 BAD  +2.1 GRA  +2.0 VAL  +7.1 CAT  +4.0 N  +5.3
+    1 Gvar lost absorption at BAD    : MAD  +5.1 WAN +12.5 BAD +24.3 GRA  +6.9 VAL  +3.5 CAT  +0.6 N  +1.8
+    1 Gvar lost absorption at BAD-TS : MAD  +5.1 WAN +12.4 BAD +24.2 GRA  +6.8 VAL  +3.5 CAT  +0.6 N  +1.8
+    1 Gvar lost absorption at CAC    : MAD  +7.7 WAN  +7.7 BAD +10.7 GRA  +5.9 VAL  +4.9 CAT  +0.8 N  +2.5
+    1 Gvar lost absorption at CYL    : MAD  +6.4 WAN  +1.9 BAD  +2.6 GRA  +1.7 VAL  +3.7 CAT  +0.8 N  +6.2
+    1 Gvar lost absorption at GRA    : MAD  +4.5 WAN +10.1 BAD  +7.3 GRA +35.5 VAL  +5.9 CAT  +0.7 N  +1.5
+    1 Gvar lost absorption at PT-S   : MAD  +4.5 WAN  +7.7 BAD  +9.9 GRA  +4.4 VAL  +2.8 CAT  +0.4 N  +2.2
+    1 Gvar lost absorption at SCE    : MAD  +4.9 WAN +11.4 BAD  +9.4 GRA +10.4 VAL  +3.7 CAT  +0.6 N  +1.7
+    1 Gvar lost absorption at SE     : MAD  +8.8 WAN  +3.6 BAD  +3.6 GRA  +9.4 VAL +18.5 CAT  +1.6 N  +2.6
+    1 Gvar lost absorption at VAL    : MAD  +9.9 WAN  +2.7 BAD  +3.1 GRA  +5.1 VAL +21.4 CAT  +1.9 N  +2.9
+    1 Gvar lost absorption at WAN    : MAD  +4.1 WAN +20.4 BAD +12.8 GRA  +9.8 VAL  +3.2 CAT  +0.5 N  +1.5
+    1 Gvar lost absorption at WAN-TS : MAD  +4.1 WAN +20.4 BAD +12.8 GRA  +9.8 VAL  +3.2 CAT  +0.5 N  +1.5
+    report-model deficit (low    )    -12 Mvar [SW -29, GRA -35, SE 18, CYL 12, VAL 22]: MAD  +0.1 WAN  -0.6 BAD  -0.6 GRA  -1.2 VAL  +0.5 CAT  +0.0 N  +0.1
+    report-model deficit (central)    190 Mvar [SW 98, GRA -25, SE 22, CYL 12, VAL 84]: MAD  +1.5 WAN  +1.5 BAD  +1.8 GRA  +0.5 VAL  +2.4 CAT  +0.2 N  +0.5
+    report-model deficit (high   )    501 Mvar [SW 293, GRA -10, SE 28, CYL 12, VAL 178]: MAD  +3.6 WAN  +4.7 BAD  +5.5 GRA  +3.1 VAL  +5.4 CAT  +0.6 N  +1.2
+  r 80.5: recorded MAD   380 WAN   420 BAD   429 GRA   410 VAL   371 CAT   130 N   284
+          solved   MAD   380 WAN   420 BAD   429 GRA   410 VAL   371 CAT   130 N   285
+    1 Gvar lost absorption at ARA    : MAD  +8.3 WAN  +1.5 BAD  +2.1 GRA  +1.9 VAL  +7.5 CAT  +4.7 N  +6.2
+    1 Gvar lost absorption at BAD    : MAD  +5.5 WAN +12.8 BAD +25.1 GRA  +7.1 VAL  +3.7 CAT  +0.7 N  +2.2
+    1 Gvar lost absorption at BAD-TS : MAD  +5.5 WAN +12.7 BAD +24.9 GRA  +7.0 VAL  +3.7 CAT  +0.7 N  +2.2
+    1 Gvar lost absorption at CAC    : MAD  +8.3 WAN  +8.0 BAD +11.1 GRA  +6.1 VAL  +5.2 CAT  +1.0 N  +3.1
+    1 Gvar lost absorption at CYL    : MAD  +7.4 WAN  +2.0 BAD  +2.9 GRA  +1.8 VAL  +4.1 CAT  +1.1 N  +7.5
+    1 Gvar lost absorption at GRA    : MAD  +4.9 WAN +10.4 BAD  +7.6 GRA +36.7 VAL  +6.2 CAT  +0.8 N  +1.8
+    1 Gvar lost absorption at PT-S   : MAD  +4.9 WAN  +7.9 BAD +10.2 GRA  +4.4 VAL  +2.9 CAT  +0.5 N  +2.8
+    1 Gvar lost absorption at SCE    : MAD  +5.2 WAN +11.8 BAD  +9.8 GRA +10.8 VAL  +3.9 CAT  +0.7 N  +2.0
+    1 Gvar lost absorption at SE     : MAD  +9.4 WAN  +3.7 BAD  +3.7 GRA  +9.7 VAL +19.3 CAT  +1.9 N  +3.1
+    1 Gvar lost absorption at VAL    : MAD +10.7 WAN  +2.8 BAD  +3.3 GRA  +5.3 VAL +22.5 CAT  +2.3 N  +3.6
+    1 Gvar lost absorption at WAN    : MAD  +4.4 WAN +21.0 BAD +13.2 GRA +10.1 VAL  +3.4 CAT  +0.6 N  +1.8
+    1 Gvar lost absorption at WAN-TS : MAD  +4.4 WAN +20.9 BAD +13.2 GRA +10.1 VAL  +3.4 CAT  +0.6 N  +1.8
+    report-model deficit (low    )    -80 Mvar [SW -1, GRA -71, SE -35, CYL -4, VAL 30]: MAD  -0.4 WAN  -0.8 BAD  -0.6 GRA  -2.8 VAL  -0.4 CAT  -0.1 N  -0.2
+    report-model deficit (central)    156 Mvar [SW 160, GRA -61, SE -31, CYL -4, VAL 92]: MAD  +1.3 WAN  +1.9 BAD  +2.5 GRA  -0.8 VAL  +1.7 CAT  +0.2 N  +0.5
+    report-model deficit (high   )    519 Mvar [SW 407, GRA -45, SE -24, CYL -4, VAL 186]: MAD  +3.9 WAN  +6.0 BAD  +7.1 GRA  +2.3 VAL  +5.0 CAT  +0.6 N  +1.4
+figure iberia_eq/pscad/figs_s34/res_q_loss_v36gk1ec.png

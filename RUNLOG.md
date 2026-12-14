@@ -19495,3 +19495,23 @@ Catalonia-split case (since S31 sec 116).
      effect at Madrid / Carmona: share of the dip vs slip geometry and excitation.
   3. PSCAD: v36gqp (PSS off + Kiq 0 from r 76), the validation target for (1). v37 / v37a3 / GA5 chains continue.
 - PSCAD runs are kept to 30-min r 76 screens until an offline setting is validated on a pair.
+
+### 78. RES absorption loss is not the missing term (2026-12-14 ~22:45, agent: claude-main; work by a subagent of this session)
+- New res_q_loss.py (report vs model RES absorption lost since r 76; zone sensitivities at the recorded state).
+  `python iberia_eq\pscad\res_q_loss.py v36gk1ec v36gu10c --fig iberia_eq\pscad\figs_s34\res_q_loss_v36gk1ec.png`
+- **Report:** named Q at trip ([FR] 3.2.1.3) 484.8 Mvar / 1,637 MW = 0.296 (interface values), all lost by r 78.36.
+  - Unnamed trips (~4.2 GW after r 78.1) have no Q in the reports ([CA] Mvar redacted). Bracketed at 0.135 (Fig 4-2 / 4-3
+    aggregate) / 0.20 (0.98 inductive limit, TSO "absorb as much as possible") / 0.30 (named mean), all [inf].
+- **Model:** the named plants already carry the report's ratios (kpf). Since r 76 it loses 1,089 / 1,370 / 1,568 Mvar by r 79.0 /
+  80.5 / 81.5 (v36gk1ec), vs report central 688 / 1,211 / 1,327.
+  - The model is early, not short (Cuenca 77.70 vs 78.95, SCE / PT-S stages).
+  - Over r 79.3-80.5 the report's increment is +274 / +407 / +610 Mvar (low / central / high) vs the model's +335 (gk1ec) /
+    +129 (gu10c).
+  - ~170 Mvar of the model's loss is an artefact: a tripped RES_Plant's filter capacitor stays connected.
+- **kV effect** of the report-minus-model deficit: at most +1.3 / +1.9 kV (Madrid / WAN, central) and +3.9 / +6.0 kV (high) at
+  r 80.5, i.e. <= 10-15 % of the ~40 kV gap.
+  - The earlier "0.14 vs 0.33" compared the aggregates with interface trips; it was not a model shortfall.
+- **Kpf -0.33 on the aggregates:** not supported by the sources (it would add ~3.3 Gvar pre-event absorption vs the sourced Fig
+  4-2 / 4-3 2.3 Gvar) and would need a new load flow + rebuild.
+- **Kept:** effort on the PSS / excitation run-down (v36gqp screen, offline excitation model) and the slip geometry. Small
+  physical fix for later: the tripped plant's filter should leave with it (rres=0 offline; a RES_Plant build change).
