@@ -19218,3 +19218,15 @@ Catalonia-split case (since S31 sec 116).
     distribution as a whole (PTDF fit weights / which corridors the reduction keeps), then add the node, then rebuild.
   - Rebuild notes from the subagent: build_v2 / build_v2_grid need a --net option; R1_Granada moves to GRA-TS with its own Kpf;
     the A5_GRA aggregate Sbase changes (AGG map keyed on 1421.11); the Granada relay reads V_GRA_TS (pre 399.6 kV); +3 nodes (189 / 200).
+
+### 64. Unattended mode: queues armed, end-of-batch summary job (2026-12-14 ~16:30, agent: claude-main)
+- The owner is away (usage limit). Running and queued, all automatic:
+  - v36 (C36), v36g (C36g), v37 (A37 -> B37 -> C37), v36s3 (S36);
+  - v37a3 / v37a5 (start when C37 starts);
+  - the v36 r 76 variants u10 / u0 / a35 (2 at a time, after v36's emergent spec);
+  - v37a3s (after v37a3's emergent spec and the v36 variants).
+  - run_guard and the 127.0.0.1:8766 dashboard are on.
+- New s34c_summary.py (f crossings and BRKFR from ce_*.txt, Catalan verdict from slip_check or a speed fallback, pre-event f at
+  r 20 / 40 / 54 from the B1 records, loss budget; figures s34c_freq.png / s34c_lacereal.png).
+- jobs_s34c_final.txt waits for every S34c queue to finish, runs it and commits the summary, figures and job outputs.
+- The corridor-distribution subagent (sec 63 follow-up) may finish with uncommitted files; review them next session.
