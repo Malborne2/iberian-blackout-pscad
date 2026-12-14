@@ -19396,3 +19396,26 @@ Catalonia-split case (since S31 sec 116).
   window is empty and the check passes on NaN (only a "Mean of empty slice" warning) for every fullnet run on these records.
   To fix.
 - Running: fullnet_swing on v36gk1ec with efix / eavr / fx / frt combinations (fns_s34ex).
+
+### 73. v36 variants and v36s3e; offline AVR screen set up (2026-12-14 ~21:35, agent: claude-main)
+- **v36 r 76 variants** (CE 60 / 8 path, Catalonia slips): f<49.5 / f<49 / BRKFR:
+  - v36k1ec 80.40 / 82.05 / 82.00;
+  - v36u10c (late losses x1.0) 80.04 / 82.87 / 82.85;
+  - v36a35c (agg2 share 0.35) 79.61 / 81.70 / 81.85;
+  - v36u0c done.
+  - None changes the shape.
+- **v36s3ec** (CE 60 + alpha 0.3 + burst x0.7 + late losses x1.0, emergent rerun after the patch fix):
+  - Málaga 77.58 / Cuenca 77.80 (report 78.85 / 78.95): alpha 0.3 raises the pre-cascade voltage.
+  - f<49.5 80.51, f<49 82.38, BRKFR 82.11; Catalonia slips (53.4 Hz).
+  - The offline alpha gain does not carry to PSCAD on this path (the replay is record-driven before r 79 and did not see the
+    relay shift).
+- New fns_fidelity.py (one report-fidelity score per offline variant: f crossings, f shape, Madrid vs La Cereal, dip minimum,
+  tie, Catalonia).
+  - slip_centre_op fixes: empty identity window on stage-C records (r 75.5-76) -> first 50 ms; CE machines exempt from the
+    P0 identity check (CE-East carries ~2.2 GW of governor output by r 76).
+- **Upper bound on v36gk1ec** (fns_s34ex):
+  - efix (all EMFs held) lifts the Madrid minimum to 440 kV (PMU 420), f<49 80.63 (80.62), but the tie swing and the
+    post-separation fall are wrong (score 16.1 vs base 10.6).
+  - eavr 0.5 all + fx 0.5 scores 6.69 (f<49 error 2.84 -> 0.56; Madrid 385 kV); embedded AVR stays rejected on physics (S32).
+  - So excitation can close the voltage gap; the right setting lies between today's run-down and a full hold.
+- **Running:** four AVR sweeps on v36gk1ec (s34a1-a4: avrg on G1 / G4-G8, frt, pa, slip-centre combinations).
