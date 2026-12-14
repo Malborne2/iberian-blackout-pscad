@@ -19278,3 +19278,21 @@ Catalonia-split case (since S31 sec 116).
   - pp_v2's check value VAL -> ARA 0 (FCHK) is a misreading [read, verified here]; the real VAL -> ARA error is ~540 MW.
 - **Decision:** the base stays S29 (GRATS available). The corridor checks remain checks; documented as a data limit. No PSCAD
   rebuild follows from this.
+
+### 67. v36s3: emergent stage failed (alpha patch applied twice; fixed, rerun); forced path shows the CE fix works and depth is now the main error (2026-12-14 20:05-20:35, agent: claude-main)
+- **S36 exit 1:** approach B's emergent stage copies the forced path's patched case and applies `alpha=0.3` again; patch_alpha found 0
+  unpatched branches and stopped. patch_alpha now treats an already-applied alpha as a no-op (a different alpha on a patched case
+  still fails). v36s3e rerun (jobs_s34c36se.txt, CPU 6). The v37 alpha chains reach their emergent stages later and get the fix.
+- **v36s3fc** (forced named relays; CE 60 / 8 s, alpha 0.3, burst x0.7, late losses x1.0; ce_slip_verify.py, sag_diag.py ->
+  logs_s34/sag_diag_v36s3f.txt; figs_s34/v36s3f_freq.png, v36s3f_lacereal.png, v36s3f_ce.png):
+  - f_CE r 79 / 79.6 / 80.0: 49.912 / 49.850 / 49.882 vs report 49.907 / 49.886 / 49.878. The CE equivalent is right.
+  - Iberia-CE angle at r 80.3: -168 deg vs report -179. The tie reverses at ~80.3 (report 80.27). The slip is on time.
+  - After the slip, Iberia's frequency rises (49.52 at r 80.3 -> 49.94 at 81.4) while the report falls to 48.5; f_CE overshoots
+    to 50.17. Events: BRKM3 78.98, BRKM1 80.13, BRKMA 80.57, BRKFR 82.02 (report 81.40). f < 49 at 82.24; f < 48 never.
+  - The slip dip is far too deep: at r 80.6 MAD 325 kV (La Cereal PMU ~1.05 pu = 420 kV), CAT 62, ARA 233, VAL 308, N 249, FR
+    hub 98-206 kV. The loads go constant-Z below 0.5 pu, so several GW of demand vanish and Iberia gains a surplus.
+  - Catalonia slips again (island_osc: G2 / G3 53.4 Hz, an E1 760 MW embedded unit 54.3 Hz).
+- **Reading:** k1 (slip late) held Catalonia; L120 (krt) and v36s3 (CE fix) have the slip on time and lose it. Once the timing is
+  right, the dip depth / Catalan voltage support during the slip is the main remaining fidelity error, and it decides the
+  post-slip frequency (no dive) and Catalonia.
+- **Running:** offline depth levers on the v36s3fc record (frt 1 / 3, eavr, fx; fns_s34d36), where the dips now go below 0.9 pu.
