@@ -1,0 +1,2 @@
+# S34c sec 76 (claude-main): screen 2: v36gq0 + PSS off on G1, G6, G7, G8 (the DVR run-down in the dip is the PSS output VSS, not the Q-hold loop: SyncUnit DVR0 = DVRI + VSS). From v36gk1f's r 76 snapshot.
+QP | 1 | - | python iberia_eq/pscad/make_stagec.py --base v36gk1f --pre-from v36g --cpus {cpu} --spec iberia_eq/pscad/stagec_v36gqp.txt --only v36gqp; python iberia_eq/pscad/cascade_events.py v36gqpc --tw 1 --prefix v36gk1fb,v36gk1fb1 > iberia_eq/pscad/ce_v36gqpc.txt

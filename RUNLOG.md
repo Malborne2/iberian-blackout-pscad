@@ -19465,3 +19465,23 @@ Catalonia-split case (since S31 sec 116).
   - Still missing: the dive to 48.5 over r 80.4-81.0 (the variants plateau ~49.0) and the first export peak (2.9 vs 3.4 GW at
     80.54).
 - PSCAD screen v36gq0 (Q-hold gain 0 on G1, G4-G8 from r 76) running.
+
+### 76. PSCAD screen v36gq0: the offline AVR gain did not carry; the setpoint run-down is the PSS (2026-12-14 ~22:15, agent: claude-main)
+- **v36gq0c vs its reference v36gu10c** (same snapshot, + Kiq 0 on G1, G4-G8):
+  - f<49.5 80.33 / 80.49; f<49 81.73 / 81.81; f<48 82.73 / 82.84; BRKFR 82.01 / 82.10.
+  - Málaga 78.85 / Cuenca 78.95, now on Table 3-3 (ref 78.85 / 77.70).
+  - Catalonia in step (47.36-47.41 Hz).
+  - Madrid dip unchanged (~365 kV both). figs_s34/avr_screen_3panel.png.
+  - The offline prediction (+15-20 kV) did not carry (twin-validity rule): not adopted.
+- **Why:** Kiq 0 was applied (build_v36gq0.log), yet DVR still fell in the dip on G6 (+0.079 -> -0.039), G7 (+0.010 -> -0.053)
+  and G8 (+0.008 -> -0.084).
+  - SyncUnit.f: DVR = DVR0 + UELS with DVR0 = DVRI (Q-hold integrator, KIQS x QERR) + VSS, the PSS output. UELS >= 0 (UEL only
+    raises).
+  - So the run-down in the dip is the PSS of the CCGTs / PT unit responding to the slip, not the Q-hold. G4 / G5 (no PSS) keep
+    DVR flat.
+  - The offline avrg emulation held the terminal voltage, i.e. it also removed the PSS effect; the PSCAD screen removed the
+    wrong term.
+- **Screen 2 queued:** v36gqp = v36gq0 + pss 1692, 660, 320, 330, 600 : 0 (PSSK LIVE) from the same snapshot
+  (stagec_v36gqp.txt, jobs_s34c36gqp.txt).
+  - If it lifts the dip, the physical form is the PSS output limit / blocking in large disturbances (typical +-0.05-0.1 pu),
+    checked against the 0.2 / 0.6 Hz damping the PSS gains were fitted for.
