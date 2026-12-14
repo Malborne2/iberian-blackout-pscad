@@ -19067,3 +19067,22 @@ Catalonia-split case (since S31 sec 116).
   the slip path) and the cascade composition.
 - Next, running: the calibrated CE on the k3 record (v31 network: catls 0.25 + CCGT + PT DG; S34 sec 7 found CE + catls work as a
   pair). If better than L1, a v31-network chain with v6j_x16cef follows.
+
+### 57. CE + Catalan load placement is the best offline pair; chain v37 launched (2026-12-14 ~17:20, agent: claude-main)
+- fullnet_swing v33k1Lc, base C (sec 56) + catls 0.25 (SOURCES sec 18) [+ ptdg 1073 / ccl 165] [+ eavr 0.3 all]
+  (logs_s34/fns_s34ls.txt):
+
+  | variant | f<49 | f<48.5 | export 0-cross / peak | Madrid min | Catalonia |
+  |---|---|---|---|---|---|
+  | report | 80.62 | 81.35 | 80.27 / 3,416 @ 80.54 | 420 @ 80.43 | in step |
+  | C | 81.09 | 82.78 | 80.36 / 3,041 @ 80.72 | 388 @ 80.64 | in step |
+  | C + catls | 80.81 | 82.41 | 80.33 / 3,356 @ 80.70 | 389 @ 80.60 | in step |
+  | C + catls + PT DG + CCGT | 80.79 | 82.15 | 80.33 / 3,364 @ 80.72 | 388 | in step |
+  | ... + eavr | 80.77 | 82.31 | 80.33 / 3,582 @ 80.71 | 390 | in step |
+
+  - fullnet_swing cannot run on the v31 records (v34k3exc: no SyncUnit at the CAT bus; StopIteration at l.524), so the v31
+    network was emulated with these keys.
+- **Chain v37** (jobs_s34c37.txt, CPU 0): v31 source (v6j12csk2V31: catls split load flow, PT DG, CCGT) built with
+  v6j_x16cef. Forced path v37k3f = k3 keys (per-plant Q, rforce, trip 330 CCGT, krt 1, graf 57.22), rvt parked 1.2, plus
+  unlate 1.0@80 (x1.0 after the sec 52 double count). Then approach B to v37k3e.
+- Running now: v36 (CPU 1), v36g (CPU 3), the v36 r 76 variants (waiting, CPUs 5-7), v37 (CPU 0).
