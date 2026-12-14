@@ -14,7 +14,9 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "rms"))
 W50 = 2 * math.pi * 50
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--params", required=True)
-ap.add_argument("--work-src", default=r"C:\PSCAD_work\v4b"); a = ap.parse_args()
+ap.add_argument("--work-src", default=r"C:\PSCAD_work\v4b")
+ap.add_argument("--vscale", type=float, default=1.0, help="S34c sec 86: scale both CE source voltages V0 (pre-event France hub / Carmona level; default 1 = unchanged)")
+a = ap.parse_args()
 from case_v2 import load_case
 from ce_equiv import add_ce
 P = json.load(open(os.path.join(HERE, "..", "rms", f"{a.params}_params.json"), encoding="utf-8"))
@@ -38,7 +40,7 @@ cs = [u for u in users if (u.get("defn") or "").endswith(":SyncUnit") and abs(nu
 if len(cs) != 2: raise SystemExit(f"{len(cs)} CE machines (Sbase 50000)")
 for u in cs:
     nm = "CE-West" if abs(num(pv(u)["P0"].get("value"))) > 1.0 else "CE-East"; m = U[nm]; kv = up.get(nm, {})
-    setp(u, nm, H=f"{m['H']:g}", P0=f"{m['P0']:.1f}", Q0=f"{m['Q0']:.1f}", V0=f"{m['V0']:.5f}", Ph0=f"{m['Ph0']:.6f}",
+    setp(u, nm, H=f"{m['H']:g}", P0=f"{m['P0']:.1f}", Q0=f"{m['Q0']:.1f}", V0=f"{m['V0'] * a.vscale:.5f}", Ph0=f"{m['Ph0']:.6f}",
          Kgov=f"{kv.get('Kgov', m['Kgov']):g}", Tgov=f"{kv.get('Tgov', m['Tgov']):g}", GovLim=f"{m['GovLim']:g}",
          XmQ1=f"{kv.get('Xq1', 0.228):g}", MTq01=f"{kv.get('Tq01', 0.85):g}")
 open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print("written", a.pscx)
