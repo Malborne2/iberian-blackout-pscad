@@ -19485,3 +19485,13 @@ Catalonia-split case (since S31 sec 116).
   (stagec_v36gqp.txt, jobs_s34c36gqp.txt).
   - If it lifts the dip, the physical form is the PSS output limit / blocking in large disturbances (typical +-0.05-0.1 pu),
     checked against the 0.2 / 0.6 Hz damping the PSS gains were fitted for.
+
+### 77. Owner: make the offline model predictive, find the real root cause, then iterate (2026-12-14 ~22:25, agent: claude-main)
+- In parallel:
+  1. Subagent: a record-driven excitation model in fullnet_swing (AVR + PSS + Q-hold + UEL as SyncUnit.f, new optional keys).
+     It must reproduce the PSCAD pairs v36gu10c -> v36gq0c (Kiq 0) and v36gu10c -> v36gqpc (PSS off) before any screen counts.
+     Also the plain-replay offset (~15 kV shallow at Madrid) is to be reduced.
+  2. Subagent: the report's RES absorption lost with the trips (the report's over-voltage mechanism) vs the model's, with the kV
+     effect at Madrid / Carmona: share of the dip vs slip geometry and excitation.
+  3. PSCAD: v36gqp (PSS off + Kiq 0 from r 76), the validation target for (1). v37 / v37a3 / GA5 chains continue.
+- PSCAD runs are kept to 30-min r 76 screens until an offline setting is validated on a pair.
