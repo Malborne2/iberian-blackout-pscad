@@ -18,11 +18,16 @@ from design import apply_design, locked_equilibrium, params
 from rms_cefit5 import recipe
 ap = argparse.ArgumentParser(); ap.add_argument("--cands", nargs="*", default=["5.84:4.2:65", "6.0:48.0:40", "6.0:40.0:40", "6.0:48.0:30",
                                                                                  "6.0:48.0:55", "8.0:46.0:40", "4.0:50.0:40"])
-ap.add_argument("--xiw", type=float, default=16.0); a = ap.parse_args()
+ap.add_argument("--xiw", type=float, default=16.0)
+ap.add_argument("--gov", nargs="*", default=[], help="Kgov_W:Tgov_W:Kgov_E:Tgov_E sets (pu on 50 GVA, s); each runs every candidate (S34c sec 51)")
+a = ap.parse_args()
 P = params("v5")["ce"]; base = {k: v for k, v in P.items() if not k.startswith("_")}
-for cand in a.cands:
+for gs in (a.gov or [None]):
+  gov = {} if gs is None else dict(zip(("Kgov_W", "Tgov_W", "Kgov_E", "Tgov_E"), map(float, gs.split(":"))))
+  if gs: print("governors", gov)
+  for cand in a.cands:
     hw, he, xew = (float(x) for x in cand.split(":"))
-    C = load_case(r"C:\PSCAD_work\v4b"); ce = dict(base, H_W=hw, H_E=he, X_EW=xew, X_IW=a.xiw); add_ce(C, **ce)
+    C = load_case(r"C:\PSCAD_work\v4b"); ce = dict(base, H_W=hw, H_E=he, X_EW=xew, X_IW=a.xiw, **gov); add_ce(C, **ce)
     U = [u["name"] for u in C["units"]]; sm = Sim(C, 0.001); apply_design(sm, "v5"); recipe(sm, U)
     x, V, t = locked_equilibrium(sm, 12.0); A, names, res = linearise(sm, x, V, t)
     iw = [i for i, nm in enumerate(names) if nm.startswith("w[")]; kind = np.array([u["kind"] for u in C["units"]])

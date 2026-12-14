@@ -1,0 +1,4 @@
+14:38:42 queue iberia_eq/pscad/jobs_s34x55.txt: 1 jobs, 7 slots, cpus 1
+14:38:42 start XSR2 cpu 1
+14:51:09 end   XSR2 exit 1 (12 min)
+14:51:09 queue finished

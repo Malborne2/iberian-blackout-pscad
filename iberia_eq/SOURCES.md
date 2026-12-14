@@ -753,6 +753,16 @@ supporting).
 | ENTSO-E CE dynamic model v2 | not used (full TYNDP-2027 network, PowerFactory / PSS/E, NDA) | ENTSO-E public report 4 June 2024 (notes/ENTSOE_CE_Dynamic_Model_v2_user_manual.txt): E-C-W 0.28 Hz, W Europe-Turkey 0.1 Hz, N-S 0.37 Hz modes | reference |
 Kept: X_IW 16 ohm, the pre-event tie flow P_t 795 MW / Q_t 320 Mvar (v6j_x16). File: iberia_eq/rms/v6j_x16ce_params.json.
 
+### 17.1 CE slow stiffness, refitted (2026-12-14, agent: claude-main; RUNLOG S34c sec 50-51)
+
+| Quantity | Value | Basis | Code |
+|---|---|---|---|
+| CE pre-event frequency target | ~50.00 Hz before 12:32:00, 49.98 Hz by 12:32:55 | [FR] sec 3.1.2.1.2 (p.~128, Fig 3-8) | [FR] |
+| CE-East governor | Kgov 60 pu on 50 GVA (static ~62 GW/Hz with CE-West 1.76), Tgov 8 s, GovLim 0.06 | fitted on the PSCAD pre-event record v35cesxb1 with a reduced swing model (ce_slow_fit.py) to the target above; 38.24 / 30 s (S34 sec 32) left 49.930 Hz at r 54 | [fit] |
+| Checks | slip window unchanged (f_CE at r 80.0 49.869 vs 49.878); inter-area mode 0.200 Hz, zeta 5.4 % | fullnet_swing (fns_s34g_cegov.txt); twin_ce_check --gov | [fit] |
+
+Design file: iberia_eq/rms/v6j_x16cef_params.json.
+
 ## 18. Catalan load placement: share of Lleida + Tarragona (2026-12-10, agent: claude-main; RUNLOG S34b sec 38)
 - **Value: 23.8 %** of Catalan final electricity consumption in 2024 is in the provinces of Lleida + Tarragona (the CAT-S side:
   Ascó, Vandellòs, Tarragona / Lleida area). 2023: 23.9 %; 2019: 22.5 %.
