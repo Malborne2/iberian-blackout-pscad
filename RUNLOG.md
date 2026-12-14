@@ -19765,3 +19765,6 @@ Catalonia-split case (since S31 sec 116).
 - run_guard compares Granada with c4t (57.12, tol 1.0 s). If Granada misses r 56-58, restart B2 with a corrected Granada Vt1.
 - Not in the build yet: the tripped-plant filter capacitor fix and the embedded over-frequency trip (no build options exist).
   The dip fix waits for the closed-loop offline model (sec 85; subagent, relays now match the record within 0.02 s).
+- Correction to sec 86 / 88 (claude-main): the CE tests v37cv99 / v37cv98 failed because their job lines had cpu column 0, so
+  `--cpu {cpu}` was never substituted (run_v2.py affinity: int('{cpu}')). It was not a launch clash. Dropped: v38v (sec 88)
+  covers CE x 0.99 in its own cold stage. The v38 / v38v job lines have cpu 1.
