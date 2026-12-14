@@ -128,8 +128,11 @@ print(f"{len(units)} synchronous units:", ", ".join(f"{b or '?'}({p0:g})" for _,
 def build(var):
     net = split_net()
     for kk, s in var.items():
-        if kk in LINE:
-            i = net.line.index[net.line.name == LINE[kk]][0]; net.line.at[i, "x_ohm_per_km"] *= s; net.line.at[i, "r_ohm_per_km"] *= s
+        nm_ = LINE.get(kk) or (kk[3:] if kk.startswith("lx.") else None)   # S34c sec 58: lx.<line name>=scale for any line (e.g. lx.CYL-MAD=1.3)
+        if nm_:
+            ix = net.line.index[net.line.name == nm_]
+            if not len(ix): raise SystemExit(f"no line named {nm_}: {sorted(net.line.name)}")
+            i = ix[0]; net.line.at[i, "x_ohm_per_km"] *= s; net.line.at[i, "r_ohm_per_km"] *= s
     if var.get("frsplit"):                                       # sec 122: French hub split: Baixas (FR, Vic tie) / Argia (FRW, N ties)
         frw = pp.create_bus(net, vn_kv=400.0, name="FRW")
         i = net.line.index[net.line.name == "FR-N"][0]; ln = net.line.loc[i]

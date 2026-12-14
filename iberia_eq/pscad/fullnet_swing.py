@@ -2,7 +2,7 @@ r"""Whole-network driven swing model of the Iberia - CE slip (S31 sec 118): ever
 motion answers a lever (catalonia_swing.py, sec 115, replays it). Seconds per variant, no PSCAD run.
 
 usage: python iberia_eq\pscad\fullnet_swing.py <run> --work <build folder> [--from 79.6] [--to 81.3] [--var "name:key=val,.." ...]
-  keys: catfr / ccs / aracs / csval / arac / nfr / cew  line X scale (slip_centre_op.build)
+  keys: catfr / ccs / aracs / csval / arac / nfr / cew  line X scale (slip_centre_op.build); lx.<line>=s any line by name (S34c sec 58)
         hvdc (1: HVDC as VSC constant P, current-limited, [FR] p.136), hvq (capacitive current [Mvar at 1 pu] of AC voltage support
         at the Spanish end, 405 kV set-point, full at 5 % below; a current injection, not a shunt)
         frsplit (x: French hub split into Baixas / Argia, each to CE through x 16 ohm; frl: Baixas-Argia ohm), vic (f: Vic border
