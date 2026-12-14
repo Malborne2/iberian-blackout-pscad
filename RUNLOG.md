@@ -19424,3 +19424,27 @@ Catalonia-split case (since S31 sec 116).
   - Málaga 77.58 / Cuenca 77.76 early (report 78.85 / 78.95), as v36s3.
   - Madrid dips to ~346 kV (v36g ~367; PMU 420). figs_s34/v37a5_3panel.png.
 - GA5 (v36g + alpha 0.5) first launch hung (> 300 s, 5 PSCAD instances / 4 solvers); run_v2 retried at 21:33.
+
+### 74. Offline AVR sweep: voltage control on the transmission units is the lever; 30-min PSCAD screen (2026-12-14 ~21:50, agent: claude-main)
+- fns_s34a1-a4 on v36gk1ec (the identity fixes of sec 73 applied), fns_fidelity.py (lower = better; base 10.60):
+
+  | variant | score | Madrid min (kV) | f<49 err |
+  |---|---|---|---|
+  | f3all: frt 3 + AVR G1, G4-G8 (avrk 10, avrq 0.5) | 5.89 | 400.8 | 1.04 |
+  | c13af2: cew 1.3 + frt 2 + AVR G1, G6-G8 + fx 0.3 | 6.03 | 392.5 | 0.16 |
+  | f2a145678: frt 2 + AVR G1, G4-G8 | 6.10 | 396.4 | 0.92 |
+  | **a145678: AVR G1, G4-G8** | **6.35** | 394.7 | 0.96 |
+  | eavrfx (rejected physics) | 6.69 | 384.7 | 0.56 |
+  | a1678 / a18 (S32 F1) | 9.61 / 12.05 | 387.3 / 375.6 | 2.72 / 3.00 |
+  | pa 0.5 + AVR G1, G6-G8 | 10.37 | 386.1 | 2.36 |
+  | base | 10.60 | 382.0 | 2.84 |
+  | (PMU) | | 420 | |
+
+  - All in step.
+  - Pure AVR (terminal voltage held, no Q-hold run-down) on all six transmission units cuts the score ~40 % and improves both
+    voltage terms; frt adds a little. G1 + G8 alone (S32's F1) is too narrow.
+  - The weaker French link with forcing (c13af2) gets f<49 / f<48.5 nearly exact, but at the cost of the tie.
+- **PSCAD screen (not a final run):** v36gq0 = v36g's emergent spec + kiq 660, 570, 290, 320, 330, 600 : 0 (Q-hold gain 0 =
+  pure AVR, LIVE) + late losses x1.0, from v36gk1f's r 76 snapshot (stagec_v36gq0.txt, jobs_s34c36gq0.txt, ~30 min).
+  - If PSCAD confirms the offline gain, the final form for a cold chain is a Q-hold freeze in voltage dips from r 0
+    (SyncUnit change), not a mid-run gain switch.
