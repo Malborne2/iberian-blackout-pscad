@@ -19249,3 +19249,32 @@ Catalonia-split case (since S31 sec 116).
   r 57.5 / 66 / 75 (k1 49.944-49.948; report 49.94 -> ~49.9): slightly high (stiffer CE), well clear of the 49.8 Hz pump trip.
 - v37k3 / v37a3 B1 still running (t ~56 of 67 s; the v31-network chains run slower). The corridor-flow subagent, cut off by the
   usage limit, has been resumed.
+
+### 66. Corridor transit error: the zone injections, not the reduction (2026-12-14 ~20:00, agent: claude-main; work by a subagent of this session; follow-up to sec 63)
+- New iberia_eq/transit_fullnet.py: AC (pp_v2) vs RED (DC, corridor_x_fit_open.csv) vs FULL (DC, the OSM 400 kV network as
+  reduce_fullnet --open, 283 substations / 413 lines), same zone net injections, four in-zone spreads.
+  Outputs iberia_eq/cal_transit/transit_fullnet_*.txt.
+
+  | MW | AC | RED | FULL (4 spreads) | Fig 2-4 |
+  |---|---|---|---|---|
+  | CAC -> MAD | 4,345 | 4,322 | 4,432-4,505 | 3,227 |
+  | BAD -> CAC | 1,845 | 1,841 | 2,122-2,157 | 1,850 |
+  | GRA -> SE | 1,310 | 1,297 | 1,186-1,222 | 791 |
+  | CAC -> CYL | 1,322 | 1,341 | 1,625-1,649 | 1,200 |
+  | VAL -> ARA | 955 | 936 | 1,002-1,041 | 416 (see below) |
+
+  - The reduction is faithful within ~100 MW on the transit corridors; the in-zone spread moves them <= 70 MW.
+  - Opening the likely Table 2-12 Mezquita chains or placing Granada at Huéneja changes nothing material.
+  - The transit is set by the zone balances: south export (SCE +3.47, BAD +2.65, CAC +1.75 GW), north-east import (N -2.82,
+    CAT -2.01, MAD -1.56 GW), VAL net +0.89 GW.
+- New transit_shift_ls.py (DC least squares on RED, validated by FULL; cal_transit/shift_ls_*.txt):
+  - Meeting all five Fig 2-4 flows needs 4.6-6.4 GW of area-preserving shifts (S29 rule: <= 0.6 GW), or 3.3-4.7 GW free
+    (mostly more net injection in Aragón, less in the SW).
+  - So Fig 2-4 flows cannot be met with sourced data under the area-preserving rule.
+  - Substation-level generation / demand at 12:32 (REE) would be needed. The Fig 2-41 + regional-share split [inf] places net
+    injection in the wrong zones; Fig 2-4 vs Fig 2-41 border inconsistency is already known (S29 sec 8b, 9).
+- **Correction:** the Fig 2-4 east zoom (iberia_eq/figs/report_p037_fig2-4_topology_east_zoom.png) shows "<-416" on Morella-La
+  Plana (La Plana -> Morella, VAL -> ARA ~416 MW) and Vandellós-La Plana ~421-427 MW VAL -> CAT (model 822).
+  - pp_v2's check value VAL -> ARA 0 (FCHK) is a misreading [read, verified here]; the real VAL -> ARA error is ~540 MW.
+- **Decision:** the base stays S29 (GRATS available). The corridor checks remain checks; documented as a data limit. No PSCAD
+  rebuild follows from this.

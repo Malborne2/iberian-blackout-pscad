@@ -1,0 +1,32 @@
+full network: 283 substations, 413 lines; extra open: ['Subestación de Fuendetodos-SET Muniesa', 'SET Muniesa-Subestación de Mezquita', 'Subestación de Morella-Subestacion De Mudéjar', 'Subestación de Mezquita-Subestacion De Mudéjar']
+zone net injection into the Iberian corridors (MW): ARA -946  BAD +2646  CAC +1748  CAT -2012  CYL -174  GRA +1001  MAD -1557  N -2824  NW -523  PT-N -2226  PT-S +139  SCE +3471  SE +28  VAL +891  WAN +339  | sum +0.0
+ties (MW out of Iberia): CAT->FR -136  N->FR +427  WAN->MA-B +785
+
+pair (MW, a->b)                 AC               RED        FULL equal  FULL points_load   Fig 2-4
+CAC->MAD                      4345              4322              4433              4485      3227
+BAD->CAC                      1845              1841              2144              2157      1850
+GRA->SE                       1310              1297              1217              1197       791
+CAC->CYL                      1322              1341              1641              1650      1200
+VAL->ARA                       955               936               974              1003         0
+ARA->CAT                      1207              1190              1140              1164
+ARA->MAD                     -1528             -1521             -1268             -1221
+ARA->N                         331               320               157               115
+BAD->PT-S                      887               893               572               542
+BAD->WAN                       -86               -88               -70               -54
+CAC->PT-N                      114               118                 0                 0
+CAC->PT-S                      469               471               780               738
+CAC->SCE                     -2657             -2662             -2962             -2968
+CAT->VAL                      -805              -822              -873              -849
+CYL->MAD                     -1728             -1702             -1897             -1971
+CYL->N                        1572              1575              1749              1792
+CYL->NW                       1166              1160              1160              1173
+CYL->PT-N                      138               133               456               483
+GRA->SCE                      -263              -256              -247              -334
+GRA->WAN                       -46               -39                31               138
+MAD->VAL                      -468              -458              -289              -264
+N->NW                         -922              -929              -919              -918
+NW->PT-N                      -279              -292              -282              -268
+PT-N->PT-S                   -2253             -2267             -2052             -2012
+PT-S->WAN                     -759              -764              -562              -593
+SCE->WAN                       551               552               261               169
+SE->VAL                       1338              1324              1245              1225

@@ -1,0 +1,32 @@
+full network: 283 substations, 413 lines; extra open: none
+zone net injection into the Iberian corridors (MW): ARA -946  BAD +2646  CAC +1748  CAT -2012  CYL -174  GRA +1001  MAD -1557  N -2824  NW -523  PT-N -2226  PT-S +139  SCE +3471  SE +28  VAL +891  WAN +339  | sum +0.0
+ties (MW out of Iberia): CAT->FR -136  N->FR +427  WAN->MA-B +785
+
+pair (MW, a->b)                 AC               RED       FULL points   Fig 2-4
+CAC->MAD                      4345              4322              4457      3227
+BAD->CAC                      1845              1841              2104      1850
+GRA->SE                       1310              1297              1250       791
+CAC->CYL                      1322              1341              1620      1200
+VAL->ARA                       955               936              1040         0
+ARA->CAT                      1207              1190              1194
+ARA->MAD                     -1528             -1521             -1250
+ARA->N                         331               320               150
+BAD->PT-S                      887               893               594
+BAD->WAN                       -86               -88               -52
+CAC->PT-N                      114               118                 0
+CAC->PT-S                      469               471               687
+CAC->SCE                     -2657             -2662             -2913
+CAT->VAL                      -805              -822              -818
+CYL->MAD                     -1728             -1702             -1960
+CYL->N                        1572              1575              1772
+CYL->NW                       1166              1160              1169
+CYL->PT-N                      138               133               465
+GRA->SCE                      -263              -256              -364
+GRA->WAN                       -46               -39               116
+MAD->VAL                      -468              -458              -310
+N->NW                         -922              -929              -902
+NW->PT-N                      -279              -292              -255
+PT-N->PT-S                   -2253             -2267             -2017
+PT-S->WAN                     -759              -764              -597
+SCE->WAN                       551               552               194
+SE->VAL                       1338              1324              1278

@@ -1,0 +1,10 @@
+mode free, VAL->ARA target 0, reg 0.02
+corridor    target  base DC  shifted
+CAC->MAD       3227     4322     3227
+BAD->CAC       1850     1841     1849
+GRA->SE         791     1297      792
+CAC->CYL       1200     1341     1200
+VAL->ARA          0      936        1
+zone shifts (MW, + = more net injection): ARA +4251  BAD +436  CAC -714  CAT -93  CYL -493  GRA -924  MAD -421  N -383  NW -447  SCE -524  SE -120  VAL -400  WAN -169
+sum |shift| / 2 = 4687 MW; area net changes: SW -2315  E -613  N +2928
+other corridors (base -> shifted): ARA->CAT 1190->1613  ARA->MAD -1521->345  ARA->N 320->1347  BAD->PT-S 893->880  BAD->WAN -88->353  CAC->PT-N 118->110  CAC->PT-S 471->447  CAC->SCE -2662->-2101  CAT->VAL -822->-492  CYL->MAD -1702->-2293  CYL->N 1575->1281  CYL->NW 1160->1334  CYL->PT-N 133->211  GRA->SCE -256->-441  GRA->WAN -39->-274  MAD->VAL -458->-698  N->NW -929->-579  NW->PT-N -292->-216  PT-N->PT-S -2267->-2121  PT-S->WAN -764->-654  SCE->WAN 552->405  SE->VAL 1324->700
