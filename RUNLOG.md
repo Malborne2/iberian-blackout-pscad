@@ -19555,3 +19555,44 @@ Catalonia-split case (since S31 sec 116).
   - The early excess still compensates something (sec 55 rule); the v37 b7 screen (burst x0.7) tests how much of it the
     calibrated-CE / Catalan-split network still needs.
 - v37 r 76 screens: pq and q0 started 00:35, u0 / u15 / b7 queued; GA5 still in its chain.
+
+### 81. Audit of v37 (best run): what is forced, fitted, artefact (2026-12-15 ~01:00, agent: claude-main; owner question)
+- **Configuration:** build_rt flags as v31 + --ce-params v6j_x16cef (jobs_s34c37.txt A37 / B37); stage C stagec_v37k3e.txt.
+- **Replay gate (PLAN sec 1d):**
+  - no trip between events 3 and 4a: yes;
+  - slow rise: follows Fig 1-8 but Carmona ~+5 kV high over r 55-76;
+  - **cascade within +-20 % of Fig 3-7a at r 77.6 / 78.4 / 79.1: fails at 78.4 / 79.1 (+60-70 % / +56 %)**;
+  - BRKFR 81.61 within 81.407 +- 0.5: yes;
+  - f vs Fig 1-10: on the report to r 80.6, then ~48.9 Hz to 81.4;
+  - Madrid vs La Cereal: 362 vs 420 kV;
+  - Catalonia: in step.
+- **Forced / scheduled:**
+  - Granada graf 57.22 (not emergent);
+  - CCGT trip 330 / -0.1811 @ 80.1 (Table 3-1 12b);
+  - PT DG 1,073 MW @ 81.0 (v31 build);
+  - unnamed Table 3-1 losses r >= 80 x1.0 (unlate);
+  - drivers (--drv-shape Fig 3-5, --dg 456 DG ramp, --pv-dv);
+  - HVDC block @ 83.96.
+- **Fitted:**
+  - named rvt / rtt (approach B, fitted to Table 3-3 times; rvt within a few kV of the Table 3-3 V at trip);
+  - zone aggregates agg1 (stage off, +200 kV) / agg2 +36 kV share 0.55 Tt 1.9 / agg3 +35.68 kV Tt 0.5 (S31, fitted to
+    frequency). **The compensating element:** ~1.7-1.9 GW early at r 78.5-80;
+  - CE v6j_x16cef (inertia / governor from [FR] Fig 1-10 / 4-91 and 3.1.2.1.2; 0.2 Hz mode kept);
+  - Q-hold --kiq-twin, --g1-kdrp / --g6-kdrp; --uel -0.45:2; embedded KA 2 (fixed field);
+  - --nuc-uf thresholds;
+  - --drs 170:90.
+- **Sourced:** catls 0.25 (SOURCES sec 18), per-plant kpf at trip ([FR] 3.2.1.3), G3 PSS off, Table 3-1 / 3-9 / 3-10 defence
+  plans (pumps, LFDD, Morocco).
+- **Neutralised:** --krt 400 in the build, multiplier 1 in stage C (no Q-hold switch).
+- **Artefacts:**
+  - the dip depth (open);
+  - the tripped RES_Plant filter capacitor stays connected (~170 Mvar);
+  - RES fixed PF, no dip current;
+  - E3 runaway (no governor / over-frequency protection);
+  - loads constant-Z below 0.5 pu;
+  - corridor flows (data limit, sec 66).
+- **To change, in order:**
+  1. aggregate burst size / timing (gate failure; v37 b7 screen running);
+  2. emergent Granada (GRA-TS node + flow correction, sec 59 / 63);
+  3. dip-depth root cause (excitation-model subagent);
+  4. at the next rebuild: tripped-plant filter out, embedded-unit over-frequency protection.
