@@ -113,7 +113,7 @@ TP = r[0] + 0.025 if late else 76.25; units = []   # S32 sec 23: identity window
 for i, (d, sb, p0, ph0) in zip(order, calls):
     b = ubus(d, p0, ph0); units.append((i, d, p0, sb, b))
     if not late and p0 not in (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0, 660.0, 330.0, 320.0, 290.0, -795.0) \
-            and abs(c[i + ":POUT"][pre].mean() - p0 / sb) > 0.03:
+            and sb < 10000 and abs(c[i + ":POUT"][pre].mean() - p0 / sb) > 0.03:   # S34c sec 73: CE machines (50 GVA) follow their governor
         sys.exit(f"{i}: pre-event POUT {c[i + ':POUT'][pre].mean():.3f} vs P0/Sbase {p0 / sb:.3f}: run is not the latest build of {work}")
 if late:                                                         # c2 run: every unit's POUT at the restart must equal the same
     if not A.ref: sys.exit("a run starting after r 76 needs --ref <its c1 run> (identity cross-check at the restart)")
