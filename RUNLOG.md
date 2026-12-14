@@ -19618,3 +19618,32 @@ Catalonia-split case (since S31 sec 116).
     Table 3-4 DSO generation trips at 50.2 / 50.5 Hz).
   - Fix at the next rebuild: an over-frequency trip on E1-E3 (offline key emof exists).
 - **Priority (owner):** the dip first, via the improved offline model (excitation-model subagent; v37 r 76 screens running).
+
+### 83. v37 vs c4t on one scorecard: v37 trades voltage for frequency; the pre-event offset is the CE equivalent's voltage (2026-12-15 ~02:00, agent: claude-main)
+- Owner: v37 is still not better than c4t overall.
+- report_overlay --score on both (logs_s34/score_v37_vs_c4t.txt; new fig_score_compare.py -> figs_s34/score_v37_vs_c4t.png):
+
+  | term | c4t | v37 |
+  |---|---|---|
+  | Carmona vs Fig 1-8, r 0-78.8, mean / RMS | 0.99 / 1.49 kV | 3.78 / 4.00 kV |
+  | Carmona RMS, windows a / b (dip) / c | 3.9 / 9.7 / 42.7 kV | 5.8 / 21.3 / 35.8 kV |
+  | f<49.5 / f<49 / f<48 errors | 0.13 / 0.66 / 0.81 s | 0.02 / 0.22 / 0.13 s |
+  | France separation error | 0.73 s | 0.22 s |
+  | France exchange RMS | 1.91 GW | 1.07 GW |
+  | generation lost excess r 79 / 80 | 1.39 / 1.68 GW | 2.01 / 2.45 GW |
+
+  - c4t also has Granada emergent but relies on the krt time switch.
+  - Neither run dominates: v37 wins frequency / separation / exchange, c4t wins voltage and the loss budget.
+- **Pre-event Carmona offset vs Fig 1-8** (r 2 / 20 / 50):
+  - c4t +0.4 / +2.1 / 0.0 kV; k1 +0.9 / +2.2 / +0.1; k3 (v31 net) +1.9 / +3.5 / +1.3;
+  - v36g (CE) +4.2 / +3.7 / +3.2; v37 +3.8 / +4.1 / +2.9.
+  - So the calibrated CE adds ~+2.5-3 kV and the v31 network ~+1; per-plant kpf adds nothing.
+- **Mechanism:** France hub V at r 2 is 387.6 (c4t) / 387.7 (k1) / 389.1 (v36g) / 392.5 kV (v37); tie Q into Spain 221 / 225 /
+  256 / 342 Mvar. The calibrated CE equivalent holds the French side higher and exports more reactive power to Spain.
+- **Fix (build parameter -> one cold chain):** set the CE source voltage / reactive set-point so the French hub and the tie Q
+  match the old start (Carmona back on Fig 1-8), keeping the fitted CE inertia / governor.
+- Bundle it into the next v37 rebuild with:
+  - the dip fix (when validated);
+  - the aggregate burst size (b7 screen);
+  - the tripped-plant filter removal;
+  - embedded-unit over-frequency protection.
