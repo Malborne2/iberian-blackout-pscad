@@ -19230,3 +19230,22 @@ Catalonia-split case (since S31 sec 116).
   r 20 / 40 / 54 from the B1 records, loss budget; figures s34c_freq.png / s34c_lacereal.png).
 - jobs_s34c_final.txt waits for every S34c queue to finish, runs it and commits the summary, figures and job outputs.
 - The corridor-distribution subagent (sec 63 follow-up) may finish with uncommitted files; review them next session.
+
+### 65. First S34c results: the refitted CE fixes the pre-event frequency in PSCAD (2026-12-14 19:40, agent: claude-main)
+- No event window finished yet. B1 stages done; median machine frequency at r 5 / 20 / 40 / 54 (report ~50.0 -> 49.98 by r 55):
+
+  | chain | CE | r 54 |
+  |---|---|---|
+  | k1 (v33k1fxb1) | old | 49.963 |
+  | XSR (v35cesxb1) | 38.24 / 30 s | 49.930 |
+  | v36 (v36k1fb1) | 60 / 8 s | 49.969 (ce_slow_fit prediction 49.970) |
+  | v36g | 80 / 8 s | 49.976 (prediction 49.976) |
+  | v36s3 | 60 / 8 s + alpha 0.3 | 49.975 |
+  | v37a5 | 60 / 8 s, v31 net, alpha 0.5 | 49.973 |
+
+  - The reduced-model fit (sec 50-51) predicted PSCAD to the mHz. The early r 5 value is now 49.99 (XSR 49.964), so the
+    cold-start sag went too.
+- **v36s3 r 55-76** (v36s3fb): Carmona +1 / +3 kV over Fig 1-8 at r 20-75 (k1 +1 / +2). Frequency 49.957 / 49.962 / 49.970 at
+  r 57.5 / 66 / 75 (k1 49.944-49.948; report 49.94 -> ~49.9): slightly high (stiffer CE), well clear of the 49.8 Hz pump trip.
+- v37k3 / v37a3 B1 still running (t ~56 of 67 s; the v31-network chains run slower). The corridor-flow subagent, cut off by the
+  usage limit, has been resumed.
