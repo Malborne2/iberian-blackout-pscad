@@ -19111,3 +19111,17 @@ Catalonia-split case (since S31 sec 116).
     v37's stage-A snapshot once v37's builds are done, then approach B.
 - Offline bracket pa 0.5 / 0.0 / 0.3 + lcat / 0.3 + eavr running (fns_s34pa).
 - Granada node from the full network: a subagent is working on it (offline, pandapower / reduce_fullnet).
+- **Alpha bracket** (fns_s34pa; same base C2):
+
+  | alpha | f<49.5 | f<49 | f<48.5 | export 0x / peak | Catalan dw G2 / G3 |
+  |---|---|---|---|---|---|
+  | 0.8 | 80.32 | 80.81 | 82.41 | 80.33 / 3,356 @ 80.70 | 0.85 / 1.26 |
+  | 0.5 | 80.17 | 80.67 | 82.27 | 80.26 / 3,424 @ 80.63 | 0.62 / 1.01 |
+  | 0.3 | 80.07 | 80.58 | 82.21 | 80.20 / 3,419 @ 80.58 | 0.32 / 0.35 |
+  | 0.3 CAT / CAT-S loads only (lcat) | 80.08 | 80.64 | 82.19 | 80.20 / 3,454 @ 80.59 | 0.54 / 0.79 |
+  | 0.0 | 79.92 | 80.46 | 82.05 | 80.11 / 3,294 @ 80.51 | 0.31 / 0.32 |
+  | report | 80.24 | 80.62 | 81.35 | 80.27 / 3,416 @ 80.54 | in step |
+
+  - The report lies between alpha 0.5 and 0.3; the PSCAD chains v37a5 / v37a3 bracket it.
+  - Nearly all of the effect comes from the Catalan loads: their relief in the Catalan collapse is what holds the frequency.
+  - With eavr 0.3 added (pa03e), the export peak overshoots to 3,656 MW.
