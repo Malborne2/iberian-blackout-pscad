@@ -1,0 +1,4 @@
+21:38:17 queue iberia_eq/pscad/jobs_s34c36gq0.txt: 1 jobs, 7 slots, cpus 6
+21:38:18 start Q0 cpu 6
+21:57:10 end   Q0 exit 0 (19 min)
+21:57:10 queue finished

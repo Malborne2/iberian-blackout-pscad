@@ -1,0 +1,12 @@
+prefix v37k3fb mapped to this record by continuity: max state mismatch 0.0184
+R9_Cadiz       Sb  170.00 Vt1 1.5000 -> 1.1018 (-159.3 kV); trip on record 78.677 (report 78.68, was )
+R6_Sevilla     Sb  611.11 Vt1 1.5000 -> 1.0955 (-161.8 kV); trip on record 78.975 (report 77.78, was )
+R10_Malaga     Sb  171.11 Vt1 1.5000 -> 1.0963 (-161.5 kV); trip on record 78.931 (report 78.846, was )
+R7_BadajozTS3  Sb  120.00 Vt1 1.5000 -> 1.1306 (-147.8 kV); trip on record 78.354 (report 78.36, was )
+R4_Badajoz5b1  Sb  131.11 Vt1 1.5000 -> 1.1231 (-150.8 kV); trip on record 78.482 (report 77.52, was )
+R3_Badajoz4b   Sb  161.11 Vt1 1.5000 -> 1.1048 (-158.1 kV); trip on record 76.819 (report 76.82, was )
+R2_Badajoz4a   Sb  646.67 Vt1 1.5000 -> 1.0932 (-162.7 kV); trip on record 76.896 (report 76.443, was )
+R11_Cuenca     Sb  588.89 Vt1 1.5000 -> 1.0820 (-167.2 kV); trip on record 78.92 (report 78.951, was )
+R8_Caceres     Sb   87.22 Vt1 1.5000 -> 1.1154 (-153.9 kV); trip on record 78.404 (report 78.41, was )
+R5_Segovia     Sb  130.00 Vt1 1.5000 -> 1.0468 (-181.3 kV); trip on record 78.184 (report 77.94, was )
+rvt=170:1.1018,611.11:1.0955,171.11:1.0963,120:1.1306,131.11:1.1231,161.11:1.1048,646.67:1.0932,588.89:1.0820,87.22:1.1154,130:1.0468

@@ -1,0 +1,6 @@
+15:53:12 queue iberia_eq/pscad/jobs_s34c37a.txt: 2 jobs, 7 slots, cpus 2,4
+15:53:13 start Wa3 cpu 2
+15:53:13 start Wa5 cpu 4
+20:31:07 end   Wa5 exit 1 (278 min)
+22:49:53 end   Wa3 exit 0 (417 min)
+22:49:53 queue finished
