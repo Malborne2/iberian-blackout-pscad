@@ -24,7 +24,8 @@ ap.add_argument("--b-end", type=float, default=88.05, help="end of stage B [s]; 
 ap.add_argument("--from55", help="restart from <tag>b1.snp (r 55, t 67) of an earlier build with the same cold stage (use with --a-from; sec 79)")
 ap.add_argument("--no-b1", action="store_true", help="one stage B 12 -> 88.05 s without the r 55 snapshot (v11-v13 form)")
 ap.add_argument("--k6", action="store_true", help="twin design k6_g / s2 (S31 sec 80): patch_v14 (UEL, ramped post-76 gain, nuclear UF), no Table 3-1 steps, aggregate OV stages")
-ap.add_argument("--krt", type=float, default=800.0, help="--k6: post-76 Q-hold gain multiplier on G4-G7, ramped over --ramp s from t 88")
+ap.add_argument("--krt", type=float, default=1.0, help="REMOVED (S34c sec 82, owner): the post-76 Q-hold switch is gone; any value other than 1 needs --legacy-krt (only to rebuild archived chains)")
+ap.add_argument("--legacy-krt", action="store_true", help="rebuild an archived chain that used the post-76 Q-hold gain switch (krt)")
 ap.add_argument("--ramp", type=float, default=2.5); ap.add_argument("--uel", default="-0.45:2", help="--k6: UEL Q floor pu : gain on G* / E* units")
 ap.add_argument("--agg2", default="26:0.15:2.0:34:0.15:0.3", help="--k6: aggregate stages dV2:share2:Tt2:dV3:share3:Tt3 (kV over own pre-event V)")
 ap.add_argument("--g6-kdrp", default="1.5")
@@ -105,7 +106,9 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
         uq, ug = A.uel.split(":")
         for p0 in ("660", "1045", "1692", "570", "290", "320", "330", "600", "1520", "760", "1035", "621", "414", "535"):
             sup("SyncUnit", f"P0={float(p0)}", [f"Uelq={uq}", f"Kuel={ug}"], f"UEL {uq} pu gain {ug} on P0 {p0}")
-        for p0 in ("570", "290", "320", "330"):
+        if A.krt != 1.0 and not A.legacy_krt:
+            raise SystemExit("krt was removed (S34c sec 82): drop --krt, or pass --legacy-krt to rebuild an archived chain")
+        for p0 in ("570", "290", "320", "330"):                  # S34c sec 82: Krt1 = 0 (no post-76 switch) unless --legacy-krt
             sup("SyncUnit", f"P0={float(p0)}", [f"Krt1={A.krt - 1:g}", "Trt=88.0", f"IRmp={1 / A.ramp:.4f}"], f"post-76 gain x {A.krt:g} ramped over {A.ramp:g} s on P0 {p0}")
         NUF = {"1045": 47.5, "660": 47.5, "1692": 47.5}
         if A.nuc_uf: NUF.update({kv.split("=")[0]: float(kv.split("=")[1]) for kv in A.nuc_uf.split(",")})

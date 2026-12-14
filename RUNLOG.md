@@ -19596,3 +19596,25 @@ Catalonia-split case (since S31 sec 116).
   2. emergent Granada (GRA-TS node + flow correction, sec 59 / 63);
   3. dip-depth root cause (excitation-model subagent);
   4. at the next rebuild: tripped-plant filter out, embedded-unit over-frequency protection.
+
+### 82. v37 is the current best; krt removed; owner questions on Granada, the CCGT trip and E3 (2026-12-15 ~01:30, agent: claude-main)
+- **Owner: v37 = current best, delete krt.**
+  - BASELINE_stagec.txt rewritten on v37k3e's keys (base chain v37; each key with its source / [fit]); make_stagec now flags
+    deviations from v37.
+  - krt: build_rt --krt default 1 (no switch block effect) and refuses other values unless --legacy-krt (only to rebuild an
+    archived chain); make_stagec refuses krt != 1.
+  - STATUS banner updated. Full figures from r 0 (report_overlay, no zoom): figs/overlay_v37k3ec.png and the previous record
+    holder figs/overlay_v26c4tc.png.
+  - v37 tracks the post-r 80 frequency and the France exchange better. Its Carmona sits +3-5 kV above Fig 1-8 over r 0-76,
+    where c4t lies on it (a regression of the calibrated-CE / v31 chains, open).
+- **Granada:** emergent in c4t (the build's hub relay, pre + 10.7 kV, tripped at r 57.12). On the per-plant-Q path (k chains,
+  v25r base) the same relay tripped at r 51.6, so since S34 every chain forces it at 57.22 (graf), v37 included.
+  - Emergent again needs the GRA-TS node + the corridor-flow correction (sec 59 / 63), i.e. a rebuild.
+- **CCGT trip** (trip=330 / -0.1811 @ 80.1): scheduled at the report time since the k3 / v31 chains (S34 sec 30); not in c4t /
+  k1 / v36. It is a Table 3-1 event (12b, 165 MW), a Morocco-area CCGT that tripped; there is no emergent model for it.
+- **E3-CAT runaway** (535 MW embedded unit to 55-63 Hz after the slip): no governor / over-frequency protection on the embedded
+  units.
+  - Effect small (535 MW, after r 80.6, in the Catalan island part); its interface over-frequency protection is real ([FR]
+    Table 3-4 DSO generation trips at 50.2 / 50.5 Hz).
+  - Fix at the next rebuild: an over-frequency trip on E1-E3 (offline key emof exists).
+- **Priority (owner):** the dip first, via the improved offline model (excitation-model subagent; v37 r 76 screens running).
