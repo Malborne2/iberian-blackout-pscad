@@ -19768,3 +19768,7 @@ Catalonia-split case (since S31 sec 116).
 - Correction to sec 86 / 88 (claude-main): the CE tests v37cv99 / v37cv98 failed because their job lines had cpu column 0, so
   `--cpu {cpu}` was never substituted (run_v2.py affinity: int('{cpu}')). It was not a launch clash. Dropped: v38v (sec 88)
   covers CE x 0.99 in its own cold stage. The v38 / v38v job lines have cpu 1.
+- GA5 (v36g + load P exponent 0.5) ended 01:38 (exit 0, 250 min). report_overlay score (logs_s34/score_ga5.txt):
+  - e18 3.0 kV, dip win b 20.1, win c 39.5 kV;
+  - f<49 1.75 s late, f<48 never reached; France separation 0.73 s off; exchange RMS 1.23 GW.
+  - Worse than v37 on frequency; alpha 0.5 is rejected.
