@@ -19360,3 +19360,39 @@ Catalonia-split case (since S31 sec 116).
   failure).
 - Rule from here: `--slots 7` on every queue. GA5 requeued (jobs_s34c36ga5.txt, --slots 7). The running queues have no further
   jobs to start except jobs_s34c37v (already 7) and the final summary (no solver).
+
+### 72. Why the model sags: slip-geometry losses + Iberian excitation running down (2026-12-14 ~22:00, agent: claude-main; work by a subagent of this session)
+- New q_sag_balance.py: (A) every reactive term from the record's 3-cycle phasors, the balance closed within 300 Mvar; (B) a
+  network solve with one source group set back to its r 79.3 state.
+  - `python iberia_eq\pscad\q_sag_balance.py v36gk1ec --fig iberia_eq\pscad\figs_s34\q_sag_v36gk1ec.png > iberia_eq\pscad\logs_s34\q_sag_v36gk1ec.txt`
+  - Also logs for v36s3fc, v36k1ec, v33k1Lc.
+- **v36gk1ec, r 79.3 -> 80.2:**
+  - Series I^2 X +5.1 Gvar (FR-N 1.8 -> 3.9, CAT-FR 1.7 -> 2.2, CAT-CAT_S 0.34 -> 1.5) as the slip angle opens.
+  - Capacitive support -5.2 Gvar (V^2); loads give back 3.5 Gvar.
+  - Units +2.4, pumps +1.8, France +1.5 Gvar, but only because V fell.
+  - The French side is not the bottleneck: CEW stays 373-387 kV; +10 % CE EMF gives MAD +0 kV; 3 Gvar at the FR hub or CAT
+    gives +0-4 kV.
+- **Part B (MAD kV at r 79.8 / 80.2 / 80.5):**
+  - No slip-angle growth: +9 / +19 / +28.
+  - Iberian unit EMFs held at their r 79.3 magnitude: +7 / +17 / +30 (sync G1-G8 +4 / +9 / +16, embedded E1-E3 +4 / +10 / +17).
+  - RES currents held: -2 / -3 / -8.
+  - Loads held: ~0.
+  - Capacitance needed to hold MAD at 436 kV: 2.8 / 8.9 / 12.2 Gvar (v36s3fc 1.8 / 10.7 / 21.9; L1 1.8 / 3.4 / 5.9).
+  - EMFs r 79.3 -> 80.5: G2 0.98 -> 0.75, G6 1.01 -> 0.91, G7 0.98 -> 0.84, G8 0.91 -> 0.84; N embedded 1.01 -> 0.75, CAT
+    embedded 0.89 -> 0.18.
+  - The fast Q-hold runs VREF down within 0.5 s on G6 / G7 / G8 (G8 1.038 -> 0.929). The embedded fields rise only 5-15 %
+    while their bus voltage falls 10-25 %. Only G2 / G3 force hard.
+- **Report:** [FR] p.15 says the units absorbed Q and the south's voltage "increased sharply" at 12:33:18-21 as RES tripped
+  (losing their absorption). [FR] p.130: synchronism lost at ~12:33:19.62 (> 90 deg).
+  - The report's RES absorption lost per MW tripped: 609 Mvar / 1,831 MW = 0.33 on the 8 named trips. Model: Kpf ~-0.15 ->
+    0.14; over r 79.3-80.5 RES P falls 2.0 GW but absorption changes only +0.37 Gvar.
+  - Matching La Cereal / Carmona needs ~8-9 Gvar more net interior supply at r 80.2-80.5 (2-3 Gvar by 79.8).
+- **Ranked fixes:**
+  1. Excitation: slow / freeze the Q-hold VREF run-down in dips on G1 / G6 / G7 / G8; stronger E1-E3 AVR (~+30 kV MAD at 80.5).
+  2. Slip-centre location: FR-N / CAT-CAT_S X (~+28 kV available, but Catalonia slipped with cew).
+  3. RES: (a) capacitive dip current (+9-21 kV); (b) Kpf ~-0.33 to match the report's absorption lost per MW tripped (the
+     report's over-voltage mechanism; needs a pre-event reactive recalibration, i.e. a rebuild).
+- **Side finding:** slip_centre_op's unit-identity check uses the window r 75.5-76.0. Stage-C records start at 76.0, so the
+  window is empty and the check passes on NaN (only a "Mean of empty slice" warning) for every fullnet run on these records.
+  To fix.
+- Running: fullnet_swing on v36gk1ec with efix / eavr / fx / frt combinations (fns_s34ex).
