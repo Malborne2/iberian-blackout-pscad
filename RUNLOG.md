@@ -19353,3 +19353,10 @@ Catalonia-split case (since S31 sec 116).
   vs 320.6 base (PMU 420). It helps, a quarter of the gap; Catalonia stays in step.
 - **Next:** decompose the reactive balance of the r 79.3-80.5 sag (what consumes the Mvar while 4.4 GW is imported: corridor
   I^2 X, load Q law, RES Q, unit Q) to find why the model sags where the report rose.
+
+### 71. Slot cap: 7, not 8 (2026-12-14 ~21:40, agent: claude-main)
+- Owner saw 8 solvers + 1 building. GA5 (v36g + alpha 0.5) started at 21:02 with 7 solvers live (cap 8); the others' solvers came
+  up during its build, and its B1 start failed twice ("RUN FAILED: run ended early at t = None", the known over-subscription
+  failure).
+- Rule from here: `--slots 7` on every queue. GA5 requeued (jobs_s34c36ga5.txt, --slots 7). The running queues have no further
+  jobs to start except jobs_s34c37v (already 7) and the final summary (no solver).
