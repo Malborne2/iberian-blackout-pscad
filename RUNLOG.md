@@ -18986,3 +18986,22 @@ Catalonia-split case (since S31 sec 116).
 - **Next** (owner to choose): (a) digitise Fig 4-90 (La Cereal V) as a new target; (b) diagnose the Catalan / north sag at the
   r 79 import peak (line loading, reactive support, the slip centre); (c) r 76 variants of v36 for the double count (unlate 1.0 /
   0, agg2 share lower).
+
+### 53. The north / Catalan sag diagnosed (2026-12-14 15:45-16:15, agent: claude-main)
+- New sag_diag.py (bus voltages, France tie P / Q, every SyncUnit Q / DVR / P by P0 from the run's own map).
+  Logs: logs_s34/sag_diag_L1.txt, sag_diag_k3.txt. Fig 4-90 is being digitised in parallel (digitise_fig4_90.py).
+- **L1, the sag starts at the French border hub before the slip:**
+  - FR 391 / 361 / 233 / 101 kV at r 77 / 79 / 80 / 80.6, while the AC import rises to 4.46 GW (r 79.5).
+  - It spreads by electrical distance: CAT 132 kV, N 272 kV and MAD 376 kV at r 81.0, when the late slip passes 180 deg.
+  - Report at the slip: La Cereal minimum 1.05 pu (~r 80.6, Fig 4-90 PMU); the Expert Panel's own simulation (blue in
+    Fig 4-90) dips to ~1.02 pu. L1's Madrid: 0.94 pu.
+- **Units:** the northern / Catalan units enter the dip deep in absorption (G4 -573, G5 -420, E1 -280 Mvar at r 79; pre-event
+  overvoltage control). They only swing to injecting after r 80.3 (G3 +1,333 Mvar at r 81). Q-hold signals DVR stay ~0.
+- **k3** (v31 network, catls 0.25): CAT +12 to +34 kV over r 77-80.6 vs L1, same pattern (FR 241 kV at r 80.0; MAD 375 kV at
+  r 81.0). The load placement alone does not change it.
+- **Already rejected:** HVDC AC voltage control (S34 sec 7: current-limited at 0.35 pu, no effect).
+- **Reading:** Spain lacks voltage support during the deep dips around the slip, so the electrical centre's dip reaches Madrid.
+  - Candidates: (a) RES reactive current injection in dips (P.O. 12.3 FRT, CATALONIA_OPTIONS option D; RES_Plant today: fixed
+    PF, no FRT); (b) the French border strength (FR hub passive, 16 ohm to CEW); (c) the late slip itself (CE inertia, v36).
+  - v36 answers (c) first. Then (a) offline with fullnet_swing `frt` (sec S32 found it numerically fragile at V -> 0; needs a
+    floor).
