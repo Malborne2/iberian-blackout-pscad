@@ -19452,3 +19452,16 @@ Catalonia-split case (since S31 sec 116).
   - f<49.5 / 49 / 48 80.49 / 81.81 / 82.84; BRKFR 82.10; Cuenca 77.70 (early), Málaga 78.85.
   - Removing the x1.5 double count costs ~0.25 s, as expected: the extra loss compensated the sag's load relief. The deficit has
     to come from the voltage fix (v36gq0 screen, running since 21:38).
+
+### 75. Offline AVR winner vs v36g and the report, three panels (2026-12-14 ~22:00, agent: claude-main)
+- New fig_offline_3panel.py (Madrid vs La Cereal, frequency vs Fig 1-10, France AC tie vs Fig 4-91; dumps + the dump's own PSCAD
+  record). figs_s34/avr_offline_3panel.png: v36g replay base, AVR G1 / G4-G8 (6.35), + frt 3 (5.89), the v36g PSCAD record.
+- **Replay vs record:** the v36g replay is shallower than its record (Madrid 382 vs 367 kV) and its tie swing ~0.2 s earlier.
+  Read the variants as deltas on the replay.
+- **AVR effect:**
+  - Madrid dip 398-401 kV (replay base 382; PMU 420).
+  - France ties open at ~81.5 (report 81.40) instead of the replay base's repeated slips to r 83.
+  - After r 81.4 the frequency follows the report's fall to ~47.9 Hz by r 82.1.
+  - Still missing: the dive to 48.5 over r 80.4-81.0 (the variants plateau ~49.0) and the first export peak (2.9 vs 3.4 GW at
+    80.54).
+- PSCAD screen v36gq0 (Q-hold gain 0 on G1, G4-G8 from r 76) running.
