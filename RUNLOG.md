@@ -19022,3 +19022,22 @@ Catalonia-split case (since S31 sec 116).
 - **Correction to sec 52 / 53 wording:** the real centre did dip (to 1.05 pu at the slip); "never collapsed" overstated it. The
   model's dip is a later, deeper version of the same slip dip. The timing part is the CE (v36). The depth part (-50 kV) is the
   open voltage-support question (sec 53 candidates).
+
+### 55. Where the extra RES loss came from (owner question; 2026-12-14 ~16:45, agent: claude-main)
+- **History** (RUNLOG line refs as of this entry):
+  1. S30-31 (`build_rt --k6`, ~l.5031): the zone aggregates replace the Table 3-1 steps (patch_v8 --uscale 0). Their OV stages
+     are fitted in the twin to the frequency crossings and voltages (em3 sweeps, s2a_f), not to the loss list.
+  2. S31 sec 122 (l.16570): res_budget shows the model "needs about twice the report's loss". This became CATALONIA_OPTIONS
+     option A.
+  3. S32-33 (l.100-115, l.17455-17467): the decomposition calls ~0.9 GW at r 79.5 "losses the report did not list" ([FR] "at
+     least"; DG estimates), half offset by Portuguese pump steps ~0.5 s early. Kept as "two compensating differences".
+  4. S34b sec 42 (mine): the late Table 3-1 losses (r >= 80, x1.5) re-enabled on top of the aggregates, because the offline
+     replay wanted more deficit after r 80. The aggregates were not rechecked: they also keep tripping after r 80. That is the
+     +1 GW double count of sec 52.
+- **Why not caught earlier:** every loss check used Fig 3-7a, which ends at r 79.8. After r 79.8 there was no loss reference until
+  loss_budget_t31.py (sec 52, Table 3-3 + Table 3-1 list).
+- **Clue:** both the aggregate size (1) and the late-loss addition (4) were tuned to the frequency while the CE equivalent was
+  too soft (sec 46-47). Extra generation loss compensated the CE error, twice.
+- **Rule from here:** after the CE fix (v36), calibrate the cascade to the loss list (Table 3-1, plus at most the ~0.9 GW
+  unlisted margin of item 3), not to the frequency. The early PT pump steps (item 3) are a third compensating item: open.
+  jobs_s34c36v.txt (unlate 1.0 / 0, agg2 share 0.35 from v36's r 76) tests this first.
