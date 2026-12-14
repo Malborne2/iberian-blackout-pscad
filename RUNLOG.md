@@ -18916,3 +18916,28 @@ Catalonia-split case (since S31 sec 116).
   deficit over r 80.4-81.0.
   - The report's load analysis ([FR] 4.3.3.3, Tables 4-23 / 4-24) supports exponential loads with alpha ~0.8-1.2 at normal
     voltage; the build uses 0.8 with a 0.5 pu clamp. Behaviour during the collapse is not sourced. Open.
+
+### 51. XSR stopped by the guard; reference chain v36 and CE bracket v36g launched (2026-12-14 14:50-15:10, agent: claude-main)
+- **XSR2 stopped by run_guard at 14:50:54:** Badajoz 4a / 4b tripped at r 59.61 / 59.95, report 76.44 / 76.82.
+  - XSR (c4t-path values, no per-plant Q) runs 4-9 kV higher than the k1 chain after Granada: BAD 432-439 vs 427-433 kV, Carmona
+    425.7 vs 421.6 at r 55.5. That crosses the c4t rvt (4a 435.4 kV).
+  - Caused by the c4t values, not by the CE: v36 differs from the k1 build (v25r) only in --ce-params.
+- **CE design v6j_x16cef** (CE-East Kgov 60 / Tgov 8 s; SOURCES sec 17.1):
+  - slip window unchanged offline (fns_s34g_cegov.txt: f_CE at r 80.0 49.861-49.873 for 15-82 GW/Hz and 5-30 s lags; Catalan
+    speeds unchanged);
+  - inter-area mode 0.200 Hz / 5.4 % (twin_ce_check.py, new `--gov` option; logs_s34/twin_ce_check_gov.txt).
+- **v36 reference chain** (jobs_s34c36.txt, CPU 1, 14:52): build as v25r / v35ces with v6j_x16cef. Forced path v36k1f
+  (stagec_s36.txt: k1 keys + unlate 1.5@80), then relay_report_thr, approach_b_next, emergent v36k1e.
+  - rvt is parked at 1.2 pu in the forced path, so the named relays trip only at their rforce times.
+- **Owner:** compute is idle, so run more in parallel.
+  - **v36g** (jobs_s34c36g.txt, CPU 3, 15:05): the same chain with CE-East Kgov 80 (v6j_x16ceg), a bracket for the pre-event
+    frequency.
+- **Granada TS in PSCAD, not launched:**
+  - New gra_ts_x.py (Granada plant found by its TRIP flag in the k1 B2 record v33k1fxb).
+  - PSCAD's GRA hub is 422.9 kV at r 56.5 (Fig 4-10: 417.3) and ~12 kV high at r 12. A TS link of 6-30 ohm leaves the TS bus
+    above 417.9 kV from r 55.2, so Granada would trip early.
+  - Emergent Granada in PSCAD first needs the GRA-zone voltage on Fig 4-10. PSCAD and the twin differ there by 5-10 kV; to be
+    reconciled.
+  - Sign note: RES_Plant (VQ ID - VD IQ) > 0 is absorbing (plant 0 Q/P 0.463 vs its kpf -0.465).
+- **Parallel variants from v36's r 76 snapshot are queued in thought, not yet in files:** load law at low voltage, unlate scale
+  (aggregates double count), constant Q-hold x5.
