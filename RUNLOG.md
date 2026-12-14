@@ -18882,3 +18882,37 @@ Catalonia-split case (since S31 sec 116).
   - The slow CE stiffness (Kgov_E 38.24, Tgov 30) halves the inertia-only sag but leaves 50 mHz at r 54.
   - Next: fit CE minute-scale stiffness offline to [FR] Fig 3-5 / 3.1.2.1.2 before any PSCAD time. Then the fix chain
     stagec_s36.txt on that CE build (sec 46).
+
+## Session 34c — 2026-12-14 — agent: claude-main
+
+### 50. Review; XSR resumed; the CE slow term fitted on XSR's own pre-event record (2026-12-14 14:30-15:00, agent: claude-main)
+- **Owner:** quick big-picture review, then resume.
+- **Review, in chat:**
+  - Pre-event, named relays and the Iberian side up to r 80 match the report.
+  - The replay gate (PLAN sec 1d) still fails on timing after r 80 (~1 s late without krt) and on emergence (Granada forced).
+  - Open, in order: (1) CE slow stiffness / inertia; (2) the Iberian dive after the slip; (3) the Granada TS bus;
+    (4) possible double count of the zone aggregates + late losses (RES loss +60 % at r 79).
+  - Process debts: branch 91 commits ahead of main; STATUS.md stale; too many chain families.
+  - Owner agreed: resume XSR, drop K4R, fit the CE offline.
+- **XSR2** (jobs_s34x55.txt, CPU 1, 14:38): v35cesx from its r 55 snapshot (`--from b2 --through`), stale run_v2.lock removed.
+  Guard and watcher on.
+  - The dashboard is on 127.0.0.1:8765 only: Tailscale is not connected on the PC (NoState), so 100.106.88.76 is gone.
+- **Stage-A sag:** XSR's stage A (v35cesa) holds 50.000 Hz to r -8, then falls to 49.980 by r -2. The B1 record starts 27 mHz
+  low.
+- **CE-East governor:** DPGOV rises linearly over r 0-54 (0.003 -> 0.034 pu on 50 GVA, ~1.6 GW) and is still rising at r 54.
+  The 30 s lag answers the slow pre-event ramps (DG ramp, export decline) ~30 s late, so the frequency slides.
+- **New ce_slow_fit.py:**
+  - Units mapped to v35ces's last build (v35cesb1, same start snapshot) by continuity.
+  - System balance with M 73.6 GWs/Hz. Iberian governors fitted as 2.19 GW/Hz with a 1.1 s lag.
+  - The reduced model with the build's CE replays XSR at 10.5 mHz rms (end -61 vs -70 mHz).
+  - f at r 54 from the r 0.5 start: Kgov_E 13.24 / 8 s 49.895; 38.24 / 30 s 49.939; 38.24 / 5-8 s 49.955-49.957;
+    60 / 5-8 s 49.970; 80 / 5-8 s 49.976.
+  - figs_s34/ce_slow_fit.png.
+  - Reading: ~60 GW/Hz with a 5-8 s lag holds the pre-event drift to ~5 mHz. The 27 mHz start offset is separate (cold-start
+    imbalance at machine release, absorbed slowly by the same slow governor), so a faster CE governor should shrink it too.
+- **Slip-window check running:** fullnet_swing on v33k1Lc with the calibrated CE inertia (hw 4, he 30, xew 15) and cegov / cetg
+  15 / 8, 40 / 30, 62 / 8, 62 / 5, 82 / 8 (logs_s34/fns_s34g_cegov.txt).
+- **Item 2:** Carmona (Fig 1-10) and La Cereal (Fig 4-89) show the same dive, so it is a real Iberia-wide fall, ~4-5 GW of extra
+  deficit over r 80.4-81.0.
+  - The report's load analysis ([FR] 4.3.3.3, Tables 4-23 / 4-24) supports exponential loads with alpha ~0.8-1.2 at normal
+    voltage; the build uses 0.8 with a 0.5 pu clamp. Behaviour during the collapse is not sourced. Open.
