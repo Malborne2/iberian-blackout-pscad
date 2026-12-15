@@ -19949,3 +19949,32 @@ Catalonia-split case (since S31 sec 116).
   - **Proposal (rebuild, cheap):** add output channels for the AC1C output (RT_4 = Efd) and VA / VR in SyncUnit.f in the overnight
     rebuild. Then fit the deviation chain against them instead of inferring it.
 - Next: pair (b) with exc=1 + closed relays sits on (1); step 4 (r 77.7-78.3 trip sequence) after that.
+
+### 95. Granada emergent on its own node: Vt1 1.0300 -> r 57.27 (report 57.22); stage C queued; orphan solvers removed (2026-12-15 06:30, agent: claude-main)
+- v38 Granada sweep (B2 from v38k3fb1.snp, run_guard times):
+
+  | Vt1 | kV | trip r |
+  |---|---|---|
+  | 1.0280 | 411.2 | 55.02 |
+  | 1.0285 | 411.4 | 55.02 |
+  | 1.0290 | 411.6 | 55.83 |
+  | 1.0295 | 411.8 | 56.36 |
+  | **1.0300** | **412.0** | **57.27** |
+  | 1.0305 | 412.2 | 57.82 |
+  | 1.0310 | 412.4 | none by 58.34 |
+
+  - Picked 1.0300; 1.0295 and 1.0305 stopped at r 60-64 (taskkill on their stage_variant trees).
+  - It is a threshold on Granada's own node voltage, fitted to the report time like c4t's hub-node Vt1 1.0608, now on the
+    physical node.
+- **Orphans:** two v2.exe solvers of the failed CE tests (v37cv99, v37cv98, sec 86) were still running since 01:30 (their
+  run_v2 had died), plus a G0280 retry. Killed by PID: 12520, 35860, 5832.
+  - Lesson: after a run_v2 failure, check `Get-CimInstance Win32_Process -Filter "Name='v2.exe'"` for orphan solvers.
+- **Stage C** (jobs_s34c95.txt): waits for v38g0300b.snp, then approach B as C38:
+  - forced path v38gk3f (stagec_s38g.txt) -> relay_report_thr -> approach_b_next -> emergent v38gk3e;
+  - then cascade_events and report_overlay (score logs_s34/score_v38.txt).
+- **Offline (sec 93-94, subagent):**
+  - The post-slip swing error came from EMFs replayed on record A's timeline; run every variant with exc=1. f<49 error
+    1.43 -> 0.63 s; PSCAD shows 0.19 s.
+  - The southern over-voltage with the PSS off is the G6-G8 EMF response (+0.028-0.034 vs PSCAD +0.013-0.021). It cannot be
+    settled offline: Efd (RT_4) and VA are not recorded.
+  - Proposal for the next rebuild: add AC1C output channels. No dip lever yet.
