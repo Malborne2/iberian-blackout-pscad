@@ -19772,3 +19772,24 @@ Catalonia-split case (since S31 sec 116).
   - e18 3.0 kV, dip win b 20.1, win c 39.5 kV;
   - f<49 1.75 s late, f<48 never reached; France separation 0.73 s off; exchange RMS 1.23 GW.
   - Worse than v37 on frequency; alpha 0.5 is rejected.
+
+### 89. Overnight v38 / v38v stopped: three causes; fixed and relaunched (2026-12-15 05:45, agent: claude-main)
+- **v38 (jobs_s34c38):**
+  - A38 ok (43 min).
+  - B38 hung at launch, and its line carried a leftover test option `--b-end 13.05`.
+  - C38 (make_stagec --through) ran its own B1 / B2 (v38k3fb1, v38k3fb). run_guard stopped it at r 58.7: Granada not tripped
+    (c4t 57.12).
+- **Granada cause:**
+  - GRA_TS (PMU, v38k3fb1): 394.7 kV at r 0, 400.5 at r 30, 410.6 at r 50, 411.0 at r 55.
+  - The relay reference is the stage-A pre-event value 399.2 kV (t 6-12), +13.9 = 413.1 kV (Vt1 1.0328), never reached.
+  - From r 0 the stage key Kpf -0.465 drops GRA_TS ~4.5 kV, the sec 87 risk: the record-driven fit did not see it.
+- **v38v (jobs_s34c38v):** B38v ran only to t 13.05; the same leftover `--b-end 13.05` was copied from B38.
+- **Fix (jobs_s34c89.txt):**
+  - Granada Vt1 sweep 1.0280 / 1.0285 / 1.0290 / 1.0295 / 1.0300 (411.2-412.0 kV): B2 restarts from v38k3fb1.snp (r 55),
+    stage_variant --base v38k3f --from b2. This is the same method as c4t's Granada (v26g06xx, jobs_s33g).
+  - run_guard stops the ones that miss 57.12 +-1 s.
+  - The Vt1 landing at r 57.22 then gets stage C (approach B) from its own r 76 snapshot.
+  - B38v rerun with full stage B. Its Granada gets the same sweep from its r 55 snapshot.
+  - Launches staggered 60 s; max 6 solvers.
+- **Lesson:** a job file prepared by a subagent was not checked line by line before launch. From now on, grep every new job file
+  for test-only options (--b-end, --a-only, --generate-only) before launching.
