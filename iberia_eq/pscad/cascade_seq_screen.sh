@@ -1,5 +1,5 @@
 #!/bin/bash
-# S34c sec 95 (claude-main): alternative RES trip sequences on v37k3ec, closed loop (exc=1, rfix, aggcl, cl=1), stages forced
+# S34c sec 96 (claude-main): alternative RES trip sequences on v37k3ec, closed loop (exc=1, rfix, aggcl, cl=1), stages forced
 # with at<q>.<aggregate>=r (diagnostic forcing; the physical mechanism is derived afterwards). Dumps dumps/s34xq_<name>_*.npz.
 cd "$(dirname "$0")"
 export PSCAD_RUNS='C:\PSCAD_work\claude-main\v2_runs' PSCAD_WORK='C:\PSCAD_work\claude-main' SCO_P0TOL=0.06 SCO_LF=catsplit_lf_ls25.json

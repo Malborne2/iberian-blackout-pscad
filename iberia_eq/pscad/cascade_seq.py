@@ -1,4 +1,4 @@
-r"""RES trip sequence r 76-80: report vs PSCAD records (RUNLOG S34c sec 95, agent claude-main; work by a subagent).
+r"""RES trip sequence r 76-80: report vs PSCAD records (RUNLOG S34c sec 96, agent claude-main; work by a subagent).
 
 usage: python iberia_eq/pscad/cascade_seq.py <run> [<run> ...] [--dumps dumps/<pre>_<var>.npz ...] [--fig figs_s34/<name>.png]
 Report: [FR] Table 3-1 generation rows (logs_s33/fr_table3-1_rows.txt, parsed as fig37_tally.py), accumulated from r 76.0,

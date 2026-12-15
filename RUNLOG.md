@@ -19979,7 +19979,7 @@ Catalonia-split case (since S31 sec 116).
     settled offline: Efd (RT_4) and VA are not recorded.
   - Proposal for the next rebuild: add AC1C output channels. No dip lever yet.
 
-### 95. RES trip sequence r 76-80: report vs model, and offline alternative sequences on v37k3ec (2026-12-15 ~10:30, agent: claude-main; work by a subagent of this session)
+### 96. RES trip sequence r 76-80: report vs model, and offline alternative sequences on v37k3ec (2026-12-15 ~10:30, agent: claude-main; work by a subagent of this session)
 - New cascade_seq.py (report Table 3-1 / 3-3 / Fig 3-7a / Fig 4-90 vs record RES losses by group, Madrid and 400 kV max; offline
   dumps overlaid) and cascade_seq_screen.sh. Figures: figs_s34/cascade_seq_records.png, figs_s34/cascade_seq_variants.png. Log:
   logs_s34/cascade_seq_records.txt.
