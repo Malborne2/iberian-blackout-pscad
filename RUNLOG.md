@@ -20030,3 +20030,24 @@ Catalonia-split case (since S31 sec 116).
     test running in v38v).
   - A value-only fallback (snapshot, agg3 dV / Tt LIVE in the stage-C spec) would be agg3 +3 to 4 kV or Tt3 0.5 -> 1.0 s. It is not
     proposed until the v38v pre-event level is known.
+
+### 97. v38g (v37 + Granada node, Granada emergent, no krt): pre-event Carmona fixed; v38v dropped (2026-12-15 ~10:50, agent: claude-main)
+- Chain: v38 cold A -> v38k3fb1 (r 0-55) -> v38g0300 B2 (Granada Vt1 1.0300 on GRA_TS, trip r 57.27, report 57.22) -> v38gk3f
+  forced path -> relay_report_thr (rrt_v38gk3f.txt) -> emergent v38gk3ec (jobs_s34c97.txt).
+  - The first CG run failed at its last step: --base v38gk3f has no r 76 snapshot; the base is v38g0300.
+- Score (logs_s34/score_v38_vs.txt; figs_s34/score_v38_vs.png), c4t / v37 / v38g:
+  - Carmona r 0-78.8 mean error: 0.99 / 3.78 / **1.37 kV**.
+  - Dip windows a / b / c: 3.9 / 9.7 / 42.7; 5.8 / 21.3 / 35.8; 4.2 / 18.0 / 34.8 kV.
+  - f<49.5 / 49 / 48: 0.13 / 0.66 / 0.81; 0.02 / 0.22 / 0.13; 0.02 / 0.22 / 0.15 s. France separation: 0.73 / 0.21 / 0.20 s.
+  - Exchange RMS: 1.91 / 1.07 / 1.26 GW. Loss excess r 79 / 80: 1.39 / 1.68; 2.01 / 2.45; 1.71 / 3.04 GW.
+  - BRKFR 81.60 (report 81.40).
+- **The Granada node, not the CE voltage, fixes the pre-event offset:**
+  - Carmona vs Fig 1-8 at r 2 / 20 / 40: v37 +3.8 / +4.1 / +3.3; v38 +2.0 / +1.8 / +1.4 kV. The France hub is the same
+    (392.1 vs 392.5).
+  - The GRA-SE split and its charging move the southern voltage profile.
+- **v38v (CE V0 x 0.99):**
+  - France hub -2.5 kV (390.0), but Carmona at r 2 +2.3 kV (v38 +2.0): no gain at Carmona. The CE-voltage lever is rejected.
+  - Its Granada (dv 13.9 on the stage-A reference) tripped at r 48.08; run_guard stopped it.
+- **Status:** v38g beats v37 on pre-event voltage and the dip, keeps v37's frequency / separation and has Granada emergent.
+  - It still loses to c4t on the dip window (18.0 vs 9.7 kV) and the loss excess at r 80.
+  - Owner decides the best run. Candidate figures sent (overlay_v38gk3ec_z, overlay_v26c4tc_z, scorecard).
