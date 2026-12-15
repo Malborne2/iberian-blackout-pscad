@@ -19883,3 +19883,36 @@ Catalonia-split case (since S31 sec 116).
 - **Frequency over-response, still open:** with the trips forced to PSCAD's times and the protections closed (cl=1), the dip is
   +5.3 kV (PSCAD +6.9) and f<49.5 is -0.94 s (-0.86), but f<49 is -1.33 s (PSCAD -0.19).
   - The error is in the post-slip frequency response. Next suspects: frmod (CE / tie coupling) and RES output recovery.
+
+### 93. Fixed exciter in closed loop: d-axis current sign fixed; Kiq pairs pass, PSS-off pairs fail on f<49 (2026-12-15 ~08:00, agent: claude-main; work by a subagent of this session)
+- **Second bug: the d-axis current.** fullnet_swing computed dId for the exc flux equation from the Xq geometry (exc_chain.eq_ifd).
+  - With Xq 1.86 the q-axis angle swung with P, so dId came out with the wrong sign: G8 dQ +0.15 with dId -0.13.
+  - The result was a positive flux feedback: the field current fell while E' rose.
+  - Now Id is taken against the model's own EMF direction, Re(I j conj(E)/|E|).
+  - Open loop PSS-off from r 76.1 (s34x20_ol): G6 terminal dV +0.012 vs PSCAD +0.007-0.013. Bus V deltas at r 77-78 within about 1 kV of
+    PSCAD B - A; the model is about 1 kV high at r 77.0 in the south (WAN, BAD).
+- **Closed-loop pairs** (relay=1, rfix=1, rfixtol 0.3, aggcl=1; exc_validate.py; figs_s34/exc_val_x20_*.png, exc_val_v37_*.png).
+  Each row gives model delta / PSCAD delta.
+
+  | pair | Madrid min | f<49.5 | f<49 | verdict |
+  |---|---|---|---|---|
+  | v36 Kiq 0 (gq0c), cl=1 | -2.9 / -0.3 kV | +0.02 / -0.11 | +0.07 / -0.02 | pass (f) |
+  | v36 PSS off (gqpc) | +11.1 / +6.9 kV | -1.24 / -0.86 | -2.21 / -0.19 | fail (f<49) |
+  | v36 PSS off, cl=1 | +56 / +6.9 kV | -1.29 / -0.86 | -2.15 / -0.19 | fail |
+  | v37 Kiq 0 (v37q0c) | +0.4 / +1.5 kV | +0.04 / +0.09 | +0.16 / +0.15 | pass |
+  | v37 PSS off (v37pqc) | +26.7 / +9.1 kV | -1.11 / -1.00 | -1.34 / -0.74 | sign ok, f<49 0.6 s off: fail |
+  | v37 agg stage-2 share 0.385 (v37b7c, AGG_SPECS case:v37b7, as=1) | +6.0 / -0.2 kV | -0.60 / -0.50 | -0.83 / +0.31 | fail (f<49) |
+
+  - The v37 closed-loop base (keys catls=0.25, ptdg=1073, ccl=165; env SCO_LF=catsplit_lf_ls25.json, SCO_P0TOL=0.06): named relays
+    within 0.01 s of the record (Malaga +0.09 s).
+- **Readings:**
+  - The excitation and Q-hold responses are right: the Kiq pairs pass on both networks, and the PSS-off dip sign is right.
+  - What fails is the size of the cascade advance when the voltage rises before the cascade. On v36 PSS off, the model trips Cadiz
+    77.59 (PSCAD 78.66), Caceres 77.75 (78.19), BadajozTS3 77.29 (78.16) and A1_WAN stage 3 78.34 (80.87). The model's south is about
+    1-2 kV high against PSCAD at r 77-78 (WAN +2.6 vs +0.2 kV at r 78), and these relays sit within 0.1-1 % of their thresholds.
+  - With trips forced to PSCAD's times (s34x17 trBc / trBl), f<49 is still 1.3-1.7 s early. The model's first export swing after the
+    earlier slip is larger and faster: 3.6 GW with a 0.35 s half period, against PSCAD's 2.3 GW and 0.7 s. So the remaining frequency
+    error is in the Iberia-CE swing response, not in the protections: cl=1 / lfsh=1 do not fix it.
+- **Not adopted:** excka (diagnostic only). No dip lever recommended.
+- **Next:** (i) the WAN / BAD-area 1-2 kV excess (network X near Huelva / Badajoz, or the RES Q response at the model voltage, resp);
+  (ii) the swing period and amplitude after an earlier slip (CE inertia hw / he, xew, D, against the PSCAD pairs).

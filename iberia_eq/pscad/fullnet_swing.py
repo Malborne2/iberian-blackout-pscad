@@ -441,15 +441,16 @@ def sim(var):
         V = np.linalg.solve(Ya, inj); Vb = lambda nm: V[idx(nm)]
         vmod = {nm: V[idx(nm)] for nm in BI}
         if EXST is not None or EXM:                              # S34c sec 77: exc=1 -- terminal V, current (own base), speed per unit
-            st_ = {i_: (V[idx(b_)], y_ * (E_ - V[idx(b_)]) * SB / sb[i_], w[i_]) for i_, (b_, y_, E_) in ys.items() if i_ in EXCP}
+            st_ = {i_: (V[idx(b_)], y_ * (E_ - V[idx(b_)]) * SB / sb[i_], w[i_], E_) for i_, (b_, y_, E_) in ys.items() if i_ in EXCP}
             if EXST is not None: EXST[kk] = st_
             ref_ = EXREF.get(kk, {}) if EXM else {}
-            for i_, (vt_, it_, w_) in st_.items():
-                if i_ not in ref_ or i_ not in EXM: continue
-                vr_, ir_, wr_ = ref_[i_]; P_ = EXCP[i_]; sv_ = vt_ * np.conj(it_); sr_ = vr_ * np.conj(ir_)
+            idE_ = lambda I_, E_: (I_ * 1j * np.conj(E_) / abs(E_)).real   # S34c sec 93: d-axis current against the model's own EMF
+            for i_, (vt_, it_, w_, ev_) in st_.items():                # (the Xq geometry of eq_ifd swung with P and gave dId of the
+                if i_ not in ref_ or i_ not in EXM: continue            # wrong sign: dQ +0.15 with dId -0.13, a positive flux feedback)
+                vr_, ir_, wr_, er_ = ref_[i_]; P_ = EXCP[i_]; sv_ = vt_ * np.conj(it_); sr_ = vr_ * np.conj(ir_)
                 EXD[i_] = EXM[i_].step(kk, S.r[kk + 1] - S.r[kk], abs(vt_) - abs(vr_),
                                        XC.vc_of(P_, abs(vt_), sv_.real, sv_.imag) - XC.vc_of(P_, abs(vr_), sr_.real, sr_.imag),
-                                       sv_.imag - sr_.imag, w_ - wr_, XC.eq_ifd(P_, vt_, it_)[2] - XC.eq_ifd(P_, vr_, ir_)[2], None)
+                                       sv_.imag - sr_.imag, w_ - wr_, idE_(it_, ev_) - idE_(ir_, er_), None)
             if DUMP is not None and EXM and (kk - k0) % 10 == 0:
                 for i_ in EXM:
                     nm_ = XC.NAME.get(EXCP[i_]["P0"], "u").replace("/", "") + "_" + i_[9:-1]
