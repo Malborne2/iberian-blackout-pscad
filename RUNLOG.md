@@ -19916,3 +19916,36 @@ Catalonia-split case (since S31 sec 116).
 - **Not adopted:** excka (diagnostic only). No dip lever recommended.
 - **Next:** (i) the WAN / BAD-area 1-2 kV excess (network X near Huelva / Badajoz, or the RES Q response at the model voltage, resp);
   (ii) the swing period and amplitude after an earlier slip (CE inertia hw / he, xew, D, against the PSCAD pairs).
+
+### 94. Swing after an earlier slip: the record-locked EMFs were the cause; south over-voltage traced to the CCGT excitation response (2026-12-15 ~09:00, agent: claude-main; work by a subagent of this session)
+- **(2) Post-slip swing / f<49:** tested on the PSS-off pair with every trip forced to PSCAD B's times (keys rt. / at.,
+  closed-loop protections cl=1; dumps s34x22_*; reference s34x17_clb). Each row gives model / PSCAD (B - A).
+
+  | variant | dip time | f<49.5 | f<49 | f<48.5 | Madrid min |
+  |---|---|---|---|---|---|
+  | trips only (EMFs replayed from A) | +0.06 / -0.73 | -0.99 / -0.86 | -1.43 / -0.19 | -0.49 / -0.38 | +9.6 / +6.9 |
+  | + exc=1 (every unit's AVR / flux answers its own deviation) | -0.69 / -0.73 | -0.98 / -0.86 | -0.63 / -0.19 | -0.66 / -0.38 | +15.8 / +6.9 |
+  | + cegov=15 (CE primary response modelled) | +0.06 | -0.98 | -1.38 | -0.46 | +9.3 |
+  | + ldz=1 (constant-Z loads) | identical to trips only | | | | |
+  | + efix=1 (EMFs held) | -1.07 | -1.29 | -1.18 | -1.42 | +75.6 (unphysical) |
+
+  - **Root cause:** the replayed EMF magnitudes |E|(t) are locked to record A's timeline. When the variant slips earlier, the units'
+    flux response to the slip (E3-CAT, G2 / G3 and the embedded units fall with the slip) still comes at A's time, so the swing is
+    wrong.
+  - With exc=1 every unit's EMF follows its own deviations, and the dip / slip timing lands on PSCAD (-0.69 vs -0.73 s).
+  - The CE parameters were left as validated (not refitted). The load model and the CE governors are not the cause.
+  - Residual f<49 error: 0.44 s. Replay floor for comparison: the plain replay of B against its own record is -0.45 s at f<49;
+    of A, -0.26 s.
+  - **Rule:** every lever or retiming variant runs with exc=1 (no lever = exact replay).
+- **(1) South over-voltage before the cascade (PSS off):** the reference changes match PSCAD exactly.
+  - Mean dDVR over r 76.2-77.4: G6 +0.021 / +0.014 / +0.016 vs model +0.021 / +0.014 / +0.016; G7 and G8 equally close.
+  - The units' EMF response is too large: |E_0.25| change at r 77.0 is G6 +0.028 vs PSCAD +0.018, G7 +0.030 vs +0.021,
+    G8 +0.034 vs +0.013.
+  - That is +1-2 kV at WAN / BAD, against relays that sit within 0.1-1 % of their thresholds.
+  - The exciter output (Efd) and the regulator VA are not recorded, so the AVR saturation that limits PSCAD's response cannot be
+    checked directly.
+  - On the record, |E_0.25| depends almost only on Id (coefficient 0.2-0.29), not on EFD0ch (|coefficient| 0.02-0.04). The
+    transient flux is slow (Td0' 4.3 s), and the field current mostly follows armature reaction.
+  - **Proposal (rebuild, cheap):** add output channels for the AC1C output (RT_4 = Efd) and VA / VR in SyncUnit.f in the overnight
+    rebuild. Then fit the deviation chain against them instead of inferring it.
+- Next: pair (b) with exc=1 + closed relays sits on (1); step 4 (r 77.7-78.3 trip sequence) after that.
