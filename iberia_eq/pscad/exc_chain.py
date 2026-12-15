@@ -98,12 +98,14 @@ class Exciter:
 
 
 class PSS:
-    def __init__(s, P, k=None, lim=0.1):
-        s.K = P["PSSK"] if k is None else k; s.Tw = P["PSSTw"]; s.T = (P["PSST1"], P["PSST2"], P["PSST3"], P["PSST4"]); s.lim = lim
+    def __init__(s, P, k=None, lim=0.1, tw=None, tw2=None):
+        s.K = P["PSSK"] if k is None else k; s.Tw = P["PSSTw"] if tw is None else tw; s.T = (P["PSST1"], P["PSST2"], P["PSST3"], P["PSST4"]); s.lim = lim
+        s.Tw2 = tw2                                              # S34c sec 87: optional second washout (PSS2B-style: a frequency ramp gives 0)
     def init(s, w):
-        s.l = w - 1.0; s.x1 = 0.0; s.x2 = 0.0
+        s.l = w - 1.0; s.x1 = 0.0; s.x2 = 0.0; s.l2 = 0.0
     def step(s, w, dt):
         psu = w - 1.0; s.l += dt * (psu - s.l) / s.Tw; y = psu - s.l
+        if s.Tw2: s.l2 += dt * (y - s.l2) / s.Tw2; y = y - s.l2
         T1, T2, T3, T4 = s.T
         p1 = s.x1 + T1 / T2 * (y - s.x1); s.x1 += dt * (y - s.x1) / T2
         p2 = s.x2 + T3 / T4 * (p1 - s.x2); s.x2 += dt * (p1 - s.x2) / T4
@@ -171,6 +173,13 @@ class DevUnit:
         s.pssb = lever(var, "pssb", p0); s.qfz = lever(var, "qfz", p0); s.kuel = lever(var, "kuel", p0)
         s.kam = lever(var, "ka", p0, 1.0); s.vrmax = lever(var, "vrmax", p0, AC1C["VRMAX"]); s.efdmax = lever(var, "efdmax", p0)
         s.dvri = S["dvri"][k0 - 1]; s.ps2d = PSS(dict(P, PSSK=1.0), lim=1e9); s.ps2d.init(1.0)
+        # S34c sec 87: PSS input-filter levers (rebuild changes): pssw = washout Tw [s] (built 10), pssw2 = second washout [s] (ramp
+        # tracking); psslo = lower output limit magnitude (asymmetric: VSS in [-psslo, pssl]). The changed filter runs on the record's
+        # speed from the record start (its state at k0 is the rebuilt unit's), then on record speed + the variant's dw.
+        s.pssw = lever(var, "pssw", p0); s.pssw2 = lever(var, "pssw2", p0); s.psslo = lever(var, "psslo", p0); s.pf = None
+        if s.pssw is not None or s.pssw2 is not None:
+            s.pf = PSS(dict(P, PSSK=1.0), lim=1e9, tw=s.pssw, tw2=s.pssw2); s.pf.init(S["w"][0])
+            for k_ in range(1, k0): s.pf.step(S["w"][k_], t[k_] - t[k_ - 1])
         s.va = 0.0; s.ll = 0.0; s.dve = 0.0; s.xf = 0.0; s.dep = 0.0; s.dE = 0.0; s.log = {}
     def step(s, k, dt, dv, dvc, dq, dw, did, v_mod):
         P, S = s.P, s.S; on = s.t[k] >= s.tlev; dt = s.t[k] - s.t[k - 1]   # the record's own step (record_signals convention)
@@ -180,8 +189,12 @@ class DevUnit:
         kq = kiqs(P, s.t[k], s.kiq if (on and s.kiq is not None) else None)
         if not (on and s.qfz is not None and v_mod < s.qfz): s.dvri = min(0.15, max(-0.15, s.dvri + dt * kq * qerr))
         ps2 = S["ps2"][k] + s.ps2d.step(1.0 + dw, dt)
+        if s.pf is not None:
+            ps2f = s.pf.step(S["w"][k] + dw, dt)
+            if on: ps2 = ps2f
         K = s.pssk if (on and s.pssk is not None) else P["PSSK"]; L = s.pssl if on else 0.1
-        vss = 0.0 if (on and s.pssb is not None and v_mod < s.pssb) else min(L, max(-L, K * ps2))
+        Llo = s.psslo if (on and s.psslo is not None) else L
+        vss = 0.0 if (on and s.pssb is not None and v_mod < s.pssb) else min(L, max(-Llo, K * ps2))
         ue = uels(P, S["qout"][k] + dq, (s.kuel * P["Kuel"]) if (on and s.kuel is not None) else None)
         dref = (s.dvri + vss + ue) - (S["dvri"][k] + S["vss"][k] + S["uels"][k])
         # (2) AC1C deviation: VR = VR_rec (x KA ratio) + KA lag(lead-lag(dref - dVC - dVF)), clipped on the absolute value

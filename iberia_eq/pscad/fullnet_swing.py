@@ -138,6 +138,13 @@ def relay_params(n):
                 for k in P:
                     if abs(P[k]["Sb"] - float(sb_)) < 0.01: P[k][f_] = float(x_)
     return P
+RLOG = {}                                                        # S34c sec 86: the relay logic's own trip time on the recorded VDF (record start on)
+for ri_, rnm_, rb_, rS_ in S.resmap():
+    if rnm_ in RPAR and (ri_ + ":VDF") in S.c:
+        P_ = RPAR[rnm_]; vd_ = S.c[ri_ + ":VDF"]; vm_ = float(vd_[0]); tm_ = 0.0
+        for k_ in range(1, len(S.r)):
+            d_ = S.r[k_] - S.r[k_ - 1]; vm_ += (vd_[k_] - vm_) * min(1.0, d_ / max(P_["Trel"], d_)); tm_ = tm_ + d_ if vm_ > P_["Vt1"] else 0.0
+            if tm_ >= P_["Tt1"] - 1e-9: RLOG[rnm_] = float(S.r[k_]); break
 RTRIP = {}
 # S33 sec 6 (claude-mac): closed-loop zone aggregates (key aggcl=1; as=n picks the n-th spec of env AGG_SPECS, ';'-separated; a spec is
 # either "case:<build folder>" (that case's Main.f values: Vt1-3 / Tt1-3 / Share1-3) or "agg1=dV:share:Tt agg2=dV:share:Tt agg3=dV:Tt"
@@ -190,9 +197,12 @@ AVRK = {660.0: "avrg1", 1045.0: "avrg2", 1692.0: "avrg3", 570.0: "avrg4", 290.0:
 # gain), pssl (PSS output limit, built 0.1), pssb (PSS output 0 while V_term < pssb pu), qfz (Q-hold integrator frozen while
 # V_term < qfz pu), kuel (UEL gain multiplier), ka (KA multiplier), vrmax (exciter VRMAX, built 6.03), efdmax (EFD cap);
 # exct0 (r: levers act from this time; default the window start). exc=1 alone reproduces the plain replay exactly.
+# S34c sec 87: + pssw (PSS washout Tw, built 10 s), pssw2 (second washout, ramp tracking), psslo (lower PSS limit magnitude).
+# Closed-loop relays for lever screens: relay=1,rfix=1 (+aggcl=1) with env RELAY_BASE = the plain replay dump of the same window
+# (rfix: relays whose recorded trip precedes their own logic on the recorded VDF -- forced / report-timed -- keep the recorded time).
 import exc_chain as XC
 EXCP = None; EXCS = {}
-EXK = ("kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "ka.", "vrmax.", "efdmax.")
+EXK = ("kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "ka.", "vrmax.", "efdmax.", "pssw.", "pssw2.", "psslo.")   # sec 87: + PSS filter / asymmetric limit
 def isexc(k_): return k_ in ("exc", "exct0") or k_.startswith(EXK)
 def exc_prep():
     global EXCP
@@ -256,6 +266,10 @@ def sim(var):
         st_["vmf"] = vm_
     for k_, st_ in rst.items():                                  # S33 sec 6: a relay the record has tripped before the start stays tripped
         if RTREC.get(k_) is not None and RTREC[k_] <= S.r[k0]: st_["trip"] = RTREC[k_]   # (else the model re-tripped it later)
+        if var.get("rfix") and RTREC.get(k_) is not None and st_["trip"] is None and RLOG.get(k_, np.inf) - RTREC[k_] > var.get("rfixtol", 0.05):
+            st_["trip"] = RTREC[k_]                              # S34c sec 86: a relay whose recorded trip comes earlier than its own logic on
+            # the recorded VDF gives (a forced / report-timed trip, e.g. R2 Badajoz4a 76.44 vs logic 76.89, R6 Sevilla 77.78 vs 78.97 on
+            # v36gu10c) keeps its recorded time; without this the closed loop never tripped R2 and the whole cascade stalled (RUNLOG S34c sec 86)
     LOSS3.clear(); last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     # S32 sec 28 (claude-mac): lfsh 1 = LFDD follows the MODEL frequency: M_ES / M_PT taken at the record time where the record's
     # running-minimum Iberian median frequency first reaches the model's (load shedding is frequency-triggered, so a variant that
@@ -338,14 +352,18 @@ def sim(var):
                     kh = min(max(int(np.searchsorted(S.r, t_ + sh_)), 0), len(S.r) - 1)
                     if RBASE is not None and ("mod_" + b) in RBASE.files:   # counterfactual delta on the record (model bias cancels)
                         vdf = (abs(S.ph(S.NB.get(b, b.replace("-", "_")), t_)) + abs(vmod[b]) - np.interp(t_, RBASE["t"], RBASE["mod_" + b]) / VB
-                               + S.ch(ri + ":VDF", kh) - abs(S.ph(S.NB.get(b, b.replace("-", "_")), S.r[kh])))
-                    else: vdf = abs(vmod[b]) + S.ch(ri + ":VDF", kh) - abs(S.ph(S.NB.get(b, b.replace("-", "_")), S.r[kh]))
+                               + (S.c[ri + ":VDF"][kh] if var.get("rfix") else S.ch(ri + ":VDF", kh)) - abs(S.ph(S.NB.get(b, b.replace("-", "_")), S.r[kh])))
+                    else: vdf = abs(vmod[b]) + (S.c[ri + ":VDF"][kh] if var.get("rfix") else S.ch(ri + ":VDF", kh)) - abs(S.ph(S.NB.get(b, b.replace("-", "_")), S.r[kh]))
+                    # S34c sec 86: rfix uses the raw 1 ms VDF as the PSCAD relay does (the 20-sample mean cost R11 Cuenca's 0.1 mV margin)
                     dtr = S.r[kk + 1] - S.r[kk]; P_ = RP[rnm]
                     if os.environ.get("RELAY_DEBUG") and (kk - k0) in (1, 2, 50, 99):
                         print(f"  dbg {t_:.3f} {rnm:14s} bus {b:10s} |Vmod| {abs(vmod[b]):.4f} |Vrec| {abs(S.ph(S.NB.get(b, b.replace('-', '_')), S.r[kh])):.4f} "
                               f"VDFrec {S.ch(ri + ':VDF', kh):.4f} VMFrec {S.ch(ri + ':VMF', kh) if (ri + ':VMF') in S.c else float('nan'):.4f} Vt1 {P_['Vt1']:.4f}")
                     st_["vmf"] = vdf if st_["vmf"] is None else st_["vmf"] + (vdf - st_["vmf"]) * dtr / max(P_["Trel"], dtr)
                     st_["tm"] = st_["tm"] + dtr if st_["vmf"] > P_["Vt1"] else 0.0
+                    if os.environ.get("RELAY_DEBUG2") == rnm and (kk - k0) % 20 == 0:   # S34c sec 86: one plant's closed-loop relay trace
+                        print(f"  rdbg {t_:.3f} {rnm} sh {sh_:+.3f} kh-r {S.r[kh]:.3f} vdf {vdf:.4f} VDFrec(kh) {S.ch(ri + ':VDF', kh):.4f} "
+                              f"Vmod {abs(vmod[b]):.4f} vmf {st_['vmf']:.4f} tm {st_['tm']:.3f} Vt1 {P_['Vt1']:.4f}")
                     if st_["tm"] >= P_["Tt1"] - 1e-9: st_["trip"] = t_
             if var.get("bfrz") and rnm in BURST and S.r[kk] > var["bfrz"]: sh_ = var["bfrz"] - S.r[kk]   # burst plants frozen at r bfrz
             rr_ += (Vm[b] * np.conj(I)).real * SB
@@ -363,9 +381,13 @@ def sim(var):
             if rnm in ast_ and vmod:                                 # S33 sec 6: closed-loop zone aggregate
                 st_ = ast_[rnm]; P_ = AP[rnm]; t_ = S.r[kk]; dtr = S.r[kk + 1] - S.r[kk]; bn_ = S.NB.get(b, b.replace("-", "_"))
                 if RBASE is not None and ("mod_" + b) in RBASE.files:
-                    vdf = abs(vmod[b]) - np.interp(t_, RBASE["t"], RBASE["mod_" + b]) / VB + S.ch(ri + ":VDF", kk)
-                else: vdf = abs(vmod[b]) + S.ch(ri + ":VDF", kk) - abs(S.ph(bn_, t_))
+                    vdf = abs(vmod[b]) - np.interp(t_, RBASE["t"], RBASE["mod_" + b]) / VB + (S.c[ri + ":VDF"][kk] if var.get("rfix") else S.ch(ri + ":VDF", kk))
+                else: vdf = abs(vmod[b]) + (S.c[ri + ":VDF"][kk] if var.get("rfix") else S.ch(ri + ":VDF", kk)) - abs(S.ph(bn_, t_))   # sec 87: raw VDF under rfix (the
+                # 20-sample mean hid the 1 ms dips that reset the PSCAD stage timers: A3_CAC stage 3 at 77.17 instead of the recorded 78.30)
                 st_["vmf"] = vdf if st_["vmf"] is None else st_["vmf"] + (vdf - st_["vmf"]) * dtr / max(P_["Trel"], dtr)
+                if os.environ.get("AGG_DEBUG") == rnm and (kk - k0) % 50 == 0:   # S34c sec 87: one aggregate's closed-loop trace
+                    print(f"  adbg {t_:.3f} {rnm} vdf {vdf:.4f} VDFrec {S.ch(ri + ':VDF', kk):.4f} Vmod {abs(vmod[b]):.4f} Vrec {abs(S.ph(bn_, t_)):.4f} "
+                          f"Vbase {np.interp(t_, RBASE['t'], RBASE['mod_' + b]) / VB if RBASE is not None else float('nan'):.4f} tm {st_['tm']} Vt {P_['Vt']}")
                 for q_, x_ in enumerate((st_["vmf"], vdf, vdf)):
                     if st_["tr"][q_] is None:
                         st_["tm"][q_] = st_["tm"][q_] + dtr if x_ > P_["Vt"][q_] else 0.0

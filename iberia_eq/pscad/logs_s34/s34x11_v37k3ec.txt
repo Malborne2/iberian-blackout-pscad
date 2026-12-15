@@ -1,0 +1,6 @@
+26 synchronous units: G4 N thermal term(570), ?(1520), ?(760), CEW(-795), G8 PT conventional term(600), CEE(0), G5 N hydro term(290), ?(760), PS-PT(-381), PS-PT(-450), PS-PT(-438), PS-PT(-470), PS-PT(-359), PS-CYL(-1049), G2 Cat nuclear A term(1045), G3 Cat nuclear B term(1692), ?(535), G1 Almaraz II term(660), PS-ARA(-1017), G7 E CCGT term(330), ?(535), ?(621), ?(1035), ?(414), G6 SW CCGT term(320), Morocco term(4033.4)
+rshift table (record trip - report) [s]: Badajoz4a +0.01 Badajoz4b +0.01 Badajoz5b1 -0.00 BadajozTS3 -0.08 Segovia -0.85 Caceres -0.04 Sevilla +0.01 Cuenca -0.11 Malaga +0.01 Cadiz +0.00
+Traceback (most recent call last):
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\fullnet_swing.py", line 585, in <module>
+    E3 = next(i for i, b in UB.items() if b == "CAT"); G1 = next(i for i, b in UB.items() if b == "G1 Almaraz II term")
+StopIteration

@@ -19793,3 +19793,51 @@ Catalonia-split case (since S31 sec 116).
   - Launches staggered 60 s; max 6 solvers.
 - **Lesson:** a job file prepared by a subagent was not checked line by line before launch. From now on, grep every new job file
   for test-only options (--b-end, --a-only, --generate-only) before launching.
+
+### 90. Closed-loop relays / aggregates for the offline exc model; PSS-off pair re-checked end to end (2026-12-15, agent: claude-main; work by a subagent of this session)
+- **Why relay=1 never tripped from r 76.1 (sec 85):** R2 Badajoz4a (76.44) and R6 Sevilla (77.78) are forced / report-timed in the
+  stage-C record. Their own logic on the recorded VDF trips them at 76.89 / 78.97 (new relay_check.py). In the closed loop R2
+  never tripped, its 646 MVA kept absorbing Q, BAD-TS stayed ~9 kV low, and nothing downstream tripped.
+  - A second cause: the relay and aggregate timers saw the 20-sample mean of VDF. PSCAD's timers see the raw 1 ms VDF, whose dips
+    reset them. R11 Cuenca (margin 0.1 mV) went 77.70 -> 78.90; A3_CAC stage 3 went 78.30 -> 77.17.
+- **Fix (new fullnet_swing keys; defaults unchanged):**
+  - rfix=1: a named relay whose recorded trip precedes its own logic time by > rfixtol (default 0.05 s; use 0.3) keeps the
+    recorded time. Relay and aggregate timers use the raw VDF.
+  - Env SCO_P0TOL (slip_centre_op identity tolerance, default 0.03).
+  - exc_chain PSS levers for step 2: pssw (washout Tw), pssw2 (second washout = ramp tracking), psslo (lower VSS limit only).
+- **Base check:** v36gu10c, relay=1,rfix=1,rfixtol=0.3,aggcl=1 from r 76.1, RELAY_BASE = dumps/s34x4_pss0_base.npz.
+  - All 10 named relays within 0.02 s of the record, except Malaga 78.95 vs 78.85.
+  - All aggregate stage trips within 0.03 s.
+  - Command:
+    `RELAY_BASE=dumps/s34x4_pss0_base.npz FULLNET_DUMP=dumps/s34x13_rfa3 python iberia_eq\pscad\fullnet_swing.py v36gu10c --from 76.1 --to 83.0 --quiet --var "rfa3:relay=1,rfix=1,rfixtol=0.3,aggcl=1"`
+- **Pair (b), PSS off (kiq.T=0, pssk.P=0, pssk.1692=0) vs PSCAD v36gqpc** (s34x13_pssra3; exc_validate.py, figs_s34/exc_val_cl_pssra3.png):
+
+  | | model | PSCAD |
+  |---|---|---|
+  | Malaga | 77.58 | 77.59 |
+  | Segovia | 77.00 | 77.01 |
+  | Badajoz5b1 | 77.46 | 77.47 |
+  | Cuenca | 77.69 | 77.72 |
+  | A3_CAC stage 3 / stage 2 | 77.17 / 78.61 | 77.18 / 78.63 |
+  | A4 | 78.30 | 78.31 |
+  | A8 | 78.29 | 78.31 |
+  | Caceres | 78.05 | 78.19 |
+  | Cadiz | 78.53 | 78.66 |
+  | BadajozTS3 | 77.29 | 78.16 |
+  | A2_BAD stage 3 | 77.23 | 78.29 |
+  | A5_GRA | 78.40 | 78.84 |
+  | CE slip / dip shift | -0.83 s | about -0.73 s |
+  | Madrid minimum change | -8 kV | +7 kV |
+  | f<49.5 / f<49 shift | -1.24 / -1.91 s | -0.86 / -0.19 s |
+
+  - The model reproduces most of the earlier trips and the earlier slip. It over-reacts in the Badajoz area (BAD voltage rise
+    +1.9 vs +0.7 kV at r 77), so the cascade is too strong: the dip is deeper and the frequency falls too fast.
+- **Pair (a), Kiq 0 vs v36gq0c** (s34x13_kiqra3):
+  - Cuenca moves to 78.90, as in PSCAD (78.95); the other trips within 0.06 s.
+  - Dip -6 vs -0.3 kV; f<48.5 +0.66 vs -0.08 s.
+- **Verdict:** usable for lever direction and trip timing; not yet for dip depth. The open item is the Badajoz-area sensitivity.
+- **v37 records:** fullnet_swing cannot replay them yet.
+  - The v37 network does not match the slip_centre_op base net, so the embedded units are not identified (catsplit_lf.json
+    angles) and the run stops at UB lookup.
+  - The v37pqc / v37q0c / v37b7c pairs are therefore not validated offline.
+- **Step 2 screen** (exc_screen_cl_s34.sh; pssw2 / pssw / psslo / rres / vfmin / emof, closed loop): results in the next section.
