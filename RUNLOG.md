@@ -19978,3 +19978,55 @@ Catalonia-split case (since S31 sec 116).
   - The southern over-voltage with the PSS off is the G6-G8 EMF response (+0.028-0.034 vs PSCAD +0.013-0.021). It cannot be
     settled offline: Efd (RT_4) and VA are not recorded.
   - Proposal for the next rebuild: add AC1C output channels. No dip lever yet.
+
+### 95. RES trip sequence r 76-80: report vs model, and offline alternative sequences on v37k3ec (2026-12-15 ~10:30, agent: claude-main; work by a subagent of this session)
+- New cascade_seq.py (report Table 3-1 / 3-3 / Fig 3-7a / Fig 4-90 vs record RES losses by group, Madrid and 400 kV max; offline
+  dumps overlaid) and cascade_seq_screen.sh. Figures: figs_s34/cascade_seq_records.png, figs_s34/cascade_seq_variants.png. Log:
+  logs_s34/cascade_seq_records.txt.
+- **Report:** generation lost since r 76 (Fig 3-7a) is 729 MW at r 77.0, 1.66 GW at 78.0, 2.85 GW at 79.0, 3.83 GW at 79.5 and
+  3.88 GW at 80.0.
+  - Table 3-3 named plants: 2.64 GW by 79.0.
+  - Other Table 3-1 generation: ~0 before 79.0, 1.19 GW at 79.0-79.5.
+  - The 400 kV maximum is 432-447 kV; La Cereal stays 440-443 kV until 79.6, then 420 kV at 80.43.
+- **Model records** (RES lost since 76, named / aggregates):
+
+  | | 78.5 | 79.0 | 80.0 | 80.3 |
+  |---|---|---|---|---|
+  | v37k3ec | 1.58 / 1.70 GW | 4.60 total | 6.04 | 6.72 |
+  | v26c4tc | 1.71 / 1.37 GW | 3.80 total | 5.24 | 7.37 |
+
+  - Named plants: on the report to within 0.1-0.3 GW.
+  - The excess is the zone aggregates.
+    - v37: A2 / A3 stage 3 at 78.30 and A4 / A8 at 78.83 (about 1.5 GW at 78.3; in the report nothing unnamed comes before 79.0),
+      then A2 / A3 stage 2 at 79.70 (+1.4 GW).
+    - c4t: A3 at 79.61, A2 / A8 at 80.19.
+  - The model's 400 kV maximum is 10-20 kV above Fig 3-7a over r 76-79.6. That is why the voltage-set aggregates trip early.
+- **Offline sequences on v37k3ec**, closed loop from r 76.1 (exc=1, rfix, rfixtol 0.3, aggcl=1, cl=1; v37 keys catls=0.25, ptdg=1073,
+  ccl=165).
+  - The closed-loop base S0 reproduces its record: Madrid min 361 vs 362 kV; f<49.5 80.09 vs 80.21; f<49 80.84 vs 80.81.
+
+  | seq | change | score | Madrid min | f<49.5 / f<49 | CE slip |
+  |---|---|---|---|---|---|
+  | S0 | as closed loop | 9.14 | 361 @ 80.50 | 80.09 / 80.84 | 80.26 |
+  | S1 | aggregate stage 3 (A2, A3, A4, A8) at 79.3 (report: other gen 79.0-79.5) | 10.29 | 379 @ 80.56 | 80.36 / 81.04 | 80.56 |
+  | S2 | stage 2 delayed to 81.5 | 14.50 | 350 | 80.49 / 81.54 | 80.38 |
+  | S3 | S1 + S2 | 17.81 | 378 @ 81.00 | 80.88 / 81.57 | 80.89 |
+  | S5 | stage 3 at 79.0 / 79.4, stage 2 81.5 | 18.90 | 374 | 80.95 / 81.56 | 80.92 |
+  | S4 | no aggregate stage before 81.5 | 18.31 | 413 | 81.61 / 82.04 | 82.25 |
+  | (report) | | | 420 @ 80.43 | 80.24 / 80.62 | ~80.2 |
+
+- **Readings:**
+  - The aggregates' Q absorption holds the voltage down. Their trips raise it: delaying stage 2 deepens the dip (S2, 350 kV).
+  - Fewer or later losses give a shallower dip but a later slip. With no aggregate losses (S4) the dip is 413 kV, but CE only slips
+    at 82.25.
+  - In the model, the dip depth and the slip time move together through the same RES loss. The report has the slip at ~80.2 with
+    3.9 GW lost and a 420 kV dip.
+  - No tested sequence reproduces both. S1, the report-like timing of the unnamed losses, is the closest on voltage (+18 kV) and
+    f<49.5, but f<49 comes 0.4 s late.
+- **Physical mechanism for S1:** none proposed as forcing.
+  - The early stage-3 trips follow from the model's 400 kV level running 10-20 kV above Fig 3-7a. agg3 is set as dV over the
+    pre-event voltage, so a hotter network crosses it sooner.
+  - The root item is the pre-cascade 400 kV level (sec 83: pre-event offset traced to the CE equivalent voltage; CE source-voltage
+    test running in v38v).
+  - A value-only fallback (snapshot, agg3 dV / Tt LIVE in the stage-C spec) would be agg3 +3 to 4 kV or Tt3 0.5 -> 1.0 s. It is not
+    proposed until the v38v pre-event level is known.

@@ -1,0 +1,36 @@
+report: Table 3-1 generation since r 76.0 (named Table 3-3 / rest) and Fig 3-7a (minus r 76.0):
+  r 77.00: named    727  rest      0  Fig 3-7a    729 MW  Vmax 432.5 kV
+  r 77.50: named    750  rest      0  Fig 3-7a    884 MW  Vmax 433.4 kV
+  r 78.00: named   1583  rest      0  Fig 3-7a   1658 MW  Vmax 441.4 kV
+  r 78.50: named   1735  rest      0  Fig 3-7a   1871 MW  Vmax 441.9 kV
+  r 79.00: named   2635  rest     16  Fig 3-7a   2851 MW  Vmax 444.8 kV
+  r 79.50: named   2635  rest   1190  Fig 3-7a   3827 MW  Vmax 446.6 kV
+  r 79.62: named   2635  rest   1190  Fig 3-7a   3834 MW  Vmax 446.2 kV
+  r 80.00: named   2635  rest   1331  Fig 3-7a   3880 MW  Vmax 445.8 kV
+
+v37k3ec: RES lost since r 76.0 [MW] (named / aggregates / other / total), Madrid kV, 400 kV max
+  r 77.00:    693    264      0    957 | MAD 431.7 (PMU 434.6) | Vmax 454.0
+  r 77.50:    849    237      0   1086 | MAD 427.7 (PMU 434.3) | Vmax 448.6
+  r 78.00:   1405    209      0   1614 | MAD 432.9 (PMU 440.1) | Vmax 455.5
+  r 78.50:   1576   1695      0   3272 | MAD 439.7 (PMU 440.6) | Vmax 464.4
+  r 79.00:   2374   2230      0   4603 | MAD 439.0 (PMU 442.4) | Vmax 465.2
+  r 79.50:   2372   2273      0   4645 | MAD 428.1 (PMU 442.2) | Vmax 461.0
+  r 79.62:   2369   2281      0   4649 | MAD 423.7 (PMU 440.7) | Vmax 457.6
+  r 80.00:   2356   3688      0   6044 | MAD 409.3 (PMU 432.9) | Vmax 449.8
+  r 80.30:   2349   4367      0   6716 | MAD 380.4 (PMU 425.1) | Vmax 434.5
+  r 80.60:   2362   4428      0   6790 | MAD 377.8 (PMU 432.3) | Vmax 438.9
+  first loss of half a plant's r 76 output: R2_Badajoz4a 76.44 (454 MW); R3_Badajoz4b 76.82 (136 MW); R5_Segovia 77.08 (119 MW); R4_Badajoz5b1 77.50 (100 MW); R6_Sevilla 77.78 (537 MW); R7_BadajozTS3 78.27 (101 MW); R8_Caceres 78.36 (72 MW); R9_Cadiz 78.67 (151 MW); R11_Cuenca 78.83 (520 MW); R10_Malaga 78.85 (137 MW); A2_BAD 79.70 (1298 MW); A3_CAC 79.70 (1314 MW)
+
+v26c4tc: RES lost since r 76.0 [MW] (named / aggregates / other / total), Madrid kV, 400 kV max
+  r 77.00:    822    147      0    968 | MAD 429.7 (PMU 434.6) | Vmax 446.6
+  r 77.50:    936    171      0   1107 | MAD 430.0 (PMU 434.3) | Vmax 445.2
+  r 78.00:   1557    148      0   1706 | MAD 438.6 (PMU 440.1) | Vmax 455.4
+  r 78.50:   1710   1370      0   3081 | MAD 438.9 (PMU 440.6) | Vmax 456.1
+  r 79.00:   2492   1304      0   3796 | MAD 439.7 (PMU 442.4) | Vmax 458.6
+  r 79.50:   2504   2054      0   4558 | MAD 438.8 (PMU 442.2) | Vmax 464.2
+  r 79.62:   2493   2677      0   5169 | MAD 435.9 (PMU 440.7) | Vmax 461.8
+  r 80.00:   2489   2755      0   5244 | MAD 430.0 (PMU 432.9) | Vmax 459.3
+  r 80.30:   2484   4887      0   7371 | MAD 422.5 (PMU 425.1) | Vmax 453.8
+  r 80.60:   2476   4812      0   7288 | MAD 399.5 (PMU 432.3) | Vmax 439.2
+  first loss of half a plant's r 76 output: R2_Badajoz4a 76.42 (527 MW); R3_Badajoz4b 76.79 (147 MW); R1_Granada 77.13 (-4 MW); R4_Badajoz5b1 77.48 (114 MW); R6_Sevilla 77.74 (581 MW); R5_Segovia 77.90 (110 MW); R7_BadajozTS3 78.31 (106 MW); R8_Caceres 78.35 (66 MW); R9_Cadiz 78.62 (143 MW); R10_Malaga 78.81 (153 MW); R11_Cuenca 78.91 (503 MW); A3_CAC 79.61 (1220 MW); A2_BAD 80.19 (1263 MW); A8_PTS 80.19 (2487 MW)
+figs_s34/cascade_seq_records.png
