@@ -1,0 +1,3 @@
+# S34c sec 89 (claude-main): Granada sweep extension. 1.0280 -> r 55.02, 1.0290 -> r 55.83 (~0.8 s per 0.001 pu); r 57.22 needs ~1.0307.
+G0305 | 1 | - | python iberia_eq/pscad/stage_variant.py --base v38k3f --from b2 --name v38g0305 --cpu {cpu} --set "RES_Plant|Sbase=394.44|Vt1=1.0305"
+G0310 | 1 | - | sleep 90; python iberia_eq/pscad/stage_variant.py --base v38k3f --from b2 --name v38g0310 --cpu {cpu} --set "RES_Plant|Sbase=394.44|Vt1=1.0310"
