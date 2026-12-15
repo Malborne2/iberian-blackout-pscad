@@ -172,6 +172,7 @@ class DevUnit:
         s.kiq = lever(var, "kiq", p0); s.pssk = lever(var, "pssk", p0); s.pssl = lever(var, "pssl", p0, 0.1)
         s.pssb = lever(var, "pssb", p0); s.qfz = lever(var, "qfz", p0); s.kuel = lever(var, "kuel", p0)
         s.kam = lever(var, "ka", p0, 1.0); s.vrmax = lever(var, "vrmax", p0, AC1C["VRMAX"]); s.efdmax = lever(var, "efdmax", p0)
+        s.kfit = var.get("excka", 1.0)                           # S34c sec 92: AVR deviation gain x excka (record fit: KA_eff ~ 0.1 KA)
         s.dvri = S["dvri"][k0 - 1]; s.ps2d = PSS(dict(P, PSSK=1.0), lim=1e9); s.ps2d.init(1.0)
         # S34c sec 87: PSS input-filter levers (rebuild changes): pssw = washout Tw [s] (built 10), pssw2 = second washout [s] (ramp
         # tracking); psslo = lower output limit magnitude (asymmetric: VSS in [-psslo, pssl]). The changed filter runs on the record's
@@ -206,7 +207,7 @@ class DevUnit:
         u = dref - dvc - dvf
         if P["ExTB"] > 0: y = s.ll + P["ExTC"] / P["ExTB"] * (u - s.ll); s.ll += dt * (u - s.ll) / P["ExTB"]
         else: y = u
-        ka = P["KA"] * (s.kam if on else 1.0); s.va += dt * (ka * y - s.va) / max(P["ExTA"], 1e-4)
+        ka = P["KA"] * (s.kam if on else 1.0); s.va += dt * (ka * s.kfit * y - s.va) / max(P["ExTA"], 1e-4)   # kfit: sec 92
         vr0 = S["vr"][k] * (ka / P["KA"])
         vr = min(s.vrmax if on else AC1C["VRMAX"], max(AC1C["VRMIN"], vr0 + s.va))
         vrb = min(AC1C["VRMAX"], max(AC1C["VRMIN"], S["vr"][k]))   # the record's VR estimate, clipped the same way (its noisy
@@ -225,19 +226,37 @@ class DevUnit:
 
 
 def prepare(c, u, P, t):
-    """record_signals + the exciter's inverted base states: VE from EFD0ch (EFD = VE FEX(KC IFD / VE)), VFE, and
-    VR = TE dVE/dt + VFE (20 ms smoothed), and the PSS filter output before gain (ps2)."""
+    """record_signals + the exciter's base states. S34c sec 92 (claude-main): EFD0ch is the FIELD CURRENT in Efd units
+    (Ifd = Xad ifd, the 'EF0' the machine hands the exciter for its initialisation), not the exciter output: from 15 start times
+    on v36gu10c a 0.4 s open-loop AC1C run (KA 80) through the d-axis flux reproduces EFD0ch 2-6x better than AC1C output = EFD0ch,
+    and KA 80 fits best (exc_efd_test.py). Before (sec 85-91) EFD0ch was taken as Efd: the exciter's base VR came from the
+    derivative of a smooth field current, so the regulator never saturated, and every reference change went through the full
+    KA 80 (effective gain ~8x too high: G8 dE' +0.050 vs PSCAD +0.013 at r 77 on the PSS-off pair).
+    Now: IFD = EFD0ch exactly; VE ~ EFD0ch (its slow level, for FEX / saturation); the regulator VA = KA lag(VREF - VC - VF)
+    is emulated on the recorded inputs (VF from VFE; VAMAX / VAMIN windup limits), its start offset set so VA = VFE at the record
+    start; S["vr"] = that unclipped VA (DevUnit clips base and variant the same way: VRMAX / VRMIN). The PSS swings drive this VA
+    into its limits (G6 / G7 / G1 19-38 % of the time), so a removed PSS swing changes VR much less than KA x its size."""
     S = record_signals(c, u, P, t)
     sm = lambda x, n=20: np.convolve(np.pad(x, (n // 2, n - n // 2 - 1), mode="edge"), np.ones(n) / n, mode="valid")
-    ifd = sm(S["ifd"]); efd = S["efd"]; ve = np.empty(len(t))
-    for k in range(len(t)):
-        x = max(efd[k], 1e-3)
-        for _ in range(30): x = efd[k] / max(fex(AC1C["KC"] * ifd[k] / x), 1e-3)
-        ve[k] = x
+    ifd = np.asarray(S["efd"], float); ve = np.maximum(ifd, 1e-3).copy()
+    for _ in range(30): ve = np.maximum(ifd, 1e-3) / np.maximum([fex(AC1C["KC"] * a_ / max(b_, 1e-3)) for a_, b_ in zip(ifd, ve)], 1e-3)
     vfe = ve * (AC1C["KE"] + np.array([se(x) for x in ve])) + AC1C["KD"] * ifd
-    vr = AC1C["TE"] * np.gradient(sm(ve), t) + vfe
-    S.update(ifd=ifd, ve=ve, vfe=vfe, vr=sm(vr), ps2=ps2_of(P, S["w"]), fx=np.clip(efd / np.maximum(ve, 1e-3), 0.0, 1.0))
+    xf = vfe[0]; va = np.empty(len(t)); ll = None; off = None; a_ = vfe[0]
+    for k in range(len(t)):
+        dt = t[k] - t[k - 1] if k else 0.0
+        vf = P["KF"] / P["TF"] * (vfe[k] - xf); xf += dt * (vfe[k] - xf) / P["TF"]
+        if off is None: off = vfe[0] / P["KA"] - (S["vref"][0] - S["vc"][0])
+        u_ = S["vref"][k] - S["vc"][k] + off - vf
+        if P["ExTB"] > 0:
+            ll = u_ if ll is None else ll; y = ll + P["ExTC"] / P["ExTB"] * (u_ - ll); ll += dt * (u_ - ll) / P["ExTB"]
+        else: y = u_
+        a_ = min(AC1C["VAMAX"], max(AC1C["VAMIN"], a_ + dt * (P["KA"] * y - a_) / max(P["ExTA"], 1e-4))); va[k] = a_
+    S.update(ifd=ifd, ve=ve, vfe=vfe, vr=va, ps2=ps2_of(P, S["w"]), fx=np.clip(fex_arr(ifd, ve), 0.0, 1.0),
+             sat=np.mean((va > AC1C["VRMAX"]) | (va < AC1C["VRMIN"])))
     return S
+
+
+def fex_arr(ifd, ve): return np.array([fex(AC1C["KC"] * a_ / max(b_, 1e-3)) for a_, b_ in zip(ifd, ve)])
 
 
 if __name__ == "__main__":

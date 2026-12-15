@@ -19868,3 +19868,18 @@ Catalonia-split case (since S31 sec 116).
   - f<49: 80.61 / 80.81, 80.35 / 80.07, 80.67 / 80.96, 80.89 / 81.12.
 - **Step 2:** only emof=50.2 (embedded-unit over-frequency trip) improves the score (10.73 vs 11.77): frequency crossings
   better, dip unchanged. All PSS-filter levers still trip Malaga ~1.3 s early.
+
+### 92. Exciter emulation root cause: EFD0ch is the field current, not Efd (2026-12-15 ~06:40, agent: claude-main; work by a subagent of this session)
+- exc_efd_test.py (new): 0.4 s open-loop AC1C runs from 15 start times on v36gu10c.
+  - Reading EFD0ch as the field current (Ifd = Xad ifd, the initialisation input the machine hands to the exciter; the real Efd
+    RT_4 is not recorded) gives RMS 0.05-0.14, and KA 80 fits best on every unit.
+  - Reading it as Efd gives RMS 0.39-0.83 and needs KA x 0.125: that was the spurious "effective KA ~10".
+  - The AC1C structure matches the build component (excac_2016_2 TYPE 1).
+- Consequence: the PSS swings (+-0.1 x KA 80) hold the G1 / G6 / G7 regulators at their limits 19-38 % of the time, so removing the
+  PSS changes the field voltage far less than KA x swing.
+- exc_chain.prepare() rewritten: IFD = EFD0ch, regulator VA emulated at KA 80 with windup limits, the same VR clip on base and
+  variant. excka = diagnostic only.
+  - Committed now as a snapshot; validation still pending: s34x18_ol rerun, pairs (a) / (b) closed loop.
+- **Frequency over-response, still open:** with the trips forced to PSCAD's times and the protections closed (cl=1), the dip is
+  +5.3 kV (PSCAD +6.9) and f<49.5 is -0.94 s (-0.86), but f<49 is -1.33 s (PSCAD -0.19).
+  - The error is in the post-slip frequency response. Next suspects: frmod (CE / tie coupling) and RES output recovery.
