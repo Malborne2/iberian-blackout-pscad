@@ -96,7 +96,7 @@ def map_calls(work):
     return order, calls
 work = A.work or os.path.join(WORK, re.sub(r"(c|c1|c2)$", "", A.run))
 order, calls = map_calls(work)
-LF = json.load(open(os.path.join(HERE, "catsplit_lf.json"), encoding="utf-8"))
+LF = json.load(open(os.path.join(HERE, os.environ.get("SCO_LF", "catsplit_lf.json")), encoding="utf-8"))   # S34c sec 91: env SCO_LF (v31 / v37 network: catsplit_lf_ls25.json)
 GBUS = {660.0: "G1 Almaraz II term", 1045.0: "G2 Cat nuclear A term", 1692.0: "G3 Cat nuclear B term", 570.0: "G4 N thermal term",
         290.0: "G5 N hydro term", 320.0: "G6 SW CCGT term", 330.0: "G7 E CCGT term", 600.0: "G8 PT conventional term", 4033.4: "Morocco term"}
 def ubus(d, p0, ph0):

@@ -19841,3 +19841,30 @@ Catalonia-split case (since S31 sec 116).
     angles) and the run stops at UB lookup.
   - The v37pqc / v37q0c / v37b7c pairs are therefore not validated offline.
 - **Step 2 screen** (exc_screen_cl_s34.sh; pssw2 / pssw / psslo / rres / vfmin / emof, closed loop): results in the next section.
+
+### 91. Dip-depth sign: caused by the Badajoz-area trip timing, not the excitation model; v37 records replay (2026-12-15 ~06:00, agent: claude-main; work by a subagent of this session)
+- New diagnostic keys in fullnet_swing.py (`rt.<relay>=r`, `at1.` / `at2.` / `at3.<aggregate>=r`: force a trip time) and env
+  SCO_LF in slip_centre_op.py.
+  - Logs: logs_s34/s34x14_*, s34x15_*.
+  - Runs: closed loop on v36gu10c from r 76.1, relay=1, rfix=1, rfixtol 0.3, aggcl=1, compared with exc_validate.py.
+- **Madrid minimum change / f<49 shift (model vs PSCAD):**
+  - PSS off with relays closed loop: -8 / +7 kV; -1.9 / -0.2 s.
+  - No lever, every trip forced to PSCAD-B's times: +4 / +7 kV.
+  - PSS off + B's trip times: **+9.9 / +6.9 kV**; f<49 -1.64 / -0.19 s.
+  - So with the trips right, the excitation model gives the right sign and roughly the right size.
+  - The wrong sign came from BadajozTS3 / A2_BAD tripping ~0.9-1.0 s early: the model's BAD voltage rises ~1.2 kV more than PSCAD's
+    at r 77.
+- **Pair (a):** forcing Cuenca alone to 78.95 moves the model's dip -8.9 kV, against -0.3 in PSCAD. Cuenca is marginal (0.1 mV
+  margin).
+- **Finding (key for the dip):** the dip depth is set mainly by which RES plants trip, and when, around r 77.7-78.3. Excitation
+  settings act mostly through that sequence.
+  - The dip fix therefore lies in the cascade sequence (Badajoz area, Cuenca and the aggregates), not in the AVR / PSS.
+- **Open model errors:**
+  - BAD voltage overshoot +1.2 kV at r 77.
+  - The frequency over-responds to the RES trip timing: f<49 is 1.6 s early even with exact trips. Suspects: replayed load relief,
+    governor response.
+- **v37 replay works** with SCO_LF=catsplit_lf_ls25.json, SCO_P0TOL=0.06, keys catls=0.25,ptdg=1073,ccl=165.
+  - Madrid minimum model / record: 374 / 362 (k3ec), 377 / 371 (pq), 375 / 364 (q0), 373 / 362 (b7) kV.
+  - f<49: 80.61 / 80.81, 80.35 / 80.07, 80.67 / 80.96, 80.89 / 81.12.
+- **Step 2:** only emof=50.2 (embedded-unit over-frequency trip) improves the score (10.73 vs 11.77): frequency crossings
+  better, dip unchanged. All PSS-filter levers still trip Malaga ~1.3 s early.

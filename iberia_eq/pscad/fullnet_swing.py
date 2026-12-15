@@ -202,7 +202,7 @@ AVRK = {660.0: "avrg1", 1045.0: "avrg2", 1692.0: "avrg3", 570.0: "avrg4", 290.0:
 # (rfix: relays whose recorded trip precedes their own logic on the recorded VDF -- forced / report-timed -- keep the recorded time).
 import exc_chain as XC
 EXCP = None; EXCS = {}
-EXK = ("kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "ka.", "vrmax.", "efdmax.", "pssw.", "pssw2.", "psslo.")   # sec 87: + PSS filter / asymmetric limit
+EXK = ("rt.", "at1.", "at2.", "at3.", "kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "ka.", "vrmax.", "efdmax.", "pssw.", "pssw2.", "psslo.")   # sec 87: + PSS filter / asymmetric limit
 def isexc(k_): return k_ in ("exc", "exct0") or k_.startswith(EXK)
 def exc_prep():
     global EXCP
@@ -266,6 +266,7 @@ def sim(var):
         st_["vmf"] = vm_
     for k_, st_ in rst.items():                                  # S33 sec 6: a relay the record has tripped before the start stays tripped
         if RTREC.get(k_) is not None and RTREC[k_] <= S.r[k0]: st_["trip"] = RTREC[k_]   # (else the model re-tripped it later)
+        if var.get("rt." + k_) is not None: st_["trip"] = var["rt." + k_]   # S34c sec 91: named relay forced at this time (diagnostic)
         if var.get("rfix") and RTREC.get(k_) is not None and st_["trip"] is None and RLOG.get(k_, np.inf) - RTREC[k_] > var.get("rfixtol", 0.05):
             st_["trip"] = RTREC[k_]                              # S34c sec 86: a relay whose recorded trip comes earlier than its own logic on
             # the recorded VDF gives (a forced / report-timed trip, e.g. R2 Badajoz4a 76.44 vs logic 76.89, R6 Sevilla 77.78 vs 78.97 on
@@ -390,6 +391,10 @@ def sim(var):
                           f"Vbase {np.interp(t_, RBASE['t'], RBASE['mod_' + b]) / VB if RBASE is not None else float('nan'):.4f} tm {st_['tm']} Vt {P_['Vt']}")
                 for q_, x_ in enumerate((st_["vmf"], vdf, vdf)):
                     if st_["tr"][q_] is None:
+                        fq_ = var.get(f"at{q_ + 1}.{rnm}")              # S34c sec 91: stage q forced at this time (diagnostic: trips set to
+                        if fq_ is not None:                              # another record's times, e.g. PSCAD screen B's)
+                            if t_ >= fq_: st_["tr"][q_] = fq_
+                            continue
                         st_["tm"][q_] = st_["tm"][q_] + dtr if x_ > P_["Vt"][q_] else 0.0
                         if st_["tm"][q_] >= P_["Tt"][q_] - 1e-9: st_["tr"][q_] = t_
                 smod = sum(sh * (1.0 if tr is None else 0.0) for sh, tr in zip(P_["sh"], st_["tr"]))
