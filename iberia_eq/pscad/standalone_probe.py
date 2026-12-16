@@ -23,7 +23,7 @@ cfg = [l for l in open(os.path.join(B, "v2_1.config")) if not l.startswith(("-ho
 open(os.path.join(B, "v2_sa.config"), "w").write("".join(cfg))
 bat = os.path.join(B, "v2_sa.bat")
 open(bat, "w").write('call "C:\\Program Files\\GFortran\\8.1\\x86\\bin\\gf81vars.bat"\r\n'
-                     f'pushd "{B}"\r\nv2.exe -v5 -config v2_sa.config > v2_sa_stdout.txt 2>&1\r\npopd\r\n')
+                     f'pushd "{B}"\r\n"{B}\\v2.exe" -v5 -config v2_sa.config > v2_sa_stdout.txt 2>&1\r\npopd\r\n')
 t0 = time.time(); p = subprocess.Popen(["cmd", "/c", bat], cwd=B); solver = None; cpu = 0.0
 while p.poll() is None and time.time() - t0 < A.timeout:
     if solver is None:

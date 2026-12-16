@@ -1,1 +1,2 @@
 SA | 1 | - | python iberia_eq/pscad/standalone_probe.py --cpu {cpu} --timeout 900
+SA2 | 1 | - | python iberia_eq/pscad/standalone_probe.py --cpu {cpu} --timeout 900
