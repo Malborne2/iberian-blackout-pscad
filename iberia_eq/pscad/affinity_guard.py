@@ -74,7 +74,8 @@ import ctypes
 from ctypes import wintypes as _W
 _k32 = ctypes.WinDLL("kernel32", use_last_error=True); _k32.CreateJobObjectW.restype = _W.HANDLE; _k32.OpenProcess.restype = _W.HANDLE
 class _RATE(ctypes.Structure): _fields_ = [("ControlFlags", _W.DWORD), ("CpuRate", _W.DWORD)]
-JOBS, SEEN0 = {}, None                                        # host pid -> job handle (kept open); hosts present at start
+JOBS, SEEN0 = {}, None
+CAPPED = os.path.join(os.path.dirname(LOG), "capped_hosts.txt")   # "<pid> <create time>" of every host capped (sec 128)                                        # host pid -> job handle (kept open); hosts present at start
 
 
 def cap_host(pid, cores):
@@ -82,18 +83,36 @@ def cap_host(pid, cores):
     host 1.89 -> 0.2-0.5 cores, solver 24-26 % faster, .out files identical (host_cap_probe.py)."""
     job = _k32.CreateJobObjectW(None, None)
     info = _RATE(0x1 | 0x4, max(1, int(round(cores / 24 * 10000))))
-    h = _k32.OpenProcess(0x0100 | 0x0001, False, pid)
+    h = _k32.OpenProcess(0x0100 | 0x0001 | 0x1000, False, pid)   # + QUERY_LIMITED_INFORMATION
+    import psutil                                             # sec 128: never cap twice (a nested cap multiplies); every
+    try: key = f"{pid} {psutil.Process(pid).create_time():.0f}"   # process here is already in some job, so the record
+    except psutil.Error: key = str(pid)                        # file, not IsProcessInJob, says which hosts are capped
+    done = set(open(CAPPED).read().split("\n")) if os.path.exists(CAPPED) else set()
+    if key in done:
+        if h: _k32.CloseHandle(_W.HANDLE(h))
+        JOBS[pid] = None; log(f"PSCAD host {pid} capped earlier: left as is"); return
     ok = job and _k32.SetInformationJobObject(job, 15, ctypes.byref(info), ctypes.sizeof(info)) and h and _k32.AssignProcessToJobObject(job, h)
     if h: _k32.CloseHandle(h)
-    if ok: JOBS[pid] = job; log(f"PSCAD host {pid} capped at {cores} core")
+    if ok: JOBS[pid] = job; log(f"PSCAD host {pid} capped at {cores} core"); open(CAPPED, "a").write(key + "\n")
     else: log(f"PSCAD host {pid}: cap failed ({ctypes.get_last_error()})"); JOBS[pid] = None
 
 
 def hosts():                                                  # each PSCAD.exe host burns ~1.8 cores while its run streams data;
-    r = subprocess.run(["powershell", "-NoProfile", "-Command", PSH], capture_output=True, text=True).stdout.split()
-    if r: log(f"PSCAD hosts {' '.join(r)} -> efficiency cores")
+    import psutil                                             # sec 128: hosts on efficiency logicals minus every physical
+    busy = set()                                              # core a solver uses (both SMT threads), so no host thread
+    for q in psutil.process_iter(["name"]):                   # shares a core with a solver
+        if (q.info["name"] or "").lower() == "v2.exe":
+            try: busy |= {c & ~1 for c in q.cpu_affinity()} | {c | 1 for c in q.cpu_affinity()}
+            except psutil.Error: pass
+    want = [c for c in range(min(SLOW), 24) if c not in busy] or list(range(min(SLOW), 24))
+    moved = []
+    for q in psutil.process_iter(["name"]):
+        if (q.info["name"] or "").lower() == "pscad.exe":
+            try:
+                if sorted(q.cpu_affinity()) != want: q.cpu_affinity(want); moved.append(str(q.pid))
+            except psutil.Error: pass
+    if moved: log(f"PSCAD hosts {' '.join(moved)} -> cpus {want[0]}-{want[-1]} minus solver cores ({len(want)} cpus)")
     global SEEN0
-    import psutil
     now = {p.pid for p in psutil.process_iter(["name"]) if (p.info["name"] or "").lower() == "pscad.exe"}
     if SEEN0 is None: SEEN0 = set() if A.cap_existing else now
     if A.host_cap > 0:

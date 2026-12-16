@@ -42,6 +42,7 @@ def last_t(out):
     except Exception:
         return None
 
+_HIST = {}                                           # tag -> [(wall time, sim time)] for the recent speed (sec 128)
 _LIVE = [0.0, set()]                                 # (time, tags of live run_v2.py processes), refreshed every 20 s
 def live_tags():
     """tags of the run_v2.py processes alive now (S30: a run killed from outside left no end line and showed 'stalled?')."""
@@ -91,8 +92,16 @@ def runs(filtered=True):
         m = re.search(r"(RUN FAILED: .*|BUILD ERRORS:.*|\w+Error: .*)", txt)
         if m: why = m.group(1)[:160]
         wall = (os.path.getmtime(log) if state in ("done", "failed", "stopped") else now) - t0
-        spd = wall / ts if ts else None
-        eta = spd * (dur - ts) if (spd and dur and state == "running") else None
+        # S34 sec 128: speed from the run's own progress. Snapshot restarts start at t_from (not 0), and the build and any
+        # slow early phase (CPU collisions, sec 118) must not count: rate over the last 10 min of samples, else since start
+        t_from = float(me.group(1)) if me else 0.0
+        spd = None
+        if ts is not None:
+            H = _HIST.setdefault(tag, []); H.append((now, ts)); H[:] = [h for h in H if now - h[0] < 900]
+            old_ = next((h for h in H if now - h[0] <= 600), None)
+            if old_ and now - old_[0] >= 60 and ts > old_[1]: spd = (now - old_[0]) / (ts - old_[1])
+            elif ts > t_from: spd = wall / (ts - t_from)
+        eta = spd * (dur - ts) if (spd and dur and ts is not None and state == "running") else None
         res.append(dict(tag=tag, state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,
                         spd=spd, eta=eta, why=why, start=time.strftime("%H:%M", time.localtime(t0)), work=work, t0=t0,
                         tend=os.path.getmtime(log)))

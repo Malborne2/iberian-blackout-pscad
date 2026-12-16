@@ -20656,3 +20656,14 @@ Adopted at once on the owner's word: the guard caps every host that drives a sol
 `--cap-existing` for running hosts). Applied 01:14 to the five live hosts: 0.30-0.32 cores each, solvers 0.97-1.00,
 all five runs still writing. Frees ~8 efficiency cores. Single A/B sample on one case; live gain to be read from the
 run speeds.
+
+### 128. Nested host caps fixed; windows off solver cores; dashboard speed (2026-12-17, agent: claude-main)
+- Guard restarts re-capped the hosts in a new job nested in the old one; a nested hard cap is a fraction of the parent's,
+  so the hosts fell to ~0.004 core (01:19-01:21; runs kept writing). `fix_host_jobs.py` set the guard's inner jobs to
+  100 % (handles found via NtQuerySystemInformation + DuplicateHandle): hosts back at 0.30-0.31. The guard now records
+  capped hosts (`logs_s34/capped_hosts.txt`, pid + create time) and never caps one twice. IsProcessInJob cannot be used:
+  every process started from this session is already in a job.
+- Owner: windows never share a physical core with a solver: host affinity = logical 8-23 minus both threads of every
+  solver core (checked: 10-23 while v41 sits on 8).
+- Dashboard speed was total wall / absolute sim time: snapshot restarts (start t 55-67) showed 12-20 s per sim s. Now the
+  rate over the last 10 min of samples (fallback: wall / (t - restart time)); ETA from it.
