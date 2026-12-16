@@ -20319,3 +20319,28 @@ Catalonia-split case (since S31 sec 116).
   - ldz / vfmin: no effect in the closed loop (those keys act only in the static slip_centre_op state).
 - Queued (background, chained): ds_north2 (northern exciters, PSS, Kiq, ARA-CAT, CAT-CAT_S) and ds_north3 (electrical-centre
   placement: X_IW cew 1.5 / 2, CAT-FR catfr 1.5 / 2, ccs 0.7, cew 2 + xew 8, catfr 2 + emof).
+
+### 108. Offline north / centre / exciter screens; isolation runs relaunched (2026-12-16 ~12:05, agent: claude-main)
+- cat_fit (CAT vs Fig 3-14 at r 78.5 / 79 / 79.5 / 80.5 / 81; Madrid min) + topo_rank score, closed loop on v38gk3ec.
+  Base: CAT 400 / 393 / 366 / 134 / 321, MAD 368, score 8.22.
+- **Electrical centre (ds_north3):**
+  - cew 2 (X_IW x 2): CAT 285 kV at r 80.5, MAD 384.
+  - catfr 2: CAT 182, MAD 383.
+  - catfr 2 + emof: CAT rms 81 kV.
+  - The CAT collapse stays (min 140-178 kV).
+- **Catalan nuclear exciters (ds_north2, ds_exc4):**
+
+  | case | CAT r 80.5 | CAT rms | MAD min | f<49 | score | exch RMS |
+  |---|---|---|---|---|---|---|
+  | KA x 2 | 262 | 52 | 381 | 80.50 | 7.43 | 2.16 GW |
+  | KA x 3 | 316 | 47 | 387 | — | 8.21 | — |
+  | KA x 3 + emof | 375 | 33 | 387 | 80.39 | 8.68 | — |
+  | KA x 4 | — | — | 390 | 80.22 | 11.7 | — |
+  | VRMAX 9 / 12 | ~156 | — | 372 | — | 6.39 / 6.40 | ~1.8 GW |
+
+  - The G2 / G3 exciter values (AC1C, KA 80, VRMAX 6.03) have no source (generic), so they are fit parameters.
+  - Fig 3-14 now constrains them. No setting brings Madrid above ~390 kV, and big gains bring the frequency early.
+- **PSCAD isolation tests** (sec 106) failed in all retries: two queue runners were started (11:36:01 and 11:36:13) and fought
+  over the same folders; their solvers were left as orphans.
+  - Killed (PIDs 13916, 6744) and relaunched once at 12:01.
+  - Lesson: after launching with nohup, check the queue log before launching again.

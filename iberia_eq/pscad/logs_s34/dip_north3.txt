@@ -1,0 +1,10 @@
+variant                        score | MADmin @t  | WANmin | f<49.5  f<49   f<48  | slip  BRKFR | exch RMS | BAD_TS rise | low bus | agg stage 3 < 80.5
+ds_north3_v38gk3ec_X7           7.06 | 382.5 80.39 | 427.0 |  79.94  80.56  81.93 |   nan    nan |    1715 |  +17.6 | CAT     | 
+ds_north3_v38gk3ec_X1           7.38 | 374.9 80.34 | 417.1 |  79.97  80.60  82.06 |   nan    nan |    1682 |  +17.7 | CAT     | 
+ds_north3_v38gk3ec_X3           7.48 | 376.4 80.34 | 419.1 |  79.98  80.62  82.17 |   nan    nan |    1858 |  +17.7 | CAT     | 
+ds_north3_v38gk3ec_X4           7.51 | 382.5 80.39 | 427.0 |  79.94  80.56  82.15 |   nan    nan |    1839 |  +17.6 | CAT     | 
+ds_north3_v38gk3ec_X6           7.61 | 378.9 80.29 | 417.3 |  79.93  80.52  82.04 |   nan    nan |    2340 |  +17.9 | CAT     | 
+ds_north3_v38gk3ec_X5           8.11 | 364.7 80.51 | 411.1 |  80.11  80.78  82.03 |   nan    nan |    2623 |  +17.5 | CAT     | 
+ds_north3_v38gk3ec_R0           8.22 | 368.1 80.45 | 414.7 |  80.09  80.76  82.08 |   nan    nan |    2373 |  +17.7 | CAT     | 
+ds_north3_v38gk3ec_X2           8.42 | 383.6 80.22 | 423.1 |  79.89  80.40  81.99 |   nan    nan |    2914 |  +17.6 | CAT     | 
+report: Madrid 420 @ 80.43; f<49.5 80.24, f<49 80.62, f<48 82.04; France ties 81.40; BAD_TS rise +8.0 kV
