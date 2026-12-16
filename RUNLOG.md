@@ -20513,3 +20513,11 @@ Catalonia-split case (since S31 sec 116).
   - The missing physics is elsewhere: the CE / French dynamic equivalent (2 machines fitted to Bassecourt), or the slip itself.
   - Next: a proper multi-node French equivalent fitted to CE frequency, exchange, Fig 3-14 and the 0.2 Hz mode (twin); and
     PSCAD v40 / v41 to see whether the mechanism transfers.
+- **o12** (physical ties catfr 1.15 / FR-N 0.29 + hvdc, French hub split always on):
+  - base frsplit 2 / frl 100: J 14.33.
+  - frsplit 4 (each French border node 4 x 16 = 64 ohm to CE): Madrid 394.6, CAT rms 65, f<49 80.51, exch 2.04 GW, J 6.23.
+  - + catfr 1.5 / FR-N 0.5: Madrid 407, J 6.74.
+  - 64 ohm is the order of the French 400 kV network behind Baixas / Argia (~300-400 km double circuit, ~40-50 ohm): a physically
+    defensible French equivalent, unlike the v40 / v41 tie scaling.
+  - The optimum is at the edge (frsplit 4) -> o13: frsplit 5 / 6 / 8, frl 50 / 200, xew 10-20, aggregates, KA.C, VRMAX.C.
+- Node budget: v38 build map NODES 189 / 200. The French split adds one 400 kV bus (+3) -> 192.
