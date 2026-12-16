@@ -1,0 +1,84 @@
+r"""Unattended offline optimizer for the slip dip (RUNLOG S34c sec 110, claude-main). Token-saving: writes everything to
+logs_s34/opt_<tag>.txt and prints only the final top list.
+
+Closed loop on a stage-C record as dip_screen.sh (xew=15, relays at Table 3-3 times, aggregates closed, rpre=1), N parallel runs.
+Stage 1: each lever alone at its levels (sensitivity). Stage 2: random combinations of the levers that improved J in stage 1,
+around their best levels. Objective (lower = better; 0 = report):
+  J = max(0, 420 - MADmin)/20 + rmsCAT/50 + |f<49.5 - 80.24|/0.2 + |f<49 - 80.62|/0.2 + |f<48 - 82.04|/0.3 + exchRMS/1500
+usage: python iberia_eq/pscad/dip_opt.py <tag> [--n2 60] [--par 7] [--run v38gk3ec]
+"""
+import argparse, os, random, re, subprocess, sys, itertools, time
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--n2", type=int, default=60); ap.add_argument("--par", type=int, default=7)
+ap.add_argument("--run", default="v38gk3ec"); A = ap.parse_args()
+BASE = "catls=0.25,ptdg=1073,ccl=165,xew=15"; CL = "exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1"
+RT = ("rt.R2_Badajoz4a=76.443,rt.R3_Badajoz4b=76.82,rt.R4_Badajoz5b1=77.52,rt.R6_Sevilla=77.78,rt.R5_Segovia=77.94,"
+      "rt.R7_BadajozTS3=78.36,rt.R8_Caceres=78.41,rt.R9_Cadiz=78.68,rt.R10_Malaga=78.846,rt.R11_Cuenca=78.951")
+# lever: levels (A = controls, B = network); keys as fullnet_swing / exc_chain
+LEV = {"ka.C": [1.5, 2, 3], "ka.T": [1.5, 2], "ka.E": [1.5, 2], "vrmax.A": [9, 12], "pssk.P": [0, 0.5], "pssl.P": [0.05],
+       "kiq.T": [0], "kiq.C": [0], "kuel.A": [0], "emof": [50.2],
+       "cew": [1.5, 2], "catfr": [1.5, 2], "ccs": [0.7, 1.3], "lx.ARA-CAT": [0.5, 0.7], "lx.FR-N": [1.3],
+       "lx.BAD-BADTS": [0.5], "lx.WAN-WANTS": [0.5], "lx.GRA-GRA-TS": [0.5]}
+REP = {78.5: 404.8, 79.0: 398.7, 79.5: 385.8, 80.5: 361.7, 81.0: 356.3}
+LOG = os.path.join("logs_s34", f"opt_{A.tag}.txt"); env = dict(os.environ, EXC_REF_SET="xew=15")
+def keystr(d): return ",".join(f"{k}={v:g}" for k, v in d.items())
+def launch(name, d):
+    var = f"{name}:{BASE},{CL},{RT}" + ("," + keystr(d) if d else "")
+    return subprocess.Popen([sys.executable, "fullnet_swing.py", A.run, "--from", "76.1", "--to", "83.0", "--quiet", "--var", var],
+                            stdout=open(os.path.join("logs_s34", f"opt_{A.tag}_{name}.log"), "w"), stderr=subprocess.STDOUT,
+                            env=dict(env, FULLNET_DUMP=f"dumps/opt_{A.tag}"))
+import csv
+_X = list(csv.DictReader(open(os.path.join(HERE, "..", "..", "data", "targets_fig4-91.csv"), encoding="utf-8")))
+_k = [k for k in _X[0] if k not in ("t_sim_s", "source")][0]
+XT = np.array([float(r["t_sim_s"]) for r in _X if r[_k]]); XV = np.array([float(r[_k]) for r in _X if r[_k]])
+def cross(t, f, x):                                              # as topo_rank.py
+    j = np.flatnonzero((f < x) & (t > 79.0)); return float(t[j[0]]) if len(j) else np.nan
+def metrics(name):
+    f_ = f"dumps/opt_{A.tag}_{name}.npz"
+    if not os.path.exists(f_): return None
+    d = np.load(f_); t = d["t"]
+    cat, mad = d["mod_CAT"], d["mod_MAD"]; m = (t > 79.5) & (t < 81.6)
+    rms = float(np.sqrt(np.mean([(np.interp(x, t, cat) - v) ** 2 for x, v in REP.items()])))
+    f495, f49, f48 = (cross(t, d["mod_fIb"], x) for x in (49.5, 49.0, 48.0))
+    w = (t >= 79.0) & (t <= 81.4); ex = float(np.sqrt(np.mean((d["mod_tieAC"][w] - np.interp(t[w], XT, XV)) ** 2)))
+    J = (max(0, 420 - mad[m].min()) / 20 + rms / 50 + sum(abs(a - b) / s for a, b, s in ((f495, 80.24, .2), (f49, 80.62, .2), (f48, 82.04, .3))
+         if not np.isnan(a)) + 3 * sum(np.isnan(a) for a in (f495, f49, f48)) + ex / 1500)
+    return dict(J=J, mad=float(mad[m].min()), cat=rms, f495=f495, f49=f49, f48=f48, ex=ex)
+def batch(cands):
+    res = {}; q = list(cands.items()); live = []
+    while q or live:
+        while q and len(live) < A.par: n, d = q.pop(0); live.append((n, d, launch(n, d)))
+        time.sleep(5)
+        for it in [x for x in live if x[2].poll() is not None]:
+            live.remove(it); r = metrics(it[0]); res[it[0]] = (it[1], r)
+            with open(LOG, "a") as fh:
+                fh.write(f"{it[0]:8s} {keystr(it[1]) or 'base':55s} " + (f"J {r['J']:6.2f} MAD {r['mad']:5.1f} CATrms {r['cat']:5.1f} "
+                         f"f {r['f495']:6.2f} {r['f49']:6.2f} {r['f48']:6.2f} ex {r['ex']:5.0f}" if r else "FAILED") + "\n")
+    return res
+open(LOG, "a").write(f"# dip_opt {A.tag} on {A.run} {time.ctime()}\n")
+c1 = {"R0": {}}; i = 0
+for k, lv in LEV.items():
+    for v in lv: i += 1; c1[f"S{i}"] = {k: v}
+R1 = batch(c1); J0 = R1["R0"][1]["J"] if R1.get("R0", (0, None))[1] else 99
+good = {}                                                        # lever -> best level that beat the base
+for n, (d, r) in R1.items():
+    if r and d and r["J"] < J0:
+        (k, v), = d.items()
+        if k not in good or r["J"] < good[k][1]: good[k] = (v, r["J"])
+open(LOG, "a").write(f"# stage 1 done; base J {J0:.2f}; improving levers: { {k: v for k, (v, _) in good.items()} }\n")
+rng = random.Random(1); c2 = {}
+for j in range(A.n2):
+    ks = rng.sample(sorted(good), min(len(good), rng.randint(2, 5))) if good else []
+    d = {}
+    for k in ks:
+        v = good[k][0]; lv = sorted(set(LEV[k] + [v]))
+        d[k] = rng.choice(lv) if rng.random() < 0.3 else v
+    if d: c2[f"M{j}"] = d
+R2 = batch(c2)
+allr = sorted([(r["J"], n, d, r) for n, (d, r) in {**R1, **R2}.items() if r], key=lambda x: x[0])
+with open(LOG, "a") as fh:
+    fh.write("# TOP\n")
+    for J, n, d, r in allr[:12]:
+        fh.write(f"{n:6s} J {J:5.2f} MAD {r['mad']:5.1f} CATrms {r['cat']:5.1f} f49 {r['f49']:6.2f} ex {r['ex']:5.0f}  {keystr(d) or 'base'}\n")
+print(open(LOG).read().split("# TOP\n")[-1])
