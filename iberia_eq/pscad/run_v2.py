@@ -25,6 +25,8 @@ ap.add_argument("--health-until", type=float)        # stop if the machines' fre
                                                      # S31 sec 28: default ON (= --dur); --no-health restores the old opt-in behaviour
 ap.add_argument("--no-health", action="store_true")
 ap.add_argument("--no-balance", action="store_true")  # S31 sec 28: skip the pre-release balance check at 4.85 s (cold runs)
+ap.add_argument("--stream", choices=["keep", "on", "off"], default="keep")  # S34 sec 122: send_output_ch (Advanced bit 10)
+                                                     # + enable_animation (Options bit 4): the window gets every sample of every channel
 ap.add_argument("--hspread", type=float, default=0.5) # Hz (S30 sec 21 lesson 1)
 a = ap.parse_args()
 if a.health_until is None and not a.no_health: a.health_until = a.dur   # S31 sec 28: health stop on by default
@@ -90,6 +92,14 @@ if m_:
     if new_ != adv:
         open(PSCX, "w", encoding="utf-8").write(txt_[:m_.start(2)] + str(new_) + txt_[m_.end(2):])
     L(f"Advanced {adv} -> {new_} (remove_time_offset {'off: time continues from the snapshot' if a.frm else 'on'})")
+if a.stream != "keep":                                    # S34 sec 122: host CPU test (outputs come from the .out files)
+    txt_ = open(PSCX, encoding="utf-8").read()
+    for key, bit in (("Advanced", 1024), ("Options", 16)):
+        m_ = re.search(r'(<param name="%s" value=")(\d+)(")' % key, txt_)
+        if m_:
+            v = int(m_.group(2)); nv = (v | bit) if a.stream == "on" else (v & ~bit)
+            txt_ = txt_[:m_.start(2)] + str(nv) + txt_[m_.end(2):]; L(f"{key} {v} -> {nv} (stream {a.stream})")
+    open(PSCX, "w", encoding="utf-8").write(txt_)
 os.environ["PATH"] = BUILD + os.pathsep + os.environ.get("PATH", "")      # S30 run-environment fix
 import subprocess
 def _pscad_pids():

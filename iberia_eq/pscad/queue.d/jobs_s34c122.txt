@@ -1,0 +1,1 @@
+SP | 1 | - | python iberia_eq/pscad/stream_probe.py --cpu {cpu} --dur 0.5
