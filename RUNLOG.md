@@ -20475,3 +20475,13 @@ Catalonia-split case (since S31 sec 116).
 - Test (jobs_s34c114.txt, stagec_s114.txt): B1 restarts from the v38 cold stage with Kiq G4 / G5 0.0078 / 0.0156 and
   G4 / G5 / G7 0.0292. Live key; ~1.5 h each.
 - o10 (HVDC voltage support hvdc / hvq, French hub split, Vic node, Catalan split lines) running offline.
+- o10 on the v41 point (+ KA.C x 1.5); dip depth = Madrid level r 78.8-79.6 minus min r 79.8-81.2; report 22.5 kV:
+  - base: depth 26.3, J 4.82;
+  - hvdc=1 (HVDC as constant-P VSC, [FR] p.136): depth 26.0, J 4.54 (best);
+  - hvq 150 / 300 / 600 (HVDC AC voltage support): depth 27-31, worse;
+  - frsplit: depth 46, worse;
+  - aracs / csval / arac 0.7: within +-1;
+  - nfr 1.3: depth 12.9 (too shallow), J 6.43 (exchange 2.8 GW, f early);
+  - vic 0.5 failed.
+- Next build: replace the PSCAD HVDC law (V^2 / VF^2 x MHV, a voltage-dependent load) with a constant-P VSC. FR-N between 1.0
+  and 1.3 can tune the depth but trades exchange / frequency.
