@@ -20485,3 +20485,21 @@ Catalonia-split case (since S31 sec 116).
   - vic 0.5 failed.
 - Next build: replace the PSCAD HVDC law (V^2 / VF^2 x MHV, a voltage-dependent load) with a constant-P VSC. FR-N between 1.0
   and 1.3 can tune the depth but trades exchange / frequency.
+
+### 115. Dual-objective equivalent check: the optimizer's tie scales are not physical on the Spanish side (2026-12-16 ~18:40, agent: claude-main)
+- New iberia_eq/tie_equiv_fit.py: transfer reactance zone -> French border node.
+  - full = OSM 400 kV network (reduce_fullnet conventions) + the physical tie lines (Vic-Baixas, Itxaso-Argia) to one French node;
+  - reduced = pp_v2 DC 400 kV hubs.
+- X (ohm), full / reduced / optimizer scales (sec 112): CAT 18.2 / 21.3 / 42.3; N 6.7 / 22.4 / 38.4; MAD 20.5 / 28.4 / 44.2;
+  VAL 25.4 / 31.8 / 48.0; GRA 42.9 / 51.4 / 67.1.
+  - rms log error: reduced 0.41, optimizer 0.79.
+- Fit of the ties to the full network: **CAT-FR x 1.15, FR-N x 0.29** (rms 0.11).
+  - With N-NW / CAT-CAT_S free: CAT-FR 1.06, FR-N 0.23, N-NW 6.2, CAT-CAT_S 1.0 (rms 0.055).
+- Reading: physically the Spanish side and the ties are already too WEAK in the model (the north most). The v40 / v41 network
+  (CAT-FR x 2.5, FR-N x 1.75, N-NW x 0.5, CAT-CAT_S x 0.3) moves the Spanish side the wrong way.
+  - What the optimizer compensates is most likely the French side: one FR hub, CE behind X_IW 16 ohm, while Baixas and Argia
+    are ~350 km apart inside France.
+  - v40 / v41 still test the mechanism in PSCAD, but they are not a physical candidate.
+- o11 (running): ties at the physical fit (catfr 1.15, FR-N 0.29) + hvdc; search the French side (X_IW cew 1.5-4, frsplit 1-3
+  with Baixas-Argia frl 30-100 ohm, xew 10 / 20), aggregate refit, KA.C 1.5.
+  - The inter-area mode is checked afterwards with twin_ce_check.
