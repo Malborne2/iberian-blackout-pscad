@@ -153,11 +153,12 @@ async function tick(){try{const J=await (await fetch('/api')).json();const r=J.r
 tick();setInterval(tick,5000);
 </script></body></html>"""
 
-def opts():                                          # S34c sec 110: offline dip optimizers (dip_opt.py logs)
+def opts(filtered=True):                                          # S34c sec 110: offline dip optimizers (dip_opt.py logs)
     out = []
     for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs_s34", "opt_*.txt"))):
         tag = os.path.basename(f)[4:-4]
         if "_" in tag: continue
+        if filtered and hidden().get("opt:" + tag) == os.path.getmtime(f): continue   # cleared and unchanged since
         L = open(f, encoding="utf-8", errors="replace").read().splitlines()
         rows = [l for l in L if (" J " in l or "FAILED" in l) and not l.startswith("#") and "TOP" not in l]
         def J(l):
@@ -169,7 +170,7 @@ def opts():                                          # S34c sec 110: offline dip
         out.append(dict(tag=tag, done=len(rows), failed=sum("FAILED" in l for l in rows), stage=2 if any(l.startswith("# stage 1 done") for l in L) else 1,
                         finished=any(l.startswith("# TOP") for l in L), baseJ=J(base) if base else None, bestJ=J(best) if best else None,
                         best=" ".join(best.split()[:2])[:90] if best else "", bestmad=(best.split(" MAD ")[1].split()[0] if " MAD " in best else ""),
-                        age=round(time.time() - os.path.getmtime(f))))
+                        age=round(time.time() - os.path.getmtime(f)), mtime=os.path.getmtime(f)))
     return out
 def sysstat():                                      # owner request (S31 sec 81): CPU / memory on every refresh
     import psutil
@@ -194,6 +195,8 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/clear":
             for r in runs(filtered=False):
                 if r["state"] in ("done", "failed", "stopped") and r.get("t0"): hid[r["tag"]] = r["t0"]; n += 1
+            for o in opts(filtered=False):                    # S34c sec 114: finished offline optimizers too
+                if o["finished"]: hid["opt:" + o["tag"]] = o["mtime"]; n += 1
         elif u.path == "/hide" and "tag" in q and "t0" in q:
             hid[q["tag"][0]] = float(q["t0"][0]); n = 1
         json.dump(hid, open(HIDDEN, "w"))
