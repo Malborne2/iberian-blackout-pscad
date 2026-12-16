@@ -20503,3 +20503,13 @@ Catalonia-split case (since S31 sec 116).
 - o11 (running): ties at the physical fit (catfr 1.15, FR-N 0.29) + hvdc; search the French side (X_IW cew 1.5-4, frsplit 1-3
   with Baixas-Argia frl 30-100 ohm, xew 10 / 20), aggregate refit, KA.C 1.5.
   - The inter-area mode is checked afterwards with twin_ce_check.
+- **o11 (ties at the physical fit catfr 1.15, FR-N 0.29, + hvdc):**
+  - base J 15.65: Madrid 359, CAT rms 114, f<49 81.38 (0.76 s late), exch 3.3 GW. Worse than the PTDF ties.
+  - French-side impedance (cew 3-4, frsplit 3, xew 10) makes the dip shallow (Madrid 400-408) only with f<49 ~1 s early and
+    exch 4-8 GW.
+  - Best balanced: frsplit 3 + xew 10 + KA.C 1.5, J 6.95, Madrid 379.
+- **Conclusion:** the physical Spanish network couples Spain and France strongly; the observed slip needs weak coupling.
+  - The v40 / v41 tie scaling is a compensation, not a physical fix.
+  - The missing physics is elsewhere: the CE / French dynamic equivalent (2 machines fitted to Bassecourt), or the slip itself.
+  - Next: a proper multi-node French equivalent fitted to CE frequency, exchange, Fig 3-14 and the 0.2 Hz mode (twin); and
+    PSCAD v40 / v41 to see whether the mechanism transfers.
