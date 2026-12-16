@@ -20260,3 +20260,30 @@ Catalonia-split case (since S31 sec 116).
     Iberian end (CAT-CAT_S 8.6 ohm and ARA-CAT 130 ohm in series with the 1.5-2.2 GW Catalan load).
   - Southern strength does not move it. The dynamic Madrid dip comes from the slip angle exceeding 180 deg together with the source
     and RES run-down (sec 72), not from where the static centre lies.
+
+### 105. The model's dip is a north / east collapse; RES fault ride-through is the next candidate (2026-12-16 ~08:30, agent: claude-main)
+- Subagent sec 104: stronger southern TS stubs do not pass. The best is Madrid 379-396 kV, but the cascade comes early.
+  Static slip_centre_op: Madrid at 180 deg is 419-423 kV (report 420) in every variant. The extra dynamic depth is source / RES
+  run-down.
+- volt_profile.py v38gk3ec at r 80.30 / 80.45 / 80.55 / 80.65 (kV):
+
+  | bus | r 80.30 | r 80.45 | r 80.55 | r 80.65 |
+  |---|---|---|---|---|
+  | FR | 80 | 121 | 178 | 244 |
+  | CAT | 178 | 137 | 138 | 177 |
+  | CAT_S | 257 | 220 | 205 | 213 |
+  | N | 289 | 272 | 279 | 307 |
+  | ARA | 340 | 309 | 302 | 316 |
+  | NW | 367 | 354 | 353 | 364 |
+  | CYL | 375 | 360 | 359 | 370 |
+  | VAL | 386 | 366 | 360 | 367 |
+  | MAD | 392 | 374 | 370 | 380 |
+  | GRA_TS | 413 | 398 | 396 | 404 |
+  | BAD / WAN / CAC / CAR | 413-446 throughout | | | |
+
+  - The south holds; the north-east collapses, and Madrid's dip is that collapse spreading.
+- At 0.3-0.9 pu real RES must ride through with reactive current injection (Spanish RfG implementation / P.O. 12.x). The PSCAD
+  RES_Plant keeps its fixed power factor, so the model has no such support.
+  - Candidate physical component: fullnet_swing key frt exists; the earlier +9-21 kV used X_EW 65, so it is void.
+- Next (subagent): source the requirement (SOURCES entry first) and any report data on northern / Catalan voltages during the
+  slip, then the offline closed-loop frt screen on v38gk3ec, then a RES_Plant FRT build patch if promising.
