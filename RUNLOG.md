@@ -20403,3 +20403,23 @@ Catalonia-split case (since S31 sec 116).
   - bus voltages change <= 1 kV;
   - AC import from France -134 MW (CAT-FR -174 -> -109, FR-N -446 -> -377 MW); N-NW +244 MW.
   - A load-flow recalibration can restore the border flows within the 0.6 GW dispatch rule.
+
+### 112. o7 / o8 refinement; chain v40 = v38g + tie / northern network rescale + aggregate refit (2026-12-16 ~16:40, agent: claude-main)
+- o7 (network + aggregate specs + ties): plateau at Madrid 398-405 kV, f<49 within 0.1-0.16 s, exchange 1.5-1.7 GW.
+- o8 on the chosen point (catfr 2.5, FR-N 1.75, N-NW 0.5, ccs 0.3; agg2 37:0.50:1.9, agg3 36.68:0.6):
+
+  | variant | Madrid | CAT rms | f<49 / f<48 | exch | J |
+  |---|---|---|---|---|---|
+  | **base (no VRMAX)** | **398.7** | **41.4** | **80.55 / 82.03** | **1.79 GW** | **4.72** |
+  | + VRMAX.C 12 | 404.4 | 25.2 | 80.53 / 81.84 | 1.69 GW | 4.78 |
+  | + VRMAX.A 12 | 404.7 | 25.0 | — | — | 4.86 |
+  | + emof 50.2 | — | — | f<48 81.81 | — | 5.45 |
+
+  - v38g in the same closed loop: Madrid 368, CAT rms 104, f<49 80.76, exch 2.37 GW, J 7.83.
+  - VRMAX is a shared SyncUnit.f constant (module patch), not used; emof worsens f<48, not used.
+- New patch_linex.py and build_rt --linex scale the pi-section R and L, keeping C.
+  - PSCAD lines hold the parallel equivalent: L11 CAT-FR 30.4 ohm = 60.8 / 2.
+- **Chain v40** (jobs_s34c112.txt): v38 build + --grats + --linex L11=2.5,L17=1.75,L22=0.5,L_CCS=0.3; B2 Granada Vt1 1.0300;
+  stage C approach B with the refitted agg2 / agg3 (stagec_s112.txt).
+  - Expected cost: the cold start initialises from the old LF, so the France AC import settles ~130 MW lower (sec 111).
+  - Purpose: PSCAD check of the network hypothesis. Offline search for the remaining ~20 kV continues.
