@@ -20298,3 +20298,24 @@ Catalonia-split case (since S31 sec 116).
 - v39t stage A (--grats + all three patches, sec 101) vs v38a at t 11.5-12: channels 770 -> 846, but SCE +3.8, GRA +2.9,
   BAD +2.9, CAC +2.9 kV. A patch changes the pre-event state.
   - Isolation (jobs_s34c106.txt): v39c = --res-cf-trip only, v39e = --emb-of 50.2:0.15 --exc-chan.
+
+### 107. Fig 3-14 digitised; FRT dropped; the dip is a Catalan collapse 230 kV too deep (2026-12-16 ~12:30, agent: claude-main)
+- Owner: no FRT unless the report supports it. [FR] says RES followed a fixed power factor and "do not respond to voltage
+  fluctuations"; ride-through appears only as requirements / recommendations (R250428_9 / 10). FRT is dropped.
+  - Offline the frt bracket gave only +2-6 kV at Madrid anyway (screen ds_north).
+- [FR] Fig 3-14 (Santa Llogaia 400 kV) digitised: rms/digitise_fig3_14.py -> data/targets_fig3-14.csv, SOURCES sec 20.
+  New cat_fit.py scores offline dumps on CAT vs Fig 3-14 and the Madrid minimum.
+- Base closed loop on v38gk3ec, CAT vs report (kV):
+
+  | r | 78.5 | 79.0 | 79.5 | 80.5 | 81.0 |
+  |---|---|---|---|---|---|
+  | model | 399.7 | 393.2 | 366.4 | 133.5 | 321.1 |
+  | report | 404.8 | 398.7 | 385.8 | 361.7 | 356.3 |
+
+  - The Catalan collapse at the slip is ~230 kV too deep. That is what pulls Madrid down.
+- Screen ds_north (offline, closed loop, relays at Table 3-3 times):
+  - frt 1-3: CAT +2-5 kV, Madrid +2-6.
+  - emof 50.2: CAT recovers at r 81.0 (396 vs 321), no dip change.
+  - ldz / vfmin: no effect in the closed loop (those keys act only in the static slip_centre_op state).
+- Queued (background, chained): ds_north2 (northern exciters, PSS, Kiq, ARA-CAT, CAT-CAT_S) and ds_north3 (electrical-centre
+  placement: X_IW cew 1.5 / 2, CAT-FR catfr 1.5 / 2, ccs 0.7, cew 2 + xew 8, catfr 2 + emof).
