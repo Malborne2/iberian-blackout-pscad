@@ -13,7 +13,7 @@ jobs that could create it ended is reported and skipped).
 import argparse, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 ap = argparse.ArgumentParser(); ap.add_argument("jobs"); ap.add_argument("--slots", type=int, default=7)
-ap.add_argument("--cpus", default="0,1,2,3,4,5,6"); ap.add_argument("--dry", action="store_true"); A = ap.parse_args()
+ap.add_argument("--cpus", default="0,2,4,6,8,10,12")   # one logical CPU per physical core (SMT siblings are adjacent), fast first; ap.add_argument("--dry", action="store_true"); A = ap.parse_args()
 stem = os.path.splitext(os.path.basename(A.jobs))[0]; LOG = os.path.join(HERE, f"{stem}.log")
 def log(m):
     line = time.strftime("%H:%M:%S ") + m; print(line, flush=True)
@@ -48,6 +48,18 @@ early = []
 # run roots (C:\PSCAD_work\<agent>) did not see each other's starts. Env PSCAD_QUEUE_STARTS overrides.
 STARTS = os.environ.get("PSCAD_QUEUE_STARTS") or (os.path.join(r"C:\PSCAD_work", "queue_starts.txt") if os.path.isdir(r"C:\PSCAD_work")
                                                   else os.path.join(os.environ.get("PSCAD_WORK", ROOT), "queue_starts.txt"))
+def cpus_in_use():                                               # S34 sec 118: parallel queues all handed out cpu 0
+    out = set()
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Process v2 -EA SilentlyContinue | % { [int64]$_.ProcessorAffinity }"],
+                           capture_output=True, text=True).stdout.split()
+        for a in map(int, r):
+            if a and not (a & (a - 1)): out.add(str(a.bit_length() - 1))
+        for x in open(STARTS):
+            f = x.split()
+            if len(f) > 2 and time.time() - float(f[0]) < 180: out.add(f[2])
+    except Exception: pass
+    return out
 def young_all():
     try: return sum(1 for x in open(STARTS) if time.time() - float(x.split()[0]) < 180)
     except Exception: return 0
@@ -74,11 +86,11 @@ while True:
         if j["state"] != "wait" or not ready(j) or time.time() < j.get("nb", 0): continue
         if j["slot"]:
             if free <= 0: continue
-            cpu = next((c for c in cpus if c not in busy), None)
+            used = cpus_in_use(); cpu = next((c for c in cpus if c not in busy and c not in used), None)
             if cpu is None: continue
             if free <= 0 or v2exe() + young_all() >= A.slots: continue   # re-check just before the start (other queues)
             busy[cpu] = j["id"]; j["cpu"] = cpu; free -= 1; cmd = j["cmd"].replace("{cpu}", cpu)
-            open(STARTS, "a").write(f"{time.time():.0f} {stem}:{j['id']}\n")
+            open(STARTS, "a").write(f"{time.time():.0f} {stem}:{j['id']} {cpu}\n")
         else:
             cmd = j["cmd"]
         j["p"] = subprocess.Popen([BASH, "-c", cmd], cwd=ROOT, stdout=open(os.path.join(HERE, f"q_{stem}_{j['id']}.log"), "w"), stderr=subprocess.STDOUT)
