@@ -20569,3 +20569,11 @@ Catalonia-split case (since S31 sec 116).
   - Depth 21 kV (report 22.5) only with frsplit 5 (frequency early).
 - The physical point plateaus; what remains is the two build patches (constant-P HVDC law, VRMAX). Wait for the PSCAD v42 result
   before v43.
+- **La Cereal location** (S34c sec 117, claude-main):
+  - Full 400 kV network, each zone's highest-degree substation held at the model zone voltage, the rest passive (Laplace
+    interpolation).
+  - La Cereal vs MAD hub: v42 point level -1.9, dip min +4.2 kV (depth 36.7 vs 42.8); v38g -2.0 / +5.1 (58.9 vs 66.0).
+  - Comparing the MAD hub with the La Cereal PMU overstates the dip depth by ~6 kV. Measurement-location correction for scoring,
+    not a model change.
+- Load model: already the report's (Q exponent 6.0, industrial class of [FR] Table 4-23, as X_L ~ V^-4; SOURCES); P exponent
+  0.5-1.2 moves Madrid <= 1 kV offline. Not a lever.
