@@ -20079,3 +20079,11 @@ Catalonia-split case (since S31 sec 116).
   impedances. The RES TS nodes are radial stubs. The south has no synchronous unit apart from G6 (GRA).
 - **Next:** offline closed-loop screen of the southern node strength (subagent), then a rebuild candidate (driving-point-fitted
   TS links / hub corridors).
+- **Correction to sec 99 (claude-main, same session):** the report's 4a and 4b are different substations (TS1- / TS2-Badajoz),
+  so "+3.7 kV" and the "<= 22 ohm" estimate drawn from them are void.
+  - Same substation, TS1-Badajoz from 4a (r 76.44, 435.0 kV) to 5b1 (77.52, 443.0): report +8.0 kV. The model's fitted
+    thresholds give 433.9 -> 446.4 kV (rrt_v38gk3f: 1.0847 -> 1.1160 pu), i.e. +12.5 kV: ~1.6x too steep.
+  - At the 4a trip, Carmona rises +4.9 kV in the model, in line with the report's step. The excess is local to Badajoz:
+    BAD_TS +10.1 kV in 0.18 s, ~0.21 Gvar lost (~0.165 absorption + ~0.045 filter Cf), ~48 ohm dynamic.
+  - The Granada comparison stands (54 vs 18-42 kV/Gvar, sec 63). Revised reading: the southern TS nodes are ~1.3-1.6x too weak,
+    one contributor to the early aggregate trips. Whether it is the main one is for the offline screen to decide.
