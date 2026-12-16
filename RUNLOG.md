@@ -20051,3 +20051,11 @@ Catalonia-split case (since S31 sec 116).
 - **Status:** v38g beats v37 on pre-event voltage and the dip, keeps v37's frequency / separation and has Granada emergent.
   - It still loses to c4t on the dip window (18.0 vs 9.7 kV) and the loss excess at r 80.
   - Owner decides the best run. Candidate figures sent (overlay_v38gk3ec_z, overlay_v26c4tc_z, scorecard).
+
+### 98. v38g is the current best run (owner, 2026-12-16 06:35, agent: claude-main)
+- Owner accepted v38gk3ec (sec 97 scorecard) as the current best. It replaces c4t (v26c4tc).
+  - It has no krt and Granada is emergent on its own node.
+- BASELINE_stagec.txt now carries v38gk3e's keys. Base chain for new stage-C specs:
+  make_stagec --base v38g0300 --pre-from v38.
+- STATUS banner updated.
+- krt stays in the tools (old chains stay reproducible); it is neutral (x1) in v38g.

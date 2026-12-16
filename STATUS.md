@@ -19,7 +19,7 @@
   4. krt (the r 76 Q-hold switch) pulls Catalonia into a pole slip: abandoned; the k1 path (no krt) holds Catalonia in step.
   5. Granada (event 3) still forced at r 57.22: PSCAD's GRA hub lacks Granada's own extra +6 kV rise ([CA] p.89, end of the
      long Granada-Litoral chain); needs a Granada node (+3 nodes).
-- **Current best runs:** v33k1Lc (no krt + late losses; clean, ~1 s late), v34k3exc (same on the v31 network).
+- **Current best run (owner, 2026-12-16, S34c sec 98): v38gk3ec** = v37 setup (v31 network, calibrated CE v6j_x16cef, no krt, approach B) + Granada TS1 node GRA_TS with Granada emergent (r 57.27 vs 57.22). Carmona r 0-78.8 error 1.37 kV, f<49.5/49/48 errors 0.02/0.22/0.15 s, BRKFR 81.60 (81.40), Catalonia in step. Open: dip (window b 18 kV; c4t 9.7), aggregates ~1 s early (+1.7 GW at r 79, 400 kV level 10-20 kV hot). Previous best v26c4tc (c4t, krt 400).
 - Run roots: C:\PSCAD_work\claude-main\v2_runs (records), dashboard `run_dashboard.py --port 8766`.
 
 ---
