@@ -52,7 +52,7 @@ for mode, rcode, st, sp, work in res:
     w = st.get("wall") or float("nan")
     lines.append(f"stream {mode}: exit {rcode}; solver life {w:.0f} s; host {st.get('host', float('nan')) / w:.2f} cores; "
                  f"solver {st.get('solver', float('nan')) / w:.2f} cores; {sp.strip()}")
-fo = {m: sorted(glob.glob(os.path.join(w, "v2.gf81_x86", "*.out"))) for m, _, _, _, w in res}
+fo = {m: sorted(glob.glob(os.path.join(r"C:\PSCAD_work\v2_runs", f"strm_{m}", "*.out"))) for m, _, _, _, w in res}   # run_v2 moves the .out files
 on, off = fo.get("on", []), fo.get("off", [])
 lines.append(f".out files: on {len(on)}, off {len(off)}")
 dmax = 0.0

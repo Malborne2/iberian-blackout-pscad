@@ -20612,3 +20612,14 @@ an efficiency core while a performance core is free or holds a short run; header
 Finding from it: the six PSCAD.exe hosts each burn ~1.8 cores (5 s sample: 170-188 %) while their runs stream data,
 unpinned, so they also sat on the fast cores' SMT siblings. `affinity_guard.py` now pins every PSCAD.exe to logical
 8-23 (mask 0xFFFF00, checked). Open: why the hosts spin (live plot / channel streaming) - may be reducible.
+
+### 122. PSCAD host CPU: not the channel stream (2026-12-16, agent: claude-main)
+Hypothesis (sec 121): each PSCAD.exe host burns ~1.7 cores because every sample of the 770 channels is streamed to it
+(Advanced bit 10 send_output_ch, Options bit 4 enable_animation, both on in all cases). Test: `run_v2.py --stream on|off`
+(new, default keep) via `stream_probe.py` (job jobs_s34c122 in the queue.d runner, cpu 12), tst_logic copy, 0.5 s cold:
+- stream on: host 1.69 cores, solver 0.89, 851 s/s; stream off: host 1.70 cores, solver 0.92, 796 s/s;
+- the 73 .out files identical (max diff 0). Flags confirmed in the pscx (Advanced 14335 -> 13311, Options 16 -> 0).
+Rejected: the stream is not the host load. Thread profile of a live host: two threads at ~1.0 core each, user time
+(busy-wait loops inside PSCAD); our run_v2 client is idle (0.00 core, polls files every 10 s). Not configurable from
+the project. Candidates left: simulation sets (one host for several solvers; S30 sec 23 measured ~30 % less host CPU) or
+running v2.exe standalone without a PSCAD host (needs the run config PSCAD writes; to test on a copy).
