@@ -20423,3 +20423,28 @@ Catalonia-split case (since S31 sec 116).
   stage C approach B with the refitted agg2 / agg3 (stagec_s112.txt).
   - Expected cost: the cold start initialises from the old LF, so the France AC import settles ~130 MW lower (sec 111).
   - Purpose: PSCAD check of the network hypothesis. Offline search for the remaining ~20 kV continues.
+
+### 113. o9: the dip depth is nearly fixed; the remaining gap is a pre-dip level offset; chain v41 (2026-12-16 ~17:10, agent: claude-main)
+- o9 (levers on the v40 point; logs_s34/opt_o9.txt):
+  - Southern stubs, central corridors, load exponent and Kiq give at most +3 kV.
+  - KA.C x 1.5: Madrid min 406.3, CAT rms 23.4, f<49 80.49, J 4.82.
+- **Dip depth vs absolute minimum** (Madrid level r 78.8-79.6 minus min r 79.8-81.2):
+
+  | case | level | min | depth |
+  |---|---|---|---|
+  | report La Cereal ([FR] Fig 4-90) | 442.3 | 419.8 | **22.5 kV** |
+  | v38g closed loop | 434.1 | 368.1 | 66.0 kV |
+  | v40 point | 432.0 | 398.7 | 33.4 kV |
+  | v40 + KA.C x 1.5 | 432.6 | 406.3 | **26.3 kV** |
+
+  - The dip itself is within 4 kV of the report with KA.C x 1.5.
+  - The remaining ~10 kV is a level offset before the dip: model MAD hub vs the La Cereal substation, separate calibration.
+- **Chain v41** (jobs_s34c113.txt, stagec_s113.txt) = v40 + --ka-unit 1045,1692:120 (KA is frozen in snapshots, so a build is
+  needed).
+- Fidelity notes for the candidate (owner question, sec 112 point):
+  - named relays refit by approach B; Granada unchanged;
+  - aggregate stage 3 later and closer to the report;
+  - France ties 81.51 (81.40); exchange RMS 1.79 GW (2.37);
+  - f<49.5 0.25 s early, Morocco tie 0.3 s early;
+  - pre-event France AC import ~ -130 MW;
+  - the tie / northern strength magnitudes are not yet sourced.

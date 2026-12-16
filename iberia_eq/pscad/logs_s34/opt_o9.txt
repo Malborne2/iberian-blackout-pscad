@@ -1,0 +1,73 @@
+# dip_opt o9 on v38gk3ec Wed Dec 16 15:09:40 2026
+R0       base                                                    J   4.72 MAD 398.7 CATrms  41.4 f  79.99  80.55  82.03 ex  1786
+S1       lx.BAD-BADTS=0.5                                        J   4.65 MAD 398.6 CATrms  41.8 f  79.99  80.56  82.04 ex  1785
+S2       lx.WAN-WANTS=0.5                                        J   4.64 MAD 398.6 CATrms  41.6 f  79.99  80.56  82.04 ex  1787
+S3       lx.GRA-GRA-TS=0.5                                       J   4.65 MAD 398.9 CATrms  41.1 f  79.99  80.56  82.03 ex  1788
+S4       cew=1.25                                                J   5.22 MAD 402.7 CATrms  30.6 f  79.96  80.48  81.94 ex  1957
+S5       ka.C=1.5                                                J   4.82 MAD 406.3 CATrms  23.4 f  79.97  80.49  81.91 ex  1853
+S7       pa=1.2                                                  J   4.86 MAD 398.7 CATrms  45.3 f  80.05  80.69  81.98 ex  2088
+S8       lx.MAD-VAL=0.7                                          J   4.78 MAD 398.6 CATrms  41.0 f  79.99  80.55  82.01 ex  1788
+S9       lx.CYL-MAD=0.7                                          J   4.71 MAD 396.2 CATrms  43.3 f  80.00  80.57  82.04 ex  1800
+S10      lx.ARA-MAD=0.7                                          J   4.66 MAD 396.6 CATrms  39.7 f  80.00  80.56  82.04 ex  1789
+S11      lx.CAC-MAD=0.7                                          J   4.48 MAD 401.3 CATrms  41.5 f  80.00  80.57  82.02 ex  1794
+S12      lx.ARA-CAT=0.7                                          J   4.61 MAD 398.0 CATrms  39.6 f  80.00  80.56  82.03 ex  1781
+S6       pa=0.5                                                  J   5.41 MAD 397.7 CATrms  38.9 f  79.96  80.46  82.07 ex  1826
+S13      kiq.T=0                                                 J   5.00 MAD 397.8 CATrms  42.0 f  80.00  80.57  82.16 ex  1803
+# stage 1 done; base J 4.72; improving levers: {'lx.BAD-BADTS': 0.5, 'lx.WAN-WANTS': 0.5, 'lx.GRA-GRA-TS': 0.5, 'lx.CYL-MAD': 0.7, 'lx.ARA-MAD': 0.7, 'lx.CAC-MAD': 0.7, 'lx.ARA-CAT': 0.7}
+M0       lx.CYL-MAD=0.7,lx.ARA-CAT=0.7,lx.BAD-BADTS=0.5          J   4.77 MAD 395.6 CATrms  42.0 f  80.01  80.56  82.02 ex  1784
+M1       lx.ARA-CAT=0.7,lx.CAC-MAD=0.7,lx.WAN-WANTS=0.5          J   4.50 MAD 400.5 CATrms  40.5 f  80.00  80.57  82.02 ex  1804
+M3       lx.BAD-BADTS=0.5,lx.ARA-CAT=0.7                         J   4.61 MAD 397.6 CATrms  40.1 f  80.00  80.56  82.04 ex  1783
+M2       lx.GRA-GRA-TS=0.5,lx.CAC-MAD=0.7                        J   4.47 MAD 401.5 CATrms  41.4 f  80.00  80.57  82.02 ex  1793
+M5       lx.BAD-BADTS=0.5,lx.ARA-CAT=0.7,lx.CAC-MAD=0.7,lx.GRA-GRA-TS=0.5,lx.CYL-MAD=0.7 J   4.52 MAD 397.8 CATrms  42.2 f  80.02  80.59  82.01 ex  1826
+M6       lx.CYL-MAD=0.7,lx.GRA-GRA-TS=0.5,lx.ARA-MAD=0.7,lx.BAD-BADTS=0.5,lx.WAN-WANTS=0.5 J   4.74 MAD 395.0 CATrms  41.6 f  80.01  80.57  82.02 ex  1785
+M7       lx.CAC-MAD=0.7,lx.ARA-MAD=0.7                           J   4.57 MAD 399.3 CATrms  40.3 f  80.00  80.57  82.02 ex  1815
+M8       lx.BAD-BADTS=0.5,lx.CYL-MAD=0.7,lx.WAN-WANTS=0.5        J   4.77 MAD 396.5 CATrms  43.7 f  80.00  80.57  82.02 ex  1799
+M10      lx.CYL-MAD=0.7,lx.ARA-MAD=0.7,lx.ARA-CAT=0.7            J   4.76 MAD 394.1 CATrms  39.7 f  80.01  80.56  82.03 ex  1784
+M11      lx.CAC-MAD=0.7,lx.CYL-MAD=0.7,lx.BAD-BADTS=0.5          J   4.59 MAD 398.1 CATrms  43.8 f  80.01  80.59  82.01 ex  1827
+M12      lx.GRA-GRA-TS=0.5,lx.CYL-MAD=0.7,lx.WAN-WANTS=0.5,lx.ARA-CAT=0.7 J   4.71 MAD 395.5 CATrms  41.6 f  80.01  80.57  82.02 ex  1782
+M13      lx.CYL-MAD=0.7,lx.WAN-WANTS=0.5,lx.ARA-MAD=0.7          J   4.74 MAD 394.4 CATrms  41.7 f  80.01  80.57  82.03 ex  1789
+M14      lx.CYL-MAD=0.7,lx.CAC-MAD=0.7,lx.GRA-GRA-TS=0.5         J   4.57 MAD 398.2 CATrms  43.3 f  80.01  80.59  82.01 ex  1822
+M4       lx.GRA-GRA-TS=0.5,lx.ARA-MAD=0.7,lx.CAC-MAD=0.7,lx.ARA-CAT=0.7,lx.BAD-BADTS=0.5 J   4.48 MAD 398.7 CATrms  39.5 f  80.01  80.58  82.02 ex  1814
+M15      lx.CYL-MAD=0.7,lx.ARA-CAT=0.7,lx.ARA-MAD=0.7,lx.WAN-WANTS=0.5,lx.BAD-BADTS=0.5 J   4.73 MAD 393.6 CATrms  40.3 f  80.02  80.57  82.02 ex  1784
+M17      lx.WAN-WANTS=0.5,lx.CYL-MAD=0.7                         J   4.71 MAD 396.2 CATrms  43.5 f  80.00  80.57  82.04 ex  1801
+M18      lx.CYL-MAD=0.7,lx.ARA-MAD=0.7,lx.BAD-BADTS=0.5,lx.WAN-WANTS=0.5 J   4.76 MAD 394.7 CATrms  41.9 f  80.01  80.57  82.02 ex  1789
+M20      lx.ARA-CAT=0.7,lx.CAC-MAD=0.7,lx.ARA-MAD=0.7            J   4.49 MAD 398.6 CATrms  39.1 f  80.01  80.57  82.03 ex  1811
+M21      lx.CYL-MAD=0.7,lx.ARA-MAD=0.7,lx.WAN-WANTS=0.5,lx.CAC-MAD=0.7,lx.ARA-CAT=0.7 J   4.55 MAD 396.2 CATrms  40.9 f  80.02  80.58  82.03 ex  1823
+M19      lx.CAC-MAD=0.7,lx.ARA-MAD=0.7,lx.BAD-BADTS=0.5,lx.ARA-CAT=0.7 J   4.47 MAD 398.3 CATrms  39.5 f  80.01  80.58  82.03 ex  1811
+M22      lx.ARA-MAD=0.7,lx.ARA-CAT=0.7,lx.BAD-BADTS=0.5          J   4.73 MAD 395.7 CATrms  39.0 f  80.00  80.56  82.05 ex  1799
+M24      lx.WAN-WANTS=0.5,lx.GRA-GRA-TS=0.5,lx.CYL-MAD=0.7       J   4.83 MAD 396.1 CATrms  43.7 f  80.00  80.56  82.02 ex  1792
+M26      lx.BAD-BADTS=0.5,lx.CYL-MAD=0.7,lx.CAC-MAD=0.7,lx.ARA-CAT=0.7,lx.ARA-MAD=0.7 J   4.57 MAD 395.8 CATrms  41.1 f  80.02  80.59  82.02 ex  1827
+M27      lx.BAD-BADTS=0.5,lx.CAC-MAD=0.7,lx.ARA-MAD=0.7          J   4.44 MAD 399.3 CATrms  40.6 f  80.01  80.58  82.03 ex  1819
+M29      lx.CYL-MAD=0.7,lx.ARA-MAD=0.7,lx.BAD-BADTS=0.5          J   4.74 MAD 394.4 CATrms  41.9 f  80.01  80.57  82.03 ex  1789
+M30      lx.BAD-BADTS=0.5,lx.WAN-WANTS=0.5,lx.ARA-CAT=0.7,lx.GRA-GRA-TS=0.5 J   4.62 MAD 398.0 CATrms  39.9 f  80.00  80.56  82.03 ex  1793
+M28      lx.WAN-WANTS=0.5,lx.GRA-GRA-TS=0.5,lx.CYL-MAD=0.7,lx.CAC-MAD=0.7 J   4.56 MAD 398.5 CATrms  43.4 f  80.01  80.59  82.01 ex  1823
+M31      lx.WAN-WANTS=0.5,lx.ARA-MAD=0.7,lx.GRA-GRA-TS=0.5,lx.BAD-BADTS=0.5,lx.ARA-CAT=0.7 J   4.66 MAD 396.2 CATrms  38.9 f  80.00  80.56  82.04 ex  1791
+M32      lx.BAD-BADTS=0.5,lx.WAN-WANTS=0.5,lx.CYL-MAD=0.7,lx.ARA-CAT=0.7 J   4.74 MAD 395.3 CATrms  42.2 f  80.01  80.57  82.02 ex  1785
+M33      lx.CAC-MAD=0.7,lx.ARA-CAT=0.7                           J   4.49 MAD 400.7 CATrms  40.3 f  80.00  80.57  82.02 ex  1802
+M34      lx.ARA-MAD=0.7,lx.CYL-MAD=0.7,lx.CAC-MAD=0.7            J   4.59 MAD 396.4 CATrms  42.0 f  80.02  80.59  82.01 ex  1824
+M35      lx.CAC-MAD=0.7,lx.CYL-MAD=0.7,lx.BAD-BADTS=0.5,lx.GRA-GRA-TS=0.5,lx.WAN-WANTS=0.5 J   4.56 MAD 398.4 CATrms  43.7 f  80.02  80.59  82.00 ex  1829
+M36      lx.CAC-MAD=0.7,lx.WAN-WANTS=0.5,lx.BAD-BADTS=0.5,lx.GRA-GRA-TS=0.5 J   4.48 MAD 401.3 CATrms  41.8 f  80.00  80.57  82.02 ex  1795
+M38      lx.CAC-MAD=0.7,lx.BAD-BADTS=0.5,lx.ARA-CAT=0.7          J   4.51 MAD 400.5 CATrms  40.7 f  80.00  80.57  82.02 ex  1805
+M39      lx.ARA-MAD=0.7,lx.BAD-BADTS=0.5,lx.ARA-CAT=0.7,lx.CYL-MAD=0.7 J   4.70 MAD 394.1 CATrms  40.0 f  80.02  80.57  82.02 ex  1783
+M40      lx.ARA-CAT=0.7,lx.GRA-GRA-TS=0.5                        J   4.63 MAD 397.9 CATrms  39.5 f  80.00  80.56  82.03 ex  1798
+M50      lx.BAD-BADTS=0.5,lx.WAN-WANTS=0.5,lx.GRA-GRA-TS=0.5     J   4.62 MAD 398.8 CATrms  41.6 f  80.00  80.56  82.03 ex  1785
+M53      lx.WAN-WANTS=0.5,lx.CYL-MAD=0.7,lx.ARA-CAT=0.7          J   4.81 MAD 395.6 CATrms  41.8 f  80.00  80.56  82.02 ex  1782
+M46      lx.BAD-BADTS=0.5,lx.WAN-WANTS=0.5,lx.CAC-MAD=0.7        J   4.49 MAD 401.3 CATrms  41.9 f  80.00  80.57  82.02 ex  1793
+M51      lx.CYL-MAD=0.7,lx.ARA-CAT=0.7,lx.GRA-GRA-TS=0.5,lx.CAC-MAD=0.7,lx.WAN-WANTS=0.5 J   4.51 MAD 397.9 CATrms  41.9 f  80.02  80.59  82.01 ex  1823
+M54      lx.WAN-WANTS=0.5,lx.CAC-MAD=0.7,lx.GRA-GRA-TS=0.5,lx.ARA-MAD=0.7,lx.CYL-MAD=0.7 J   4.58 MAD 396.7 CATrms  42.1 f  80.02  80.59  82.01 ex  1828
+M55      lx.ARA-CAT=0.7,lx.GRA-GRA-TS=0.5,lx.BAD-BADTS=0.5,lx.CYL-MAD=0.7,lx.WAN-WANTS=0.5 J   4.77 MAD 395.9 CATrms  41.6 f  80.01  80.56  82.01 ex  1769
+M59      lx.ARA-CAT=0.7,lx.CYL-MAD=0.7                           J   4.79 MAD 395.3 CATrms  41.7 f  80.00  80.56  82.03 ex  1784
+M56      lx.GRA-GRA-TS=0.5,lx.CYL-MAD=0.7                        J   4.72 MAD 396.4 CATrms  42.9 f  80.00  80.57  82.03 ex  1798
+# TOP
+M27    J  4.44 MAD 399.3 CATrms  40.6 f49  80.58 ex  1819  lx.BAD-BADTS=0.5,lx.CAC-MAD=0.7,lx.ARA-MAD=0.7
+M2     J  4.47 MAD 401.5 CATrms  41.4 f49  80.57 ex  1793  lx.GRA-GRA-TS=0.5,lx.CAC-MAD=0.7
+M19    J  4.47 MAD 398.3 CATrms  39.5 f49  80.58 ex  1811  lx.CAC-MAD=0.7,lx.ARA-MAD=0.7,lx.BAD-BADTS=0.5,lx.ARA-CAT=0.7
+S11    J  4.48 MAD 401.3 CATrms  41.5 f49  80.57 ex  1794  lx.CAC-MAD=0.7
+M4     J  4.48 MAD 398.7 CATrms  39.5 f49  80.58 ex  1814  lx.GRA-GRA-TS=0.5,lx.ARA-MAD=0.7,lx.CAC-MAD=0.7,lx.ARA-CAT=0.7,lx.BAD-BADTS=0.5
+M36    J  4.48 MAD 401.3 CATrms  41.8 f49  80.57 ex  1795  lx.CAC-MAD=0.7,lx.WAN-WANTS=0.5,lx.BAD-BADTS=0.5,lx.GRA-GRA-TS=0.5
+M46    J  4.49 MAD 401.3 CATrms  41.9 f49  80.57 ex  1793  lx.BAD-BADTS=0.5,lx.WAN-WANTS=0.5,lx.CAC-MAD=0.7
+M33    J  4.49 MAD 400.7 CATrms  40.3 f49  80.57 ex  1802  lx.CAC-MAD=0.7,lx.ARA-CAT=0.7
+M20    J  4.49 MAD 398.6 CATrms  39.1 f49  80.57 ex  1811  lx.ARA-CAT=0.7,lx.CAC-MAD=0.7,lx.ARA-MAD=0.7
+M1     J  4.50 MAD 400.5 CATrms  40.5 f49  80.57 ex  1804  lx.ARA-CAT=0.7,lx.CAC-MAD=0.7,lx.WAN-WANTS=0.5
+M38    J  4.51 MAD 400.5 CATrms  40.7 f49  80.57 ex  1805  lx.CAC-MAD=0.7,lx.BAD-BADTS=0.5,lx.ARA-CAT=0.7
+M51    J  4.51 MAD 397.9 CATrms  41.9 f49  80.59 ex  1823  lx.CYL-MAD=0.7,lx.ARA-CAT=0.7,lx.GRA-GRA-TS=0.5,lx.CAC-MAD=0.7,lx.WAN-WANTS=0.5
