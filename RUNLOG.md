@@ -20356,3 +20356,29 @@ Catalonia-split case (since S31 sec 116).
 - Chain v39k launched (jobs_s34c109.txt): v38 build + --grats + --ka-unit 1045,1692:160; B2 Granada Vt1 1.0300; stage C
   approach B (stagec_s109c.txt); digest logs_s34/digest_v39k.txt.
   - emof / cf-trip are added only if the isolation tests (v39c / v39e, sec 106 / 108) show no pre-event change.
+
+### 110. Unattended dip optimizers: controls cannot remove the dip; tie / northern network strength can (2026-12-16 ~13:30, agent: claude-main)
+- New dip_opt.py: unattended offline optimizer, closed loop on v38gk3ec as dip_screen.
+  - J = max(0, 420 - MADmin) / 20 + CATrms (Fig 3-14) / 50 + |f<49.5 / 49 / 48 errors| / (0.2, 0.2, 0.3) + exchRMS / 1500.
+  - Stage 1 levers alone, stage 2 random combinations of the improving ones. Logs logs_s34/opt_<tag>.txt.
+  - run_dashboard.py has a panel for these.
+- **o2 (control upper bound, all unit groups):**
+  - Physical settings reach Madrid <= ~392 kV (KA x 1.5 on the transmission units gives 392, but f<49 0.7 s early).
+  - KA x 2-8 on all units gives 438-557 kV, but the frequency collapses at r 79.01: unstable, not physical.
+  - Best J: VRMAX 12-20 (J 6.92, Madrid 372). Option A (controls only) cannot remove the dip.
+- **o3 (network options):**
+
+  | change | Madrid min | CAT rms | f<49 | exch RMS | J |
+  |---|---|---|---|---|---|
+  | base | 368 | 104 | 80.76 | 2.37 GW | 7.83 |
+  | catfr 2 + ccs 0.5 + lx.N-NW 0.5 | 384 | 60 | 80.56 | 1.60 GW | 5.84 |
+  | ... + lx.FR-N 1.5 | 406.5 | 33 | 80.36 | 2.63 GW | 6.38 |
+  | catfr 2 + ccs 0.3 + N-NW 0.5 + FR-N 1.5 | 408.6 | 45 | 80.39 | — | 6.17 |
+  | ... + FR-N 2 | 416 | 79 | 80.25 | 3.5 GW | 8.48 |
+
+  - Direction: weaker France tie equivalents and a stronger Catalan / northern network. This moves the slip centre onto the ties,
+    where the out-of-step relays tripped.
+- The model ties are equivalents, not lines: CAT-FR 60.8 ohm vs Vic-Baixas 92 km x2 ~ 11.6 ohm; FR-N 99.8 ohm vs Hernani-Argia
+  ~ 36 km. They were fitted to flows (reduce_fullnet PTDF), not to the slip geometry.
+- o4 (running): focused search catfr 1.5-3, FR-N 1.25-2, ccs 0.3-0.7, N-NW 0.5-0.7, ARA-CAT 0.7, KA.C 1.5-2, emof, VRMAX.C 12,
+  X_IW x 1.25; 80 combinations, 12 parallel.
