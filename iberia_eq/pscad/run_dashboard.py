@@ -131,7 +131,7 @@ button{font:12px system-ui;border:1px solid var(--bar);background:var(--card);co
 .x{margin-left:6px;padding:0 7px}.hdr{display:flex;align-items:center;gap:10px}
 .sbar{display:grid;grid-template-columns:64px 1fr 150px;gap:8px;align-items:center;font-size:13px;margin:2px 0}
 .sbar .bar{margin:0}.meta{color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}.why{color:var(--bad);font-size:12px;margin-top:4px}
-</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
+</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="opt"></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
 const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
@@ -139,7 +139,7 @@ const FIN=['done','failed','stopped'];
 async function post(u){try{await fetch(u,{method:'POST'})}catch(e){}tick()}
 const lvl=(v)=>v>=90?'var(--bad)':v>=75?'var(--warn)':'var(--ok)';
 const sb=(lab,v,txt)=>`<div class="sbar"><span>${lab}</span><div class="bar"><div class="fill" style="width:${v}%;background:${lvl(v)}"></div></div><span>${txt}</span></div>`;
-async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;
+async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;const O=J.opt||[];document.getElementById('opt').innerHTML='<b>Offline dip optimizers</b>'+(O.length?O.map(o=>`<div class="meta"><span>${o.tag}</span><span>stage ${o.stage}${o.finished?' · finished':''}</span><span>${o.done} runs (${o.failed} failed)</span><span>base J ${o.baseJ==null?'–':o.baseJ.toFixed(2)}</span><span>best J ${o.bestJ==null?'–':o.bestJ.toFixed(2)} · MAD ${o.bestmad} kV · ${o.best}</span><span>updated ${f(o.age)} ago</span></div>`).join(''):'<div class="meta">none</div>');
  if(S)document.getElementById('sys').innerHTML=sb('CPU',S.cpu,`${S.cpu.toFixed(0)} % of ${S.ncpu} threads`)+sb('Memory',S.mem,`${S.mem_used} / ${S.mem_tot} GB (${S.mem.toFixed(0)} %)`)
   +`<div class="meta"><span>${S.solvers} PSCAD solvers</span><span>${S.pscad} PSCAD instances</span><span>${S.twin} twin jobs</span></div>`;
  const sub=document.getElementById('sub');sub.textContent=`${r.filter(x=>x.state=='running').length} running · disk C: ${J.free_gb} GB free · updated ${new Date().toLocaleTimeString()}`;sub.style.color=J.free_gb<15?'var(--bad)':'';
@@ -153,6 +153,24 @@ async function tick(){try{const J=await (await fetch('/api')).json();const r=J.r
 tick();setInterval(tick,5000);
 </script></body></html>"""
 
+def opts():                                          # S34c sec 110: offline dip optimizers (dip_opt.py logs)
+    out = []
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs_s34", "opt_*.txt"))):
+        tag = os.path.basename(f)[4:-4]
+        if "_" in tag: continue
+        L = open(f, encoding="utf-8", errors="replace").read().splitlines()
+        rows = [l for l in L if (" J " in l or "FAILED" in l) and not l.startswith("#") and "TOP" not in l]
+        def J(l):
+            try: return float(l.split(" J ")[1].split()[0])
+            except Exception: return 1e9
+        res = [l for l in rows if "FAILED" not in l]
+        best = min(res, key=J) if res else ""
+        base = next((l for l in rows if l.startswith("R0 ")), "")
+        out.append(dict(tag=tag, done=len(rows), failed=sum("FAILED" in l for l in rows), stage=2 if any(l.startswith("# stage 1 done") for l in L) else 1,
+                        finished=any(l.startswith("# TOP") for l in L), baseJ=J(base) if base else None, bestJ=J(best) if best else None,
+                        best=" ".join(best.split()[:2])[:90] if best else "", bestmad=(best.split(" MAD ")[1].split()[0] if " MAD " in best else ""),
+                        age=round(time.time() - os.path.getmtime(f))))
+    return out
 def sysstat():                                      # owner request (S31 sec 81): CPU / memory on every refresh
     import psutil
     vm = psutil.virtual_memory(); nproc = {"v2.exe": 0, "Pscad.exe": 0, "twin": 0}
@@ -167,7 +185,7 @@ def sysstat():                                      # owner request (S31 sec 81)
 
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat())).encode() if self.path.startswith("/api") else PAGE.encode()
+        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts())).encode() if self.path.startswith("/api") else PAGE.encode()
         self.send_response(200); self.send_header("Content-Type", "application/json" if self.path.startswith("/api") else "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
     def do_POST(self):                                # Clear finished / hide one run (owner request): only edits HIDDEN
