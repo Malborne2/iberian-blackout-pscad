@@ -20146,3 +20146,59 @@ Catalonia-split case (since S31 sec 116).
   3. --exc-chan changes the storage / channel map: snapshots of default builds do not fit; new cold stage A as for any patch.
 - **Flags for A38 / B38-style lines** (before --deviate, on both lines):
   `--res-cf-trip --emb-of 50.2:0.15 --exc-chan --deviate ce-params,krt,granada-dv,grats,res-cf-trip,emb-of,exc-chan`.
+
+### 102. Topology / TS-strength screen on v38gk3ec, closed loop; offline X_EW error found (2026-12-16, agent: claude-main; work by a subagent of this session)
+- **Offline network error (affects S34c sec 85-96 offline numbers):** fullnet_swing / slip_centre_op default the CE-East line to
+  X_EW 65 ohm (c4t's value). The v36g / v37 / v38 builds have X_EW 15 ohm (L_CEE in Main.f).
+  - v38gk3ec plain replay with xew=15: Madrid min 362.5 vs record 364.7 kV, f<49.5 80.16 vs 80.18, RMS 12 kV / 0.10 Hz.
+  - With the default (65): 372.8 kV, 0.22 Hz RMS.
+  - Rule: v36g / v37 / v38 offline runs take xew=15.
+- **v38 network offline:** slip_centre_op env SCO_NET=cal_grats\base_grats_net.p, SCO_X=corridor_x_fit_open_cs_grats.csv (bus GRA-TS
+  = V_GRA_TS), with SCO_LF=catsplit_lf_ls25.json and SCO_P0TOL=0.06. Keys catls=0.25, ptdg=1073, ccl=165, xew=15.
+- **fullnet_swing closed-loop fixes (keys unchanged for old runs):**
+  - With exc=1, the relay / aggregate voltage delta is model minus the exc reference at the full 1 ms rate. The 10 ms RELAY_BASE dump
+    added +-4 mV of interpolation noise, and R2 Badajoz4a (margin 0.1 mV) never tripped.
+  - Named-relay filter / timer start from the record's own history, and the relay reads the record's VDF at t (no 30 ms hold).
+  - rpre=1: each bus's operating-point shift at the window start is taken out of the relay / aggregate voltages. Thresholds are fitted
+    as model pre + report rise (replay_settings), so a topology change would otherwise move every trip through its pre-event shift.
+  - env EXC_REF_DROP / EXC_REF_SET: the exc reference runs on the base network, so the EMFs answer the topology change too.
+  - v38gk3ec closed-loop base: all named relays within 0.09 s and all aggregate stage trips on the record (A2 / A3 78.30, A8 78.42,
+    A4 78.94, A1 79.48). Score 8.32, Madrid min 366 kV.
+- **Screen** (topo_screen_s34.sh, ts_screen_s34.sh; topo_rank.py; figs_s34/topo_screen_v38.png; logs_s34/topo_rank_v38.txt).
+  All variants are line-X / X_EW changes, i.e. BUILD parameters; the stage-C relay thresholds follow the new pre-event state.
+
+  | variant | score | Madrid min | f<49.5 / 49 / 48 | slip | France ties | BAD_TS rise | note |
+  |---|---|---|---|---|---|---|---|
+  | (report) | | 420 @ 80.43 | 80.24 / 80.62 / 82.04 | ~80.2 | 81.40 | +8.0 | |
+  | A2 xew 65 | 7.49 | 373 | 80.30 / 80.83 / 81.85 | 80.47 | 81.53 | +10.7 | inter-area mode 0.148 Hz: rejected |
+  | T3 BAD-CAC / BAD-WAN / BAD-PT-S x0.5 | 7.69 | 380 @ 80.23 | 79.92 / 80.54 / 82.02 | 80.02 | 81.50 | +10.0 | Segovia 78.22 (record 77.08); A4 st.3 78.31 |
+  | A1 xew 30 | 7.83 | 369 | 80.15 / 80.81 / 82.10 | 80.36 | 81.66 | +10.6 | mode 0.177 Hz |
+  | T4 BAD stub 0.5 + T3 | 7.83 | 368 | 80.14 / 80.80 / 82.09 | 80.34 | 81.70 | +6.3 | Badajoz5b1 78.57 (77.50) |
+  | R0 base | 8.32 | 366 @ 80.49 | 80.11 / 80.78 / 82.09 | 80.24 | 81.68 | +9.6 | |
+  | B5 CAT-CAT_S x0.7 | 8.49 | 372 | 79.98 / 80.63 / 82.07 | 79.98 | 81.57 | +11.5 | |
+  | B4 CAT-FR x1.3 | 8.53 | 363 | | | | | |
+  | B2 FR-N x1.3 | 9.18 | 368 | | | | | |
+  | B3 CAT-FR x0.7 | 9.24 | 365 | | | | | |
+  | T2 / T1 BAD stub x0.3 / 0.5 | 9.60 / 9.70 | 358 | 80.18 / 80.88 / 82.20 | 80.29 | 81.78 | +7.2 / +8.0 | Badajoz5b1 ~78.5 (late) |
+  | T6 all TS stubs 0.5 + hubs 0.7 | 9.90 | 389 @ 80.07 | 79.87 / 80.29 / 81.36 | 79.95 | 81.30 | +9.2 | cascade early |
+  | A4 xiw 24 | 10.21 | 360 | | | | | |
+  | T5 all TS stubs 0.5 | 14.54 | 392 @ 79.58 | 79.29 / 79.87 / 81.40 | 79.48 | 80.92 | +13.3 | cascade 0.7 s early |
+  | A3 xiw 8 | 19.22 | 343 | | | | | |
+  | B1 FR-N x0.7, B6 CAT-CAT_S x1.3 | 23.2 | | no cascade | | | | relays do not trip (operating-point shift beyond rpre) |
+
+- **Readings:**
+  - The CE split moves the dip only a little (A1 +3 kV, A2 +7 kV). A2's 0.148 Hz mode is off the report's 0.2 Hz.
+  - Strengthening the TS stub alone (T1) brings BAD_TS's rise to the report's +8 kV but deepens Madrid (358). The weak stub isolated
+    the Badajoz plants' reactive absorption from the grid.
+  - Strengthening the southern hub corridors (T3) is the only change that raises the dip (+14 kV) and puts f<49 / f<48 / France ties
+    on the report. It trips Segovia late and A4 stage 3 early, and the BAD_TS rise stays +10.
+  - The dip stays 40 kV short of 420 in every variant. Topology alone does not close it.
+- **Where to add strength (driving point vs transfer):** the corridor fit (reduce_fullnet) reproduces zone-to-zone transfers (PTDF), not
+  the driving-point / short-circuit impedance of a node. Lowering corridor X to stiffen a node changes the transfers the fit was made
+  for. The physically right place is the radial TS stubs or a local equivalent fitted to the node's short-circuit level.
+  - T1 / T2 show that a stronger stub alone gives the right local rise but not the dip. T3 (corridors) helps the dip only by
+    re-routing transfers, which the PTDF calibration says is wrong.
+  - Driving-point |Z| offline at r 76.3 (transient machine X; tsz_check.py): BAD-TS 25, WAN-TS 16, GRA-TS 27, BAD 11 ohm
+    (BAD stub x0.5 -> 18).
+- **Not done:** v37k3ec repeat (needs the same xew=15 / rpre settings; v38 is the owner's best); electrical-centre static check with
+  slip_centre_op per variant (the lowest bus at the dip is CAT in every variant).

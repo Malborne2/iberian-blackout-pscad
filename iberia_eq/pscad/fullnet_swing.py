@@ -228,10 +228,14 @@ def tie(Z, V):                                                   # MW, P > 0 = S
 
 def sim(var):
     global DUMP
-    EXREF = None                                                 # S34c sec 77: exc=1 -> own plain replay first (reference)
+    EXREF = None; EXBR = None                                    # S34c sec 77: exc=1 -> own plain replay first (reference)
     if var.get("exc") and not var.get("_exref"):
         exc_prep(); d_ = DUMP; DUMP = None; EXREF = {}
-        sim(dict({k_: v_ for k_, v_ in var.items() if not isexc(k_)}, _exref=1.0, _exstore=EXREF)); DUMP = d_
+        rv_ = {k_: v_ for k_, v_ in var.items() if not isexc(k_)}   # S34c sec 99: env EXC_REF_DROP (keys left out of the reference,
+        for k_ in [x for x in os.environ.get("EXC_REF_DROP", "").split(",") if x]: rv_.pop(k_, None)   # e.g. topology levers) and
+        rv_.update({k_: float(v_) for k_, v_ in (x.split("=") for x in os.environ.get("EXC_REF_SET", "").split(",") if x)})   # EXC_REF_SET
+        EXBR = {}                                                # sec 99: the reference's own bus |V| every step (relay deltas)
+        sim(dict(rv_, _exref=1.0, _exstore=EXREF, _exbus=EXBR)); DUMP = d_    # (k=v set in it): the EMFs then answer a topology change too
     BSPR.clear(); CEG.clear()
     if var.get("bspread"): BSPR.update({"A4_SCE": 0.0, "A2_BAD": 1.0, "A8_PTS": 2.0, "A3_CAC": 3.0}); var = dict(var, bshift=var.get("bshift", -0.3))
     # S34 sec 2 (claude-main): new defaults xd 0.25 (EMF behind the transient reactance in the fast slip) and RES as P / Q control
@@ -249,6 +253,16 @@ def sim(var):
     Z = lines(Bc[0]); th, w, H, sb = {}, {}, {}, {}; E0 = {}; vmod = None; out = []; wb, ab = {}, {}   # wb / ab: local bus speed / angle
     avref = {}
     EXM = {}; EXD = {}; EXST = var.get("_exstore")              # S34c sec 77: exciter deviation models / their dE'q
+    EXB = var.get("_exbus"); RPRE = {}
+    def rdelta(b_, kk_):                                         # S34c sec 99: relay / aggregate voltage delta model - reference at full rate
+        if var.get("_exref"): return 0.0                         # (the 10 ms RELAY_BASE dump left +-4 mV of interpolation noise that reset
+        if EXBR is not None and (kk_ - 1) in EXBR and b_ in EXBR[kk_ - 1]:   # knife-edge timers: v38 R2 Badajoz4a, margin 0.1 mV, never tripped)
+            d_ = abs(vmod[b_]) - EXBR[kk_ - 1][b_]
+            if var.get("rpre"):                                  # rpre=1: thresholds re-fitted to the variant's own pre-event state, as
+                d0_ = RPRE.setdefault(b_, d_ if S.r[kk_] < S.r[k0] + 0.02 else 0.0)   # replay_settings sets them (model pre + report rise):
+                d_ -= d0_                                        # the operating-point shift at the window start is taken out
+            return d_
+        return None
     if EXREF is not None:
         EXM = {i: XC.DevUnit(EXCP[i], EXCS[i], S.r + S.A.t0, k0, var, var.get("exct0", S.r[k0]) + S.A.t0) for i in EXCP}
     RP = relay_params(int(var.get("rs", 0))) if var.get("relay") else {}; rst = {k: {"vmf": None, "tm": 0.0, "trip": None} for k in RP}
@@ -267,6 +281,13 @@ def sim(var):
     for k_, st_ in rst.items():                                  # S33 sec 6: a relay the record has tripped before the start stays tripped
         if RTREC.get(k_) is not None and RTREC[k_] <= S.r[k0]: st_["trip"] = RTREC[k_]   # (else the model re-tripped it later)
         if var.get("rt." + k_) is not None: st_["trip"] = var["rt." + k_]   # S34c sec 91: named relay forced at this time (diagnostic)
+        if var.get("rfix") and st_["trip"] is None and k_ in RP:   # S34c sec 99: filter / timer from the record's own history (record start
+            ri_ = next((a_ for a_, n_, _, _ in S.resmap() if n_ == k_), None)   # .. window start), as the aggregates; a 0.1 mV margin
+            if ri_ is not None and (ri_ + ":VDF") in S.c:           # (v38 R2 Badajoz4a) flipped with the filter's start state
+                P_ = RP[k_]; vd_ = S.c[ri_ + ":VDF"]; vm_ = float(vd_[0]); tm_ = 0.0
+                for kq_ in range(1, k0 + 1):
+                    d_ = S.r[kq_] - S.r[kq_ - 1]; vm_ += (vd_[kq_] - vm_) * min(1.0, d_ / max(P_["Trel"], d_)); tm_ = tm_ + d_ if vm_ > P_["Vt1"] else 0.0
+                st_["vmf"] = vm_; st_["tm"] = tm_
         if var.get("rfix") and RTREC.get(k_) is not None and st_["trip"] is None and RLOG.get(k_, np.inf) - RTREC[k_] > var.get("rfixtol", 0.05):
             st_["trip"] = RTREC[k_]                              # S34c sec 86: a relay whose recorded trip comes earlier than its own logic on
             # the recorded VDF gives (a forced / report-timed trip, e.g. R2 Badajoz4a 76.44 vs logic 76.89, R6 Sevilla 77.78 vs 78.97 on
@@ -351,7 +372,10 @@ def sim(var):
                 if sh_ == 0.0: sh_ = 1e-9
                 if vmod and st_["trip"] is None:
                     kh = min(max(int(np.searchsorted(S.r, t_ + sh_)), 0), len(S.r) - 1)
-                    if RBASE is not None and ("mod_" + b) in RBASE.files:   # counterfactual delta on the record (model bias cancels)
+                    dl_ = rdelta(b, kk) if var.get("rfix") else None
+                    if dl_ is not None: vdf = S.c[ri + ":VDF"][kk] + dl_     # sec 99: the record's own VDF at t (not held 30 ms before the
+                    # recorded trip: the held value + the record's later bus change reset a timer 20 ms short of tripping, v38 R2) + model - reference
+                    elif RBASE is not None and ("mod_" + b) in RBASE.files:   # counterfactual delta on the record (model bias cancels)
                         vdf = (abs(S.ph(S.NB.get(b, b.replace("-", "_")), t_)) + abs(vmod[b]) - np.interp(t_, RBASE["t"], RBASE["mod_" + b]) / VB
                                + (S.c[ri + ":VDF"][kh] if var.get("rfix") else S.ch(ri + ":VDF", kh)) - abs(S.ph(S.NB.get(b, b.replace("-", "_")), S.r[kh])))
                     else: vdf = abs(vmod[b]) + (S.c[ri + ":VDF"][kh] if var.get("rfix") else S.ch(ri + ":VDF", kh)) - abs(S.ph(S.NB.get(b, b.replace("-", "_")), S.r[kh]))
@@ -381,7 +405,9 @@ def sim(var):
                 I = 0j                                               # S33 sec 7: named relay untripped in the record (held), forced at Table 3-3 + rfoff
             if rnm in ast_ and vmod:                                 # S33 sec 6: closed-loop zone aggregate
                 st_ = ast_[rnm]; P_ = AP[rnm]; t_ = S.r[kk]; dtr = S.r[kk + 1] - S.r[kk]; bn_ = S.NB.get(b, b.replace("-", "_"))
-                if RBASE is not None and ("mod_" + b) in RBASE.files:
+                dl_ = rdelta(b, kk) if var.get("rfix") else None
+                if dl_ is not None: vdf = S.c[ri + ":VDF"][kk] + dl_
+                elif RBASE is not None and ("mod_" + b) in RBASE.files:
                     vdf = abs(vmod[b]) - np.interp(t_, RBASE["t"], RBASE["mod_" + b]) / VB + (S.c[ri + ":VDF"][kk] if var.get("rfix") else S.ch(ri + ":VDF", kk))
                 else: vdf = abs(vmod[b]) + (S.c[ri + ":VDF"][kk] if var.get("rfix") else S.ch(ri + ":VDF", kk)) - abs(S.ph(bn_, t_))   # sec 87: raw VDF under rfix (the
                 # 20-sample mean hid the 1 ms dips that reset the PSCAD stage timers: A3_CAC stage 3 at 77.17 instead of the recorded 78.30)
@@ -443,6 +469,7 @@ def sim(var):
         if EXST is not None or EXM:                              # S34c sec 77: exc=1 -- terminal V, current (own base), speed per unit
             st_ = {i_: (V[idx(b_)], y_ * (E_ - V[idx(b_)]) * SB / sb[i_], w[i_], E_) for i_, (b_, y_, E_) in ys.items() if i_ in EXCP}
             if EXST is not None: EXST[kk] = st_
+            if EXB is not None: EXB[kk] = {nm_: abs(v_) for nm_, v_ in vmod.items()}
             ref_ = EXREF.get(kk, {}) if EXM else {}
             idE_ = lambda I_, E_: (I_ * 1j * np.conj(E_) / abs(E_)).real   # S34c sec 93: d-axis current against the model's own EMF
             for i_, (vt_, it_, w_, ev_) in st_.items():                # (the Xq geometry of eq_ifd swung with P and gave dId of the

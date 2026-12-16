@@ -54,9 +54,11 @@ def fbus(b, x0, x1):
 def m20(x, n=20): return np.convolve(np.pad(x, (n // 2, n - n // 2 - 1), mode="edge"), np.ones(n) / n, mode="valid")
 
 # ---------------- network (as slip_centre_lf.split_net, rebuilt here so this script stays import-free of argparse code)
-X = {tuple(sorted((rw.split(",")[0], rw.split(",")[1]))): float(rw.split(",")[2]) for rw in open(os.path.join(IEQ, "corridor_x_fit_open_cs.csv"), encoding="utf-8").read().splitlines()[1:]}
+X = {tuple(sorted((rw.split(",")[0], rw.split(",")[1]))): float(rw.split(",")[2]) for rw in open(os.path.join(IEQ, os.environ.get("SCO_X", "corridor_x_fit_open_cs.csv")), encoding="utf-8").read().splitlines()[1:]}
+# S34c sec 99: env SCO_NET / SCO_X select the base net and corridor fit (v38 Granada node: cal_grats/base_grats_net.p +
+# corridor_x_fit_open_cs_grats.csv; bus GRA-TS = PSCAD V_GRA_TS)
 def split_net():
-    net = pp.from_pickle(os.path.join(IEQ, "cal_s29", "base_vk3_net.p")); BI = {n: i for i, n in zip(net.bus.index, net.bus.name)}
+    net = pp.from_pickle(os.path.join(IEQ, os.environ.get("SCO_NET", os.path.join("cal_s29", "base_vk3_net.p")))); BI = {n: i for i, n in zip(net.bus.index, net.bus.name)}
     cs = pp.create_bus(net, vn_kv=400.0, name="CAT-S")
     for i, tr in net.trafo.iterrows():
         if tr["name"] in ("T G2 Cat nuclear A", "T G3 Cat nuclear B"): net.trafo.at[i, "hv_bus"] = cs
@@ -76,7 +78,7 @@ def split_net():
     return net
 LINE = {"catfr": "CAT-FR", "nfr": "FR-N", "aracs": "ARA-CAT-S", "ccs": "CAT-CAT-S", "csval": "CAT-S-VAL", "arac": "ARA-CAT"}
 PB = {"CAT_S": "CAT-S", "PS_ARA": "PS-ARA", "PS_CYL": "PS-CYL", "PS_PT": "PS-PT", "PT_N": "PT-N", "PT_S": "PT-S", "MA_B": "MA-B",
-      "BAD_TS": "BAD-TS", "WAN_TS": "WAN-TS", "Morocco_term": "Morocco term"}                        # PSCAD channel -> pandapower bus
+      "BAD_TS": "BAD-TS", "WAN_TS": "WAN-TS", "Morocco_term": "Morocco term", "GRA_TS": "GRA-TS"}                        # PSCAD channel -> pandapower bus
 NB = {v: k for k, v in PB.items()}
 
 # ---------------- unit identification: the build's .map lists the instances in Main.f CALL order (checked S31 sec 114 on

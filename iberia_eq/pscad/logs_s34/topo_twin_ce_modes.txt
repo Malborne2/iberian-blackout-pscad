@@ -1,0 +1,9 @@
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   15: inter-area 0.215 Hz, zeta 4.98 %, Iberia 0.62 | all: 0.215(5.0,0.62)  0.987(-18.2,0.99) | max Re +1.148
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   30: inter-area 0.188 Hz, zeta 7.65 %, Iberia 0.54 | all: 0.188(7.6,0.54)  0.427(-2.4,0.14)  0.987(-18.2,0.99) | max Re +1.147
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   65: inter-area 0.155 Hz, zeta 12.02 %, Iberia 0.48 | all: 0.155(12.0,0.48)  0.406(-3.5,0.18)  0.986(-18.2,0.99) | max Re +1.147
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   15: inter-area 0.200 Hz, zeta 5.67 %, Iberia 0.65 | all: 0.200(5.7,0.65)  0.982(-21.7,0.99) | max Re +1.370
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   30: inter-area 0.177 Hz, zeta 8.15 %, Iberia 0.58 | all: 0.177(8.2,0.58)  0.403(-1.2,0.11)  0.982(-21.7,0.99) | max Re +1.370
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   65: inter-area 0.148 Hz, zeta 12.27 %, Iberia 0.52 | all: 0.148(12.3,0.52)  0.377(-2.2,0.15)  0.982(-21.7,0.99) | max Re +1.369
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   15: inter-area 0.186 Hz, zeta 6.39 %, Iberia 0.67 | all: 0.186(6.4,0.67)  0.981(-24.0,0.99) | max Re +1.523
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   30: inter-area 0.168 Hz, zeta 8.65 %, Iberia 0.61 | all: 0.168(8.6,0.61)  0.981(-24.0,0.99) | max Re +1.523
+H_W  4.00 H_E 30.00 (KE   200 /  1500 GWs) X_EW   65: inter-area 0.143 Hz, zeta 12.49 %, Iberia 0.55 | all: 0.143(12.5,0.55)  0.354(-1.4,0.13)  0.980(-24.0,0.99) | max Re +1.523
