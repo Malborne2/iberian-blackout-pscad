@@ -20521,3 +20521,19 @@ Catalonia-split case (since S31 sec 116).
     defensible French equivalent, unlike the v40 / v41 tie scaling.
   - The optimum is at the edge (frsplit 4) -> o13: frsplit 5 / 6 / 8, frl 50 / 200, xew 10-20, aggregates, KA.C, VRMAX.C.
 - Node budget: v38 build map NODES 189 / 200. The French split adds one 400 kV bus (+3) -> 192.
+
+### 116. Physical French equivalent: o13 / o14 fit, patch_frsplit, chain v42 (2026-12-16 ~20:00, agent: claude-main)
+- o13 (physical ties + frsplit 4):
+  - best J 5.47: frl 50 + xew 20 + VRMAX.C 12 -> Madrid 400.1, CAT rms 39, f<49 80.49, exch 2.02 GW, dip depth 32 kV.
+  - frsplit 5 / 6: depth 18 / 22 (report 22.5), but f<49 0.3-0.5 s early.
+- o14 (contributions on that point): without constant-P HVDC J 5.99; without VRMAX 12 J 5.98 (Madrid 395, depth 37); X_EW 15
+  instead of 20 J 5.70. All secondary.
+  - Physical core = ties at the network fit + French hub split (64 ohm each to CE, 50 ohm Baixas-Argia).
+- New patch_frsplit.py (build_rt --frsplit XS:FRL).
+  - v38 topology: tie bus B_FR (L17 wired, L11 by label) - breaker3 (out-of-step trip) - FR_S - L_CEW - CEW.
+  - Patch: L11's French end -> B_FR_B; cloned breaker3 (same trip signal) B_FR_B - FR_B_S; L_CEWB FR_B_S - CEW; L_CEW x XS;
+    L_FRBA FR_S - FR_B_S (FRL ohm).
+  - +2 buses = +6 nodes (map 189 -> 195 / 200). Placement checked on a copy: 9 new elements in empty canvas space.
+- **Chain v42** (jobs_s34c116.txt, stagec_s116.txt = v38k3f values): v38 build + --grats + --linex L11=1.15,L17=0.29 +
+  --frsplit 4:50; B2 Granada Vt1 1.0300; stage C approach B.
+  - X_EW stays 15 (validated CE). No VRMAX / HVDC-law patch.

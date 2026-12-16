@@ -1,0 +1,11 @@
+# dip_opt o14 on v38gk3ec Wed Dec 16 17:58:27 2026
+S1       hvdc=0                                                  J   5.99 MAD 398.2 CATrms  41.4 f  79.92  80.45  82.00 ex  2228
+S3       xew=15                                                  J   5.70 MAD 399.3 CATrms  40.0 f  79.93  80.48  81.94 ex  1917
+R0       base                                                    J   5.47 MAD 400.1 CATrms  39.1 f  79.94  80.49  81.98 ex  2016
+S2       vrmax.C=6.03                                            J   5.98 MAD 395.0 CATrms  55.7 f  79.94  80.53  82.14 ex  1992
+# stage 1 done; base J 5.47; improving levers: {}
+# TOP
+R0     J  5.47 MAD 400.1 CATrms  39.1 f49  80.49 ex  2016  base
+S3     J  5.70 MAD 399.3 CATrms  40.0 f49  80.48 ex  1917  xew=15
+S2     J  5.98 MAD 395.0 CATrms  55.7 f49  80.53 ex  1992  vrmax.C=6.03
+S1     J  5.99 MAD 398.2 CATrms  41.4 f49  80.45 ex  2228  hvdc=0
