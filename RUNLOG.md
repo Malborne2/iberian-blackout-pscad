@@ -20631,3 +20631,5 @@ trap (fixed: full exe path). Second try: EMTDC stops at once with "A standalone 
 standalone license has not been provided, or it is invalid". The Educational licence does not allow EMTDC without its
 PSCAD host, so the ~1.7-core host per run stays. Not pursued further (no licence workarounds). Remaining lever:
 simulation sets (one host for several solvers, S30 sec 23: ~30 % less host CPU, no run-time gain).
+
+Addendum (2026-12-17, agent: claude-main): owner asked to rule out a glitch. Third attempt (job SA3), with PSCAD licence active and the six hosted runs solving: same message at once. Reproducible: a licence restriction, not a glitch.
