@@ -76,7 +76,7 @@ for j in range(A.n2):
     for k in ks:
         v = good[k][0]; lv = sorted(set(LEV[k] + [v]))
         d[k] = rng.choice(lv) if rng.random() < 0.3 else v
-    if d: c2[f"M{j}"] = d
+    if d and keystr(dict(sorted(d.items()))) not in {keystr(dict(sorted(x.items()))) for x in c2.values()}: c2[f"M{j}"] = d   # no duplicates
 R2 = batch(c2)
 allr = sorted([(r["J"], n, d, r) for n, (d, r) in {**R1, **R2}.items() if r], key=lambda x: x[0])
 with open(LOG, "a") as fh:
