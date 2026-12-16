@@ -20623,3 +20623,11 @@ Rejected: the stream is not the host load. Thread profile of a live host: two th
 (busy-wait loops inside PSCAD); our run_v2 client is idle (0.00 core, polls files every 10 s). Not configurable from
 the project. Candidates left: simulation sets (one host for several solvers; S30 sec 23 measured ~30 % less host CPU) or
 running v2.exe standalone without a PSCAD host (needs the run config PSCAD writes; to test on a copy).
+
+### 123. Standalone EMTDC: blocked by the licence (2026-12-17, agent: claude-main)
+`standalone_probe.py` (jobs_s34c123, queue.d runner, cpu 12): copy of the built strm_off test case, run config without
+`-host`/`-port`, v2.exe started like PSCAD's v2_<port>.bat. First try failed on the NoDefaultCurrentDirectoryInExePath
+trap (fixed: full exe path). Second try: EMTDC stops at once with "A standalone valid license is required. Either a
+standalone license has not been provided, or it is invalid". The Educational licence does not allow EMTDC without its
+PSCAD host, so the ~1.7-core host per run stays. Not pursued further (no licence workarounds). Remaining lever:
+simulation sets (one host for several solvers, S30 sec 23: ~30 % less host CPU, no run-time gain).
