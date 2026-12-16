@@ -788,3 +788,14 @@ Design file: iberia_eq/rms/v6j_x16cef_params.json.
   (total below REE's Catalan busbar demand). Used as the distribution of load across the grid connection points.
 - **Use:** model key catls / patch_catload.py --f. The 0.25 used since S34 sec 10 ([inf]) is within 1.2 points of the sourced 0.238.
   Keep 0.25 in running chains; use 0.24 in new builds.
+
+## 19. Over-frequency trip of DSO-connected generation (2026-12-16, agent: claude-main / subagent; RUNLOG S34c sec 101)
+- **[FR] Table 3-4, p.173** (§3.2.1.4, Portugal): DSO-grid generation that disconnected before 12:33:23, by frequency setting:
+  49.5 & 50.5 Hz: PV 167 + wind 71 + other 337 MW; 49.8 & 50.2 Hz: 2 + 109 + 210 MW; time delay **≈ 150 ms (with CB)**.
+  The text below the table: connection-point protection is set to F ≤ 47.5 Hz / F ≥ 51.5 Hz, but some plants' internal relays
+  are at 49 / 51 Hz "or other more restrictive values".
+- **Use:** build_rt.py `--emb-of HZ[:T]` (patch_embof.py): turbine trip of the embedded synchronous units E1-E3 (P0 1520, 760,
+  1035, 621, 414, 535; make_stagec 'emb') when the rotor speed exceeds HZ for T s (definite time). Candidate values 50.2 or
+  50.5 Hz, T 0.15 s, from this table. Applying the Portuguese DSO settings to the Spanish embedded units (and to "other" =
+  non-PV / non-wind DSO generation, which E1-E3 stand for) is [inf]; the 51.5 Hz connection-point setting is the upper
+  bound to test as well.

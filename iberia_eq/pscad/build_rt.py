@@ -45,6 +45,12 @@ ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
 ap.add_argument("--grats", action="store_true", help="S34c sec 87: Granada TS1 node GRA_TS (patch_grats.py after make_replay; R1_Granada and its relay on "
                 "GRA_TS, Granada relay pre-event V read from V_GRA_TS). Default off (BASELINE_build.txt: name it in --deviate)")
+ap.add_argument("--res-cf-trip", action="store_true", help="S34c sec 101: a tripped RES_Plant takes its filter Cf with it (patch_cftrip.py after make_replay: "
+                "filter rtcbranch -> var_impedance, C = Cf x (1 - TRIP)). Default off (BASELINE_build.txt: name it in --deviate)")
+ap.add_argument("--emb-of", help="S34c sec 101: HZ[:T] over-frequency turbine trip of the embedded units E1-E3 (patch_embof.py after patch_v14; "
+                "[FR] Table 3-4: 50.2 / 50.5 Hz, ~0.15 s). Default not set (BASELINE_build.txt '-': name it in --deviate)")
+ap.add_argument("--exc-chan", action="store_true", help="S34c sec 101: record EFD / IFD / VFE / VF of every SyncUnit (patch_excchan.py after make_replay; "
+                "recording only). Default off (BASELINE_build.txt: name it in --deviate)")
 ap.add_argument("--generate-only", action="store_true", help="S34c sec 87: write the stage-A case (make_replay + patches + values) and stop before any PSCAD run (checks)")
 ap.add_argument("--deviate", default="", help="S32 sec 26: options allowed to differ from BASELINE_build.txt (a deliberate test), comma list")
 A = ap.parse_args(); N = A.name
@@ -96,6 +102,9 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", A.src, "--t0", "12", "--tw", "1", "--pre", "10,11.4",
           "--relays", "--nuclear"], f"make_replay {N}")
     if A.grats: step([os.path.join(HERE, "patch_grats.py"), "--pscx", PX], "patch_grats (GRA_TS node, S34c sec 87)")
+    if A.res_cf_trip: step([os.path.join(HERE, "patch_cftrip.py"), "--pscx", PX], "patch_cftrip (tripped RES plant's filter Cf off, S34c sec 101)")
+    if A.exc_chan: step([os.path.join(HERE, "patch_excchan.py"), "--pscx", PX], "patch_excchan (EFD / IFD / VFE / VF channels, S34c sec 101)")
+    if A.emb_of and not A.k6: log("--emb-of needs --k6 (patch_v14's trip path): stopped"); sys.exit(1)
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
     step([os.path.join(HERE, "patch_drivers.py"), "--pscx", PX, "--t0", "12", "--tw", "1"], "patch_drivers")
     step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1", "--dg", f"{A.dg:g}"] + (["--uscale", "0"] if A.k6 else []), "patch_v8")
@@ -107,6 +116,9 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     step([os.path.join(HERE, "patch_qhold.py"), "--pscx", PX], "patch_qhold")
     if A.k6:                                                        # sec 80: twin design k6_g in PSCAD form
         step([os.path.join(HERE, "patch_v14.py"), "--pscx", PX, f"--pump-uel={A.uel}"], "patch_v14")
+        if A.emb_of:                                                # S34c sec 101: embedded units' OF trip on the patch_v14 Ttrip path
+            hz_, dl_ = (A.emb_of.split(":") + ["0.15"])[:2]
+            step([os.path.join(HERE, "patch_embof.py"), "--pscx", PX, "--hz", hz_, "--delay", dl_], f"patch_embof ({hz_} Hz, {dl_} s, S34c sec 101)")
         uq, ug = A.uel.split(":")
         for p0 in ("660", "1045", "1692", "570", "290", "320", "330", "600", "1520", "760", "1035", "621", "414", "535"):
             sup("SyncUnit", f"P0={float(p0)}", [f"Uelq={uq}", f"Kuel={ug}"], f"UEL {uq} pu gain {ug} on P0 {p0}")

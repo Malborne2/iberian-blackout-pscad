@@ -1,0 +1,150 @@
+# S34c sec 101: build_rt --generate-only, A38 options (v38 chain, --grats) without --b-end; s101gen0 = default,
+# gen1 = --res-cf-trip --emb-of 50.2:0.15 --exc-chan, gen2 / gen3 / gen4 = each option alone. python iberia_eq/pscad/pscx_diff.py <gen0> <genK> --max 200
+
+## s101gen0 -> s101gen1
+[Main] 19 difference(s)
+  ~ v2:SyncUnit @(144,217)  {'Wof': (None, '315.4159'), 'Tof': (None, '0.15'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(34,85)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(622,85)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(25,19)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(270,151)  {'Wof': (None, '315.4159'), 'Tof': (None, '0.15'), 'Ptrip': ('0.0', '-0.9001')}
+  ~ v2:SyncUnit @(283,85)  {'Wof': (None, '315.4159'), 'Tof': (None, '0.15'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(702,18)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(712,18)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(34,283)  {'Wof': (None, '315.4159'), 'Tof': (None, '0.15'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(165,19)  {'Wof': (None, '315.4159'), 'Tof': (None, '0.15'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(61,151)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(632,85)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(279,283)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(642,85)  {'Wof': (None, '315.4159'), 'Tof': (None, '0.15'), 'Ptrip': ('0.0', '-0.9001')}
+  ~ v2:SyncUnit @(35,19)  {'Wof': (None, '315.4159'), 'Tof': (None, '0.15'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(260,151)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(273,85)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+  ~ v2:SyncUnit @(329,217)  {'Wof': (None, '315.4159'), 'Tof': (None, '0.15'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(16,383)  {'Wof': (None, '1e9'), 'Tof': (None, '0.15')}
+[RES_Plant] 10 difference(s)
+  + master:datalabel @(6,364) {'Name': 'TRIP'}
+  + master:sumjct @(8,364) {'Name': '', 'C': '0', 'G': '0'}
+  + master:datalabel @(8,366) {'Name': 'ONE'}
+  + master:datalabel @(10,364) {'Name': 'CFU'}
+  + master:datalabel @(14,364) {'Name': 'CFU'}
+  + master:gain @(16,364) {'Name': '', 'G': 'Cf'}
+  + master:datalabel @(18,364) {'Name': 'CFX'}
+  ~ master:var_impedance @(9,16) ELEC master:rtcbranch -> master:var_impedance {'ZeroC': (None, '1'), 'C': ('Cf', 'CFX')}
+  ~ master:var_impedance @(10,24) ELEC master:rtcbranch -> master:var_impedance {'ZeroC': (None, '1'), 'C': ('Cf', 'CFX')}
+  ~ master:var_impedance @(12,32) ELEC master:rtcbranch -> master:var_impedance {'ZeroC': (None, '1'), 'C': ('Cf', 'CFX')}
+[SyncUnit] 34 difference(s)
+  + master:compare @(118,62) {'Name': '', 'X': 'Wof'}
+  + master:datalabel @(116,62) {'Name': 'Wspd'}
+  + master:datalabel @(120,62) {'Name': 'OF1'}
+  + master:delay @(124,62) {'Name': '', 'T': 'Tof'}
+  + master:datalabel @(122,62) {'Name': 'OF1'}
+  + master:datalabel @(126,62) {'Name': 'OF2'}
+  + master:integral @(130,62) {'Name': '', 'T': '1.0'}
+  + master:datalabel @(128,62) {'Name': 'OF2'}
+  + master:datalabel @(132,62) {'Name': 'OF3'}
+  + master:compare @(136,62) {'Name': '', 'X': '1e-9'}
+  + master:datalabel @(134,62) {'Name': 'OF3'}
+  + master:datalabel @(138,62) {'Name': 'OFL'}
+  + master:gain @(142,62) {'G': '1e6', 'Name': ''}
+  + master:datalabel @(140,62) {'Name': 'OFL'}
+  + master:datalabel @(144,62) {'Name': 'OFX'}
+  + master:sumjct @(118,68) {'C': '0', 'G': '0', 'Name': ''}
+  + master:datalabel @(116,68) {'Name': 'TTRG0'}
+  + master:datalabel @(118,70) {'Name': 'OFX'}
+  + master:datalabel @(120,68) {'Name': 'TTRG'}
+  + master:import @(112,72) {'Name': 'Wof'}
+  + master:import @(112,74) {'Name': 'Tof'}
+  + master:datalabel @(21,17) {'Name': 'EFD'}
+  + master:datalabel @(23,17) {'Name': 'IFD'}
+  + master:datalabel @(112,80) {'Name': 'EFD'}
+  + master:pgb @(112,80) {'Name': 'EFD'}
+  + master:datalabel @(120,80) {'Name': 'IFD'}
+  + master:pgb @(120,80) {'Name': 'IFD'}
+  + master:datalabel @(128,80) {'Name': 'VFE'}
+  + master:pgb @(128,80) {'Name': 'VFE'}
+  + master:datalabel @(136,80) {'Name': 'VF'}
+  + master:pgb @(136,80) {'Name': 'VF'}
+  ~ master:excac_2016_2 @(23,15)  {'VFE': ('', 'VFE'), 'VF': ('', 'VF')}
+  ~ master:datalabel @(120,42)  {'Name': ('TTRG', 'TTRG0')}
+  form parameters: +['Tof', 'Wof'] -[]
+63 difference line(s)
+
+## s101gen0 -> s101gen2
+[RES_Plant] 10 difference(s)
+  + master:datalabel @(6,364) {'Name': 'TRIP'}
+  + master:sumjct @(8,364) {'Name': '', 'C': '0', 'G': '0'}
+  + master:datalabel @(8,366) {'Name': 'ONE'}
+  + master:datalabel @(10,364) {'Name': 'CFU'}
+  + master:datalabel @(14,364) {'Name': 'CFU'}
+  + master:gain @(16,364) {'Name': '', 'G': 'Cf'}
+  + master:datalabel @(18,364) {'Name': 'CFX'}
+  ~ master:var_impedance @(9,16) ELEC master:rtcbranch -> master:var_impedance {'C': ('Cf', 'CFX'), 'ZeroC': (None, '1')}
+  ~ master:var_impedance @(10,24) ELEC master:rtcbranch -> master:var_impedance {'C': ('Cf', 'CFX'), 'ZeroC': (None, '1')}
+  ~ master:var_impedance @(12,32) ELEC master:rtcbranch -> master:var_impedance {'C': ('Cf', 'CFX'), 'ZeroC': (None, '1')}
+10 difference line(s)
+
+## s101gen0 -> s101gen3
+[Main] 19 difference(s)
+  ~ v2:SyncUnit @(144,217)  {'Tof': (None, '0.15'), 'Wof': (None, '315.4159'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(34,85)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(622,85)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(25,19)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(270,151)  {'Tof': (None, '0.15'), 'Wof': (None, '315.4159'), 'Ptrip': ('0.0', '-0.9001')}
+  ~ v2:SyncUnit @(283,85)  {'Tof': (None, '0.15'), 'Wof': (None, '315.4159'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(702,18)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(712,18)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(34,283)  {'Tof': (None, '0.15'), 'Wof': (None, '315.4159'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(165,19)  {'Tof': (None, '0.15'), 'Wof': (None, '315.4159'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(61,151)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(632,85)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(279,283)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(642,85)  {'Tof': (None, '0.15'), 'Wof': (None, '315.4159'), 'Ptrip': ('0.0', '-0.9001')}
+  ~ v2:SyncUnit @(35,19)  {'Tof': (None, '0.15'), 'Wof': (None, '315.4159'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(260,151)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(273,85)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+  ~ v2:SyncUnit @(329,217)  {'Tof': (None, '0.15'), 'Wof': (None, '315.4159'), 'Ptrip': ('0.0', '-0.9000')}
+  ~ v2:SyncUnit @(16,383)  {'Tof': (None, '0.15'), 'Wof': (None, '1e9')}
+[SyncUnit] 23 difference(s)
+  + master:compare @(118,62) {'Name': '', 'X': 'Wof'}
+  + master:datalabel @(116,62) {'Name': 'Wspd'}
+  + master:datalabel @(120,62) {'Name': 'OF1'}
+  + master:delay @(124,62) {'Name': '', 'T': 'Tof'}
+  + master:datalabel @(122,62) {'Name': 'OF1'}
+  + master:datalabel @(126,62) {'Name': 'OF2'}
+  + master:integral @(130,62) {'Name': '', 'T': '1.0'}
+  + master:datalabel @(128,62) {'Name': 'OF2'}
+  + master:datalabel @(132,62) {'Name': 'OF3'}
+  + master:compare @(136,62) {'Name': '', 'X': '1e-9'}
+  + master:datalabel @(134,62) {'Name': 'OF3'}
+  + master:datalabel @(138,62) {'Name': 'OFL'}
+  + master:gain @(142,62) {'G': '1e6', 'Name': ''}
+  + master:datalabel @(140,62) {'Name': 'OFL'}
+  + master:datalabel @(144,62) {'Name': 'OFX'}
+  + master:sumjct @(118,68) {'C': '0', 'G': '0', 'Name': ''}
+  + master:datalabel @(116,68) {'Name': 'TTRG0'}
+  + master:datalabel @(118,70) {'Name': 'OFX'}
+  + master:datalabel @(120,68) {'Name': 'TTRG'}
+  + master:import @(112,72) {'Name': 'Wof'}
+  + master:import @(112,74) {'Name': 'Tof'}
+  ~ master:datalabel @(120,42)  {'Name': ('TTRG', 'TTRG0')}
+  form parameters: +['Tof', 'Wof'] -[]
+42 difference line(s)
+
+## s101gen0 -> s101gen4
+[SyncUnit] 11 difference(s)
+  + master:datalabel @(21,17) {'Name': 'EFD'}
+  + master:datalabel @(23,17) {'Name': 'IFD'}
+  + master:datalabel @(112,80) {'Name': 'EFD'}
+  + master:pgb @(112,80) {'Name': 'EFD'}
+  + master:datalabel @(120,80) {'Name': 'IFD'}
+  + master:pgb @(120,80) {'Name': 'IFD'}
+  + master:datalabel @(128,80) {'Name': 'VFE'}
+  + master:pgb @(128,80) {'Name': 'VFE'}
+  + master:datalabel @(136,80) {'Name': 'VF'}
+  + master:pgb @(136,80) {'Name': 'VF'}
+  ~ master:excac_2016_2 @(23,15)  {'VF': ('', 'VF'), 'VFE': ('', 'VFE')}
+11 difference line(s)
+
+## v38 (A38 work case, after stage A values) -> s101gen0: 28 Main instance-value lines only (relay Vt1, stage-B Kiq / Kdrp,
+## aggregate stages, Granada relay): the values build_rt sets after stage A; no definition differs (default build reproduces v38).

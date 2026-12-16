@@ -28,3 +28,6 @@ drs | 170:90:0.05:2 | 170:90:0.05:2 | S31 sec 85
 g1 | 0.00178 | 0.00178 | default (unused when --kiq-twin is set)
 pre | 6,12 | 6,12 | default
 grats | off | off | S34c sec 87: Granada TS1 node (patch_grats.py), opt-in; a chain with it names grats in --deviate
+res-cf-trip | off | off | S34c sec 101: tripped RES plant's filter Cf off (patch_cftrip.py), opt-in; a chain with it names res-cf-trip in --deviate
+emb-of | - | - | S34c sec 101: embedded units' OF trip HZ[:T] (patch_embof.py), opt-in; a chain with it names emb-of in --deviate
+exc-chan | off | off | S34c sec 101: exciter channels EFD / IFD / VFE / VF (patch_excchan.py), opt-in; a chain with it names exc-chan in --deviate

@@ -20098,3 +20098,51 @@ Catalonia-split case (since S31 sec 116).
   - threshold +2 / +4 kV.
 - Score: logs_s34/score_s100.txt. Hypothesis: a later stage 3 gives a shallower dip, the cost is a later slip / f<49.
   Pick only if the overall scorecard beats v38g.
+
+### 101. Three opt-in build options: tripped RES filter off, embedded-unit over-frequency trip, exciter channels (2026-12-16, agent: claude-main; work by a subagent of this session)
+- New build_rt.py options, all default off (BASELINE_build.txt `res-cf-trip | off | off`, `emb-of | - | -`, `exc-chan | off | off`;
+  a chain with them names them in --deviate). Each is a patch script on the stage-A case, as patch_grats.py. Not built or run yet.
+- **`--res-cf-trip`** (patch_cftrip.py, after make_replay). A tripped RES_Plant takes its filter Cf with it.
+  - Today the three Rf-Cf branches (master:rtcbranch) stay on the bus after a trip: ~0.06 pu of the rating (sec 78 / 99).
+  - patch_rescf.py (S32 sec 22, never built) cannot work: rtcbranch reads R / L / C once, in #BEGIN (C is content_type Constant).
+  - Fix: the three branches become master:var_impedance (same ports and nodes, R / L / C content_type Variable), R = Rf,
+    C = CFX = Cf x (ONE - TRIP), ZeroC = open. TRIP = relay latch (gate block) OR Force OR Tforce.
+  - Aggregates: stages 2 / 3 only scale the current reference (Cf stays in the current loop, as before). A stage-1 latch blocks
+    the whole converter (S31 sec 107) and now removes the whole Cf.
+  - Node cost 0 (same electrical nodes, branch type only).
+- **`--emb-of HZ[:T]`** (patch_embof.py, after patch_v14; needs --k6). Over-frequency turbine trip of E1-E3.
+  - Source: [FR] Table 3-4 p.173 (DSO generation, 50.2 / 50.5 Hz, ~150 ms with breaker); SOURCES.md sec 19. Default T 0.15 s.
+  - SyncUnit: OF1 = Wspd > Wof, on-delay Tof, integrator latch, OFX = 1e6 x latch added to patch_v14's TTRG (TTRG0 renamed).
+    The existing TTRG > Ttrip compare then applies Ptrip, the same path as the nuclear UF trips.
+  - New parameters Wof (default 1e9 = off) and Tof (0.15) on all 19 SyncUnit instances.
+  - The 8 'emb' instances (P0 1520, 760 x2, 1035, 621, 414, 535 x2) get Wof = 2 pi HZ, Tof = T, Ptrip = -P0 / Sbase. Their
+    Kgov is 0, so Pmec goes to 0 after the trip.
+  - Limitation: a turbine trip, not a breaker. The unit stays on the bus (inertia, AVR, Q-hold).
+  - Expected effect: in v38gk3ec SyncUnit(14) (535 MW, E3-CAT) passes 50.2 Hz at r 80.36 and 50.5 Hz at r 80.42, then runs to
+    73 Hz. The other units stay <= 50.2 Hz. Cold stage (v37a) max 50.001 Hz, so no trip at start-up.
+- **`--exc-chan`** (patch_excchan.py, after make_replay). Recording only.
+  - Labels EFD (exciter output = machine Ef input, was RT_4) and IFD (machine field current into the exciter, was RT_3).
+  - The AC1C outputs VF (rate feedback, STORF(THIS)) and VFE (exciter field current, STORF(THIS+4)) are named.
+  - pgb EFD, IFD, VFE, VF on every SyncUnit (module pgbs cannot be limited to G1-G8): 4 x 19 = 76 channels, 770 -> 846.
+    Channel names SyncUnit(k):EFD etc.; unit names via map_instances.py.
+  - The PSCAD AC1C component exposes no VA / VR signal. With VA inside its limits and no UEL / OEL in the exciter, VR = VA =
+    VFE + TE dVE/dt, with VE from EFD = VE FEX(KC IFD / VE) (TE 0.8, KC 0.2): offline from the new channels.
+- **Checks (no PSCAD).** build_rt --generate-only with the A38 options (no --b-end): s101gen0 (default), gen1 (all three),
+  gen2 / gen3 / gen4 (each alone). New iberia_eq/pscad/pscx_diff.py; report iberia_eq/pscad/pscx_diff_s101.txt; logs
+  build_s101gen0-4.log. Folders deleted after.
+  - gen1 = gen2 + gen3 + gen4 (10 + 42 + 11 = 63 difference lines).
+    - RES_Plant: 3 branch type changes plus 7 new control elements.
+    - SyncUnit: 21 OF elements, 1 label renamed (TTRG -> TTRG0), 2 port labels, 4 label + pgb pairs, exciter VF / VFE named,
+      2 form parameters.
+    - Main: Wof / Tof on 19 instances, Ptrip on the 8 embedded units.
+  - Default gen0 vs the v38 work case: only the values build_rt sets after stage A (28 Main lines). No definition differs.
+  - Without --deviate the options are refused (checked).
+  - No new electrical element or node name and no new canvas: nodes 189 / 200, pages 49 / 64 (v38gk3e v2.map, --grats)
+    should stay unchanged with all three on. To be confirmed by the first build.
+- **Open risks (first runs):**
+  1. var_impedance (E_VARIMPBRANCH2) is not proven numerically identical to rtcbranch before a trip (cf. the varrlc finding
+     of S32 sec 22). First run: stage A with --res-cf-trip vs the default A, identity check (< 1 kV) before the chain counts.
+  2. Builds untested: names VF / VFE / EFD / IFD, var_impedance with C = signal and ZeroC 1. A build error shows at stage A.
+  3. --exc-chan changes the storage / channel map: snapshots of default builds do not fit; new cold stage A as for any patch.
+- **Flags for A38 / B38-style lines** (before --deviate, on both lines):
+  `--res-cf-trip --emb-of 50.2:0.15 --exc-chan --deviate ce-params,krt,granada-dv,grats,res-cf-trip,emb-of,exc-chan`.
