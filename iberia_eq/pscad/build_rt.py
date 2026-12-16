@@ -28,6 +28,7 @@ ap.add_argument("--krt", type=float, default=800.0, help="--k6: post-76 Q-hold g
 ap.add_argument("--ramp", type=float, default=2.5); ap.add_argument("--uel", default="-0.45:2", help="--k6: UEL Q floor pu : gain on G* / E* units")
 ap.add_argument("--agg2", default="26:0.15:2.0:34:0.15:0.3", help="--k6: aggregate stages dV2:share2:Tt2:dV3:share3:Tt3 (kV over own pre-event V)")
 ap.add_argument("--g6-kdrp", default="1.5")
+ap.add_argument("--ka-unit", default="", help="S34c sec 109: exciter KA per unit, 'P0,P0:KA' (e.g. 1045,1692:160 = Catalan nuclear x2); KA is frozen in snapshots, so build only")
 ap.add_argument("--ce-vscale", type=float, default=1.0, help="S34c sec 86: CE source voltage scale (update_ce_pscad --vscale); 1 = unchanged")
 ap.add_argument("--ce-params", help="sec 84: CE equivalent from this twin design file (update_ce_pscad.py, e.g. v6j_x16: X_IW 16 ohm) before stage A")
 ap.add_argument("--g1-kdrp", help="sec 84: Kdrp of G1 (P0 660; twin c5 design 0.5)")
@@ -122,6 +123,9 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
         uq, ug = A.uel.split(":")
         for p0 in ("660", "1045", "1692", "570", "290", "320", "330", "600", "1520", "760", "1035", "621", "414", "535"):
             sup("SyncUnit", f"P0={float(p0)}", [f"Uelq={uq}", f"Kuel={ug}"], f"UEL {uq} pu gain {ug} on P0 {p0}")
+        if A.ka_unit:                                             # S34c sec 109: exciter gain per unit (fit to [FR] Fig 3-14)
+            ps_, ka_ = A.ka_unit.split(":")
+            for p0 in ps_.split(","): sup("SyncUnit", f"P0={float(p0)}", [f"KA={ka_}"], f"exciter KA {ka_} on P0 {p0}")
         for p0 in ("570", "290", "320", "330"):
             sup("SyncUnit", f"P0={float(p0)}", [f"Krt1={A.krt - 1:g}", "Trt=88.0", f"IRmp={1 / A.ramp:.4f}"], f"post-76 gain x {A.krt:g} ramped over {A.ramp:g} s on P0 {p0}")
         NUF = {"1045": 47.5, "660": 47.5, "1692": 47.5}

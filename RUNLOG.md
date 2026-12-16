@@ -20344,3 +20344,15 @@ Catalonia-split case (since S31 sec 116).
   over the same folders; their solvers were left as orphans.
   - Killed (PIDs 13916, 6744) and relaunched once at 12:01.
   - Lesson: after launching with nohup, check the queue log before launching again.
+
+### 109. Combination screen; KA is frozen in snapshots; chain v39k launched (2026-12-16 ~12:40, agent: claude-main)
+- ds_combo (closed loop on v38gk3ec; cat_fit and topo_rank):
+  - C1 KA x 2 (G2 / G3) + emof 50.2: CAT rms 24 kV (base 104), MAD 381 (368), f<49 80.49, score 7.74 (8.22).
+  - C5 = C1 + VRMAX 9: CAT rms 21, MAD 384, score 7.82.
+  - Adding cew 1.5 or catfr 1.5 hurts the score (11.6-12.1: frequency early, exchange 4.4 GW).
+- make_stagec gains key ka=P0,..:KA. But snap_gate reports SyncUnit KA FROZEN in the snapshot, so it cannot be screened from
+  r 76.
+- New build_rt option --ka-unit P0,..:KA.
+- Chain v39k launched (jobs_s34c109.txt): v38 build + --grats + --ka-unit 1045,1692:160; B2 Granada Vt1 1.0300; stage C
+  approach B (stagec_s109c.txt); digest logs_s34/digest_v39k.txt.
+  - emof / cf-trip are added only if the isolation tests (v39c / v39e, sec 106 / 108) show no pre-event change.

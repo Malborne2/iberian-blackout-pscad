@@ -59,10 +59,10 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "krt" in P:
         x, rp = (float(v) for v in P["krt"].split(":"))
         for p0 in ("570", "290", "320", "330"): sets.append(f"SyncUnit|P0={p0}.0|Krt1={x - 1:g},IRmp={1 / rp:.4f}")
-    for k_ in ("kiq", "kdrp", "kgov", "pss"):                   # sec 103: Catalonia split tests; sec 118: pss = PSSK
+    for k_ in ("kiq", "kdrp", "kgov", "pss", "ka"):             # sec 103: Catalonia split tests; sec 118: pss = PSSK; S34c sec 109: ka = exciter KA
         if k_ in P:
             ps, v_ = P[k_].split(":"); ps = ps.replace("emb", "1520,760,1035,621,414,535")
-            for p0 in ps.split(","): sets.append(f"SyncUnit|P0={float(p0)}|{ {'kiq': 'Kiq', 'pss': 'PSSK'}.get(k_, k_.capitalize()) }={v_}")
+            for p0 in ps.split(","): sets.append(f"SyncUnit|P0={float(p0)}|{ {'kiq': 'Kiq', 'pss': 'PSSK', 'ka': 'KA'}.get(k_, k_.capitalize()) }={v_}")
     if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)
         for zt in P["t2z"].split(","):
             z, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Tt2={float(tt):g}")
