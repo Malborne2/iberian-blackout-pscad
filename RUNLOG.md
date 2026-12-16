@@ -20448,3 +20448,8 @@ Catalonia-split case (since S31 sec 116).
   - f<49.5 0.25 s early, Morocco tie 0.3 s early;
   - pre-event France AC import ~ -130 MW;
   - the tie / northern strength magnitudes are not yet sourced.
+- Madrid level offset (sec 113): at 12:32 the model MAD hub 405.3 kV matches Fig 2-4 centre (Morata / SS Reyes 404, Galapagar
+  408, Mudarra 405).
+  - La Cereal ([FR] Fig 4-90) is 428.7 kV at r 76 vs model MAD 422.7, and rises +13.6 kV over r 76-79 vs model +9.3.
+  - Central Spain under-rises ~10 kV over the minute before the dip (Carmona in the south matches).
+  - Open item, separate from the dip: central-area voltage rise (load voltage dependence / OLTC / reactors in the MAD zone).
