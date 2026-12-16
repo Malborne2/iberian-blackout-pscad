@@ -20382,3 +20382,10 @@ Catalonia-split case (since S31 sec 116).
   ~ 36 km. They were fitted to flows (reduce_fullnet PTDF), not to the slip geometry.
 - o4 (running): focused search catfr 1.5-3, FR-N 1.25-2, ccs 0.3-0.7, N-NW 0.5-0.7, ARA-CAT 0.7, KA.C 1.5-2, emof, VRMAX.C 12,
   X_IW x 1.25; 80 combinations, 12 parallel.
+- **Patch isolation** (sec 106 / 108), stage A vs v38a:
+  - v39c (--res-cf-trip): SCE +3.7, CAC +3.1, BAD +2.9 kV at t 11.5-12. The var_impedance Cf does not reproduce the rtcbranch
+    before a trip. Excluded until fixed.
+  - v39e (--emb-of 50.2:0.15 --exc-chan): <= 1.1 kV at t 5.3-5.8 (settle noise), but the run was ~3x slower (127 min for
+    5.8 s, record cut) because of the 76 extra channels.
+  - Keep --emb-of. Drop --exc-chan (the exciter question is settled offline, sec 92-93).
+- o1 (moderate mixed): best J 6.52, Madrid 388 (VRMAX 9 + PSS limit 0.05 + GRA stub 0.5 + FR-N 1.3); below o3's network result.
