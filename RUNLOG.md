@@ -20583,3 +20583,13 @@ At 23:20 all six running v2.exe were pinned to logical CPU 0 (each queue runner 
 so B/G/C stages of parallel queues all got `cpu 0`); each solver ran at ~17 % of a core. This explains the slow
 A42 (249 min) and B1 stages. Fix: repinned by PID to CPUs 0,2,4,6,8,10 (measured ~100 % each after), and
 `iberia_eq/pscad/affinity_guard.py` now runs in the background and moves any solver on a shared CPU to a free one.
+
+### 119. One persistent queue runner (2026-12-16, agent: claude-main)
+Cause of sec 118: every batch got its own `queue_runner.py` process (a runner read its jobs file once and could not
+take new jobs), and CPUs were assigned per runner. `queue_runner.py --watch iberia_eq/pscad/queue.d` is now one
+persistent runner: it re-reads every jobs file in the folder each cycle (new batch = drop a file there), allows
+cross-file deps `job:<stem>:<id>`, gives CPUs 0,2,4,6 (Zen 5) then 8,10,12 (Zen 5c) skipping any CPU a v2.exe is
+pinned to, and is restart-safe (jobs with `end` in their log are done; `start` without end waits as 'ext').
+Per-file logs and the 'queue finished' marker are unchanged, so wait_queue.sh and the dashboard still work. Tested
+with dummy jobs (cross-file dep, live-added file, CPU pick, restart). Started 23:31; tonight's six old runners finish
+their chains unchanged; affinity_guard.py stays on as a backstop. Single-file mode kept.
