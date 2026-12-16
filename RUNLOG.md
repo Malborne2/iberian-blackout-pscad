@@ -20059,3 +20059,23 @@ Catalonia-split case (since S31 sec 116).
   make_stagec --base v38g0300 --pre-from v38.
 - STATUS banner updated.
 - krt stays in the tools (old chains stay reproducible); it is neutral (x1) in v38g.
+
+### 99. Dip root cause (topology): the southern RES substation nodes are 1.5-3x too weak (2026-12-16 ~07:00, agent: claude-main)
+- New iberia_eq/pscad/volt_profile.py: PMU-magnitude level and rise of every 400 kV bus at given r.
+  - v38gk3ec rise over r 76.1 at r 78.8: BAD_TS +28.8, BAD +22.5, CAC +22.3, PT_S +20.8, SCE +15.5, CAR +11.3, MAD +13.6 kV.
+  - The excess rise sits in Extremadura.
+- **Report check at the Badajoz trips** (Table 3-3 trip voltages, build_v38.log make_replay lines):
+  - Report: 435.0 kV at 4a (r 76.44), 438.7 at 4b (76.82), 443.0 at 5b1 (77.52), 447.7 at 6a3 (78.36).
+  - Model BAD_TS: 435.4 at 76.40, 447.3 at 76.80 (+11.9 vs report +3.7), 445.9 at 77.45, 457.4 at 78.30 (+9.7 above the
+    report).
+- **Network strength** (LF dV/dQ, cal_grats/grats0_net.p, 100 Mvar probe, PV units ideal):
+  - RES nodes: BAD-TS 66.8 ohm (radial 14 ohm off BAD), WAN-TS 42.5, GRA-TS 55.8 ohm.
+  - Hubs: BAD 31.6, SCE 28.4, PT-S 42.5, WAN 25.9; with synchronous units, CAC 8.8 and GRA 11.6 ohm.
+  - Report-implied: Badajoz <= ~22 ohm (4a loses ~165-184 Mvar of absorption, +3.7 kV by the 4b trip). Granada step 18-42
+    kV/Gvar vs model 54 (sec 63).
+- **Mechanism:** each southern RES trip removes its absorption on a node that is 1.5-3x too weak. The voltage rise is 2-3x the
+  report's, the aggregate stage-3 thresholds are crossed ~1 s early (+1.5 GW by r 79, sec 96), and the dip deepens.
+- Likely cause in the reduction: the corridor fit (reduce_fullnet) preserves zone-to-zone transfers (PTDF), not driving-point
+  impedances. The RES TS nodes are radial stubs. The south has no synchronous unit apart from G6 (GRA).
+- **Next:** offline closed-loop screen of the southern node strength (subagent), then a rebuild candidate (driving-point-fitted
+  TS links / hub corridors).
