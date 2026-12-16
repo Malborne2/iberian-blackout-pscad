@@ -20087,3 +20087,14 @@ Catalonia-split case (since S31 sec 116).
     BAD_TS +10.1 kV in 0.18 s, ~0.21 Gvar lost (~0.165 absorption + ~0.045 filter Cf), ~48 ohm dynamic.
   - The Granada comparison stands (54 vs 18-42 kV/Gvar, sec 63). Revised reading: the southern TS nodes are ~1.3-1.6x too weak,
     one contributor to the early aggregate trips. Whether it is the main one is for the offline screen to decide.
+
+### 100. PSCAD r 76 screens of the aggregate stage-3 fit on v38g (2026-12-16 ~07:15, agent: claude-main)
+- The aggregates' stage-3 setting (agg3 35.68 kV over pre : 0.5 s) is a [fit] parameter, last fitted on the hot pre-v38
+  network.
+- On v38g the aggregates trip ~1 s early (sec 96). Offline S1 (stage 3 at r 79.3) lifts the Madrid dip 361 -> 379 kV, but the
+  slip comes later.
+- Screens from v38g0300b (r 76), approach-B values otherwise unchanged (stagec_s100.txt, jobs_s34c100.txt):
+  - delay 0.7 / 1.0 s;
+  - threshold +2 / +4 kV.
+- Score: logs_s34/score_s100.txt. Hypothesis: a later stage 3 gives a shallower dip, the cost is a later slip / f<49.
+  Pick only if the overall scorecard beats v38g.
