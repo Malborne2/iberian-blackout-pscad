@@ -799,3 +799,13 @@ Design file: iberia_eq/rms/v6j_x16cef_params.json.
   50.5 Hz, T 0.15 s, from this table. Applying the Portuguese DSO settings to the Spanish embedded units (and to "other" =
   non-PV / non-wind DSO generation, which E1-E3 stand for) is [inf]; the 51.5 Hz connection-point setting is the upper
   bound to test as well.
+
+### 20. Santa Llogaia 400 kV and the HVDC power, 12:32:00-12:33:25 ([FR] Fig 3-14, p.136) — added S34c sec 107 (claude-main)
+- Digitised by iberia_eq/rms/digitise_fig3_14.py -> data/targets_fig3-14.csv (r = s after 12:32:00; the voltage is clipped below
+  ~345 kV, NaN there).
+- Santa Llogaia (Catalan HVDC / border node; model bus CAT):
+  - 405.8 kV at r 5; 410.4 at r 75-77.5 (text p.136: 410 kV at 12:33:00);
+  - 404.8 at r 78.5, 398.7 at r 79.0, 385.8 at r 79.5, below 345 around r 80.0, 361.7 at r 80.5, 356.3 at r 81.0;
+  - 444 kV spike at r 81.5.
+  - Text p.136: "voltage collapse in Santa Llogaia" before the AC ties tripped (12:33:21).
+- HVDC P ~1,000 MW, falling to ~800 MW at r 79.5-80 [read].
