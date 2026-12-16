@@ -12,7 +12,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--n2", type=int, default=60); ap.add_argument("--par", type=int, default=7)
 ap.add_argument("--run", default="v38gk3ec"); A = ap.parse_args()
-BASE = "catls=0.25,ptdg=1073,ccl=165,xew=15"; CL = "exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1"
+BASE = "catls=0.25,ptdg=1073,ccl=165,xew=15" + ("," + os.environ["OPT_FIX"] if os.environ.get("OPT_FIX") else ""); CL = "exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1"
 RT = ("rt.R2_Badajoz4a=76.443,rt.R3_Badajoz4b=76.82,rt.R4_Badajoz5b1=77.52,rt.R6_Sevilla=77.78,rt.R5_Segovia=77.94,"
       "rt.R7_BadajozTS3=78.36,rt.R8_Caceres=78.41,rt.R9_Cadiz=78.68,rt.R10_Malaga=78.846,rt.R11_Cuenca=78.951")
 # lever: levels (A = controls, B = network); keys as fullnet_swing / exc_chain
