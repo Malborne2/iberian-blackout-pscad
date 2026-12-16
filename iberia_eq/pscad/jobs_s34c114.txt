@@ -1,0 +1,4 @@
+# S34c sec 114: B1 (r 0-55) restarts of v38 with the central Q-hold gains (stagec_s114.txt). Compare MAD / VAL / WAN rises at r 54 with v38k3fb1.
+Qq4 | 1 | - | sleep 0; python iberia_eq/pscad/make_stagec.py --base v38 --pre-from v38 --from b1 --cpus {cpu} --spec iberia_eq/pscad/stagec_s114.txt --only v38q4
+Qq8 | 1 | - | sleep 90; python iberia_eq/pscad/make_stagec.py --base v38 --pre-from v38 --from b1 --cpus {cpu} --spec iberia_eq/pscad/stagec_s114.txt --only v38q8
+Qq8g | 1 | - | sleep 180; python iberia_eq/pscad/make_stagec.py --base v38 --pre-from v38 --from b1 --cpus {cpu} --spec iberia_eq/pscad/stagec_s114.txt --only v38q8g

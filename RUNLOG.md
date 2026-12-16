@@ -20453,3 +20453,25 @@ Catalonia-split case (since S31 sec 116).
   - La Cereal ([FR] Fig 4-90) is 428.7 kV at r 76 vs model MAD 422.7, and rises +13.6 kV over r 76-79 vs model +9.3.
   - Central Spain under-rises ~10 kV over the minute before the dip (Carmona in the south matches).
   - Open item, separate from the dip: central-area voltage rise (load voltage dependence / OLTC / reactors in the MAD zone).
+
+### 114. Madrid level offset: central units regulate voltage too tightly before the event; B1 Q-hold restarts (2026-12-16 ~18:00, agent: claude-main)
+- Pre-event rise r 1 -> 57 / 75.5 in PSCAD (v38k3fb1 + v38g0300b) vs report:
+  - MAD +10.7 / +16.6 (La Cereal ~ +23.7 at r 76);
+  - VAL +11.6 at r 57 (Olmedilla +15);
+  - BAD +15.8 (San Servan +13);
+  - CAR +12.8 / +19.8; CYL +3.6 / +6.4.
+  - The rise is concentrated in the south; centre / east / north under-rise.
+- New central_rise_lf.py: quasi-static LF of the drivers (RES -1.1 GW pro rata at fixed PF, load +317 MW).
+
+  | case | MAD | VAL | WAN | MAD / WAN |
+  |---|---|---|---|---|
+  | all units regulate V | +4.4 | +2.7 | +4.5 | 1.0 |
+  | G4 / G5 / G7 hold Q | +7.9 | +10.4 | +5.4 | 1.46 |
+  | + pumps | +25.3 | — | +10.1 | 2.5 |
+
+  - Report ratios ~1.3 (MAD / Carmona) and ~1.36 (Olmedilla / Carmona).
+  - [FR] notes the conventional units absorbed less reactive power than required.
+- PSCAD stage-B Kiq: G4 / G5 0.001945 (almost pure AVR), G7 0.0146.
+- Test (jobs_s34c114.txt, stagec_s114.txt): B1 restarts from the v38 cold stage with Kiq G4 / G5 0.0078 / 0.0156 and
+  G4 / G5 / G7 0.0292. Live key; ~1.5 h each.
+- o10 (HVDC voltage support hvdc / hvq, French hub split, Vic node, Catalan split lines) running offline.
