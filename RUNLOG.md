@@ -20562,3 +20562,10 @@ Catalonia-split case (since S31 sec 116).
 - Next: Kiq 0.1 / 0.3 on G4 / G5 / G7 (jobs_s34c117.txt).
 - Offline round o15 around the v42 physical point: physical ties + frsplit 4 / frl 50 fixed; frsplit 4.5 / 5, frl 30 / 80, tie
   intermediates, KA.C, VRMAX.C, aggregate specs, N-NW, hvdc.
+- **o15** (physical point = ties at the network fit + frsplit 4 / frl 50; logs_s34/opt_o15.txt):
+  - base: Madrid 390, CAT rms 72, f<49 80.47, exch 2.07 GW, J 6.78.
+  - Best J 5.62: + hvdc + VRMAX.C 12 + frl 30 -> Madrid 398, CAT rms 39, exch 1.84.
+  - + FR-N 0.4 + KA.C 1.25 -> Madrid 406, CAT rms 30, J 5.92.
+  - Depth 21 kV (report 22.5) only with frsplit 5 (frequency early).
+- The physical point plateaus; what remains is the two build patches (constant-P HVDC law, VRMAX). Wait for the PSCAD v42 result
+  before v43.
