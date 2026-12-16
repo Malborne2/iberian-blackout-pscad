@@ -20202,3 +20202,26 @@ Catalonia-split case (since S31 sec 116).
     (BAD stub x0.5 -> 18).
 - **Not done:** v37k3ec repeat (needs the same xew=15 / rpre settings; v38 is the owner's best); electrical-centre static check with
   slip_centre_op per variant (the lowest bus at the dip is CAT in every variant).
+
+### 102. Aggregate stage-3 refit screens on v38g: rejected; v39 patch stage-A test running (2026-12-16 ~07:20, agent: claude-main)
+- report_overlay scores (logs_s34/score_s100.txt) vs v38gk3ec:
+
+  | run | agg3 | dip win b | win c | f<49.5 / 49 / 48 err (s) | sep err (s) | exch RMS (GW) | loss excess r 79 / 80 (GW) |
+  |---|---|---|---|---|---|---|---|
+  | v38gk3ec | 35.68:0.5 | 18.0 | 34.8 | -0.02 / 0.22 / 0.15 | 0.20 | 1.26 | 1.71 / 3.04 |
+  | v38ad10c | delay 1.0 s | 25.2 | 43.4 | 0.48 / 0.78 / 0.90 | 0.82 | 2.22 | 0.92 / 1.87 |
+  | v38at38c | +2 kV | 19.3 | 37.0 | 0.09 / 0.35 / 0.30 | 0.33 | 1.75 | 1.96 / 2.62 |
+  | v38at40c | +4 kV | 16.1 | 39.0 | 0.19 / 0.48 / 0.44 | 0.47 | 2.22 | 0.90 / 2.78 |
+
+  - v38ad07c is still running.
+- Reading: delaying the aggregates cuts the loss excess but moves the frequency and the separation late and worsens the
+  exchange. The dip window improves only at +4 kV (-1.9 kV).
+  - This confirms the offline coupling (sec 96): dip depth and slip timing move together through the RES loss.
+  - The agg3 refit is rejected. The dip needs the network-side cause (southern node strength, sec 99) so that the early
+    trips come out right physically.
+- v39 patch test (jobs_s34c102.txt, v39t stage A, --res-cf-trip --emb-of 50.2:0.15 --exc-chan + --grats) started 06:55.
+- Offline (subagent): fullnet_swing used X_EW 65 ohm for v36g / v37 / v38, whose builds have 15 ohm. All offline numbers of
+  secs 85-96 carry it.
+  - With xew=15 the v38gk3ec replay gives Madrid 362.5 vs 364.7 kV and f<49.5 80.16 vs 80.18.
+  - Closed loop reproduces all v38g relay and aggregate trips (<= 0.09 s).
+  - The topology screen is rerunning with rpre=1 (relay thresholds follow the operating-point shift).
