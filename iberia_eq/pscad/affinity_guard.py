@@ -10,6 +10,7 @@ This guard checks every --every s, machine-wide (any runner, any agent):
      lowest-ranked short run on a fast core down to a slow core. Solvers of the same class are never swapped with each
      other (no churn). Moving a running solver changes only its speed, not its results.
 The class comes from the command lines of the solver's ancestor processes (v2.exe <- cmd <- PSCAD <- python <- python).
+  5. every solver runs at priority High (owner, sec 126).
   4. PSCAD.exe host processes (~1.8 cores each while a run streams data) are kept on the efficiency cores (sec 121).
 Log: iberia_eq/pscad/logs_s34/affinity_guard.log (one line per move).
 
@@ -46,7 +47,7 @@ def procs():
         p["short"] = any(k in py for k in SHORT) and "--from b1" not in py and "--from a" not in py
         a = p["aff"]; p["cpu"] = a.bit_length() - 1 if a and not (a & (a - 1)) else None
         p["name"] = os.path.basename(os.path.dirname(os.path.dirname(p["exe"])))
-    return d
+    return [p for p in d if not p["name"].startswith(("hcap_", "strm_"))]   # A/B probes pin themselves (sec 126)
 
 
 def pin(p, cpu, why):
@@ -60,9 +61,16 @@ PSH = ("Get-Process Pscad -ErrorAction SilentlyContinue | Where-Object { [int64]
        "ForEach-Object { $_.ProcessorAffinity = [IntPtr]%d; $_.Id }" % (HOSTMASK, HOSTMASK))
 
 
+PRI = ("Get-Process v2 -ErrorAction SilentlyContinue | Where-Object { $_.PriorityClass -ne 'High' } | "
+       "ForEach-Object { $_.PriorityClass = 'High'; $_.Id }")   # owner (sec 126): solvers always top priority. High, not
+                                                              # RealTime: RealTime can starve input, disk and network threads
+
+
 def hosts():                                                  # each PSCAD.exe host burns ~1.8 cores while its run streams data;
     r = subprocess.run(["powershell", "-NoProfile", "-Command", PSH], capture_output=True, text=True).stdout.split()
-    if r: log(f"PSCAD hosts {' '.join(r)} -> efficiency cores")  # unpinned, they land on the fast cores' SMT siblings
+    if r: log(f"PSCAD hosts {' '.join(r)} -> efficiency cores")
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", PRI], capture_output=True, text=True).stdout.split()
+    if r: log(f"solvers {' '.join(r)} -> priority High")  # unpinned, they land on the fast cores' SMT siblings
 
 
 def step():
