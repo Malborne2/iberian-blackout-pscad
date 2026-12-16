@@ -20683,3 +20683,14 @@ Report: Olmedilla (VAL) +15, San Servan (BAD) +13 by r 57; La Cereal +23.7 by r 
 - Verdict: Q-hold on G4/G5/G7 is a level lever, not a shape lever; not adopted. The shape error is a south over-rise
   as much as a centre under-rise. Next (offline, central_rise_lf.py): centre Q-hold together with south voltage support
   (BAD/GRA units or plant Q), aiming at MAD/CAR 1.3 with BAD <= +13 and VAL ~ +15, before any PSCAD run.
+
+### 130. Offline rise study: the quasi-static LF is not valid for the rise shape yet (2026-12-17, agent: claude-main)
+- central_rise_lf.py (units PV) gives MAD +4.4 / BAD +5.7 kV where PSCAD v38k3fb1 gives +10.2 / +15.6 (r 1 -> 54).
+- Drivers checked in PSCAD (v38k3fb1, r 1 -> 54): all 21 RES plants ID -7 to -9 % with IQ at fixed PF (same as the LF
+  driver), plant VD +3 %. Synchronous units are NOT PV: they absorb Q and their terminal voltage rises (SyncUnit(0)
+  dQ -0.31 pu, dV +4.8 %; SyncUnit(13) +3.5 %; pumps P0/P1 dQ -0.33/-0.31 pu, dV +3.5/+1.8 %; P2-P6 dQ -0.12, +0.9 %).
+  Cause: the units' outer Q loop with droop (V5 design: Kdrp 4, Kiq 0.005; build sets Kdrp 1-1.66 on several units).
+- So the LF needs each unit's V-Q droop (slope from Kdrp, fitted on v38k3fb1 and checked on the independent v38q100
+  run) before it can rank south-support levers. Not started (owner asked to weigh the token cost first).
+- v42 speed (owner question): alone on fast core 1 at 100 %; slower per sim s than v40/v41 because the model is larger
+  (195 nodes / 1465 branches vs 189 / 1438: second series breaker on the French tie + 2 lines) and it is still in B1.
