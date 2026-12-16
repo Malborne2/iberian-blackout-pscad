@@ -20593,3 +20593,13 @@ pinned to, and is restart-safe (jobs with `end` in their log are done; `start` w
 Per-file logs and the 'queue finished' marker are unchanged, so wait_queue.sh and the dashboard still work. Tested
 with dummy jobs (cross-file dep, live-added file, CPU pick, restart). Started 23:31; tonight's six old runners finish
 their chains unchanged; affinity_guard.py stays on as a backstop. Single-file mode kept.
+
+### 120. Core priority in affinity_guard (2026-12-16, agent: claude-main)
+Owner request: long runs on the performance cores, short stage-C snapshot runs on the efficiency cores, automatic
+promotion when a fast core frees up. `affinity_guard.py` now classifies each v2.exe by its nearest python launcher
+(build_rt / stage_variant / make_stagec --from b1 = long; make_stagec, relay_report_thr, approach_b_next, emergent =
+short), ranks long before short and older before newer, keeps the top 4 on fast cores 0,2,4,6 (Zen 5) and the rest on
+8..22 (Zen 5c). A free fast core is taken at once by the best-ranked solver on a slow core; a new long run bumps a
+short run down; same-class solvers are never swapped. Affinity changes are instant and do not affect results.
+Checked live (`--once --show`): all six current solvers classed long, four on fast cores, no moves needed. Run
+manager recorded in the agent memory (pscad-run-manager).
