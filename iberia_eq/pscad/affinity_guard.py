@@ -10,6 +10,7 @@ This guard checks every --every s, machine-wide (any runner, any agent):
      lowest-ranked short run on a fast core down to a slow core. Solvers of the same class are never swapped with each
      other (no churn). Moving a running solver changes only its speed, not its results.
 The class comes from the command lines of the solver's ancestor processes (v2.exe <- cmd <- PSCAD <- python <- python).
+  6. PSCAD.exe hosts started after the guard (or all, --cap-existing) are hard-capped at --host-cap cores (sec 127).
   5. every solver runs at priority High (owner, sec 126).
   4. PSCAD.exe host processes (~1.8 cores each while a run streams data) are kept on the efficiency cores (sec 121).
 Log: iberia_eq/pscad/logs_s34/affinity_guard.log (one line per move).
@@ -20,7 +21,10 @@ import argparse, json, os, subprocess, time
 
 ap = argparse.ArgumentParser(); ap.add_argument("--every", type=float, default=30)
 ap.add_argument("--fast", default="0,2,4,6"); ap.add_argument("--slow", default="8,10,12,14,16,18,20,22")
-ap.add_argument("--once", action="store_true"); ap.add_argument("--show", action="store_true")
+ap.add_argument("--once", action="store_true")
+ap.add_argument("--host-cap", type=float, default=0.3)   # cores per PSCAD.exe host (job-object hard cap, sec 127); 0 = off
+ap.add_argument("--cap-existing", action="store_true")   # also cap hosts that were running when the guard started
+ap.add_argument("--show", action="store_true")
 A = ap.parse_args(); FAST = [int(c) for c in A.fast.split(",")]; SLOW = [int(c) for c in A.slow.split(",")]
 SHORT = ("make_stagec", "relay_report_thr", "approach_b_next", "emergent")
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs_s34", "affinity_guard.log")
@@ -66,9 +70,38 @@ PRI = ("Get-Process v2 -ErrorAction SilentlyContinue | Where-Object { $_.Priorit
                                                               # RealTime: RealTime can starve input, disk and network threads
 
 
+import ctypes
+from ctypes import wintypes as _W
+_k32 = ctypes.WinDLL("kernel32", use_last_error=True); _k32.CreateJobObjectW.restype = _W.HANDLE; _k32.OpenProcess.restype = _W.HANDLE
+class _RATE(ctypes.Structure): _fields_ = [("ControlFlags", _W.DWORD), ("CpuRate", _W.DWORD)]
+JOBS, SEEN0 = {}, None                                        # host pid -> job handle (kept open); hosts present at start
+
+
+def cap_host(pid, cores):
+    """sec 127: hard-cap a PSCAD.exe host (busy-wait threads, ~1.9 cores) with a job object. Measured on tst_logic:
+    host 1.89 -> 0.2-0.5 cores, solver 24-26 % faster, .out files identical (host_cap_probe.py)."""
+    job = _k32.CreateJobObjectW(None, None)
+    info = _RATE(0x1 | 0x4, max(1, int(round(cores / 24 * 10000))))
+    h = _k32.OpenProcess(0x0100 | 0x0001, False, pid)
+    ok = job and _k32.SetInformationJobObject(job, 15, ctypes.byref(info), ctypes.sizeof(info)) and h and _k32.AssignProcessToJobObject(job, h)
+    if h: _k32.CloseHandle(h)
+    if ok: JOBS[pid] = job; log(f"PSCAD host {pid} capped at {cores} core")
+    else: log(f"PSCAD host {pid}: cap failed ({ctypes.get_last_error()})"); JOBS[pid] = None
+
+
 def hosts():                                                  # each PSCAD.exe host burns ~1.8 cores while its run streams data;
     r = subprocess.run(["powershell", "-NoProfile", "-Command", PSH], capture_output=True, text=True).stdout.split()
     if r: log(f"PSCAD hosts {' '.join(r)} -> efficiency cores")
+    global SEEN0
+    import psutil
+    now = {p.pid for p in psutil.process_iter(["name"]) if (p.info["name"] or "").lower() == "pscad.exe"}
+    if SEEN0 is None: SEEN0 = set() if A.cap_existing else now
+    if A.host_cap > 0:
+        for pid in now - SEEN0 - set(JOBS):
+            try:                                              # only hosts that drive a solver (an idle PSCAD is left alone)
+                if any(c.name().lower() == "v2.exe" for c in psutil.Process(pid).children(recursive=True)): cap_host(pid, A.host_cap)
+            except psutil.Error: pass
+    for pid in [k for k in JOBS if k not in now]: JOBS.pop(pid)
     r = subprocess.run(["powershell", "-NoProfile", "-Command", PRI], capture_output=True, text=True).stdout.split()
     if r: log(f"solvers {' '.join(r)} -> priority High")  # unpinned, they land on the fast cores' SMT siblings
 

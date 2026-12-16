@@ -20644,3 +20644,15 @@ Addendum (2026-12-17, agent: claude-main): owner asked to rule out a glitch. Thi
   idle PSCAD (own launch, licence ok) listens only on its automation port (57403), no 3x000 run port, so no solver
   can hook to it; idle host CPU 0.12 cores. The run port exists only while that host runs its own project, so a hooked
   solver needs a busy host and gains nothing. The ~1.7-core host load comes with serving a run (idle 0.12). Closed.
+
+### 126-127. Solvers at High priority; PSCAD host CPU cap (2026-12-17, agent: claude-main)
+Owner: solvers always top priority. `affinity_guard.py` sets every v2.exe to priority High (not RealTime: it can starve
+input/disk/network threads). Owner-approved test of a hard CPU cap on the PSCAD.exe host (Windows job object,
+JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP), `host_cap_probe.py` (jobs_s34c127, tst_logic copy, 0.5 s, solver on cpu 10):
+- no cap: host 1.89 cores, solver 668 s/s; cap 0.5: host 0.50, 493 s/s; cap 0.2: host 0.20, 510 s/s;
+- the 73 .out files identical to the uncapped run (max diff 0); runs ended normally (exit 0, end checks pass).
+The host busy-wait is not needed by the solver; freeing that CPU (and power budget) made the solver ~25 % faster.
+Adopted at once on the owner's word: the guard caps every host that drives a solver at 0.3 core (`--host-cap`,
+`--cap-existing` for running hosts). Applied 01:14 to the five live hosts: 0.30-0.32 cores each, solvers 0.97-1.00,
+all five runs still writing. Frees ~8 efficiency cores. Single A/B sample on one case; live gain to be read from the
+run speeds.
