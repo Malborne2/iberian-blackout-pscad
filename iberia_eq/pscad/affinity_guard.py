@@ -1,20 +1,34 @@
-"""Keep every PSCAD solver (v2.exe) on its own core.
+"""Keep every PSCAD solver (v2.exe) on its own core, long runs on the fast cores.
 
-Each queue runner hands out CPUs from its own list, so solvers from parallel queues can all land on cpu 0
-(seen 2026-12-16: six solvers pinned to logical CPU 0, each at ~1/6 speed). This guard checks every --every s and
-moves any solver whose CPU is shared (or whose mask spans several CPUs) to a free CPU, taking free CPUs in --order
-(one logical CPU per physical core, fast cores first). Log: iberia_eq/pscad/logs_s34/affinity_guard.log.
+Each queue runner handed out CPUs from its own list, so solvers from parallel queues all landed on cpu 0 (S34 sec 118).
+This guard checks every --every s, machine-wide (any runner, any agent):
+  1. every solver gets its own logical CPU (one per physical core: SMT siblings are adjacent on this machine);
+  2. priority (sec 120): long runs (stage A / B1 from build_rt, B2 from stage_variant) before short snapshot runs
+     (stage C: make_stagec, relay_report_thr, approach_b_next, emergent; make_stagec --from b1 is a B1 restart: long), older start first within a class;
+  3. the top-ranked solvers hold the fast cores (--fast, Zen 5), the rest the efficiency cores (--slow, Zen 5c).
+     A fast core that frees up is taken at once by the best-ranked solver on a slow core; a new long run bumps the
+     lowest-ranked short run on a fast core down to a slow core. Solvers of the same class are never swapped with each
+     other (no churn). Moving a running solver changes only its speed, not its results.
+The class comes from the command lines of the solver's ancestor processes (v2.exe <- cmd <- PSCAD <- python <- python).
+Log: iberia_eq/pscad/logs_s34/affinity_guard.log (one line per move).
 
-usage: python iberia_eq\\pscad\\affinity_guard.py [--every 30] [--order 0,2,4,6,8,10,12,14,16,18,20,22] [--once]
+usage: python iberia_eq\\pscad\\affinity_guard.py [--every 30] [--fast 0,2,4,6] [--slow 8,10,...,22] [--once] [--show]
 """
 import argparse, json, os, subprocess, time
 
 ap = argparse.ArgumentParser(); ap.add_argument("--every", type=float, default=30)
-ap.add_argument("--order", default="0,2,4,6,8,10,12,14,16,18,20,22"); ap.add_argument("--once", action="store_true")
-A = ap.parse_args(); ORDER = [int(c) for c in A.order.split(",")]
+ap.add_argument("--fast", default="0,2,4,6"); ap.add_argument("--slow", default="8,10,12,14,16,18,20,22")
+ap.add_argument("--once", action="store_true"); ap.add_argument("--show", action="store_true")
+A = ap.parse_args(); FAST = [int(c) for c in A.fast.split(",")]; SLOW = [int(c) for c in A.slow.split(",")]
+SHORT = ("make_stagec", "relay_report_thr", "approach_b_next", "emergent")
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs_s34", "affinity_guard.log")
-PS = ("Get-Process v2 -ErrorAction SilentlyContinue | ForEach-Object { [pscustomobject]@{id=$_.Id;"
-      "aff=[int64]$_.ProcessorAffinity;t=$_.StartTime.Ticks} } | ConvertTo-Json -Compress")
+PS = r"""$all = Get-CimInstance Win32_Process; $byId = @{}; foreach ($q in $all) { $byId[[int]$q.ProcessId] = $q }
+$out = foreach ($p in ($all | Where-Object { $_.Name -eq 'v2.exe' })) {
+  $c = $p; $anc = @(); for ($i = 0; $i -lt 6; $i++) { $c = $byId[[int]$c.ParentProcessId]; if (-not $c) { break }; $anc += [string]$c.CommandLine }
+  $g = Get-Process -Id $p.ProcessId -ErrorAction SilentlyContinue
+  if ($g) { [pscustomobject]@{ id = [int]$p.ProcessId; aff = [int64]$g.ProcessorAffinity; t = $g.StartTime.Ticks;
+            exe = [string]$p.ExecutablePath; anc = ($anc -join ' || ') } } }
+@($out) | ConvertTo-Json -Compress"""
 
 
 def log(s):
@@ -25,29 +39,47 @@ def log(s):
 def procs():
     out = subprocess.run(["powershell", "-NoProfile", "-Command", PS], capture_output=True, text=True).stdout.strip()
     if not out: return []
-    d = json.loads(out); return d if isinstance(d, list) else [d]
+    d = json.loads(out); d = d if isinstance(d, list) else [d]
+    for p in d:
+        py = next((a for a in p["anc"].split(" || ") if ".py" in a), "")   # nearest python launcher decides
+        p["short"] = any(k in py for k in SHORT) and "--from b1" not in py and "--from a" not in py
+        a = p["aff"]; p["cpu"] = a.bit_length() - 1 if a and not (a & (a - 1)) else None
+        p["name"] = os.path.basename(os.path.dirname(os.path.dirname(p["exe"])))
+    return d
 
 
-def pin(pid, cpu):
-    subprocess.run(["powershell", "-NoProfile", "-Command",
-                    f"(Get-Process -Id {pid}).ProcessorAffinity=[IntPtr]{1 << cpu}"], capture_output=True)
+def pin(p, cpu, why):
+    subprocess.run(["powershell", "-NoProfile", "-Command", f"(Get-Process -Id {p['id']}).ProcessorAffinity=[IntPtr]{1 << cpu}"],
+                   capture_output=True)
+    log(f"{p['name']} pid {p['id']} ({'short' if p['short'] else 'long'}) cpu {p['cpu']} -> {cpu}: {why}"); p["cpu"] = cpu
 
 
 def step():
-    P = sorted(procs(), key=lambda p: p["t"])          # oldest keeps its CPU
-    used, moves = set(), []
+    P = sorted(procs(), key=lambda p: (p["short"], p["t"]))     # rank: long first, then older first
+    seen = set()
+    for p in P:                                                   # shared or multi-CPU masks are unplaced
+        if p["cpu"] is None or p["cpu"] in seen or p["cpu"] not in FAST + SLOW: p["cpu"] = None
+        else: seen.add(p["cpu"])
+    want_fast = P[:len(FAST)]
+    free = lambda pool: [c for c in pool if c not in {q["cpu"] for q in P}]
+    # demote: a fast-core holder outside the top group, only if someone of a better class (long vs short) wants in
+    for p in [q for q in P if q["cpu"] in FAST and q not in want_fast]:
+        if any(w["cpu"] not in FAST and w["short"] < p["short"] for w in want_fast) and free(SLOW):
+            pin(p, free(SLOW)[0], "bumped by a long run")
+    # promote / place: top group onto free fast cores, everyone else unplaced onto slow cores
+    for p in want_fast:
+        if p["cpu"] not in FAST and free(FAST): pin(p, free(FAST)[0], "fast core free" if p["cpu"] is not None else "unplaced")
     for p in P:
-        a = p["aff"]; single = a and not (a & (a - 1))
-        c = a.bit_length() - 1 if single else None
-        if single and c not in used: used.add(c)
-        else: moves.append(p)
-    for p in moves:
-        c = next((c for c in ORDER if c not in used), None)
-        if c is None: log(f"no free cpu for {p['id']}"); continue
-        pin(p["id"], c); used.add(c); log(f"pid {p['id']} mask 0x{p['aff']:X} -> cpu {c}")
+        if p["cpu"] is None:
+            c = (free(FAST) or free(SLOW) or [None])[0]
+            if c is None: log(f"no free cpu for {p['name']} pid {p['id']}"); continue
+            pin(p, c, "unplaced")
+    if A.show:
+        for p in P: print(f"{p['name']:12s} pid {p['id']:6d} {'short' if p['short'] else 'long ':5s} cpu {p['cpu']}")
 
 
 while True:
-    step()
+    try: step()
+    except Exception as e: log(f"error: {e}")
     if A.once: break
     time.sleep(A.every)
