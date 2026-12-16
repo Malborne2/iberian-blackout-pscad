@@ -44,6 +44,7 @@ ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1
 ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12", help="sec 104: base case folder (v6j12cs = Catalonia split, patch_catsplit.py)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
+ap.add_argument("--linex", default="", help="S34c sec 112: scale line pi-sections, e.g. L11=2,L17=1.5,L22=0.5,L_CCS=0.3 (patch_linex.py after make_replay)")
 ap.add_argument("--grats", action="store_true", help="S34c sec 87: Granada TS1 node GRA_TS (patch_grats.py after make_replay; R1_Granada and its relay on "
                 "GRA_TS, Granada relay pre-event V read from V_GRA_TS). Default off (BASELINE_build.txt: name it in --deviate)")
 ap.add_argument("--res-cf-trip", action="store_true", help="S34c sec 101: a tripped RES_Plant takes its filter Cf with it (patch_cftrip.py after make_replay: "
@@ -103,6 +104,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", A.src, "--t0", "12", "--tw", "1", "--pre", "10,11.4",
           "--relays", "--nuclear"], f"make_replay {N}")
     if A.grats: step([os.path.join(HERE, "patch_grats.py"), "--pscx", PX], "patch_grats (GRA_TS node, S34c sec 87)")
+    if A.linex: step([os.path.join(HERE, "patch_linex.py"), "--pscx", PX, "--scale", A.linex], f"patch_linex {A.linex} (S34c sec 112)")
     if A.res_cf_trip: step([os.path.join(HERE, "patch_cftrip.py"), "--pscx", PX], "patch_cftrip (tripped RES plant's filter Cf off, S34c sec 101)")
     if A.exc_chan: step([os.path.join(HERE, "patch_excchan.py"), "--pscx", PX], "patch_excchan (EFD / IFD / VFE / VF channels, S34c sec 101)")
     if A.emb_of and not A.k6: log("--emb-of needs --k6 (patch_v14's trip path): stopped"); sys.exit(1)
