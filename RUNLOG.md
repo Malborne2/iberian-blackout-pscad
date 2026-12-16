@@ -20667,3 +20667,19 @@ run speeds.
   solver core (checked: 10-23 while v41 sits on 8).
 - Dashboard speed was total wall / absolute sim time: snapshot restarts (start t 55-67) showed 12-20 s per sim s. Now the
   rate over the last 10 min of samples (fallback: wall / (t - restart time)); ETA from it.
+
+### 129. Q-hold B1 restarts analysed (2026-12-17, agent: claude-main)
+`fig_rise_qhold.py` -> `iberia_eq/pscad/figs/rise_qhold.png`; PMU rise r 1 -> 54 (kV):
+| run | MAD | VAL | CAR | BAD | GRA | CYL | N | MAD/CAR |
+|---|---|---|---|---|---|---|---|---|
+| v38k3fb1 base | +10.2 | +10.9 | +12.2 | +15.6 | +12.2 | +3.3 | +5.0 | 0.83 |
+| v38q8 (Kiq 0.0156) | +10.8 | +11.3 | +12.6 | +15.8 | +12.3 | +4.4 | +5.9 | 0.86 |
+| v38q4 (Kiq x4) | +11.2 | +11.7 | +13.6 | +16.8 | +13.3 | +4.4 | +5.9 | 0.83 |
+| v38q100 (Kiq 0.1) | +15.7 | +17.0 | +15.9 | +20.1 | +17.2 | +7.9 | +8.3 | 0.99 |
+| v38q300 (Kiq 0.3) | +14.7 | +16.2 | +15.1 | +19.2 | +16.5 | +7.4 | +8.0 | 0.97 |
+Report: Olmedilla (VAL) +15, San Servan (BAD) +13 by r 57; La Cereal +23.7 by r 76; MAD/CAR ~1.3.
+- Strong Q-hold (Kiq 0.1) lifts Madrid +5.5 kV and the ratio to 0.99, but lifts every zone: BAD +20 vs report +13
+  (already +2.6 high in the base), VAL +17 vs +15. Saturated: 0.3 no better than 0.1.
+- Verdict: Q-hold on G4/G5/G7 is a level lever, not a shape lever; not adopted. The shape error is a south over-rise
+  as much as a centre under-rise. Next (offline, central_rise_lf.py): centre Q-hold together with south voltage support
+  (BAD/GRA units or plant Q), aiming at MAD/CAR 1.3 with BAD <= +13 and VAL ~ +15, before any PSCAD run.
