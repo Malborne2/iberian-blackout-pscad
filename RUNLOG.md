@@ -20287,3 +20287,14 @@ Catalonia-split case (since S31 sec 116).
   - Candidate physical component: fullnet_swing key frt exists; the earlier +9-21 kV used X_EW 65, so it is void.
 - Next (subagent): source the requirement (SOURCES entry first) and any report data on northern / Catalan voltages during the
   slip, then the offline closed-loop frt screen on v38gk3ec, then a RES_Plant FRT build patch if promising.
+
+### 106. Token-saving tools; agg3 d07 result; v39 patch stage-A test differs; isolation runs (2026-12-16 11:40, agent: claude-main)
+- Owner: token use must drop (limits hit in < 2 h).
+  - New run_digest.py: one line per run, scores cached in logs_s34/digest_scores.txt.
+  - New wait_queue.sh: one background wait per batch, a single notification.
+  - No more large analysis subagents; offline work through compact scripts. Memory token-efficiency.md.
+- v38ad07c (agg3 delay 0.7 s): dip window b 16.7, f<49 err 0.41 s, separation 0.40 s, exchange 2.10 GW. Rejected like the
+  rest (sec 102).
+- v39t stage A (--grats + all three patches, sec 101) vs v38a at t 11.5-12: channels 770 -> 846, but SCE +3.8, GRA +2.9,
+  BAD +2.9, CAC +2.9 kV. A patch changes the pre-event state.
+  - Isolation (jobs_s34c106.txt): v39c = --res-cf-trip only, v39e = --emb-of 50.2:0.15 --exc-chan.
