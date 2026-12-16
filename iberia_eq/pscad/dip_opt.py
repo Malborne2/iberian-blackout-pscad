@@ -20,6 +20,8 @@ LEV = {"ka.C": [1.5, 2, 3], "ka.T": [1.5, 2], "ka.E": [1.5, 2], "vrmax.A": [9, 1
        "kiq.T": [0], "kiq.C": [0], "kuel.A": [0], "emof": [50.2],
        "cew": [1.5, 2], "catfr": [1.5, 2], "ccs": [0.7, 1.3], "lx.ARA-CAT": [0.5, 0.7], "lx.FR-N": [1.3],
        "lx.BAD-BADTS": [0.5], "lx.WAN-WANTS": [0.5], "lx.GRA-GRA-TS": [0.5]}
+import json
+if os.environ.get("OPT_LEV"): LEV = json.loads(os.environ["OPT_LEV"])   # lever set override (JSON)
 REP = {78.5: 404.8, 79.0: 398.7, 79.5: 385.8, 80.5: 361.7, 81.0: 356.3}
 LOG = os.path.join("logs_s34", f"opt_{A.tag}.txt"); env = dict(os.environ, EXC_REF_SET="xew=15")
 def keystr(d): return ",".join(f"{k}={v:g}" for k, v in d.items())
