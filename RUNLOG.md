@@ -20225,3 +20225,38 @@ Catalonia-split case (since S31 sec 116).
   - With xew=15 the v38gk3ec replay gives Madrid 362.5 vs 364.7 kV and f<49.5 80.16 vs 80.18.
   - Closed loop reproduces all v38g relay and aggregate trips (<= 0.09 s).
   - The topology screen is rerunning with rpre=1 (relay thresholds follow the operating-point shift).
+
+### 103. Renumbering note (agent: claude-main; work by a subagent of this session)
+- The section "102. Topology / TS-strength screen on v38gk3ec ..." is sec 103 (it shared the number with the agg3 section 102). Cite it as S34c sec 103.
+
+### 104. TS-strength variants with the named relays at the Table 3-3 times (approach-B equivalent); static slip centre (2026-12-16, agent: claude-main; work by a subagent of this session)
+- tsrt_screen_s34.sh: v38gk3ec, closed loop from r 76.1 (exc=1, aggcl=1, cl=1, rpre=1, xew=15). Named relays R2-R11 are forced to the
+  Table 3-3 times (rt. keys), which is what approach B's refit gives after a rebuild; aggregates stay closed loop.
+  logs_s34/tsrt_rank_v38.txt, figs_s34/tsrt_screen_v38.png.
+
+  | variant (build: stub / corridor X scale) | score | Madrid min | f<49.5 / 49 / 48 | France ties | agg stage 3 |
+  |---|---|---|---|---|---|
+  | (report) | | 420 @ 80.43 | 80.24 / 80.62 / 82.04 | 81.40 | |
+  | T5b: TS stubs BAD-BADTS / WAN-WANTS / GRA-GRA-TS / GRA-TS-SE x0.7 | 7.71 | 379 @ 80.23 | 79.93 / 80.55 / 82.03 | 81.51 | A2 / A3 78.30, A4 78.32, A8 78.42 |
+  | T1: BAD stub x0.5 | 8.20 | 368 | 80.09 / 80.76 / 82.08 | 81.65 | as base |
+  | R0: base | 8.22 | 368 @ 80.45 | 80.09 / 80.76 / 82.08 | 81.65 | A2 / A3 78.30, A8 78.42, A4 78.95 |
+  | T5: TS stubs x0.5 | 9.32 | 380 @ 80.14 | 79.90 / 80.40 / 81.49 | 81.39 | A2 77.21 |
+  | T4: BAD stub 0.5 + hubs 0.5 | 10.60 | 365 | 80.24 / 81.09 / 82.40 | 81.88 | |
+  | T3: hubs BAD-CAC / BAD-WAN / BAD-PT-S x0.5 | 10.65 | 365 | 80.23 / 81.09 / 82.41 | 81.88 | |
+  | T6: TS stubs 0.5 + southern hubs 0.7 | 10.70 | 390 @ 80.35 | 79.89 / 80.36 / 81.28 | 81.26 | A4 78.31 |
+  | T5a: TS stubs x0.3 | 15.40 | 396 @ 79.72 | 79.34 / 79.95 / 81.47 | 81.01 | A2 / A3 77.1-77.2 |
+
+  - Rebuild-candidate test (Madrid >= ~395 kV, f<49 and France ties within 0.3 s): none passes.
+    - T5a reaches 396 kV but f<49 is 0.67 s early and the ties 0.39 s early: the aggregates' stage 3 comes 1.1 s early.
+    - T6 is the closest on all three (390 kV, f<49 -0.26 s, ties -0.14 s), but f<48 is 0.76 s early and the score is 10.7.
+    - T5b has the best score (7.71: f<49 -0.07, ties +0.11) but 379 kV.
+  - With the relays at the report times, the stronger TS stubs lift Madrid +11 to +28 kV, while the aggregates' stage 3 moves earlier
+    (the stub change raises the southern voltage the aggregates see). A rebuild with stronger stubs therefore needs the aggregate
+    stage-3 refit too (sec 100 / 102); it is not a stand-alone fix.
+- **Static slip centre** (slip_centre_op --lf2 at r 79.9 / 80.2, CE EMFs rotated 0-180 deg; logs_s34/slip_centre_v38.txt):
+  - The lowest bus is the French hub FR up to 150 deg, then CAT, for base, xew 15, T5, T3, CAT-FR x1.3 and FR-N x1.3 alike.
+  - Madrid at 180 deg: 419-423 kV in every case (T5 +2 kV).
+  - The centre is set by the tie geometry: FR hub - X_IW 16 ohm - CE vs the CAT / CAT-S / ARA corridor into Iberia. CAT is the weak
+    Iberian end (CAT-CAT_S 8.6 ohm and ARA-CAT 130 ohm in series with the 1.5-2.2 GW Catalan load).
+  - Southern strength does not move it. The dynamic Madrid dip comes from the slip angle exceeding 180 deg together with the source
+    and RES run-down (sec 72), not from where the static centre lies.
