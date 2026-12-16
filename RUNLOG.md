@@ -20389,3 +20389,17 @@ Catalonia-split case (since S31 sec 116).
     5.8 s, record cut) because of the 76 extra channels.
   - Keep --emb-of. Drop --exc-chan (the exciter question is settled offline, sec 92-93).
 - o1 (moderate mixed): best J 6.52, Madrid 388 (VRMAX 9 + PSS limit 0.05 + GRA stub 0.5 + FR-N 1.3); below o3's network result.
+
+### 111. Focused network optimizers o4 / o5; static check of the tie change; o6 (aggregates) running (2026-12-16 ~15:00, agent: claude-main)
+- o4 (catfr / FR-N / ccs / N-NW / ARA-CAT + KA.C / VRMAX.C / X_IW): best J 5.57 (Madrid 389, CAT rms 41). No variant had
+  Madrid >= 410 with f<49 within 0.3 s and exchange < 2.5 GW. The trade-off holds.
+- o5 (network fixed at catfr 2, ccs 0.5, N-NW 0.5, FR-N 1.5):
+  - Best: + ccs 0.3 + VRMAX.C 12 -> **Madrid 410.0 kV, CAT rms 13.6 kV**; f<49 80.37 (-0.25 s), exch 2.48 GW, J 5.81.
+  - The aggregate variants failed: env AGG_PRE (build log with the aggregates' pre-event V) was missing. Now set
+    (build_v38.log); rerun in o6.
+- Hypothesis: a shallow dip keeps the load voltage up, so the frequency falls faster. The model also loses ~1.7 GW too much at
+  r 79 (aggregates early, sec 96). The network fix plus a later / smaller aggregate loss can satisfy both.
+- Static LF (cal_grats/base_grats_net.p) with CAT-FR x 2, FR-N x 1.5, N-NW x 0.5 (the CAT-CAT_S name did not match):
+  - bus voltages change <= 1 kV;
+  - AC import from France -134 MW (CAT-FR -174 -> -109, FR-N -446 -> -377 MW); N-NW +244 MW.
+  - A load-flow recalibration can restore the border flows within the 0.6 GW dispatch rule.

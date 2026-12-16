@@ -1,0 +1,24 @@
+# dip_opt o5 on v38gk3ec Wed Dec 16 14:21:38 2026
+S1       as=2                                                    FAILED
+S2       as=3                                                    FAILED
+S3       as=4                                                    FAILED
+S4       as=5                                                    FAILED
+S5       as=6                                                    FAILED
+S6       as=7                                                    FAILED
+S7       as=8                                                    FAILED
+R0       base                                                    J   6.38 MAD 406.5 CATrms  33.4 f  79.87  80.36  82.00 ex  2631
+S8       ka.C=1.5                                                J  10.79 MAD 412.0 CATrms  18.3 f  79.72  80.16  81.39 ex  4431
+S9       vrmax.C=12                                              J   6.05 MAD 409.1 CATrms  22.8 f  79.87  80.35  82.02 ex  2669
+S10      cew=1.25                                                J   7.74 MAD 411.3 CATrms  63.6 f  79.83  80.28  82.06 ex  3321
+S11      emof=50.2                                               J   6.39 MAD 406.5 CATrms  29.3 f  79.87  80.36  81.97 ex  2614
+S12      ccs=0.3                                                 J   6.17 MAD 408.6 CATrms  45.0 f  79.88  80.39  82.08 ex  2427
+# stage 1 done; base J 6.38; improving levers: {'vrmax.C': 12, 'ccs': 0.3}
+M0       ccs=0.3,vrmax.C=12                                      J   5.81 MAD 410.0 CATrms  13.6 f  79.88  80.37  82.14 ex  2484
+# TOP
+M0     J  5.81 MAD 410.0 CATrms  13.6 f49  80.37 ex  2484  ccs=0.3,vrmax.C=12
+S9     J  6.05 MAD 409.1 CATrms  22.8 f49  80.35 ex  2669  vrmax.C=12
+S12    J  6.17 MAD 408.6 CATrms  45.0 f49  80.39 ex  2427  ccs=0.3
+R0     J  6.38 MAD 406.5 CATrms  33.4 f49  80.36 ex  2631  base
+S11    J  6.39 MAD 406.5 CATrms  29.3 f49  80.36 ex  2614  emof=50.2
+S10    J  7.74 MAD 411.3 CATrms  63.6 f49  80.28 ex  3321  cew=1.25
+S8     J 10.79 MAD 412.0 CATrms  18.3 f49  80.16 ex  4431  ka.C=1.5
