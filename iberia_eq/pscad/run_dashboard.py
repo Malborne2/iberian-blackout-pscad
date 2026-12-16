@@ -116,7 +116,7 @@ def runs(filtered=True):
     order = {"running": 0, "stalled?": 0, "building": 1, "generating": 1, "failed": 2, "stopped": 3, "done": 3}
     return sorted(res, key=lambda r: (order.get(r["state"], 9), -(r["wall"] or 0)))
 
-PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>PSCAD runs</title>
+PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSCAD runs</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--fg:#1d2330;--mut:#6b7280;--bar:#e5e7eb;--run:#2563eb;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
 @media (prefers-color-scheme:dark){:root{--bg:#111318;--card:#1a1d24;--fg:#e5e7eb;--mut:#9ca3af;--bar:#2a2f3a}}
@@ -137,7 +137,11 @@ button{font:12px system-ui;border:1px solid var(--bar);background:var(--card);co
 .core .jn{font-weight:600;font-family:Consolas,monospace;font-size:13px;margin-top:2px}.core .idle{color:var(--mut);margin-top:6px}
 .core .ld{position:absolute;left:0;bottom:0;height:5px}.bd{font-size:10px;font-weight:700;padding:0 5px;border-radius:99px;color:#fff;margin-left:4px}
 .bd.L{background:#7c3aed}.bd.S{background:#64748b}.ch{font-size:12px;font-weight:600;margin-top:4px}.ch.P{color:#2563eb}.ch.E{color:#0d9488}
-.sbar .bar{margin:0}.meta{color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}.why{color:var(--bad);font-size:12px;margin-top:4px}
+.sbar .bar{margin:0}
+@media (max-width:640px){body{padding:10px}.card{padding:10px 11px}.crow{grid-template-columns:repeat(2,1fr);gap:7px}
+ .crow.E{grid-template-columns:repeat(3,1fr)}.core{min-height:64px;font-size:12px}.core .jn{font-size:14px}.core .ld{height:6px}
+ .bar{height:16px}.sbar{grid-template-columns:58px 1fr}.sbar>span:last-child{grid-column:1/-1;color:var(--mut);font-size:12px;margin:-2px 0 4px}
+ .meta{gap:4px 12px}.tag{font-size:15px}h1{font-size:17px}}.meta{color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}.why{color:var(--bad);font-size:12px;margin-top:4px}
 </style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="opt"></div><div class="card" id="cores"><div class="meta">loading…</div></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
 const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
@@ -156,7 +160,7 @@ async function tick(){try{const J=await (await fetch('/api')).json();const r=J.r
   const P=C.filter(c=>c.fast),E=C.filter(c=>!c.fast),nb=C.filter(c=>c.jobs.length>1).length;
   document.getElementById('cores').innerHTML=`<b>Cores</b> <span class="meta" style="display:inline">${C.filter(c=>c.jobs.length).length}/${C.length} physical cores busy${nb?` · <b style="color:var(--bad)">${nb} shared</b>`:''}${K.loose.length?` · <b style="color:var(--bad)">${K.loose.length} unpinned: ${K.loose.map(j=>j.name).join(', ')}</b>`:''}</span>`+
    `<div class="ch P">Performance · Zen 5 (${P.filter(c=>c.jobs.length).length}/${P.length} busy)</div><div class="crow">${P.map(box).join('')}</div>`+
-   `<div class="ch E">Efficiency · Zen 5c (${E.filter(c=>c.jobs.length).length}/${E.length} busy)</div><div class="crow">${E.map(box).join('')}</div>`+
+   `<div class="ch E">Efficiency · Zen 5c (${E.filter(c=>c.jobs.length).length}/${E.length} busy)</div><div class="crow E">${E.map(box).join('')}</div>`+
    `<div class="meta"><span><span class="bd L">long</span> stage A/B</span><span><span class="bd S">short</span> stage C</span><span style="color:var(--bad)">red = shared core</span><span style="color:var(--warn)">amber = long run should be on a performance core</span></div>`}
  if(S)document.getElementById('sys').innerHTML=sb('CPU',S.cpu,`${S.cpu.toFixed(0)} % of ${S.ncpu} threads`)+sb('Memory',S.mem,`${S.mem_used} / ${S.mem_tot} GB (${S.mem.toFixed(0)} %)`)
   +`<div class="meta"><span>${S.solvers} PSCAD solvers</span><span>${S.pscad} PSCAD instances</span><span>${S.twin} twin jobs</span></div>`;
