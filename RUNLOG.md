@@ -20548,3 +20548,17 @@ Catalonia-split case (since S31 sec 116).
   - Hernani-Argia 400 kV (west) and Vic-Baixas 400 kV (east) end at two French substations ~350 km apart; plus the HVDC Santa
     Llogaia-Baixas 2 x 1000 MW.
   - The 220 kV tie stays merged into the 400 kV equivalents.
+
+### 117. Q-hold B1 results; stronger Q-hold; optimizer round o15 on the physical point (2026-12-16 ~19:10, agent: claude-main)
+- B1 restarts (sec 114), rise r 1 -> 54 (kV):
+
+  | run | MAD | VAL | BAD | CAR | CYL | MAD / CAR |
+  |---|---|---|---|---|---|---|
+  | v38k3fb1 | +10.1 | +10.7 | +15.3 | +12.2 | +3.2 | 0.82 |
+  | v38q8 (Kiq G4 / G5 0.0156) | +10.8 | +11.2 | +15.9 | +12.7 | +4.4 | 0.85 |
+  | v38q8g (+ G7 0.0292) | +11.3 | +11.6 | +16.4 | +13.2 | +4.8 | 0.86 |
+
+  - Report ~1.3. Too slow to act as Q-hold. v38q4 still running.
+- Next: Kiq 0.1 / 0.3 on G4 / G5 / G7 (jobs_s34c117.txt).
+- Offline round o15 around the v42 physical point: physical ties + frsplit 4 / frl 50 fixed; frsplit 4.5 / 5, frl 30 / 80, tie
+  intermediates, KA.C, VRMAX.C, aggregate specs, N-NW, hvdc.

@@ -1,0 +1,3 @@
+# S34c sec 117: B1 restarts, Kiq 0.1 / 0.3 on G4 / G5 / G7.
+Qa | 1 | - | python iberia_eq/pscad/make_stagec.py --base v38 --pre-from v38 --from b1 --cpus {cpu} --spec iberia_eq/pscad/stagec_s117.txt --only v38q100
+Qb | 1 | - | sleep 90; python iberia_eq/pscad/make_stagec.py --base v38 --pre-from v38 --from b1 --cpus {cpu} --spec iberia_eq/pscad/stagec_s117.txt --only v38q300
