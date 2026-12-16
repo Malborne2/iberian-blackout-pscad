@@ -130,8 +130,15 @@ h1{font-size:18px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:14px}
 button{font:12px system-ui;border:1px solid var(--bar);background:var(--card);color:var(--fg);border-radius:6px;padding:2px 9px;cursor:pointer}
 .x{margin-left:6px;padding:0 7px}.hdr{display:flex;align-items:center;gap:10px}
 .sbar{display:grid;grid-template-columns:64px 1fr 150px;gap:8px;align-items:center;font-size:13px;margin:2px 0}
+.crow{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:6px 0 10px}
+.core{position:relative;border-radius:8px;padding:6px 8px 12px;min-height:58px;border:2px solid var(--bar);overflow:hidden;font-size:12px}
+.core.P{border-color:#2563eb}.core.E{border-color:#0d9488;border-style:dashed}.core.bad{border-color:var(--bad);border-style:solid;background:rgba(220,38,38,.08)}
+.core.warn{border-color:var(--warn);border-style:solid}.core .cl{color:var(--mut);font-size:11px;display:flex;justify-content:space-between}
+.core .jn{font-weight:600;font-family:Consolas,monospace;font-size:13px;margin-top:2px}.core .idle{color:var(--mut);margin-top:6px}
+.core .ld{position:absolute;left:0;bottom:0;height:5px}.bd{font-size:10px;font-weight:700;padding:0 5px;border-radius:99px;color:#fff;margin-left:4px}
+.bd.L{background:#7c3aed}.bd.S{background:#64748b}.ch{font-size:12px;font-weight:600;margin-top:4px}.ch.P{color:#2563eb}.ch.E{color:#0d9488}
 .sbar .bar{margin:0}.meta{color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}.why{color:var(--bad);font-size:12px;margin-top:4px}
-</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="opt"></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
+</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="opt"></div><div class="card" id="cores"><div class="meta">loading…</div></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
 const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
@@ -140,6 +147,17 @@ async function post(u){try{await fetch(u,{method:'POST'})}catch(e){}tick()}
 const lvl=(v)=>v>=90?'var(--bad)':v>=75?'var(--warn)':'var(--ok)';
 const sb=(lab,v,txt)=>`<div class="sbar"><span>${lab}</span><div class="bar"><div class="fill" style="width:${v}%;background:${lvl(v)}"></div></div><span>${txt}</span></div>`;
 async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;const O=J.opt||[];document.getElementById('opt').innerHTML='<b>Offline dip optimizers</b>'+(O.length?O.map(o=>`<div class="meta"><span>${o.tag}</span><span>stage ${o.stage}${o.finished?' · finished':''}</span><span>${o.done} runs (${o.failed} failed)</span><span>base J ${o.baseJ==null?'–':o.baseJ.toFixed(2)}</span><span>best J ${o.bestJ==null?'–':o.bestJ.toFixed(2)} · MAD ${o.bestmad} kV · ${o.best}</span><span>updated ${f(o.age)} ago</span></div>`).join(''):'<div class="meta">none</div>');
+ const K=J.cores;if(K){const C=K.cores,freeP=C.some(c=>c.fast&&!c.jobs.length),shortP=C.some(c=>c.fast&&c.jobs.some(j=>j.short));
+  const box=c=>{const n=c.jobs.length,lr=n==1&&!c.jobs[0].short;const cls=n>1?'bad':(!c.fast&&lr&&(freeP||shortP))?'warn':(c.fast?'P':'E');
+   const tip=n>1?'SHARED: '+n+' solvers on one core':cls=='warn'?'long run on efficiency core while a performance core is free or holds a short run':'';
+   return `<div class="core ${cls}" title="${tip}"><div class="cl"><span>core ${c.core} · cpu ${2*c.core}/${2*c.core+1}</span><span>${c.load}%</span></div>`+
+   (n?c.jobs.map(j=>`<div class="jn">${j.name}<span class="bd ${j.short?'S':'L'}">${j.short?'short':'long'}</span></div><div class="cl"><span>${j.r!=null?'r '+j.r:''}</span><span>${f(j.age)}</span></div>`).join(''):'<div class="idle">idle</div>')+
+   `<div class="ld" style="width:${c.load}%;background:${lvl(c.load)}"></div></div>`};
+  const P=C.filter(c=>c.fast),E=C.filter(c=>!c.fast),nb=C.filter(c=>c.jobs.length>1).length;
+  document.getElementById('cores').innerHTML=`<b>Cores</b> <span class="meta" style="display:inline">${C.filter(c=>c.jobs.length).length}/${C.length} physical cores busy${nb?` · <b style="color:var(--bad)">${nb} shared</b>`:''}${K.loose.length?` · <b style="color:var(--bad)">${K.loose.length} unpinned: ${K.loose.map(j=>j.name).join(', ')}</b>`:''}</span>`+
+   `<div class="ch P">Performance · Zen 5 (${P.filter(c=>c.jobs.length).length}/${P.length} busy)</div><div class="crow">${P.map(box).join('')}</div>`+
+   `<div class="ch E">Efficiency · Zen 5c (${E.filter(c=>c.jobs.length).length}/${E.length} busy)</div><div class="crow">${E.map(box).join('')}</div>`+
+   `<div class="meta"><span><span class="bd L">long</span> stage A/B</span><span><span class="bd S">short</span> stage C</span><span style="color:var(--bad)">red = shared core</span><span style="color:var(--warn)">amber = long run should be on a performance core</span></div>`}
  if(S)document.getElementById('sys').innerHTML=sb('CPU',S.cpu,`${S.cpu.toFixed(0)} % of ${S.ncpu} threads`)+sb('Memory',S.mem,`${S.mem_used} / ${S.mem_tot} GB (${S.mem.toFixed(0)} %)`)
   +`<div class="meta"><span>${S.solvers} PSCAD solvers</span><span>${S.pscad} PSCAD instances</span><span>${S.twin} twin jobs</span></div>`;
  const sub=document.getElementById('sub');sub.textContent=`${r.filter(x=>x.state=='running').length} running · disk C: ${J.free_gb} GB free · updated ${new Date().toLocaleTimeString()}`;sub.style.color=J.free_gb<15?'var(--bad)':'';
@@ -184,9 +202,33 @@ def sysstat():                                      # owner request (S31 sec 81)
     return dict(cpu=psutil.cpu_percent(interval=0.3), ncpu=psutil.cpu_count(), mem=vm.percent, mem_used=round(vm.used / 2**30, 1),
                 mem_tot=round(vm.total / 2**30, 1), solvers=nproc["v2.exe"], pscad=nproc["Pscad.exe"], twin=nproc["twin"])
 
+SHORT = ("make_stagec", "relay_report_thr", "approach_b_next", "emergent")   # same rule as affinity_guard.py (sec 120)
+NFAST = 4                                            # Zen 5 = physical cores 0-3 (logical 0-7), Zen 5c = 4-11 (logical 8-23)
+
+
+def cores():                                         # owner request (S34 sec 121): which physical core runs which solver
+    import psutil
+    load = psutil.cpu_percent(interval=0.3, percpu=True); nphys = len(load) // 2
+    C = [dict(core=k, fast=k < NFAST, load=round(max(load[2 * k], load[2 * k + 1])), jobs=[]) for k in range(nphys)]
+    loose = []
+    for pr in psutil.process_iter(["name", "exe", "create_time"]):
+        if (pr.info["name"] or "").lower() != "v2.exe": continue
+        try:
+            aff = pr.cpu_affinity(); exe = pr.info["exe"] or ""
+            py = next((" ".join(q.cmdline()) for q in pr.parents() if (q.name() or "").lower().startswith("python")), "")
+        except Exception: continue
+        short = any(k in py for k in SHORT) and "--from b1" not in py and "--from a" not in py
+        t = last_t(os.path.join(os.path.dirname(exe), "v2_01.out"))
+        j = dict(name=os.path.basename(os.path.dirname(os.path.dirname(exe))), pid=pr.pid, short=short,
+                 r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+        if len(aff) == 1: C[aff[0] // 2]["jobs"].append(j)
+        else: j["aff"] = len(aff); loose.append(j)
+    return dict(cores=C, loose=loose)
+
+
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts())).encode() if self.path.startswith("/api") else PAGE.encode()
+        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
         self.send_response(200); self.send_header("Content-Type", "application/json" if self.path.startswith("/api") else "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
     def do_POST(self):                                # Clear finished / hide one run (owner request): only edits HIDDEN

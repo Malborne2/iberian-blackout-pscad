@@ -20603,3 +20603,12 @@ short), ranks long before short and older before newer, keeps the top 4 on fast 
 short run down; same-class solvers are never swapped. Affinity changes are instant and do not affect results.
 Checked live (`--once --show`): all six current solvers classed long, four on fast cores, no moves needed. Run
 manager recorded in the agent memory (pscad-run-manager).
+
+### 121. Dashboard core map; PSCAD hosts off the fast cores (2026-12-16, agent: claude-main)
+Owner request: show which physical core runs which job. `run_dashboard.py` has a Cores card: 4 performance (Zen 5,
+solid blue) and 8 efficiency (Zen 5c, dashed teal) boxes, one per physical core (logical pair shown), each with
+load bar, solver name, long/short badge, report time r and age. Red = two solvers on one core, amber = long run on
+an efficiency core while a performance core is free or holds a short run; header lists unpinned solvers.
+Finding from it: the six PSCAD.exe hosts each burn ~1.8 cores (5 s sample: 170-188 %) while their runs stream data,
+unpinned, so they also sat on the fast cores' SMT siblings. `affinity_guard.py` now pins every PSCAD.exe to logical
+8-23 (mask 0xFFFF00, checked). Open: why the hosts spin (live plot / channel streaming) - may be reducible.

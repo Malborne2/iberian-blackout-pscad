@@ -10,6 +10,7 @@ This guard checks every --every s, machine-wide (any runner, any agent):
      lowest-ranked short run on a fast core down to a slow core. Solvers of the same class are never swapped with each
      other (no churn). Moving a running solver changes only its speed, not its results.
 The class comes from the command lines of the solver's ancestor processes (v2.exe <- cmd <- PSCAD <- python <- python).
+  4. PSCAD.exe host processes (~1.8 cores each while a run streams data) are kept on the efficiency cores (sec 121).
 Log: iberia_eq/pscad/logs_s34/affinity_guard.log (one line per move).
 
 usage: python iberia_eq\\pscad\\affinity_guard.py [--every 30] [--fast 0,2,4,6] [--slow 8,10,...,22] [--once] [--show]
@@ -54,7 +55,18 @@ def pin(p, cpu, why):
     log(f"{p['name']} pid {p['id']} ({'short' if p['short'] else 'long'}) cpu {p['cpu']} -> {cpu}: {why}"); p["cpu"] = cpu
 
 
+HOSTMASK = sum(1 << c for c in range(min(SLOW), 24))      # PSCAD.exe hosts: efficiency logicals only (sec 121)
+PSH = ("Get-Process Pscad -ErrorAction SilentlyContinue | Where-Object { [int64]$_.ProcessorAffinity -ne %d } | "
+       "ForEach-Object { $_.ProcessorAffinity = [IntPtr]%d; $_.Id }" % (HOSTMASK, HOSTMASK))
+
+
+def hosts():                                                  # each PSCAD.exe host burns ~1.8 cores while its run streams data;
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", PSH], capture_output=True, text=True).stdout.split()
+    if r: log(f"PSCAD hosts {' '.join(r)} -> efficiency cores")  # unpinned, they land on the fast cores' SMT siblings
+
+
 def step():
+    hosts()
     P = sorted(procs(), key=lambda p: (p["short"], p["t"]))     # rank: long first, then older first
     seen = set()
     for p in P:                                                   # shared or multi-CPU masks are unplaced
