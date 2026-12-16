@@ -20537,3 +20537,14 @@ Catalonia-split case (since S31 sec 116).
 - **Chain v42** (jobs_s34c116.txt, stagec_s116.txt = v38k3f values): v38 build + --grats + --linex L11=1.15,L17=0.29 +
   --frsplit 4:50; B2 Granada Vt1 1.0300; stage C approach B.
   - X_EW stays 15 (validated CE). No VRMAX / HVDC-law patch.
+- **v42 first launch failed at build:** "Signal 'PFR' / 'QFR' source contention at component [breaker3] 'BRKFR'". The cloned
+  tie breaker kept BP / BQ = PFR / QFR.
+  - Fix: the clone gets PFRB / QFRB.
+  - legacy_out.load now sums PFR + PFRB (QFR + QFRB) when both exist (original kept as PFR_A), so every tool reads the full AC
+    exchange.
+- Owner: why no notice? wait_queue.sh returned only at "queue finished", while the runner retried the failing job 3 x 5 min.
+  It now also returns at the first "exit N" (N > 0).
+- Physical basis of the split ([FR] p.136, Table / Fig 3-15): 3 AC ties in service at 12:33 (2 x 400 kV, 1 x 220 kV).
+  - Hernani-Argia 400 kV (west) and Vic-Baixas 400 kV (east) end at two French substations ~350 km apart; plus the HVDC Santa
+    Llogaia-Baixas 2 x 1000 MW.
+  - The 220 kV tie stays merged into the 400 kV equivalents.

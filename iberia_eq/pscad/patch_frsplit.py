@@ -45,6 +45,8 @@ def place(name, x, y, n1, n2, X):
     e = copy.deepcopy(LCEW); e.set("x", str(x)); e.set("y", str(y)); e.set("id", nid()); prm(e)["Name"].set("value", name); setx(e, X); sch.append(e)
     label(x - 18, y, n1); label(x + 18, y, n2)
 b2 = copy.deepcopy(brk[0]); b2.set("x", str(x0)); b2.set("y", str(y0)); b2.set("id", nid()); sch.append(b2)
+for k_, v_ in (("BP", "PFRB"), ("BQ", "QFRB")):                  # own P / Q outputs (PFR / QFR would be driven twice: source contention)
+    if k_ in prm(b2): prm(b2)[k_].set("value", v_)               # the AC exchange is PFR + PFRB
 label(x0 - 36, y0, "FR_B_S"); label(x0 + 36, y0, "B_FR_B")
 place("L_CEWB", x0 + 180, y0, "FR_B_S", "CEW", x16 * a.xs); place("L_FRBA", x0 + 360, y0, "FR_S", "FR_B_S", a.frl)
 open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode"))

@@ -49,7 +49,11 @@ def load(folder, case):
             print(f"legacy_out: {os.path.basename(f)} malformed after row {len(rows)} (t = {a[-1, 0]:.4f} s); truncated")
         if t is None: t = a[:, 0]
         n = min(len(t), len(a)); t = t[:n]; cols = [c[:n] for c in cols] + [a[:n, k] for k in range(1, a.shape[1])]
-    return t, dict(zip(names, cols))
+    c_ = dict(zip(names, cols))
+    for a_, b_ in (("PFR", "PFRB"), ("QFR", "QFRB")):            # S34c sec 116: French hub split -> AC exchange = both tie breakers
+        if a_ in c_ and b_ in c_:
+            n_ = min(len(c_[a_]), len(c_[b_])); c_[a_ + "_A"] = c_[a_]; c_[a_] = c_[a_][:n_] + c_[b_][:n_]
+    return t, c_
 
 
 if __name__ == "__main__":
