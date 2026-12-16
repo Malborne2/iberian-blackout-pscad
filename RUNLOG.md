@@ -20633,3 +20633,14 @@ PSCAD host, so the ~1.7-core host per run stays. Not pursued further (no licence
 simulation sets (one host for several solvers, S30 sec 23: ~30 % less host CPU, no run-time gain).
 
 Addendum (2026-12-17, agent: claude-main): owner asked to rule out a glitch. Third attempt (job SA3), with PSCAD licence active and the six hosted runs solving: same message at once. Reproducible: a licence restriction, not a glitch.
+
+### 124-125. Run-root env for the queue runner; solver hooked to a PSCAD window (2026-12-17, agent: claude-main)
+- v39k chain: build_rt's own stage C v39kc crashed at t 90.3 (collapse, expected without approach B) and the real B2
+  v39kgb crashed once at t 67.38 ("simulation process stopped unexpectedly", healthy before). The retry first failed in
+  20 s because the queue.d runner had been started without PSCAD_RUNS/RUNROOT/WORK (looked in C:\PSCAD_work\v2_runs).
+  Fix: `start_queue_watch.sh` sets them; retry jobs_s34c125 (G39kr2/C39kr2) passed t 68.5, running.
+- Owner's run_v2_sa.ps1 (hook a built v2.exe to a live PSCAD window's port): hooked to port 35000 (v42's busy host), the
+  solver connected but used 0.00 CPU (never driven); stopped on owner's word. `idle_host_probe.py` (jobs_s34c126): an
+  idle PSCAD (own launch, licence ok) listens only on its automation port (57403), no 3x000 run port, so no solver
+  can hook to it; idle host CPU 0.12 cores. The run port exists only while that host runs its own project, so a hooked
+  solver needs a busy host and gains nothing. The ~1.7-core host load comes with serving a run (idle 0.12). Closed.
