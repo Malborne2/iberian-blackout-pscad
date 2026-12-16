@@ -292,6 +292,7 @@ def sim(var):
             st_["trip"] = RTREC[k_]                              # S34c sec 86: a relay whose recorded trip comes earlier than its own logic on
             # the recorded VDF gives (a forced / report-timed trip, e.g. R2 Badajoz4a 76.44 vs logic 76.89, R6 Sevilla 77.78 vs 78.97 on
             # v36gu10c) keeps its recorded time; without this the closed loop never tripped R2 and the whole cascade stalled (RUNLOG S34c sec 86)
+    RFG = {}                                                     # S34c sec 105: RfG fast reactive current state per RES plant
     LOSS3.clear(); last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     # S32 sec 28 (claude-mac): lfsh 1 = LFDD follows the MODEL frequency: M_ES / M_PT taken at the record time where the record's
     # running-minimum Iberian median frequency first reaches the model's (load shedding is frequency-triggered, so a variant that
@@ -445,6 +446,25 @@ def sim(var):
                 if iq > 0 and S.ch(ri + ":TRIP", kk) < 0.5:
                     ip = abs(I) * SB / rS; iq = min(iq, np.sqrt(max(0.0, 1.1 ** 2 - ip ** 2)))
                     I = I - 1j * iq * rS / SB * np.exp(1j * np.angle(vmod[b]))   # S34c sec 68: capacitive injection = current LAGGING V by 90 deg (S = V conj(I), Q > 0); was +1j (inductive)
+            if var.get("rfg") and vmod and S.ch(ri + ":TRIP", kk) < 0.5 and (not var.get("rfgn") or b in ("ARA", "CYL", "VAL", "CAT", "CAT-S", "N", "NW")):
+                # S34c sec 105: fast fault-current injection, Orden TED/749/2020 Annex I 2.3.1 (BOE 1-8-2020 p.62423-62426; SOURCES.md):
+                # active when U < Vmin 0.85 pu or an abrupt change > 0.1 pu vs the pre-disturbance mean (50 cycles ~ 1 s); dI1 = K1 (U1i - U1)
+                # (K1 2-6, default 3.5; no deadband) added to the pre-disturbance reactive current; total I1 within +-0.9 pu (I1_limU / limL);
+                # reactive priority, active current up to the nominal current; active >= 5 s and until U back in range. ti 20 ms, ti + tr 50 ms:
+                # instantaneous here (1 ms steps). rfg = K1, rfgdv (activation step), rfgmax (I1 limit), rfgn 1: northern RES only.
+                st_ = RFG.setdefault(ri, {"vavg": None, "on": None}); v_ = abs(vmod[b]); dtr = S.r[kk + 1] - S.r[kk]
+                rot_ = np.exp(1j * np.angle(vmod[b])); In_ = I / rot_ * SB / rS          # plant current, own base, V-aligned
+                if st_["vavg"] is None: st_["vavg"] = v_
+                if st_["on"] is None:
+                    if v_ < var.get("rfgvmin", 0.85) or abs(v_ - st_["vavg"]) > var.get("rfgdv", 0.1):
+                        st_.update(on=S.r[kk], upre=st_["vavg"], iq0=-In_.imag)
+                    else: st_["vavg"] += (v_ - st_["vavg"]) * min(1.0, dtr / 1.0)
+                if st_["on"] is not None:
+                    if S.r[kk] - st_["on"] >= 5.0 and var.get("rfgvmin", 0.85) <= v_ <= 1.1: st_["on"] = None; st_["vavg"] = v_
+                    else:
+                        lim_ = var.get("rfgmax", 0.9); iq_ = min(lim_, max(-lim_, st_["iq0"] + var["rfg"] * (st_["upre"] - v_)))
+                        ip_ = In_.real; ipm_ = np.sqrt(max(0.0, 1.0 - iq_ ** 2)); ip_ = max(-ipm_, min(ipm_, ip_))
+                        I = (ip_ - 1j * iq_) * rS / SB * rot_                                # S = V conj(I): Q = V iq (supplied)
             inj[idx(b)] += I
             rp_ += ((vmod[b] if vmod else Vm[b]) * np.conj(I)).real * SB
         for vb_, key_ in (("FR", "vfr"), ("N", "vn"), ("CAT", "vcat")):   # sec 29 diagnostic: reactive current that holds |V| at the record

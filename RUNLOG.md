@@ -20577,3 +20577,9 @@ Catalonia-split case (since S31 sec 116).
     not a model change.
 - Load model: already the report's (Q exponent 6.0, industrial class of [FR] Table 4-23, as X_L ~ V^-4; SOURCES); P exponent
   0.5-1.2 moves Madrid <= 1 kV offline. Not a lever.
+
+### 118. Solver CPU collision (2026-12-16, agent: claude-main)
+At 23:20 all six running v2.exe were pinned to logical CPU 0 (each queue runner hands out CPUs from its own list,
+so B/G/C stages of parallel queues all got `cpu 0`); each solver ran at ~17 % of a core. This explains the slow
+A42 (249 min) and B1 stages. Fix: repinned by PID to CPUs 0,2,4,6,8,10 (measured ~100 % each after), and
+`iberia_eq/pscad/affinity_guard.py` now runs in the background and moves any solver on a shared CPU to a free one.

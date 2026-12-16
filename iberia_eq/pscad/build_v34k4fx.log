@@ -362,3 +362,5 @@ RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Tforce': '90.951', '
 SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Ttrip': '92.1', 'Ptrip': '-0.1811'}
 
 20:17:11 launched v34k4fxb1 (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v31a\v31a.snp --dur 67.05 --snap 67.0
+23:46:21 v34k4fxb1 done
+23:46:21 launched v34k4fxb (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v34k4fxb1\v34k4fxb1.snp --dur 88.05 --snap 88.0

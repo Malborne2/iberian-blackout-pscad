@@ -1,2 +1,4 @@
 21:10:14 queue iberia_eq/pscad/jobs_s34c36ga5.txt: 1 jobs, 7 slots, cpus 3
 21:28:10 start GA5 cpu 3
+01:38:27 end   GA5 exit 0 (250 min)
+01:38:27 queue finished
