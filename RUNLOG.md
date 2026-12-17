@@ -21263,3 +21263,5 @@ Screen s17 (captrip 0.5 / 1.0, capv 1.08 / 1.12, capt 1 s; tsat 100 / 150 GVA wi
   before the stage-C-value B1. Without the gate v45 would not have been like-for-like.
 - jobs_s34c169: B45 (build_rt --a-from v45, as B38 + --gradestage; verify PASS, ref_check PASS vs v38, launched 01:45) ->
   K45c (B1, --pre-from v45) -> G45c (Granada probe / B2) -> H45c (stage C, approach B split).
+
+- s17: captrip 0.5 @1.10 pu / 0.2 s: MAD -11.6, WAN -15.5, dip 369 -> 347; 1.0 @1.12: -7.3 / -10.3, dip 367 (unchanged); 0.5 @1.08: -15.8 / -14.0, dip 339; capt 1 s: -3.1 / +2.9. Capacitor OV trip = strongest physical SW lever so far; the threshold sets the dip penalty. tsat with V/f: +18 .. +38 / +25 .. +61 kV (adding absorption cannot raise V: implementation suspect, results discarded). s18: captrip refinement (1.11-1.14 pu, 0.75-1.0, 0.1-0.5 s) with UEL / v42 network / HVDC.
