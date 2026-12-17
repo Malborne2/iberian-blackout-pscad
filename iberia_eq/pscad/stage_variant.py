@@ -44,6 +44,9 @@ SNAP = {"b1": (f"{A.base}a", "67.05", "67.0", f"{A.name}b1"), "b2": (f"{A.base}b
         "c1": (f"{A.base}b", "92.05", "92.0", f"{A.name}c1"), "c2": (f"{A.snapbase or A.base}c1", "94.5", None, f"{A.name}c2")}
 src = os.path.join(RUNS, SNAP[A.frm][0], f"{SNAP[A.frm][0]}.snp")
 if not os.path.exists(src): sys.exit(f"no snapshot {src}")
+_BPX = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base, "v2.pscx")   # S34 sec 170: a work folder copied before its base was
+if os.path.exists(PX) and os.path.exists(_BPX) and os.path.getmtime(_BPX) > os.path.getmtime(PX):   # rebuilt is stale (v45k kept stage A's Kiq)
+    log(f"{A.name}: work folder older than its base {A.base} (base rebuilt): re-copied"); shutil.rmtree(WORK)
 if not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout", "run_v2.lock"))
 log(f"variant {A.name} of {A.base} from {A.frm} ({src}); sets: {A.set}")
 for s in A.set:
