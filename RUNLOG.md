@@ -20829,3 +20829,13 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
 - o17 final (network): best J 6.24 (vrmax.C 12 + CAC-MAD 0.7 + ARA-CAT 0.5 + FR-N 1.3 + ARA-MAD 0.7, MAD 378.3); best MAD
   385.6 (catfr 2 + CAC-MAD 0.7 + ARA-CAT 0.7, J 6.38). Base J 7.42 / MAD 369.5.
 - run_guard confirmed live on the watch runner's stages: "v42tb1: ok to r 14.3", "v41tb1: ok to r 11.8" (10:08).
+
+### 140. o18 result; v42t moved off CPU 0 (2026-12-17 10:40, agent: claude-main)
+- o18 (twin on v38gk3ec with the v42 physical point fixed: catfr 1.15, FR-N 0.29, frsplit 4, frl 50; 69 points):
+  - v42 point alone: J 6.32, MAD min 393.6 (best run 369.5, J 7.42). This is what v42t should show if its retune holds.
+  - Dip-only controls on it: vrmax.C 9 + ka.C 1.25 -> J 6.01, MAD 402.4, CAT rms 28 (best CAT so far).
+  - + build changes: xew 20 + constant-P HVDC + vrmax.A 9 -> J 5.51, MAD 401.7; + ka.C 1.25 -> MAD 404.3, J 5.64.
+- Next: (1) stage-C follow-up on v42t with vrmax.C 9 + ka.C 1.25 (needs a make_stagec key + snapshot-freeze test);
+  (2) v43 chain = v42 + constant-P HVDC + X_EW 20 (needs build patches: none exist for hvdc / xew in build_rt).
+- Owner: CPU 0 is slowed by other processes. v42t solver (PID 18024) moved from logical 0 to logical 4 (physical core 2);
+  guard kept it. start_queue_watch.sh now hands out CPUs 2,4,6,0,... (applies at the next runner restart).
