@@ -21169,3 +21169,18 @@ report says its last part is not considered. Target stays the ~456-461 kV platea
   finished from logs_s34/os_<tag>.txt) listed with the best post / SW change; restarted both servers (8766 local, 8765).
 - v42-network + UEL chain: the running v42uk chain already carries UEL A at stage C; its gate decision waits for the
   calibrated v42u bench. s10 screens the south-west sources (SW units' UEL, SW RES stages kept, filter residue).
+
+### 162. South-west source screen; v42u bench; v45 cold chain started (2026-12-18 00:40, agent: claude-main)
+- s10 (calibrated twin, SW candidates): G6 UEL -0.8 WAN -0.6 / MAD -3.1 (dip -12); SW embedded units' UEL / gain 0 no effect
+  (not at their limit); rres=0 -3.8 / -2.1; SW units + rres -9.5 / -9.0; SW RES stage 3 held online -6.3 / -10.3 with the dip
+  369 -> 423 kV but f 1 s late; stages 2+3 held -2.5 / -21.6, dip 419, f48 never. No modelled SW element supplies the ~1 Gvar
+  (needs ~-34 kV at WAN). Remaining candidates outside the modelled behaviour: Portugal side (PT-S 1 Gvar -> WAN -9.5 kV),
+  SW RES behaviour beyond fixed PF. By-product: the SW aggregate stage-3 trips drive the dip depth (burst timing).
+- v42u + UEL bench (calibrated): J 7.90 vs 7.97, post 463.6 vs 479.9, dip 374 vs 369, f48 82.34 (report 82.04, best 82.16):
+  FAIL by 0.03 s on f48 -> G42u refused by ref_check (owner decision for an override).
+- v45 chain (jobs_s34c161): v38 + build_rt --gradestage, like-for-like with v38 (stage-C values from r 0); H45 uses the new
+  approach_b_next split (relays tripping within 0.1 s of the report emergent, others forced fallback). A45 first failed:
+  make_replay KeyError V_GRA[1] - the settle record claude-main\v2_runs\v6i_b20s had lost its .out files (12-17 11:45
+  cleanup); restored from C:\PSCAD_work\v2_runs\v6i_b20s (read-only copy); cleanup_runs.py KEEP now protects v6i_b20s, v38a,
+  v38b1, v38, v6j12csk2V38, v45*. A45 relaunched 00:34:57. v45 bench PASS (identical to the best run until Dr is set).
+- Dashboard: stale dip_opt rounds (no process, quiet > 30 min) count as finished; 'Clear finished' hid 68 entries.
