@@ -1,0 +1,6 @@
+# sec 142 self-test of ok: dependencies (no PSCAD)
+A | 0 | - | exit 1
+B | 0 | ok:A | echo B-should-not-run
+D | 0 | - | exit 0
+C | 0 | ok:D | echo C-ran
+E | 0 | job:A | echo E-ran-any-exit

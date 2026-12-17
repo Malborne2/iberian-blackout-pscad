@@ -5,7 +5,7 @@ usage: python iberia_eq\pscad\queue_runner.py <jobs file> [--slots 7] [--cpus 0,
        python iberia_eq\pscad\queue_runner.py --watch iberia_eq\pscad\queue.d [--slots 7] [--cpus ...] [--dry]
 Jobs file, one job per line ('#' comments):   id | slot | deps | command
   slot: 1 = uses one PSCAD run (gets a CPU, substituted for {cpu}), 0 = analysis only (no slot, no CPU)
-  deps: comma list of 'job:<id>' (that job of the same file ended, any exit code), 'job:<stem>:<id>' (a job of another
+  deps: comma list of 'ok:<id>' (sec 142: that job ended with exit 0; if it failed, this job is skipped), 'job:<id>' (that job of the same file ended, any exit code), 'job:<stem>:<id>' (a job of another
         file in the watch folder) and file paths (must exist); '-' = none
   command: run with bash from the repository root; stdout + stderr to iberia_eq/pscad/q_<jobs file stem>_<id>.log
 Log: iberia_eq/pscad/<jobs file stem>.log (start / end / exit code per job; 'queue finished' when all its jobs ended).
@@ -73,6 +73,7 @@ def load():
         for j in new:
             j["stem"] = stem; j["key"] = f"{stem}:{j['id']}"
             j["deps"] = [("job:" + (d[4:] if ":" in d[4:] else f"{stem}:{d[4:]}")) if d.startswith("job:") else d for d in j["deps"]]
+            j["deps"] = [("ok:" + (d[3:] if ":" in d[3:] else f"{stem}:{d[3:]}")) if d.startswith("ok:") else d for d in j["deps"]]
             s, rc = pr.get(j["id"], ("wait", None)); j["state"] = s
             if s == "done": j["rc"] = rc
             J[j["key"]] = j
@@ -127,8 +128,16 @@ def ended(k):
     j = J.get(k); return j is not None and j["state"] in ("done", "failed")
 
 
+def ok(k):
+    j = J.get(k); return j is not None and j["state"] == "done" and j.get("rc") in (0, None)
+
+
+def dep_failed(j):                                               # sec 142: an ok: dependency ended with exit != 0
+    return any(d.startswith("ok:") and ended(d[3:]) and not ok(d[3:]) for d in j["deps"])
+
+
 def ready(j):
-    return all(ended(d[4:]) if d.startswith("job:") else os.path.exists(d) for d in j["deps"])
+    return all(ended(d[4:]) if d.startswith("job:") else ok(d[3:]) if d.startswith("ok:") else os.path.exists(d) for d in j["deps"])
 
 
 def qlog(j): return os.path.join(HERE, f"q_{j['stem']}_{j['id']}.log")
@@ -144,7 +153,7 @@ while True:
     load()
     for j in J.values():                                         # finished jobs
         if j["state"] == "run" and j["p"].poll() is not None:
-            rc = j["p"].returncode; j["state"] = "done" if rc == 0 else "failed"
+            rc = j["p"].returncode; j["state"] = "done" if rc == 0 else "failed"; j["rc"] = rc
             if j["slot"]: busy.pop(j.get("cpu"), None)
             log(j["stem"], f"end   {j['id']} exit {rc} ({(time.time() - j['t0']) / 60:.0f} min)")
             if j["slot"] and rc != 0 and time.time() - j["t0"] < 150 and j.get("retry", 0) < 3:
@@ -164,6 +173,9 @@ while True:
     young = max(sum(1 for j in running if time.time() - j["t0"] < 180), young_all())
     free = A.slots - max(len(running), v2exe() + young)
     for j in J.values():
+        if j["state"] == "wait" and dep_failed(j):
+            j["state"] = "failed"; j["rc"] = -1; log(j["stem"], f"skip  {j['id']}: an ok: dependency failed")
+            continue
         if j["state"] != "wait" or not ready(j) or time.time() < j.get("nb", 0): continue
         if j["slot"]:
             if free <= 0: continue
@@ -181,7 +193,7 @@ while True:
         if any(j["state"] in ("run", "ext") for j in mine): continue
         waiting = [j for j in mine if j["state"] == "wait"]
         if any(ready(j) for j in waiting): continue
-        blocked = [j for j in waiting if any(not d.startswith("job:") and not os.path.exists(d) for d in j["deps"])
+        blocked = [j for j in waiting if any(not d.startswith(("job:", "ok:")) and not os.path.exists(d) for d in j["deps"])
                    and all(ended(d[4:]) for d in j["deps"] if d.startswith("job:"))]
         if len(blocked) != len(waiting): continue                # still waits on jobs of other files
         for j in blocked:

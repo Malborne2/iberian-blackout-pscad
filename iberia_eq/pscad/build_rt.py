@@ -44,6 +44,7 @@ ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1
 ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12", help="sec 104: base case folder (v6j12cs = Catalonia split, patch_catsplit.py)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
+ap.add_argument("--verify", default="", help="sec 142: verify_case.py --expect list; checked on the written case before every stage run, mismatch stops the build")
 ap.add_argument("--efmx", type=float, help="S34 sec 141: SyncUnit exciter ceiling EFMX_1 (patch_efmx.py, built 6.03)")
 ap.add_argument("--frsplit", default="", help="S34c sec 116: French hub split XS:FRL (patch_frsplit.py: each French node XS x X_IW to CE-West, Baixas-Argia FRL ohm; +6 nodes)")
 ap.add_argument("--linex", default="", help="S34c sec 112: scale line pi-sections, e.g. L11=2,L17=1.5,L22=0.5,L_CCS=0.3 (patch_linex.py after make_replay)")
@@ -95,6 +96,10 @@ def run(tag, args):
         if "stage 'launch'" not in txt: break
         shutil.copy(out, out.replace(".out", f"_try{attempt}.out"))
     log(f"{tag} failed (see {out}): {N} stopped"); sys.exit(1)
+def verify(stage):                                                 # sec 142 (owner): no run before the built case is checked
+    if not A.verify: log(f"verify: no --verify list given ({stage})"); return
+    o = step([os.path.join(HERE, "verify_case.py"), "--pscx", PX, "--expect", A.verify], f"verify_case before {stage}")
+    if "PASS" not in (o or ""): log(f"verify_case FAILED before {stage}: stopped"); sys.exit(1)
 UNITS = {"660": A.g1, "1045": "0.0012", "1692": "0.0012", "570": "0.0012", "290": "0.0012", "320": "0.012", "330": "0.012"}
 if A.kiq_twin:                                                      # sec 85: twin fit -> PSCAD (calibration 1.8, sec 73)
     g1_, g6_, kq_ = (float(x) / 1.8 for x in A.kiq_twin.split(","))
@@ -105,6 +110,7 @@ NAMED = {"646.67": ("BAD_TS", 435.0 - 412.5), "161.11": ("BAD_TS", 438.7 - 412.5
 if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", A.src, "--t0", "12", "--tw", "1", "--pre", "10,11.4",
           "--relays", "--nuclear"], f"make_replay {N}")
+    if A.ce_params: step([os.path.join(HERE, "update_ce_pscad.py"), "--pscx", PX, "--params", A.ce_params] + (["--vscale", f"{A.ce_vscale:g}"] if A.ce_vscale != 1.0 else []), f"CE equivalent from {A.ce_params} (V0 x {A.ce_vscale:g})")   # sec 142: CE first (it rewrites L_CEW / L_CEE), then the line patches
     if A.grats: step([os.path.join(HERE, "patch_grats.py"), "--pscx", PX], "patch_grats (GRA_TS node, S34c sec 87)")
     if A.efmx: step([os.path.join(HERE, "patch_efmx.py"), "--pscx", PX, "--efmx", f"{A.efmx:g}"], f"patch_efmx {A.efmx:g} (S34 sec 141)")
     if A.frsplit:
@@ -141,11 +147,11 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
         sup("SyncUnit", "P0=320.0", [f"Kdrp={A.g6_kdrp}"], f"G6 Kdrp {A.g6_kdrp}")
     if A.g1_kdrp: sup("SyncUnit", "P0=660.0", [f"Kdrp={A.g1_kdrp}"], f"G1 Kdrp {A.g1_kdrp}")
     if A.pv_dv: step([os.path.join(HERE, "patch_pvband.py"), "--pscx", PX, "--dv0", A.pv_dv.split(":")[0], "--dv1", A.pv_dv.split(":")[1]], f"rooftop-PV band {A.pv_dv}")
-    if A.ce_params: step([os.path.join(HERE, "update_ce_pscad.py"), "--pscx", PX, "--params", A.ce_params] + (["--vscale", f"{A.ce_vscale:g}"] if A.ce_vscale != 1.0 else []), f"CE equivalent from {A.ce_params} (V0 x {A.ce_vscale:g})")
     sup("RES_Plant", "Sbase=394.44", ["Tforce=69.22", "Vt1=1.5"], "Granada forced at 12 + 57.22, relay parked")
     for sb in NAMED: sup("RES_Plant", f"Sbase={sb}", ["Trel=0.15", "MeasSide=0"], f"Trel 0.15, MeasSide 0 on Sbase {sb}")
     o = step([os.path.join(HERE, "set_live.py"), "--pscx", PX, "--cmp", "12.0=95.960"], "HVDC block at 12 + 83.96")
     if "on 1" not in o: log("HVDC compare not set: stopped"); sys.exit(1)
+    verify("stage A")
     if A.generate_only: log(f"{N}: case written to {PX}, --generate-only: no run"); sys.exit(0)
     run(f"{N}a", ["--dur", "12.05", "--snap", "12.0"])
 if A.a_only: log(f"{N}: cold stage only (--a-only)"); sys.exit(0)
@@ -178,6 +184,7 @@ if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
     if A.a_from:                                                    # S32 sec 20: droops are values too (stage-A block skipped with --a-from)
         sup("SyncUnit", "P0=320.0", [f"Kdrp={A.g6_kdrp}"], f"stage-B G6 Kdrp {A.g6_kdrp}")
         if A.g1_kdrp: sup("SyncUnit", "P0=660.0", [f"Kdrp={A.g1_kdrp}"], f"stage-B G1 Kdrp {A.g1_kdrp}")
+    verify("stage B")
     if A.no_b1:
         run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
     else:
