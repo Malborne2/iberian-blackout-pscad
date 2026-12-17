@@ -1,0 +1,19 @@
+droop units: G1 Almaraz II, G2 Cat nuclear A, G3 Cat nuclear B, G4 N thermal, G5 N hydro, G6 SW CCGT, G7 E CCGT, M1 Duero, M2 Ebro
+droop units: G1 Almaraz II, G2 Cat nuclear A, G3 Cat nuclear B, G4 N thermal, G5 N hydro, G6 SW CCGT, G7 E CCGT, M1 Duero, M2 Ebro
+droop units: G1 Almaraz II, G2 Cat nuclear A, G3 Cat nuclear B, G4 N thermal, G5 N hydro, G6 SW CCGT, G7 E CCGT, M1 Duero, M2 Ebro
+droop units: G1 Almaraz II, G2 Cat nuclear A, G3 Cat nuclear B, G4 N thermal, G5 N hydro, G6 SW CCGT, G7 E CCGT, M1 Duero, M2 Ebro
+droop units: G1 Almaraz II, G2 Cat nuclear A, G3 Cat nuclear B, G4 N thermal, G5 N hydro, G6 SW CCGT, G7 E CCGT, M1 Duero, M2 Ebro
+droop units: G1 Almaraz II, G2 Cat nuclear A, G3 Cat nuclear B, G4 N thermal, G5 N hydro, G6 SW CCGT, G7 E CCGT, M1 Duero, M2 Ebro
+droop units: G1 Almaraz II, G2 Cat nuclear A, G3 Cat nuclear B, G4 N thermal, G5 N hydro, G6 SW CCGT, G7 E CCGT, M1 Duero, M2 Ebro
+J  15.007 {"d.G3": 2.0, "d.G2": 3.0, "d.G4": 2.0}                      MAD +0.2 VAL +0.3 GRA-TS +0.2 GRA +0.1 BAD-TS +0.2 WAN +0.2 CYL +0.1 CAC +0.2  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.157 {"d.G4": 3.0, "d.G2": 3.0}                                   MAD +0.2 VAL +0.2 GRA-TS +0.2 GRA +0.1 BAD-TS +0.2 WAN +0.1 CYL +0.2 CAC +0.2  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.209 {"d.G5": 2.0}                                                MAD +0.2 VAL +0.1 GRA-TS +0.1 GRA +0.1 BAD-TS +0.2 WAN +0.1 CYL +0.2 CAC +0.1  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.209 {"d.G5": 2.0}                                                MAD +0.2 VAL +0.1 GRA-TS +0.1 GRA +0.1 BAD-TS +0.2 WAN +0.1 CYL +0.2 CAC +0.1  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.252 {"d.M1": 3.0}                                                MAD +0.1 VAL +0.1 GRA-TS +0.1 GRA +0.1 BAD-TS +0.1 WAN +0.1 CYL +0.2 CAC +0.1  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.252 {"d.M2": 0.0, "d.M1": 3.0}                                   MAD +0.1 VAL +0.1 GRA-TS +0.1 GRA +0.1 BAD-TS +0.1 WAN +0.1 CYL +0.2 CAC +0.1  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.252 {"d.M1": 3.0}                                                MAD +0.1 VAL +0.1 GRA-TS +0.1 GRA +0.1 BAD-TS +0.1 WAN +0.1 CYL +0.2 CAC +0.1  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.260 {"d.G5": 3.0}                                                MAD +0.3 VAL +0.2 GRA-TS +0.2 GRA +0.1 BAD-TS +0.2 WAN +0.2 CYL +0.3 CAC +0.2  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.260 {"d.G5": 3.0}                                                MAD +0.3 VAL +0.2 GRA-TS +0.2 GRA +0.1 BAD-TS +0.2 WAN +0.2 CYL +0.3 CAC +0.2  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.311 {"d.G5": 2.0, "d.G2": 0.5}                                   MAD +0.1 VAL +0.1 GRA-TS +0.1 GRA +0.1 BAD-TS +0.1 WAN +0.1 CYL +0.2 CAC +0.1  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.317 {"d.G2": 2.0, "d.G4": 2.0}                                   MAD +0.1 VAL +0.1 GRA-TS +0.1 GRA +0.1 BAD-TS +0.1 WAN +0.1 CYL +0.1 CAC +0.1  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0
+J  15.320 {"d.G4": 3.0}                                                MAD +0.1 VAL +0.1 GRA-TS +0.1 GRA +0.1 BAD-TS +0.1 WAN +0.1 CYL +0.2 CAC +0.1  r0: MAD +0.0 GRA-TS +0.0 BAD-TS +0.0

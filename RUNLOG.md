@@ -20747,3 +20747,24 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
 - **Owner rule (this session):** no PSCAD run unless the new settings are shown not to trip Granada early or change anything in
   r 0-78. Gate: offline GRA_TS / relay-bus rise unchanged vs base (rise_droop_lf), then run_guard live. Levers that act only
   from r 78 leave r 0-78 identical by construction; the ~10 kV pre-dip Madrid offset (sec 113) cannot be fixed that way.
+
+### 134. Measured unit droop, droop LF check, rise optimizer rounds 1-2 (2026-12-17, agent: claude-main)
+- `iberia_eq/pscad/unit_droop.py <run> <work>`: D = -dV/(dQ/100 Mvar), r 1 -> 54, VIT[1] = terminal V pu. Base v38k3fb1:
+  G1 0.0097, G2 0.0055, G3 0.0040, G5 0.0045, G6 0.0127, G7 0.0442, G8 0.0163, pumps M1/M2 ~0 (hold V); G4 dQ ~0 (undefined).
+  q100: G4 0.048, G5 0.070, G7 0.052 (Q-hold units), others 0.002-0.028. Files `iberia_eq/droop_v38k3fb1.json`, `droop_v38q100b1.json`.
+- `rise_droop_lf.py --k 0.75 --djson ...` (driver scaled to r 1-54):
+  - base: MAD/VAL/WAN/BAD-TS +10.5/+11.7/+12.8/+15.0 vs PSCAD +10.2/+10.9/+12.2 (CAR)/+15.6. GRA-TS +13.2 (Granada relay dv
+    13.9 -> trip ~r 57, consistent).
+  - q100: +17.6/+19.0/+21.3/+24.1 vs PSCAD +15.7/+17.0/+15.9/+20.1: direction right, south over-predicted by 4-5 kV.
+- `iberia_eq/rise_opt.py` (random search, 8 workers, ~3 min per 600 points; logs `pscad/logs_s34/rise_opt*.txt`): target
+  MAD +4 kV at r 54 with relay buses (GRA-TS, GRA, BAD-TS, WAN, CYL, CAC) unchanged at r 0 and r 54.
+  - Round 1 (droop x0-3, MAD shunt): no solution; droop x3 moves the rise by only +0.1 kV; a MAD capacitor (-100 Mvar) lifts
+    every zone (MAD +2.1, GRA-TS +1.4, BAD-TS +1.5) and mostly the level (r 0), not the rise.
+  - Round 2 (+ Q-hold D 0.05 per unit, southern reactors): best with relays held: MAD +1.4 kV only (M1 x0.5, MAD -100, CAC
+    +50 Mvar). Q-hold alone per unit: M2 -> MAD +5.4 / GRA-TS +4.6; M1 -> +3.1 / +2.3; G1 -> +5.2 / +6.0 (south +10).
+  - Best rise selectivity: GRA-TS rise = 0.5-0.7 x MAD rise (e.g. M1 hold + MAD -200 + GRA +200 Mvar: MAD rise +3.0,
+    GRA-TS +2.1, relay buses within 2.3 kV).
+- **Conclusion:** in this equivalent, any extra central rise raises the Granada / southern relay buses by >= half as much.
+  The Madrid rise gap cannot be closed with r 0-78 unchanged: it needs a retune (Granada dv +~2-3 kV to keep r 57.6; RES
+  thresholds refit by approach B, as in every stage C). Part of the gap (~6 kV) is the La Cereal vs MAD-hub location (sec 117).
+  The LF over-predicted the south in q100, so the selectivity numbers need a PSCAD or twin check before a run.
