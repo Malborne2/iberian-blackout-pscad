@@ -22,7 +22,10 @@ LEV = {"ka.C": [1.5, 2, 3], "ka.T": [1.5, 2], "ka.E": [1.5, 2], "vrmax.A": [9, 1
 import json
 if os.environ.get("OPT_LEV"): LEV = json.loads(os.environ["OPT_LEV"])   # lever set override (JSON)
 REP = {78.5: 404.8, 79.0: 398.7, 79.5: 385.8, 80.5: 361.7, 81.0: 356.3}
-LOG = os.path.join("logs_s34", f"opt_{A.tag}.txt"); env = dict(os.environ, EXC_REF_SET="xew=15")
+LOG = os.path.join("logs_s34", f"opt_{A.tag}.txt"); 
+if os.path.exists(LOG) and not os.environ.get("OPT_APPEND"): sys.exit(f"dip_opt: {LOG} exists (tag used before; sec 156: rounds mixed in opt_o19.txt): pick a new tag")
+from twin_cfg import ENV as _ENV                                    # S34 sec 156: same twin environment as bench_twin / os_screen
+env = dict(os.environ, **_ENV)
 def keystr(d): return ",".join(f"{k}={v:g}" for k, v in d.items())
 def launch(name, d):
     var = f"{name}:{BASE},{CL},{RT}" + ("," + keystr(d) if d else "")
@@ -46,6 +49,7 @@ def metrics(name):
     J = (max(0, 420 - mad[m].min()) / 20 + rms / 50 + sum(abs(a - b) / s for a, b, s in ((f495, 80.24, .2), (f49, 80.62, .2), (f48, 82.04, .3))
          if not np.isnan(a)) + 3 * sum(np.isnan(a) for a in (f495, f49, f48)) + ex / 1500)
     w2 = (t >= 81.5) & (t <= 83.5)                               # S34 sec 154: post-81 overshoot (MAD max), logged for the overshoot work
+    if os.environ.get("OPT_OBJ") == "joint": J += max(0.0, float(mad[w2].max()) - 460.0) / 20.0   # S34 sec 156 (owner): dip and overshoot together; report Carmona 456-461 kV
     return dict(J=J, mad=float(mad[m].min()), cat=rms, f495=f495, f49=f49, f48=f48, ex=ex, post=float(mad[w2].max()))
 def batch(cands):
     res = {}; q = list(cands.items()); live = []

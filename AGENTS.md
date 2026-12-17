@@ -34,7 +34,7 @@ without an entry in SOURCES.md.
    committed code plus the command line recorded in RUNLOG.
 2. **PSCAD builds and runs only in `C:\PSCAD_work\…`** (a path without non-ASCII characters; the `Ø` in the OneDrive
    path breaks the build). Use your own subfolder per batch (e.g. `C:\PSCAD_work\<agent>\<batch>`), never another
-   agent's folder. At most 8 PSCAD runs in parallel on one machine.
+   agent's folder. At most 8 PSCAD runs in parallel on one machine (owner 2026-12-17: up to 9 on the owner's machine, e.g. for short snapshot restarts; runner --slots 9).
 3. **Do not edit** `C:\GitHub\PSCAD-MCP` (the MCP server) or the archived iberia4 case.
 4. **Keep the switching converter models** (no averaged-model substitution) unless the owner decides otherwise.
 5. **Fidelity before prevention:** no prevention measure (P1–P7) is studied until the event replay passes its gate
@@ -48,7 +48,7 @@ without an entry in SOURCES.md.
    pipeline scripts, e.g. `iberia_eq/pscad/pipeline_v16.sh`). When a result arrives, analyse it and launch the next
    experiment that best advances the goal (a high-fidelity replication of the report) **without waiting for the owner's
    reply**; log the reasoning in RUNLOG. Long PSCAD chains go on the fast cores (logical 0-7 on this machine, one per
-   physical core), short runs on the compact cores; at most 8 PSCAD runs; keep >= 15 GB disk and a few GB of free memory.
+   physical core), short runs on the compact cores; at most 8 PSCAD runs (9 on the owner's machine, owner 2026-12-17); keep >= 15 GB disk and a few GB of free memory.
    A change that needs a new cold stage or build is started early so it catches up with the runs in flight.
 10. **Carry the accepted state forward** (owner, 2026-12-07, RUNLOG S32 sec 24-25). A new chain, case or batch starts
    from the **best accepted run**, not from the build defaults. Settings that live only in stage C are listed in
