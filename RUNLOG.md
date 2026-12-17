@@ -21240,3 +21240,14 @@ strong candidate.
 - Inverse calibration o23 (dip_opt OPT_OBJ=inv: J + |WAN mean r 81.5-83 - 458|/10 + max(0, MAD post - 470)/20; par 16):
   per-zone dsoq.<ZONE> (new key), qexp (4.5 / 6.5 / 8: values > 6 are outside [FR] Table 4-23 and diagnostic only), UEL
   floors by group (Almaraz fixed -0.45), UEL gain, HVDC, rres.
+
+### 167. Unmodelled elements: capacitor OV trips and transformer V/f magnetising (2026-12-18 01:45, agent: claude-main)
+Owner: what element does the model not represent? Ranked candidates (clamp-like behaviour near 1.15 pu / 48-49 Hz):
+1. Capacitor banks with OV protection ([FR] p.190: Portugal applies OV protection to shunt capacitors; DSO / industrial PF
+   banks): capacitive injection leaves when V is high. Model: all DSO capacitance in fixed Qdso (shed only by LFDD).
+   New twin key captrip=<share> (capv pu, default 1.10; capt s, default 0.2): that share of each bus's Qdso trips, latched.
+2. Transformer magnetising at high V/f: after r 81 V ~1.15 pu, f ~48 Hz -> flux ~1.2 pu (the earlier tsat used V only).
+   tsat now with tsvf=1 (flux V/f, f = recorded Iberian unit speed) and only the rise above the first step (pre-event unchanged).
+3. Cogeneration / small synchronous units in voltage control (1.2 GW cogen, ~3.5 GW thermal RES + small hydro).
+4. STATCOMs (e.g. +-150 Mvar, [FR] text ~line 4603 of the extract).
+Screen s17 (captrip 0.5 / 1.0, capv 1.08 / 1.12, capt 1 s; tsat 100 / 150 GVA with V/f, n 12, i0 1 %; combinations + UEL).

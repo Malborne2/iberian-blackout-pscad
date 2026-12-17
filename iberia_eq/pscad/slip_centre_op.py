@@ -309,7 +309,10 @@ def state(var, B=None, kk=None, skip=(), vload=None):
             tot = sum(ps.values()); state._tsw = {bb: w / tot for bb, w in ps.items()}
         i0, nn = var.get("tsi", 0.005), var.get("tsn", 15.0)
         for bb, w in state._tsw.items():
-            v_ = abs((vload or {}).get(bb, Vm[bb])); Ya[idx(bb), idx(bb)] += -1j * var["tsat"] * 1000.0 * w * i0 * v_ ** (nn - 1.0) / SB
+            v_ = abs((vload or {}).get(bb, Vm[bb]))
+            fl_ = v_ / (float(np.mean([c[k_][kk] for k_ in state._fb[3]])) / (2 * np.pi * 50)) if var.get("tsvf") and hasattr(state, "_fb") else v_   # tsvf: flux ~ V/f (S34 sec 167)
+            f0_ = state.__dict__.setdefault("_ts0", {}).setdefault(bb, fl_)   # only the rise above the first step (pre-event state unchanged)
+            Ya[idx(bb), idx(bb)] += -1j * var["tsat"] * 1000.0 * w * i0 * max(0.0, fl_ ** (nn + 1.0) - f0_ ** (nn + 1.0)) / v_ ** 2 / SB
     if var.get("dsoshed"):                                       # S32 (claude-mac): the fitted distribution shunts (Qdso) leave with
         mes_ = var["_mes"] if "_mes" in var else ch("M_ES", kk); mpt_ = var["_mpt"] if "_mpt" in var else ch("M_PT", kk)   # sec 28: lfsh             # the shed load (LFDD): admittance x (1 - M) taken out of Ybus
         for i, sh in net.shunt.iterrows():
@@ -334,6 +337,19 @@ def state(var, B=None, kk=None, skip=(), vload=None):
             p_, qn_ = state._dsoq[1][bb]; dq = qp_ * p_ - qn_          # change of the shed (DSO) part, Mvar at 1 pu (+ absorbing)
             vv = abs((vload or {}).get(bb, Vm[bb]))
             Ya[idx(bb), idx(bb)] += -1j * dq * (mes__ - 1.0) / SB             # = dq x M on the DSO side minus dq on the TSO side (unshed)
+    if var.get("captrip"):                                       # S34 sec 167 [hyp; FR p.190: Portugal applies OV protection to shunt capacitors]:
+        if not hasattr(state, "_cap") or state._cap[0] is not net: state._cap = (net, {}, {})   # captrip share of each bus's DSO capacitance (Qdso < 0)
+        _, lat, tov = state._cap                                 # trips, latched, when |V| > capv pu (default 1.10) for capt s (default 0.2)
+        for _, sh_ in net.shunt.iterrows():
+            bb = net.bus.name[sh_.bus]
+            if not sh_["name"].startswith("Qdso") or sh_.q_mvar >= 0 or bb not in BI: continue
+            vv = abs((vload or {}).get(bb, Vm[bb]))
+            if vv > var.get("capv", 1.10): tov.setdefault(bb, x)
+            else: tov.pop(bb, None)
+            if bb in tov and x - tov[bb] >= var.get("capt", 0.2): lat[bb] = True
+            if lat.get(bb):
+                m_ = (ch("M_PT", kk) if bb.startswith("PT") else ch("M_ES", kk)) if var.get("dsoshed") else 1.0
+                Ya[idx(bb), idx(bb)] -= var["captrip"] * m_ * (-1j * sh_.q_mvar) / SB   # remove that share of the (unshed) capacitance
     inj_ce, inj_ib = np.zeros(n, complex), np.zeros(n, complex); src = []; state.ids = []   # sec 118: unit id per src entry
     xt = {net.bus.name[tr.lv_bus]: tr.vk_percent / 100 * SB / tr.sn_mva for _, tr in net.trafo.iterrows()}
     Iw = Ifr                                                     # KCL at CEW: from FR + CEW unit = to CEE
