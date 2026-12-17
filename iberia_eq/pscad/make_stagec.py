@@ -9,6 +9,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
   alpha=a           load P voltage exponent of the zone loads (patch_alpha.py, base 0.8; S34c sec 58), apply from b1 (r 0)
   unlate=s@r0       unnamed Table 3-1 losses at r >= r0 with uscale s (patch_unscale.py; S34b sec 42)
+  ctrip=share:V:T   capacitor-bank OV trip in the DSO shunts (patch_captrip; sec 171)
   tforce=Sbase:r,.. named plants forced at report time r, relay threshold kept (sec 155, as v38gk3e)
   rforce=Sbase:r,.. named plants forced at report time r (Tforce, relay parked; S34 sec 25)
   graf=r            Granada forced at report time r (Tforce 12 + r, relay parked; S34 sec 14). Use instead of gra
@@ -85,6 +86,9 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         sets.append(f"PATCH|patch_alpha.py|--alpha {float(P['alpha']):g}")
     if "unlate" in P:                                           # S34b sec 42: unnamed Table 3-1 losses at r >= r0, uscale (patch_unscale.py)
         sc_, r0_ = P["unlate"].split("@"); sets.append(f"PATCH|patch_unscale.py|--uscale {float(sc_):g} --from {float(r0_):g}")
+    if "ctrip" in P:                                            # S34 sec 171: capacitor-bank OV trip (patch_captrip.py) share:V_pu:T_s
+        sh_, v_, t_ = P["ctrip"].split(":")
+        sets += [f"master:const|Name=CT_SH|Value={float(sh_):g}", f"master:const|Name=CT_V|Value={float(v_):g}", f"master:const|Name=CT_T|Value={float(t_):g}"]
     if "tforce" in P:                                           # S34 sec 155: forced trip time only (relay threshold kept), as v38gk3e carries
         for sv in P["tforce"].split(","):                        # from v38k3f: the plant trips at report time r or when its relay fires, if earlier
             sb_, r_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Tforce={12.0 + float(r_):.3f}")

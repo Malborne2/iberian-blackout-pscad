@@ -46,7 +46,10 @@ if a.root and not os.path.abspath(a.pscx).lower().startswith(os.path.abspath(a.r
     print(f"FAIL case {a.pscx} is not under the run root {a.root}"); bad += 1
 for st in a.sets:
     d_, m_, kv_ = st.split("|"); mk, mv = m_.split("=")
-    hits = [p for d, p in INST if d == d_ and p.get(mk) is not None and abs(float(p[mk]) - float(mv)) < 1e-6]
+    def _eq(x, y):                                               # S34 sec 171: library defn with prefix (master:const) and text matches (Name=CT_SH)
+        try: return abs(float(x) - float(y)) < 1e-6
+        except ValueError: return str(x) == str(y)
+    hits = [p for d, p in INST if d == d_.split(":")[-1] and p.get(mk) is not None and _eq(p[mk], mv)]
     if not hits: print(f"FAIL set {st}: no {d_} with {mk}={mv}"); bad += 1
     for kv in kv_.split(","):
         k, v = kv.split("=")

@@ -55,7 +55,8 @@ def check(fold, sets, pscx=None):
         KV = dict(x.split("=", 1) for x in kv.split(","))
         base = base_values(pscx, d, match) if pscx else []
         for k, v in KV.items():
-            if ":" in d: st = "library component, network / machine set-up data, FROZEN"
+            if d == "master:const" and k == "Value": st = "LIVE"       # S34 sec 171: const values are compiled per step in MainDyn (ONE_ = 1.0, CT_V = 1.12)
+            elif ":" in d: st = "library component, network / machine set-up data, FROZEN"
             else:
                 if d not in cache: cache[d] = classify(fold, d)
                 st = cache[d].get(k.upper(), "unknown parameter")

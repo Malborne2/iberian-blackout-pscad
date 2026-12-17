@@ -21275,3 +21275,23 @@ Screen s17 (captrip 0.5 / 1.0, capv 1.08 / 1.12, capt 1 s; tsat 100 / 150 GVA wi
   lower from r 78, against the pre-dip gap) and a step at r 80.1 with the v42 network. captrip 1.0 = all Qdso (~6 Gvar ES,
   1.5 PT) is an upper bound (cable capacitance cannot trip): sources needed for the switchable share and OV settings.
   s19: v42 network + captrip 0.5-1.0 @1.12-1.14 with UEL T / gain 0.5 / HVDC.
+
+### 171. Capacitor-bank OV trip: sources, PSCAD patch, chain v46 (2026-12-18 02:50, agent: claude-main)
+Owner: find sources for the capacitor banks and their settings and do the work for a PSCAD run.
+- Sources (SOURCES.md, capacitor banks): [FR] p.190 (Portugal: OV protection on shunt capacitors); ABB DA handbook 8.10
+  (definite / inverse time 3-phase OV on bus voltage); NEMA US G 112-2021 (trip above ~110 %); e-distribucion SRZ001
+  (substation banks ~10 % of transformer rating). Not found: national installed total, connection state at 12:33, IEC
+  60871-1 clause 19 numbers. Sizing / speed are [inf].
+- s19 (calibrated twin, v42 network): captrip 1.0 @1.13 pu -> MAD -26.5, WAN -27.9, dip 373, J 5.28 (ref 6.40), f 80.12 /
+  80.67 / 82.15 (report 80.24 / 80.62 / 82.04). 0.75 @1.12 -20.8 / -15.2; 1.0 @1.14 -14.9 / -17.9, dip 385; 0.5 @1.12 -12.3 / -7.0.
+- New patch_captrip.py (Main, controls only): per bus with a DSQa gain (12: ARA BAD CAC CAT CYL GRA MAD N PT_N PT_S SCE VAL;
+  WAN / SE have no capacitive Qdso): trip = [time VF_<bus> > CT_V] >= CT_T (integral, latched); MESC_<bus> = M x (1 - CT_SH
+  trip) feeds the DSQa gain. Consts CT_V 1.12 / CT_T 0.2 / CT_SH 0.0 (unchanged case). Blocks at grid (73, 349): first try
+  below the content was clamped onto other parts (source contention); free window found by an occupancy search. Test copy
+  tst_cap: builds clean, 0.05 s run OK; Main.f DSQa_SCE = -571.104 x MESC_SCE, MESC = CTF x M_ES, CTF = 1 - CT_SH x CTR.
+- Tool support: build_rt --captrip; gen_v42fam.sh env EXTRA / DEVX / BEND / ALX; make_stagec key ctrip=share:V:T
+  (master:const by Name); snap_gate: master:const Value LIVE (compiled per step in MainDyn); verify_case: --sets on library
+  defns (master:const) and text matches (Name=CT_SH) - would have failed stage C.
+- Chain v46 (jobs_s34c171) = v42 network + graded stages + captrip, all off in the cold stages: A46 (launched 02:49, verify
+  PASS, both patches applied) -> B46 short stage B -> K46 B1 (stage-C values from r 0) -> G46 Granada probe / B2 -> H46 stage C
+  with ctrip 1.0:1.13:0.2 (approach B, emergent / forced split). bench v46 PASS on merit (J 6.72 vs 7.97, post 464 vs 480).

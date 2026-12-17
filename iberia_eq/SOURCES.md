@@ -815,3 +815,20 @@ Design file: iberia_eq/rms/v6j_x16cef_params.json.
   - capability reduced by the active power transmitted (P has priority; guaranteed operation area Fig 2-96);
   - Q setpoint from a V setpoint on both sides; Spanish side: Vsetpoint entered manually by the control room (Fig 2-97 SCADA, not digitised).
   - Model use: twin key hvqa (absorption limit, Mvar) with a 5 % droop band above hvqv (set-point, default 405 kV [inf]); the droop band is [inf].
+
+- **Capacitor banks with overvoltage protection (RUNLOG S34 sec 171; patch_captrip.py), read 2026-12-18:**
+  - [FR] §3.2.2.8, p.190: in Portugal "overvoltage protection applied to shunt capacitors" is enabled (transmission level).
+  - ABB, Distribution Automation Handbook §8.10 "Protection of Capacitor Banks": definite- or inverse-time three-phase
+    overvoltage protection measuring the bus voltage is typically used.
+    https://library.e.abb.com/public/d2a9946312025777c125795f00431d40/DAHandbook_Section_08p10_Protection_of_Capacitor_Banks_757290_ENa.pdf
+  - NEMA US G 112-2021, capacitor bank purchasing guidance: banks are commonly set to trip when the overvoltage on the
+    remaining units exceeds ~110 %.
+    https://www.nema.org/docs/default-source/nema-documents-libraries/nema-us-g-112-2021-capacitor-bank-purchasing-specifications-guidance.pdf
+  - e-distribución SRZ001 (HV/MV substations, 2019): substation banks ~10 % of the transformer rating; 2-6 Mvar at 10-15 kV,
+    up to 28.8 Mvar at 66 kV.
+    https://www.edistribucion.com/content/dam/edistribucion/conexion-a-la-red/normativa/SRZ001_Subestaciones%20AT-MT_v1%20Junio%202019_1.pdf
+  - IEC 60871-1:2014 clause 19.1 (long-duration overvoltage withstand) not read; inverse-time settings may be slower
+    (minutes at 1.10-1.15 Un) than the model's definite-time trip.
+  - Model use [inf]: share of the fitted DSO capacitance Qdso that trips (CT_SH, up to 1.0), threshold CT_V 1.13 pu on the
+    zone's filtered 400 kV voltage, delay CT_T 0.2 s; Spanish and Portuguese buses with capacitive Qdso (12 of 14). No
+    national installed-bank total was found; whether the banks were connected at 12:33 (midday, high voltage) is unknown.
