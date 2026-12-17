@@ -297,6 +297,16 @@ def state(var, B=None, kk=None, skip=(), vload=None):
         if ld["name"] == "HVDC to FR": p, q = ld.p_mw * (v / v0) ** 2, 0.0   # (old model; lf2 = the built law: constant P)
         Ya[idx(b), idx(b)] += (p - 1j * q) / SB / v ** 2
     if var.get("qcat"): Ya[idx("CAT"), idx("CAT")] += 1j * var["qcat"] / SB
+    if var.get("tsat"):                                         # S34 sec 156 [hyp]: aggregate transformer magnetising absorption (core saturation),
+        if not hasattr(state, "_tsw"):                         # tsat GVA of transformers spread over the Iberian load buses by load P;
+            ps = {}                                            # Q = S i0 V^(n+1) (tsi i0 default 0.005 pu, tsn n default 15)
+            for _, ld_ in net.load.iterrows():
+                bb = net.bus.name[ld_.bus]
+                if ld_["name"].startswith("Load ") and not bb.startswith("MA"): ps[bb] = ps.get(bb, 0.0) + max(ld_.p_mw, 0.0)
+            tot = sum(ps.values()); state._tsw = {bb: w / tot for bb, w in ps.items()}
+        i0, nn = var.get("tsi", 0.005), var.get("tsn", 15.0)
+        for bb, w in state._tsw.items():
+            v_ = abs((vload or {}).get(bb, Vm[bb])); Ya[idx(bb), idx(bb)] += -1j * var["tsat"] * 1000.0 * w * i0 * v_ ** (nn - 1.0) / SB
     if var.get("dsoshed"):                                       # S32 (claude-mac): the fitted distribution shunts (Qdso) leave with
         mes_ = var["_mes"] if "_mes" in var else ch("M_ES", kk); mpt_ = var["_mpt"] if "_mpt" in var else ch("M_PT", kk)   # sec 28: lfsh             # the shed load (LFDD): admittance x (1 - M) taken out of Ybus
         for i, sh in net.shunt.iterrows():

@@ -21087,3 +21087,19 @@ owner's instruction (recorded in best_chain.json bench_override; ref_check print
   the 10 v38 times; ref_check then PASS.
 - Runner fix: affinity_guard moves solvers to fast cores; the runner kept its own CPU bookings (2/8/10) and saw no free CPU
   while 8 / 10 were idle. queue_runner: a booking counts only for 10 min (build), then the solver's real affinity. Restarted.
+
+### 156. UEL PSCAD result; v43k/v42uk/v44k stage C with UEL; joint objective; saturation hypothesis (2026-12-17 23:20, agent: claude-main)
+- PSCAD UEL runs (jobs_s34c155, all ended ~22:55-23:09; new post81.py, figs_s34/uel_pscad.png via new fig_runs_cmp.py):
+  CAR mean r 81.5-83 / max r 81.5-83.5 / MAD mean: v38 494.3 / 517.1 / 461.2; v38guT 485.2 / 506.7 / 451.2; v38guA 480.0 /
+  500.9 / 446.4; v42u 493.9 / 520.1 / 458.3; v42uguT 481.1 / 516.4 / 445.4; v42uguA 486.3 / 506.9 / 455.9.
+  La Cereal dip depth: v38 63.1 -> 66.7 (T) / 67.2 (A); v42u 34.0 -> 45.1 (T) / 52.1 (A) (v42 runs also got the 10 v38
+  forced relay times: not UEL-only). PSCAD carries the twin direction at about half the size (twin A8k1 MAD max -25, PSCAD -12).
+  Report: 400 kV max flat 456-461 r 81-82.8; Carmona PMU (Fig 4-99) 423 at r 82.4. Remaining overshoot gap ~25-40 kV.
+- Owner: UEL also in v43k stage C; bench v43 (+UEL A) PASS: J 5.86 vs best 7.88, dip 380 vs 369, post 468 vs 480.
+  v42uk / v44k stage C also get UEL A (best_chain.json allow + twin keys); benches rerunning.
+- dip_opt: OPT_OBJ=joint (J + max(0, post - 460)/20), twin env from twin_cfg (o21 failed without SCO_P0TOL), refuses a
+  reused tag (o19 / o20 logs held earlier rounds: results mixed). Joint round o22 running.
+- Runner: 9 slots (owner), CPUs 2,4,6,0,8,10,12,14,16.
+- Hypothesis (no source yet, twin screen only): the report's flat 456-461 kV plateau looks like a clamp; transformer core
+  saturation absorbs steeply above ~1.15 pu. New twin key tsat=<GVA> (tsi i0 0.005, tsn exponent 15; Q = S i0 V^(n+1) at
+  the load buses by load P). Screen s4 running. A PSCAD version needs a SOURCES entry (curve, installed GVA) and a cold chain.
