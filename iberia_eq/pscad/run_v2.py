@@ -29,6 +29,12 @@ ap.add_argument("--stream", choices=["keep", "on", "off"], default="keep")  # S3
                                                      # + enable_animation (Options bit 4): the window gets every sample of every channel
 ap.add_argument("--hspread", type=float, default=0.5) # Hz (S30 sec 21 lesson 1)
 a = ap.parse_args()
+if not os.environ.get("PSCAD_NO_GUARD_CHECK"):                    # sec 142 (owner, strict): no PSCAD run without the guards
+    import subprocess as _sp
+    _up = _sp.run(["powershell", "-NoProfile", "-c", "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | % { $_.CommandLine }"],
+                  capture_output=True, text=True).stdout
+    _miss = [g for g in ("run_guard.py", "affinity_guard.py") if g not in _up]
+    if _miss: print(f"RUN FAILED: guard(s) not running: {', '.join(_miss)} (start them first; PSCAD_NO_GUARD_CHECK=1 only for probes)"); sys.exit(1)
 if a.health_until is None and not a.no_health: a.health_until = a.dur   # S31 sec 28: health stop on by default
 LOCK = os.path.join(a.work, "run_v2.lock")                           # one run per work folder (S30: duplicate launches
 if os.path.exists(LOCK):                                              # wrote into the same build folder)

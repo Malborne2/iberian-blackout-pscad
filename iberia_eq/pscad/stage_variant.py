@@ -22,7 +22,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--from", dest="frm", choices=("b1", "b2", "c", "c1", "c2"), required=True)
 ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True); ap.add_argument("--set", action="append", default=[])
 ap.add_argument("--through", action="store_true"); ap.add_argument("--snapbase", help="sec 112: variant whose c1 snapshot --from c2 uses")
+ap.add_argument("--allow-extra", default="", help="sec 142: extra verify_case --allow entries (components a PATCH set changes)")
 ap.add_argument("--live", action="append", default=[], help="sec 84: live compare/gain values via set_live.py, e.g. 'cmp:120=150' or 'gain:-0.03=-0.05'"); A = ap.parse_args()
+for _e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_WORK"):            # sec 142 (owner, strict): no defaults -> no stray folders
+    if not os.environ.get(_e): sys.exit(f"stage_variant: environment {_e} not set: stopped")
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.name); PX = os.path.join(WORK, "v2.pscx"); LOG = os.path.join(HERE, f"build_{A.name}.log")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
@@ -48,6 +51,16 @@ for s in A.set:
     if d == "PATCH":                                            # S34b sec 42: value patch script on the variant's pscx (PATCH|script.py|args)
         step([os.path.join(HERE, m), "--pscx", PX, *kv.split()], f"patch {s}"); continue
     step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", d, "--match", m, "--set", *kv.split(",")], f"set {s}")
+# sec 142 (owner, strict): every --set must be in the written case, and nothing else may differ from the base case
+_sets = [x for x in A.set if not x.startswith("PATCH|")]
+_allow = []
+for x in _sets:
+    d_, m_, kv_ = x.split("|"); _allow += [f"{d_}[{m_}].{kv.split('=')[0]}" for kv in kv_.split(",")]
+_vc = [os.path.join(HERE, "verify_case.py"), "--pscx", PX, "--root", os.environ["PSCAD_RUNROOT"], "--ref",
+       os.path.join(os.environ["PSCAD_RUNROOT"], A.base, "v2.pscx"), "--allow", ",".join(_allow) + ("," + A.allow_extra if A.allow_extra else "")]
+for x in _sets: _vc += ["--sets", x]
+if not any(x.startswith("PATCH|") for x in A.set) or A.allow_extra: step(_vc, "verify_case (sets present, no other change vs base)")
+else: log("verify_case: PATCH sets present and no --allow-extra: full diff skipped, --sets still checked"); step([os.path.join(HERE, "verify_case.py"), "--pscx", PX, "--root", os.environ["PSCAD_RUNROOT"]] + [a for x in _sets for a in ("--sets", x)], "verify_case (sets)")
 for s in A.live:
     kind, kv = s.split(":", 1); step([os.path.join(HERE, "set_live.py"), "--pscx", PX, f"--{kind}", f" {kv}"], f"live {s}")   # set_live fails if none matched
 order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through and A.frm in order else [A.frm]

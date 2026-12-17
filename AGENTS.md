@@ -268,3 +268,18 @@ Root `C:\PSCAD_work\claude-main` (env PSCAD_RUNROOT / PSCAD_RUNS / PSCAD_WORK se
 dormant before the restart: relay_prehold.py / agg_prehold.py); levers bounded by the report or cited literature; every new
 source into iberia_eq/SOURCES.md in the same commit; send every run's overlay as soon as a batch ends; PSCAD is deterministic
 (no reruns to confirm); commit and push everything, RUNLOG append-only and signed.
+
+## 7. Strict pre-run gate for PSCAD runs (owner, 2026-12-17; applies to every agent, after every compaction)
+
+No PSCAD run starts until all of these hold. The tools enforce 1-3; a missing check is a blocker, not a warning.
+1. **Built case verified**: `build_rt.py --verify "<expected values>"` (required; refused without it) and, at stage B,
+   `--verify-ref <reference case> --verify-allow <intended differences>` (full parameter diff: any other difference fails).
+   `stage_variant.py` verifies every `--set` and diffs against its base case. Read the build log for overwritten patches.
+2. **Run folders**: `PSCAD_RUNROOT`, `PSCAD_RUNS`, `PSCAD_WORK` set to the agent's own folder (build_rt / stage_variant refuse
+   otherwise).
+3. **Guards armed**: `run_v2.py` refuses to launch unless `run_guard.py` and `affinity_guard.py` are running; one
+   `queue_runner.py --watch` only; chain dependencies use `ok:<id>` (exit 0), not `job:<id>`.
+4. **Relay timing checked offline first**: Granada threshold from the build's own levels (`granada_vt1.py`, RUNLOG S34
+   sec 136), twin (`fullnet_swing.py`) for the dip, droop LF (`rise_droop_lf.py`) for the rise. A change may not trip Granada
+   or RES relays early or alter r 0-78 unless the retune is computed and stated.
+5. Record in RUNLOG what was verified (values and diff result) when a run starts.

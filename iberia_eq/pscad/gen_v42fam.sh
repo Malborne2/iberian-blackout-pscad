@@ -5,6 +5,7 @@
 #   default: --generate-only; with --run-a: the same command runs stage A (verify_case is checked before it again).
 set -e
 cd /c/PSCAD_work/claude-main/repo
+export PSCAD_RUNROOT="C:\PSCAD_work\claude-main" PSCAD_RUNS="C:\PSCAD_work\claude-main\v2_runs" PSCAD_WORK="C:\PSCAD_work\claude-main"
 N=$1; EF=$2; KA=$3; XE=$4; S=$(python -c "print(f'{$XE/15:.4f}')")
 SRC=C:/PSCAD_work/claude-main/v6j12csk2V${N#v}
 [ -d "$SRC" ] || cp -r C:/PSCAD_work/claude-main/v6j12csk2V31 "$SRC"

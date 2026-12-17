@@ -44,6 +44,8 @@ ap.add_argument("--dg", type=float, default=525.0, help="sec 84: forced events 1
 ap.add_argument("--src", default=r"C:\PSCAD_work\v6j12", help="sec 104: base case folder (v6j12cs = Catalonia split, patch_catsplit.py)")
 ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of an earlier build (sec 77)")
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
+ap.add_argument("--verify-ref", default="", help="sec 142: reference case for the full diff (verify_case --ref); --verify-allow lists the components allowed to differ")
+ap.add_argument("--verify-allow", default="")
 ap.add_argument("--verify", default="", help="sec 142: verify_case.py --expect list; checked on the written case before every stage run, mismatch stops the build")
 ap.add_argument("--efmx", type=float, help="S34 sec 141: SyncUnit exciter ceiling EFMX_1 (patch_efmx.py, built 6.03)")
 ap.add_argument("--frsplit", default="", help="S34c sec 116: French hub split XS:FRL (patch_frsplit.py: each French node XS x X_IW to CE-West, Baixas-Argia FRL ohm; +6 nodes)")
@@ -76,6 +78,9 @@ def _baseline_check():                                             # S32 sec 26 
     if bad: sys.exit("build_rt.py: options differ from the accepted build state (BASELINE_build.txt, RUNLOG S32 sec 26):\n  " + "\n  ".join(bad)
                      + "\nname them in --deviate if the difference is the test")
 _baseline_check()
+for _e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_WORK"):            # sec 142 (owner, strict): no defaults -> no stray folders
+    if not os.environ.get(_e): sys.exit(f"build_rt: environment {_e} not set (use start_queue_watch.sh / gen_v42fam.sh exports): stopped")
+if not A.verify: sys.exit("build_rt: --verify is required (sec 142 owner rule: every built case is checked before any run): stopped")
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), N); PX = os.path.join(WORK, "v2.pscx"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 AT = f"{A.a_from}a" if A.a_from else f"{N}a"; W0, W1 = map(float, A.pre.split(","))
 if A.a_from and not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.a_from), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout"))
@@ -98,7 +103,8 @@ def run(tag, args):
     log(f"{tag} failed (see {out}): {N} stopped"); sys.exit(1)
 def verify(stage):                                                 # sec 142 (owner): no run before the built case is checked
     if not A.verify: log(f"verify: no --verify list given ({stage})"); return
-    o = step([os.path.join(HERE, "verify_case.py"), "--pscx", PX, "--expect", A.verify], f"verify_case before {stage}")
+    o = step([os.path.join(HERE, "verify_case.py"), "--pscx", PX, "--expect", A.verify, "--root", os.environ["PSCAD_RUNROOT"]]
+             + (["--ref", A.verify_ref, "--allow", A.verify_allow] if A.verify_ref else []), f"verify_case before {stage}")
     if "PASS" not in (o or ""): log(f"verify_case FAILED before {stage}: stopped"); sys.exit(1)
 UNITS = {"660": A.g1, "1045": "0.0012", "1692": "0.0012", "570": "0.0012", "290": "0.0012", "320": "0.012", "330": "0.012"}
 if A.kiq_twin:                                                      # sec 85: twin fit -> PSCAD (calibration 1.8, sec 73)
