@@ -102,7 +102,9 @@ def balance(kk):
     for _, sh in net.shunt.iterrows():
         b = net.bus.name[sh.bus]
         if b in OUT_B: continue
-        qs[sh["name"].split()[0]] -= sh.q_mvar * sh.step * abs(Vm[b]) ** 2
+        kx_ = sh["name"].split()[0]                               # S34 sec 154: Qdso leaves with LFDD as built (Main.f DSQa = -Qdso x M_ES / M_PT)
+        m_ = (S.ch("M_PT", kk) if b.startswith("PT") else S.ch("M_ES", kk)) if kx_ == "Qdso" else 1.0
+        qs[kx_] -= sh.q_mvar * sh.step * m_ * abs(Vm[b]) ** 2
     for kx, v in qs.items(): out["shunts " + kx] = v
     # loads (built law, slip_centre_op.state lf2 + mz)
     if not hasattr(S.state, "net_res"): S.state(VAR, kk=kk)
@@ -142,6 +144,18 @@ print(f"  {'RES P MW (all plants)':40s}" + "".join(f"{R[x]['_Pres']:9.0f}" for x
 print(f"  {'zone load P MW (law)':40s}" + "".join(f"{R[x]['_Pload']:9.0f}" for x in T))
 for kx in keys: print(f"  {kx:40s}" + "".join(f"{R[x][kx]:9.0f}" for x in T))
 print(f"  {'MISMATCH (sum)':40s}" + "".join(f"{R[x]['mismatch']:9.0f}" for x in T))
+# S34 sec 154: network reactances at the island frequency (EMT PSCAD: wC, wL follow f; the phasor model above is at 50 Hz)
+def fib(x):                                                      # mean Iberian unit speed (pu), SyncUnit Wspd of units with |P0| < 2000
+    ks = [k for k in S.c if k.startswith("SyncUnit(") and k.endswith(":Wspd")]
+    w = sorted(np.interp(x, S.r, S.c[k]) / (2 * np.pi * 50) for k in ks)   # rad/s -> pu
+    ce = sorted(ks, key=lambda k: abs(np.interp(83.0, S.r, S.c[k]) / (2 * np.pi * 50) - 1.0))[:2]   # the two CE equivalents stay at ~50 Hz
+    return float(np.mean([np.interp(x, S.r, S.c[k]) / (2 * np.pi * 50) for k in ks if k not in ce]))
+def fcorr(x):
+    kf = fib(x); o_ = R[x]; cap = o_["line charging"] + o_["shunts Cint"] + o_["shunts Qdso"]; ser = sum(v for k, v in o_.items() if k.startswith("series I2X") or k == "unit trafo I2X")
+    return kf, (kf - 1) * cap + (1 / kf - 1) * o_["shunts Reac"] + (kf - 1) * ser
+print(f"  {'Iberian unit speed pu':40s}" + "".join(f"{fcorr(x)[0]:9.4f}" for x in T))
+print(f"  {'f-correction of network Q':40s}" + "".join(f"{fcorr(x)[1]:9.0f}" for x in T))
+print(f"  {'MISMATCH at island f':40s}" + "".join(f"{R[x]['mismatch'] + fcorr(x)[1]:9.0f}" for x in T))
 for kx in R[T[0]]["_ce"]: print(f"  {'CE side: ' + kx:40s}" + "".join(f"{R[x]['_ce'][kx]:9.0f}" for x in T))
 x0 = A.ref
 print(f"\n  change from r {x0:g} (Mvar; + = more Q available to Iberia):")

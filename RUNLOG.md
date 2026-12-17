@@ -21035,3 +21035,27 @@ AGENTS.md sec 7 items 5-7 and the strict-gate memory updated.
 - France swing (owner question): uncalibrated twin on the v38 cascade, AC ties at r 79.4: base -3.98 GW, v42 network -3.15 GW
   (logs_s34/twin_frswing.txt). PSCAD: v38 -0.5 -> -3.5 GW, v42u +0.35 -> -1.2 GW. Split: ~0.85 GW pre-event offset (load flow),
   ~0.8 GW network (frsplit / FR-N reactance: structural), rest loss timing (v42u loss stalls r 77.5-78.7; old-method Kpf step).
+
+### 154. Overshoot after r 81: analysis, twin upgrade, lever screen; open gaps closed (2026-12-17, agent: claude-main)
+Owner: the post-r 81 overshoot is the more significant problem; analyse it, improve the offline model first if needed,
+iterate offline; also close the open tool gaps.
+- Gaps closed: fullnet_swing refuses unknown keys and exc keys without exc=1 (static key set from the model sources; tested:
+  'ka.C' without exc=1 and 'bogus' refused, real v4x key sets pass). build_rt runs ref_check before stage B (stage b_rt vs
+  the v38 build; v42u/v43/v44 diff PASS). bench_twin files carry a twin-config hash; ref_check rejects a stale bench.
+  Bench fix: fullnet_swing --var is nargs '*' (a second --var replaced the first: the reference never ran).
+- Calibrated benches (old twin set-up, reproduce o18: best J 7.42, v42u 6.32): v42u FAIL f495 (79.91 vs best 80.09,
+  report 80.24); v43 FAIL post, f495; v44 FAIL post, f495, f48. Stale after the twin changes below; rerun.
+- Reactive balance of v38gk3ec r 80-83 (q_sag_balance.py): after r 80 Iberia gains +5.7 GVar from the France-path series
+  losses vanishing (ties unload, BRKFR r 81.6), +1.4 GVar Morocco import gone, +4.4 GVar capacitive shunts rising with V^2;
+  synchronous / embedded units are at their absorption limit (-3.8 / -4.7 GVar); RES absorption change small (+-0.4 GVar).
+  The overshoot is not driven by RES trips' lost absorption.
+- Twin vs PSCAD after r 82 was +20-30 kV (MAD 487/458 at r 82). Causes found:
+  1. PSCAD sheds the DSO shunts with LFDD (Main.f DSQa_<bus> = -Qdso x M_ES); the calibrated twin set-up had dsoshed off.
+     twin_cfg CL now dsoshed=1; q_sag_balance sheds Qdso the same way (mismatch r 82-83 5.5 -> 1.9-4.1 GVar).
+  2. EMT PSCAD runs its capacitors / reactors at the island frequency (0.964-0.977 pu by r 82-83). New twin key fnet=1
+     (slip_centre_op.state: per-bus line B/2 + Cint + Qdso x f/50, reactors x 50/f, f = recorded Iberian unit speed);
+     q_sag_balance prints the island-f correction (-0.7 .. -1.0 GVar). twin_cfg CL now fnet=1.
+  Twin (dsoshed + fnet) vs PSCAD MAD/WAN: r 79.5 433/431, 444/446; r 81.0 452/448, 489/485; r 82.0 474/458, 509/496;
+  r 82.5 474/476, 512/505; r 83.0 464/459, 505/496 -> usable for lever changes (deltas).
+- Lever screen os_screen.py s1 (logs_s34/os_s1.txt): UEL gain, tripped-RES filters, burst size, embedded AVR, KA, VRMAX,
+  PSS, Q-hold, constant-Z loads, CAT shunt sensitivity.

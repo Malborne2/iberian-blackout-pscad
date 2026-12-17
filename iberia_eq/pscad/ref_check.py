@@ -32,5 +32,8 @@ if ch != J["best"][:len(ch)] or not J["best"].startswith(ch):
     bf = os.path.join(HERE, "logs_s34", f"bench_{ch}.txt")
     if not os.path.exists(bf) or "BENCH PASS" not in open(bf, encoding="utf-8").read():
         sys.exit(f"ref_check: REFUSED: no passing twin benchmark {bf} (python iberia_eq/pscad/bench_twin.py {ch})")
+    sys.path.insert(0, HERE); from twin_cfg import BASE0, CL, RT; import hashlib
+    cfg = hashlib.sha1((f"{BASE0},{CL},{RT}" + C["twin"] + json.dumps(J["best_twin"])).encode()).hexdigest()[:12]
+    if f"twin-config {cfg}" not in open(bf, encoding="utf-8").read(): sys.exit(f"ref_check: REFUSED: {bf} was made with another twin set-up (rerun bench_twin.py {ch})")
     print(f"twin benchmark: {bf} BENCH PASS")
 print("ref_check: PASS")

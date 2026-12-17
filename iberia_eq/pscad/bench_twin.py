@@ -41,7 +41,8 @@ def metrics(nm):
 B = metrics(f"ref{ch}"); C = metrics(f"cand{ch}") if tw else B
 ok = {"J": C["J"] <= B["J"] + 1e-9, "swing": C["swing"] >= 0.8 * B["swing"], "post": C["post"] <= B["post"] + 5,
       **{k: abs(C[k] - FR[k]) <= abs(B[k] - FR[k]) + 0.15 for k in FR}}
-lines = [f"bench_twin {ch} on {run} (twin keys: {tw or 'none'})",
+import hashlib; CFG = hashlib.sha1((BV + tw + json.dumps(J["best_twin"])).encode()).hexdigest()[:12]   # sec 154: a bench made with another twin set-up is stale
+lines = [f"bench_twin {ch} on {run} (twin keys: {tw or 'none'})", f"twin-config {CFG}",
          f"{'metric':7s} {'best':>9s} {'chain':>9s}  ok"] + [f"{k:7s} {B[k]:9.2f} {C[k]:9.2f}  {'' if k not in ok else ('yes' if ok[k] else 'NO')}" for k in B]
 lines.append("BENCH PASS" if all(ok.values()) else "BENCH FAIL: " + ", ".join(k for k, v in ok.items() if not v))
 open(os.path.join("logs_s34", f"bench_{ch}.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n"); print("\n".join(lines))

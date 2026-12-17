@@ -225,6 +225,22 @@ def state(var, B=None, kk=None, skip=(), vload=None):
     caller models them). Returns net, BI, Ya, idx, inj_ce, inj_ib, ires, Vm, src, nres, rsrc."""
     kk = k if kk is None else kk; x = r[kk]
     net, BI, Ya0, idx, iw, ie, zw = B or build(var); Ya = Ya0.copy(); n = len(Ya)
+    if var.get("fnet"):                                          # S34 sec 154: shunt / line-charging susceptance at the island frequency
+        if not hasattr(state, "_fb") or state._fb[0] is not net:  # (PSCAD is EMT: wC and 1/(wL) follow f; this model is at 50 Hz).
+            bc, br = {}, {}                                      # per-bus capacitive (lines B/2 + Cint + Qdso) / reactor susceptance, pu
+            for _, ln in net.line.iterrows():
+                zb_ = net.bus.vn_kv[ln.from_bus] ** 2 / SB; h = W * ln.c_nf_per_km * 1e-9 * ln.length_km * ln.parallel * zb_ / 2
+                for bb in (ln.from_bus, ln.to_bus): bc[net.bus.name[bb]] = bc.get(net.bus.name[bb], 0.0) + h
+            for _, sh in net.shunt.iterrows():
+                bs = -sh.q_mvar * sh.step / SB; d_ = bc if bs > 0 else br; d_[net.bus.name[sh.bus]] = d_.get(net.bus.name[sh.bus], 0.0) + bs
+            ks_ = [k_ for k_ in c if k_.startswith("SyncUnit(") and k_.endswith(":Wspd")]
+            ce_ = sorted(ks_, key=lambda k_: abs(c[k_][-1] / (2 * np.pi * 50) - 1.0))[:2]   # the two CE equivalents stay near 50 Hz
+            state._fb = (net, bc, br, [k_ for k_ in ks_ if k_ not in ce_])
+        _, bc, br, ks_ = state._fb; kf = float(np.mean([c[k_][kk] for k_ in ks_])) / (2 * np.pi * 50)
+        for bb, v_ in bc.items():
+            if bb in BI: Ya[idx(bb), idx(bb)] += 1j * (kf - 1.0) * v_ * var["fnet"]
+        for bb, v_ in br.items():
+            if bb in BI: Ya[idx(bb), idx(bb)] += 1j * (1.0 / kf - 1.0) * v_ * var["fnet"]
     Vm = {}                                                      # measured phasors per pandapower bus
     for b in buses: Vm[PB.get(b, b)] = ph(b, x)
     if "VIC" in BI: f_ = var.get("vic", 0.5); Vm["VIC"] = Vm["CAT"] * (1 - f_) + Vm["FR"] * f_   # sec 122: unrecorded new buses
