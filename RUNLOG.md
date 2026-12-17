@@ -20781,3 +20781,23 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
 - o16 (dip_opt, 16 parallel): control levers that act only inside the dip (exciter ceilings VRMAX, gains KA, PSS gain, EMOF,
   constant-P HVDC) on v38gk3ec. If a lever is inactive before r 78 (to check per lever on the record: exciter output below
   the new ceiling, etc.), r 0-78 and all relay times stay as tuned and a PSCAD test needs only stage C from the v38g B2 snapshot.
+
+### 136. Cause of the early Granada trips in v39k-v42: threshold reference, not the rise (2026-12-17, agent: claude-main)
+- `rise_retune.py --check` (droop LF + line levers): the v40 / v41 / v42 tie changes alter the GRA-TS rise by only -0.2 / -0.4
+  / -1.0 kV (Granada slightly LATER). PSCAD tripped 6-16 s early -> the LF rise is not the cause.
+- Granada relay = GRA_TS > stage-A "pre" + 13.9 kV (build logs). Pre vs the B1 level at r 1 (`gra_trip_check.py`, V_GRA_TS):
+
+| build | pre | threshold | GRA_TS r 1 | margin r 1 | rise to trip | trip r |
+|---|---|---|---|---|---|---|
+| v38 (best) | 399.2 | 413.1 | 394.6 | 18.5 | +16.0 by r 54.9, not yet | ~57.3 |
+| v40 | 408.4 | 422.3 | 407.1 | 15.2 | +16.2 | 41.17 |
+| v41 | 408.5 | 422.4 | 408.7 | 13.7 | +12.9 | 43.93 |
+| v39k | 398.9 | 412.8 | 401.0 | 11.8 | +11.4 | 49.07 |
+| v42 | 401.2 | 415.1 | 403.7 | 11.4 | +12.2 | 51.26 |
+
+  In v38 the B1 start sits 4.6 kV below the stage-A pre; in the new builds it sits -1.3..+2.5 kV from it. The fixed dv 13.9
+  (fitted on v38) therefore left 3-7 kV less margin, and Granada tripped early, then the RES cascade followed.
+- So v39k-v42 were never tested with a tuned Granada. Their dip result is unknown, not negative.
+- Retune rule for any build: threshold = GRA_TS(B1, r 1) + margin, margin = 18.5 kV x (rise rate of the build / v38's),
+  the rise rate taken from the first ~20 s of B1 (or the LF ratio for levers it represents). A short B1 probe gives r 1 level
+  and rate before the long chain. Base check: v38 margin 18.5 -> r 57.3.

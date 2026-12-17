@@ -9,7 +9,7 @@ from pmu import pmu
 R = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs")
 for a in sys.argv[1:]:
     run, g = a.split(":"); g = float(g); t, c = load(os.path.join(R, run), "v2"); out = []
-    for z in ("GRA", "MAD", "CAR", "BAD"):
+    for z in ("GRA_TS", "GRA", "MAD"):
         try: ph = [np.asarray(c[f"V_{z}[{j}]"]) for j in (1, 2, 3)]
         except KeyError: continue
         n = min(len(t), *map(len, ph)); q = pmu(t[:n], *(x[:n] for x in ph), cycles=3); rr = q["t"] - 12

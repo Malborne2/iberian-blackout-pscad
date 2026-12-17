@@ -16,8 +16,13 @@ BUS = ("MAD", "VAL", "WAN", "BAD-TS", "GRA-TS", "GRA", "CYL", "CAC", "CAT")
 def vk(n): return {N[i]: n.res_bus.vm_pu[i] * n.bus.vn_kv[i] for i in n.bus.index if N[i] in BUS}
 v0 = vk(n0); SP = [i for i, g in n0.gen.iterrows() if g["name"].split()[0] in ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "M1", "M2")]
 print("droop units:", ", ".join(n0.gen.name[i].strip() for i in SP))
-def run(D, hold, DU=None, sh=None, event=True):
+def run(D, hold, DU=None, sh=None, event=True, lx=None):
+    """lx: {"A-B": x scale} on LF lines (sec 135: network levers; French side beyond the FR slack is not represented)"""
     n = copy.deepcopy(n0)
+    for k, f in (lx or {}).items():
+        a, b = k.split("-", 1) if k.count("-") == 1 else (k[:k.index("-")], k[k.index("-") + 1:])
+        for i, l in n.line.iterrows():
+            if {N[l.from_bus], N[l.to_bus]} == {a, b}: n.line.at[i, "x_ohm_per_km"] *= f
     q0 = n0.res_gen.q_mvar.copy(); vm0 = n0.gen.vm_pu.copy()
     for b, q in (sh or {}).items(): pp.create_shunt(n, [i for i in n.bus.index if N[i] == b][0], q_mvar=q, p_mw=0.0)
     for i in SP:
@@ -32,6 +37,9 @@ def run(D, hold, DU=None, sh=None, event=True):
         for i, v in new.items(): n.gen.at[i, "vm_pu"] += 0.1 * (v - n.gen.vm_pu[i])   # damped fixed point
         if dv < 1e-5: break
     pp.runpp(n); v = vk(n); return {b: v[b] - v0[b] for b in v}
+def rise(DU, lx=None, sh=None):
+    """rise r 0 -> r 54 (k) with the lever applied to both states"""
+    a = run(0.0, [], DU, sh, True, lx); b = run(0.0, [], DU, sh, False, lx); return {k: a[k] - b[k] for k in a}, b
 if __name__ == "__main__":
     hold = [h for h in A.hold.split(",") if h]
     import json
