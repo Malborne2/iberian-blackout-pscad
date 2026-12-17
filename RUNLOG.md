@@ -20811,3 +20811,4 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
   stage_variant v42tg), C42t (stage C two-step, spec stagec_v42t.txt). Started 08:50:59 on cpu 0. Pre-flight: twin o15 base
   (v42 network on v38gk3ec, relays at report times) MAD min ~390 vs 369.5; no test-only options; disk 32 GB.
 - v40 / v41 not rerun: their tie scaling is not physical (sec 115).
+- v41t chain (queue.d/jobs_s34c129.txt), same Granada retune, mechanism test of weak coupling; started 09:09.
