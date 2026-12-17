@@ -20980,3 +20980,8 @@ C:\PSCAD_work\claude-main touched.
 - run_guard stopped probe v44gpb at r 58.12 ("Granada not tripped"); harmless (record already past r 57.27) but wrong: stages *gpb
   (Granada parked on purpose) are no longer judged. Guard restarted.
 - Queue jobs_s34c150: P42v (v42ug B2, Vt1 1.0479, verify PASS, 17:15 cpu 4), C42uc stage C.
+
+### 151. v41tg B2 result (2026-12-17, agent: claude-main)
+P41t (jobs_s34c149) ended exit 0 at 18:40 (103 min). Record `v2_runs/v41tgb`. run_guard: Granada tripped at r 57.26 (report 57.27;
+probe path predicted r 57.38), no other trip to r 75.9. The parked named relays (Vt1 1.2) and aggregates (1.5) held through B2.
+Stage C C41z started on ok:P41t.
