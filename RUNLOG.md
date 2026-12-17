@@ -20889,3 +20889,7 @@ Started: `queue.d/jobs_s34c132.txt` (v42u, v43, v44: A -> B1 -> B2 -> C, ok: dep
   overvoltage (uvt not applicable). Every o19 point containing frt / hvq / uvt is discarded. Admissible: nli ([FR] Fig 3-7a /
   p.14 net load increase), tma (Morocco tie 80.47, Table 3-3), pkeep (pump trips 12:33:20.13-20.51), cegov / cedl / he / hw
   (CE equivalent, calibrated to Bassecourt), pa (load model, SOURCES Table 4-23), emof ([FR] Table 3-4), hvdc ([FR] p.136).
+- Correction (owner): hvdc is excluded too. The PSCAD HVDC already draws constant P as checked in S33 sec 20-21
+  (`hvdc_model.py`); the twin's hvdc=1 (P x min(1, V), current limit at 1 pu) is not the report's behaviour. The o18 points
+  with hvdc=1 (J 5.51 / 5.64) do not count; v43 / v44 never contained it. Admissible o19 levers: nli, tma, pkeep, cegov,
+  cedl, he, hw, pa, emof.
