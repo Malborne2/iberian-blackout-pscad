@@ -21010,3 +21010,8 @@ v42ug B2 (P42v) ended exit 0 at 18:58 (103 min): Granada r 57.32 (probe predicte
   v38gk3ec pre-dip 433.1, depth 63.1. v44 figure figs/overlay_v44k3ec_z.png: Carmona falls to 425 kV at r 78 (report rises
   to 442), France swing -1.2 GW (report -3.5), overvoltage to ~500 kV after r 81, f 0.4 s late. Not a best-run candidate;
   the like-for-like chain v44k (jobs_s34c152) removes the r 76 reactive step.
+- C42uc exit 0 at 20:23 (v42uk3ec, old method). lacereal_gap: pre-dip 433.8 (gap -8.5; v38 -9.2), dip min 399.8, depth
+  34.0 (report 22.5; v38 63.1). Scores (logs_s34/score_v42u_vs_v38.txt, `report_overlay --tw 1 --score`; figs_s34/score_v42u_vs_v38.png):
+  e18 2.52 / v38 1.37, rb 13.18 / 18.01, f49.5 0.13 / -0.02, f49 0.34 / 0.22, f48 0.29 / 0.15, exr 2352 / 1258 MW, lg79 -973 / 1713,
+  lg80 940 / 3036. Figure figs/overlay_v42uk3ec_z.png: Carmona r 70-80 close to report; loss stalls r 77.5-78.7; France swing
+  -1.2 GW (report -3.5); overvoltage ~490 kV r 81-83 (report 456-461). Candidate sent to owner with v38 figure and scorecard.
