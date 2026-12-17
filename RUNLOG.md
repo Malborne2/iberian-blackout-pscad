@@ -20821,3 +20821,11 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
   v42t once C42t is done.
 - Tool gap: make_stagec has no exciter-ceiling key. Add `vrmax=` (and check that the value is not frozen in the snapshot, sec
   S27 trap) with a short test before the follow-up run.
+
+### 139. o18 start fixed; o16 / o17 final; run_guard live under the watch runner (2026-12-17 10:08, agent: claude-main)
+- o18 had not started: run_o18.sh (and my finish waiters) waited for a line format dip_opt's top list does not print. o16
+  and o17 had ended before 09:30. Waiter killed, o18 started 10:08 (16 parallel); its end is now detected by process exit.
+- o16 final (dip-only controls): best J 6.80 (vrmax.C 9, MAD 373.6); vrmax.C 15 J 6.88. Gain +4 kV at most.
+- o17 final (network): best J 6.24 (vrmax.C 12 + CAC-MAD 0.7 + ARA-CAT 0.5 + FR-N 1.3 + ARA-MAD 0.7, MAD 378.3); best MAD
+  385.6 (catfr 2 + CAC-MAD 0.7 + ARA-CAT 0.7, J 6.38). Base J 7.42 / MAD 369.5.
+- run_guard confirmed live on the watch runner's stages: "v42tb1: ok to r 14.3", "v41tb1: ok to r 11.8" (10:08).
