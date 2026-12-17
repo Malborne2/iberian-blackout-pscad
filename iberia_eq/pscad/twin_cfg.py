@@ -1,0 +1,8 @@
+"""Calibrated twin set-up shared by dip_opt.py and bench_twin.py (RUNLOG S34 sec 153: one source, so the benchmark and the
+optimiser cannot drift apart). BASE0: network calibration; CL: closed-loop relays + record-driven excitation (exc=1, needed for
+the ka. / vrmax. keys); RT: named relays at their report times (Table 3-3); ENV: environment fullnet_swing needs."""
+BASE0 = "catls=0.25,ptdg=1073,ccl=165,xew=15"
+CL = "exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1"
+RT = ("rt.R2_Badajoz4a=76.443,rt.R3_Badajoz4b=76.82,rt.R4_Badajoz5b1=77.52,rt.R6_Sevilla=77.78,rt.R5_Segovia=77.94,"
+      "rt.R7_BadajozTS3=78.36,rt.R8_Caceres=78.41,rt.R9_Cadiz=78.68,rt.R10_Malaga=78.846,rt.R11_Cuenca=78.951")
+ENV = {"SCO_P0TOL": "0.06", "SCO_LF": "catsplit_lf_ls25.json", "EXC_REF_SET": "xew=15"}

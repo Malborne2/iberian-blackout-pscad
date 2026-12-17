@@ -39,6 +39,7 @@ if PB is not None:                                               # renumbers RES
     ri_, ci_ = linear_sum_assignment(cost); PMAP = {uc[j]: up[i_] for i_, j in zip(ri_, ci_)}
     print(f"prefix {A.prefix} mapped to this record by continuity: max state mismatch {cost[ri_, ci_].max():.4f}")
     for i_, j in zip(ri_, ci_):                                 # sec 152: per-plant mismatch, worst first
+        if cost[i_, j] > 0.05: sys.exit(f"relay_report_thr: REFUSED: {up[i_]} -> {uc[j]} state jump {cost[i_, j]:.4f} > 0.05 at the stage-C restart (VDF/ID/IQ before {st_(PB[1], pt_, up[i_], -1).round(4)}, after {st_(c, r, uc[j], +1).round(4)}): the prefix stage was built with other values (S34 sec 152/153)")
         if cost[i_, j] > 0.02: print(f"  mapping {up[i_]} -> {uc[j]}: mismatch {cost[i_, j]:.4f} (VDF/ID/IQ before {st_(PB[1], pt_, up[i_], -1).round(4)}, after {st_(c, r, uc[j], +1).round(4)})")
 for i, v in zip(order, cl):
     nm = v[2][2:]

@@ -282,4 +282,13 @@ No PSCAD run starts until all of these hold. The tools enforce 1-3; a missing ch
 4. **Relay timing checked offline first**: Granada threshold from the build's own levels (`granada_vt1.py`, RUNLOG S34
    sec 136), twin (`fullnet_swing.py`) for the dip, droop LF (`rise_droop_lf.py`) for the rise. A change may not trip Granada
    or RES relays early or alter r 0-78 unless the retune is computed and stated.
-5. Record in RUNLOG what was verified (values and diff result) when a run starts.
+5. **Same as the best chain, stage by stage** (RUNLOG S34 sec 153): `stage_variant.py` runs `ref_check.py`, a full diff of
+   the written case against the best run's build of the same stage (`iberia_eq/pscad/best_chain.json`). Only the chain's
+   declared levers and per-build relay levels may differ. A new chain is declared there first (levers + twin keys).
+6. **Twin benchmark against the best run before launch**: `bench_twin.py <chain>` (calibrated twin of `twin_cfg.py`) must
+   write `BENCH PASS` (J, France swing, f crossings, post-dip overshoot no worse than the best run); `ref_check` refuses
+   every stage of the chain otherwise. Twin keys must model the build diff exactly (e.g. EFMX is all units: `vrmax.A`).
+7. **Join checks**: `relay_report_thr.py` refuses a stage-C restart whose plants jump > 0.05 (VDF/ID/IQ) from the prefix
+   stage; `run_guard.py` stops B stages off the best run's Granada (r 57.27 +- 0.5) or with any other trip before r 76,
+   and stage-C `*k3ec` runs whose R2 has not tripped by r 76.94.
+8. Record in RUNLOG what was verified (values and diff result) when a run starts.

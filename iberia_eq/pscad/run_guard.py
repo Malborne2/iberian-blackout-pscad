@@ -15,11 +15,12 @@ import argparse, glob, os, re, subprocess, sys, time
 import xml.etree.ElementTree as ET
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-ap = argparse.ArgumentParser(); ap.add_argument("--every", type=float, default=60.0); ap.add_argument("--tol", type=float, default=1.0)
+ap = argparse.ArgumentParser(); ap.add_argument("--every", type=float, default=60.0); ap.add_argument("--tol", type=float, default=0.5)
 ap.add_argument("--dry", action="store_true"); ap.add_argument("--exempt", default=""); ap.add_argument("--once", action="store_true")
 ap.add_argument("--test", help="self-test (sec 133): judge finished work folders tag=work[,tag=work] at --test-r, print, stop nothing")
 ap.add_argument("--test-r", type=float, default=76.0, help="judge only trips up to this r (simulates a live stage at that time)")
-ap.add_argument("--gra", type=float, default=57.12, help="reference Granada trip, report time (v26g0608b / v26c4t)"); A = ap.parse_args()
+ap.add_argument("--gra", type=float, default=57.27, help="reference Granada trip, report time (best run v38gk3ec = report 57.27; S34 sec 153, was c4t 57.12)")
+ap.add_argument("--r2", type=float, default=76.943, help="stage C approach-B step 2 (*k3ec): R2_Badajoz4a must trip by this r (report 76.443 + 0.5; S34 sec 153: v41t / v43 tripped r 80.6)"); A = ap.parse_args()
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); LOG = os.path.join(HERE, "run_guard.log")
 EX = set(x for x in A.exempt.split(",") if x); STOPPED = set()  # sec 150: granada_probe stages (*gpb, Granada parked on purpose) are not judged; sec 148: (tag, pid) of stopped stages; a rerun with the same tag is watched again
 def log(m):
@@ -58,12 +59,16 @@ def first_trips(work):
     return res, tmax
 def judge(tag, work):
     tr, tmax = first_trips(work); r_now = tmax - 12.0; why = []
+    if tag.endswith("k3ec"):                                     # sec 153: stage C, relays at their own levels: the cascade must start on time
+        t2 = tr.get("T_R2_Badajoz4a")
+        if (t2 is None and r_now > A.r2) or (t2 is not None and t2 - 12.0 > A.r2): why.append(f"R2_Badajoz4a " + (f"at r {t2 - 12:.2f}" if t2 else f"not tripped by r {r_now:.2f}") + f" (report 76.443, limit {A.r2})")
+        return why, r_now, None
     g = tr.get("T_R1_Granada")
-    if g is not None and abs(g - 12.0 - A.gra) > A.tol: why.append(f"Granada at r {g - 12:.2f} (c4t {A.gra}, tol {A.tol})")
-    if g is None and r_now > A.gra + A.tol: why.append(f"Granada not tripped by r {r_now:.2f} (c4t {A.gra})")
+    if g is not None and abs(g - 12.0 - A.gra) > A.tol: why.append(f"Granada at r {g - 12:.2f} (best {A.gra}, tol {A.tol})")
+    if g is None and r_now > A.gra + A.tol: why.append(f"Granada not tripped by r {r_now:.2f} (best {A.gra})")
     for nm, t in sorted(tr.items()):
         if nm == "T_R1_Granada" or t is None: continue
-        if t - 12.0 < 76.0: why.append(f"{nm} at r {t - 12:.2f} before r 76 (c4t: none)")
+        if t - 12.0 < 76.0: why.append(f"{nm} at r {t - 12:.2f} before r 76 (best: none)")
     return why, r_now, g
 if A.test:
     for tw in A.test.split(","):
@@ -79,7 +84,7 @@ log(f"run_guard start: tol {A.tol} s, every {A.every:g} s, dry {A.dry}, exempt {
 while True:
     P = procs(); runs = [(pid, ppid, re.search(r"run_v2\.py\"?\s+(\S+)", cl).group(1), cl) for pid, ppid, cl in P if re.search(r"run_v2\.py\"?\s+(\S+)", cl)]
     for pid, ppid, tag, cl in runs:
-        if tag in EX or tag.endswith("gpb") or (tag, pid) in STOPPED or not (tag.endswith("b1") or (tag.endswith("b") and not tag.endswith("ab"))): continue
+        if tag in EX or tag.endswith("gpb") or (tag, pid) in STOPPED or not (tag.endswith("b1") or tag.endswith("k3ec") or (tag.endswith("b") and not tag.endswith("ab"))): continue
         w = re.search(r"--work\s+(\S+)", cl)
         if not w: continue
         try: why, r_now, g = judge(tag, w.group(1))
@@ -88,7 +93,7 @@ while True:
             log(f"{tag}: ok to r {r_now:.1f}" + (f" (Granada r {g - 12:.2f})" if g else "")); continue
         driver = next(((p, cl2) for p, pp, cl2 in P if p == ppid), None)
         tgt = driver[0] if driver and re.search(r"stage_variant\.py|make_stagec\.py|build_rt\.py", driver[1]) else pid
-        log(f"{tag}: DEVIATES from c4t before r 76: {'; '.join(why)} -> " + ("would stop" if A.dry else f"stopping PID {tgt} tree"))
+        log(f"{tag}: DEVIATES from the best run: {'; '.join(why)} -> " + ("would stop" if A.dry else f"stopping PID {tgt} tree"))
         if not A.dry:
             subprocess.run(["taskkill", "/T", "/F", "/PID", str(tgt)], capture_output=True); STOPPED.add((tag, pid))
     if A.once: break

@@ -1,0 +1,36 @@
+r"""Reference-chain gate (RUNLOG S34 sec 153, owner, strict; AGENTS.md sec 7).
+
+Diffs a staged variant's written case against the best run's build of the same stage (best_chain.json) with verify_case --ref.
+Only the chain's declared levers and the per-build relay levels (derived) may differ. This is the check that would have refused
+the v4x B2 cases, built without the stage-C Kpf / PSS / Krt values the best chain (v38k3fb1 / v38g0300) carried from r 0 (sec 152).
+
+For any chain other than the best run's own, a pre-launch twin benchmark against the best run must also exist and pass:
+logs_s34/bench_<chain>.txt with the line 'BENCH PASS' (bench_twin.py).
+
+usage: python iberia_eq\pscad\ref_check.py --name <variant> --stage b1|b2|c|c1|c2 [--pscx <case>]
+exit 0 = pass, 1 = refused.
+"""
+import argparse, json, os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--stage", required=True); ap.add_argument("--pscx")
+A = ap.parse_args()
+J = json.load(open(os.path.join(HERE, "best_chain.json"), encoding="utf-8"))
+ROOT = os.environ.get("PSCAD_RUNROOT") or sys.exit("ref_check: PSCAD_RUNROOT not set")
+keys = [k for k in J["chains"] if A.name.startswith(k)]
+if not keys: sys.exit(f"ref_check: REFUSED: chain of {A.name} not declared in best_chain.json (levers + twin keys)")
+ch = max(keys, key=len); C = J["chains"][ch]
+stg = "c_forced" if A.stage == "c" and A.name.endswith("k3f") else A.stage                 # approach B step 1 (forced relays)
+ref = os.path.join(ROOT, J["stage_build"][stg], "v2.pscx")
+if not os.path.exists(ref): sys.exit(f"ref_check: REFUSED: reference build {ref} missing")
+px = A.pscx or os.path.join(ROOT, A.name, "v2.pscx")
+r = subprocess.run([sys.executable, os.path.join(HERE, "verify_case.py"), "--pscx", px, "--ref", ref, "--allow", ",".join(J["derived"] + C["allow"])],
+                   capture_output=True, text=True)
+print(f"reference chain: {A.name} (chain {ch}, stage {A.stage}) vs {J['stage_build'][stg]} (best {J['best']})")
+print("\n".join(l for l in r.stdout.splitlines() if l.startswith(("FAIL", "full diff", "verify_case"))))
+if r.returncode: sys.exit(f"ref_check: REFUSED: {A.name} differs from the best chain beyond the declared levers of {ch}")
+if ch != J["best"][:len(ch)] or not J["best"].startswith(ch):
+    bf = os.path.join(HERE, "logs_s34", f"bench_{ch}.txt")
+    if not os.path.exists(bf) or "BENCH PASS" not in open(bf, encoding="utf-8").read():
+        sys.exit(f"ref_check: REFUSED: no passing twin benchmark {bf} (python iberia_eq/pscad/bench_twin.py {ch})")
+    print(f"twin benchmark: {bf} BENCH PASS")
+print("ref_check: PASS")

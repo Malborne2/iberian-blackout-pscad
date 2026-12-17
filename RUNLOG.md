@@ -21015,3 +21015,23 @@ v42ug B2 (P42v) ended exit 0 at 18:58 (103 min): Granada r 57.32 (probe predicte
   e18 2.52 / v38 1.37, rb 13.18 / 18.01, f49.5 0.13 / -0.02, f49 0.34 / 0.22, f48 0.29 / 0.15, exr 2352 / 1258 MW, lg79 -973 / 1713,
   lg80 940 / 3036. Figure figs/overlay_v42uk3ec_z.png: Carmona r 70-80 close to report; loss stalls r 77.5-78.7; France swing
   -1.2 GW (report -3.5); overvoltage ~490 kV r 81-83 (report 456-461). Candidate sent to owner with v38 figure and scorecard.
+
+### 153. Tool upgrades from the v4x lessons; France swing; reference-chain gate (2026-12-17, agent: claude-main)
+Owner: add the reference-chain diff and join limit, benchmark against the best run in twin/offline before any PSCAD launch,
+and upgrade the tools from the v4x experience. Lessons -> changes (all committed):
+| v4x failure | tool change |
+|---|---|
+| B1/B2 built from the plain build; best chain had stage-C Kpf / PSS 1692 off / Krt / unscale gains from r 0 (sec 152) | `ref_check.py` + `best_chain.json`: stage_variant diffs every variant against the best run's build of the same stage (b1 v38k3f, b2 v38g0300, c v38gk3e, forced c v38gk3f); only declared chain levers + RES Vt1-3 may differ. Test: old v43g refused (Kpf, PSSK, gain G); v42uk/v43k/v44k pass |
+| no twin comparison with the best run before launch | `bench_twin.py <chain>` (shared calibrated set-up `twin_cfg.py`, also used by dip_opt): J, France swing, f crossings, post-dip overshoot vs the best run; ref_check refuses a chain without BENCH PASS |
+| twin keys did not model the build: EFMX_1 is SyncUnit-definition-wide (all units), twin used vrmax.C | v43/v44 twin keys now vrmax.A=9; rule in best_chain.json |
+| B2 -> C join jump 0.15 pu printed, not enforced | relay_report_thr exits (REFUSED) on any plant state jump > 0.05; prints per-plant mapping |
+| R2 threshold circular (sec 152) | fixed (sec 152) |
+| v41t / v43 stage C ran 70 min with a cascade 4 s late | run_guard: `*k3ec` stopped if R2 not tripped by r 76.943; self-test flags v41tk3ec / v43k3ec (R2 r 80.6), passes v38 / v42u / v44 |
+| guard judged against c4t (57.12, tol 1.0) | run_guard reference = best run, Granada r 57.27 tol 0.5; restarted 20:47 |
+| overlay with wrong time scale / missing prefix (flat model curve) | `chain_of.py`: report_overlay / cascade_events auto --prefix from build logs and tw 1 for staged runs |
+| twin crash on split-hub ties (KeyError FRW) | fullnet_swing rec_tie maps FRW to the recorded FR |
+| probe tag must end gpb for the guard exemption | granada_probe refuses a --tag not ending in g |
+AGENTS.md sec 7 items 5-7 and the strict-gate memory updated.
+- France swing (owner question): uncalibrated twin on the v38 cascade, AC ties at r 79.4: base -3.98 GW, v42 network -3.15 GW
+  (logs_s34/twin_frswing.txt). PSCAD: v38 -0.5 -> -3.5 GW, v42u +0.35 -> -1.2 GW. Split: ~0.85 GW pre-event offset (load flow),
+  ~0.8 GW network (frsplit / FR-N reactance: structural), rest loss timing (v42u loss stalls r 77.5-78.7; old-method Kpf step).

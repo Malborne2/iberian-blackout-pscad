@@ -14,8 +14,13 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
 from pmu import pmu
-ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=5.0)
+ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=None)
 ap.add_argument("--twin"); ap.add_argument("--prefix", help="earlier stages of a staged run, latest first, comma list (S31 sec 67)"); a = ap.parse_args()
+import chain_of as _co                                            # S34 sec 153: staged runs find their own earlier stages; real time (tw 1)
+if a.prefix is None:
+    _p = _co.prefix(a.tag)
+    if _p: a.prefix = ",".join(_p); print(f"auto prefix (build logs): {a.prefix}")
+if a.tw is None: a.tw = 1.0 if a.prefix else 5.0
 t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
 for pfx in (a.prefix.split(",") if a.prefix else []):            # S31 sec 70: join earlier stages (latest first)
     tp, cp = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), pfx), "v2"); m = tp < t[0]

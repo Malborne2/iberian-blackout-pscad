@@ -22,6 +22,7 @@ ap.add_argument("--agg-log", help="sec 152: build whose log lists the zone aggre
 ap.add_argument("--no-park-agg", action="store_true", help="sec 149: keep the zone-aggregate OV stages (default: parked Vt1-3 1.5 through B2)")
 A = ap.parse_args()
 RUNS, ROOT = os.environ["PSCAD_RUNS"], os.environ["PSCAD_RUNROOT"]
+if not A.tag.endswith("g"): sys.exit("granada_probe: --tag must end in g (probe <base><tag>p -> record *gpb, which run_guard exempts; sec 153)")
 B, P = A.base, A.base + A.tag + "p"; SET = "RES_Plant|Sbase=394.44|Vt1="
 # sec 149: zone aggregates (build log 'aggregate Sbase X at ZONE'), set by stage C (make_stagec agg1-3) from r 76; v41t B2 tripped T_A3_CAC r 70.09
 AGG = [] if A.no_park_agg else re.findall(r"aggregate Sbase ([\d.]+) at", open(os.path.join(HERE, f"build_{A.agg_log or B}.log"), encoding="utf-8", errors="replace").read())

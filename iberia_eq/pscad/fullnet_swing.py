@@ -633,7 +633,7 @@ def sim(var):
 
 def rec_speed(i, x): return np.interp(x, S.r, S.c[i + ":Wspd"]) / W0 * 50
 def rec_V(b, x): q = S.Q[S.NB.get(b, b.replace("-", "_"))]; return np.interp(x, q["t"] - S.A.t0 - S.TSHIFT, q["V"])
-def rec_tie(Z, x): return tie(Z, lambda nm: S.ph(S.NB.get(nm, nm.replace("-", "_")) if nm != "FR" else "FR", x))
+def rec_tie(Z, x): return tie(Z, lambda nm: S.ph(S.NB.get(nm, nm.replace("-", "_")) if nm not in ("FR", "FRW") else "FR", x))  # S34 sec 153: split hub (frsplit): no FRW bus in the record
 G2 = next(i for i, b in UB.items() if b == "G2 Cat nuclear A term"); G3 = next(i for i, b in UB.items() if b == "G3 Cat nuclear B term")
 E3 = next(i for i, b in UB.items() if b == "CAT"); G1 = next(i for i, b in UB.items() if b == "G1 Almaraz II term")
 G4 = next(i for i, b in UB.items() if b == "G4 N thermal term"); CEW = next(i for i, b in UB.items() if b == "CEW")

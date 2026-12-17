@@ -68,6 +68,7 @@ if not any(x.startswith("PATCH|") for x in A.set) or A.allow_extra: step(_vc, "v
 else: log("verify_case: PATCH sets present and no --allow-extra: full diff skipped, --sets still checked"); step([os.path.join(HERE, "verify_case.py"), "--pscx", PX, "--root", os.environ["PSCAD_RUNROOT"]] + [a for x in _sets for a in ("--sets", x)], "verify_case (sets)")
 for s in A.live:
     kind, kv = s.split(":", 1); step([os.path.join(HERE, "set_live.py"), "--pscx", PX, f"--{kind}", f" {kv}"], f"live {s}")   # set_live fails if none matched
+step([os.path.join(HERE, "ref_check.py"), "--name", A.name, "--stage", A.frm, "--pscx", PX], "ref_check (best chain, same stage; S34 sec 153)")   # owner, strict
 order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through and A.frm in order else [A.frm]
 prev = src
 for st in stages:

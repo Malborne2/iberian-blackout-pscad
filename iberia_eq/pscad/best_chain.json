@@ -1,0 +1,83 @@
+{
+ "_doc": "RUNLOG S34 sec 153 (owner, strict): every staged PSCAD run is diffed against the best run's build of the same stage. Only the chain's declared levers and the per-build relay levels (derived) may differ. Change 'best' only when the owner names a new best run. A new chain needs an entry here (its levers, and twin keys for the pre-launch benchmark) before any of its stages can start.",
+ "best": "v38gk3ec",
+ "stage_build": {
+  "b1": "v38k3f",
+  "b2": "v38g0300",
+  "c": "v38gk3e",
+  "c1": "v38gk3e",
+  "c2": "v38gk3e",
+  "c_forced": "v38gk3f"
+ },
+ "best_twin": {
+  "run": "v38gk3ec"
+ },
+ "derived": [
+  "RES_Plant.Vt1",
+  "RES_Plant.Vt2",
+  "RES_Plant.Vt3"
+ ],
+ "chains": {
+  "v38": {
+   "allow": [],
+   "twin": ""
+  },
+  "v42u": {
+   "allow": [
+    "L11",
+    "L17",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "B_FR",
+    "B_FR_B",
+    "CEW",
+    "FR_B_S",
+    "FR_S",
+    "new:breaker3"
+   ],
+   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50"
+  },
+  "v43": {
+   "allow": [
+    "L11",
+    "L17",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "B_FR",
+    "B_FR_B",
+    "CEW",
+    "FR_B_S",
+    "FR_S",
+    "new:breaker3",
+    "SyncUnit[P0=1045.0].KA",
+    "SyncUnit[P0=1692.0].KA",
+    "excac_2016_2.EFMX_1"
+   ],
+   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25"
+  },
+  "v44": {
+   "allow": [
+    "L11",
+    "L17",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "B_FR",
+    "B_FR_B",
+    "CEW",
+    "FR_B_S",
+    "FR_S",
+    "new:breaker3",
+    "SyncUnit[P0=1045.0].KA",
+    "SyncUnit[P0=1692.0].KA",
+    "excac_2016_2.EFMX_1",
+    "L_CEE"
+   ],
+   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25,xew=20"
+  }
+ },
+ "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",
+ "_doc_twin": "twin keys must model the build diff exactly: EFMX_1 is in the SyncUnit definition (all units) -> vrmax.A, not vrmax.C (sec 153)"
+}
