@@ -20901,3 +20901,14 @@ superseded records and work folders (44.4 GB; .snp, run.log, .infx, .pscx kept, 
 chain (v38gk3e/f, v38g0xxx B2s, v38k3fb1), droop data v38q100b1, previous best c4t chain (v26g0600b1, v26g0608b, v26c4tc),
 running chains v41t / v42u / v43 / v44 (+ v41a), verify reference cases v42 / v41. Free space 29 -> 85 GB. Only
 C:\PSCAD_work\claude-main touched.
+
+### 145. o19 result (admissible levers) and o20 (2026-12-17 12:08, agent: claude-main)
+- o19 base (v44 point, replayed CE response): J 7.05, MAD min 404.3, CAT rms 27.3, f 79.90 / 80.41 / 81.64. Admissible levers:
+  tma, pkeep, cedl, hw 4: no effect (identical J); nli 300 / 600 worse (f earlier); emof 50.2 J 7.24 (CAT rms 23.6, f48 earlier);
+  pa 1.2 J 5.73 rejected (residential-only exponent; [FR] Table 4-23 mix = 0.79 = built 0.8, SOURCES); cegov 10 / 20 J 5.94
+  (f48 81.98): the twin's own CE governor (sourced FCR 15 GW/Hz) instead of the CE response replayed from v38gk3ec, which does
+  not belong to a changed network -> cegov=15 is the twin base for v42-family predictions. All stage-2 combinations contained
+  excluded levers (frt / hvq / uvt / hvdc): none usable.
+- Remaining at the v44 point: f49.5 / f49 0.34 / 0.21 s early. Fig 3-7a: the imbalance builds over r 76-80, the model's
+  stage-2 aggregate burst is one 4.6 GW step at r 80.09 -> o20 (`run_o20.sh`): burst timing (bspread / bshift / boff / bfrz),
+  emof, on v44 + cegov 15. PSCAD form: make_stagec t2z (per-zone stage-2 delays), active only after r 76.
