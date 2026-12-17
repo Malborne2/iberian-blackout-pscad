@@ -16,17 +16,21 @@ ap.add_argument("--at", type=float, default=57.27); ap.add_argument("--stop", ty
 ap.add_argument("--park", type=float, default=1.1000)
 ap.add_argument("--park-res", default="170,611.11,171.11,120,131.11,161.11,646.67,588.89,87.22,130",
                 help="sec 148: Sbase of the named RES relays parked (Vt1 1.2000) through B2; stage C (make_stagec rvt) sets them from r 76. '' = none")
+ap.add_argument("--kpf", default="", help="sec 152: RES fixed power factor from r 55, Sbase:Kpf,.. (the stage-C kpf list; v38g0300 B2 carried it, being a variant of v38k3f)")
+ap.add_argument("--tag", default="g", help="sec 152: name suffix: probe <base><tag>p, run <base><tag>")
+ap.add_argument("--agg-log", help="sec 152: build whose log lists the zone aggregates (variant bases: the original build, e.g. v43)")
 ap.add_argument("--no-park-agg", action="store_true", help="sec 149: keep the zone-aggregate OV stages (default: parked Vt1-3 1.5 through B2)")
 A = ap.parse_args()
 RUNS, ROOT = os.environ["PSCAD_RUNS"], os.environ["PSCAD_RUNROOT"]
-B, P = A.base, A.base + "gp"; SET = "RES_Plant|Sbase=394.44|Vt1="
+B, P = A.base, A.base + A.tag + "p"; SET = "RES_Plant|Sbase=394.44|Vt1="
 # sec 149: zone aggregates (build log 'aggregate Sbase X at ZONE'), set by stage C (make_stagec agg1-3) from r 76; v41t B2 tripped T_A3_CAC r 70.09
-AGG = [] if A.no_park_agg else re.findall(r"aggregate Sbase ([\d.]+) at", open(os.path.join(HERE, f"build_{B}.log"), encoding="utf-8", errors="replace").read())
-if not A.no_park_agg and len(AGG) != 10: sys.exit(f"{len(AGG)} aggregate Sbase values in build_{B}.log (expected 10)")
+AGG = [] if A.no_park_agg else re.findall(r"aggregate Sbase ([\d.]+) at", open(os.path.join(HERE, f"build_{A.agg_log or B}.log"), encoding="utf-8", errors="replace").read())
+if not A.no_park_agg and len(AGG) != 10: sys.exit(f"{len(AGG)} aggregate Sbase values in build_{A.agg_log or B}.log (expected 10)")
 def sv(name, vt1):
     return [PY, os.path.join(HERE, "stage_variant.py"), "--base", B, "--from", "b2", "--name", name, "--cpu", A.cpu, "--set", f"{SET}{vt1:.4f}"] + \
            [a for sb in A.park_res.split(",") if sb for a in ("--set", f"RES_Plant|Sbase={sb}|Vt1=1.2000")] + \
-           [a for sb in AGG for a in ("--set", f"RES_Plant|Sbase={sb}|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000")]
+           [a for sb in AGG for a in ("--set", f"RES_Plant|Sbase={sb}|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000")] + \
+           [a for kv in A.kpf.split(",") if kv for a in ("--set", "RES_Plant|Sbase={}|Kpf={:.4f}".format(*kv.split(":")[:1], float(kv.split(":")[1])))]
 # 1. probe (sec 147: skipped when the probe record exists, e.g. after a refused step 2)
 rl = os.path.join(RUNS, P + "b", "run.log"); dst = os.path.join(RUNS, P + "b")
 reuse = os.path.exists(os.path.join(dst, "v2.infx"))
@@ -52,4 +56,4 @@ if not m: sys.exit("granada_thr gave no threshold")
 vt1, rt = float(m.group(1)), float(m.group(2))
 if abs(rt - A.at) > 0.3: sys.exit(f"threshold {vt1} trips at r {rt} on the probe path, not {A.at}: refused")
 # 3. real B2
-print(" ".join(sv(B + "g", vt1)), flush=True); sys.exit(subprocess.call(sv(B + "g", vt1)))
+print(" ".join(sv(B + A.tag, vt1)), flush=True); sys.exit(subprocess.call(sv(B + A.tag, vt1)))

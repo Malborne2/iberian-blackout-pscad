@@ -38,6 +38,8 @@ if PB is not None:                                               # renumbers RES
     cost = np.array([[np.abs(st_(PB[1], pt_, a_, -1) - st_(c, r, b_, +1)).sum() for b_ in uc] for a_ in up])
     ri_, ci_ = linear_sum_assignment(cost); PMAP = {uc[j]: up[i_] for i_, j in zip(ri_, ci_)}
     print(f"prefix {A.prefix} mapped to this record by continuity: max state mismatch {cost[ri_, ci_].max():.4f}")
+    for i_, j in zip(ri_, ci_):                                 # sec 152: per-plant mismatch, worst first
+        if cost[i_, j] > 0.02: print(f"  mapping {up[i_]} -> {uc[j]}: mismatch {cost[i_, j]:.4f} (VDF/ID/IQ before {st_(PB[1], pt_, up[i_], -1).round(4)}, after {st_(c, r, uc[j], +1).round(4)})")
 for i, v in zip(order, cl):
     nm = v[2][2:]
     if nm not in REPT: continue
@@ -50,7 +52,7 @@ for i, v in zip(order, cl):
     for k in range(1, len(vdf)): vmf[k] = vmf[k - 1] + (vdf[k] - vmf[k - 1]) * dt / max(trel, dt)
     kr = int(np.searchsorted(rr, REPT[nm] - tt1)); thr = vmf[kr] - 0.0002
     # highest level held for tt1 before: running min over tt1 windows
-    n = max(1, int(round(tt1 / dt))); held = max((vmf[k:k + n].min() for k in range(0, max(1, kr - n))), default=-1)
+    n = max(1, int(round(tt1 / dt))); held = max((vmf[k:k + n].min() for k in range(0, max(0, kr - n))), default=-1)  # S34 sec 152: only windows ending before the target window (the first relay, R2, had its own target window counted as 'earlier', which pushed it onto the path after its own forced trip)
     thr = max(thr, held + 0.0002)
     tm = 0.0; trip = None
     for k in range(len(vmf)):

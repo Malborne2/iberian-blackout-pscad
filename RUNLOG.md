@@ -20989,3 +20989,19 @@ Stage C C41z started on ok:P41t.
 v43g B2 (P43) ended exit 0 at 18:56 (119 min): Granada r 57.28 (probe predicted 57.28), no other trip to r 76.0. C43b next on ok:P43.
 
 v42ug B2 (P42v) ended exit 0 at 18:58 (103 min): Granada r 57.32 (probe predicted 57.31), no other trip to r 76.0. C42uc next.
+
+### 152. v41t stage C late cascade; root causes; like-for-like v4x chains (2026-12-17, agent: claude-main)
+- v42ug B2 (P42v) exit 0, Granada r 57.32 (probe 57.31); v44gb Granada r 57.54; all B2s clean to r 76.
+- C41z (v41tk3ec) exit 0 at 20:00: no RES trip r 76-80 (loss flat 1.1 GW), first named trip R3 r 80.57, cascade ~4 s late,
+  La Cereal depth 0.4 kV (report 22.5). Figure figs/overlay_v41tk3ec_z.png (`report_overlay.py v41tk3ec --tw 1 --zoom 70
+  --prefix v41tgb,v41tb1`; note: staged real-time runs need --tw 1 and --prefix).
+- Cause 1 (relay_report_thr.py): the 'highest level held earlier' windows included the target window when kr < n (R2, report
+  76.443, Tt1 0.42), lifting R2 onto the path after its own forced trip (predicted 76.9 on the forced path for v38 too; v38
+  PSCAD still tripped 76.44 by margin). Fixed: windows k < kr - n only. v38g/v42u/v44 now 76.42-76.43; v41t/v43 still 76.907.
+- Cause 2: the v4x B2 bases were the plain builds. v38's chain ran B1 and B2 from the stage-C value build (v38k3fb1 /
+  v38g0300 = variant of v38k3f: Kpf list, PSS 1692 off, Krt1 0, IRmp from r 0). The v4x prefix->C join shows IQ -0.11 ->
+  -0.26 pu at r 76 on the Kpf plants (relay_report_thr now prints per-plant mismatches); v38 join 0.017. The v4x B2 voltages
+  (+8-12 kV vs v38) are therefore partly the missing Kpf absorption, and stage C starts with a reactive step.
+- Like-for-like chains queued (jobs_s34c152): K = make_stagec --from b1 with the stage-C spec (v42uk/v43k/v44k), G =
+  granada_probe (new --agg-log, --tag; named relays and aggregates parked to r 76), H = stage C k3f -> fixed
+  relay_report_thr -> approach_b_next -> k3e. Running C42uc/C43b/C44b (old method) left to finish for comparison.
