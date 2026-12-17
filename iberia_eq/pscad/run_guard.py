@@ -17,6 +17,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--every", type=float, default=60.0); ap.add_argument("--tol", type=float, default=1.0)
 ap.add_argument("--dry", action="store_true"); ap.add_argument("--exempt", default=""); ap.add_argument("--once", action="store_true")
+ap.add_argument("--test", help="self-test (sec 133): judge finished work folders tag=work[,tag=work] at --test-r, print, stop nothing")
+ap.add_argument("--test-r", type=float, default=76.0, help="judge only trips up to this r (simulates a live stage at that time)")
 ap.add_argument("--gra", type=float, default=57.12, help="reference Granada trip, report time (v26g0608b / v26c4t)"); A = ap.parse_args()
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); LOG = os.path.join(HERE, "run_guard.log")
 EX = set(x for x in A.exempt.split(",") if x); STOPPED = set()
@@ -63,6 +65,16 @@ def judge(tag, work):
         if nm == "T_R1_Granada" or t is None: continue
         if t - 12.0 < 76.0: why.append(f"{nm} at r {t - 12:.2f} before r 76 (c4t: none)")
     return why, r_now, g
+if A.test:
+    for tw in A.test.split(","):
+        tag, work = tw.split("=")
+        try: tr, tmax = first_trips(work)
+        except Exception as e: print(tag, "not readable", type(e).__name__, e); continue
+        tr = {k: (v if v is not None and v - 12 <= A.test_r else None) for k, v in tr.items()}
+        first_trips_saved = first_trips; first_trips = lambda w, _t=tr, _m=min(tmax, A.test_r + 12): (_t, _m)
+        why, r_now, g = judge(tag, work); first_trips = first_trips_saved
+        print(f"{tag}: r {r_now:.1f} " + ("DEVIATES: " + "; ".join(why) if why else "ok") + (f" (Granada r {g - 12:.2f})" if g else ""))
+    sys.exit(0)
 log(f"run_guard start: tol {A.tol} s, every {A.every:g} s, dry {A.dry}, exempt {sorted(EX)}")
 while True:
     P = procs(); runs = [(pid, ppid, re.search(r"run_v2\.py\"?\s+(\S+)", cl).group(1), cl) for pid, ppid, cl in P if re.search(r"run_v2\.py\"?\s+(\S+)", cl)]
