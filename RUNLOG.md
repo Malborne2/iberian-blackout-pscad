@@ -20857,3 +20857,27 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
 
 - Queued: jobs_s34c130 (v43, started 10:56 cpu 6), jobs_s34c131 (v44). Both: own stage A, Granada parked in A/B1, retuned in
   B2 by granada_vt1. Pre-dip level gap (~-9 kV, sec 135) is not addressed by these levers.
+
+### 142. Build errors caught, strict pre-run gate, v42-family relaunch (2026-12-17 11:30, agent: claude-main)
+Errors found (all v42-family runs started today were mis-built; all stopped by PID, records removed):
+- `update_ce_pscad.py` (CE step) ran AFTER `patch_frsplit` / `patch_linex` and reset L_CEW to 16 ohm (frsplit wants 4 x 16 = 64,
+  as the twin's frsplit 4) and L_CEE to 15 ohm (v44's X_EW 20 lost). v42, v42t, v43, v44 had Baixas 16 / Argia 56 ohm: not the
+  design the twin scored. Fix: CE step first in build_rt.
+- gen script without PSCAD_RUNROOT: cases written to C:\PSCAD_work\<name> (removed). build_rt / stage_variant now refuse.
+- queue: `job:` deps start the next stage after a failure (B43 ran after A43 failed); jobs of a removed file still started;
+  after a runner restart a long job was judged ended after 30 quiet min (G41t started early). Fixes: `ok:` deps (exit 0),
+  removed file -> waiting jobs dropped, external jobs alive while their process is (all three self-tested with dummy jobs).
+- start_queue_watch.sh's single-instance check did not work: 3 run_guard copies (2 killed). Rewritten, verified 1 each.
+- wait_event.sh missed queue events (read the tail of concatenated logs): per-file tracking, self-tested.
+- Granada parked (dv 30) + full stage B would run a Granada-less B2 that run_guard stops at r 58.1: B jobs now end at r 55
+  (`--b-end 67.05`); v41t: `stop_after_b1.py` stops B41t at its B1 snapshot, then G41t.
+Strict gate (owner rule; AGENTS.md sec 7, memory strict-prerun-gate): `verify_case.py` (expected values, full parameter diff
+vs a reference case with an allow list, sets check, run-root check); build_rt requires `--verify` and runs it before each
+stage; stage_variant verifies its sets + diff; run_v2 refuses without run_guard + affinity_guard.
+Verified before launch:
+- v42u / v43 / v44 generated: L_CEW 64, L_CEWB 64, L_CEE 15 / 15 / 20, L11 35.0, L17 9.6, EFMX 6.03 / 9 / 9, KA(G2, G3) 80 / 100 /
+  100: PASS. Full diff v43 vs v42u: only KA x2 + EFMX; v44 vs v43: only L_CEE.
+- v41t vs v41 (stage B): only Granada Vt1 (parked): PASS.
+- Stage B of each chain re-diffs against v42's stage-B case (allowed: French-split lines, RES thresholds Vt1-3, exciter / X_EW).
+- Granada: parked through r 55; B2 threshold from each chain's own B1 trajectory (granada_vt1, bias -0.6 kV, r 57.27).
+Started: `queue.d/jobs_s34c132.txt` (v42u, v43, v44: A -> B1 -> B2 -> C, ok: deps), `jobs_s34c133.txt` (v41t continuation).

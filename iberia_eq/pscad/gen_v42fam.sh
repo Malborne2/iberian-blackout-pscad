@@ -13,7 +13,8 @@ LX="L11=1.15,L17=0.29"; [ "$XE" != "15" ] && LX="$LX,L_CEE=$S"
 MODE="--a-only --generate-only --cpu 8"; [ "$5" = "--run-a" ] && MODE="--a-only --cpu $6"
 KIQ=0.00738777,0.025406,0.00617165; G1=0.286; G6=1.659; REF=""
 if [ "$5" = "--run-b" ]; then                                    # stage B exactly as B42 (v42), full diff vs v42's stage-B case
-  MODE="--a-from $N --cpu $6"; KIQ=0.00699728,0.0263214,0.00350167; G1=0.4645; G6=1.5483
+  MODE="--a-from $N --b-end 67.05 --cpu $6";   # B1 only (r 55): Granada parked, B2 = granada_vt1 + stage_variant
+  KIQ=0.00699728,0.0263214,0.00350167; G1=0.4645; G6=1.5483
   AL="L_CEW,L_CEWB,L_FRBA,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3"; [ "$EF" != "6.03" ] && AL="$AL,excac_2016_2.EFMX_1,SyncUnit.KA"; [ "$XE" != "15" ] && AL="$AL,L_CEE"
   REF="--verify-ref C:/PSCAD_work/claude-main/v42/v2.pscx --verify-allow $AL"
 fi
