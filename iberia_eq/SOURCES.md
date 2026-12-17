@@ -809,3 +809,9 @@ Design file: iberia_eq/rms/v6j_x16cef_params.json.
   - 444 kV spike at r 81.5.
   - Text p.136: "voltage collapse in Santa Llogaia" before the AC ties tripped (12:33:21).
 - HVDC P ~1,000 MW, falling to ~800 MW at r 79.5-80 [read].
+
+- **HVDC Santa Llogaia - Baixas reactive capability and control ([FR] §2.7.1, p.102; Fig 2-96 / 2-97), read 2026-12-18 (RUNLOG S34 sec 158):**
+  - each link up to +400 Mvar (generating) / -600 Mvar (absorbing) per terminal; both links together +800 / **-1,200 Mvar per terminal**;
+  - capability reduced by the active power transmitted (P has priority; guaranteed operation area Fig 2-96);
+  - Q setpoint from a V setpoint on both sides; Spanish side: Vsetpoint entered manually by the control room (Fig 2-97 SCADA, not digitised).
+  - Model use: twin key hvqa (absorption limit, Mvar) with a 5 % droop band above hvqv (set-point, default 405 kV [inf]); the droop band is [inf].

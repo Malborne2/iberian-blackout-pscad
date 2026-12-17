@@ -474,6 +474,9 @@ def sim(var):
         if var.get("hvq") and vmod:                              # HVDC AC voltage support at Santa Llogaia (CAT), 405 kV set-point:
             v_ = abs(vmod["CAT"]); iq = var["hvq"] / SB * min(1.0, max(0.0, (405.0 / 400.0 - v_) / 0.05))   # current, full 5 % below
             inj[idx("CAT")] += 1j * iq * np.exp(1j * np.angle(vmod["CAT"]))
+        if var.get("hvqa") and vmod:                             # S34 sec 158: HVDC Spanish terminal in AC voltage control, absorbing side ([FR] p.102:
+            v_ = abs(vmod["CAT"]); vs_ = var.get("hvqv", 405.0) / 400.0   # up to 1,200 Mvar with both links); full absorption 5 % above the set-point [inf]
+            iq = -var["hvqa"] / SB * min(1.0, max(0.0, (v_ - vs_) / 0.05)); inj[idx("CAT")] += 1j * iq * np.exp(1j * np.angle(vmod["CAT"]))
         if kk == k0 and var.get("init", 0.0):                   # consistent start: EMF angles so that Pe = recorded POUT (the
             for it in range(40):                                 # PMU / 20 ms means lag a moving system by 1-3 deg, sec 118)
                 V = np.linalg.solve(Ya, inj); dmax = 0.0

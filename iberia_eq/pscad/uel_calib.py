@@ -9,7 +9,7 @@ from pmu import pmu
 R = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 def ps(run, b):
     t, c = load(os.path.join(R, run), "v2"); p = pmu(t, c[f"V_{b}[1]"], c[f"V_{b}[2]"], c[f"V_{b}[3]"], cycles=3); return p["t"] - 12.0, p["V"]
-PAIR = {"A": "v38guAk3ec", "T": "v38guTk3ec"}; tt = np.arange(80.5, 84.0, 0.02)
+PAIR = {"A": "v38guAk3ec", "T": "v38guTk3ec"}; tt = np.arange(float(os.environ.get("CAL_R0", 81.0)), float(os.environ.get("CAL_R1", 83.0)), 0.02)   # sec 157: default r 81-83 (PSCAD collapse timing after 83 differs)
 base = {b: ps("v38gk3ec", b) for b in ("MAD", "WAN")}
 for tag in sys.argv[1:]:
     ref = np.load(os.path.join(HERE, "dumps", f"os_{tag}_{tag}ref.npz"))
@@ -20,5 +20,5 @@ for tag in sys.argv[1:]:
         for b in ("MAD", "WAN"):
             tw = np.interp(tt, d["t"][:len(d["mod_" + b])], d["mod_" + b]) - np.interp(tt, ref["t"][:len(ref["mod_" + b])], ref["mod_" + b])
             pr = ps(run, b); pc = np.interp(tt, pr[0], pr[1]) - np.interp(tt, base[b][0], base[b][1])
-            out.append(f"{b}: twin d {tw.mean():+6.1f} PSCAD d {pc.mean():+6.1f} kV (mean r 80.5-84), rms err {np.sqrt(np.mean((tw - pc) ** 2)):5.1f}")
+            out.append(f"{b}: twin d {tw.mean():+6.1f} PSCAD d {pc.mean():+6.1f} kV (mean), rms err {np.sqrt(np.mean((tw - pc) ** 2)):5.1f}")
         print(f"{tag:6s} {v}: " + " | ".join(out))
