@@ -43,3 +43,8 @@ print(f"  highest level held {tt1} s before r {A.target}: {held:.4f}; VMF at tar
 print(f"  threshold for r {A.target}: {thr:.4f} pu ({thr * 400:.1f} kV, {(thr - vt1) * 400:+.1f} kV vs built) -> trips at r {trip(thr)} on this path")
 for d in (-0.5, 0.0, 0.5, 1.0, 1.5):
     th = thr + d / 400; print(f"    {th:.4f} ({th * 400:.1f} kV): trip r {trip(th)}")
+# sec 147: finest settable threshold (4 decimals, as written into the case) whose trip on this path is closest to the target
+cand = [(abs(rt - A.target), th, rt) for th in np.round(np.arange(round(vmf[:kt].max() - 0.003, 4), round(vmf.max() + 0.0002, 4), 0.0001), 4)
+        if (rt := trip(th)) is not None]
+if cand:
+    d, th, rt = min(cand); print(f"  best 4-decimal threshold: {th:.4f} pu ({th * 400:.2f} kV) -> trips at r {rt:.3f} on this path")

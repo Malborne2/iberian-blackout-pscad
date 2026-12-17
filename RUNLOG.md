@@ -20931,3 +20931,11 @@ C:\PSCAD_work\claude-main touched.
   so the path up to the trip is the probe path.
 - `granada_vt1.py --then` now hands over to granada_probe.py (the loaded G42u/G43/G44 jobs of jobs_s34c132 use it unchanged).
 - v41tg + v41tgb deleted (faulty). Queue jobs_s34c146: P41 (probe + B2 for v41t), C41w (stage C, ok:P41). P41 started 13:47 cpu 2.
+
+### 147. Granada probe for v41t: finest threshold (2026-12-17, agent: claude-main)
+- P41 (sec 146): probe v41tgp (Vt1 1.10) stopped at r 58.04; granada_thr on v41tb1 + v41tgpb: VMF r 55 / 57.27 = 1.0651 / 1.0660,
+  highest level held Tt1 before r 57.27 = 1.0662. The 0.5 kV grid gave 1.0664 -> trip r 57.89; granada_probe refused it (> 0.3 s off).
+  The path rises only ~0.5 kV/s near r 57, so the trip time needs 0.0001 pu resolution.
+- granada_thr.py now also prints the best 4-decimal threshold on the path: 1.0662 pu (426.48 kV) -> trip r 57.382.
+  granada_probe.py uses that line and reuses an existing probe record (no second probe).
+- Queue jobs_s34c147: P41b (v41tg B2 with Vt1 1.0662, verify_case inside stage_variant), C41x stage C (ok:P41b). Started 14:03 cpu 2.
