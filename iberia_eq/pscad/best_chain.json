@@ -25,19 +25,22 @@
   },
   "v42u": {
    "allow": [
-    "L11",
-    "L17",
-    "L_CEW",
-    "L_CEWB",
-    "L_FRBA",
     "B_FR",
     "B_FR_B",
     "CEW",
     "FR_B_S",
     "FR_S",
+    "L11",
+    "L17",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "SyncUnit.Kuel",
+    "SyncUnit.Uelq",
     "new:breaker3"
    ],
-   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50"
+   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5",
+   "_note": "sec 156: stage C adds UEL A (all units Uelq -0.8, Almaraz -0.45, Kuel 1) from r 76"
   },
   "v43": {
    "allow": [
@@ -63,23 +66,26 @@
   },
   "v44": {
    "allow": [
-    "L11",
-    "L17",
-    "L_CEW",
-    "L_CEWB",
-    "L_FRBA",
     "B_FR",
     "B_FR_B",
     "CEW",
     "FR_B_S",
     "FR_S",
-    "new:breaker3",
+    "L11",
+    "L17",
+    "L_CEE",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "SyncUnit.Kuel",
+    "SyncUnit.Uelq",
     "SyncUnit[P0=1045.0].KA",
     "SyncUnit[P0=1692.0].KA",
     "excac_2016_2.EFMX_1",
-    "L_CEE"
+    "new:breaker3"
    ],
-   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25,xew=20"
+   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25,xew=20,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5",
+   "_note": "sec 156: stage C adds UEL A (all units Uelq -0.8, Almaraz -0.45, Kuel 1) from r 76"
   },
   "v38guT": {
    "allow": [
