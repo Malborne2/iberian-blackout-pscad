@@ -20839,3 +20839,21 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
   (2) v43 chain = v42 + constant-P HVDC + X_EW 20 (needs build patches: none exist for hvdc / xew in build_rt).
 - Owner: CPU 0 is slowed by other processes. v42t solver (PID 18024) moved from logical 0 to logical 4 (physical core 2);
   guard kept it. start_queue_watch.sh now hands out CPUs 2,4,6,0,... (applies at the next runner restart).
+
+### 141. v43 / v44 chains: exciter ceiling + Catalan KA (+ X_EW 20) on the v42 network (2026-12-17 11:10, agent: claude-main)
+- Stage C cannot test exciter levers: KA (and the exciter data) are frozen in snapshots (build_rt --ka-unit note) -> new chains
+  with their own stage A. New `patch_efmx.py` (SyncUnit EFMX_1, built 6.03; PumpUnit kept) + `build_rt.py --efmx`.
+- Built X_EW (L_CEE) = 15 ohm = twin base xew 15 (patch_linex dry read). HVDC current-limit (twin hvdc=1: P x min(1, V)) needs a
+  new build structure -> not done.
+- Twin candidates (fullnet_swing v38gk3ec, v42 physical point, relays at report times; hub depth target ~29.6 = report 22.5 at
+  La Cereal + sec 117 location correction):
+
+| case | MAD pre | MAD min | depth | f49.5 / f49 / f48 (report 80.24 / 80.62 / 82.04) |
+|---|---|---|---|---|
+| best run v38gk3ec | 435.6 | 369.5 | 66 | 80.09 / 80.74 / 82.04 |
+| v43 = v42 + EFMX 9 + KA.C 100 | 434.8 | 402.4 | 32.4 | 79.90 / 80.40 / 81.94 |
+| v44 = v43 + X_EW 20 | 434.0 | 404.3 | 29.7 | 79.90 / 80.41 / 81.64 |
+| X_EW 25 | 433.2 | 405.4 | 27.8 | 79.89 / 80.38 / 81.55 |
+
+- Queued: jobs_s34c130 (v43, started 10:56 cpu 6), jobs_s34c131 (v44). Both: own stage A, Granada parked in A/B1, retuned in
+  B2 by granada_vt1. Pre-dip level gap (~-9 kV, sec 135) is not addressed by these levers.
