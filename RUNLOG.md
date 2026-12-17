@@ -20917,3 +20917,17 @@ C:\PSCAD_work\claude-main touched.
   80.62) but MAD 383.1, CAT 68; 0.1 s earlier MAD 410.5, CAT 18.0, f 79.80. The 49.5 Hz crossing (79.90) precedes the burst
   (80.09): the r 76-80 decline is too fast before the burst. No lever fixes dip and frequency together; next decision waits
   for PSCAD v43 / v44 (does the twin's v44 prediction carry?).
+
+### 146. v41t B2 Granada early (r 55.45), exact Granada threshold by B2 probe (2026-12-17, agent: claude-main)
+- G41v (`granada_vt1.py v41tb1 --then ...`): linear fit of GRA_TS over the last 8 s gave Vt1 1.0653; verify_case PASS (only
+  RES_Plant[Granada].Vt1 1.0961 -> 1.0653 vs v41t). run_guard stopped v41tgb at 13:43:01: Granada at r 55.45 (tol 1 s around 57.12).
+  Guard worked as designed; C41v skipped (ok: dependency).
+- Cause: the relay acts on VMF (VDF lag Trel 0.15 s, definite time Tt1 0.02 s), which oscillates +-1 kV around the GRA_TS mean.
+  `granada_thr.py v41tb1 v41tgb --target 55.3` (stopped record copied from the build folder): VMF r 55 = 1.0651, highest level held
+  Tt1 before r 55.3 = 1.0654, so 1.0653 sits inside the band. Extrapolating a mean misses the peaks.
+- Fix: `granada_probe.py <base> --cpu n` (new): B2 probe `<base>gp` with Granada parked (Vt1 1.10), stopped at r 58.0, then
+  `granada_thr.py <base>b1 <base>gpb --target 57.27` on the relay's own VMF of that exact path, refused unless the threshold trips
+  within 0.3 s of r 57.27 on the path; then stage_variant `<base>g` with it (verify_case inside). Same snapshot, same case except Vt1,
+  so the path up to the trip is the probe path.
+- `granada_vt1.py --then` now hands over to granada_probe.py (the loaded G42u/G43/G44 jobs of jobs_s34c132 use it unchanged).
+- v41tg + v41tgb deleted (faulty). Queue jobs_s34c146: P41 (probe + B2 for v41t), C41w (stage C, ok:P41). P41 started 13:47 cpu 2.

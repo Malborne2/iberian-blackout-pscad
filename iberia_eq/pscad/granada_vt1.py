@@ -3,6 +3,8 @@ untripped GRA_TS trajectory of the given B1 record, extrapolated linearly from i
 With --then, runs stage_variant.py with --set "RES_Plant|Sbase=394.44|Vt1=<value>" plus the remaining arguments.
 usage: python iberia_eq\pscad\granada_vt1.py <b1 run> [--at 57.27] [--fit 8] [--then <stage_variant args>]
 Check on v38k3fb1 (best chain B1 twin): must give ~1.030 (the best run's tuned Vt1).
+sec 146: the linear extrapolation tripped v41t at r 55.45 (threshold inside the oscillation band). With --then this script
+now hands over to granada_probe.py (parked B2 probe + granada_thr on the relay's own VMF); --then args must hold --base and --cpu.
 """
 import argparse, os, subprocess, sys
 import numpy as np
@@ -18,5 +20,9 @@ r = q["t"] - 12; end = r[-1] - 0.1; m = (r > end - A.fit) & (r <= end); k, b = n
 v = k * A.at + b + A.bias; vt1 = round(v / 400.0, 4)
 print(f"{A.run}: GRA_TS {q['V'][m][-1]:.1f} kV at r {end:.1f}, slope {k:.3f} kV/s -> {v:.1f} kV at r {A.at} -> Vt1 {vt1:.4f}")
 if A.then:
+    th = A.then; base, cpu = th[th.index("--base") + 1], th[th.index("--cpu") + 1]
+    cmd = [sys.executable, os.path.join(HERE, "granada_probe.py"), base, "--cpu", cpu, "--at", str(A.at)]
+    print("sec 146: " + " ".join(cmd), flush=True); sys.exit(subprocess.call(cmd))
+if False:
     cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), *A.then, "--set", f"RES_Plant|Sbase=394.44|Vt1={vt1:.4f}"]
     print(" ".join(cmd), flush=True); sys.exit(subprocess.call(cmd))
