@@ -316,7 +316,7 @@ def state(var, B=None, kk=None, skip=(), vload=None):
             if not sh["name"].startswith("Qdso"): continue
             b = net.bus.name[sh.bus]; m_ = mpt_ if b.startswith("PT") else mes_
             Ya[idx(b), idx(b)] -= var["dsoshed"] * (1 - m_) * (sh.p_mw - 1j * sh.q_mvar) / SB
-    if var.get("dsoq") is not None:                             # S34 sec 164 [fit to FR Fig 4-84]: DSO net reactive (load Q + Qdso) of each Spanish zone
+    if var.get("dsoq") is not None or any(k_.startswith("dsoq.") for k_ in var):   # S34 sec 166: dsoq.<ZONE> per-zone override                             # S34 sec 164 [fit to FR Fig 4-84]: DSO net reactive (load Q + Qdso) of each Spanish zone
         if not hasattr(state, "_dsoq") or state._dsoq[0] is not net:   # set to dsoq x zone load P (Fig 4-84: ~ -0.15, DSOs inject); the difference to the
             dd = {}                                              # calibrated net goes into a TSO-side shunt that LFDD does not shed, so the
             for _, ld_ in net.load.iterrows():                   # pre-event state is unchanged; the shed share of each feeder then carries
@@ -329,7 +329,9 @@ def state(var, B=None, kk=None, skip=(), vload=None):
         zs_ = ["WAN", "SE", "SCE", "BAD", "GRA", "CAC"] if var.get("dsosw") else list(state._dsoq[1]); mes__ = var["_mes"] if "_mes" in var else ch("M_ES", kk)
         for bb in zs_:
             if bb not in state._dsoq[1] or bb not in BI: continue
-            p_, qn_ = state._dsoq[1][bb]; dq = var["dsoq"] * p_ - qn_          # change of the shed (DSO) part, Mvar at 1 pu (+ absorbing)
+            qp_ = var.get(f"dsoq.{bb}", var.get("dsoq"))
+            if qp_ is None: continue
+            p_, qn_ = state._dsoq[1][bb]; dq = qp_ * p_ - qn_          # change of the shed (DSO) part, Mvar at 1 pu (+ absorbing)
             vv = abs((vload or {}).get(bb, Vm[bb]))
             Ya[idx(bb), idx(bb)] += -1j * dq * (mes__ - 1.0) / SB             # = dq x M on the DSO side minus dq on the TSO side (unshed)
     inj_ce, inj_ib = np.zeros(n, complex), np.zeros(n, complex); src = []; state.ids = []   # sec 118: unit id per src entry

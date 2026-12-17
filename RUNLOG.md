@@ -21227,3 +21227,16 @@ strong candidate.
 - s14 (dsoq, V^2 re-split only): -2 .. -6 kV. The built load law is Q ~ V^6 (V^2 VF^4); report mix ~3-3.5.
   New twin key qexp (load Q exponent). s15: qexp 3 / 3.5 / 4.5 alone and with dsoq -0.15, UEL A, v42 network.
   s16: all sourced levers stacked (qexp 3.5 or 3, dsoq -0.15, UEL A, HVDC hvqa 1200, rres 0), with / without v42 network.
+
+### 166. Report exponents, stacked levers, SW detail check, inverse calibration (2026-12-18 01:30, agent: claude-main)
+- s15: load Q exponent (built 6) 3.5 / 3 / 4.5 -> post MAD +33.9 / +40.3 / +17.8, WAN +41.9 / +50.0 / +22.5: the report mix
+  raises the plateau (less high-V absorption outweighs smaller LFDD loss). With dsoq -0.15 +29 / +35; with UEL ~+2, WAN +17.
+- s16: all sourced levers stacked (qexp 3.5 or 3, dsoq -0.15, UEL A, HVDC 1.2 Gvar, rres 0): MAD -12..-17, WAN +3..+9, dip
+  28 kV deeper, f broken. No sourced combination closes the SW plateau gap (~25-30 kV).
+- SW detail check (offline, series X only, Madrid substations / MAD bus as reference): full OSM network (lines_full_v2, 428
+  lines) Carmona 18.2 ohm, WAN zone substations 16.0-30.1 (mean 23.1); reduced model WAN 18.2 ohm (SE 15.9, SCE 17.2, BAD
+  17.3, GRA 25.3). The equivalent is as stiff at Carmona as the full network: a detailed SW (+3 buses) would not change the
+  Carmona sensitivity. Not pursued.
+- Inverse calibration o23 (dip_opt OPT_OBJ=inv: J + |WAN mean r 81.5-83 - 458|/10 + max(0, MAD post - 470)/20; par 16):
+  per-zone dsoq.<ZONE> (new key), qexp (4.5 / 6.5 / 8: values > 6 are outside [FR] Table 4-23 and diagnostic only), UEL
+  floors by group (Almaraz fixed -0.45), UEL gain, HVDC, rres.

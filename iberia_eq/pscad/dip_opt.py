@@ -49,8 +49,10 @@ def metrics(name):
     J = (max(0, 420 - mad[m].min()) / 20 + rms / 50 + sum(abs(a - b) / s for a, b, s in ((f495, 80.24, .2), (f49, 80.62, .2), (f48, 82.04, .3))
          if not np.isnan(a)) + 3 * sum(np.isnan(a) for a in (f495, f49, f48)) + ex / 1500)
     w2 = (t >= 81.5) & (t <= 83.5)                               # S34 sec 154: post-81 overshoot (MAD max), logged for the overshoot work
-    if os.environ.get("OPT_OBJ") == "joint": J += max(0.0, float(mad[w2].max()) - 460.0) / 20.0   # S34 sec 156 (owner): dip and overshoot together; report Carmona 456-461 kV
-    return dict(J=J, mad=float(mad[m].min()), cat=rms, f495=f495, f49=f49, f48=f48, ex=ex, post=float(mad[w2].max()))
+    if os.environ.get("OPT_OBJ") == "joint": J += max(0.0, float(mad[w2].max()) - 460.0) / 20.0
+    w3 = (t >= 81.5) & (t <= 83.0); wanm = float(np.mean(d["mod_WAN"][w3]))   # S34 sec 166: inverse calibration, report plateau ~458 kV (WAN ~ Carmona)
+    if os.environ.get("OPT_OBJ") == "inv": J += abs(wanm - 458.0) / 10.0 + max(0.0, float(mad[w2].max()) - 470.0) / 20.0   # S34 sec 156 (owner): dip and overshoot together; report Carmona 456-461 kV
+    return dict(J=J, mad=float(mad[m].min()), cat=rms, f495=f495, f49=f49, f48=f48, ex=ex, post=float(mad[w2].max()), wan=wanm)
 def batch(cands):
     res = {}; q = list(cands.items()); live = []
     while q or live:
@@ -60,7 +62,7 @@ def batch(cands):
             live.remove(it); r = metrics(it[0]); res[it[0]] = (it[1], r)
             with open(LOG, "a") as fh:
                 fh.write(f"{it[0]:8s} {keystr(it[1]) or 'base':55s} " + (f"J {r['J']:6.2f} MAD {r['mad']:5.1f} CATrms {r['cat']:5.1f} "
-                         f"f {r['f495']:6.2f} {r['f49']:6.2f} {r['f48']:6.2f} ex {r['ex']:5.0f} post {r['post']:5.1f}" if r else "FAILED") + "\n")
+                         f"f {r['f495']:6.2f} {r['f49']:6.2f} {r['f48']:6.2f} ex {r['ex']:5.0f} post {r['post']:5.1f} wan {r['wan']:5.1f}" if r else "FAILED") + "\n")
     return res
 open(LOG, "a").write(f"# dip_opt {A.tag} on {A.run} {time.ctime()}\n")
 c1 = {"R0": {}}; i = 0
