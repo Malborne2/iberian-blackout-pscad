@@ -1,0 +1,16 @@
+# os_screen s11 on v38gk3ec, base catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1,dsoshed=1,fnet=1,excka=0.1,rt.R2_Badajoz4a=76.443,rt.R3_Badajoz4b=76.82,rt.R4_Badajoz5b1=77.52,rt.R6_Sevilla=77.78,rt.R5_Segovia=77.94,rt.R7_BadajozTS3=78.36,rt.R8_Caceres=78.41,rt.R9_Cadiz=78.68,rt.R10_Malaga=78.846,rt.R11_Cuenca=78.951
+name         post  dpost  wpost dwpost    mad     J   f495    f49    f48  keys
+ref         490.5   +0.0  529.8   +0.0  368.6  6.40  80.09  80.75  82.16  
+ptw5        490.9   +0.4  528.6   -1.2  369.1  6.44  80.09  80.74  82.19  lx.PT-S-WAN=0.5
+bpt5        490.8   +0.3  530.1   +0.3  368.3  6.55  80.09  80.75  82.20  lx.BAD-PT-S=0.5
+cpt5        490.4   -0.1  530.4   +0.6  369.6  6.40  80.09  80.74  82.19  lx.CAC-PT-S=0.5
+gw5         490.5   +0.0  527.9   -1.9  368.5  6.29  80.09  80.74  82.14  lx.GRA-WAN=0.5
+sw7         490.4   -0.1  529.3   -0.5  368.4  6.44  80.09  80.75  82.17  lx.SCE-WAN=0.7
+bw7         490.4   -0.1  529.7   -0.1  368.6  6.35  80.09  80.74  82.16  lx.BAD-WAN=0.7
+pt3         491.3   +0.8  529.7   -0.1  369.1  6.34  80.09  80.75  82.15  lx.PT-S-WAN=0.5,lx.BAD-PT-S=0.5,lx.CAC-PT-S=0.5
+sw4         490.8   +0.3  526.8   -3.0  369.0  6.33  80.09  80.72  82.19  lx.SCE-WAN=0.7,lx.BAD-WAN=0.7,lx.GRA-WAN=0.5,lx.PT-S-WAN=0.5
+all         491.3   +0.8  527.8   -2.0  370.0  6.32  80.09  80.73  82.19  lx.PT-S-WAN=0.5,lx.BAD-PT-S=0.5,lx.CAC-PT-S=0.5,lx.GRA-WAN=0.5,lx.SCE-WAN=0.7,lx.BAD-WAN=0.7
+ptnps       490.2   -0.4  527.5   -2.3  362.7  7.07  80.11  80.79  82.22  lx.PT-N-PT-S=0.5
+cpn         489.6   -0.9  530.4   +0.6  363.3  7.35  80.12  80.81  82.29  lx.CAC-PT-N=0.05
+allpt       488.9   -1.6  525.8   -4.0  358.4  7.84  80.15  80.86  82.32  lx.PT-S-WAN=0.5,lx.BAD-PT-S=0.5,lx.CAC-PT-S=0.5,lx.PT-N-PT-S=0.5,lx.CAC-PT-N=0.05
+# PSCAD record (rec_MAD) max r 81.5-83.5: 482.4 kV

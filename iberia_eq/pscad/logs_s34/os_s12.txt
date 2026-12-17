@@ -1,0 +1,11 @@
+# os_screen s12 on v38gk3ec, base catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1,dsoshed=1,fnet=1,excka=0.1,rt.R2_Badajoz4a=76.443,rt.R3_Badajoz4b=76.82,rt.R4_Badajoz5b1=77.52,rt.R6_Sevilla=77.78,rt.R5_Segovia=77.94,rt.R7_BadajozTS3=78.36,rt.R8_Caceres=78.41,rt.R9_Cadiz=78.68,rt.R10_Malaga=78.846,rt.R11_Cuenca=78.951
+name         post  dpost  wpost dwpost    mad     J   f495    f49    f48  keys
+ref         490.5   +0.0  529.8   +0.0  368.6  6.40  80.09  80.75  82.16  
+sw5         492.1   +1.6  527.4   -2.4  369.7  6.28  80.10  80.74  82.17  lx.PT-S-WAN=0.5,lx.BAD-PT-S=0.5,lx.CAC-PT-S=0.5,lx.GRA-WAN=0.5,lx.SCE-WAN=0.5,lx.BAD-WAN=0.5,lx.GRA-SCE=0.5,lx.BAD-CAC=0.5,lx.CAC-SCE=0.5
+sw3         492.7   +2.2  525.7   -4.1  368.9  6.42  80.11  80.77  82.17  lx.PT-S-WAN=0.3,lx.BAD-PT-S=0.3,lx.CAC-PT-S=0.3,lx.GRA-WAN=0.3,lx.SCE-WAN=0.3,lx.BAD-WAN=0.3,lx.GRA-SCE=0.3,lx.BAD-CAC=0.3,lx.CAC-SCE=0.3
+sw5U        484.9   -5.6  529.2   -0.6  355.7  8.35  80.22  81.01  82.31  lx.PT-S-WAN=0.5,lx.BAD-PT-S=0.5,lx.CAC-PT-S=0.5,lx.GRA-WAN=0.5,lx.SCE-WAN=0.5,lx.BAD-WAN=0.5,lx.GRA-SCE=0.5,lx.BAD-CAC=0.5,lx.CAC-SCE=0.5,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5
+sw5N        493.0   +2.5  527.9   -1.9  393.9  5.39  79.93  80.47  82.22  lx.PT-S-WAN=0.5,lx.BAD-PT-S=0.5,lx.CAC-PT-S=0.5,lx.GRA-WAN=0.5,lx.SCE-WAN=0.5,lx.BAD-WAN=0.5,lx.GRA-SCE=0.5,lx.BAD-CAC=0.5,lx.CAC-SCE=0.5,catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50
+sw5NU       487.0   -3.5  531.3   +1.5  375.8  6.35  80.00  80.69  82.36  lx.PT-S-WAN=0.5,lx.BAD-PT-S=0.5,lx.CAC-PT-S=0.5,lx.GRA-WAN=0.5,lx.SCE-WAN=0.5,lx.BAD-WAN=0.5,lx.GRA-SCE=0.5,lx.BAD-CAC=0.5,lx.CAC-SCE=0.5,catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5
+ptall3      488.9   -1.6  520.1   -9.7  358.5  7.85  80.16  80.87  82.32  lx.PT-S-WAN=0.3,lx.BAD-PT-S=0.3,lx.CAC-PT-S=0.3,lx.PT-N-PT-S=0.3,lx.CYL-PT-N=0.3,lx.NW-PT-N=0.3
+core5       493.4   +2.9  531.4   +1.6  357.8  7.02  80.12  80.80  82.16  lx.CAC-MAD=0.5,lx.CYL-MAD=0.5,lx.MAD-VAL=0.5,lx.SE-VAL=0.5,lx.ARA-MAD=0.5
+# PSCAD record (rec_MAD) max r 81.5-83.5: 482.4 kV

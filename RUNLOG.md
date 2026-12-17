@@ -21186,3 +21186,16 @@ report says its last part is not considered. Target stays the ~456-461 kV platea
 - Dashboard: stale dip_opt rounds (no process, quiet > 30 min) count as finished; 'Clear finished' hid 68 entries.
 
 - Owner override (2026-12-18 00:40): v42u bench_override in best_chain.json ("I think you should override and let it pass"); G42u (after K42u B1, r 54.4 at 00:36) will pass ref_check with the override printed. Screen s11 (SW / Portugal line reactance scalings) running: the SW is electrically weak in the 21-bus equivalent (1 Gvar at WAN = -34 kV; PT-S-WAN 497 km, BAD-PT-S 414 km [inf]; CAC-PT-N 5,647 km placeholder).
+
+### 163. South-west strength refuted; charging consistent; Q(t) identification (2026-12-18 01:30, agent: claude-main)
+- s11 / s12 (calibrated twin): SW / Portugal / core line reactances x0.7 .. x0.3, singly and together: post MAD -1.6 .. +2.9,
+  WAN -9.7 .. +1.6 kV. Transmission strength does not set the overshoot: the island's reactive balance does.
+- Corridor X (reduce_fullnet.py) were fitted to zonal PTDF / transfer reactances (bulk flows), not driving-point stiffness.
+- Line charging: explicit lines 6.2 Gvar + Cint 9.1 Gvar = OSM v2 25,223 circuit-km (zone_km_v2.csv; REE ~22,000 Spain
+  + ~3,000 Portugal): consistent (an earlier comparison with the v1 summary 21,600 was wrong).
+- Sources ([CA] p.38-39, 111-112): 11 thermal units in V control (lowest of 2025), SW only Almaraz + one CCGT at minimum;
+  several units absorbed less than their reference, some generated Q; 22 % of the 850 largest RES plants outside the 0.98
+  band at low output (evacuation-network capacitance).
+- New twin diagnostic hold.<BUS>=kV (holdk gain, holdmax, holdr): ideal reactive source holding the bus; the Q it needs is
+  dumped (holdQ_<BUS>). s13: WAN held at 458 kV from r 80.6 / 81.5, and WAN + MAD. The time shape of the required Q is
+  compared with the event steps (LFDD stages, RES stages, Morocco / France separations).

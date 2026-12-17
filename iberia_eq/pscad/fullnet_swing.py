@@ -202,7 +202,7 @@ AVRK = {660.0: "avrg1", 1045.0: "avrg2", 1692.0: "avrg3", 570.0: "avrg4", 290.0:
 # (rfix: relays whose recorded trip precedes their own logic on the recorded VDF -- forced / report-timed -- keep the recorded time).
 import exc_chain as XC
 EXCP = None; EXCS = {}
-EXK = ("rt.", "at1.", "at2.", "at3.", "kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "uelq.", "stx.", "qsh.", "ka.", "vrmax.", "efdmax.", "pssw.", "pssw2.", "psslo.")   # sec 87: + PSS filter / asymmetric limit
+EXK = ("rt.", "at1.", "at2.", "at3.", "kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "uelq.", "stx.", "qsh.", "hold.", "ka.", "vrmax.", "efdmax.", "pssw.", "pssw2.", "psslo.")   # sec 87: + PSS filter / asymmetric limit
 def isexc(k_): return k_ in ("exc", "exct0", "excka") or k_.startswith(EXK)
 def exc_prep():
     global EXCP
@@ -474,6 +474,11 @@ def sim(var):
         if var.get("hvq") and vmod:                              # HVDC AC voltage support at Santa Llogaia (CAT), 405 kV set-point:
             v_ = abs(vmod["CAT"]); iq = var["hvq"] / SB * min(1.0, max(0.0, (405.0 / 400.0 - v_) / 0.05))   # current, full 5 % below
             inj[idx("CAT")] += 1j * iq * np.exp(1j * np.angle(vmod["CAT"]))
+        for hk_, hv_ in var.items():                               # S34 sec 163: hold.<BUS>=kV ideal reactive source (diagnostic): reactive current
+            if hk_.startswith("hold.") and vmod and S.r[kk] >= var.get("holdr", -1e9):   # holdk x (target - |V|) pu, clip +-holdmax Mvar; the Q it needs is dumped
+                b_ = hk_[5:]; v_ = abs(vmod[b_]); iq = var.get("holdk", 10.0) * (hv_ / 400.0 - v_)
+                iq = max(-var.get("holdmax", 5000.0) / SB, min(var.get("holdmax", 5000.0) / SB, iq)); inj[idx(b_)] += 1j * iq * np.exp(1j * np.angle(vmod[b_]))
+                HOLDQ[b_] = iq * v_ * SB
         if var.get("hvqa") and vmod:                             # S34 sec 158: HVDC Spanish terminal in AC voltage control, absorbing side ([FR] p.102:
             v_ = abs(vmod["CAT"]); vs_ = var.get("hvqv", 405.0) / 400.0   # up to 1,200 Mvar with both links); full absorption 5 % above the set-point [inf]
             iq = -var["hvqa"] / SB * min(1.0, max(0.0, (v_ - vs_) / 0.05)); inj[idx("CAT")] += 1j * iq * np.exp(1j * np.angle(vmod["CAT"]))
@@ -600,6 +605,7 @@ def sim(var):
             DUMP.setdefault("_t", []).append(S.r[kk])
             for nm in DBUS: DUMP.setdefault(nm, []).append(abs(Vb(nm)) * VB)
             DUMP.setdefault("resP", []).append(rp_)
+            for b_ in [k_[5:] for k_ in var if k_.startswith("hold.")]: DUMP.setdefault("holdQ_" + b_, []).append(HOLDQ.get(b_, 0.0))   # Mvar, + = produced
             DUMP.setdefault("tieAC", []).append(0.0 if sep_ else sum(tie(Z, Vb).values()))   # S34 sec 2: AC export Spain -> France [MW] (0 once the ties are open)
             DUMP.setdefault("fIb", []).append(np.nanmedian([w[i_] * 50 for i_ in w if UB[i_] not in CATB + ("CEW", "CEE", "Morocco term")
                                                             and not UB[i_].startswith("PS-")]))   # Iberian median speed [Hz]
@@ -656,7 +662,7 @@ LFPT = [(49.0, 315 / _LPT), (48.8, 293 / _LPT), (48.6, 315 / _LPT), (48.4, 323 /
 import csv as _csv                                               # S34 sec 2: report CE frequency (Fig 1-10 f_CE) for key cerep
 _rows = list(_csv.DictReader(open(os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "targets_fig1-10.csv"), encoding="utf-8")))
 FCE_REP = tuple(np.array(v) for v in zip(*[(float(r_["t_sim_s"]), float(r_["f_CE_Hz"])) for r_ in _rows if r_["f_CE_Hz"] and r_["t_sim_s"]]))
-DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
+HOLDQ = {}; DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
 def _keys_known():                                               # S34 sec 154: a key the model never reads must not pass silently
     import glob as _g, re as _re
     src = "".join(open(f, encoding="utf-8", errors="replace").read() for f in [__file__] + _g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "*.py")) if os.path.basename(f) in ("fullnet_swing.py", "slip_centre_op.py", "exc_chain.py"))
