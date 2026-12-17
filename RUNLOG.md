@@ -20969,3 +20969,14 @@ C:\PSCAD_work\claude-main touched.
 - v42u/v43/v44 G jobs (old script loaded, no aggregate parking) stopped by PID 16:56 (probes at r 55.3); probe folders deleted.
   v41tg deleted, its record kept as v41tgby. Queue jobs_s34c149: P41t/P42u/P43/P44 (granada_probe) + C41z/C42ub/C43b/C44b (stage C).
   All four started 16:57 on cpus 2/4/6/0; verify_case PASS each, 10 aggregates Vt3 1.5 confirmed in each build log.
+
+### 150. Granada instance renumbering; probes exempt from run_guard (2026-12-17, agent: claude-main)
+- P42u refused (correctly): granada_thr VMF r 55 / 57.27 = 1.0658 / 1.0479 while GRA_TS stayed 417-420 kV. Cause: granada_thr took the
+  Granada instance label from the probe build and used it for the B1 record too; PSCAD renumbers module instances per build
+  (v42u build: RES_Plant(1); v42ugp build: RES_Plant(0)). Fix: instance looked up in each record's own build (--work1, default
+  PSCAD_RUNROOT/<b1 minus b1>), and a seam check refuses a VDF jump > 0.004 pu between b1 and b2.
+  Results (fixed tool): v42u 1.0479 -> r 57.314; v43 1.0502 -> r 57.278; v44 1.0466 -> r 57.539; v41t 1.0662 -> r 57.382 (unchanged).
+  P43/P44 had run the old tool with matching instances (same numbers), so their B2 runs stand.
+- run_guard stopped probe v44gpb at r 58.12 ("Granada not tripped"); harmless (record already past r 57.27) but wrong: stages *gpb
+  (Granada parked on purpose) are no longer judged. Guard restarted.
+- Queue jobs_s34c150: P42v (v42ug B2, Vt1 1.0479, verify PASS, 17:15 cpu 4), C42uc stage C.
