@@ -21121,3 +21121,20 @@ use the new PSCAD data to improve the twin.
   EFD follows VR, negative to VRMIN) running.
 - v42u bench FAIL (J, f48) with or without UEL -> its G stage will be refused; stopping K42u B1 was denied by the permission
   check (owner decides). v44 bench PASS (UEL), v43 PASS.
+
+### 158. Overshoot Q budget, twin calibration, HVDC / burst / static-exciter screens, graded stages (2026-12-18 00:30, agent: claude-main)
+- Q budget (s5, plain reactor from r): 5 Gvar from r 81.5 -> post MAD -24.7 / WAN -28.3 kV, dip unchanged; from r 80.6 ->
+  -27.8 / -31.7, dip 12 kV deeper; 10 Gvar from r 80.6 -> -58.8 / -64.2. ~5 kV per Gvar: PSCAD CAR ~494 -> report ~458 needs
+  ~7 Gvar of extra absorption after r 81.
+- Twin calibration on the PSCAD UEL pairs (uel_calib.py, r 81-83): excka 1.0 / 0.5 / 0.3 / 0.15 / 0.1 -> twin MAD change for
+  A -21.4 / -21.4 / -18.1 / -12.8 / -10.9 vs PSCAD -9.8 (WAN -11.1 vs -12.1 at 0.1; rms err ~9 kV). twin_cfg now excka=0.1
+  (agrees with the sec 92 record fit KA_eff ~ 0.1 KA). All benches rerun on this set-up.
+- s7 (old excka): HVDC V-control hvqa 1200 Mvar -3.4 kV (local to CAT); burst hold / half / spread / -0.5 s: -1 .. -6 kV and
+  worse f crossings; s6: static exciters alone ~0 (UEL is the binding limit); with UEL relaxed -41 kV but f breaks.
+  -> the synchronous fleet is pinned at its absorption limit; realistic UEL gain ~-10..-14 kV (PSCAD).
+- Report: 5 shunt reactors closed 12:26:54-12:28:01 (Vitoria, Penaflor, Guadame 3, Guadame 2, Morata; [FR] p.305); the
+  quasi-static Fig 4-99 measurement in south Spain is ~423 kV at r 82.4 (model ~495; Fig 3-7b network max 461).
+  No single sourced mechanism of ~7 Gvar found yet; candidates in hand add up to ~15-20 kV of the ~36 kV gap.
+- Graded stages: new patch_gradestage.py (RES_Plant: master:ratelimit on STGU1-3, params Dr1-3 1/s, default 1e6 = no
+  change; controls only). Applied to a copy of v38gk3e (C:\PSCAD_work\claude-main\tst_grade): compiles, 0.05 s cold run OK,
+  RES_Plant.f carries STGU1R / Dr1-3. Needs a cold chain (storage layout changes).
