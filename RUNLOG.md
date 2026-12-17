@@ -21103,3 +21103,21 @@ owner's instruction (recorded in best_chain.json bench_override; ref_check print
 - Hypothesis (no source yet, twin screen only): the report's flat 456-461 kV plateau looks like a clamp; transformer core
   saturation absorbs steeply above ~1.15 pu. New twin key tsat=<GVA> (tsi i0 0.005, tsn exponent 15; Q = S i0 V^(n+1) at
   the load buses by load P). Screen s4 running. A PSCAD version needs a SOURCES entry (curve, installed GVA) and a cold chain.
+
+### 157. Overshoot: report research, twin calibration, new mechanism screens (2026-12-18 00:00, agent: claude-main)
+Owner: transformer saturation does not explain a 15 % rise; UEL is a small lever; research the report for other mechanisms;
+use the new PSCAD data to improve the twin.
+- Saturation dropped. s4 (tsat) gave non-monotonic, upward changes (oscillation amplitude dominates the max metric).
+- Report facts (notes/Final_Report text): (1) Table 3-1: ~9 GW distribution / demand LFDD + ~3.5 GW pumps shed r 80.6-82.1;
+  (2) Fig 4-84 (SOURCES): DSOs net -1.3 Gvar into the 400 kV grid at 8.5 GW: shedding moves only a few hundred Mvar;
+  (3) line OV protection 1.2 pu / 1 s; the only early OV line trip (Arganda-Loeches 220 kV, 12:33:19.971) was a faulty
+  capacitive VT (p.179) -> no line-trip clamp; (4) South Spain at 12:33 (Fig 4-3, p.216): shunt reactors 4.0 Gvar installed,
+  1.3 connected (manual switching only); RES absorbing 2.3 Gvar (fixed PF); PO 7.4 units ~0.33 Gvar; (5) HVDC Santa Llogaia
+  in AC voltage control, absorbs up to 1.2 Gvar (both links; p.102) - model has Q 0; (6) V/Hz protection 1.1 pu on a hydro
+  unit (p.357, UEL active before its trip): at 1.15 pu / 48 Hz the island is at V/Hz ~1.2.
+- Twin lever-response calibration (uel_calib.py, PSCAD pairs v38guA / v38guT vs v38gk3ec): twin -25 / -16.5 kV vs PSCAD
+  -12 / -7 (post MAD max). excka sweep k05 / k03 running.
+- Q-budget probe s5 (plain reactor tsat GVar from r 80.6, keys tsn=1 tsi=1 tsr) and static-exciter lever stx.<grp> (s6;
+  EFD follows VR, negative to VRMIN) running.
+- v42u bench FAIL (J, f48) with or without UEL -> its G stage will be refused; stopping K42u B1 was denied by the permission
+  check (owner decides). v44 bench PASS (UEL), v43 PASS.

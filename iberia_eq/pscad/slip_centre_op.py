@@ -297,7 +297,8 @@ def state(var, B=None, kk=None, skip=(), vload=None):
         if ld["name"] == "HVDC to FR": p, q = ld.p_mw * (v / v0) ** 2, 0.0   # (old model; lf2 = the built law: constant P)
         Ya[idx(b), idx(b)] += (p - 1j * q) / SB / v ** 2
     if var.get("qcat"): Ya[idx("CAT"), idx("CAT")] += 1j * var["qcat"] / SB
-    if var.get("tsat"):                                         # S34 sec 156 [hyp]: aggregate transformer magnetising absorption (core saturation),
+    if var.get("tsat") and x >= var.get("tsr", -1e9):            # tsr: acts from report time r (S34 sec 157: Q-budget probe with tsn=1, tsi=1: a plain reactor of tsat GVar)
+    #  S34 sec 156 [hyp]: aggregate transformer magnetising absorption (core saturation),
         if not hasattr(state, "_tsw"):                         # tsat GVA of transformers spread over the Iberian load buses by load P;
             ps = {}                                            # Q = S i0 V^(n+1) (tsi i0 default 0.005 pu, tsn n default 15)
             for _, ld_ in net.load.iterrows():
