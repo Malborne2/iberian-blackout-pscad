@@ -21005,3 +21005,8 @@ v42ug B2 (P42v) ended exit 0 at 18:58 (103 min): Granada r 57.32 (probe predicte
 - Like-for-like chains queued (jobs_s34c152): K = make_stagec --from b1 with the stage-C spec (v42uk/v43k/v44k), G =
   granada_probe (new --agg-log, --tag; named relays and aggregates parked to r 76), H = stage C k3f -> fixed
   relay_report_thr -> approach_b_next -> k3e. Running C42uc/C43b/C44b (old method) left to finish for comparison.
+- C43b / C44b exit 0 at 20:21 (old method: plain-build B, Kpf step at r 76). lacereal_gap:
+  v44k3ec pre-dip 427.1 (report 442.3), dip min 408.1, depth 19.0 (report 22.5); v43k3ec depth 0.3 (R2 late, as v41t);
+  v38gk3ec pre-dip 433.1, depth 63.1. v44 figure figs/overlay_v44k3ec_z.png: Carmona falls to 425 kV at r 78 (report rises
+  to 442), France swing -1.2 GW (report -3.5), overvoltage to ~500 kV after r 81, f 0.4 s late. Not a best-run candidate;
+  the like-for-like chain v44k (jobs_s34c152) removes the r 76 reactive step.
