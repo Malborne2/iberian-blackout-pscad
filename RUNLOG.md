@@ -20912,3 +20912,8 @@ C:\PSCAD_work\claude-main touched.
 - Remaining at the v44 point: f49.5 / f49 0.34 / 0.21 s early. Fig 3-7a: the imbalance builds over r 76-80, the model's
   stage-2 aggregate burst is one 4.6 GW step at r 80.09 -> o20 (`run_o20.sh`): burst timing (bspread / bshift / boff / bfrz),
   emof, on v44 + cegov 15. PSCAD form: make_stagec t2z (per-zone stage-2 delays), active only after r 76.
+- o20 (v44 + cegov 15, base J 5.94, MAD 403.8, f 79.90 / 80.41 / 81.98): burst timing trades dip against frequency.
+  bfrz 80.0 J 5.71 (MAD 402.9, CAT 26.2, f48 82.07); burst 0.2 s later (bshift / boff -0.2) f 80.12 / 80.63 (report 80.24 /
+  80.62) but MAD 383.1, CAT 68; 0.1 s earlier MAD 410.5, CAT 18.0, f 79.80. The 49.5 Hz crossing (79.90) precedes the burst
+  (80.09): the r 76-80 decline is too fast before the burst. No lever fixes dip and frequency together; next decision waits
+  for PSCAD v43 / v44 (does the twin's v44 prediction carry?).
