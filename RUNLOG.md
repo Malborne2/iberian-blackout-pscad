@@ -20987,3 +20987,5 @@ probe path predicted r 57.38), no other trip to r 75.9. The parked named relays 
 Stage C C41z started on ok:P41t.
 
 v43g B2 (P43) ended exit 0 at 18:56 (119 min): Granada r 57.28 (probe predicted 57.28), no other trip to r 76.0. C43b next on ok:P43.
+
+v42ug B2 (P42v) ended exit 0 at 18:58 (103 min): Granada r 57.32 (probe predicted 57.31), no other trip to r 76.0. C42uc next.
