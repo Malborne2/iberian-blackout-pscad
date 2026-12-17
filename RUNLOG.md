@@ -21157,3 +21157,15 @@ report says its last part is not considered. Target stays the ~456-461 kV platea
 - s9 (calibrated twin, excka 0.1): v42 network post 0 / dip +24; VRMAX 9 post +26.7 (f48 -0.4 s); KA.C 1.25 +15.2; UEL A
   -6.7 (dip -14); n42 + VRMAX 9 + KA +41. The v43 / v44 exciter levers raise the overshoot; their benches now FAIL (J 10.3 /
   10.9 vs 7.97; post 520 vs 480), so ref_check will refuse G43 / G44. v42 network + UEL is the consistent combination.
+
+### 161. Owner follow-ups: v42 + UEL chain, reactors, burst timing, dashboard (2026-12-18 01:00, agent: claude-main)
+- Reactors: the earlier problem (S32 sec 22-27, claude-mac) was the DSO-shunt shedding via varrlc (not bit-identical; B1
+  drifted +5-8.5 kV); replaced by the DSQa = -Qdso x M_ES form, which is in the current builds. Shunt reactors as a lever only
+  by switching in (manual in Spain; Portugal has UV trips on reactors, the wrong direction).
+- Burst timing: patch_gradestage.py (sec 158) compiled and run; build_rt --gradestage added (patch after linex). Dr1-3 set at
+  stage C (LIVE check by snap_gate at the first build). Twin proxies (bspread / boff) gave -1..-6 kV on the overshoot and
+  later f crossings; the ramp is for dip / frequency fidelity, not the overshoot.
+- Dashboard (run_dashboard.py): twin job count includes fullnet_swing; os_screen rounds (running from the process list,
+  finished from logs_s34/os_<tag>.txt) listed with the best post / SW change; restarted both servers (8766 local, 8765).
+- v42-network + UEL chain: the running v42uk chain already carries UEL A at stage C; its gate decision waits for the
+  calibrated v42u bench. s10 screens the south-west sources (SW units' UEL, SW RES stages kept, filter residue).
