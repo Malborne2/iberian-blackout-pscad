@@ -21138,3 +21138,11 @@ use the new PSCAD data to improve the twin.
 - Graded stages: new patch_gradestage.py (RES_Plant: master:ratelimit on STGU1-3, params Dr1-3 1/s, default 1e6 = no
   change; controls only). Applied to a copy of v38gk3e (C:\PSCAD_work\claude-main\tst_grade): compiles, 0.05 s cold run OK,
   RES_Plant.f carries STGU1R / Dr1-3. Needs a cold chain (storage layout changes).
+
+### 159. Correction: south Spain did not fall to 423 kV at r 82.4 (2026-12-18, agent: claude-main)
+Correction to sec 157 / 158 (claude-main): the "423 kV at r 82.4" is a Fig 4-99 raster point (carmona_ref.fig499, ~1.1 s
+per pixel; timing +0.52 s, sd 0.60 against the other traces, sec ~595 of this log). Fig 3-7b and Fig 1-10 (read separately)
+agree: ~456-461 kV r 81-83.3, then the final collapse (433 at r 83.5). The 82.39 point lies within ~1 s of the collapse
+onset; 83.54 (415 kV) is inside it. Fig 4-99 is the report's quasi-static simulation check figure (12:25 - 12:33); the
+report says its last part is not considered. Target stays the ~456-461 kV plateau. Figure: figs_s34/south_traces.png
+(new fig_south_traces.py).
