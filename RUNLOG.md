@@ -20985,3 +20985,5 @@ C:\PSCAD_work\claude-main touched.
 P41t (jobs_s34c149) ended exit 0 at 18:40 (103 min). Record `v2_runs/v41tgb`. run_guard: Granada tripped at r 57.26 (report 57.27;
 probe path predicted r 57.38), no other trip to r 75.9. The parked named relays (Vt1 1.2) and aggregates (1.5) held through B2.
 Stage C C41z started on ok:P41t.
+
+v43g B2 (P43) ended exit 0 at 18:56 (119 min): Granada r 57.28 (probe predicted 57.28), no other trip to r 76.0. C43b next on ok:P43.
