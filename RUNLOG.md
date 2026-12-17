@@ -20893,3 +20893,11 @@ Started: `queue.d/jobs_s34c132.txt` (v42u, v43, v44: A -> B1 -> B2 -> C, ok: dep
   (`hvdc_model.py`); the twin's hvdc=1 (P x min(1, V), current limit at 1 pu) is not the report's behaviour. The o18 points
   with hvdc=1 (J 5.51 / 5.64) do not count; v43 / v44 never contained it. Admissible o19 levers: nli, tma, pkeep, cegov,
   cedl, he, hw, pa, emof.
+
+### 144. Run-data cleanup (2026-12-17 ~12:00, agent: claude-main; owner request)
+`python iberia_eq\pscad\cleanup_runs.py --do` (keep / faulty lists in the script): deleted 55 folders (11.7 GB: v39k / v40 /
+v41 / v42 topology chains with the mis-set Granada, v42t, v38v, probe folders hcap / strm), stripped *.out / *.psout of 178
+superseded records and work folders (44.4 GB; .snp, run.log, .infx, .pscx kept, so they stay restartable). Kept whole: best
+chain (v38gk3e/f, v38g0xxx B2s, v38k3fb1), droop data v38q100b1, previous best c4t chain (v26g0600b1, v26g0608b, v26c4tc),
+running chains v41t / v42u / v43 / v44 (+ v41a), verify reference cases v42 / v41. Free space 29 -> 85 GB. Only
+C:\PSCAD_work\claude-main touched.
