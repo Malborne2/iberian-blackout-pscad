@@ -117,7 +117,7 @@ def kiqs(P, t, kiq=None):                                        # t = PSCAD tim
     return k * (1 + P["Krt1"] * min(1.0, max(0.0, P["IRmp"] * (t - P["Trt"]))))
 
 
-def uels(P, q, kuel=None): return (P["Kuel"] if kuel is None else kuel) * min(10.0, max(0.0, P["Uelq"] - q))
+def uels(P, q, kuel=None, uelq=None): return (P["Kuel"] if kuel is None else kuel) * min(10.0, max(0.0, (P["Uelq"] if uelq is None else uelq) - q))   # S34 sec 154: uelq lever (UEL Q floor, pu)
 
 
 def vc_of(P, v, p, q):                                           # AC1C load compensation, RC 0: |V + j XC I|, I = (P - jQ) / V
@@ -170,7 +170,7 @@ class DevUnit:
     def __init__(s, P, S, t, k0, var, tlev):
         s.P, s.S, s.t, s.k0, s.tlev = P, S, t, k0, tlev; p0 = P["P0"]
         s.kiq = lever(var, "kiq", p0); s.pssk = lever(var, "pssk", p0); s.pssl = lever(var, "pssl", p0, 0.1)
-        s.pssb = lever(var, "pssb", p0); s.qfz = lever(var, "qfz", p0); s.kuel = lever(var, "kuel", p0)
+        s.pssb = lever(var, "pssb", p0); s.qfz = lever(var, "qfz", p0); s.kuel = lever(var, "kuel", p0); s.uelq = lever(var, "uelq", p0)
         s.kam = lever(var, "ka", p0, 1.0); s.vrmax = lever(var, "vrmax", p0, AC1C["VRMAX"]); s.efdmax = lever(var, "efdmax", p0)
         s.kfit = var.get("excka", 1.0)                           # S34c sec 92: AVR deviation gain x excka (record fit: KA_eff ~ 0.1 KA)
         s.dvri = S["dvri"][k0 - 1]; s.ps2d = PSS(dict(P, PSSK=1.0), lim=1e9); s.ps2d.init(1.0)
@@ -196,7 +196,7 @@ class DevUnit:
         K = s.pssk if (on and s.pssk is not None) else P["PSSK"]; L = s.pssl if on else 0.1
         Llo = s.psslo if (on and s.psslo is not None) else L
         vss = 0.0 if (on and s.pssb is not None and v_mod < s.pssb) else min(L, max(-Llo, K * ps2))
-        ue = uels(P, S["qout"][k] + dq, (s.kuel * P["Kuel"]) if (on and s.kuel is not None) else None)
+        ue = uels(P, S["qout"][k] + dq, (s.kuel * P["Kuel"]) if (on and s.kuel is not None) else None, s.uelq if on else None)
         dref = (s.dvri + vss + ue) - (S["dvri"][k] + S["vss"][k] + S["uels"][k])
         # (2) AC1C deviation: VR = VR_rec (x KA ratio) + KA lag(lead-lag(dref - dVC - dVF)), clipped on the absolute value
         vfe_r, ve_r, ifd_r = S["vfe"][k], S["ve"][k], S["ifd"][k]

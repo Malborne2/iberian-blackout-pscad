@@ -26,7 +26,7 @@ LOG = os.path.join("logs_s34", f"opt_{A.tag}.txt"); env = dict(os.environ, EXC_R
 def keystr(d): return ",".join(f"{k}={v:g}" for k, v in d.items())
 def launch(name, d):
     var = f"{name}:{BASE},{CL},{RT}" + ("," + keystr(d) if d else "")
-    return subprocess.Popen([sys.executable, "fullnet_swing.py", A.run, "--from", "76.1", "--to", "83.0", "--quiet", "--var", var],
+    return subprocess.Popen([sys.executable, "fullnet_swing.py", A.run, "--from", "76.1", "--to", "84.0", "--quiet", "--var", var],
                             stdout=open(os.path.join("logs_s34", f"opt_{A.tag}_{name}.log"), "w"), stderr=subprocess.STDOUT,
                             env=dict(env, FULLNET_DUMP=f"dumps/opt_{A.tag}"))
 import csv
@@ -45,7 +45,8 @@ def metrics(name):
     w = (t >= 79.0) & (t <= 81.4); ex = float(np.sqrt(np.mean((d["mod_tieAC"][w] - np.interp(t[w], XT, XV)) ** 2)))
     J = (max(0, 420 - mad[m].min()) / 20 + rms / 50 + sum(abs(a - b) / s for a, b, s in ((f495, 80.24, .2), (f49, 80.62, .2), (f48, 82.04, .3))
          if not np.isnan(a)) + 3 * sum(np.isnan(a) for a in (f495, f49, f48)) + ex / 1500)
-    return dict(J=J, mad=float(mad[m].min()), cat=rms, f495=f495, f49=f49, f48=f48, ex=ex)
+    w2 = (t >= 81.5) & (t <= 83.5)                               # S34 sec 154: post-81 overshoot (MAD max), logged for the overshoot work
+    return dict(J=J, mad=float(mad[m].min()), cat=rms, f495=f495, f49=f49, f48=f48, ex=ex, post=float(mad[w2].max()))
 def batch(cands):
     res = {}; q = list(cands.items()); live = []
     while q or live:
@@ -55,7 +56,7 @@ def batch(cands):
             live.remove(it); r = metrics(it[0]); res[it[0]] = (it[1], r)
             with open(LOG, "a") as fh:
                 fh.write(f"{it[0]:8s} {keystr(it[1]) or 'base':55s} " + (f"J {r['J']:6.2f} MAD {r['mad']:5.1f} CATrms {r['cat']:5.1f} "
-                         f"f {r['f495']:6.2f} {r['f49']:6.2f} {r['f48']:6.2f} ex {r['ex']:5.0f}" if r else "FAILED") + "\n")
+                         f"f {r['f495']:6.2f} {r['f49']:6.2f} {r['f48']:6.2f} ex {r['ex']:5.0f} post {r['post']:5.1f}" if r else "FAILED") + "\n")
     return res
 open(LOG, "a").write(f"# dip_opt {A.tag} on {A.run} {time.ctime()}\n")
 c1 = {"R0": {}}; i = 0

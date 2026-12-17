@@ -21059,3 +21059,11 @@ iterate offline; also close the open tool gaps.
   r 82.5 474/476, 512/505; r 83.0 464/459, 505/496 -> usable for lever changes (deltas).
 - Lever screen os_screen.py s1 (logs_s34/os_s1.txt): UEL gain, tripped-RES filters, burst size, embedded AVR, KA, VRMAX,
   PSS, Q-hold, constant-Z loads, CAT shunt sensitivity.
+- s1 (twin dsoshed + fnet, ref post MAD 490.7 / WAN 530.0; PSCAD record MAD max r 81.5-83.5 482.4): UEL gain 0 -32.1 / -24.8 kV
+  (dip deeper 369 -> 358, f crossings +0.2-0.4 s); UEL gain 0.5 -9.2; rres=0 -2.4; burst 50 % -1.1; Q-hold off -1.2; CAT
+  -500 Mvar -1.5; embedded AVR +2..+4; VRMAX 9 +8.8; PSS off +16; KA 1.5 unstable (+43). ldz=1 had no effect (key not read
+  with lf2 loads: the key validator accepts it because the name occurs in the sources; noted).
+- UEL floor origin: -0.45 pu is sourced for Almaraz II only (CSN [EXT-5], -500 Mvar of 1,111 MVA); all other units [inf].
+  New twin key uelq.<P0|group> (exc_chain.uels floor); make_stagec already has uel=P0:Uelq:Kuel (stage-C restart test).
+- Launched s2 (UEL floors by group, Almaraz kept -0.45; gains; combinations) and dip round o19 (dip_opt on the new twin,
+  network + control levers, post metric logged, window to r 84).
