@@ -21146,3 +21146,14 @@ agree: ~456-461 kV r 81-83.3, then the final collapse (433 at r 83.5). The 82.39
 onset; 83.54 (415 kV) is inside it. Fig 4-99 is the report's quasi-static simulation check figure (12:25 - 12:33); the
 report says its last part is not considered. Target stays the ~456-461 kV plateau. Figure: figs_s34/south_traces.png
 (new fig_south_traces.py).
+
+### 160. Where the missing absorption must be; v43/v44 levers on the calibrated twin (2026-12-18 00:40, agent: claude-main)
+- New twin key qsh.<BUS>=Mvar (negative absorbs) from r qshr. s8 (1 Gvar from r 81, calibrated twin): WAN -14.9 MAD / -33.6
+  WAN kV; BAD -15.1 / -20.4; SCE -15.3 / -19.6; MAD -23.9 / -8.1; CAT -5.9 / -2.8; PT-S -8.9 / -9.5. -> the SW overshoot
+  (~35 kV) needs only ~1-1.2 Gvar more absorption in the south-west after r 81; Madrid ~1-2 Gvar local. figs_s34/os_s8.png.
+- Inventory: loads Q 0.20 P (q0 [inf]), Cint 9.1 Gvar (intra-zone line km x C), Qdso 7.5 Gvar fitted slack, reactors 2.6 Gvar
+  (south 800 Mvar = Fig 4-2 1,300 for S+C+E incl. MAD / VAL: matched). Degenerate splits checked: load Q vs Qdso goes the
+  wrong way (report Q exponents 2.9-6 < model V^6); reactors vs Qdso ~1-2 Gvar max; LFDD amount ~0.1 Gvar per GW shed.
+- s9 (calibrated twin, excka 0.1): v42 network post 0 / dip +24; VRMAX 9 post +26.7 (f48 -0.4 s); KA.C 1.25 +15.2; UEL A
+  -6.7 (dip -14); n42 + VRMAX 9 + KA +41. The v43 / v44 exciter levers raise the overshoot; their benches now FAIL (J 10.3 /
+  10.9 vs 7.97; post 520 vs 480), so ref_check will refuse G43 / G44. v42 network + UEL is the consistent combination.
