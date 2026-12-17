@@ -20957,3 +20957,15 @@ C:\PSCAD_work\claude-main touched.
   trip times are kept; their thresholds move up with the build's voltage level. Granada stays exact (1.0662).
 - Queue jobs_s34c148: P41c (v41tg B2, verify PASS, started 15:42, solver moved to logical 2), C41y stage C (ok:P41c).
   v42u/v43/v44 G steps use the same parking automatically.
+
+### 149. Zone aggregates parked in B2 too (2026-12-17, agent: claude-main)
+- P41c (v41tg B2, Granada 1.0662, named RES parked): Granada r 57.26, no named trip; run_guard stopped it at 16:55:23:
+  T_A3_CAC (Caceres zone aggregate, stage 1 at pre 411.6 + 28.5 = 440.1 kV) at r 70.09. The guard now watches reruns (sec 148 fix works).
+  The v41 path is 8-15 kV above v38 in B2, so the B2 levels (tuned on v38) trip before r 76; the report has no trip r 57.27-76.
+- granada_probe.py: zone aggregates (10 Sbase from build_<base>.log 'aggregate Sbase X at ZONE') parked at Vt1-3 1.5 in probe and B2
+  (default; --no-park-agg keeps them). Stage C sets them from r 76 (make_stagec agg1-3 over the build's own pre values), as before.
+  Caveat for the analysis: these B2 paths reach CAC > 440 kV before r 76; compare the B2 zone voltages to the report before trusting
+  stage C (south too high = the central-rise vs south trade-off, sec 13x droop LF).
+- v42u/v43/v44 G jobs (old script loaded, no aggregate parking) stopped by PID 16:56 (probes at r 55.3); probe folders deleted.
+  v41tg deleted, its record kept as v41tgby. Queue jobs_s34c149: P41t/P42u/P43/P44 (granada_probe) + C41z/C42ub/C43b/C44b (stage C).
+  All four started 16:57 on cpus 2/4/6/0; verify_case PASS each, 10 aggregates Vt3 1.5 confirmed in each build log.
