@@ -20716,3 +20716,12 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
   v38gk3ec stays best. Topology line closed unless a new reason appears.
 - Notification gap: no Monitor was armed after the session context was compacted; queue runners were started outside
   this session's tool calls, so their ends raise no task notification. Re-armed (run_notify).
+
+### 132. Why run_guard did not stop v39k-v42; notification waiter (2026-12-17, agent: claude-main)
+- run_guard.log ends 2026-12-15 08:11:19 (it stopped v38vb1, Granada r 48.08). No exit line: the process died with the session
+  shell that started it and was never restarted. The session-start check covered queue_runner and affinity_guard only.
+  All v39k-v42 B stages (Granada r 41-51) ran unguarded; with the guard they would have stopped in B1/B2 (~r 42-52), saving
+  the B2 / stage-C hours.
+- Fix: `start_queue_watch.sh` now also starts run_guard (detached, once); restarted now (07:53:15). Memory check list updated.
+  Not yet verified on a live stage under the watch runner.
+- Notifications: `iberia_eq/pscad/wait_event.sh` (one-shot waiter, background task, no 30-min expiry) replaces the Monitor.
