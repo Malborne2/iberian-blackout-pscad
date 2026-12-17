@@ -186,6 +186,14 @@ tick();setInterval(tick,5000);
 
 def opts(filtered=True):                                          # S34c sec 110: offline dip optimizers (dip_opt.py logs)
     out = []
+    live = set()                                                 # S34 sec 162: tags with a running dip_opt (others quiet > 30 min = stale, clearable)
+    try:
+        import psutil
+        for pr in psutil.process_iter(["cmdline"]):
+            cl = pr.info["cmdline"] or []
+            for k, c in enumerate(cl):
+                if "dip_opt.py" in c and k + 1 < len(cl): live.add(cl[k + 1])
+    except Exception: pass
     for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs_s34", "opt_*.txt"))):
         tag = os.path.basename(f)[4:-4]
         if "_" in tag: continue
@@ -199,7 +207,7 @@ def opts(filtered=True):                                          # S34c sec 110
         best = min(res, key=J) if res else ""
         base = next((l for l in rows if l.startswith("R0 ")), "")
         out.append(dict(tag=tag, done=len(rows), failed=sum("FAILED" in l for l in rows), stage=2 if any(l.startswith("# stage 1 done") for l in L) else 1,
-                        finished=any(l.startswith("# TOP") for l in L), baseJ=J(base) if base else None, bestJ=J(best) if best else None,
+                        finished=any(l.startswith("# TOP") for l in L) or (tag not in live and time.time() - os.path.getmtime(f) > 1800), baseJ=J(base) if base else None, bestJ=J(best) if best else None,
                         best=" ".join(best.split()[:2])[:90] if best else "", bestmad=(best.split(" MAD ")[1].split()[0] if " MAD " in best else ""),
                         age=round(time.time() - os.path.getmtime(f)), mtime=os.path.getmtime(f)))
     try:                                                         # S34 sec 160 (owner): twin overshoot screens (os_screen.py) and benches
@@ -215,7 +223,7 @@ def opts(filtered=True):                                          # S34c sec 110
                            and open(f, encoding="utf-8", errors="replace").readline().startswith("# os_screen")}
         for tag in sorted(tags):
             f = os.path.join(D, f"os_{tag}.txt")
-            if filtered and os.path.exists(f) and hidden().get("opt:os" + tag) == os.path.getmtime(f): continue
+            if filtered and os.path.exists(f) and hidden().get("opt:os:" + tag) == os.path.getmtime(f): continue
             rows = []
             if os.path.exists(f):
                 for l in open(f, encoding="utf-8", errors="replace"):

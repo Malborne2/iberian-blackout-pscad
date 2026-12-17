@@ -136,6 +136,22 @@
     "SyncUnit.Kuel"
    ],
    "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5"
+  },
+  "v45": {
+   "allow": [
+    "RES_Plant.Dr1",
+    "RES_Plant.Dr2",
+    "RES_Plant.Dr3",
+    "datalabel.Name",
+    "new:datalabel",
+    "new:import",
+    "new:ratelimit",
+    "SyncUnit.Uelq",
+    "SyncUnit.Kuel",
+    "RES_Plant.Tforce"
+   ],
+   "twin": "",
+   "_note": "sec 161: v38 network + graded RES stages (patch_gradestage); Dr1-3 / UEL set at stage C. Twin keys empty: identical to the best run until Dr is set (bench = best); named relays emergent where approach B trips within 0.1 s of the report (Tforce freed), forced fallback otherwise (sec 161)"
   }
  },
  "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",
