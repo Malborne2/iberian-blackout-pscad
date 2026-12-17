@@ -20801,3 +20801,13 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
 - Retune rule for any build: threshold = GRA_TS(B1, r 1) + margin, margin = 18.5 kV x (rise rate of the build / v38's),
   the rise rate taken from the first ~20 s of B1 (or the LF ratio for levers it represents). A short B1 probe gives r 1 level
   and rate before the long chain. Base check: v38 margin 18.5 -> r 57.3.
+
+### 137. v42t chain started: v42 network with Granada retuned (2026-12-17 08:51, agent: claude-main)
+- Second mis-setting found: the G stages of c112-c125 set Granada `Vt1=1.0300` (412.0 kV, the v38 value) for every build;
+  the v39k-v42 GRA_TS levels are above it at r 55, so all gb runs tripped Granada at r 55.00 (run_guard --test, sec 133).
+- `granada_vt1.py <b1 run>`: Vt1 from the B1's GRA_TS trajectory (linear fit, last 8 s) for r 57.27, bias -0.6 kV from the
+  v38 check (v38k3fb1 -> 1.0316 vs tuned 1.0300 without bias).
+- `queue.d/jobs_s34c128.txt`: B42t (build_rt as B42, --name v42t, --granada-dv 30 = parked in B1), G42t (granada_vt1 ->
+  stage_variant v42tg), C42t (stage C two-step, spec stagec_v42t.txt). Started 08:50:59 on cpu 0. Pre-flight: twin o15 base
+  (v42 network on v38gk3ec, relays at report times) MAD min ~390 vs 369.5; no test-only options; disk 32 GB.
+- v40 / v41 not rerun: their tie scaling is not physical (sec 115).
