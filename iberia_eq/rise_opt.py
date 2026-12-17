@@ -9,8 +9,9 @@ import argparse, json, os, random, sys
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--target", type=float, default=4.0); ap.add_argument("--w", type=float, default=4.0)
-ap.add_argument("--n", type=int, default=300); ap.add_argument("--par", type=int, default=6); ap.add_argument("--seed", type=int, default=1)
+ap.add_argument("--n", type=int, default=300); ap.add_argument("--par", type=int, default=6); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--tag", default="")
 A = ap.parse_known_args()[0]
+SOUTH = ("GRA-TS", "BAD-TS", "WAN", "CAC", "GRA")
 RELAY = ("GRA-TS", "GRA", "BAD-TS", "WAN", "CYL", "CAC"); UNITS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "M1", "M2")
 D0 = {k: min(max(v, 0.0), 0.06) for k, v in json.load(open(os.path.join(HERE, "droop_v38k3fb1.json"))).items() if v == v}
 def ev(lev):
@@ -18,8 +19,8 @@ def ev(lev):
     import rise_droop_lf as L
     DU = dict(D0)
     for u in UNITS:
-        if f"d.{u}" in lev: DU[u] = D0.get(u, 0.0) * lev[f"d.{u}"]
-    sh = {"MAD": lev["sh.MAD"]} if lev.get("sh.MAD") else None
+        if f"d.{u}" in lev: DU[u] = D0.get(u, 0.0) * lev[f"d.{u}"] if lev[f"d.{u}"] < 5 else 0.05   # >= 5: Q-hold (D 0.05 ~ q100 measured)
+    sh = {k[3:]: v for k, v in lev.items() if k.startswith("sh.") and v} or None
     try: r = L.run(0.0, [], DU, sh); r0 = L.run(0.0, [], DU, sh, event=False)
     except Exception: return lev, None
     return lev, (r, r0)
@@ -29,15 +30,16 @@ def J(rr, base):
     return (d["MAD"] - A.target) ** 2 + d0["MAD"] ** 2 + A.w * sum(d[b] ** 2 + d0[b] ** 2 for b in RELAY), {**d, **{b + "0": v for b, v in d0.items()}}
 def rnd(rng):
     lev = {}
-    for u in rng.sample(UNITS, rng.randint(1, 3)): lev[f"d.{u}"] = rng.choice([0.0, 0.5, 2.0, 3.0])
-    if rng.random() < 0.6: lev["sh.MAD"] = rng.choice([-300, -200, -100, 100, 200])   # pandapower: q_mvar < 0 = capacitive
+    for u in rng.sample(UNITS, rng.randint(0, 3)): lev[f"d.{u}"] = rng.choice([0.0, 0.5, 3.0, 9.0])
+    lev["sh.MAD"] = rng.choice([0, -100, -200, -300, -400])                           # pandapower: q_mvar < 0 = capacitive
+    for b in rng.sample(SOUTH, rng.randint(1, 3)): lev[f"sh.{b}"] = rng.choice([50, 100, 200, 300])   # reactors in the south
     return lev
 if __name__ == "__main__":
     os.chdir(HERE); sys.path.insert(0, HERE); rng = random.Random(A.seed)
-    log = open(os.path.join(HERE, "pscad", "logs_s34", "rise_opt.txt"), "w", buffering=1)
+    log = open(os.path.join(HERE, "pscad", "logs_s34", f"rise_opt{A.tag}.txt"), "w", buffering=1)
     _, base = ev({}); log.write(f"# rise_opt target dMAD {A.target} w {A.w}\nbase r54 " + json.dumps({b: round(float(v), 2) for b, v in base[0].items()}) + "\n")
     pts = [rnd(rng) for _ in range(A.n)]
-    single = [{f"d.{u}": f} for u in UNITS for f in (0.0, 0.5, 2.0, 3.0)] + [{"sh.MAD": q} for q in (-300, -200, -100, 100, 200)]
+    single = [{f"d.{u}": 9.0} for u in UNITS] + [{f"sh.{b}": 100} for b in SOUTH + ("MAD", "VAL", "CYL")] + [{"sh.MAD": -100}]
     res = []
     with Pool(A.par) as P:
         for lev, r in P.imap_unordered(ev, single + pts):
