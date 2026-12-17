@@ -195,7 +195,9 @@ while True:
         if j["state"] != "wait" or not ready(j) or time.time() < j.get("nb", 0): continue
         if j["slot"]:
             if free <= 0: continue
-            used = cpus_in_use(); cpu = next((c for c in cpus if c not in busy and c not in used), None)
+            used = cpus_in_use()                                 # S34 sec 155: a booking counts only during the build (10 min); then the solver's real
+            hold = {c for c, k in busy.items() if k in J and time.time() - J[k].get("t0", 0) < 600}   # affinity decides (affinity_guard moves solvers)
+            cpu = next((c for c in cpus if c not in hold and c not in used), None)
             if cpu is None: continue
             if v2exe() + young_all() >= A.slots: continue       # re-check just before the start (other queues)
             busy[cpu] = j["key"]; j["cpu"] = cpu; free -= 1; cmd = j["cmd"].replace("{cpu}", cpu)

@@ -1,0 +1,5 @@
+# sec 155 (owner): UEL floor test, stage C from the r 76 snapshots of v38 (v38g0300b) and v42u (v42ugb); T = thermal -0.8 (Almaraz -0.45), A = all -0.8 + gain 1
+UguTk | 1 | - | python iberia_eq/pscad/make_stagec.py --base v38g0300 --pre-from v38 --cpus {cpu} --spec iberia_eq/pscad/stagec_v38gu.txt --only v38guTk3e
+UguAk | 1 | - | python iberia_eq/pscad/make_stagec.py --base v38g0300 --pre-from v38 --cpus {cpu} --spec iberia_eq/pscad/stagec_v38gu.txt --only v38guAk3e
+UuguTk | 1 | - | python iberia_eq/pscad/make_stagec.py --base v42ug --pre-from v42u --cpus {cpu} --spec iberia_eq/pscad/stagec_v42ugu.txt --only v42uguTk3e
+UuguAk | 1 | - | python iberia_eq/pscad/make_stagec.py --base v42ug --pre-from v42u --cpus {cpu} --spec iberia_eq/pscad/stagec_v42ugu.txt --only v42uguAk3e

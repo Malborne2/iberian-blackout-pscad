@@ -9,6 +9,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
   alpha=a           load P voltage exponent of the zone loads (patch_alpha.py, base 0.8; S34c sec 58), apply from b1 (r 0)
   unlate=s@r0       unnamed Table 3-1 losses at r >= r0 with uscale s (patch_unscale.py; S34b sec 42)
+  tforce=Sbase:r,.. named plants forced at report time r, relay threshold kept (sec 155, as v38gk3e)
   rforce=Sbase:r,.. named plants forced at report time r (Tforce, relay parked; S34 sec 25)
   graf=r            Granada forced at report time r (Tforce 12 + r, relay parked; S34 sec 14). Use instead of gra
   rtt=Sbase:s,..    named-relay stage-1 delays (S32 sec 17, relay_offline_thr.py --delay)
@@ -84,6 +85,9 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         sets.append(f"PATCH|patch_alpha.py|--alpha {float(P['alpha']):g}")
     if "unlate" in P:                                           # S34b sec 42: unnamed Table 3-1 losses at r >= r0, uscale (patch_unscale.py)
         sc_, r0_ = P["unlate"].split("@"); sets.append(f"PATCH|patch_unscale.py|--uscale {float(sc_):g} --from {float(r0_):g}")
+    if "tforce" in P:                                           # S34 sec 155: forced trip time only (relay threshold kept), as v38gk3e carries
+        for sv in P["tforce"].split(","):                        # from v38k3f: the plant trips at report time r or when its relay fires, if earlier
+            sb_, r_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Tforce={12.0 + float(r_):.3f}")
     if "rforce" in P:                                           # S34 sec 25: named plants forced at report time r (Tforce 12 + r, relay parked)
         for sv in P["rforce"].split(","):                       # Sbase:r,..  (approach B forced path; after rvt so Vt1 1.5 wins)
             sb_, r_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Tforce={12.0 + float(r_):.3f},Vt1=1.5")

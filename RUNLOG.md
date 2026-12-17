@@ -21067,3 +21067,23 @@ iterate offline; also close the open tool gaps.
   New twin key uelq.<P0|group> (exc_chain.uels floor); make_stagec already has uel=P0:Uelq:Kuel (stage-C restart test).
 - Launched s2 (UEL floors by group, Almaraz kept -0.45; gains; combinations) and dip round o19 (dip_opt on the new twin,
   network + control levers, post metric logged, window to r 84).
+- s2 (UEL floors): thermal -0.8 (Almaraz -0.45) post -16.5 / WAN -6.4 kV, dip 369 -> 354; all -0.8 + UEL gain 0.5 -25.4 /
+  -12.9, dip 358; embedded / Catalan floors < 5 kV. Thermal units' UEL is the overshoot lever; alone it deepens the dip.
+  figs_s34/os_s2.png: with T8 the r 81 SW overshoot (490) drops to the report's ~456-460; oscillation remains after r 82.
+- s3 (with the v42 network): n42T8 post -14.8, dip 368.1; n42A8k -20.3 / 368.7; n42A8kv (+ VRMAX 9) -15.2, dip 373.8,
+  J 5.78 (ref 6.35). figs_s34/os_s3.png.
+- dip round o19 (running): best so far J 5.28 (catfr 1.5, FR-N 0.29, xew 20, MAD 401.5).
+
+### 155. UEL test in PSCAD from the r 76 snapshots of v38 and v42u (2026-12-17 22:14, agent: claude-main)
+Owner: run the UEL test on the v38 and v42 snapshots now. snap_gate: Uelq / Kuel LIVE (no cold settle). jobs_s34c155:
+v38guTk3e / v38guAk3e (base v38g0300, snapshot v38g0300b.snp, spec = v38gk3e + uel), v42uguTk3e / v42uguAk3e (base v42ug,
+v42ugb.snp, spec = v42uk3e + uel + tforce). T = thermal units Uelq -0.8 (Almaraz 660 -0.45), Kuel 2; A = all units -0.8
+(Almaraz -0.45), Kuel 1. Chains declared in best_chain.json (allow SyncUnit.Uelq / Kuel); twin bench OVERRIDDEN by the
+owner's instruction (recorded in best_chain.json bench_override; ref_check prints it). verify_case + ref_check PASS for all 4.
+- Finding (ref_check, first v42 attempt refused): the best run's stage-C build v38gk3e carries Tforce at the report times for
+  all 10 named relays (inherited from v38k3f via v38g0300), as well as the rvt thresholds: its named trips are forced at
+  report time (or earlier if the relay fires). The v4x stage-C runs had no Tforce -> another non-like-for-like difference
+  (v42u's loss stall r 77.5-78.7). New make_stagec key tforce=Sbase:r (forced time, threshold kept); the v42 UEL specs carry
+  the 10 v38 times; ref_check then PASS.
+- Runner fix: affinity_guard moves solvers to fast cores; the runner kept its own CPU bookings (2/8/10) and saw no free CPU
+  while 8 / 10 were idle. queue_runner: a booking counts only for 10 min (build), then the solver's real affinity. Restarted.

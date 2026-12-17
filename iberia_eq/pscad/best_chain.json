@@ -77,9 +77,65 @@
     "L_CEE"
    ],
    "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25,xew=20"
+  },
+  "v38guT": {
+   "allow": [
+    "SyncUnit.Uelq",
+    "SyncUnit.Kuel"
+   ],
+   "twin": "uelq.T=-0.8,uelq.660=-0.45"
+  },
+  "v38guA": {
+   "allow": [
+    "SyncUnit.Uelq",
+    "SyncUnit.Kuel"
+   ],
+   "twin": "uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5"
+  },
+  "v42uguT": {
+   "allow": [
+    "L11",
+    "L17",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "B_FR",
+    "B_FR_B",
+    "CEW",
+    "FR_B_S",
+    "FR_S",
+    "new:breaker3",
+    "SyncUnit.Uelq",
+    "SyncUnit.Kuel"
+   ],
+   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,uelq.T=-0.8,uelq.660=-0.45"
+  },
+  "v42uguA": {
+   "allow": [
+    "L11",
+    "L17",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "B_FR",
+    "B_FR_B",
+    "CEW",
+    "FR_B_S",
+    "FR_S",
+    "new:breaker3",
+    "SyncUnit.Uelq",
+    "SyncUnit.Kuel"
+   ],
+   "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5"
   }
  },
  "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",
  "_doc_twin": "twin keys must model the build diff exactly: EFMX_1 is in the SyncUnit definition (all units) -> vrmax.A, not vrmax.C (sec 153)",
- "_doc_b_rt": "build_rt stage B (cold-start chains): diffed before B1 against the best run's own build_rt case (final values)"
+ "_doc_b_rt": "build_rt stage B (cold-start chains): diffed before B1 against the best run's own build_rt case (final values)",
+ "bench_override": {
+  "v38guT": "owner 2026-12-17 (chat): 'run the UEL test on the v38 and v42 snapshots in PSCAD now'; twin screens s2/s3 are the benchmark (worse dip J, overshoot -16..-25 kV), run as a twin->PSCAD validation",
+  "v38guA": "owner 2026-12-17 (chat): 'run the UEL test on the v38 and v42 snapshots in PSCAD now'; twin screens s2/s3 are the benchmark (worse dip J, overshoot -16..-25 kV), run as a twin->PSCAD validation",
+  "v42uguT": "owner 2026-12-17 (chat): 'run the UEL test on the v38 and v42 snapshots in PSCAD now'; twin screens s2/s3 are the benchmark (worse dip J, overshoot -16..-25 kV), run as a twin->PSCAD validation",
+  "v42uguA": "owner 2026-12-17 (chat): 'run the UEL test on the v38 and v42 snapshots in PSCAD now'; twin screens s2/s3 are the benchmark (worse dip J, overshoot -16..-25 kV), run as a twin->PSCAD validation"
+ }
 }

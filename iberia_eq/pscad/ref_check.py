@@ -29,6 +29,7 @@ print(f"reference chain: {A.name} (chain {ch}, stage {A.stage}) vs {J['stage_bui
 print("\n".join(l for l in r.stdout.splitlines() if l.startswith(("FAIL", "full diff", "verify_case"))))
 if r.returncode: sys.exit(f"ref_check: REFUSED: {A.name} differs from the best chain beyond the declared levers of {ch}")
 if ch != J["best"][:len(ch)] or not J["best"].startswith(ch):
+    if ch in J.get("bench_override", {}): print(f"twin benchmark: OVERRIDDEN by the owner: {J['bench_override'][ch]}"); print("ref_check: PASS"); sys.exit(0)
     bf = os.path.join(HERE, "logs_s34", f"bench_{ch}.txt")
     if not os.path.exists(bf) or "BENCH PASS" not in open(bf, encoding="utf-8").read():
         sys.exit(f"ref_check: REFUSED: no passing twin benchmark {bf} (python iberia_eq/pscad/bench_twin.py {ch})")
