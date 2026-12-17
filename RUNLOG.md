@@ -21269,3 +21269,9 @@ Screen s17 (captrip 0.5 / 1.0, capv 1.08 / 1.12, capt 1 s; tsat 100 / 150 GVA wi
 ### 170. v45 B1 running; stale work-folder trap fixed (2026-12-18 02:15, agent: claude-main)
 - K45c failed 3x: the v45k work folder was copied by the first K45 attempt (01:34) before B45 wrote the stage-B values; stage_variant reused it, so ref_check saw stage-A Kiq (0.003429 vs 0.001945) and refused. Removed my stale v45k folder; last retry PASS (verify, ref_check vs v38k3f), v45kb1 launched 02:14 (cpu 4).
 - stage_variant: a work folder older than its base pscx is re-copied (logged).
+- s18 (captrip refinement, calibrated twin): 1.0 @1.14 pu MAD -12.5 / WAN -22.2, dip 357; 1.0 @1.12 0.1 s -23.3 / -21.1;
+  1.0 @1.12 + v42 network -24.8 / -26.6, dip 387 (+19), f 79.94 / 80.33 / 81.64 (0.3-0.4 s early); + UEL -25.8 / -23.9, dip
+  355, f 80.20 / 80.90 / 82.54; + HVDC -25.6 / -26.7. figs_s34/os_s18.png: caps already trip before the dip at 1.12 (SW ~6 kV
+  lower from r 78, against the pre-dip gap) and a step at r 80.1 with the v42 network. captrip 1.0 = all Qdso (~6 Gvar ES,
+  1.5 PT) is an upper bound (cable capacitance cannot trip): sources needed for the switchable share and OV settings.
+  s19: v42 network + captrip 0.5-1.0 @1.12-1.14 with UEL T / gain 0.5 / HVDC.
