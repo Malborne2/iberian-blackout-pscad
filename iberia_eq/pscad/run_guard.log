@@ -4344,3 +4344,5 @@
 08:09:14 v38vb1: ok to r 47.5
 08:10:17 v38vb1: ok to r 48.1
 08:11:19 v38vb1: DEVIATES from c4t before r 76: Granada at r 48.08 (c4t 57.12, tol 1.0) -> stopping PID 8660 tree
+07:53:06 run_guard start: tol 1.0 s, every 60 s, dry True, exempt []
+07:53:15 run_guard start: tol 1.0 s, every 60 s, dry False, exempt []

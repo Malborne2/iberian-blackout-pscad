@@ -10,11 +10,11 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--target", type=float, default=4.0); ap.add_argument("--w", type=float, default=4.0)
 ap.add_argument("--n", type=int, default=300); ap.add_argument("--par", type=int, default=6); ap.add_argument("--seed", type=int, default=1)
-A = ap.parse_args()
+A = ap.parse_known_args()[0]
 RELAY = ("GRA-TS", "GRA", "BAD-TS", "WAN", "CYL", "CAC"); UNITS = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "M1", "M2")
 D0 = {k: min(max(v, 0.0), 0.06) for k, v in json.load(open(os.path.join(HERE, "droop_v38k3fb1.json"))).items() if v == v}
 def ev(lev):
-    sys.argv = ["rise_droop_lf.py", "--k", "0.75"]
+    os.environ.setdefault("RISE_K", "0.75")
     import rise_droop_lf as L
     DU = dict(D0)
     for u in UNITS:
