@@ -21184,3 +21184,5 @@ report says its last part is not considered. Target stays the ~456-461 kV platea
   cleanup); restored from C:\PSCAD_work\v2_runs\v6i_b20s (read-only copy); cleanup_runs.py KEEP now protects v6i_b20s, v38a,
   v38b1, v38, v6j12csk2V38, v45*. A45 relaunched 00:34:57. v45 bench PASS (identical to the best run until Dr is set).
 - Dashboard: stale dip_opt rounds (no process, quiet > 30 min) count as finished; 'Clear finished' hid 68 entries.
+
+- Owner override (2026-12-18 00:40): v42u bench_override in best_chain.json ("I think you should override and let it pass"); G42u (after K42u B1, r 54.4 at 00:36) will pass ref_check with the override printed. Screen s11 (SW / Portugal line reactance scalings) running: the SW is electrically weak in the 21-bus equivalent (1 Gvar at WAN = -34 kV; PT-S-WAN 497 km, BAD-PT-S 414 km [inf]; CAC-PT-N 5,647 km placeholder).
