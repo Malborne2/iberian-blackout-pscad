@@ -202,6 +202,35 @@ def opts(filtered=True):                                          # S34c sec 110
                         finished=any(l.startswith("# TOP") for l in L), baseJ=J(base) if base else None, bestJ=J(best) if best else None,
                         best=" ".join(best.split()[:2])[:90] if best else "", bestmad=(best.split(" MAD ")[1].split()[0] if " MAD " in best else ""),
                         age=round(time.time() - os.path.getmtime(f)), mtime=os.path.getmtime(f)))
+    try:                                                         # S34 sec 160 (owner): twin overshoot screens (os_screen.py) and benches
+        import psutil
+        run = {}
+        for pr in psutil.process_iter(["cmdline"]):
+            cl = pr.info["cmdline"] or []
+            if any("os_screen.py" in c for c in cl):
+                i = [k for k, c in enumerate(cl) if "os_screen.py" in c][0]
+                if i + 1 < len(cl): run[cl[i + 1]] = True
+        D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs_s34")
+        tags = set(run) | {os.path.basename(f)[3:-4] for f in glob.glob(os.path.join(D, "os_*.txt")) if "_" not in os.path.basename(f)[3:-4]
+                           and open(f, encoding="utf-8", errors="replace").readline().startswith("# os_screen")}
+        for tag in sorted(tags):
+            f = os.path.join(D, f"os_{tag}.txt")
+            if filtered and os.path.exists(f) and hidden().get("opt:os" + tag) == os.path.getmtime(f): continue
+            rows = []
+            if os.path.exists(f):
+                for l in open(f, encoding="utf-8", errors="replace"):
+                    p_ = l.split()
+                    if len(p_) > 6 and not l.startswith("#") and p_[0] != "name" and p_[1] != "FAILED":
+                        try: rows.append((p_[0], float(p_[2]), float(p_[4]), float(p_[6]), " ".join(p_[10:])[:70]))
+                        except Exception: pass
+            best = min(rows, key=lambda x: x[1]) if rows else None
+            nd = len(glob.glob(os.path.join(os.path.dirname(D), "dumps", f"os_{tag}_*.npz")))
+            out.append(dict(tag="os:" + tag, done=len(rows) or nd, failed=0, stage=1, finished=bool(rows) and tag not in run,
+                            baseJ=None, bestJ=(best[3] if best else None),
+                            best=(f"{best[0]}: post {best[1]:+.1f} / SW {best[2]:+.1f} kV  {best[4]}" if best else ("running" if tag in run else "")),
+                            bestmad="", age=round(time.time() - os.path.getmtime(f)) if os.path.exists(f) else 0,
+                            mtime=os.path.getmtime(f) if os.path.exists(f) else time.time()))
+    except Exception: pass
     return out
 def sysstat():                                      # owner request (S31 sec 81): CPU / memory on every refresh
     import psutil
@@ -210,7 +239,7 @@ def sysstat():                                      # owner request (S31 sec 81)
         try:
             n = pr.info["name"] or ""
             if n in ("v2.exe", "Pscad.exe"): nproc[n] += 1
-            elif n.startswith("python") and any("rms_replay" in c for c in (pr.info["cmdline"] or [])): nproc["twin"] += 1
+            elif n.startswith("python") and any(("rms_replay" in c) or ("fullnet_swing" in c) for c in (pr.info["cmdline"] or [])): nproc["twin"] += 1   # sec 160: fullnet_swing twin runs too
         except Exception: pass
     return dict(cpu=psutil.cpu_percent(interval=0.3), ncpu=psutil.cpu_count(), mem=vm.percent, mem_used=round(vm.used / 2**30, 1),
                 mem_tot=round(vm.total / 2**30, 1), solvers=nproc["v2.exe"], pscad=nproc["Pscad.exe"], twin=nproc["twin"])
