@@ -316,6 +316,22 @@ def state(var, B=None, kk=None, skip=(), vload=None):
             if not sh["name"].startswith("Qdso"): continue
             b = net.bus.name[sh.bus]; m_ = mpt_ if b.startswith("PT") else mes_
             Ya[idx(b), idx(b)] -= var["dsoshed"] * (1 - m_) * (sh.p_mw - 1j * sh.q_mvar) / SB
+    if var.get("dsoq") is not None:                             # S34 sec 164 [fit to FR Fig 4-84]: DSO net reactive (load Q + Qdso) of each Spanish zone
+        if not hasattr(state, "_dsoq") or state._dsoq[0] is not net:   # set to dsoq x zone load P (Fig 4-84: ~ -0.15, DSOs inject); the difference to the
+            dd = {}                                              # calibrated net goes into a TSO-side shunt that LFDD does not shed, so the
+            for _, ld_ in net.load.iterrows():                   # pre-event state is unchanged; the shed share of each feeder then carries
+                bb = net.bus.name[ld_.bus]                       # its true net Q (dsoz: comma list of zones, default all Spanish load zones)
+                if ld_["name"].startswith("Load ") and not bb.startswith(("PT", "MA")): dd.setdefault(bb, [0.0, 0.0])[0] += ld_.p_mw; dd[bb][1] += ld_.q_mvar
+            for _, sh_ in net.shunt.iterrows():
+                bb = net.bus.name[sh_.bus]
+                if sh_["name"].startswith("Qdso") and bb in dd: dd[bb][1] += sh_.q_mvar * sh_.step
+            state._dsoq = (net, dd)
+        zs_ = ["WAN", "SE", "SCE", "BAD", "GRA", "CAC"] if var.get("dsosw") else list(state._dsoq[1]); mes__ = var["_mes"] if "_mes" in var else ch("M_ES", kk)
+        for bb in zs_:
+            if bb not in state._dsoq[1] or bb not in BI: continue
+            p_, qn_ = state._dsoq[1][bb]; dq = var["dsoq"] * p_ - qn_          # change of the shed (DSO) part, Mvar at 1 pu (+ absorbing)
+            vv = abs((vload or {}).get(bb, Vm[bb]))
+            Ya[idx(bb), idx(bb)] += -1j * dq * (mes__ - 1.0) / SB             # = dq x M on the DSO side minus dq on the TSO side (unshed)
     inj_ce, inj_ib = np.zeros(n, complex), np.zeros(n, complex); src = []; state.ids = []   # sec 118: unit id per src entry
     xt = {net.bus.name[tr.lv_bus]: tr.vk_percent / 100 * SB / tr.sn_mva for _, tr in net.trafo.iterrows()}
     Iw = Ifr                                                     # KCL at CEW: from FR + CEW unit = to CEE

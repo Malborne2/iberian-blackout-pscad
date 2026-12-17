@@ -21199,3 +21199,17 @@ report says its last part is not considered. Target stays the ~456-461 kV platea
 - New twin diagnostic hold.<BUS>=kV (holdk gain, holdmax, holdr): ideal reactive source holding the bus; the Q it needs is
   dumped (holdQ_<BUS>). s13: WAN held at 458 kV from r 80.6 / 81.5, and WAN + MAD. The time shape of the required Q is
   compared with the event steps (LFDD stages, RES stages, Morocco / France separations).
+
+### 164. The overshoot follows load shedding: DSO reactive split (2026-12-18 01:05, agent: claude-main)
+- Owner: continue v43k as a twin-validation run (bench_override v43 recorded; G43 launched 00:57, ref_check PASS with the
+  override printed); v44 stopped (G44 refused by the gate).
+- hold.<BUS> with gain 10 could not hold WAN (0.1-0.24 Gvar, feeds the ~6 Hz oscillation): not used.
+- Required absorption from the PSCAD best run (WAN 0.3 s mean - 458 kV) / 34 kV per Gvar (s8): +0.2 Gvar at r 80.8 (M_ES 0.98),
+  +0.35 at 81.4 (0.94), +1.0 at 81.8 (0.83), +1.5 at 82.2-82.6 (0.69): it grows with the Spanish LFDD, not with the France /
+  Morocco separations.
+- Cause (hypothesis): the calibration left the SW DSO shunts ~0 (Qdso WAN +22, SE +10 Mvar) while the SW loads absorb 0.2 P x
+  V^6: shedding SW feeders removes ~1 Gvar of absorption at 1.2 pu with no capacitance. [FR] Fig 4-84: the DSOs INJECT
+  ~-1.3 Gvar net at 8.5 GW (Q/P ~ -0.15): shedding should remove net injection. Degenerate pre-event split (DSO net vs TSO-side
+  absorbers) revealed only by LFDD.
+- New twin key dsoq=<Q/P> (dsosw=1: SW zones only): each Spanish zone's DSO net (load Q + Qdso) set to dsoq x load P; the
+  difference moved to an unshed TSO-side shunt (pre-event unchanged). Screen s14: dsoq -0.20 .. 0, SW-only, + UEL, + v42 network.

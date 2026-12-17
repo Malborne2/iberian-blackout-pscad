@@ -162,6 +162,7 @@
   "v38guA": "owner 2026-12-17 (chat): 'run the UEL test on the v38 and v42 snapshots in PSCAD now'; twin screens s2/s3 are the benchmark (worse dip J, overshoot -16..-25 kV), run as a twin->PSCAD validation",
   "v42uguT": "owner 2026-12-17 (chat): 'run the UEL test on the v38 and v42 snapshots in PSCAD now'; twin screens s2/s3 are the benchmark (worse dip J, overshoot -16..-25 kV), run as a twin->PSCAD validation",
   "v42uguA": "owner 2026-12-17 (chat): 'run the UEL test on the v38 and v42 snapshots in PSCAD now'; twin screens s2/s3 are the benchmark (worse dip J, overshoot -16..-25 kV), run as a twin->PSCAD validation",
-  "v42u": "owner 2026-12-18 (chat): 'I think you should override and let it pass' - v42u + UEL bench (calibrated twin) J 7.90 vs 7.97, post 463.6 vs 479.9, only f48 0.03 s outside tolerance"
+  "v42u": "owner 2026-12-18 (chat): 'I think you should override and let it pass' - v42u + UEL bench (calibrated twin) J 7.90 vs 7.97, post 463.6 vs 479.9, only f48 0.03 s outside tolerance",
+  "v43": "owner 2026-12-18 (chat): 'yes continue v43k as validation, leave v44 stopped' - run as a twin-validation run for the exciter-ceiling / KA levers (calibrated twin predicts post +27 / +15 kV, f early); not a best-run candidate"
  }
 }
