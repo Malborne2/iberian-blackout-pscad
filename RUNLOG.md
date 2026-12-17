@@ -20725,3 +20725,25 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
 - Fix: `start_queue_watch.sh` now also starts run_guard (detached, once); restarted now (07:53:15). Memory check list updated.
   Not yet verified on a live stage under the watch runner.
 - Notifications: `iberia_eq/pscad/wait_event.sh` (one-shot waiter, background task, no 30-min expiry) replaces the Monitor.
+
+### 133. Guards verified; why the optimizer missed the early collapse; droop-aware rise LF, first fit (2026-12-17, agent: claude-main)
+- **run_guard self-test** (`run_guard.py --test tag=folder,... [--test-r]`, new): on the run records it flags v40b1 (Granada
+  r 41.17), v41gb, v42b1 (r 51.26), v39kgb, v38q100b1 (r 52.12) and passes the best chain's v38k3fb1. Would have stopped all
+  four topology chains in B1. Live detection under the watch runner: same job command lines as before (stopped v38vb1 on
+  12-15); first live confirmation at the next B stage.
+- Daemons alive (one each): queue_runner, run_guard, affinity_guard, dashboards. `wait_event.sh` now also exits with
+  `DAEMON DOWN: <name>` when queue_runner / run_guard / affinity_guard is missing (checked each 60 s; test with a fake name OK).
+- **Why dip_opt (o9-o15) did not predict it:** it runs fullnet_swing closed loop from the stage-C record of v38gk3ec at r ~76
+  with the relays fixed at the report times (rfix=1). Everything before r 76 (rise, Granada r 57, RES trips) is taken from the
+  best run, so a lever that changes r 0-76 is invisible to it. Structural gap, not a tuning error.
+- **Granada trip = rise threshold** (`iberia_eq/pscad/gra_trip_check.py`): relay on GRA_TS at stage-A level + 13.9 kV. Trip r
+  vs GRA hub at trip: v40b1 41.17 (425.4), v41b1 43.93 (425.4), v39kb1 49.07 (420.2), v42b1 51.26 (422.8), v38q100b1 52.12
+  (424.9). A lever that speeds the rise at GRA_TS moves Granada early.
+- **Droop-aware rise LF** (`iberia_eq/rise_droop_lf.py`): Spanish units G1-G7, M1, M2 with V = V0 - D (Q - Q0)/100 MVA.
+  - D 0 (old LF): MAD/WAN 0.97, rises 4-6 kV (PSCAD r 1-54: MAD/VAL/CAR/BAD +10.2/+10.9/+12.2/+15.6).
+  - D 0.006: +11.8/+9.8/+12.3/+14.9 (MAD/WAN 0.96, BAD/WAN 1.21 vs PSCAD 0.84 / 1.28). Level now right, shape close.
+  - Q-hold G4/G5/G7 (PQ) at D 0.006: delta +11.2/+16.5/+6.1/+7.1 vs PSCAD q100 delta +5.5/+6.1/+3.7/+4.5. Same order
+    (VAL > MAD > south), ~2x too strong (Kiq 0.1 is only a partial hold). Not yet a validated predictor.
+- **Owner rule (this session):** no PSCAD run unless the new settings are shown not to trip Granada early or change anything in
+  r 0-78. Gate: offline GRA_TS / relay-bus rise unchanged vs base (rise_droop_lf), then run_guard live. Levers that act only
+  from r 78 leave r 0-78 identical by construction; the ~10 kV pre-dip Madrid offset (sec 113) cannot be fixed that way.
