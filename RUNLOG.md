@@ -20881,3 +20881,11 @@ Verified before launch:
 - Stage B of each chain re-diffs against v42's stage-B case (allowed: French-split lines, RES thresholds Vt1-3, exciter / X_EW).
 - Granada: parked through r 55; B2 threshold from each chain's own B1 trajectory (granada_vt1, bias -0.6 kV, r 57.27).
 Started: `queue.d/jobs_s34c132.txt` (v42u, v43, v44: A -> B1 -> B2 -> C, ok: deps), `jobs_s34c133.txt` (v41t continuation).
+
+### 143. o19 broad twin round; non-physical levers excluded (2026-12-17 11:40, agent: claude-main)
+- o19 (`run_o19.sh`, 14 parallel, v44 point fixed) includes frt, hvq, uvt by mistake. Owner reminder: [FR] p.13 (SOURCES
+  12.1b) "The RES power plants maintained a fixed power factor": no RES reactive support (frt), and the event was an
+  overvoltage, not a fault (FRT injection does not activate); HVDC AC voltage support (hvq) has no source; RES trips were
+  overvoltage (uvt not applicable). Every o19 point containing frt / hvq / uvt is discarded. Admissible: nli ([FR] Fig 3-7a /
+  p.14 net load increase), tma (Morocco tie 80.47, Table 3-3), pkeep (pump trips 12:33:20.13-20.51), cegov / cedl / he / hw
+  (CE equivalent, calibrated to Bassecourt), pa (load model, SOURCES Table 4-23), emof ([FR] Table 3-4), hvdc ([FR] p.136).
