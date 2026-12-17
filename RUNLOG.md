@@ -20694,3 +20694,25 @@ Report: Olmedilla (VAL) +15, San Servan (BAD) +13 by r 57; La Cereal +23.7 by r 
   run) before it can rank south-support levers. Not started (owner asked to weigh the token cost first).
 - v42 speed (owner question): alone on fast core 1 at 100 %; slower per sim s than v40/v41 because the model is larger
   (195 nodes / 1465 branches vs 189 / 1438: second series breaker on the French tie + 2 lines) and it is still in B1.
+
+### 131. Topology variants v39k/v40/v41/v42 stage C: all collapse early; rejected (2026-12-17, agent: claude-main)
+Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Digest (`run_digest.py`, files `logs_s34/digest_v*.txt`):
+
+| run | e18 kV | dip RMS kV | Granada trip r | FR tie open r |
+|---|---|---|---|---|
+| v38gk3ec (best) | 1.37 | 18.0 | 57.27 | 81.60 |
+| v39kk3ec | 32.3 | 224.6 | 49.07 | 67.56 |
+| v40k3ec | 67.0 | 421.1 | 41.17 | 57.30 |
+| v41k3ec | 45.2 | 428.6 | 43.93 | 61.49 |
+| v42k3fc (RES trips off) | 12.1 | 362.7 | 51.26 | 69.14 |
+
+- v42k3e failed: `RUN FAILED: stage 'launch' took more than 300 s` (hung launch, transient). Not retried: v42k3f with RES
+  voltage trips off (rvt 1.2) already collapses at r ~68, so k3e cannot match the report.
+- The k3f (trips-off) runs collapse before the report trip times, so `relay_report_thr.py` read collapsed voltages and gave
+  rvt ~0.00 pu (v40, v41), -0.04..1.07 (v39k), 0.65..0.95 (v42). The k3e runs built from them are not meaningful.
+  Tool gap: `approach_b_next.py` should refuse thresholds < 0.5 pu (record collapsed before the report time).
+- Figure: `iberia_eq/pscad/figs/topo_variants.png` (`python iberia_eq\pscad\fig_topo_variants.py`), CAR/MAD/GRA r 54-86.
+- Verdict: physical ties (v40-v42) and the Granada node in v39k all make the post-r 55 system less stable than v38gk3ec;
+  v38gk3ec stays best. Topology line closed unless a new reason appears.
+- Notification gap: no Monitor was armed after the session context was compacted; queue runners were started outside
+  this session's tool calls, so their ends raise no task notification. Re-armed (run_notify).
