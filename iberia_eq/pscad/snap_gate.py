@@ -22,6 +22,11 @@ def classify(fold, d):
         use = [l.strip() for l in lines if re.search(rf"(?<![A-Za-z0-9_]){re.escape(a)}(?![A-Za-z0-9_])", l, flags=re.I)
                and not re.match(r"\s*(REAL|INTEGER|LOGICAL|CHARACTER|INCLUDE)", l, flags=re.I)
                and not re.match(r"\s*(STO[FI]\(IST\w+ *\+ *\d+\) *= *\w+|\w+ *= *STO[FI]\(IST\w+ *\+ *\d+\))\s*$", l, flags=re.I)]
+        if not use:                                              # S34 sec 168: a parameter used in NO logic of the module (Dyn or Begin; only
+            allu = [l for l in src.split("\n") if re.search(rf"(?<![A-Za-z0-9_]){re.escape(a)}(?![A-Za-z0-9_])", l, flags=re.I)   # declared, passed
+                    and not l.lstrip().startswith(("!", "&")) and not re.match(r"\s*(REAL|INTEGER|LOGICAL|CHARACTER|INCLUDE|SUBROUTINE)", l, flags=re.I)   # and stored)
+                    and not re.match(r"\s*(STO[FI]\(IST\w+ *\+ *\d+\) *= *\w+|\w+ *= *STO[FI]\(IST\w+ *\+ *\d+\))\s*$", l, flags=re.I)]   # has no effect: UNUSED
+            if not allu: out[a.upper()] = "UNUSED"; continue
         out[a.upper()] = "FROZEN" if not use else ("LIVE?" if all(re.match(r"\s*(&|CALL\s+(E_|COMPONENT|SMACH|EXCAC|LOAD|.*_EXE))", u, flags=re.I) for u in use) else "LIVE")
     return out
 
@@ -54,7 +59,7 @@ def check(fold, sets, pscx=None):
             else:
                 if d not in cache: cache[d] = classify(fold, d)
                 st = cache[d].get(k.upper(), "unknown parameter")
-            if st == "LIVE": continue
+            if st in ("LIVE", "UNUSED"): continue                       # UNUSED: no logic reads it, so a restore cannot matter (sec 168)
             if base and all(num(P.get(k, "")) == num(v) for P in base): continue        # unchanged from the snapshot's build
             bad.append(f"{d}|{match}.{k}={v}: {st}")
     return sorted(set(bad))

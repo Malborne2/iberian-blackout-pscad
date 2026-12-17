@@ -21251,3 +21251,15 @@ Owner: what element does the model not represent? Ranked candidates (clamp-like 
 3. Cogeneration / small synchronous units in voltage control (1.2 GW cogen, ~3.5 GW thermal RES + small hydro).
 4. STATCOMs (e.g. +-150 Mvar, [FR] text ~line 4603 of the extract).
 Screen s17 (captrip 0.5 / 1.0, capv 1.08 / 1.12, capt 1 s; tsat 100 / 150 GVA with V/f, n 12, i0 1 %; combinations + UEL).
+
+### 168-169. v45 chain fixes: aggregate log, snap_gate UNUSED, missing stage-B values (2026-12-18 01:45, agent: claude-main)
+- K45 failed: make_stagec reads the aggregate pre-event values from build_<pre-from>.log; build_rt --a-only writes none.
+  My set-up error (not dry-run at queue time). New rule: dry-run a new chain's later stages before queueing.
+- K45b (pre-from v38) refused by snap_gate: Nsub FROZEN. Nsub is used in no RES_Plant logic (only declared / stored), so a
+  restore cannot matter; v43 passed only because snap_gate's body cut point differed. snap_gate now classifies parameters
+  read by no logic (Dyn or Begin) as UNUSED and passes them; Lf / Cf / Rf / CarrPh stay FROZEN (checked).
+- K45b retry refused by ref_check (v45k vs v38k3f): Trel 0.15 -> 0.001 on 10 plants, Granada MeasSide / Tforce 69.22 /
+  Trel 0.05, SyncUnit Kiq values: build_rt stage-B values that v38 got from its short B38 (--a-from v38 --b-end 13.05)
+  before the stage-C-value B1. Without the gate v45 would not have been like-for-like.
+- jobs_s34c169: B45 (build_rt --a-from v45, as B38 + --gradestage; verify PASS, ref_check PASS vs v38, launched 01:45) ->
+  K45c (B1, --pre-from v45) -> G45c (Granada probe / B2) -> H45c (stage C, approach B split).
