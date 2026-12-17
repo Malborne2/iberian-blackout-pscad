@@ -19,9 +19,9 @@ tw = J["chains"][ch]["twin"]
 from twin_cfg import BASE0, CL, RT, ENV                         # the calibrated twin of dip_opt (base J = o18 R0 when keys match)
 env = dict(os.environ, **ENV); BV = f"{BASE0},{CL},{RT}"
 dump = f"dumps/bench_{ch}"; os.makedirs("dumps", exist_ok=True)
-cmd = [sys.executable, "fullnet_swing.py", run, "--from", "76.1", "--to", "83.0", "--quiet", "--var", f"ref:{BV}"] + (["--var", f"cand:{BV},{tw}"] if tw else [])
+cmd = [sys.executable, "fullnet_swing.py", run, "--from", "76.1", "--to", "83.0", "--quiet", "--var", f"ref{ch}:{BV}"] + ([f"cand{ch}:{BV},{tw}"] if tw else [])   # one --var (nargs *): a second --var replaces the first   # unique names: exc_chain caches per variant name (parallel benches collided)
 r = subprocess.run(cmd, env=dict(env, FULLNET_DUMP=dump), capture_output=True, text=True)
-if r.returncode: sys.exit("bench_twin: twin failed:\n" + r.stdout[-1500:] + r.stderr[-1500:])
+if r.returncode or not os.path.exists(f"{dump}_ref{ch}.npz"): sys.exit("bench_twin: twin failed:\n" + r.stdout[-1500:] + r.stderr[-1500:])
 import csv
 _X = list(csv.DictReader(open(os.path.join("..", "..", "data", "targets_fig4-91.csv"), encoding="utf-8")))
 _k = [k for k in _X[0] if k not in ("t_sim_s", "source")][0]
@@ -38,7 +38,7 @@ def metrics(nm):
           + 3 * sum(np.isnan(v) for v in f.values()) + ex / 1500)
     sw = float(np.interp(76.2, t, tie) - tie[(t >= 77) & (t <= 80)].min()); post = float(mad[(t >= 80.6) & (t <= 82.0)].max())
     return dict(J=Jv, mad=float(mad[m].min()), swing=sw, post=post, **f)
-B = metrics("ref"); C = metrics("cand") if tw else B
+B = metrics(f"ref{ch}"); C = metrics(f"cand{ch}") if tw else B
 ok = {"J": C["J"] <= B["J"] + 1e-9, "swing": C["swing"] >= 0.8 * B["swing"], "post": C["post"] <= B["post"] + 5,
       **{k: abs(C[k] - FR[k]) <= abs(B[k] - FR[k]) + 0.15 for k in FR}}
 lines = [f"bench_twin {ch} on {run} (twin keys: {tw or 'none'})",

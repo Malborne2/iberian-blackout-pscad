@@ -7,7 +7,8 @@
   "c": "v38gk3e",
   "c1": "v38gk3e",
   "c2": "v38gk3e",
-  "c_forced": "v38gk3f"
+  "c_forced": "v38gk3f",
+  "b_rt": "v38"
  },
  "best_twin": {
   "run": "v38gk3ec"
@@ -79,5 +80,6 @@
   }
  },
  "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",
- "_doc_twin": "twin keys must model the build diff exactly: EFMX_1 is in the SyncUnit definition (all units) -> vrmax.A, not vrmax.C (sec 153)"
+ "_doc_twin": "twin keys must model the build diff exactly: EFMX_1 is in the SyncUnit definition (all units) -> vrmax.A, not vrmax.C (sec 153)",
+ "_doc_b_rt": "build_rt stage B (cold-start chains): diffed before B1 against the best run's own build_rt case (final values)"
 }

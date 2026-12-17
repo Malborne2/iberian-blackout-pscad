@@ -654,7 +654,19 @@ import csv as _csv                                               # S34 sec 2: re
 _rows = list(_csv.DictReader(open(os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "targets_fig1-10.csv"), encoding="utf-8")))
 FCE_REP = tuple(np.array(v) for v in zip(*[(float(r_["t_sim_s"]), float(r_["f_CE_Hz"])) for r_ in _rows if r_["f_CE_Hz"] and r_["t_sim_s"]]))
 DUMP = None; DBUS = ["WAN", "WAN-TS", "BAD", "BAD-TS", "CAC", "SCE", "GRA", "MAD", "CYL", "NW", "N", "ARA", "CAT", "CAT-S", "VAL", "SE", "PT-N", "PT-S"]
-for nm, var in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]:
+def _keys_known():                                               # S34 sec 154: a key the model never reads must not pass silently
+    import glob as _g, re as _re
+    src = "".join(open(f, encoding="utf-8", errors="replace").read() for f in [__file__] + _g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "*.py")) if os.path.basename(f) in ("fullnet_swing.py", "slip_centre_op.py", "exc_chain.py"))
+    px = set(_re.findall(r"""startswith\(\(?['"]([\w-]+\.)['"]""", src)) | set(EXK)
+    ks = set(_re.findall(r"""['"]([A-Za-z_][\w.-]*)['"]""", src))   # any quoted name in the model sources (keys are also read via tables / tuples)
+    return ks | set(S.LINE), px                                    # LINE: line-scale keys (catfr, nfr, ..) read by table
+_KS, _PX = _keys_known()
+for v in A.var:
+    _vn, _kv = v.split(":", 1); _k = [x.split("=")[0] for x in _kv.split(",") if x]
+    _bad = [k for k in _k if k not in _KS and not k.startswith(tuple(_PX))]
+    _nx = [k for k in _k if isexc(k) and k not in ("exc",) and "exc" not in _k]
+    if _bad or _nx: sys.exit(f"fullnet_swing: variant {_vn}: " + (f"unknown keys {_bad}; " if _bad else "") + (f"exc keys without exc=1 (ignored by the model) {_nx}" if _nx else ""))
+for nm, var in ((n_, v_) for n_, v_ in [("base", {})] + [(v.split(":")[0], {kk: float(s) for kk, s in (x.split("=") for x in v.split(":")[1].split(","))}) for v in A.var]):
     DUMP = {} if os.environ.get("FULLNET_DUMP") else None
     out, Z = sim(var); T, fm = fmad(out)
     if ATRIP: print(f"{nm}: aggregates model stage trips 1/2/3: " + "; ".join(f"{k} " + "/".join(("%.2f" % x) if x else "-" for x in v) for k, v in sorted(ATRIP.items())))

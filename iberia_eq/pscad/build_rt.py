@@ -106,6 +106,9 @@ def verify(stage):                                                 # sec 142 (ow
     o = step([os.path.join(HERE, "verify_case.py"), "--pscx", PX, "--expect", A.verify, "--root", os.environ["PSCAD_RUNROOT"]]
              + (["--ref", A.verify_ref, "--allow", A.verify_allow] if A.verify_ref else []), f"verify_case before {stage}")
     if "PASS" not in (o or ""): log(f"verify_case FAILED before {stage}: stopped"); sys.exit(1)
+    if stage == "stage B":                                         # S34 sec 154: reference-chain diff (ref_check.py, best_chain.json)
+        o2 = step([os.path.join(HERE, "ref_check.py"), "--name", N, "--stage", "b_rt", "--pscx", PX], "ref_check before stage B")
+        if "ref_check: PASS" not in (o2 or ""): log("ref_check FAILED before stage B: stopped"); sys.exit(1)
 UNITS = {"660": A.g1, "1045": "0.0012", "1692": "0.0012", "570": "0.0012", "290": "0.0012", "320": "0.012", "330": "0.012"}
 if A.kiq_twin:                                                      # sec 85: twin fit -> PSCAD (calibration 1.8, sec 73)
     g1_, g6_, kq_ = (float(x) / 1.8 for x in A.kiq_twin.split(","))
