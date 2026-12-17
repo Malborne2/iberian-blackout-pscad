@@ -21213,3 +21213,17 @@ report says its last part is not considered. Target stays the ~456-461 kV platea
   absorbers) revealed only by LFDD.
 - New twin key dsoq=<Q/P> (dsosw=1: SW zones only): each Spanish zone's DSO net (load Q + Qdso) set to dsoq x load P; the
   difference moved to an unshed TSO-side shunt (pre-event unchanged). Screen s14: dsoq -0.20 .. 0, SW-only, + UEL, + v42 network.
+
+### 165. DSO split audit vs the report; load Q exponent (2026-12-18 01:30, agent: claude-main)
+Owner: review the pre-event reactive split against the report; keep exploring ideas incl. topology; start a cold chain for a
+strong candidate.
+- Report evidence: Fig 4-84 (p.292, read from the page): 400 kV TSO-DSO interface only, P 7.8-9.0 GW, Q -1.85 (395 kV) ..
+  -1.0 Gvar (418 kV), DSOs inject, slope ~+30 Mvar/kV. Figs 4-85..4-88 (p.294-295): single feeders, P only (no Q). Ch 4.3:
+  qualitative (small-PV OV trips, voltage-dependent load). Table 4-23: load Q exponents 2.9 (res.) / 3.5 (com.) / 6.0 (ind.).
+- Model split per SW zone (Mvar, + absorbing, 1 pu): WAN load Q +322 / Qdso +22 / net +344; SE +256 / +10 / +266 (the only
+  absorbing DSO nets in Spain); SCE -348, BAD -259, GRA -86, CAC -264 net. pp_v2 note: the calibration wanted WAN +591 /
+  SE +201 Mvar of DSO absorption; 550 moved into reactors (Fig 4-2). South RES absorption 2.03 Gvar at Q/P 0.135 = report
+  Fig 4-2/4-3 (2.30 Gvar for 'South Spain'): RES side consistent.
+- s14 (dsoq, V^2 re-split only): -2 .. -6 kV. The built load law is Q ~ V^6 (V^2 VF^4); report mix ~3-3.5.
+  New twin key qexp (load Q exponent). s15: qexp 3 / 3.5 / 4.5 alone and with dsoq -0.15, UEL A, v42 network.
+  s16: all sourced levers stacked (qexp 3.5 or 3, dsoq -0.15, UEL A, HVDC hvqa 1200, rres 0), with / without v42 network.

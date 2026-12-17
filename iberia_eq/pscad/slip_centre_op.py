@@ -263,7 +263,7 @@ def state(var, B=None, kk=None, skip=(), vload=None):
         if var.get("lf2"):                                       # sec 118: loads exactly as Main.f of the v18 builds
             nm_ = ld["name"]
             if nm_.startswith("Load "):                          # net load (RES netted), P ~ V^2 VF^-1.2, Q ~ V^2 VF^4, x MZ
-                np_, nq_ = state.net_res.get(nm_.split()[-1], (0.0, 0.0)); p, q = (ld.p_mw - np_) * (v / v0) ** 2 * (vf / v0) ** -1.2, (ld.q_mvar - nq_) * (v / v0) ** 2 * (vf / v0) ** 4
+                np_, nq_ = state.net_res.get(nm_.split()[-1], (0.0, 0.0)); p, q = (ld.p_mw - np_) * (v / v0) ** 2 * (vf / v0) ** -1.2, (ld.q_mvar - nq_) * (v / v0) ** 2 * (vf / v0) ** (var.get("qexp", 6.0) - 2.0)   # qexp: load Q exponent (built 6; [FR] Table 4-23: 2.9-6.0; S34 sec 165)
                 if var.get("pa") is not None and (not var.get("lcat") or b in ("CAT", "CAT-S")) and not b.startswith(("PT", "MA")):
                     vf2 = min(1.5, max(var.get("vfmin", 0.5), v))   # sec 118 option: P ~ V^2 VF^(pa - 2), clamp vfmin (Spanish loads)
                     p = (ld.p_mw - np_) * (v / v0) ** 2 * (vf2 / v0) ** (var["pa"] - 2.0)
