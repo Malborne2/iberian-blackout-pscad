@@ -15,7 +15,7 @@ Free slots are also limited by the v2.exe count (another session's runs count).
 batch is queued by dropping a jobs file there (no second runner, no restart). Never exits. CPUs: one per physical core,
 fast first, skipping CPUs any v2.exe on the machine is pinned to (sec 118: six parallel runners all gave out cpu 0).
 Restart-safe (watch mode only): a job whose file log already has 'end <id>' is done; one with 'start <id>' and no end is
-treated as still running elsewhere ('ext') until its q_ log has been quiet for 30 min, then as ended. Editing a job line
+treated as still running elsewhere ('ext') while its process is alive (pid file / command line; sec 142), then as ended. Editing a job line
 that is already known changes nothing; new lines are picked up.
 """
 import argparse, glob, os, re, subprocess, sys, time
@@ -60,6 +60,10 @@ def prior(stem):
 
 def load():
     files = [A.jobs] if A.jobs else sorted(glob.glob(os.path.join(A.watch, "*.txt")))
+    here = {os.path.splitext(os.path.basename(f))[0] for f in files}
+    for j in J.values():                                         # sec 142: file removed from the queue -> its waiting jobs never start
+        if j["state"] == "wait" and j["stem"] not in here:
+            j["state"] = "failed"; j["rc"] = -2; log(j["stem"], f"drop  {j['id']}: jobs file removed from the queue")
     for f in files:
         stem = os.path.splitext(os.path.basename(f))[0]
         try: jobs = parse(f)
@@ -124,6 +128,20 @@ def cpus_in_use():                                               # S34 sec 118: 
     return out
 
 
+def ext_alive(j):
+    """sec 142: a job started by an earlier runner is running while its bash (pid file) or any python process carrying its
+    command's --name / --base argument is alive; log silence alone never ends it (B41t was judged ended after 30 quiet min)."""
+    try:
+        pid = int(open(qlog(j) + ".pid").read())
+        if str(pid) in subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True).stdout: return True
+    except (OSError, ValueError): pass
+    keys = re.findall(r"--(?:name|base) (\S+)", j["cmd"]) + re.findall(r"gen_v42fam\.sh (\S+)", j["cmd"])
+    if not keys: return False
+    cl = subprocess.run(["powershell", "-NoProfile", "-c", "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='bash.exe'\" | % { $_.CommandLine }"],
+                        capture_output=True, text=True).stdout
+    return any(re.search(rf"(--name|--base|gen_v42fam\.sh) {re.escape(k)}(\s|$)", cl, re.M) for k in keys)
+
+
 def ended(k):
     j = J.get(k); return j is not None and j["state"] in ("done", "failed")
 
@@ -166,9 +184,7 @@ while True:
                     if x["state"] == "run": x["p"].kill()
                 sys.exit(1)
         elif j["state"] == "ext":                                # started by an earlier runner: ended when its log is quiet
-            try: quiet = time.time() - os.path.getmtime(qlog(j)) > 1800
-            except OSError: quiet = True
-            if quiet: j["state"] = "done"; j["rc"] = None; log(j["stem"], f"end   {j['id']} exit ? (earlier runner; log quiet 30 min)")
+            if not ext_alive(j): j["state"] = "done"; j["rc"] = None; log(j["stem"], f"end   {j['id']} exit ? (earlier runner; its process ended)")
     running = [j for j in J.values() if j["state"] == "run" and j["slot"]]
     young = max(sum(1 for j in running if time.time() - j["t0"] < 180), young_all())
     free = A.slots - max(len(running), v2exe() + young)
@@ -187,6 +203,7 @@ while True:
         else:
             cmd = j["cmd"]
         j["p"] = subprocess.Popen([BASH, "-c", cmd], cwd=ROOT, stdout=open(qlog(j), "w"), stderr=subprocess.STDOUT)
+        open(qlog(j) + ".pid", "w").write(str(j["p"].pid))                      # sec 142: liveness for a later runner
         j["state"] = "run"; j["t0"] = time.time(); log(j["stem"], f"start {j['id']}" + (f" cpu {j['cpu']}" if j["slot"] else ""))
     for stem in {j["stem"] for j in J.values()} - FIN:           # per-file end marker (wait_queue.sh, dashboard)
         mine = [j for j in J.values() if j["stem"] == stem]
