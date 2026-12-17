@@ -20812,3 +20812,12 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
   (v42 network on v38gk3ec, relays at report times) MAD min ~390 vs 369.5; no test-only options; disk 32 GB.
 - v40 / v41 not rerun: their tie scaling is not physical (sec 115).
 - v41t chain (queue.d/jobs_s34c129.txt), same Granada retune, mechanism test of weak coupling; started 09:09.
+
+### 138. Next offline round and the stage-C follow-up (2026-12-17, agent: claude-main)
+- o16 / o17 interim (twin, base MAD min 369.5, J 7.42): dip-only controls best +4.6 kV (vrmax.C 9, J 6.80); network levers
+  best +16 kV (lx.FR-N 1.3 + 4 line scalings, J 6.55). Neither alone worth a PSCAD run.
+- o18 (`iberia_eq/pscad/run_o18.sh`, starts when o16 ends): v42 physical point (catfr 1.15, FR-N 0.29, frsplit 4, frl 50) +
+  dip-only controls (VRMAX, KA.C, PSS, EMOF, constant-P HVDC) + French split / xew. Its best set becomes a stage-C restart on
+  v42t once C42t is done.
+- Tool gap: make_stagec has no exciter-ceiling key. Add `vrmax=` (and check that the value is not frozen in the snapshot, sec
+  S27 trap) with a short test before the follow-up run.
