@@ -53,6 +53,11 @@ for s in A.set:
     step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", d, "--match", m, "--set", *kv.split(",")], f"set {s}")
 # sec 142 (owner, strict): every --set must be in the written case, and nothing else may differ from the base case
 _sets = [x for x in A.set if not x.startswith("PATCH|")]
+_last = {}                                                       # sec 148: a later set of the same Defn|match|key wins (make_stagec rforce after rvt)
+for x in _sets:
+    d_, m_, kv_ = x.split("|")
+    for kv in kv_.split(","): k_, v_ = kv.split("=", 1); _last[(d_, m_, k_)] = v_
+_sets = [f"{d_}|{m_}|{k_}={v_}" for (d_, m_, k_), v_ in _last.items()]
 _allow = []
 for x in _sets:
     d_, m_, kv_ = x.split("|"); _allow += [f"{d_}[{m_}].{kv.split('=')[0]}" for kv in kv_.split(",")]

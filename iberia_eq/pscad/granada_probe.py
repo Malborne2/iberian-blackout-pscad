@@ -5,17 +5,23 @@ Steps: 1. B2 probe <base>gp from the B1 snapshot with Granada parked (Vt1 --park
           that trips at r --at on this (untripped) path;
        3. stage_variant.py --base <base> --from b2 --name <base>g with that Vt1 (verify_case inside stage_variant).
 The probe path equals the real B2 path up to the trip, so the trip time is exact up to the solver (no extrapolation).
-usage: python iberia_eq\pscad\granada_probe.py <base> --cpu <n> [--at 57.27] [--stop 58.0] [--park 1.1000]
+sec 148: the 10 named RES relays (stage-C rvt set) are parked at Vt1 1.2000 in probe and B2 (report: no trip r 57.27-76;
+v41t B2 with v38-tuned levels tripped Badajoz.. at r 65.5 on a path 8-15 kV above v38); stage C re-times them from r 76.
+usage: python iberia_eq\pscad\granada_probe.py <base> --cpu <n> [--at 57.27] [--stop 58.0] [--park 1.1000] [--park-res Sbase,..]
 """
 import argparse, glob, os, re, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); PY = sys.executable
 ap = argparse.ArgumentParser(); ap.add_argument("base"); ap.add_argument("--cpu", required=True)
 ap.add_argument("--at", type=float, default=57.27); ap.add_argument("--stop", type=float, default=58.0)
-ap.add_argument("--park", type=float, default=1.1000); A = ap.parse_args()
+ap.add_argument("--park", type=float, default=1.1000)
+ap.add_argument("--park-res", default="170,611.11,171.11,120,131.11,161.11,646.67,588.89,87.22,130",
+                help="sec 148: Sbase of the named RES relays parked (Vt1 1.2000) through B2; stage C (make_stagec rvt) sets them from r 76. '' = none")
+A = ap.parse_args()
 RUNS, ROOT = os.environ["PSCAD_RUNS"], os.environ["PSCAD_RUNROOT"]
 B, P = A.base, A.base + "gp"; SET = "RES_Plant|Sbase=394.44|Vt1="
 def sv(name, vt1):
-    return [PY, os.path.join(HERE, "stage_variant.py"), "--base", B, "--from", "b2", "--name", name, "--cpu", A.cpu, "--set", f"{SET}{vt1:.4f}"]
+    return [PY, os.path.join(HERE, "stage_variant.py"), "--base", B, "--from", "b2", "--name", name, "--cpu", A.cpu, "--set", f"{SET}{vt1:.4f}"] + \
+           [a for sb in A.park_res.split(",") if sb for a in ("--set", f"RES_Plant|Sbase={sb}|Vt1=1.2000")]
 # 1. probe (sec 147: skipped when the probe record exists, e.g. after a refused step 2)
 rl = os.path.join(RUNS, P + "b", "run.log"); dst = os.path.join(RUNS, P + "b")
 reuse = os.path.exists(os.path.join(dst, "v2.infx"))

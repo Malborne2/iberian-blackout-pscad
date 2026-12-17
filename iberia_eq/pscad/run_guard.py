@@ -21,7 +21,7 @@ ap.add_argument("--test", help="self-test (sec 133): judge finished work folders
 ap.add_argument("--test-r", type=float, default=76.0, help="judge only trips up to this r (simulates a live stage at that time)")
 ap.add_argument("--gra", type=float, default=57.12, help="reference Granada trip, report time (v26g0608b / v26c4t)"); A = ap.parse_args()
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); LOG = os.path.join(HERE, "run_guard.log")
-EX = set(x for x in A.exempt.split(",") if x); STOPPED = set()
+EX = set(x for x in A.exempt.split(",") if x); STOPPED = set()  # sec 148: (tag, pid) of stopped stages; a rerun with the same tag is watched again
 def log(m):
     line = time.strftime("%H:%M:%S ") + m; print(line, flush=True); open(LOG, "a", encoding="utf-8").write(line + "\n")
 def procs():
@@ -79,7 +79,7 @@ log(f"run_guard start: tol {A.tol} s, every {A.every:g} s, dry {A.dry}, exempt {
 while True:
     P = procs(); runs = [(pid, ppid, re.search(r"run_v2\.py\"?\s+(\S+)", cl).group(1), cl) for pid, ppid, cl in P if re.search(r"run_v2\.py\"?\s+(\S+)", cl)]
     for pid, ppid, tag, cl in runs:
-        if tag in EX or tag in STOPPED or not (tag.endswith("b1") or (tag.endswith("b") and not tag.endswith("ab"))): continue
+        if tag in EX or (tag, pid) in STOPPED or not (tag.endswith("b1") or (tag.endswith("b") and not tag.endswith("ab"))): continue
         w = re.search(r"--work\s+(\S+)", cl)
         if not w: continue
         try: why, r_now, g = judge(tag, w.group(1))
@@ -90,6 +90,6 @@ while True:
         tgt = driver[0] if driver and re.search(r"stage_variant\.py|make_stagec\.py|build_rt\.py", driver[1]) else pid
         log(f"{tag}: DEVIATES from c4t before r 76: {'; '.join(why)} -> " + ("would stop" if A.dry else f"stopping PID {tgt} tree"))
         if not A.dry:
-            subprocess.run(["taskkill", "/T", "/F", "/PID", str(tgt)], capture_output=True); STOPPED.add(tag)
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(tgt)], capture_output=True); STOPPED.add((tag, pid))
     if A.once: break
     time.sleep(A.every)

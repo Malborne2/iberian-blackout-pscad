@@ -20939,3 +20939,21 @@ C:\PSCAD_work\claude-main touched.
 - granada_thr.py now also prints the best 4-decimal threshold on the path: 1.0662 pu (426.48 kV) -> trip r 57.382.
   granada_probe.py uses that line and reuses an existing probe record (no second probe).
 - Queue jobs_s34c147: P41b (v41tg B2 with Vt1 1.0662, verify_case inside stage_variant), C41x stage C (ok:P41b). Started 14:03 cpu 2.
+
+### 148. v41t B2: Granada exact, early RES cascade; guard rerun hole; stage-C verify false alarm (2026-12-17, agent: claude-main)
+- P41b (v41tg B2, Vt1 1.0662 from the probe): Granada tripped r 57.262 (report 57.27; probe prediction 57.382). The probe method works.
+- But the named RES relays tripped r 65.49-74.28 (Badajoz4a 65.49, Badajoz4b 65.70, Badajoz5b1 65.86, Sevilla 67.70, BadajozTS3 67.74,
+  Cadiz 67.86, Caceres 68.01, Malaga 71.26, Segovia 71.35), then aggregates/BRKM. The report has no trip in r 57.27-76.
+  Zone V v41tgb / v38g0300b at r 56 / 60 / 65: MAD 428/416, 431/422, 431/421; BAD 436/428, 439/435, 440/434; CAC 430/421, 433/429, 434/427.
+  The v41 topology raises Madrid as intended (+12 kV) and the south with it (+8); the B2 relay levels were tuned on v38's path.
+- run_guard did not watch the rerun: STOPPED was keyed by tag, and v41tgb had been stopped at 13:43. Fix: key (tag, pid). Self-test
+  `run_guard.py --test v41tgb=...` flags all the early trips. Guard restarted (PID 27080); 1 run_guard, 1 affinity_guard, 1 queue_runner.
+- C41x (stage C) failed in 10 s: stage_variant's verify_case expected Vt1 1.2 (rvt) where make_stagec deliberately overrides it with 1.5
+  (rforce after rvt). make_stagec sent stage_variant output to DEVNULL and ignored its exit code, so the job showed exit 0.
+  Fixes: stage_variant checks only the last value per Defn|match|key; make_stagec exits 1 if any stage_variant fails.
+  Rechecked on the v41tk3f case: PASS. Faulty folders removed (v41tk3f, v41tg); v41tgb record kept as v41tgbx.
+- Retune (owner OK if stated): granada_probe.py --park-res (default) parks the 10 named RES relays (stage-C rvt set) at Vt1 1.2000 in
+  probe and B2. Stage C sets them from r 76 as before (k3f at 1.2, then k3e from relay_report_thr on the build's own path), so report
+  trip times are kept; their thresholds move up with the build's voltage level. Granada stays exact (1.0662).
+- Queue jobs_s34c148: P41c (v41tg B2, verify PASS, started 15:42, solver moved to logical 2), C41y stage C (ok:P41c).
+  v42u/v43/v44 G steps use the same parking automatically.

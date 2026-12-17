@@ -109,4 +109,5 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     for s in live: cmd += ["--live", s]
     print(name, f"cpu {cpus[k % len(cpus)]}:", len(sets), "sets,", live)
     if not a.dry: procs.append(subprocess.Popen(cmd, cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
-for p in procs: p.wait()
+rcs = [p.wait() for p in procs]                                 # sec 148: a refused / failed stage_variant fails make_stagec (was ignored)
+if any(rcs): sys.exit(f"make_stagec: stage_variant exit codes {rcs}: see build_<variant>.log in {HERE}")
