@@ -20768,3 +20768,16 @@ Chains finished (queue logs `iberia_eq/pscad/jobs_s34c112/113/116/125.log`). Dig
   The Madrid rise gap cannot be closed with r 0-78 unchanged: it needs a retune (Granada dv +~2-3 kV to keep r 57.6; RES
   thresholds refit by approach B, as in every stage C). Part of the gap (~6 kV) is the La Cereal vs MAD-hub location (sec 117).
   The LF over-predicted the south in q100, so the selectivity numbers need a PSCAD or twin check before a run.
+
+### 135. La Cereal correction applied; dip twin valid on v38gk3ec; o16 control-only round (2026-12-17, agent: claude-main)
+- `iberia_eq/pscad/lacereal_gap.py v38gk3ec` (sec 117 location correction: La Cereal = MAD hub -2.0 kV before the dip,
+  +5.1 at the minimum, linear in hub depth): pre-dip r 78.8-79.6 report 442.3, model 433.1 (gap -9.2); dip min report 419.8,
+  model 370.0 (gap -49.8); depth report 22.5, model 63.1; r 76 level gap -6.5.
+  - The correction does not remove the level gap (it widens it by 2 kV). The main error is the dip depth (~40 kV too deep);
+    the pre-dip level (-9 kV) is secondary. The rise retune (sec 134) can only address the level.
+- Twin check on the best run (fullnet_swing v38gk3ec --from 76.1, replay keys catls=0.25,ptdg=1073,ccl=165,xew=15 + relays at
+  report times; SCO_LF=catsplit_lf_ls25.json SCO_P0TOL=0.06): MAD pre 435.6 / min 369.5 vs PSCAD record 433 / 364.7. The twin
+  reproduces the PSCAD dip on v38gk3ec (o9-o15 had been run on other network points, base min ~399).
+- o16 (dip_opt, 16 parallel): control levers that act only inside the dip (exciter ceilings VRMAX, gains KA, PSS gain, EMOF,
+  constant-P HVDC) on v38gk3ec. If a lever is inactive before r 78 (to check per lever on the record: exciter output below
+  the new ceiling, etc.), r 0-78 and all relay times stay as tuned and a PSCAD test needs only stage C from the v38g B2 snapshot.
