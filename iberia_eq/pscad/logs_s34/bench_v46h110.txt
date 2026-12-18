@@ -1,0 +1,11 @@
+bench_twin v46h110 on v38gk3ec (twin keys: catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,captrip=0.5,capv=1.10)
+twin-config 35619ef68ee4
+metric       best     chain  ok
+J            7.92     17.00  NO
+mad        368.62    355.69  
+swing     2599.62   2174.94  yes
+post       479.80    449.22  yes
+f495        80.09     79.88  NO
+f49         80.75     81.64  NO
+f48         82.15     82.84  NO
+BENCH FAIL: J, f495, f49, f48

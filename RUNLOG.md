@@ -21345,3 +21345,19 @@ build_rt appends to the build log; the four refused B46 builds (sec 172) left 5 
 granada_probe.py: when all 10-value blocks are identical, use the last. Offline parse gives the 10 expected values. make_stagec
 reads the log into dicts and is not affected. Requeued G46 + H46 as jobs_s34c176 (10:47, G46 on cpu 2).
 The queue Monitor had expired, so the 10:25 failure was seen only at 10:46.
+
+### 177. Twin check on all PSCAD pairs; stage-C overshoot variants for v46 (2026-12-18, agent: claude-main)
+Owner: use the idle slots for overshoot variants while v46 runs; use the new PSCAD data to improve the twin.
+- Twin vs PSCAD (twin_cfg hash of sec 174). v38 snapshot pairs: UEL A MAD -12.0 vs -9.8, WAN -12.3 vs -12.1 (calibrated).
+  v45 chain: twin dpost 0, PSCAD emergent +0.4 (agrees). v42u / v43 chains: bench dpost -15.0 / -14.6, PSCAD emergent MAD max
+  -6.6 / -3.5: twin 2-4x too optimistic on whole-chain changes (pre-r 76 trajectories differ; v43 emergent cascade 1 s early).
+  v42u snapshot pairs (new uel_calib CAL_BASE=v42uk3ec, screen c26 on the v42uk3ec record): MAD -3.8 vs -5.8 (A) / -3.2 vs -7.7
+  (T), WAN -5.7 / -5.0 vs -8.0 / -11.5, rms 14-25 kV; the twin on that record dips to 275 kV (J 17): the twin is not valid on
+  the v42u record and is used only on the best record (v38gk3ec).
+- c25 (UEL variants on v38): floor -1.0, gain 1, Almaraz -0.6: all -8.4..-9.1 kV (= A): UEL is saturated, no PSCAD run.
+- c24 (captrip on the v42 network = v46): ref 490.5; 1.0@1.13 (v46) -23.3 J 5.37; 1.0@1.12 -22.9 J 7.28; 1.0@1.10 -24.5 J 6.81;
+  0.5@1.10 -33.9 J 14.7; 0.5@1.08 -21.6; 1.0@1.13 + UEL A -26.4 J 8.67. c27 (captrip on the v38 network): 1.0@1.13 -18.4 J 8.66,
+  1.10 -22.0 J 13.0: the v42 network + captrip (v46) is the consistent pairing; no v38 + captrip cold chain.
+- Stage-C variants of v46 (specs stagec_v46c110kc / v46h110kc / v46ukc, chains declared in best_chain.json): benches all FAIL on
+  frequency (f48 82.40 / 82.84 / 82.59 vs best 82.15): v46c110 post 466.1, v46h110 449.2, v46u 458.8 (v46 462.2 PASS).
+  The gate refuses them; queued only with an owner override. No PSCAD launch.
