@@ -21521,3 +21521,37 @@ Owner doubt: saturation needs much higher voltage. Research only, nothing added 
   50.2 / 51.5 Hz: post MAD +4.4..+4.7, WAN +1.3..+1.7 kV; dip unchanged; f48 82.03-82.09 (ref 82.15, report 82.04); J 5.95-6.16
   vs 6.36. Curves: same shape, the plateau ripple stays. Removing the runaway unit is a fidelity fix (frequency closer to the
   report) that raises the overshoot slightly. PSCAD form exists: build_rt --emb-of 50.2 (sec 101, needs a cold chain).
+
+### 190. Chain v48 (E3-CAT over-frequency trip) queued; RES-loss hypothesis screen (2026-12-18, agent: claude-main)
+Owner: test the RES-loss hypothesis in the twin, and fix the Catalonia fidelity issue (E3-CAT runaway / slip, sec 189).
+- **Chain v48** (jobs_s34c190.txt) = v38 + `--emb-of 50.2:0.15` (patch_embof, sec 101; [FR] Table 3-4). It uses the v45 recipe without
+  gradestage: P (v6j12csk2V48 copied from V38) -> A48 -> B48 (stage-B values) -> K48 B1 -> G48 Granada probe -> H48 stage C
+  (stagec_v48k / v48kc = the v45 specs, the same stage-C values as v38).
+  - Dry run (build_rt --generate-only, v48dry, deleted after): patch_embof armed 8 embedded units (Wof 315.4159, Tof 0.15, Ptrip -P0/Sbase).
+    verify EFMX PASS. ref_check b_rt vs v38: after the allow list (SyncUnit.Tof / Wof / Ptrip, datalabel.Name, new compare / datalabel /
+    delay / gain / import / integral / sumjct), only the stage-A Kiq / Kdrp remain, and stage B overwrites them with the v38 B values
+    (0.00699728 / 1.8 = 0.003887, etc.).
+  - best_chain.json chains.v48: twin `emof=50.2,emd=0.15`. bench_twin v48: BENCH PASS. J 7.10 vs 7.92, f48 82.05 vs 82.15
+    (report 82.04), post 483.3 vs 479.8 (+3.5, limit +5).
+  - Relay timing: the trip acts at r 80.36 or later (E3-CAT passes 50.2 Hz). There is no change before r 80.3, Granada is unchanged, and
+    nothing changes in r 0-78.
+  - Queued 22:06; A48 started on cpu 2.
+- **RES-loss screen** (twin, v38gk3ec, os_screen c36 / c37 / c38, with emof on). res_budget on v38gk3ec: RES lost since r 76.2 is 4.7 GW
+  at r 79.5 (report Fig 3-7a: 3.8) and 6.2 GW at r 80 (the report curve ends at r 79.8).
+  - Holding an aggregate online (at1-3.<agg>=99), post MAD / WAN change vs ref:
+    - SCE: -21.3 / -8.1 kV, dip unchanged (371), f48 82.72.
+    - BAD+CAC: -36.7 / -21.1 kV, dip 406, f never reaches 48 Hz.
+    - PT-S: -4.0 / +5.4 kV.
+    - WAN: +2.3 / +7.4 kV.
+    - RES tripping after r 81: no effect (+5.1).
+    - All: -31 kV, no collapse.
+  - c37: the effect is in stage 3 (the large early stage). SCE s3 is the same as holding all SCE stages; BAD/CAC s3 gives -9.8 kV with dip 388.
+  - Each overshoot cut comes with a slower frequency fall: less LFDD by r 82, and with SCE held the system levels off at 47.8 Hz.
+  - c38 decisive check: SCE stage 3 held, with the same MW removed as a P-only loss (twin tvc: G2 / G3 turbines at r 79.4, a diagnostic and
+    not a sourced event). Results:
+    - The f path is back to r 82 (f495 79.92, f48 81.93).
+    - The post-dip voltage stays ~20 kV lower up to r 82.3 (MAD -21.8, WAN -18.9).
+    - The dip deepens (339 kV), and frequency then recovers (over-shed), so there is no collapse.
+  - Verdict: the RES-loss hypothesis is partly supported. About 20 kV of the overshoot comes with the early RES trips' reactive side, not only
+    LFDD. No sourced substitute keeps both the frequency path and the dip, and the P-only surrogate breaks the dip. This is not a fix yet.
+- Figures: figs_s34/fig_s34c190_resloss.png (c36), figs_s34/fig_s34c190_psub.png (c38).
