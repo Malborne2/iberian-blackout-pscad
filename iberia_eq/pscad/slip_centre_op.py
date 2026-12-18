@@ -347,7 +347,10 @@ def state(var, B=None, kk=None, skip=(), vload=None):
             bb = net.bus.name[sh_.bus]
             if not sh_["name"].startswith("Qdso") or sh_.q_mvar >= 0 or bb not in BI: continue
             vv = abs((vload or {}).get(bb, Vm[bb]))
-            if vv > var.get("capv", 1.10): tov[bb] = tov.get(bb, 0.0) + dtc
+            if vv > var.get("capv", 1.10):
+                tov[bb] = tov.get(bb, 0.0) + dtc
+            elif var.get("capreset"):
+                tov[bb] = 0.0   # sec 185: definite-time timer resets when V falls below the setting
             if tov.get(bb, 0.0) >= var.get("capt", 0.2) and not lat.get(bb):
                 lat[bb] = True; print(f"captrip: {bb} latched at r {x:.3f} (|V| {vv:.4f} pu)", flush=True)
             if lat.get(bb):

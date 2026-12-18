@@ -21445,3 +21445,17 @@ doesn't collapse. Don't just measure the numbers look at the graph". Correct: se
   390 -> 373 kV; WAN 463 -> 430 kV): the same second-dip pattern, smaller. Bench v47 (v38 + captrip 1.16): FAIL J 8.43 vs 7.92.
 - Conclusion: a latched capacitor trip lowers the plateau but deepens the r 81.5 valley; the report's flat 456-461 kV plateau
   needs absorption that follows the voltage (acts only while V is high). No PSCAD launch; options to the owner.
+
+### 185. Capacitor trips with a resetting (definite-time) timer (2026-12-18, agent: claude-main)
+Owner question: can the timing / sequence of the DSO capacitor trips be set so the overshoot falls without the sec 184 second dip?
+- captrip_design.py: new `--reset` (definite-time timer that resets when VF falls below CT_V, the usual OV relay) and `--after`
+  (banks tripped before / after the r 81.5 valley). `python iberia_eq\pscad\captrip_design.py v38gk3ec v38gk3e --reset`
+  (log logs_s34/captrip_design_v38_reset.txt): 1.19-1.20 / 0.5 s and 1.18-1.22 / 1.0 s trip no bank before r 82.06; first BAD.
+- slip_centre_op: twin option `capreset=1` (timer reset below capv). Screen `python iberia_eq\pscad\os_screen.py c33 --par 6
+  --lev ...` (log logs_s34/os_c33.txt), figure fig_s34c185_capreset.png (fig_twin_screen.py).
+  Read on the curves: resetting settings leave r 76-81.6 identical to ref (no deeper r 81.5 valley, f path and collapse kept,
+  f48 82.15-82.19), but the post-81.6 peak falls only MAD -1.6..-5.9 kV, WAN -0..-13 kV (ref MAD 490.6, report plateau 456-461).
+  Trips land at r 82.1-82.9, after the r 81.6-81.7 jump; the r 81.7-82.1 overshoot is untouched. Latched 1.16/0.2: -18 / -25 kV
+  but with the deeper valley (sec 184).
+- Conclusion: timing fixes the shape, not the size. Any setting fast enough to catch the r 81.7 rise also trips in the r 81.0 hump
+  (BAD reaches 1.22 at r 81.1). The DSO capacitor bank Q in the model is too small to remove 25-30 kV after r 82. No PSCAD run.
