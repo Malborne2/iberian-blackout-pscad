@@ -21418,3 +21418,10 @@ Owner: "this gate isn't needed for quick snapshot runs ... it's important for co
 the C runs". ref_check.py: stages c / c1 / c2 skip the twin benchmark (the verify_case diff vs the best chain's stage build and the
 declared-lever check stay). Stages A / B1 / B2 keep the bench. Check: ref_check v46c116kk3f
 --stage c PASS without an override.
+
+### 183. v46c116 / v46c116u forced stage C: cascade start kept, overshoot at the report level (2026-12-18, agent: claude-main)
+post81 (mean r 81.5-83, CAR / WAN / MAD kV): best v38gk3ec 494.3 / 500.0 / 461.2; v42ukk3fc 469.6 / 474.7 / 437.3;
+v46c116kk3fc 445.2 / 449.4 / 426.7 (CAR max r 81.5-83.5 478.3, best 517.1); v46c116ukk3fc 435.6 / 439.6 / 417.0 (max 469.3).
+Aggregate RES trips as v42ukk3fc (542 / 590 MW at r 78.5, 1,062 / 1,130 at 79): the captrip_design prediction held (no bank
+before the cascade start). Frequency (forced step, as v42ukk3fc): f49.5 80.65 / 80.68, f49 81.20 / 82.17, f48 never (v42ukk3fc
+84.32; report 82.04). The emergent runs (k3e) decide. Figure fig_s34c183_c116f.png.
