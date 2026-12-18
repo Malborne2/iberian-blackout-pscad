@@ -21425,3 +21425,23 @@ v46c116kk3fc 445.2 / 449.4 / 426.7 (CAR max r 81.5-83.5 478.3, best 517.1); v46c
 Aggregate RES trips as v42ukk3fc (542 / 590 MW at r 78.5, 1,062 / 1,130 at 79): the captrip_design prediction held (no bank
 before the cascade start). Frequency (forced step, as v42ukk3fc): f49.5 80.65 / 80.68, f49 81.20 / 82.17, f48 never (v42ukk3fc
 84.32; report 82.04). The emergent runs (k3e) decide. Figure fig_s34c183_c116f.png.
+
+### 184. v46c116 judged on the curves: worse; root cause; capacitor trip on the v38 network (2026-12-18, agent: claude-main)
+Owner (on fig_s34c183_c116f.png): "this looks terrible there are two dips now and the second one is even bitter and the voltage
+doesn't collapse. Don't just measure the numbers look at the graph". Correct: sec 183 judged window means only.
+- Curves: v42ukk3fc (no captrip) already misses the r 78-80 rise (Carmona slides to 400 kV instead of rising to ~447), dips late
+  (r 80.7), dips again at r 82 and stalls at 48.4 Hz; v46c116 / c116u add a deeper second dip (Madrid 372 / 357 kV at r 82) and
+  frequency recovers from 48.6 Hz: no collapse. Emergent runs stopped by PID 15:37 (jobs exit 1 from that).
+- Why no collapse: the model's post-r 81 generation loss is RES OV trips at 1.2-1.3 pu (best: aggregates 4,037 MW by r 80,
+  stage 2 / 3 of VAL / ARA / CYL / SE / GRA r 82.2-83.6); the nuclear trips (report 41a 1,045 MW r 82.70 at 47.79 Hz, 41c 653
+  r 83.52, 46 1,692 r 83.59) are rotor under-frequency in the model (47.5 Hz) and come only if f gets there. With the overshoot
+  removed and f already ~0.5 Hz high from r 80.2 (v42 network), f stalls and the nuclear trips never come. Report Table (p.119-120):
+  after r 82: 48 Hz LFDD -1,566 MW r 82.08, PV / wind ~1.5 GW r 82.2-83.4, nuclear + CCGT ~3.6 GW r 82.7-83.6.
+- The v42 network family is not a valid base for stage C (frequency high from r 80.2, no r 78-80 rise); the twin cannot show
+  this (it runs on the v38 record), so its v42-keyed results are not predictions for v42 builds.
+- v38 network: captrip_design on v38gk3ec: 1.15 NO (BAD 79.16); 1.16/0.2 first r 80.92 (5 buses by 81.5); 1.20/0.2 81.06.
+  Twin c32 (fixed captrip, v38): 1.16/0.2 MAD -18.1 WAN -24.7, aggregate trips and f path kept (f48 82.30 vs 82.15), collapse
+  kept; 1.20 -11.6 / -23.3. Curves (fig_s34c184_v38cap.png): the latched trip at r 80.9-81.0 deepens the r 81.5 valley (twin MAD
+  390 -> 373 kV; WAN 463 -> 430 kV): the same second-dip pattern, smaller. Bench v47 (v38 + captrip 1.16): FAIL J 8.43 vs 7.92.
+- Conclusion: a latched capacitor trip lowers the plateau but deepens the r 81.5 valley; the report's flat 456-461 kV plateau
+  needs absorption that follows the voltage (acts only while V is high). No PSCAD launch; options to the owner.

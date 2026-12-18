@@ -442,6 +442,23 @@
     "new:sumjct"
    ],
    "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,captrip=1.0,capv=1.16,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5"
+  },
+  "v47": {
+   "_note": "sec 184 (proposal): v38 network + capacitor-bank OV trip (build_rt --captrip; stage C ctrip 1.0:1.16:0.2; captrip_design on v38gk3ec: first bank r 80.92, after the first aggregate trip r 78.30)",
+   "allow": [
+    "M_ES",
+    "M_PT",
+    "datalabel.Name",
+    "new:datalabel",
+    "new:import",
+    "new:compare",
+    "new:integral",
+    "new:mult",
+    "new:gain",
+    "new:const",
+    "new:sumjct"
+   ],
+   "twin": "captrip=1.0,capv=1.16"
   }
  },
  "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",

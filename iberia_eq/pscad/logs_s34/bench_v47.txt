@@ -1,0 +1,11 @@
+bench_twin v47 on v38gk3ec (twin keys: captrip=1.0,capv=1.16)
+twin-config 303080554da7
+metric       best     chain  ok
+J            7.92      8.43  NO
+mad        368.62    368.62  
+swing     2599.62   2599.62  yes
+post       479.80    466.12  yes
+f495        80.09     80.09  yes
+f49         80.75     80.75  yes
+f48         82.15     82.30  yes
+BENCH FAIL: J
