@@ -21381,3 +21381,29 @@ k3e from the v46kg B2 snapshot, dependency ok:jobs_s34c176:G46. Dry run of v46c1
   1.20 -8.2 / -15.5; 1.17 + UEL A -14.6 / -15.6. Benches: v46c118 post 469.0, FAIL f495 79.92 (best 80.09; the v42 network's
   own value, c28 ref 79.92); v46c118u post 460.0, FAIL f48 82.36. Specs stagec_v46c118kc / v46c118ukc, chains declared.
   Waiting for the owner's decision on an override.
+
+### 180. Twin fix from the v46 PSCAD data; capacitor-trip design that keeps the cascade start (2026-12-18, agent: claude-main)
+Owner: rethink first; use the new data to improve the twin; design so the cascade happens as expected while the overshoot goes.
+- captrip_vdf.py (new): dVDF / dVbus per zone aggregate, v46kk3fc / v46c110kk3fc - v42ukk3fc: 0.97-1.05. The RES relay voltage
+  follows the bus; the twin's VDF mapping is right.
+- Twin captrip had three differences from patch_captrip (slip_centre_op.py, fixed): (1) the latch was dropped whenever the network
+  object was rebuilt after an event (BAD 'latched' at 78.38, again at 80.88, 81.83); (2) the timer reset when V fell below capv
+  (PSCAD: master:integral of the compare output, never reset); (3) log label only (vload is the model's bus V). Now: latch and
+  integral persist through a pass, reset only when a new pass starts. A latch line is printed per bus.
+- Validation c30 (fixed twin, v42 network keys, on v38gk3ec): voltage change at SCE / BAD after the trips -15..-18 kV vs PSCAD
+  -17..-30 kV (before: ~-5 kV); the twin's trips come 0.2-0.4 s later because the twin runs on the best run's record, whose
+  r 76-79 voltages differ from the v42-network runs by -6..+12 kV (BAD 433 vs 439 kV at r 76.25). The twin still keeps the
+  aggregate trips at r 78.30 for ctrip 1.13 / 1.10 (PSCAD: none): cascade-start questions are decided on PSCAD records, not the
+  twin (figure fig_s34c180_captrip.png, panel 1).
+- captrip_design.py (new): a captrip run follows the same-network run without captrip exactly until its first bank trips
+  (v46kk3fc = v42ukk3fc to r 78.2), so first-trip times of any CT_V / CT_T are computed from that record as patch_captrip does
+  (VF = 20 ms lag of V/400 kV, integral never reset). Safe = no bank before the first aggregate RES trip + 1.5 s (r 79.81).
+  v42ukk3ec (emergent): 1.15/0.2 NO (BAD 79.12); 1.15/0.5 first 80.68; 1.16/0.2 80.82 (4 buses by 81.5, 8 by 82.5); 1.17/0.2
+  80.86; 1.18/0.2 80.90 (3 / 6); 1.20/0.5 81.76. v42ukk3fc (forced): 1.16/0.2 first 81.42 (3 buses). Shown: the 1.13 setting was
+  never compatible with the cascade (BAD/SCE peaks 1.155-1.166 pu during r 78-80).
+- Twin c31 (fixed): ref 490.5 / WAN 530.6; 1.16/0.2 MAD -16.2 WAN -24.0 (aggregates unchanged); 1.17 -12.8 / -24.6; 1.16 + UEL A
+  -16.3 / -28.6; 1.16/0.5 s -8.7 / -22.3; UEL alone -8.9 / +0.8. Benches (fixed twin): v46c116 post 465.1 FAIL f495 79.92 (v42
+  network's own value, ref 79.92) and f48 82.33; v46c116u post 459.9 FAIL f48 82.35. Specs stagec_v46c116kc / v46c116ukc, chains
+  declared. Not launched: owner decision.
+- Design rule (new): a lever that can act before r 80.5 needs captrip_design-style proof on a PSCAD record that the cascade start
+  is unchanged; the twin bench alone is not enough (rfix / aggregates on the best record).

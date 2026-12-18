@@ -338,15 +338,18 @@ def state(var, B=None, kk=None, skip=(), vload=None):
             vv = abs((vload or {}).get(bb, Vm[bb]))
             Ya[idx(bb), idx(bb)] += -1j * dq * (mes__ - 1.0) / SB             # = dq x M on the DSO side minus dq on the TSO side (unshed)
     if var.get("captrip"):                                       # S34 sec 167 [hyp; FR p.190: Portugal applies OV protection to shunt capacitors]:
-        if not hasattr(state, "_cap") or state._cap[0] is not net: state._cap = (net, {}, {})   # captrip share of each bus's DSO capacitance (Qdso < 0)
-        _, lat, tov = state._cap                                 # trips, latched, when |V| > capv pu (default 1.10) for capt s (default 0.2)
+        # sec 180: as patch_captrip in PSCAD: the latch survives network rebuilds (events), the timer is an integral of the time
+        # above capv that never resets (master:integral of the compare output), on the model's bus voltage; new state only when a
+        # new pass starts (time goes back)
+        if not hasattr(state, "_cap") or x < state._cap[2] - 0.5: state._cap = ({}, {}, x)
+        lat, tov, _ = state._cap; dtc = max(0.0, x - state._cap[2]); state._cap = (lat, tov, max(x, state._cap[2]))
         for _, sh_ in net.shunt.iterrows():
             bb = net.bus.name[sh_.bus]
             if not sh_["name"].startswith("Qdso") or sh_.q_mvar >= 0 or bb not in BI: continue
             vv = abs((vload or {}).get(bb, Vm[bb]))
-            if vv > var.get("capv", 1.10): tov.setdefault(bb, x)
-            else: tov.pop(bb, None)
-            if bb in tov and x - tov[bb] >= var.get("capt", 0.2): lat[bb] = True
+            if vv > var.get("capv", 1.10): tov[bb] = tov.get(bb, 0.0) + dtc
+            if tov.get(bb, 0.0) >= var.get("capt", 0.2) and not lat.get(bb):
+                lat[bb] = True; print(f"captrip: {bb} latched at r {x:.3f} (|V| {vv:.4f} pu)", flush=True)
             if lat.get(bb):
                 m_ = (ch("M_PT", kk) if bb.startswith("PT") else ch("M_ES", kk)) if var.get("dsoshed") else 1.0
                 Ya[idx(bb), idx(bb)] -= var["captrip"] * m_ * (-1j * sh_.q_mvar) / SB   # remove that share of the (unshed) capacitance
