@@ -21310,3 +21310,24 @@ Owner: find sources for the capacitor banks and their settings and do the work f
 - post81 (PSCAD_RUNS=C:/PSCAD_work/claude-main/v2_runs), CAR / WAN / MAD mean r 81.5-83: v38gk3ec 494.3 / 500.0 / 461.2; v42ukk3fc 469.6 / 474.7 / 437.3; v43kk3fc 485.7 / 490.8 / 457.5. Report Carmona ~456-461.
 - v42ukk3fc's lower mean is not a fix. Its dip comes late (r ~80.8, < 400 kV), and it does not collapse: f stalls at ~48.4 Hz, and V stays at ~495 kV to r 84.5. v43kk3fc follows the report frequency to r 83 and has an earlier dip; its overshoot is -9 kV. Figure fig_s34c173_uel_forced.png (fig_runs_cmp.py).
 - Twin vs PSCAD on v43: bench_v43 (calibrated twin) predicted post +40 kV for the v43 levers, while PSCAD gives -9 kV. The twin's exciter ceiling / KA response is wrong in sign. uel_calib.py gets CAL_PAIRS (any variant=run pair). Twin screen c20 (E = the v43 keys; U = UEL only; X = vrmax/KA only; E with excka 0.05 / 0.02 / 0.2) started, to be scored with `CAL_PAIRS=E=v43kk3fc,...`.
+
+### 174. Twin recalibrated on v43 PSCAD: two exciter-lever bugs (2026-12-18, agent: claude-main)
+- Emergent stage C (jobs_s34c173): post81 CAR / WAN / MAD mean r 81.5-83: v43kk3ec 489.4 / 494.7 / 456.0; v42ukk3ec 487.7 / 493.1 / 457.3 (best v38gk3ec 494.3 / 500.0 / 461.2).
+  - v43kk3ec cascades ~1 s early: f < 49.5 at 79.19 (report 80.18), Madrid dip at r 79.4.
+  - v42ukk3ec tracks the best run until r 81.5. Then f stays high: f48 83.07 (report 82.04), and the collapse comes ~83.6.
+  - Neither beats v38gk3ec. Figure fig_s34c173_uel_emergent.png.
+- Twin screen c20 (v43 levers on v38gk3ec, scored with uel_calib CAL_PAIRS vs v43kk3fc): PSCAD WAN -9.1 matches UEL only (U, -11.1). Exciter ceiling + KA (X) gave +41.7, false; it came from early aggregate OV trips (SCE stage 2 79.72 vs 82.58). PSCAD v43 aggregate loss by r 82 is 4041 MW vs v38 4248 MW (res_loss.py), so no earlier trips.
+- Bug 1 (exc_chain.py:212): `vr0 = record VR x KA ratio`. This is right for a KA change at stage C, wrong for a KA set before the cold start (v43/v44): an instant +25 % field on 1045/1692.
+  - New key `kacold=1` (c21: Xk +15.2 -> Xkc 0.0).
+  - Added to the v43 / v44 twin keys in best_chain.json.
+- Bug 2: the noisy record VR estimate above the built ceiling 6.03 was not clipped before a vrmax lever (false boost; Xv +26.7 kV). It also hid negative VR moves (UEL) while the estimate sat above the ceiling.
+  - New key `vrclip=1` (c22: Xvc +0.4; baseline -0.5).
+- excka refit with vrclip (c23, UEL pairs v38guA/T, CAL_REFV): 0.1 / 0.05 / 0.03 / 0.02 give A MAD -22.2 / -16.5 / -12.0 / -4.7 vs PSCAD -9.8; WAN -12.3 vs -12.1 at 0.03 (rms 9.4 / 8.5).
+- twin_cfg CL now `...,excka=0.03,vrclip=1`; twin_cfg ENV now holds the run folders.
+- Benches rerun (new hash), post vs best 479.8:
+  - v46 PASS 462.2 (J 6.83);
+  - v45 PASS 479.8;
+  - v43 FAIL f48 (465.2);
+  - v44 FAIL f48 (459.9);
+  - v42u FAIL f48 (464.8).
+  The v42u f48 fail matches PSCAD v42ukk3ec (f48 late).

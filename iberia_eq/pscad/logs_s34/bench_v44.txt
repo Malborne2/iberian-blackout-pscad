@@ -1,11 +1,11 @@
-bench_twin v44 on v38gk3ec (twin keys: catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25,xew=20,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5)
-twin-config 3fc97d6bf4f4
+bench_twin v44 on v38gk3ec (twin keys: catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25,xew=20,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5,kacold=1)
+twin-config a72aa1c15b01
 metric       best     chain  ok
-J            7.97     10.91  NO
-mad        368.56    401.29  
-swing     2598.71   2246.89  yes
-post       479.86    518.19  NO
-f495        80.09     79.76  NO
-f49         80.75     80.23  NO
-f48         82.16     81.39  NO
-BENCH FAIL: J, post, f495, f49, f48
+J            7.92      7.34  yes
+mad        368.62    379.47  
+swing     2599.62   2203.31  yes
+post       479.80    459.94  yes
+f495        80.09     79.98  yes
+f49         80.75     80.63  yes
+f48         82.15     82.39  NO
+BENCH FAIL: f48

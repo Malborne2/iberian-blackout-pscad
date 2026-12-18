@@ -1,11 +1,11 @@
 bench_twin v45 on v38gk3ec (twin keys: none)
-twin-config 7ec6efa2158f
+twin-config 5a9f2e56f799
 metric       best     chain  ok
-J            7.97      7.97  yes
-mad        368.56    368.56  
-swing     2598.71   2598.71  yes
-post       479.86    479.86  yes
+J            7.92      7.92  yes
+mad        368.62    368.62  
+swing     2599.62   2599.62  yes
+post       479.80    479.80  yes
 f495        80.09     80.09  yes
 f49         80.75     80.75  yes
-f48         82.16     82.16  yes
+f48         82.15     82.15  yes
 BENCH PASS

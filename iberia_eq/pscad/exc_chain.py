@@ -172,6 +172,8 @@ class DevUnit:
         s.kiq = lever(var, "kiq", p0); s.pssk = lever(var, "pssk", p0); s.pssl = lever(var, "pssl", p0, 0.1)
         s.pssb = lever(var, "pssb", p0); s.qfz = lever(var, "qfz", p0); s.kuel = lever(var, "kuel", p0); s.uelq = lever(var, "uelq", p0); s.stx = lever(var, "stx", p0)   # stx: static exciter (S34 sec 157)
         s.kam = lever(var, "ka", p0, 1.0); s.vrmax = lever(var, "vrmax", p0, AC1C["VRMAX"]); s.efdmax = lever(var, "efdmax", p0)
+        s.kacold = bool(var.get("kacold", 0))                    # sec 173: KA set before the cold start (v43): the record VR is already the steady state, not scaled by KA
+        s.vrclip = bool(var.get("vrclip", 0))                    # sec 173: clip the record VR estimate at the built ceiling before a vrmax lever (its noise above 6.03 gave a spurious field boost)
         s.kfit = var.get("excka", 1.0)                           # S34c sec 92: AVR deviation gain x excka (record fit: KA_eff ~ 0.1 KA)
         s.dvri = S["dvri"][k0 - 1]; s.ps2d = PSS(dict(P, PSSK=1.0), lim=1e9); s.ps2d.init(1.0)
         # S34c sec 87: PSS input-filter levers (rebuild changes): pssw = washout Tw [s] (built 10), pssw2 = second washout [s] (ramp
@@ -208,7 +210,7 @@ class DevUnit:
         if P["ExTB"] > 0: y = s.ll + P["ExTC"] / P["ExTB"] * (u - s.ll); s.ll += dt * (u - s.ll) / P["ExTB"]
         else: y = u
         ka = P["KA"] * (s.kam if on else 1.0); s.va += dt * (ka * s.kfit * y - s.va) / max(P["ExTA"], 1e-4)   # kfit: sec 92
-        vr0 = S["vr"][k] * (ka / P["KA"])
+        vr0 = (min(AC1C["VRMAX"], max(AC1C["VRMIN"], S["vr"][k])) if s.vrclip else S["vr"][k]) * (1.0 if s.kacold else ka / P["KA"])
         vr = min(s.vrmax if on else AC1C["VRMAX"], max(AC1C["VRMIN"], vr0 + s.va))
         vrb = min(AC1C["VRMAX"], max(AC1C["VRMIN"], S["vr"][k]))   # the record's VR estimate, clipped the same way (its noisy
         s.dve = max(-ve_r, s.dve + dt * (vr - vrb - dvfe) / AC1C["TE"])   # derivative can exceed the ceiling: no spurious dVR)
