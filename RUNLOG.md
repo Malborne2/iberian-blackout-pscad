@@ -21331,3 +21331,17 @@ Owner: find sources for the capacitor banks and their settings and do the work f
   - v44 FAIL f48 (459.9);
   - v42u FAIL f48 (464.8).
   The v42u f48 fail matches PSCAD v42ukk3ec (f48 late).
+
+### 175. v45 stage C results (2026-12-18, agent: claude-main)
+H45c (jobs_s34c169) ended exit 0 09:44. `post81.py v38gk3ec v45kk3fc v45kk3ec`, mean r 81.5-83 CAR/WAN/MAD kV:
+best v38gk3ec 494.3/500.0/461.2; v45kk3fc (forced) 482.0/487.5/446.2; v45kk3ec (emergent) 491.3/497.0/455.1.
+Forced: f49.5 80.49, f49 81.14, f48 82.99 (report 80.18/80.60/82.04), frequency late. Emergent: f49.5 80.36 (best 80.16).
+Verdict: graded stages cut the overshoot by only 3 kV in the emergent run and make the cascade later; v45 does not replace the best.
+Figure: `fig_runs_cmp.py iberia_eq/pscad/fig_s34c176_v45.png` (v38gk3ec, v45kk3fc, v45kk3ec).
+
+### 176. G46 refused, requeued (2026-12-18, agent: claude-main)
+K46 (B1) ended exit 0 10:09. G46 failed four times in 20 s: "50 aggregate Sbase values in build_v46.log (expected 10)".
+build_rt appends to the build log; the four refused B46 builds (sec 172) left 5 identical 10-value blocks. Fix in
+granada_probe.py: when all 10-value blocks are identical, use the last. Offline parse gives the 10 expected values. make_stagec
+reads the log into dicts and is not affected. Requeued G46 + H46 as jobs_s34c176 (10:47, G46 on cpu 2).
+The queue Monitor had expired, so the 10:25 failure was seen only at 10:46.

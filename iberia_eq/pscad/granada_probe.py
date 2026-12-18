@@ -26,6 +26,8 @@ if not A.tag.endswith("g"): sys.exit("granada_probe: --tag must end in g (probe 
 B, P = A.base, A.base + A.tag + "p"; SET = "RES_Plant|Sbase=394.44|Vt1="
 # sec 149: zone aggregates (build log 'aggregate Sbase X at ZONE'), set by stage C (make_stagec agg1-3) from r 76; v41t B2 tripped T_A3_CAC r 70.09
 AGG = [] if A.no_park_agg else re.findall(r"aggregate Sbase ([\d.]+) at", open(os.path.join(HERE, f"build_{A.agg_log or B}.log"), encoding="utf-8", errors="replace").read())
+# build logs append on retried builds: accept repeated identical 10-value blocks, use the last
+if AGG and len(AGG) % 10 == 0 and len({tuple(AGG[i:i + 10]) for i in range(0, len(AGG), 10)}) == 1: AGG = AGG[-10:]
 if not A.no_park_agg and len(AGG) != 10: sys.exit(f"{len(AGG)} aggregate Sbase values in build_{A.agg_log or B}.log (expected 10)")
 def sv(name, vt1):
     return [PY, os.path.join(HERE, "stage_variant.py"), "--base", B, "--from", "b2", "--name", name, "--cpu", A.cpu, "--set", f"{SET}{vt1:.4f}"] + \
