@@ -1,6 +1,6 @@
 r"""Twin lever-response calibration against PSCAD pairs (RUNLOG S34 sec 157): for each twin screen tag, the change of the twin's
 MAD / WAN trace (variant - ref) against the PSCAD change (record variant - v38gk3ec), r 80.5-84; RMS error and mean ratio.
-usage: python iberia_eq\pscad\uel_calib.py <screen tag> [<tag> ..]   (pairs: A -> v38guAk3ec, T -> v38guTk3ec; twin WAN ~ PSCAD WAN)"""
+usage: python iberia_eq\pscad\uel_calib.py <screen tag> [<tag> ..]   (env CAL_PAIRS=<variant>=<run>,.. for other pairs; default pairs: A -> v38guAk3ec, T -> v38guTk3ec; twin WAN ~ PSCAD WAN)"""
 import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -9,7 +9,7 @@ from pmu import pmu
 R = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 def ps(run, b):
     t, c = load(os.path.join(R, run), "v2"); p = pmu(t, c[f"V_{b}[1]"], c[f"V_{b}[2]"], c[f"V_{b}[3]"], cycles=3); return p["t"] - 12.0, p["V"]
-PAIR = {"A": "v38guAk3ec", "T": "v38guTk3ec"}; tt = np.arange(float(os.environ.get("CAL_R0", 81.0)), float(os.environ.get("CAL_R1", 83.0)), 0.02)   # sec 157: default r 81-83 (PSCAD collapse timing after 83 differs)
+PAIR = dict(x.split("=") for x in os.environ["CAL_PAIRS"].split(",")) if os.environ.get("CAL_PAIRS") else {"A": "v38guAk3ec", "T": "v38guTk3ec"}   # sec 173: CAL_PAIRS="E=v43kk3fc,.."; tt = np.arange(float(os.environ.get("CAL_R0", 81.0)), float(os.environ.get("CAL_R1", 83.0)), 0.02)   # sec 157: default r 81-83 (PSCAD collapse timing after 83 differs)
 base = {b: ps("v38gk3ec", b) for b in ("MAD", "WAN")}
 for tag in sys.argv[1:]:
     ref = np.load(os.path.join(HERE, "dumps", f"os_{tag}_{tag}ref.npz"))

@@ -35,6 +35,7 @@
     "L_CEW",
     "L_CEWB",
     "L_FRBA",
+    "RES_Plant.Tforce",
     "SyncUnit.Kuel",
     "SyncUnit.Uelq",
     "new:breaker3"
@@ -54,6 +55,7 @@
     "L_CEW",
     "L_CEWB",
     "L_FRBA",
+    "RES_Plant.Tforce",
     "SyncUnit.Kuel",
     "SyncUnit.Uelq",
     "SyncUnit[P0=1045.0].KA",

@@ -1,0 +1,3 @@
+# sec 173: rerun of the emergent stage C (k3e) of v42uk and v43k; c152 H jobs stopped at ref_check (RES_Plant.Tforce, the approach-B per-relay split, not declared for v42u/v43); exit masked by ';'
+E42u | 1 | - | python iberia_eq/pscad/make_stagec.py --base v42ukg --pre-from v42u --cpus {cpu} --spec iberia_eq/pscad/stagec_v42ukk3e.txt --only v42ukk3e && python iberia_eq/pscad/run_digest.py v42ukk3ec:v42ukgb,v42ukb1 > iberia_eq/pscad/logs_s34/digest_v42uk.txt
+E43 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v43kg --pre-from v43 --cpus {cpu} --spec iberia_eq/pscad/stagec_v43kk3e.txt --only v43kk3e && python iberia_eq/pscad/run_digest.py v43kk3ec:v43kgb,v43kb1 > iberia_eq/pscad/logs_s34/digest_v43k.txt

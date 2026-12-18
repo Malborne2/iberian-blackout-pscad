@@ -21303,3 +21303,10 @@ Owner: find sources for the capacitor banks and their settings and do the work f
 - The failure went unnoticed for about 1.5 h: wait_event.sh is one-shot, it fired on an earlier event during a context compaction and was not re-armed. Replaced by a persistent Monitor on logs_s34/queue_watch.log.
 - Fix: added M_ES,M_PT to the ALX allow list (jobs_s34c172.txt) and to best_chain.json chains.v46.allow. Offline rerun: verify_case PASS, ref_check PASS (bench PASS).
 - jobs_s34c172 (B46..H46) started 05:32. B46 passed verify + ref_check at 05:32:42.
+
+### 173. v42uk / v43k stage C: emergent stage refused, forced results, twin check on v43 (2026-12-18, agent: claude-main)
+- c152 H42u/H43 ran the forced stage C (v42ukk3fc, v43kk3fc; ended 03:22 / 03:40). The emergent stage (k3e) stopped at ref_check: approach_b_next sets Tforce 1e6 on the 5 relays that tripped within 0.1 s of the report, and RES_Plant.Tforce was not declared for v42u / v43 in best_chain.json. The `;` before run_digest masked the exit code, so the queue showed exit 0.
+- Fix: RES_Plant.Tforce added to chains v42u and v43 (ref_check offline PASS for both). jobs_s34c173 (E42u, E43; chained with `&&`) started 05:36.
+- post81 (PSCAD_RUNS=C:/PSCAD_work/claude-main/v2_runs), CAR / WAN / MAD mean r 81.5-83: v38gk3ec 494.3 / 500.0 / 461.2; v42ukk3fc 469.6 / 474.7 / 437.3; v43kk3fc 485.7 / 490.8 / 457.5. Report Carmona ~456-461.
+- v42ukk3fc's lower mean is not a fix. Its dip comes late (r ~80.8, < 400 kV), and it does not collapse: f stalls at ~48.4 Hz, and V stays at ~495 kV to r 84.5. v43kk3fc follows the report frequency to r 83 and has an earlier dip; its overshoot is -9 kV. Figure fig_s34c173_uel_forced.png (fig_runs_cmp.py).
+- Twin vs PSCAD on v43: bench_v43 (calibrated twin) predicted post +40 kV for the v43 levers, while PSCAD gives -9 kV. The twin's exciter ceiling / KA response is wrong in sign. uel_calib.py gets CAL_PAIRS (any variant=run pair). Twin screen c20 (E = the v43 keys; U = UEL only; X = vrmax/KA only; E with excka 0.05 / 0.02 / 0.2) started, to be scored with `CAL_PAIRS=E=v43kk3fc,...`.
