@@ -21555,3 +21555,25 @@ Owner: test the RES-loss hypothesis in the twin, and fix the Catalonia fidelity 
   - Verdict: the RES-loss hypothesis is partly supported. About 20 kV of the overshoot comes with the early RES trips' reactive side, not only
     LFDD. No sourced substitute keeps both the frequency path and the dip, and the P-only surrogate breaks the dip. This is not a fix yet.
 - Figures: figs_s34/fig_s34c190_resloss.png (c36), figs_s34/fig_s34c190_psub.png (c38).
+
+### 191. Partial SCE hold and sources for the SCE renewable loss (2026-12-18, agent: claude-main)
+Owner: run the partial hold and search the sources.
+- New twin key `ah<q>.<agg>=x` (fullnet_swing.py): the share x of stage q stays online after the stage trips (default 0). The check
+  ah3.A4_SCE=1 reproduces the full hold of sec 190 exactly.
+- os_screen c39 (v38gk3ec, emof on in all variants; post MAD / WAN vs ref 490.6 / 529.8, eo = 495.1 / 531.6):
+  - SCE stage-3 share held 0.15 / 0.30 / 0.45 / 0.60: MAD 491.5 / 488.4 / 486.3 / 480.9, WAN 534.5 / 532.0 / 534.8 / 529.3,
+    dip 360-363 (ref 369), f48 82.16 / 82.23 / 82.35 / 82.38.
+  - 15 % of SW stage 3 (SCE, BAD, CAC, PT-S; ~1.0 GW): 488.0 / 536.1, dip 365, f48 82.28.
+  - Holding 0.9 GW (the gap to the identified tally) cuts only ~7 kV against eo. The -21 kV of the full hold comes from avoiding most
+    of the collapse (f stalls at 47.8 Hz). It is not a separable reactive effect.
+- Sources:
+  - [FR] p.129 fn 27 (SOURCES sec 16): Fig 3-7a is a tally of the Table 3-1 events, so 3.8 GW is the identified loss and a floor,
+    not the total. The model's 4.7 GW at r 79.5 does not contradict the report.
+  - [FR] §1 / Table 3-3: SCE-area identified trips are Sevilla 400 kV 550 MW (5a2), Huelva 220 kV 33.7 / 152 MW, and 928 MW over
+    Segovia / Huelva / Badajoz / Sevilla / Caceres (12:33:17-18.02). No zone totals for the 12:33:18-21 cascade.
+  - [CA] p.46-47 (Fase 3): mass disconnection, mainly overvoltage, in ~5 s. Plant names and MW are redacted. No zone totals.
+  - [CA] p.~95: unobservable DSO-side generation loss and voltage-driven load rise are mixed in the demand change. Load P exponent
+    0.8 is already in the model ([FR] Table 4-23).
+  - Conclusion: no source supports holding SCE renewables online. The SCE stage-3 size and timing are fitted, and the report cannot
+    refute or confirm them.
+- Figure: figs_s34/fig_s34c191_partial.png.

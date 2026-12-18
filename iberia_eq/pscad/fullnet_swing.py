@@ -202,7 +202,7 @@ AVRK = {660.0: "avrg1", 1045.0: "avrg2", 1692.0: "avrg3", 570.0: "avrg4", 290.0:
 # (rfix: relays whose recorded trip precedes their own logic on the recorded VDF -- forced / report-timed -- keep the recorded time).
 import exc_chain as XC
 EXCP = None; EXCS = {}
-EXK = ("rt.", "at1.", "at2.", "at3.", "kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "uelq.", "stx.", "qsh.", "hold.", "dsoq.", "ka.", "vrmax.", "efdmax.", "pssw.", "pssw2.", "psslo.")   # sec 87: + PSS filter / asymmetric limit
+EXK = ("rt.", "at1.", "at2.", "at3.", "ah1.", "ah2.", "ah3.", "kiq.", "pssk.", "pssl.", "pssb.", "qfz.", "kuel.", "uelq.", "stx.", "qsh.", "hold.", "dsoq.", "ka.", "vrmax.", "efdmax.", "pssw.", "pssw2.", "psslo.")   # sec 87: + PSS filter / asymmetric limit
 def isexc(k_): return k_ in ("exc", "exct0", "excka", "kacold", "vrclip") or k_.startswith(EXK)
 def exc_prep():
     global EXCP
@@ -424,7 +424,7 @@ def sim(var):
                             continue
                         st_["tm"][q_] = st_["tm"][q_] + dtr if x_ > P_["Vt"][q_] else 0.0
                         if st_["tm"][q_] >= P_["Tt"][q_] - 1e-9: st_["tr"][q_] = t_
-                smod = sum(sh * (1.0 if tr is None else 0.0) for sh, tr in zip(P_["sh"], st_["tr"]))
+                smod = sum(sh * (1.0 if tr is None else var.get(f"ah{q__ + 1}.{rnm}", 0.0)) for q__, (sh, tr) in enumerate(zip(P_["sh"], st_["tr"])))   # sec 191: ah<q>.<agg> = share of stage q that stays online after its trip
                 srec = S.ch(ri + ":STGSH", kk) if (ri + ":STGSH") in S.c else 1.0
                 rot = np.exp(1j * np.angle(vmod[b]))
                 if srec > 0.05: st_["iu"] = I / srec / rot

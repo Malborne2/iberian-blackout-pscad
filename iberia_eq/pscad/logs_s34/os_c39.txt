@@ -1,0 +1,11 @@
+# os_screen c39 on v38gk3ec, base catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1,dsoshed=1,fnet=1,excka=0.03,vrclip=1,rt.R2_Badajoz4a=76.443,rt.R3_Badajoz4b=76.82,rt.R4_Badajoz5b1=77.52,rt.R6_Sevilla=77.78,rt.R5_Segovia=77.94,rt.R7_BadajozTS3=78.36,rt.R8_Caceres=78.41,rt.R9_Cadiz=78.68,rt.R10_Malaga=78.846,rt.R11_Cuenca=78.951
+name         post  dpost  wpost dwpost    mad     J   f495    f49    f48  keys
+ref         490.6   +0.0  529.8   +0.0  368.6  6.36  80.09  80.75  82.15  
+eo          495.1   +4.5  531.6   +1.8  368.6  5.67  80.09  80.72  82.05  emof=50.2,emd=0.15
+chk         469.3  -21.3  521.6   -8.1  370.9 12.26  80.65  81.25  82.72  ah3.A4_SCE=1,emof=50.2,emd=0.15
+q15         491.5   +0.9  534.5   +4.8  359.8  6.92  80.20  80.86  82.16  ah3.A4_SCE=0.15,emof=50.2,emd=0.15
+q30         488.4   -2.1  532.0   +2.2  359.4  7.16  80.25  80.89  82.23  ah3.A4_SCE=0.3,emof=50.2,emd=0.15
+q45         486.3   -4.2  534.8   +5.0  359.7  8.07  80.31  80.93  82.35  ah3.A4_SCE=0.45,emof=50.2,emd=0.15
+q60         480.9   -9.7  529.3   -0.4  362.9  9.18  80.40  81.05  82.38  ah3.A4_SCE=0.6,emof=50.2,emd=0.15
+sw30        488.0   -2.6  536.1   +6.4  364.6  7.73  80.29  80.99  82.28  ah3.A4_SCE=0.15,ah3.A2_BAD=0.15,ah3.A3_CAC=0.15,ah3.A8_PTS=0.15,emof=50.2,emd=0.15
+# PSCAD record (rec_MAD) max r 81.5-83.5: 482.4 kV
