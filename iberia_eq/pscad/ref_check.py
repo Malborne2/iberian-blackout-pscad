@@ -4,7 +4,8 @@ Diffs a staged variant's written case against the best run's build of the same s
 Only the chain's declared levers and the per-build relay levels (derived) may differ. This is the check that would have refused
 the v4x B2 cases, built without the stage-C Kpf / PSS / Krt values the best chain (v38k3fb1 / v38g0300) carried from r 0 (sec 152).
 
-For any chain other than the best run's own, a pre-launch twin benchmark against the best run must also exist and pass:
+For any chain other than the best run's own, a pre-launch twin benchmark against the best run must also exist and pass
+(stages A / B1 / B2 only; stage-C snapshot runs are exempt, owner sec 182):
 logs_s34/bench_<chain>.txt with the line 'BENCH PASS' (bench_twin.py).
 
 usage: python iberia_eq\pscad\ref_check.py --name <variant> --stage b1|b2|c|c1|c2 [--pscx <case>]
@@ -29,6 +30,8 @@ print(f"reference chain: {A.name} (chain {ch}, stage {A.stage}) vs {J['stage_bui
 print("\n".join(l for l in r.stdout.splitlines() if l.startswith(("FAIL", "full diff", "verify_case"))))
 if r.returncode: sys.exit(f"ref_check: REFUSED: {A.name} differs from the best chain beyond the declared levers of {ch}")
 if ch != J["best"][:len(ch)] or not J["best"].startswith(ch):
+    if A.stage.startswith("c"):                                  # owner 2026-12-18 (sec 182): stage-C snapshot runs (~1 h) are exempt from the
+        print("twin benchmark: not required for stage C (snapshot run; owner sec 182)"); print("ref_check: PASS"); sys.exit(0)   # twin bench; cold / B stages keep it
     if ch in J.get("bench_override", {}): print(f"twin benchmark: OVERRIDDEN by the owner: {J['bench_override'][ch]}"); print("ref_check: PASS"); sys.exit(0)
     bf = os.path.join(HERE, "logs_s34", f"bench_{ch}.txt")
     if not os.path.exists(bf) or "BENCH PASS" not in open(bf, encoding="utf-8").read():

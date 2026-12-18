@@ -21412,3 +21412,9 @@ Owner: rethink first; use the new data to improve the twin; design so the cascad
 Owner: "Yes, override and run both". bench_override recorded (sec 180 benches). jobs_s34c181: H46c116 / H46c116u, forced k3f ->
 relay_report_thr -> approach_b_next -> emergent k3e from the v46kg snapshot. Dry run v46c116ukk3f OK. Expected from captrip_design:
 first bank trip r 80.8 (emergent) / 81.4 (forced), after the first aggregate RES trip r 78.31; check the cascade first on arrival.
+
+### 182. Owner: stage-C runs exempt from the twin bench (2026-12-18, agent: claude-main)
+Owner: "this gate isn't needed for quick snapshot runs ... it's important for cold starts since they take hours so just exempt
+the C runs". ref_check.py: stages c / c1 / c2 skip the twin benchmark (the verify_case diff vs the best chain's stage build and the
+declared-lever check stay). Stages A / B1 / B2 keep the bench. Check: ref_check v46c116kk3f
+--stage c PASS without an override.
