@@ -21491,3 +21491,19 @@ Owner doubt: saturation needs much higher voltage. Research only, nothing added 
   +0.4-0.7 (flows fall with LFDD), against loads -0.1..-1.5 and Qdso shed -0.4..-0.9.
 - Open question: why the fleet stops absorbing at r 81.75-82.0 (UEL limit vs P as governors pick up, the outer VREF loop, or the
   Catalonia swing). Next: per-unit P, Q, UEL limit and VREF traces r 81.5-82.5 from the record.
+
+### 188. Correction to sec 187: the synchronous units do not release absorption (2026-12-18, agent: claude-main)
+- New gen_absorb_trace.py: per unit P, Q, V, EFD and the exciter-reference parts (UELS from QOUT, PSS VSS run on the recorded
+  speed, Q-hold DVRI as remainder; SyncUnit.f: Vref = VREF0 held + DVRI + VSS + UELS). `python iberia_eq\pscad\gen_absorb_trace.py
+  v38gk3ec v38gk3e --fig iberia_eq\pscad\figs_s34\gen_absorb_v38.png` (logs_s34/gen_absorb_v38.txt).
+- Sum of unit Q (G1-G8 + embedded E1-E3 + CAT units), Mvar: r 81.5 -1,137; 81.75 -8,036; 82.0 -5,452; 82.25 -5,655; 82.5 -7,572.
+  r 81.75 is the absorption spike right after the r 81.6 France-separation voltage step; sec 187 used it as reference, so the
+  "+2.4 Gvar release" is that spike decaying. After separation the units absorb 5.5-7.6 Gvar steadily (vs 1.1 before).
+- On the curves: units sit on the UEL floor (Uelq -0.45 pu, Kuel 2; SOURCES: CSN, Almaraz II -500 Mvar, other units [inf]).
+  Q-hold DVRI stays within +-0.03 (Kiq 0.002-0.015: too slow to matter in 1 s). PSS of G6-G8 at its -0.1 limit (adds absorption).
+  SW units (Almaraz, SCE, G6, BAD, WAN) run at 1.25-1.33 pu terminal voltage at -0.4..-0.55 pu Q.
+- Side findings: CAT(535) (SyncUnit(14)) slips (P -714..+616 MW) and swings -1.2..-3.0 Gvar (~5 pu of 594 MVA) at ~9 Hz with
+  UELS 3-9: Catalonia problem (CATALONIA_OPTIONS.md), not the SW overshoot. Catalonia sits at 0.95-1.05 pu while the SW is at
+  1.25-1.33 pu; G2 / G3 Catalan nuclears produce +0.2..+0.9 Gvar.
+- Conclusion: no generator artefact behind the climb; the fleet is at a sourced absorption limit. The gap stays ~1-1.2 Gvar of
+  missing SW absorption (sec 160). Weakest SW numbers: Qdso (7.5 Gvar fitted slack, modelled as V^2 capacitance) and its split.
