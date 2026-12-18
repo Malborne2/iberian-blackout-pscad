@@ -456,6 +456,8 @@
   "v43": "owner 2026-12-18 (chat): 'yes continue v43k as validation, leave v44 stopped' - run as a twin-validation run for the exciter-ceiling / KA levers (calibrated twin predicts post +27 / +15 kV, f early); not a best-run candidate",
   "v46c110": "owner 2026-12-18 (chat): 'Do the override and run them' - v46 stage-C overshoot variant, bench FAIL on frequency timing (post 466.1 f48 82.40 vs best 479.8 / 82.15)",
   "v46h110": "owner 2026-12-18 (chat): 'Do the override and run them' - v46 stage-C overshoot variant, bench FAIL on frequency timing (post 449.2 f48 82.84 vs best 479.8 / 82.15)",
-  "v46u": "owner 2026-12-18 (chat): 'Do the override and run them' - v46 stage-C overshoot variant, bench FAIL on frequency timing (post 458.8 f48 82.59 vs best 479.8 / 82.15)"
+  "v46u": "owner 2026-12-18 (chat): 'Do the override and run them' - v46 stage-C overshoot variant, bench FAIL on frequency timing (post 458.8 f48 82.59 vs best 479.8 / 82.15)",
+  "v46c116": "owner 2026-12-18 (chat): 'Yes, override and run both' - captrip 1.16 pu / 0.2 s (captrip_design: first bank after the cascade start); bench FAIL post 465.1, f495 79.92 / f48 82.33",
+  "v46c116u": "owner 2026-12-18 (chat): 'Yes, override and run both' - captrip 1.16 pu / 0.2 s (captrip_design: first bank after the cascade start); bench FAIL post 459.9, f48 82.35"
  }
 }

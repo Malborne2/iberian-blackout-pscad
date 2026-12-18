@@ -21407,3 +21407,8 @@ Owner: rethink first; use the new data to improve the twin; design so the cascad
   declared. Not launched: owner decision.
 - Design rule (new): a lever that can act before r 80.5 needs captrip_design-style proof on a PSCAD record that the cascade start
   is unchanged; the twin bench alone is not enough (rfix / aggregates on the best record).
+
+### 181. Owner override: v46c116 / v46c116u stage C (2026-12-18, agent: claude-main)
+Owner: "Yes, override and run both". bench_override recorded (sec 180 benches). jobs_s34c181: H46c116 / H46c116u, forced k3f ->
+relay_report_thr -> approach_b_next -> emergent k3e from the v46kg snapshot. Dry run v46c116ukk3f OK. Expected from captrip_design:
+first bank trip r 80.8 (emergent) / 81.4 (forced), after the first aggregate RES trip r 78.31; check the cascade first on arrival.
