@@ -21361,3 +21361,8 @@ Owner: use the idle slots for overshoot variants while v46 runs; use the new PSC
 - Stage-C variants of v46 (specs stagec_v46c110kc / v46h110kc / v46ukc, chains declared in best_chain.json): benches all FAIL on
   frequency (f48 82.40 / 82.84 / 82.59 vs best 82.15): v46c110 post 466.1, v46h110 449.2, v46u 458.8 (v46 462.2 PASS).
   The gate refuses them; queued only with an owner override. No PSCAD launch.
+
+### 178. Owner override: v46 stage-C variants queued (2026-12-18, agent: claude-main)
+Owner: "Do the override and run them". bench_override recorded in best_chain.json for v46c110 / v46h110 / v46u (sec 177 benches
+FAIL on frequency). jobs_s34c178: H46c110 / H46h110 / H46u, each forced k3f -> relay_report_thr -> approach_b_next -> emergent
+k3e from the v46kg B2 snapshot, dependency ok:jobs_s34c176:G46. Dry run of v46c110kk3f: 63 sets (same rvt note as H46).
