@@ -21507,3 +21507,17 @@ Owner doubt: saturation needs much higher voltage. Research only, nothing added 
   1.25-1.33 pu; G2 / G3 Catalan nuclears produce +0.2..+0.9 Gvar.
 - Conclusion: no generator artefact behind the climb; the fleet is at a sourced absorption limit. The gap stays ~1-1.2 Gvar of
   missing SW absorption (sec 160). Weakest SW numbers: Qdso (7.5 Gvar fitted slack, modelled as V^2 capacitance) and its split.
+
+### 189. South-west audit status, Catalonia in the best run, E3-CAT runaway screen (2026-12-18, agent: claude-main)
+- SW reactive audit: already covered by sec 164-167 (DSO split per zone vs [FR] Fig 4-84, load Q exponent vs Table 4-23,
+  dsoq / qexp / stacked sourced levers: no sourced combination closes the 25-30 kV gap; SW equivalent as stiff as the full
+  OSM network). New check: model Spanish shedding M_ES 0.977 / 0.937 / 0.828 / 0.733 / 0.69 at r 81.0 / 81.4 / 81.8 / 82.2 /
+  82.5 = 31 % shed vs report Table 3-10 28.7 % (8,505 MW): the shed amount is right. M_PT rises to 1.30 at r 81.0 (DG trips
+  netted into load), 0.965 by r 82.5.
+- Catalonia in v38gk3ec (record, unit speeds): G2 / G3 stay in step (G3 - Almaraz angle within -26..+4 deg r 80-83). The
+  embedded unit E3-CAT (SyncUnit(14), 535 MW) runs away from r 80.2: 51.05 Hz at r 80.5, 56.9 at 81.5, 64.9 at 83.0 (~25 slips),
+  P swinging -917..+616 MW, Q -1.2..-3.0 Gvar. Real embedded units trip at 50.2 / 50.5 Hz in ~150 ms ([FR] Table 3-4).
+- Twin `os_screen.py c35` (logs_s34/os_c35.txt, fig_s34c189_e3cat.png): E3-CAT out at r 80.5 / 81.0 / 81.6 or embedded OF trip
+  50.2 / 51.5 Hz: post MAD +4.4..+4.7, WAN +1.3..+1.7 kV; dip unchanged; f48 82.03-82.09 (ref 82.15, report 82.04); J 5.95-6.16
+  vs 6.36. Curves: same shape, the plateau ripple stays. Removing the runaway unit is a fidelity fix (frequency closer to the
+  report) that raises the overshoot slightly. PSCAD form exists: build_rt --emb-of 50.2 (sec 101, needs a cold chain).
