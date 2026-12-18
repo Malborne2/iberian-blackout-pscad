@@ -21459,3 +21459,19 @@ Owner question: can the timing / sequence of the DSO capacitor trips be set so t
   but with the deeper valley (sec 184).
 - Conclusion: timing fixes the shape, not the size. Any setting fast enough to catch the r 81.7 rise also trips in the r 81.0 hump
   (BAD reaches 1.22 at r 81.1). The DSO capacitor bank Q in the model is too small to remove 25-30 kV after r 82. No PSCAD run.
+
+### 186. Literature check: can transformer saturation limit the post-r 81 overvoltage? (2026-12-18, agent: claude-main)
+Owner doubt: saturation needs much higher voltage. Research only, nothing added to SOURCES or the model.
+- KTH thesis (diva2:1106261, p. 14, 23): rated core flux 1.7-1.75 T; steel saturates ~2.03 T; cores must not saturate at +10 %.
+  So saturation starts ~1.15-1.18 pu of rated V/Hz.
+- SEL (Kazemi, p. 7) / IEEE C37.91: overexcitation above 1.05 pu V/Hz at full load, 1.10 at no load.
+- IPST 2003 modelling guide (03IPST09a-01, p. 4, 6): above the knee the slope is the air-core inductance; data from manufacturer
+  curves or geometry. No typical numbers.
+- EOLSS TOV chapter (E6-39-59-05, p. 20-21): load-rejection TOV limited by shunt compensation; special saturating (gapped-core)
+  reactors cut load-rejection TOV from 1.5 to about 1.3 pu (Glavitsch 1980). Ordinary transformers are not cited as the limiter.
+- Key paper not readable here: Sybille, Gavrilovic, Belanger, Do, "Transformer saturation effects on EHV system overvoltages",
+  IEEE Trans. PAS-104(3) 671-680, 1985 (IREQ simulator study, includes load rejection). Owner library access needed.
+- Reading for this case: report plateau 456-461 kV = 1.14-1.15 pu on 400 kV, at or below the knee, so saturation does not set it.
+  Model overshoot 480-505 kV = 1.20-1.26 pu, and at 48 Hz V/Hz is about 1.25-1.31 pu: past the knee, so real transformers would
+  absorb strongly there. Size in Mvar not sourced (no published 400 kV curve above 110 %). Transformer rated voltage (400 vs 420 kV)
+  unknown. Saturation can cap the overshoot top; it cannot explain the 456 kV plateau.
