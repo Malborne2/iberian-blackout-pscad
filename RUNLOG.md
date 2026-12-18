@@ -21475,3 +21475,19 @@ Owner doubt: saturation needs much higher voltage. Research only, nothing added 
   Model overshoot 480-505 kV = 1.20-1.26 pu, and at 48 Hz V/Hz is about 1.25-1.31 pu: past the knee, so real transformers would
   absorb strongly there. Size in Mvar not sourced (no published 400 kV curve above 110 %). Transformer rated voltage (400 vs 420 kV)
   unknown. Saturation can cap the overshoot top; it cannot explain the 456 kV plateau.
+
+### 187. Combination screen and where the post-r 81.75 climb comes from (2026-12-18, agent: claude-main)
+- Twin combos on v38gk3ec, `os_screen.py c34` (logs_s34/os_c34.txt, fig_s34c187_combo.png), post MAD / WAN change vs ref
+  490.6 / 529.8: UEL A 0.5 -3.3 / -3.5; resetting captrip 1.19/0.5 -5.9 / -13.4; both -8.3 / -13.7; + rres=0 -10.9 / -16.1
+  (dip -8); UEL A 0.3 + captrip -10.2 / -15.1. Curves: shape and f path kept, but justified small levers add up to ~10 kV only;
+  ~30 kV is needed.
+- Curves: the overshoot is the climb after the r 81.6 France separation step (MAD ~455 at 81.7 -> 476 at 82.5).
+- Reactive balance over the climb: `SCO_P0TOL=0.06 SCO_LF=catsplit_lf_ls25.json EXC_REF_SET=xew=15 python q_sag_balance.py
+  v38gk3ec --ref 81.75 --at 81.75 82.0 82.25 82.5 82.75` (logs_s34/qbal_v38_climb.txt; mismatch 0.2-3.5 Gvar, read with care).
+  Largest single term: synchronous units G1-G8 release +2.4 Gvar of absorption in 0.25 s (r 81.75 -> 82.0: -4050 -> -1686 Mvar)
+  while voltage rises. Nearly every unit absorbs less (N -974 -> -512, G8 -1234 -> -904, G1 -709 -> -491, G7 -503 -> -306,
+  SCE -617 -> -461); VREFO falls on the same units (N 4.07 -> 2.98, G8 1.49 -> 1.21, G1 1.48 -> 1.13). Catalan nuclears G2 / G3
+  swing to production while CAT falls to 367 kV. Then line charging +0.3-0.8, Cint +0.3-1.3 Gvar (V^2), Iberian series losses
+  +0.4-0.7 (flows fall with LFDD), against loads -0.1..-1.5 and Qdso shed -0.4..-0.9.
+- Open question: why the fleet stops absorbing at r 81.75-82.0 (UEL limit vs P as governors pick up, the outer VREF loop, or the
+  Catalonia swing). Next: per-unit P, Q, UEL limit and VREF traces r 81.5-82.5 from the record.
