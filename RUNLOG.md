@@ -21295,3 +21295,11 @@ Owner: find sources for the capacitor banks and their settings and do the work f
 - Chain v46 (jobs_s34c171) = v42 network + graded stages + captrip, all off in the cold stages: A46 (launched 02:49, verify
   PASS, both patches applied) -> B46 short stage B -> K46 B1 (stage-C values from r 0) -> G46 Granada probe / B2 -> H46 stage C
   with ctrip 1.0:1.13:0.2 (approach B, emergent / forced split). bench v46 PASS on merit (J 6.72 vs 7.97, post 464 vs 480).
+
+### 172. v46 stage B refused, requeued (2026-12-18, agent: claude-main)
+- c171: A46 ended exit 0 at 03:49. B46 then failed 4 times in 20 s (03:49-04:05), and K46/G46/H46 were skipped.
+- Cause: verify_case before stage B (full diff vs v42) reported 12 `FAIL removed datalabel M_ES/M_PT`. patch_captrip renames the input label of each DSQa gain to MESC_<bus>, and the allow list did not name M_ES and M_PT. ref_check (b_rt vs v38) had the same gap.
+- The pre-queue dry run covered stage A only, so the stage-B diff had never run. Lesson: dry-run each gated stage's verify on the generated case before queueing.
+- The failure went unnoticed for about 1.5 h: wait_event.sh is one-shot, it fired on an earlier event during a context compaction and was not re-armed. Replaced by a persistent Monitor on logs_s34/queue_watch.log.
+- Fix: added M_ES,M_PT to the ALX allow list (jobs_s34c172.txt) and to best_chain.json chains.v46.allow. Offline rerun: verify_case PASS, ref_check PASS (bench PASS).
+- jobs_s34c172 (B46..H46) started 05:32. B46 passed verify + ref_check at 05:32:42.
