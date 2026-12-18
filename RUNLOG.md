@@ -21366,3 +21366,18 @@ Owner: use the idle slots for overshoot variants while v46 runs; use the new PSC
 Owner: "Do the override and run them". bench_override recorded in best_chain.json for v46c110 / v46h110 / v46u (sec 177 benches
 FAIL on frequency). jobs_s34c178: H46c110 / H46h110 / H46u, each forced k3f -> relay_report_thr -> approach_b_next -> emergent
 k3e from the v46kg B2 snapshot, dependency ok:jobs_s34c176:G46. Dry run of v46c110kk3f: 63 sets (same rvt note as H46).
+
+### 179. v46 stage C: capacitor trip kills the cascade; threshold above the pre-cascade peak (2026-12-18, agent: claude-main)
+- H46 / H46c110 / H46h110 / H46u forced runs (k3fc): no aggregate RES OV trip before r 83 (res_loss: 0 MW at r 82, best 3,496),
+  f < 49.5 at r 82.0-82.2, f48 never; CAR mean r 81.5-83 404-414 kV (best 494). Not a better run: the event does not happen.
+- Cause (PSCAD voltages vs v42ukk3fc, same network, no captrip): ctrip 1.13 trips SCE at r 78.2, ctrip 1.10 trips BAD at r 76.2
+  (fit of first trip time on V/400 kV: scale factor 1.000, i.e. VF_<bus> = V/400 kV, no base error). The model's pre-cascade
+  peaks are 1.155-1.166 pu (BAD_TS, BAD, SCE r 78-80), so any threshold <= ~1.16 removes capacitance during the rise that starts
+  the RES cascade (CAC max 446 vs 454 kV, PT_S 439 vs 448). The twin missed it: rfix=1 holds the relay times to the recorded run
+  (+-0.3 s), so it cannot show a cascade that does not start. Lesson: a lever that acts before r 80.5 needs a PSCAD check of the
+  cascade start, not the twin bench.
+- Emergent runs (k3e) stopped by PID 13:38 (owner rule: stop runs whose trips depart from the best run); jobs exit 1 from that.
+- Twin c28 (captrip above the pre-cascade peak, v42 network): 1.16 -12.3 / WAN -24.1; 1.17 -8.9 / -23.2; 1.18 -8.8 / -22.5 J 5.60;
+  1.20 -8.2 / -15.5; 1.17 + UEL A -14.6 / -15.6. Benches: v46c118 post 469.0, FAIL f495 79.92 (best 80.09; the v42 network's
+  own value, c28 ref 79.92); v46c118u post 460.0, FAIL f48 82.36. Specs stagec_v46c118kc / v46c118ukc, chains declared.
+  Waiting for the owner's decision on an override.
