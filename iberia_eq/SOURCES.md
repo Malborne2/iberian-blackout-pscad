@@ -851,3 +851,21 @@ Design file: iberia_eq/rms/v6j_x16cef_params.json.
 - **Report context**: [FR] p.357: V/Hz protection set at 1.1 pu tripped a hydro unit during restoration (UEL active, voltage rose).
 - **[inf]**: spread over the buses pro rata to load P; generator step-up and distribution transformers are not added (their effect is
   partly inside the load Q exponent 6); all transformers energised.
+
+## 21. Published overvoltage relay settings of the tripped plants (2026-12-19, agent: claude-main; RUNLOG S34 sec 202)
+
+[FR] §3.2.1.3, p.150-172 (read in the text extract). Dropout: "for the function to reset once it has picked up, the measured voltage should fall below 0.95 x
+pickup threshold", 5 % "common in many devices" (p.157) -> hysteresis **0.05**.
+
+| Event | Plant (model) | Published setting | Delay | Voltage at trip | Status |
+|---|---|---|---|---|---|
+| 4b, 16.820 | TS2 Badajoz 145 MW (R3) | 435.6 kV (1.089 pu); 2nd 455.4 | 1.5 s; 0.2 s | 439.4 kV; pickup seen at 433.9 | [FR] |
+| 5a2, 17.780 | TS1 Sevilla 550 MW (R6) | 436.6 kV (1.09 pu) | 1.0 s | 437.7 / 435.8 kV | [FR] |
+| 5a3, 17.940 | TS1 Segovia 94 MW (R5) | 1.1 pu, 132 kV side | 0.5 s | 443.4 kV | [FR] |
+| 6a4, 18.410 | TS2 Caceres 41 MW (R8) | 440 kV; 2nd 460 | 1.5 s; 0.6 s | 443.7 kV | [FR] |
+| 6a8, 18.846 | TS1 Malaga 154 MW (R10) | 439.56 kV (1.0989 pu) | 1.0 s | 448.6 kV | [FR] |
+| 6b, 18.951 | TS1 Cuenca 530 MW (R11) | 1.11 pu; 1.088 pu / 60 min | 1.2 s | 446.6 kV | [FR] |
+| 4a, 5b1, 6a3, 6a6/6a7 | Badajoz TS1 (R2, R4), TS3 (R7), Cadiz (R9) | not delivered to the panel | - | 5b1 443, Cadiz 248.2 (220 kV) | model values [fit] |
+
+Model use: Sevilla, Caceres, Malaga as published. Segovia and Cuenca: published delay, threshold shifted by the local offset of the reduced network (the plant
+sits on the CYL / VAL hub): -21 and -7.5 kV [fit]. Measuring lag 0.04 s [inf].

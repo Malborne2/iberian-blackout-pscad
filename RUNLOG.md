@@ -21712,3 +21712,13 @@ Owner: make all relay tripping emergent in the cold chain.
 - A49 exit 0 at 11:19 (60 min); B49 started: verify_case PASS, ref_check PASS vs v48 (28 components differ, all declared), bench PASS.
 - 400 kV means over t 11-12 s, v49a minus v48a: all Iberian buses within +-1 kV except GRA +2.4, GRA_TS +2.1, SCE +1.6; FR hub +8.9 (electrically nearer to Spain, by
   design). Border flow PFR 509 -> 352 MW, QFR 301 -> 250 Mvar (not settled flows at t 12; check again at r 76). Granada's threshold is re-probed by G49 anyway.
+
+### 202. Emergent relays: Sevilla variants, then the report's own settings with hysteresis (2026-12-19, agent: claude-main)
+- v48emC-G (jobs_s34c200, exit 0): Sevilla trips at r 76.95 / 77.08 (C, D) or 79.08-79.50 (E-G), never near 77.78; Cadiz, Malaga and Cuenca follow it. Mean |error| 0.38-0.51 s
+  (trip_times.py, new). F has the best curve fit (dip 5.2, plateau 4.9 kV) but f +0.46-0.51 Hz after r 80.4. Tuning a resetting relay does not work.
+- The report publishes the settings of 6 of the 10 plants and explains hysteresis (p.157): SOURCES sec 21. The built relay had no hysteresis.
+- relay_hyst.py on the v48csAk3ec record, published values, no fit (first pickup + delay): Sevilla 77.69 (report 77.78), Caceres 78.37 (78.41), Malaga 79.27 (78.85; 1.1 kV
+  short). Segovia and Cuenca need -21 / -7.5 kV (hub voltage instead of the plant's own). 4b picks up at r 75.32, before the r 76 snapshot: keeps its plain setting here.
+- patch_hyst.py: stage-1 compare of RES_Plant -> v2:cmphys, level X (1 - 0.05 x last output); only single plants with Tt1 >= 0.45 s. Layout identical to v48kg (tst_hys).
+  verify_case: new declaration removed:<defn> (narrow, as new:<defn>); an undeclared chain is still refused (checked).
+- jobs_s34c202b (first submission refused by the gate): v48hyA published values, hyB Malaga 438.6 kV, hyC = B + report-timed losses. No forced trips on the 10 plants.
