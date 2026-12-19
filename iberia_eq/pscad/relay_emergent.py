@@ -4,8 +4,9 @@ every relay trip emergent).
 usage: python iberia_eq\pscad\relay_emergent.py <forced run> --prefix <B2 run> [--zones A2_BAD:78.2,A8_PTS:79.25,..] [--tmax 2.0]
 On a recorded stage-C path with the trips forced at their report times: VMF = lag(VDF, Trel) as the relay sees it (carried over from the
 B2 record); h(t) = the level held for the last Tt seconds; M(t) = the highest h so far. A threshold thr trips at the first t with
-h(t) > thr, so thr = M(target) trips at the target, and the jump J = M(target + 0.1) - M(target - 0.1) says how well the path defines
-it (pu; 0 = this delay cannot give the target). relay_report_thr.py keeps the built delay; here the delay is scanned (0.02 .. --tmax s)
+h(t) > thr. Only the path BEFORE the plant's own forced trip counts: its trip raises its own bus voltage, which the emergent relay never
+sees (first version used it: v48emA, Badajoz 4a never tripped). thr = M(target - 0.03), and the rise J = M(target - 0.005) - M(target - 0.15)
+says how well the path defines the target (pu; 0 = this delay cannot give it). relay_report_thr.py keeps the built delay; here the delay is scanned (0.02 .. --tmax s)
 and the one with the largest J is taken. Feasible: J >= 0.0005 pu (0.2 kV). Prints the make_stagec keys rvt= / rtt= and zset=.
 The real run's path differs once a relay moves: verify in PSCAD."""
 import argparse, os, re, sys
@@ -36,8 +37,8 @@ for nm, tg in T.items():
     best = None
     for tt in np.r_[0.02, 0.05, np.arange(0.1, A.tmax + 1e-6, 0.05)]:
         n = max(1, int(round(tt / dt))); h = minimum_filter1d(f, n, origin=(n - 1) // 2, mode="nearest"); M = np.maximum.accumulate(h)
-        at = lambda q: M[np.searchsorted(x, q)]; J = at(tg + 0.1) - at(tg - 0.1)
-        if best is None or J > best[0] + 1e-5: best = (J, tt, at(tg), x[np.argmax(h > at(tg))])
+        at = lambda q: M[np.searchsorted(x, q)]; J = at(tg - 0.005) - at(tg - 0.15)
+        if best is None or J > best[0] + 1e-5: best = (J, tt, at(tg - 0.03), x[np.argmax(h > at(tg - 0.03))])
     J, tt, thr, tr = best; ok = J >= A.jmin
     print(f"{nm:15s} {tg:7.3f} {tt:5.2f} {thr:7.4f} {thr * 400:6.1f} {J * 400:6.2f}  {tr:.3f}{'' if ok else '   NOT FEASIBLE on this path (voltage does not rise here)'}")
     if nm in Z: zs.append(f"{nm}:{thr:.4f}:{tt:.2f}" + ("" if ok else ":X"))

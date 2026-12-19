@@ -17,6 +17,8 @@ t7, v7 = rd("3-7b", "Vmax_400kV"); t1, v1 = rd("1-10", "V_carmona_kV"); tf, f1 =
 ax[0].plot(t7, v7, color="#c0392b", lw=2.4, label="Report Fig 3-7b (400 kV max, Carmona level)")
 ax[0].plot(t1, v1, color="#e67e22", lw=1.4, label="Report Fig 1-10 Carmona")
 ax[2].plot(tf, f1, color="#c0392b", lw=2.4, label="Report Fig 1-10 Iberian frequency")
+lc = [(float(q["t_sim_s"]), float(q["V_lacereal_kV"])) for q in csv.DictReader(open(os.path.join(DATA, "targets_fig4-90.csv"), encoding="utf-8")) if q.get("V_lacereal_kV")]
+ax[1].plot(*zip(*lc), color="#c0392b", lw=2.4, label="Report Fig 4-90 La Cereal PMU (north of Madrid)")   # S34 sec 198
 cols = ["k", "#2471a3", "#239b56", "#8e44ad", "#d35400", "#16a085", "#7f8c8d"]
 for i, (run, lab) in enumerate(runs):
     t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2"); st = dict(color=cols[i % len(cols)], lw=1.4 if i else 1.8)

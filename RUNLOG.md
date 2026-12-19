@@ -21684,3 +21684,17 @@ Owner: make all relay tripping emergent in the cold chain.
   of the report (Badajoz 5b1 with 0.95 s, Segovia with 1.40 s); Sevilla trips 0.17 s late: the voltage does not rise at r 77.78 on its bus.
 - v48emA (jobs_s34c198): v48csA with these settings and no Tforce on any named plant. v49's last stage will also use zone relays for the r 77.5-80 losses.
 - Tools read the SyncUnit argument list with or without the leading OFB output (v49 builds).
+
+### 199. Report-timed loss runs in PSCAD; emergent-relay tool corrected (2026-12-19, agent: claude-main)
+- jobs_s34c197 all exit 0 (42 min). RES lost since r 76.2 (res_budget.py), report / v48csA / dpA / dpB: r 78.5 1,865 / 2,792 / 1,856 / 1,764; r 79.0 2,845 /
+  4,370 / 2,711 / 2,635; r 79.5 3,821 / 4,796 / 4,051 / 3,534 MW. After r 79.8 (no Fig 3-7a): r 80.0 6,168 / 8,139 / 7,771 (Table 3-1 tally of sec 52: 4,034), dpC 5,383:
+  the stage-2 bursts of the zones come at r 79.7-80.3.
+- Curves (figs_s34/fig_s34c197_dp.png; fig_runs_cmp.py now also draws La Cereal on the Madrid panel): Madrid follows the PMU to r ~80.5 (v48csA sags from r 79.6);
+  Carmona's false dip (412 kV at r 80.5) is gone in A and B, a short spike to 475 kV at r 80.35 appears. Madrid first minimum 365 -> 378 (A) / 383 (B) / 388 (C) kV, 0.2-0.3 s
+  later (report 420 at r 80.43); second minimum 361 / 377 / 376. CAT still collapses (120-166 kV): the tie part (v49) is needed, as in the twin.
+- curve_score.py, dip window / plateau / end kV, f 80.4-81.7 / 81.7-83.1 Hz: v48csA 13.1 / 6.8 / 8.8, 0.282 / 0.150; dpA 11.1 / 7.8 / 13.2, 0.133 / 0.143; dpB 11.5 / 5.8 / 11.2,
+  0.228 / 0.122; dpC 6.5 / 7.9 / 18.5, 0.506 / 0.440 (too little loss: the frequency stalls). C rejected; nuclear times at the report's do not repair the frequency alone.
+- Twin e06: adding the ~350 MW the model is short of at r 78 as load (nli) improves f (rms 0.193 -> 0.128) but deepens the dip again (423 -> 378): dip and f still trade off
+  in the twin. Open.
+- v48emA stopped by run_guard at r 77.1: Badajoz 4a did not trip. Cause: relay_emergent.py took the threshold from the voltage rise made by the plant's own forced trip. Fixed: only
+  the path before the own trip counts. 9 of 10 targets stay feasible (trips 0.03 s before the report time), Sevilla 0.17 s late; 4a keeps 1.0845 pu / 0.42 s. Rerun v48emB (jobs_s34c198b).
