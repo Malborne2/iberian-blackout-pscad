@@ -21707,3 +21707,8 @@ Owner: make all relay tripping emergent in the cold chain.
   ~4 kV above the report there) and falls by r 77.78, so no setting gives 77.78 without a forced trip (relay_emergent.py --scan R6_Sevilla).
 - Note: in v48csAk3ec Segovia trips at r 77.08, 0.86 s before its report time (its relay fires before the backstop).
 - jobs_s34c200: five Sevilla settings in parallel (v48emC-G: 1.094 / 0.10 s, 1.0925 / 0.30, 1.0895 / 0.60, 1.087 / 0.90, 1.088 / 1.10). The result sets the method for v49.
+
+### 201. v49 cold stage A checked against v48 (2026-12-19, agent: claude-main)
+- A49 exit 0 at 11:19 (60 min); B49 started: verify_case PASS, ref_check PASS vs v48 (28 components differ, all declared), bench PASS.
+- 400 kV means over t 11-12 s, v49a minus v48a: all Iberian buses within +-1 kV except GRA +2.4, GRA_TS +2.1, SCE +1.6; FR hub +8.9 (electrically nearer to Spain, by
+  design). Border flow PFR 509 -> 352 MW, QFR 301 -> 250 Mvar (not settled flows at t 12; check again at r 76). Granada's threshold is re-probed by G49 anyway.
