@@ -1,0 +1,6 @@
+# sec 200: Sevilla relay setting on the emergent path (B tripped it 1 s early: 0.02 s delay reacts to ripple)
+EMC | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48em.txt --only v48emCk3e
+EMD | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48em.txt --only v48emDk3e
+EME | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48em.txt --only v48emEk3e
+EMF | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48em.txt --only v48emFk3e
+EMG | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48em.txt --only v48emGk3e

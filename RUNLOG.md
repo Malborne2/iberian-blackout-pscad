@@ -21698,3 +21698,12 @@ Owner: make all relay tripping emergent in the cold chain.
   in the twin. Open.
 - v48emA stopped by run_guard at r 77.1: Badajoz 4a did not trip. Cause: relay_emergent.py took the threshold from the voltage rise made by the plant's own forced trip. Fixed: only
   the path before the own trip counts. 9 of 10 targets stay feasible (trips 0.03 s before the report time), Sevilla 0.17 s late; 4a keeps 1.0845 pu / 0.42 s. Rerun v48emB (jobs_s34c198b).
+
+### 200. First fully emergent named-relay run; Sevilla is the sensitive one (2026-12-19, agent: claude-main)
+- v48emB (no Tforce on any of the 10 named plants), exit 0 (38 min). Trip r (report): 4a 76.42 (76.44), 4b 76.74 (76.82), 5b1 77.43 (77.52), Segovia 77.88 (77.94), TS3 78.28 (78.36),
+  Caceres 78.34 (78.41): within 0.1 s. Sevilla 76.76 (77.78), then Cadiz 77.49 (78.68), Malaga 77.44 (78.85), Cuenca 77.70 (78.95): 1.0-1.4 s early.
+  curve_score: rise 15.5 kV (best 2.9), dip 24.5, plateau 13.6, end 23.6: not usable.
+- Cause: Sevilla's 0.02 s delay reacts to the ripple after 4b; the southern plants follow. On the recorded path its bus voltage peaks at r 76.5-77.2 (model Carmona is
+  ~4 kV above the report there) and falls by r 77.78, so no setting gives 77.78 without a forced trip (relay_emergent.py --scan R6_Sevilla).
+- Note: in v48csAk3ec Segovia trips at r 77.08, 0.86 s before its report time (its relay fires before the backstop).
+- jobs_s34c200: five Sevilla settings in parallel (v48emC-G: 1.094 / 0.10 s, 1.0925 / 0.30, 1.0895 / 0.60, 1.087 / 0.90, 1.088 / 1.10). The result sets the method for v49.
