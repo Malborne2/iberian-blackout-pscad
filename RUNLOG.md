@@ -21754,3 +21754,10 @@ Owner: make all relay tripping emergent in the cold chain.
   (report 2,845), 79.5 5,743 (3,821): the zones go in one step.
 - Madrid minimum 374 @80.68 / 376 @80.90, CAT 120-122 kV: unchanged depth. Figure figs_s34/fig_s34c205_zones.png.
 - v49 stage C queued (jobs_s34c205, ok:jobs_s34c197b:G49): v49csA (best-run settings: effect of ties + breaker alone), v49hyI, v49hyJ. Levels fitted on the v48 path: recheck on v49's path.
+
+### 206. v49 long stage (r 0-55) checked against v48 (2026-12-19, agent: claude-main)
+- K49 exit 0 at 15:54 (270 min); G49 (Granada probe + B2) started.
+- 400 kV, v49 minus v48 at r 54.5: CAR +1.7, MAD +1.3, CAT +0.5, N +1.1, GRA_TS +2.0, BAD_TS +2.1, WAN_TS -0.5, SCE +3.2, FR hub +9.4 kV (by design).
+- The border-flow offset of sec 201 does NOT settle: PFR v48 / v49 at r 10 / 30 / 54.5 = 330 / 154, -90 / -277, -850 / -1,048 MW (+ = export): Spain imports ~175-200 MW more throughout. Constant total
+  reactance kept the CE start angle but not the flow exactly. To be corrected in the CE start angle if v49 is kept.
+- The offsets (+2-3 kV at BAD_TS / SCE) exceed the 1-2 kV margins of the fitted zone and Cuenca levels: expect hyI / hyJ to need a refit on this path (v49csA is the clean comparison).
