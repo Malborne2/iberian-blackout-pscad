@@ -13,10 +13,10 @@ import argparse, fnmatch, os, re, shutil
 ap = argparse.ArgumentParser(); ap.add_argument("--do", action="store_true"); A = ap.parse_args()
 ROOT = os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work\claude-main"); RUNS = os.path.join(ROOT, "v2_runs")
 KEEP = ["v6i_b20s", "v38a", "v38b1", "v38gk3e*", "v38gk3f*", "v38g0[0-9][0-9][0-9]*", "v38k3fb1", "v38q100b1", "v26g0600b1", "v26g0608b", "v26c4tc",
-        "v41t*", "v42u*", "v43*", "v44*", "v41a", "_dashboard_hidden.json"]
+        "v48*", "v49*", "v38cs*", "v41t*", "v42u*", "v43*", "v44*", "v41a", "_dashboard_hidden.json"]
 FAULTY = ["v39k*", "v40*", "v41", "v41b*", "v41c*", "v41g*", "v41k3*", "v42", "v42a", "v42b*", "v42c*", "v42g*", "v42k3*", "v42t*",
           "v38v*", "hcap_*", "strm_*", "tst_*"]
-WORKKEEP = ["repo", "v2_runs", "v42", "v41", "v41t*", "v42u*", "v43*", "v44*", "v38gk3e*", "v38gk3f*", "v6j12csk2V31", "v6j12csk2V4*", "v6j12csk2V38", "v38", "v45*", "tst_grade"]
+WORKKEEP = ["repo", "v2_runs", "v42", "v41", "v41t*", "v42u*", "v43*", "v44*", "v38gk3e*", "v38gk3f*", "v6j12csk2V31", "v6j12csk2V4*", "v6j12csk2V38", "v38", "v45*", "v48*", "v49*", "v38g0300", "v38cs*", "tst_grade"]
 def match(n, pats): return any(fnmatch.fnmatch(n, p) for p in pats)
 def size(p):
     s = 0
