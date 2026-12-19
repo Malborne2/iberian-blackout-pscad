@@ -21577,3 +21577,19 @@ Owner: run the partial hold and search the sources.
   - Conclusion: no source supports holding SCE renewables online. The SCE stage-3 size and timing are fitted, and the report cannot
     refute or confirm them.
 - Figure: figs_s34/fig_s34c191_partial.png.
+
+### 192. Chain v48 (embedded over-frequency trip) stage C result (2026-12-19, agent: claude-main)
+- Chain jobs_s34c190: A48 exit 0 (61 min), B48 exit 0 (6 min; verify_case, ref_check, bench PASS), K48 exit 0 (256 min),
+  G48 exit 0 (113 min). H48 exit 1 at the last make_stagec: ref_check refused v48kk3e vs v38gk3e. approach_b_next had set
+  Tforce 1e6 (no backstop) on the 7 emergent plants, where v38gk3e keeps report-time backstops on all 10, and Vt1 646.67
+  1.0845 vs 1.0847 (v48 record continuity mismatch). Fixed stagec_v48kk3e.txt to the v38 values (tforce = report times,
+  Vt1 1.0847); rerun jobs_s34c192 (H48b): verify_case PASS, ref_check PASS, exit 0 (34 min). Commit f189a9d.
+- Result v48kk3ec vs v38gk3ec: cmp_records first departure r 80.547 (the embedded OF trip; nothing changes before).
+  run_digest identical except dip 18.24 vs 18.01 and f48 0.12 vs 0.15. post81.py (kV): CAR mean r 81.5-83 493.1 vs
+  494.3, WAN 498.8 vs 500.0, MAD 460.2 vs 461.2; CAR max r 81.5-83.5 512.2 vs 517.1. Frequency after r 82.5 falls slightly
+  faster (further from Fig 1-10).
+- Verdict: the embedded OF trip is neutral in PSCAD (about -1 kV on the overshoot); the twin bench predicted +3.5 kV on its
+  own metric (sec 190), within the +-5 limit. v38gk3ec stays the best run. The overshoot cause is not in the Catalonia
+  embedded units.
+- Figures: iberia_eq/pscad/figs/overlay_v48kk3ec_z.png (report_overlay.py v48kk3ec --tw 1 --zoom 70 --prefix
+  v48kgb,v48kb1), iberia_eq/pscad/figs_s34/fig_s34c192_v48.png (fig_runs_cmp.py, v38gk3ec vs v48kk3ec).
