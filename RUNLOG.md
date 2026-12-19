@@ -21799,3 +21799,5 @@ Owner: make all relay tripping emergent in the cold chain.
 - Open: RES lost r 79.0 2,247 MW (report 2,845), r 79.5 5,743 (3,821); 3.8 GW in one step at r 82.3 (zone stage 2; report rows 620 MW by r 83), after which Carmona sags below the report; CAT ~90 kV too low;
   import ~165 MW too high at r 76 (sec 206); timed events after r 80 (Table 3-1 rows, CCGT, DG, HVDC block).
 - jobs_s34c209: v49hyQ (O + Segovia 418.0 kV), R (+ SCE stage 2 parked), S (+ SCE and PT_S stage 2 parked).
+- Standard overlay of v49hyO (figs/overlay_v49hyOk3ec_z.png): both exchange swings in phase with Fig 4-91 (r 80.6 / 81.0 / 81.3). Weak points: import peak before the slip ~-2,400 MW (report ~-3,500; v48csA matched
+  it better), pre-event net import ~-670 MW (report ~-120), Carmona +3 kV over r 65-76, network maximum ~475 kV at r 81-82 (Carmona plateau 456-461).
