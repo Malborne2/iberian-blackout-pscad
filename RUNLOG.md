@@ -21850,3 +21850,11 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
   MAD -1.1 / -0.9 / -0.8; **v54a** Carmona -1.2 / -1.1 / -1.1, MAD -0.3 / 0 / -0.2. v50a / v51a: Carmona within +-0.3 in every window (trim without effect confirmed). v52a +1.0 / +0.8 / +1.2 (unexplained: its driver acts only after r 0).
   Border flow unchanged (362-382 MW). v53 / v54 continue to B, B1, B2 and stage C.
 - jobs_s34c214 (from v49kgb, best-run settings): the zones lose ~2.2 GW in one step at r 79.45 (RES lost at r 79.5 / 80: 5.1 / 5.9 GW, report 3.8 / ~4.0). v49zsA spread 1.4-1.95 s; zsB SCE 2.2 s; zsC SCE stage 3 parked (-0.98 GW).
+
+### 215. The zone step at r 79.5: spreading is neutral, removing it is worse (2026-12-20, agent: claude-main)
+- jobs_s34c214 exit 0 (41-42 min). Figure figs_s34/fig_s34c215_zstep.png. RES lost at r 79.5 / 80.0 (report 3,821 / ~4,034 by the Table 3-1 tally): hyV 5,052 / 5,851, A 4,396 / 5,891, B 5,051 / 5,966, C 4,397 / 5,109 MW.
+- curve_score dip / plateau / end kV; f 80.4-81.7 / 81.7-83.1 Hz; MAD minimum, RMS to La Cereal: hyV 11.2 / 7.9 / 12.3; 0.114 / 0.154; 406, 8.2. A 11.1 / 7.7 / 11.9; 0.118 / 0.147; 405, 9.0. **B** 11.3 / 6.6 / 8.3; 0.116 / 0.148; 403,
+  10.0. C 11.8 / 5.4 / 7.7; 0.243 / 0.310; 392, 15.5. Exchange RMS 0.88 / 0.94 / 1.03 / 1.41 GW.
+- Reading: the model needs close to the full ~2.2 GW by r 80; with ~1 GW less (C) the frequency stays 0.2-0.3 Hz high and the Madrid dip deepens. The excess over the report's listed losses is therefore compensating
+  something else (candidates: the report's list is a floor, [FR] p.129 fn 27; load relief during the dip; import peak 1.1 GW too small). Not solved by re-timing. B (SCE 2.2 s) trades 1.8 kV at La Cereal for 4 kV at the end
+  of the collapse: candidate setting for the calibrated chains, not a new best.
