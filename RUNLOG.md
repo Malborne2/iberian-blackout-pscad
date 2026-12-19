@@ -21593,3 +21593,20 @@ Owner: run the partial hold and search the sources.
   embedded units.
 - Figures: iberia_eq/pscad/figs/overlay_v48kk3ec_z.png (report_overlay.py v48kk3ec --tw 1 --zoom 70 --prefix
   v48kgb,v48kb1), iberia_eq/pscad/figs_s34/fig_s34c192_v48.png (fig_runs_cmp.py, v38gk3ec vs v48kk3ec).
+
+### 193. Load voltage response: sources and twin screen c40 (2026-12-19, agent: claude-main)
+Owner: load voltage response first, search sources.
+- Sources (notes/ extracts of [FR], [CA], papers): the only quantitative source is [FR] §4.3.3.3 p.291-295, Table 4-23
+  (exponential model, P exponent alpha / Q exponent beta: residential summer 1.2 / 2.9, winter 1.5 / 3.2; commercial
+  0.99 / 3.5, 1.3 / 3.1; industrial 0.18 / 6.0), load models #1 (100 % residential summer) and #2 (1/3 each, alpha 0.79,
+  beta 4.13), fitted on DSO feeders 09:00-12:33 (Figs 4-85..4-88; slow changes near 1 pu). Already in SOURCES §16; [FR]
+  p.13 / p.21 / p.279-280 are qualitative only. [CA] and the papers give no load exponents.
+- Built model: P exponent 0.8 (= model #2), Q exponent 6 (the table's maximum, industrial; S31 sec 57 fit). Sec 165-166
+  showed the report Q exponents 3-4.5 raise the plateau by +18..+50 kV.
+- Twin c40 (os_screen on v38gk3ec, twin_cfg env; logs_s34/os_c40.txt): post MAD / WAN vs ref 490.6 / 529.8:
+  pa 0.18 -1.4 / +0.9 (J 8.02); pa 1.2 -3.5 / +1.9 (J 7.67); pa 1.5 -6.7 / -3.4 (J 9.44, winter value, not April);
+  pa 1.2 + qexp 3.5 +28.9 / +40.3; report mix #2 (0.79 / 4.13) +23.2 / +28.9. A higher P exponent also slows the
+  frequency fall at r 80-81 (further from Fig 1-10; f49 81.03-81.22 vs ref 80.75).
+- Verdict: load voltage response is exhausted as an overshoot lever. The Q exponent is already at the most absorbing
+  sourced value; the P exponent moves the plateau by at most -7 kV at the cost of the frequency path. No PSCAD run.
+  Figure iberia_eq/pscad/figs_s34/fig_s34c193_load.png (fig_twin_screen.py).
