@@ -1,0 +1,4 @@
+# sec 207: v49 emergent cascade, levels refitted on the v49 path
+D49K | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyKk3e
+D49L | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyLk3e
+D49M | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyMk3e

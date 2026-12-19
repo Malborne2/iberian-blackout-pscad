@@ -21761,3 +21761,14 @@ Owner: make all relay tripping emergent in the cold chain.
 - The border-flow offset of sec 201 does NOT settle: PFR v48 / v49 at r 10 / 30 / 54.5 = 330 / 154, -90 / -277, -850 / -1,048 MW (+ = export): Spain imports ~175-200 MW more throughout. Constant total
   reactance kept the CE start angle but not the flow exactly. To be corrected in the CE start angle if v49 is kept.
 - The offsets (+2-3 kV at BAD_TS / SCE) exceed the 1-2 kV margins of the fitted zone and Cuenca levels: expect hyI / hyJ to need a refit on this path (v49csA is the clean comparison).
+
+### 207. v49 stage C: the tie correction halves the Catalan collapse in PSCAD, as the twin said (2026-12-19, agent: claude-main)
+- G49 exit 0 (119 min); jobs_s34c205 exit 0 (39-40 min).
+- Minimum voltages r 79.3-81 (report Madrid 420, Santa Llogaia ~356): CAT v48csA 124 -> v49csA **265** kV (twin: 259), FR hub 75 -> 163; MAD 365 -> 371; second dip MAD 395 -> 411, CAT 159 -> 292. v49hyI MAD
+  **391** @79.90, hyJ 380 @80.16. The twin said ties alone give MAD ~378 and that the rest needs the loss timing.
+- E3-CAT: no slipping embedded unit in hyI / hyJ. v49csA still shows one unit off speed (SyncUnit(5), 50.5 Hz mean over r 81.8-82.5, P swing 2.8 pu): to be identified.
+- Trips: Malaga 77.49 (78.85) and Cuenca 78.00 (78.95) early in hyI / J, Malaga 77.10 and Cuenca 77.62 in csA: v49's bus voltages are higher (GRA +2.6 kV at the first peak), so the fitted levels are crossed
+  at the r 76.5-77 peak. Mean |error| 0.38-0.44 s; curves not comparable yet (dip window 18-30 kV from the early losses).
+- pickup_levels.py (new): highest level reached by time, per plant / zone. Refit: Malaga 442.0 (published 439.56 + 2.4 local), Cuenca 437.9, Segovia 420.2; BAD 454.4, CAC 446.2, SCE 455.7, PT_S 439.6 kV.
+  jobs_s34c207: v49hyK / L / M, zone delay 1.5 / 1.6 / 1.7 s.
+- Import PFR at r 76: v48 -1,510, v49 -1,675 MW (sec 206 offset).
