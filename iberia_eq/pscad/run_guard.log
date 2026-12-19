@@ -6035,3 +6035,4192 @@
 18:56:01 v42ugb: ok to r 75.6 (Granada r 57.32)
 18:57:02 v42ugb: ok to r 75.8 (Granada r 57.32)
 18:58:03 v42ugb: ok to r 76.0 (Granada r 57.32)
+20:09:40 v42ukb1: ok to r -12.0
+20:09:40 v43kb1: ok to r -12.0
+20:09:40 v44kb1: ok to r -12.0
+20:10:41 v42ukb1: ok to r 0.1
+20:10:42 v43kb1: ok to r 0.1
+20:10:43 v44kb1: ok to r 0.1
+20:11:44 v42ukb1: ok to r 0.3
+20:11:45 v43kb1: ok to r 0.3
+20:11:45 v44kb1: ok to r 0.3
+20:12:47 v42ukb1: ok to r 0.5
+20:12:47 v43kb1: ok to r 0.5
+20:12:48 v44kb1: ok to r 0.5
+20:13:50 v42ukb1: ok to r 0.7
+20:13:51 v43kb1: ok to r 0.7
+20:13:52 v44kb1: ok to r 0.7
+20:14:54 v42ukb1: ok to r 1.0
+20:14:55 v43kb1: ok to r 0.9
+20:14:56 v44kb1: ok to r 0.9
+20:15:57 v42ukb1: ok to r 1.2
+20:15:59 v43kb1: ok to r 1.2
+20:15:59 v44kb1: ok to r 1.2
+20:17:01 v42ukb1: ok to r 1.4
+20:17:02 v43kb1: ok to r 1.4
+20:17:03 v44kb1: ok to r 1.4
+20:18:04 v42ukb1: ok to r 1.6
+20:18:05 v43kb1: ok to r 1.6
+20:18:06 v44kb1: ok to r 1.6
+20:19:08 v42ukb1: ok to r 1.8
+20:19:09 v43kb1: ok to r 1.8
+20:19:10 v44kb1: ok to r 1.8
+20:20:11 v42ukb1: ok to r 2.0
+20:20:12 v43kb1: ok to r 2.0
+20:20:13 v44kb1: ok to r 2.0
+20:21:14 v42ukb1: ok to r 2.2
+20:21:14 v43kb1: ok to r 2.2
+20:21:14 v44kb1: ok to r 2.2
+20:22:16 v42ukb1: ok to r 2.5
+20:22:16 v43kb1: ok to r 2.4
+20:22:16 v44kb1: ok to r 2.4
+20:23:17 v42ukb1: ok to r 2.7
+20:23:18 v43kb1: ok to r 2.6
+20:23:18 v44kb1: ok to r 2.7
+20:24:19 v42ukb1: ok to r 2.9
+20:24:20 v43kb1: ok to r 2.8
+20:24:20 v44kb1: ok to r 2.9
+20:25:21 v42ukb1: ok to r 3.1
+20:25:21 v43kb1: ok to r 3.1
+20:25:22 v44kb1: ok to r 3.1
+20:26:23 v42ukb1: ok to r 3.3
+20:26:23 v43kb1: ok to r 3.3
+20:26:24 v44kb1: ok to r 3.3
+20:27:24 v42ukb1: ok to r 3.5
+20:27:25 v43kb1: ok to r 3.5
+20:27:25 v44kb1: ok to r 3.5
+20:28:26 v42ukb1: ok to r 3.7
+20:28:27 v43kb1: ok to r 3.7
+20:28:27 v44kb1: ok to r 3.7
+20:29:28 v42ukb1: ok to r 3.9
+20:29:29 v43kb1: ok to r 3.9
+20:29:29 v44kb1: ok to r 3.9
+20:30:30 v42ukb1: ok to r 4.1
+20:30:31 v43kb1: ok to r 4.1
+20:30:31 v44kb1: ok to r 4.1
+20:31:32 v42ukb1: ok to r 4.4
+20:31:32 v43kb1: ok to r 4.3
+20:31:33 v44kb1: ok to r 4.3
+20:32:34 v42ukb1: ok to r 4.6
+20:32:34 v43kb1: ok to r 4.5
+20:32:35 v44kb1: ok to r 4.5
+20:33:36 v42ukb1: ok to r 4.8
+20:33:36 v43kb1: ok to r 4.8
+20:33:37 v44kb1: ok to r 4.8
+20:34:38 v42ukb1: ok to r 5.0
+20:34:39 v43kb1: ok to r 5.0
+20:34:39 v44kb1: ok to r 5.0
+20:35:40 v42ukb1: ok to r 5.2
+20:35:41 v43kb1: ok to r 5.2
+20:35:41 v44kb1: ok to r 5.2
+20:36:42 v42ukb1: ok to r 5.4
+20:36:43 v43kb1: ok to r 5.4
+20:36:44 v44kb1: ok to r 5.4
+20:37:45 v42ukb1: ok to r 5.6
+20:37:45 v43kb1: ok to r 5.6
+20:37:46 v44kb1: ok to r 5.6
+20:38:47 v42ukb1: ok to r 5.8
+20:38:47 v43kb1: ok to r 5.8
+20:38:48 v44kb1: ok to r 5.8
+20:39:49 v42ukb1: ok to r 6.0
+20:39:49 v43kb1: ok to r 6.0
+20:39:50 v44kb1: ok to r 6.0
+20:40:51 v42ukb1: ok to r 6.3
+20:40:51 v43kb1: ok to r 6.2
+20:40:52 v44kb1: ok to r 6.2
+20:41:53 v42ukb1: ok to r 6.5
+20:41:53 v43kb1: ok to r 6.4
+20:41:54 v44kb1: ok to r 6.4
+20:42:55 v42ukb1: ok to r 6.7
+20:42:56 v43kb1: ok to r 6.6
+20:42:56 v44kb1: ok to r 6.7
+20:43:57 v42ukb1: ok to r 6.9
+20:43:58 v43kb1: ok to r 6.8
+20:43:59 v44kb1: ok to r 6.9
+20:45:00 v42ukb1: ok to r 7.1
+20:45:00 v43kb1: ok to r 7.1
+20:45:01 v44kb1: ok to r 7.1
+20:46:02 v42ukb1: ok to r 7.3
+20:46:03 v43kb1: ok to r 7.3
+20:46:03 v44kb1: ok to r 7.3
+20:47:05 v42ukb1: ok to r 7.5
+20:47:05 v43kb1: ok to r 7.5
+20:47:07 run_guard start: tol 0.5 s, every 60 s, dry False, exempt []
+20:47:08 v42ukb1: ok to r 7.5
+20:47:09 v43kb1: ok to r 7.5
+20:47:10 v44kb1: ok to r 7.5
+20:48:11 v42ukb1: ok to r 7.7
+20:48:12 v43kb1: ok to r 7.7
+20:48:13 v44kb1: ok to r 7.7
+20:49:14 v42ukb1: ok to r 8.0
+20:49:15 v43kb1: ok to r 7.9
+20:49:16 v44kb1: ok to r 7.9
+20:50:17 v42ukb1: ok to r 8.2
+20:50:17 v43kb1: ok to r 8.1
+20:50:18 v44kb1: ok to r 8.1
+20:51:19 v42ukb1: ok to r 8.4
+20:51:19 v43kb1: ok to r 8.4
+20:51:20 v44kb1: ok to r 8.4
+20:52:21 v42ukb1: ok to r 8.6
+20:52:21 v43kb1: ok to r 8.6
+20:52:22 v44kb1: ok to r 8.6
+20:53:23 v42ukb1: ok to r 8.8
+20:53:24 v43kb1: ok to r 8.8
+20:53:24 v44kb1: ok to r 8.8
+20:54:25 v42ukb1: ok to r 9.0
+20:54:26 v43kb1: ok to r 9.0
+20:54:27 v44kb1: ok to r 9.0
+20:55:28 v42ukb1: ok to r 9.2
+20:55:28 v43kb1: ok to r 9.2
+20:55:29 v44kb1: ok to r 9.2
+20:56:30 v42ukb1: ok to r 9.5
+20:56:31 v43kb1: ok to r 9.4
+20:56:31 v44kb1: ok to r 9.4
+20:57:32 v42ukb1: ok to r 9.7
+20:57:33 v43kb1: ok to r 9.6
+20:57:33 v44kb1: ok to r 9.6
+20:58:34 v42ukb1: ok to r 9.9
+20:58:35 v43kb1: ok to r 9.8
+20:58:36 v44kb1: ok to r 9.9
+20:59:37 v42ukb1: ok to r 10.1
+20:59:37 v43kb1: ok to r 10.0
+20:59:38 v44kb1: ok to r 10.1
+21:00:39 v42ukb1: ok to r 10.3
+21:00:40 v43kb1: ok to r 10.3
+21:00:40 v44kb1: ok to r 10.3
+21:01:42 v42ukb1: ok to r 10.5
+21:01:42 v43kb1: ok to r 10.5
+21:01:43 v44kb1: ok to r 10.5
+21:02:44 v42ukb1: ok to r 10.7
+21:02:45 v43kb1: ok to r 10.7
+21:02:45 v44kb1: ok to r 10.7
+21:03:47 v42ukb1: ok to r 10.9
+21:03:47 v43kb1: ok to r 10.9
+21:03:48 v44kb1: ok to r 10.9
+21:04:49 v42ukb1: ok to r 11.2
+21:04:49 v43kb1: ok to r 11.1
+21:04:50 v44kb1: ok to r 11.1
+21:05:51 v42ukb1: ok to r 11.4
+21:05:52 v43kb1: ok to r 11.3
+21:05:53 v44kb1: ok to r 11.3
+21:06:54 v42ukb1: ok to r 11.6
+21:06:55 v43kb1: ok to r 11.5
+21:06:55 v44kb1: ok to r 11.6
+21:07:56 v42ukb1: ok to r 11.8
+21:07:57 v43kb1: ok to r 11.7
+21:07:58 v44kb1: ok to r 11.8
+21:08:59 v42ukb1: ok to r 12.0
+21:09:00 v43kb1: ok to r 12.0
+21:09:00 v44kb1: ok to r 12.0
+21:10:02 v42ukb1: ok to r 12.2
+21:10:02 v43kb1: ok to r 12.2
+21:10:03 v44kb1: ok to r 12.2
+21:11:04 v42ukb1: ok to r 12.4
+21:11:05 v43kb1: ok to r 12.4
+21:11:06 v44kb1: ok to r 12.4
+21:12:07 v42ukb1: ok to r 12.7
+21:12:08 v43kb1: ok to r 12.6
+21:12:09 v44kb1: ok to r 12.6
+21:13:10 v42ukb1: ok to r 12.9
+21:13:11 v43kb1: ok to r 12.8
+21:13:12 v44kb1: ok to r 12.8
+21:14:14 v42ukb1: ok to r 13.1
+21:14:14 v43kb1: ok to r 13.0
+21:14:15 v44kb1: ok to r 13.0
+21:15:16 v42ukb1: ok to r 13.3
+21:15:17 v43kb1: ok to r 13.2
+21:15:18 v44kb1: ok to r 13.2
+21:16:19 v42ukb1: ok to r 13.5
+21:16:20 v43kb1: ok to r 13.4
+21:16:21 v44kb1: ok to r 13.5
+21:17:22 v42ukb1: ok to r 13.7
+21:17:23 v43kb1: ok to r 13.7
+21:17:24 v44kb1: ok to r 13.7
+21:18:25 v42ukb1: ok to r 13.9
+21:18:26 v43kb1: ok to r 13.9
+21:18:27 v44kb1: ok to r 13.9
+21:19:28 v42ukb1: ok to r 14.1
+21:19:29 v43kb1: ok to r 14.1
+21:19:30 v44kb1: ok to r 14.1
+21:20:31 v42ukb1: ok to r 14.4
+21:20:32 v43kb1: ok to r 14.3
+21:20:33 v44kb1: ok to r 14.3
+21:21:34 v42ukb1: ok to r 14.6
+21:21:35 v43kb1: ok to r 14.5
+21:21:36 v44kb1: ok to r 14.5
+21:22:37 v42ukb1: ok to r 14.8
+21:22:38 v43kb1: ok to r 14.7
+21:22:39 v44kb1: ok to r 14.7
+21:23:40 v42ukb1: ok to r 15.0
+21:23:41 v43kb1: ok to r 14.9
+21:23:42 v44kb1: ok to r 15.0
+21:24:43 v42ukb1: ok to r 15.2
+21:24:44 v43kb1: ok to r 15.2
+21:24:45 v44kb1: ok to r 15.2
+21:25:46 v42ukb1: ok to r 15.4
+21:25:47 v43kb1: ok to r 15.4
+21:25:48 v44kb1: ok to r 15.4
+21:26:49 v42ukb1: ok to r 15.6
+21:26:50 v43kb1: ok to r 15.6
+21:26:51 v44kb1: ok to r 15.6
+21:27:53 v42ukb1: ok to r 15.8
+21:27:53 v43kb1: ok to r 15.8
+21:27:54 v44kb1: ok to r 15.8
+21:28:56 v42ukb1: ok to r 16.1
+21:28:57 v43kb1: ok to r 16.0
+21:28:58 v44kb1: ok to r 16.0
+21:29:59 v42ukb1: ok to r 16.3
+21:30:00 v43kb1: ok to r 16.2
+21:30:01 v44kb1: ok to r 16.2
+21:31:02 v42ukb1: ok to r 16.5
+21:31:03 v43kb1: ok to r 16.4
+21:31:04 v44kb1: ok to r 16.4
+21:32:05 v42ukb1: ok to r 16.7
+21:32:06 v43kb1: ok to r 16.6
+21:32:07 v44kb1: ok to r 16.7
+21:33:08 v42ukb1: ok to r 16.9
+21:33:09 v43kb1: ok to r 16.8
+21:33:10 v44kb1: ok to r 16.9
+21:34:12 v42ukb1: ok to r 17.1
+21:34:12 v43kb1: ok to r 17.1
+21:34:13 v44kb1: ok to r 17.1
+21:35:14 v42ukb1: ok to r 17.3
+21:35:15 v43kb1: ok to r 17.3
+21:35:16 v44kb1: ok to r 17.3
+21:36:17 v42ukb1: ok to r 17.6
+21:36:18 v43kb1: ok to r 17.5
+21:36:19 v44kb1: ok to r 17.5
+21:37:20 v42ukb1: ok to r 17.8
+21:37:21 v43kb1: ok to r 17.7
+21:37:21 v44kb1: ok to r 17.7
+21:38:23 v42ukb1: ok to r 18.0
+21:38:24 v43kb1: ok to r 17.9
+21:38:24 v44kb1: ok to r 17.9
+21:39:26 v42ukb1: ok to r 18.2
+21:39:27 v43kb1: ok to r 18.1
+21:39:28 v44kb1: ok to r 18.2
+21:40:29 v42ukb1: ok to r 18.4
+21:40:30 v43kb1: ok to r 18.3
+21:40:31 v44kb1: ok to r 18.4
+21:41:33 v42ukb1: ok to r 18.6
+21:41:34 v43kb1: ok to r 18.5
+21:41:35 v44kb1: ok to r 18.6
+21:42:36 v42ukb1: ok to r 18.8
+21:42:37 v43kb1: ok to r 18.8
+21:42:38 v44kb1: ok to r 18.8
+21:43:39 v42ukb1: ok to r 19.1
+21:43:40 v43kb1: ok to r 19.0
+21:43:41 v44kb1: ok to r 19.0
+21:44:43 v42ukb1: ok to r 19.3
+21:44:44 v43kb1: ok to r 19.2
+21:44:45 v44kb1: ok to r 19.2
+21:45:46 v42ukb1: ok to r 19.5
+21:45:47 v43kb1: ok to r 19.4
+21:45:48 v44kb1: ok to r 19.4
+21:46:49 v42ukb1: ok to r 19.7
+21:46:50 v43kb1: ok to r 19.6
+21:46:51 v44kb1: ok to r 19.6
+21:47:53 v42ukb1: ok to r 19.9
+21:47:53 v43kb1: ok to r 19.8
+21:47:54 v44kb1: ok to r 19.9
+21:48:56 v42ukb1: ok to r 20.1
+21:48:57 v43kb1: ok to r 20.0
+21:48:59 v44kb1: ok to r 20.1
+21:50:01 v42ukb1: ok to r 20.4
+21:50:02 v43kb1: ok to r 20.3
+21:50:04 v44kb1: ok to r 20.3
+21:51:06 v42ukb1: ok to r 20.6
+21:51:07 v43kb1: ok to r 20.5
+21:51:08 v44kb1: ok to r 20.5
+21:52:10 v42ukb1: ok to r 20.8
+21:52:12 v43kb1: ok to r 20.7
+21:52:13 v44kb1: ok to r 20.7
+21:53:15 v42ukb1: ok to r 21.0
+21:53:17 v43kb1: ok to r 20.9
+21:53:18 v44kb1: ok to r 21.0
+21:54:20 v42ukb1: ok to r 21.2
+21:54:22 v43kb1: ok to r 21.2
+21:54:23 v44kb1: ok to r 21.2
+21:55:25 v42ukb1: ok to r 21.5
+21:55:26 v43kb1: ok to r 21.4
+21:55:27 v44kb1: ok to r 21.4
+21:56:29 v42ukb1: ok to r 21.7
+21:56:30 v43kb1: ok to r 21.6
+21:56:31 v44kb1: ok to r 21.6
+21:57:32 v42ukb1: ok to r 21.9
+21:57:33 v43kb1: ok to r 21.8
+21:57:34 v44kb1: ok to r 21.8
+21:58:35 v42ukb1: ok to r 22.1
+21:58:36 v43kb1: ok to r 22.0
+21:58:37 v44kb1: ok to r 22.0
+21:59:38 v42ukb1: ok to r 22.3
+21:59:39 v43kb1: ok to r 22.2
+21:59:40 v44kb1: ok to r 22.3
+22:00:42 v42ukb1: ok to r 22.5
+22:00:43 v43kb1: ok to r 22.4
+22:00:44 v44kb1: ok to r 22.5
+22:01:45 v42ukb1: ok to r 22.8
+22:01:46 v43kb1: ok to r 22.7
+22:01:46 v44kb1: ok to r 22.7
+22:02:49 v42ukb1: ok to r 23.0
+22:02:51 v43kb1: ok to r 22.9
+22:02:52 v44kb1: ok to r 22.9
+22:03:55 v42ukb1: ok to r 23.2
+22:03:56 v43kb1: ok to r 23.1
+22:03:58 v44kb1: ok to r 23.2
+22:05:01 v42ukb1: ok to r 23.5
+22:05:02 v43kb1: ok to r 23.4
+22:05:03 v44kb1: ok to r 23.4
+22:06:05 v42ukb1: ok to r 23.7
+22:06:07 v43kb1: ok to r 23.6
+22:06:08 v44kb1: ok to r 23.6
+22:07:11 v42ukb1: ok to r 23.9
+22:07:12 v43kb1: ok to r 23.8
+22:07:13 v44kb1: ok to r 23.9
+22:08:16 v42ukb1: ok to r 24.1
+22:08:17 v43kb1: ok to r 24.0
+22:08:18 v44kb1: ok to r 24.1
+22:09:21 v42ukb1: ok to r 24.4
+22:09:22 v43kb1: ok to r 24.3
+22:09:24 v44kb1: ok to r 24.3
+22:10:25 v42ukb1: ok to r 24.6
+22:10:26 v43kb1: ok to r 24.5
+22:10:27 v44kb1: ok to r 24.5
+22:11:28 v42ukb1: ok to r 24.8
+22:11:30 v43kb1: ok to r 24.7
+22:11:31 v44kb1: ok to r 24.7
+22:12:33 v42ukb1: ok to r 25.0
+22:12:34 v43kb1: ok to r 24.9
+22:12:36 v44kb1: ok to r 24.9
+22:13:38 v42ukb1: ok to r 25.2
+22:13:39 v43kb1: ok to r 25.1
+22:13:41 v44kb1: ok to r 25.2
+22:14:43 v42ukb1: ok to r 25.4
+22:14:44 v43kb1: ok to r 25.3
+22:14:46 v44kb1: ok to r 25.4
+22:14:46 v38guTk3ec: not readable yet (FileNotFoundError)
+22:14:46 v38guAk3ec: not readable yet (FileNotFoundError)
+22:15:48 v42ukb1: ok to r 25.6
+22:15:50 v43kb1: ok to r 25.6
+22:15:51 v44kb1: ok to r 25.6
+22:15:52 v38guTk3ec: ok to r 76.2
+22:15:53 v38guAk3ec: ok to r 76.2
+22:16:55 v42ukb1: ok to r 25.9
+22:16:56 v43kb1: ok to r 25.8
+22:16:58 v44kb1: ok to r 25.8
+22:16:59 v38guTk3ec: ok to r 76.4
+22:17:00 v38guAk3ec: ok to r 76.4
+22:18:02 v42ukb1: ok to r 26.1
+22:18:03 v43kb1: ok to r 26.0
+22:18:05 v44kb1: ok to r 26.0
+22:18:06 v38guTk3ec: ok to r 76.6
+22:18:07 v38guAk3ec: ok to r 76.6
+22:19:09 v42ukb1: ok to r 26.3
+22:19:10 v43kb1: ok to r 26.2
+22:19:11 v44kb1: ok to r 26.3
+22:19:12 v38guTk3ec: ok to r 76.9
+22:19:13 v38guAk3ec: ok to r 76.8
+22:20:15 v42ukb1: ok to r 26.6
+22:20:16 v43kb1: ok to r 26.5
+22:20:17 v44kb1: ok to r 26.5
+22:20:18 v38guTk3ec: ok to r 77.1
+22:20:19 v38guAk3ec: ok to r 77.1
+22:21:20 v42ukb1: ok to r 26.8
+22:21:22 v43kb1: ok to r 26.7
+22:21:23 v44kb1: ok to r 26.7
+22:21:24 v38guTk3ec: ok to r 77.3
+22:21:25 v38guAk3ec: ok to r 77.3
+22:22:26 v42ukb1: ok to r 27.0
+22:22:28 v43kb1: ok to r 26.9
+22:22:29 v44kb1: ok to r 27.0
+22:22:30 v38guTk3ec: ok to r 77.6
+22:22:31 v38guAk3ec: ok to r 77.5
+22:23:32 v42ukb1: ok to r 27.2
+22:23:33 v43kb1: ok to r 27.1
+22:23:34 v44kb1: ok to r 27.2
+22:23:35 v38guTk3ec: ok to r 77.8
+22:23:36 v38guAk3ec: ok to r 77.8
+22:24:38 v42ukb1: ok to r 27.5
+22:24:39 v43kb1: ok to r 27.4
+22:24:40 v44kb1: ok to r 27.4
+22:24:41 v38guTk3ec: ok to r 78.0
+22:24:42 v38guAk3ec: ok to r 78.0
+22:25:43 v42ukb1: ok to r 27.7
+22:25:44 v43kb1: ok to r 27.6
+22:25:45 v44kb1: ok to r 27.6
+22:25:46 v38guTk3ec: ok to r 78.2
+22:25:46 v38guAk3ec: ok to r 78.2
+22:26:48 v42ukb1: ok to r 27.9
+22:26:49 v43kb1: ok to r 27.8
+22:26:51 v44kb1: ok to r 27.9
+22:26:51 v38guTk3ec: ok to r 78.5
+22:26:52 v38guAk3ec: ok to r 78.4
+22:26:52 v42uguTk3ec: ok to r -12.0
+22:26:52 v42uguAk3ec: ok to r -12.0
+22:27:54 v42ukb1: ok to r 28.1
+22:27:56 v43kb1: ok to r 28.0
+22:27:57 v44kb1: ok to r 28.1
+22:27:57 v38guTk3ec: ok to r 78.7
+22:27:58 v38guAk3ec: ok to r 78.7
+22:27:59 v42uguTk3ec: ok to r 76.2
+22:28:00 v42uguAk3ec: ok to r 76.1
+22:29:02 v42ukb1: ok to r 28.4
+22:29:03 v43kb1: ok to r 28.3
+22:29:04 v44kb1: ok to r 28.3
+22:29:05 v38guTk3ec: ok to r 79.0
+22:29:06 v38guAk3ec: ok to r 78.9
+22:29:07 v42uguTk3ec: ok to r 76.4
+22:29:07 v42uguAk3ec: ok to r 76.4
+22:30:09 v42ukb1: ok to r 28.6
+22:30:10 v43kb1: ok to r 28.5
+22:30:12 v44kb1: ok to r 28.5
+22:30:12 v38guTk3ec: ok to r 79.3
+22:30:13 v38guAk3ec: ok to r 79.2
+22:30:14 v42uguTk3ec: ok to r 76.6
+22:30:15 v42uguAk3ec: ok to r 76.6
+22:31:17 v42ukb1: ok to r 28.8
+22:31:18 v43kb1: ok to r 28.7
+22:31:19 v44kb1: ok to r 28.8
+22:31:20 v38guTk3ec: ok to r 79.6
+22:31:21 v38guAk3ec: ok to r 79.4
+22:31:22 v42uguTk3ec: ok to r 76.8
+22:31:23 v42uguAk3ec: ok to r 76.8
+22:32:24 v42ukb1: ok to r 29.1
+22:32:26 v43kb1: ok to r 29.0
+22:32:27 v44kb1: ok to r 29.0
+22:32:28 v38guTk3ec: ok to r 79.9
+22:32:28 v38guAk3ec: ok to r 79.7
+22:32:29 v42uguTk3ec: ok to r 77.1
+22:32:30 v42uguAk3ec: ok to r 77.1
+22:33:32 v42ukb1: ok to r 29.3
+22:33:33 v43kb1: ok to r 29.2
+22:33:35 v44kb1: ok to r 29.3
+22:33:35 v38guTk3ec: ok to r 80.2
+22:33:36 v38guAk3ec: ok to r 79.9
+22:33:37 v42uguTk3ec: ok to r 77.3
+22:33:38 v42uguAk3ec: ok to r 77.3
+22:34:40 v42ukb1: ok to r 29.6
+22:34:41 v43kb1: ok to r 29.5
+22:34:42 v44kb1: ok to r 29.5
+22:34:43 v38guTk3ec: ok to r 80.5
+22:34:43 v38guAk3ec: ok to r 80.2
+22:34:44 v42uguTk3ec: ok to r 77.5
+22:34:45 v42uguAk3ec: ok to r 77.5
+22:35:48 v42ukb1: ok to r 29.8
+22:35:49 v43kb1: ok to r 29.7
+22:35:51 v44kb1: ok to r 29.7
+22:35:52 v38guTk3ec: ok to r 80.7
+22:35:52 v38guAk3ec: ok to r 80.4
+22:35:54 v42uguTk3ec: ok to r 77.8
+22:35:55 v42uguAk3ec: ok to r 77.8
+22:36:57 v42ukb1: ok to r 30.0
+22:36:59 v43kb1: ok to r 29.9
+22:37:01 v44kb1: ok to r 30.0
+22:37:01 v38guTk3ec: ok to r 81.0
+22:37:02 v38guAk3ec: ok to r 80.7
+22:37:03 v42uguTk3ec: ok to r 78.0
+22:37:04 v42uguAk3ec: ok to r 78.0
+22:38:06 v42ukb1: ok to r 30.3
+22:38:08 v43kb1: ok to r 30.2
+22:38:09 v44kb1: ok to r 30.2
+22:38:10 v38guTk3ec: ok to r 81.2
+22:38:11 v38guAk3ec: ok to r 80.9
+22:38:11 v42uguTk3ec: ok to r 78.3
+22:38:12 v42uguAk3ec: ok to r 78.2
+22:39:15 v42ukb1: ok to r 30.5
+22:39:16 v43kb1: ok to r 30.4
+22:39:17 v44kb1: ok to r 30.4
+22:39:18 v38guTk3ec: ok to r 81.5
+22:39:19 v38guAk3ec: ok to r 81.2
+22:39:20 v42uguTk3ec: ok to r 78.5
+22:39:20 v42uguAk3ec: ok to r 78.4
+22:40:23 v42ukb1: ok to r 30.7
+22:40:24 v43kb1: ok to r 30.6
+22:40:26 v44kb1: ok to r 30.7
+22:40:27 v38guTk3ec: ok to r 81.7
+22:40:28 v38guAk3ec: ok to r 81.4
+22:40:29 v42uguTk3ec: ok to r 78.7
+22:40:29 v42uguAk3ec: ok to r 78.7
+22:41:32 v42ukb1: ok to r 30.9
+22:41:34 v43kb1: ok to r 30.8
+22:41:35 v44kb1: ok to r 30.9
+22:41:36 v38guTk3ec: ok to r 82.0
+22:41:37 v38guAk3ec: ok to r 81.7
+22:41:38 v42uguTk3ec: ok to r 78.9
+22:41:38 v42uguAk3ec: ok to r 78.9
+22:42:41 v42ukb1: ok to r 31.2
+22:42:42 v43kb1: ok to r 31.1
+22:42:44 v44kb1: ok to r 31.1
+22:42:44 v38guTk3ec: ok to r 82.2
+22:42:45 v38guAk3ec: ok to r 81.9
+22:42:46 v42uguTk3ec: ok to r 79.2
+22:42:47 v42uguAk3ec: ok to r 79.2
+22:43:50 v42ukb1: ok to r 31.4
+22:43:51 v43kb1: ok to r 31.3
+22:43:53 v44kb1: ok to r 31.4
+22:43:53 v38guTk3ec: ok to r 82.5
+22:43:54 v38guAk3ec: ok to r 82.2
+22:43:55 v42uguTk3ec: ok to r 79.4
+22:43:56 v42uguAk3ec: ok to r 79.4
+22:44:58 v42ukb1: ok to r 31.6
+22:45:00 v43kb1: ok to r 31.6
+22:45:01 v44kb1: ok to r 31.6
+22:45:02 v38guTk3ec: ok to r 82.8
+22:45:03 v38guAk3ec: ok to r 82.4
+22:45:04 v42uguTk3ec: ok to r 79.7
+22:45:05 v42uguAk3ec: ok to r 79.6
+22:46:07 v42ukb1: ok to r 31.9
+22:46:09 v43kb1: ok to r 31.8
+22:46:11 v44kb1: ok to r 31.8
+22:46:12 v38guTk3ec: ok to r 83.0
+22:46:13 v38guAk3ec: ok to r 82.7
+22:46:14 v42uguTk3ec: ok to r 79.9
+22:46:15 v42uguAk3ec: ok to r 79.9
+22:47:17 v42ukb1: ok to r 32.1
+22:47:18 v43kb1: ok to r 32.0
+22:47:20 v44kb1: ok to r 32.1
+22:47:21 v38guTk3ec: ok to r 83.3
+22:47:22 v38guAk3ec: ok to r 82.9
+22:47:23 v42uguTk3ec: ok to r 80.1
+22:47:23 v42uguAk3ec: ok to r 80.1
+22:48:26 v42ukb1: ok to r 32.3
+22:48:27 v43kb1: ok to r 32.2
+22:48:29 v44kb1: ok to r 32.3
+22:48:30 v38guTk3ec: ok to r 83.6
+22:48:31 v38guAk3ec: ok to r 83.2
+22:48:31 v42uguTk3ec: ok to r 80.4
+22:48:32 v42uguAk3ec: ok to r 80.3
+22:49:35 v42ukb1: ok to r 32.6
+22:49:37 v43kb1: ok to r 32.5
+22:49:38 v44kb1: ok to r 32.5
+22:49:39 v38guTk3ec: ok to r 83.8
+22:49:40 v38guAk3ec: ok to r 83.4
+22:49:41 v42uguTk3ec: ok to r 80.6
+22:49:42 v42uguAk3ec: ok to r 80.6
+22:50:44 v42ukb1: ok to r 32.8
+22:50:46 v43kb1: ok to r 32.7
+22:50:47 v44kb1: ok to r 32.8
+22:50:48 v38guTk3ec: ok to r 84.1
+22:50:49 v38guAk3ec: ok to r 83.6
+22:50:50 v42uguTk3ec: ok to r 80.8
+22:50:50 v42uguAk3ec: ok to r 80.8
+22:51:53 v42ukb1: ok to r 33.0
+22:51:54 v43kb1: ok to r 32.9
+22:51:56 v44kb1: ok to r 33.0
+22:51:57 v38guTk3ec: ok to r 84.3
+22:51:57 v38guAk3ec: ok to r 83.9
+22:51:58 v42uguTk3ec: ok to r 81.1
+22:51:59 v42uguAk3ec: ok to r 81.0
+22:53:01 v42ukb1: ok to r 33.3
+22:53:03 v43kb1: ok to r 33.2
+22:53:04 v44kb1: ok to r 33.2
+22:53:05 v38guAk3ec: ok to r 84.1
+22:53:05 v42uguTk3ec: ok to r 81.3
+22:53:06 v42uguAk3ec: ok to r 81.3
+22:54:08 v42ukb1: ok to r 33.5
+22:54:10 v43kb1: ok to r 33.4
+22:54:11 v44kb1: ok to r 33.5
+22:54:12 v38guAk3ec: ok to r 84.4
+22:54:13 v42uguTk3ec: ok to r 81.5
+22:54:14 v42uguAk3ec: ok to r 81.5
+22:55:16 v42ukb1: ok to r 33.7
+22:55:17 v43kb1: ok to r 33.6
+22:55:18 v44kb1: ok to r 33.7
+22:55:19 v42uguTk3ec: ok to r 81.8
+22:55:20 v42uguAk3ec: ok to r 81.7
+22:56:22 v42ukb1: ok to r 34.0
+22:56:23 v43kb1: ok to r 33.8
+22:56:24 v44kb1: ok to r 33.9
+22:56:25 v42uguTk3ec: ok to r 82.0
+22:56:26 v42uguAk3ec: ok to r 82.0
+22:57:28 v42ukb1: ok to r 34.2
+22:57:30 v43kb1: ok to r 34.1
+22:57:31 v44kb1: ok to r 34.1
+22:57:32 v42uguTk3ec: ok to r 82.2
+22:57:33 v42uguAk3ec: ok to r 82.2
+22:58:35 v42ukb1: ok to r 34.4
+22:58:37 v43kb1: ok to r 34.3
+22:58:38 v44kb1: ok to r 34.4
+22:58:39 v42uguTk3ec: ok to r 82.4
+22:58:40 v42uguAk3ec: ok to r 82.4
+22:59:42 v42ukb1: ok to r 34.6
+22:59:44 v43kb1: ok to r 34.5
+22:59:46 v44kb1: ok to r 34.6
+22:59:46 v42uguTk3ec: ok to r 82.7
+22:59:47 v42uguAk3ec: ok to r 82.6
+23:00:50 v42ukb1: ok to r 34.8
+23:00:51 v43kb1: ok to r 34.8
+23:00:53 v44kb1: ok to r 34.8
+23:00:53 v42uguTk3ec: ok to r 82.9
+23:00:54 v42uguAk3ec: ok to r 82.9
+23:01:57 v42ukb1: ok to r 35.1
+23:01:58 v43kb1: ok to r 35.0
+23:02:00 v44kb1: ok to r 35.0
+23:02:01 v42uguTk3ec: ok to r 83.1
+23:02:02 v42uguAk3ec: ok to r 83.1
+23:03:04 v42ukb1: ok to r 35.3
+23:03:05 v43kb1: ok to r 35.2
+23:03:07 v44kb1: ok to r 35.2
+23:03:08 v42uguTk3ec: ok to r 83.4
+23:03:09 v42uguAk3ec: ok to r 83.3
+23:04:11 v42ukb1: ok to r 35.5
+23:04:12 v43kb1: ok to r 35.4
+23:04:13 v44kb1: ok to r 35.5
+23:04:14 v42uguTk3ec: ok to r 83.6
+23:04:15 v42uguAk3ec: ok to r 83.6
+23:05:17 v42ukb1: ok to r 35.7
+23:05:18 v43kb1: ok to r 35.6
+23:05:20 v44kb1: ok to r 35.7
+23:05:21 v42uguTk3ec: ok to r 83.8
+23:05:21 v42uguAk3ec: ok to r 83.8
+23:06:23 v42ukb1: ok to r 36.0
+23:06:25 v43kb1: ok to r 35.9
+23:06:26 v44kb1: ok to r 35.9
+23:06:27 v42uguTk3ec: ok to r 84.0
+23:06:28 v42uguAk3ec: ok to r 84.0
+23:07:30 v42ukb1: ok to r 36.2
+23:07:31 v43kb1: ok to r 36.1
+23:07:33 v44kb1: ok to r 36.1
+23:07:34 v42uguTk3ec: ok to r 84.3
+23:07:34 v42uguAk3ec: ok to r 84.2
+23:08:37 v42ukb1: ok to r 36.4
+23:08:38 v43kb1: ok to r 36.3
+23:08:39 v44kb1: ok to r 36.4
+23:08:40 v42uguTk3ec: ok to r 84.5
+23:08:40 v42uguAk3ec: ok to r 84.4
+23:09:42 v42ukb1: ok to r 36.6
+23:09:43 v43kb1: ok to r 36.5
+23:09:44 v44kb1: ok to r 36.6
+23:10:46 v42ukb1: ok to r 36.9
+23:10:47 v43kb1: ok to r 36.8
+23:10:49 v44kb1: ok to r 36.8
+23:11:50 v42ukb1: ok to r 37.1
+23:11:51 v43kb1: ok to r 37.0
+23:11:53 v44kb1: ok to r 37.0
+23:12:55 v42ukb1: ok to r 37.3
+23:12:56 v43kb1: ok to r 37.2
+23:12:57 v44kb1: ok to r 37.2
+23:13:59 v42ukb1: ok to r 37.5
+23:14:00 v43kb1: ok to r 37.4
+23:14:01 v44kb1: ok to r 37.5
+23:15:03 v42ukb1: ok to r 37.7
+23:15:05 v43kb1: ok to r 37.6
+23:15:06 v44kb1: ok to r 37.7
+23:16:09 v42ukb1: ok to r 38.0
+23:16:10 v43kb1: ok to r 37.9
+23:16:12 v44kb1: ok to r 37.9
+23:17:14 v42ukb1: ok to r 38.2
+23:17:15 v43kb1: ok to r 38.1
+23:17:17 v44kb1: ok to r 38.1
+23:18:19 v42ukb1: ok to r 38.4
+23:18:21 v43kb1: ok to r 38.3
+23:18:23 v44kb1: ok to r 38.4
+23:19:25 v42ukb1: ok to r 38.6
+23:19:26 v43kb1: ok to r 38.5
+23:19:28 v44kb1: ok to r 38.6
+23:20:30 v42ukb1: ok to r 38.8
+23:20:31 v43kb1: ok to r 38.7
+23:20:33 v44kb1: ok to r 38.8
+23:21:36 v42ukb1: ok to r 39.1
+23:21:37 v43kb1: ok to r 39.0
+23:21:39 v44kb1: ok to r 39.0
+23:22:42 v42ukb1: ok to r 39.3
+23:22:44 v43kb1: ok to r 39.2
+23:22:46 v44kb1: ok to r 39.2
+23:23:49 v42ukb1: ok to r 39.5
+23:23:50 v43kb1: ok to r 39.4
+23:23:52 v44kb1: ok to r 39.5
+23:24:55 v42ukb1: ok to r 39.7
+23:24:57 v43kb1: ok to r 39.6
+23:24:59 v44kb1: ok to r 39.7
+23:26:02 v42ukb1: ok to r 40.0
+23:26:03 v43kb1: ok to r 39.9
+23:26:05 v44kb1: ok to r 39.9
+23:27:08 v42ukb1: ok to r 40.2
+23:27:10 v43kb1: ok to r 40.1
+23:27:12 v44kb1: ok to r 40.1
+23:28:15 v42ukb1: ok to r 40.4
+23:28:17 v43kb1: ok to r 40.3
+23:28:18 v44kb1: ok to r 40.4
+23:29:20 v42ukb1: ok to r 40.6
+23:29:22 v43kb1: ok to r 40.5
+23:29:24 v44kb1: ok to r 40.6
+23:30:26 v42ukb1: ok to r 40.8
+23:30:27 v43kb1: ok to r 40.8
+23:30:28 v44kb1: ok to r 40.8
+23:31:31 v42ukb1: ok to r 41.1
+23:31:33 v43kb1: ok to r 41.0
+23:31:35 v44kb1: ok to r 41.0
+23:32:38 v42ukb1: ok to r 41.3
+23:32:40 v43kb1: ok to r 41.2
+23:32:42 v44kb1: ok to r 41.3
+23:33:45 v42ukb1: ok to r 41.5
+23:33:47 v43kb1: ok to r 41.4
+23:33:49 v44kb1: ok to r 41.5
+23:34:52 v42ukb1: ok to r 41.7
+23:34:54 v43kb1: ok to r 41.6
+23:34:56 v44kb1: ok to r 41.7
+23:35:59 v42ukb1: ok to r 42.0
+23:36:01 v43kb1: ok to r 41.9
+23:36:03 v44kb1: ok to r 41.9
+23:37:06 v42ukb1: ok to r 42.2
+23:37:08 v43kb1: ok to r 42.1
+23:37:10 v44kb1: ok to r 42.2
+23:38:13 v42ukb1: ok to r 42.4
+23:38:15 v43kb1: ok to r 42.3
+23:38:16 v44kb1: ok to r 42.4
+23:39:18 v42ukb1: ok to r 42.6
+23:39:20 v43kb1: ok to r 42.5
+23:39:21 v44kb1: ok to r 42.6
+23:40:23 v42ukb1: ok to r 42.9
+23:40:24 v43kb1: ok to r 42.8
+23:40:26 v44kb1: ok to r 42.8
+23:41:28 v42ukb1: ok to r 43.1
+23:41:29 v43kb1: ok to r 43.0
+23:41:30 v44kb1: ok to r 43.0
+23:42:32 v42ukb1: ok to r 43.3
+23:42:34 v43kb1: ok to r 43.2
+23:42:35 v44kb1: ok to r 43.3
+23:43:37 v42ukb1: ok to r 43.5
+23:43:38 v43kb1: ok to r 43.4
+23:43:40 v44kb1: ok to r 43.5
+23:44:41 v42ukb1: ok to r 43.8
+23:44:43 v43kb1: ok to r 43.6
+23:44:44 v44kb1: ok to r 43.7
+23:45:46 v42ukb1: ok to r 44.0
+23:45:47 v43kb1: ok to r 43.9
+23:45:49 v44kb1: ok to r 43.9
+23:46:51 v42ukb1: ok to r 44.2
+23:46:52 v43kb1: ok to r 44.1
+23:46:53 v44kb1: ok to r 44.1
+23:47:55 v42ukb1: ok to r 44.4
+23:47:57 v43kb1: ok to r 44.3
+23:47:58 v44kb1: ok to r 44.4
+23:49:00 v42ukb1: ok to r 44.6
+23:49:01 v43kb1: ok to r 44.5
+23:49:03 v44kb1: ok to r 44.6
+23:50:05 v42ukb1: ok to r 44.9
+23:50:06 v43kb1: ok to r 44.8
+23:50:07 v44kb1: ok to r 44.8
+23:51:09 v42ukb1: ok to r 45.1
+23:51:10 v43kb1: ok to r 45.0
+23:51:12 v44kb1: ok to r 45.0
+23:52:14 v42ukb1: ok to r 45.3
+23:52:15 v43kb1: ok to r 45.2
+23:52:17 v44kb1: ok to r 45.2
+23:53:19 v42ukb1: ok to r 45.5
+23:53:20 v43kb1: ok to r 45.4
+23:53:21 v44kb1: ok to r 45.5
+23:54:23 v42ukb1: ok to r 45.7
+23:54:25 v43kb1: ok to r 45.6
+23:54:26 v44kb1: ok to r 45.7
+23:55:28 v42ukb1: ok to r 46.0
+23:55:29 v43kb1: ok to r 45.9
+23:55:31 v44kb1: ok to r 45.9
+23:56:32 v42ukb1: ok to r 46.2
+23:56:34 v43kb1: ok to r 46.1
+23:56:35 v44kb1: ok to r 46.1
+23:57:38 v42ukb1: ok to r 46.4
+23:57:41 v43kb1: ok to r 46.3
+23:57:44 v44kb1: ok to r 46.4
+23:58:47 v42ukb1: ok to r 46.7
+23:58:50 v43kb1: ok to r 46.6
+23:58:53 v44kb1: ok to r 46.6
+23:59:57 v42ukb1: ok to r 46.9
+00:00:00 v43kb1: ok to r 46.8
+00:00:03 v44kb1: ok to r 46.8
+00:01:07 v42ukb1: ok to r 47.2
+00:01:09 v43kb1: ok to r 47.0
+00:01:12 v44kb1: ok to r 47.1
+00:02:16 v42ukb1: ok to r 47.4
+00:02:19 v43kb1: ok to r 47.3
+00:02:21 v44kb1: ok to r 47.3
+00:03:25 v42ukb1: ok to r 47.6
+00:03:28 v43kb1: ok to r 47.5
+00:03:31 v44kb1: ok to r 47.6
+00:04:35 v42ukb1: ok to r 47.9
+00:04:37 v43kb1: ok to r 47.8
+00:04:40 v44kb1: ok to r 47.8
+00:05:42 v42ukb1: ok to r 48.1
+00:05:44 v43kb1: ok to r 48.0
+00:05:45 v44kb1: ok to r 48.0
+00:06:47 v42ukb1: ok to r 48.3
+00:06:48 v43kb1: ok to r 48.2
+00:06:50 v44kb1: ok to r 48.3
+00:07:52 v42ukb1: ok to r 48.6
+00:07:53 v43kb1: ok to r 48.4
+00:07:54 v44kb1: ok to r 48.5
+00:08:56 v42ukb1: ok to r 48.8
+00:08:58 v43kb1: ok to r 48.7
+00:08:59 v44kb1: ok to r 48.7
+00:10:01 v42ukb1: ok to r 49.0
+00:10:02 v43kb1: ok to r 48.9
+00:10:04 v44kb1: ok to r 48.9
+00:11:06 v42ukb1: ok to r 49.2
+00:11:07 v43kb1: ok to r 49.1
+00:11:08 v44kb1: ok to r 49.2
+00:12:10 v42ukb1: ok to r 49.4
+00:12:11 v43kb1: ok to r 49.3
+00:12:13 v44kb1: ok to r 49.4
+00:13:15 v42ukb1: ok to r 49.7
+00:13:16 v43kb1: ok to r 49.6
+00:13:18 v44kb1: ok to r 49.6
+00:14:20 v42ukb1: ok to r 49.9
+00:14:21 v43kb1: ok to r 49.8
+00:14:22 v44kb1: ok to r 49.8
+00:15:24 v42ukb1: ok to r 50.1
+00:15:26 v43kb1: ok to r 50.0
+00:15:27 v44kb1: ok to r 50.0
+00:16:29 v42ukb1: ok to r 50.3
+00:16:31 v43kb1: ok to r 50.2
+00:16:32 v44kb1: ok to r 50.3
+00:17:34 v42ukb1: ok to r 50.5
+00:17:36 v43kb1: ok to r 50.4
+00:17:37 v44kb1: ok to r 50.5
+00:18:40 v42ukb1: ok to r 50.8
+00:18:42 v43kb1: ok to r 50.7
+00:18:44 v44kb1: ok to r 50.7
+00:19:48 v42ukb1: ok to r 51.0
+00:19:50 v43kb1: ok to r 50.9
+00:19:53 v44kb1: ok to r 50.9
+00:20:56 v42ukb1: ok to r 51.2
+00:20:58 v43kb1: ok to r 51.1
+00:21:01 v44kb1: ok to r 51.2
+00:22:04 v42ukb1: ok to r 51.5
+00:22:06 v43kb1: ok to r 51.3
+00:22:08 v44kb1: ok to r 51.4
+00:23:12 v42ukb1: ok to r 51.7
+00:23:14 v43kb1: ok to r 51.6
+00:23:16 v44kb1: ok to r 51.6
+00:24:19 v42ukb1: ok to r 51.9
+00:24:22 v43kb1: ok to r 51.8
+00:24:24 v44kb1: ok to r 51.9
+00:25:27 v42ukb1: ok to r 52.1
+00:25:30 v43kb1: ok to r 52.0
+00:25:32 v44kb1: ok to r 52.1
+00:26:34 v42ukb1: ok to r 52.4
+00:26:36 v43kb1: ok to r 52.3
+00:26:37 v44kb1: ok to r 52.3
+00:27:40 v42ukb1: ok to r 52.6
+00:27:41 v43kb1: ok to r 52.5
+00:27:43 v44kb1: ok to r 52.5
+00:28:45 v42ukb1: ok to r 52.8
+00:28:47 v43kb1: ok to r 52.7
+00:28:49 v44kb1: ok to r 52.7
+00:29:51 v42ukb1: ok to r 53.0
+00:29:53 v43kb1: ok to r 52.9
+00:29:54 v44kb1: ok to r 53.0
+00:30:56 v42ukb1: ok to r 53.3
+00:30:58 v43kb1: ok to r 53.2
+00:31:00 v44kb1: ok to r 53.2
+00:32:02 v42ukb1: ok to r 53.5
+00:32:03 v43kb1: ok to r 53.4
+00:32:05 v44kb1: ok to r 53.4
+00:33:07 v42ukb1: ok to r 53.7
+00:33:08 v43kb1: ok to r 53.6
+00:33:10 v44kb1: ok to r 53.6
+00:34:12 v42ukb1: ok to r 53.9
+00:34:13 v43kb1: ok to r 53.8
+00:34:15 v44kb1: ok to r 53.9
+00:35:17 v42ukb1: ok to r 54.2
+00:35:18 v43kb1: ok to r 54.0
+00:35:20 v44kb1: ok to r 54.1
+00:36:22 v42ukb1: ok to r 54.4
+00:36:23 v43kb1: ok to r 54.3
+00:36:25 v44kb1: ok to r 54.3
+00:37:28 v42ukb1: ok to r 54.6
+00:37:30 v43kb1: ok to r 54.5
+00:37:33 v44kb1: ok to r 54.5
+00:38:36 v42ukb1: ok to r 54.8
+00:38:38 v43kb1: ok to r 54.7
+00:38:40 v44kb1: ok to r 54.8
+00:39:42 v42ukb1: ok to r 55.0
+00:39:44 v43kb1: ok to r 54.9
+00:39:47 v44kb1: ok to r 55.0
+00:56:59 v42ukgb: ok to r 55.1
+00:58:01 v42ukgb: ok to r 55.3
+00:59:02 v42ukgb: ok to r 55.5
+01:00:04 v42ukgb: ok to r 55.7
+01:01:05 v42ukgb: ok to r 55.9
+01:02:07 v42ukgb: ok to r 56.1
+01:03:09 v42ukgb: ok to r 56.3
+01:04:10 v42ukgb: ok to r 56.6
+01:05:12 v42ukgb: ok to r 56.8
+01:06:13 v42ukgb: ok to r 57.0
+01:07:14 v42ukgb: ok to r 57.2 (Granada r 57.15)
+01:08:15 v42ukgb: ok to r 57.4 (Granada r 57.15)
+01:09:16 v42ukgb: ok to r 57.6 (Granada r 57.15)
+01:10:17 v42ukgb: ok to r 57.8 (Granada r 57.15)
+01:11:19 v42ukgb: ok to r 58.0 (Granada r 57.15)
+01:12:20 v42ukgb: ok to r 58.2 (Granada r 57.15)
+01:13:22 v42ukgb: ok to r 58.4 (Granada r 57.15)
+01:14:23 v42ukgb: ok to r 58.6 (Granada r 57.15)
+01:14:24 v43kgb: ok to r 55.0
+01:15:26 v42ukgb: ok to r 58.8 (Granada r 57.15)
+01:15:26 v43kgb: ok to r 55.2
+01:16:28 v42ukgb: ok to r 59.0 (Granada r 57.15)
+01:16:29 v43kgb: ok to r 55.4
+01:17:30 v42ukgb: ok to r 59.3 (Granada r 57.15)
+01:17:30 v43kgb: ok to r 55.6
+01:18:31 v42ukgb: ok to r 59.5 (Granada r 57.15)
+01:18:32 v43kgb: ok to r 55.8
+01:19:33 v42ukgb: ok to r 59.7 (Granada r 57.15)
+01:19:34 v43kgb: ok to r 56.1
+01:20:35 v42ukgb: ok to r 59.9 (Granada r 57.15)
+01:20:35 v43kgb: ok to r 56.3
+01:21:36 v42ukgb: ok to r 60.1 (Granada r 57.15)
+01:21:37 v43kgb: ok to r 56.5
+01:22:38 v42ukgb: ok to r 60.3 (Granada r 57.15)
+01:22:39 v43kgb: ok to r 56.7
+01:23:40 v42ukgb: ok to r 60.5 (Granada r 57.15)
+01:23:41 v43kgb: ok to r 56.9
+01:24:43 v42ukgb: ok to r 60.7 (Granada r 57.15)
+01:24:43 v43kgb: ok to r 57.1
+01:25:45 v42ukgb: ok to r 60.9 (Granada r 57.15)
+01:25:46 v43kgb: ok to r 57.3 (Granada r 57.32)
+01:26:48 v42ukgb: ok to r 61.2 (Granada r 57.15)
+01:26:49 v43kgb: ok to r 57.5 (Granada r 57.32)
+01:27:51 v42ukgb: ok to r 61.4 (Granada r 57.15)
+01:27:51 v43kgb: ok to r 57.8 (Granada r 57.32)
+01:28:58 v42ukgb: ok to r 61.6 (Granada r 57.15)
+01:29:02 v43kgb: ok to r 58.0 (Granada r 57.32)
+01:30:10 v42ukgb: ok to r 61.8 (Granada r 57.15)
+01:30:13 v43kgb: ok to r 58.2 (Granada r 57.32)
+01:31:19 v42ukgb: ok to r 62.1 (Granada r 57.15)
+01:31:23 v43kgb: ok to r 58.5 (Granada r 57.32)
+01:32:29 v42ukgb: ok to r 62.3 (Granada r 57.15)
+01:32:31 v43kgb: ok to r 58.7 (Granada r 57.32)
+01:33:37 v42ukgb: ok to r 62.6 (Granada r 57.15)
+01:33:39 v43kgb: ok to r 58.9 (Granada r 57.32)
+01:34:43 v42ukgb: ok to r 62.8 (Granada r 57.15)
+01:34:44 v43kgb: ok to r 59.1 (Granada r 57.32)
+01:35:47 v42ukgb: ok to r 63.0 (Granada r 57.15)
+01:35:48 v43kgb: ok to r 59.4 (Granada r 57.32)
+01:36:51 v42ukgb: ok to r 63.2 (Granada r 57.15)
+01:36:52 v43kgb: ok to r 59.6 (Granada r 57.32)
+01:37:54 v42ukgb: ok to r 63.4 (Granada r 57.15)
+01:37:55 v43kgb: ok to r 59.8 (Granada r 57.32)
+01:38:57 v42ukgb: ok to r 63.7 (Granada r 57.15)
+01:38:58 v43kgb: ok to r 60.0 (Granada r 57.32)
+01:39:59 v42ukgb: ok to r 63.9 (Granada r 57.15)
+01:40:00 v43kgb: ok to r 60.2 (Granada r 57.32)
+01:41:01 v42ukgb: ok to r 64.1 (Granada r 57.15)
+01:41:01 v43kgb: ok to r 60.4 (Granada r 57.32)
+01:42:03 v42ukgb: ok to r 64.3 (Granada r 57.15)
+01:42:04 v43kgb: ok to r 60.6 (Granada r 57.32)
+01:43:06 v42ukgb: ok to r 64.5 (Granada r 57.15)
+01:43:06 v43kgb: ok to r 60.8 (Granada r 57.32)
+01:44:08 v42ukgb: ok to r 64.7 (Granada r 57.15)
+01:44:09 v43kgb: ok to r 61.1 (Granada r 57.32)
+01:45:11 v42ukgb: ok to r 64.9 (Granada r 57.15)
+01:45:12 v43kgb: ok to r 61.3 (Granada r 57.32)
+01:45:13 v45b1: ok to r -12.0
+01:46:14 v42ukgb: ok to r 65.1 (Granada r 57.15)
+01:46:15 v43kgb: ok to r 61.5 (Granada r 57.32)
+01:46:15 v45b1: ok to r -12.0
+01:47:19 v42ukgb: ok to r 65.4 (Granada r 57.15)
+01:47:21 v43kgb: ok to r 61.7 (Granada r 57.32)
+01:47:21 v45b1: ok to r -12.0
+01:48:26 v42ukgb: ok to r 65.6 (Granada r 57.15)
+01:48:29 v43kgb: ok to r 61.9 (Granada r 57.32)
+01:48:29 v45b1: ok to r -12.0
+01:49:32 v42ukgb: ok to r 65.8 (Granada r 57.15)
+01:49:33 v43kgb: ok to r 62.2 (Granada r 57.32)
+01:49:33 v45b1: ok to r -12.0
+01:50:38 v42ukgb: ok to r 66.1 (Granada r 57.15)
+01:50:41 v43kgb: ok to r 62.4 (Granada r 57.32)
+01:50:41 v45b1: ok to r -12.0
+01:51:49 v42ukgb: ok to r 66.3 (Granada r 57.15)
+01:51:52 v43kgb: ok to r 62.6 (Granada r 57.32)
+01:51:54 v45b1: ok to r 0.1
+01:53:03 v42ukgb: ok to r 66.6 (Granada r 57.15)
+01:53:06 v43kgb: ok to r 62.9 (Granada r 57.32)
+01:53:09 v45b1: ok to r 0.4
+01:54:15 v42ukgb: ok to r 66.8 (Granada r 57.15)
+01:54:19 v43kgb: ok to r 63.1 (Granada r 57.32)
+01:54:22 v45b1: ok to r 0.7
+01:55:31 v42ukgb: ok to r 67.1 (Granada r 57.15)
+01:55:33 v43kgb: ok to r 63.4 (Granada r 57.32)
+01:55:36 v45b1: ok to r 0.9
+01:56:41 v42ukgb: ok to r 67.3 (Granada r 57.15)
+01:56:43 v43kgb: ok to r 63.6 (Granada r 57.32)
+01:56:43 v45b1: ok to r 1.1
+01:57:47 v42ukgb: ok to r 67.5 (Granada r 57.15)
+01:57:48 v43kgb: ok to r 63.8 (Granada r 57.32)
+01:58:51 v42ukgb: ok to r 67.8 (Granada r 57.15)
+01:58:53 v43kgb: ok to r 64.1 (Granada r 57.32)
+01:59:56 v42ukgb: ok to r 68.0 (Granada r 57.15)
+01:59:58 v43kgb: ok to r 64.3 (Granada r 57.32)
+02:01:00 v42ukgb: ok to r 68.2 (Granada r 57.15)
+02:01:00 v43kgb: ok to r 64.5 (Granada r 57.32)
+02:02:02 v42ukgb: ok to r 68.4 (Granada r 57.15)
+02:02:03 v43kgb: ok to r 64.7 (Granada r 57.32)
+02:03:05 v42ukgb: ok to r 68.6 (Granada r 57.15)
+02:03:06 v43kgb: ok to r 64.9 (Granada r 57.32)
+02:04:08 v42ukgb: ok to r 68.8 (Granada r 57.15)
+02:04:09 v43kgb: ok to r 65.1 (Granada r 57.32)
+02:05:12 v42ukgb: ok to r 69.0 (Granada r 57.15)
+02:05:13 v43kgb: ok to r 65.3 (Granada r 57.32)
+02:06:15 v42ukgb: ok to r 69.3 (Granada r 57.15)
+02:06:16 v43kgb: ok to r 65.5 (Granada r 57.32)
+02:07:18 v42ukgb: ok to r 69.5 (Granada r 57.15)
+02:07:19 v43kgb: ok to r 65.8 (Granada r 57.32)
+02:08:21 v42ukgb: ok to r 69.7 (Granada r 57.15)
+02:08:22 v43kgb: ok to r 66.0 (Granada r 57.32)
+02:09:24 v42ukgb: ok to r 69.9 (Granada r 57.15)
+02:09:25 v43kgb: ok to r 66.2 (Granada r 57.32)
+02:10:26 v42ukgb: ok to r 70.1 (Granada r 57.15)
+02:10:27 v43kgb: ok to r 66.4 (Granada r 57.32)
+02:11:29 v42ukgb: ok to r 70.3 (Granada r 57.15)
+02:11:30 v43kgb: ok to r 66.6 (Granada r 57.32)
+02:12:32 v42ukgb: ok to r 70.5 (Granada r 57.15)
+02:12:33 v43kgb: ok to r 66.8 (Granada r 57.32)
+02:13:34 v42ukgb: ok to r 70.7 (Granada r 57.15)
+02:13:35 v43kgb: ok to r 67.0 (Granada r 57.32)
+02:14:36 v42ukgb: ok to r 71.0 (Granada r 57.15)
+02:14:37 v43kgb: ok to r 67.2 (Granada r 57.32)
+02:14:37 v45kb1: not readable yet (FileNotFoundError)
+02:15:38 v42ukgb: ok to r 71.2 (Granada r 57.15)
+02:15:39 v43kgb: ok to r 67.4 (Granada r 57.32)
+02:15:39 v45kb1: ok to r 0.3
+02:16:41 v42ukgb: ok to r 71.4 (Granada r 57.15)
+02:16:42 v43kgb: ok to r 67.7 (Granada r 57.32)
+02:16:43 v45kb1: ok to r 0.5
+02:17:45 v42ukgb: ok to r 71.6 (Granada r 57.15)
+02:17:46 v43kgb: ok to r 67.9 (Granada r 57.32)
+02:17:47 v45kb1: ok to r 0.7
+02:18:49 v42ukgb: ok to r 71.8 (Granada r 57.15)
+02:18:50 v43kgb: ok to r 68.1 (Granada r 57.32)
+02:18:51 v45kb1: ok to r 0.9
+02:19:53 v42ukgb: ok to r 72.0 (Granada r 57.15)
+02:19:54 v43kgb: ok to r 68.3 (Granada r 57.32)
+02:19:56 v45kb1: ok to r 1.2
+02:20:58 v42ukgb: ok to r 72.2 (Granada r 57.15)
+02:20:59 v43kgb: ok to r 68.5 (Granada r 57.32)
+02:21:00 v45kb1: ok to r 1.4
+02:22:02 v42ukgb: ok to r 72.5 (Granada r 57.15)
+02:22:03 v43kgb: ok to r 68.7 (Granada r 57.32)
+02:22:05 v45kb1: ok to r 1.6
+02:23:06 v42ukgb: ok to r 72.7 (Granada r 57.15)
+02:23:07 v43kgb: ok to r 69.0 (Granada r 57.32)
+02:23:09 v45kb1: ok to r 1.8
+02:24:10 v42ukgb: ok to r 72.9 (Granada r 57.15)
+02:24:11 v43kgb: ok to r 69.2 (Granada r 57.32)
+02:24:11 v45kb1: ok to r 2.0
+02:25:12 v42ukgb: ok to r 73.1 (Granada r 57.15)
+02:25:13 v43kgb: ok to r 69.4 (Granada r 57.32)
+02:25:13 v45kb1: ok to r 2.2
+02:26:15 v42ukgb: ok to r 73.3 (Granada r 57.15)
+02:26:15 v43kgb: ok to r 69.6 (Granada r 57.32)
+02:26:16 v45kb1: ok to r 2.4
+02:27:17 v42ukgb: ok to r 73.5 (Granada r 57.15)
+02:27:18 v43kgb: ok to r 69.8 (Granada r 57.32)
+02:27:18 v45kb1: ok to r 2.7
+02:28:19 v42ukgb: ok to r 73.8 (Granada r 57.15)
+02:28:20 v43kgb: ok to r 70.0 (Granada r 57.32)
+02:28:20 v45kb1: ok to r 2.9
+02:29:22 v42ukgb: ok to r 74.0 (Granada r 57.15)
+02:29:22 v43kgb: ok to r 70.2 (Granada r 57.32)
+02:29:23 v45kb1: ok to r 3.1
+02:30:24 v42ukgb: ok to r 74.2 (Granada r 57.15)
+02:30:25 v43kgb: ok to r 70.5 (Granada r 57.32)
+02:30:25 v45kb1: ok to r 3.3
+02:31:27 v42ukgb: ok to r 74.4 (Granada r 57.15)
+02:31:27 v43kgb: ok to r 70.7 (Granada r 57.32)
+02:31:28 v45kb1: ok to r 3.5
+02:32:29 v42ukgb: ok to r 74.6 (Granada r 57.15)
+02:32:30 v43kgb: ok to r 70.9 (Granada r 57.32)
+02:32:30 v45kb1: ok to r 3.7
+02:33:31 v42ukgb: ok to r 74.8 (Granada r 57.15)
+02:33:32 v43kgb: ok to r 71.1 (Granada r 57.32)
+02:33:32 v45kb1: ok to r 4.0
+02:34:34 v42ukgb: ok to r 75.0 (Granada r 57.15)
+02:34:35 v43kgb: ok to r 71.3 (Granada r 57.32)
+02:34:35 v45kb1: ok to r 4.2
+02:35:36 v42ukgb: ok to r 75.2 (Granada r 57.15)
+02:35:37 v43kgb: ok to r 71.5 (Granada r 57.32)
+02:35:37 v45kb1: ok to r 4.4
+02:36:39 v42ukgb: ok to r 75.5 (Granada r 57.15)
+02:36:39 v43kgb: ok to r 71.7 (Granada r 57.32)
+02:36:40 v45kb1: ok to r 4.6
+02:37:41 v42ukgb: ok to r 75.7 (Granada r 57.15)
+02:37:42 v43kgb: ok to r 71.9 (Granada r 57.32)
+02:37:43 v45kb1: ok to r 4.8
+02:38:44 v42ukgb: ok to r 75.9 (Granada r 57.15)
+02:38:45 v43kgb: ok to r 72.2 (Granada r 57.32)
+02:38:45 v45kb1: ok to r 5.0
+02:39:47 v43kgb: ok to r 72.4 (Granada r 57.32)
+02:39:47 v45kb1: ok to r 5.2
+02:40:49 v43kgb: ok to r 72.6 (Granada r 57.32)
+02:40:49 v45kb1: ok to r 5.4
+02:41:50 v43kgb: ok to r 72.8 (Granada r 57.32)
+02:41:51 v45kb1: ok to r 5.7
+02:42:52 v43kgb: ok to r 73.0 (Granada r 57.32)
+02:42:53 v45kb1: ok to r 5.9
+02:43:54 v43kgb: ok to r 73.2 (Granada r 57.32)
+02:43:55 v45kb1: ok to r 6.1
+02:44:56 v43kgb: ok to r 73.4 (Granada r 57.32)
+02:44:57 v45kb1: ok to r 6.3
+02:45:58 v43kgb: ok to r 73.6 (Granada r 57.32)
+02:45:59 v45kb1: ok to r 6.5
+02:47:00 v43kgb: ok to r 73.8 (Granada r 57.32)
+02:47:01 v45kb1: ok to r 6.7
+02:48:02 v43kgb: ok to r 74.0 (Granada r 57.32)
+02:48:03 v45kb1: ok to r 6.9
+02:49:04 v43kgb: ok to r 74.2 (Granada r 57.32)
+02:49:04 v45kb1: ok to r 7.2
+02:50:06 v43kgb: ok to r 74.5 (Granada r 57.32)
+02:50:07 v45kb1: ok to r 7.4
+02:51:08 v43kgb: ok to r 74.7 (Granada r 57.32)
+02:51:08 v45kb1: ok to r 7.6
+02:52:10 v43kgb: ok to r 74.9 (Granada r 57.32)
+02:52:10 v45kb1: ok to r 7.8
+02:53:12 v43kgb: ok to r 75.1 (Granada r 57.32)
+02:53:12 v45kb1: ok to r 8.0
+02:54:14 v43kgb: ok to r 75.3 (Granada r 57.32)
+02:54:14 v45kb1: ok to r 8.2
+02:55:16 v43kgb: ok to r 75.5 (Granada r 57.32)
+02:55:16 v45kb1: ok to r 8.4
+02:56:18 v43kgb: ok to r 75.7 (Granada r 57.32)
+02:56:18 v45kb1: ok to r 8.6
+02:57:20 v43kgb: ok to r 75.9 (Granada r 57.32)
+02:57:20 v45kb1: ok to r 8.8
+02:58:21 v45kb1: ok to r 9.1
+02:59:22 v45kb1: ok to r 9.3
+03:00:23 v45kb1: ok to r 9.5
+03:01:25 v45kb1: ok to r 9.7
+03:02:24 v45kb1: ok to r 9.9
+03:03:25 v45kb1: ok to r 10.1
+03:04:26 v45kb1: ok to r 10.3
+03:05:27 v45kb1: ok to r 10.5
+03:06:28 v45kb1: ok to r 10.8
+03:07:29 v45kb1: ok to r 11.0
+03:08:30 v45kb1: ok to r 11.2
+03:09:31 v45kb1: ok to r 11.4
+03:10:33 v45kb1: ok to r 11.6
+03:11:34 v45kb1: ok to r 11.8
+03:12:35 v45kb1: ok to r 12.0
+03:13:36 v45kb1: ok to r 12.2
+03:14:37 v45kb1: ok to r 12.4
+03:15:39 v45kb1: ok to r 12.7
+03:16:40 v45kb1: ok to r 12.9
+03:17:41 v45kb1: ok to r 13.1
+03:18:42 v45kb1: ok to r 13.3
+03:19:44 v45kb1: ok to r 13.5
+03:20:45 v45kb1: ok to r 13.7
+03:21:46 v45kb1: ok to r 13.9
+03:22:47 v45kb1: ok to r 14.1
+03:23:49 v45kb1: ok to r 14.4
+03:24:50 v45kb1: ok to r 14.6
+03:25:51 v45kb1: ok to r 14.8
+03:26:52 v45kb1: ok to r 15.0
+03:27:53 v45kb1: ok to r 15.2
+03:28:54 v45kb1: ok to r 15.4
+03:29:55 v45kb1: ok to r 15.6
+03:30:57 v45kb1: ok to r 15.8
+03:31:58 v45kb1: ok to r 16.0
+03:32:59 v45kb1: ok to r 16.2
+03:34:00 v45kb1: ok to r 16.4
+03:35:02 v45kb1: ok to r 16.7
+03:36:03 v45kb1: ok to r 16.9
+03:37:04 v45kb1: ok to r 17.1
+03:38:05 v45kb1: ok to r 17.3
+03:39:07 v45kb1: ok to r 17.5
+03:40:08 v45kb1: ok to r 17.7
+03:41:09 v45kb1: ok to r 17.9
+03:42:10 v45kb1: ok to r 18.1
+03:43:11 v45kb1: ok to r 18.4
+03:44:13 v45kb1: ok to r 18.6
+03:45:14 v45kb1: ok to r 18.8
+03:46:15 v45kb1: ok to r 19.0
+03:47:16 v45kb1: ok to r 19.2
+03:48:17 v45kb1: ok to r 19.5
+03:49:18 v45kb1: ok to r 19.7
+03:50:20 v45kb1: ok to r 19.9
+03:51:21 v45kb1: ok to r 20.1
+03:52:22 v45kb1: ok to r 20.3
+03:53:23 v45kb1: ok to r 20.5
+03:54:24 v45kb1: ok to r 20.8
+03:55:25 v45kb1: ok to r 21.0
+03:56:26 v45kb1: ok to r 21.2
+03:57:27 v45kb1: ok to r 21.4
+03:58:29 v45kb1: ok to r 21.7
+03:59:30 v45kb1: ok to r 21.9
+04:00:31 v45kb1: ok to r 22.1
+04:01:32 v45kb1: ok to r 22.3
+04:02:33 v45kb1: ok to r 22.6
+04:03:34 v45kb1: ok to r 22.8
+04:04:35 v45kb1: ok to r 23.0
+04:05:37 v45kb1: ok to r 23.2
+04:06:38 v45kb1: ok to r 23.5
+04:07:39 v45kb1: ok to r 23.7
+04:08:40 v45kb1: ok to r 23.9
+04:09:42 v45kb1: ok to r 24.1
+04:10:43 v45kb1: ok to r 24.4
+04:11:44 v45kb1: ok to r 24.6
+04:12:45 v45kb1: ok to r 24.8
+04:13:46 v45kb1: ok to r 25.1
+04:14:47 v45kb1: ok to r 25.3
+04:15:48 v45kb1: ok to r 25.5
+04:16:49 v45kb1: ok to r 25.7
+04:17:51 v45kb1: ok to r 26.0
+04:18:52 v45kb1: ok to r 26.2
+04:19:53 v45kb1: ok to r 26.4
+04:20:54 v45kb1: ok to r 26.6
+04:21:55 v45kb1: ok to r 26.8
+04:22:56 v45kb1: ok to r 27.1
+04:23:58 v45kb1: ok to r 27.3
+04:24:59 v45kb1: ok to r 27.5
+04:26:00 v45kb1: ok to r 27.7
+04:27:01 v45kb1: ok to r 28.0
+04:28:03 v45kb1: ok to r 28.2
+04:29:04 v45kb1: ok to r 28.4
+04:30:05 v45kb1: ok to r 28.6
+04:31:06 v45kb1: ok to r 28.8
+04:32:08 v45kb1: ok to r 29.1
+04:33:09 v45kb1: ok to r 29.3
+04:34:10 v45kb1: ok to r 29.5
+04:35:11 v45kb1: ok to r 29.7
+04:36:13 v45kb1: ok to r 30.0
+04:37:14 v45kb1: ok to r 30.2
+04:38:15 v45kb1: ok to r 30.4
+04:39:16 v45kb1: ok to r 30.6
+04:40:17 v45kb1: ok to r 30.8
+04:41:19 v45kb1: ok to r 31.1
+04:42:20 v45kb1: ok to r 31.3
+04:43:21 v45kb1: ok to r 31.5
+04:44:22 v45kb1: ok to r 31.7
+04:45:23 v45kb1: ok to r 31.9
+04:46:25 v45kb1: ok to r 32.2
+04:47:26 v45kb1: ok to r 32.4
+04:48:27 v45kb1: ok to r 32.6
+04:49:29 v45kb1: ok to r 32.8
+04:50:30 v45kb1: ok to r 33.1
+04:51:31 v45kb1: ok to r 33.3
+04:52:33 v45kb1: ok to r 33.5
+04:53:34 v45kb1: ok to r 33.7
+04:54:35 v45kb1: ok to r 34.0
+04:55:36 v45kb1: ok to r 34.2
+04:56:38 v45kb1: ok to r 34.4
+04:57:39 v45kb1: ok to r 34.6
+04:58:40 v45kb1: ok to r 34.9
+04:59:42 v45kb1: ok to r 35.1
+05:00:43 v45kb1: ok to r 35.3
+05:01:44 v45kb1: ok to r 35.6
+05:02:45 v45kb1: ok to r 35.8
+05:03:47 v45kb1: ok to r 36.0
+05:04:48 v45kb1: ok to r 36.2
+05:05:49 v45kb1: ok to r 36.4
+05:06:51 v45kb1: ok to r 36.7
+05:07:52 v45kb1: ok to r 36.9
+05:08:53 v45kb1: ok to r 37.1
+05:09:55 v45kb1: ok to r 37.3
+05:10:56 v45kb1: ok to r 37.6
+05:11:58 v45kb1: ok to r 37.8
+05:12:59 v45kb1: ok to r 38.0
+05:14:00 v45kb1: ok to r 38.3
+05:15:02 v45kb1: ok to r 38.5
+05:16:03 v45kb1: ok to r 38.7
+05:17:05 v45kb1: ok to r 38.9
+05:18:06 v45kb1: ok to r 39.2
+05:19:07 v45kb1: ok to r 39.4
+05:20:09 v45kb1: ok to r 39.6
+05:21:10 v45kb1: ok to r 39.8
+05:22:11 v45kb1: ok to r 40.0
+05:23:13 v45kb1: ok to r 40.3
+05:24:14 v45kb1: ok to r 40.5
+05:25:15 v45kb1: ok to r 40.7
+05:26:17 v45kb1: ok to r 40.9
+05:27:18 v45kb1: ok to r 41.2
+05:28:20 v45kb1: ok to r 41.4
+05:29:21 v45kb1: ok to r 41.6
+05:30:22 v45kb1: ok to r 41.8
+05:31:24 v45kb1: ok to r 42.1
+05:32:25 v45kb1: ok to r 42.3
+05:33:27 v45kb1: ok to r 42.5
+05:33:28 v46b1: ok to r 0.1
+05:34:29 v45kb1: ok to r 42.7
+05:34:30 v46b1: ok to r 0.3
+05:35:32 v45kb1: ok to r 43.0
+05:35:32 v46b1: ok to r 0.5
+05:36:34 v45kb1: ok to r 43.2
+05:36:35 v46b1: ok to r 0.7
+05:36:35 v42ukk3ec: ok to r -12.0
+05:36:35 v43kk3ec: ok to r -12.0
+05:37:37 v45kb1: ok to r 43.4
+05:37:38 v46b1: ok to r 0.9
+05:37:39 v42ukk3ec: ok to r 76.1
+05:37:39 v43kk3ec: ok to r 76.2
+05:38:41 v45kb1: ok to r 43.6
+05:38:42 v42ukk3ec: ok to r 76.4
+05:38:43 v43kk3ec: ok to r 76.4
+05:38:43 v46kb1: ok to r -12.0
+05:39:44 v45kb1: ok to r 43.8
+05:39:45 v42ukk3ec: ok to r 76.6
+05:39:46 v43kk3ec: ok to r 76.6
+05:39:46 v46kb1: ok to r 0.1
+05:40:48 v45kb1: ok to r 44.1
+05:40:49 v42ukk3ec: ok to r 76.8
+05:40:49 v43kk3ec: ok to r 76.8
+05:40:50 v46kb1: ok to r 0.4
+05:41:52 v45kb1: ok to r 44.3
+05:41:53 v42ukk3ec: ok to r 77.0
+05:41:54 v43kk3ec: ok to r 77.1
+05:41:54 v46kb1: ok to r 0.6
+05:42:56 v45kb1: ok to r 44.5
+05:42:57 v42ukk3ec: ok to r 77.2
+05:42:58 v43kk3ec: ok to r 77.3
+05:42:58 v46kb1: ok to r 0.8
+05:44:00 v45kb1: ok to r 44.7
+05:44:01 v42ukk3ec: ok to r 77.5
+05:44:02 v43kk3ec: ok to r 77.5
+05:44:03 v46kb1: ok to r 1.0
+05:45:04 v45kb1: ok to r 44.9
+05:45:05 v42ukk3ec: ok to r 77.7
+05:45:06 v43kk3ec: ok to r 77.7
+05:45:07 v46kb1: ok to r 1.2
+05:46:09 v45kb1: ok to r 45.2
+05:46:10 v42ukk3ec: ok to r 77.9
+05:46:10 v43kk3ec: ok to r 78.0
+05:46:11 v46kb1: ok to r 1.5
+05:47:13 v45kb1: ok to r 45.4
+05:47:13 v42ukk3ec: ok to r 78.1
+05:47:14 v43kk3ec: ok to r 78.2
+05:47:14 v46kb1: ok to r 1.7
+05:48:16 v45kb1: ok to r 45.6
+05:48:17 v42ukk3ec: ok to r 78.3
+05:48:17 v43kk3ec: ok to r 78.4
+05:48:18 v46kb1: ok to r 1.9
+05:49:20 v45kb1: ok to r 45.8
+05:49:20 v42ukk3ec: ok to r 78.6
+05:49:21 v43kk3ec: ok to r 78.6
+05:49:21 v46kb1: ok to r 2.1
+05:50:23 v45kb1: ok to r 46.0
+05:50:23 v42ukk3ec: ok to r 78.8
+05:50:24 v43kk3ec: ok to r 78.8
+05:50:24 v46kb1: ok to r 2.3
+05:51:26 v45kb1: ok to r 46.3
+05:51:27 v42ukk3ec: ok to r 79.0
+05:51:27 v43kk3ec: ok to r 79.0
+05:51:28 v46kb1: ok to r 2.5
+05:52:30 v45kb1: ok to r 46.5
+05:52:30 v42ukk3ec: ok to r 79.2
+05:52:31 v43kk3ec: ok to r 79.3
+05:52:31 v46kb1: ok to r 2.8
+05:53:33 v45kb1: ok to r 46.7
+05:53:34 v42ukk3ec: ok to r 79.4
+05:53:34 v43kk3ec: ok to r 79.5
+05:53:35 v46kb1: ok to r 3.0
+05:54:37 v45kb1: ok to r 46.9
+05:54:37 v42ukk3ec: ok to r 79.6
+05:54:38 v43kk3ec: ok to r 79.7
+05:54:38 v46kb1: ok to r 3.2
+05:55:40 v45kb1: ok to r 47.1
+05:55:40 v42ukk3ec: ok to r 79.9
+05:55:41 v43kk3ec: ok to r 79.9
+05:55:41 v46kb1: ok to r 3.4
+05:56:44 v45kb1: ok to r 47.4
+05:56:44 v42ukk3ec: ok to r 80.1
+05:56:44 v43kk3ec: ok to r 80.2
+05:56:45 v46kb1: ok to r 3.6
+05:57:47 v45kb1: ok to r 47.6
+05:57:47 v42ukk3ec: ok to r 80.3
+05:57:48 v43kk3ec: ok to r 80.4
+05:57:48 v46kb1: ok to r 3.9
+05:58:50 v45kb1: ok to r 47.8
+05:58:51 v42ukk3ec: ok to r 80.5
+05:58:51 v43kk3ec: ok to r 80.6
+05:58:52 v46kb1: ok to r 4.1
+05:59:53 v45kb1: ok to r 48.0
+05:59:54 v42ukk3ec: ok to r 80.8
+05:59:54 v43kk3ec: ok to r 80.8
+05:59:55 v46kb1: ok to r 4.3
+06:00:57 v45kb1: ok to r 48.2
+06:00:57 v42ukk3ec: ok to r 81.0
+06:00:58 v43kk3ec: ok to r 81.1
+06:00:58 v46kb1: ok to r 4.5
+06:02:00 v45kb1: ok to r 48.4
+06:02:01 v42ukk3ec: ok to r 81.2
+06:02:01 v43kk3ec: ok to r 81.3
+06:02:02 v46kb1: ok to r 4.7
+06:03:04 v45kb1: ok to r 48.7
+06:03:04 v42ukk3ec: ok to r 81.4
+06:03:05 v43kk3ec: ok to r 81.6
+06:03:05 v46kb1: ok to r 4.9
+06:04:07 v45kb1: ok to r 48.9
+06:04:07 v42ukk3ec: ok to r 81.6
+06:04:08 v43kk3ec: ok to r 81.8
+06:04:09 v46kb1: ok to r 5.2
+06:05:11 v45kb1: ok to r 49.1
+06:05:12 v42ukk3ec: ok to r 81.9
+06:05:12 v43kk3ec: ok to r 82.0
+06:05:13 v46kb1: ok to r 5.4
+06:06:16 v45kb1: ok to r 49.3
+06:06:16 v42ukk3ec: ok to r 82.1
+06:06:17 v43kk3ec: ok to r 82.2
+06:06:18 v46kb1: ok to r 5.6
+06:07:20 v45kb1: ok to r 49.5
+06:07:21 v42ukk3ec: ok to r 82.3
+06:07:22 v43kk3ec: ok to r 82.4
+06:07:23 v46kb1: ok to r 5.8
+06:08:25 v45kb1: ok to r 49.8
+06:08:26 v42ukk3ec: ok to r 82.5
+06:08:27 v43kk3ec: ok to r 82.7
+06:08:28 v46kb1: ok to r 6.0
+06:09:30 v45kb1: ok to r 50.0
+06:09:31 v42ukk3ec: ok to r 82.8
+06:09:32 v43kk3ec: ok to r 82.9
+06:09:33 v46kb1: ok to r 6.3
+06:10:35 v45kb1: ok to r 50.2
+06:10:36 v42ukk3ec: ok to r 83.0
+06:10:37 v43kk3ec: ok to r 83.1
+06:10:37 v46kb1: ok to r 6.5
+06:11:39 v45kb1: ok to r 50.4
+06:11:40 v42ukk3ec: ok to r 83.2
+06:11:41 v43kk3ec: ok to r 83.3
+06:11:41 v46kb1: ok to r 6.7
+06:12:43 v45kb1: ok to r 50.6
+06:12:44 v42ukk3ec: ok to r 83.4
+06:12:45 v43kk3ec: ok to r 83.6
+06:12:45 v46kb1: ok to r 6.9
+06:13:47 v45kb1: ok to r 50.9
+06:13:48 v42ukk3ec: ok to r 83.6
+06:13:48 v43kk3ec: ok to r 83.8
+06:13:49 v46kb1: ok to r 7.1
+06:14:52 v45kb1: ok to r 51.1
+06:14:52 v42ukk3ec: ok to r 83.9
+06:14:53 v43kk3ec: ok to r 84.0
+06:14:54 v46kb1: ok to r 7.3
+06:15:56 v45kb1: ok to r 51.3
+06:15:57 v42ukk3ec: ok to r 84.1
+06:15:58 v43kk3ec: ok to r 84.2
+06:15:59 v46kb1: ok to r 7.6
+06:17:01 v45kb1: ok to r 51.5
+06:17:02 v42ukk3ec: ok to r 84.3
+06:17:03 v43kk3ec: ok to r 84.4
+06:17:04 v46kb1: ok to r 7.8
+06:18:07 v45kb1: ok to r 51.7
+06:18:07 v46kb1: ok to r 8.0
+06:19:10 v45kb1: ok to r 52.0
+06:19:11 v46kb1: ok to r 8.2
+06:20:13 v45kb1: ok to r 52.2
+06:20:14 v46kb1: ok to r 8.4
+06:21:16 v45kb1: ok to r 52.4
+06:21:17 v46kb1: ok to r 8.6
+06:22:19 v45kb1: ok to r 52.6
+06:22:20 v46kb1: ok to r 8.8
+06:23:22 v45kb1: ok to r 52.8
+06:23:22 v46kb1: ok to r 9.1
+06:24:25 v45kb1: ok to r 53.0
+06:24:25 v46kb1: ok to r 9.3
+06:25:28 v45kb1: ok to r 53.2
+06:25:28 v46kb1: ok to r 9.5
+06:26:31 v45kb1: ok to r 53.5
+06:26:31 v46kb1: ok to r 9.7
+06:27:33 v45kb1: ok to r 53.7
+06:27:34 v46kb1: ok to r 9.9
+06:28:37 v45kb1: ok to r 53.9
+06:28:38 v46kb1: ok to r 10.1
+06:29:41 v45kb1: ok to r 54.1
+06:29:42 v46kb1: ok to r 10.4
+06:30:44 v45kb1: ok to r 54.3
+06:30:45 v46kb1: ok to r 10.6
+06:31:48 v45kb1: ok to r 54.5
+06:31:49 v46kb1: ok to r 10.8
+06:32:52 v45kb1: ok to r 54.8
+06:32:53 v46kb1: ok to r 11.0
+06:33:56 v45kb1: ok to r 55.0
+06:33:57 v46kb1: ok to r 11.2
+06:34:59 v46kb1: ok to r 11.4
+06:36:00 v46kb1: ok to r 11.6
+06:37:01 v46kb1: ok to r 11.8
+06:38:03 v46kb1: ok to r 12.0
+06:39:04 v46kb1: ok to r 12.2
+06:40:05 v46kb1: ok to r 12.4
+06:41:06 v46kb1: ok to r 12.7
+06:42:08 v46kb1: ok to r 12.9
+06:43:09 v46kb1: ok to r 13.1
+06:44:11 v46kb1: ok to r 13.3
+06:45:12 v46kb1: ok to r 13.5
+06:46:14 v46kb1: ok to r 13.7
+06:47:15 v46kb1: ok to r 13.9
+06:48:17 v46kb1: ok to r 14.1
+06:49:18 v46kb1: ok to r 14.3
+06:50:19 v46kb1: ok to r 14.5
+06:50:19 v45kgb: not readable yet (FileNotFoundError)
+06:51:21 v46kb1: ok to r 14.7
+06:51:21 v45kgb: ok to r 55.2
+06:52:22 v46kb1: ok to r 14.9
+06:52:23 v45kgb: ok to r 55.4
+06:53:24 v46kb1: ok to r 15.2
+06:53:24 v45kgb: ok to r 55.6
+06:54:25 v46kb1: ok to r 15.4
+06:54:26 v45kgb: ok to r 55.9
+06:55:27 v46kb1: ok to r 15.6
+06:55:28 v45kgb: ok to r 56.1
+06:56:29 v46kb1: ok to r 15.8
+06:56:30 v45kgb: ok to r 56.3
+06:57:31 v46kb1: ok to r 16.0
+06:57:32 v45kgb: ok to r 56.5
+06:58:33 v46kb1: ok to r 16.2
+06:58:34 v45kgb: ok to r 56.7
+06:59:35 v46kb1: ok to r 16.4
+06:59:36 v45kgb: ok to r 56.9
+07:00:37 v46kb1: ok to r 16.6
+07:00:37 v45kgb: ok to r 57.1
+07:01:38 v46kb1: ok to r 16.8
+07:01:39 v45kgb: ok to r 57.4 (Granada r 57.27)
+07:02:40 v46kb1: ok to r 17.1
+07:02:40 v45kgb: ok to r 57.6 (Granada r 57.27)
+07:03:42 v46kb1: ok to r 17.3
+07:03:42 v45kgb: ok to r 57.8 (Granada r 57.27)
+07:04:43 v46kb1: ok to r 17.5
+07:04:44 v45kgb: ok to r 58.0 (Granada r 57.27)
+07:05:45 v46kb1: ok to r 17.7
+07:05:45 v45kgb: ok to r 58.2 (Granada r 57.27)
+07:06:46 v46kb1: ok to r 17.9
+07:06:47 v45kgb: ok to r 58.4 (Granada r 57.27)
+07:07:48 v46kb1: ok to r 18.1
+07:07:48 v45kgb: ok to r 58.6 (Granada r 57.27)
+07:08:49 v46kb1: ok to r 18.3
+07:08:50 v45kgb: ok to r 58.9 (Granada r 57.27)
+07:09:51 v46kb1: ok to r 18.5
+07:09:51 v45kgb: ok to r 59.1 (Granada r 57.27)
+07:10:52 v46kb1: ok to r 18.7
+07:10:53 v45kgb: ok to r 59.3 (Granada r 57.27)
+07:11:54 v46kb1: ok to r 18.9
+07:11:55 v45kgb: ok to r 59.5 (Granada r 57.27)
+07:12:56 v46kb1: ok to r 19.2
+07:12:56 v45kgb: ok to r 59.8 (Granada r 57.27)
+07:13:57 v46kb1: ok to r 19.4
+07:13:58 v45kgb: ok to r 60.0 (Granada r 57.27)
+07:14:59 v46kb1: ok to r 19.6
+07:15:00 v45kgb: ok to r 60.2 (Granada r 57.27)
+07:16:01 v46kb1: ok to r 19.8
+07:16:01 v45kgb: ok to r 60.4 (Granada r 57.27)
+07:17:03 v46kb1: ok to r 20.0
+07:17:03 v45kgb: ok to r 60.6 (Granada r 57.27)
+07:18:04 v46kb1: ok to r 20.2
+07:18:05 v45kgb: ok to r 60.8 (Granada r 57.27)
+07:19:06 v46kb1: ok to r 20.4
+07:19:06 v45kgb: ok to r 61.0 (Granada r 57.27)
+07:20:08 v46kb1: ok to r 20.6
+07:20:08 v45kgb: ok to r 61.3 (Granada r 57.27)
+07:21:09 v46kb1: ok to r 20.8
+07:21:10 v45kgb: ok to r 61.5 (Granada r 57.27)
+07:22:11 v46kb1: ok to r 21.0
+07:22:12 v45kgb: ok to r 61.7 (Granada r 57.27)
+07:23:13 v46kb1: ok to r 21.2
+07:23:14 v45kgb: ok to r 61.9 (Granada r 57.27)
+07:24:15 v46kb1: ok to r 21.5
+07:24:16 v45kgb: ok to r 62.2 (Granada r 57.27)
+07:25:17 v46kb1: ok to r 21.7
+07:25:17 v45kgb: ok to r 62.4 (Granada r 57.27)
+07:26:18 v46kb1: ok to r 21.9
+07:26:19 v45kgb: ok to r 62.6 (Granada r 57.27)
+07:27:20 v46kb1: ok to r 22.1
+07:27:21 v45kgb: ok to r 62.8 (Granada r 57.27)
+07:28:22 v46kb1: ok to r 22.3
+07:28:23 v45kgb: ok to r 63.0 (Granada r 57.27)
+07:29:24 v46kb1: ok to r 22.5
+07:29:24 v45kgb: ok to r 63.2 (Granada r 57.27)
+07:30:26 v46kb1: ok to r 22.7
+07:30:26 v45kgb: ok to r 63.4 (Granada r 57.27)
+07:31:28 v46kb1: ok to r 22.9
+07:31:28 v45kgb: ok to r 63.7 (Granada r 57.27)
+07:32:29 v46kb1: ok to r 23.1
+07:32:30 v45kgb: ok to r 63.9 (Granada r 57.27)
+07:33:31 v46kb1: ok to r 23.3
+07:33:32 v45kgb: ok to r 64.1 (Granada r 57.27)
+07:34:33 v46kb1: ok to r 23.6
+07:34:34 v45kgb: ok to r 64.3 (Granada r 57.27)
+07:35:35 v46kb1: ok to r 23.8
+07:35:35 v45kgb: ok to r 64.5 (Granada r 57.27)
+07:36:37 v46kb1: ok to r 24.0
+07:36:37 v45kgb: ok to r 64.8 (Granada r 57.27)
+07:37:38 v46kb1: ok to r 24.2
+07:37:39 v45kgb: ok to r 65.0 (Granada r 57.27)
+07:38:40 v46kb1: ok to r 24.4
+07:38:41 v45kgb: ok to r 65.2 (Granada r 57.27)
+07:39:42 v46kb1: ok to r 24.6
+07:39:43 v45kgb: ok to r 65.4 (Granada r 57.27)
+07:40:44 v46kb1: ok to r 24.8
+07:40:44 v45kgb: ok to r 65.6 (Granada r 57.27)
+07:41:46 v46kb1: ok to r 25.0
+07:41:46 v45kgb: ok to r 65.9 (Granada r 57.27)
+07:42:48 v46kb1: ok to r 25.2
+07:42:48 v45kgb: ok to r 66.1 (Granada r 57.27)
+07:43:50 v46kb1: ok to r 25.5
+07:43:50 v45kgb: ok to r 66.3 (Granada r 57.27)
+07:44:51 v46kb1: ok to r 25.7
+07:44:52 v45kgb: ok to r 66.5 (Granada r 57.27)
+07:45:53 v46kb1: ok to r 25.9
+07:45:54 v45kgb: ok to r 66.7 (Granada r 57.27)
+07:46:55 v46kb1: ok to r 26.1
+07:46:55 v45kgb: ok to r 66.9 (Granada r 57.27)
+07:47:57 v46kb1: ok to r 26.3
+07:47:57 v45kgb: ok to r 67.2 (Granada r 57.27)
+07:48:58 v46kb1: ok to r 26.5
+07:48:59 v45kgb: ok to r 67.4 (Granada r 57.27)
+07:50:00 v46kb1: ok to r 26.7
+07:50:01 v45kgb: ok to r 67.6 (Granada r 57.27)
+07:51:02 v46kb1: ok to r 26.9
+07:51:03 v45kgb: ok to r 67.8 (Granada r 57.27)
+07:52:04 v46kb1: ok to r 27.1
+07:52:05 v45kgb: ok to r 68.0 (Granada r 57.27)
+07:53:06 v46kb1: ok to r 27.4
+07:53:07 v45kgb: ok to r 68.3 (Granada r 57.27)
+07:54:08 v46kb1: ok to r 27.6
+07:54:09 v45kgb: ok to r 68.5 (Granada r 57.27)
+07:55:10 v46kb1: ok to r 27.8
+07:55:11 v45kgb: ok to r 68.7 (Granada r 57.27)
+07:56:12 v46kb1: ok to r 28.0
+07:56:13 v45kgb: ok to r 68.9 (Granada r 57.27)
+07:57:14 v46kb1: ok to r 28.2
+07:57:15 v45kgb: ok to r 69.1 (Granada r 57.27)
+07:58:16 v46kb1: ok to r 28.4
+07:58:17 v45kgb: ok to r 69.4 (Granada r 57.27)
+07:59:18 v46kb1: ok to r 28.6
+07:59:19 v45kgb: ok to r 69.6 (Granada r 57.27)
+08:00:20 v46kb1: ok to r 28.8
+08:00:21 v45kgb: ok to r 69.8 (Granada r 57.27)
+08:01:22 v46kb1: ok to r 29.0
+08:01:23 v45kgb: ok to r 70.0 (Granada r 57.27)
+08:02:24 v46kb1: ok to r 29.2
+08:02:25 v45kgb: ok to r 70.2 (Granada r 57.27)
+08:03:26 v46kb1: ok to r 29.5
+08:03:27 v45kgb: ok to r 70.4 (Granada r 57.27)
+08:04:28 v46kb1: ok to r 29.7
+08:04:29 v45kgb: ok to r 70.7 (Granada r 57.27)
+08:05:30 v46kb1: ok to r 29.9
+08:05:31 v45kgb: ok to r 70.9 (Granada r 57.27)
+08:06:32 v46kb1: ok to r 30.1
+08:06:33 v45kgb: ok to r 71.1 (Granada r 57.27)
+08:07:34 v46kb1: ok to r 30.3
+08:07:35 v45kgb: ok to r 71.3 (Granada r 57.27)
+08:08:36 v46kb1: ok to r 30.5
+08:08:37 v45kgb: ok to r 71.5 (Granada r 57.27)
+08:09:38 v46kb1: ok to r 30.7
+08:09:39 v45kgb: ok to r 71.8 (Granada r 57.27)
+08:10:40 v46kb1: ok to r 30.9
+08:10:41 v45kgb: ok to r 72.0 (Granada r 57.27)
+08:11:42 v46kb1: ok to r 31.2
+08:11:43 v45kgb: ok to r 72.2 (Granada r 57.27)
+08:12:45 v46kb1: ok to r 31.4
+08:12:45 v45kgb: ok to r 72.4 (Granada r 57.27)
+08:13:47 v46kb1: ok to r 31.6
+08:13:47 v45kgb: ok to r 72.6 (Granada r 57.27)
+08:14:49 v46kb1: ok to r 31.8
+08:14:50 v45kgb: ok to r 72.8 (Granada r 57.27)
+08:15:51 v46kb1: ok to r 32.0
+08:15:52 v45kgb: ok to r 73.0 (Granada r 57.27)
+08:16:53 v46kb1: ok to r 32.2
+08:16:54 v45kgb: ok to r 73.3 (Granada r 57.27)
+08:17:55 v46kb1: ok to r 32.4
+08:17:56 v45kgb: ok to r 73.5 (Granada r 57.27)
+08:18:57 v46kb1: ok to r 32.6
+08:18:58 v45kgb: ok to r 73.7 (Granada r 57.27)
+08:19:59 v46kb1: ok to r 32.8
+08:20:00 v45kgb: ok to r 73.9 (Granada r 57.27)
+08:21:01 v46kb1: ok to r 33.1
+08:21:02 v45kgb: ok to r 74.2 (Granada r 57.27)
+08:22:04 v46kb1: ok to r 33.3
+08:22:04 v45kgb: ok to r 74.4 (Granada r 57.27)
+08:23:06 v46kb1: ok to r 33.5
+08:23:07 v45kgb: ok to r 74.6 (Granada r 57.27)
+08:24:08 v46kb1: ok to r 33.7
+08:24:09 v45kgb: ok to r 74.8 (Granada r 57.27)
+08:25:10 v46kb1: ok to r 33.9
+08:25:11 v45kgb: ok to r 75.0 (Granada r 57.27)
+08:26:12 v46kb1: ok to r 34.1
+08:26:13 v45kgb: ok to r 75.3 (Granada r 57.27)
+08:27:14 v46kb1: ok to r 34.3
+08:27:15 v45kgb: ok to r 75.5 (Granada r 57.27)
+08:28:17 v46kb1: ok to r 34.5
+08:28:17 v45kgb: ok to r 75.7 (Granada r 57.27)
+08:29:19 v46kb1: ok to r 34.8
+08:29:20 v45kgb: ok to r 75.9 (Granada r 57.27)
+08:30:22 v46kb1: ok to r 35.0
+08:31:23 v46kb1: ok to r 35.2
+08:32:25 v46kb1: ok to r 35.4
+08:33:26 v46kb1: ok to r 35.6
+08:34:28 v46kb1: ok to r 35.8
+08:35:29 v46kb1: ok to r 36.0
+08:36:31 v46kb1: ok to r 36.2
+08:37:32 v46kb1: ok to r 36.4
+08:38:34 v46kb1: ok to r 36.6
+08:39:35 v46kb1: ok to r 36.8
+08:40:37 v46kb1: ok to r 37.1
+08:41:38 v46kb1: ok to r 37.3
+08:42:40 v46kb1: ok to r 37.5
+08:43:41 v46kb1: ok to r 37.7
+08:44:43 v46kb1: ok to r 37.9
+08:45:44 v46kb1: ok to r 38.1
+08:46:46 v46kb1: ok to r 38.3
+08:47:47 v46kb1: ok to r 38.5
+08:48:49 v46kb1: ok to r 38.7
+08:49:50 v46kb1: ok to r 38.9
+08:50:52 v46kb1: ok to r 39.2
+08:51:54 v46kb1: ok to r 39.4
+08:52:55 v46kb1: ok to r 39.6
+08:53:57 v46kb1: ok to r 39.8
+08:54:59 v46kb1: ok to r 40.0
+08:56:00 v46kb1: ok to r 40.2
+08:57:02 v46kb1: ok to r 40.4
+08:58:03 v46kb1: ok to r 40.6
+08:59:04 v46kb1: ok to r 40.8
+09:00:06 v46kb1: ok to r 41.0
+09:01:08 v46kb1: ok to r 41.3
+09:02:10 v46kb1: ok to r 41.5
+09:03:11 v46kb1: ok to r 41.7
+09:04:13 v46kb1: ok to r 41.9
+09:05:14 v46kb1: ok to r 42.1
+09:06:16 v46kb1: ok to r 42.3
+09:07:18 v46kb1: ok to r 42.5
+09:08:19 v46kb1: ok to r 42.7
+09:09:21 v46kb1: ok to r 42.9
+09:10:22 v46kb1: ok to r 43.2
+09:10:22 v45kk3ec: ok to r -12.0
+09:11:24 v46kb1: ok to r 43.4
+09:11:24 v45kk3ec: ok to r 76.2
+09:12:26 v46kb1: ok to r 43.6
+09:12:27 v45kk3ec: ok to r 76.4
+09:13:28 v46kb1: ok to r 43.8
+09:13:29 v45kk3ec: ok to r 76.6
+09:14:31 v46kb1: ok to r 44.0
+09:14:32 v45kk3ec: ok to r 76.9
+09:15:33 v46kb1: ok to r 44.2
+09:15:34 v45kk3ec: ok to r 77.1
+09:16:36 v46kb1: ok to r 44.4
+09:16:36 v45kk3ec: ok to r 77.3
+09:17:38 v46kb1: ok to r 44.6
+09:17:39 v45kk3ec: ok to r 77.6
+09:18:41 v46kb1: ok to r 44.8
+09:18:41 v45kk3ec: ok to r 77.8
+09:19:43 v46kb1: ok to r 45.1
+09:19:43 v45kk3ec: ok to r 78.1
+09:20:45 v46kb1: ok to r 45.3
+09:20:46 v45kk3ec: ok to r 78.4
+09:21:47 v46kb1: ok to r 45.5
+09:21:48 v45kk3ec: ok to r 78.6
+09:22:49 v46kb1: ok to r 45.7
+09:22:50 v45kk3ec: ok to r 78.9
+09:23:52 v46kb1: ok to r 45.9
+09:23:52 v45kk3ec: ok to r 79.1
+09:24:54 v46kb1: ok to r 46.1
+09:24:54 v45kk3ec: ok to r 79.4
+09:25:56 v46kb1: ok to r 46.3
+09:25:57 v45kk3ec: ok to r 79.7
+09:26:58 v46kb1: ok to r 46.5
+09:26:59 v45kk3ec: ok to r 80.0
+09:28:00 v46kb1: ok to r 46.8
+09:28:01 v45kk3ec: ok to r 80.2
+09:29:03 v46kb1: ok to r 47.0
+09:29:03 v45kk3ec: ok to r 80.5
+09:30:05 v46kb1: ok to r 47.2
+09:30:05 v45kk3ec: ok to r 80.8
+09:31:07 v46kb1: ok to r 47.4
+09:31:07 v45kk3ec: ok to r 81.1
+09:32:09 v46kb1: ok to r 47.6
+09:32:10 v45kk3ec: ok to r 81.4
+09:33:11 v46kb1: ok to r 47.8
+09:33:12 v45kk3ec: ok to r 81.7
+09:34:14 v46kb1: ok to r 48.0
+09:34:14 v45kk3ec: ok to r 82.0
+09:35:16 v46kb1: ok to r 48.2
+09:35:16 v45kk3ec: ok to r 82.3
+09:36:18 v46kb1: ok to r 48.4
+09:36:19 v45kk3ec: ok to r 82.6
+09:37:20 v46kb1: ok to r 48.7
+09:37:21 v45kk3ec: ok to r 82.8
+09:38:23 v46kb1: ok to r 48.9
+09:38:23 v45kk3ec: ok to r 83.1
+09:39:25 v46kb1: ok to r 49.1
+09:39:26 v45kk3ec: ok to r 83.4
+09:40:27 v46kb1: ok to r 49.3
+09:40:28 v45kk3ec: ok to r 83.7
+09:41:30 v46kb1: ok to r 49.5
+09:41:30 v45kk3ec: ok to r 84.0
+09:42:32 v46kb1: ok to r 49.7
+09:42:32 v45kk3ec: ok to r 84.2
+09:43:34 v46kb1: ok to r 49.9
+09:43:34 v45kk3ec: ok to r 84.4
+09:44:36 v46kb1: ok to r 50.1
+09:45:38 v46kb1: ok to r 50.4
+09:46:39 v46kb1: ok to r 50.6
+09:47:41 v46kb1: ok to r 50.8
+09:48:42 v46kb1: ok to r 51.0
+09:49:44 v46kb1: ok to r 51.2
+09:50:46 v46kb1: ok to r 51.4
+09:51:47 v46kb1: ok to r 51.6
+09:52:49 v46kb1: ok to r 51.8
+09:53:50 v46kb1: ok to r 52.0
+09:54:52 v46kb1: ok to r 52.2
+09:55:53 v46kb1: ok to r 52.4
+09:56:55 v46kb1: ok to r 52.6
+09:57:57 v46kb1: ok to r 52.8
+09:58:59 v46kb1: ok to r 53.1
+10:00:00 v46kb1: ok to r 53.3
+10:01:02 v46kb1: ok to r 53.5
+10:02:03 v46kb1: ok to r 53.7
+10:03:05 v46kb1: ok to r 53.9
+10:04:07 v46kb1: ok to r 54.1
+10:05:08 v46kb1: ok to r 54.3
+10:06:10 v46kb1: ok to r 54.5
+10:07:12 v46kb1: ok to r 54.7
+10:08:13 v46kb1: ok to r 54.9
+11:03:42 v46kgb: ok to r -12.0
+11:04:43 v46kgb: ok to r 55.1
+11:05:44 v46kgb: ok to r 55.4
+11:06:45 v46kgb: ok to r 55.6
+11:07:47 v46kgb: ok to r 55.8
+11:08:48 v46kgb: ok to r 56.0
+11:09:50 v46kgb: ok to r 56.2
+11:10:52 v46kgb: ok to r 56.4
+11:11:54 v46kgb: ok to r 56.6
+11:12:56 v46kgb: ok to r 56.8
+11:13:57 v46kgb: ok to r 57.0
+11:14:58 v46kgb: ok to r 57.2 (Granada r 57.15)
+11:15:59 v46kgb: ok to r 57.4 (Granada r 57.15)
+11:17:00 v46kgb: ok to r 57.6 (Granada r 57.15)
+11:18:01 v46kgb: ok to r 57.8 (Granada r 57.15)
+11:19:02 v46kgb: ok to r 58.0 (Granada r 57.15)
+11:20:03 v46kgb: ok to r 58.2 (Granada r 57.15)
+11:21:04 v46kgb: ok to r 58.5 (Granada r 57.15)
+11:22:05 v46kgb: ok to r 58.7 (Granada r 57.15)
+11:23:05 v46kgb: ok to r 58.9 (Granada r 57.15)
+11:24:06 v46kgb: ok to r 59.1 (Granada r 57.15)
+11:25:07 v46kgb: ok to r 59.3 (Granada r 57.15)
+11:26:08 v46kgb: ok to r 59.5 (Granada r 57.15)
+11:27:09 v46kgb: ok to r 59.7 (Granada r 57.15)
+11:28:10 v46kgb: ok to r 59.9 (Granada r 57.15)
+11:29:11 v46kgb: ok to r 60.1 (Granada r 57.15)
+11:30:11 v46kgb: ok to r 60.3 (Granada r 57.15)
+11:31:12 v46kgb: ok to r 60.5 (Granada r 57.15)
+11:32:13 v46kgb: ok to r 60.7 (Granada r 57.15)
+11:33:14 v46kgb: ok to r 60.9 (Granada r 57.15)
+11:34:15 v46kgb: ok to r 61.1 (Granada r 57.15)
+11:35:16 v46kgb: ok to r 61.3 (Granada r 57.15)
+11:36:16 v46kgb: ok to r 61.5 (Granada r 57.15)
+11:37:17 v46kgb: ok to r 61.8 (Granada r 57.15)
+11:38:18 v46kgb: ok to r 62.0 (Granada r 57.15)
+11:39:19 v46kgb: ok to r 62.2 (Granada r 57.15)
+11:40:20 v46kgb: ok to r 62.4 (Granada r 57.15)
+11:41:21 v46kgb: ok to r 62.6 (Granada r 57.15)
+11:42:22 v46kgb: ok to r 62.8 (Granada r 57.15)
+11:43:23 v46kgb: ok to r 63.0 (Granada r 57.15)
+11:44:24 v46kgb: ok to r 63.2 (Granada r 57.15)
+11:45:25 v46kgb: ok to r 63.4 (Granada r 57.15)
+11:46:26 v46kgb: ok to r 63.6 (Granada r 57.15)
+11:47:26 v46kgb: ok to r 63.8 (Granada r 57.15)
+11:48:27 v46kgb: ok to r 64.0 (Granada r 57.15)
+11:49:28 v46kgb: ok to r 64.2 (Granada r 57.15)
+11:50:29 v46kgb: ok to r 64.4 (Granada r 57.15)
+11:51:30 v46kgb: ok to r 64.6 (Granada r 57.15)
+11:52:31 v46kgb: ok to r 64.9 (Granada r 57.15)
+11:53:32 v46kgb: ok to r 65.1 (Granada r 57.15)
+11:54:33 v46kgb: ok to r 65.3 (Granada r 57.15)
+11:55:34 v46kgb: ok to r 65.5 (Granada r 57.15)
+11:56:35 v46kgb: ok to r 65.7 (Granada r 57.15)
+11:57:36 v46kgb: ok to r 65.9 (Granada r 57.15)
+11:58:37 v46kgb: ok to r 66.1 (Granada r 57.15)
+11:59:38 v46kgb: ok to r 66.3 (Granada r 57.15)
+12:00:39 v46kgb: ok to r 66.5 (Granada r 57.15)
+12:01:40 v46kgb: ok to r 66.7 (Granada r 57.15)
+12:02:41 v46kgb: ok to r 66.9 (Granada r 57.15)
+12:03:42 v46kgb: ok to r 67.1 (Granada r 57.15)
+12:04:43 v46kgb: ok to r 67.3 (Granada r 57.15)
+12:05:44 v46kgb: ok to r 67.5 (Granada r 57.15)
+12:06:45 v46kgb: ok to r 67.8 (Granada r 57.15)
+12:07:46 v46kgb: ok to r 68.0 (Granada r 57.15)
+12:08:47 v46kgb: ok to r 68.2 (Granada r 57.15)
+12:09:48 v46kgb: ok to r 68.4 (Granada r 57.15)
+12:10:49 v46kgb: ok to r 68.6 (Granada r 57.15)
+12:11:50 v46kgb: ok to r 68.8 (Granada r 57.15)
+12:12:51 v46kgb: ok to r 69.0 (Granada r 57.15)
+12:13:52 v46kgb: ok to r 69.2 (Granada r 57.15)
+12:14:53 v46kgb: ok to r 69.4 (Granada r 57.15)
+12:15:54 v46kgb: ok to r 69.6 (Granada r 57.15)
+12:16:55 v46kgb: ok to r 69.8 (Granada r 57.15)
+12:17:56 v46kgb: ok to r 70.0 (Granada r 57.15)
+12:18:57 v46kgb: ok to r 70.2 (Granada r 57.15)
+12:19:58 v46kgb: ok to r 70.4 (Granada r 57.15)
+12:20:59 v46kgb: ok to r 70.6 (Granada r 57.15)
+12:22:00 v46kgb: ok to r 70.9 (Granada r 57.15)
+12:23:01 v46kgb: ok to r 71.1 (Granada r 57.15)
+12:24:02 v46kgb: ok to r 71.3 (Granada r 57.15)
+12:25:03 v46kgb: ok to r 71.5 (Granada r 57.15)
+12:26:04 v46kgb: ok to r 71.7 (Granada r 57.15)
+12:27:05 v46kgb: ok to r 71.9 (Granada r 57.15)
+12:28:06 v46kgb: ok to r 72.1 (Granada r 57.15)
+12:29:08 v46kgb: ok to r 72.3 (Granada r 57.15)
+12:30:09 v46kgb: ok to r 72.5 (Granada r 57.15)
+12:31:09 v46kgb: ok to r 72.7 (Granada r 57.15)
+12:32:10 v46kgb: ok to r 72.9 (Granada r 57.15)
+12:33:12 v46kgb: ok to r 73.1 (Granada r 57.15)
+12:34:13 v46kgb: ok to r 73.3 (Granada r 57.15)
+12:35:14 v46kgb: ok to r 73.5 (Granada r 57.15)
+12:36:15 v46kgb: ok to r 73.8 (Granada r 57.15)
+12:37:16 v46kgb: ok to r 74.0 (Granada r 57.15)
+12:38:17 v46kgb: ok to r 74.2 (Granada r 57.15)
+12:39:18 v46kgb: ok to r 74.4 (Granada r 57.15)
+12:40:19 v46kgb: ok to r 74.6 (Granada r 57.15)
+12:41:20 v46kgb: ok to r 74.8 (Granada r 57.15)
+12:42:21 v46kgb: ok to r 75.0 (Granada r 57.15)
+12:43:23 v46kgb: ok to r 75.2 (Granada r 57.15)
+12:44:24 v46kgb: ok to r 75.4 (Granada r 57.15)
+12:45:25 v46kgb: ok to r 75.6 (Granada r 57.15)
+12:46:26 v46kgb: ok to r 75.8 (Granada r 57.15)
+12:47:27 v46kgb: ok to r 76.0 (Granada r 57.15)
+13:30:52 v46h110kk3ec: ok to r -12.0
+13:30:52 v46c110kk3ec: ok to r -12.0
+13:30:52 v46kk3ec: ok to r -12.0
+13:30:52 v46ukk3ec: ok to r -12.0
+13:31:53 v46h110kk3ec: ok to r 76.2
+13:31:54 v46c110kk3ec: ok to r 76.1
+13:31:54 v46kk3ec: ok to r 76.1
+13:31:55 v46ukk3ec: ok to r 76.1
+13:32:57 v46h110kk3ec: ok to r 76.4
+13:32:57 v46c110kk3ec: ok to r 76.4
+13:32:58 v46kk3ec: ok to r 76.4
+13:32:59 v46ukk3ec: ok to r 76.3
+13:34:00 v46h110kk3ec: ok to r 76.6
+13:34:01 v46c110kk3ec: ok to r 76.6
+13:34:02 v46kk3ec: ok to r 76.6
+13:34:02 v46ukk3ec: ok to r 76.5
+13:35:04 v46h110kk3ec: ok to r 76.8
+13:35:05 v46c110kk3ec: ok to r 76.8
+13:35:06 v46kk3ec: ok to r 76.8
+13:35:07 v46ukk3ec: ok to r 76.8
+13:36:08 v46h110kk3ec: ok to r 77.1
+13:36:09 v46c110kk3ec: ok to r 77.0
+13:36:10 v46kk3ec: ok to r 77.0
+13:36:11 v46ukk3ec: ok to r 77.0
+13:37:12 v46h110kk3ec: ok to r 77.3
+13:37:13 v46c110kk3ec: ok to r 77.2
+13:37:14 v46kk3ec: ok to r 77.2
+13:37:15 v46ukk3ec: ok to r 77.2
+15:23:09 v46c116ukk3ec: ok to r -12.0
+15:23:09 v46c116kk3ec: ok to r 76.0
+15:24:10 v46c116ukk3ec: ok to r -12.0
+15:24:11 v46c116kk3ec: ok to r 76.2
+15:25:11 v46c116ukk3ec: ok to r -12.0
+15:25:12 v46c116kk3ec: ok to r 76.4
+15:26:12 v46c116ukk3ec: ok to r -12.0
+15:26:13 v46c116kk3ec: ok to r 76.7
+15:27:13 v46c116ukk3ec: ok to r -12.0
+15:27:14 v46c116kk3ec: ok to r 76.9
+15:28:15 v46c116kk3ec: ok to r 77.1
+15:28:16 v46c116ukk3ec: ok to r 76.1
+15:29:17 v46c116kk3ec: ok to r 77.3
+15:29:18 v46c116ukk3ec: ok to r 76.4
+15:30:19 v46c116kk3ec: ok to r 77.5
+15:30:20 v46c116ukk3ec: ok to r 76.6
+15:31:21 v46c116kk3ec: ok to r 77.7
+15:31:22 v46c116ukk3ec: ok to r 76.8
+15:32:23 v46c116kk3ec: ok to r 77.9
+15:32:23 v46c116ukk3ec: ok to r 77.0
+15:33:24 v46c116kk3ec: ok to r 78.1
+15:33:25 v46c116ukk3ec: ok to r 77.2
+15:34:26 v46c116kk3ec: ok to r 78.3
+15:34:26 v46c116ukk3ec: ok to r 77.4
+15:35:27 v46c116kk3ec: ok to r 78.5
+15:35:28 v46c116ukk3ec: ok to r 77.6
+15:36:29 v46c116kk3ec: ok to r 78.8
+15:36:30 v46c116ukk3ec: ok to r 77.8
+23:07:17 v48b1: not readable yet (FileNotFoundError)
+23:08:18 v48b1: ok to r 0.2
+23:09:19 v48b1: ok to r 0.4
+23:10:20 v48b1: ok to r 0.6
+23:11:22 v48b1: ok to r 0.8
+23:12:22 v48b1: ok to r 1.1
+23:13:23 v48kb1: ok to r 0.1
+23:14:24 v48kb1: ok to r 0.4
+23:15:26 v48kb1: ok to r 0.7
+23:16:27 v48kb1: ok to r 0.9
+23:17:28 v48kb1: ok to r 1.1
+23:18:30 v48kb1: ok to r 1.3
+23:19:31 v48kb1: ok to r 1.6
+23:20:33 v48kb1: ok to r 1.8
+23:21:33 v48kb1: ok to r 2.0
+23:22:34 v48kb1: ok to r 2.2
+23:23:35 v48kb1: ok to r 2.4
+23:24:36 v48kb1: ok to r 2.6
+23:25:37 v48kb1: ok to r 2.9
+23:26:38 v48kb1: ok to r 3.1
+23:27:39 v48kb1: ok to r 3.3
+23:28:40 v48kb1: ok to r 3.5
+23:29:40 v48kb1: ok to r 3.7
+23:30:42 v48kb1: ok to r 4.0
+23:31:43 v48kb1: ok to r 4.2
+23:32:43 v48kb1: ok to r 4.4
+23:33:44 v48kb1: ok to r 4.6
+23:34:45 v48kb1: ok to r 4.8
+23:35:46 v48kb1: ok to r 5.1
+23:36:47 v48kb1: ok to r 5.3
+23:37:48 v48kb1: ok to r 5.5
+23:38:49 v48kb1: ok to r 5.7
+23:39:50 v48kb1: ok to r 5.9
+23:40:51 v48kb1: ok to r 6.1
+23:41:51 v48kb1: ok to r 6.4
+23:42:52 v48kb1: ok to r 6.6
+23:43:53 v48kb1: ok to r 6.8
+23:44:54 v48kb1: ok to r 7.0
+23:45:55 v48kb1: ok to r 7.2
+23:46:56 v48kb1: ok to r 7.4
+23:47:57 v48kb1: ok to r 7.7
+23:48:58 v48kb1: ok to r 7.9
+23:49:58 v48kb1: ok to r 8.1
+23:50:59 v48kb1: ok to r 8.3
+23:52:00 v48kb1: ok to r 8.5
+23:53:01 v48kb1: ok to r 8.8
+23:54:02 v48kb1: ok to r 9.0
+23:55:03 v48kb1: ok to r 9.2
+23:56:04 v48kb1: ok to r 9.4
+23:57:05 v48kb1: ok to r 9.6
+23:58:06 v48kb1: ok to r 9.9
+23:59:07 v48kb1: ok to r 10.1
+00:00:08 v48kb1: ok to r 10.3
+00:01:09 v48kb1: ok to r 10.5
+00:02:10 v48kb1: ok to r 10.7
+00:03:11 v48kb1: ok to r 11.0
+00:04:12 v48kb1: ok to r 11.2
+00:05:13 v48kb1: ok to r 11.4
+00:06:14 v48kb1: ok to r 11.6
+00:07:15 v48kb1: ok to r 11.8
+00:08:16 v48kb1: ok to r 12.0
+00:09:17 v48kb1: ok to r 12.3
+00:10:18 v48kb1: ok to r 12.5
+00:11:19 v48kb1: ok to r 12.7
+00:12:20 v48kb1: ok to r 12.9
+00:13:21 v48kb1: ok to r 13.1
+00:14:22 v48kb1: ok to r 13.3
+00:15:23 v48kb1: ok to r 13.6
+00:16:24 v48kb1: ok to r 13.8
+00:17:25 v48kb1: ok to r 14.0
+00:18:26 v48kb1: ok to r 14.2
+00:19:27 v48kb1: ok to r 14.4
+00:20:28 v48kb1: ok to r 14.7
+00:21:29 v48kb1: ok to r 14.9
+00:22:30 v48kb1: ok to r 15.1
+00:23:31 v48kb1: ok to r 15.3
+00:24:32 v48kb1: ok to r 15.6
+00:25:33 v48kb1: ok to r 15.8
+00:26:34 v48kb1: ok to r 16.0
+00:27:35 v48kb1: ok to r 16.2
+00:28:36 v48kb1: ok to r 16.4
+00:29:38 v48kb1: ok to r 16.6
+00:30:39 v48kb1: ok to r 16.8
+00:31:40 v48kb1: ok to r 17.1
+00:32:41 v48kb1: ok to r 17.3
+00:33:42 v48kb1: ok to r 17.5
+00:34:43 v48kb1: ok to r 17.7
+00:35:44 v48kb1: ok to r 17.9
+00:36:45 v48kb1: ok to r 18.2
+00:37:46 v48kb1: ok to r 18.4
+00:38:47 v48kb1: ok to r 18.6
+00:39:48 v48kb1: ok to r 18.8
+00:40:49 v48kb1: ok to r 19.0
+00:41:50 v48kb1: ok to r 19.3
+00:42:51 v48kb1: ok to r 19.5
+00:43:53 v48kb1: ok to r 19.7
+00:44:54 v48kb1: ok to r 19.9
+00:45:55 v48kb1: ok to r 20.1
+00:46:56 v48kb1: ok to r 20.3
+00:47:57 v48kb1: ok to r 20.6
+00:48:58 v48kb1: ok to r 20.8
+00:49:59 v48kb1: ok to r 21.0
+00:51:01 v48kb1: ok to r 21.2
+00:52:02 v48kb1: ok to r 21.4
+00:53:03 v48kb1: ok to r 21.6
+00:54:04 v48kb1: ok to r 21.9
+00:55:05 v48kb1: ok to r 22.1
+00:56:07 v48kb1: ok to r 22.3
+00:57:08 v48kb1: ok to r 22.5
+00:58:09 v48kb1: ok to r 22.8
+00:59:10 v48kb1: ok to r 23.0
+01:00:11 v48kb1: ok to r 23.2
+01:01:12 v48kb1: ok to r 23.4
+01:02:14 v48kb1: ok to r 23.6
+01:03:15 v48kb1: ok to r 23.9
+01:04:16 v48kb1: ok to r 24.1
+01:05:17 v48kb1: ok to r 24.3
+01:06:18 v48kb1: ok to r 24.5
+01:07:20 v48kb1: ok to r 24.8
+01:08:21 v48kb1: ok to r 25.0
+01:09:22 v48kb1: ok to r 25.2
+01:10:23 v48kb1: ok to r 25.4
+01:11:24 v48kb1: ok to r 25.6
+01:12:25 v48kb1: ok to r 25.9
+01:13:27 v48kb1: ok to r 26.1
+01:14:28 v48kb1: ok to r 26.3
+01:15:29 v48kb1: ok to r 26.5
+01:16:30 v48kb1: ok to r 26.7
+01:17:31 v48kb1: ok to r 27.0
+01:18:32 v48kb1: ok to r 27.2
+01:19:34 v48kb1: ok to r 27.4
+01:20:35 v48kb1: ok to r 27.6
+01:21:36 v48kb1: ok to r 27.8
+01:22:37 v48kb1: ok to r 28.0
+01:23:38 v48kb1: ok to r 28.3
+01:24:40 v48kb1: ok to r 28.5
+01:25:41 v48kb1: ok to r 28.7
+01:26:42 v48kb1: ok to r 28.9
+01:27:44 v48kb1: ok to r 29.1
+01:28:45 v48kb1: ok to r 29.3
+01:29:46 v48kb1: ok to r 29.5
+01:30:47 v48kb1: ok to r 29.8
+01:31:49 v48kb1: ok to r 30.0
+01:32:50 v48kb1: ok to r 30.2
+01:33:51 v48kb1: ok to r 30.4
+01:34:52 v48kb1: ok to r 30.6
+01:35:54 v48kb1: ok to r 30.9
+01:36:55 v48kb1: ok to r 31.1
+01:37:56 v48kb1: ok to r 31.3
+01:38:58 v48kb1: ok to r 31.5
+01:39:59 v48kb1: ok to r 31.7
+01:41:00 v48kb1: ok to r 32.0
+01:42:02 v48kb1: ok to r 32.2
+01:43:03 v48kb1: ok to r 32.4
+01:44:04 v48kb1: ok to r 32.6
+01:45:05 v48kb1: ok to r 32.8
+01:46:07 v48kb1: ok to r 33.1
+01:47:08 v48kb1: ok to r 33.3
+01:48:09 v48kb1: ok to r 33.5
+01:49:10 v48kb1: ok to r 33.7
+01:50:12 v48kb1: ok to r 33.9
+01:51:13 v48kb1: ok to r 34.1
+01:52:14 v48kb1: ok to r 34.4
+01:53:16 v48kb1: ok to r 34.6
+01:54:17 v48kb1: ok to r 34.8
+01:55:18 v48kb1: ok to r 35.0
+01:56:20 v48kb1: ok to r 35.2
+01:57:21 v48kb1: ok to r 35.5
+01:58:22 v48kb1: ok to r 35.7
+01:59:24 v48kb1: ok to r 35.9
+02:00:25 v48kb1: ok to r 36.1
+02:01:26 v48kb1: ok to r 36.4
+02:02:28 v48kb1: ok to r 36.6
+02:03:29 v48kb1: ok to r 36.8
+02:04:30 v48kb1: ok to r 37.0
+02:05:32 v48kb1: ok to r 37.2
+02:06:33 v48kb1: ok to r 37.5
+02:07:34 v48kb1: ok to r 37.7
+02:08:36 v48kb1: ok to r 37.9
+02:09:37 v48kb1: ok to r 38.1
+02:10:38 v48kb1: ok to r 38.4
+02:11:40 v48kb1: ok to r 38.6
+02:12:41 v48kb1: ok to r 38.8
+02:13:43 v48kb1: ok to r 39.0
+02:14:45 v48kb1: ok to r 39.2
+02:15:46 v48kb1: ok to r 39.5
+02:16:48 v48kb1: ok to r 39.7
+02:17:49 v48kb1: ok to r 39.9
+02:18:51 v48kb1: ok to r 40.1
+02:19:52 v48kb1: ok to r 40.4
+02:20:54 v48kb1: ok to r 40.6
+02:21:55 v48kb1: ok to r 40.8
+02:22:56 v48kb1: ok to r 41.0
+02:23:58 v48kb1: ok to r 41.2
+02:24:59 v48kb1: ok to r 41.5
+02:26:01 v48kb1: ok to r 41.7
+02:27:02 v48kb1: ok to r 41.9
+02:28:04 v48kb1: ok to r 42.1
+02:29:05 v48kb1: ok to r 42.4
+02:30:07 v48kb1: ok to r 42.6
+02:31:08 v48kb1: ok to r 42.8
+02:32:09 v48kb1: ok to r 43.0
+02:33:11 v48kb1: ok to r 43.2
+02:34:12 v48kb1: ok to r 43.5
+02:35:14 v48kb1: ok to r 43.7
+02:36:15 v48kb1: ok to r 43.9
+02:37:17 v48kb1: ok to r 44.1
+02:38:19 v48kb1: ok to r 44.3
+02:39:20 v48kb1: ok to r 44.6
+02:40:22 v48kb1: ok to r 44.8
+02:41:23 v48kb1: ok to r 45.0
+02:42:25 v48kb1: ok to r 45.2
+02:43:26 v48kb1: ok to r 45.4
+02:44:28 v48kb1: ok to r 45.6
+02:45:29 v48kb1: ok to r 45.9
+02:46:31 v48kb1: ok to r 46.1
+02:47:33 v48kb1: ok to r 46.3
+02:48:34 v48kb1: ok to r 46.5
+02:49:36 v48kb1: ok to r 46.8
+02:50:37 v48kb1: ok to r 47.0
+02:51:39 v48kb1: ok to r 47.2
+02:52:40 v48kb1: ok to r 47.4
+02:53:42 v48kb1: ok to r 47.6
+02:54:43 v48kb1: ok to r 47.8
+02:55:45 v48kb1: ok to r 48.0
+02:56:46 v48kb1: ok to r 48.3
+02:57:48 v48kb1: ok to r 48.5
+02:58:49 v48kb1: ok to r 48.7
+02:59:51 v48kb1: ok to r 48.9
+03:00:53 v48kb1: ok to r 49.1
+03:01:54 v48kb1: ok to r 49.3
+03:02:54 v48kb1: ok to r 49.6
+03:03:56 v48kb1: ok to r 49.8
+03:04:57 v48kb1: ok to r 50.0
+03:05:59 v48kb1: ok to r 50.2
+03:07:01 v48kb1: ok to r 50.4
+03:08:02 v48kb1: ok to r 50.7
+03:09:04 v48kb1: ok to r 50.9
+03:10:06 v48kb1: ok to r 51.1
+03:11:07 v48kb1: ok to r 51.3
+03:12:09 v48kb1: ok to r 51.5
+03:13:10 v48kb1: ok to r 51.8
+03:14:12 v48kb1: ok to r 52.0
+03:15:13 v48kb1: ok to r 52.2
+03:16:15 v48kb1: ok to r 52.4
+03:17:17 v48kb1: ok to r 52.6
+03:18:18 v48kb1: ok to r 52.8
+03:19:20 v48kb1: ok to r 53.1
+03:20:21 v48kb1: ok to r 53.3
+03:21:23 v48kb1: ok to r 53.5
+03:22:25 v48kb1: ok to r 53.7
+03:23:26 v48kb1: ok to r 53.9
+03:24:28 v48kb1: ok to r 54.2
+03:25:30 v48kb1: ok to r 54.4
+03:26:31 v48kb1: ok to r 54.6
+03:27:33 v48kb1: ok to r 54.8
+03:28:34 v48kb1: ok to r 55.0
+03:44:43 v48kgb: ok to r 55.2
+03:45:44 v48kgb: ok to r 55.4
+03:46:45 v48kgb: ok to r 55.6
+03:47:46 v48kgb: ok to r 55.8
+03:48:47 v48kgb: ok to r 56.0
+03:49:49 v48kgb: ok to r 56.2
+03:50:50 v48kgb: ok to r 56.5
+03:51:51 v48kgb: ok to r 56.7
+03:52:52 v48kgb: ok to r 56.9
+03:53:53 v48kgb: ok to r 57.1
+03:54:54 v48kgb: ok to r 57.3 (Granada r 57.27)
+03:55:55 v48kgb: ok to r 57.5 (Granada r 57.27)
+03:56:56 v48kgb: ok to r 57.8 (Granada r 57.27)
+03:57:56 v48kgb: ok to r 58.0 (Granada r 57.27)
+03:58:57 v48kgb: ok to r 58.2 (Granada r 57.27)
+03:59:58 v48kgb: ok to r 58.4 (Granada r 57.27)
+04:00:59 v48kgb: ok to r 58.6 (Granada r 57.27)
+04:02:00 v48kgb: ok to r 58.9 (Granada r 57.27)
+04:03:01 v48kgb: ok to r 59.1 (Granada r 57.27)
+04:04:02 v48kgb: ok to r 59.3 (Granada r 57.27)
+04:05:03 v48kgb: ok to r 59.5 (Granada r 57.27)
+04:06:03 v48kgb: ok to r 59.7 (Granada r 57.27)
+04:07:04 v48kgb: ok to r 59.9 (Granada r 57.27)
+04:08:05 v48kgb: ok to r 60.2 (Granada r 57.27)
+04:09:06 v48kgb: ok to r 60.4 (Granada r 57.27)
+04:10:07 v48kgb: ok to r 60.6 (Granada r 57.27)
+04:11:08 v48kgb: ok to r 60.8 (Granada r 57.27)
+04:12:09 v48kgb: ok to r 61.0 (Granada r 57.27)
+04:13:10 v48kgb: ok to r 61.3 (Granada r 57.27)
+04:14:11 v48kgb: ok to r 61.5 (Granada r 57.27)
+04:15:12 v48kgb: ok to r 61.7 (Granada r 57.27)
+04:16:12 v48kgb: ok to r 61.9 (Granada r 57.27)
+04:17:13 v48kgb: ok to r 62.2 (Granada r 57.27)
+04:18:14 v48kgb: ok to r 62.4 (Granada r 57.27)
+04:19:15 v48kgb: ok to r 62.6 (Granada r 57.27)
+04:20:16 v48kgb: ok to r 62.8 (Granada r 57.27)
+04:21:17 v48kgb: ok to r 63.0 (Granada r 57.27)
+04:22:18 v48kgb: ok to r 63.3 (Granada r 57.27)
+04:23:19 v48kgb: ok to r 63.5 (Granada r 57.27)
+04:24:20 v48kgb: ok to r 63.7 (Granada r 57.27)
+04:25:21 v48kgb: ok to r 63.9 (Granada r 57.27)
+04:26:22 v48kgb: ok to r 64.1 (Granada r 57.27)
+04:27:23 v48kgb: ok to r 64.4 (Granada r 57.27)
+04:28:24 v48kgb: ok to r 64.6 (Granada r 57.27)
+04:29:25 v48kgb: ok to r 64.8 (Granada r 57.27)
+04:30:26 v48kgb: ok to r 65.0 (Granada r 57.27)
+04:31:27 v48kgb: ok to r 65.2 (Granada r 57.27)
+04:32:28 v48kgb: ok to r 65.4 (Granada r 57.27)
+04:33:29 v48kgb: ok to r 65.7 (Granada r 57.27)
+04:34:30 v48kgb: ok to r 65.9 (Granada r 57.27)
+04:35:31 v48kgb: ok to r 66.1 (Granada r 57.27)
+04:36:32 v48kgb: ok to r 66.3 (Granada r 57.27)
+04:37:33 v48kgb: ok to r 66.6 (Granada r 57.27)
+04:38:34 v48kgb: ok to r 66.8 (Granada r 57.27)
+04:39:35 v48kgb: ok to r 67.0 (Granada r 57.27)
+04:40:35 v48kgb: ok to r 67.2 (Granada r 57.27)
+04:41:36 v48kgb: ok to r 67.4 (Granada r 57.27)
+04:42:37 v48kgb: ok to r 67.6 (Granada r 57.27)
+04:43:38 v48kgb: ok to r 67.8 (Granada r 57.27)
+04:44:39 v48kgb: ok to r 68.1 (Granada r 57.27)
+04:45:40 v48kgb: ok to r 68.3 (Granada r 57.27)
+04:46:41 v48kgb: ok to r 68.5 (Granada r 57.27)
+04:47:42 v48kgb: ok to r 68.7 (Granada r 57.27)
+04:48:43 v48kgb: ok to r 69.0 (Granada r 57.27)
+04:49:45 v48kgb: ok to r 69.2 (Granada r 57.27)
+04:50:46 v48kgb: ok to r 69.4 (Granada r 57.27)
+04:51:47 v48kgb: ok to r 69.6 (Granada r 57.27)
+04:52:48 v48kgb: ok to r 69.8 (Granada r 57.27)
+04:53:49 v48kgb: ok to r 70.1 (Granada r 57.27)
+04:54:50 v48kgb: ok to r 70.3 (Granada r 57.27)
+04:55:51 v48kgb: ok to r 70.5 (Granada r 57.27)
+04:56:52 v48kgb: ok to r 70.7 (Granada r 57.27)
+04:57:53 v48kgb: ok to r 71.0 (Granada r 57.27)
+04:58:54 v48kgb: ok to r 71.2 (Granada r 57.27)
+04:59:55 v48kgb: ok to r 71.4 (Granada r 57.27)
+05:00:56 v48kgb: ok to r 71.6 (Granada r 57.27)
+05:01:57 v48kgb: ok to r 71.8 (Granada r 57.27)
+05:02:58 v48kgb: ok to r 72.0 (Granada r 57.27)
+05:03:59 v48kgb: ok to r 72.3 (Granada r 57.27)
+05:05:00 v48kgb: ok to r 72.5 (Granada r 57.27)
+05:06:01 v48kgb: ok to r 72.7 (Granada r 57.27)
+05:07:03 v48kgb: ok to r 72.9 (Granada r 57.27)
+05:08:04 v48kgb: ok to r 73.1 (Granada r 57.27)
+05:09:05 v48kgb: ok to r 73.4 (Granada r 57.27)
+05:10:06 v48kgb: ok to r 73.6 (Granada r 57.27)
+05:11:07 v48kgb: ok to r 73.8 (Granada r 57.27)
+05:12:08 v48kgb: ok to r 74.0 (Granada r 57.27)
+05:13:10 v48kgb: ok to r 74.2 (Granada r 57.27)
+05:14:11 v48kgb: ok to r 74.5 (Granada r 57.27)
+05:15:12 v48kgb: ok to r 74.7 (Granada r 57.27)
+05:16:13 v48kgb: ok to r 74.9 (Granada r 57.27)
+05:17:14 v48kgb: ok to r 75.1 (Granada r 57.27)
+05:18:15 v48kgb: ok to r 75.4 (Granada r 57.27)
+05:19:16 v48kgb: ok to r 75.6 (Granada r 57.27)
+05:20:18 v48kgb: ok to r 75.8 (Granada r 57.27)
+05:21:19 v48kgb: ok to r 76.0 (Granada r 57.27)
+06:02:39 v48kk3ec: ok to r -12.0
+06:03:40 v48kk3ec: ok to r 76.2
+06:04:41 v48kk3ec: ok to r 76.5
+06:05:42 v48kk3ec: ok to r 76.7
+06:06:43 v48kk3ec: ok to r 76.9
+06:07:44 v48kk3ec: ok to r 77.1
+06:08:46 v48kk3ec: ok to r 77.4
+06:09:47 v48kk3ec: ok to r 77.6
+06:10:48 v48kk3ec: ok to r 77.9
+06:11:49 v48kk3ec: ok to r 78.1
+06:12:50 v48kk3ec: ok to r 78.4
+06:13:50 v48kk3ec: ok to r 78.6
+06:14:51 v48kk3ec: ok to r 78.8
+06:15:52 v48kk3ec: ok to r 79.1
+06:16:53 v48kk3ec: ok to r 79.4
+06:17:54 v48kk3ec: ok to r 79.7
+06:18:55 v48kk3ec: ok to r 80.0
+06:19:55 v48kk3ec: ok to r 80.2
+06:20:56 v48kk3ec: ok to r 80.5
+06:21:57 v48kk3ec: ok to r 80.8
+06:22:58 v48kk3ec: ok to r 81.1
+06:23:59 v48kk3ec: ok to r 81.4
+06:25:00 v48kk3ec: ok to r 81.6
+06:26:01 v48kk3ec: ok to r 81.9
+06:27:02 v48kk3ec: ok to r 82.2
+06:28:03 v48kk3ec: ok to r 82.5
+06:29:04 v48kk3ec: ok to r 82.8
+06:30:05 v48kk3ec: ok to r 83.1
+06:31:05 v48kk3ec: ok to r 83.4
+06:32:06 v48kk3ec: ok to r 83.6
+06:33:07 v48kk3ec: ok to r 83.9
+06:34:08 v48kk3ec: ok to r 84.1
+06:35:09 v48kk3ec: ok to r 84.3
+08:28:06 run_guard start: tol 0.5 s, every 60 s, dry False, exempt []
+08:31:09 v38csAk3ec: not readable yet (FileNotFoundError)
+08:31:09 v38csBk3ec: not readable yet (FileNotFoundError)
+08:31:09 v38csCk3ec: not readable yet (FileNotFoundError)
+08:32:10 v38csAk3ec: ok to r 76.2
+08:32:11 v38csBk3ec: ok to r 76.2
+08:32:12 v38csCk3ec: ok to r 76.2
+08:33:13 v38csAk3ec: ok to r 76.4
+08:33:14 v38csBk3ec: ok to r 76.4
+08:33:15 v38csCk3ec: ok to r 76.4
+08:34:16 v38csAk3ec: ok to r 76.6
+08:34:17 v38csBk3ec: ok to r 76.7
+08:34:18 v38csCk3ec: ok to r 76.6
+08:35:20 v38csAk3ec: ok to r 76.8
+08:35:21 v38csBk3ec: ok to r 76.9
+08:35:22 v38csCk3ec: ok to r 76.8
+08:36:23 v38csAk3ec: ok to r 77.0
+08:36:24 v38csBk3ec: ok to r 77.1
+08:36:25 v38csCk3ec: ok to r 77.0
+08:36:26 v48csAk3ec: ok to r 76.2
+08:37:27 v38csAk3ec: ok to r 77.2
+08:37:28 v38csBk3ec: ok to r 77.3
+08:37:28 v38csCk3ec: ok to r 77.3
+08:37:29 v48csAk3ec: ok to r 76.4
+08:38:31 v38csAk3ec: ok to r 77.5
+08:38:32 v38csBk3ec: ok to r 77.6
+08:38:33 v38csCk3ec: ok to r 77.5
+08:38:33 v48csAk3ec: ok to r 76.7
+08:39:35 v38csAk3ec: ok to r 77.7
+08:39:36 v38csBk3ec: ok to r 77.8
+08:39:36 v38csCk3ec: ok to r 77.7
+08:39:37 v48csAk3ec: ok to r 76.9
+08:40:39 v38csAk3ec: ok to r 77.9
+08:40:39 v38csBk3ec: ok to r 78.0
+08:40:40 v38csCk3ec: ok to r 77.9
+08:40:40 v48csAk3ec: ok to r 77.1
+08:41:41 v38csAk3ec: ok to r 78.1
+08:41:42 v38csBk3ec: ok to r 78.2
+08:41:42 v38csCk3ec: ok to r 78.2
+08:41:43 v48csAk3ec: ok to r 77.3
+08:42:44 v38csAk3ec: ok to r 78.4
+08:42:45 v38csBk3ec: ok to r 78.4
+08:42:45 v38csCk3ec: ok to r 78.4
+08:42:46 v48csAk3ec: ok to r 77.6
+08:43:47 v38csAk3ec: ok to r 78.6
+08:43:47 v38csBk3ec: ok to r 78.7
+08:43:48 v38csCk3ec: ok to r 78.6
+08:43:49 v48csAk3ec: ok to r 77.8
+08:44:50 v38csAk3ec: ok to r 78.8
+08:44:50 v38csBk3ec: ok to r 78.9
+08:44:51 v38csCk3ec: ok to r 78.8
+08:44:51 v48csAk3ec: ok to r 78.0
+08:45:52 v38csAk3ec: ok to r 79.0
+08:45:52 v38csBk3ec: ok to r 79.1
+08:45:53 v38csCk3ec: ok to r 79.1
+08:45:53 v48csAk3ec: ok to r 78.2
+08:46:54 v38csAk3ec: ok to r 79.2
+08:46:55 v38csBk3ec: ok to r 79.3
+08:46:55 v38csCk3ec: ok to r 79.3
+08:46:55 v48csAk3ec: ok to r 78.4
+08:47:56 v38csAk3ec: ok to r 79.5
+08:47:57 v38csBk3ec: ok to r 79.6
+08:47:57 v38csCk3ec: ok to r 79.6
+08:47:58 v48csAk3ec: ok to r 78.7
+08:48:59 v38csAk3ec: ok to r 79.7
+08:48:59 v38csBk3ec: ok to r 79.8
+08:49:00 v38csCk3ec: ok to r 79.8
+08:49:00 v48csAk3ec: ok to r 78.9
+08:50:01 v38csAk3ec: ok to r 80.0
+08:50:02 v38csBk3ec: ok to r 80.0
+08:50:02 v38csCk3ec: ok to r 80.0
+08:50:03 v48csAk3ec: ok to r 79.1
+08:51:04 v38csAk3ec: ok to r 80.2
+08:51:04 v38csBk3ec: ok to r 80.3
+08:51:05 v38csCk3ec: ok to r 80.3
+08:51:05 v48csAk3ec: ok to r 79.4
+08:52:06 v38csAk3ec: ok to r 80.4
+08:52:07 v38csBk3ec: ok to r 80.5
+08:52:07 v38csCk3ec: ok to r 80.6
+08:52:08 v48csAk3ec: ok to r 79.6
+08:53:09 v38csAk3ec: ok to r 80.7
+08:53:10 v38csBk3ec: ok to r 80.7
+08:53:10 v38csCk3ec: ok to r 80.8
+08:53:11 v48csAk3ec: ok to r 79.9
+08:54:12 v38csAk3ec: ok to r 80.9
+08:54:13 v38csBk3ec: ok to r 81.0
+08:54:14 v38csCk3ec: ok to r 81.0
+08:54:14 v48csAk3ec: ok to r 80.1
+08:55:15 v38csAk3ec: ok to r 81.1
+08:55:16 v38csBk3ec: ok to r 81.2
+08:55:16 v38csCk3ec: ok to r 81.3
+08:55:17 v48csAk3ec: ok to r 80.3
+08:56:18 v38csAk3ec: ok to r 81.3
+08:56:18 v38csBk3ec: ok to r 81.4
+08:56:19 v38csCk3ec: ok to r 81.5
+08:56:19 v48csAk3ec: ok to r 80.6
+08:57:20 v38csAk3ec: ok to r 81.5
+08:57:21 v38csBk3ec: ok to r 81.6
+08:57:21 v38csCk3ec: ok to r 81.7
+08:57:22 v48csAk3ec: ok to r 80.8
+08:58:23 v38csAk3ec: ok to r 81.8
+08:58:24 v38csBk3ec: ok to r 81.9
+08:58:24 v38csCk3ec: ok to r 82.0
+08:58:25 v48csAk3ec: ok to r 81.0
+08:59:26 v38csAk3ec: ok to r 82.0
+08:59:26 v38csBk3ec: ok to r 82.1
+08:59:27 v38csCk3ec: ok to r 82.3
+08:59:27 v48csAk3ec: ok to r 81.2
+09:00:28 v38csAk3ec: ok to r 82.2
+09:00:29 v38csBk3ec: ok to r 82.3
+09:00:29 v38csCk3ec: ok to r 82.5
+09:00:30 v48csAk3ec: ok to r 81.5
+09:01:31 v38csAk3ec: ok to r 82.4
+09:01:31 v38csBk3ec: ok to r 82.6
+09:01:32 v38csCk3ec: ok to r 82.8
+09:01:32 v48csAk3ec: ok to r 81.7
+09:02:33 v38csAk3ec: ok to r 82.7
+09:02:34 v38csBk3ec: ok to r 82.8
+09:02:34 v38csCk3ec: ok to r 83.1
+09:02:35 v48csAk3ec: ok to r 81.9
+09:03:36 v38csAk3ec: ok to r 82.9
+09:03:36 v38csBk3ec: ok to r 83.1
+09:03:37 v38csCk3ec: ok to r 83.3
+09:03:37 v48csAk3ec: ok to r 82.1
+09:04:38 v38csAk3ec: ok to r 83.1
+09:04:39 v38csBk3ec: ok to r 83.3
+09:04:39 v38csCk3ec: ok to r 83.5
+09:04:40 v48csAk3ec: ok to r 82.4
+09:05:41 v38csAk3ec: ok to r 83.4
+09:05:41 v38csBk3ec: ok to r 83.5
+09:05:42 v38csCk3ec: ok to r 83.7
+09:05:42 v48csAk3ec: ok to r 82.6
+09:06:43 v38csAk3ec: ok to r 83.6
+09:06:44 v38csBk3ec: ok to r 83.7
+09:06:45 v38csCk3ec: ok to r 84.0
+09:06:45 v48csAk3ec: ok to r 82.8
+09:07:46 v38csAk3ec: ok to r 83.8
+09:07:47 v38csBk3ec: ok to r 84.0
+09:07:47 v38csCk3ec: ok to r 84.2
+09:07:48 v48csAk3ec: ok to r 83.0
+09:08:49 v38csAk3ec: ok to r 84.0
+09:08:50 v38csBk3ec: ok to r 84.2
+09:08:50 v38csCk3ec: ok to r 84.4
+09:08:51 v48csAk3ec: ok to r 83.2
+09:09:52 v38csAk3ec: ok to r 84.3
+09:09:52 v38csBk3ec: ok to r 84.4
+09:09:53 v48csAk3ec: ok to r 83.5
+09:10:53 v38csAk3ec: ok to r 84.5
+09:10:54 v48csAk3ec: ok to r 83.7
+09:11:55 v48csAk3ec: ok to r 83.9
+09:12:56 v48csAk3ec: ok to r 84.1
+09:13:57 v48csAk3ec: ok to r 84.3
+10:07:31 v48dpAk3ec: ok to r -12.0
+10:07:31 v48dpBk3ec: ok to r -12.0
+10:07:31 v48dpCk3ec: ok to r -12.0
+10:08:32 v48dpAk3ec: ok to r 76.0
+10:08:32 v48dpBk3ec: ok to r 76.0
+10:08:33 v48dpCk3ec: ok to r 76.0
+10:09:34 v48dpAk3ec: ok to r 76.3
+10:09:35 v48dpBk3ec: ok to r 76.3
+10:09:35 v48dpCk3ec: ok to r 76.3
+10:10:36 v48dpAk3ec: ok to r 76.5
+10:10:37 v48dpBk3ec: ok to r 76.5
+10:10:38 v48dpCk3ec: ok to r 76.5
+10:11:39 v48dpAk3ec: ok to r 76.7
+10:11:40 v48dpBk3ec: ok to r 76.7
+10:11:41 v48dpCk3ec: ok to r 76.7
+10:12:43 v48dpAk3ec: ok to r 76.9
+10:12:43 v48dpBk3ec: ok to r 76.9
+10:12:44 v48dpCk3ec: ok to r 76.9
+10:13:46 v48dpAk3ec: ok to r 77.2
+10:13:47 v48dpBk3ec: ok to r 77.2
+10:13:47 v48dpCk3ec: ok to r 77.1
+10:14:49 v48dpAk3ec: ok to r 77.4
+10:14:50 v48dpBk3ec: ok to r 77.4
+10:14:51 v48dpCk3ec: ok to r 77.4
+10:15:52 v48dpAk3ec: ok to r 77.6
+10:15:53 v48dpBk3ec: ok to r 77.6
+10:15:54 v48dpCk3ec: ok to r 77.6
+10:16:55 v48dpAk3ec: ok to r 77.8
+10:16:56 v48dpBk3ec: ok to r 77.8
+10:16:57 v48dpCk3ec: ok to r 77.8
+10:17:58 v48dpAk3ec: ok to r 78.0
+10:17:58 v48dpBk3ec: ok to r 78.0
+10:17:59 v48dpCk3ec: ok to r 78.0
+10:19:00 v48dpAk3ec: ok to r 78.2
+10:19:00 v48dpBk3ec: ok to r 78.2
+10:19:01 v48dpCk3ec: ok to r 78.2
+10:20:02 v48dpAk3ec: ok to r 78.4
+10:20:02 v48dpBk3ec: ok to r 78.5
+10:20:03 v48dpCk3ec: ok to r 78.4
+10:21:04 v48dpAk3ec: ok to r 78.7
+10:21:04 v48dpBk3ec: ok to r 78.7
+10:21:05 v48dpCk3ec: ok to r 78.7
+10:22:06 v48dpAk3ec: ok to r 78.9
+10:22:06 v48dpBk3ec: ok to r 78.9
+10:22:07 v48dpCk3ec: ok to r 78.9
+10:22:07 v48emAk3ec: not readable yet (FileNotFoundError)
+10:23:08 v48dpAk3ec: ok to r 79.1
+10:23:09 v48dpBk3ec: ok to r 79.1
+10:23:09 v48dpCk3ec: ok to r 79.1
+10:23:10 v48emAk3ec: ok to r 76.2
+10:24:11 v48dpAk3ec: ok to r 79.3
+10:24:12 v48dpBk3ec: ok to r 79.3
+10:24:13 v48dpCk3ec: ok to r 79.3
+10:24:14 v48emAk3ec: ok to r 76.4
+10:25:15 v48dpAk3ec: ok to r 79.6
+10:25:16 v48dpBk3ec: ok to r 79.6
+10:25:17 v48dpCk3ec: ok to r 79.5
+10:25:18 v48emAk3ec: ok to r 76.7
+10:26:20 v48dpAk3ec: ok to r 79.8
+10:26:20 v48dpBk3ec: ok to r 79.8
+10:26:21 v48dpCk3ec: ok to r 79.7
+10:26:22 v48emAk3ec: ok to r 76.9
+10:27:24 v48dpAk3ec: ok to r 80.0
+10:27:25 v48dpBk3ec: ok to r 80.0
+10:27:26 v48dpCk3ec: ok to r 80.0
+10:27:27 v48emAk3ec: DEVIATES from the best run: R2_Badajoz4a not tripped by r 77.10 (report 76.443, limit 76.943) -> stopping PID 40176 tree
+10:28:29 v48dpAk3ec: ok to r 80.2
+10:28:29 v48dpBk3ec: ok to r 80.2
+10:28:30 v48dpCk3ec: ok to r 80.2
+10:29:32 v48dpAk3ec: ok to r 80.4
+10:29:33 v48dpBk3ec: ok to r 80.4
+10:29:33 v48dpCk3ec: ok to r 80.4
+10:30:34 v48dpAk3ec: ok to r 80.7
+10:30:35 v48dpBk3ec: ok to r 80.7
+10:30:35 v48dpCk3ec: ok to r 80.6
+10:31:37 v48dpAk3ec: ok to r 80.9
+10:31:37 v48dpBk3ec: ok to r 80.9
+10:31:38 v48dpCk3ec: ok to r 80.8
+10:31:39 v48emBk3ec: ok to r 76.1
+10:32:40 v48dpAk3ec: ok to r 81.1
+10:32:40 v48dpBk3ec: ok to r 81.1
+10:32:41 v48dpCk3ec: ok to r 81.1
+10:32:42 v48emBk3ec: ok to r 76.3
+10:33:43 v48dpAk3ec: ok to r 81.3
+10:33:44 v48dpBk3ec: ok to r 81.3
+10:33:44 v48dpCk3ec: ok to r 81.3
+10:33:45 v48emBk3ec: ok to r 76.5
+10:34:46 v48dpAk3ec: ok to r 81.6
+10:34:47 v48dpBk3ec: ok to r 81.6
+10:34:48 v48dpCk3ec: ok to r 81.6
+10:34:49 v48emBk3ec: ok to r 76.8
+10:35:50 v48dpAk3ec: ok to r 81.8
+10:35:50 v48dpBk3ec: ok to r 81.8
+10:35:51 v48dpCk3ec: ok to r 81.8
+10:35:52 v48emBk3ec: ok to r 77.0
+10:36:53 v48dpAk3ec: ok to r 82.0
+10:36:54 v48dpBk3ec: ok to r 82.0
+10:36:55 v48dpCk3ec: ok to r 82.0
+10:36:56 v48emBk3ec: ok to r 77.2
+10:37:57 v48dpAk3ec: ok to r 82.3
+10:37:58 v48dpBk3ec: ok to r 82.3
+10:37:58 v48dpCk3ec: ok to r 82.2
+10:37:59 v48emBk3ec: ok to r 77.4
+10:39:01 v48dpAk3ec: ok to r 82.5
+10:39:01 v48dpBk3ec: ok to r 82.5
+10:39:02 v48dpCk3ec: ok to r 82.5
+10:39:03 v48emBk3ec: ok to r 77.6
+10:40:04 v48dpAk3ec: ok to r 82.7
+10:40:04 v48dpBk3ec: ok to r 82.7
+10:40:05 v48dpCk3ec: ok to r 82.7
+10:40:06 v48emBk3ec: ok to r 77.8
+10:41:07 v48dpAk3ec: ok to r 82.9
+10:41:08 v48dpBk3ec: ok to r 82.9
+10:41:08 v48dpCk3ec: ok to r 82.9
+10:41:09 v48emBk3ec: ok to r 78.0
+10:42:10 v48dpAk3ec: ok to r 83.2
+10:42:11 v48dpBk3ec: ok to r 83.1
+10:42:11 v48dpCk3ec: ok to r 83.2
+10:42:12 v48emBk3ec: ok to r 78.3
+10:43:14 v48dpAk3ec: ok to r 83.4
+10:43:14 v48dpBk3ec: ok to r 83.4
+10:43:15 v48dpCk3ec: ok to r 83.4
+10:43:16 v48emBk3ec: ok to r 78.5
+10:44:17 v48dpAk3ec: ok to r 83.6
+10:44:17 v48dpBk3ec: ok to r 83.6
+10:44:18 v48dpCk3ec: ok to r 83.6
+10:44:18 v48emBk3ec: ok to r 78.7
+10:45:20 v48dpAk3ec: ok to r 83.8
+10:45:20 v48dpBk3ec: ok to r 83.8
+10:45:21 v48dpCk3ec: ok to r 83.8
+10:45:22 v48emBk3ec: ok to r 78.9
+10:46:23 v48dpAk3ec: ok to r 84.0
+10:46:23 v48dpBk3ec: ok to r 84.0
+10:46:24 v48dpCk3ec: ok to r 84.1
+10:46:25 v48emBk3ec: ok to r 79.1
+10:47:26 v48dpAk3ec: ok to r 84.3
+10:47:27 v48dpBk3ec: ok to r 84.3
+10:47:27 v48dpCk3ec: ok to r 84.3
+10:47:28 v48emBk3ec: ok to r 79.4
+10:48:29 v48dpAk3ec: ok to r 84.5
+10:48:29 v48dpBk3ec: ok to r 84.5
+10:48:29 v48dpCk3ec: ok to r 84.5
+10:48:30 v48emBk3ec: ok to r 79.6
+10:49:31 v48emBk3ec: ok to r 79.8
+10:50:32 v48emBk3ec: ok to r 80.1
+10:51:33 v48emBk3ec: ok to r 80.4
+10:52:34 v48emBk3ec: ok to r 80.6
+10:53:35 v48emBk3ec: ok to r 80.9
+10:54:36 v48emBk3ec: ok to r 81.2
+10:55:36 v48emBk3ec: ok to r 81.4
+10:56:37 v48emBk3ec: ok to r 81.7
+10:57:38 v48emBk3ec: ok to r 82.0
+10:58:39 v48emBk3ec: ok to r 82.2
+10:59:40 v48emBk3ec: ok to r 82.4
+11:00:41 v48emBk3ec: ok to r 82.7
+11:01:42 v48emBk3ec: ok to r 82.9
+11:02:43 v48emBk3ec: ok to r 83.1
+11:03:44 v48emBk3ec: ok to r 83.4
+11:04:45 v48emBk3ec: ok to r 83.6
+11:05:46 v48emBk3ec: ok to r 83.8
+11:06:47 v48emBk3ec: ok to r 84.1
+11:07:48 v48emBk3ec: ok to r 84.3
+11:09:49 v48emCk3ec: ok to r -12.0
+11:09:49 v48emDk3ec: ok to r -12.0
+11:09:49 v48emEk3ec: ok to r -12.0
+11:10:51 v48emCk3ec: ok to r 76.1
+11:10:51 v48emDk3ec: ok to r 76.0
+11:10:51 v48emEk3ec: ok to r -12.0
+11:10:51 v48emFk3ec: ok to r -12.0
+11:10:51 v48emGk3ec: ok to r -12.0
+11:11:53 v48emCk3ec: ok to r 76.4
+11:11:53 v48emDk3ec: ok to r 76.4
+11:11:54 v48emEk3ec: ok to r 76.3
+11:11:55 v48emFk3ec: ok to r 76.2
+11:11:55 v48emGk3ec: ok to r -12.0
+11:12:56 v48emCk3ec: ok to r 76.6
+11:12:57 v48emDk3ec: ok to r 76.6
+11:12:58 v48emEk3ec: ok to r 76.6
+11:12:59 v48emFk3ec: ok to r 76.5
+11:12:59 v48emGk3ec: ok to r -12.0
+11:14:00 v48emCk3ec: ok to r 76.8
+11:14:01 v48emDk3ec: ok to r 76.8
+11:14:02 v48emEk3ec: ok to r 76.8
+11:14:03 v48emFk3ec: ok to r 76.7
+11:14:03 v48emGk3ec: ok to r -12.0
+11:15:05 v48emCk3ec: ok to r 77.1
+11:15:06 v48emDk3ec: ok to r 77.0
+11:15:07 v48emEk3ec: ok to r 77.0
+11:15:08 v48emFk3ec: ok to r 76.9
+11:15:08 v48emGk3ec: not readable yet (FileNotFoundError)
+11:16:10 v48emCk3ec: ok to r 77.3
+11:16:11 v48emDk3ec: ok to r 77.3
+11:16:12 v48emEk3ec: ok to r 77.2
+11:16:13 v48emFk3ec: ok to r 77.1
+11:16:13 v48emGk3ec: ok to r 76.2
+11:17:15 v48emCk3ec: ok to r 77.5
+11:17:16 v48emDk3ec: ok to r 77.5
+11:17:17 v48emEk3ec: ok to r 77.5
+11:17:18 v48emFk3ec: ok to r 77.3
+11:17:19 v48emGk3ec: ok to r 76.4
+11:18:21 v48emCk3ec: ok to r 77.8
+11:18:22 v48emDk3ec: ok to r 77.7
+11:18:23 v48emEk3ec: ok to r 77.7
+11:18:24 v48emFk3ec: ok to r 77.6
+11:18:25 v48emGk3ec: ok to r 76.7
+11:19:26 v48emCk3ec: ok to r 78.0
+11:19:27 v48emDk3ec: ok to r 77.9
+11:19:29 v48emEk3ec: ok to r 77.9
+11:19:30 v48emFk3ec: ok to r 77.8
+11:19:31 v48emGk3ec: ok to r 76.9
+11:20:32 v48emCk3ec: ok to r 78.2
+11:20:33 v48emDk3ec: ok to r 78.2
+11:20:33 v48emEk3ec: ok to r 78.1
+11:20:34 v48emFk3ec: ok to r 78.0
+11:20:35 v48emGk3ec: ok to r 77.1
+11:20:36 v49b1: ok to r 0.1
+11:21:37 v48emCk3ec: ok to r 78.5
+11:21:38 v48emDk3ec: ok to r 78.4
+11:21:38 v48emEk3ec: ok to r 78.4
+11:21:39 v48emFk3ec: ok to r 78.3
+11:21:40 v48emGk3ec: ok to r 77.3
+11:21:40 v49b1: ok to r 0.4
+11:22:41 v48emCk3ec: ok to r 78.7
+11:22:42 v48emDk3ec: ok to r 78.6
+11:22:43 v48emEk3ec: ok to r 78.6
+11:22:43 v48emFk3ec: ok to r 78.5
+11:22:44 v48emGk3ec: ok to r 77.5
+11:22:45 v49b1: ok to r 0.6
+11:23:46 v48emCk3ec: ok to r 78.9
+11:23:47 v48emDk3ec: ok to r 78.9
+11:23:47 v48emEk3ec: ok to r 78.8
+11:23:48 v48emFk3ec: ok to r 78.7
+11:23:49 v48emGk3ec: ok to r 77.8
+11:23:50 v49b1: ok to r 0.8
+11:24:51 v48emCk3ec: ok to r 79.2
+11:24:52 v48emDk3ec: ok to r 79.1
+11:24:52 v48emEk3ec: ok to r 79.0
+11:24:53 v48emFk3ec: ok to r 78.9
+11:24:53 v48emGk3ec: ok to r 78.0
+11:24:54 v49b1: ok to r 1.0
+11:25:55 v48emCk3ec: ok to r 79.4
+11:25:56 v48emDk3ec: ok to r 79.3
+11:25:57 v48emEk3ec: ok to r 79.3
+11:25:57 v48emFk3ec: ok to r 79.2
+11:25:58 v48emGk3ec: ok to r 78.2
+11:25:59 v49kb1: ok to r 0.0
+11:27:00 v48emCk3ec: ok to r 79.6
+11:27:01 v48emDk3ec: ok to r 79.6
+11:27:01 v48emEk3ec: ok to r 79.5
+11:27:02 v48emFk3ec: ok to r 79.4
+11:27:03 v48emGk3ec: ok to r 78.4
+11:27:03 v49kb1: ok to r 0.3
+11:28:05 v48emCk3ec: ok to r 79.9
+11:28:05 v48emDk3ec: ok to r 79.8
+11:28:06 v48emEk3ec: ok to r 79.7
+11:28:06 v48emFk3ec: ok to r 79.6
+11:28:07 v48emGk3ec: ok to r 78.6
+11:28:08 v49kb1: ok to r 0.5
+11:29:09 v48emCk3ec: ok to r 80.1
+11:29:09 v48emDk3ec: ok to r 80.1
+11:29:10 v48emEk3ec: ok to r 80.0
+11:29:11 v48emFk3ec: ok to r 79.8
+11:29:11 v48emGk3ec: ok to r 78.9
+11:29:12 v49kb1: ok to r 0.7
+11:30:13 v48emCk3ec: ok to r 80.3
+11:30:14 v48emDk3ec: ok to r 80.3
+11:30:15 v48emEk3ec: ok to r 80.2
+11:30:15 v48emFk3ec: ok to r 80.1
+11:30:16 v48emGk3ec: ok to r 79.1
+11:30:17 v49kb1: ok to r 0.9
+11:31:18 v48emCk3ec: ok to r 80.6
+11:31:19 v48emDk3ec: ok to r 80.5
+11:31:19 v48emEk3ec: ok to r 80.4
+11:31:20 v48emFk3ec: ok to r 80.3
+11:31:21 v48emGk3ec: ok to r 79.3
+11:31:22 v49kb1: ok to r 1.2
+11:32:23 v48emCk3ec: ok to r 80.8
+11:32:24 v48emDk3ec: ok to r 80.8
+11:32:24 v48emEk3ec: ok to r 80.7
+11:32:25 v48emFk3ec: ok to r 80.5
+11:32:26 v48emGk3ec: ok to r 79.5
+11:32:27 v49kb1: ok to r 1.4
+11:33:28 v48emCk3ec: ok to r 81.0
+11:33:29 v48emDk3ec: ok to r 81.0
+11:33:29 v48emEk3ec: ok to r 80.9
+11:33:30 v48emFk3ec: ok to r 80.8
+11:33:30 v48emGk3ec: ok to r 79.8
+11:33:31 v49kb1: ok to r 1.6
+11:34:32 v48emCk3ec: ok to r 81.3
+11:34:33 v48emDk3ec: ok to r 81.2
+11:34:34 v48emEk3ec: ok to r 81.2
+11:34:34 v48emFk3ec: ok to r 81.0
+11:34:35 v48emGk3ec: ok to r 80.0
+11:34:36 v49kb1: ok to r 1.8
+11:35:38 v48emCk3ec: ok to r 81.5
+11:35:38 v48emDk3ec: ok to r 81.5
+11:35:39 v48emEk3ec: ok to r 81.4
+11:35:40 v48emFk3ec: ok to r 81.2
+11:35:40 v48emGk3ec: ok to r 80.2
+11:35:41 v49kb1: ok to r 2.0
+11:36:42 v48emCk3ec: ok to r 81.7
+11:36:43 v48emDk3ec: ok to r 81.7
+11:36:43 v48emEk3ec: ok to r 81.6
+11:36:44 v48emFk3ec: ok to r 81.4
+11:36:44 v48emGk3ec: ok to r 80.4
+11:36:45 v49kb1: ok to r 2.3
+11:37:46 v48emCk3ec: ok to r 82.0
+11:37:47 v48emDk3ec: ok to r 81.9
+11:37:48 v48emEk3ec: ok to r 81.8
+11:37:48 v48emFk3ec: ok to r 81.6
+11:37:49 v48emGk3ec: ok to r 80.7
+11:37:50 v49kb1: ok to r 2.5
+11:38:51 v48emCk3ec: ok to r 82.2
+11:38:51 v48emDk3ec: ok to r 82.2
+11:38:52 v48emEk3ec: ok to r 82.1
+11:38:53 v48emFk3ec: ok to r 81.9
+11:38:53 v48emGk3ec: ok to r 80.9
+11:38:54 v49kb1: ok to r 2.7
+11:39:55 v48emCk3ec: ok to r 82.4
+11:39:56 v48emDk3ec: ok to r 82.4
+11:39:56 v48emEk3ec: ok to r 82.3
+11:39:57 v48emFk3ec: ok to r 82.1
+11:39:58 v48emGk3ec: ok to r 81.1
+11:39:58 v49kb1: ok to r 2.9
+11:40:59 v48emCk3ec: ok to r 82.6
+11:41:00 v48emDk3ec: ok to r 82.6
+11:41:01 v48emEk3ec: ok to r 82.5
+11:41:01 v48emFk3ec: ok to r 82.3
+11:41:02 v48emGk3ec: ok to r 81.3
+11:41:03 v49kb1: ok to r 3.1
+11:42:04 v48emCk3ec: ok to r 82.8
+11:42:05 v48emDk3ec: ok to r 82.8
+11:42:05 v48emEk3ec: ok to r 82.8
+11:42:06 v48emFk3ec: ok to r 82.6
+11:42:07 v48emGk3ec: ok to r 81.5
+11:42:07 v49kb1: ok to r 3.3
+11:43:08 v48emCk3ec: ok to r 83.1
+11:43:09 v48emDk3ec: ok to r 83.1
+11:43:10 v48emEk3ec: ok to r 83.0
+11:43:10 v48emFk3ec: ok to r 82.8
+11:43:11 v48emGk3ec: ok to r 81.8
+11:43:12 v49kb1: ok to r 3.6
+11:44:13 v48emCk3ec: ok to r 83.3
+11:44:14 v48emDk3ec: ok to r 83.3
+11:44:15 v48emEk3ec: ok to r 83.2
+11:44:15 v48emFk3ec: ok to r 83.0
+11:44:16 v48emGk3ec: ok to r 82.0
+11:44:17 v49kb1: ok to r 3.8
+11:45:18 v48emCk3ec: ok to r 83.5
+11:45:19 v48emDk3ec: ok to r 83.5
+11:45:19 v48emEk3ec: ok to r 83.5
+11:45:20 v48emFk3ec: ok to r 83.2
+11:45:20 v48emGk3ec: ok to r 82.2
+11:45:21 v49kb1: ok to r 4.0
+11:46:22 v48emCk3ec: ok to r 83.7
+11:46:23 v48emDk3ec: ok to r 83.7
+11:46:24 v48emEk3ec: ok to r 83.7
+11:46:24 v48emFk3ec: ok to r 83.5
+11:46:25 v48emGk3ec: ok to r 82.4
+11:46:26 v49kb1: ok to r 4.2
+11:47:27 v48emCk3ec: ok to r 84.0
+11:47:28 v48emDk3ec: ok to r 84.0
+11:47:28 v48emEk3ec: ok to r 83.9
+11:47:29 v48emFk3ec: ok to r 83.7
+11:47:30 v48emGk3ec: ok to r 82.7
+11:47:30 v49kb1: ok to r 4.4
+11:48:32 v48emCk3ec: ok to r 84.2
+11:48:33 v48emDk3ec: ok to r 84.2
+11:48:33 v48emEk3ec: ok to r 84.1
+11:48:34 v48emFk3ec: ok to r 83.9
+11:48:34 v48emGk3ec: ok to r 82.9
+11:48:35 v49kb1: ok to r 4.7
+11:49:36 v48emCk3ec: ok to r 84.4
+11:49:37 v48emDk3ec: ok to r 84.4
+11:49:38 v48emEk3ec: ok to r 84.4
+11:49:38 v48emFk3ec: ok to r 84.1
+11:49:39 v48emGk3ec: ok to r 83.1
+11:49:40 v49kb1: ok to r 4.9
+11:50:41 v48emFk3ec: ok to r 84.4
+11:50:41 v48emGk3ec: ok to r 83.3
+11:50:42 v49kb1: ok to r 5.1
+11:51:43 v48emGk3ec: ok to r 83.5
+11:51:44 v49kb1: ok to r 5.3
+11:52:45 v48emGk3ec: ok to r 83.7
+11:52:45 v49kb1: ok to r 5.5
+11:53:46 v48emGk3ec: ok to r 84.0
+11:53:47 v49kb1: ok to r 5.7
+11:54:48 v48emGk3ec: ok to r 84.2
+11:54:48 v49kb1: ok to r 6.0
+11:55:49 v48emGk3ec: ok to r 84.4
+11:55:50 v49kb1: ok to r 6.2
+11:56:51 v49kb1: ok to r 6.4
+11:57:52 v49kb1: ok to r 6.6
+11:58:53 v49kb1: ok to r 6.8
+11:59:53 v49kb1: ok to r 7.0
+12:00:54 v49kb1: ok to r 7.2
+12:01:55 v49kb1: ok to r 7.4
+12:01:55 v48hyAk3ec: not readable yet (FileNotFoundError)
+12:01:55 v48hyBk3ec: not readable yet (FileNotFoundError)
+12:01:55 v48hyCk3ec: not readable yet (FileNotFoundError)
+12:02:57 v49kb1: ok to r 7.6
+12:02:57 v48hyAk3ec: ok to r 76.2
+12:02:58 v48hyBk3ec: ok to r 76.3
+12:02:58 v48hyCk3ec: ok to r 76.2
+12:03:59 v49kb1: ok to r 7.8
+12:04:00 v48hyAk3ec: ok to r 76.5
+12:04:01 v48hyBk3ec: ok to r 76.5
+12:04:01 v48hyCk3ec: ok to r 76.4
+12:05:03 v49kb1: ok to r 8.1
+12:05:04 v48hyAk3ec: ok to r 76.7
+12:05:04 v48hyBk3ec: ok to r 76.7
+12:05:05 v48hyCk3ec: ok to r 76.7
+12:06:06 v49kb1: ok to r 8.3
+12:06:07 v48hyAk3ec: ok to r 76.9
+12:06:08 v48hyBk3ec: ok to r 76.9
+12:06:09 v48hyCk3ec: ok to r 76.9
+12:07:10 v49kb1: ok to r 8.5
+12:07:10 v48hyAk3ec: ok to r 77.1
+12:07:11 v48hyBk3ec: ok to r 77.1
+12:07:12 v48hyCk3ec: ok to r 77.1
+12:08:13 v49kb1: ok to r 8.7
+12:08:14 v48hyAk3ec: ok to r 77.3
+12:08:15 v48hyBk3ec: ok to r 77.4
+12:08:16 v48hyCk3ec: ok to r 77.3
+12:09:17 v49kb1: ok to r 8.9
+12:09:18 v48hyAk3ec: ok to r 77.6
+12:09:19 v48hyBk3ec: ok to r 77.6
+12:09:20 v48hyCk3ec: ok to r 77.5
+12:10:21 v49kb1: ok to r 9.2
+12:10:22 v48hyAk3ec: ok to r 77.8
+12:10:23 v48hyBk3ec: ok to r 77.8
+12:10:24 v48hyCk3ec: ok to r 77.8
+12:11:25 v49kb1: ok to r 9.4
+12:11:25 v48hyAk3ec: ok to r 78.0
+12:11:26 v48hyBk3ec: ok to r 78.0
+12:11:26 v48hyCk3ec: ok to r 78.0
+12:12:27 v49kb1: ok to r 9.6
+12:12:28 v48hyAk3ec: ok to r 78.3
+12:12:28 v48hyBk3ec: ok to r 78.3
+12:12:29 v48hyCk3ec: ok to r 78.2
+12:13:30 v49kb1: ok to r 9.8
+12:13:30 v48hyAk3ec: ok to r 78.5
+12:13:31 v48hyBk3ec: ok to r 78.5
+12:13:31 v48hyCk3ec: ok to r 78.4
+12:14:32 v49kb1: ok to r 10.0
+12:14:33 v48hyAk3ec: ok to r 78.8
+12:14:33 v48hyBk3ec: ok to r 78.8
+12:14:34 v48hyCk3ec: ok to r 78.7
+12:15:35 v49kb1: ok to r 10.2
+12:15:35 v48hyAk3ec: ok to r 79.0
+12:15:36 v48hyBk3ec: ok to r 79.0
+12:15:36 v48hyCk3ec: ok to r 78.9
+12:16:37 v49kb1: ok to r 10.4
+12:16:38 v48hyAk3ec: ok to r 79.3
+12:16:38 v48hyBk3ec: ok to r 79.3
+12:16:39 v48hyCk3ec: ok to r 79.1
+12:16:39 v48hyAk3ec: ok to r 79.3
+12:17:40 v49kb1: ok to r 10.7
+12:17:41 v48hyAk3ec: ok to r 79.5
+12:17:41 v48hyBk3ec: ok to r 79.5
+12:17:42 v48hyCk3ec: ok to r 79.4
+12:18:43 v49kb1: ok to r 10.9
+12:18:43 v48hyAk3ec: ok to r 79.8
+12:18:44 v48hyBk3ec: ok to r 79.8
+12:18:44 v48hyCk3ec: ok to r 79.6
+12:19:45 v49kb1: ok to r 11.1
+12:19:46 v48hyAk3ec: ok to r 80.0
+12:19:46 v48hyBk3ec: ok to r 80.0
+12:19:47 v48hyCk3ec: ok to r 79.8
+12:20:48 v49kb1: ok to r 11.3
+12:20:48 v48hyAk3ec: ok to r 80.3
+12:20:49 v48hyBk3ec: ok to r 80.3
+12:20:49 v48hyCk3ec: ok to r 80.0
+12:21:50 v49kb1: ok to r 11.5
+12:21:51 v48hyAk3ec: ok to r 80.6
+12:21:51 v48hyBk3ec: ok to r 80.6
+12:21:52 v48hyCk3ec: ok to r 80.3
+12:22:53 v49kb1: ok to r 11.7
+12:22:54 v48hyAk3ec: ok to r 80.8
+12:22:54 v48hyBk3ec: ok to r 80.8
+12:22:55 v48hyCk3ec: ok to r 80.5
+12:23:56 v49kb1: ok to r 12.0
+12:23:56 v48hyAk3ec: ok to r 81.1
+12:23:57 v48hyBk3ec: ok to r 81.1
+12:23:57 v48hyCk3ec: ok to r 80.7
+12:24:58 v49kb1: ok to r 12.2
+12:24:59 v48hyAk3ec: ok to r 81.3
+12:24:59 v48hyBk3ec: ok to r 81.3
+12:25:00 v48hyCk3ec: ok to r 80.9
+12:26:01 v49kb1: ok to r 12.4
+12:26:01 v48hyAk3ec: ok to r 81.6
+12:26:02 v48hyBk3ec: ok to r 81.6
+12:26:02 v48hyCk3ec: ok to r 81.2
+12:27:03 v49kb1: ok to r 12.6
+12:27:04 v48hyAk3ec: ok to r 81.9
+12:27:04 v48hyBk3ec: ok to r 81.8
+12:27:05 v48hyCk3ec: ok to r 81.4
+12:28:06 v49kb1: ok to r 12.8
+12:28:07 v48hyAk3ec: ok to r 82.1
+12:28:07 v48hyBk3ec: ok to r 82.0
+12:28:08 v48hyCk3ec: ok to r 81.6
+12:29:09 v49kb1: ok to r 13.0
+12:29:09 v48hyAk3ec: ok to r 82.3
+12:29:10 v48hyBk3ec: ok to r 82.3
+12:29:10 v48hyCk3ec: ok to r 81.8
+12:30:11 v49kb1: ok to r 13.2
+12:30:12 v48hyAk3ec: ok to r 82.6
+12:30:12 v48hyBk3ec: ok to r 82.5
+12:30:13 v48hyCk3ec: ok to r 82.0
+12:31:14 v49kb1: ok to r 13.5
+12:31:15 v48hyAk3ec: ok to r 82.8
+12:31:15 v48hyBk3ec: ok to r 82.7
+12:31:16 v48hyCk3ec: ok to r 82.3
+12:32:17 v49kb1: ok to r 13.7
+12:32:17 v48hyAk3ec: ok to r 83.0
+12:32:18 v48hyBk3ec: ok to r 82.9
+12:32:18 v48hyCk3ec: ok to r 82.5
+12:33:20 v49kb1: ok to r 13.9
+12:33:20 v48hyAk3ec: ok to r 83.2
+12:33:21 v48hyBk3ec: ok to r 83.2
+12:33:21 v48hyCk3ec: ok to r 82.7
+12:34:23 v49kb1: ok to r 14.1
+12:34:23 v48hyAk3ec: ok to r 83.5
+12:34:24 v48hyBk3ec: ok to r 83.4
+12:34:24 v48hyCk3ec: ok to r 82.9
+12:35:25 v49kb1: ok to r 14.3
+12:35:26 v48hyAk3ec: ok to r 83.7
+12:35:26 v48hyBk3ec: ok to r 83.6
+12:35:27 v48hyCk3ec: ok to r 83.1
+12:36:28 v49kb1: ok to r 14.5
+12:36:29 v48hyAk3ec: ok to r 83.9
+12:36:29 v48hyBk3ec: ok to r 83.8
+12:36:30 v48hyCk3ec: ok to r 83.4
+12:37:31 v49kb1: ok to r 14.8
+12:37:31 v48hyAk3ec: ok to r 84.1
+12:37:32 v48hyBk3ec: ok to r 84.1
+12:37:33 v48hyCk3ec: ok to r 83.6
+12:38:34 v49kb1: ok to r 15.0
+12:38:34 v48hyAk3ec: ok to r 84.4
+12:38:35 v48hyBk3ec: ok to r 84.3
+12:38:35 v48hyCk3ec: ok to r 83.8
+12:39:37 v49kb1: ok to r 15.2
+12:39:37 v48hyBk3ec: ok to r 84.5
+12:39:38 v48hyCk3ec: ok to r 84.0
+12:40:39 v49kb1: ok to r 15.4
+12:40:40 v48hyCk3ec: ok to r 84.2
+12:41:41 v49kb1: ok to r 15.6
+12:41:41 v48hyCk3ec: ok to r 84.4
+12:42:42 v49kb1: ok to r 15.8
+12:43:44 v49kb1: ok to r 16.0
+12:44:45 v49kb1: ok to r 16.2
+12:44:46 v48hyDk3ec: ok to r 76.1
+12:44:46 v48hyEk3ec: ok to r 76.2
+12:45:47 v49kb1: ok to r 16.5
+12:45:48 v48hyDk3ec: ok to r 76.4
+12:45:49 v48hyEk3ec: ok to r 76.4
+12:46:50 v49kb1: ok to r 16.7
+12:46:51 v48hyDk3ec: ok to r 76.6
+12:46:51 v48hyEk3ec: ok to r 76.6
+12:47:53 v49kb1: ok to r 16.9
+12:47:54 v48hyDk3ec: ok to r 76.8
+12:47:55 v48hyEk3ec: ok to r 76.8
+12:48:56 v49kb1: ok to r 17.1
+12:48:57 v48hyDk3ec: ok to r 77.0
+12:48:58 v48hyEk3ec: ok to r 77.0
+12:49:59 v49kb1: ok to r 17.3
+12:50:00 v48hyDk3ec: ok to r 77.2
+12:50:01 v48hyEk3ec: ok to r 77.2
+12:51:02 v49kb1: ok to r 17.5
+12:51:03 v48hyDk3ec: ok to r 77.5
+12:51:04 v48hyEk3ec: ok to r 77.5
+12:51:04 v48hyGk3ec: ok to r -12.0
+12:51:04 v48hyHk3ec: ok to r -12.0
+12:52:06 v49kb1: ok to r 17.8
+12:52:07 v48hyDk3ec: ok to r 77.7
+12:52:08 v48hyEk3ec: ok to r 77.7
+12:52:08 v48hyGk3ec: ok to r 76.1
+12:52:09 v48hyHk3ec: ok to r 76.1
+12:53:11 v49kb1: ok to r 18.0
+12:53:12 v48hyDk3ec: ok to r 77.9
+12:53:13 v48hyEk3ec: ok to r 77.9
+12:53:13 v48hyGk3ec: ok to r 76.3
+12:53:14 v48hyHk3ec: ok to r 76.4
+12:54:16 v49kb1: ok to r 18.2
+12:54:16 v48hyDk3ec: ok to r 78.1
+12:54:17 v48hyEk3ec: ok to r 78.1
+12:54:18 v48hyGk3ec: ok to r 76.6
+12:54:19 v48hyHk3ec: ok to r 76.6
+12:55:20 v49kb1: ok to r 18.4
+12:55:21 v48hyDk3ec: ok to r 78.4
+12:55:21 v48hyEk3ec: ok to r 78.4
+12:55:22 v48hyGk3ec: ok to r 76.8
+12:55:23 v48hyHk3ec: ok to r 76.8
+12:56:25 v49kb1: ok to r 18.6
+12:56:25 v48hyDk3ec: ok to r 78.6
+12:56:26 v48hyEk3ec: ok to r 78.6
+12:56:27 v48hyGk3ec: ok to r 77.0
+12:56:28 v48hyHk3ec: ok to r 77.0
+12:57:29 v49kb1: ok to r 18.9
+12:57:30 v48hyDk3ec: ok to r 78.8
+12:57:31 v48hyEk3ec: ok to r 78.8
+12:57:32 v48hyGk3ec: ok to r 77.2
+12:57:32 v48hyHk3ec: ok to r 77.2
+12:58:34 v49kb1: ok to r 19.1
+12:58:35 v48hyDk3ec: ok to r 79.1
+12:58:35 v48hyEk3ec: ok to r 79.0
+12:58:36 v48hyGk3ec: ok to r 77.4
+12:58:37 v48hyHk3ec: ok to r 77.5
+12:59:39 v49kb1: ok to r 19.3
+12:59:39 v48hyDk3ec: ok to r 79.3
+12:59:40 v48hyEk3ec: ok to r 79.3
+12:59:41 v48hyGk3ec: ok to r 77.6
+12:59:42 v48hyHk3ec: ok to r 77.7
+13:00:43 v49kb1: ok to r 19.5
+13:00:44 v48hyDk3ec: ok to r 79.6
+13:00:44 v48hyEk3ec: ok to r 79.5
+13:00:45 v48hyGk3ec: ok to r 77.9
+13:00:46 v48hyHk3ec: ok to r 77.9
+13:01:48 v49kb1: ok to r 19.8
+13:01:48 v48hyDk3ec: ok to r 79.8
+13:01:49 v48hyEk3ec: ok to r 79.7
+13:01:49 v48hyGk3ec: ok to r 78.1
+13:01:50 v48hyHk3ec: ok to r 78.1
+13:02:51 v49kb1: ok to r 20.0
+13:02:52 v48hyDk3ec: ok to r 80.0
+13:02:52 v48hyEk3ec: ok to r 80.0
+13:02:53 v48hyGk3ec: ok to r 78.3
+13:02:54 v48hyHk3ec: ok to r 78.3
+13:03:55 v49kb1: ok to r 20.2
+13:03:56 v48hyDk3ec: ok to r 80.3
+13:03:56 v48hyEk3ec: ok to r 80.2
+13:03:57 v48hyGk3ec: ok to r 78.5
+13:03:57 v48hyHk3ec: ok to r 78.6
+13:04:59 v49kb1: ok to r 20.4
+13:05:00 v48hyDk3ec: ok to r 80.5
+13:05:00 v48hyEk3ec: ok to r 80.4
+13:05:01 v48hyGk3ec: ok to r 78.8
+13:05:01 v48hyHk3ec: ok to r 78.8
+13:06:03 v49kb1: ok to r 20.6
+13:06:03 v48hyDk3ec: ok to r 80.8
+13:06:04 v48hyEk3ec: ok to r 80.6
+13:06:05 v48hyGk3ec: ok to r 79.0
+13:06:05 v48hyHk3ec: ok to r 79.0
+13:07:07 v49kb1: ok to r 20.8
+13:07:07 v48hyDk3ec: ok to r 81.0
+13:07:08 v48hyEk3ec: ok to r 80.8
+13:07:09 v48hyGk3ec: ok to r 79.2
+13:07:09 v48hyHk3ec: ok to r 79.2
+13:08:11 v49kb1: ok to r 21.1
+13:08:11 v48hyDk3ec: ok to r 81.2
+13:08:12 v48hyEk3ec: ok to r 81.1
+13:08:12 v48hyGk3ec: ok to r 79.4
+13:08:13 v48hyHk3ec: ok to r 79.5
+13:09:14 v49kb1: ok to r 21.3
+13:09:15 v48hyDk3ec: ok to r 81.5
+13:09:16 v48hyEk3ec: ok to r 81.3
+13:09:16 v48hyGk3ec: ok to r 79.6
+13:09:17 v48hyHk3ec: ok to r 79.7
+13:10:18 v49kb1: ok to r 21.5
+13:10:19 v48hyDk3ec: ok to r 81.7
+13:10:20 v48hyEk3ec: ok to r 81.5
+13:10:20 v48hyGk3ec: ok to r 79.9
+13:10:21 v48hyHk3ec: ok to r 80.0
+13:11:22 v49kb1: ok to r 21.7
+13:11:23 v48hyDk3ec: ok to r 82.0
+13:11:24 v48hyEk3ec: ok to r 81.7
+13:11:24 v48hyGk3ec: ok to r 80.1
+13:11:25 v48hyHk3ec: ok to r 80.2
+13:12:26 v49kb1: ok to r 22.0
+13:12:27 v48hyDk3ec: ok to r 82.2
+13:12:27 v48hyEk3ec: ok to r 82.0
+13:12:28 v48hyGk3ec: ok to r 80.3
+13:12:29 v48hyHk3ec: ok to r 80.4
+13:13:30 v49kb1: ok to r 22.2
+13:13:31 v48hyDk3ec: ok to r 82.4
+13:13:31 v48hyEk3ec: ok to r 82.2
+13:13:32 v48hyGk3ec: ok to r 80.5
+13:13:33 v48hyHk3ec: ok to r 80.6
+13:14:34 v49kb1: ok to r 22.4
+13:14:35 v48hyDk3ec: ok to r 82.6
+13:14:36 v48hyEk3ec: ok to r 82.4
+13:14:36 v48hyGk3ec: ok to r 80.7
+13:14:37 v48hyHk3ec: ok to r 80.9
+13:15:38 v49kb1: ok to r 22.6
+13:15:39 v48hyDk3ec: ok to r 82.9
+13:15:40 v48hyEk3ec: ok to r 82.6
+13:15:40 v48hyGk3ec: ok to r 80.9
+13:15:41 v48hyHk3ec: ok to r 81.1
+13:16:42 v49kb1: ok to r 22.8
+13:16:43 v48hyDk3ec: ok to r 83.1
+13:16:43 v48hyEk3ec: ok to r 82.9
+13:16:44 v48hyGk3ec: ok to r 81.2
+13:16:45 v48hyHk3ec: ok to r 81.3
+13:17:46 v49kb1: ok to r 23.0
+13:17:47 v48hyDk3ec: ok to r 83.3
+13:17:48 v48hyEk3ec: ok to r 83.1
+13:17:48 v48hyGk3ec: ok to r 81.4
+13:17:49 v48hyHk3ec: ok to r 81.6
+13:18:51 v49kb1: ok to r 23.3
+13:18:51 v48hyDk3ec: ok to r 83.5
+13:18:52 v48hyEk3ec: ok to r 83.3
+13:18:53 v48hyGk3ec: ok to r 81.6
+13:18:53 v48hyHk3ec: ok to r 81.8
+13:19:54 v49kb1: ok to r 23.5
+13:19:55 v48hyDk3ec: ok to r 83.8
+13:19:56 v48hyEk3ec: ok to r 83.5
+13:19:56 v48hyGk3ec: ok to r 81.8
+13:19:57 v48hyHk3ec: ok to r 82.0
+13:20:58 v49kb1: ok to r 23.7
+13:20:59 v48hyDk3ec: ok to r 84.0
+13:21:00 v48hyEk3ec: ok to r 83.8
+13:21:00 v48hyGk3ec: ok to r 82.0
+13:21:01 v48hyHk3ec: ok to r 82.2
+13:22:03 v49kb1: ok to r 23.9
+13:22:03 v48hyDk3ec: ok to r 84.2
+13:22:04 v48hyEk3ec: ok to r 84.0
+13:22:04 v48hyGk3ec: ok to r 82.3
+13:22:05 v48hyHk3ec: ok to r 82.5
+13:23:07 v49kb1: ok to r 24.2
+13:23:07 v48hyDk3ec: ok to r 84.4
+13:23:08 v48hyEk3ec: ok to r 84.2
+13:23:09 v48hyGk3ec: ok to r 82.5
+13:23:09 v48hyHk3ec: ok to r 82.7
+13:24:11 v49kb1: ok to r 24.4
+13:24:12 v48hyEk3ec: ok to r 84.4
+13:24:12 v48hyGk3ec: ok to r 82.7
+13:24:13 v48hyHk3ec: ok to r 82.9
+13:25:14 v49kb1: ok to r 24.6
+13:25:15 v48hyGk3ec: ok to r 82.9
+13:25:15 v48hyHk3ec: ok to r 83.1
+13:26:17 v49kb1: ok to r 24.8
+13:26:17 v48hyGk3ec: ok to r 83.2
+13:26:18 v48hyHk3ec: ok to r 83.3
+13:27:19 v49kb1: ok to r 25.0
+13:27:20 v48hyGk3ec: ok to r 83.4
+13:27:20 v48hyHk3ec: ok to r 83.6
+13:28:22 v49kb1: ok to r 25.2
+13:28:22 v48hyGk3ec: ok to r 83.6
+13:28:23 v48hyHk3ec: ok to r 83.8
+13:29:24 v49kb1: ok to r 25.4
+13:29:25 v48hyGk3ec: ok to r 83.8
+13:29:25 v48hyHk3ec: ok to r 84.0
+13:30:27 v49kb1: ok to r 25.7
+13:30:27 v48hyGk3ec: ok to r 84.0
+13:30:28 v48hyHk3ec: ok to r 84.2
+13:31:29 v49kb1: ok to r 25.9
+13:31:30 v48hyGk3ec: ok to r 84.2
+13:31:30 v48hyHk3ec: ok to r 84.4
+13:32:31 v49kb1: ok to r 26.1
+13:32:32 v48hyGk3ec: ok to r 84.4
+13:33:33 v49kb1: ok to r 26.3
+13:34:35 v49kb1: ok to r 26.5
+13:35:36 v49kb1: ok to r 26.7
+13:35:37 v48hyIk3ec: ok to r 76.1
+13:35:37 v48hyJk3ec: ok to r 76.1
+13:36:39 v49kb1: ok to r 26.9
+13:36:39 v48hyIk3ec: ok to r 76.3
+13:36:40 v48hyJk3ec: ok to r 76.3
+13:37:42 v49kb1: ok to r 27.2
+13:37:42 v48hyIk3ec: ok to r 76.5
+13:37:43 v48hyJk3ec: ok to r 76.5
+13:38:44 v49kb1: ok to r 27.4
+13:38:45 v48hyIk3ec: ok to r 76.7
+13:38:46 v48hyJk3ec: ok to r 76.8
+13:39:47 v49kb1: ok to r 27.6
+13:39:48 v48hyIk3ec: ok to r 77.0
+13:39:49 v48hyJk3ec: ok to r 77.0
+13:40:50 v49kb1: ok to r 27.8
+13:40:51 v48hyIk3ec: ok to r 77.2
+13:40:52 v48hyJk3ec: ok to r 77.2
+13:41:54 v49kb1: ok to r 28.0
+13:41:55 v48hyIk3ec: ok to r 77.4
+13:41:55 v48hyJk3ec: ok to r 77.4
+13:42:57 v49kb1: ok to r 28.2
+13:42:58 v48hyIk3ec: ok to r 77.6
+13:42:59 v48hyJk3ec: ok to r 77.6
+13:44:00 v49kb1: ok to r 28.4
+13:44:01 v48hyIk3ec: ok to r 77.8
+13:44:02 v48hyJk3ec: ok to r 77.8
+13:45:03 v49kb1: ok to r 28.7
+13:45:04 v48hyIk3ec: ok to r 78.0
+13:45:04 v48hyJk3ec: ok to r 78.0
+13:46:06 v49kb1: ok to r 28.9
+13:46:06 v48hyIk3ec: ok to r 78.3
+13:46:07 v48hyJk3ec: ok to r 78.3
+13:47:08 v49kb1: ok to r 29.1
+13:47:09 v48hyIk3ec: ok to r 78.5
+13:47:09 v48hyJk3ec: ok to r 78.5
+13:48:11 v49kb1: ok to r 29.3
+13:48:11 v48hyIk3ec: ok to r 78.7
+13:48:11 v48hyJk3ec: ok to r 78.7
+13:49:13 v49kb1: ok to r 29.5
+13:49:13 v48hyIk3ec: ok to r 78.9
+13:49:14 v48hyJk3ec: ok to r 78.9
+13:50:15 v49kb1: ok to r 29.7
+13:50:16 v48hyIk3ec: ok to r 79.1
+13:50:16 v48hyJk3ec: ok to r 79.1
+13:51:18 v49kb1: ok to r 29.9
+13:51:18 v48hyIk3ec: ok to r 79.3
+13:51:19 v48hyJk3ec: ok to r 79.4
+13:52:20 v49kb1: ok to r 30.1
+13:52:21 v48hyIk3ec: ok to r 79.6
+13:52:21 v48hyJk3ec: ok to r 79.6
+13:53:23 v49kb1: ok to r 30.4
+13:53:23 v48hyIk3ec: ok to r 79.8
+13:53:24 v48hyJk3ec: ok to r 79.8
+13:54:25 v49kb1: ok to r 30.6
+13:54:26 v48hyIk3ec: ok to r 80.0
+13:54:26 v48hyJk3ec: ok to r 80.0
+13:55:27 v49kb1: ok to r 30.8
+13:55:28 v48hyIk3ec: ok to r 80.2
+13:55:28 v48hyJk3ec: ok to r 80.2
+13:56:30 v49kb1: ok to r 31.0
+13:56:30 v48hyIk3ec: ok to r 80.4
+13:56:31 v48hyJk3ec: ok to r 80.4
+13:57:33 v49kb1: ok to r 31.2
+13:57:33 v48hyIk3ec: ok to r 80.7
+13:57:34 v48hyJk3ec: ok to r 80.7
+13:58:35 v49kb1: ok to r 31.4
+13:58:36 v48hyIk3ec: ok to r 80.9
+13:58:36 v48hyJk3ec: ok to r 80.9
+13:59:38 v49kb1: ok to r 31.6
+13:59:38 v48hyIk3ec: ok to r 81.1
+13:59:39 v48hyJk3ec: ok to r 81.1
+14:00:40 v49kb1: ok to r 31.9
+14:00:41 v48hyIk3ec: ok to r 81.3
+14:00:41 v48hyJk3ec: ok to r 81.3
+14:01:43 v49kb1: ok to r 32.1
+14:01:43 v48hyIk3ec: ok to r 81.5
+14:01:44 v48hyJk3ec: ok to r 81.6
+14:02:45 v49kb1: ok to r 32.3
+14:02:46 v48hyIk3ec: ok to r 81.8
+14:02:46 v48hyJk3ec: ok to r 81.8
+14:03:48 v49kb1: ok to r 32.5
+14:03:48 v48hyIk3ec: ok to r 82.0
+14:03:49 v48hyJk3ec: ok to r 82.0
+14:04:51 v49kb1: ok to r 32.7
+14:04:51 v48hyIk3ec: ok to r 82.2
+14:04:52 v48hyJk3ec: ok to r 82.2
+14:05:54 v49kb1: ok to r 32.9
+14:05:54 v48hyIk3ec: ok to r 82.4
+14:05:55 v48hyJk3ec: ok to r 82.4
+14:06:56 v49kb1: ok to r 33.1
+14:06:57 v48hyIk3ec: ok to r 82.6
+14:06:57 v48hyJk3ec: ok to r 82.6
+14:07:59 v49kb1: ok to r 33.3
+14:08:00 v48hyIk3ec: ok to r 82.8
+14:08:00 v48hyJk3ec: ok to r 82.8
+14:09:02 v49kb1: ok to r 33.6
+14:09:02 v48hyIk3ec: ok to r 83.1
+14:09:03 v48hyJk3ec: ok to r 83.1
+14:10:05 v49kb1: ok to r 33.8
+14:10:05 v48hyIk3ec: ok to r 83.3
+14:10:06 v48hyJk3ec: ok to r 83.3
+14:11:07 v49kb1: ok to r 34.0
+14:11:08 v48hyIk3ec: ok to r 83.5
+14:11:09 v48hyJk3ec: ok to r 83.5
+14:12:10 v49kb1: ok to r 34.2
+14:12:11 v48hyIk3ec: ok to r 83.7
+14:12:11 v48hyJk3ec: ok to r 83.7
+14:13:13 v49kb1: ok to r 34.4
+14:13:14 v48hyIk3ec: ok to r 83.9
+14:13:14 v48hyJk3ec: ok to r 83.9
+14:14:16 v49kb1: ok to r 34.6
+14:14:17 v48hyIk3ec: ok to r 84.2
+14:14:17 v48hyJk3ec: ok to r 84.1
+14:15:19 v49kb1: ok to r 34.8
+14:15:19 v48hyIk3ec: ok to r 84.4
+14:15:20 v48hyJk3ec: ok to r 84.4
+14:16:21 v49kb1: ok to r 35.1
+14:17:23 v49kb1: ok to r 35.3
+14:18:24 v49kb1: ok to r 35.5
+14:19:25 v49kb1: ok to r 35.7
+14:20:27 v49kb1: ok to r 35.9
+14:21:28 v49kb1: ok to r 36.1
+14:22:29 v49kb1: ok to r 36.3
+14:23:30 v49kb1: ok to r 36.5
+14:24:31 v49kb1: ok to r 36.7
+14:25:33 v49kb1: ok to r 36.9
+14:26:34 v49kb1: ok to r 37.1
+14:27:35 v49kb1: ok to r 37.3
+14:28:37 v49kb1: ok to r 37.6
+14:29:38 v49kb1: ok to r 37.8
+14:30:39 v49kb1: ok to r 38.0
+14:31:41 v49kb1: ok to r 38.2
+14:32:42 v49kb1: ok to r 38.4
+14:33:44 v49kb1: ok to r 38.6
+14:34:45 v49kb1: ok to r 38.8
+14:35:47 v49kb1: ok to r 39.0
+14:36:48 v49kb1: ok to r 39.2
+14:37:49 v49kb1: ok to r 39.4
+14:38:51 v49kb1: ok to r 39.6
+14:39:52 v49kb1: ok to r 39.9
+14:40:53 v49kb1: ok to r 40.1
+14:41:55 v49kb1: ok to r 40.3
+14:42:56 v49kb1: ok to r 40.5
+14:43:57 v49kb1: ok to r 40.7
+14:44:59 v49kb1: ok to r 40.9
+14:46:00 v49kb1: ok to r 41.1
+14:47:01 v49kb1: ok to r 41.3
+14:48:02 v49kb1: ok to r 41.5
+14:49:03 v49kb1: ok to r 41.7
+14:50:05 v49kb1: ok to r 42.0
+14:51:06 v49kb1: ok to r 42.2
+14:52:07 v49kb1: ok to r 42.4
+14:53:09 v49kb1: ok to r 42.6
+14:54:10 v49kb1: ok to r 42.8
+14:55:12 v49kb1: ok to r 43.0
+14:56:13 v49kb1: ok to r 43.2
+14:57:14 v49kb1: ok to r 43.4
+14:58:16 v49kb1: ok to r 43.6
+14:59:17 v49kb1: ok to r 43.8
+15:00:19 v49kb1: ok to r 44.0
+15:01:20 v49kb1: ok to r 44.2
+15:02:21 v49kb1: ok to r 44.4
+15:03:23 v49kb1: ok to r 44.7
+15:04:24 v49kb1: ok to r 44.9
+15:05:25 v49kb1: ok to r 45.1
+15:06:27 v49kb1: ok to r 45.3
+15:07:28 v49kb1: ok to r 45.5
+15:08:30 v49kb1: ok to r 45.7
+15:09:31 v49kb1: ok to r 45.9
+15:10:33 v49kb1: ok to r 46.1
+15:11:34 v49kb1: ok to r 46.3
+15:12:36 v49kb1: ok to r 46.5
+15:13:37 v49kb1: ok to r 46.8
+15:14:39 v49kb1: ok to r 46.9
+15:15:40 v49kb1: ok to r 47.2
+15:16:41 v49kb1: ok to r 47.4
+15:17:43 v49kb1: ok to r 47.6
+15:18:44 v49kb1: ok to r 47.8
+15:19:45 v49kb1: ok to r 48.0
+15:20:47 v49kb1: ok to r 48.2
+15:21:48 v49kb1: ok to r 48.4
+15:22:49 v49kb1: ok to r 48.6
+15:23:51 v49kb1: ok to r 48.8
+15:24:52 v49kb1: ok to r 49.0
+15:25:54 v49kb1: ok to r 49.2
+15:26:55 v49kb1: ok to r 49.5
+15:27:57 v49kb1: ok to r 49.7
+15:28:58 v49kb1: ok to r 49.9
+15:30:00 v49kb1: ok to r 50.1
+15:31:01 v49kb1: ok to r 50.3
+15:32:03 v49kb1: ok to r 50.5
+15:33:04 v49kb1: ok to r 50.7
+15:34:06 v49kb1: ok to r 50.9
+15:35:07 v49kb1: ok to r 51.1
+15:36:08 v49kb1: ok to r 51.3
+15:37:10 v49kb1: ok to r 51.5
+15:38:12 v49kb1: ok to r 51.7
+15:39:13 v49kb1: ok to r 52.0
+15:40:15 v49kb1: ok to r 52.2
+15:41:16 v49kb1: ok to r 52.4
+15:42:18 v49kb1: ok to r 52.6
+15:43:19 v49kb1: ok to r 52.8
+15:44:21 v49kb1: ok to r 53.0
+15:45:22 v49kb1: ok to r 53.2
+15:46:24 v49kb1: ok to r 53.4
+15:47:25 v49kb1: ok to r 53.6
+15:48:27 v49kb1: ok to r 53.8
+15:49:28 v49kb1: ok to r 54.0
+15:50:29 v49kb1: ok to r 54.2
+15:51:31 v49kb1: ok to r 54.4
+15:52:32 v49kb1: ok to r 54.7
+15:53:34 v49kb1: ok to r 54.9
+16:10:41 v49kgb: ok to r -12.0
+16:11:42 v49kgb: ok to r 55.1
+16:12:43 v49kgb: ok to r 55.4
+16:13:44 v49kgb: ok to r 55.6
+16:14:46 v49kgb: ok to r 55.8
+16:15:47 v49kgb: ok to r 56.0
+16:16:48 v49kgb: ok to r 56.2
+16:17:49 v49kgb: ok to r 56.4
+16:18:51 v49kgb: ok to r 56.6
+16:19:52 v49kgb: ok to r 56.8
+16:20:53 v49kgb: ok to r 57.0
+16:21:54 v49kgb: ok to r 57.2
+16:22:55 v49kgb: ok to r 57.4 (Granada r 57.34)
+16:23:55 v49kgb: ok to r 57.7 (Granada r 57.34)
+16:24:56 v49kgb: ok to r 57.9 (Granada r 57.34)
+16:25:57 v49kgb: ok to r 58.1 (Granada r 57.34)
+16:26:58 v49kgb: ok to r 58.3 (Granada r 57.34)
+16:27:59 v49kgb: ok to r 58.5 (Granada r 57.34)
+16:29:00 v49kgb: ok to r 58.7 (Granada r 57.34)
+16:30:01 v49kgb: ok to r 58.9 (Granada r 57.34)
+16:31:02 v49kgb: ok to r 59.1 (Granada r 57.34)
+16:32:03 v49kgb: ok to r 59.3 (Granada r 57.34)
+16:33:04 v49kgb: ok to r 59.5 (Granada r 57.34)
+16:34:05 v49kgb: ok to r 59.7 (Granada r 57.34)
+16:35:06 v49kgb: ok to r 59.9 (Granada r 57.34)
+16:36:07 v49kgb: ok to r 60.2 (Granada r 57.34)
+16:37:08 v49kgb: ok to r 60.4 (Granada r 57.34)
+16:38:09 v49kgb: ok to r 60.6 (Granada r 57.34)
+16:39:10 v49kgb: ok to r 60.8 (Granada r 57.34)
+16:40:11 v49kgb: ok to r 61.0 (Granada r 57.34)
+16:41:12 v49kgb: ok to r 61.2 (Granada r 57.34)
+16:42:13 v49kgb: ok to r 61.4 (Granada r 57.34)
+16:43:14 v49kgb: ok to r 61.6 (Granada r 57.34)
+16:44:15 v49kgb: ok to r 61.8 (Granada r 57.34)
+16:45:16 v49kgb: ok to r 62.0 (Granada r 57.34)
+16:46:17 v49kgb: ok to r 62.2 (Granada r 57.34)
+16:47:17 v49kgb: ok to r 62.5 (Granada r 57.34)
+16:48:18 v49kgb: ok to r 62.7 (Granada r 57.34)
+16:49:19 v49kgb: ok to r 62.9 (Granada r 57.34)
+16:50:20 v49kgb: ok to r 63.1 (Granada r 57.34)
+16:51:21 v49kgb: ok to r 63.3 (Granada r 57.34)
+16:52:22 v49kgb: ok to r 63.5 (Granada r 57.34)
+16:53:23 v49kgb: ok to r 63.7 (Granada r 57.34)
+16:54:24 v49kgb: ok to r 63.9 (Granada r 57.34)
+16:55:25 v49kgb: ok to r 64.1 (Granada r 57.34)
+16:56:26 v49kgb: ok to r 64.3 (Granada r 57.34)
+16:57:27 v49kgb: ok to r 64.5 (Granada r 57.34)
+16:58:27 v49kgb: ok to r 64.7 (Granada r 57.34)
+16:59:28 v49kgb: ok to r 65.0 (Granada r 57.34)
+17:00:29 v49kgb: ok to r 65.2 (Granada r 57.34)
+17:01:30 v49kgb: ok to r 65.4 (Granada r 57.34)
+17:02:31 v49kgb: ok to r 65.6 (Granada r 57.34)
+17:03:32 v49kgb: ok to r 65.8 (Granada r 57.34)
+17:04:33 v49kgb: ok to r 66.0 (Granada r 57.34)
+17:05:34 v49kgb: ok to r 66.2 (Granada r 57.34)
+17:06:35 v49kgb: ok to r 66.4 (Granada r 57.34)
+17:07:36 v49kgb: ok to r 66.6 (Granada r 57.34)
+17:08:37 v49kgb: ok to r 66.8 (Granada r 57.34)
+17:09:38 v49kgb: ok to r 67.0 (Granada r 57.34)
+17:10:38 v49kgb: ok to r 67.3 (Granada r 57.34)
+17:11:40 v49kgb: ok to r 67.5 (Granada r 57.34)
+17:12:40 v49kgb: ok to r 67.7 (Granada r 57.34)
+17:13:41 v49kgb: ok to r 67.9 (Granada r 57.34)
+17:14:42 v49kgb: ok to r 68.1 (Granada r 57.34)
+17:15:44 v49kgb: ok to r 68.3 (Granada r 57.34)
+17:16:45 v49kgb: ok to r 68.5 (Granada r 57.34)
+17:17:46 v49kgb: ok to r 68.7 (Granada r 57.34)
+17:18:47 v49kgb: ok to r 68.9 (Granada r 57.34)
+17:19:48 v49kgb: ok to r 69.2 (Granada r 57.34)
+17:20:49 v49kgb: ok to r 69.4 (Granada r 57.34)
+17:21:50 v49kgb: ok to r 69.6 (Granada r 57.34)
+17:22:51 v49kgb: ok to r 69.8 (Granada r 57.34)
+17:23:52 v49kgb: ok to r 70.0 (Granada r 57.34)
+17:24:53 v49kgb: ok to r 70.2 (Granada r 57.34)
+17:25:54 v49kgb: ok to r 70.4 (Granada r 57.34)
+17:26:55 v49kgb: ok to r 70.6 (Granada r 57.34)
+17:27:56 v49kgb: ok to r 70.8 (Granada r 57.34)
+17:28:57 v49kgb: ok to r 71.0 (Granada r 57.34)
+17:29:58 v49kgb: ok to r 71.2 (Granada r 57.34)
+17:30:59 v49kgb: ok to r 71.4 (Granada r 57.34)
+17:32:00 v49kgb: ok to r 71.7 (Granada r 57.34)
+17:33:01 v49kgb: ok to r 71.9 (Granada r 57.34)
+17:34:02 v49kgb: ok to r 72.1 (Granada r 57.34)
+17:35:03 v49kgb: ok to r 72.3 (Granada r 57.34)
+17:36:05 v49kgb: ok to r 72.5 (Granada r 57.34)
+17:37:06 v49kgb: ok to r 72.7 (Granada r 57.34)
+17:38:07 v49kgb: ok to r 72.9 (Granada r 57.34)
+17:39:08 v49kgb: ok to r 73.1 (Granada r 57.34)
+17:40:09 v49kgb: ok to r 73.3 (Granada r 57.34)
+17:41:10 v49kgb: ok to r 73.5 (Granada r 57.34)
+17:42:11 v49kgb: ok to r 73.8 (Granada r 57.34)
+17:43:12 v49kgb: ok to r 74.0 (Granada r 57.34)
+17:44:13 v49kgb: ok to r 74.2 (Granada r 57.34)
+17:45:14 v49kgb: ok to r 74.4 (Granada r 57.34)
+17:46:15 v49kgb: ok to r 74.6 (Granada r 57.34)
+17:47:16 v49kgb: ok to r 74.8 (Granada r 57.34)
+17:48:17 v49kgb: ok to r 75.0 (Granada r 57.34)
+17:49:18 v49kgb: ok to r 75.2 (Granada r 57.34)
+17:50:19 v49kgb: ok to r 75.4 (Granada r 57.34)
+17:51:20 v49kgb: ok to r 75.6 (Granada r 57.34)
+17:52:21 v49kgb: ok to r 75.8 (Granada r 57.34)
+17:53:22 v49kgb: ok to r 76.0 (Granada r 57.34)
+17:54:23 v49csAk3ec: not readable yet (FileNotFoundError)
+17:54:23 v49hyIk3ec: not readable yet (FileNotFoundError)
+17:54:23 v49hyJk3ec: not readable yet (FileNotFoundError)
+17:55:24 v49csAk3ec: ok to r 76.3
+17:55:24 v49hyIk3ec: ok to r 76.4
+17:55:25 v49hyJk3ec: ok to r 76.3
+17:56:26 v49csAk3ec: ok to r 76.5
+17:56:27 v49hyIk3ec: ok to r 76.6
+17:56:27 v49hyJk3ec: ok to r 76.5
+17:57:28 v49csAk3ec: ok to r 76.8
+17:57:29 v49hyIk3ec: ok to r 76.8
+17:57:30 v49hyJk3ec: ok to r 76.8
+17:58:31 v49csAk3ec: ok to r 77.0
+17:58:32 v49hyIk3ec: ok to r 77.0
+17:58:33 v49hyJk3ec: ok to r 77.0
+17:59:35 v49csAk3ec: ok to r 77.2
+17:59:36 v49hyIk3ec: ok to r 77.2
+17:59:36 v49hyJk3ec: ok to r 77.2
+18:00:38 v49csAk3ec: ok to r 77.4
+18:00:38 v49hyIk3ec: ok to r 77.5
+18:00:39 v49hyJk3ec: ok to r 77.4
+18:01:41 v49csAk3ec: ok to r 77.6
+18:01:41 v49hyIk3ec: ok to r 77.7
+18:01:42 v49hyJk3ec: ok to r 77.6
+18:02:43 v49csAk3ec: ok to r 77.9
+18:02:44 v49hyIk3ec: ok to r 77.9
+18:02:45 v49hyJk3ec: ok to r 77.8
+18:03:46 v49csAk3ec: ok to r 78.1
+18:03:46 v49hyIk3ec: ok to r 78.1
+18:03:47 v49hyJk3ec: ok to r 78.1
+18:04:48 v49csAk3ec: ok to r 78.3
+18:04:48 v49hyIk3ec: ok to r 78.4
+18:04:48 v49hyJk3ec: ok to r 78.3
+18:05:49 v49csAk3ec: ok to r 78.5
+18:05:50 v49hyIk3ec: ok to r 78.6
+18:05:50 v49hyJk3ec: ok to r 78.5
+18:06:51 v49csAk3ec: ok to r 78.7
+18:06:52 v49hyIk3ec: ok to r 78.8
+18:06:52 v49hyJk3ec: ok to r 78.7
+18:07:53 v49csAk3ec: ok to r 78.9
+18:07:54 v49hyIk3ec: ok to r 79.1
+18:07:54 v49hyJk3ec: ok to r 79.0
+18:08:55 v49csAk3ec: ok to r 79.2
+18:08:56 v49hyIk3ec: ok to r 79.3
+18:08:56 v49hyJk3ec: ok to r 79.2
+18:09:57 v49csAk3ec: ok to r 79.4
+18:09:58 v49hyIk3ec: ok to r 79.6
+18:09:58 v49hyJk3ec: ok to r 79.5
+18:10:59 v49csAk3ec: ok to r 79.6
+18:11:00 v49hyIk3ec: ok to r 79.8
+18:11:00 v49hyJk3ec: ok to r 79.7
+18:12:01 v49csAk3ec: ok to r 79.9
+18:12:01 v49hyIk3ec: ok to r 80.0
+18:12:02 v49hyJk3ec: ok to r 79.9
+18:13:03 v49csAk3ec: ok to r 80.1
+18:13:03 v49hyIk3ec: ok to r 80.3
+18:13:04 v49hyJk3ec: ok to r 80.2
+18:14:05 v49csAk3ec: ok to r 80.4
+18:14:05 v49hyIk3ec: ok to r 80.5
+18:14:06 v49hyJk3ec: ok to r 80.4
+18:15:07 v49csAk3ec: ok to r 80.7
+18:15:07 v49hyIk3ec: ok to r 80.8
+18:15:08 v49hyJk3ec: ok to r 80.6
+18:16:09 v49csAk3ec: ok to r 80.9
+18:16:09 v49hyIk3ec: ok to r 81.0
+18:16:10 v49hyJk3ec: ok to r 80.9
+18:17:11 v49csAk3ec: ok to r 81.1
+18:17:12 v49hyIk3ec: ok to r 81.2
+18:17:12 v49hyJk3ec: ok to r 81.1
+18:18:13 v49csAk3ec: ok to r 81.4
+18:18:14 v49hyIk3ec: ok to r 81.4
+18:18:14 v49hyJk3ec: ok to r 81.3
+18:19:15 v49csAk3ec: ok to r 81.6
+18:19:15 v49hyIk3ec: ok to r 81.6
+18:19:16 v49hyJk3ec: ok to r 81.6
+18:20:17 v49csAk3ec: ok to r 81.8
+18:20:17 v49hyIk3ec: ok to r 81.9
+18:20:18 v49hyJk3ec: ok to r 81.8
+18:21:19 v49csAk3ec: ok to r 82.1
+18:21:19 v49hyIk3ec: ok to r 82.1
+18:21:20 v49hyJk3ec: ok to r 82.0
+18:22:21 v49csAk3ec: ok to r 82.3
+18:22:21 v49hyIk3ec: ok to r 82.3
+18:22:22 v49hyJk3ec: ok to r 82.3
+18:23:23 v49csAk3ec: ok to r 82.5
+18:23:23 v49hyIk3ec: ok to r 82.5
+18:23:24 v49hyJk3ec: ok to r 82.5
+18:24:25 v49csAk3ec: ok to r 82.8
+18:24:25 v49hyIk3ec: ok to r 82.7
+18:24:26 v49hyJk3ec: ok to r 82.7
+18:25:27 v49csAk3ec: ok to r 83.0
+18:25:28 v49hyIk3ec: ok to r 83.0
+18:25:28 v49hyJk3ec: ok to r 82.9
+18:26:29 v49csAk3ec: ok to r 83.2
+18:26:30 v49hyIk3ec: ok to r 83.2
+18:26:30 v49hyJk3ec: ok to r 83.1
+18:27:31 v49csAk3ec: ok to r 83.4
+18:27:32 v49hyIk3ec: ok to r 83.4
+18:27:32 v49hyJk3ec: ok to r 83.3
+18:28:33 v49csAk3ec: ok to r 83.6
+18:28:34 v49hyIk3ec: ok to r 83.6
+18:28:34 v49hyJk3ec: ok to r 83.6
+18:29:35 v49csAk3ec: ok to r 83.8
+18:29:36 v49hyIk3ec: ok to r 83.8
+18:29:36 v49hyJk3ec: ok to r 83.8
+18:30:37 v49csAk3ec: ok to r 84.0
+18:30:38 v49hyIk3ec: ok to r 84.0
+18:30:39 v49hyJk3ec: ok to r 84.0
+18:31:40 v49csAk3ec: ok to r 84.2
+18:31:40 v49hyIk3ec: ok to r 84.3
+18:31:41 v49hyJk3ec: ok to r 84.2
+18:32:42 v49csAk3ec: ok to r 84.4
+18:32:42 v49hyIk3ec: ok to r 84.5
+18:32:43 v49hyJk3ec: ok to r 84.4
+18:35:45 v49hyKk3ec: not readable yet (FileNotFoundError)
+18:35:45 v49hyLk3ec: not readable yet (FileNotFoundError)
+18:35:45 v49hyMk3ec: not readable yet (FileNotFoundError)
+18:36:46 v49hyKk3ec: ok to r 76.2
+18:36:46 v49hyLk3ec: ok to r 76.3
+18:36:47 v49hyMk3ec: ok to r 76.2
+18:37:48 v49hyKk3ec: ok to r 76.4
+18:37:49 v49hyLk3ec: ok to r 76.5
+18:37:49 v49hyMk3ec: ok to r 76.5
+18:38:50 v49hyKk3ec: ok to r 76.7
+18:38:51 v49hyLk3ec: ok to r 76.7
+18:38:52 v49hyMk3ec: ok to r 76.7
+18:39:53 v49hyKk3ec: ok to r 76.9
+18:39:54 v49hyLk3ec: ok to r 76.9
+18:39:55 v49hyMk3ec: ok to r 76.9
+18:40:56 v49hyKk3ec: ok to r 77.1
+18:40:57 v49hyLk3ec: ok to r 77.1
+18:40:58 v49hyMk3ec: ok to r 77.1
+18:41:59 v49hyKk3ec: ok to r 77.3
+18:42:00 v49hyLk3ec: ok to r 77.3
+18:42:01 v49hyMk3ec: ok to r 77.3
+18:43:02 v49hyKk3ec: ok to r 77.5
+18:43:03 v49hyLk3ec: ok to r 77.6
+18:43:04 v49hyMk3ec: ok to r 77.5
+18:44:05 v49hyKk3ec: ok to r 77.7
+18:44:06 v49hyLk3ec: ok to r 77.8
+18:44:07 v49hyMk3ec: ok to r 77.8
+18:45:08 v49hyKk3ec: ok to r 78.0
+18:45:09 v49hyLk3ec: ok to r 78.0
+18:45:10 v49hyMk3ec: ok to r 78.0
+18:46:11 v49hyKk3ec: ok to r 78.2
+18:46:11 v49hyLk3ec: ok to r 78.2
+18:46:12 v49hyMk3ec: ok to r 78.2
+18:47:13 v49hyKk3ec: ok to r 78.4
+18:47:13 v49hyLk3ec: ok to r 78.4
+18:47:13 v49hyMk3ec: ok to r 78.4
+18:48:15 v49hyKk3ec: ok to r 78.6
+18:48:15 v49hyLk3ec: ok to r 78.7
+18:48:16 v49hyMk3ec: ok to r 78.6
+18:49:17 v49hyKk3ec: ok to r 78.8
+18:49:17 v49hyLk3ec: ok to r 78.9
+18:49:17 v49hyMk3ec: ok to r 78.8
+18:50:18 v49hyKk3ec: ok to r 79.0
+18:50:18 v49hyLk3ec: ok to r 79.1
+18:50:19 v49hyMk3ec: ok to r 79.0
+18:51:20 v49hyKk3ec: ok to r 79.2
+18:51:20 v49hyLk3ec: ok to r 79.3
+18:51:21 v49hyMk3ec: ok to r 79.2
+18:52:22 v49hyKk3ec: ok to r 79.5
+18:52:22 v49hyLk3ec: ok to r 79.5
+18:52:23 v49hyMk3ec: ok to r 79.5
+18:53:24 v49hyKk3ec: ok to r 79.7
+18:53:24 v49hyLk3ec: ok to r 79.7
+18:53:25 v49hyMk3ec: ok to r 79.7
+18:54:26 v49hyKk3ec: ok to r 79.9
+18:54:26 v49hyLk3ec: ok to r 80.0
+18:54:27 v49hyMk3ec: ok to r 79.9
+18:55:28 v49hyKk3ec: ok to r 80.1
+18:55:28 v49hyLk3ec: ok to r 80.2
+18:55:29 v49hyMk3ec: ok to r 80.1
+18:56:30 v49hyKk3ec: ok to r 80.3
+18:56:30 v49hyLk3ec: ok to r 80.4
+18:56:31 v49hyMk3ec: ok to r 80.3
+18:57:32 v49hyKk3ec: ok to r 80.5
+18:57:32 v49hyLk3ec: ok to r 80.6
+18:57:32 v49hyMk3ec: ok to r 80.5
+18:58:33 v49hyKk3ec: ok to r 80.7
+18:58:34 v49hyLk3ec: ok to r 80.8
+18:58:34 v49hyMk3ec: ok to r 80.7
+18:59:35 v49hyKk3ec: ok to r 80.9
+18:59:36 v49hyLk3ec: ok to r 81.0
+18:59:36 v49hyMk3ec: ok to r 80.9
+19:00:37 v49hyKk3ec: ok to r 81.2
+19:00:38 v49hyLk3ec: ok to r 81.3
+19:00:38 v49hyMk3ec: ok to r 81.2
+19:01:39 v49hyKk3ec: ok to r 81.4
+19:01:40 v49hyLk3ec: ok to r 81.5
+19:01:40 v49hyMk3ec: ok to r 81.4
+19:02:41 v49hyKk3ec: ok to r 81.6
+19:02:42 v49hyLk3ec: ok to r 81.7
+19:02:42 v49hyMk3ec: ok to r 81.6
+19:03:43 v49hyKk3ec: ok to r 81.8
+19:03:44 v49hyLk3ec: ok to r 81.9
+19:03:44 v49hyMk3ec: ok to r 81.8
+19:04:45 v49hyKk3ec: ok to r 82.0
+19:04:46 v49hyLk3ec: ok to r 82.2
+19:04:46 v49hyMk3ec: ok to r 82.0
+19:05:47 v49hyKk3ec: ok to r 82.3
+19:05:48 v49hyLk3ec: ok to r 82.4
+19:05:48 v49hyMk3ec: ok to r 82.2
+19:06:49 v49hyKk3ec: ok to r 82.5
+19:06:50 v49hyLk3ec: ok to r 82.6
+19:06:50 v49hyMk3ec: ok to r 82.4
+19:07:51 v49hyKk3ec: ok to r 82.7
+19:07:52 v49hyLk3ec: ok to r 82.8
+19:07:52 v49hyMk3ec: ok to r 82.6
+19:08:53 v49hyKk3ec: ok to r 82.9
+19:08:54 v49hyLk3ec: ok to r 83.0
+19:08:55 v49hyMk3ec: ok to r 82.8
+19:09:56 v49hyKk3ec: ok to r 83.1
+19:09:56 v49hyLk3ec: ok to r 83.2
+19:09:57 v49hyMk3ec: ok to r 83.1
+19:10:58 v49hyKk3ec: ok to r 83.3
+19:10:59 v49hyLk3ec: ok to r 83.5
+19:10:59 v49hyMk3ec: ok to r 83.3
+19:12:00 v49hyKk3ec: ok to r 83.5
+19:12:01 v49hyLk3ec: ok to r 83.7
+19:12:01 v49hyMk3ec: ok to r 83.5
+19:13:02 v49hyKk3ec: ok to r 83.8
+19:13:03 v49hyLk3ec: ok to r 83.9
+19:13:04 v49hyMk3ec: ok to r 83.7
+19:14:05 v49hyKk3ec: ok to r 84.0
+19:14:05 v49hyLk3ec: ok to r 84.1
+19:14:06 v49hyMk3ec: ok to r 83.9
+19:15:07 v49hyKk3ec: ok to r 84.2
+19:15:07 v49hyLk3ec: ok to r 84.3
+19:15:08 v49hyMk3ec: ok to r 84.1
+19:16:09 v49hyKk3ec: ok to r 84.4
+19:16:09 v49hyMk3ec: ok to r 84.4
+19:19:11 v49hyNk3ec: not readable yet (FileNotFoundError)
+19:19:11 v49hyOk3ec: not readable yet (FileNotFoundError)
+19:19:11 v49hyPk3ec: not readable yet (FileNotFoundError)
+19:20:12 v49hyNk3ec: ok to r 76.2
+19:20:12 v49hyOk3ec: ok to r 76.2
+19:20:13 v49hyPk3ec: ok to r 76.2
+19:21:14 v49hyNk3ec: ok to r 76.4
+19:21:14 v49hyOk3ec: ok to r 76.4
+19:21:15 v49hyPk3ec: ok to r 76.4
+19:22:16 v49hyNk3ec: ok to r 76.6
+19:22:17 v49hyOk3ec: ok to r 76.7
+19:22:18 v49hyPk3ec: ok to r 76.6
+19:23:19 v49hyNk3ec: ok to r 76.8
+19:23:20 v49hyOk3ec: ok to r 76.9
+19:23:21 v49hyPk3ec: ok to r 76.9
+19:24:22 v49hyNk3ec: ok to r 77.1
+19:24:23 v49hyOk3ec: ok to r 77.1
+19:24:24 v49hyPk3ec: ok to r 77.1
+19:25:25 v49hyNk3ec: ok to r 77.3
+19:25:26 v49hyOk3ec: ok to r 77.3
+19:25:27 v49hyPk3ec: ok to r 77.3
+19:26:28 v49hyNk3ec: ok to r 77.5
+19:26:29 v49hyOk3ec: ok to r 77.5
+19:26:29 v49hyPk3ec: ok to r 77.5
+19:27:31 v49hyNk3ec: ok to r 77.7
+19:27:32 v49hyOk3ec: ok to r 77.7
+19:27:33 v49hyPk3ec: ok to r 77.7
+19:28:34 v49hyNk3ec: ok to r 77.9
+19:28:35 v49hyOk3ec: ok to r 78.0
+19:28:36 v49hyPk3ec: ok to r 78.0
+19:29:37 v49hyNk3ec: ok to r 78.2
+19:29:37 v49hyOk3ec: ok to r 78.2
+19:29:38 v49hyPk3ec: ok to r 78.2
+19:30:39 v49hyNk3ec: ok to r 78.4
+19:30:39 v49hyOk3ec: ok to r 78.4
+19:30:39 v49hyPk3ec: ok to r 78.4
+19:31:40 v49hyNk3ec: ok to r 78.6
+19:31:41 v49hyOk3ec: ok to r 78.6
+19:31:41 v49hyPk3ec: ok to r 78.6
+19:32:42 v49hyNk3ec: ok to r 78.8
+19:32:43 v49hyOk3ec: ok to r 78.8
+19:32:43 v49hyPk3ec: ok to r 78.8
+19:33:44 v49hyNk3ec: ok to r 79.0
+19:33:45 v49hyOk3ec: ok to r 79.1
+19:33:45 v49hyPk3ec: ok to r 79.0
+19:34:46 v49hyNk3ec: ok to r 79.3
+19:34:46 v49hyOk3ec: ok to r 79.3
+19:34:47 v49hyPk3ec: ok to r 79.3
+19:35:48 v49hyNk3ec: ok to r 79.5
+19:35:48 v49hyOk3ec: ok to r 79.5
+19:35:49 v49hyPk3ec: ok to r 79.5
+19:36:50 v49hyNk3ec: ok to r 79.7
+19:36:50 v49hyOk3ec: ok to r 79.8
+19:36:51 v49hyPk3ec: ok to r 79.7
+19:37:52 v49hyNk3ec: ok to r 80.0
+19:37:52 v49hyOk3ec: ok to r 80.0
+19:37:53 v49hyPk3ec: ok to r 79.9
+19:38:54 v49hyNk3ec: ok to r 80.2
+19:38:54 v49hyOk3ec: ok to r 80.2
+19:38:55 v49hyPk3ec: ok to r 80.1
+19:39:56 v49hyNk3ec: ok to r 80.4
+19:39:56 v49hyOk3ec: ok to r 80.4
+19:39:57 v49hyPk3ec: ok to r 80.4
+19:40:58 v49hyNk3ec: ok to r 80.6
+19:40:58 v49hyOk3ec: ok to r 80.6
+19:40:59 v49hyPk3ec: ok to r 80.6
+19:42:00 v49hyNk3ec: ok to r 80.8
+19:42:00 v49hyOk3ec: ok to r 80.9
+19:42:01 v49hyPk3ec: ok to r 80.8
+19:43:01 v49hyNk3ec: ok to r 81.1
+19:43:02 v49hyOk3ec: ok to r 81.1
+19:43:02 v49hyPk3ec: ok to r 81.0
+19:44:03 v49hyNk3ec: ok to r 81.3
+19:44:04 v49hyOk3ec: ok to r 81.3
+19:44:04 v49hyPk3ec: ok to r 81.2
+19:45:05 v49hyNk3ec: ok to r 81.5
+19:45:06 v49hyOk3ec: ok to r 81.5
+19:45:07 v49hyPk3ec: ok to r 81.4
+19:46:08 v49hyNk3ec: ok to r 81.7
+19:46:08 v49hyOk3ec: ok to r 81.8
+19:46:09 v49hyPk3ec: ok to r 81.6
+19:47:10 v49hyNk3ec: ok to r 81.9
+19:47:10 v49hyOk3ec: ok to r 82.0
+19:47:11 v49hyPk3ec: ok to r 81.9
+19:48:12 v49hyNk3ec: ok to r 82.2
+19:48:12 v49hyOk3ec: ok to r 82.2
+19:48:13 v49hyPk3ec: ok to r 82.1
+19:49:14 v49hyNk3ec: ok to r 82.4
+19:49:14 v49hyOk3ec: ok to r 82.4
+19:49:15 v49hyPk3ec: ok to r 82.3
+19:50:16 v49hyNk3ec: ok to r 82.6
+19:50:17 v49hyOk3ec: ok to r 82.7
+19:50:17 v49hyPk3ec: ok to r 82.5
+19:51:18 v49hyNk3ec: ok to r 82.8
+19:51:19 v49hyOk3ec: ok to r 82.9
+19:51:19 v49hyPk3ec: ok to r 82.8
+19:52:20 v49hyNk3ec: ok to r 83.0
+19:52:21 v49hyOk3ec: ok to r 83.1
+19:52:21 v49hyPk3ec: ok to r 83.0
+19:53:23 v49hyNk3ec: ok to r 83.2
+19:53:23 v49hyOk3ec: ok to r 83.3
+19:53:24 v49hyPk3ec: ok to r 83.2
+19:54:25 v49hyNk3ec: ok to r 83.5
+19:54:25 v49hyOk3ec: ok to r 83.5
+19:54:26 v49hyPk3ec: ok to r 83.4
+19:55:27 v49hyNk3ec: ok to r 83.7
+19:55:28 v49hyOk3ec: ok to r 83.7
+19:55:28 v49hyPk3ec: ok to r 83.6
+19:56:29 v49hyNk3ec: ok to r 83.9
+19:56:30 v49hyOk3ec: ok to r 84.0
+19:56:30 v49hyPk3ec: ok to r 83.8
+19:57:31 v49hyNk3ec: ok to r 84.1
+19:57:32 v49hyOk3ec: ok to r 84.2
+19:57:32 v49hyPk3ec: ok to r 84.0
+19:58:33 v49hyNk3ec: ok to r 84.3
+19:58:34 v49hyOk3ec: ok to r 84.4
+19:58:35 v49hyPk3ec: ok to r 84.3
+19:59:35 v49hyPk3ec: ok to r 84.5
+20:01:36 v49hyQk3ec: not readable yet (FileNotFoundError)
+20:01:36 v49hyRk3ec: not readable yet (FileNotFoundError)
+20:01:36 v49hySk3ec: not readable yet (FileNotFoundError)
+20:02:38 v49hyQk3ec: ok to r 76.3
+20:02:39 v49hyRk3ec: ok to r 76.3
+20:02:39 v49hySk3ec: ok to r 76.3
+20:03:40 v49hyQk3ec: ok to r 76.5
+20:03:41 v49hyRk3ec: ok to r 76.5
+20:03:42 v49hySk3ec: ok to r 76.5
+20:04:43 v49hyQk3ec: ok to r 76.7
+20:04:44 v49hyRk3ec: ok to r 76.8
+20:04:45 v49hySk3ec: ok to r 76.8
+20:05:46 v49hyQk3ec: ok to r 76.9
+20:05:47 v49hyRk3ec: ok to r 77.0
+20:05:48 v49hySk3ec: ok to r 77.0
+20:06:49 v49hyQk3ec: ok to r 77.2
+20:06:50 v49hyRk3ec: ok to r 77.2
+20:06:51 v49hySk3ec: ok to r 77.2
+20:07:52 v49hyQk3ec: ok to r 77.4
+20:07:53 v49hyRk3ec: ok to r 77.4
+20:07:54 v49hySk3ec: ok to r 77.4
+20:08:55 v49hyQk3ec: ok to r 77.6
+20:08:56 v49hyRk3ec: ok to r 77.6
+20:08:57 v49hySk3ec: ok to r 77.6
+20:09:58 v49hyQk3ec: ok to r 77.8
+20:09:59 v49hyRk3ec: ok to r 77.8
+20:10:00 v49hySk3ec: ok to r 77.8
+20:11:01 v49hyQk3ec: ok to r 78.0
+20:11:01 v49hyRk3ec: ok to r 78.1
+20:11:02 v49hySk3ec: ok to r 78.1
+20:12:03 v49hyQk3ec: ok to r 78.3
+20:12:03 v49hyRk3ec: ok to r 78.3
+20:12:03 v49hySk3ec: ok to r 78.3
+20:13:04 v49hyQk3ec: ok to r 78.5
+20:13:05 v49hyRk3ec: ok to r 78.5
+20:13:05 v49hySk3ec: ok to r 78.5
+20:14:06 v49hyQk3ec: ok to r 78.7
+20:14:07 v49hyRk3ec: ok to r 78.7
+20:14:07 v49hySk3ec: ok to r 78.7
+20:15:08 v49hyQk3ec: ok to r 78.9
+20:15:09 v49hyRk3ec: ok to r 78.9
+20:15:09 v49hySk3ec: ok to r 78.9
+20:16:10 v49hyQk3ec: ok to r 79.2
+20:16:11 v49hyRk3ec: ok to r 79.2
+20:16:11 v49hySk3ec: ok to r 79.1
+20:17:12 v49hyQk3ec: ok to r 79.4
+20:17:13 v49hyRk3ec: ok to r 79.4
+20:17:13 v49hySk3ec: ok to r 79.4
+20:18:14 v49hyQk3ec: ok to r 79.6
+20:18:15 v49hyRk3ec: ok to r 79.6
+20:18:15 v49hySk3ec: ok to r 79.6
+20:19:16 v49hyQk3ec: ok to r 79.8
+20:19:16 v49hyRk3ec: ok to r 79.8
+20:19:17 v49hySk3ec: ok to r 79.8
+20:20:18 v49hyQk3ec: ok to r 80.0
+20:20:18 v49hyRk3ec: ok to r 80.0
+20:20:19 v49hySk3ec: ok to r 80.0
+20:21:20 v49hyQk3ec: ok to r 80.2
+20:21:21 v49hyRk3ec: ok to r 80.2
+20:21:21 v49hySk3ec: ok to r 80.2
+20:22:22 v49hyQk3ec: ok to r 80.5
+20:22:23 v49hyRk3ec: ok to r 80.5
+20:22:23 v49hySk3ec: ok to r 80.4
+20:23:24 v49hyQk3ec: ok to r 80.7
+20:23:25 v49hyRk3ec: ok to r 80.7
+20:23:25 v49hySk3ec: ok to r 80.6
+20:24:26 v49hyQk3ec: ok to r 80.9
+20:24:27 v49hyRk3ec: ok to r 80.9
+20:24:27 v49hySk3ec: ok to r 80.9
+20:25:28 v49hyQk3ec: ok to r 81.1
+20:25:29 v49hyRk3ec: ok to r 81.1
+20:25:29 v49hySk3ec: ok to r 81.1
+20:26:30 v49hyQk3ec: ok to r 81.3
+20:26:30 v49hyRk3ec: ok to r 81.3
+20:26:31 v49hySk3ec: ok to r 81.3
+20:27:32 v49hyQk3ec: ok to r 81.6
+20:27:32 v49hyRk3ec: ok to r 81.6
+20:27:33 v49hySk3ec: ok to r 81.5
+20:28:34 v49hyQk3ec: ok to r 81.8
+20:28:34 v49hyRk3ec: ok to r 81.8
+20:28:35 v49hySk3ec: ok to r 81.7
+20:29:36 v49hyQk3ec: ok to r 82.0
+20:29:36 v49hyRk3ec: ok to r 82.0
+20:29:37 v49hySk3ec: ok to r 82.0
+20:30:38 v49hyQk3ec: ok to r 82.2
+20:30:38 v49hyRk3ec: ok to r 82.2
+20:30:39 v49hySk3ec: ok to r 82.2
+20:31:40 v49hyQk3ec: ok to r 82.4
+20:31:41 v49hyRk3ec: ok to r 82.4
+20:31:41 v49hySk3ec: ok to r 82.4
+20:32:42 v49hyQk3ec: ok to r 82.7
+20:32:43 v49hyRk3ec: ok to r 82.6
+20:32:43 v49hySk3ec: ok to r 82.6
+20:33:44 v49hyQk3ec: ok to r 82.9
+20:33:45 v49hyRk3ec: ok to r 82.8
+20:33:45 v49hySk3ec: ok to r 82.8
+20:34:46 v49hyQk3ec: ok to r 83.1
+20:34:47 v49hyRk3ec: ok to r 83.1
+20:34:47 v49hySk3ec: ok to r 83.0
+20:35:49 v49hyQk3ec: ok to r 83.3
+20:35:49 v49hyRk3ec: ok to r 83.3
+20:35:50 v49hySk3ec: ok to r 83.2
+20:36:51 v49hyQk3ec: ok to r 83.5
+20:36:51 v49hyRk3ec: ok to r 83.5
+20:36:52 v49hySk3ec: ok to r 83.5
+20:37:53 v49hyQk3ec: ok to r 83.8
+20:37:54 v49hyRk3ec: ok to r 83.7
+20:37:54 v49hySk3ec: ok to r 83.7
+20:38:55 v49hyQk3ec: ok to r 84.0
+20:38:56 v49hyRk3ec: ok to r 83.9
+20:38:57 v49hySk3ec: ok to r 83.9
+20:39:58 v49hyQk3ec: ok to r 84.2
+20:39:58 v49hyRk3ec: ok to r 84.1
+20:39:59 v49hySk3ec: ok to r 84.1
+20:41:00 v49hyQk3ec: ok to r 84.4
+20:41:00 v49hyRk3ec: ok to r 84.3
+20:41:01 v49hySk3ec: ok to r 84.3
+20:42:01 v49hyRk3ec: ok to r 84.5
+20:42:02 v49hySk3ec: ok to r 84.5
+20:44:03 v49hyTk3ec: ok to r -12.0
+20:44:03 v49hyUk3ec: not readable yet (FileNotFoundError)
+20:44:03 v49hyVk3ec: not readable yet (FileNotFoundError)
+20:45:03 v49hyTk3ec: ok to r -12.0
+20:45:04 v49hyUk3ec: ok to r 76.3
+20:45:04 v49hyVk3ec: ok to r 76.4
+20:46:05 v49hyTk3ec: ok to r -12.0
+20:46:05 v49hyUk3ec: ok to r 76.6
+20:46:06 v49hyVk3ec: ok to r 76.6
+20:47:07 v49hyTk3ec: ok to r -12.0
+20:47:07 v49hyUk3ec: ok to r 76.8
+20:47:08 v49hyVk3ec: ok to r 76.8
+20:48:09 v49hyTk3ec: ok to r -12.0
+20:48:09 v49hyUk3ec: ok to r 77.0
+20:48:10 v49hyVk3ec: ok to r 77.0
+20:49:11 v49hyUk3ec: ok to r 77.2
+20:49:12 v49hyVk3ec: ok to r 77.2
+20:49:13 v49hyTk3ec: ok to r 76.0
+20:50:14 v49hyUk3ec: ok to r 77.4
+20:50:15 v49hyVk3ec: ok to r 77.4
+20:50:15 v49hyTk3ec: ok to r 76.3
+20:51:17 v49hyUk3ec: ok to r 77.6
+20:51:18 v49hyVk3ec: ok to r 77.6
+20:51:18 v49hyTk3ec: ok to r 76.5
+20:52:20 v49hyUk3ec: ok to r 77.8
+20:52:20 v49hyVk3ec: ok to r 77.9
+20:52:21 v49hyTk3ec: ok to r 76.7
+20:53:22 v49hyUk3ec: ok to r 78.1
+20:53:23 v49hyVk3ec: ok to r 78.1
+20:53:24 v49hyTk3ec: ok to r 77.0
+20:54:24 v49hyUk3ec: ok to r 78.3
+20:54:25 v49hyVk3ec: ok to r 78.3
+20:54:26 v49hyTk3ec: ok to r 77.2
+20:55:27 v49hyUk3ec: ok to r 78.5
+20:55:27 v49hyVk3ec: ok to r 78.5
+20:55:28 v49hyTk3ec: ok to r 77.4
+20:56:29 v49hyUk3ec: ok to r 78.7
+20:56:29 v49hyVk3ec: ok to r 78.7
+20:56:30 v49hyTk3ec: ok to r 77.6
+20:57:31 v49hyUk3ec: ok to r 78.9
+20:57:32 v49hyVk3ec: ok to r 79.0
+20:57:32 v49hyTk3ec: ok to r 77.8
+20:58:33 v49hyUk3ec: ok to r 79.2
+20:58:34 v49hyVk3ec: ok to r 79.2
+20:58:34 v49hyTk3ec: ok to r 78.0
+20:59:35 v49hyUk3ec: ok to r 79.4
+20:59:36 v49hyVk3ec: ok to r 79.4
+20:59:37 v49hyTk3ec: ok to r 78.3
+21:00:38 v49hyUk3ec: ok to r 79.6
+21:00:38 v49hyVk3ec: ok to r 79.6
+21:00:39 v49hyTk3ec: ok to r 78.5
+21:01:40 v49hyUk3ec: ok to r 79.8
+21:01:41 v49hyVk3ec: ok to r 79.9
+21:01:41 v49hyTk3ec: ok to r 78.7
+21:02:42 v49hyUk3ec: ok to r 80.1
+21:02:43 v49hyVk3ec: ok to r 80.1
+21:02:43 v49hyTk3ec: ok to r 79.0
+21:03:44 v49hyUk3ec: ok to r 80.3
+21:03:45 v49hyVk3ec: ok to r 80.3
+21:03:45 v49hyTk3ec: ok to r 79.2
+21:04:46 v49hyUk3ec: ok to r 80.5
+21:04:47 v49hyVk3ec: ok to r 80.5
+21:04:47 v49hyTk3ec: ok to r 79.5
+21:05:48 v49hyUk3ec: ok to r 80.7
+21:05:49 v49hyVk3ec: ok to r 80.8
+21:05:49 v49hyTk3ec: ok to r 79.7
+21:06:51 v49hyUk3ec: ok to r 81.0
+21:06:51 v49hyVk3ec: ok to r 81.0
+21:06:52 v49hyTk3ec: ok to r 79.9
+21:07:53 v49hyUk3ec: ok to r 81.2
+21:07:53 v49hyVk3ec: ok to r 81.2
+21:07:54 v49hyTk3ec: ok to r 80.1
+21:08:55 v49hyUk3ec: ok to r 81.4
+21:08:55 v49hyVk3ec: ok to r 81.4
+21:08:56 v49hyTk3ec: ok to r 80.4
+21:09:57 v49hyUk3ec: ok to r 81.6
+21:09:58 v49hyVk3ec: ok to r 81.6
+21:09:58 v49hyTk3ec: ok to r 80.6
+21:10:59 v49hyUk3ec: ok to r 81.8
+21:11:00 v49hyVk3ec: ok to r 81.8
+21:11:00 v49hyTk3ec: ok to r 80.8
+21:12:01 v49hyUk3ec: ok to r 82.1
+21:12:02 v49hyVk3ec: ok to r 82.1
+21:12:02 v49hyTk3ec: ok to r 81.1
+21:13:03 v49hyUk3ec: ok to r 82.3
+21:13:04 v49hyVk3ec: ok to r 82.3
+21:13:04 v49hyTk3ec: ok to r 81.3
+21:14:05 v49hyUk3ec: ok to r 82.5
+21:14:06 v49hyVk3ec: ok to r 82.5
+21:14:06 v49hyTk3ec: ok to r 81.5
+21:15:08 v49hyUk3ec: ok to r 82.7
+21:15:08 v49hyVk3ec: ok to r 82.7
+21:15:09 v49hyTk3ec: ok to r 81.8
+21:16:10 v49hyUk3ec: ok to r 82.9
+21:16:11 v49hyVk3ec: ok to r 82.9
+21:16:11 v49hyTk3ec: ok to r 82.0
+21:17:12 v49hyUk3ec: ok to r 83.1
+21:17:13 v49hyVk3ec: ok to r 83.1
+21:17:13 v49hyTk3ec: ok to r 82.2
+21:18:14 v49hyUk3ec: ok to r 83.3
+21:18:15 v49hyVk3ec: ok to r 83.4
+21:18:16 v49hyTk3ec: ok to r 82.4
+21:19:17 v49hyUk3ec: ok to r 83.6
+21:19:17 v49hyVk3ec: ok to r 83.6
+21:19:18 v49hyTk3ec: ok to r 82.6
+21:20:19 v49hyUk3ec: ok to r 83.8
+21:20:19 v49hyVk3ec: ok to r 83.8
+21:20:20 v49hyTk3ec: ok to r 82.9
+21:21:21 v49hyUk3ec: ok to r 84.0
+21:21:22 v49hyVk3ec: ok to r 84.0
+21:21:22 v49hyTk3ec: ok to r 83.1
+21:22:23 v49hyUk3ec: ok to r 84.2
+21:22:24 v49hyVk3ec: ok to r 84.2
+21:22:24 v49hyTk3ec: ok to r 83.3
+21:23:25 v49hyUk3ec: ok to r 84.4
+21:23:26 v49hyVk3ec: ok to r 84.4
+21:23:27 v49hyTk3ec: ok to r 83.5
+21:24:28 v49hyTk3ec: ok to r 83.7
+21:25:29 v49hyTk3ec: ok to r 84.0
+21:26:30 v49hyTk3ec: ok to r 84.2
+21:27:31 v49hyTk3ec: ok to r 84.4
