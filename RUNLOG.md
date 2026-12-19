@@ -21772,3 +21772,6 @@ Owner: make all relay tripping emergent in the cold chain.
 - pickup_levels.py (new): highest level reached by time, per plant / zone. Refit: Malaga 442.0 (published 439.56 + 2.4 local), Cuenca 437.9, Segovia 420.2; BAD 454.4, CAC 446.2, SCE 455.7, PT_S 439.6 kV.
   jobs_s34c207: v49hyK / L / M, zone delay 1.5 / 1.6 / 1.7 s.
 - Import PFR at r 76: v48 -1,510, v49 -1,675 MW (sec 206 offset).
+- Off-speed unit (sec 207) identified: one of the two 760 MW embedded units (SyncUnit(5), output RT_11), only in v49csA: it carries 1.6-1.8 pu from r 80 and slips from r 81.97 (max 52.5 Hz). E3-CAT
+  (535 MW, BRKE3) stays in step in v49csA and v49hyJ (max 49.8 Hz): with the corrected ties it does not slip, so its breaker never opens. The runaway of sec 189 was a symptom of the tie reactance. The same
+  760 MW unit also carries 1.5-1.9 pu in hyJ without slipping: overload of an embedded unit, open.
