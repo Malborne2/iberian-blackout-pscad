@@ -299,7 +299,31 @@ def state(var, B=None, kk=None, skip=(), vload=None):
     if var.get("qcat"): Ya[idx("CAT"), idx("CAT")] += 1j * var["qcat"] / SB
     for k_, v_ in var.items():                                   # S34 sec 160: qsh.<BUS>=Mvar shunt (negative = absorbing, as qcat) from r qshr
         if k_.startswith("qsh.") and x >= var.get("qshr", -1e9) and k_[4:] in BI: Ya[idx(k_[4:]), idx(k_[4:])] += 1j * v_ / SB
-    if var.get("tsat") and x >= var.get("tsr", -1e9):            # tsr: acts from report time r (S34 sec 157: Q-budget probe with tsn=1, tsi=1: a plain reactor of tsat GVar)
+    if var.get("tsat") and var.get("tsk"):                       # S34 sec 194: transformer cores as knee flux + air-core reactance. Replaces the
+        # V^16 law below for new screens (that law used the unfiltered one-step-old V: numerical ringing, voltages went UP).
+        # flux = Vf / (tsvr f), Vf = bus V behind a tstau lag; below the knee tsk no absorption; above it the fundamental of the
+        # magnetising current of an ideal core, i(th) = (flux sin th - tsk) / tsx on own rating. tsat GVA spread by load P.
+        if not hasattr(state, "_tsw"):
+            ps = {}
+            for _, ld_ in net.load.iterrows():
+                bb = net.bus.name[ld_.bus]
+                if ld_["name"].startswith("Load ") and not bb.startswith("MA"): ps[bb] = ps.get(bb, 0.0) + max(ld_.p_mw, 0.0)
+            if var.get("tspt"):                                  # tspt: Portuguese rating [GVA], tsat then Spain only (as patch_core --es / --pt)
+                tp = sum(w for bb, w in ps.items() if bb.startswith("PT")); te = sum(ps.values()) - tp
+                state._tsw = {bb: (w / tp * var["tspt"] / var["tsat"] if bb.startswith("PT") else w / te) for bb, w in ps.items()}
+            else: tot = sum(ps.values()); state._tsw = {bb: w / tot for bb, w in ps.items()}
+        if not hasattr(state, "_tsf") or x < state._tsf[1] - 0.5: state._tsf = ({}, x)
+        vf_, x0_ = state._tsf; dts = max(0.0, x - x0_); state._tsf = (vf_, max(x, x0_))
+        fk_ = float(np.median([c[k_][kk] for k_ in state._fb[3]])) / (2 * np.pi * 50) if hasattr(state, "_fb") else 1.0   # median: E3-CAT runs away
+        qts = 0.0
+        for bb, w in state._tsw.items():
+            v_ = abs((vload or {}).get(bb, Vm[bb])); vf_[bb] = vf_.get(bb, v_) + (v_ - vf_.get(bb, v_)) * min(1.0, dts / var.get("tstau", 0.04))
+            fl_ = vf_[bb] / (var.get("tsvr", 1.0) * fk_)
+            if fl_ <= var["tsk"]: continue
+            th_ = np.arcsin(var["tsk"] / fl_); i1_ = 2.0 * fl_ / (np.pi * var.get("tsx", 0.3)) * (np.pi / 2 - th_ - np.sin(2 * th_) / 2)
+            y_ = var["tsat"] * 1000.0 * w * i1_ / vf_[bb] / SB; Ya[idx(bb), idx(bb)] += -1j * y_; qts += y_ * SB * v_ ** 2
+        state.qts = qts                                          # Mvar absorbed by the cores (all buses), for dumps / checks
+    elif var.get("tsat") and x >= var.get("tsr", -1e9):            # tsr: acts from report time r (S34 sec 157: Q-budget probe with tsn=1, tsi=1: a plain reactor of tsat GVar)
     #  S34 sec 156 [hyp]: aggregate transformer magnetising absorption (core saturation),
         if not hasattr(state, "_tsw"):                         # tsat GVA of transformers spread over the Iberian load buses by load P;
             ps = {}                                            # Q = S i0 V^(n+1) (tsi i0 default 0.005 pu, tsn n default 15)

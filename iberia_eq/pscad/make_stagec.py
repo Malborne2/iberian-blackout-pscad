@@ -10,6 +10,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   alpha=a           load P voltage exponent of the zone loads (patch_alpha.py, base 0.8; S34c sec 58), apply from b1 (r 0)
   unlate=s@r0       unnamed Table 3-1 losses at r >= r0 with uscale s (patch_unscale.py; S34b sec 42)
   ctrip=share:V:T   capacitor-bank OV trip in the DSO shunts (patch_captrip; sec 171)
+  core=ES:PT:knee:xair  transformer-core saturation on the load buses, GVA Spain / Portugal, knee flux pu, air-core pu (patch_core; sec 194)
   tforce=Sbase:r,.. named plants forced at report time r, relay threshold kept (sec 155, as v38gk3e)
   rforce=Sbase:r,.. named plants forced at report time r (Tforce, relay parked; S34 sec 25)
   graf=r            Granada forced at report time r (Tforce 12 + r, relay parked; S34 sec 14). Use instead of gra
@@ -86,6 +87,8 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         sets.append(f"PATCH|patch_alpha.py|--alpha {float(P['alpha']):g}")
     if "unlate" in P:                                           # S34b sec 42: unnamed Table 3-1 losses at r >= r0, uscale (patch_unscale.py)
         sc_, r0_ = P["unlate"].split("@"); sets.append(f"PATCH|patch_unscale.py|--uscale {float(sc_):g} --from {float(r0_):g}")
+    if "core" in P:                                             # S34 sec 194: transformer cores (patch_core.py), code + values, no storage
+        es_, pt_, kn_, xa_ = P["core"].split(":"); sets.append(f"PATCH|patch_core.py|--es {es_} --pt {pt_} --knee {kn_} --xair {xa_}")
     if "ctrip" in P:                                            # S34 sec 171: capacitor-bank OV trip (patch_captrip.py) share:V_pu:T_s
         sh_, v_, t_ = P["ctrip"].split(":")
         sets += [f"master:const|Name=CT_SH|Value={float(sh_):g}", f"master:const|Name=CT_V|Value={float(v_):g}", f"master:const|Name=CT_T|Value={float(t_):g}"]

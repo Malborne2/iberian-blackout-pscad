@@ -476,6 +476,41 @@
     "new:sumjct"
    ],
    "twin": "emof=50.2,emd=0.15"
+  },
+  "v38cs": {
+   "_note": "sec 194: transformer-core saturation on the load buses (patch_core.py); stage C from the v38g0300b r 76 snapshot",
+   "allow": [
+    "varrlc0.CS",
+    "varrlc0.CK",
+    "varrlc0.CX",
+    "varrlc0.CR",
+    "varrlc0.CV",
+    "varrlc0.CF"
+   ],
+   "twin": "tsat=95,tspt=40.7,tsk=1.17,tsx=0.2"
+  },
+  "v48cs": {
+   "_note": "sec 194: v48 (embedded OF trip) + transformer cores, stage C from the v48kgb r 76 snapshot",
+   "allow": [
+    "SyncUnit.Tof",
+    "SyncUnit.Wof",
+    "SyncUnit.Ptrip",
+    "datalabel.Name",
+    "new:compare",
+    "new:datalabel",
+    "new:delay",
+    "new:gain",
+    "new:import",
+    "new:integral",
+    "new:sumjct",
+    "varrlc0.CS",
+    "varrlc0.CK",
+    "varrlc0.CX",
+    "varrlc0.CR",
+    "varrlc0.CV",
+    "varrlc0.CF"
+   ],
+   "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2"
   }
  },
  "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",

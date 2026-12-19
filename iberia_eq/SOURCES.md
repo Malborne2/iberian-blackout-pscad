@@ -832,3 +832,22 @@ Design file: iberia_eq/rms/v6j_x16cef_params.json.
   - Model use [inf]: share of the fitted DSO capacitance Qdso that trips (CT_SH, up to 1.0), threshold CT_V 1.13 pu on the
     zone's filtered 400 kV voltage, delay CT_T 0.2 s; Spanish and Portuguese buses with capacitive Qdso (12 of 14). No
     national installed-bank total was found; whether the banks were connected at 12:33 (midday, high voltage) is unknown.
+
+## 20. Transformer-core saturation on the 400 kV side (2026-12-19, agent: claude-main; RUNLOG S34 sec 194)
+
+- **Installed transmission transformers, Spain** — 94,981 MVA (2023 system data), 97,216 MVA (2024): Redeia, *Informe de
+  Sostenibilidad 2024*, https://www.redeia.com/sites/default/files/publication/2025/04/downloadable/Redeia_Informe_de_Sostenibilidad_2024.pdf ;
+  99,071 MVA end of 2025: REE, https://www.ree.es/sites/default/files/2026-03/1103_NP_ISE_2025.pdf . Read as web-search extracts, not in
+  the PDFs. National totals (islands included). Used: **95 GVA**.
+- **Installed transmission transformers, Portugal** — 40,849 MVA (2025) / 40,729 MVA (comparison column, taken as 2024): REN,
+  *Qualidade do Servico RNT 2025*, https://www.ren.pt/media/5nvpnsvp/qualidade-do-servico-rnt-2025.pdf (search extract). Used: **40.7 GVA**.
+- **Rated primary voltage 400 kV** — REE 600 MVA autotransformers are 400/220/24 kV: BOE-B-2016-58077 (Escatron), BOE-B-2023-5863
+  (Moraleja) (search extracts). Used: 400 kV.
+- **Knee and air-core reactance** — PSCAD 5.1 master library (master.pslx, three-phase transformer, "Basic hysteresis" branch) defaults:
+  Vknee 1.17 pu, air-core reactance 0.2 pu on the transformer rating (**exact**, read in the file). Cross-checks: KTH thesis
+  diva2:1106261 (rated 1.7-1.75 T, saturation ~2.03 T: 1.16-1.19 pu; sec 186); ABB REG650 manual (saturation typically 1.9 T, continuous
+  operation up to 110 %; search extract); a PSCAD transformer guide (knee 1.15-1.25 pu, air-core ~ 2 x leakage; unclear authority).
+- **Saturation acts in load rejection on EHV systems**: Sybille et al., IEEE Trans. PAS-104(3), 1985 (abstract only).
+- **Report context**: [FR] p.357: V/Hz protection set at 1.1 pu tripped a hydro unit during restoration (UEL active, voltage rose).
+- **[inf]**: spread over the buses pro rata to load P; generator step-up and distribution transformers are not added (their effect is
+  partly inside the load Q exponent 6); all transformers energised.
