@@ -21744,3 +21744,13 @@ Owner: make all relay tripping emergent in the cold chain.
 - Run integrity: queue_runner retried the two refused ids (HZG / HZH) every 5 min in the same folders while HWG / HWH ran. v2.exe / v2.map date from 12:51 and each retry ended within 1 s on the
   run lock: records valid. Rule: after a refusal use a NEW variant name, not only a new job id.
 - make_stagec v3z=ZONE:kV:s (per-zone stage 3). jobs_s34c204: v48hyI / J, pickup above the first peak (BAD 454.2, CAC 445.8, SCE 453.2, PT_S 439.6 kV), 1.5 / 1.7 s; Cuenca 437.3 kV.
+
+### 205. Fully emergent cascade at the accuracy of the forced one; v49 final stage queued (2026-12-19, agent: claude-main)
+- jobs_s34c204 exit 0. v48hyI / J: 10 named plants on their own relays, mean |error| **0.12 s** (forced: 0.10). Cuenca 79.05 (78.95), Malaga 78.87 (78.85), Cadiz 78.61 (78.68), Caceres 78.26 (78.41),
+  Segovia 78.35 (77.94), Sevilla 77.52 (77.78). The zones' stage 3 picks up at r 77.73-77.76 (no first-peak latch) and trips ~79.25 / 79.45; no timed rows before r 80. (The Table 3-1 rows r 80-81.5, the CCGT
+  trip at r 80.1 and the DG / HVDC events stay timed.)
+- curve_score rise / dip / plateau / end kV, f: I 2.7 / 9.7 / 11.8 / 19.5, 0.077 / 0.290 / 0.538; **J** 2.9 / 6.6 / 4.3 / 16.6, 0.069 / 0.456 / 0.432 (best 2.9 / 13.1 / 6.8 / 8.8, 0.037 / 0.282 / 0.150).
+  I is not usable: large swings at Madrid and f recovering from r 82.5 (no collapse). J: Carmona on the report to r 83, but f 0.4 Hz high after r 80.5 and the collapse ~1 s late. RES lost at r 79.0 1,871 MW
+  (report 2,845), 79.5 5,743 (3,821): the zones go in one step.
+- Madrid minimum 374 @80.68 / 376 @80.90, CAT 120-122 kV: unchanged depth. Figure figs_s34/fig_s34c205_zones.png.
+- v49 stage C queued (jobs_s34c205, ok:jobs_s34c197b:G49): v49csA (best-run settings: effect of ties + breaker alone), v49hyI, v49hyJ. Levels fitted on the v48 path: recheck on v49's path.
