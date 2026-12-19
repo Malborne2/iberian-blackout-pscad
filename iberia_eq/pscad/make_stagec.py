@@ -16,6 +16,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   graf=r            Granada forced at report time r (Tforce 12 + r, relay parked; S34 sec 14). Use instead of gra
   trel=Sbase:s,..   named-relay measuring lag (sec 202)
   hyst=0.05         overvoltage relays of single plants reset at (1 - hyst) x threshold when Tt1 >= 0.45 s (patch_hyst; sec 202); 0.05:z3 = also the zones' stage 3 (sec 203)
+  hyplain=Sbase,..  single plants whose relay has no hysteresis (sec 208)
   rtt=Sbase:s,..    named-relay stage-1 delays (S32 sec 17, relay_offline_thr.py --delay)
   rvt=Sbase:pu,..   named-relay stage-1 thresholds (sec 122: report trip times, relay_report_thr.py)
   drs=d1:d2         DRS beat / return angles (live compares, base 170 / 90; patch_drs.py builds only)
@@ -88,7 +89,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
             sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Tt1={float(v_):g}")
     if "trel" in P:                                             # S34 sec 202: named-relay measuring lag Sbase:s
         for sv in P["trel"].split(","): sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Trel={float(v_):g}")
-    if "hyst" in P: sets.append(f"PATCH|patch_hyst.py|--hy {float(P['hyst'].split(':')[0]):g}" + (" --zone3" if P["hyst"].endswith(":z3") else ""))   # S34 sec 202: relay hysteresis ([FR] p.157), no storage
+    if "hyst" in P: sets.append(f"PATCH|patch_hyst.py|--hy {float(P['hyst'].split(':')[0]):g}" + (" --zone3" if P["hyst"].endswith(":z3") else "") + (f" --plain {P['hyplain']}" if "hyplain" in P else ""))   # S34 sec 202: relay hysteresis ([FR] p.157), no storage
     if "graf" in P: sets.append(f"RES_Plant|Sbase=394.44|Tforce={12.0 + float(P['graf']):.3f},Vt1=1.5")   # S34 sec 14: Granada forced at r, relay parked
     if "gra" in P: sets.append(f"RES_Plant|Sbase=394.44|Vt1={float(P['gra']) / 400:.4f}")   # sec 93: Granada relay threshold [kV]
     if "alpha" in P:                                            # S34c sec 58: load P voltage exponent (patch_alpha.py); from r 0 only

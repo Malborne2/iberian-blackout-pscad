@@ -21775,3 +21775,15 @@ Owner: make all relay tripping emergent in the cold chain.
 - Off-speed unit (sec 207) identified: one of the two 760 MW embedded units (SyncUnit(5), output RT_11), only in v49csA: it carries 1.6-1.8 pu from r 80 and slips from r 81.97 (max 52.5 Hz). E3-CAT
   (535 MW, BRKE3) stays in step in v49csA and v49hyJ (max 49.8 Hz): with the corrected ties it does not slip, so its breaker never opens. The runaway of sec 189 was a symptom of the tie reactance. The same
   760 MW unit also carries 1.5-1.9 pu in hyJ without slipping: overload of an embedded unit, open.
+
+### 208. v49 with refitted levels: the dip is mostly closed in PSCAD, cascade emergent (2026-12-19, agent: claude-main)
+- jobs_s34c207 exit 0 (K / L / M, zone delay 1.5 / 1.6 / 1.7 s). dip_min.py (new), Madrid first / second minimum (report 420 @80.43 / ~430 @81.27), RMS to La Cereal r 79.5-82.5, CAT minimum:
+  v48csA 365 / 395, 28.6 kV, 124; v49hyK **400** @80.50 / **419** @81.42, **12.2**, 260; L 400 / 419, 13.8, 260; M 409 @80.64 / 416 @81.32, 11.0, 264. France separation 81.55 / 81.59 / 81.44 (report 81.40). No unit
+  slips; the 4-12 Hz ripple is gone.
+- curve_score rise / dip / plateau / end kV; f 76-80.4 / 80.4-81.7 / 81.7-83.1 Hz: best v48csA 2.9 / 13.1 / 6.8 / 8.8; 0.037 / 0.282 / 0.150. K 3.2 / 8.6 / 6.5 / 7.3; 0.070 / 0.167 / 0.183. L 3.3 / 7.6 / 6.1 / 7.1;
+  0.075 / 0.189 / 0.218. M 3.3 / 9.6 / 13.4 / 23.4; 0.083 / 0.128 / 0.437 (too much loss after r 80.2: f 0.4 Hz low, early collapse).
+- Open in K: Segovia 80.03, Malaga 79.96, Cuenca 82.09 trip 1.1-3.1 s late (mean |error| 0.72 s); RES lost at r 79.0 1,652 MW (report 2,845); f ~0.1 Hz high r 78-79.5. Cause (pickup_levels.py on K): without
+  Malaga's early trip their second voltage rise stays 0.3-1 kV below the first peak, so a latching relay has no window.
+- Without hysteresis the time ABOVE a level separates the two rises (first ~0.6 s, second > 1.2 s): Malaga at its published 439.56 kV / 1.0 s -> ~78.75, Cuenca 434.3 kV / published 1.2 s -> ~78.9,
+  Segovia 418.2 / published 0.5 s -> ~78.2. [FR] p.157: hysteresis "depending on the relay model". patch_hyst --plain <Sbase list>, make_stagec hyplain=. Layout unchanged (checked).
+  jobs_s34c208: v49hyN / O / P, zone delay 1.5 / 1.6 / 1.7 s.
