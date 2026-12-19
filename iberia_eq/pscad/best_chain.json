@@ -611,12 +611,13 @@
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2"
   },
   "v48hy": {
-   "_note": "sec 202: named relays with 5 % hysteresis and the settings published in [FR]; no forced trips",
+   "_note": "sec 202: named relays with 5 % hysteresis and the settings published in [FR]; no forced trips; sec 203: G / H also the zones' stage-3 delay Tt3 with hysteresis",
    "allow": [
     "RES_Plant.Tforce",
     "RES_Plant.Trel",
     "RES_Plant.Tt1",
     "RES_Plant.Tt2",
+    "RES_Plant.Tt3",
     "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Ttrip",

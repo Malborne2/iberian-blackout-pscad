@@ -1,0 +1,3 @@
+# sec 203: refitted Segovia / Cuenca; zone stage 3 with hysteresis
+HWG | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48hy.txt --only v48hyGk3e
+HWH | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48hy.txt --only v48hyHk3e

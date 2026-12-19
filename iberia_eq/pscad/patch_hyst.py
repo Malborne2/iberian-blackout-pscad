@@ -8,7 +8,7 @@ already stored by PSCAD (STOF), so a snapshot of the unpatched case stays valid.
 with a delay Tt1 >= --tmin s; others keep the plain compare."""
 import argparse, copy, sys
 import xml.etree.ElementTree as ET
-ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--hy", type=float, default=0.05); ap.add_argument("--tmin", type=float, default=0.45); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--hy", type=float, default=0.05); ap.add_argument("--tmin", type=float, default=0.45); ap.add_argument("--zone3", action="store_true", help="also stage 3 of the zone aggregates"); a = ap.parse_args()
 lib = ET.parse(r"C:\Program Files (x86)\PSCAD\5.1.0\master.pslx").getroot(); tree = ET.parse(a.pscx); root = tree.getroot(); defs = root.find("definitions")
 pv = lambda u: {q.get("name"): q for q in u.iter("param")}
 rp = [d for d in root.iter("Definition") if d.get("name") == "RES_Plant"][0].find("schematic")
@@ -24,8 +24,14 @@ if not [d for d in defs if d.get("name") == "cmphys"]:
     if seg.text.count(old) != 1: sys.exit("master:compare script not as expected")
     seg.text = seg.text.replace(old, " #LOCAL REAL XHY\n      XHY = $X\n      IF ($O .GT. 0.5 .AND. $NS .LT. 1.5 .AND. $TD .GE. $TM) XHY = $X*(1.0-$HY)\n      CALL EMTDC_X2COMP($INTR,0,XHY,$I,$OL,0.0,$OH,\n")
     defs.append(d)
-u = tgt[0]; u.set("defn", "v2:cmphys"); u.set("name", "v2:cmphys"); pl = u.find("paramlist"); q = pv(u)
-for k, v in dict(HY=f"{a.hy:g}", NS="Nsub", TD="Tt1", TM=f"{a.tmin:g}").items():
-    if k in q: q[k].set("value", v)
-    else: ET.SubElement(pl, "param", name=k, value=v)
-open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print(f"relay hysteresis {a.hy:g} on stage 1 of single plants with Tt1 >= {a.tmin:g} s; written {a.pscx}")
+def arm(u, ns, td):
+    u.set("defn", "v2:cmphys"); u.set("name", "v2:cmphys"); pl = u.find("paramlist"); q = pv(u)
+    for k, v in dict(HY=f"{a.hy:g}", NS=ns, TD=td, TM=f"{a.tmin:g}").items():
+        if k in q: q[k].set("value", v)
+        else: ET.SubElement(pl, "param", name=k, value=v)
+arm(tgt[0], "Nsub", "Tt1")
+if a.zone3:                                                        # S34 sec 203: stage 3 exists only on the zone aggregates (Share3 = 0 on single plants)
+    z3 = [u for u in rp.findall("User") if u.get("defn") in ("master:compare", "v2:cmphys") and pv(u)["X"].get("value") == "Vt3"]
+    if len(z3) != 1: sys.exit(f"{len(z3)} stage-3 compares found")
+    arm(z3[0], "1.0", "Tt3")
+open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print(f"relay hysteresis {a.hy:g} on stage 1 of single plants with Tt1 >= {a.tmin:g} s{' + zone stage 3' if a.zone3 else ''}; written {a.pscx}")

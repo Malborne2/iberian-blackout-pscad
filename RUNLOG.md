@@ -21722,3 +21722,13 @@ Owner: make all relay tripping emergent in the cold chain.
 - patch_hyst.py: stage-1 compare of RES_Plant -> v2:cmphys, level X (1 - 0.05 x last output); only single plants with Tt1 >= 0.45 s. Layout identical to v48kg (tst_hys).
   verify_case: new declaration removed:<defn> (narrow, as new:<defn>); an undeclared chain is still refused (checked).
 - jobs_s34c202b (first submission refused by the gate): v48hyA published values, hyB Malaga 438.6 kV, hyC = B + report-timed losses. No forced trips on the 10 plants.
+
+### 203. Published relay settings in PSCAD; zones' stage 3 with hysteresis (2026-12-19, agent: claude-main)
+- jobs_s34c202b exit 0. No forced trip on the 10 named plants. v48hyA (published settings): mean |error| 0.23 s (v48emB-G 0.38-0.53; v48csA with forced trips 0.10). Trips (report): Sevilla 77.52
+  (77.78), Segovia 77.36 (77.94), Caceres 78.26 (78.41), Cadiz 78.61 (78.68), Malaga 78.98 (78.85) with its published 439.56 kV, Cuenca 78.03 (78.95). Malaga -1 kV (B) trips it 1 s early: rejected.
+- curve_score: hyA rise 3.4, dip 23.9, plateau 7.1, end 9.0 kV; f 0.026 / 0.349 / 0.203 Hz. Madrid minimum ~358 kV at r 80.35 (earlier than v48csA, same depth). hyC (+ rows x1.4): dip 11.2 but f 0.36 Hz
+  low after r 81.7 (too much loss). Figure figs_s34/fig_s34c203_hyst.png.
+- Segovia and Cuenca (the two with fitted local offsets) refitted on A's path: 419.3 and 436.9 kV (next pickup r 77.75 / 77.81 -> trips ~78.25 / 79.0).
+- Zones: stage 3 first crosses at r 77.8-77.9 (BAD, CAC, PTS), 78.45 (SCE). With hysteresis the timer is not reset by the sag, so a 1.5 s delay (the published first-stage delay of 4b and 6a4) gives
+  r 79.3-79.4 / 79.95, the timing the twin asked for (sec 196), without timed rows. patch_hyst.py --zone3; make_stagec hyst=0.05:z3.
+- jobs_s34c203 / c203b: v48hyD (refit), hyE (D + rows x1.0), hyG / hyH (D + zone hysteresis, 1.5 / 1.2 s). G / H first refused (Tt3 not declared), declared, PASS.
