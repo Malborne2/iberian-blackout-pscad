@@ -13,7 +13,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add
 ap.add_argument("--root", default="", help="the case must lie under this folder (agent's own run root)")
 ap.add_argument("--ref", default="", help="full diff: every parameter of every component in Main and in the SyncUnit / PumpUnit / "
                 "RES_Plant definitions vs this case; a difference on a component not named in --allow fails")
-ap.add_argument("--allow", default="", help="comma list: component names (Name param), defn:<definition>, new:<defn>, or <defn>.<param> (only that parameter may differ)")
+ap.add_argument("--allow", default="", help="comma list: component names (Name param), defn:<definition>, new:<defn>, removed:<defn>, or <defn>.<param> (only that parameter may differ)")
 ap.add_argument("--sets", action="append", default=[], help="'Defn|mkey=mval|k=v,k=v' (stage_variant --set form): every matching instance must carry it")
 a = ap.parse_args()
 root = ET.parse(a.pscx).getroot(); W = 2 * math.pi * 50
@@ -65,7 +65,8 @@ if a.ref:
         return out
     R, C = comps(ET.parse(a.ref).getroot()), comps(root); AL = set(x for x in a.allow.split(",") if x); nd = 0
     for k in sorted(set(R) | set(C), key=str):
-        if k not in C: print(f"{'diff' if R[k][1] in AL else 'FAIL'} removed {R[k][0]} {R[k][1]}"); bad += R[k][1] not in AL; nd += 1; continue
+        if k not in C:                                           # S34 sec 202: removed:<defn> declares a removed part, as new:<defn> a new one
+            ok_ = R[k][1] in AL or f"removed:{R[k][0]}" in AL; print(f"{'diff' if ok_ else 'FAIL'} removed {R[k][0]} {R[k][1]}"); bad += not ok_; nd += 1; continue
         if k not in R:
             ok_ = C[k][1] in AL or f"new:{C[k][0]}" in AL; print(f"{'diff' if ok_ else 'FAIL'} new {C[k][0]} {C[k][1]}"); bad += not ok_; nd += 1; continue
         dif = {q: (R[k][2].get(q), C[k][2].get(q)) for q in set(R[k][2]) | set(C[k][2]) if R[k][2].get(q) != C[k][2].get(q)}

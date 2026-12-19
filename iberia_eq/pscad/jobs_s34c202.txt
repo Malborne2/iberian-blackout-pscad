@@ -1,0 +1,4 @@
+# sec 202: relay hysteresis + published settings
+HYA | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48hy.txt --only v48hyAk3e
+HYB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48hy.txt --only v48hyBk3e
+HYC | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48hy.txt --only v48hyCk3e
