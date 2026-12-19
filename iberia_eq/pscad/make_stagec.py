@@ -22,6 +22,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   krt=x:ramp        post-76 Q-hold gain multiplier and ramp [s] on G4-G7 (P0 570 / 290 / 320 / 330; Trt 88)
   trip=P0/Ptrip,..@r[;..@r]  scheduled turbine trip (SyncUnit Ttrip = 12 + r, Ptrip) of the units with these P0 (sec 112)
   xl=NAME:scale,..  scale R / L of named pi sections (sec 112: L11 = CAT-FR, L_CEW = CE source line)
+  v3z=ZONE:kV:s,..  per-zone stage-3 threshold and delay (sec 204)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
   kiq=P0,P0,..:v  kdrp=P0,..:v  kgov=P0,..:v  pss=P0,..:v   SyncUnit Kiq / Kdrp / Kgov / PSSK (sec 103, 118) on these P0; P0 'emb' =
                     the embedded units E1-E3 (1520, 760, 1035, 621, 414, 535); Kiq 0 = pure AVR from r 76 (Q-hold loop frozen)
@@ -71,6 +72,8 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)
         for zt in P["t2z"].split(","):
             z, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Tt2={float(tt):g}")
+    if "v3z" in P:                                              # S34 sec 204: per-zone stage-3 threshold [kV] and delay, ZONE:kV:s (after the agg keys)
+        for zt in P["v3z"].split(","): z, kv_, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Vt3={float(kv_) / 400:.4f},Tt3={float(tt):g}")
     if "rvt" in P:                                              # sec 122: named-relay stage-1 thresholds Sbase:pu (relay_report_thr.py)
         for sv in P["rvt"].split(","):
             sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Vt1={float(v_):.4f}")

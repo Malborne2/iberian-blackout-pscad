@@ -21732,3 +21732,15 @@ Owner: make all relay tripping emergent in the cold chain.
 - Zones: stage 3 first crosses at r 77.8-77.9 (BAD, CAC, PTS), 78.45 (SCE). With hysteresis the timer is not reset by the sag, so a 1.5 s delay (the published first-stage delay of 4b and 6a4) gives
   r 79.3-79.4 / 79.95, the timing the twin asked for (sec 196), without timed rows. patch_hyst.py --zone3; make_stagec hyst=0.05:z3.
 - jobs_s34c203 / c203b: v48hyD (refit), hyE (D + rows x1.0), hyG / hyH (D + zone hysteresis, 1.5 / 1.2 s). G / H first refused (Tt3 not declared), declared, PASS.
+
+### 204. Zone hysteresis: first pickup is at r 76.5; dip depth does not depend on trip timing (2026-12-19, agent: claude-main)
+- jobs_s34c203 / c203b exit 0 (D, E, G, H). Named plants: mean |error| 0.20 s in all four, no forced trip. Segovia 78.24-78.35 (report 77.94), Malaga 78.74-78.89 (78.85); Cuenca still 78.07 (78.95):
+  436.9 kV is touched at r 76.87.
+- G / H (zones' stage 3 with hysteresis, 1.5 / 1.2 s) trip the zones too EARLY: RES lost at r 78.0 2,648 / 3,376 MW (report 1,652). The thresholds are first crossed for a moment at r 76.46-76.70,
+  right after 4a, and hysteresis latches it; sec 203 had counted from the 0.5 s-held crossing at r 77.8.
+- Curves (figs_s34/fig_s34c204_zones.png): Madrid minimum D 359 @80.24, E 375 @80.80, G 359 @80.06, H 357 @79.82, v48csA 365 @80.54; CAT 119-132 kV in all. Trip timing moves the dip by ~1 s and changes the
+  depth by < 20 kV. The depth needs the tie correction (v49), as the twin says.
+- E has the best plateau (4.9 kV) and dip window (8.9) but loses too little after r 82.5 (f stalls).
+- Run integrity: queue_runner retried the two refused ids (HZG / HZH) every 5 min in the same folders while HWG / HWH ran. v2.exe / v2.map date from 12:51 and each retry ended within 1 s on the
+  run lock: records valid. Rule: after a refusal use a NEW variant name, not only a new job id.
+- make_stagec v3z=ZONE:kV:s (per-zone stage 3). jobs_s34c204: v48hyI / J, pickup above the first peak (BAD 454.2, CAC 445.8, SCE 453.2, PT_S 439.6 kV), 1.5 / 1.7 s; Cuenca 437.3 kV.
