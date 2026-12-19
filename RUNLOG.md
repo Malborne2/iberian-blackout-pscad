@@ -21844,3 +21844,9 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
 - v50 / v51 stopped (own processes 18036, 41908, before stage B1); their best_chain entries removed so that the queue's automatic retries are refused. v52 kept: the halved DG driver is a valid test.
 - Lever: V0 of the southern units, patch_v0.py (build_rt --dv0). **v53**: -0.006 pu (-2.4 kV) at WAN, SCE, BAD, GRA and -0.003 at Almaraz. **v54**: 55 % of that + DG 228 MW. jobs_s34c213, stage A checked before the long
   stage is trusted.
+
+### 214. The starting-voltage lever works; zone-step runs in the free slots (2026-12-20, agent: claude-main)
+- stagea_level.py (new; three windows t 6-12 s), change from v49a [kV], windows 6-8 / 8-10 / 10-12: **v53a** Carmona -2.9 / -2.6 / -2.4 (target -2.4), WAN_TS -3.0 / -2.7 / -2.6, SCE -3.0 / -2.5 / -2.2, GRA_TS -3.5, BAD_TS -3.0 / -2.3 / -1.0,
+  MAD -1.1 / -0.9 / -0.8; **v54a** Carmona -1.2 / -1.1 / -1.1, MAD -0.3 / 0 / -0.2. v50a / v51a: Carmona within +-0.3 in every window (trim without effect confirmed). v52a +1.0 / +0.8 / +1.2 (unexplained: its driver acts only after r 0).
+  Border flow unchanged (362-382 MW). v53 / v54 continue to B, B1, B2 and stage C.
+- jobs_s34c214 (from v49kgb, best-run settings): the zones lose ~2.2 GW in one step at r 79.45 (RES lost at r 79.5 / 80: 5.1 / 5.9 GW, report 3.8 / ~4.0). v49zsA spread 1.4-1.95 s; zsB SCE 2.2 s; zsC SCE stage 3 parked (-0.98 GW).
