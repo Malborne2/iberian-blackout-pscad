@@ -21810,3 +21810,12 @@ Owner: make all relay tripping emergent in the cold chain.
 - plain_window.py (new): trip time against level for a relay without hysteresis. Cuenca: 432.0-434.2 kV all give r 78.74-78.89 (434.3 was at the edge); Malaga: 438.0-439.7 give 78.64-78.79 (published 439.56);
   Segovia only 417.8-418.0 kV (fragile).
 - jobs_s34c210: v49hyT / U / V, Cuenca 433.4, Segovia 417.92 kV, zone delay 1.5 / 1.6 / 1.7 s. Figure figs_s34/fig_s34c210_v49.png.
+
+### 211. v49hyV: all ten named plants emergent within 0.14 s, dip mostly closed (2026-12-19, agent: claude-main)
+- jobs_s34c210 exit 0 (T / U / V, zone delay 1.5 / 1.6 / 1.7 s; T relaunched by run_v2 after a 300 s PSCAD launch hang, cause unknown). Figure figs_s34/fig_s34c211_v49.png, overlay figs/overlay_v49hyVk3ec_z.png.
+- Trips (report): Segovia 78.27 (77.94), Cuenca 78.83 (78.95), Malaga 78.79 (78.85), Cadiz 78.59 (78.68), Caceres 78.19 (78.41), Sevilla 77.49 (77.78); mean |error| 0.14 s, no forced trip.
+- dip_min / curve_score, best v48csA -> O -> **V**: MAD minimum 365 / 404 / 406 kV (report 420); RMS to La Cereal 28.6 / 8.0 / 8.2 (U 7.6); separation 81.62 / 81.41 / 81.43 (81.40); f 80.4-81.7 0.282 / 0.107 /
+  0.114 Hz, 81.7-83.1 0.150 / 0.132 / 0.154; exchange RMS (run_digest) 1.31 / 0.86 / 0.88 GW; RES loss excess at r 79 1.71 / 0.24 / 0.11 GW, r 80 3.02 / 2.45 / 2.23 GW.
+  Worse than v48csA: Carmona r 0-78.8 mean error (e18) 1.37 -> 2.65 kV, rise 2.9 -> 4.1, plateau 6.8 -> 7.9, end 8.8 -> 12.3 kV, f 76-80.4 0.037 -> 0.065 Hz.
+- V against O: every trip right and less excess loss; O is slightly closer on the curves after r 80.4 but has Segovia 4 s late. Candidate best: v49hyVk3ec (owner decides).
+- Pre-event Carmona offset of v49 (+1.3 kV on v48, import +165-200 MW): the CE source-voltage lever (--ce-vscale) is NOT a fix, measured in sec 97 (v38v: hub -2.5 kV, Carmona no gain). No run launched. Open.
