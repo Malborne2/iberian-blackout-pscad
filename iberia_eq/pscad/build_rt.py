@@ -61,6 +61,7 @@ ap.add_argument("--emb-of", help="S34c sec 101: HZ[:T] over-frequency turbine tr
 ap.add_argument("--exc-chan", action="store_true", help="S34c sec 101: record EFD / IFD / VFE / VF of every SyncUnit (patch_excchan.py after make_replay; "
                 "recording only). Default off (BASELINE_build.txt: name it in --deviate)")
 ap.add_argument("--generate-only", action="store_true", help="S34c sec 87: write the stage-A case (make_replay + patches + values) and stop before any PSCAD run (checks)")
+ap.add_argument("--tsoq", default="", help="S34 sec 212: fixed shunt trim per zone [Mvar, + capacitive], e.g. WAN=-65,MAD=45 (patch_tsoq.py after patch_linex); name tsoq in --deviate")
 ap.add_argument("--emb-brk", action="store_true", help="S34 sec 197: the Catalan embedded unit's breaker opens on its OF trip (patch_embbrk.py, needs --emb-of); name emb-brk in --deviate")
 ap.add_argument("--late-rows", action="store_true", help="S34 sec 197: Table 3-1 PV / wind rows after r 82 as extra RF_S steps, gain at stage C (patch_v8 --late-rows); name late-rows in --deviate")
 ap.add_argument("--deviate", default="", help="S32 sec 26: options allowed to differ from BASELINE_build.txt (a deliberate test), comma list")
@@ -129,6 +130,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     if A.frsplit:
         xs_, frl_ = A.frsplit.split(":"); step([os.path.join(HERE, "patch_frsplit.py"), "--pscx", PX, "--xs", xs_, "--frl", frl_], f"patch_frsplit {A.frsplit} (S34c sec 116)")
     if A.linex: step([os.path.join(HERE, "patch_linex.py"), "--pscx", PX, "--scale", A.linex], f"patch_linex {A.linex} (S34c sec 112)")
+    if A.tsoq: step([os.path.join(HERE, "patch_tsoq.py"), "--pscx", PX, "--dq", A.tsoq], f"patch_tsoq {A.tsoq} (S34 sec 212)")
     if A.gradestage: step([os.path.join(HERE, "patch_gradestage.py"), "--pscx", PX], "patch_gradestage (S34 sec 161)")
     if A.captrip: step([os.path.join(HERE, "patch_captrip.py"), "--pscx", PX], "patch_captrip (S34 sec 171)")
     if A.res_cf_trip: step([os.path.join(HERE, "patch_cftrip.py"), "--pscx", PX], "patch_cftrip (tripped RES plant's filter Cf off, S34c sec 101)")

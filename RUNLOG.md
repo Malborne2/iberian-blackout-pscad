@@ -21819,3 +21819,20 @@ Owner: make all relay tripping emergent in the cold chain.
   Worse than v48csA: Carmona r 0-78.8 mean error (e18) 1.37 -> 2.65 kV, rise 2.9 -> 4.1, plateau 6.8 -> 7.9, end 8.8 -> 12.3 kV, f 76-80.4 0.037 -> 0.065 Hz.
 - V against O: every trip right and less excess loss; O is slightly closer on the curves after r 80.4 but has Segovia 4 s late. Candidate best: v49hyVk3ec (owner decides).
 - Pre-event Carmona offset of v49 (+1.3 kV on v48, import +165-200 MW): the CE source-voltage lever (--ce-vscale) is NOT a fix, measured in sec 97 (v38v: hub -2.5 kV, Carmona no gain). No run launched. Open.
+
+### 212. New best run v49hyVk3ec; pre-event calibration chains v50 / v51 / v52 (2026-12-19, agent: claude-main)
+Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what remains for fidelity.
+- best_chain.json: best v49hyVk3ec, stage builds v49 / v49k / v49kg / v49hyVk3e. best_twin stays v38gk3ec.
+- pre_event_fit.py (new; Carmona against Fig 1-8 over joined B1 + B2 + C): v49hyV mean |error| 2.77 kV, mean +2.67; v48csA = v38gk3ec 1.59, +1.39. v49's error is nearly constant: +2.1..+3.0 kV at
+  r 5-54, +3.7..+4.2 at r 70-76, +8.6 at r 76.7, -1.9 at r 78.4. The rise to r 54 is right, the level is not; the Granada step adds ~1.5 kV; the 4a step (r 76.4) is ~4 kV too large.
+- France AC flow r 1 -> r 75: model +244 -> -1,678 MW. Report: Spanish exports -1,124 MW over r 0-63 (Fig 3-5), net exchange ~-120 MW at r 76 (Fig 4-91; model ~-670).
+  Cause (partly): [FR] says the 317 MW net load increase is "partly" voltage-dependent load; the model imposes 456 MW (317 + 208 - 69) AND its loads respond to the +3-4 % voltage (P ~ V^0.8): counted twice.
+- Reactors: the 1,300 Mvar of Fig 4-2 are all in the model (SOURCES sec 3); no sourced room there. The trim goes on the fitted reactive slack of the zones (7.5 Gvar): patch_tsoq.py, CSH_<zone>.
+- Offline (pre_level_lf.py, droop LF), change of the level at r 0 / r 54 [kV], WAN / BAD-TS / GRA-TS / MAD: WAN -65 MAD +45 Mvar -2.6/-2.5, -2.1/-1.9, -1.0/-0.9, 0/+0.1; WAN -90 MAD +60 -3.6/-3.4, -2.9/-2.7,
+  -1.4/-1.2, -0.1/0; DG driver halved alone 0/-2.6, 0/-3.0, 0/-2.7, 0/-2.2.
+- Chains (jobs_s34c212, started 23:04; bench PASS each; dry builds: only the declared parts differ from v49): **v50** tsoq WAN -65 MAD +45; **v51** WAN -90 MAD +60; **v52** dg 228 MW + WAN -35 MAD +45. A, B, B1, Granada
+  probe + B2, then stage C hyV with the fitted levels shifted by the measured pre-event change per bus (shift_levels.py; published settings not moved). ~8 h.
+- **Remaining fidelity points** (v49hyV against the report): (1) Carmona level r 0-76 and the 4a step; (2) France import drift and the pre-slip import peak (-2.4 vs -3.5 GW); (3) Madrid level ~6-10 kV low before
+  the dip, dip 406 vs 420; (4) Catalonia 267 vs ~356 kV; (5) RES loss r 79-80 in one zone step (+2.2 GW excess at r 80); (6) ~3.7 GW step at r 82.3 without a source; (7) final collapse (Carmona end rms 12 kV);
+  (8) timed events after r 80 (Table 3-1 rows, CCGT, DG Portugal, HVDC block); (9) fitted relay levels (zones, 5b1, TS3, Cadiz, 4a; Segovia window 0.2 kV) and which plants have hysteresis; (10) ties scaled x0.5 [fit,
+  consistent with line lengths] and core data (knee 1.17, GVA) not measured; (11) one 760 MVA-class embedded unit at 1.5-1.9 pu.

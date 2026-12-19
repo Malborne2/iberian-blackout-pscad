@@ -1,13 +1,13 @@
 r"""One line per run: report_overlay scores + key event times (token-saving status tool; RUNLOG S34c sec 106, claude-main).
 
-usage: python iberia_eq/pscad/run_digest.py <run>[:<prefix>] ... [--ref v48csAk3ec:v48kgb,v48kb1]
+usage: python iberia_eq/pscad/run_digest.py <run>[:<prefix>] ... [--ref v49hyVk3ec:v49kgb,v49kb1]
 Scores come from report_overlay --score (computed once, cached in logs_s34/digest_scores.txt); events from cascade_events.py.
 Columns: e18 (Carmona r 0-78.8 mean err kV), dip (window-b RMS kV), f49.5/f49/f48 errors (s), sep err (s), exch RMS (GW),
 lost excess r 79/80 (GW), Gra (Granada trip r), BRK (France tie opening r). The --ref run is printed first for comparison.
 """
 import argparse, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(HERE, "logs_s34", "digest_scores.txt")
-ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--ref", default="v48csAk3ec:v48kgb,v48kb1")
+ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--ref", default="v49hyVk3ec:v49kgb,v49kb1")
 A = ap.parse_args()
 def cached():
     if not os.path.exists(CACHE): return {}
