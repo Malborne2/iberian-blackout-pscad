@@ -21801,3 +21801,12 @@ Owner: make all relay tripping emergent in the cold chain.
 - jobs_s34c209: v49hyQ (O + Segovia 418.0 kV), R (+ SCE stage 2 parked), S (+ SCE and PT_S stage 2 parked).
 - Standard overlay of v49hyO (figs/overlay_v49hyOk3ec_z.png): both exchange swings in phase with Fig 4-91 (r 80.6 / 81.0 / 81.3). Weak points: import peak before the slip ~-2,400 MW (report ~-3,500; v48csA matched
   it better), pre-event net import ~-670 MW (report ~-120), Carmona +3 kV over r 65-76, network maximum ~475 kV at r 81-82 (Carmona plateau 456-461).
+
+### 210. Segovia fixed, Cuenca lost; late step is needed; levels centred (2026-12-19, agent: claude-main)
+- jobs_s34c209 exit 0. v49hyQ (O + Segovia 418.0): Segovia 78.27 (report 77.94), but Cuenca 82.76 (78.95): after Segovia its voltage dips under 434.3 kV and the plain timer resets. Without Cuenca's 530 MW: MAD
+  396 @80.52, RMS 12.3 kV, f 0.165 / 0.219 Hz (O: 404, 8.0, 0.107 / 0.132). Carmona better (dip 8.3, plateau 5.9, end 6.9 kV).
+- R / S (zone stage 2 of SCE, then also PT_S parked): end 9.5 / 15.6 kV, f 81.7-83.1 0.255 / 0.310 Hz: the collapse stalls. Rejected. The late ~3.8 GW step exceeds the report's listed PV / wind (620 MW by r 83) but the
+  model needs a loss of that order there; what it stands in for is open (nuclear 1,045 MW at r 82.70 trips on its own relay).
+- plain_window.py (new): trip time against level for a relay without hysteresis. Cuenca: 432.0-434.2 kV all give r 78.74-78.89 (434.3 was at the edge); Malaga: 438.0-439.7 give 78.64-78.79 (published 439.56);
+  Segovia only 417.8-418.0 kV (fragile).
+- jobs_s34c210: v49hyT / U / V, Cuenca 433.4, Segovia 417.92 kV, zone delay 1.5 / 1.6 / 1.7 s. Figure figs_s34/fig_s34c210_v49.png.
