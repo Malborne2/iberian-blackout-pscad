@@ -21643,3 +21643,44 @@ Owner: the overshoot must be fixed; go back to square one, review every lever tr
   Rows not added: it would double-count. Stage-2 timing is the open item for the late phase.
 - Open: f +0.24-0.27 Hz at r 80.4-81.7 and the Carmona dip (both as before); the late RES step; slow final voltage fall.
 - Candidate new best: v48csAk3ec (owner decides; best_chain.json unchanged).
+
+### 196. Dip review: every lever so far, and the untried combination (2026-12-19, agent: claude-main)
+Owner: v48csAk3ec is the new best run (best_chain.json, stage builds v48 / v48k / v48kg / v48csAk3e). Fix the Catalan unit properly; then review
+all dip levers, analyse, propose fixes, test in PSCAD.
+- Target: La Cereal 419.8 kV at r 80.43 ([FR] Fig 4-90), Santa Llogaia min ~356 kV (Fig 3-14). Model: Madrid ~365-369, CAT ~134 kV.
+- Review (S34 sec 52-145), effect on the Madrid minimum: RES dip current +2-6 kV (and excluded, fixed PF); CE inertia +2; field forcing +2;
+  exciters up to +22 but the frequency breaks; southern node strength +11-28 but the cascade comes early; northern / tie X scaled UP (catfr 2-2.5,
+  FR-N 1.5-2) up to +40 in the twin, failed in PSCAD (v39k-v44: early cascade); tie X scaled DOWN alone: worse; aggregate stage-3 delay: later
+  slip, rejected (v38ad07 / ad10).
+- Never tried: moving reactance from the ties to the French side **at constant total**. Model ties (fitted to flows) CAT-FR 60.8 ohm, FR-N 99.8 ohm;
+  the lines are Vic-Baixas 92 km (~23 ohm at 0.253 ohm/km) and Hernani-Argia ~36 km (~9 ohm). Too much reactance sits on the Spanish side of the French
+  hub, too little (16 ohm) behind it, so the slip centre falls on Catalonia.
+- Twin key tieadj=1 (slip_centre_op): hub voltage recomputed from KCL with the scaled ties, so the border current and the CE EMF stay as recorded.
+  Check: scale 1.0 reproduces the reference exactly. cew = 1 + 37.8 (1 - s) / 16.
+- e01 (all with cores and emof; ref J 5.87, MAD 368.6, CAT rms 90.8 kV): s 0.7 / 0.5 / 0.3 / 0.2 -> MAD 373 / 378 / 381 / 386, CAT rms 81 / 49 / 44 / 28.
+  Ties fix Catalonia, not Madrid. Second cause: the zone stage-3 burst at r 78.3-78.9 (the model has lost 4.4 GW by r 79, report 2.8).
+- e02-e03: burst at r 79.4 + ties: MAD 420.5, CAT rms 19.5; with s 0.5: J 3.08, MAD 425, CAT rms 16, f48 82.04 (report 82.04). Timing alone: MAD 409,
+  J 5.88. Broad optimum (s 0.2-0.5, r 79.3-79.5). f49.5 / f49 stay ~0.2 / 0.35 s late.
+- e04: a longer stage-3 delay (1.0-1.75 s) does NOT work: the voltage sags below the threshold first, the zones never trip, f 1 s late. This explains
+  the v38ad runs.
+- e05: the report's own unnamed Table 3-1 rows as amounts and times (349 MW r 77.5-78.6, 584 r 79.1-79.3, 590 r 79.3-79.6, 131 r 79.9) with s 0.5:
+  MAD 423, CAT rms 15, J 4.4; robust for cew up to 2.5.
+
+### 197. Chain v49 and the report-timed loss runs (2026-12-19, agent: claude-main)
+- E3-CAT: the sec 190 fix removed only the turbine power. The unit stayed connected and slipped (52.5 Hz vs 48.2); the 400 kV ripple is its slip
+  frequency (11.8 Hz vs 12.4 in v38gk3ec, 4.4 vs 4.3 in v48csAk3ec). patch_embbrk.py: SyncUnit output OFB = over-frequency latch, breaker BRKE3 in the
+  terminal wire. 189 -> 192 nodes.
+- Dry build 1 failed (export label 2 grid units off: 'Input port N is floating'), fixed; build 2 hung at PSCAD launch (one-off); build 3 compiles, 0.3 s OK.
+  --late-rows (Table 3-1 rows after r 82 as timed steps) written but NOT used: it shifts the canvas (the gate reads removed parts) and the owner wants
+  emergent trips.
+- Chain v49 (jobs_s34c197b, started 10:19): v48 + --linex L11=0.5,L17=0.5,L_CEW=2.18 + --emb-brk. CE start values unchanged (constant total).
+  bench_v49 PASS (J 6.65 vs 7.92). Stage-C specs are made on arrival (sec 198).
+- Stage-C tests from v48kgb (jobs_s34c197): v48dpA zone stage 3 parked, Table 3-1 rows from r 77.5 at x1.4; dpB x1.0; dpC = A + SCE / PT_S stage 2
+  parked + nuclear trips at report times.
+
+### 198. All relay trips emergent (2026-12-19, agent: claude-main)
+Owner: make all relay tripping emergent in the cold chain.
+- relay_emergent.py: scans threshold AND delay on the forced path (relay_report_thr keeps the delay). On v48kk3fc 9 of 10 named plants trip within 0.06 s
+  of the report (Badajoz 5b1 with 0.95 s, Segovia with 1.40 s); Sevilla trips 0.17 s late: the voltage does not rise at r 77.78 on its bus.
+- v48emA (jobs_s34c198): v48csA with these settings and no Tforce on any named plant. v49's last stage will also use zone relays for the r 77.5-80 losses.
+- Tools read the SyncUnit argument list with or without the leading OFB output (v49 builds).

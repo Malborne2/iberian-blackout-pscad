@@ -1,14 +1,14 @@
 {
  "_doc": "RUNLOG S34 sec 153 (owner, strict): every staged PSCAD run is diffed against the best run's build of the same stage. Only the chain's declared levers and the per-build relay levels (derived) may differ. Change 'best' only when the owner names a new best run. A new chain needs an entry here (its levers, and twin keys for the pre-launch benchmark) before any of its stages can start.",
- "best": "v38gk3ec",
+ "best": "v48csAk3ec",
  "stage_build": {
-  "b1": "v38k3f",
-  "b2": "v38g0300",
-  "c": "v38gk3e",
-  "c1": "v38gk3e",
-  "c2": "v38gk3e",
-  "c_forced": "v38gk3f",
-  "b_rt": "v38"
+  "b1": "v48k",
+  "b2": "v48kg",
+  "c": "v48csAk3e",
+  "c1": "v48csAk3e",
+  "c2": "v48csAk3e",
+  "c_forced": "v48kk3f",
+  "b_rt": "v48"
  },
  "best_twin": {
   "run": "v38gk3ec"
@@ -619,5 +619,6 @@
   "v46u": "owner 2026-12-18 (chat): 'Do the override and run them' - v46 stage-C overshoot variant, bench FAIL on frequency timing (post 458.8 f48 82.59 vs best 479.8 / 82.15)",
   "v46c116": "owner 2026-12-18 (chat): 'Yes, override and run both' - captrip 1.16 pu / 0.2 s (captrip_design: first bank after the cascade start); bench FAIL post 465.1, f495 79.92 / f48 82.33",
   "v46c116u": "owner 2026-12-18 (chat): 'Yes, override and run both' - captrip 1.16 pu / 0.2 s (captrip_design: first bank after the cascade start); bench FAIL post 459.9, f48 82.35"
- }
+ },
+ "_best_note": "owner 2026-12-19 (chat): v48csAk3ec is the new best run; was v38gk3ec. best_twin stays v38gk3ec: the twin is validated on that record"
 }
