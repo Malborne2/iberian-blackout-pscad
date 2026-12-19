@@ -21787,3 +21787,15 @@ Owner: make all relay tripping emergent in the cold chain.
 - Without hysteresis the time ABOVE a level separates the two rises (first ~0.6 s, second > 1.2 s): Malaga at its published 439.56 kV / 1.0 s -> ~78.75, Cuenca 434.3 kV / published 1.2 s -> ~78.9,
   Segovia 418.2 / published 0.5 s -> ~78.2. [FR] p.157: hysteresis "depending on the relay model". patch_hyst --plain <Sbase list>, make_stagec hyplain=. Layout unchanged (checked).
   jobs_s34c208: v49hyN / O / P, zone delay 1.5 / 1.6 / 1.7 s.
+
+### 209. v49hyO: best match so far, fully emergent named plants (2026-12-19, agent: claude-main)
+- jobs_s34c208 exit 0 (N / O / P, zone delay 1.5 / 1.6 / 1.7 s; Malaga, Cuenca, Segovia without relay hysteresis). Figure figs_s34/fig_s34c209_v49.png.
+- Trips: Malaga 78.79 (report 78.85) at its published 439.56 kV / 1.0 s, no offset; Cuenca 78.90 (78.95) with the published 1.2 s. Segovia 81.9 (77.94): above 418.2 kV for 0.47 s, needs 0.5 s.
+  Mean |error| 0.49 s, 0.11 s without Segovia.
+- dip_min (first / second MAD minimum, RMS to La Cereal, CAT, France separation; report 420 @80.43, ~430, -, ~356, 81.40): N 403 @80.42 / 418, 8.0 kV, 263, 81.36; **O** 404 @80.48 / 418, **8.0**, 265, **81.41**;
+  P 405 @80.52 / 418, 9.1, 265, 81.45. v48csA 365 / 395, 28.6, 124, 81.62.
+- curve_score rise / dip / plateau / end kV; f three windows: O 3.6 / 10.7 / 7.4 / 11.5; 0.068 / 0.107 / 0.132. v48csA 2.9 / 13.1 / 6.8 / 8.8; 0.037 / 0.282 / 0.150. Better: dip, Madrid, Catalonia, frequency after r 80.4,
+  separation, no slip. Worse: Carmona rise (+0.7 kV), plateau (+0.6), end (+2.7), frequency r 76-80.4.
+- Open: RES lost r 79.0 2,247 MW (report 2,845), r 79.5 5,743 (3,821); 3.8 GW in one step at r 82.3 (zone stage 2; report rows 620 MW by r 83), after which Carmona sags below the report; CAT ~90 kV too low;
+  import ~165 MW too high at r 76 (sec 206); timed events after r 80 (Table 3-1 rows, CCGT, DG, HVDC block).
+- jobs_s34c209: v49hyQ (O + Segovia 418.0 kV), R (+ SCE stage 2 parked), S (+ SCE and PT_S stage 2 parked).

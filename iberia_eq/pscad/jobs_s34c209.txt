@@ -1,0 +1,4 @@
+# sec 209: Segovia level; late zone step
+F49Q | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyQk3e
+F49R | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyRk3e
+F49S | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hySk3e
