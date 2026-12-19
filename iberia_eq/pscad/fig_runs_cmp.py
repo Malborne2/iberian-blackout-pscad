@@ -28,4 +28,4 @@ for i, (run, lab) in enumerate(runs):
 for a_, yl, tt in ((ax[0], (400, 540), "Carmona 400 kV: dip and post-r 81 overshoot"), (ax[1], (340, 520), "Madrid 400 kV"), (ax[2], (47.0, 50.2), "Iberian frequency (machine mean, as report_overlay)")):
     a_.set_xlim(76, 84.5); a_.set_ylim(*yl); a_.grid(alpha=.3); a_.set_title(tt, fontsize=10); a_.legend(fontsize=7, loc="upper left")
 ax[0].set_ylabel("kV"); ax[1].set_ylabel("kV"); ax[2].set_ylabel("Hz"); ax[2].set_xlabel("report time r [s after 12:32:00]")
-fig.suptitle("PSCAD stage C from the r 76 snapshots: UEL floor test vs the report", fontsize=11); fig.tight_layout(); fig.savefig(out, dpi=110); print(out)
+fig.suptitle(os.environ.get("FIG_TITLE", "PSCAD stage C from the r 76 snapshots vs the report"), fontsize=11); fig.tight_layout(); fig.savefig(out, dpi=110); print(out)

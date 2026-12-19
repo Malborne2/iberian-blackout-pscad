@@ -21610,3 +21610,36 @@ Owner: load voltage response first, search sources.
 - Verdict: load voltage response is exhausted as an overshoot lever. The Q exponent is already at the most absorbing
   sourced value; the P exponent moves the plateau by at most -7 kV at the cost of the frequency path. No PSCAD run.
   Figure iberia_eq/pscad/figs_s34/fig_s34c193_load.png (fig_twin_screen.py).
+
+### 194. Overshoot: transformer-core saturation (twin bug fixed, PSCAD patch, stage-C runs) (2026-12-19, agent: claude-main)
+Owner: the overshoot must be fixed; go back to square one, review every lever tried, find untried changes or combinations.
+- Review of sec 154-193: UEL, exciters, RES trips, capacitor trips, HVDC Q, load exponents, DSO split, line X are all tested. Gap found:
+  **transformer saturation was never validly tested**. (1) The twin law `tsat` (Q ~ V^16, sec 156 / 167) used the one-step-old unfiltered
+  voltage: it rang and voltages went UP; the results were discarded as suspect and the code was never fixed. (2) Sec 186 ruled
+  saturation out for the plateau on V alone. Flux is V/f: at 48-48.5 Hz the report's 456-461 kV is 1.18-1.20 pu flux (the knee) and
+  the model's 480-505 kV is 1.25-1.31 pu. (3) The network equivalent has no magnetising branch on its load buses.
+- Twin (slip_centre_op.py, keys tsat / tspt GVA, tsk knee, tsx air-core pu, tsvr, tstau): fundamental magnetising current of a core with
+  knee flux and air-core reactance, on the 40 ms filtered V and the median unit frequency. Screens d01 / d02 (logs_s34/os_d01.txt, os_d02.txt,
+  fig_s34c194_core.png), post MAD / WAN vs ref: library defaults -17.8 / -45.7 kV; half the rating -13.4 / -35.1; knee 1.25 -5.9 / -23.0;
+  410 kV rated -11.9 / -36.4. Dip, f49.5 and f49 unchanged.
+- PSCAD: patch_core.py puts the core inductance in parallel inside v2:varrlc0 (the zone loads' L branch), per-step code, no storage. Smoke run
+  tst_core: NODES / BRANCHES / STOR* and the STOF map identical to v38g0300, so the r 76 snapshots stay valid (snap_gate: registered).
+  make_stagec key core=ES:PT:knee:xair. Values SOURCES sec 20: 95 / 40.7 GVA, knee 1.17, Xair 0.2 (PSCAD library defaults), not tuned.
+- The three daemons were found dead at 08:28 and restarted (start_queue_watch.sh) before the launch.
+- Runs jobs_s34c194 / c194b (verify_case, ref_check PASS, all exit 0, 39-41 min): v38csA (1.17 / 0.2), v38csB (1.20 / 0.3), v38csC (1.25 / 0.2),
+  v48csA (1.17 / 0.2 on v48, snapshot v48kgb).
+
+### 195. Transformer cores in PSCAD: overshoot removed; curve scores; late losses (2026-12-19, agent: claude-main)
+- post81.py CAR max r 81.5-83.5 / mean r 81.5-83: best 517.1 / 494.3; csA 465.7 / 455.5; csB 481.3 / 468.0; csC 491.3 / 476.3; v48csA 463.4 /
+  454.3 kV (report 456-461). MAD mean 461.2 -> 444.6 / 443.1.
+- curve_score.py (new; RMS over the window, Carmona vs Fig 3-7b, f vs Fig 1-10):
+  plateau r 80.8-83.0: v38gk3ec 33.0 kV, v38csA 6.1, v48csA 6.8; end r 83.0-83.7: 30.3 / 8.4 / 8.8; f r 81.7-83.1: 0.230 / 0.200 / 0.150 Hz;
+  f r 80.4-81.7: 0.259 / 0.280 / 0.282 Hz. Rise and dip windows unchanged (2.9; 13.4 / 13.1 / 13.1 kV).
+  f48 crossing error grows 0.15 -> 0.67 (v38csA) / 0.51 s (v48csA): the curve is flat at 48 Hz, the offset is ~0.1-0.2 Hz.
+- Curves (figs_s34/fig_s34c194_pscad.png, fig_s34c195_best.png, figs/overlay_v48csAk3ec_z.png): plateau on the report from r 80.8; collapse kept.
+  First departure v38csA vs v38gk3ec r 79.225. Collapse after r 83.5 is slower than the report (report 406 kV at r 83.7, v48csA ~425).
+- Late RES losses (late_loss.py, new): the model has none of the report's PV / wind rows after r 82 (12 rows, 1,467 MW, r 82.16-83.40), but already
+  loses 3.7-4.4 GW by r 83 (report rows 620 MW), mostly A4_SCE + A8_PTS stage 2 (~3 GW at r 82.56 = the 1.9 s timer started at r 80.66).
+  Rows not added: it would double-count. Stage-2 timing is the open item for the late phase.
+- Open: f +0.24-0.27 Hz at r 80.4-81.7 and the Carmona dip (both as before); the late RES step; slow final voltage fall.
+- Candidate new best: v48csAk3ec (owner decides; best_chain.json unchanged).
