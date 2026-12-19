@@ -34,3 +34,4 @@ exc-chan | off | off | S34c sec 101: exciter channels EFD / IFD / VFE / VF (patc
 emb-brk | off | off | S34 sec 197: E3-CAT breaker on its OF trip (patch_embbrk.py), opt-in; name emb-brk in --deviate
 late-rows | off | off | S34 sec 197: Table 3-1 PV / wind rows after r 82 (patch_v8 --late-rows), opt-in; name late-rows in --deviate
 tsoq | - | - | S34 sec 212: fixed shunt trim per zone (patch_tsoq.py), opt-in; name tsoq in --deviate
+dv0 | - | - | S34 sec 213: units' starting voltage (patch_v0.py), opt-in; name dv0 in --deviate

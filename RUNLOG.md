@@ -21836,3 +21836,11 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
   the dip, dip 406 vs 420; (4) Catalonia 267 vs ~356 kV; (5) RES loss r 79-80 in one zone step (+2.2 GW excess at r 80); (6) ~3.7 GW step at r 82.3 without a source; (7) final collapse (Carmona end rms 12 kV);
   (8) timed events after r 80 (Table 3-1 rows, CCGT, DG Portugal, HVDC block); (9) fitted relay levels (zones, 5b1, TS3, Cadiz, 4a; Segovia window 0.2 kV) and which plants have hysteresis; (10) ties scaled x0.5 [fit,
   consistent with line lengths] and core data (knee 1.17, GVA) not measured; (11) one 760 MVA-class embedded unit at 1.5-1.9 pu.
+
+### 213. The shunt trim does nothing; the level is set by the units' starting voltage (2026-12-20, agent: claude-main)
+- A50 / A51 / A52 exit 0. Carmona at t 11-12 s, change from v49a: v50a +0.3, v51a -0.2, v52a +1.4 kV; predicted (droop LF, sec 212) -2.6 / -3.6 / -1.4. GRA_TS -0.9 / -1.1 / +0.5. The trim is in the solver (CSH_WAN 1.71 uF).
+- Cause: every SyncUnit starts as a voltage source at V0 (Tstart 0.5 s); its flux follows, and the slow Q-hold loop (Kiq 0.002-0.015) takes its Q target from the value at t 11.5 s. The southern embedded units (WAN 621, SCE 1035,
+  BAD 414 MW) and G6 / G1 therefore take up any shunt change at start-up and then hold it. pre_level_lf.py / rise_droop_lf.py leave the embedded units out: not valid for the LEVEL (correction to sec 212).
+- v50 / v51 stopped (own processes 18036, 41908, before stage B1); their best_chain entries removed so that the queue's automatic retries are refused. v52 kept: the halved DG driver is a valid test.
+- Lever: V0 of the southern units, patch_v0.py (build_rt --dv0). **v53**: -0.006 pu (-2.4 kV) at WAN, SCE, BAD, GRA and -0.003 at Almaraz. **v54**: 55 % of that + DG 228 MW. jobs_s34c213, stage A checked before the long
+  stage is trusted.
