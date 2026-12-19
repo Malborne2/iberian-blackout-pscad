@@ -14,6 +14,7 @@ ap.add_argument("--from", dest="r0", type=float, default=80.0); ap.add_argument(
 ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
 src = open(os.path.join(HERE, "patch_v8.py"), encoding="utf-8").read()
 UNNAMED = eval(re.search(r"^UNNAMED = (\[.*?\])\n", src, flags=re.S | re.M).group(1))
+UNNAMED = UNNAMED + eval(re.search(r"^LATE_ROWS = (\[.*?\])", src, flags=re.S | re.M).group(1))   # S34 sec 197: present only in --late-rows builds
 tree = ET.parse(a.pscx); root = tree.getroot(); sch = [d for d in root.iter("Definition") if d.get("name") == "Main"][0].find("schematic")
 us = sch.findall("User"); pv = lambda u: {q.get("name"): q for q in u.iter("param")}; xy = lambda u: (int(u.get("x")) // G, int(u.get("y")) // G)
 LAB = {}

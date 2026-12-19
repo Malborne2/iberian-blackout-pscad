@@ -45,7 +45,7 @@ def slip(run):
         for x in re.findall(r'Path="Main.0..(SyncUnit.\d+.):', open(os.path.join(bf, "v2.map"), encoding="latin-1").read()):
             if x not in order: order.append(x)
         fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
-        cl = [[v.strip() for v in a.split(",")] for a in re.findall(r"CALL SyncUnitDyn.(.*?).\s*\n", fs, flags=re.S)][:len(order)]
+        cl = [[v.strip() for v in a.split(",")] for a in re.findall(r"CALL SyncUnitDyn.(?:[A-Za-z]\w*, *)?(.*?).\s*\n", fs, flags=re.S)][:len(order)]
         um = {u: (float(v[5]), float(v[0])) for u, v in zip(order, cl)}
         t, c = load(os.path.join(RUNS, run), "v2"); r = t - 12
         W = {u: np.asarray(c[u + ":Wspd"]) / (2 * np.pi) for u in um if u + ":Wspd" in c}

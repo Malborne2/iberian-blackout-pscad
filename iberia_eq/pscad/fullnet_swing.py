@@ -83,12 +83,12 @@ S.RESMAP_CALLS = True; S.resmap(); S.centre_phasors(A.x0, A.to)                 
 W0 = 2 * np.pi * 50; SB, VB = S.SB, S.VB
 # H and Sbase per instance from Main.f (map order = CALL order, as slip_centre_op.map_calls)
 bf = os.path.join(A.work, "v2.gf81_x86"); fsrc = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
-HS = [(float(v[(o := 0 if d == "SyncUnit" else 1) + 4]), float(v[o])) for d, a in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fsrc, flags=re.S)
+HS = [(float(v[(o := 0 if d == "SyncUnit" else 1) + 4]), float(v[o])) for d, a in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((?:(?<=SyncUnitDyn\()[A-Za-z]\w*, *)?(.*?)\)\s*\n", fsrc, flags=re.S)
       for v in [[x.strip() for x in a.split(",")]]]
 UH = {i: hs for i, hs in zip(S.order, HS)}
 # S34 sec 4 (claude-main): each machine's own transient / subtransient reactance (own base): SyncUnit CALL arguments 24 / 25
 # (XmD1 = X'd, XmD2 = X''d); PumpUnit machines are fixed in PumpUnit.f (SYNCMC3P2: X'd 0.169, X''d 0.135)
-XDU = [((float(v[24]), float(v[25])) if d == "SyncUnit" else (0.169, 0.135)) for d, a in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fsrc, flags=re.S)
+XDU = [((float(v[24]), float(v[25])) if d == "SyncUnit" else (0.169, 0.135)) for d, a in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((?:(?<=SyncUnitDyn\()[A-Za-z]\w*, *)?(.*?)\)\s*\n", fsrc, flags=re.S)
        for v in [[x.strip() for x in a.split(",")]]]
 XDU = {i: x for i, x in zip(S.order, XDU)}
 CATB = ("G2 Cat nuclear A term", "G3 Cat nuclear B term", "CAT"); NUC = CATB[:2]

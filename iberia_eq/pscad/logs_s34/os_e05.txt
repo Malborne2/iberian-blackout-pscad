@@ -1,0 +1,17 @@
+# os_screen e05 on v38gk3ec, base catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1,dsoshed=1,fnet=1,excka=0.03,vrclip=1,rt.R2_Badajoz4a=76.443,rt.R3_Badajoz4b=76.82,rt.R4_Badajoz5b1=77.52,rt.R6_Sevilla=77.78,rt.R5_Segovia=77.94,rt.R7_BadajozTS3=78.36,rt.R8_Caceres=78.41,rt.R9_Cadiz=78.68,rt.R10_Malaga=78.846,rt.R11_Cuenca=78.951,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,emof=50.2,emd=0.15,tieadj=1
+name         post  dpost  wpost dwpost    mad     J   f495    f49    f48  keys
+ref         473.8   +0.0  483.5   +0.0  368.6  5.87  80.09  80.72  82.11  
+M           466.7   -7.1  487.4   +3.9  403.7  8.77  80.61  81.27  82.60  at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6,at3.A1_WAN=99
+TM          474.2   +0.3  492.3   +8.8  423.0  4.42  80.60  81.07  82.06  catfr=0.5,nfr=0.5,cew=2.18,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6,at3.A1_WAN=99
+TMf         473.6   -0.2  491.7   +8.2  417.9  3.87  80.50  80.96  81.94  catfr=0.5,nfr=0.5,cew=2.18,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,at3.A3_CAC=79.95,at3.A1_WAN=99
+TMw         474.0   +0.1  490.9   +7.5  422.8  4.26  80.57  81.03  81.97  catfr=0.5,nfr=0.5,cew=2.18,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6
+T3M         474.3   +0.4  492.3   +8.8  418.8  4.40  80.61  81.05  81.99  catfr=0.3,nfr=0.3,cew=2.65,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6,at3.A1_WAN=99
+T2cM        474.3   +0.4  492.3   +8.8  422.0  4.54  80.62  81.09  82.06  catfr=0.2,nfr=0.2,cew=2.5,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6,at3.A1_WAN=99
+TML         473.6   -0.2  494.6  +11.1  417.2  7.04  80.73  81.21  82.43  catfr=0.5,nfr=0.5,cew=2.18,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6,at3.A1_WAN=99,at2.A4_SCE=99,at2.A8_PTS=99
+TMfw        473.1   -0.8  485.7   +2.2  418.1  4.73  80.49  80.92  81.60  catfr=0.5,nfr=0.5,cew=2.18,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,at3.A3_CAC=79.95
+Tc25M       474.1   +0.3  492.3   +8.8  420.8  4.27  80.61  81.05  82.00  catfr=0.5,nfr=0.5,cew=2.5,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6,at3.A1_WAN=99
+Tc3M        473.4   -0.4  494.8  +11.3  408.2  8.07  80.78  81.25  82.42  catfr=0.5,nfr=0.5,cew=3,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6,at3.A1_WAN=99
+TMB         473.6   -0.2  491.0   +7.5  423.0  4.05  80.50  81.02  82.15  catfr=0.5,nfr=0.5,cew=2.18,at3.A2_BAD=79.25,at3.A8_PTS=79.25,at3.A4_SCE=79.4,at3.A3_CAC=79.4,at3.A1_WAN=99
+TMBw        472.7   -1.1  486.4   +2.9  423.0  3.22  80.43  80.96  82.09  catfr=0.5,nfr=0.5,cew=2.18,at3.A2_BAD=79.25,at3.A8_PTS=79.25,at3.A4_SCE=79.4,at3.A3_CAC=79.4,at3.A1_WAN=79.6
+TM20        475.0   +1.1  492.5   +9.0  413.3  5.20  80.62  81.12  81.97  catfr=0.2,nfr=0.2,cew=2.89,at3.A2_BAD=78.2,at3.A8_PTS=79.25,at3.A4_SCE=79.4,ah3.A4_SCE=0.4,at3.A3_CAC=79.95,ah3.A3_CAC=0.6,at3.A1_WAN=99
+# PSCAD record (rec_MAD) max r 81.5-83.5: 482.4 kV

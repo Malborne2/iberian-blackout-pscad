@@ -61,6 +61,8 @@ ap.add_argument("--emb-of", help="S34c sec 101: HZ[:T] over-frequency turbine tr
 ap.add_argument("--exc-chan", action="store_true", help="S34c sec 101: record EFD / IFD / VFE / VF of every SyncUnit (patch_excchan.py after make_replay; "
                 "recording only). Default off (BASELINE_build.txt: name it in --deviate)")
 ap.add_argument("--generate-only", action="store_true", help="S34c sec 87: write the stage-A case (make_replay + patches + values) and stop before any PSCAD run (checks)")
+ap.add_argument("--emb-brk", action="store_true", help="S34 sec 197: the Catalan embedded unit's breaker opens on its OF trip (patch_embbrk.py, needs --emb-of); name emb-brk in --deviate")
+ap.add_argument("--late-rows", action="store_true", help="S34 sec 197: Table 3-1 PV / wind rows after r 82 as extra RF_S steps, gain at stage C (patch_v8 --late-rows); name late-rows in --deviate")
 ap.add_argument("--deviate", default="", help="S32 sec 26: options allowed to differ from BASELINE_build.txt (a deliberate test), comma list")
 A = ap.parse_args(); N = A.name
 def _baseline_check():                                             # S32 sec 26 (claude-mac): accepted build state (BASELINE_build.txt)
@@ -134,7 +136,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     if A.emb_of and not A.k6: log("--emb-of needs --k6 (patch_v14's trip path): stopped"); sys.exit(1)
     for p0, kiq in UNITS.items(): sup("SyncUnit", f"P0={float(p0)}", [f"Kiq={kiq}", "Kdrp=1"], f"Kiq {kiq} Kdrp 1 on P0 {p0}")
     step([os.path.join(HERE, "patch_drivers.py"), "--pscx", PX, "--t0", "12", "--tw", "1"], "patch_drivers")
-    step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1", "--dg", f"{A.dg:g}"] + (["--uscale", "0"] if A.k6 else []), "patch_v8")
+    step([os.path.join(HERE, "patch_v8.py"), "--pscx", PX, "--t0", "12", "--tw", "1", "--dg", f"{A.dg:g}"] + (["--uscale", "0"] if A.k6 else []) + (["--late-rows"] if A.late_rows else []), "patch_v8")
     if A.drv_shape: step([os.path.join(HERE, "patch_drvshape.py"), "--pscx", PX, "--dg", f"{A.dg:g}", "--r-full", f"{A.drv_rfull:g}", "--ramp", f"{A.drv_ramp:g}"], "patch_drvshape")
     step([os.path.join(HERE, "patch_split.py"), "--pscx", PX], "patch_split")
     step([os.path.join(HERE, "patch_oos.py"), "--pscx", PX], "patch_oos")
@@ -146,6 +148,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
         if A.emb_of:                                                # S34c sec 101: embedded units' OF trip on the patch_v14 Ttrip path
             hz_, dl_ = (A.emb_of.split(":") + ["0.15"])[:2]
             step([os.path.join(HERE, "patch_embof.py"), "--pscx", PX, "--hz", hz_, "--delay", dl_], f"patch_embof ({hz_} Hz, {dl_} s, S34c sec 101)")
+            if A.emb_brk: step([os.path.join(HERE, "patch_embbrk.py"), "--pscx", PX], "patch_embbrk (E3-CAT breaker, S34 sec 197)")
         uq, ug = A.uel.split(":")
         for p0 in ("660", "1045", "1692", "570", "290", "320", "330", "600", "1520", "760", "1035", "621", "414", "535"):
             sup("SyncUnit", f"P0={float(p0)}", [f"Uelq={uq}", f"Kuel={ug}"], f"UEL {uq} pu gain {ug} on P0 {p0}")

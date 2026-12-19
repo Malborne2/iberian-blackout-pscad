@@ -21,7 +21,7 @@ def umap(w):
     for x in re.findall(r'Path="Main.0..(SyncUnit.\d+.):', open(os.path.join(bf, "v2.map"), encoding="latin-1").read()):
         if x not in order: order.append(x)
     fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
-    cl = [[v.strip() for v in a.split(",")] for a in re.findall(r"CALL SyncUnitDyn.(.*?).\s*\n", fs, flags=re.S)][:len(order)]
+    cl = [[v.strip() for v in a.split(",")] for a in re.findall(r"CALL SyncUnitDyn.(?:[A-Za-z]\w*, *)?(.*?).\s*\n", fs, flags=re.S)][:len(order)]
     return {u: (float(v[5]), float(v[0]), float(v[8])) for u, v in zip(order, cl)}   # P0, Sbase, Ph0
 def rec(r, w):
     for root in [RUNS] + ALT:

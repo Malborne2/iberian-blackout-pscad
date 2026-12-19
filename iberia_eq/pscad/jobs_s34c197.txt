@@ -1,0 +1,4 @@
+# sec 197: report-timed losses r 77.5-80, stage C from v48kgb
+DPA | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48dp.txt --only v48dpAk3e
+DPB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48dp.txt --only v48dpBk3e
+DPC | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48dp.txt --only v48dpCk3e

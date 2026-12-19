@@ -92,7 +92,7 @@ def map_calls(work):
     calls = []
     fsrc = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
     for d, args in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fsrc, flags=re.S):
-        v = [x.strip() for x in args.split(",")]; o = 0 if d == "SyncUnit" else 1
+        v = [x.strip() for x in args.split(",")]; o = 0 if d == "SyncUnit" and re.match(r"[\d.+-]", v[0]) else 1   # S34 sec 197: v49 builds carry the OFB output first
         calls.append((d, float(v[o]), float(v[o + 5]), float(v[o + 8])))     # Sbase, P0, Ph0
     assert len(order) == len(calls), f"{len(order)} instances in the map, {len(calls)} calls"
     return order, calls
@@ -247,6 +247,16 @@ def state(var, B=None, kk=None, skip=(), vload=None):
     if "FRW" in BI: Vm["FRW"] = Vm["FR"]
     pf, qf = ch("PFR", kk), ch("QFR", kk)                        # P > 0 = export from Spain at FR
     Ifr = np.conj((pf + 1j * qf) / SB / Vm["FR"])               # FR -> CEW
+    if var.get("tieadj") and not (var.get("_fropen") or ("BRKFR" in c and c["BRKFR"][kk] > 0.5)):
+        # S34 sec 196: catfr / nfr / cew move reactance between the Spanish side of the French hub and the French side. The recorded border
+        # current is kept: the hub voltage the record would have had with the scaled ties follows from KCL at the hub (both ties), so the CE
+        # voltage behind the scaled X_IW (and the replayed CE EMF) stays as recorded when the total reactance is unchanged.
+        num = den = 0.0
+        for nm_, b_, k_ in (("CAT-FR", "CAT", "catfr"), ("FR-N", "N", "nfr")):
+            ln = net.line.loc[net.line.index[net.line.name == nm_][0]]; z1 = (ln.r_ohm_per_km + 1j * ln.x_ohm_per_km) * ln.length_km / ln.parallel / ZB
+            y1 = 1 / z1; y0 = y1 * var.get(k_, 1.0)              # line data already carry the scale; y0 = as built (recorded state)
+            num += Vm[b_] * y1 - (Vm[b_] - Vm["FR"]) * y0; den += y1
+        Vm["FR"] = num / den
     Vm["CEW"] = Vm["FR"] - zw * Ifr
     # loads: constant admittance at the measured V, PSCAD exponents around the base load flow
     if var.get("lf2") and not hasattr(state, "net_res"):        # sec 118: RES / DSP of zones without a RES_Plant are netted into
