@@ -21897,3 +21897,18 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
 - Sevilla and Malaga keep the published kV: v58 (-3.9 kV at the plant) picks Sevilla up 1.8 s late; Malaga (no hysteresis) ~3 s late in all four. With the reduced network the local offset is as unknown as for Segovia / Cuenca.
 - Tools: make_stagec key agz (all zone levels), shift_levels --zones / --local / --sce, zone_trips.py, zone_loss.py, zone_stage2.py. cleanup_runs protects v5[0-8]*.
 - Tests (jobs_s34c220, stage C from the existing snapshots): zA = zones moved (v55); zB = zA + Sevilla / Malaga moved (v55-v58); zC = zB + SCE step 2.2 s (sec 215 B; v55, v58). Expected: BAD / CAC step ~r 79.6-79.7, separation ~81.5, f error back to ~0.15 Hz.
+
+### 221. Zone levels moved with the chain: the cascade is back, the rise gain is kept (2026-12-20, agent: claude-main)
+- jobs_s34c220: seven runs exit 0 (36-42 min). Scores logs_s34/c221/*.txt; figures figs_s34/fig_s34c221_cal.png, fig_s34c221_cand.png, figs/overlay_v56zBVk3ec_z.png. Commands as sec 220.
+- Columns: Carmona r 0-78 mean |error| kV | 10-plant trip error s | Carmona rise / dip / plateau / end rms kV | f rms 80.4-81.7 / 81.7-83.1 Hz | RMS to La Cereal kV | France separation r (report 81.40).
+  v49hyV 2.77 | 0.14 | 4.1 / 11.2 / 7.9 / 12.3 | 0.114 / 0.154 | 8.2 | 81.43
+  v55zA  1.02 | 0.39 | 5.0 / 8.8 / 7.0 / 8.9 | 0.281 / 0.087 | 17.0 | 81.72   (Sevilla, Malaga at the published kV)
+  v55zB  1.02 | 0.14 | 4.9 / 11.5 / 8.2 / 13.3 | 0.119 / 0.154 | 7.9 | 81.42
+  v55zC  1.02 | 0.14 | 4.9 / 11.4 / 6.5 / 8.0 | 0.112 / 0.146 | 10.4 | 81.50  (SCE step 2.2 s, no source)
+  v56zB  0.97 | 0.14 | 5.5 / 11.8 / 8.2 / 13.7 | 0.113 / 0.156 | 7.4 | 81.39
+  v57zB  1.62 | 0.18 | 4.2 / 10.2 / 7.2 / 10.9 | 0.100 / 0.135 | 8.8 | 81.47
+  v58zB  1.01 | 0.24 | 4.6 / 15.7 / 9.5 / 17.4 | 0.233 / 0.198 | 15.5 | 81.18  (Granada forced); v58zC 1.01 | 0.18 | 4.5 / 13.3 / 25.1 / 56.7 | 0.609 / 1.062 | 15.7 | 80.98: rejected.
+- Sec 220 diagnosis confirmed. Published Sevilla / Malaga levels cost 0.3 s of separation (zA vs zB): the fit needs a local offset of -2.5 / -1.7 kV (v55), -3.6 / -2.6 kV (v56).
+- Candidate: v56zBVk3ec (lowest r 0-78 error, every plant on its relay, Granada r 57.40 by its fitted level, separation and La Cereal as good as v49). Against v49 it is worse in the rise window r 76-79.5 (5.5 vs 4.1 kV) and
+  slightly in the end window (13.7 vs 12.3 kV). Best run NOT changed: owner decides.
+- Not solved by the calibration: Carmona dips ~5 kV at r 58-59 after Granada (report flat); step at r 76.5 early; r 78-80.2 ~7-8 kV low; import -2.4 GW at its peak (report -3.5) from -0.6 GW at r 76 (report -0.1); RES loss at r 80 5.83 GW (report 3.87).
