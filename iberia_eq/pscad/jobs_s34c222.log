@@ -6,3 +6,7 @@
 14:47:49 start K59 cpu 4
 14:48:09 end   K59 exit 1 (0 min)
 14:48:09 retry K59 (2/3) in 5 min: failed within 150 s (refused solver?)
+14:53:13 start K59 cpu 4
+14:53:33 end   K59 exit 1 (0 min)
+14:53:33 retry K59 (3/3) in 5 min: failed within 150 s (refused solver?)
+14:58:37 start K59 cpu 4

@@ -118,3 +118,11 @@ stage: rebuild + solver start (limit 600 s)
 solver: pinned 30516 mask 64 prio High
  gui 41860 mask 16776960 after 4 s
 solver writing after 10 s (t = 88.031 s)
+health: t = 88.27 s, machine frequency spread 2.4 mHz
+[   61 s wall] simulated 88.27 s
+health: t = 88.48 s, machine frequency spread 41.6 mHz
+health: t = 88.69 s, machine frequency spread 87.7 mHz
+health: t = 88.89 s, machine frequency spread 96.2 mHz
+health: t = 89.10 s, machine frequency spread 117.7 mHz
+[  307 s wall] simulated 89.10 s
+health: t = 89.31 s, machine frequency spread 122.6 mHz

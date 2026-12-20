@@ -1,0 +1,2 @@
+# sec 222: Granada probe + B2 for v59 (Moroccan PSS off from r 0)
+G59 | 1 | ok:K59 | python iberia_eq/pscad/granada_probe.py v59k --cpu {cpu} --agg-log v49
