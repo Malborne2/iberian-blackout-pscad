@@ -21858,3 +21858,13 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
 - Reading: the model needs close to the full ~2.2 GW by r 80; with ~1 GW less (C) the frequency stays 0.2-0.3 Hz high and the Madrid dip deepens. The excess over the report's listed losses is therefore compensating
   something else (candidates: the report's list is a floor, [FR] p.129 fn 27; load relief during the dip; import peak 1.1 GW too small). Not solved by re-timing. B (SCE 2.2 s) trades 1.8 kV at La Cereal for 4 kV at the end
   of the collapse: candidate setting for the calibrated chains, not a new best.
+
+### 216. The starting-voltage shift decays in ~20 s; trim applied after the Q-hold sample (2026-12-20, agent: claude-main)
+- v53 stopped by run_guard: Granada at r 46.30. My set-up error: the B1 threshold is the stage-A GRA_TS level + 13.9 kV, and stage A had been lowered (411.8 instead of 415.3 kV).
+- B1 records, Carmona minus report at r 1 / 10 / 20 / 30 / 40 / 45: v49k +1.3 / 2.4 / 2.7 / 2.2 / 2.9 / 2.1; v53k -0.7 / 1.5 / 2.3 / 2.6 / 3.4 / 2.7. The -2.4 kV of stage A is gone by r 20-25 (SCE, GRA_TS alike). Correction to sec 213 / 214:
+  V0 sets the starting level, not the level over the minute. v54 (same flaw) stopped at r ~46.
+- v52k (DG driver halved): +2.5 / 4.0 / 4.3 / 3.7 / 4.0 / 3.2, r 54 +3.3: no help for the voltage, but the import is 240 MW smaller at r 54 (PFR -810 vs -1,048 MW). G52 / C52 go on.
+- Explanation consistent with all runs: the slow Q-hold loops return every unit to the Q sampled at t 11.5 s, so over the minute the level follows the network's reactive balance at fixed unit Q. A trim present BEFORE the sample goes into
+  the sampled Q (v50 / v51: no effect); a trim AFTER it must move the level.
+- make_stagec key tsoq (patch_tsoq.py, per-step inline C, layout unchanged): applied from r 0 on the existing snapshots. jobs_s34c216, launched ~05:10: v55 (v49a, WAN -60 / MAD +40 Mvar), v56 (v49a, -90 / +60), v57 (v52a, -80 / +55),
+  v58 (v52a, -120 / +80); then Granada probe + B2 and stage C with shifted levels. bench PASS.

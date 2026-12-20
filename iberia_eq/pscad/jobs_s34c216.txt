@@ -1,0 +1,13 @@
+# sec 216: level trim from r 0 (after the Q-hold sample) on the v49 and v52 (DG driver halved) cold stages
+K55 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49 --from b1 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_tsoq_k.txt --only v55k
+G55 | 1 | ok:K55 | python iberia_eq/pscad/granada_probe.py v55k --cpu {cpu} --agg-log v49
+C55 | 1 | ok:G55 | python iberia_eq/pscad/shift_levels.py iberia_eq/pscad/stagec_v49.txt v49hyVk3e v49kgb v55kgb v55hyVk3e > iberia_eq/pscad/stagec_v55.txt && python iberia_eq/pscad/make_stagec.py --base v55kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v55.txt --only v55hyVk3e
+K56 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49 --from b1 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_tsoq_k.txt --only v56k
+G56 | 1 | ok:K56 | python iberia_eq/pscad/granada_probe.py v56k --cpu {cpu} --agg-log v49
+C56 | 1 | ok:G56 | python iberia_eq/pscad/shift_levels.py iberia_eq/pscad/stagec_v49.txt v49hyVk3e v49kgb v56kgb v56hyVk3e > iberia_eq/pscad/stagec_v56.txt && python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56.txt --only v56hyVk3e
+K57 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v52 --from b1 --pre-from v52 --cpus {cpu} --spec iberia_eq/pscad/stagec_tsoq_k.txt --only v57k
+G57 | 1 | ok:K57 | python iberia_eq/pscad/granada_probe.py v57k --cpu {cpu} --agg-log v52
+C57 | 1 | ok:G57 | python iberia_eq/pscad/shift_levels.py iberia_eq/pscad/stagec_v49.txt v49hyVk3e v49kgb v57kgb v57hyVk3e > iberia_eq/pscad/stagec_v57.txt && python iberia_eq/pscad/make_stagec.py --base v57kg --pre-from v52 --cpus {cpu} --spec iberia_eq/pscad/stagec_v57.txt --only v57hyVk3e
+K58 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v52 --from b1 --pre-from v52 --cpus {cpu} --spec iberia_eq/pscad/stagec_tsoq_k.txt --only v58k
+G58 | 1 | ok:K58 | python iberia_eq/pscad/granada_probe.py v58k --cpu {cpu} --agg-log v52
+C58 | 1 | ok:G58 | python iberia_eq/pscad/shift_levels.py iberia_eq/pscad/stagec_v49.txt v49hyVk3e v49kgb v58kgb v58hyVk3e > iberia_eq/pscad/stagec_v58.txt && python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v52 --cpus {cpu} --spec iberia_eq/pscad/stagec_v58.txt --only v58hyVk3e

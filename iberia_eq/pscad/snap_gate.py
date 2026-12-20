@@ -50,7 +50,7 @@ def check(fold, sets, pscx=None):
     for s in sets:
         d, match, kv = s.split("|")
         if d == "PATCH":                                        # S34b sec 42: value patches. patch_unscale.py sets master:gain G values
-            if match not in ("patch_unscale.py", "patch_alpha.py", "patch_core.py", "patch_hyst.py"): bad.append(f"{s}: unknown patch script, not checked")   # (signal blocks act after a restore); patch_core.py (S34 sec 194): code in varrlc0 Dsdyn, evaluated per step; v2.map and the STOF / STOL / STOI map identical to v38g0300 (tst_core)
+            if match not in ("patch_unscale.py", "patch_alpha.py", "patch_core.py", "patch_hyst.py", "patch_tsoq.py"): bad.append(f"{s}: unknown patch script, not checked")   # (signal blocks act after a restore); patch_tsoq.py (S34 sec 216): CSH_<zone> C is written inline in the per-step E_VARRLC1_EXE call (Main.f); patch_core.py (S34 sec 194): code in varrlc0 Dsdyn, evaluated per step; v2.map and the STOF / STOL / STOI map identical to v38g0300 (tst_core)
             continue
         KV = dict(x.split("=", 1) for x in kv.split(","))
         base = base_values(pscx, d, match) if pscx else []

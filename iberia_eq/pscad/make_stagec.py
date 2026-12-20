@@ -14,6 +14,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   tforce=Sbase:r,.. named plants forced at report time r, relay threshold kept (sec 155, as v38gk3e)
   rforce=Sbase:r,.. named plants forced at report time r (Tforce, relay parked; S34 sec 25)
   graf=r            Granada forced at report time r (Tforce 12 + r, relay parked; S34 sec 14). Use instead of gra
+  tsoq=ZONE=Mvar,.. shunt trim per zone (+ capacitive), from b1: after the Q-hold sample it moves the level (sec 216)
   trel=Sbase:s,..   named-relay measuring lag (sec 202)
   hyst=0.05         overvoltage relays of single plants reset at (1 - hyst) x threshold when Tt1 >= 0.45 s (patch_hyst; sec 202); 0.05:z3 = also the zones' stage 3 (sec 203)
   hyplain=Sbase,..  single plants whose relay has no hysteresis (sec 208)
@@ -87,6 +88,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "rtt" in P:                                              # S32 sec 17 (claude-mac): named-relay stage-1 delays Sbase:s
         for sv in P["rtt"].split(","):
             sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Tt1={float(v_):g}")
+    if "tsoq" in P: sets.append(f"PATCH|patch_tsoq.py|--dq {P['tsoq']}")   # S34 sec 216: fixed shunt trim from r 0, after the Q-hold target is sampled (t 11.5 s)
     if "trel" in P:                                             # S34 sec 202: named-relay measuring lag Sbase:s
         for sv in P["trel"].split(","): sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|Trel={float(v_):g}")
     if "hyst" in P: sets.append(f"PATCH|patch_hyst.py|--hy {float(P['hyst'].split(':')[0]):g}" + (" --zone3" if P["hyst"].endswith(":z3") else "") + (f" --plain {P['hyplain']}" if "hyplain" in P else ""))   # S34 sec 202: relay hysteresis ([FR] p.157), no storage
