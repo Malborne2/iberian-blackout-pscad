@@ -1,0 +1,4 @@
+# sec 223: relay refit paths
+MoC | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56mo2.txt --only v56moCk3e
+MoD | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56mo2.txt --only v56moDk3e
+MoE | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56mo2.txt --only v56moEk3e

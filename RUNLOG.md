@@ -21925,3 +21925,13 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
   Pre-flight: verify_case PASS and ref_check PASS for A and B; patched line read in B's Main.f. K59 was refused twice before the bench existed. Relay levels are v56zB's: a higher path will trip them earlier, so A / B show the path, not a final cascade.
 - Prediction: A raises Carmona over r 78-80 and shrinks the step; B shrinks it further. Risk: the PSS was added to damp the 0.45 Hz Morocco mode (rms_pssfit), so v59k must be checked for oscillation growth.
 - K59 first three starts failed: twin benchmark missing, then the half-built v59k folder took the shunt trim twice; folder removed (never run), fourth start 14:58 clean (verify_case PASS, ref_check PASS). G59 queued behind it (jobs_s34c222g).
+
+### 223. Morocco fixes confirmed in PSCAD; relay levels must be refitted; France import drift split (2026-12-20, agent: claude-main)
+- Owner: leave the repository as it is, merge into main (done, fast-forward 80b44b2f..b8812ffe), then do the remaining points in order of priority.
+- MoA / MoB exit 0 (40 / 42 min), scores logs_s34/c223, figure figs_s34/fig_s34c223_mo.png. Moroccan 400 kV bus stays 383-387 kV to r 78.5 (v56zB: 383 to 361); Carmona at r 77.4 / 78.0: report 432.2 / 440.4, v56zB 427.3 / 435.0, A 436.5 / 447.3 kV.
+  So the sag before r 77.5 and the low level were the Moroccan PSS; the new path has the report's shape and is ~+4 to +7 kV above it. Largest 60 ms step at Carmona r 80-80.8: 42 (v56zB) to 14 kV (B); not a clean comparison, B's cascade differs.
+- With v56zB's levels the cascade runs away (Malaga r 77.49, Cuenca 77.67, zones from r 78.5; 8.2 / 6.3 GW lost at r 79.0). Levels were fitted on the depressed path.
+- Refit runs (jobs_s34c223b): C named plants forced at report times, zones parked; D plants forced, zones just above the first peak of A's path; E all emergent, first guess (Sevilla at the PUBLISHED 436.6 kV; Malaga 442.3, Cuenca 438.3, Segovia 420.7 kV).
+- p_balance.py (v56 chain), change r 2 to r 76.2: PFR -1,853 (0.5 s mean) MW = RES loss -1,235, Moroccan and Iberian units about +60..+100, remainder ~850 MW = load rising with voltage plus losses. [FR] counts ~900 MW for loss AND net load increase
+  together and says the 317 MW is partly voltage dependent: the forced --dg 456 double counts it (as sec 212 item 2). v62 (v58 path, dg 228) tests the smaller value with the Moroccan fix. The split is a balance of recorded channels, not a separate measurement.
+- B2 restarts from the r 55 snapshots with the Moroccan PSS off (its DVR is 0.002 at r 54): G61 (v56) stopped by run_guard, Granada at r 56.14 with the fitted 1.0313 pu; repeated as v61f with Granada FORCED r 57.22. G62 (v58) Granada FORCED r 57.22, running.

@@ -1,0 +1,4 @@
+15:25:58 queue iberia_eq/pscad/queue.d\jobs_s34c223b.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+15:25:59 start MoC cpu 2
+15:25:59 start MoD cpu 6
+15:26:00 start MoE cpu 8

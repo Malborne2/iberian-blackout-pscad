@@ -1,2 +1,4 @@
 14:42:44 queue iberia_eq/pscad/queue.d\jobs_s34c222b.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
 14:42:45 start MoB cpu 6
+15:24:17 end   MoB exit 0 (42 min)
+15:24:17 queue finished

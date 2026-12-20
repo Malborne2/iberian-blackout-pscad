@@ -765,3 +765,16 @@
 [jobs_s34c222] 14:53:33 retry K59 (3/3) in 5 min: failed within 150 s (refused solver?)
 [jobs_s34c222] 14:58:37 start K59 cpu 4
 [jobs_s34c222g] 14:59:38 queue iberia_eq/pscad/queue.d\jobs_s34c222g.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c223] 15:14:08 queue iberia_eq/pscad/queue.d\jobs_s34c223.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c223] 15:14:09 start G61 cpu 0
+[jobs_s34c223] 15:14:10 start G62 cpu 8
+[jobs_s34c223] 15:20:55 end   G61 exit 1 (7 min)
+[jobs_s34c222] 15:22:36 end   MoA exit 0 (40 min)
+[jobs_s34c222b] 15:24:17 end   MoB exit 0 (42 min)
+[jobs_s34c222b] 15:24:17 queue finished
+[jobs_s34c223b] 15:25:58 queue iberia_eq/pscad/queue.d\jobs_s34c223b.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c223b] 15:25:59 start MoC cpu 2
+[jobs_s34c223b] 15:25:59 start MoD cpu 6
+[jobs_s34c223b] 15:26:00 start MoE cpu 8
+[jobs_s34c223c] 15:28:02 queue iberia_eq/pscad/queue.d\jobs_s34c223c.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c223c] 15:28:02 start G61f cpu 10

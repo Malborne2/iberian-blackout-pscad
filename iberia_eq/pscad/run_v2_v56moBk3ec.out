@@ -138,3 +138,36 @@ health: t = 91.01 s, machine frequency spread 676.1 mHz
 [  845 s wall] simulated 91.01 s
 health: t = 91.23 s, machine frequency spread 1062.5 mHz
 health: t = 91.44 s, machine frequency spread 1362.1 mHz
+health: t = 91.66 s, machine frequency spread 1490.0 mHz
+health: t = 91.87 s, machine frequency spread 1389.0 mHz
+health: t = 92.08 s, machine frequency spread 1417.8 mHz
+[ 1148 s wall] simulated 92.08 s
+health: t = 92.29 s, machine frequency spread 1712.2 mHz
+health: t = 92.51 s, machine frequency spread 1740.1 mHz
+health: t = 92.69 s, machine frequency spread 1809.6 mHz
+health: t = 92.89 s, machine frequency spread 1833.3 mHz
+health: t = 93.10 s, machine frequency spread 2001.8 mHz
+[ 1442 s wall] simulated 93.10 s
+health: t = 93.31 s, machine frequency spread 2128.2 mHz
+health: t = 93.52 s, machine frequency spread 2310.8 mHz
+health: t = 93.73 s, machine frequency spread 2520.6 mHz
+health: t = 93.94 s, machine frequency spread 2718.5 mHz
+health: t = 94.14 s, machine frequency spread 3204.8 mHz
+[ 1747 s wall] simulated 94.14 s
+health: t = 94.33 s, machine frequency spread 3177.1 mHz
+health: t = 94.54 s, machine frequency spread 3414.5 mHz
+health: t = 94.75 s, machine frequency spread 3740.4 mHz
+health: t = 94.97 s, machine frequency spread 4635.9 mHz
+health: t = 95.15 s, machine frequency spread 4789.5 mHz
+[ 2041 s wall] simulated 95.15 s
+health: t = 95.36 s, machine frequency spread 5070.0 mHz
+health: t = 95.57 s, machine frequency spread 5529.7 mHz
+health: t = 95.78 s, machine frequency spread 6068.2 mHz
+health: t = 96.00 s, machine frequency spread 6553.7 mHz
+health: t = 96.19 s, machine frequency spread 6884.6 mHz
+[ 2345 s wall] simulated 96.19 s
+health: t = 96.40 s, machine frequency spread 7311.3 mHz
+solver speed: 286.4 s wall per simulated s (from the first sample, build excluded)
+run done: 8.5 s simulated (88 -> 96.5 s) in 2436 s wall (286.6 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\claude-main\v2_runs\v56moBk3ec
