@@ -764,3 +764,4 @@
 [jobs_s34c222] 14:53:33 end   K59 exit 1 (0 min)
 [jobs_s34c222] 14:53:33 retry K59 (3/3) in 5 min: failed within 150 s (refused solver?)
 [jobs_s34c222] 14:58:37 start K59 cpu 4
+[jobs_s34c222g] 14:59:38 queue iberia_eq/pscad/queue.d\jobs_s34c222g.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
