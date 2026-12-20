@@ -21887,3 +21887,13 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
 - G58 refused (gate): GRA_TS on v58's path peaks at r ~54 (VMF 1.0284) and is flat to r 57.3 (1.0274), so any threshold trips 3.2 s early or never. v55 / v56 / v57 probes pass (r 57.01 / 57.40 / 57.27).
 - [FR] p.145-146: the Granada relay (242 kV at 220 kV, no delay) acted on a 5 ms transient in phase B; the steady voltage was 237.5 kV (1.079 pu), below the setting. The model has no such transient: an emergent Granada here only means a
   fitted lower threshold. For v58 it is forced at r 57.22 (Tforce 69.22, relay parked at 1.10 pu). jobs_s34c219 (G58f, C58f). To be named as a forced trip in every comparison.
+
+### 220. Calibrated chains v55-v58: the rise fits, the cascade does not; cause = zone stage 2 left at v49's level (2026-12-20, agent: claude-main)
+- G55-57 (B2) and C55-57 exit 0; G58f / C58f exit 0 (Granada FORCED r 57.22, sec 219). Scores in logs_s34/c220/*.txt, figure figs_s34/fig_s34c220_cal.png. Commands: trip_times, curve_score, res_budget, dip_min, pre_event_fit, run_digest, fig_runs_cmp.
+- Carmona r 0-78 mean |error| (kV): v49 2.77, v55 1.02, v56 0.97, v57 1.62, v58 1.07. PFR at r 75: -1,678 / -1,631 / -1,623 / -1,408 / -1,345 MW.
+- Cascade worse: f 81.7-83.1 Hz 0.154 / 0.620 / 0.639 / 0.431 / 0.446; France separation r 81.43 / 82.02 / 82.04 / 81.86 / 81.78 (report 81.40); RMS to La Cereal 8.2 / 21.2 / 21.1 / 18.9 / 19.1 kV; Madrid minimum 406 / 394 / 394 / 399 / 395 kV.
+- zone_loss.py: at r 79.75 v49 has shed ~1.04 GW (BAD) + 1.02 GW (CAC), v55 and v58 only ~0.32 + 0.32. Their stage 2 (55 %) has an absolute level (pre + 36 kV of the --pre-from build); shift_levels.py moved stage 3 only, while the level before the event is
+  now 1-4 kV lower. zone_stage2.py (offline, recorded paths): stage 2 of BAD / CAC as built r 82.94 / 82.99 (v55); moved with the chain r 79.68 / 79.68 (v49 record: 79.42 / 79.49).
+- Sevilla and Malaga keep the published kV: v58 (-3.9 kV at the plant) picks Sevilla up 1.8 s late; Malaga (no hysteresis) ~3 s late in all four. With the reduced network the local offset is as unknown as for Segovia / Cuenca.
+- Tools: make_stagec key agz (all zone levels), shift_levels --zones / --local / --sce, zone_trips.py, zone_loss.py, zone_stage2.py. cleanup_runs protects v5[0-8]*.
+- Tests (jobs_s34c220, stage C from the existing snapshots): zA = zones moved (v55); zB = zA + Sevilla / Malaga moved (v55-v58); zC = zB + SCE step 2.2 s (sec 215 B; v55, v58). Expected: BAD / CAC step ~r 79.6-79.7, separation ~81.5, f error back to ~0.15 Hz.

@@ -25,6 +25,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   trip=P0/Ptrip,..@r[;..@r]  scheduled turbine trip (SyncUnit Ttrip = 12 + r, Ptrip) of the units with these P0 (sec 112)
   xl=NAME:scale,..  scale R / L of named pi sections (sec 112: L11 = CAT-FR, L_CEW = CE source line)
   v3z=ZONE:kV:s,..  per-zone stage-3 threshold and delay (sec 204)
+  agz=ZONE:dkV,..   shift of every stage level of a zone (chain level before the event minus the --pre-from build; sec 220, shift_levels.py --zones)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
   kiq=P0,P0,..:v  kdrp=P0,..:v  kgov=P0,..:v  pss=P0,..:v   SyncUnit Kiq / Kdrp / Kgov / PSSK (sec 103, 118) on these P0; P0 'emb' =
                     the embedded units E1-E3 (1520, 760, 1035, 621, 414, 535); Kiq 0 = pure AVR from r 76 (Q-hold loop frozen)
@@ -71,6 +72,9 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         if k_ in P:
             ps, v_ = P[k_].split(":"); ps = ps.replace("emb", "1520,760,1035,621,414,535")
             for p0 in ps.split(","): sets.append(f"SyncUnit|P0={float(p0)}|{ {'kiq': 'Kiq', 'pss': 'PSSK', 'ka': 'KA'}.get(k_, k_.capitalize()) }={v_}")
+    if "agz" in P:                                              # S34 sec 220: zone levels moved with the chain's own pre-event level, ZONE:dkV (agg pre values are the --pre-from build's)
+        for zt in P["agz"].split(","):
+            z, dk = zt.split(":"); q = PRE[ZSB[z]] + float(dk); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Vt1={(q + d1) / 400:.4f},Vt2={(q + d2) / 400:.4f},Vt3={(q + d3) / 400:.4f}")
     if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)
         for zt in P["t2z"].split(","):
             z, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Tt2={float(tt):g}")
