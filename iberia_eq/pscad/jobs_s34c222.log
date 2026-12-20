@@ -11,3 +11,5 @@
 14:53:33 retry K59 (3/3) in 5 min: failed within 150 s (refused solver?)
 14:58:37 start K59 cpu 4
 15:22:36 end   MoA exit 0 (40 min)
+15:52:02 end   K59 exit 1 (53 min)
+15:52:02 queue finished

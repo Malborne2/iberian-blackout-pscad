@@ -2,3 +2,5 @@
 15:14:09 start G61 cpu 0
 15:14:10 start G62 cpu 8
 15:20:55 end   G61 exit 1 (7 min)
+16:09:56 end   G62 exit 1 (56 min)
+16:09:56 queue finished

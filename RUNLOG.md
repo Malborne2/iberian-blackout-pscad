@@ -21935,3 +21935,14 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
 - p_balance.py (v56 chain), change r 2 to r 76.2: PFR -1,853 (0.5 s mean) MW = RES loss -1,235, Moroccan and Iberian units about +60..+100, remainder ~850 MW = load rising with voltage plus losses. [FR] counts ~900 MW for loss AND net load increase
   together and says the 317 MW is partly voltage dependent: the forced --dg 456 double counts it (as sec 212 item 2). v62 (v58 path, dg 228) tests the smaller value with the Moroccan fix. The split is a balance of recorded channels, not a separate measurement.
 - B2 restarts from the r 55 snapshots with the Moroccan PSS off (its DVR is 0.002 at r 54): G61 (v56) stopped by run_guard, Granada at r 56.14 with the fitted 1.0313 pu; repeated as v61f with Granada FORCED r 57.22. G62 (v58) Granada FORCED r 57.22, running.
+
+### 224. Relay refit on the corrected path; the Moroccan PSS is needed, its washout is the fault (2026-12-20, agent: claude-main)
+- MoC / MoD / MoE exit 0 (42-43 min). Scores logs_s34/c224, figure figs_s34/fig_s34c224_refit.png. Carmona r 76-79.5 rms: v38 2.9, v56zB 5.5, **C 2.5, D 2.5** (plants FORCED at report times), E 5.4 kV (emergent, zones too early).
+  D: f 76-80.4 0.052 Hz (v56zB 0.065), RES lost at r 80.0 4,860 MW (report 3,873, v56zB 5,829), largest 60 ms step at CAR 9.6 kV (42). But separation r 81.58, f 81.7-83.1 0.531 Hz (v56zB 0.156), La Cereal 16.0 kV (7.4): not a better run overall.
+- K59 (PSS off from r 0) stopped by the health check at r 10.8: machine frequency spread grew to 0.5-0.65 Hz from r 9.5; v56 stays at 3-7 mHz. v61f: 66 mHz at r 62.6; v62: 88 mHz at r 64.9, both stopped by me (own processes). So the PSS damps the Morocco mode and CANNOT be removed
+  (correction to sec 222 / 223: PSS off is not a fix). MoA-MoE ran only ~8 s from r 76 with it off and are path studies, not candidates.
+- Fault: washout PSSTw 10 s (add_pss.py default, no source) with gain 60 on speed: the frequency decline passes and parks the output on -0.1. patch_psstw.py / keys psstw, kpss2. The values tested are [fit], no source.
+- plain_window.py on E's path: Sevilla at the PUBLISHED 436.6 kV r 77.66 (report 77.78), Malaga at the PUBLISHED 439.56 kV r 78.71 (78.85): the local offsets of sec 221 are no longer needed on this path. Segovia window 419.2-419.4 kV only. Cuenca: no level gives ~r 78.95
+  (434.2 trips r 77.72, 434.4 trips r 82.26): FORCED at r 78.951 in F / G / H.
+- Started (jobs_s34c224; verify_case PASS, ref_check PASS, PSSK / PSSTw read in each Main.f): stage C F (gain 60, 1 s), G (20, 1 s), H (20, 3 s); B1 chains from r 0 v63k (60, 1 s), v64k (20, 1 s) on v58's set-up (dg 228): damping test and new base. bench_twin v63 / v64 PASS, but the twin
+  keys do not model the PSS change.

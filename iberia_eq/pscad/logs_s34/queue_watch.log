@@ -778,3 +778,19 @@
 [jobs_s34c223b] 15:26:00 start MoE cpu 8
 [jobs_s34c223c] 15:28:02 queue iberia_eq/pscad/queue.d\jobs_s34c223c.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
 [jobs_s34c223c] 15:28:02 start G61f cpu 10
+[jobs_s34c222] 15:52:02 end   K59 exit 1 (53 min)
+[jobs_s34c222] 15:52:02 queue finished
+[jobs_s34c223b] 16:08:15 end   MoC exit 0 (42 min)
+[jobs_s34c223b] 16:08:15 end   MoD exit 0 (42 min)
+[jobs_s34c223b] 16:08:35 end   MoE exit 0 (43 min)
+[jobs_s34c223b] 16:08:35 queue finished
+[jobs_s34c223] 16:09:56 end   G62 exit 1 (56 min)
+[jobs_s34c223c] 16:09:56 end   G61f exit 1 (42 min)
+[jobs_s34c223] 16:09:56 queue finished
+[jobs_s34c223c] 16:09:56 queue finished
+[jobs_s34c224] 16:17:21 queue iberia_eq/pscad/queue.d\jobs_s34c224.txt: 5 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c224] 16:17:21 start MoF cpu 2
+[jobs_s34c224] 16:17:22 start MoG cpu 4
+[jobs_s34c224] 16:17:23 start MoH cpu 6
+[jobs_s34c224] 16:17:23 start K63 cpu 0
+[jobs_s34c224] 16:17:24 start K64 cpu 8

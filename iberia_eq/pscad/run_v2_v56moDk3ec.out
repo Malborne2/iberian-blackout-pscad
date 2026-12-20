@@ -118,3 +118,54 @@ stage: rebuild + solver start (limit 600 s)
 solver: pinned 23220 mask 64 prio High
  gui 7620 mask 16776960 after 5 s
 solver writing after 10 s (t = 88.031 s)
+health: t = 88.27 s, machine frequency spread 2.4 mHz
+[   61 s wall] simulated 88.27 s
+health: t = 88.48 s, machine frequency spread 23.1 mHz
+health: t = 88.69 s, machine frequency spread 83.1 mHz
+health: t = 88.91 s, machine frequency spread 86.2 mHz
+health: t = 89.12 s, machine frequency spread 107.1 mHz
+[  307 s wall] simulated 89.12 s
+health: t = 89.33 s, machine frequency spread 109.4 mHz
+health: t = 89.53 s, machine frequency spread 108.4 mHz
+health: t = 89.71 s, machine frequency spread 95.5 mHz
+health: t = 89.94 s, machine frequency spread 128.1 mHz
+health: t = 90.14 s, machine frequency spread 122.9 mHz
+[  604 s wall] simulated 90.14 s
+health: t = 90.35 s, machine frequency spread 109.6 mHz
+health: t = 90.56 s, machine frequency spread 106.5 mHz
+health: t = 90.77 s, machine frequency spread 98.1 mHz
+health: t = 90.99 s, machine frequency spread 95.2 mHz
+health: t = 91.20 s, machine frequency spread 113.8 mHz
+[  909 s wall] simulated 91.20 s
+health: t = 91.41 s, machine frequency spread 125.5 mHz
+health: t = 91.58 s, machine frequency spread 209.4 mHz
+health: t = 91.79 s, machine frequency spread 315.0 mHz
+health: t = 92.00 s, machine frequency spread 391.3 mHz
+health: t = 92.21 s, machine frequency spread 615.0 mHz
+[ 1203 s wall] simulated 92.21 s
+health: t = 92.42 s, machine frequency spread 906.0 mHz
+health: t = 92.62 s, machine frequency spread 1186.9 mHz
+health: t = 92.83 s, machine frequency spread 1385.6 mHz
+health: t = 93.04 s, machine frequency spread 1332.1 mHz
+[ 1446 s wall] simulated 93.04 s
+health: t = 93.26 s, machine frequency spread 1217.5 mHz
+health: t = 93.47 s, machine frequency spread 1630.6 mHz
+health: t = 93.68 s, machine frequency spread 1647.8 mHz
+health: t = 94.06 s, machine frequency spread 1764.0 mHz
+[ 1741 s wall] simulated 94.06 s
+health: t = 94.27 s, machine frequency spread 1829.4 mHz
+health: t = 94.48 s, machine frequency spread 1879.6 mHz
+health: t = 94.69 s, machine frequency spread 2072.4 mHz
+health: t = 94.89 s, machine frequency spread 2254.9 mHz
+health: t = 95.10 s, machine frequency spread 2422.1 mHz
+[ 2045 s wall] simulated 95.10 s
+health: t = 95.31 s, machine frequency spread 2573.7 mHz
+health: t = 95.52 s, machine frequency spread 2713.8 mHz
+health: t = 95.73 s, machine frequency spread 2849.9 mHz
+health: t = 95.95 s, machine frequency spread 3040.6 mHz
+health: t = 96.14 s, machine frequency spread 3210.1 mHz
+[ 2350 s wall] simulated 96.14 s
+solver speed: 288.4 s wall per simulated s (from the first sample, build excluded)
+run done: 8.5 s simulated (88 -> 96.5 s) in 2452 s wall (288.5 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\claude-main\v2_runs\v56moDk3ec

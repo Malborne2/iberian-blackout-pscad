@@ -1,0 +1,6 @@
+# sec 224: PSS washout tests
+MoF | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56mo3.txt --only v56moFk3e
+MoG | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56mo3.txt --only v56moGk3e
+MoH | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56mo3.txt --only v56moHk3e
+K63 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v52 --from b1 --pre-from v52 --cpus {cpu} --spec iberia_eq/pscad/stagec_v6x_k.txt --only v63k
+K64 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v52 --from b1 --pre-from v52 --cpus {cpu} --spec iberia_eq/pscad/stagec_v6x_k.txt --only v64k
