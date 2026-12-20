@@ -21868,3 +21868,11 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
   the sampled Q (v50 / v51: no effect); a trim AFTER it must move the level.
 - make_stagec key tsoq (patch_tsoq.py, per-step inline C, layout unchanged): applied from r 0 on the existing snapshots. jobs_s34c216, launched ~05:10: v55 (v49a, WAN -60 / MAD +40 Mvar), v56 (v49a, -90 / +60), v57 (v52a, -80 / +55),
   v58 (v52a, WAN -100 / SCE -20 / MAD +75; first spec -120 exceeded the WAN capacitance, resubmitted); then Granada probe + B2 and stage C with shifted levels. bench PASS.
+
+### 217. v52 (DG driver halved): smaller import, cascade as good as the best run, Carmona level worse (2026-12-20, agent: claude-main)
+- G52 exit 0 (118 min), C52 exit 0 (42 min): v52hyVk3ec, levels moved by shift_levels.py (-0.8 .. +1.3 kV). 9 of 10 plants trip as in v49hyV (mean |error| 0.20 s; Segovia 77.19 instead of 78.27, its 0.2 kV window): the automatic
+  shift carries a cascade to a recalibrated path.
+- Against v49hyV: Carmona r 0-78.7 mean |error| 3.90 (2.77) kV, +3.1..+4.5 over r 5-54, +4.2..+5.1 at r 70-76. Import at r 75 PFR -1,440 (-1,678) MW, i.e. net ~-440 against the report's ~-120. Cascade: dip 10.2 (11.2), plateau 7.0 (7.9),
+  end 9.8 (12.3) kV; f 0.065 / 0.120 / 0.127 (0.065 / 0.114 / 0.154) Hz; MAD 406, La Cereal 8.8 (8.2); CAT 265; separation 81.47 (81.43).
+- Reading: halving the driver fixes ~40 % of the excess import and costs nothing in the cascade; its level offset (~+1.5 kV over v49 from r 1, before the driver acts) is what v57 / v58 trim.
+- At 07:24 v56-v58 B1 at r 26-27, no guard event.
