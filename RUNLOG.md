@@ -21882,3 +21882,8 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
   **v58 0.79 (+0.29)**. The shift is there from r 1 and stays to r 54 (v56: -2.6..-3.4 all along). Figure figs_s34/fig_s34c218_rise.png (fig_rise.py).
 - Other buses at r 54 (v55 / v56 / v57 / v58 minus v49): GRA_TS -1.1 / -1.8 / -2.0 / -2.7, SCE -2.2 / -3.3 / -2.2 / -3.1, MAD -0.4 / -0.6 / -0.6 / -0.6 kV. French flow +57 / +83 / +322 / +347 MW (less import).
 - Confirms sec 216: over the minute the level follows the reactive balance at fixed unit Q. G55-G58 (Granada probe + B2) started 09:38-09:44; stage C follows automatically.
+
+### 219. v58: Granada cannot trip by a steady threshold; forced at the report time (2026-12-20, agent: claude-main)
+- G58 refused (gate): GRA_TS on v58's path peaks at r ~54 (VMF 1.0284) and is flat to r 57.3 (1.0274), so any threshold trips 3.2 s early or never. v55 / v56 / v57 probes pass (r 57.01 / 57.40 / 57.27).
+- [FR] p.145-146: the Granada relay (242 kV at 220 kV, no delay) acted on a 5 ms transient in phase B; the steady voltage was 237.5 kV (1.079 pu), below the setting. The model has no such transient: an emergent Granada here only means a
+  fitted lower threshold. For v58 it is forced at r 57.22 (Tforce 69.22, relay parked at 1.10 pu). jobs_s34c219 (G58f, C58f). To be named as a forced trip in every comparison.
