@@ -21876,3 +21876,9 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
   end 9.8 (12.3) kV; f 0.065 / 0.120 / 0.127 (0.065 / 0.114 / 0.154) Hz; MAD 406, La Cereal 8.8 (8.2); CAT 265; separation 81.47 (81.43).
 - Reading: halving the driver fixes ~40 % of the excess import and costs nothing in the cascade; its level offset (~+1.5 kV over v49 from r 1, before the driver acts) is what v57 / v58 trim.
 - At 07:24 v56-v58 B1 at r 26-27, no guard event.
+
+### 218. The trim after the Q-hold sample holds: Carmona r 1-54.5 within 0.8 kV (2026-12-20, agent: claude-main)
+- K55-K58 exit 0 (267-268 min), no guard event. rise_cmp.py (new), Carmona minus report, mean |error| (mean) over r 1-54.5 [kV]: v49 2.69 (+2.69), v52 4.05 (+4.05); **v55 0.79 (+0.65), v56 0.73 (-0.17)**, v57 1.56 (+1.55),
+  **v58 0.79 (+0.29)**. The shift is there from r 1 and stays to r 54 (v56: -2.6..-3.4 all along). Figure figs_s34/fig_s34c218_rise.png (fig_rise.py).
+- Other buses at r 54 (v55 / v56 / v57 / v58 minus v49): GRA_TS -1.1 / -1.8 / -2.0 / -2.7, SCE -2.2 / -3.3 / -2.2 / -3.1, MAD -0.4 / -0.6 / -0.6 / -0.6 kV. French flow +57 / +83 / +322 / +347 MW (less import).
+- Confirms sec 216: over the minute the level follows the reactive balance at fixed unit Q. G55-G58 (Granada probe + B2) started 09:38-09:44; stage C follows automatically.
