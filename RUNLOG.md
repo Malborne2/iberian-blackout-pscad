@@ -21867,4 +21867,4 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
 - Explanation consistent with all runs: the slow Q-hold loops return every unit to the Q sampled at t 11.5 s, so over the minute the level follows the network's reactive balance at fixed unit Q. A trim present BEFORE the sample goes into
   the sampled Q (v50 / v51: no effect); a trim AFTER it must move the level.
 - make_stagec key tsoq (patch_tsoq.py, per-step inline C, layout unchanged): applied from r 0 on the existing snapshots. jobs_s34c216, launched ~05:10: v55 (v49a, WAN -60 / MAD +40 Mvar), v56 (v49a, -90 / +60), v57 (v52a, -80 / +55),
-  v58 (v52a, -120 / +80); then Granada probe + B2 and stage C with shifted levels. bench PASS.
+  v58 (v52a, WAN -100 / SCE -20 / MAD +75; first spec -120 exceeded the WAN capacitance, resubmitted); then Granada probe + B2 and stage C with shifted levels. bench PASS.

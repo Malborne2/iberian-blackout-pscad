@@ -940,7 +940,7 @@
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
   },
   "v58": {
-   "_note": "sec 216: v52 + tsoq WAN=-120,MAD=80 from r 0",
+   "_note": "sec 216: v52 + tsoq WAN=-100,SCE=-20,MAD=75 from r 0",
    "allow": [
     "RES_Plant.Share1",
     "RES_Plant.Share2",
