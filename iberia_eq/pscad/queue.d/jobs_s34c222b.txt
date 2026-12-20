@@ -1,0 +1,2 @@
+# sec 222: A + Strait cable charging leaves Spain with the tie (patch_macable)
+MoB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56mo.txt --only v56moBk3e

@@ -437,3 +437,7 @@
 2026-12-20 13:10:29 v58zBVk3e pid 38252 (long) cpu 10 -> 4: fast core free
 2026-12-20 13:10:29 v58zCVk3e pid 25068 (long) cpu 12 -> 6: fast core free
 2026-12-20 13:10:59 PSCAD hosts 12096 17684 31100 40196 -> cpus 8-23 minus solver cores (16 cpus)
+2026-12-20 14:43:00 PSCAD hosts 14144 -> cpus 8-23 minus solver cores (16 cpus)
+2026-12-20 14:43:31 PSCAD hosts 41860 -> cpus 8-23 minus solver cores (16 cpus)
+2026-12-20 14:43:31 PSCAD host 14144 capped at 0.3 core
+2026-12-20 14:44:02 PSCAD host 41860 capped at 0.3 core

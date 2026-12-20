@@ -25,6 +25,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   trip=P0/Ptrip,..@r[;..@r]  scheduled turbine trip (SyncUnit Ttrip = 12 + r, Ptrip) of the units with these P0 (sec 112)
   xl=NAME:scale,..  scale R / L of named pi sections (sec 112: L11 = CAT-FR, L_CEW = CE source line)
   v3z=ZONE:kV:s,..  per-zone stage-3 threshold and delay (sec 204)
+  macab=13.8        Strait cable charging [uF] leaves Spain when BRKMA opens (patch_macable; sec 222)
   agz=ZONE:dkV,..   shift of every stage level of a zone (chain level before the event minus the --pre-from build; sec 220, shift_levels.py --zones)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
   kiq=P0,P0,..:v  kdrp=P0,..:v  kgov=P0,..:v  pss=P0,..:v   SyncUnit Kiq / Kdrp / Kgov / PSSK (sec 103, 118) on these P0; P0 'emb' =
@@ -104,6 +105,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         sc_, r0_ = P["unlate"].split("@"); sets.append(f"PATCH|patch_unscale.py|--uscale {float(sc_):g} --from {float(r0_):g}")
     if "core" in P:                                             # S34 sec 194: transformer cores (patch_core.py), code + values, no storage
         es_, pt_, kn_, xa_ = P["core"].split(":"); sets.append(f"PATCH|patch_core.py|--es {es_} --pt {pt_} --knee {kn_} --xair {xa_}")
+    if "macab" in P: sets.append(f"PATCH|patch_macable.py|--c {float(P['macab']):g}")   # S34 sec 222: Strait cable charging leaves Spain when the Morocco tie opens
     if "ctrip" in P:                                            # S34 sec 171: capacitor-bank OV trip (patch_captrip.py) share:V_pu:T_s
         sh_, v_, t_ = P["ctrip"].split(":")
         sets += [f"master:const|Name=CT_SH|Value={float(sh_):g}", f"master:const|Name=CT_V|Value={float(v_):g}", f"master:const|Name=CT_T|Value={float(t_):g}"]

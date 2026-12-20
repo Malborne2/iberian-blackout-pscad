@@ -1,0 +1,8 @@
+14:42:23 queue iberia_eq/pscad/queue.d\jobs_s34c222.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+14:42:23 start MoA cpu 2
+14:42:24 start K59 cpu 4
+14:42:44 end   K59 exit 1 (0 min)
+14:42:44 retry K59 (1/3) in 5 min: failed within 150 s (refused solver?)
+14:47:49 start K59 cpu 4
+14:48:09 end   K59 exit 1 (0 min)
+14:48:09 retry K59 (2/3) in 5 min: failed within 150 s (refused solver?)

@@ -21912,3 +21912,15 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
 - Candidate: v56zBVk3ec (lowest r 0-78 error, every plant on its relay, Granada r 57.40 by its fitted level, separation and La Cereal as good as v49). Against v49 it is worse in the rise window r 76-79.5 (5.5 vs 4.1 kV) and
   slightly in the end window (13.7 vs 12.3 kV). Best run NOT changed: owner decides.
 - Not solved by the calibration: Carmona dips ~5 kV at r 58-59 after Granada (report flat); step at r 76.5 early; r 78-80.2 ~7-8 kV low; import -2.4 GW at its peak (report -3.5) from -0.6 GW at r 76 (report -0.1); RES loss at r 80 5.83 GW (report 3.87).
+
+### 222. Best run = v56zBVk3ec; the step at r 80.3 and the low r 78-80 level point to the Morocco equivalent (2026-12-20, agent: claude-main)
+- Owner (chat): v56zBVk3ec is the new best run (best_chain.json, run_digest --ref). Owner also noted: r 76-80 worse than v38, and the rise at r 80.3 is a step, not gradual. Confirmed: curve_score r 76-79.5 rms v38 2.9, v48 2.9, v49 4.1, v56zB 5.5 kV.
+  v38 / v48 reach the level partly through too much loss: zone_loss r 79.0 4,439 MW (report 2,845; v56zB 2,412). Figure figs_s34/fig_s34c222_38v56.png.
+- step_scan.py v56zBVk3ec: CAR +42 kV within 60 ms at r 80.31, coincident with BRKMA (Morocco tie) at r 80.298 (DS1, M_ES and the WAN zone step lie within 0.2 s as well).
+- ma_tie.py (P / Q at MA-B, + = to Morocco): Q 529 Mvar at r 2, 674 at r 54, 750 at r 76.2, 1,362 at r 78, 1,611 at r 80.0; Moroccan 400 kV bus 377, 381, 383, 355, 346 kV. Cable charging (L28, 13.8 uF) ~694 Mvar at 400 kV is on the Spanish side of this point.
+- [FR] Fig 2-94 (p.100), read at 12:30: Puerto de la Cruz -115 and -249 Mvar = Spain RECEIVES ~364 Mvar. No report series after 12:30 found in this search, so the later values are not verified against data.
+- Cause 1: pss_limit.py: the Moroccan unit (P0 4033.4, PSSK 60) is the only one whose DVR sits on -0.100 from r 78.5 on (also -0.025 at r 58): the PSS reads the frequency decline as a swing and cuts the voltage reference by 10 %.
+- Cause 2: BRKMA sits behind the cable (at MA-B). After the trip the charging stays on Spain. [FR] p.180-181: both Spanish ends open by transfer trip (161 / 91 ms after the Moroccan ends). [FR] also has two trips, r 80.229 and 80.473; the model has one.
+- Tests: v56moA = v56zB stage C with the Moroccan PSS off from r 76; v56moB = A + patch_macable.py (charging compensated over the 50 ms before BRKMA opens, 70 % at WAN, 30 % at CAR); v59k = v56 with that PSS off from r 0 (chain; bench_twin v59 PASS).
+  Pre-flight: verify_case PASS and ref_check PASS for A and B; patched line read in B's Main.f. K59 was refused twice before the bench existed. Relay levels are v56zB's: a higher path will trip them earlier, so A / B show the path, not a final cascade.
+- Prediction: A raises Carmona over r 78-80 and shrinks the step; B shrinks it further. Risk: the PSS was added to damp the 0.45 Hz Morocco mode (rms_pssfit), so v59k must be checked for oscillation growth.

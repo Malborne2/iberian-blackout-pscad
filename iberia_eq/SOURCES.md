@@ -869,3 +869,8 @@ pickup threshold", 5 % "common in many devices" (p.157) -> hysteresis **0.05**.
 
 Model use: Sevilla, Caceres, Malaga as published. Segovia and Cuenca: published delay, threshold shifted by the local offset of the reduced network (the plant
 sits on the CYL / VAL hub): -21 and -7.5 kV [fit]. Measuring lag 0.04 s [inf].
+
+## 22. Morocco tie: reactive flow and trip sequence (2026-12-20, RUNLOG S34 sec 222)
+- [FR] Fig 2-94 (p.100), Spain to Morocco, labels at 12:30: Puerto de la Cruz - Tarifa 1 -249 Mvar, Tarifa 2 -115 Mvar (Spain receives ~364 Mvar).
+- [FR] p.180-181: 16a Beni Harchane opens 12:33:20.229 (underfrequency), Spanish end 161 ms later by transfer trip; 16b Melloussa 12:33:20.473, Spanish end 91 ms later. No loss of synchronism with Morocco.
+- Strait cable charging 230 nF/km x 30 km x 2 = 13.8 uF is [inf] (pp_v2.py), not from the report.
