@@ -1,0 +1,12 @@
+15:09:27 queue iberia_eq/pscad/jobs_s34c112.txt: 5 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+15:09:27 start P40
+15:09:47 end   P40 exit 0 (0 min)
+15:09:49 start A40 cpu 0
+17:14:50 end   A40 exit 0 (125 min)
+17:14:50 start B40 cpu 0
+02:22:44 end   B40 exit 0 (548 min)
+02:22:45 start G40 cpu 0
+03:38:21 end   G40 exit 0 (76 min)
+03:38:22 start C40 cpu 0
+04:22:21 end   C40 exit 0 (44 min)
+04:22:21 queue finished

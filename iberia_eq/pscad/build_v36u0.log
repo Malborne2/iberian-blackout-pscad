@@ -1,0 +1,155 @@
+20:56:14 variant v36u0 of v36k1f from c (C:\PSCAD_work\claude-main\v2_runs\v36k1fb\v36k1fb.snp); sets: ['RES_Plant|Sbase=1902.22|Nsub=3,Vt1=1.5285,Tt1=2.947,Share1=0.2000,Vt2=1.1185,Tt2=1.9,Share2=0.5500,Vt3=1.1177,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=1536.67|Nsub=3,Vt1=1.5278,Tt1=2.947,Share1=0.2000,Vt2=1.1178,Tt2=1.9,Share2=0.5500,Vt3=1.1170,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=1541.67|Nsub=3,Vt1=1.5103,Tt1=2.947,Share1=0.2000,Vt2=1.1002,Tt2=1.9,Share2=0.5500,Vt3=1.0995,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=3988.89|Nsub=3,Vt1=1.5393,Tt1=2.947,Share1=0.2000,Vt2=1.1292,Tt2=1.9,Share2=0.5500,Vt3=1.1284,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=1421.11|Nsub=3,Vt1=1.5265,Tt1=2.947,Share1=0.2000,Vt2=1.1165,Tt2=1.9,Share2=0.5500,Vt3=1.1157,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=998.89|Nsub=3,Vt1=1.5143,Tt1=2.947,Share1=0.2000,Vt2=1.1042,Tt2=1.9,Share2=0.5500,Vt3=1.1035,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=2015.56|Nsub=3,Vt1=1.5295,Tt1=2.947,Share1=0.2000,Vt2=1.1195,Tt2=1.9,Share2=0.5500,Vt3=1.1187,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=1497.78|Nsub=3,Vt1=1.5178,Tt1=2.947,Share1=0.2000,Vt2=1.1078,Tt2=1.9,Share2=0.5500,Vt3=1.1070,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=2978.89|Nsub=3,Vt1=1.4988,Tt1=2.947,Share1=0.2000,Vt2=1.0888,Tt2=1.9,Share2=0.5500,Vt3=1.0879,Tt3=0.5,Share3=0.2500', 'RES_Plant|Sbase=1784.44|Nsub=3,Vt1=1.5243,Tt1=2.947,Share1=0.2000,Vt2=1.1142,Tt2=1.9,Share2=0.5500,Vt3=1.1135,Tt3=0.5,Share3=0.2500', 'SyncUnit|P0=570.0|Krt1=0,IRmp=0.4274', 'SyncUnit|P0=290.0|Krt1=0,IRmp=0.4274', 'SyncUnit|P0=320.0|Krt1=0,IRmp=0.4274', 'SyncUnit|P0=330.0|Krt1=0,IRmp=0.4274', 'SyncUnit|P0=1692.0|PSSK=0', 'RES_Plant|Sbase=170|Vt1=1.0999', 'RES_Plant|Sbase=611.11|Vt1=1.0937', 'RES_Plant|Sbase=171.11|Vt1=1.0949', 'RES_Plant|Sbase=120|Vt1=1.1282', 'RES_Plant|Sbase=131.11|Vt1=1.1211', 'RES_Plant|Sbase=161.11|Vt1=1.1026', 'RES_Plant|Sbase=646.67|Vt1=1.0900', 'RES_Plant|Sbase=588.89|Vt1=1.0833', 'RES_Plant|Sbase=87.22|Vt1=1.1128', 'RES_Plant|Sbase=130|Vt1=1.0467', 'RES_Plant|Sbase=394.44|Kpf=-0.4650', 'RES_Plant|Sbase=646.67|Kpf=-0.2840', 'RES_Plant|Sbase=161.11|Kpf=-0.2550', 'RES_Plant|Sbase=131.11|Kpf=-0.1860', 'RES_Plant|Sbase=130|Kpf=-0.3320', 'RES_Plant|Sbase=611.11|Kpf=-0.3550', 'RES_Plant|Sbase=120|Kpf=-0.2230', 'RES_Plant|Sbase=87.22|Kpf=-0.1870', 'RES_Plant|Sbase=1902.22|Kpf=-0.1120', 'RES_Plant|Sbase=1536.67|Kpf=-0.1120', 'RES_Plant|Sbase=1541.67|Kpf=-0.1120', 'RES_Plant|Sbase=3988.89|Kpf=-0.1120', 'RES_Plant|Sbase=1421.11|Kpf=-0.1120', 'RES_Plant|Sbase=170|Tt1=0.7', 'RES_Plant|Sbase=611.11|Tt1=1.1', 'RES_Plant|Sbase=171.11|Tt1=1.1', 'RES_Plant|Sbase=120|Tt1=0.3', 'RES_Plant|Sbase=131.11|Tt1=0.6', 'RES_Plant|Sbase=161.11|Tt1=0.3', 'RES_Plant|Sbase=646.67|Tt1=0.42', 'RES_Plant|Sbase=588.89|Tt1=1.16', 'RES_Plant|Sbase=87.22|Tt1=0.3', 'RES_Plant|Sbase=130|Tt1=0.111', 'RES_Plant|Sbase=394.44|Tforce=69.220,Vt1=1.5', 'PATCH|patch_unscale.py|--uscale 0 --from 80']
+20:56:15 set RES_Plant|Sbase=1902.22|Nsub=3,Vt1=1.5285,Tt1=2.947,Share1=0.2000,Vt2=1.1185,Tt2=1.9,Share2=0.5500,Vt3=1.1177,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '1902.22'} set {'Nsub': '3', 'Vt1': '1.5285', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1185', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.1177', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:15 set RES_Plant|Sbase=1536.67|Nsub=3,Vt1=1.5278,Tt1=2.947,Share1=0.2000,Vt2=1.1178,Tt2=1.9,Share2=0.5500,Vt3=1.1170,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '1536.67'} set {'Nsub': '3', 'Vt1': '1.5278', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1178', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.1170', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:15 set RES_Plant|Sbase=1541.67|Nsub=3,Vt1=1.5103,Tt1=2.947,Share1=0.2000,Vt2=1.1002,Tt2=1.9,Share2=0.5500,Vt3=1.0995,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '1541.67'} set {'Nsub': '3', 'Vt1': '1.5103', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1002', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.0995', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:15 set RES_Plant|Sbase=3988.89|Nsub=3,Vt1=1.5393,Tt1=2.947,Share1=0.2000,Vt2=1.1292,Tt2=1.9,Share2=0.5500,Vt3=1.1284,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '3988.89'} set {'Nsub': '3', 'Vt1': '1.5393', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1292', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.1284', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:15 set RES_Plant|Sbase=1421.11|Nsub=3,Vt1=1.5265,Tt1=2.947,Share1=0.2000,Vt2=1.1165,Tt2=1.9,Share2=0.5500,Vt3=1.1157,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '1421.11'} set {'Nsub': '3', 'Vt1': '1.5265', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1165', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.1157', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:15 set RES_Plant|Sbase=998.89|Nsub=3,Vt1=1.5143,Tt1=2.947,Share1=0.2000,Vt2=1.1042,Tt2=1.9,Share2=0.5500,Vt3=1.1035,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '998.89'} set {'Nsub': '3', 'Vt1': '1.5143', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1042', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.1035', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:16 set RES_Plant|Sbase=2015.56|Nsub=3,Vt1=1.5295,Tt1=2.947,Share1=0.2000,Vt2=1.1195,Tt2=1.9,Share2=0.5500,Vt3=1.1187,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '2015.56'} set {'Nsub': '3', 'Vt1': '1.5295', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1195', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.1187', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:16 set RES_Plant|Sbase=1497.78|Nsub=3,Vt1=1.5178,Tt1=2.947,Share1=0.2000,Vt2=1.1078,Tt2=1.9,Share2=0.5500,Vt3=1.1070,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '1497.78'} set {'Nsub': '3', 'Vt1': '1.5178', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1078', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.1070', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:16 set RES_Plant|Sbase=2978.89|Nsub=3,Vt1=1.4988,Tt1=2.947,Share1=0.2000,Vt2=1.0888,Tt2=1.9,Share2=0.5500,Vt3=1.0879,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '2978.89'} set {'Nsub': '3', 'Vt1': '1.4988', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.0888', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.0879', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:16 set RES_Plant|Sbase=1784.44|Nsub=3,Vt1=1.5243,Tt1=2.947,Share1=0.2000,Vt2=1.1142,Tt2=1.9,Share2=0.5500,Vt3=1.1135,Tt3=0.5,Share3=0.2500:
+RES_Plant: 1 instance(s) matching {'Sbase': '1784.44'} set {'Nsub': '3', 'Vt1': '1.5243', 'Tt1': '2.947', 'Share1': '0.2000', 'Vt2': '1.1142', 'Tt2': '1.9', 'Share2': '0.5500', 'Vt3': '1.1135', 'Tt3': '0.5', 'Share3': '0.2500'}
+
+20:56:16 set SyncUnit|P0=570.0|Krt1=0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Krt1': '0', 'IRmp': '0.4274'}
+
+20:56:17 set SyncUnit|P0=290.0|Krt1=0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Krt1': '0', 'IRmp': '0.4274'}
+
+20:56:17 set SyncUnit|P0=320.0|Krt1=0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Krt1': '0', 'IRmp': '0.4274'}
+
+20:56:17 set SyncUnit|P0=330.0|Krt1=0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '0', 'IRmp': '0.4274'}
+
+20:56:17 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+20:56:17 set RES_Plant|Sbase=170|Vt1=1.0999:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.0999'}
+
+20:56:17 set RES_Plant|Sbase=611.11|Vt1=1.0937:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.0937'}
+
+20:56:17 set RES_Plant|Sbase=171.11|Vt1=1.0949:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.0949'}
+
+20:56:18 set RES_Plant|Sbase=120|Vt1=1.1282:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1282'}
+
+20:56:18 set RES_Plant|Sbase=131.11|Vt1=1.1211:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1211'}
+
+20:56:18 set RES_Plant|Sbase=161.11|Vt1=1.1026:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1026'}
+
+20:56:18 set RES_Plant|Sbase=646.67|Vt1=1.0900:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0900'}
+
+20:56:18 set RES_Plant|Sbase=588.89|Vt1=1.0833:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.0833'}
+
+20:56:18 set RES_Plant|Sbase=87.22|Vt1=1.1128:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1128'}
+
+20:56:19 set RES_Plant|Sbase=130|Vt1=1.0467:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0467'}
+
+20:56:19 set RES_Plant|Sbase=394.44|Kpf=-0.4650:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Kpf': '-0.4650'}
+
+20:56:19 set RES_Plant|Sbase=646.67|Kpf=-0.2840:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Kpf': '-0.2840'}
+
+20:56:19 set RES_Plant|Sbase=161.11|Kpf=-0.2550:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Kpf': '-0.2550'}
+
+20:56:19 set RES_Plant|Sbase=131.11|Kpf=-0.1860:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Kpf': '-0.1860'}
+
+20:56:20 set RES_Plant|Sbase=130|Kpf=-0.3320:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Kpf': '-0.3320'}
+
+20:56:20 set RES_Plant|Sbase=611.11|Kpf=-0.3550:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Kpf': '-0.3550'}
+
+20:56:20 set RES_Plant|Sbase=120|Kpf=-0.2230:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Kpf': '-0.2230'}
+
+20:56:20 set RES_Plant|Sbase=87.22|Kpf=-0.1870:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Kpf': '-0.1870'}
+
+20:56:20 set RES_Plant|Sbase=1902.22|Kpf=-0.1120:
+RES_Plant: 1 instance(s) matching {'Sbase': '1902.22'} set {'Kpf': '-0.1120'}
+
+20:56:21 set RES_Plant|Sbase=1536.67|Kpf=-0.1120:
+RES_Plant: 1 instance(s) matching {'Sbase': '1536.67'} set {'Kpf': '-0.1120'}
+
+20:56:21 set RES_Plant|Sbase=1541.67|Kpf=-0.1120:
+RES_Plant: 1 instance(s) matching {'Sbase': '1541.67'} set {'Kpf': '-0.1120'}
+
+20:56:21 set RES_Plant|Sbase=3988.89|Kpf=-0.1120:
+RES_Plant: 1 instance(s) matching {'Sbase': '3988.89'} set {'Kpf': '-0.1120'}
+
+20:56:21 set RES_Plant|Sbase=1421.11|Kpf=-0.1120:
+RES_Plant: 1 instance(s) matching {'Sbase': '1421.11'} set {'Kpf': '-0.1120'}
+
+20:56:21 set RES_Plant|Sbase=170|Tt1=0.7:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Tt1': '0.7'}
+
+20:56:21 set RES_Plant|Sbase=611.11|Tt1=1.1:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Tt1': '1.1'}
+
+20:56:22 set RES_Plant|Sbase=171.11|Tt1=1.1:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Tt1': '1.1'}
+
+20:56:22 set RES_Plant|Sbase=120|Tt1=0.3:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Tt1': '0.3'}
+
+20:56:22 set RES_Plant|Sbase=131.11|Tt1=0.6:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Tt1': '0.6'}
+
+20:56:22 set RES_Plant|Sbase=161.11|Tt1=0.3:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Tt1': '0.3'}
+
+20:56:22 set RES_Plant|Sbase=646.67|Tt1=0.42:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Tt1': '0.42'}
+
+20:56:23 set RES_Plant|Sbase=588.89|Tt1=1.16:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Tt1': '1.16'}
+
+20:56:23 set RES_Plant|Sbase=87.22|Tt1=0.3:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Tt1': '0.3'}
+
+20:56:23 set RES_Plant|Sbase=130|Tt1=0.111:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Tt1': '0.111'}
+
+20:56:23 set RES_Plant|Sbase=394.44|Tforce=69.220,Vt1=1.5:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Tforce': '69.220', 'Vt1': '1.5'}
+
+20:56:24 patch PATCH|patch_unscale.py|--uscale 0 --from 80:
+unnamed Table 3-1 losses at r >= 80: 16 gains set, 2198 MW x 0 / 12943 on RF_S
+written C:\PSCAD_work\claude-main\v36u0\v2.pscx
+
+20:56:24 launched v36u0c (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v36k1fb\v36k1fb.snp --dur 96.5
+21:30:36 v36u0c done
+21:30:36 v36u0: c done

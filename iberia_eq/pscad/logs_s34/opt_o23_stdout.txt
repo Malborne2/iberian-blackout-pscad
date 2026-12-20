@@ -1,0 +1,13 @@
+M9     J 10.42 MAD 371.5 CATrms 101.1 f49  80.73 ex  2311  dsoq.SE=-0.3,dsoq.WAN=-0.3,dsoq.GRA=-0.3,uelq.C=-0.6,qexp=8
+M25    J 10.49 MAD 371.5 CATrms 101.1 f49  80.73 ex  2311  dsoq.SE=-0.3,qexp=8,dsoq.WAN=-0.3,dsoq.GRA=-0.15,dsoq.SCE=-0.3
+M35    J 10.52 MAD 371.5 CATrms 101.1 f49  80.73 ex  2311  dsoq.WAN=-0.3,qexp=8,dsoq.SE=-0.3,uelq.C=-0.6,uelq.E=-0.8
+M11    J 10.55 MAD 371.5 CATrms 101.1 f49  80.73 ex  2311  dsoq.WAN=-0.3,qexp=8,dsoq.SE=-0.3
+M14    J 10.74 MAD 371.5 CATrms 101.1 f49  80.73 ex  2308  qexp=8,dsoq.WAN=-0.3,uelq.C=-0.6
+M54    J 10.82 MAD 371.5 CATrms 101.1 f49  80.73 ex  2308  uelq.E=-0.8,dsoq.WAN=-0.3,uelq.C=-0.6,dsoq.SCE=-0.15,qexp=8
+M5     J 10.87 MAD 371.5 CATrms 101.1 f49  80.73 ex  2310  dsoq.SE=-0.3,dsoq.GRA=-0.3,dsoq.WAN=0,uelq.C=-0.6,qexp=8
+M23    J 11.01 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  dsoq.WAN=0,qexp=8,dsoq.SE=-0.3
+M21    J 11.07 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  uelq.C=-0.6,qexp=8,dsoq.WAN=0,dsoq.SCE=-0.15,dsoq.SE=-0.3
+M55    J 11.17 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  dsoq.GRA=-0.3,uelq.C=-0.6,dsoq.SE=-0.3,qexp=8,uelq.E=-0.8
+M32    J 11.17 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  dsoq.SE=-0.3,uelq.E=-0.8,qexp=8,dsoq.GRA=-0.3
+M15    J 11.19 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  qexp=8,dsoq.GRA=-0.3,dsoq.SCE=-0.3,uelq.E=-0.8,dsoq.SE=-0.3
+

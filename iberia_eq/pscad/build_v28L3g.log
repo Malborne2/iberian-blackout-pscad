@@ -1,0 +1,40 @@
+12:03:08 variant v28L3g of v28L3 from b2 (C:\PSCAD_work\claude-main\v2_runs\v28L3b1\v28L3b1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0608', 'SyncUnit|P0=1692.0|PSSK=0', 'RES_Plant|Sbase=170|Vt1=1.1040,Tt1=0.70', 'RES_Plant|Sbase=611.11|Vt1=1.0883,Tt1=1.10', 'RES_Plant|Sbase=171.11|Vt1=1.1073,Tt1=1.10', 'RES_Plant|Sbase=120|Vt1=1.1355,Tt1=0.30', 'RES_Plant|Sbase=131.11|Vt1=1.1179,Tt1=0.60', 'RES_Plant|Sbase=161.11|Vt1=1.0952,Tt1=0.30', 'RES_Plant|Sbase=646.67|Vt1=1.0885,Tt1=0.42', 'RES_Plant|Sbase=588.89|Vt1=1.1019,Tt1=1.16', 'RES_Plant|Sbase=87.22|Vt1=1.1201,Tt1=0.30', 'RES_Plant|Sbase=130|Vt1=1.0536,Tt1=0.10']
+12:03:08 set RES_Plant|Sbase=394.44|Vt1=1.0608:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0608'}
+
+12:03:08 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+12:03:08 set RES_Plant|Sbase=170|Vt1=1.1040,Tt1=0.70:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1040', 'Tt1': '0.70'}
+
+12:03:08 set RES_Plant|Sbase=611.11|Vt1=1.0883,Tt1=1.10:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.0883', 'Tt1': '1.10'}
+
+12:03:08 set RES_Plant|Sbase=171.11|Vt1=1.1073,Tt1=1.10:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1073', 'Tt1': '1.10'}
+
+12:03:08 set RES_Plant|Sbase=120|Vt1=1.1355,Tt1=0.30:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1355', 'Tt1': '0.30'}
+
+12:03:08 set RES_Plant|Sbase=131.11|Vt1=1.1179,Tt1=0.60:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1179', 'Tt1': '0.60'}
+
+12:03:08 set RES_Plant|Sbase=161.11|Vt1=1.0952,Tt1=0.30:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.0952', 'Tt1': '0.30'}
+
+12:03:09 set RES_Plant|Sbase=646.67|Vt1=1.0885,Tt1=0.42:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0885', 'Tt1': '0.42'}
+
+12:03:09 set RES_Plant|Sbase=588.89|Vt1=1.1019,Tt1=1.16:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1019', 'Tt1': '1.16'}
+
+12:03:09 set RES_Plant|Sbase=87.22|Vt1=1.1201,Tt1=0.30:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1201', 'Tt1': '0.30'}
+
+12:03:09 set RES_Plant|Sbase=130|Vt1=1.0536,Tt1=0.10:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0536', 'Tt1': '0.10'}
+
+12:03:09 launched v28L3gb (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v28L3b1\v28L3b1.snp --dur 88.05 --snap 88.0
+13:08:47 v28L3gb done
+13:08:47 v28L3g: b2 done

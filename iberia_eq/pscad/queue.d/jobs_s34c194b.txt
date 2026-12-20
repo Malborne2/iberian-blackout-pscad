@@ -1,0 +1,2 @@
+# sec 194: cores on v48 (embedded OF trip)
+CSO | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48cs.txt --only v48csAk3e

@@ -1,0 +1,4 @@
+# sec 214: spreading / reducing the zone step at r 79.5, from v49kgb
+ZSA | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49zsAk3e
+ZSB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49zsBk3e
+ZSC | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49zsCk3e

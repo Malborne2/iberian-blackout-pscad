@@ -1,0 +1,95 @@
+# dip_opt o23 on v38gk3ec Fri Dec 18 01:23:49 2026
+R0       base                                                    J  13.91 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 490.5 wan 507.1
+S2       dsoq.WAN=-0.15                                          J  13.21 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.17 ex  2353 post 488.5 wan 500.9
+S4       dsoq.SE=-0.3                                            J  13.65 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.17 ex  2353 post 487.8 wan 505.6
+S6       dsoq.SE=0                                               J  13.78 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2352 post 489.3 wan 506.4
+S8       dsoq.SCE=-0.15                                          J  13.97 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.14 ex  2350 post 491.1 wan 508.1
+S10      dsoq.MAD=-0.15                                          J  13.91 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 490.5 wan 507.1
+S12      dsoq.GRA=-0.15                                          J  13.83 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 490.2 wan 506.6
+S14      qexp=4.5                                                J  16.84 MAD 362.9 CATrms 103.3 f  80.09  80.77  82.12 ex  2426 post 508.3 wan 524.2
+S3       dsoq.WAN=0                                              J  13.49 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.17 ex  2352 post 489.2 wan 503.3
+S11      dsoq.GRA=-0.3                                           J  13.72 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 489.7 wan 505.7
+S5       dsoq.SE=-0.15                                           J  13.73 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.17 ex  2352 post 488.5 wan 506.0
+S7       dsoq.SCE=-0.3                                           J  13.89 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 490.4 wan 507.0
+S13      dsoq.BAD=-0.3                                           J  14.00 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.14 ex  2350 post 491.2 wan 508.4
+S15      qexp=6.5                                                J  13.12 MAD 369.3 CATrms 101.3 f  80.09  80.74  82.17 ex  2336 post 485.7 wan 502.3
+S9       dsoq.MAD=-0.3                                           J  13.91 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 490.5 wan 507.1
+S1       dsoq.WAN=-0.3                                           J  12.97 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2353 post 487.7 wan 498.5
+S16      qexp=8                                                  J  11.77 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.23 ex  2306 post 482.0 wan 490.5
+S18      uelq.T=-0.8                                             J  15.07 MAD 354.4 CATrms 108.3 f  80.18  80.96  82.35 ex  3149 post 484.5 wan 495.6
+S20      uelq.E=-0.8                                             J  13.87 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2350 post 490.2 wan 506.9
+S22      kuel.A=0.5                                              J  14.53 MAD 356.9 CATrms 106.3 f  80.16  80.85  82.28 ex  2970 post 484.7 wan 499.8
+S21      uelq.C=-0.6                                             J  13.90 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 490.5 wan 507.1
+S19      uelq.E=-0.6                                             J  13.88 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2350 post 490.3 wan 506.9
+S17      uelq.T=-0.6                                             J  15.05 MAD 354.8 CATrms 108.0 f  80.18  80.95  82.30 ex  3138 post 485.9 wan 497.3
+S23      hvqa=1200                                               J  15.38 MAD 359.6 CATrms 112.7 f  80.09  80.82  82.30 ex  2796 post 488.0 wan 505.2
+S24      rres=0                                                  J  14.29 MAD 362.2 CATrms 105.8 f  80.12  80.79  82.24 ex  2655 post 488.4 wan 502.8
+# stage 1 done; base J 13.91; improving levers: {'dsoq.WAN': -0.3, 'dsoq.SE': -0.3, 'dsoq.GRA': -0.3, 'dsoq.SCE': -0.3, 'qexp': 8, 'uelq.E': -0.8, 'uelq.C': -0.6}
+M0       qexp=6.5,dsoq.GRA=-0.3,dsoq.SE=-0.3                     J  12.76 MAD 369.3 CATrms 101.3 f  80.09  80.74  82.18 ex  2339 post 482.8 wan 499.8
+M1       dsoq.GRA=-0.3,dsoq.WAN=-0.3,uelq.E=-0.8                 J  12.78 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.19 ex  2354 post 486.6 wan 496.8
+M3       dsoq.SE=0,dsoq.GRA=-0.3                                 J  13.63 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.17 ex  2352 post 488.5 wan 505.0
+M4       uelq.C=-0.6,dsoq.SCE=-0.3,dsoq.WAN=-0.3,dsoq.GRA=-0.3,dsoq.SE=-0.3 J  12.44 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.17 ex  2357 post 483.9 wan 495.3
+M6       qexp=8,uelq.C=-0.6,dsoq.SCE=-0.3,dsoq.SE=-0.3,uelq.E=-0.8 J  11.32 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2308 post 476.7 wan 489.3
+M8       dsoq.SE=0,qexp=8,uelq.E=-0.8                            J  11.43 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.19 ex  2307 post 479.2 wan 489.9
+M12      uelq.C=-0.6,qexp=8,uelq.E=-0.8,dsoq.GRA=-0.3            J  11.39 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.19 ex  2307 post 479.5 wan 489.3
+M2       uelq.C=-0.6,dsoq.WAN=-0.3                               J  12.97 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2353 post 487.7 wan 498.5
+M10      qexp=8,dsoq.SCE=-0.3,dsoq.GRA=-0.3                      J  11.41 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.19 ex  2307 post 479.8 wan 489.4
+M14      qexp=8,dsoq.WAN=-0.3,uelq.C=-0.6                        J  10.74 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2308 post 476.0 wan 483.9
+M7       dsoq.WAN=-0.3,dsoq.SCE=-0.3                             J  12.96 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2354 post 487.7 wan 498.4
+M11      dsoq.WAN=-0.3,qexp=8,dsoq.SE=-0.3                       J  10.55 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.22 ex  2311 post 473.1 wan 483.1
+M9       dsoq.SE=-0.3,dsoq.WAN=-0.3,dsoq.GRA=-0.3,uelq.C=-0.6,qexp=8 J  10.42 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.22 ex  2311 post 472.3 wan 482.2
+M5       dsoq.SE=-0.3,dsoq.GRA=-0.3,dsoq.WAN=0,uelq.C=-0.6,qexp=8 J  10.87 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.22 ex  2310 post 474.2 wan 485.8
+M13      qexp=8,uelq.E=-0.6,dsoq.SCE=-0.3                        J  11.55 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.18 ex  2306 post 481.2 wan 490.4
+M15      qexp=8,dsoq.GRA=-0.3,dsoq.SCE=-0.3,uelq.E=-0.8,dsoq.SE=-0.3 J  11.19 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.22 ex  2309 post 475.5 wan 488.3
+M16      dsoq.GRA=-0.3,uelq.C=-0.6,uelq.E=-0.8,qexp=6.5          J  12.96 MAD 369.3 CATrms 101.3 f  80.09  80.74  82.18 ex  2336 post 484.8 wan 500.9
+M20      dsoq.SCE=-0.3,dsoq.GRA=-0.3                             J  13.71 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 489.6 wan 505.6
+M22      dsoq.GRA=-0.3,uelq.C=-0.6,dsoq.SE=-0.3,dsoq.SCE=-0.3,uelq.E=-0.8 J  13.45 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2354 post 486.5 wan 503.8
+M18      qexp=8,dsoq.SCE=-0.3,dsoq.SE=-0.3,uelq.E=-0.6           J  11.33 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2308 post 476.9 wan 489.3
+M24      dsoq.SCE=-0.3,uelq.C=-0.6,qexp=8,dsoq.GRA=-0.3,uelq.E=-0.8 J  11.38 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.19 ex  2307 post 479.3 wan 489.3
+M26      dsoq.SE=-0.3,dsoq.WAN=-0.3,dsoq.SCE=-0.3                J  12.67 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2356 post 485.0 wan 496.8
+M23      dsoq.WAN=0,qexp=8,dsoq.SE=-0.3                          J  11.01 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.22 ex  2309 post 475.2 wan 486.7
+M29      dsoq.SE=0,uelq.E=-0.8,dsoq.GRA=-0.3,uelq.C=-0.6         J  13.60 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.17 ex  2352 post 488.2 wan 504.8
+M31      uelq.E=-0.6,dsoq.SCE=-0.3,dsoq.SE=-0.3                  J  13.64 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2353 post 487.5 wan 505.3
+M17      uelq.E=-0.6,qexp=4.5                                    J  16.79 MAD 362.9 CATrms 103.3 f  80.09  80.77  82.12 ex  2426 post 507.9 wan 523.9
+M28      qexp=8,dsoq.SCE=-0.3,dsoq.SE=-0.3                       J  11.35 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2308 post 477.2 wan 489.4
+M21      uelq.C=-0.6,qexp=8,dsoq.WAN=0,dsoq.SCE=-0.15,dsoq.SE=-0.3 J  11.07 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2309 post 475.9 wan 487.3
+M19      dsoq.WAN=0,dsoq.SCE=-0.3,dsoq.SE=0,dsoq.GRA=-0.3        J  13.21 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2354 post 487.3 wan 501.1
+M25      dsoq.SE=-0.3,qexp=8,dsoq.WAN=-0.3,dsoq.GRA=-0.15,dsoq.SCE=-0.3 J  10.49 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.22 ex  2311 post 472.7 wan 482.6
+M30      dsoq.SE=-0.3,dsoq.GRA=-0.3                              J  13.50 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2354 post 486.9 wan 504.2
+M27      uelq.E=-0.8,uelq.C=-0.6,qexp=4.5,dsoq.WAN=-0.3          J  15.45 MAD 362.9 CATrms 103.3 f  80.09  80.77  82.15 ex  2430 post 502.6 wan 512.1
+M33      dsoq.WAN=-0.3,dsoq.GRA=-0.3                             J  12.82 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.19 ex  2354 post 487.0 wan 497.0
+M34      dsoq.SCE=-0.15,qexp=4.5,dsoq.WAN=-0.3                   J  15.65 MAD 362.9 CATrms 103.3 f  80.09  80.77  82.14 ex  2429 post 503.9 wan 513.8
+M32      dsoq.SE=-0.3,uelq.E=-0.8,qexp=8,dsoq.GRA=-0.3           J  11.17 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2309 post 475.6 wan 488.4
+M35      dsoq.WAN=-0.3,qexp=8,dsoq.SE=-0.3,uelq.C=-0.6,uelq.E=-0.8 J  10.52 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.22 ex  2311 post 472.8 wan 482.9
+M36      dsoq.WAN=-0.15,uelq.E=-0.8,dsoq.SE=-0.3,uelq.C=-0.6     J  12.93 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2355 post 485.5 wan 499.2
+M37      uelq.C=-0.6,dsoq.SE=-0.3,uelq.E=-0.8,dsoq.SCE=-0.15,qexp=8 J  11.44 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2308 post 477.7 wan 490.0
+M38      dsoq.SCE=-0.3,dsoq.WAN=-0.3,dsoq.SE=-0.3,dsoq.GRA=-0.3  J  12.44 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.17 ex  2357 post 484.0 wan 495.3
+M39      dsoq.SCE=-0.3,dsoq.SE=-0.3,dsoq.GRA=-0.3,qexp=4.5       J  16.14 MAD 362.9 CATrms 103.3 f  80.09  80.77  82.15 ex  2430 post 502.3 wan 519.1
+M40      dsoq.GRA=-0.15,uelq.C=-0.6                              J  13.83 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 490.2 wan 506.5
+M41      dsoq.GRA=-0.3,qexp=4.5,dsoq.SE=-0.3                     J  16.16 MAD 362.9 CATrms 103.3 f  80.09  80.77  82.15 ex  2430 post 502.4 wan 519.3
+M43      dsoq.SCE=-0.3,dsoq.SE=0,dsoq.WAN=-0.3                   J  12.86 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.19 ex  2355 post 486.4 wan 497.7
+M44      uelq.E=-0.8,dsoq.WAN=-0.3,qexp=6.5,dsoq.SE=-0.15,uelq.C=-0.6 J  12.02 MAD 369.3 CATrms 101.3 f  80.09  80.74  82.18 ex  2340 post 481.3 wan 493.2
+M45      dsoq.GRA=-0.3,uelq.C=-0.6                               J  13.72 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.16 ex  2351 post 489.7 wan 505.7
+M46      dsoq.SE=-0.3,uelq.E=-0.8,dsoq.WAN=-0.3                  J  12.65 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2356 post 484.8 wan 496.7
+M47      qexp=8,dsoq.SE=-0.3,uelq.E=-0.8                         J  11.33 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2308 post 476.8 wan 489.4
+M49      qexp=4.5,uelq.E=-0.8,dsoq.SE=-0.3,dsoq.SCE=-0.3         J  16.32 MAD 362.9 CATrms 103.3 f  80.09  80.77  82.14 ex  2429 post 503.2 wan 520.9
+M50      dsoq.SE=-0.3,uelq.E=-0.8,uelq.C=-0.6                    J  13.65 MAD 368.6 CATrms 101.5 f  80.09  80.75  82.18 ex  2353 post 487.4 wan 505.4
+M53      uelq.E=-0.8,qexp=8,dsoq.GRA=-0.3                        J  11.39 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.19 ex  2307 post 479.5 wan 489.3
+M51      qexp=6.5,dsoq.GRA=-0.3,uelq.C=-0.6,dsoq.WAN=-0.3,uelq.E=-0.8 J  12.02 MAD 369.3 CATrms 101.3 f  80.09  80.74  82.17 ex  2339 post 482.4 wan 492.9
+M54      uelq.E=-0.8,dsoq.WAN=-0.3,uelq.C=-0.6,dsoq.SCE=-0.15,qexp=8 J  10.82 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2308 post 476.4 wan 484.5
+M55      dsoq.GRA=-0.3,uelq.C=-0.6,dsoq.SE=-0.3,qexp=8,uelq.E=-0.8 J  11.17 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.21 ex  2309 post 475.6 wan 488.4
+M56      uelq.C=-0.6,qexp=6.5                                    J  13.12 MAD 369.3 CATrms 101.3 f  80.09  80.74  82.17 ex  2336 post 485.7 wan 502.3
+M59      dsoq.GRA=-0.3,qexp=8                                    J  11.43 MAD 371.5 CATrms 101.1 f  80.09  80.73  82.19 ex  2307 post 479.9 wan 489.5
+# TOP
+M9     J 10.42 MAD 371.5 CATrms 101.1 f49  80.73 ex  2311  dsoq.SE=-0.3,dsoq.WAN=-0.3,dsoq.GRA=-0.3,uelq.C=-0.6,qexp=8
+M25    J 10.49 MAD 371.5 CATrms 101.1 f49  80.73 ex  2311  dsoq.SE=-0.3,qexp=8,dsoq.WAN=-0.3,dsoq.GRA=-0.15,dsoq.SCE=-0.3
+M35    J 10.52 MAD 371.5 CATrms 101.1 f49  80.73 ex  2311  dsoq.WAN=-0.3,qexp=8,dsoq.SE=-0.3,uelq.C=-0.6,uelq.E=-0.8
+M11    J 10.55 MAD 371.5 CATrms 101.1 f49  80.73 ex  2311  dsoq.WAN=-0.3,qexp=8,dsoq.SE=-0.3
+M14    J 10.74 MAD 371.5 CATrms 101.1 f49  80.73 ex  2308  qexp=8,dsoq.WAN=-0.3,uelq.C=-0.6
+M54    J 10.82 MAD 371.5 CATrms 101.1 f49  80.73 ex  2308  uelq.E=-0.8,dsoq.WAN=-0.3,uelq.C=-0.6,dsoq.SCE=-0.15,qexp=8
+M5     J 10.87 MAD 371.5 CATrms 101.1 f49  80.73 ex  2310  dsoq.SE=-0.3,dsoq.GRA=-0.3,dsoq.WAN=0,uelq.C=-0.6,qexp=8
+M23    J 11.01 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  dsoq.WAN=0,qexp=8,dsoq.SE=-0.3
+M21    J 11.07 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  uelq.C=-0.6,qexp=8,dsoq.WAN=0,dsoq.SCE=-0.15,dsoq.SE=-0.3
+M55    J 11.17 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  dsoq.GRA=-0.3,uelq.C=-0.6,dsoq.SE=-0.3,qexp=8,uelq.E=-0.8
+M32    J 11.17 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  dsoq.SE=-0.3,uelq.E=-0.8,qexp=8,dsoq.GRA=-0.3
+M15    J 11.19 MAD 371.5 CATrms 101.1 f49  80.73 ex  2309  qexp=8,dsoq.GRA=-0.3,dsoq.SCE=-0.3,uelq.E=-0.8,dsoq.SE=-0.3

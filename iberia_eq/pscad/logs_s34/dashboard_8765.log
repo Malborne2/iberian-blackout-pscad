@@ -1,0 +1,483 @@
+dashboard on http://100.106.88.76:8765
+dashboard on http://100.106.88.76:8765
+dashboard on http://100.106.88.76:8765
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 41300)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 50796)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 59442)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 59466)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 60170)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 60172)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 60174)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 43706)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 43714)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 47818)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 47834)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 43664)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 60644)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 41276)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 60652)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 60656)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 281, in do_GET
+    body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+                                                                                                                               ~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 273, in cores
+    r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                                                                       ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'create_time'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 60664)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 283, in do_GET
+    self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
+                                                   ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.105.221.25', 41262)
+Traceback (most recent call last):
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_dashboard.py", line 283, in do_GET
+    self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
+                                                   ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------

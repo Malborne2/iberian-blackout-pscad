@@ -1,0 +1,3 @@
+# sec 204: zone stage 3 pickup above the first peak
+HVI | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48hy.txt --only v48hyIk3e
+HVJ | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48hy.txt --only v48hyJk3e

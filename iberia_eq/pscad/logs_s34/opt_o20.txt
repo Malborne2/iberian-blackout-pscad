@@ -1,0 +1,39 @@
+# dip_opt o20 on v38gk3ec Thu Dec 17 12:08:08 2026
+S9       emof=50.2                                               J   7.27 MAD 403.8 CATrms  23.8 f  79.90  80.41  81.55 ex  2401
+R0       base                                                    J   5.94 MAD 403.8 CATrms  29.5 f  79.90  80.41  81.98 ex  2391
+S11      bfrz=80                                                 J   5.71 MAD 402.9 CATrms  26.2 f  79.90  80.42  82.07 ex  2287
+S12      bfrac=0.5                                               J   5.94 MAD 403.8 CATrms  29.5 f  79.90  80.41  81.98 ex  2391
+S1       bspread=1                                               J   7.92 MAD 371.0 CATrms  78.9 f  80.26  80.85  81.87 ex  3115
+S3       bshift=-0.1                                             J   7.22 MAD 398.9 CATrms  50.0 f  80.00  80.46  81.50 ex  2049
+S10      bfrz=79.7                                               J   5.94 MAD 391.0 CATrms  31.2 f  79.99  80.63  82.38 ex  2150
+S5       bshift=0.2                                              J   7.86 MAD 413.4 CATrms  18.9 f  79.72  80.25  82.00 ex  3851
+S7       boff=-0.1                                               J   7.22 MAD 398.9 CATrms  50.0 f  80.00  80.46  81.50 ex  2049
+S2       bshift=-0.2                                             J   5.96 MAD 383.1 CATrms  68.0 f  80.12  80.63  81.72 ex  1554
+S4       bshift=0.1                                              J   6.94 MAD 410.5 CATrms  18.0 f  79.80  80.31  81.97 ex  3181
+S6       boff=-0.2                                               J   5.96 MAD 383.1 CATrms  68.0 f  80.12  80.63  81.72 ex  1554
+S8       boff=0.1                                                J   6.94 MAD 410.5 CATrms  18.0 f  79.80  80.31  81.97 ex  3181
+# stage 1 done; base J 5.94; improving levers: {'bfrz': 80.0}
+M0       bfrz=80                                                 J   5.71 MAD 402.9 CATrms  26.2 f  79.90  80.42  82.07 ex  2287
+M4       bfrz=79.7                                               J   5.94 MAD 391.0 CATrms  31.2 f  79.99  80.63  82.38 ex  2150
+# TOP
+S11    J  5.71 MAD 402.9 CATrms  26.2 f49  80.42 ex  2287  bfrz=80
+M0     J  5.71 MAD 402.9 CATrms  26.2 f49  80.42 ex  2287  bfrz=80
+S10    J  5.94 MAD 391.0 CATrms  31.2 f49  80.63 ex  2150  bfrz=79.7
+M4     J  5.94 MAD 391.0 CATrms  31.2 f49  80.63 ex  2150  bfrz=79.7
+R0     J  5.94 MAD 403.8 CATrms  29.5 f49  80.41 ex  2391  base
+S12    J  5.94 MAD 403.8 CATrms  29.5 f49  80.41 ex  2391  bfrac=0.5
+S2     J  5.96 MAD 383.1 CATrms  68.0 f49  80.63 ex  1554  bshift=-0.2
+S6     J  5.96 MAD 383.1 CATrms  68.0 f49  80.63 ex  1554  boff=-0.2
+S4     J  6.94 MAD 410.5 CATrms  18.0 f49  80.31 ex  3181  bshift=0.1
+S8     J  6.94 MAD 410.5 CATrms  18.0 f49  80.31 ex  3181  boff=0.1
+S3     J  7.22 MAD 398.9 CATrms  50.0 f49  80.46 ex  2049  bshift=-0.1
+S7     J  7.22 MAD 398.9 CATrms  50.0 f49  80.46 ex  2049  boff=-0.1
+# dip_opt o20 on v38gk3ec Thu Dec 17 22:35:09 2026
+R0       base                                                    J   8.48 MAD 403.8 CATrms  29.5 f  79.90  80.41  81.98 ex  2391 post 510.7
+S1       catfr=1.15                                              J  11.30 MAD 371.0 CATrms  78.9 f  80.26  80.85  81.87 ex  3115 post 527.6
+S2       catfr=1.5                                               J   8.72 MAD 383.1 CATrms  68.0 f  80.12  80.63  81.72 ex  1554 post 515.3
+S3       lx.FR-N=0.29                                            J  10.01 MAD 398.9 CATrms  50.0 f  80.00  80.46  81.50 ex  2049 post 515.8
+S4       frsplit=4                                               J   9.83 MAD 410.5 CATrms  18.0 f  79.80  80.31  81.97 ex  3181 post 517.7
+S5       frl=50                                                  J  10.90 MAD 413.4 CATrms  18.9 f  79.72  80.25  82.00 ex  3851 post 520.8
+S6       xew=20                                                  J   8.72 MAD 383.1 CATrms  68.0 f  80.12  80.63  81.72 ex  1554 post 515.3
+S7       lx.CAC-MAD=0.7                                          J  10.01 MAD 398.9 CATrms  50.0 f  80.00  80.46  81.50 ex  2049 post 515.8

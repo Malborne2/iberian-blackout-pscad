@@ -1,0 +1,7 @@
+v39kk3f: rvt=170:1.2000,611.11:1.2000,171.11:1.2000,120:1.2000,131.11:1.2000,161.11:1.2000,646.67:1.2000,588.89:1.2000,87.22:1.2000,130:1.2000 deviates from the baseline 170:1.0938,611.11:1.0878,171.11:1.0838,120:1.1234,131.11:1.1160,161.11:1.0968,646.67:1.0847,588.89:1.0806,87.22:1.1071,130:1.0446
+v39kk3f cpu 0: 60 sets, []
+Traceback (most recent call last):
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\relay_report_thr.py", line 20, in <module>
+    bf = os.path.join(A.work, "v2.gf81_x86"); mp = open(os.path.join(bf, "v2.map"), encoding="latin-1").read(); order = []
+                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:/PSCAD_work/claude-main/v39kk3f\\v2.gf81_x86\\v2.map'

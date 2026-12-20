@@ -1,0 +1,41 @@
+v26u2: rvt=170:1.0985,611.11:1.0985,171.11:1.1108,120:1.1268,131.11:1.1166,161.11:1.0919,646.67:1.0893,588.89:1.1112,87.22:1.1089,130:1.0557 deviates from the baseline 170:1.0953,611.11:1.0873,171.11:1.1035,120:1.1208,131.11:1.0950,161.11:1.0829,646.67:1.0803,588.89:1.1012,87.22:1.1010,130:1.0488
+v26u2 cpu 1: 21 sets, []
+Traceback (most recent call last):
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\slip_check.py", line 15, in <module>
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2"); r = t - 12; W = {}; U = []
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\legacy_out.py", line 27, in load
+    root = ET.parse(os.path.join(folder, f"{case}.infx")).getroot()
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementTree.py", line 1204, in parse
+    tree.parse(source, parser)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementTree.py", line 558, in parse
+    source = open(source, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\PSCAD_work\\claude-main\\v2_runs\\v26u2c\\v2.infx'
+Traceback (most recent call last):
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\cascade_events.py", line 19, in <module>
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\legacy_out.py", line 27, in load
+    root = ET.parse(os.path.join(folder, f"{case}.infx")).getroot()
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementTree.py", line 1204, in parse
+    tree.parse(source, parser)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementTree.py", line 558, in parse
+    source = open(source, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\PSCAD_work\\claude-main\\v2_runs\\v26u2c\\v2.infx'
+Traceback (most recent call last):
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\report_overlay.py", line 43, in <module>
+    t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), a.tag), "v2")
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\legacy_out.py", line 27, in load
+    root = ET.parse(os.path.join(folder, f"{case}.infx")).getroot()
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementTree.py", line 1204, in parse
+    tree.parse(source, parser)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementTree.py", line 558, in parse
+    source = open(source, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\PSCAD_work\\claude-main\\v2_runs\\v26u2c\\v2.infx'

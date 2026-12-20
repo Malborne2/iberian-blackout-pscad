@@ -1,0 +1,33 @@
+bench_twin v42u on v38gk3ec (twin keys: catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50)
+twin-config 14201414db11
+metric       best     chain  ok
+J            7.45      6.59  yes
+mad        371.16    394.87  
+swing     2603.28   2209.97  yes
+post       483.12    476.76  yes
+f495        80.09     79.91  NO
+f49         80.73     80.44  yes
+f48         82.10     82.10  yes
+BENCH FAIL: f495
+bench_twin v43 on v38gk3ec (twin keys: catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25)
+twin-config dc5b03f9e11d
+metric       best     chain  ok
+J            7.45      5.91  yes
+mad        371.16    405.40  
+swing     2603.28   2221.19  yes
+post       483.12    487.73  yes
+f495        80.09     79.90  NO
+f49         80.73     80.38  yes
+f48         82.10     82.00  yes
+BENCH FAIL: f495
+bench_twin v44 on v38gk3ec (twin keys: catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,vrmax.A=9,ka.C=1.25,xew=20)
+twin-config 9033f952a818
+metric       best     chain  ok
+J            7.88      5.82  yes
+mad        369.18    402.66  
+swing     2597.69   2217.97  yes
+post       479.90    483.13  yes
+f495        80.09     79.91  NO
+f49         80.73     80.42  yes
+f48         82.18     82.01  yes
+BENCH FAIL: f495

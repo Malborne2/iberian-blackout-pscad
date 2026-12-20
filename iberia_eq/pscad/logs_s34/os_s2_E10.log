@@ -1,0 +1,23 @@
+26 synchronous units: G4 N thermal term(570), NW(1520), N(760), CEW(-795), G8 PT conventional term(600), CEE(0), G5 N hydro term(290), CYL(760), PS-PT(-381), PS-PT(-450), PS-PT(-438), PS-PT(-470), PS-PT(-359), PS-CYL(-1049), G2 Cat nuclear A term(1045), G3 Cat nuclear B term(1692), CAT(535), G1 Almaraz II term(660), PS-ARA(-1017), G7 E CCGT term(330), VAL(535), BAD(621), SCE(1035), WAN(414), G6 SW CCGT term(320), Morocco term(4033.4)
+rshift table (record trip - report) [s]: Badajoz4a +0.01 Badajoz4b +0.01 Badajoz5b1 -0.01 BadajozTS3 -0.08 Segovia -0.85 Caceres -0.02 Sevilla +0.01 Cuenca +0.01 Malaga +0.01 Cadiz +0.00
+lf2: RES netted into loads {'MAD': 1237, 'NW': 461, 'N': 48, 'CAT': 513, 'PT-N': 1788}
+Traceback (most recent call last):
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\fullnet_swing.py", line 671, in <module>
+    out, Z = sim(var); T, fm = fmad(out)
+             ~~~^^^^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\fullnet_swing.py", line 324, in sim
+    net, BI, Ya, idx, ice, iib, ires, Vm, src, nres, rsrc = S.state(dict(var, poff=0.0) if var.get("cl") else var, B, kk, vload=vmod); ids = list(S.state.ids)
+                                                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\slip_centre_op.py", line 312, in state
+    s = (ch(i + ":POUT", kk) + 1j * ch(i + ":QOUT", kk)) * sb / SB
+         ~~^^^^^^^^^^^^^^^^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\slip_centre_op.py", line 220, in ch
+    if name not in M20: M20[name] = m20(c[name])
+                                    ~~~^^^^^^^^^
+  File "C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\slip_centre_op.py", line 54, in m20
+    def m20(x, n=20): return np.convolve(np.pad(x, (n // 2, n - n // 2 - 1), mode="edge"), np.ones(n) / n, mode="valid")
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\numeric.py", line 903, in convolve
+    return multiarray.correlate(a, v[::-1], mode)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 66.4 KiB for an array with shape (8500,) and data type float64

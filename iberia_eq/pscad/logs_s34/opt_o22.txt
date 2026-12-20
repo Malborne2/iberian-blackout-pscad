@@ -1,0 +1,43 @@
+# dip_opt o22 on v38gk3ec Thu Dec 17 22:36:14 2026
+S1       catfr=1.15                                              J   9.02 MAD 370.9 CATrms  97.1 f  80.08  80.71  82.16 ex  2170 post 490.5
+S5       frl=50                                                  J   9.42 MAD 369.2 CATrms 101.9 f  80.09  80.73  82.18 ex  2308 post 490.7
+S7       lx.CAC-MAD=0.7                                          J   9.71 MAD 370.6 CATrms 101.5 f  80.10  80.76  82.18 ex  2443 post 494.3
+S2       catfr=1.5                                               J   8.63 MAD 377.3 CATrms  90.7 f  79.98  80.62  82.23 ex  1817 post 490.6
+S3       lx.FR-N=0.29                                            J  15.56 MAD 346.3 CATrms 131.5 f  80.60  81.23  82.34 ex  3521 post 481.0
+S4       frsplit=4                                               J   9.69 MAD 412.7 CATrms  69.9 f  79.79  80.26  82.05 ex  3486 post 490.4
+S6       xew=20                                                  J   8.97 MAD 370.5 CATrms  99.3 f  80.12  80.74  82.15 ex  2060 post 491.4
+R0       base                                                    J   9.42 MAD 369.2 CATrms 101.9 f  80.09  80.73  82.18 ex  2308 post 490.7
+S8       vrmax.A=9                                               J   8.59 MAD 373.8 CATrms  91.5 f  80.09  80.67  81.95 ex  1775 post 499.5
+S10      ka.C=1.25                                               J   8.59 MAD 371.5 CATrms  96.2 f  80.09  80.70  82.05 ex  2044 post 493.9
+S9       vrmax.A=12                                              J   8.75 MAD 374.1 CATrms  91.0 f  80.09  80.67  81.91 ex  1744 post 500.9
+S11      uelq.T=-0.7                                             J  11.61 MAD 355.2 CATrms 112.3 f  80.24  81.00  82.41 ex  3246 post 476.6
+S13      uelq.A=-0.8                                             J  12.00 MAD 353.8 CATrms 113.7 f  80.25  81.06  82.45 ex  3242 post 472.8
+S12      uelq.T=-0.9                                             J  11.98 MAD 353.8 CATrms 113.6 f  80.25  81.06  82.45 ex  3242 post 472.3
+S14      kuel.A=0.5                                              J  11.07 MAD 358.8 CATrms 106.5 f  80.17  80.87  82.39 ex  3053 post 481.5
+S15      kuel.T=0                                                J  12.55 MAD 357.5 CATrms 132.5 f  80.30  81.11  82.59 ex  3279 post 460.0
+S17      rres=0                                                  J  10.40 MAD 362.7 CATrms 105.9 f  80.12  80.80  82.25 ex  2704 post 488.3
+S16      pssk.P=0.5                                              J  20.59 MAD 400.1 CATrms 118.0 f  79.31  79.81  80.88 ex  3545 post 506.0
+# stage 1 done; base J 9.42; improving levers: {'catfr': 1.5, 'xew': 20, 'vrmax.A': 9, 'ka.C': 1.25}
+M13      catfr=1.15,vrmax.A=9,ka.C=1.25                          J   7.97 MAD 379.5 CATrms  79.7 f  80.04  80.60  81.91 ex  1451 post 497.0
+M28      ka.C=1.25,vrmax.A=9,xew=20                              J   7.53 MAD 378.0 CATrms  85.1 f  80.11  80.65  82.01 ex  1426 post 497.6
+M2       xew=20,ka.C=1.25                                        J   8.25 MAD 373.7 CATrms  94.2 f  80.11  80.70  82.07 ex  1832 post 493.6
+M5       catfr=1.5,ka.C=1.25,xew=20,vrmax.A=9                    J   7.62 MAD 386.7 CATrms  64.2 f  79.98  80.55  81.93 ex  1468 post 493.5
+M3       catfr=1.5,xew=20,vrmax.A=12,ka.C=1.25                   J   7.79 MAD 386.7 CATrms  64.1 f  79.98  80.55  81.90 ex  1464 post 495.0
+M6       ka.C=1.25,xew=20,vrmax.A=9,catfr=1.15                   J   7.36 MAD 380.2 CATrms  79.7 f  80.09  80.61  81.96 ex  1341 post 496.4
+M26      catfr=1.5,ka.C=1.25,vrmax.A=9                           J   8.05 MAD 385.3 CATrms  68.1 f  79.97  80.55  81.87 ex  1465 post 494.1
+M0       catfr=1.5,ka.C=1.25,xew=20                              J   7.88 MAD 381.2 CATrms  81.2 f  79.98  80.58  82.11 ex  1538 post 491.2
+M31      vrmax.A=9,catfr=1.5                                     J   8.24 MAD 380.0 CATrms  79.1 f  79.98  80.57  81.93 ex  1508 post 494.8
+M36      catfr=1.5,ka.C=1.25                                     J   8.09 MAD 381.1 CATrms  83.0 f  79.97  80.57  82.10 ex  1673 post 491.4
+# TOP
+M6     J  7.36 MAD 380.2 CATrms  79.7 f49  80.61 ex  1341  ka.C=1.25,xew=20,vrmax.A=9,catfr=1.15
+M28    J  7.53 MAD 378.0 CATrms  85.1 f49  80.65 ex  1426  ka.C=1.25,vrmax.A=9,xew=20
+M5     J  7.62 MAD 386.7 CATrms  64.2 f49  80.55 ex  1468  catfr=1.5,ka.C=1.25,xew=20,vrmax.A=9
+M3     J  7.79 MAD 386.7 CATrms  64.1 f49  80.55 ex  1464  catfr=1.5,xew=20,vrmax.A=12,ka.C=1.25
+M0     J  7.88 MAD 381.2 CATrms  81.2 f49  80.58 ex  1538  catfr=1.5,ka.C=1.25,xew=20
+M13    J  7.97 MAD 379.5 CATrms  79.7 f49  80.60 ex  1451  catfr=1.15,vrmax.A=9,ka.C=1.25
+M26    J  8.05 MAD 385.3 CATrms  68.1 f49  80.55 ex  1465  catfr=1.5,ka.C=1.25,vrmax.A=9
+M36    J  8.09 MAD 381.1 CATrms  83.0 f49  80.57 ex  1673  catfr=1.5,ka.C=1.25
+M31    J  8.24 MAD 380.0 CATrms  79.1 f49  80.57 ex  1508  vrmax.A=9,catfr=1.5
+M2     J  8.25 MAD 373.7 CATrms  94.2 f49  80.70 ex  1832  xew=20,ka.C=1.25
+S10    J  8.59 MAD 371.5 CATrms  96.2 f49  80.70 ex  2044  ka.C=1.25
+S8     J  8.59 MAD 373.8 CATrms  91.5 f49  80.67 ex  1775  vrmax.A=9

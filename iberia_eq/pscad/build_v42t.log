@@ -1,0 +1,93 @@
+08:51:06 relay thresholds from v42a, window 6-12 s
+08:51:06 relay Sbase 646.67 at BAD_TS: pre 410.6 kV + 22.5 = 433.1 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0827', 'MeasSide': '0'}
+
+08:51:06 relay Sbase 161.11 at BAD_TS: pre 410.6 kV + 26.2 = 436.8 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.0920', 'MeasSide': '0'}
+
+08:51:07 relay Sbase 131.11 at BAD_TS: pre 410.6 kV + 30.5 = 441.1 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1027', 'MeasSide': '0'}
+
+08:51:07 relay Sbase 120.00 at BAD_TS: pre 410.6 kV + 35.2 = 445.8 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1145', 'MeasSide': '0'}
+
+08:51:08 relay Sbase 611.11 at WAN_TS: pre 411.9 kV + 24.2 = 436.1 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.0903', 'MeasSide': '0'}
+
+08:51:08 relay Sbase 170.00 at WAN_TS: pre 411.9 kV + 26.6 = 438.5 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.0963', 'MeasSide': '0'}
+
+08:51:08 relay Sbase 87.22 at CAC: pre 404.2 kV + 38.3 = 442.5 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1061', 'MeasSide': '0'}
+
+08:51:09 relay Sbase 130.00 at CYL: pre 405.7 kV + 17.4 = 423.1 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.0578', 'MeasSide': '0'}
+
+08:51:09 relay Sbase 171.11 at GRA: pre 411.6 kV + 33.6 = 445.2 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1129', 'MeasSide': '0'}
+
+08:51:09 relay Sbase 588.89 at VAL: pre 412.4 kV + 28.4 = 440.8 kV:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1019', 'MeasSide': '0'}
+
+08:51:10 aggregate Sbase 1902.22 at WAN: pre 411.8; 22% at 440.3 kV / 1.36 s, 67% at 465.7 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1902.22'} set {'Nsub': '3', 'Vt1': '1.0887', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.1007', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1643', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:10 aggregate Sbase 1536.67 at BAD: pre 411.5; 22% at 440.0 kV / 1.36 s, 67% at 465.4 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1536.67'} set {'Nsub': '3', 'Vt1': '1.0880', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.1000', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1636', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:10 aggregate Sbase 1541.67 at CAC: pre 404.2; 22% at 432.7 kV / 1.36 s, 67% at 458.1 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1541.67'} set {'Nsub': '3', 'Vt1': '1.0696', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.0816', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1452', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:11 aggregate Sbase 3988.89 at SCE: pre 415.8; 22% at 444.3 kV / 1.36 s, 67% at 469.7 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '3988.89'} set {'Nsub': '3', 'Vt1': '1.0986', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.1107', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1743', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:11 aggregate Sbase 1421.11 at GRA: pre 411.6; 22% at 440.1 kV / 1.36 s, 67% at 465.5 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1421.11'} set {'Nsub': '3', 'Vt1': '1.0881', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.1002', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1637', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:11 aggregate Sbase 998.89 at CYL: pre 405.7; 22% at 434.2 kV / 1.36 s, 67% at 459.6 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '998.89'} set {'Nsub': '3', 'Vt1': '1.0735', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.0855', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1491', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:12 aggregate Sbase 2015.56 at VAL: pre 412.4; 22% at 440.9 kV / 1.36 s, 67% at 466.3 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '2015.56'} set {'Nsub': '3', 'Vt1': '1.0901', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.1022', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1657', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:12 aggregate Sbase 1497.78 at SE: pre 408.2; 22% at 436.7 kV / 1.36 s, 67% at 462.1 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1497.78'} set {'Nsub': '3', 'Vt1': '1.0797', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.0917', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1553', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:12 aggregate Sbase 2978.89 at PT_S: pre 400.3; 22% at 428.8 kV / 1.36 s, 67% at 454.2 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '2978.89'} set {'Nsub': '3', 'Vt1': '1.0599', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.0720', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1355', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:13 aggregate Sbase 1784.44 at ARA: pre 410.5; 22% at 439.0 kV / 1.36 s, 67% at 464.5 kV / 0.219 s:
+RES_Plant: 1 instance(s) matching {'Sbase': '1784.44'} set {'Nsub': '3', 'Vt1': '1.0855', 'Tt1': '2.947', 'Share1': '0.1092', 'Share2': '0.2213', 'Vt2': '1.0976', 'Tt2': '1.36', 'Share3': '0.6695', 'Vt3': '1.1611', 'Tt3': '0.219', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:13 Granada relay at GRA_TS: pre 401.2 + 30 = 431.2 kV, Tforce off:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Tforce': '1e9', 'Vt1': '1.0779', 'MeasSide': '0', 'Trel': '0.15'}
+
+08:51:13 stage-B Kiq 0.003887 on P0 660:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Kiq': '0.003887'}
+
+08:51:14 stage-B Kiq 0.001945 on P0 1045:
+SyncUnit: 1 instance(s) matching {'P0': '1045'} set {'Kiq': '0.001945'}
+
+08:51:14 stage-B Kiq 0.001945 on P0 1692:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'Kiq': '0.001945'}
+
+08:51:15 stage-B Kiq 0.001945 on P0 570:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Kiq': '0.001945'}
+
+08:51:15 stage-B Kiq 0.001945 on P0 290:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Kiq': '0.001945'}
+
+08:51:15 stage-B Kiq 0.014623 on P0 320:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kiq': '0.014623'}
+
+08:51:16 stage-B Kiq 0.014623 on P0 330:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Kiq': '0.014623'}
+
+08:51:16 stage-B G6 Kdrp 1.5483:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Kdrp': '1.5483'}
+
+08:51:16 stage-B G1 Kdrp 0.4645:
+SyncUnit: 1 instance(s) matching {'P0': '660'} set {'Kdrp': '0.4645'}
+
+08:51:16 launched v42tb1 (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v42a\v42a.snp --dur 67.05 --snap 67.0
+08:56:21 launched v42tb1 (attempt 2): --from C:\PSCAD_work\claude-main\v2_runs\v42a\v42a.snp --dur 67.05 --snap 67.0

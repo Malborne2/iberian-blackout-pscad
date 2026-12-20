@@ -1,0 +1,23 @@
+02:49:29 queue iberia_eq/pscad/queue.d\jobs_s34c171.txt: 5 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+02:49:30 start A46 cpu 0
+03:49:02 end   A46 exit 0 (60 min)
+03:49:02 start B46 cpu 2
+03:49:22 end   B46 exit 1 (0 min)
+03:49:22 retry B46 (1/3) in 5 min: failed within 150 s (refused solver?)
+03:54:25 start B46 cpu 2
+03:54:45 end   B46 exit 1 (0 min)
+03:54:45 retry B46 (2/3) in 5 min: failed within 150 s (refused solver?)
+03:59:48 start B46 cpu 2
+04:00:08 end   B46 exit 1 (0 min)
+04:00:08 retry B46 (3/3) in 5 min: failed within 150 s (refused solver?)
+04:05:11 start B46 cpu 2
+04:05:31 end   B46 exit 1 (0 min)
+04:05:32 skip  K46: an ok: dependency failed
+04:05:32 skip  G46: an ok: dependency failed
+04:05:32 skip  H46: an ok: dependency failed
+04:05:32 queue finished
+08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c171.txt: 5 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:28:10 skip  K46: an ok: dependency failed
+08:28:10 skip  G46: an ok: dependency failed
+08:28:10 skip  H46: an ok: dependency failed
+08:28:10 queue finished

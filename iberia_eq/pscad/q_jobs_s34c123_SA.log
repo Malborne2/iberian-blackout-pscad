@@ -1,0 +1,8 @@
+
+C:\PSCAD_work\claude-main\strm_sa\v2.gf81_x86>call "C:\Program Files\GFortran\8.1\x86\bin\gf81vars.bat" 
+standalone v2.exe: exit 0; wall 1 s; solver CPU 0 s (0.00 cores); solver found: False
+stdout tail:
+  'v2.exe' is not recognized as an internal or external command,
+  operable program or batch file.
+.out files: standalone 0, reference 73
+rows standalone/reference None; max |diff| 0

@@ -1,0 +1,43 @@
+12:06:39 variant v26g0608 of v26g0600 from b2 (C:\PSCAD_work\claude-main\v2_runs\v26g0600b1\v26g0600b1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0608', 'SyncUnit|P0=1692.0|PSSK=0', 'RES_Plant|Sbase=646.67|Vt1=1.1366', 'RES_Plant|Sbase=161.11|Vt1=1.1459', 'RES_Plant|Sbase=131.11|Vt1=1.1566', 'RES_Plant|Sbase=130.0|Vt1=1.1087', 'RES_Plant|Sbase=611.11|Vt1=1.1418', 'RES_Plant|Sbase=120.0|Vt1=1.1684', 'RES_Plant|Sbase=87.22|Vt1=1.1593', 'RES_Plant|Sbase=170.0|Vt1=1.1478', 'RES_Plant|Sbase=171.11|Vt1=1.1641', 'RES_Plant|Sbase=588.89|Vt1=1.1539']
+12:06:39 set RES_Plant|Sbase=394.44|Vt1=1.0608:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0608'}
+
+12:06:39 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+12:06:39 set RES_Plant|Sbase=646.67|Vt1=1.1366:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.1366'}
+
+12:06:39 set RES_Plant|Sbase=161.11|Vt1=1.1459:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1459'}
+
+12:06:39 set RES_Plant|Sbase=131.11|Vt1=1.1566:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1566'}
+
+12:06:40 set RES_Plant|Sbase=130.0|Vt1=1.1087:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.1087'}
+
+12:06:40 set RES_Plant|Sbase=611.11|Vt1=1.1418:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1418'}
+
+12:06:40 set RES_Plant|Sbase=120.0|Vt1=1.1684:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1684'}
+
+12:06:40 set RES_Plant|Sbase=87.22|Vt1=1.1593:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1593'}
+
+12:06:40 set RES_Plant|Sbase=170.0|Vt1=1.1478:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1478'}
+
+12:06:40 set RES_Plant|Sbase=171.11|Vt1=1.1641:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1641'}
+
+12:06:41 set RES_Plant|Sbase=588.89|Vt1=1.1539:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1539'}
+
+12:06:41 launched v26g0608b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0600b1\v26g0600b1.snp --dur 88.05 --snap 88.0
+13:08:50 v26g0608b done
+13:08:50 launched v26g0608c (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0608b\v26g0608b.snp --dur 96.5
+13:13:53 launched v26g0608c (attempt 2): --from C:\PSCAD_work\claude-main\v2_runs\v26g0608b\v26g0608b.snp --dur 96.5
+13:41:15 v26g0608c done
+13:41:15 v26g0608: b2 c done

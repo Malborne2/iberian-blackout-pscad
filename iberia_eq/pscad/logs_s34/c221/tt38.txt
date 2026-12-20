@@ -1,0 +1,12 @@
+plant          report    v38gk3ec  v56zBVk3ec
+R2_Badajoz4a    76.44       76.44       76.42
+R3_Badajoz4b    76.82       76.82       76.71
+R4_Badajoz5b1   77.52       77.50       77.44
+R6_Sevilla      77.78       77.78       77.49
+R5_Segovia      77.94       77.08       78.24
+R7_BadajozTS3   78.36       78.27       78.29
+R8_Caceres      78.41       78.38       78.27
+R9_Cadiz        78.68       78.67       78.58
+R10_Malaga      78.85       78.85       78.75
+R11_Cuenca      78.95       78.95       78.79
+mean |err| s                 0.10        0.14

@@ -1,0 +1,8 @@
+# sec 220: calibrated chains with every zone relay level (stage 2 too) moved by the chain's own pre-event shift; zB + local offset on Sevilla / Malaga; zC + SCE step 2.2 s
+Z55zA | 1 | - | python iberia_eq/pscad/make_stagec.py --base v55kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v55zA.txt --only v55zAVk3e
+Z55zB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v55kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v55zB.txt --only v55zBVk3e
+Z55zC | 1 | - | python iberia_eq/pscad/make_stagec.py --base v55kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v55zC.txt --only v55zCVk3e
+Z56zB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v56zB.txt --only v56zBVk3e
+Z57zB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v57kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v57zB.txt --only v57zBVk3e
+Z58zB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v58zB.txt --only v58zBVk3e
+Z58zC | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v58zC.txt --only v58zCVk3e

@@ -1,0 +1,6 @@
+05:42:02 variant v38g0285 of v38k3f from b2 (C:\PSCAD_work\claude-main\v2_runs\v38k3fb1\v38k3fb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0285']
+05:42:02 set RES_Plant|Sbase=394.44|Vt1=1.0285:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0285'}
+
+05:42:02 launched v38g0285b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v38k3fb1\v38k3fb1.snp --dur 88.05 --snap 88.0
+05:47:05 launched v38g0285b (attempt 2): --from C:\PSCAD_work\claude-main\v2_runs\v38k3fb1\v38k3fb1.snp --dur 88.05 --snap 88.0

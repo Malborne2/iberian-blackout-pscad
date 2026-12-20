@@ -1,0 +1,12 @@
+09:54:59 variant v26g0605 of v26g0600 from b2 (C:\PSCAD_work\claude-main\v2_runs\v26g0600b1\v26g0600b1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0605', 'SyncUnit|P0=1692.0|PSSK=0']
+09:55:00 set RES_Plant|Sbase=394.44|Vt1=1.0605:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0605'}
+
+09:55:00 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+09:55:00 launched v26g0605b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0600b1\v26g0600b1.snp --dur 88.05 --snap 88.0
+11:15:42 v26g0605b done
+11:15:42 launched v26g0605c (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v26g0605b\v26g0605b.snp --dur 96.5
+11:42:42 v26g0605c done
+11:42:42 v26g0605: b2 c done

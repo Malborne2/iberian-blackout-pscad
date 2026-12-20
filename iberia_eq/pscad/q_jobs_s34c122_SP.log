@@ -1,0 +1,4 @@
+stream on: exit 0; solver life 426 s; host 1.69 cores; solver 0.89 cores; solver speed: 851.2 s wall per simulated s (from the first sample, build excluded)
+stream off: exit 0; solver life 404 s; host 1.70 cores; solver 0.92 cores; solver speed: 796.0 s wall per simulated s (from the first sample, build excluded)
+.out files: on 0, off 0
+max |on - off| over all .out samples: 0

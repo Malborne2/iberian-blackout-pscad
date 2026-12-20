@@ -1,0 +1,8 @@
+15:49:59 queue iberia_eq/pscad/jobs_s34c114.txt: 3 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+15:49:59 start Qq4 cpu 0
+15:50:00 start Qq8 cpu 1
+15:50:00 start Qq8g cpu 2
+18:06:08 end   Qq8g exit 0 (136 min)
+19:03:48 end   Qq8 exit 0 (194 min)
+00:49:43 end   Qq4 exit 0 (540 min)
+00:49:43 queue finished

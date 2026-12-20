@@ -1,0 +1,24 @@
+00:01:07 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+00:01:08 start SA cpu 12
+00:01:28 end   SA exit 0 (0 min)
+00:01:29 queue finished
+00:02:09 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+00:04:14 start SA2 cpu 12
+00:04:34 end   SA2 exit 0 (0 min)
+00:04:34 queue finished
+00:11:38 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+00:11:39 start SA3 cpu 12
+00:11:59 end   SA3 exit 0 (0 min)
+00:11:59 queue finished
+00:31:16 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 7 slots, cpus 0,2,4,6,8,10,12
+00:31:17 queue finished
+11:16:29 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 7 slots, cpus 2,4,6,0,8,10,12
+11:16:30 queue finished
+11:21:18 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 7 slots, cpus 2,4,6,0,8,10,12
+11:21:18 queue finished
+22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 7 slots, cpus 2,4,6,0,8,10,12
+22:20:44 queue finished
+22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+22:43:32 queue finished
+08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:28:10 queue finished

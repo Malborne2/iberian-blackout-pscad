@@ -1,0 +1,34 @@
+v27q400xc: t 12.00 .. 96.50 s = report 0.00 .. 84.50 s (t0 12, tw 1)
+trips (report time):
+    21.59  R1_Granada
+    70.76  A3_CAC
+    70.83  A2_BAD
+    71.21  R2_Badajoz4a
+    71.24  BRKM3
+    71.27  R3_Badajoz4b
+    71.38  R4_Badajoz5b1
+    71.55  R7_BadajozTS3
+    72.50  A4_SCE
+    72.78  R8_Caceres
+    72.86  BRKM1
+    72.87  BRKMA
+    73.01  R6_Sevilla
+    73.02  R9_Cadiz
+    73.76  A8_PTS
+    73.84  A1_WAN
+    74.01  BRKFR
+  f < 49.5: 72.73   (report 80.18)
+  f < 49.0: 73.24   (report 80.6)
+  f < 48.0: 76.00   (report 82.04)
+report time | 400 kV max model / report | AC tie PFR (0.2 s mean)
+    0.00 |  419.2 /  409.7 |     416
+   56.00 |  434.9 /  421.2 |   -1774
+   57.50 |  436.5 /  423.4 |   -1785
+   76.00 |  460.8 /  427.8 |       0
+   77.00 |  474.1 /  432.5 |       0
+   78.00 |  405.3 /  441.4 |       0
+   79.00 |  402.8 /  444.8 |       0
+   79.62 |  412.7 /  446.2 |       0
+   80.50 |  390.3 /  445.8 |       0
+   81.50 |  329.7 /  445.8 |       0
+peak AC import before separation: 4523 MW (report 4,609 at 79.62)

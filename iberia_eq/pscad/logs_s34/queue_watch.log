@@ -1,0 +1,752 @@
+[jobs_s34c122] 23:42:12 queue iberia_eq/pscad/queue.d\jobs_s34c122.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c122] 23:42:13 start SP cpu 12
+[jobs_s34c122] 23:57:45 end   SP exit 0 (16 min)
+[jobs_s34c122] 23:57:45 queue finished
+[jobs_s34c123] 00:01:07 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c123] 00:01:08 start SA cpu 12
+[jobs_s34c123] 00:01:28 end   SA exit 0 (0 min)
+[jobs_s34c123] 00:01:29 queue finished
+[jobs_s34c123] 00:02:09 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c123] 00:04:14 start SA2 cpu 12
+[jobs_s34c123] 00:04:34 end   SA2 exit 0 (0 min)
+[jobs_s34c123] 00:04:34 queue finished
+[jobs_s34c123] 00:11:38 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c123] 00:11:39 start SA3 cpu 12
+[jobs_s34c123] 00:11:59 end   SA3 exit 0 (0 min)
+[jobs_s34c123] 00:11:59 queue finished
+[jobs_s34c124] 00:30:12 queue iberia_eq/pscad/queue.d\jobs_s34c124.txt: 2 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c124] 00:30:13 start G39kr cpu 8
+[jobs_s34c124] 00:30:33 end   G39kr exit 1 (0 min)
+[jobs_s34c124] 00:30:33 retry G39kr (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c122] 00:31:16 queue iberia_eq/pscad/queue.d\jobs_s34c122.txt: 1 new jobs (1 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c123] 00:31:16 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c125] 00:31:16 queue iberia_eq/pscad/queue.d\jobs_s34c125.txt: 2 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c125] 00:31:17 start G39kr2 cpu 12
+[jobs_s34c123] 00:31:17 queue finished
+[jobs_s34c122] 00:31:17 queue finished
+[jobs_s34c126] 00:41:04 queue iberia_eq/pscad/queue.d\jobs_s34c126.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c126] 00:41:05 start IH cpu 8
+[jobs_s34c126] 00:42:05 end   IH exit 0 (1 min)
+[jobs_s34c126] 00:42:06 queue finished
+[jobs_s34c127] 00:57:15 queue iberia_eq/pscad/queue.d\jobs_s34c127.txt: 1 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c127] 00:57:16 start HC cpu 10
+[jobs_s34c127] 01:13:28 end   HC exit 0 (16 min)
+[jobs_s34c127] 01:13:28 queue finished
+[jobs_s34c125] 01:31:58 end   G39kr2 exit 0 (61 min)
+[jobs_s34c125] 01:31:59 start C39kr2 cpu 4
+[jobs_s34c125] 02:37:51 end   C39kr2 exit 0 (66 min)
+[jobs_s34c125] 02:37:52 queue finished
+[jobs_s34c128] 08:50:58 queue iberia_eq/pscad/queue.d\jobs_s34c128.txt: 3 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c128] 08:50:59 start B42t cpu 0
+[jobs_s34c129] 09:09:11 queue iberia_eq/pscad/queue.d\jobs_s34c129.txt: 3 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c129] 09:09:12 start B41t cpu 2
+[jobs_s34c130] 10:56:29 queue iberia_eq/pscad/queue.d\jobs_s34c130.txt: 5 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c130] 10:56:29 start P43
+[jobs_s34c130] 10:56:49 end   P43 exit 0 (0 min)
+[jobs_s34c130] 10:56:50 start A43 cpu 6
+[jobs_s34c131] 11:02:53 queue iberia_eq/pscad/queue.d\jobs_s34c131.txt: 5 new jobs (0 already started), 7 slots, cpus 0,2,4,6,8,10,12
+[jobs_s34c131] 11:02:53 start P43
+[jobs_s34c131] 11:03:13 end   P43 exit 0 (0 min)
+[jobs_s34c131] 11:03:14 start A43 cpu 8
+[jobs_s34c131] 11:06:15 end   A43 exit 1 (3 min)
+[jobs_s34c131] 11:06:15 start B43 cpu 8
+[jobs_s34c128] 11:06:56 end   B42t exit 1 (136 min)
+[jobs_s34c130] 11:06:56 end   A43 exit 1 (10 min)
+[jobs_s34c128] 11:06:56 start G42t cpu 0
+[jobs_s34c130] 11:06:57 start B43 cpu 4
+[jobs_s34c128] 11:07:17 end   G42t exit 1 (0 min)
+[jobs_s34c128] 11:07:17 retry G42t (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c131] 11:07:17 end   B43 exit 1 (1 min)
+[jobs_s34c131] 11:07:17 retry B43 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c128] 11:12:19 start G42t cpu 0
+[jobs_s34c131] 11:12:20 start B43 cpu 6
+[jobs_s34c128] 11:12:40 end   G42t exit 1 (0 min)
+[jobs_s34c128] 11:12:40 retry G42t (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c122] 11:16:29 queue iberia_eq/pscad/queue.d\jobs_s34c122.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c123] 11:16:29 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c125] 11:16:29 queue iberia_eq/pscad/queue.d\jobs_s34c125.txt: 2 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c126] 11:16:29 queue iberia_eq/pscad/queue.d\jobs_s34c126.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c127] 11:16:29 queue iberia_eq/pscad/queue.d\jobs_s34c127.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c129] 11:16:29 queue iberia_eq/pscad/queue.d\jobs_s34c129.txt: 3 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c129] 11:16:29 end   B41t exit ? (earlier runner; log quiet 30 min)
+[jobs_s34c129] 11:16:30 start G41t cpu 0
+[jobs_s34c126] 11:16:30 queue finished
+[jobs_s34c122] 11:16:30 queue finished
+[jobs_s34c127] 11:16:30 queue finished
+[jobs_s34c125] 11:16:30 queue finished
+[jobs_s34c123] 11:16:30 queue finished
+[jobs_s34c129] 11:16:50 end   G41t exit 1 (0 min)
+[jobs_s34c129] 11:16:50 retry G41t (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c122] 11:21:18 queue iberia_eq/pscad/queue.d\jobs_s34c122.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c123] 11:21:18 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c125] 11:21:18 queue iberia_eq/pscad/queue.d\jobs_s34c125.txt: 2 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c126] 11:21:18 queue iberia_eq/pscad/queue.d\jobs_s34c126.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c127] 11:21:18 queue iberia_eq/pscad/queue.d\jobs_s34c127.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c122] 11:21:18 queue finished
+[jobs_s34c126] 11:21:18 queue finished
+[jobs_s34c127] 11:21:18 queue finished
+[jobs_s34c123] 11:21:18 queue finished
+[jobs_s34c125] 11:21:18 queue finished
+[jobs_s34c133] 11:22:39 queue iberia_eq/pscad/queue.d\jobs_s34c133.txt: 2 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c133] 11:23:19 queue iberia_eq/pscad/queue.d\jobs_s34c133.txt: 1 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c132] 11:23:59 queue iberia_eq/pscad/queue.d\jobs_s34c132.txt: 12 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c132] 11:24:00 start A42u cpu 4
+[jobs_s34c132] 11:24:00 start A43 cpu 6
+[jobs_s34c132] 11:24:01 start A44 cpu 0
+[jobs_s34c133] 11:25:21 queue iberia_eq/pscad/queue.d\jobs_s34c133.txt: 2 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c132] 12:24:43 end   A42u exit 0 (61 min)
+[jobs_s34c132] 12:24:43 end   A43 exit 0 (61 min)
+[jobs_s34c132] 12:24:43 end   A44 exit 0 (61 min)
+[jobs_s34c132] 12:24:43 start B42u cpu 4
+[jobs_s34c132] 12:24:44 start B43 cpu 6
+[jobs_s34c132] 12:24:44 start B44 cpu 0
+[jobs_s34c133] 13:39:22 start K41t
+[jobs_s34c133] 13:39:42 end   K41t exit 0 (0 min)
+[jobs_s34c133] 13:39:42 start G41v cpu 2
+[jobs_s34c133] 13:43:04 end   G41v exit 1 (3 min)
+[jobs_s34c133] 13:43:04 skip  C41v: an ok: dependency failed
+[jobs_s34c146] 13:47:06 queue iberia_eq/pscad/queue.d\jobs_s34c146.txt: 2 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c146] 13:47:07 start P41 cpu 2
+[jobs_s34c146] 14:02:14 end   P41 exit 1 (15 min)
+[jobs_s34c146] 14:02:14 skip  C41w: an ok: dependency failed
+[jobs_s34c146] 14:02:14 queue finished
+[jobs_s34c147] 14:03:35 queue iberia_eq/pscad/queue.d\jobs_s34c147.txt: 2 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c147] 14:03:35 start P41b cpu 2
+[jobs_s34c147] 15:39:24 end   P41b exit 0 (96 min)
+[jobs_s34c147] 15:39:24 start C41x cpu 2
+[jobs_s34c147] 15:40:04 end   C41x exit 0 (1 min)
+[jobs_s34c147] 15:40:05 queue finished
+[jobs_s34c148] 15:42:05 queue iberia_eq/pscad/queue.d\jobs_s34c148.txt: 2 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c148] 15:42:06 start P41c cpu 8
+[jobs_s34c132] 16:53:03 end   B42u exit 0 (268 min)
+[jobs_s34c132] 16:53:03 end   B43 exit 0 (268 min)
+[jobs_s34c132] 16:53:03 end   B44 exit 0 (268 min)
+[jobs_s34c132] 16:53:03 start G42u cpu 4
+[jobs_s34c132] 16:53:04 start G43 cpu 6
+[jobs_s34c132] 16:53:04 start G44 cpu 0
+[jobs_s34c148] 16:55:25 end   P41c exit 1 (73 min)
+[jobs_s34c148] 16:55:26 skip  C41y: an ok: dependency failed
+[jobs_s34c148] 16:55:26 queue finished
+[jobs_s34c132] 16:56:46 end   G42u exit 1 (4 min)
+[jobs_s34c132] 16:56:46 end   G43 exit 1 (4 min)
+[jobs_s34c132] 16:56:46 end   G44 exit 1 (4 min)
+[jobs_s34c132] 16:56:46 skip  C42u: an ok: dependency failed
+[jobs_s34c132] 16:56:46 skip  C43: an ok: dependency failed
+[jobs_s34c132] 16:56:46 skip  C44: an ok: dependency failed
+[jobs_s34c132] 16:56:46 queue finished
+[jobs_s34c149] 16:57:06 queue iberia_eq/pscad/queue.d\jobs_s34c149.txt: 8 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c149] 16:57:07 start P41t cpu 2
+[jobs_s34c149] 16:57:07 start P42u cpu 4
+[jobs_s34c149] 16:57:08 start P43 cpu 6
+[jobs_s34c149] 16:57:09 start P44 cpu 0
+[jobs_s34c149] 17:12:57 end   P42u exit 1 (16 min)
+[jobs_s34c149] 17:12:57 skip  C42ub: an ok: dependency failed
+[jobs_s34c150] 17:15:18 queue iberia_eq/pscad/queue.d\jobs_s34c150.txt: 2 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c150] 17:15:19 start P42v cpu 4
+[jobs_s34c149] 18:40:25 end   P41t exit 0 (103 min)
+[jobs_s34c149] 18:40:25 start C41z cpu 2
+[jobs_s34c149] 18:56:14 end   P43 exit 0 (119 min)
+[jobs_s34c149] 18:56:14 start C43b cpu 6
+[jobs_s34c149] 18:56:34 end   P44 exit 0 (119 min)
+[jobs_s34c149] 18:56:35 start C44b cpu 0
+[jobs_s34c150] 18:58:36 end   P42v exit 0 (103 min)
+[jobs_s34c150] 18:58:37 start C42uc cpu 4
+[jobs_s34c149] 20:00:31 end   C41z exit 0 (80 min)
+[jobs_s34c152] 20:09:16 queue iberia_eq/pscad/queue.d\jobs_s34c152.txt: 9 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c152] 20:09:16 start K42u cpu 2
+[jobs_s34c152] 20:09:17 start K43 cpu 8
+[jobs_s34c152] 20:09:17 start K44 cpu 10
+[jobs_s34c149] 20:20:45 end   C43b exit 0 (85 min)
+[jobs_s34c149] 20:21:05 end   C44b exit 0 (84 min)
+[jobs_s34c149] 20:21:05 queue finished
+[jobs_s34c150] 20:23:06 end   C42uc exit 0 (84 min)
+[jobs_s34c150] 20:23:06 queue finished
+[jobs_s34c155] 22:13:57 queue iberia_eq/pscad/queue.d\jobs_s34c155.txt: 4 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c155] 22:13:58 start UguTk cpu 4
+[jobs_s34c155] 22:13:58 start UguAk cpu 12
+[jobs_s34c122] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c122.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c123] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c125] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c125.txt: 2 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c126] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c126.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c127] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c127.txt: 1 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c132] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c132.txt: 12 new jobs (9 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c133] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c133.txt: 3 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c146] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c146.txt: 2 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c147] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c147.txt: 2 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c148] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c148.txt: 2 new jobs (1 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c149] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c149.txt: 8 new jobs (7 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c150] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c150.txt: 2 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c152] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c152.txt: 9 new jobs (3 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c155] 22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c155.txt: 4 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+[jobs_s34c132] 22:20:43 skip  C42u: an ok: dependency failed
+[jobs_s34c132] 22:20:43 skip  C43: an ok: dependency failed
+[jobs_s34c132] 22:20:43 skip  C44: an ok: dependency failed
+[jobs_s34c133] 22:20:43 skip  C41v: an ok: dependency failed
+[jobs_s34c146] 22:20:43 skip  C41w: an ok: dependency failed
+[jobs_s34c148] 22:20:43 skip  C41y: an ok: dependency failed
+[jobs_s34c149] 22:20:43 skip  C42ub: an ok: dependency failed
+[jobs_s34c155] 22:20:44 start UuguTk cpu 8
+[jobs_s34c155] 22:20:44 start UuguAk cpu 10
+[jobs_s34c123] 22:20:44 queue finished
+[jobs_s34c132] 22:20:44 queue finished
+[jobs_s34c147] 22:20:44 queue finished
+[jobs_s34c126] 22:20:44 queue finished
+[jobs_s34c125] 22:20:44 queue finished
+[jobs_s34c148] 22:20:44 queue finished
+[jobs_s34c149] 22:20:44 queue finished
+[jobs_s34c127] 22:20:44 queue finished
+[jobs_s34c133] 22:20:44 queue finished
+[jobs_s34c122] 22:20:44 queue finished
+[jobs_s34c150] 22:20:44 queue finished
+[jobs_s34c146] 22:20:44 queue finished
+[jobs_s34c155] 22:21:05 end   UuguTk exit 1 (0 min)
+[jobs_s34c155] 22:21:05 retry UuguTk (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c155] 22:21:05 end   UuguAk exit 1 (0 min)
+[jobs_s34c155] 22:21:05 retry UuguAk (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c155] 22:26:24 start UuguTk cpu 8
+[jobs_s34c155] 22:26:24 start UuguAk cpu 10
+[jobs_s34c122] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c122.txt: 1 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c123] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c125] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c125.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c126] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c126.txt: 1 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c127] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c127.txt: 1 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c132] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c132.txt: 12 new jobs (9 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c133] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c133.txt: 3 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c146] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c146.txt: 2 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c147] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c147.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c148] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c148.txt: 2 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c149] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c149.txt: 8 new jobs (7 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c150] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c150.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c152] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c152.txt: 9 new jobs (3 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c155] 22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c155.txt: 4 new jobs (4 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c132] 22:43:32 skip  C42u: an ok: dependency failed
+[jobs_s34c132] 22:43:32 skip  C43: an ok: dependency failed
+[jobs_s34c132] 22:43:32 skip  C44: an ok: dependency failed
+[jobs_s34c133] 22:43:32 skip  C41v: an ok: dependency failed
+[jobs_s34c146] 22:43:32 skip  C41w: an ok: dependency failed
+[jobs_s34c148] 22:43:32 skip  C41y: an ok: dependency failed
+[jobs_s34c149] 22:43:32 skip  C42ub: an ok: dependency failed
+[jobs_s34c123] 22:43:32 queue finished
+[jobs_s34c147] 22:43:32 queue finished
+[jobs_s34c127] 22:43:32 queue finished
+[jobs_s34c150] 22:43:32 queue finished
+[jobs_s34c132] 22:43:32 queue finished
+[jobs_s34c125] 22:43:32 queue finished
+[jobs_s34c149] 22:43:32 queue finished
+[jobs_s34c146] 22:43:32 queue finished
+[jobs_s34c133] 22:43:32 queue finished
+[jobs_s34c148] 22:43:32 queue finished
+[jobs_s34c126] 22:43:32 queue finished
+[jobs_s34c122] 22:43:32 queue finished
+[jobs_s34c155] 22:55:00 end   UguTk exit ? (earlier runner; its process ended)
+[jobs_s34c155] 22:55:01 end   UguAk exit ? (earlier runner; its process ended)
+[jobs_s34c155] 23:08:57 end   UuguTk exit ? (earlier runner; its process ended)
+[jobs_s34c155] 23:08:58 end   UuguAk exit ? (earlier runner; its process ended)
+[jobs_s34c155] 23:08:58 queue finished
+[jobs_s34c161] 00:28:37 queue iberia_eq/pscad/queue.d\jobs_s34c161.txt: 5 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c161] 00:28:38 start P45
+[jobs_s34c161] 00:28:58 end   P45 exit 0 (0 min)
+[jobs_s34c161] 00:28:59 start A45 cpu 4
+[jobs_s34c161] 00:29:20 end   A45 exit 1 (0 min)
+[jobs_s34c161] 00:29:20 retry A45 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c161] 00:34:31 start A45 cpu 4
+[jobs_s34c152] 00:39:46 end   K42u exit ? (earlier runner; its process ended)
+[jobs_s34c152] 00:39:47 start G42u cpu 2
+[jobs_s34c152] 00:40:29 end   K43 exit ? (earlier runner; its process ended)
+[jobs_s34c152] 00:40:30 end   K44 exit ? (earlier runner; its process ended)
+[jobs_s34c152] 00:40:31 start G43 cpu 6
+[jobs_s34c152] 00:40:32 start G44 cpu 0
+[jobs_s34c152] 00:40:52 end   G43 exit 1 (0 min)
+[jobs_s34c152] 00:40:52 retry G43 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c152] 00:41:12 end   G44 exit 1 (1 min)
+[jobs_s34c152] 00:41:12 retry G44 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c152] 00:45:58 start G43 cpu 6
+[jobs_s34c152] 00:46:19 start G44 cpu 0
+[jobs_s34c152] 00:46:39 end   G43 exit 1 (1 min)
+[jobs_s34c152] 00:46:39 retry G43 (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c152] 00:46:59 end   G44 exit 1 (1 min)
+[jobs_s34c152] 00:46:59 retry G44 (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c152] 00:51:43 start G43 cpu 6
+[jobs_s34c152] 00:52:04 start G44 cpu 0
+[jobs_s34c152] 00:52:24 end   G43 exit 1 (1 min)
+[jobs_s34c152] 00:52:24 retry G43 (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c152] 00:52:44 end   G44 exit 1 (1 min)
+[jobs_s34c152] 00:52:44 retry G44 (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c152] 00:57:27 start G43 cpu 6
+[jobs_s34c152] 00:57:48 start G44 cpu 0
+[jobs_s34c152] 00:58:28 end   G44 exit 1 (1 min)
+[jobs_s34c152] 00:58:29 skip  H44: an ok: dependency failed
+[jobs_s34c161] 01:34:37 end   A45 exit 0 (60 min)
+[jobs_s34c161] 01:34:40 start K45 cpu 4
+[jobs_s34c161] 01:35:00 end   K45 exit 1 (0 min)
+[jobs_s34c161] 01:35:00 retry K45 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c161] 01:37:43 drop  K45: jobs file removed from the queue
+[jobs_s34c161] 01:37:43 drop  G45: jobs file removed from the queue
+[jobs_s34c161] 01:37:43 drop  H45: jobs file removed from the queue
+[jobs_s34c168] 01:37:43 queue iberia_eq/pscad/queue.d\jobs_s34c168.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c168] 01:37:44 start K45b cpu 4
+[jobs_s34c161] 01:37:44 queue finished
+[jobs_s34c168] 01:38:04 end   K45b exit 1 (0 min)
+[jobs_s34c168] 01:38:04 retry K45b (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c168] 01:43:09 start K45b cpu 4
+[jobs_s34c168] 01:43:29 end   K45b exit 1 (0 min)
+[jobs_s34c168] 01:43:29 retry K45b (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c168] 01:44:30 drop  K45b: jobs file removed from the queue
+[jobs_s34c168] 01:44:30 drop  G45b: jobs file removed from the queue
+[jobs_s34c168] 01:44:30 drop  H45b: jobs file removed from the queue
+[jobs_s34c168] 01:44:30 queue finished
+[jobs_s34c169] 01:44:50 queue iberia_eq/pscad/queue.d\jobs_s34c169.txt: 4 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c169] 01:44:51 start B45 cpu 0
+[jobs_s34c169] 01:57:27 end   B45 exit 0 (13 min)
+[jobs_s34c169] 01:57:29 start K45c cpu 4
+[jobs_s34c169] 01:58:10 end   K45c exit 1 (1 min)
+[jobs_s34c169] 01:58:10 retry K45c (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c169] 02:03:18 start K45c cpu 4
+[jobs_s34c169] 02:03:38 end   K45c exit 1 (0 min)
+[jobs_s34c169] 02:03:38 retry K45c (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c169] 02:08:44 start K45c cpu 4
+[jobs_s34c169] 02:09:04 end   K45c exit 1 (0 min)
+[jobs_s34c169] 02:09:04 retry K45c (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c169] 02:14:08 start K45c cpu 4
+[jobs_s34c152] 02:39:43 end   G42u exit 0 (120 min)
+[jobs_s34c152] 02:39:44 start H42u cpu 2
+[jobs_s34c171] 02:49:29 queue iberia_eq/pscad/queue.d\jobs_s34c171.txt: 5 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c171] 02:49:30 start A46 cpu 0
+[jobs_s34c152] 02:58:15 end   G43 exit 0 (121 min)
+[jobs_s34c152] 02:58:15 start H43 cpu 6
+[jobs_s34c152] 03:22:27 end   H42u exit 0 (43 min)
+[jobs_s34c152] 03:40:57 end   H43 exit 0 (43 min)
+[jobs_s34c152] 03:40:57 queue finished
+[jobs_s34c171] 03:49:02 end   A46 exit 0 (60 min)
+[jobs_s34c171] 03:49:02 start B46 cpu 2
+[jobs_s34c171] 03:49:22 end   B46 exit 1 (0 min)
+[jobs_s34c171] 03:49:22 retry B46 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c171] 03:54:25 start B46 cpu 2
+[jobs_s34c171] 03:54:45 end   B46 exit 1 (0 min)
+[jobs_s34c171] 03:54:45 retry B46 (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c171] 03:59:48 start B46 cpu 2
+[jobs_s34c171] 04:00:08 end   B46 exit 1 (0 min)
+[jobs_s34c171] 04:00:08 retry B46 (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c171] 04:05:11 start B46 cpu 2
+[jobs_s34c171] 04:05:31 end   B46 exit 1 (0 min)
+[jobs_s34c171] 04:05:32 skip  K46: an ok: dependency failed
+[jobs_s34c171] 04:05:32 skip  G46: an ok: dependency failed
+[jobs_s34c171] 04:05:32 skip  H46: an ok: dependency failed
+[jobs_s34c171] 04:05:32 queue finished
+[jobs_s34c172] 05:32:36 queue iberia_eq/pscad/queue.d\jobs_s34c172.txt: 4 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c172] 05:32:37 start B46 cpu 2
+[jobs_s34c173] 05:36:19 queue iberia_eq/pscad/queue.d\jobs_s34c173.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c173] 05:36:19 start E42u cpu 6
+[jobs_s34c173] 05:36:20 start E43 cpu 0
+[jobs_s34c172] 05:38:21 end   B46 exit 0 (6 min)
+[jobs_s34c172] 05:38:22 start K46 cpu 2
+[jobs_s34c173] 06:18:47 end   E43 exit 0 (42 min)
+[jobs_s34c173] 06:19:07 end   E42u exit 0 (43 min)
+[jobs_s34c173] 06:19:08 queue finished
+[jobs_s34c169] 06:34:39 end   K45c exit 0 (261 min)
+[jobs_s34c169] 06:34:40 start G45c cpu 4
+[jobs_s34c169] 08:30:05 end   G45c exit 0 (115 min)
+[jobs_s34c169] 08:30:06 start H45c cpu 4
+[jobs_s34c169] 09:44:07 end   H45c exit 0 (74 min)
+[jobs_s34c169] 09:44:07 queue finished
+[jobs_s34c172] 10:09:00 end   K46 exit 0 (271 min)
+[jobs_s34c172] 10:09:01 start G46 cpu 2
+[jobs_s34c172] 10:09:21 end   G46 exit 1 (0 min)
+[jobs_s34c172] 10:09:21 retry G46 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c172] 10:14:24 start G46 cpu 2
+[jobs_s34c172] 10:14:44 end   G46 exit 1 (0 min)
+[jobs_s34c172] 10:14:44 retry G46 (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c172] 10:19:47 start G46 cpu 2
+[jobs_s34c172] 10:20:07 end   G46 exit 1 (0 min)
+[jobs_s34c172] 10:20:07 retry G46 (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c172] 10:25:11 start G46 cpu 2
+[jobs_s34c172] 10:25:31 end   G46 exit 1 (0 min)
+[jobs_s34c172] 10:25:31 skip  H46: an ok: dependency failed
+[jobs_s34c172] 10:25:31 queue finished
+[jobs_s34c176] 10:47:22 queue iberia_eq/pscad/queue.d\jobs_s34c176.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c176] 10:47:23 start G46 cpu 2
+[jobs_s34c178] 12:12:13 queue iberia_eq/pscad/queue.d\jobs_s34c178.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c176] 12:47:52 end   G46 exit 0 (120 min)
+[jobs_s34c176] 12:47:53 start H46 cpu 2
+[jobs_s34c178] 12:47:53 start H46c110 cpu 4
+[jobs_s34c178] 12:47:54 start H46h110 cpu 6
+[jobs_s34c178] 12:47:54 start H46u cpu 0
+[jobs_s34c176] 13:38:27 end   H46 exit 1 (51 min)
+[jobs_s34c178] 13:38:27 end   H46c110 exit 1 (51 min)
+[jobs_s34c178] 13:38:27 end   H46h110 exit 1 (51 min)
+[jobs_s34c178] 13:38:27 end   H46u exit 1 (51 min)
+[jobs_s34c178] 13:38:27 queue finished
+[jobs_s34c176] 13:38:27 queue finished
+[jobs_s34c181] 14:40:24 queue iberia_eq/pscad/queue.d\jobs_s34c181.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c181] 14:40:25 start H46c116 cpu 2
+[jobs_s34c181] 14:40:25 start H46c116u cpu 4
+[jobs_s34c181] 15:37:19 end   H46c116 exit 1 (57 min)
+[jobs_s34c181] 15:37:19 end   H46c116u exit 1 (57 min)
+[jobs_s34c181] 15:37:19 queue finished
+[jobs_s34c190] 22:06:15 queue iberia_eq/pscad/queue.d\jobs_s34c190.txt: 5 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c190] 22:06:16 start A48 cpu 2
+[jobs_s34c190] 23:06:56 end   A48 exit 0 (61 min)
+[jobs_s34c190] 23:06:57 start B48 cpu 2
+[jobs_s34c190] 23:12:40 end   B48 exit 0 (6 min)
+[jobs_s34c190] 23:12:41 start K48 cpu 2
+[jobs_s34c190] 03:28:48 end   K48 exit 0 (256 min)
+[jobs_s34c190] 03:28:48 start G48 cpu 2
+[jobs_s34c190] 05:21:35 end   G48 exit 0 (113 min)
+[jobs_s34c190] 05:21:36 start H48 cpu 2
+[jobs_s34c190] 06:00:59 end   H48 exit 1 (39 min)
+[jobs_s34c190] 06:00:59 queue finished
+[jobs_s34c192] 06:02:20 queue iberia_eq/pscad/queue.d\jobs_s34c192.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c192] 06:02:21 start H48b cpu 2
+[jobs_s34c192] 06:36:01 end   H48b exit 0 (34 min)
+[jobs_s34c192] 06:36:01 queue finished
+[jobs_s34c122] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c122.txt: 1 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c123] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c123.txt: 3 new jobs (3 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c125] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c125.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c126] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c126.txt: 1 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c127] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c127.txt: 1 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c132] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c132.txt: 12 new jobs (9 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c133] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c133.txt: 3 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c146] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c146.txt: 2 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c147] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c147.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c148] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c148.txt: 2 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c149] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c149.txt: 8 new jobs (7 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c150] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c150.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c152] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c152.txt: 9 new jobs (8 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c155] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c155.txt: 4 new jobs (4 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c169] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c169.txt: 4 new jobs (4 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c171] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c171.txt: 5 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c172] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c172.txt: 4 new jobs (3 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c173] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c173.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c176] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c176.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c178] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c178.txt: 3 new jobs (3 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c181] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c181.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c190] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c190.txt: 5 new jobs (5 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c192] 08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c192.txt: 1 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c132] 08:28:10 skip  C42u: an ok: dependency failed
+[jobs_s34c132] 08:28:10 skip  C43: an ok: dependency failed
+[jobs_s34c132] 08:28:10 skip  C44: an ok: dependency failed
+[jobs_s34c133] 08:28:10 skip  C41v: an ok: dependency failed
+[jobs_s34c146] 08:28:10 skip  C41w: an ok: dependency failed
+[jobs_s34c148] 08:28:10 skip  C41y: an ok: dependency failed
+[jobs_s34c149] 08:28:10 skip  C42ub: an ok: dependency failed
+[jobs_s34c152] 08:28:10 skip  H44: an ok: dependency failed
+[jobs_s34c171] 08:28:10 skip  K46: an ok: dependency failed
+[jobs_s34c171] 08:28:10 skip  G46: an ok: dependency failed
+[jobs_s34c171] 08:28:10 skip  H46: an ok: dependency failed
+[jobs_s34c172] 08:28:10 skip  H46: an ok: dependency failed
+[jobs_s34c123] 08:28:10 queue finished
+[jobs_s34c127] 08:28:10 queue finished
+[jobs_s34c122] 08:28:10 queue finished
+[jobs_s34c149] 08:28:10 queue finished
+[jobs_s34c190] 08:28:10 queue finished
+[jobs_s34c173] 08:28:10 queue finished
+[jobs_s34c172] 08:28:10 queue finished
+[jobs_s34c176] 08:28:10 queue finished
+[jobs_s34c133] 08:28:10 queue finished
+[jobs_s34c125] 08:28:10 queue finished
+[jobs_s34c178] 08:28:10 queue finished
+[jobs_s34c148] 08:28:10 queue finished
+[jobs_s34c132] 08:28:10 queue finished
+[jobs_s34c155] 08:28:10 queue finished
+[jobs_s34c181] 08:28:10 queue finished
+[jobs_s34c126] 08:28:10 queue finished
+[jobs_s34c147] 08:28:10 queue finished
+[jobs_s34c152] 08:28:10 queue finished
+[jobs_s34c150] 08:28:10 queue finished
+[jobs_s34c169] 08:28:10 queue finished
+[jobs_s34c171] 08:28:10 queue finished
+[jobs_s34c146] 08:28:10 queue finished
+[jobs_s34c192] 08:28:10 queue finished
+[jobs_s34c194] 08:30:12 queue iberia_eq/pscad/queue.d\jobs_s34c194.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c194] 08:30:13 start CSA cpu 2
+[jobs_s34c194] 08:30:13 start CSB cpu 4
+[jobs_s34c194] 08:30:14 start CSC cpu 6
+[jobs_s34c194b] 08:35:19 queue iberia_eq/pscad/queue.d\jobs_s34c194b.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c194b] 08:35:20 start CSO cpu 0
+[jobs_s34c194] 09:09:24 end   CSC exit 0 (39 min)
+[jobs_s34c194] 09:10:45 end   CSB exit 0 (41 min)
+[jobs_s34c194] 09:11:25 end   CSA exit 0 (41 min)
+[jobs_s34c194] 09:11:25 queue finished
+[jobs_s34c194b] 09:15:07 end   CSO exit 0 (40 min)
+[jobs_s34c194b] 09:15:07 queue finished
+[jobs_s34c197] 10:06:58 queue iberia_eq/pscad/queue.d\jobs_s34c197.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c197] 10:06:58 start DPA cpu 2
+[jobs_s34c197] 10:06:59 start DPB cpu 4
+[jobs_s34c197] 10:06:59 start DPC cpu 6
+[jobs_s34c197b] 10:19:25 queue iberia_eq/pscad/queue.d\jobs_s34c197b.txt: 4 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c197b] 10:19:26 start A49 cpu 0
+[jobs_s34c198] 10:21:27 queue iberia_eq/pscad/queue.d\jobs_s34c198.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c198] 10:21:27 start EMA cpu 8
+[jobs_s34c198] 10:27:31 end   EMA exit 1 (6 min)
+[jobs_s34c198] 10:27:32 queue finished
+[jobs_s34c198b] 10:30:33 queue iberia_eq/pscad/queue.d\jobs_s34c198b.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c198b] 10:30:34 start EMB cpu 8
+[jobs_s34c197] 10:48:44 end   DPA exit 0 (42 min)
+[jobs_s34c197] 10:48:44 end   DPB exit 0 (42 min)
+[jobs_s34c197] 10:48:44 end   DPC exit 0 (42 min)
+[jobs_s34c197] 10:48:44 queue finished
+[jobs_s34c198b] 11:08:33 end   EMB exit 0 (38 min)
+[jobs_s34c198b] 11:08:33 queue finished
+[jobs_s34c200] 11:09:33 queue iberia_eq/pscad/queue.d\jobs_s34c200.txt: 5 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c200] 11:09:34 start EMC cpu 2
+[jobs_s34c200] 11:09:34 start EMD cpu 4
+[jobs_s34c200] 11:09:35 start EME cpu 6
+[jobs_s34c200] 11:09:35 start EMF cpu 8
+[jobs_s34c200] 11:09:36 start EMG cpu 10
+[jobs_s34c197b] 11:19:21 end   A49 exit 0 (60 min)
+[jobs_s34c197b] 11:19:22 start B49 cpu 12
+[jobs_s34c197b] 11:25:05 end   B49 exit 0 (6 min)
+[jobs_s34c197b] 11:25:06 start K49 cpu 8
+[jobs_s34c200] 11:49:59 end   EMC exit 0 (40 min)
+[jobs_s34c200] 11:50:20 end   EMD exit 0 (41 min)
+[jobs_s34c200] 11:50:40 end   EME exit 0 (41 min)
+[jobs_s34c200] 11:51:40 end   EMF exit 0 (42 min)
+[jobs_s34c200] 11:56:22 end   EMG exit 0 (47 min)
+[jobs_s34c200] 11:56:23 queue finished
+[jobs_s34c202] 12:00:04 queue iberia_eq/pscad/queue.d\jobs_s34c202.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c202] 12:00:05 start HYA cpu 2
+[jobs_s34c202] 12:00:05 start HYB cpu 6
+[jobs_s34c202] 12:00:06 start HYC cpu 0
+[jobs_s34c202] 12:00:26 end   HYA exit 1 (0 min)
+[jobs_s34c202] 12:00:26 retry HYA (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202] 12:00:26 end   HYB exit 1 (0 min)
+[jobs_s34c202] 12:00:26 retry HYB (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202] 12:00:26 end   HYC exit 1 (0 min)
+[jobs_s34c202] 12:00:26 retry HYC (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202b] 12:01:06 queue iberia_eq/pscad/queue.d\jobs_s34c202b.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c202b] 12:01:06 start HXA cpu 8
+[jobs_s34c202b] 12:01:07 start HXB cpu 10
+[jobs_s34c202b] 12:01:07 start HXC cpu 12
+[jobs_s34c202] 12:05:30 start HYA cpu 14
+[jobs_s34c202] 12:05:31 start HYB cpu 16
+[jobs_s34c202] 12:05:51 end   HYA exit 1 (0 min)
+[jobs_s34c202] 12:05:51 retry HYA (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202] 12:05:51 end   HYB exit 1 (0 min)
+[jobs_s34c202] 12:05:51 retry HYB (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202] 12:08:36 start HYC cpu 14
+[jobs_s34c202] 12:08:56 end   HYC exit 1 (0 min)
+[jobs_s34c202] 12:08:56 retry HYC (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202] 12:10:57 start HYA cpu 16
+[jobs_s34c202] 12:11:18 end   HYA exit 1 (0 min)
+[jobs_s34c202] 12:11:18 retry HYA (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202] 12:11:18 start HYB cpu 8
+[jobs_s34c202] 12:11:38 end   HYB exit 1 (0 min)
+[jobs_s34c202] 12:11:38 retry HYB (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202] 12:14:00 start HYC cpu 10
+[jobs_s34c202] 12:14:20 end   HYC exit 1 (0 min)
+[jobs_s34c202] 12:14:20 retry HYC (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c202] 12:16:22 start HYA cpu 8
+[jobs_s34c202] 12:16:42 end   HYA exit 1 (0 min)
+[jobs_s34c202] 12:16:43 start HYB cpu 12
+[jobs_s34c202] 12:17:03 end   HYB exit 1 (0 min)
+[jobs_s34c202] 12:19:25 start HYC cpu 8
+[jobs_s34c202] 12:19:45 end   HYC exit 1 (0 min)
+[jobs_s34c202] 12:19:45 queue finished
+[jobs_s34c202b] 12:39:36 end   HXA exit 0 (38 min)
+[jobs_s34c202b] 12:39:56 end   HXB exit 0 (39 min)
+[jobs_s34c202b] 12:42:17 end   HXC exit 0 (41 min)
+[jobs_s34c202b] 12:42:17 queue finished
+[jobs_s34c203] 12:43:38 queue iberia_eq/pscad/queue.d\jobs_s34c203.txt: 4 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c203] 12:43:38 start HZD cpu 2
+[jobs_s34c203] 12:43:39 start HZE cpu 6
+[jobs_s34c203] 12:43:39 start HZG cpu 0
+[jobs_s34c203] 12:43:40 start HZH cpu 8
+[jobs_s34c203] 12:44:00 end   HZG exit 1 (0 min)
+[jobs_s34c203] 12:44:00 retry HZG (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c203] 12:44:00 end   HZH exit 1 (0 min)
+[jobs_s34c203] 12:44:00 retry HZH (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c203] 12:49:03 start HZG cpu 0
+[jobs_s34c203] 12:49:03 start HZH cpu 8
+[jobs_s34c203] 12:49:23 end   HZG exit 1 (0 min)
+[jobs_s34c203] 12:49:23 retry HZG (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c203] 12:49:23 end   HZH exit 1 (0 min)
+[jobs_s34c203] 12:49:23 retry HZH (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c203b] 12:50:44 queue iberia_eq/pscad/queue.d\jobs_s34c203b.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c203b] 12:50:44 start HWG cpu 10
+[jobs_s34c203b] 12:50:45 start HWH cpu 12
+[jobs_s34c203] 12:54:28 start HZG cpu 8
+[jobs_s34c203] 12:54:28 start HZH cpu 14
+[jobs_s34c203] 12:54:48 end   HZG exit 1 (0 min)
+[jobs_s34c203] 12:54:48 retry HZG (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c203] 12:54:48 end   HZH exit 1 (0 min)
+[jobs_s34c203] 12:54:48 retry HZH (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c203] 12:59:53 start HZG cpu 8
+[jobs_s34c203] 12:59:53 start HZH cpu 14
+[jobs_s34c203] 13:00:13 end   HZG exit 1 (0 min)
+[jobs_s34c203] 13:00:13 end   HZH exit 1 (0 min)
+[jobs_s34c203] 13:23:46 end   HZD exit 0 (40 min)
+[jobs_s34c203] 13:24:47 end   HZE exit 0 (41 min)
+[jobs_s34c203] 13:24:47 queue finished
+[jobs_s34c203b] 13:32:11 end   HWH exit 0 (41 min)
+[jobs_s34c203b] 13:33:11 end   HWG exit 0 (42 min)
+[jobs_s34c203b] 13:33:11 queue finished
+[jobs_s34c204] 13:34:32 queue iberia_eq/pscad/queue.d\jobs_s34c204.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c204] 13:34:32 start HVI cpu 2
+[jobs_s34c204] 13:34:33 start HVJ cpu 6
+[jobs_s34c204] 14:15:55 end   HVI exit 0 (41 min)
+[jobs_s34c204] 14:16:15 end   HVJ exit 0 (42 min)
+[jobs_s34c204] 14:16:15 queue finished
+[jobs_s34c205] 14:17:35 queue iberia_eq/pscad/queue.d\jobs_s34c205.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c197b] 15:54:41 end   K49 exit 0 (270 min)
+[jobs_s34c197b] 15:54:41 start G49 cpu 2
+[jobs_s34c197b] 17:53:38 end   G49 exit 0 (119 min)
+[jobs_s34c205] 17:53:38 start C49csA cpu 2
+[jobs_s34c205] 17:53:39 start C49hyI cpu 4
+[jobs_s34c205] 17:53:39 start C49hyJ cpu 6
+[jobs_s34c197b] 17:53:39 queue finished
+[jobs_s34c205] 18:33:01 end   C49csA exit 0 (39 min)
+[jobs_s34c205] 18:33:01 end   C49hyI exit 0 (39 min)
+[jobs_s34c205] 18:33:21 end   C49hyJ exit 0 (40 min)
+[jobs_s34c205] 18:33:21 queue finished
+[jobs_s34c207] 18:35:02 queue iberia_eq/pscad/queue.d\jobs_s34c207.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c207] 18:35:02 start D49K cpu 2
+[jobs_s34c207] 18:35:03 start D49L cpu 4
+[jobs_s34c207] 18:35:03 start D49M cpu 6
+[jobs_s34c207] 19:16:06 end   D49L exit 0 (41 min)
+[jobs_s34c207] 19:16:46 end   D49K exit 0 (42 min)
+[jobs_s34c207] 19:17:06 end   D49M exit 0 (42 min)
+[jobs_s34c207] 19:17:07 queue finished
+[jobs_s34c208] 19:18:27 queue iberia_eq/pscad/queue.d\jobs_s34c208.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c208] 19:18:28 start E49N cpu 2
+[jobs_s34c208] 19:18:28 start E49O cpu 4
+[jobs_s34c208] 19:18:29 start E49P cpu 6
+[jobs_s34c208] 19:59:11 end   E49O exit 0 (41 min)
+[jobs_s34c208] 19:59:31 end   E49N exit 0 (41 min)
+[jobs_s34c208] 19:59:52 end   E49P exit 0 (41 min)
+[jobs_s34c208] 19:59:52 queue finished
+[jobs_s34c209] 20:00:52 queue iberia_eq/pscad/queue.d\jobs_s34c209.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c209] 20:00:53 start F49Q cpu 2
+[jobs_s34c209] 20:00:53 start F49R cpu 4
+[jobs_s34c209] 20:00:54 start F49S cpu 6
+[jobs_s34c209] 20:41:36 end   F49Q exit 0 (41 min)
+[jobs_s34c209] 20:42:16 end   F49R exit 0 (41 min)
+[jobs_s34c209] 20:42:16 end   F49S exit 0 (41 min)
+[jobs_s34c209] 20:42:17 queue finished
+[jobs_s34c210] 20:43:17 queue iberia_eq/pscad/queue.d\jobs_s34c210.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c210] 20:43:18 start G49T cpu 2
+[jobs_s34c210] 20:43:18 start G49U cpu 4
+[jobs_s34c210] 20:43:18 start G49V cpu 6
+[jobs_s34c210] 21:24:01 end   G49U exit 0 (41 min)
+[jobs_s34c210] 21:24:01 end   G49V exit 0 (41 min)
+[jobs_s34c210] 21:28:23 end   G49T exit 0 (45 min)
+[jobs_s34c210] 21:28:23 queue finished
+[jobs_s34c212] 23:04:12 queue iberia_eq/pscad/queue.d\jobs_s34c212.txt: 15 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c212] 23:04:13 start A50 cpu 2
+[jobs_s34c212] 23:04:13 start A51 cpu 4
+[jobs_s34c212] 23:04:14 start A52 cpu 6
+[jobs_s34c212] 00:04:29 end   A50 exit 0 (60 min)
+[jobs_s34c212] 00:04:29 end   A51 exit 0 (60 min)
+[jobs_s34c212] 00:04:29 end   A52 exit 0 (60 min)
+[jobs_s34c212] 00:04:29 start B50 cpu 2
+[jobs_s34c212] 00:04:30 start B51 cpu 4
+[jobs_s34c212] 00:04:30 start B52 cpu 6
+[jobs_s34c212] 00:06:51 end   B50 exit 1 (2 min)
+[jobs_s34c212] 00:06:51 retry B50 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c212] 00:06:51 end   B51 exit 1 (2 min)
+[jobs_s34c212] 00:06:51 retry B51 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c213] 00:07:52 queue iberia_eq/pscad/queue.d\jobs_s34c213.txt: 10 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c213] 00:07:52 start A53 cpu 2
+[jobs_s34c213] 00:07:53 start A54 cpu 4
+[jobs_s34c212] 00:10:35 end   B52 exit 0 (6 min)
+[jobs_s34c212] 00:10:36 start K52 cpu 6
+[jobs_s34c212] 00:11:57 start B50 cpu 0
+[jobs_s34c212] 00:11:58 start B51 cpu 8
+[jobs_s34c212] 00:12:18 end   B50 exit 1 (0 min)
+[jobs_s34c212] 00:12:18 retry B50 (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c212] 00:12:18 end   B51 exit 1 (0 min)
+[jobs_s34c212] 00:12:18 retry B51 (2/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c212] 00:17:21 start B50 cpu 0
+[jobs_s34c212] 00:17:22 start B51 cpu 8
+[jobs_s34c212] 00:17:42 end   B50 exit 1 (0 min)
+[jobs_s34c212] 00:17:42 retry B50 (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c212] 00:17:42 end   B51 exit 1 (0 min)
+[jobs_s34c212] 00:17:42 retry B51 (3/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c212] 00:22:45 start B50 cpu 0
+[jobs_s34c212] 00:22:46 start B51 cpu 8
+[jobs_s34c212] 00:23:06 end   B50 exit 1 (0 min)
+[jobs_s34c212] 00:23:06 end   B51 exit 1 (0 min)
+[jobs_s34c212] 00:23:06 skip  K50: an ok: dependency failed
+[jobs_s34c212] 00:23:06 skip  G50: an ok: dependency failed
+[jobs_s34c212] 00:23:06 skip  C50: an ok: dependency failed
+[jobs_s34c212] 00:23:06 skip  K51: an ok: dependency failed
+[jobs_s34c212] 00:23:06 skip  G51: an ok: dependency failed
+[jobs_s34c212] 00:23:06 skip  C51: an ok: dependency failed
+[jobs_s34c213] 01:07:31 end   A53 exit 0 (60 min)
+[jobs_s34c213] 01:07:31 end   A54 exit 0 (60 min)
+[jobs_s34c213] 01:07:32 start B53 cpu 2
+[jobs_s34c213] 01:07:33 start B54 cpu 4
+[jobs_s34c214] 01:08:33 queue iberia_eq/pscad/queue.d\jobs_s34c214.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c214] 01:08:34 start ZSA cpu 0
+[jobs_s34c214] 01:08:34 start ZSB cpu 8
+[jobs_s34c214] 01:08:35 start ZSC cpu 10
+[jobs_s34c213] 01:13:18 end   B53 exit 0 (6 min)
+[jobs_s34c213] 01:13:18 end   B54 exit 0 (6 min)
+[jobs_s34c213] 01:13:19 start K53 cpu 12
+[jobs_s34c213] 01:13:19 start K54 cpu 14
+[jobs_s34c214] 01:49:25 end   ZSA exit 0 (41 min)
+[jobs_s34c214] 01:49:45 end   ZSB exit 0 (41 min)
+[jobs_s34c214] 01:50:26 end   ZSC exit 0 (42 min)
+[jobs_s34c214] 01:50:26 queue finished
+[jobs_s34c212] 04:44:03 end   K52 exit 0 (273 min)
+[jobs_s34c212] 04:44:04 start G52 cpu 2
+[jobs_s34c213] 05:00:34 end   K53 exit 1 (227 min)
+[jobs_s34c213] 05:00:34 skip  G53: an ok: dependency failed
+[jobs_s34c213] 05:00:34 skip  C53: an ok: dependency failed
+[jobs_s34c213] 05:02:35 end   K54 exit 1 (229 min)
+[jobs_s34c213] 05:02:35 skip  G54: an ok: dependency failed
+[jobs_s34c213] 05:02:35 skip  C54: an ok: dependency failed
+[jobs_s34c213] 05:02:35 queue finished
+[jobs_s34c216] 05:10:40 queue iberia_eq/pscad/queue.d\jobs_s34c216.txt: 12 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c216] 05:10:40 start K55 cpu 4
+[jobs_s34c216] 05:10:41 start K56 cpu 6
+[jobs_s34c216] 05:10:41 start K57 cpu 0
+[jobs_s34c216] 05:10:42 start K58 cpu 8
+[jobs_s34c216] 05:11:02 end   K58 exit 1 (0 min)
+[jobs_s34c216] 05:11:02 retry K58 (1/3) in 5 min: failed within 150 s (refused solver?)
+[jobs_s34c216] 05:16:08 start K58 cpu 8
+[jobs_s34c212] 06:42:27 end   G52 exit 0 (118 min)
+[jobs_s34c212] 06:42:28 start C52 cpu 8
+[jobs_s34c212] 07:24:39 end   C52 exit 0 (42 min)
+[jobs_s34c212] 07:24:39 queue finished
+[jobs_s34c216] 09:38:05 end   K57 exit 0 (267 min)
+[jobs_s34c216] 09:38:05 start G57 cpu 4
+[jobs_s34c216] 09:38:25 end   K55 exit 0 (268 min)
+[jobs_s34c216] 09:38:25 end   K56 exit 0 (268 min)
+[jobs_s34c216] 09:38:26 start G55 cpu 6
+[jobs_s34c216] 09:38:26 start G56 cpu 0
+[jobs_s34c216] 09:44:10 end   K58 exit 0 (268 min)
+[jobs_s34c216] 09:44:11 start G58 cpu 2
+[jobs_s34c216] 09:59:22 end   G58 exit 1 (15 min)
+[jobs_s34c216] 09:59:22 skip  C58: an ok: dependency failed
+[jobs_s34c219] 10:01:03 queue iberia_eq/pscad/queue.d\jobs_s34c219.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c219] 10:01:03 start G58f cpu 2
+[jobs_s34c216] 11:36:08 end   G55 exit 0 (118 min)
+[jobs_s34c216] 11:36:09 start C55 cpu 6
+[jobs_s34c216] 11:37:09 end   G56 exit 0 (119 min)
+[jobs_s34c216] 11:37:09 end   G57 exit 0 (119 min)
+[jobs_s34c216] 11:37:10 start C56 cpu 4
+[jobs_s34c216] 11:37:11 start C57 cpu 0
+[jobs_s34c219] 11:48:18 end   G58f exit 0 (107 min)
+[jobs_s34c219] 11:48:19 start C58f cpu 2
+[jobs_s34c216] 12:17:18 end   C55 exit 0 (41 min)
+[jobs_s34c216] 12:17:38 end   C56 exit 0 (40 min)
+[jobs_s34c216] 12:17:38 end   C57 exit 0 (40 min)
+[jobs_s34c216] 12:17:38 queue finished
+[jobs_s34c219] 12:28:05 end   C58f exit 0 (40 min)
+[jobs_s34c219] 12:28:05 queue finished
+[jobs_s34c220] 12:33:48 queue iberia_eq/pscad/queue.d\jobs_s34c220.txt: 7 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+[jobs_s34c220] 12:33:49 start Z55zA cpu 2
+[jobs_s34c220] 12:33:49 start Z55zB cpu 4
+[jobs_s34c220] 12:33:50 start Z55zC cpu 6
+[jobs_s34c220] 12:33:50 start Z56zB cpu 0
+[jobs_s34c220] 12:33:51 start Z57zB cpu 8
+[jobs_s34c220] 12:33:51 start Z58zB cpu 10
+[jobs_s34c220] 12:33:52 start Z58zC cpu 12
+[jobs_s34c220] 13:09:46 end   Z55zA exit 0 (36 min)
+[jobs_s34c220] 13:10:27 end   Z55zB exit 0 (37 min)
+[jobs_s34c220] 13:10:27 end   Z55zC exit 0 (37 min)
+[jobs_s34c220] 13:11:48 end   Z56zB exit 0 (38 min)
+[jobs_s34c220] 13:15:51 end   Z57zB exit 0 (42 min)
+[jobs_s34c220] 13:15:51 end   Z58zC exit 0 (42 min)
+[jobs_s34c220] 13:16:12 end   Z58zB exit 0 (42 min)
+[jobs_s34c220] 13:16:12 queue finished

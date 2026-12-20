@@ -1,0 +1,106 @@
+23:05:32 variant v27q120 of v25r from b1 (C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0608', 'SyncUnit|P0=1692.0|PSSK=0', 'RES_Plant|Sbase=646.67|Vt1=1.1366', 'RES_Plant|Sbase=161.11|Vt1=1.1459', 'RES_Plant|Sbase=131.11|Vt1=1.1566', 'RES_Plant|Sbase=130.0|Vt1=1.1087', 'RES_Plant|Sbase=611.11|Vt1=1.1418', 'RES_Plant|Sbase=120.0|Vt1=1.1684', 'RES_Plant|Sbase=87.22|Vt1=1.1593', 'RES_Plant|Sbase=170.0|Vt1=1.1478', 'RES_Plant|Sbase=171.11|Vt1=1.1641', 'RES_Plant|Sbase=588.89|Vt1=1.1539', 'SyncUnit|P0=570.0|Krt1=119,Trt=0.0,IRmp=0.4274', 'SyncUnit|P0=290.0|Krt1=119,Trt=0.0,IRmp=0.4274', 'SyncUnit|P0=320.0|Krt1=119,Trt=0.0,IRmp=0.4274', 'SyncUnit|P0=330.0|Krt1=119,Trt=0.0,IRmp=0.4274']
+23:05:33 set RES_Plant|Sbase=394.44|Vt1=1.0608:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0608'}
+
+23:05:33 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+23:05:33 set RES_Plant|Sbase=646.67|Vt1=1.1366:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.1366'}
+
+23:05:33 set RES_Plant|Sbase=161.11|Vt1=1.1459:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1459'}
+
+23:05:33 set RES_Plant|Sbase=131.11|Vt1=1.1566:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1566'}
+
+23:05:33 set RES_Plant|Sbase=130.0|Vt1=1.1087:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.1087'}
+
+23:05:33 set RES_Plant|Sbase=611.11|Vt1=1.1418:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1418'}
+
+23:05:33 set RES_Plant|Sbase=120.0|Vt1=1.1684:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1684'}
+
+23:05:34 set RES_Plant|Sbase=87.22|Vt1=1.1593:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1593'}
+
+23:05:34 set RES_Plant|Sbase=170.0|Vt1=1.1478:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1478'}
+
+23:05:34 set RES_Plant|Sbase=171.11|Vt1=1.1641:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1641'}
+
+23:05:34 set RES_Plant|Sbase=588.89|Vt1=1.1539:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1539'}
+
+23:05:34 set SyncUnit|P0=570.0|Krt1=119,Trt=0.0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Krt1': '119', 'Trt': '0.0', 'IRmp': '0.4274'}
+
+23:05:34 set SyncUnit|P0=290.0|Krt1=119,Trt=0.0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Krt1': '119', 'Trt': '0.0', 'IRmp': '0.4274'}
+
+23:05:34 set SyncUnit|P0=320.0|Krt1=119,Trt=0.0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Krt1': '119', 'Trt': '0.0', 'IRmp': '0.4274'}
+
+23:05:35 set SyncUnit|P0=330.0|Krt1=119,Trt=0.0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '119', 'Trt': '0.0', 'IRmp': '0.4274'}
+
+23:05:35 launched v27q120b1 (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp --dur 67.05 --snap 67.0
+06:59:31 variant v27q120 of v25r from b1 (C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0608', 'SyncUnit|P0=1692.0|PSSK=0', 'RES_Plant|Sbase=646.67|Vt1=1.1366', 'RES_Plant|Sbase=161.11|Vt1=1.1459', 'RES_Plant|Sbase=131.11|Vt1=1.1566', 'RES_Plant|Sbase=130.0|Vt1=1.1087', 'RES_Plant|Sbase=611.11|Vt1=1.1418', 'RES_Plant|Sbase=120.0|Vt1=1.1684', 'RES_Plant|Sbase=87.22|Vt1=1.1593', 'RES_Plant|Sbase=170.0|Vt1=1.1478', 'RES_Plant|Sbase=171.11|Vt1=1.1641', 'RES_Plant|Sbase=588.89|Vt1=1.1539', 'SyncUnit|P0=570.0|Krt1=119,Trt=0.0,IRmp=0.4274', 'SyncUnit|P0=290.0|Krt1=119,Trt=0.0,IRmp=0.4274', 'SyncUnit|P0=320.0|Krt1=119,Trt=0.0,IRmp=0.4274', 'SyncUnit|P0=330.0|Krt1=119,Trt=0.0,IRmp=0.4274']
+06:59:31 set RES_Plant|Sbase=394.44|Vt1=1.0608:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0608'}
+
+06:59:31 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+06:59:31 set RES_Plant|Sbase=646.67|Vt1=1.1366:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.1366'}
+
+06:59:32 set RES_Plant|Sbase=161.11|Vt1=1.1459:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1459'}
+
+06:59:32 set RES_Plant|Sbase=131.11|Vt1=1.1566:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1566'}
+
+06:59:32 set RES_Plant|Sbase=130.0|Vt1=1.1087:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.1087'}
+
+06:59:32 set RES_Plant|Sbase=611.11|Vt1=1.1418:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1418'}
+
+06:59:32 set RES_Plant|Sbase=120.0|Vt1=1.1684:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1684'}
+
+06:59:32 set RES_Plant|Sbase=87.22|Vt1=1.1593:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1593'}
+
+06:59:32 set RES_Plant|Sbase=170.0|Vt1=1.1478:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1478'}
+
+06:59:32 set RES_Plant|Sbase=171.11|Vt1=1.1641:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1641'}
+
+06:59:33 set RES_Plant|Sbase=588.89|Vt1=1.1539:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1539'}
+
+06:59:33 set SyncUnit|P0=570.0|Krt1=119,Trt=0.0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '570'} set {'Krt1': '119', 'Trt': '0.0', 'IRmp': '0.4274'}
+
+06:59:33 set SyncUnit|P0=290.0|Krt1=119,Trt=0.0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '290'} set {'Krt1': '119', 'Trt': '0.0', 'IRmp': '0.4274'}
+
+06:59:33 set SyncUnit|P0=320.0|Krt1=119,Trt=0.0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '320'} set {'Krt1': '119', 'Trt': '0.0', 'IRmp': '0.4274'}
+
+06:59:33 set SyncUnit|P0=330.0|Krt1=119,Trt=0.0,IRmp=0.4274:
+SyncUnit: 1 instance(s) matching {'P0': '330'} set {'Krt1': '119', 'Trt': '0.0', 'IRmp': '0.4274'}
+
+06:59:33 launched v27q120b1 (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v25ra\v25ra.snp --dur 67.05 --snap 67.0
+11:18:13 v27q120b1 done
+11:18:13 launched v27q120b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v27q120b1\v27q120b1.snp --dur 88.05 --snap 88.0
+12:51:37 v27q120b done
+12:51:37 launched v27q120c (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v27q120b\v27q120b.snp --dur 96.5
+13:25:10 v27q120c done
+13:25:10 v27q120: b1 b2 c done

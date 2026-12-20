@@ -1,0 +1,12 @@
+01:10:02 queue iberia_eq/pscad/jobs_s34c86.txt: 2 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+01:10:02 start CV99
+01:10:02 start CV98
+01:11:23 end   CV98 exit 1 (1 min)
+01:13:24 end   CV99 exit 1 (3 min)
+01:13:24 queue finished
+01:29:50 queue iberia_eq/pscad/jobs_s34c86.txt: 2 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+01:29:51 start CV99
+01:29:51 start CV98
+01:33:13 end   CV99 exit 1 (3 min)
+01:35:14 end   CV98 exit 1 (5 min)
+01:35:14 queue finished

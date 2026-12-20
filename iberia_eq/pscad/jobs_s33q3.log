@@ -1,0 +1,16 @@
+13:46:31 queue iberia_eq/pscad/jobs_s33q3.txt: 7 jobs, 7 slots, cpus 0,1,2,3,4,5,6
+13:46:32 start R1 cpu 0
+13:46:32 start R2 cpu 1
+13:46:32 start R3 cpu 2
+13:46:32 start R4 cpu 3
+13:46:33 start R5 cpu 4
+13:46:33 start R6 cpu 5
+13:46:33 start R7 cpu 6
+14:13:01 end   R7 exit 0 (26 min)
+14:22:09 end   R2 exit 0 (36 min)
+14:22:09 end   R3 exit 0 (36 min)
+14:22:09 end   R4 exit 0 (36 min)
+14:22:29 end   R1 exit 0 (36 min)
+14:22:29 end   R5 exit 0 (36 min)
+14:22:29 end   R6 exit 0 (36 min)
+14:22:30 queue finished

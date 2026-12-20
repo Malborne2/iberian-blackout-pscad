@@ -1,0 +1,40 @@
+14:42:13 variant v28M5g of v28M5 from b1 (C:\PSCAD_work\claude-main\v2_runs\v28M5a\v28M5a.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0608', 'SyncUnit|P0=1692.0|PSSK=0', 'RES_Plant|Sbase=646.67|Vt1=1.1366', 'RES_Plant|Sbase=161.11|Vt1=1.1459', 'RES_Plant|Sbase=131.11|Vt1=1.1566', 'RES_Plant|Sbase=130.0|Vt1=1.1087', 'RES_Plant|Sbase=611.11|Vt1=1.1418', 'RES_Plant|Sbase=120.0|Vt1=1.1684', 'RES_Plant|Sbase=87.22|Vt1=1.1593', 'RES_Plant|Sbase=170.0|Vt1=1.1478', 'RES_Plant|Sbase=171.11|Vt1=1.1641', 'RES_Plant|Sbase=588.89|Vt1=1.1539']
+14:42:14 set RES_Plant|Sbase=394.44|Vt1=1.0608:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0608'}
+
+14:42:14 set SyncUnit|P0=1692.0|PSSK=0:
+SyncUnit: 1 instance(s) matching {'P0': '1692'} set {'PSSK': '0'}
+
+14:42:14 set RES_Plant|Sbase=646.67|Vt1=1.1366:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.1366'}
+
+14:42:14 set RES_Plant|Sbase=161.11|Vt1=1.1459:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.1459'}
+
+14:42:14 set RES_Plant|Sbase=131.11|Vt1=1.1566:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.1566'}
+
+14:42:14 set RES_Plant|Sbase=130.0|Vt1=1.1087:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.1087'}
+
+14:42:14 set RES_Plant|Sbase=611.11|Vt1=1.1418:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.1418'}
+
+14:42:14 set RES_Plant|Sbase=120.0|Vt1=1.1684:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.1684'}
+
+14:42:14 set RES_Plant|Sbase=87.22|Vt1=1.1593:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.1593'}
+
+14:42:14 set RES_Plant|Sbase=170.0|Vt1=1.1478:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.1478'}
+
+14:42:14 set RES_Plant|Sbase=171.11|Vt1=1.1641:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.1641'}
+
+14:42:15 set RES_Plant|Sbase=588.89|Vt1=1.1539:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.1539'}
+
+14:42:15 launched v28M5gb1 (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v28M5a\v28M5a.snp --dur 67.05 --snap 67.0
+17:55:35 v28M5gb1 done
+17:55:35 launched v28M5gb (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v28M5gb1\v28M5gb1.snp --dur 88.05 --snap 88.0

@@ -1,0 +1,2 @@
+v41tb1: GRA_TS 426.8 kV at r 54.9, slope 0.298 kV/s -> 426.1 kV at r 57.27 -> Vt1 1.0653
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\python.exe C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\stage_variant.py --base v41t --from b2 --name v41tg --cpu 2 --set RES_Plant|Sbase=394.44|Vt1=1.0653

@@ -1,0 +1,11 @@
+01:37:43 queue iberia_eq/pscad/queue.d\jobs_s34c168.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+01:37:44 start K45b cpu 4
+01:38:04 end   K45b exit 1 (0 min)
+01:38:04 retry K45b (1/3) in 5 min: failed within 150 s (refused solver?)
+01:43:09 start K45b cpu 4
+01:43:29 end   K45b exit 1 (0 min)
+01:43:29 retry K45b (2/3) in 5 min: failed within 150 s (refused solver?)
+01:44:30 drop  K45b: jobs file removed from the queue
+01:44:30 drop  G45b: jobs file removed from the queue
+01:44:30 drop  H45b: jobs file removed from the queue
+01:44:30 queue finished

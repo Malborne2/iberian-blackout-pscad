@@ -1,0 +1,13 @@
+00:26:07 variant v39kg of v39k from b2 (C:\PSCAD_work\claude-main\v2_runs\v39kb1\v39kb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0300']
+00:26:07 set RES_Plant|Sbase=394.44|Vt1=1.0300:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0300'}
+
+00:26:07 launched v39kgb (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v39kb1\v39kb1.snp --dur 88.05 --snap 88.0
+00:29:02 v39kgb failed (see C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_v2_v39kgb.out): v39kg stopped
+00:31:17 variant v39kg of v39k from b2 (C:\PSCAD_work\claude-main\v2_runs\v39kb1\v39kb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0300']
+00:31:18 set RES_Plant|Sbase=394.44|Vt1=1.0300:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0300'}
+
+00:31:18 launched v39kgb (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v39kb1\v39kb1.snp --dur 88.05 --snap 88.0
+01:31:45 v39kgb done
+01:31:45 v39kg: b2 done

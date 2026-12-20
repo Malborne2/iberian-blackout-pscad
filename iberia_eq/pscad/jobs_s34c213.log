@@ -1,0 +1,18 @@
+00:07:52 queue iberia_eq/pscad/queue.d\jobs_s34c213.txt: 10 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+00:07:52 start A53 cpu 2
+00:07:53 start A54 cpu 4
+01:07:31 end   A53 exit 0 (60 min)
+01:07:31 end   A54 exit 0 (60 min)
+01:07:32 start B53 cpu 2
+01:07:33 start B54 cpu 4
+01:13:18 end   B53 exit 0 (6 min)
+01:13:18 end   B54 exit 0 (6 min)
+01:13:19 start K53 cpu 12
+01:13:19 start K54 cpu 14
+05:00:34 end   K53 exit 1 (227 min)
+05:00:34 skip  G53: an ok: dependency failed
+05:00:34 skip  C53: an ok: dependency failed
+05:02:35 end   K54 exit 1 (229 min)
+05:02:35 skip  G54: an ok: dependency failed
+05:02:35 skip  C54: an ok: dependency failed
+05:02:35 queue finished

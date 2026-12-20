@@ -1,0 +1,8 @@
+18:35:02 queue iberia_eq/pscad/queue.d\jobs_s34c207.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+18:35:02 start D49K cpu 2
+18:35:03 start D49L cpu 4
+18:35:03 start D49M cpu 6
+19:16:06 end   D49L exit 0 (41 min)
+19:16:46 end   D49K exit 0 (42 min)
+19:17:06 end   D49M exit 0 (42 min)
+19:17:07 queue finished

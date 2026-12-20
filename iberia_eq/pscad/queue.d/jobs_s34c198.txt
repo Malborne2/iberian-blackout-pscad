@@ -1,0 +1,2 @@
+# sec 198: all named relays emergent
+EMA | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48em.txt --only v48emAk3e

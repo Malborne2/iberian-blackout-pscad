@@ -1,0 +1,35 @@
+12:00:04 queue iberia_eq/pscad/queue.d\jobs_s34c202.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+12:00:05 start HYA cpu 2
+12:00:05 start HYB cpu 6
+12:00:06 start HYC cpu 0
+12:00:26 end   HYA exit 1 (0 min)
+12:00:26 retry HYA (1/3) in 5 min: failed within 150 s (refused solver?)
+12:00:26 end   HYB exit 1 (0 min)
+12:00:26 retry HYB (1/3) in 5 min: failed within 150 s (refused solver?)
+12:00:26 end   HYC exit 1 (0 min)
+12:00:26 retry HYC (1/3) in 5 min: failed within 150 s (refused solver?)
+12:05:30 start HYA cpu 14
+12:05:31 start HYB cpu 16
+12:05:51 end   HYA exit 1 (0 min)
+12:05:51 retry HYA (2/3) in 5 min: failed within 150 s (refused solver?)
+12:05:51 end   HYB exit 1 (0 min)
+12:05:51 retry HYB (2/3) in 5 min: failed within 150 s (refused solver?)
+12:08:36 start HYC cpu 14
+12:08:56 end   HYC exit 1 (0 min)
+12:08:56 retry HYC (2/3) in 5 min: failed within 150 s (refused solver?)
+12:10:57 start HYA cpu 16
+12:11:18 end   HYA exit 1 (0 min)
+12:11:18 retry HYA (3/3) in 5 min: failed within 150 s (refused solver?)
+12:11:18 start HYB cpu 8
+12:11:38 end   HYB exit 1 (0 min)
+12:11:38 retry HYB (3/3) in 5 min: failed within 150 s (refused solver?)
+12:14:00 start HYC cpu 10
+12:14:20 end   HYC exit 1 (0 min)
+12:14:20 retry HYC (3/3) in 5 min: failed within 150 s (refused solver?)
+12:16:22 start HYA cpu 8
+12:16:42 end   HYA exit 1 (0 min)
+12:16:43 start HYB cpu 12
+12:17:03 end   HYB exit 1 (0 min)
+12:19:25 start HYC cpu 8
+12:19:45 end   HYC exit 1 (0 min)
+12:19:45 queue finished

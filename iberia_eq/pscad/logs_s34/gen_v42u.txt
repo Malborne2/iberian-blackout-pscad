@@ -1,0 +1,4 @@
+--granada-dv 30.0 (baseline A: 10.7)  [deviation allowed]
+--krt 1.0 (baseline A: 400.0)  [deviation allowed]
+--ce-params v6j_x16cef (baseline A: v6j_x16)  [deviation allowed]
+--grats True (baseline A: off)  [deviation allowed]

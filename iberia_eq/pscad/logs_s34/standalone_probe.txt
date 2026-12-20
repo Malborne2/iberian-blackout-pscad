@@ -1,0 +1,6 @@
+standalone v2.exe: exit 0; wall 1 s; solver CPU 0 s (0.00 cores); solver found: False
+stdout tail:
+  A standalone valid license is required.
+  Either a standalone license has not been provided, or it is invalid
+.out files: standalone 0, reference 73
+rows standalone/reference None; max |diff| 0

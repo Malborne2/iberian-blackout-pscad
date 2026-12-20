@@ -1,0 +1,9 @@
+work: C:\PSCAD_work\claude-main\v26c4r
+start: 1796798960
+Advanced 14303 -> 14303 (remove_time_offset off: time continues from the snapshot)
+stage: launch (limit 300 s)
+PSCAD ip_address: 127.0.0.1
+stage: load (limit 300 s)
+snapshot time 88.0 s: run 88.0 -> 96.5 s
+run parameters: {'time_duration': 8.5, 'time_step': 20.0, 'sample_step': 1000.0, 'PlotType': 'OUT', 'StartType': 'FROM_SNAP_FILE', 'startup_filename': 'v26g0608b.snp', 'SnapType': 'NONE'}
+stage: build (limit 900 s)

@@ -1,0 +1,13 @@
+M5     J  4.69 MAD 397.1 CATrms  46.2 f49  80.64 ex  1654  lx.FR-N=0.29,lx.CAC-MAD=0.7,catfr=1.5
+M31    J  4.69 MAD 397.1 CATrms  46.3 f49  80.64 ex  1659  uelq.E=-0.8,lx.CAC-MAD=0.7,lx.FR-N=0.29,kiq.C=0
+M3     J  4.71 MAD 397.0 CATrms  46.7 f49  80.64 ex  1658  lx.CAC-MAD=0.7,catfr=1.5
+M27    J  4.87 MAD 399.1 CATrms  39.4 f49  80.60 ex  1685  lx.CAC-MAD=0.7,xew=20,uelq.E=-0.8,catfr=1.5
+M4     J  4.91 MAD 399.4 CATrms  38.7 f49  80.59 ex  1705  xew=20,kiq.C=0,lx.FR-N=0.29,lx.CAC-MAD=0.7,catfr=1.5
+M12    J  4.91 MAD 399.0 CATrms  39.6 f49  80.60 ex  1676  uelq.E=-0.8,xew=20,kiq.C=0
+M6     J  4.91 MAD 399.0 CATrms  39.6 f49  80.60 ex  1678  kiq.C=0,lx.CAC-MAD=0.7
+M36    J  5.00 MAD 402.3 CATrms  38.2 f49  80.57 ex  1747  catfr=1.15,lx.CAC-MAD=0.7,xew=20,uelq.E=-0.8,lx.FR-N=0.5
+M37    J  5.01 MAD 404.2 CATrms  39.4 f49  80.56 ex  1800  uelq.E=-0.8,kiq.C=0
+M1     J  5.28 MAD 401.5 CATrms  41.7 f49  80.55 ex  1784  catfr=1.5,lx.FR-N=0.29,xew=20
+M0     J  5.50 MAD 405.2 CATrms  44.0 f49  80.53 ex  1895  uelq.E=-0.8,catfr=1.5,lx.CAC-MAD=0.7
+M18    J  5.69 MAD 404.2 CATrms  38.7 f49  80.44 ex  2197  uelq.E=-0.8,lx.FR-N=0.29,catfr=1.5
+

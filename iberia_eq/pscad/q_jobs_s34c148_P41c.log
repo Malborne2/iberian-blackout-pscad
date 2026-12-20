@@ -1,0 +1,13 @@
+v41tgp: probe record present, reused
+Granada RES_Plant(0): built Vt1 1.1000 pu (440.0 kV), Tt1 0.02, Trel 0.15; recorded trip r None
+  VMF at r 50 / 51.57 / 55 / 57.27: 1.0617 / 1.0635 / 1.0651 / 1.0660
+  highest level held 0.02 s before r 57.27: 1.0662; VMF at target 1.0662
+  threshold for r 57.27: 1.0664 pu (426.6 kV, -13.4 kV vs built) -> trips at r 57.888000000000005 on this path
+    1.0651 (426.1 kV): trip r 54.531000000000006
+    1.0664 (426.6 kV): trip r 57.888000000000005
+    1.0676 (427.1 kV): trip r None
+    1.0689 (427.6 kV): trip r None
+    1.0701 (428.1 kV): trip r None
+  best 4-decimal threshold: 1.0662 pu (426.48 kV) -> trips at r 57.382 on this path
+
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\python.exe C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\stage_variant.py --base v41t --from b2 --name v41tg --cpu 8 --set RES_Plant|Sbase=394.44|Vt1=1.0662 --set RES_Plant|Sbase=170|Vt1=1.2000 --set RES_Plant|Sbase=611.11|Vt1=1.2000 --set RES_Plant|Sbase=171.11|Vt1=1.2000 --set RES_Plant|Sbase=120|Vt1=1.2000 --set RES_Plant|Sbase=131.11|Vt1=1.2000 --set RES_Plant|Sbase=161.11|Vt1=1.2000 --set RES_Plant|Sbase=646.67|Vt1=1.2000 --set RES_Plant|Sbase=588.89|Vt1=1.2000 --set RES_Plant|Sbase=87.22|Vt1=1.2000 --set RES_Plant|Sbase=130|Vt1=1.2000

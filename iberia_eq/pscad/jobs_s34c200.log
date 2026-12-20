@@ -1,0 +1,12 @@
+11:09:33 queue iberia_eq/pscad/queue.d\jobs_s34c200.txt: 5 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+11:09:34 start EMC cpu 2
+11:09:34 start EMD cpu 4
+11:09:35 start EME cpu 6
+11:09:35 start EMF cpu 8
+11:09:36 start EMG cpu 10
+11:49:59 end   EMC exit 0 (40 min)
+11:50:20 end   EMD exit 0 (41 min)
+11:50:40 end   EME exit 0 (41 min)
+11:51:40 end   EMF exit 0 (42 min)
+11:56:22 end   EMG exit 0 (47 min)
+11:56:23 queue finished

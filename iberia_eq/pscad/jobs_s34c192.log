@@ -1,0 +1,6 @@
+06:02:20 queue iberia_eq/pscad/queue.d\jobs_s34c192.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+06:02:21 start H48b cpu 2
+06:36:01 end   H48b exit 0 (34 min)
+06:36:01 queue finished
+08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c192.txt: 1 new jobs (1 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:28:10 queue finished

@@ -1,0 +1,16 @@
+12:33:48 queue iberia_eq/pscad/queue.d\jobs_s34c220.txt: 7 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+12:33:49 start Z55zA cpu 2
+12:33:49 start Z55zB cpu 4
+12:33:50 start Z55zC cpu 6
+12:33:50 start Z56zB cpu 0
+12:33:51 start Z57zB cpu 8
+12:33:51 start Z58zB cpu 10
+12:33:52 start Z58zC cpu 12
+13:09:46 end   Z55zA exit 0 (36 min)
+13:10:27 end   Z55zB exit 0 (37 min)
+13:10:27 end   Z55zC exit 0 (37 min)
+13:11:48 end   Z56zB exit 0 (38 min)
+13:15:51 end   Z57zB exit 0 (42 min)
+13:15:51 end   Z58zC exit 0 (42 min)
+13:16:12 end   Z58zB exit 0 (42 min)
+13:16:12 queue finished

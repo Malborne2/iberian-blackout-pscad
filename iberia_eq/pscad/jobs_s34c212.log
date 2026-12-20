@@ -1,0 +1,44 @@
+23:04:12 queue iberia_eq/pscad/queue.d\jobs_s34c212.txt: 15 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+23:04:13 start A50 cpu 2
+23:04:13 start A51 cpu 4
+23:04:14 start A52 cpu 6
+00:04:29 end   A50 exit 0 (60 min)
+00:04:29 end   A51 exit 0 (60 min)
+00:04:29 end   A52 exit 0 (60 min)
+00:04:29 start B50 cpu 2
+00:04:30 start B51 cpu 4
+00:04:30 start B52 cpu 6
+00:06:51 end   B50 exit 1 (2 min)
+00:06:51 retry B50 (1/3) in 5 min: failed within 150 s (refused solver?)
+00:06:51 end   B51 exit 1 (2 min)
+00:06:51 retry B51 (1/3) in 5 min: failed within 150 s (refused solver?)
+00:10:35 end   B52 exit 0 (6 min)
+00:10:36 start K52 cpu 6
+00:11:57 start B50 cpu 0
+00:11:58 start B51 cpu 8
+00:12:18 end   B50 exit 1 (0 min)
+00:12:18 retry B50 (2/3) in 5 min: failed within 150 s (refused solver?)
+00:12:18 end   B51 exit 1 (0 min)
+00:12:18 retry B51 (2/3) in 5 min: failed within 150 s (refused solver?)
+00:17:21 start B50 cpu 0
+00:17:22 start B51 cpu 8
+00:17:42 end   B50 exit 1 (0 min)
+00:17:42 retry B50 (3/3) in 5 min: failed within 150 s (refused solver?)
+00:17:42 end   B51 exit 1 (0 min)
+00:17:42 retry B51 (3/3) in 5 min: failed within 150 s (refused solver?)
+00:22:45 start B50 cpu 0
+00:22:46 start B51 cpu 8
+00:23:06 end   B50 exit 1 (0 min)
+00:23:06 end   B51 exit 1 (0 min)
+00:23:06 skip  K50: an ok: dependency failed
+00:23:06 skip  G50: an ok: dependency failed
+00:23:06 skip  C50: an ok: dependency failed
+00:23:06 skip  K51: an ok: dependency failed
+00:23:06 skip  G51: an ok: dependency failed
+00:23:06 skip  C51: an ok: dependency failed
+04:44:03 end   K52 exit 0 (273 min)
+04:44:04 start G52 cpu 2
+06:42:27 end   G52 exit 0 (118 min)
+06:42:28 start C52 cpu 8
+07:24:39 end   C52 exit 0 (42 min)
+07:24:39 queue finished

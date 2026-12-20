@@ -1,0 +1,4 @@
+10:21:27 queue iberia_eq/pscad/queue.d\jobs_s34c198.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+10:21:27 start EMA cpu 8
+10:27:31 end   EMA exit 1 (6 min)
+10:27:32 queue finished

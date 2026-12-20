@@ -1,0 +1,38 @@
+11:23:59 queue iberia_eq/pscad/queue.d\jobs_s34c132.txt: 12 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+11:24:00 start A42u cpu 4
+11:24:00 start A43 cpu 6
+11:24:01 start A44 cpu 0
+12:24:43 end   A42u exit 0 (61 min)
+12:24:43 end   A43 exit 0 (61 min)
+12:24:43 end   A44 exit 0 (61 min)
+12:24:43 start B42u cpu 4
+12:24:44 start B43 cpu 6
+12:24:44 start B44 cpu 0
+16:53:03 end   B42u exit 0 (268 min)
+16:53:03 end   B43 exit 0 (268 min)
+16:53:03 end   B44 exit 0 (268 min)
+16:53:03 start G42u cpu 4
+16:53:04 start G43 cpu 6
+16:53:04 start G44 cpu 0
+16:56:46 end   G42u exit 1 (4 min)
+16:56:46 end   G43 exit 1 (4 min)
+16:56:46 end   G44 exit 1 (4 min)
+16:56:46 skip  C42u: an ok: dependency failed
+16:56:46 skip  C43: an ok: dependency failed
+16:56:46 skip  C44: an ok: dependency failed
+16:56:46 queue finished
+22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c132.txt: 12 new jobs (9 already started), 7 slots, cpus 2,4,6,0,8,10,12
+22:20:43 skip  C42u: an ok: dependency failed
+22:20:43 skip  C43: an ok: dependency failed
+22:20:43 skip  C44: an ok: dependency failed
+22:20:44 queue finished
+22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c132.txt: 12 new jobs (9 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+22:43:32 skip  C42u: an ok: dependency failed
+22:43:32 skip  C43: an ok: dependency failed
+22:43:32 skip  C44: an ok: dependency failed
+22:43:32 queue finished
+08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c132.txt: 12 new jobs (9 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:28:10 skip  C42u: an ok: dependency failed
+08:28:10 skip  C43: an ok: dependency failed
+08:28:10 skip  C44: an ok: dependency failed
+08:28:10 queue finished

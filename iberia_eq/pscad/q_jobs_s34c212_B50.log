@@ -1,0 +1,7 @@
+--granada-dv 13.9 (baseline B: 10.7)  [deviation allowed]
+--krt 1.0 (baseline B: 400.0)  [deviation allowed]
+--ce-params v6j_x16cef (baseline B: v6j_x16)  [deviation allowed]
+--grats True (baseline B: off)  [deviation allowed]
+--emb-of 50.2:0.15 (baseline B: -)  [deviation allowed]
+--emb-brk True (baseline B: off)  [deviation allowed]
+--tsoq WAN=-65,MAD=45 (baseline B: -)  [deviation allowed]

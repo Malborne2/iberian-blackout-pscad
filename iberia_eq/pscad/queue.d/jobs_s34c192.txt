@@ -1,0 +1,2 @@
+# sec 192: rerun v48kk3e (H48 last step) with v38gk3e backstops; ref_check refused the approach_b 1e6 values
+H48b | 1 | - | python iberia_eq/pscad/make_stagec.py --base v48kg --pre-from v48 --cpus {cpu} --spec iberia_eq/pscad/stagec_v48kk3e.txt --only v48kk3e

@@ -1,0 +1,4 @@
+# sec 205: v49 stage C, starts when G49 (Granada B2) has ended with exit 0
+C49csA | 1 | ok:jobs_s34c197b:G49 | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49csAk3e
+C49hyI | 1 | ok:jobs_s34c197b:G49 | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyIk3e
+C49hyJ | 1 | ok:jobs_s34c197b:G49 | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyJk3e

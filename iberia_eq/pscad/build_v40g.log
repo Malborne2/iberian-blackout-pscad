@@ -1,0 +1,7 @@
+02:22:45 variant v40g of v40 from b2 (C:\PSCAD_work\claude-main\v2_runs\v40b1\v40b1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0300']
+02:22:45 set RES_Plant|Sbase=394.44|Vt1=1.0300:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0300'}
+
+02:22:45 launched v40gb (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v40b1\v40b1.snp --dur 88.05 --snap 88.0
+03:38:14 v40gb done
+03:38:14 v40g: b2 done

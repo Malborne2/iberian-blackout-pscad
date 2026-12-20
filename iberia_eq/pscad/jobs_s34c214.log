@@ -1,0 +1,8 @@
+01:08:33 queue iberia_eq/pscad/queue.d\jobs_s34c214.txt: 3 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+01:08:34 start ZSA cpu 0
+01:08:34 start ZSB cpu 8
+01:08:35 start ZSC cpu 10
+01:49:25 end   ZSA exit 0 (41 min)
+01:49:45 end   ZSB exit 0 (41 min)
+01:50:26 end   ZSC exit 0 (42 min)
+01:50:26 queue finished

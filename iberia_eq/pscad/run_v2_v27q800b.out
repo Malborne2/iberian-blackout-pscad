@@ -1,0 +1,241 @@
+work: C:\PSCAD_work\claude-main\v27q800
+start: 1796811368
+Advanced 14303 -> 14303 (remove_time_offset off: time continues from the snapshot)
+stage: launch (limit 300 s)
+PSCAD ip_address: 127.0.0.1
+stage: load (limit 300 s)
+snapshot time 67.0 s: run 67.0 -> 88.05 s
+SnapAbs 88
+run parameters: {'time_duration': 21.05, 'time_step': 20.0, 'sample_step': 1000.0, 'PlotType': 'OUT', 'StartType': 'FROM_SNAP_FILE', 'startup_filename': 'v27q800b1.snp', 'SnapType': 'ONLY_ONCE', 'SnapTime': 21.0, 'snapshot_filename': 'v27q800b.snp'}
+stage: build (limit 900 s)
+build warning x4: A previous declaration 'B_MAD' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_N' as a bus exists. This signal at this point will be bound to the bus.
+build warning x5: A previous declaration 'B_VAL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CAC' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_PT_S' as a bus exists. This signal at this point will be bound to the bus.
+build warning x6: A previous declaration 'B_WAN' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CYL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x4: A previous declaration 'B_PT_N' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_SCE' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_FR' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_NW' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_SE' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_MA_B' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_MA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_BAD_TS' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_WAN_TS' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_CYL' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_ARA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_PS_PT' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_Morocco_term' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_ARA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x3: A previous declaration 'B_BAD' as a bus exists. This signal at this point will be bound to the bus.
+build warning x2: A previous declaration 'B_CAT' as a bus exists. This signal at this point will be bound to the bus.
+build warning x1: A previous declaration 'B_GRA' as a bus exists. This signal at this point will be bound to the bus.
+build warning x55: Signal 'ZERO' type conversion may lose accuracy at connection 'R'
+build warning x2: Signal 'L2N' type conversion may lose accuracy at connection 'nhold1'
+build warning x2: Signal 'L2Q' type conversion may lose accuracy at connection 'nhold1'
+build warning x2: Signal 'ExInit' type conversion may lose accuracy at connection 'nhold1'
+build warning x1: Signal 'RQ' type conversion may lose accuracy at connection 'R'
+build warning x2: Signal 'S2M' type conversion may lose accuracy
+build warning x2: Signal 'L2N' type conversion may lose accuracy
+build warning x2: Signal 'ExInit' type conversion may lose accuracy
+build warning x1: Signal 'ONE' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_43' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_47' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'RT_39' type conversion may lose accuracy at connection 'in'
+build warning x1: Signal 'g2' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g6' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g4' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g5' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g3' type conversion may lose accuracy at connection 'APUL'
+build warning x1: Signal 'g1' type conversion may lose accuracy at connection 'APUL'
+build warning x1: In 'Main.f' at Line '8290':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_NW = VF_NW**-4.0
+                            1
+build warning x1: In 'Main.f' at Line '8336':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_N = VF_N**-4.0
+                          1
+build warning x1: In 'Main.f' at Line '8482':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_PT_N = VF_PT_N**-4.0
+                                1
+build warning x1: In 'Main.f' at Line '8540':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CYL = VF_CYL**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8594':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_ARA = VF_ARA**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8660':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CAT = VF_CAT**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8731':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_CAC = VF_CAC**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8769':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_MAD = VF_MAD**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8807':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_VAL = VF_VAL**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8849':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_PT_S = VF_PT_S**-4.0
+                                1
+build warning x1: In 'Main.f' at Line '8887':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_BAD = VF_BAD**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8937':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_SCE = VF_SCE**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '8975':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_SE = VF_SE**-4.0
+                            1
+build warning x1: In 'Main.f' at Line '9017':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_WAN = VF_WAN**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '9075':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_GRA = VF_GRA**-4.0
+                              1
+build warning x1: In 'Main.f' at Line '9120':
+Extension: Unary operator following arithmetic operator (use parentheses) at (1)
+         XLLoad_MA = VF_MA**-4.0
+                            1
+stage: rebuild + solver start (limit 600 s)
+solver: pinned 31596 mask 32 prio High
+ gui 46860 mask 16776960 after 8 s
+solver writing after 20 s (t = 67.031 s)
+health: t = 67.17 s, machine frequency spread 93.2 mHz
+[   61 s wall] simulated 67.17 s
+health: t = 67.45 s, machine frequency spread 107.9 mHz
+health: t = 67.67 s, machine frequency spread 116.3 mHz
+health: t = 67.89 s, machine frequency spread 74.6 mHz
+health: t = 68.10 s, machine frequency spread 70.7 mHz
+[  309 s wall] simulated 68.10 s
+health: t = 68.30 s, machine frequency spread 107.2 mHz
+health: t = 68.50 s, machine frequency spread 113.0 mHz
+health: t = 68.73 s, machine frequency spread 94.9 mHz
+health: t = 68.95 s, machine frequency spread 139.2 mHz
+health: t = 69.16 s, machine frequency spread 108.8 mHz
+[  608 s wall] simulated 69.16 s
+health: t = 69.38 s, machine frequency spread 51.8 mHz
+health: t = 69.59 s, machine frequency spread 103.4 mHz
+health: t = 69.77 s, machine frequency spread 133.1 mHz
+health: t = 69.99 s, machine frequency spread 90.2 mHz
+health: t = 70.20 s, machine frequency spread 73.7 mHz
+[  903 s wall] simulated 70.20 s
+health: t = 70.41 s, machine frequency spread 116.7 mHz
+health: t = 70.61 s, machine frequency spread 97.7 mHz
+health: t = 70.84 s, machine frequency spread 57.1 mHz
+health: t = 71.08 s, machine frequency spread 124.1 mHz
+[ 1141 s wall] simulated 71.08 s
+health: t = 71.33 s, machine frequency spread 103.5 mHz
+health: t = 71.56 s, machine frequency spread 56.0 mHz
+health: t = 71.78 s, machine frequency spread 117.1 mHz
+health: t = 72.01 s, machine frequency spread 115.2 mHz
+[ 1385 s wall] simulated 72.01 s
+health: t = 72.23 s, machine frequency spread 100.1 mHz
+health: t = 72.45 s, machine frequency spread 116.1 mHz
+health: t = 72.68 s, machine frequency spread 93.4 mHz
+health: t = 72.92 s, machine frequency spread 69.1 mHz
+health: t = 73.09 s, machine frequency spread 102.5 mHz
+[ 1681 s wall] simulated 73.09 s
+health: t = 73.33 s, machine frequency spread 116.1 mHz
+health: t = 73.56 s, machine frequency spread 107.8 mHz
+health: t = 73.78 s, machine frequency spread 121.4 mHz
+health: t = 74.01 s, machine frequency spread 102.3 mHz
+[ 1925 s wall] simulated 74.01 s
+health: t = 74.25 s, machine frequency spread 80.7 mHz
+health: t = 74.47 s, machine frequency spread 109.7 mHz
+health: t = 74.69 s, machine frequency spread 114.4 mHz
+health: t = 74.92 s, machine frequency spread 40.9 mHz
+health: t = 75.16 s, machine frequency spread 94.2 mHz
+[ 2230 s wall] simulated 75.16 s
+health: t = 75.35 s, machine frequency spread 109.9 mHz
+health: t = 75.58 s, machine frequency spread 88.1 mHz
+health: t = 75.80 s, machine frequency spread 103.5 mHz
+health: t = 76.02 s, machine frequency spread 141.9 mHz
+[ 2464 s wall] simulated 76.02 s
+health: t = 76.26 s, machine frequency spread 71.4 mHz
+health: t = 76.49 s, machine frequency spread 115.4 mHz
+health: t = 76.71 s, machine frequency spread 117.1 mHz
+health: t = 76.94 s, machine frequency spread 103.1 mHz
+health: t = 77.17 s, machine frequency spread 84.7 mHz
+[ 2769 s wall] simulated 77.17 s
+health: t = 77.40 s, machine frequency spread 118.5 mHz
+health: t = 77.58 s, machine frequency spread 88.3 mHz
+health: t = 77.80 s, machine frequency spread 71.3 mHz
+health: t = 78.02 s, machine frequency spread 117.4 mHz
+[ 3003 s wall] simulated 78.02 s
+health: t = 78.23 s, machine frequency spread 106.0 mHz
+health: t = 78.45 s, machine frequency spread 77.2 mHz
+health: t = 78.66 s, machine frequency spread 98.1 mHz
+health: t = 78.89 s, machine frequency spread 134.3 mHz
+health: t = 79.11 s, machine frequency spread 108.2 mHz
+[ 3308 s wall] simulated 79.11 s
+health: t = 79.33 s, machine frequency spread 107.1 mHz
+health: t = 79.54 s, machine frequency spread 92.0 mHz
+health: t = 79.72 s, machine frequency spread 95.5 mHz
+health: t = 79.94 s, machine frequency spread 82.1 mHz
+health: t = 80.17 s, machine frequency spread 118.5 mHz
+[ 3603 s wall] simulated 80.17 s
+health: t = 80.38 s, machine frequency spread 119.2 mHz
+health: t = 80.60 s, machine frequency spread 133.4 mHz
+health: t = 80.82 s, machine frequency spread 92.7 mHz
+health: t = 81.03 s, machine frequency spread 72.2 mHz
+[ 3847 s wall] simulated 81.03 s
+health: t = 81.25 s, machine frequency spread 92.6 mHz
+health: t = 81.48 s, machine frequency spread 106.9 mHz
+health: t = 81.66 s, machine frequency spread 114.8 mHz
+health: t = 81.88 s, machine frequency spread 42.4 mHz
+health: t = 82.09 s, machine frequency spread 84.7 mHz
+[ 4142 s wall] simulated 82.09 s
+health: t = 82.31 s, machine frequency spread 87.1 mHz
+health: t = 82.53 s, machine frequency spread 100.4 mHz
+health: t = 82.76 s, machine frequency spread 102.9 mHz
+health: t = 82.98 s, machine frequency spread 145.8 mHz
+health: t = 83.21 s, machine frequency spread 94.2 mHz
+[ 4448 s wall] simulated 83.21 s
+health: t = 83.42 s, machine frequency spread 119.2 mHz
+health: t = 83.83 s, machine frequency spread 113.4 mHz
+health: t = 84.06 s, machine frequency spread 91.2 mHz
+[ 4682 s wall] simulated 84.06 s
+health: t = 84.28 s, machine frequency spread 87.3 mHz
+health: t = 84.50 s, machine frequency spread 84.8 mHz
+health: t = 84.73 s, machine frequency spread 86.1 mHz
+health: t = 84.95 s, machine frequency spread 86.0 mHz
+health: t = 85.17 s, machine frequency spread 112.4 mHz
+[ 4988 s wall] simulated 85.17 s
+health: t = 85.40 s, machine frequency spread 87.3 mHz
+health: t = 85.62 s, machine frequency spread 72.4 mHz
+health: t = 85.80 s, machine frequency spread 137.0 mHz
+health: t = 86.02 s, machine frequency spread 131.6 mHz
+[ 5222 s wall] simulated 86.02 s
+health: t = 86.25 s, machine frequency spread 96.2 mHz
+health: t = 86.47 s, machine frequency spread 99.5 mHz
+health: t = 86.69 s, machine frequency spread 104.0 mHz
+health: t = 86.92 s, machine frequency spread 80.5 mHz
+health: t = 87.14 s, machine frequency spread 104.2 mHz
+[ 5527 s wall] simulated 87.14 s
+health: t = 87.37 s, machine frequency spread 132.8 mHz
+health: t = 87.59 s, machine frequency spread 118.2 mHz
+health: t = 87.80 s, machine frequency spread 60.3 mHz
+health: t = 88.05 s, machine frequency spread 72.4 mHz
+[ 5761 s wall] simulated 88.05 s
+solver speed: 273.2 s wall per simulated s (from the first sample, build excluded)
+run done: 21.05 s simulated (67 -> 88.05 s) in 5763 s wall (273.8 s per simulated s)
+stage: quit (limit 120 s)
+outputs copied to C:\PSCAD_work\claude-main\v2_runs\v27q800b

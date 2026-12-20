@@ -1,0 +1,8 @@
+# os_screen c22 on v38gk3ec, base catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=1,cl=1,rpre=1,dsoshed=1,fnet=1,excka=0.1,rt.R2_Badajoz4a=76.443,rt.R3_Badajoz4b=76.82,rt.R4_Badajoz5b1=77.52,rt.R6_Sevilla=77.78,rt.R5_Segovia=77.94,rt.R7_BadajozTS3=78.36,rt.R8_Caceres=78.41,rt.R9_Cadiz=78.68,rt.R10_Malaga=78.846,rt.R11_Cuenca=78.951
+name         post  dpost  wpost dwpost    mad     J   f495    f49    f48  keys
+ref         490.5   +0.0  529.8   +0.0  368.6  6.40  80.09  80.75  82.16  
+R0          490.0   -0.5  529.5   -0.3  368.5  6.44  80.09  80.75  82.17  vrclip=1
+Xvc         490.9   +0.4  530.3   +0.5  368.7  6.32  80.09  80.75  82.14  vrmax.A=9,vrclip=1
+Ecc         471.7  -18.8  520.1   -9.8  354.2  8.87  80.19  80.97  82.46  vrmax.A=9,ka.C=1.25,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5,kacold=1,vrclip=1
+Uc          470.1  -20.4  519.1  -10.7  354.0  9.01  80.19  80.97  82.50  uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5,vrclip=1
+# PSCAD record (rec_MAD) max r 81.5-83.5: 482.4 kV

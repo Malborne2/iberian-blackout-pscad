@@ -1,0 +1,21 @@
+01:44:50 queue iberia_eq/pscad/queue.d\jobs_s34c169.txt: 4 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+01:44:51 start B45 cpu 0
+01:57:27 end   B45 exit 0 (13 min)
+01:57:29 start K45c cpu 4
+01:58:10 end   K45c exit 1 (1 min)
+01:58:10 retry K45c (1/3) in 5 min: failed within 150 s (refused solver?)
+02:03:18 start K45c cpu 4
+02:03:38 end   K45c exit 1 (0 min)
+02:03:38 retry K45c (2/3) in 5 min: failed within 150 s (refused solver?)
+02:08:44 start K45c cpu 4
+02:09:04 end   K45c exit 1 (0 min)
+02:09:04 retry K45c (3/3) in 5 min: failed within 150 s (refused solver?)
+02:14:08 start K45c cpu 4
+06:34:39 end   K45c exit 0 (261 min)
+06:34:40 start G45c cpu 4
+08:30:05 end   G45c exit 0 (115 min)
+08:30:06 start H45c cpu 4
+09:44:07 end   H45c exit 0 (74 min)
+09:44:07 queue finished
+08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c169.txt: 4 new jobs (4 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:28:10 queue finished

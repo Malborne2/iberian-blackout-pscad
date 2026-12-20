@@ -1,0 +1,6 @@
+13:34:32 queue iberia_eq/pscad/queue.d\jobs_s34c204.txt: 2 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+13:34:32 start HVI cpu 2
+13:34:33 start HVJ cpu 6
+14:15:55 end   HVI exit 0 (41 min)
+14:16:15 end   HVJ exit 0 (42 min)
+14:16:15 queue finished

@@ -1,0 +1,5 @@
+cap 0.00 core: exit 0; solver life 332 s; host 1.89 cores; solver 0.99 cores; solver speed: 668.4 s wall per simulated s (from the first sample, build excluded)
+cap 0.50 core: exit 0; solver life 242 s; host 0.50 cores; solver 0.99 cores; solver speed: 492.6 s wall per simulated s (from the first sample, build excluded)
+cap 0.20 core: exit 0; solver life 244 s; host 0.20 cores; solver 0.99 cores; solver speed: 509.5 s wall per simulated s (from the first sample, build excluded)
+hcap_050 vs hcap_000: files 73/73, rows (501, 501), max |diff| 0
+hcap_020 vs hcap_000: files 73/73, rows (501, 501), max |diff| 0

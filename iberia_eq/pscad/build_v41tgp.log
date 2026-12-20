@@ -1,0 +1,11 @@
+13:47:07 variant v41tgp of v41t from b2 (C:\PSCAD_work\claude-main\v2_runs\v41tb1\v41tb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.1000']
+13:47:07 set RES_Plant|Sbase=394.44|Vt1=1.1000:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.1000'}
+
+13:47:07 verify_case (sets present, no other change vs base):
+OK   set RES_Plant[Sbase=394.44].Vt1: built 1.1, expected 1.1
+diff RES_Plant : Vt1 1.0961 -> 1.1000
+full diff vs C:\PSCAD_work\claude-main\v41t\v2.pscx: 1 components differ
+verify_case: PASS
+
+13:47:07 launched v41tgpb (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v41tb1\v41tb1.snp --dur 88.05 --snap 88.0

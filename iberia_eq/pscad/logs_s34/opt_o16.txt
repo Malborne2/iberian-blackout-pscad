@@ -1,0 +1,66 @@
+# dip_opt o16 on v38gk3ec Thu Dec 17 08:36:04 2026
+R0       base                                                    J   7.42 MAD 369.5 CATrms 100.7 f  80.09  80.74  82.04 ex  2296
+S1       vrmax.C=9                                               J   6.80 MAD 373.6 CATrms  90.7 f  80.09  80.67  81.89 ex  1757
+S3       vrmax.C=15                                              J   6.88 MAD 373.7 CATrms  90.3 f  80.09  80.67  81.86 ex  1742
+S4       vrmax.A=9                                               J   6.83 MAD 374.1 CATrms  90.5 f  80.09  80.66  81.85 ex  1711
+S5       vrmax.A=12                                              J   6.85 MAD 374.4 CATrms  90.1 f  80.09  80.66  81.83 ex  1684
+S7       vrmax.T=9                                               J   7.40 MAD 370.1 CATrms 100.6 f  80.09  80.73  82.01 ex  2240
+S9       vrmax.E=9                                               J   7.42 MAD 369.5 CATrms 100.7 f  80.09  80.74  82.04 ex  2296
+S11      ka.C=1.5                                                J   6.83 MAD 381.6 CATrms  63.5 f  79.95  80.53  81.93 ex  2055
+S15      ka.T=2                                                  J  25.77 MAD 430.3 CATrms 107.7 f  79.01  79.09  79.91 ex  4079
+S2       vrmax.C=12                                              J   6.88 MAD 373.7 CATrms  90.3 f  80.09  80.67  81.86 ex  1742
+S6       vrmax.A=15                                              J   6.98 MAD 374.5 CATrms  90.0 f  80.09  80.66  81.79 ex  1679
+S8       vrmax.T=12                                              J   7.37 MAD 370.3 CATrms 100.5 f  80.09  80.72  82.00 ex  2232
+S10      vrmax.E=12                                              J   7.42 MAD 369.5 CATrms 100.7 f  80.09  80.74  82.04 ex  2296
+S12      ka.C=2                                                  J   7.12 MAD 382.3 CATrms  60.3 f  79.94  80.49  81.91 ex  2174
+S13      ka.C=3                                                  J  11.18 MAD 389.0 CATrms  64.5 f  79.87  80.27  81.38 ex  3815
+S14      ka.T=1.5                                                J  17.63 MAD 394.1 CATrms 119.8 f  79.35  79.89  81.09 ex  3999
+S16      ka.E=1.5                                                J  28.98 MAD 539.4 CATrms 114.1 f  79.01  79.01  79.05 ex  3803
+S17      ka.E=2                                                  J  28.52 MAD 552.2 CATrms  96.5 f  79.01  79.01  79.01 ex  3443
+S18      pssk.P=0                                                J  18.68 MAD 401.8 CATrms 114.0 f  79.30  79.81  80.73 ex  3559
+S19      pssk.P=0.5                                              J  18.76 MAD 399.6 CATrms 114.5 f  79.30  79.81  80.74 ex  3553
+S20      emof=50.2                                               J   7.58 MAD 369.5 CATrms 102.3 f  80.09  80.72  81.94 ex  2134
+S21      hvdc=1                                                  J   8.17 MAD 365.8 CATrms 102.8 f  80.12  80.79  82.09 ex  2676
+# stage 1 done; base J 7.42; improving levers: {'vrmax.C': 9, 'vrmax.A': 9, 'vrmax.T': 12, 'ka.C': 1.5}
+M23      vrmax.C=9,vrmax.A=9,ka.C=1.5                            J   7.51 MAD 384.7 CATrms  57.3 f  79.94  80.45  81.82 ex  2272
+M26      vrmax.C=9,ka.C=1.5                                      J   7.42 MAD 384.7 CATrms  56.4 f  79.94  80.45  81.84 ex  2265
+M43      vrmax.T=12,ka.C=2,vrmax.C=9,vrmax.A=9                   J   8.11 MAD 385.7 CATrms  61.8 f  79.94  80.42  81.74 ex  2484
+M5       ka.C=1.5,vrmax.A=9,vrmax.T=12,vrmax.C=9                 J   7.55 MAD 384.7 CATrms  57.6 f  79.94  80.45  81.81 ex  2279
+M31      vrmax.C=15,vrmax.T=12,vrmax.A=12,ka.C=1.5               J   7.91 MAD 385.7 CATrms  59.6 f  79.94  80.44  81.73 ex  2356
+M20      vrmax.A=9,vrmax.C=15,ka.C=1.5,vrmax.T=12                J   7.91 MAD 385.7 CATrms  59.6 f  79.94  80.44  81.73 ex  2356
+M2       vrmax.T=12,vrmax.A=9                                    J   6.81 MAD 374.3 CATrms  90.5 f  80.09  80.66  81.85 ex  1699
+M13      ka.C=3,vrmax.C=9,vrmax.A=9                              J  11.75 MAD 391.9 CATrms  72.1 f  79.87  80.24  81.30 ex  4030
+M19      vrmax.C=9,vrmax.T=9,ka.C=1.5,vrmax.A=15                 J   7.51 MAD 384.7 CATrms  57.3 f  79.94  80.45  81.82 ex  2272
+M0       ka.C=1.5,vrmax.A=9,vrmax.T=12                           J   7.55 MAD 384.7 CATrms  57.6 f  79.94  80.45  81.81 ex  2279
+M3       ka.C=1.5,vrmax.T=12,vrmax.C=12,vrmax.A=9                J   7.83 MAD 385.6 CATrms  59.1 f  79.94  80.44  81.75 ex  2346
+M8       ka.C=1.5,vrmax.T=9,vrmax.A=9,vrmax.C=9                  J   7.51 MAD 384.7 CATrms  57.3 f  79.94  80.45  81.82 ex  2272
+M22      vrmax.A=9,ka.C=1.5                                      J   7.51 MAD 384.7 CATrms  57.3 f  79.94  80.45  81.82 ex  2272
+M24      vrmax.T=12,vrmax.C=9,ka.C=3,vrmax.A=12                  J  11.80 MAD 391.9 CATrms  70.6 f  79.87  80.24  81.28 ex  4042
+M29      vrmax.C=15,ka.C=2,vrmax.T=9,vrmax.A=15                  J   8.21 MAD 387.0 CATrms  60.5 f  79.94  80.42  81.69 ex  2530
+M40      vrmax.A=9,vrmax.T=9,vrmax.C=9                           J   6.83 MAD 374.1 CATrms  90.5 f  80.09  80.66  81.85 ex  1711
+M47      vrmax.A=15,vrmax.T=12,vrmax.C=9                         J   6.81 MAD 374.3 CATrms  90.5 f  80.09  80.66  81.85 ex  1699
+M51      vrmax.T=12,ka.C=1.5,vrmax.A=15,vrmax.C=9                J   7.55 MAD 384.7 CATrms  57.6 f  79.94  80.45  81.81 ex  2279
+M49      vrmax.C=15,vrmax.T=12                                   J   6.99 MAD 374.4 CATrms  90.1 f  80.09  80.66  81.79 ex  1683
+M52      vrmax.C=15,vrmax.A=9                                    J   6.87 MAD 374.2 CATrms  90.1 f  80.09  80.66  81.83 ex  1695
+M53      vrmax.T=9,vrmax.C=9,ka.C=2                              J   8.04 MAD 385.7 CATrms  60.1 f  79.94  80.42  81.75 ex  2479
+M54      vrmax.A=9,vrmax.T=12,vrmax.C=9                          J   6.81 MAD 374.3 CATrms  90.5 f  80.09  80.66  81.85 ex  1699
+M61      vrmax.T=12,vrmax.C=12,ka.C=1.5                          J   7.81 MAD 385.6 CATrms  57.9 f  79.94  80.44  81.75 ex  2346
+M64      vrmax.C=12,vrmax.T=12,vrmax.A=9,ka.C=3                  J  11.96 MAD 393.3 CATrms  77.2 f  79.87  80.24  81.26 ex  4096
+M65      vrmax.T=12,ka.C=1.5                                     J   7.03 MAD 381.6 CATrms  63.0 f  79.95  80.52  81.88 ex  2052
+M73      vrmax.A=15,ka.C=1.5                                     J   7.98 MAD 385.7 CATrms  59.6 f  79.94  80.44  81.71 ex  2360
+M74      vrmax.T=12,vrmax.C=9                                    J   6.81 MAD 374.3 CATrms  90.5 f  80.09  80.66  81.85 ex  1698
+M66      vrmax.A=9,vrmax.C=9                                     J   6.83 MAD 374.1 CATrms  90.5 f  80.09  80.66  81.85 ex  1711
+M69      vrmax.A=9,vrmax.T=9,vrmax.C=9,ka.C=3                    J  11.75 MAD 391.9 CATrms  72.1 f  79.87  80.24  81.30 ex  4030
+# TOP
+S1     J  6.80 MAD 373.6 CATrms  90.7 f49  80.67 ex  1757  vrmax.C=9
+M74    J  6.81 MAD 374.3 CATrms  90.5 f49  80.66 ex  1698  vrmax.T=12,vrmax.C=9
+M2     J  6.81 MAD 374.3 CATrms  90.5 f49  80.66 ex  1699  vrmax.T=12,vrmax.A=9
+M47    J  6.81 MAD 374.3 CATrms  90.5 f49  80.66 ex  1699  vrmax.A=15,vrmax.T=12,vrmax.C=9
+M54    J  6.81 MAD 374.3 CATrms  90.5 f49  80.66 ex  1699  vrmax.A=9,vrmax.T=12,vrmax.C=9
+S11    J  6.83 MAD 381.6 CATrms  63.5 f49  80.53 ex  2055  ka.C=1.5
+S4     J  6.83 MAD 374.1 CATrms  90.5 f49  80.66 ex  1711  vrmax.A=9
+M40    J  6.83 MAD 374.1 CATrms  90.5 f49  80.66 ex  1711  vrmax.A=9,vrmax.T=9,vrmax.C=9
+M66    J  6.83 MAD 374.1 CATrms  90.5 f49  80.66 ex  1711  vrmax.A=9,vrmax.C=9
+S5     J  6.85 MAD 374.4 CATrms  90.1 f49  80.66 ex  1684  vrmax.A=12
+M52    J  6.87 MAD 374.2 CATrms  90.1 f49  80.66 ex  1695  vrmax.C=15,vrmax.A=9
+S3     J  6.88 MAD 373.7 CATrms  90.3 f49  80.67 ex  1742  vrmax.C=15

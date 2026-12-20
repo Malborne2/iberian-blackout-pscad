@@ -1,0 +1,4 @@
+work: C:\PSCAD_work\claude-main\v50
+start: 1797714278
+Advanced 14335 -> 14303 (remove_time_offset off: time continues from the snapshot)
+stage: launch (limit 300 s)

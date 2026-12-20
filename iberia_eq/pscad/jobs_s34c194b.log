@@ -1,0 +1,4 @@
+08:35:19 queue iberia_eq/pscad/queue.d\jobs_s34c194b.txt: 1 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:35:20 start CSO cpu 0
+09:15:07 end   CSO exit 0 (40 min)
+09:15:07 queue finished

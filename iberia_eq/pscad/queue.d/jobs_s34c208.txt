@@ -1,0 +1,4 @@
+# sec 208: v49, three plants without relay hysteresis
+E49N | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyNk3e
+E49O | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyOk3e
+E49P | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v49.txt --only v49hyPk3e

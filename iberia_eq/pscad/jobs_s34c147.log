@@ -1,0 +1,12 @@
+14:03:35 queue iberia_eq/pscad/queue.d\jobs_s34c147.txt: 2 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+14:03:35 start P41b cpu 2
+15:39:24 end   P41b exit 0 (96 min)
+15:39:24 start C41x cpu 2
+15:40:04 end   C41x exit 0 (1 min)
+15:40:05 queue finished
+22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c147.txt: 2 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+22:20:44 queue finished
+22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c147.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+22:43:32 queue finished
+08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c147.txt: 2 new jobs (2 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:28:10 queue finished

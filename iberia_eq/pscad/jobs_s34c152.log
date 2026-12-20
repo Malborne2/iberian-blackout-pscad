@@ -1,0 +1,42 @@
+20:09:16 queue iberia_eq/pscad/queue.d\jobs_s34c152.txt: 9 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+20:09:16 start K42u cpu 2
+20:09:17 start K43 cpu 8
+20:09:17 start K44 cpu 10
+22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c152.txt: 9 new jobs (3 already started), 7 slots, cpus 2,4,6,0,8,10,12
+22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c152.txt: 9 new jobs (3 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+00:39:46 end   K42u exit ? (earlier runner; its process ended)
+00:39:47 start G42u cpu 2
+00:40:29 end   K43 exit ? (earlier runner; its process ended)
+00:40:30 end   K44 exit ? (earlier runner; its process ended)
+00:40:31 start G43 cpu 6
+00:40:32 start G44 cpu 0
+00:40:52 end   G43 exit 1 (0 min)
+00:40:52 retry G43 (1/3) in 5 min: failed within 150 s (refused solver?)
+00:41:12 end   G44 exit 1 (1 min)
+00:41:12 retry G44 (1/3) in 5 min: failed within 150 s (refused solver?)
+00:45:58 start G43 cpu 6
+00:46:19 start G44 cpu 0
+00:46:39 end   G43 exit 1 (1 min)
+00:46:39 retry G43 (2/3) in 5 min: failed within 150 s (refused solver?)
+00:46:59 end   G44 exit 1 (1 min)
+00:46:59 retry G44 (2/3) in 5 min: failed within 150 s (refused solver?)
+00:51:43 start G43 cpu 6
+00:52:04 start G44 cpu 0
+00:52:24 end   G43 exit 1 (1 min)
+00:52:24 retry G43 (3/3) in 5 min: failed within 150 s (refused solver?)
+00:52:44 end   G44 exit 1 (1 min)
+00:52:44 retry G44 (3/3) in 5 min: failed within 150 s (refused solver?)
+00:57:27 start G43 cpu 6
+00:57:48 start G44 cpu 0
+00:58:28 end   G44 exit 1 (1 min)
+00:58:29 skip  H44: an ok: dependency failed
+02:39:43 end   G42u exit 0 (120 min)
+02:39:44 start H42u cpu 2
+02:58:15 end   G43 exit 0 (121 min)
+02:58:15 start H43 cpu 6
+03:22:27 end   H42u exit 0 (43 min)
+03:40:57 end   H43 exit 0 (43 min)
+03:40:57 queue finished
+08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c152.txt: 9 new jobs (8 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:28:10 skip  H44: an ok: dependency failed
+08:28:10 queue finished

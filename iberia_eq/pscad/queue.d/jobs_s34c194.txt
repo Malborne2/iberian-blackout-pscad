@@ -1,0 +1,4 @@
+# sec 194: transformer-core saturation, stage C from the best run's r 76 snapshot
+CSA | 1 | - | python iberia_eq/pscad/make_stagec.py --base v38g0300 --pre-from v38 --cpus {cpu} --spec iberia_eq/pscad/stagec_v38cs.txt --only v38csAk3e
+CSB | 1 | - | python iberia_eq/pscad/make_stagec.py --base v38g0300 --pre-from v38 --cpus {cpu} --spec iberia_eq/pscad/stagec_v38cs.txt --only v38csBk3e
+CSC | 1 | - | python iberia_eq/pscad/make_stagec.py --base v38g0300 --pre-from v38 --cpus {cpu} --spec iberia_eq/pscad/stagec_v38cs.txt --only v38csCk3e

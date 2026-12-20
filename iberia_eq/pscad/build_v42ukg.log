@@ -1,0 +1,140 @@
+00:56:00 variant v42ukg of v42uk from b2 (C:\PSCAD_work\claude-main\v2_runs\v42ukb1\v42ukb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0371', 'RES_Plant|Sbase=170|Vt1=1.2000', 'RES_Plant|Sbase=611.11|Vt1=1.2000', 'RES_Plant|Sbase=171.11|Vt1=1.2000', 'RES_Plant|Sbase=120|Vt1=1.2000', 'RES_Plant|Sbase=131.11|Vt1=1.2000', 'RES_Plant|Sbase=161.11|Vt1=1.2000', 'RES_Plant|Sbase=646.67|Vt1=1.2000', 'RES_Plant|Sbase=588.89|Vt1=1.2000', 'RES_Plant|Sbase=87.22|Vt1=1.2000', 'RES_Plant|Sbase=130|Vt1=1.2000', 'RES_Plant|Sbase=1902.22|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1536.67|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1541.67|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=3988.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1421.11|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=998.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=2015.56|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1497.78|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=2978.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1784.44|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000']
+00:56:00 set RES_Plant|Sbase=394.44|Vt1=1.0371:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0371'}
+
+00:56:01 set RES_Plant|Sbase=170|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.2000'}
+
+00:56:01 set RES_Plant|Sbase=611.11|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.2000'}
+
+00:56:01 set RES_Plant|Sbase=171.11|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.2000'}
+
+00:56:01 set RES_Plant|Sbase=120|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.2000'}
+
+00:56:01 set RES_Plant|Sbase=131.11|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.2000'}
+
+00:56:01 set RES_Plant|Sbase=161.11|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.2000'}
+
+00:56:01 set RES_Plant|Sbase=646.67|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.2000'}
+
+00:56:01 set RES_Plant|Sbase=588.89|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.2000'}
+
+00:56:02 set RES_Plant|Sbase=87.22|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.2000'}
+
+00:56:02 set RES_Plant|Sbase=130|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.2000'}
+
+00:56:02 set RES_Plant|Sbase=1902.22|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1902.22'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:02 set RES_Plant|Sbase=1536.67|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1536.67'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:02 set RES_Plant|Sbase=1541.67|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1541.67'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:02 set RES_Plant|Sbase=3988.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '3988.89'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:02 set RES_Plant|Sbase=1421.11|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1421.11'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:02 set RES_Plant|Sbase=998.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '998.89'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:02 set RES_Plant|Sbase=2015.56|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '2015.56'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:03 set RES_Plant|Sbase=1497.78|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1497.78'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:03 set RES_Plant|Sbase=2978.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '2978.89'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:03 set RES_Plant|Sbase=1784.44|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1784.44'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+00:56:03 verify_case (sets present, no other change vs base):
+OK   set RES_Plant[Sbase=394.44].Vt1: built 1.0371, expected 1.0371
+OK   set RES_Plant[Sbase=170].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=611.11].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=171.11].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=120].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=131.11].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=161.11].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=646.67].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=588.89].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=87.22].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=130].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=1902.22].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1902.22].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1902.22].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1536.67].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1536.67].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1536.67].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1541.67].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1541.67].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1541.67].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=3988.89].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=3988.89].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=3988.89].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1421.11].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1421.11].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1421.11].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=998.89].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=998.89].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=998.89].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2015.56].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2015.56].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2015.56].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1497.78].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1497.78].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1497.78].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2978.89].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2978.89].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2978.89].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1784.44].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1784.44].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1784.44].Vt3: built 1.5, expected 1.5
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5103 -> 1.5000; Vt2 1.1002 -> 1.5000; Vt3 1.0995 -> 1.5000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5282 -> 1.5000; Vt2 1.1182 -> 1.5000; Vt3 1.1175 -> 1.5000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.4997 -> 1.5000; Vt2 1.0897 -> 1.5000; Vt3 1.0889 -> 1.5000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.0776 -> 1.0371
+diff RES_Plant : Vt1 1.5303 -> 1.5000; Vt2 1.1202 -> 1.5000; Vt3 1.1195 -> 1.5000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5148 -> 1.5000; Vt2 1.1047 -> 1.5000; Vt3 1.1039 -> 1.5000
+diff RES_Plant : Vt1 1.5272 -> 1.5000; Vt2 1.1172 -> 1.5000; Vt3 1.1164 -> 1.5000
+diff RES_Plant : Vt1 1.5388 -> 1.5000; Vt2 1.1287 -> 1.5000; Vt3 1.1280 -> 1.5000
+diff RES_Plant : Vt1 1.5200 -> 1.5000; Vt2 1.1100 -> 1.5000; Vt3 1.1092 -> 1.5000
+diff RES_Plant : Vt1 1.5285 -> 1.5000; Vt2 1.1185 -> 1.5000; Vt3 1.1177 -> 1.5000
+diff RES_Plant : Vt1 1.5243 -> 1.5000; Vt2 1.1142 -> 1.5000; Vt3 1.1135 -> 1.5000
+full diff vs C:\PSCAD_work\claude-main\v42uk\v2.pscx: 21 components differ
+verify_case: PASS
+
+00:56:04 ref_check (best chain, same stage; S34 sec 153):
+reference chain: v42ukg (chain v42u, stage b2) vs v38g0300 (best v38gk3ec)
+full diff vs C:\PSCAD_work\claude-main\v38g0300\v2.pscx: 35 components differ
+verify_case: PASS
+twin benchmark: OVERRIDDEN by the owner: owner 2026-12-18 (chat): 'I think you should override and let it pass' - v42u + UEL bench (calibrated twin) J 7.90 vs 7.97, post 463.6 vs 479.9, only f48 0.03 s outside tolerance
+ref_check: PASS
+
+00:56:04 launched v42ukgb (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v42ukb1\v42ukb1.snp --dur 88.05 --snap 88.0
+02:39:36 v42ukgb done
+02:39:36 v42ukg: b2 done

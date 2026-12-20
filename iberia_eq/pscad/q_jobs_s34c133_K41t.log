@@ -1,0 +1,4 @@
+SUCCESS: The process with PID 15232 (child process of PID 32600) has been terminated.
+SUCCESS: The process with PID 32600 (child process of PID 39580) has been terminated.
+SUCCESS: The process with PID 39580 (child process of PID 37900) has been terminated.
+v41t: B1 snapshot present, stopped ['39580']

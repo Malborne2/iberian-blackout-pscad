@@ -1,0 +1,20 @@
+22:13:57 queue iberia_eq/pscad/queue.d\jobs_s34c155.txt: 4 new jobs (0 already started), 7 slots, cpus 2,4,6,0,8,10,12
+22:13:58 start UguTk cpu 4
+22:13:58 start UguAk cpu 12
+22:20:42 queue iberia_eq/pscad/queue.d\jobs_s34c155.txt: 4 new jobs (2 already started), 7 slots, cpus 2,4,6,0,8,10,12
+22:20:44 start UuguTk cpu 8
+22:20:44 start UuguAk cpu 10
+22:21:05 end   UuguTk exit 1 (0 min)
+22:21:05 retry UuguTk (1/3) in 5 min: failed within 150 s (refused solver?)
+22:21:05 end   UuguAk exit 1 (0 min)
+22:21:05 retry UuguAk (1/3) in 5 min: failed within 150 s (refused solver?)
+22:26:24 start UuguTk cpu 8
+22:26:24 start UuguAk cpu 10
+22:43:29 queue iberia_eq/pscad/queue.d\jobs_s34c155.txt: 4 new jobs (4 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+22:55:00 end   UguTk exit ? (earlier runner; its process ended)
+22:55:01 end   UguAk exit ? (earlier runner; its process ended)
+23:08:57 end   UuguTk exit ? (earlier runner; its process ended)
+23:08:58 end   UuguAk exit ? (earlier runner; its process ended)
+23:08:58 queue finished
+08:28:10 queue iberia_eq/pscad/queue.d\jobs_s34c155.txt: 4 new jobs (4 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+08:28:10 queue finished

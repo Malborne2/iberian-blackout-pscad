@@ -1,0 +1,11 @@
+05:41:01 variant v38g0280 of v38k3f from b2 (C:\PSCAD_work\claude-main\v2_runs\v38k3fb1\v38k3fb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0280']
+05:41:01 set RES_Plant|Sbase=394.44|Vt1=1.0280:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0280'}
+
+05:41:01 launched v38g0280b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v38k3fb1\v38k3fb1.snp --dur 88.05 --snap 88.0
+05:47:16 variant v38g0280 of v38k3f from b2 (C:\PSCAD_work\claude-main\v2_runs\v38k3fb1\v38k3fb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0280']
+05:47:16 set RES_Plant|Sbase=394.44|Vt1=1.0280:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0280'}
+
+05:47:16 launched v38g0280b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v38k3fb1\v38k3fb1.snp --dur 88.05 --snap 88.0
+06:22:58 v38g0280b failed (see C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\run_v2_v38g0280b.out): v38g0280 stopped

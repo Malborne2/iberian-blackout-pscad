@@ -1,0 +1,28 @@
+05:10:40 queue iberia_eq/pscad/queue.d\jobs_s34c216.txt: 12 new jobs (0 already started), 9 slots, cpus 2,4,6,0,8,10,12,14,16
+05:10:40 start K55 cpu 4
+05:10:41 start K56 cpu 6
+05:10:41 start K57 cpu 0
+05:10:42 start K58 cpu 8
+05:11:02 end   K58 exit 1 (0 min)
+05:11:02 retry K58 (1/3) in 5 min: failed within 150 s (refused solver?)
+05:16:08 start K58 cpu 8
+09:38:05 end   K57 exit 0 (267 min)
+09:38:05 start G57 cpu 4
+09:38:25 end   K55 exit 0 (268 min)
+09:38:25 end   K56 exit 0 (268 min)
+09:38:26 start G55 cpu 6
+09:38:26 start G56 cpu 0
+09:44:10 end   K58 exit 0 (268 min)
+09:44:11 start G58 cpu 2
+09:59:22 end   G58 exit 1 (15 min)
+09:59:22 skip  C58: an ok: dependency failed
+11:36:08 end   G55 exit 0 (118 min)
+11:36:09 start C55 cpu 6
+11:37:09 end   G56 exit 0 (119 min)
+11:37:09 end   G57 exit 0 (119 min)
+11:37:10 start C56 cpu 4
+11:37:11 start C57 cpu 0
+12:17:18 end   C55 exit 0 (41 min)
+12:17:38 end   C56 exit 0 (40 min)
+12:17:38 end   C57 exit 0 (40 min)
+12:17:38 queue finished

@@ -1,0 +1,19 @@
+16 load R branches: ['GRA', 'WAN', 'BAD', 'CAC', 'SCE', 'MAD', 'CYL', 'NW', 'N', 'ARA', 'CAT', 'VAL', 'SE', 'PT_N', 'PT_S', 'MA']
+vb 0.5 aL 2.0 vz 0.3: Y = VFL^1.2 * VFB^0 * 1; free rectangle at grid (453, 9)
+  GRA    XRLoad_GRA -> YRLoad_GRA
+  WAN    XRLoad_WAN -> YRLoad_WAN
+  BAD    XRLoad_BAD -> YRLoad_BAD
+  CAC    XRLoad_CAC -> YRLoad_CAC
+  SCE    XRLoad_SCE -> YRLoad_SCE
+  MAD    XRLoad_MAD -> YRLoad_MAD
+  CYL    XRLoad_CYL -> YRLoad_CYL
+  NW     XRLoad_NW -> YRLoad_NW
+  N      XRLoad_N -> YRLoad_N
+  ARA    XRLoad_ARA -> YRLoad_ARA
+  CAT    XRLoad_CAT -> YRLoad_CAT
+  VAL    XRLoad_VAL -> YRLoad_VAL
+  SE     XRLoad_SE -> YRLoad_SE
+  PT_N   XRLoad_PT_N -> YRLoad_PT_N
+  PT_S   XRLoad_PT_S -> YRLoad_PT_S
+  MA     XRLoad_MA -> YRLoad_MA
+written C:/PSCAD_work/claude-main/v6j12csk2L0/v2.pscx

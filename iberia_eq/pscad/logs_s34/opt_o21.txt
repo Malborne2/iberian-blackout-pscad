@@ -1,0 +1,17 @@
+# dip_opt o21 on v38gk3ec Thu Dec 17 22:35:41 2026
+R0       base                                                    FAILED
+S1       catfr=1.15                                              FAILED
+S2       catfr=1.5                                               FAILED
+S3       lx.FR-N=0.29                                            FAILED
+S4       frsplit=4                                               FAILED
+S5       frl=50                                                  FAILED
+S6       xew=20                                                  FAILED
+S7       lx.CAC-MAD=0.7                                          FAILED
+S8       vrmax.A=9                                               FAILED
+S9       vrmax.A=12                                              FAILED
+S10      ka.C=1.25                                               FAILED
+S11      uelq.T=-0.7                                             FAILED
+S12      uelq.T=-0.9                                             FAILED
+S13      uelq.A=-0.8                                             FAILED
+S14      kuel.A=0.5                                              FAILED
+S15      kuel.T=0                                                FAILED
