@@ -22035,3 +22035,6 @@ a compensating error. With lower voltage the loads take less power, so the f err
   v58mX0 = v58mIV + 4a scheduled (control), X1 cores off, X2 knee 1.20, X3 knee 1.25 (core GVA / Xair unchanged; knee values [test],
   PSCAD library default 1.17, SOURCES sec 20); v56moX4 = v56moI + 4a scheduled (v56-path control). ~45 min.
 Signed: claude-mac.
+- Launched (S35 sec 2): path studies X0-X4 at 18:44 PC (verify_case PASS, ref_check PASS each; CPUs 2,4,6,0,8); chains v66k / v67k B1
+  at 18:49 (verify_case PASS, bench_twin v66 / v67 BENCH PASS, ref_check PASS; from v49a.snp / v52a.snp; CPUs 10, 12). The twin does
+  not model the PSS limit (as for v63 / v65): its bench only shows the rest of the chain is unchanged. 7 solvers. Signed: claude-mac.

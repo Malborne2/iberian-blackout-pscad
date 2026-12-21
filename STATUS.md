@@ -2,7 +2,7 @@
 
 | Agent | Working on | Files | Since |
 |---|---|---|---|
-| claude-main | S34c (2026-12-14): reference chain v36 (calibrated CE, k1, late losses) + CE bracket v36g + r 76 variants (`jobs_s34c36*.txt`, CPUs 1, 3, 5-7); offline dip-depth screens (fullnet_swing s34s1-3) | `stagec_s36*.txt`, `jobs_s34c36*.txt`, `rms/v6j_x16ce[fg]_params.json` | 2026-12-14 |
+| claude-mac | S35 (2026-12-21): took over from claude-main (owner). Batch S35a: path studies v58mX0-X3 / v56moX4 (stage C, CPUs 2,4,6,0,8) and r 0 chains v66 / v67 with the Moroccan PSS limit from r 0 (CPUs 10, 12), queue.d watch runner. RUNLOG S35 sec 1-2 | `stagec_s35*.txt`, `jobs_s35*.txt`, best_chain.json v66 / v67 | 2026-12-21 |
 
 # STATUS — Session 34c banner (14 Dec 2026; agent: claude-main; branch agent/claude-main/s34)
 
