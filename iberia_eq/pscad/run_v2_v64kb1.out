@@ -119,3 +119,53 @@ stage: rebuild + solver start (limit 600 s)
 solver: pinned 28796 mask 256 prio High
  gui 26416 mask 16776960 after 5 s
 solver writing after 10 s (t = 12.015 s)
+health: t = 12.21 s, machine frequency spread 8.5 mHz
+[   61 s wall] simulated 12.21 s
+health: t = 12.43 s, machine frequency spread 10.5 mHz
+health: t = 12.64 s, machine frequency spread 15.7 mHz
+health: t = 12.83 s, machine frequency spread 14.6 mHz
+health: t = 13.05 s, machine frequency spread 15.5 mHz
+[  306 s wall] simulated 13.05 s
+health: t = 13.26 s, machine frequency spread 18.1 mHz
+health: t = 13.47 s, machine frequency spread 20.2 mHz
+health: t = 13.68 s, machine frequency spread 20.4 mHz
+health: t = 13.86 s, machine frequency spread 17.5 mHz
+health: t = 14.06 s, machine frequency spread 17.0 mHz
+[  601 s wall] simulated 14.06 s
+health: t = 14.27 s, machine frequency spread 12.5 mHz
+health: t = 14.48 s, machine frequency spread 9.4 mHz
+health: t = 14.69 s, machine frequency spread 7.8 mHz
+health: t = 14.89 s, machine frequency spread 6.2 mHz
+health: t = 15.10 s, machine frequency spread 9.5 mHz
+[  906 s wall] simulated 15.10 s
+health: t = 15.31 s, machine frequency spread 13.8 mHz
+health: t = 15.52 s, machine frequency spread 19.2 mHz
+health: t = 15.73 s, machine frequency spread 22.3 mHz
+health: t = 15.94 s, machine frequency spread 24.2 mHz
+health: t = 16.32 s, machine frequency spread 25.6 mHz
+[ 1261 s wall] simulated 16.32 s
+health: t = 16.53 s, machine frequency spread 24.9 mHz
+health: t = 16.73 s, machine frequency spread 23.0 mHz
+health: t = 16.94 s, machine frequency spread 20.1 mHz
+health: t = 17.15 s, machine frequency spread 16.5 mHz
+[ 1504 s wall] simulated 17.15 s
+health: t = 17.38 s, machine frequency spread 14.0 mHz
+health: t = 17.57 s, machine frequency spread 10.6 mHz
+health: t = 17.77 s, machine frequency spread 11.6 mHz
+health: t = 18.00 s, machine frequency spread 18.2 mHz
+health: t = 18.21 s, machine frequency spread 26.7 mHz
+[ 1809 s wall] simulated 18.21 s
+health: t = 18.41 s, machine frequency spread 33.0 mHz
+health: t = 18.57 s, machine frequency spread 37.5 mHz
+health: t = 18.78 s, machine frequency spread 42.4 mHz
+health: t = 18.99 s, machine frequency spread 46.6 mHz
+health: t = 19.20 s, machine frequency spread 47.3 mHz
+[ 2103 s wall] simulated 19.20 s
+health: t = 19.41 s, machine frequency spread 44.7 mHz
+health: t = 19.61 s, machine frequency spread 38.5 mHz
+health: t = 19.82 s, machine frequency spread 30.1 mHz
+health: t = 20.03 s, machine frequency spread 19.7 mHz
+[ 2347 s wall] simulated 20.03 s
+health: t = 20.24 s, machine frequency spread 15.9 mHz
+health: t = 20.45 s, machine frequency spread 15.9 mHz
+health: t = 20.66 s, machine frequency spread 24.7 mHz

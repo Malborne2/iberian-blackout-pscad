@@ -27,6 +27,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   v3z=ZONE:kV:s,..  per-zone stage-3 threshold and delay (sec 204)
   kpss2=60          PSS gain of the Moroccan unit (sec 224)
   psstw=P0:Tw,..    PSS washout time constant of these units (patch_psstw; sec 224)
+  psslim=0.03       lower PSS limit of the Moroccan unit (patch_psslim; sec 225)
   macab=13.8        Strait cable charging [uF] leaves Spain when BRKMA opens (patch_macable; sec 222)
   agz=ZONE:dkV,..   shift of every stage level of a zone (chain level before the event minus the --pre-from build; sec 220, shift_levels.py --zones)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
@@ -81,6 +82,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "psstw" in P:                                            # S34 sec 224: PSS washout time constant [s], P0:Tw (a 10 s washout passes the frequency decline and parks the PSS on its limit)
         for zt in P["psstw"].split(","): p0, tw_ = zt.split(":"); sets.append(f"PATCH|patch_psstw.py|--p0 {float(p0):g} --tw {float(tw_):g}")
     if "kpss2" in P: sets.append(f"SyncUnit|P0=4033.4|PSSK={float(P['kpss2']):g}")   # S34 sec 224: PSS gain of the Moroccan unit (key pss holds one value for all its units)
+    if "psslim" in P: sets.append(f"PATCH|patch_psslim.py|--ll {float(P['psslim']):g}")   # S34 sec 225: lower PSS limit of the Moroccan unit
     if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)
         for zt in P["t2z"].split(","):
             z, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Tt2={float(tt):g}")

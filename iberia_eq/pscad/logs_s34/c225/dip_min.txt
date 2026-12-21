@@ -1,0 +1,5 @@
+v56zBVk3ec  MAD 406@80.46 | MAD 419@81.28 | rms vs La Cereal 7.4 | CAT 266@80.44 | CAT 289@81.26 | BRKFR 81.39 | slipping []
+v56moDk3ec  MAD 395@80.48 | MAD 411@81.48 | rms vs La Cereal 16.0 | CAT 270@80.40 | CAT 289@81.40 | BRKFR 81.58 | slipping []
+v56moFk3ec  MAD 399@80.56 | MAD 415@81.36 | rms vs La Cereal 12.6 | CAT 268@80.50 | CAT 287@81.34 | BRKFR 81.48 | slipping []
+v56moGk3ec  MAD 388@80.48 | MAD 413@81.40 | rms vs La Cereal 14.9 | CAT 267@80.34 | CAT 289@81.32 | BRKFR 81.51 | slipping []
+v56moHk3ec  MAD 386@80.62 | MAD 412@81.56 | rms vs La Cereal 19.7 | CAT 265@80.42 | CAT 291@81.46 | BRKFR 81.65 | slipping []

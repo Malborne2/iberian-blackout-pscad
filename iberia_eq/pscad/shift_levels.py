@@ -18,5 +18,6 @@ def sh(k, kv, tag): d = B[k] - A[k]; log.append(f"{tag} {kv:.2f}{d:+.2f}"); retu
 K["rvt"] = ",".join(x if x.split(":")[0] in PUB else f"{x.split(':')[0]}:{sh(f'{float(x.split(chr(58))[0]):g}', float(x.split(':')[1]) * 400, x.split(':')[0]) / 400:.5f}" for x in K["rvt"].split(","))
 K["v3z"] = ",".join(f"{z}:{sh(Z[z], float(v), z):.2f}:{t}" for z, v, t in (x.split(":") for x in K["v3z"].split(",")))
 if "--sce" in sys.argv: K["v3z"] = re.sub(r"(SCE:[\d.]+):[\d.]+", rf"\g<1>:{opt('--sce')}", K["v3z"])
-if "--zones" in sys.argv: K["agz"] = ",".join(f"{dict(SE_R12='SE', PTS='PT_S').get(k.split('_', 1)[1], k.split('_', 1)[1])}:{B[k] - A[k]:.2f}" for k in A if re.match(r"A\d", k))
+old = dict(x.split(":") for x in K.get("agz", "").split(",") if x)   # sec 225: a reference spec that already moves its zones keeps that shift
+if "--zones" in sys.argv: K["agz"] = ",".join(f"{dict(SE_R12='SE', PTS='PT_S').get(k.split('_', 1)[1], k.split('_', 1)[1])}:{B[k] - A[k] + float(old.get(dict(SE_R12='SE', PTS='PT_S').get(k.split('_', 1)[1], k.split('_', 1)[1]), 0)):.2f}" for k in A if re.match(r"A\d", k))
 print(f"# {rn} levels shifted by the pre-event level change {nb} - {rb} [kV]: " + "; ".join(log)); print(f"{nn} | " + " ".join(f"{a}={b}" for a, b in K.items()))
