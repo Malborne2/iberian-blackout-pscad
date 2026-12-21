@@ -4,3 +4,9 @@
 16:17:23 start MoH cpu 6
 16:17:23 start K63 cpu 0
 16:17:24 start K64 cpu 8
+16:59:17 end   MoH exit 0 (42 min)
+16:59:38 end   MoF exit 0 (42 min)
+16:59:38 end   MoG exit 0 (42 min)
+17:01:39 end   K63 exit 1 (44 min)
+17:01:39 end   K64 exit 1 (44 min)
+17:01:39 queue finished

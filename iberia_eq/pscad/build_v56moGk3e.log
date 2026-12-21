@@ -454,3 +454,5 @@ twin benchmark: not required for stage C (snapshot run; owner sec 182)
 ref_check: PASS
 
 16:17:44 launched v56moGk3ec (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v56kgb\v56kgb.snp --dur 96.5
+16:59:27 v56moGk3ec done
+16:59:27 v56moGk3e: c done

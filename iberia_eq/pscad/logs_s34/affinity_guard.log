@@ -468,3 +468,19 @@
 2026-12-20 16:18:57 PSCAD host 32404 capped at 0.3 core
 2026-12-20 16:18:57 PSCAD host 38260 capped at 0.3 core
 2026-12-20 16:18:57 PSCAD host 42444 capped at 0.3 core
+2026-12-20 16:59:30 v64k pid 28796 (long) cpu 8 -> 2: fast core free
+2026-12-20 17:00:00 PSCAD hosts 26416 32404 -> cpus 8-23 minus solver cores (16 cpus)
+2026-12-20 17:06:43 PSCAD hosts 10336 30032 40088 41232 42600 -> cpus 8-23 minus solver cores (16 cpus)
+2026-12-20 17:07:45 PSCAD host 41232 capped at 0.3 core
+2026-12-20 17:07:45 PSCAD host 30032 capped at 0.3 core
+2026-12-20 17:07:45 PSCAD host 40088 capped at 0.3 core
+2026-12-20 17:11:23 PSCAD hosts 5268 -> cpus 8-23 minus solver cores (16 cpus)
+2026-12-20 17:11:54 PSCAD hosts 40680 -> cpus 8-23 minus solver cores (16 cpus)
+2026-12-20 17:11:54 PSCAD host 5268 capped at 0.3 core
+2026-12-20 17:11:54 solvers 19020 -> priority High
+2026-12-20 17:11:56 v65kg pid 19020 (long) cpu 8 -> 2: fast core free
+2026-12-20 17:12:26 PSCAD host 40680 capped at 0.3 core
+2026-12-20 17:12:27 v56moIk3e pid 29332 (long) cpu None -> 8: unplaced
+2026-12-20 17:12:57 PSCAD hosts 5268 30032 40088 40680 41232 -> cpus 10-23 minus solver cores (14 cpus)
+2026-12-20 17:47:17 v56moIk3e pid 29332 (long) cpu 8 -> 0: fast core free
+2026-12-20 17:47:47 PSCAD hosts 5268 40680 -> cpus 8-23 minus solver cores (16 cpus)
