@@ -1,0 +1,7 @@
+# S35 sec 2 (claude-mac): r 0 chains v66 / v67
+K66 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49 --from b1 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35k.txt --only v66k
+K67 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v52 --from b1 --pre-from v52 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35k.txt --only v67k
+G66 | 1 | ok:K66 | python iberia_eq/pscad/granada_probe.py v66k --cpu {cpu} --agg-log v49
+G67 | 1 | ok:K67 | python iberia_eq/pscad/granada_probe.py v67k --cpu {cpu} --agg-log v52
+C66 | 1 | ok:G66 | python iberia_eq/pscad/shift_levels.py iberia_eq/pscad/stagec_s35y.txt v56moX4k3e v56kgb v66kgb v66X4k3e --zones > iberia_eq/pscad/stagec_v66.txt && python iberia_eq/pscad/make_stagec.py --base v66kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v66.txt --only v66X4k3e
+C67 | 1 | ok:G67 | python iberia_eq/pscad/shift_levels.py iberia_eq/pscad/stagec_s35x.txt v58mX0k3e v58kgb v67kgb v67X0k3e --zones > iberia_eq/pscad/stagec_v67.txt && python iberia_eq/pscad/make_stagec.py --base v67kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v67.txt --only v67X0k3e

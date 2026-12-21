@@ -1,0 +1,7 @@
+# S35 sec 2 (claude-mac): stage-C path studies
+X0 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35x.txt --only v58mX0k3e
+X1 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35x.txt --only v58mX1k3e
+X2 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35x.txt --only v58mX2k3e
+X3 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35x.txt --only v58mX3k3e
+X4 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35y.txt --only v56moX4k3e
+SX | 0 | ok:X0,ok:X1,ok:X2,ok:X3,ok:X4 | R="v56zBVk3ec v58mIVk3ec v58mX0k3ec v58mX1k3ec v58mX2k3ec v58mX3k3ec v56moX4k3ec"; for t in trip_times curve_score dip_min zone_loss; do python iberia_eq/pscad/$t.py $R > iberia_eq/pscad/logs_s35/s35a_$t.txt 2>&1; done

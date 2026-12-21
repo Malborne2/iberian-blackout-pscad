@@ -1,0 +1,14 @@
+# S35 sec 2 (claude-mac): r 0 chains with the Moroccan PSS lower limit from r 0 (v66 = v56 set-up, v67 = v58 set-up, dg 228),
+# and stage-C path studies on the existing r 76 snapshots (Badajoz 4a scheduled; cores on / off / knee 1.20 / 1.25).
+K66 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v49 --from b1 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35k.txt --only v66k
+K67 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v52 --from b1 --pre-from v52 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35k.txt --only v67k
+G66 | 1 | ok:K66 | python iberia_eq/pscad/granada_probe.py v66k --cpu {cpu} --agg-log v49
+G67 | 1 | ok:K67 | python iberia_eq/pscad/granada_probe.py v67k --cpu {cpu} --agg-log v52
+C66 | 1 | ok:G66 | python iberia_eq/pscad/shift_levels.py iberia_eq/pscad/stagec_s35y.txt v56moX4k3e v56kgb v66kgb v66X4k3e --zones > iberia_eq/pscad/stagec_v66.txt && python iberia_eq/pscad/make_stagec.py --base v66kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v66.txt --only v66X4k3e
+C67 | 1 | ok:G67 | python iberia_eq/pscad/shift_levels.py iberia_eq/pscad/stagec_s35x.txt v58mX0k3e v58kgb v67kgb v67X0k3e --zones > iberia_eq/pscad/stagec_v67.txt && python iberia_eq/pscad/make_stagec.py --base v67kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v67.txt --only v67X0k3e
+X0 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35x.txt --only v58mX0k3e
+X1 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35x.txt --only v58mX1k3e
+X2 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35x.txt --only v58mX2k3e
+X3 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35x.txt --only v58mX3k3e
+X4 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v56kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35y.txt --only v56moX4k3e
+SX | 0 | ok:X0,ok:X1,ok:X2,ok:X3,ok:X4 | R="v56zBVk3ec v58mIVk3ec v58mX0k3ec v58mX1k3ec v58mX2k3ec v58mX3k3ec v56moX4k3ec"; for t in trip_times curve_score dip_min zone_loss; do python iberia_eq/pscad/$t.py $R > iberia_eq/pscad/logs_s35/s35a_$t.txt 2>&1; done

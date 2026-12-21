@@ -21999,3 +21999,39 @@ Gaps, largest first:
 **Next (once the PC is reachable):** read F / G / H and v63k / v64k results; run audits A and B on the v56 records; then the
 next PSCAD batch on the leading gap, with every stage-C value either active from r 0 or proven dormant.
 Signed: claude-mac.
+
+### 2. Sec 225 results, the dormancy audit, and batch S35a (2026-12-21 ~18:40 PC, agent: claude-mac)
+PC reached at 18:14 PC (idle). claude-main had left sec 225 unrecorded and uncommitted (committed now as 431dca9 and merged).
+**Sec 225 (claude-main): tighter lower limit on the Moroccan PSS (patch_psslim, gain 60 and washout 10 s kept), from the r 76 snapshots.**
+Scores (logs_s35/c225_*.txt; trip_times, curve_score, dip_min, zone_loss on the PSCAD records):
+| run | 10-plant trip err s | Carmona rise / dip / plateau / end rms kV | f rms 76-80.4 / 80.4-81.7 / 81.7-83.1 Hz | La Cereal rms kV | BRKFR |
+| v56zBVk3ec (best) | 0.14 | 5.5 / 11.8 / 8.2 / 13.7 | 0.065 / 0.113 / 0.156 | 7.4 | 81.39 |
+| v56moI (lim 0.03) | 0.11 | 2.4 / 8.1 / 16.2 / 14.8 | 0.060 / 0.157 / 0.225 | 10.0 | 81.42 |
+| v56moJ (0.015) | 0.24 (Cuenca 77.68) | 3.1 / 9.0 / 17.5 / 23.7 | 0.133 / 0.237 / 0.162 | 14.5 | 81.17 |
+| v56moL (0.05) | 0.13 | 2.7 / 7.4 / 16.1 / 13.2 | 0.067 / 0.108 / 0.221 | 12.5 | 81.50 |
+| v58mIV (v58 path, 0.03, Cuenca 433.0 / Segovia 418.8 kV) | 0.13 | 2.2 / 5.9 / 16.2 / 15.2 | 0.067 / 0.139 / 0.190 | 8.6 | 81.41 |
+Reading (overlays figs/overlay_v58mIVk3ec_z.png, overlay_v56moIk3ec_z.png): the limit removes the r 77.5 sag and the r 80.3 step; r 76-80.5
+fits closely and v58mIV's pre-event net import is ~-300 MW (v56zB ~-600). But after r 80.5 Carmona sits ~15 kV under Fig 3-7b (~443 vs
+456-461 kV) and f falls too slowly after r 81.7 (+0.17-0.22 Hz). The best run's plateau was carried by the r 80.3 step of the PSS fault:
+a compensating error. With lower voltage the loads take less power, so the f error is probably the same cause.
+**Dormancy audit (S35 sec 1 items A / B; owner rule, S33 sec 30):**
+- Named relays (relay_prehold.py, stage-C rvt / rtt on the B1 + B2 records): on v56 and v58 **R2 Badajoz 4a would trip at r 68.6 / 68.1**
+  (VMF 1.0801 / 1.0800 vs Vt1 1.0768 pu, above it for 7.8 / 8.3 s). A hidden hold in the best run. The others are dormant (margin
+  >= 0.0023 pu; Cuenca the thinnest, ~1 kV). relay_refit_one.py within [FR] Table 3-3's 432.6-437.3 kV (Vt1 >= 1.0815): no setting trips
+  at r 76.44 +- 0.05 s without a trip before r 76 (VMF r 76-76.42 peaks at 1.0828, 1.1 kV over the B2 peak). 4a cannot be emergent on
+  this model's Badajoz path: it is **scheduled at its report time r 76.443** (rforce, relay parked from r 0) and listed as scheduled.
+- **Moroccan PSS limit (psslim, applied from r 76 in sec 225) is NOT dormant:** that PSS sits on -0.1 for 1.44 s after Granada (v58kgb,
+  r 57.25; v56kgb r 57.43) and below -0.03 for 1.3-1.5 s in B1 (v58kb1 r ~24.6, v56kb1 r ~34.5). claude-main's v65 (limit from r 55,
+  B2 only) halves the Carmona sag after Granada: r 58.5 -6.0 -> -3.3 kV (b2_trace v56kb1 v65kgb, dt 0.25), Granada 57.48 (57.40).
+  So the limit must act from r 0: chains v66 / v67.
+- Zone aggregates (parked 1.5 pu in B2, stage-C levels from r 76): stage 2 ~pre + 33-36 kV and stage 3 (v3z) 439-456 kV vs pre-r 76
+  zone peaks ~430-433 kV: dormant by >= 6 kV (to confirm with agg_prehold when the chains end).
+- Transformer cores (from r 76 only): flux before r 76 <= ~1.10 pu at 50 Hz vs knee 1.17: dormant.
+**Batch S35a (jobs_s35a.txt, queue.d):**
+- v66k / v67k: r 0 chains (stage B1 from the A snapshots of v49 / v52) = v56k / v58k keys + psslim 0.03 from r 0; Granada probe + B2;
+  stage C = levels shifted from v56moX4 / v58mX0 (shift_levels --zones) with 4a scheduled. Chains declared in best_chain.json (allow =
+  v65 [+ v58]). Candidates for a rule-clean best run. ETA ~8 h. Risk: Granada on the v58 path (sec 219: no steady threshold fits).
+- Path studies from the r 76 snapshots (limit from r 76, so NOT candidates; they choose the post-separation lever):
+  v58mX0 = v58mIV + 4a scheduled (control), X1 cores off, X2 knee 1.20, X3 knee 1.25 (core GVA / Xair unchanged; knee values [test],
+  PSCAD library default 1.17, SOURCES sec 20); v56moX4 = v56moI + 4a scheduled (v56-path control). ~45 min.
+Signed: claude-mac.
