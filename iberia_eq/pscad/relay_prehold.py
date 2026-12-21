@@ -14,11 +14,12 @@ for rb in sys.argv[3:]:
     fs=re.sub(r"&\s*\n\s*&","",open(os.path.join(bf,"Main.f"),encoding="latin-1").read())
     cl=[[v.strip() for v in a.split(",")] for a in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n",fs,flags=re.S)]
     order=[x for _,x in sorted((int(p),x) for p,x in re.findall(r'PGB\((\d+)\)[^\n]*Path="Main.0..(RES_Plant.\d+.):TRIP"',mp))]
+    TRO={round(float(a),2):float(b) for a,b in (x.split(":") for x in os.environ.get("TREL","").split(",") if x)}  # S35 sec 3: stage-C Trel override, Sbase:s
     t,c=load(os.path.join(os.environ["PSCAD_RUNS"],rec),"v2"); r=t-12; dt=r[1]-r[0]
     for ch,v in zip(order,cl):
         sb=round(float(v[3]),2)
         if sb not in rvt: continue
-        trel=float(v[28]); vdf=np.asarray(c[ch+":VDF"],float); vmf=np.empty_like(vdf); vmf[0]=vdf[0]
+        trel=TRO.get(sb,float(v[28])); vdf=np.asarray(c[ch+":VDF"],float); vmf=np.empty_like(vdf); vmf[0]=vdf[0]
         for k in range(1,len(vdf)): vmf[k]=vmf[k-1]+(vdf[k]-vmf[k-1])*dt/max(trel,dt)
         m=r<76.0; ab=vmf[m]>rvt[sb]; run=best=0.0; tf=None
         for k,a_ in enumerate(ab):

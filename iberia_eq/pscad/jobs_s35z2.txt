@@ -1,0 +1,4 @@
+# S35 sec 3: Y4 / Y5 requeued (stopped by me at 19:39 by mistake; the affinity guard already separates cores)
+Y4b | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35z.txt --only v58mY4k3e
+Y5b | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35z.txt --only v58mY5k3e
+SYb | 0 | ok:Y4b,ok:Y5b,ok:jobs_s35z:Y1,ok:jobs_s35z:Y2,ok:jobs_s35z:Y3 |  R="v58mX3k3ec v58mY1k3ec v58mY2k3ec v58mY3k3ec v58mY4k3ec v58mY5k3ec"; for t in trip_times curve_score dip_min zone_loss; do python iberia_eq/pscad/$t.py $R > iberia_eq/pscad/logs_s35/s35b_$t.txt 2>&1; done

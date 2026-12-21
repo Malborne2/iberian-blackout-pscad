@@ -22038,3 +22038,43 @@ Signed: claude-mac.
 - Launched (S35 sec 2): path studies X0-X4 at 18:44 PC (verify_case PASS, ref_check PASS each; CPUs 2,4,6,0,8); chains v66k / v67k B1
   at 18:49 (verify_case PASS, bench_twin v66 / v67 BENCH PASS, ref_check PASS; from v49a.snp / v52a.snp; CPUs 10, 12). The twin does
   not model the PSS limit (as for v63 / v65): its bench only shows the rest of the chain is unchanged. 7 solvers. Signed: claude-mac.
+
+### 3. Path studies X0-X4: the cores now hold the plateau down; dormancy audit closed; zone stage-2 studies (2026-12-21 19:40 PC, agent: claude-mac)
+Owner: address every rule violation and gap, test the untested ones; fitted values are acceptable when realistic, no rule broken.
+**X0-X4 (jobs_s35x, exit 0, 37-47 min; logs_s35/s35a_*.txt; figs/overlay_v58mX{0,1,2,3}k3ec_z.png, overlay_v56moX4k3ec_z.png):**
+| run | trip err s | Carmona rise / dip / plateau / end kV | f 76-80.4 / 80.4-81.7 / 81.7-83.1 Hz | La Cereal kV | BRKFR |
+| v58mIV (4a by relay) | 0.13 | 2.2 / 5.9 / 16.2 / 15.2 | 0.067 / 0.139 / 0.190 | 8.6 | 81.41 |
+| X0 control (knee 1.17) | 0.11 | 2.1 / 6.8 / 16.2 / 11.8 | 0.068 / 0.145 / 0.257 | 14.2 | 81.56 |
+| X1 cores off | 0.11 | 2.1 / 6.8 / 9.0 / 13.6 (+13.2) | 0.069 / 0.140 / 0.135 | 15.5 | 81.56 |
+| X2 knee 1.20 | 0.11 | 2.1 / 6.8 / 10.2 / 6.6 | 0.069 / 0.142 / 0.213 | 14.3 | 81.56 |
+| **X3 knee 1.25** | 0.11 | 2.1 / 6.8 / **7.3 / 6.9** | 0.069 / 0.140 / **0.161** | 15.3 | 81.56 |
+| X4 v56 path control | 0.11 | 2.0 / 7.4 / 16.5 / 13.3 | 0.066 / 0.110 / 0.224 | 12.5 | 81.50 |
+- The cores (sec 194, knee 1.17 fitted on the PSS-depressed path) absorb too much once that fault is gone: knee 1.25 puts the plateau and
+  end on Fig 3-7b and cuts the late f error by 40 %; off overshoots the end. Knee 1.25 is realistic (power-transformer knees ~1.1-1.3 pu
+  flux) and stays [fit] (SOURCES sec 20). The r 0 chains get a knee-1.25 stage C next to their 1.17 controls (jobs_s35k2: v66X5, v67X3).
+- Scheduling 4a (r 76.443, 20 ms after its relay trip) moved the zone stage-2 burst from r 79.5 to 79.75 (zone_loss) and separation to
+  81.56; La Cereal rms 8.6 -> 14.2 kV. Same knife-edge as S33 sec 31: the zone timer (Tt2 1.9 s, [fit]) must be refit on the new path.
+**Dormancy audit closed (owner rule):**
+- Named relays with the stage-C measuring lag (relay_prehold.py, new env TREL=Sbase:s): only R2 Badajoz 4a breaks it (now scheduled);
+  others margin >= 0.0027 pu.
+- Zone aggregates, levels as written in the v58mX3k3e case (stage 2 / 3 Vt 1.088-1.140 pu, Tt 1.5-1.9 s), on v58kb1 + v58kgb and
+  v56kb1 + v56kgb: never reached, margin 0.024-0.069 pu: dormant.
+- Cores: highest load-bus VMF before r 76 1.104 pu at 50 Hz vs knee 1.17 / 1.25: dormant.
+- Moroccan PSS limit: not dormant (sec 2) -> chains v66 / v67 from r 0.
+**Zone stage-2 path studies (jobs_s35z / s35z2, X3 + agg2 changes, ~45 min):** Y1 Tt2 1.7 s, Y2 1.5 s, Y3 share 0.45, Y4 share 0.35,
+Y5 share 0.45 + Tt2 1.7 s. They test whether the extra ~2 GW RES loss after r 79.5 (Table 3-1 tally) is still needed on the corrected
+path and re-time the stage-2 burst. Y4 / Y5 were stopped by me at 19:39 (wrong worry about shared CPUs: affinity_guard re-pins every
+solver machine-wide) and requeued as Y4b / Y5b.
+**Status of every violation / gap:**
+1. Badajoz 4a hidden hold: fixed by scheduling (documented event, report time); stays labelled scheduled.
+2. Moroccan PSS limit mid-run: fixed by chains v66 / v67 (limit from r 0), running.
+3. Granada: fitted threshold 1.0313 pu on GRA_TS in v56 (a stand-in: [FR] p.145-146 trip on a 5 ms transient, setting 242 kV = 1.10 pu
+   at 220 kV, steady 237.5). 1.03 pu is not a realistic overvoltage setting: proposal = schedule it at r 57.22 (as v58), labelled.
+4. Post-separation plateau / late f: cores knee 1.25 (X3), into the chains.
+5. Zone stage-2 timing and size after r 79.5: Y1-Y5 running.
+6. Carmona sag after Granada: v65 halved it; chains v66 / v67 test from r 0.
+7. Import (pre-event -300 MW on v58; peak -2.4 vs -3.5 GW) and the zone step at r 82.3: open, after the chains.
+8. Tripped-plant filter capacitor stays connected (~170 Mvar): untested; patch_cftrip changed the pre-event state (+3 kV, sec 106) and was
+   dropped. Needs a corrected patch and a cold chain.
+9. Segovia / Malaga 0.3-0.6 s late on the corrected path (X runs): their fitted levels shift with the path; refit on the chain paths.
+Signed: claude-mac.
