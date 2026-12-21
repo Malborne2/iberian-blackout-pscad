@@ -21946,3 +21946,56 @@ Owner: make v49hyVk3ec the best run; calibrate r 0-78 to the report; list what r
   (434.2 trips r 77.72, 434.4 trips r 82.26): FORCED at r 78.951 in F / G / H.
 - Started (jobs_s34c224; verify_case PASS, ref_check PASS, PSSK / PSSTw read in each Main.f): stage C F (gain 60, 1 s), G (20, 1 s), H (20, 3 s); B1 chains from r 0 v63k (60, 1 s), v64k (20, 1 s) on v58's set-up (dg 228): damping test and new base. bench_twin v63 / v64 PASS, but the twin
   keys do not model the PSS change.
+
+## Session 35 — 2026-12-21 — agent: claude-mac (takes over from claude-main S34 sec 224)
+
+### 1. Takeover review: full-picture fidelity audit of the best run v56zBVk3ec (agent: claude-mac)
+Owner: pull the repository, understand claude-main's work, run a full-picture fidelity analysis, find gaps or unrealistic modelling,
+continue from where it stopped. main at dc4f562 (369 commits since 80b44b2). Read: S34 sec 1-224, best_chain.json, AGENTS sec 7,
+stagec_v56zB.txt / stagec_tsoq_k.txt, figs/overlay_v56zBVk3ec_z.png, figs_s34/fig_s34c224_refit.png. The PC was not reachable
+(Mac Tailscale logged out), so this entry uses committed logs and figures only; the record checks below are still to run.
+
+**Where claude-main stopped (sec 224, jobs_s34c224, results not in the repository):** Moroccan PSS washout tests (the 10 s washout
+with gain 60 on speed has no source and parks the Moroccan voltage reference at -0.1 from r 78.5, which gives the r 78-80 Carmona sag
+and the 42 kV step at BRKMA r 80.3): stage C v56moF / G / H (gain 60 / 20, washout 1 / 1 / 3 s; plants FORCED at report times in
+F-H, Cuenca has no emergent level on that path) and cold chains v63k / v64k (washout from r 0, v58 set-up with dg 228).
+
+**Best run v56zBVk3ec against the report (overlay, sec 221-224 scores).**
+Good: Carmona r 0-78 mean |error| 0.97 kV; the ten Table 3-3 plants trip on their relays within 0.14 s; f on Fig 1-10 to r 80.4
+(rms 0.113 / 0.156 Hz after); France exchange swings in phase with Fig 4-91; separation r 81.39 (81.40); La Cereal RMS 7.4 kV;
+Catalonia in step.
+Gaps, largest first:
+1. **Moroccan PSS washout (no source)** -> Carmona r 78-80 7-8 kV low and the r 80.3 step (sec 222-224). Being fixed (F-H, v63/v64).
+2. **RES loss after r 79.5:** 5.8 GW at r 80 vs 3.9 GW (Table 3-1 tally), and a ~3.7 GW zone step at r 82.3 with no listed source.
+   The zone aggregates compensate something the model lacks (sec 215 shows the frequency needs it). The overlay's model curve leaves
+   the axis at r 79.6.
+3. **Import:** pre-event net ~-600 MW (report ~-120); peak before the slip -2.4 GW (report -3.5). Partly the DG driver double count
+   (--dg 456 counts the voltage-dependent load twice, sec 212 / 223); v56 still has 456, v58 / v62-v64 use 228.
+4. **Carmona r 58-59 sag after Granada (~5 kV, report flat)** and r 63-65 (~3 kV); r 76.5 step early; r 77.5 sag (the PSS, item 1).
+5. **Collapse end** (Carmona end window ~13.7 kV rms; f falls faster than Fig 1-10 after r 82.5).
+
+**Fidelity audit (owner rules: no setting changes mid-run; report-bounded levers; forced vs emergent).**
+- **A. Stage-C protection values differ from stage B (to verify on the records).** v56k / v56kg (B1 / B2, stagec_tsoq_k.txt) carry
+  the named relays parked at rvt 1.2 pu and agg3 Tt 0.5 s; stage C (stagec_v56zB.txt, from r 76) sets fitted rvt / rtt, agg3 Tt 1.5 s,
+  per-zone stage-3 levels (v3z), zone level shifts (agz), hysteresis (hyst / hyplain) and reset times (trel). Under the owner rule
+  (S33 sec 30) these count only if dormant before r 76 with the stage-C values active from r 0. No prehold check appears in S34
+  (run_guard only sees trips, and parked relays cannot trip). To do: relay_prehold.py / agg_prehold.py on v56kb1 + v56kgb with the
+  v56zB values. A relay that would trip before r 76 is a hidden hold.
+- **B. Transformer core saturation (core=95:40.7:1.17:0.2) exists only from r 76.** Model element switched in at the restart.
+  Dormant if no core flux reaches the 1.17 pu knee before r 76 (Carmona max ~428 kV = 1.07 pu; to verify on all buses). Knee and
+  GVA are [fit], not measured (sec 212 item 10).
+- **C. Granada (event 3):** emergent only through a fitted threshold; [FR] p.145-146 says it acted on a 5 ms phase-B transient
+  above a 242 kV setting while the steady value was 237.5 kV. Must stay flagged as a fitted stand-in in every comparison.
+- **D. Scheduled events after r 80:** CCGT 165 MW @ 80.1 (Table 3-1 12b), PT DG 1,073 MW @ 81.0, unnamed Table 3-1 rows x1.0
+  (unlate), HVDC block @ 83.96. Documented events at report times: acceptable as replay inputs, listed as scheduled.
+- **E. Unsourced values that drive results:** Moroccan PSS (gain 60, washout 10 s, add_pss default); tie scale x0.5; core knee
+  1.17 / 95 GVA; zone shares and delays (fitted to frequency); embedded unit at 1.5-1.9 pu (sec 212 item 11).
+- **F. Known artefacts kept:** tripped RES_Plant filter capacitor stays connected (~170 Mvar); RES fixed power factor, no dip
+  current; loads constant impedance below 0.5 pu (batch M: not the fix).
+- **G. Correction to S33 sec 32:** the 530 MW event at r 78.951 is [FR] event 6b, 400 kV TS 1 Cuenca, Spain (p.~170 sec
+  3.2.1.3.18). My Table 3-1 row file had the columns shifted ("7a / PT"). The model's R11_Cuenca mapping is right. The tally
+  totals do not change.
+
+**Next (once the PC is reachable):** read F / G / H and v63k / v64k results; run audits A and B on the v56 records; then the
+next PSCAD batch on the leading gap, with every stage-C value either active from r 0 or proven dormant.
+Signed: claude-mac.
