@@ -22078,3 +22078,25 @@ solver machine-wide) and requeued as Y4b / Y5b.
    dropped. Needs a corrected patch and a cold chain.
 9. Segovia / Malaga 0.3-0.6 s late on the corrected path (X runs): their fitted levels shift with the path; refit on the chain paths.
 Signed: claude-mac.
+
+### 4. Zone stage-2 studies: delay 1.7 s best; Granada scheduled on both r 0 chains (2026-12-21 22:25 PC, agent: claude-mac)
+**Y1-Y5 (exit 0, 36-42 min; logs_s35/s35b_*.txt; figs/overlay_v58mY{1..5}k3ec_z.png), all on X3 (knee 1.25), trip err 0.11 s each:**
+| run | change | Carmona dip / plateau / end kV | f 76-80.4 / 80.4-81.7 / 81.7-83.1 Hz (mean) | La Cereal kV | BRKFR | loss r 80.5 MW |
+| X3 | Tt2 1.9, share 0.55 | 6.8 / 7.3 / 6.9 | 0.069 / 0.140 / 0.161 (+0.151) | 15.3 | 81.56 | 7107 |
+| **Y1** | Tt2 1.7 | 6.6 / **6.5 / 7.1** | 0.066 / 0.124 / **0.152 (+0.007)** | 13.5 | 81.50 | 7149 |
+| Y2 | Tt2 1.5 | 6.6 / 7.2 / 19.5 | 0.066 / 0.115 / 0.256 | 11.6 | 81.44 | 7093 |
+| Y3 | share 0.45 | 6.4 / 7.2 / 14.4 | 0.073 / 0.097 / 0.274 | 11.6 | 81.43 | 7800 |
+| Y4 | share 0.35 | 5.9 / 11.1 / 34.9 | 0.084 / 0.208 / 0.600 | 9.4 | 81.33 | 8452 |
+| Y5 | share 0.45 + Tt2 1.7 | 6.0 / 7.1 / 12.3 | 0.075 / 0.144 / 0.245 | 10.5 | 81.39 | 7808 |
+- Y1 (zone stage-2 definite time 1.7 s, [fit], within the 1.5-2 s range of the zone settings already fitted) is best: late f bias
+  +0.151 -> +0.007 Hz, plateau and end on Fig 3-7b. A smaller stage-2 share does NOT cut the loss: the voltage stays higher, more
+  units in the next stages trip, more loss (7.8-8.5 GW) and a worse collapse end. So the excess RES loss over Table 3-1 (~3.3 GW at
+  r 80.5) is not a stage-2 size problem; it stays open (gap 5).
+- Separation stays 81.4-81.5 vs 81.5 (report r 81.5 FR sep. marker on the overlays). La Cereal best on Y4 (9.4 kV) but that run fails the end.
+**Granada scheduled (owner 12-21: "Yes, schedule it"):** both r 0 chains now trip Granada at its report time r 57.22 (Tforce 69.22, the
+relay parked at 1.10 pu = its 242 kV setting [FR] p.145), labelled SCHEDULED in every comparison, like Badajoz 4a. My jobs_s35k G66 / G67
+used granada_probe (fitted threshold) on both chains, wrongly also on the v58 path that had been forced since sec 219. jobs_s35k and
+jobs_s35k2 taken out of queue.d at 22:23 (their waiting G / C / D jobs dropped by the runner; K66 / K67 B1 keep running, r ~44.6 at 22:24);
+jobs_s35f replaces them: G66f / G67f (stage_variant B2, set list as G58f), then per chain C (knee 1.17 control), D (knee 1.25),
+E (knee 1.25 + Tt2 1.7: v66X6k3e new line in stagec_s35y.txt, v67Y1k3e from stagec_s35z.txt). Stage-C level shifts as before (shift_levels --zones).
+Signed: claude-mac.
