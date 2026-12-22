@@ -22450,3 +22450,7 @@ Owner: "start the new r 0 simulations as we agreed to tune and calibrate v67 and
   C1 ce=4:30:10 (CEW PSSK 10); C2 4:30:30; C3 12:22:0 (CE KE 1,700 GWs kept); C4 12:22:10.
 - The v58-based probes E1 / E2 keep running (screening only); E3 / E4 (v58 base) are now refused by ref_check against the new best.
 Signed: claude-mac.
+- Correction (same section): the dry run refused C3 / C4: snap_gate marks SyncUnit H FROZEN after the v52a restore (inertia lives in
+  the snapshot), so an inertia split needs a new cold stage A. ce is now damping only, ce=PSSK_CEW[:PSSK_CEE]:
+  C1 ce=10, C2 ce=30, C3 ce=60, C4 ce=30:10. Dry runs of v67C1k / v67C4k pass (63 / 64 sets, snap_gate clean).
+Signed: claude-mac.
