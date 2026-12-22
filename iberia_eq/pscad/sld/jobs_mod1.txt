@@ -1,0 +1,2 @@
+# S35 sec 24: build check of the modular case (8 functional subsystems + RECORDERS, radio links); 2 ms cold run, build messages + map only
+MODB | 1 | - | python iberia_eq/pscad/run_v2.py v58modb --work C:/PSCAD_work/claude-main/v58mod --dur 0.002 --no-health --no-balance --affinity {cpu} --priority High --gui-affinity 8-23

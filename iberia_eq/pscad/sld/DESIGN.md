@@ -23,20 +23,20 @@ Main page = the single-line diagram only (PowerFactory style, as in `sld_build.p
 modules, loads, bus meters. Next to each unit sits a short link stub that shows where its driving signals come from (for
 example `Pref <- SCENARIO`).
 
-Main also carries a row of 8 functional subsystems (single instance each, so 49 + 8 = 57 pages), with the shared DC rail and the
-recorder panel beside them:
+Main also carries a row of 9 subsystems (single instance each, so 49 + 9 = 58 pages) and the shared DC rail:
 
 | module | content (from the trace of the current case) |
 |---|---|
 | SCENARIO | clock t0 = 20 s (12:32:00), RES driver shapes and group factors RF_*, Table 3-1 unnamed losses UN*, ramps, plant references PR*; every parked step (t 1000 / 99999) is labelled as parked |
 | DEFENCE | LFDD under-frequency load shedding (stages per country, factors M_ES / M_PT / M_MA), pump shedding BRKM* |
-| LOADS_NORTH | per-bus load voltage dependence (PV*), DSO shedding (DSQ*, DSK, DSL), capacitor OV trips: NW, N, CAT, CYL, ARA |
-| LOADS_CENTRE | same: MAD, CAC, VAL |
-| LOADS_SOUTH | same: BAD, SCE, SE, GRA, WAN |
-| LOADS_PORTUGAL | same: PT-N, PT-S |
+| ZONE_NORTH | per-bus load voltage dependence (PV*), DSO shedding (DSQ*, DSK, DSL), capacitor OV trips: NW, N, CAT, CYL, ARA |
+| ZONE_CENTRE | same: MAD, CAC, VAL |
+| ZONE_SOUTH | same: BAD, SCE, SE, GRA, WAN |
+| PORTUGAL | same: PT-N, PT-S |
 | FRANCE_TIE | HVDC law and block (HVB, MHV), AC tie breaker BRKFR, out-of-step AMC / OOS, PFR / QFR |
 | MOROCCO_TIE | Morocco tie relay, Strait cable, Moroccan load factors |
-| (stays on Main) | the shared DC rail (source1) and all recorders (pgb), so channel names (`V_CAR`, `SyncUnit(0):QOUT`) and every analysis tool stay valid |
+| RECORDERS | all recorders (pgb); `legacy_out.load` strips the `RECORDERS(0):` prefix, so channel names (`V_CAR`) and all 137 analysis tools stay valid |
+| (stays on Main) | the shared DC rail (source1, electrical) |
 
 Inside each module page: incoming signals as a column of radio-link receivers on the left, outgoing signals as transmitters on
 the right, the logic in titled rows in signal-flow order. Each row is one function (for example "LFDD stage ES-3: 48.7 Hz, 0.15 s,
@@ -68,3 +68,15 @@ comparison window is read with it in mind. The result is then compared directly 
 (v58kga -> v58kgb -> v58mY1k3ec): Carmona, La Cereal, frequency, lost generation, France exchange, relay trip times. Radio links
 may shift a cross-module signal by one 20 us step; any visible difference is traced before acceptance. The settle snapshot at
 t 88 s is written in the same run, so mitigation runs can restart from it later.
+
+## 6. As built (2026-12-23, S35 sec 24)
+
+- `sld_build.py` (SLD_MODULAR=1, 50 px grid) lays out the diagram and exports the panel membership. `sld_modular.py` lifts the
+  panels into the modules, adds the radio-link stubs (217 crossing signals, 477 links), and checks the flattened graph:
+  1,302 data inputs and 125 parameter references keep their driver; 163 electrical nets are identical.
+- Build (2 ms run, v58modb2): 0 errors, 0 position / floating / contention warnings. NPAGES 58; NODES 192, BRANCHES 1441,
+  PGBS 770 and STOR / STORL / STORI / STORF are identical to v58mY1k3e.
+- Section 5 correction: the accepted best is a chain of different builds (restart from v52, then v58k / v58kg with parked relays,
+  then v58mY1k3e, with the Moroccan PSS limit from r 76). A cold run of the final settings is a new run, not a replay. The
+  equivalence test is therefore stage C of the modular case from the accepted r 76 snapshot v58kgb (same storage map), which must
+  reproduce v58mY1k3ec.

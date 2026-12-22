@@ -1,0 +1,2 @@
+# S35 sec 24: modular case (same nodes / branches / PGBS / storage as v58mY1k3e) from the accepted r 76 snapshot v58kgb; must reproduce v58mY1k3ec
+MODC | 1 | - | python iberia_eq/pscad/run_v2.py v58modc --work C:/PSCAD_work/claude-main/v58mod --from C:/PSCAD_work/claude-main/v2_runs/v58kgb/v58kgb.snp --dur 96.5 --no-health --affinity {cpu} --priority High --gui-affinity 8-23

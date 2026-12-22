@@ -27,7 +27,7 @@ def load(folder, case):
     root = ET.parse(os.path.join(folder, f"{case}.infx")).getroot()
     names = []
     for a in root.iter("Analog"):
-        nm = a.get("name"); nm = re.sub(r"^Main\(0\)[:\\]", "", nm)
+        nm = a.get("name"); nm = re.sub(r"^Main\(0\)[:\\]", "", nm); nm = re.sub(r"^RECORDERS(\(\d+\))?[:\\]", "", nm)   # S35 sec 24: modular case keeps its recorders in RECORDERS
         d = int(a.get("dim", "1"))
         names += [nm] if d == 1 else [f"{nm}[{k + 1}]" for k in range(d)]
     cols, t = [], None
