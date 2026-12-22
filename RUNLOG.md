@@ -22132,3 +22132,25 @@ Owner: work the remaining gaps in parallel on the free slots, commit and push af
   Both remote relays sit on zone-bus proxies (S34 sec 38: remote relays need lower bus thresholds than the plant's own reading).
 - jobs_s35s (stagec_s35s.txt): Y6 both, Y7 Segovia only, Y8 Malaga only; SS scores into logs_s35/s35s_* + overlays.
 Signed: claude-mac.
+
+### 7. Import peak gap: the loss arrives late; zone stage-1 bracket (2026-12-22 20:40 PC, agent: claude-mac)
+(sec 6 was written at 20:30 PC, not 18:55.)
+- power_balance.py fixed for builds with patch_psslim (SyncUnitDyn has a leading RT_n argument now; it crashed on every new build).
+- v58mY1k3ec vs report, swing-equation deficit (import + inertia) and loss, MW:
+  | r | report D_est | Fig 3-7a | Y1 D_est | Y1 RES lost | Y1 impFR | report impFR |
+  | 78.0 | 1853 | 1652 | 1285 | 1345 | 1115 | 1350 |
+  | 78.5 | 2645 | 1865 | 1791 | 1577 | 1450 | 2491 |
+  | 79.0 | 3769 | 2845 | 1986 | 2172 | 1844 | 3206 |
+  | 79.3 | 4178 | 3679 | 2275 | 2365 | 1985 | 3407 |
+  The model's France share of its deficit is right (impFR ~85-90 % of it, as the report's). The import is short because the deficit is:
+  (a) the model's RES loss lags Fig 3-7a by 0.3-1.3 GW over r 78.5-79.5 (report ramps from r 78.8; the model's zones trip in one burst
+  at r 79.75); (b) the report's D_est is ~0.8-0.9 GW above its own Fig 3-7a at r 78.5-79.0 (not explained by the report's tally;
+  the report derives D_est with an inertia estimate, so part of it may be estimation error). Lever for (a) only.
+- Zone VMF rise over r 76.1 on Y1 (scratch tool zone_dv.py): BAD / CAC / PTS +21..25 kV from r 78.5, WAN / SCE +17..19, the rest
+  < +11. Stage 1 of the aggregates is off (agg1 dV 200 kV). Bracket on Y1 with stage 1 ABOVE stage 2's level (dV1 >= 36 kV, so
+  dormant before r 76 by construction), small share, short delay [fit]: T1 40:0.20:0.5, T2 42:0.20:0.5, T3 38:0.20:0.8,
+  T4 40:0.30:0.5 (stagec_s35t.txt).
+- Queue mistakes (all cost nothing): jobs_s35t had broken spec lines (zsh does not split `set -- $x`); make_stagec --only with a name
+  not in the spec exits 0 without a build (worth a guard). jobs_s35t2: T2b / T3b running; T1b / T4b refused at solver start: the
+  PSCAD licence allows 7 solvers, the queue has 9 slots. T1c / T4c (jobs_s35t3) wait for Y6-Y8 to end.
+Signed: claude-mac.

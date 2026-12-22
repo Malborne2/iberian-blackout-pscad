@@ -1,0 +1,6 @@
+# S35 sec 7 (claude-mac): zone stage-1 bracket on the Y1 set-up (stage C on the v58kg r 76 snapshot)
+T1 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35t.txt --only v58mT1k3e
+T2 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35t.txt --only v58mT2k3e
+T3 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35t.txt --only v58mT3k3e
+T4 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35t.txt --only v58mT4k3e
+ST | 0 | ok:T1,ok:T2,ok:T3,ok:T4 | R="v58mY1k3ec v58mT1k3ec v58mT2k3ec v58mT3k3ec v58mT4k3ec"; for t in trip_times curve_score dip_min zone_loss; do python iberia_eq/pscad/$t.py $R > iberia_eq/pscad/logs_s35/s35t_$t.txt 2>&1; done; python iberia_eq/pscad/power_balance.py $R --at 77 78 78.5 79 79.3 79.5 > iberia_eq/pscad/logs_s35/s35t_power_balance.txt 2>&1; for r in T1 T2 T3 T4; do python iberia_eq/pscad/report_overlay.py v58m${r}k3ec --tw 1 --xlim 50 86 --zoom 70 --prefix v58kgb,v58kb1; done

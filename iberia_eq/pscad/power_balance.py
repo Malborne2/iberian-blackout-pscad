@@ -61,7 +61,8 @@ for run in A.runs:
         if x not in uord: uord.append(x)
     ucall = []
     for d, args in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fs, flags=re.S):
-        v = [x.strip() for x in args.split(",")]; o = 0 if d == "SyncUnit" else 1; ucall.append((d, float(v[o]), float(v[o + 5])))
+        v = [x.strip() for x in args.split(",")]; o = (0 if d == "SyncUnit" else 1) + (1 if re.match(r"[A-Za-z]", v[0]) else 0)  # S35 sec 7: leading RT_n arg (patch_psslim)
+        ucall.append((d, float(v[o]), float(v[o + 5])))
     assert len(uord) == len(ucall)
     rord = []
     for x in re.findall(r'Path="Main.0..(RES_Plant.\d+.):', mp):
