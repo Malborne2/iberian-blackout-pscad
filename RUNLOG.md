@@ -22238,3 +22238,16 @@ Signed: claude-mac.
 - Solver plan (licence 7, queue 9 slots): now K66 K67 T1c T4c M0 P5 = 6; ~22:05 K K P5a P5b = 4; ~23:00-00:45 G66f G67f (+ P5a/b
   until ~22:50); from ~00:45 D / E / F x 2 = 6. Never above 7.
 Signed: claude-mac.
+
+### 13. Disk clean-up of old runs (2026-12-22 22:10 PC, agent: claude-mac)
+Owner: keep only the v58 and the old-best (v56) chains and everything they depend on; keep the figures and data of one run from
+before the overshoot fix; delete the rest (results already in this log). Approved by the owner in chat ("Yes, delete them").
+- Archived first (commit 73742f6): v38gk3ec (best before the transformer-core fix, S34 sec 194-195) -> iberia_eq/pscad/archive/
+  v38gk3ec_pre_core/ (overlays, 106-channel 1 ms CSV, README), full record data/records/v38gk3ec.npz, build files
+  data/pscad_work/v38gk3e/. On the PC only v38gk3e/v2.gf81_x86 (5 files) stays: bench_twin (best_twin) reads it.
+- Deleted (lists: C:\PSCAD_work\claude-mac\final_del_{cases,runs,macruns}.txt): 308 case folders (6.7 GB) and 374 records
+  (45 GB) in C:\PSCAD_work\claude-main (v25-v65 except the kept chains, all v38g*, v49/v52/v56 side variants), 13 old claude-mac
+  records (3.5 GB). Free space 28 -> 82 GB.
+- Kept: v49 + v49a -> v56k/kb1 -> v56kg/kgb -> v56zBVk3e(c); v52 + v52a -> v58k/kb1 -> v58kg/kgb -> all v58m*; v66*/v67*
+  (running), v6j CE cases, repo clones. Checked present after the delete; queue unaffected (P5a / P5b started 22:05).
+Signed: claude-mac.
