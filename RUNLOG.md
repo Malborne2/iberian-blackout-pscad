@@ -22440,3 +22440,13 @@ Scores in sec 26. No mid-run setting change. Open: r 56-65 dip / CEW swing (sec 
 Next (owner): restart the v67 chain from r 0 (v52a snapshot, stage B1) with the CE fix chosen from probes E1-E4, through B2 and
 stage C with the v67Y6k3e settings. Chain v67 now declares SyncUnit.H and SyncUnit.PSSK.
 Signed: claude-mac.
+
+### 28. v67 chains from r 0 with the CE fix (2026-12-23 02:20 PC, agent: claude-mac)
+Owner: "start the new r 0 simulations as we agreed to tune and calibrate v67 and fix the problem after 55" (free slots).
+- make_stagec.py: new key ce=Hcew:Hcee:PSSKcew (CEW = SyncUnit P0 -795, CEE = P0 0; v67 now 4:30:0). From b1 it acts from r 0.
+- ce_probes/stagec_s35ce.txt = the v67k B1 line + ce; ce_probes/jobs_ce2.txt, per chain: K (B1 from v52a) -> G (B2, Granada scheduled
+  and relays parked exactly as v67kg) -> F (stage C: v67Y6k3e settings, relay levels shifted to the chain's own B2 path by
+  shift_levels --zones, as F67 did) -> SC summary (curve / trips / dips / zone loss, r 55-70 score, overlays).
+  C1 ce=4:30:10 (CEW PSSK 10); C2 4:30:30; C3 12:22:0 (CE KE 1,700 GWs kept); C4 12:22:10.
+- The v58-based probes E1 / E2 keep running (screening only); E3 / E4 (v58 base) are now refused by ref_check against the new best.
+Signed: claude-mac.
