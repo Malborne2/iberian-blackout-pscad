@@ -22280,3 +22280,13 @@ Signed: claude-mac.
   stays the owner's: **9 slots**, CPUs 2,4,6,0,8,10,12,14,16. Open tool fix: stagger slot starts in queue_runner (>= 45 s apart)
   so launches never race; needs a queue_runner restart (owner decision).
 Signed: claude-mac.
+
+### 16. Queue start stagger (2026-12-22 22:40 PC, agent: claude-mac)
+- Owner: stagger the starts, but shorter than the proposed 45 s. queue_runner.py `--stagger` (default 15 s): a slot job starts
+  only if no slot job of any queue started in the last 15 s (newest line of the shared STARTS file). Launches 1 s apart raced
+  for a port (sec 15); the window is a few seconds, so 15 s covers it with margin. Ignored by non-slot (scoring) jobs.
+- Watcher restarted by me (old PID 12820; new desk job queue_watch2 with `--slots 9 --stagger 15`, output appended to
+  logs_s34/queue_watch_stdout.log). It adopted the running jobs (mit1b P5a/P5b, mit2 M1/Q1/Q2, jobs_s35r K66/K67 as earlier-runner
+  jobs) and re-skipped every old dependent job; no old job started. jobs_s35r2 (G / D / E / F, SR) and SM1b / SM2 wait as before.
+  The old start job (which re-copied jobs_s35r.txt) is retired so a later restart cannot requeue that file.
+Signed: claude-mac.

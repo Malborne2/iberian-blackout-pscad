@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 ap = argparse.ArgumentParser(); ap.add_argument("jobs", nargs="?"); ap.add_argument("--watch")
 ap.add_argument("--slots", type=int, default=7)
 ap.add_argument("--cpus", default="0,2,4,6,8,10,12")   # one logical CPU per physical core (SMT siblings adjacent), fast first
+ap.add_argument("--stagger", type=float, default=15.0, help="S35 sec 16: min s between PSCAD starts machine-wide (launches 1 s apart race for a port: ConnectionRefused 10061)")
 ap.add_argument("--dry", action="store_true"); A = ap.parse_args()
 if not (A.jobs or A.watch): sys.exit("give a jobs file or --watch <folder>")
 cpus = A.cpus.split(",")
@@ -107,6 +108,9 @@ STARTS = os.environ.get("PSCAD_QUEUE_STARTS") or (os.path.join(r"C:\PSCAD_work",
                                                   else os.path.join(os.environ.get("PSCAD_WORK", ROOT), "queue_starts.txt"))
 
 
+def last_start():                                       # S35 sec 16: newest slot start of any queue (STARTS file)
+    try: return max((float(x.split()[0]) for x in open(STARTS) if x.strip()), default=0.0)
+    except OSError: return 0.0
 def young_all():
     try: return sum(1 for x in open(STARTS) if time.time() - float(x.split()[0]) < 180)
     except Exception: return 0
@@ -200,6 +204,7 @@ while True:
             cpu = next((c for c in cpus if c not in hold and c not in used), None)
             if cpu is None: continue
             if v2exe() + young_all() >= A.slots: continue       # re-check just before the start (other queues)
+            if time.time() - last_start() < A.stagger: continue   # S35 sec 16: one PSCAD launch at a time (any queue)
             busy[cpu] = j["key"]; j["cpu"] = cpu; free -= 1; cmd = j["cmd"].replace("{cpu}", cpu)
             open(STARTS, "a").write(f"{time.time():.0f} {j['key']} {cpu}\n")
         else:
