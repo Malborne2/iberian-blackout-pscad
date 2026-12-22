@@ -1,0 +1,1656 @@
+{
+ "comps": [
+  {
+   "id": "1785403312",
+   "defn": "master:pi_section",
+   "name": "L0",
+   "ports": {
+    "N1:Dim": "B_ARA",
+    "N2:Dim": "B_CAT_S",
+    "G": "n91960"
+   }
+  },
+  {
+   "id": "1624150355",
+   "defn": "master:pi_section",
+   "name": "L1",
+   "ports": {
+    "N1:Dim": "B_ARA",
+    "N2:Dim": "B_MAD",
+    "G": "n55614"
+   }
+  },
+  {
+   "id": "1108580374",
+   "defn": "master:pi_section",
+   "name": "L2",
+   "ports": {
+    "N1:Dim": "B_ARA",
+    "N2:Dim": "B_N",
+    "G": "n19254"
+   }
+  },
+  {
+   "id": "112613761",
+   "defn": "master:pi_section",
+   "name": "L3",
+   "ports": {
+    "N1:Dim": "B_ARA",
+    "N2:Dim": "B_VAL",
+    "G": "n71680"
+   }
+  },
+  {
+   "id": "570996505",
+   "defn": "master:pi_section",
+   "name": "L4",
+   "ports": {
+    "N1:Dim": "B_BAD",
+    "N2:Dim": "B_CAC",
+    "G": "n65862"
+   }
+  },
+  {
+   "id": "1540890103",
+   "defn": "master:pi_section",
+   "name": "L5",
+   "ports": {
+    "N1:Dim": "B_BAD",
+    "N2:Dim": "B_PT_S",
+    "G": "n83905"
+   }
+  },
+  {
+   "id": "500777928",
+   "defn": "master:pi_section",
+   "name": "L6",
+   "ports": {
+    "N1:Dim": "B_BAD",
+    "N2:Dim": "B_WAN",
+    "G": "n35758"
+   }
+  },
+  {
+   "id": "1652797366",
+   "defn": "master:pi_section",
+   "name": "L7",
+   "ports": {
+    "N1:Dim": "B_CAC",
+    "N2:Dim": "B_CYL",
+    "G": "n78383"
+   }
+  },
+  {
+   "id": "1523347681",
+   "defn": "master:pi_section",
+   "name": "L8",
+   "ports": {
+    "N1:Dim": "B_CAC",
+    "N2:Dim": "B_MAD",
+    "G": "n96426"
+   }
+  },
+  {
+   "id": "1097885203",
+   "defn": "master:pi_section",
+   "name": "L9",
+   "ports": {
+    "N1:Dim": "B_CAC",
+    "N2:Dim": "B_PT_N",
+    "G": "n69019"
+   }
+  },
+  {
+   "id": "697931257",
+   "defn": "master:pi_section",
+   "name": "L10",
+   "ports": {
+    "N1:Dim": "B_CAC",
+    "N2:Dim": "B_SCE",
+    "G": "n27896"
+   }
+  },
+  {
+   "id": "1662489490",
+   "defn": "master:pi_section",
+   "name": "L11",
+   "ports": {
+    "N1:Dim": "B_CAT",
+    "N2:Dim": "B_FR",
+    "G": "n43707"
+   }
+  },
+  {
+   "id": "919737384",
+   "defn": "master:pi_section",
+   "name": "L_CCS",
+   "ports": {
+    "N1:Dim": "B_CAT",
+    "N2:Dim": "B_CAT_S",
+    "G": "n91281"
+   }
+  },
+  {
+   "id": "957549177",
+   "defn": "master:pi_section",
+   "name": "L13",
+   "ports": {
+    "N1:Dim": "B_CYL",
+    "N2:Dim": "B_MAD",
+    "G": "n60692"
+   }
+  },
+  {
+   "id": "1842079223",
+   "defn": "master:pi_section",
+   "name": "L14",
+   "ports": {
+    "N1:Dim": "B_CYL",
+    "N2:Dim": "B_N",
+    "G": "n42649"
+   }
+  },
+  {
+   "id": "511035726",
+   "defn": "master:pi_section",
+   "name": "L15",
+   "ports": {
+    "N1:Dim": "B_CYL",
+    "N2:Dim": "B_NW",
+    "G": "n24606"
+   }
+  },
+  {
+   "id": "319561314",
+   "defn": "master:pi_section",
+   "name": "L16",
+   "ports": {
+    "N1:Dim": "B_CYL",
+    "N2:Dim": "B_PT_N",
+    "G": "n7347"
+   }
+  },
+  {
+   "id": "994518044",
+   "defn": "master:pi_section",
+   "name": "L17",
+   "ports": {
+    "N1:Dim": "B_FR",
+    "N2:Dim": "B_N",
+    "G": "n85893"
+   }
+  },
+  {
+   "id": "1622268071",
+   "defn": "master:pi_section",
+   "name": "L18",
+   "ports": {
+    "N1:Dim": "B_GRA",
+    "N2:Dim": "B_SCE",
+    "G": "n58945"
+   }
+  },
+  {
+   "id": "314469927",
+   "defn": "master:pi_section",
+   "name": "L19",
+   "ports": {
+    "N1:Dim": "B_GRA",
+    "N2:Dim": "B_GRA_TS",
+    "G": "n12991"
+   }
+  },
+  {
+   "id": "1407671951",
+   "defn": "master:pi_section",
+   "name": "L20",
+   "ports": {
+    "N1:Dim": "B_GRA",
+    "N2:Dim": "B_WAN",
+    "G": "n60565"
+   }
+  },
+  {
+   "id": "774767710",
+   "defn": "master:pi_section",
+   "name": "L21",
+   "ports": {
+    "N1:Dim": "B_MAD",
+    "N2:Dim": "B_VAL",
+    "G": "n39744"
+   }
+  },
+  {
+   "id": "1193193919",
+   "defn": "master:pi_section",
+   "name": "L22",
+   "ports": {
+    "N1:Dim": "B_N",
+    "N2:Dim": "B_NW",
+    "G": "n53169"
+   }
+  },
+  {
+   "id": "1599709920",
+   "defn": "master:pi_section",
+   "name": "L23",
+   "ports": {
+    "N1:Dim": "B_NW",
+    "N2:Dim": "B_PT_N",
+    "G": "n88150"
+   }
+  },
+  {
+   "id": "591046086",
+   "defn": "master:pi_section",
+   "name": "L24",
+   "ports": {
+    "N1:Dim": "B_PT_S",
+    "N2:Dim": "B_WAN",
+    "G": "n67301"
+   }
+  },
+  {
+   "id": "1515711700",
+   "defn": "master:pi_section",
+   "name": "L25",
+   "ports": {
+    "N1:Dim": "B_SCE",
+    "N2:Dim": "B_WAN",
+    "G": "n27470"
+   }
+  },
+  {
+   "id": "1077870933",
+   "defn": "master:pi_section",
+   "name": "L26",
+   "ports": {
+    "N1:Dim": "B_SE",
+    "N2:Dim": "B_VAL",
+    "G": "n42749"
+   }
+  },
+  {
+   "id": "979909287",
+   "defn": "master:pi_section",
+   "name": "L27",
+   "ports": {
+    "N1:Dim": "B_CAC",
+    "N2:Dim": "B_PT_S",
+    "G": "n12849"
+   }
+  },
+  {
+   "id": "590108629",
+   "defn": "master:pi_section",
+   "name": "L28",
+   "ports": {
+    "N1:Dim": "B_WAN",
+    "N2:Dim": "B_MA_B",
+    "G": "n6700"
+   }
+  },
+  {
+   "id": "600783966",
+   "defn": "master:breaker3",
+   "name": "BRKMA",
+   "ports": {
+    "B1": "B_MA_B",
+    "N1": "B_MA_B",
+    "B2": "MA_TIE",
+    "N2": "MA_TIE"
+   }
+  },
+  {
+   "id": "1370787121",
+   "defn": "master:pi_section",
+   "name": "L29",
+   "ports": {
+    "N1:Dim": "MA_TIE",
+    "N2:Dim": "B_MA",
+    "G": "n22746"
+   }
+  },
+  {
+   "id": "1710641021",
+   "defn": "master:pi_section",
+   "name": "L30",
+   "ports": {
+    "N1:Dim": "B_PT_N",
+    "N2:Dim": "B_PT_S",
+    "G": "n768"
+   }
+  },
+  {
+   "id": "1525981701",
+   "defn": "master:pi_section",
+   "name": "L31",
+   "ports": {
+    "N1:Dim": "B_BAD",
+    "N2:Dim": "B_BAD_TS",
+    "G": "n39110"
+   }
+  },
+  {
+   "id": "1012039505",
+   "defn": "master:pi_section",
+   "name": "L32",
+   "ports": {
+    "N1:Dim": "B_WAN",
+    "N2:Dim": "B_WAN_TS",
+    "G": "n88657"
+   }
+  },
+  {
+   "id": "235891199",
+   "defn": "master:xfmr-3p2w",
+   "name": "T32",
+   "ports": {
+    "G1": "n3188",
+    "G2": "n25390",
+    "N1": "B_CYL",
+    "N2": "B_PS_CYL"
+   }
+  },
+  {
+   "id": "1523661806",
+   "defn": "master:xfmr-3p2w",
+   "name": "T32",
+   "ports": {
+    "G1": "n49464",
+    "G2": "n5068",
+    "N1": "B_ARA",
+    "N2": "B_PS_ARA"
+   }
+  },
+  {
+   "id": "1748610118",
+   "defn": "master:xfmr-3p2w",
+   "name": "T32",
+   "ports": {
+    "G1": "n50641",
+    "G2": "n75980",
+    "N1": "B_PT_N",
+    "N2": "B_PS_PT"
+   }
+  },
+  {
+   "id": "1953677845",
+   "defn": "master:xfmr-3p2w",
+   "name": "T32",
+   "ports": {
+    "G1": "n85952",
+    "G2": "n17782",
+    "N1": "B_MA",
+    "N2": "B_Morocco_term"
+   }
+  },
+  {
+   "id": "164073256",
+   "defn": "v2:SyncUnit",
+   "name": "1111.1",
+   "ports": {
+    "T": "B_CAC"
+   }
+  },
+  {
+   "id": "1230777641",
+   "defn": "v2:SyncUnit",
+   "name": "1222.2",
+   "ports": {
+    "T": "B_CAT_S"
+   }
+  },
+  {
+   "id": "1683787889",
+   "defn": "v2:SyncUnit",
+   "name": "2144.4",
+   "ports": {
+    "T": "B_CAT_S"
+   }
+  },
+  {
+   "id": "1251183622",
+   "defn": "v2:SyncUnit",
+   "name": "1611.1",
+   "ports": {
+    "T": "B_NW"
+   }
+  },
+  {
+   "id": "899771137",
+   "defn": "v2:SyncUnit",
+   "name": "1222.2",
+   "ports": {
+    "T": "B_CYL"
+   }
+  },
+  {
+   "id": "1841013670",
+   "defn": "v2:SyncUnit",
+   "name": "844.4",
+   "ports": {
+    "T": "B_GRA"
+   }
+  },
+  {
+   "id": "337532650",
+   "defn": "v2:SyncUnit",
+   "name": "911.1",
+   "ports": {
+    "T": "B_VAL"
+   }
+  },
+  {
+   "id": "1196771742",
+   "defn": "v2:SyncUnit",
+   "name": "1666.7",
+   "ports": {
+    "T": "B_PT_N"
+   }
+  },
+  {
+   "id": "977680753",
+   "defn": "v2:SyncUnit",
+   "name": "5556.0",
+   "ports": {
+    "T": "B_Morocco_term"
+   }
+  },
+  {
+   "id": "230177243",
+   "defn": "v2:SyncUnit",
+   "name": "1688.9",
+   "ports": {
+    "T": "B_NW"
+   }
+  },
+  {
+   "id": "1639740091",
+   "defn": "v2:SyncUnit",
+   "name": "844.4",
+   "ports": {
+    "T": "B_N"
+   }
+  },
+  {
+   "id": "1317753996",
+   "defn": "v2:SyncUnit",
+   "name": "844.4",
+   "ports": {
+    "T": "B_CYL"
+   }
+  },
+  {
+   "id": "938422046",
+   "defn": "v2:SyncUnit",
+   "name": "1150.0",
+   "ports": {
+    "T": "B_SCE"
+   }
+  },
+  {
+   "id": "1193863677",
+   "defn": "v2:SyncUnit",
+   "name": "690.0",
+   "ports": {
+    "T": "B_BAD"
+   }
+  },
+  {
+   "id": "1634313502",
+   "defn": "v2:SyncUnit",
+   "name": "460.0",
+   "ports": {
+    "T": "B_WAN"
+   }
+  },
+  {
+   "id": "131671399",
+   "defn": "v2:SyncUnit",
+   "name": "594.4",
+   "ports": {
+    "T": "B_VAL"
+   }
+  },
+  {
+   "id": "1996725169",
+   "defn": "v2:SyncUnit",
+   "name": "594.4",
+   "ports": {
+    "T": "n53291"
+   }
+  },
+  {
+   "id": "243607157",
+   "defn": "master:breaker3",
+   "name": "BRKM1",
+   "ports": {
+    "B1": "B_PS_CYL",
+    "N1": "B_PS_CYL",
+    "B2": "P_M1",
+    "N2": "P_M1"
+   }
+  },
+  {
+   "id": "1776214219",
+   "defn": "v2:PumpUnit",
+   "name": "1215.5",
+   "ports": {
+    "T": "P_M1"
+   }
+  },
+  {
+   "id": "1120595138",
+   "defn": "master:breaker3",
+   "name": "BRKM2",
+   "ports": {
+    "B1": "B_PS_ARA",
+    "N1": "B_PS_ARA",
+    "B2": "P_M2",
+    "N2": "P_M2"
+   }
+  },
+  {
+   "id": "102023803",
+   "defn": "v2:PumpUnit",
+   "name": "1178.4",
+   "ports": {
+    "T": "P_M2"
+   }
+  },
+  {
+   "id": "632685158",
+   "defn": "master:breaker3",
+   "name": "BRKM3",
+   "ports": {
+    "B1": "B_PS_PT",
+    "N1": "B_PS_PT",
+    "B2": "P_M3",
+    "N2": "P_M3"
+   }
+  },
+  {
+   "id": "385714213",
+   "defn": "v2:PumpUnit",
+   "name": "441.5",
+   "ports": {
+    "T": "P_M3"
+   }
+  },
+  {
+   "id": "1452575361",
+   "defn": "master:breaker3",
+   "name": "BRKM4",
+   "ports": {
+    "B1": "B_PS_PT",
+    "N1": "B_PS_PT",
+    "B2": "P_M4",
+    "N2": "P_M4"
+   }
+  },
+  {
+   "id": "178557034",
+   "defn": "v2:PumpUnit",
+   "name": "521.4",
+   "ports": {
+    "T": "P_M4"
+   }
+  },
+  {
+   "id": "323927341",
+   "defn": "master:breaker3",
+   "name": "BRKM5",
+   "ports": {
+    "B1": "B_PS_PT",
+    "N1": "B_PS_PT",
+    "B2": "P_M5",
+    "N2": "P_M5"
+   }
+  },
+  {
+   "id": "809942822",
+   "defn": "v2:PumpUnit",
+   "name": "507.5",
+   "ports": {
+    "T": "P_M5"
+   }
+  },
+  {
+   "id": "172687907",
+   "defn": "master:breaker3",
+   "name": "BRKM6",
+   "ports": {
+    "B1": "B_PS_PT",
+    "N1": "B_PS_PT",
+    "B2": "P_M6",
+    "N2": "P_M6"
+   }
+  },
+  {
+   "id": "122538476",
+   "defn": "v2:PumpUnit",
+   "name": "544.6",
+   "ports": {
+    "T": "P_M6"
+   }
+  },
+  {
+   "id": "212754561",
+   "defn": "master:breaker3",
+   "name": "BRKM7",
+   "ports": {
+    "B1": "B_PS_PT",
+    "N1": "B_PS_PT",
+    "B2": "P_M7",
+    "N2": "P_M7"
+   }
+  },
+  {
+   "id": "597538409",
+   "defn": "v2:PumpUnit",
+   "name": "416.0",
+   "ports": {
+    "T": "P_M7"
+   }
+  },
+  {
+   "id": "1017933737",
+   "defn": "master:source1",
+   "name": "Source",
+   "ports": {
+    "A": "RAILP",
+    "N": "RAILN"
+   }
+  },
+  {
+   "id": "1938471732",
+   "defn": "v2:RES_Plant",
+   "name": "394.44",
+   "ports": {
+    "AC": "B_GRA_TS",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1683243096",
+   "defn": "v2:RES_Plant",
+   "name": "171.11",
+   "ports": {
+    "AC": "B_GRA",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "227980883",
+   "defn": "v2:RES_Plant",
+   "name": "1421.11",
+   "ports": {
+    "AC": "B_GRA",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "544146729",
+   "defn": "v2:RES_Plant",
+   "name": "646.67",
+   "ports": {
+    "AC": "B_BAD_TS",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "132997898",
+   "defn": "v2:RES_Plant",
+   "name": "161.11",
+   "ports": {
+    "AC": "B_BAD_TS2",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "970898468",
+   "defn": "v2:RES_Plant",
+   "name": "131.11",
+   "ports": {
+    "AC": "B_BAD_TS",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1203599056",
+   "defn": "v2:RES_Plant",
+   "name": "120.00",
+   "ports": {
+    "AC": "B_BAD_TS3",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1633923128",
+   "defn": "v2:RES_Plant",
+   "name": "1536.67",
+   "ports": {
+    "AC": "B_BAD",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1902556892",
+   "defn": "v2:RES_Plant",
+   "name": "611.11",
+   "ports": {
+    "AC": "B_WAN_TS",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1465689742",
+   "defn": "v2:RES_Plant",
+   "name": "170.00",
+   "ports": {
+    "AC": "B_WAN_TS",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "459769881",
+   "defn": "v2:RES_Plant",
+   "name": "1902.22",
+   "ports": {
+    "AC": "B_WAN",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "464529003",
+   "defn": "v2:RES_Plant",
+   "name": "87.22",
+   "ports": {
+    "AC": "B_CAC",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "686387528",
+   "defn": "v2:RES_Plant",
+   "name": "1541.67",
+   "ports": {
+    "AC": "B_CAC",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "228965363",
+   "defn": "v2:RES_Plant",
+   "name": "3988.89",
+   "ports": {
+    "AC": "B_SCE",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1235164919",
+   "defn": "v2:RES_Plant",
+   "name": "130.00",
+   "ports": {
+    "AC": "B_CYL",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "771219225",
+   "defn": "v2:RES_Plant",
+   "name": "998.89",
+   "ports": {
+    "AC": "B_CYL",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1475572214",
+   "defn": "v2:RES_Plant",
+   "name": "588.89",
+   "ports": {
+    "AC": "B_VAL",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "355293666",
+   "defn": "v2:RES_Plant",
+   "name": "2015.56",
+   "ports": {
+    "AC": "B_VAL",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "493416799",
+   "defn": "v2:RES_Plant",
+   "name": "1497.78",
+   "ports": {
+    "AC": "B_SE",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1466775482",
+   "defn": "v2:RES_Plant",
+   "name": "2978.89",
+   "ports": {
+    "AC": "B_PT_S",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "193556126",
+   "defn": "v2:RES_Plant",
+   "name": "1784.44",
+   "ports": {
+    "AC": "B_ARA",
+    "DCP": "RAILP",
+    "DCN": "RAILN"
+   }
+  },
+  {
+   "id": "1474596616",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_GRA",
+   "ports": {
+    "A": "B_GRA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "567192327",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_GRA",
+   "ports": {
+    "A": "B_GRA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1751007122",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_WAN",
+   "ports": {
+    "A": "B_WAN",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1718386760",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_WAN",
+   "ports": {
+    "A": "B_WAN",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1738761373",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_BAD",
+   "ports": {
+    "A": "B_BAD",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "438376343",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_BAD",
+   "ports": {
+    "A": "B_BAD",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1366307531",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CAC",
+   "ports": {
+    "A": "B_CAC",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1052273561",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CAC",
+   "ports": {
+    "A": "B_CAC",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1466583666",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_SCE",
+   "ports": {
+    "A": "B_SCE",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "222053669",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_SCE",
+   "ports": {
+    "A": "B_SCE",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1046551300",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_MAD",
+   "ports": {
+    "A": "B_MAD",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1830728834",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_MAD",
+   "ports": {
+    "A": "B_MAD",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "263202219",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CYL",
+   "ports": {
+    "A": "B_CYL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "503182204",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CYL",
+   "ports": {
+    "A": "B_CYL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "512370262",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_NW",
+   "ports": {
+    "A": "B_NW",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "948294007",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_NW",
+   "ports": {
+    "A": "B_NW",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "981530257",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_N",
+   "ports": {
+    "A": "B_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1407371721",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_N",
+   "ports": {
+    "A": "B_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1029069741",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_ARA",
+   "ports": {
+    "A": "B_ARA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "126599573",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_ARA",
+   "ports": {
+    "A": "B_ARA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "512377507",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CAT",
+   "ports": {
+    "A": "B_CAT",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1253996794",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CAT",
+   "ports": {
+    "A": "B_CAT",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "379514889",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_VAL",
+   "ports": {
+    "A": "B_VAL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "754833652",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_VAL",
+   "ports": {
+    "A": "B_VAL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1139182553",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_SE",
+   "ports": {
+    "A": "B_SE",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "345192683",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_SE",
+   "ports": {
+    "A": "B_SE",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "845424458",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_PT_N",
+   "ports": {
+    "A": "B_PT_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1344800819",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_PT_N",
+   "ports": {
+    "A": "B_PT_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1565481345",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_PT_S",
+   "ports": {
+    "A": "B_PT_S",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1758097483",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_PT_S",
+   "ports": {
+    "A": "B_PT_S",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1266946238",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_MA",
+   "ports": {
+    "A": "B_MA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "204125792",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_MA",
+   "ports": {
+    "A": "B_MA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1003363139",
+   "defn": "master:varrlc",
+   "name": "RPump_ARA",
+   "ports": {
+    "A": "B_ARA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "297515618",
+   "defn": "master:varrlc",
+   "name": "RPump_CAT",
+   "ports": {
+    "A": "B_CAT",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "329649917",
+   "defn": "master:varrlc",
+   "name": "RPump_VAL",
+   "ports": {
+    "A": "B_VAL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "103803380",
+   "defn": "master:varrlc",
+   "name": "RPump_WAN",
+   "ports": {
+    "A": "B_WAN",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1740998148",
+   "defn": "master:varrlc",
+   "name": "RPump_NW",
+   "ports": {
+    "A": "B_NW",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "763161835",
+   "defn": "master:varrlc",
+   "name": "RPump_N",
+   "ports": {
+    "A": "B_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1615343761",
+   "defn": "v2:varrlc0",
+   "name": "VHVDC_to_FR",
+   "ports": {
+    "A": "B_CAT",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1297739103",
+   "defn": "master:varrlc",
+   "name": "CSH_ARA",
+   "ports": {
+    "A": "B_ARA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1800286834",
+   "defn": "master:varrlc",
+   "name": "CSH_BAD",
+   "ports": {
+    "A": "B_BAD",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1839079394",
+   "defn": "master:varrlc",
+   "name": "CSH_CAC",
+   "ports": {
+    "A": "B_CAC",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "806355376",
+   "defn": "master:varrlc",
+   "name": "CSH_CAT",
+   "ports": {
+    "A": "B_CAT",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1476125568",
+   "defn": "master:varrlc",
+   "name": "CSH_CYL",
+   "ports": {
+    "A": "B_CYL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1160517870",
+   "defn": "master:varrlc",
+   "name": "CSH_GRA",
+   "ports": {
+    "A": "B_GRA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "180131247",
+   "defn": "master:varrlc",
+   "name": "CSH_MAD",
+   "ports": {
+    "A": "B_MAD",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1341006574",
+   "defn": "master:varrlc",
+   "name": "CSH_N",
+   "ports": {
+    "A": "B_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "878956419",
+   "defn": "master:varrlc",
+   "name": "CSH_NW",
+   "ports": {
+    "A": "B_NW",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "464929419",
+   "defn": "master:varrlc",
+   "name": "CSH_PT_N",
+   "ports": {
+    "A": "B_PT_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1882055567",
+   "defn": "master:varrlc",
+   "name": "CSH_SCE",
+   "ports": {
+    "A": "B_SCE",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1089977924",
+   "defn": "master:varrlc",
+   "name": "CSH_SE",
+   "ports": {
+    "A": "B_SE",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "636414203",
+   "defn": "master:varrlc",
+   "name": "CSH_VAL",
+   "ports": {
+    "A": "B_VAL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "857723182",
+   "defn": "master:varrlc",
+   "name": "CSH_WAN",
+   "ports": {
+    "A": "B_WAN",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "646615531",
+   "defn": "master:varrlc",
+   "name": "CSH_PT_S",
+   "ports": {
+    "A": "B_PT_S",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1407632143",
+   "defn": "master:breaker3",
+   "name": "BRKFR",
+   "ports": {
+    "B1": "B_FR",
+    "N1": "B_FR",
+    "B2": "FR_S",
+    "N2": "FR_S"
+   }
+  },
+  {
+   "id": "1205327865",
+   "defn": "master:source3",
+   "name": "Source",
+   "ports": {
+    "B": "FR_S",
+    "N": "GND",
+    "N3": "FR_S"
+   }
+  },
+  {
+   "id": "1392000001",
+   "defn": "master:pi_section",
+   "name": "L_CEW",
+   "ports": {
+    "N1:Dim": "FR_S",
+    "N2:Dim": "CEW",
+    "G": "n50966"
+   }
+  },
+  {
+   "id": "1392000004",
+   "defn": "master:pi_section",
+   "name": "L_CEE",
+   "ports": {
+    "N1:Dim": "CEW",
+    "N2:Dim": "CEE",
+    "G": "n37179"
+   }
+  },
+  {
+   "id": "1392000007",
+   "defn": "v2:SyncUnit",
+   "name": "50000.0",
+   "ports": {
+    "T": "CEW"
+   }
+  },
+  {
+   "id": "1392000009",
+   "defn": "v2:SyncUnit",
+   "name": "50000.0",
+   "ports": {
+    "T": "CEE"
+   }
+  },
+  {
+   "id": "1949406378",
+   "defn": "master:pi_section",
+   "name": "L_CSV",
+   "ports": {
+    "N1:Dim": "B_CAT_S",
+    "N2:Dim": "B_VAL",
+    "G": "n10850"
+   }
+  },
+  {
+   "id": "1499793088",
+   "defn": "master:pi_section",
+   "name": "L_ARAC",
+   "ports": {
+    "N1:Dim": "B_ARA",
+    "N2:Dim": "B_CAT",
+    "G": "n24637"
+   }
+  },
+  {
+   "id": "1189348631",
+   "defn": "master:pi_section",
+   "name": "L_CAR",
+   "ports": {
+    "N1:Dim": "B_WAN",
+    "N2:Dim": "B_CAR",
+    "G": "n408"
+   }
+  },
+  {
+   "id": "1937110552",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CAR",
+   "ports": {
+    "A": "B_CAR",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1089811642",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CAR",
+   "ports": {
+    "A": "B_CAR",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000021",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_ARA",
+   "ports": {
+    "A": "B_ARA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000043",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_BAD",
+   "ports": {
+    "A": "B_BAD",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000065",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_CAC",
+   "ports": {
+    "A": "B_CAC",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000087",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_CAT",
+   "ports": {
+    "A": "B_CAT",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000109",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_CYL",
+   "ports": {
+    "A": "B_CYL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000131",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_GRA",
+   "ports": {
+    "A": "B_GRA",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000153",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_MAD",
+   "ports": {
+    "A": "B_MAD",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000175",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_N",
+   "ports": {
+    "A": "B_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000197",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_PT_N",
+   "ports": {
+    "A": "B_PT_N",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000219",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_PT_S",
+   "ports": {
+    "A": "B_PT_S",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000241",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_SCE",
+   "ports": {
+    "A": "B_SCE",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1530000263",
+   "defn": "v2:varrlc0",
+   "name": "VDSO_VAL",
+   "ports": {
+    "A": "B_VAL",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1580000007",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CATs",
+   "ports": {
+    "A": "B_CAT_S",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1580000016",
+   "defn": "v2:varrlc0",
+   "name": "VLoad_CATs",
+   "ports": {
+    "A": "B_CAT_S",
+    "B": "GND"
+   }
+  },
+  {
+   "id": "1007737176",
+   "defn": "master:pi_section",
+   "name": "L19T",
+   "ports": {
+    "N1:Dim": "B_GRA_TS",
+    "N2:Dim": "B_SE",
+    "G": "n84319"
+   }
+  },
+  {
+   "id": "1400000002",
+   "defn": "master:pi_section",
+   "name": "L31b",
+   "ports": {
+    "N1:Dim": "B_BAD",
+    "N2:Dim": "B_BAD_TS2",
+    "G": "n99246"
+   }
+  },
+  {
+   "id": "1400000006",
+   "defn": "master:pi_section",
+   "name": "L31c",
+   "ports": {
+    "N1:Dim": "B_BAD",
+    "N2:Dim": "B_BAD_TS3",
+    "G": "n49710"
+   }
+  },
+  {
+   "id": "1720000003",
+   "defn": "master:breaker3",
+   "name": "BRKE3",
+   "ports": {}
+  }
+ ],
+ "buses": [
+  "B_ARA",
+  "B_BAD",
+  "B_CAC",
+  "B_CAT",
+  "B_CYL",
+  "B_FR",
+  "B_GRA",
+  "B_MAD",
+  "B_N",
+  "B_NW",
+  "B_PT_S",
+  "B_SCE",
+  "B_SE",
+  "B_WAN",
+  "B_MA_B",
+  "B_PT_N",
+  "B_MA",
+  "B_VAL",
+  "B_Morocco_term",
+  "B_PS_CYL",
+  "B_PS_ARA",
+  "B_PS_PT",
+  "B_BAD_TS",
+  "B_WAN_TS"
+ ]
+}

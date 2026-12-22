@@ -22306,3 +22306,40 @@ Signed: claude-mac.
   young_all() raise inside its try and return 0 every time: the cross-queue "young starts" check had been off. Fixed too.
 - The queue still allows 9 slots (owner setting); --slots 7 would stop an 8th start (owner decision).
 Signed: claude-mac.
+
+### 18. Scheduled events still in the case; mitigation batch 2 result (2026-12-22 23:00 PC, agent: claude-mac)
+- Owner asked whether every trip is emergent. Audit of every timed comparator in the built v58 case (Main.f EMTDC_X2COMP on TR):
+  parked at t 1000 (never act): old RES driver steps EN0-6 / ES0-3, old forced France-tie opening BRKFRt. Active: unnamed Table 3-1
+  losses UN0-35 (r 77.5-81.5; `unlate`), **PT distributed-generation loss 1,073 MW at r 81.000** (patch_ptdg, [FR] Table 3-1 ev 25)
+  and **HVDC France block at r 83.960** (build_v2, event 51). With Granada r 57.22, rforce 4a r 76.443 and the CCGT r 80.1, these are
+  the scheduled events of the provisional best. The last two were missing from my sec 9 audit (stage_diff compares stages, so
+  timers built into the base never show). All named relays, zone aggregates and the France AC tie are emergent.
+- Mitigation batches 1b / 2 (logs mitigation/logs/mit1b_*, mit2_*; figs mit2_cmp.png + overlays): P5a (named relays >= 1.10 pu)
+  prevents like P5; P5b (zone stages only) collapses like M0; M1 (M0 + Y6 Segovia / Malaga refit) collapses (trips 0.09 s mean);
+  **Q1 (only Badajoz 4a at 1.10 pu) prevents**; Q2 (4a + 4b) the same. Q1 / Q2 show Segovia, Cuenca, 4b trips at r 84.2-84.4:
+  caused by the scheduled HVDC block at r 83.96 (MHV 1 -> 0; every zone V steps up ~7 kV), not by creep (V flat r 77-83.5).
+  M0-Q2 also kept the PT DG step at r 81: they break PLAN C6 for those two events -> batch 3.
+- New make_stagec keys hvb=r / ptdg=r (master:compare X, 99999 = off); snap_gate: comparator X is LIVE after a restore (a literal
+  in Main.f, not in the snapshot); run_v2: when no solver output appears, every PSCAD message and the prj.run() exception are
+  logged (8th-solver diagnosis).
+Signed: claude-mac.
+
+### 19. Readable single-line PSCAD model: started (2026-12-22 23:10 PC, agent: claude-mac)
+- Owner: rebuild the network as a human-readable PSCAD model (single-line diagram look of the original 39-bus PSCAD case,
+  subsystems, controls grouped where they belong), based on the best run. Snapshot compatibility not required (own run from r 0).
+- iberia_eq/pscad/sld/: netlist.py (electrical netlist of a built case: every port -> bus / node, from the case and master.pslx
+  port geometry), best_v58mY1k3e_netlist.json, layout.py (geographic busbar placement), preview.py, main_layout_preview.png.
+  Pattern: PSCAD's CIGRE HVDC benchmark (Main page + module subsystems, radiolinks for cross-page signals).
+- Owner on the preview: locations good; reduce crossings and clutter in the wiring.
+Signed: claude-mac.
+
+### 20. Chain stages G66f / G67f started late; B1 check; batch 3 gate fixes (2026-12-22 23:20 PC, agent: claude-mac)
+- v66kb1 / v67kb1 ended 23:02-23:03, G66f / G67f did not start: their deps named jobs_s35r:K66 / K67, but jobs_s35r left queue.d at
+  21:28 and the watcher restarted at 22:34, so the deps could never resolve (my error). Requeued as jobs_s35r3 (G deps none):
+  G66f / G67f started 23:17; D / E / F follow (~01:00), SR scoring after.
+- B1 pre-event state at r 53-55 (PSS limit from r 0): v67kb1 vs v58kb1 CAR 420.46 / 420.48, MAD 416.67 / 416.86, PT_S 414.39 /
+  414.66 kV, France -692 / -702 MW, f 49.98 / 49.97 Hz, f oscillation 6.99 / 7.00 mHz; v66kb1 vs v56kb1 within 0.1 kV, 2 MW. Same
+  operating point as the parents: the PSS limit from r 0 does not disturb B1. Whether v67 beats v58 is decided at stage C (F67).
+- Batch 3 failures: verify_case matched hvb / ptdg on the old X (selector key itself set; fixed: match the new value); ref_check
+  refused compare.X (now declared for chain v58m in best_chain.json); queue retries reused the changed case (folders deleted).
+Signed: claude-mac.

@@ -25,6 +25,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   trip=P0/Ptrip,..@r[;..@r]  scheduled turbine trip (SyncUnit Ttrip = 12 + r, Ptrip) of the units with these P0 (sec 112)
   xl=NAME:scale,..  scale R / L of named pi sections (sec 112: L11 = CAT-FR, L_CEW = CE source line)
   v3z=ZONE:kV:s,..  per-zone stage-3 threshold and delay (sec 204)
+  hvb=r / ptdg=r    move the built HVDC-France block (r 83.960) / PT DG loss step (r 81.000); 99999 = off (S35 sec 18)
   kpss2=60          PSS gain of the Moroccan unit (sec 224)
   psstw=P0:Tw,..    PSS washout time constant of these units (patch_psstw; sec 224)
   psslim=0.03       lower PSS limit of the Moroccan unit (patch_psslim; sec 225)
@@ -81,6 +82,8 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
             z, dk = zt.split(":"); q = PRE[ZSB[z]] + float(dk); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Vt1={(q + d1) / 400:.4f},Vt2={(q + d2) / 400:.4f},Vt3={(q + d3) / 400:.4f}")
     if "psstw" in P:                                            # S34 sec 224: PSS washout time constant [s], P0:Tw (a 10 s washout passes the frequency decline and parks the PSS on its limit)
         for zt in P["psstw"].split(","): p0, tw_ = zt.split(":"); sets.append(f"PATCH|patch_psstw.py|--p0 {float(p0):g} --tw {float(tw_):g}")
+    if "hvb" in P: sets.append(f"master:compare|X=95.960|X={12.0 + float(P['hvb']):.3f}")   # S35 sec 18: HVDC France block (build_v2 event 51, r 83.960); 99999 = off (mitigation, C6)
+    if "ptdg" in P: sets.append(f"master:compare|X=93.000|X={12.0 + float(P['ptdg']):.3f}")  # S35 sec 18: PT DG loss 1,073 MW (patch_ptdg, [FR] Table 3-1 ev 25, r 81.000); 99999 = off
     if "kpss2" in P: sets.append(f"SyncUnit|P0=4033.4|PSSK={float(P['kpss2']):g}")   # S34 sec 224: PSS gain of the Moroccan unit (key pss holds one value for all its units)
     if "psslim" in P: sets.append(f"PATCH|patch_psslim.py|--ll {float(P['psslim']):g}")   # S34 sec 225: lower PSS limit of the Moroccan unit
     if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)

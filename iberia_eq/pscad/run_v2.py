@@ -279,6 +279,10 @@ try:
             e_, w_ = check_msgs(prj)
             for e in e_: L("  error:", e)
             for w, k in w_.items(): L(f"  warning x{k}: {w}")
+            if _rerr: L("  prj.run() raised:", *_rerr)                         # S35 sec 18: solver never started (8th-solver failure): log everything
+            if not glob.glob(os.path.join(BUILD, "v2_*.out")) or os.path.getmtime(sorted(glob.glob(os.path.join(BUILD, "v2_*.out")))[0]) < t0:
+                L("  no output file written: the solver did not start; all PSCAD messages:")
+                for m in prj.messages(): L(f"   [{getattr(m, 'status', '')}] {getattr(m, 'component', '') or ''} {getattr(m, 'text', m)}"[:400])
         except Exception as x_: L("  (messages unavailable:", repr(x_), ")")
         L("EMTDC OUTPUT (tail):"); L(txt[-3000:])
         try: copy_outputs(); L("outputs of the failed run copied to", OUTD)       # S31 sec 28 (before: by hand)

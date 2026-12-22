@@ -56,6 +56,7 @@ def check(fold, sets, pscx=None):
         base = base_values(pscx, d, match) if pscx else []
         for k, v in KV.items():
             if d == "master:const" and k == "Value": st = "LIVE"       # S34 sec 171: const values are compiled per step in MainDyn (ONE_ = 1.0, CT_V = 1.12)
+            elif d == "master:compare" and k == "X": st = "LIVE"     # S35 sec 18: comparator threshold is a literal in Main.f (CALL EMTDC_X2COMP(0,0,X,..)), not in the snapshot
             elif ":" in d: st = "library component, network / machine set-up data, FROZEN"
             else:
                 if d not in cache: cache[d] = classify(fold, d)

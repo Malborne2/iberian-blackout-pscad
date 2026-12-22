@@ -46,6 +46,8 @@ if a.root and not os.path.abspath(a.pscx).lower().startswith(os.path.abspath(a.r
     print(f"FAIL case {a.pscx} is not under the run root {a.root}"); bad += 1
 for st in a.sets:
     d_, m_, kv_ = st.split("|"); mk, mv = m_.split("=")
+    _kv = dict(x.split("=", 1) for x in kv_.split(","))
+    if mk in _kv: mv = _kv[mk]                                    # S35 sec 18: the selector key itself is set (hvb / ptdg): match the new value
     def _eq(x, y):                                               # S34 sec 171: library defn with prefix (master:const) and text matches (Name=CT_SH)
         try: return abs(float(x) - float(y)) < 1e-6
         except ValueError: return str(x) == str(y)

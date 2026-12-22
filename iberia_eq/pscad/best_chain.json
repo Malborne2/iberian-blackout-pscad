@@ -1314,7 +1314,7 @@
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
   },
   "v58m": {
-   "_note": "sec 225: v58's r 76 snapshot (dg 228) + Morocco fixes",
+   "_note": "sec 225: v58's r 76 snapshot (dg 228) + Morocco fixes; S35 sec 20: compare.X allowed for the mitigation keys hvb / ptdg (HVDC block, PT DG step parked; verify_case --sets still checks each change)",
    "allow": [
     "RES_Plant.Share1",
     "RES_Plant.Share2",
@@ -1334,6 +1334,7 @@
     "cmphys.SB",
     "cmphys.TD",
     "cmphys.TM",
+    "compare.X",
     "datalabel.Name",
     "divcab.BL",
     "divcab.W",
