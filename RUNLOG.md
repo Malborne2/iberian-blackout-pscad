@@ -22154,3 +22154,17 @@ Signed: claude-mac.
   not in the spec exits 0 without a build (worth a guard). jobs_s35t2: T2b / T3b running; T1b / T4b refused at solver start: the
   PSCAD licence allows 7 solvers, the queue has 9 slots. T1c / T4c (jobs_s35t3) wait for Y6-Y8 to end.
 Signed: claude-mac.
+
+### 8. Filter-capacitor gap: why patch_cftrip failed (2026-12-22 20:55 PC, agent: claude-mac)
+- Generated code, v39c (patch) vs v38: the patch calls E_VARIMPBRANCH2(IBRCH+22..24, SS, ER 1, EL 0, EC 1, Rf, 1.0, CFX) every
+  step with CFX = Cf x (1 - TRIP); v38 configures the same Rf / Cf through E_BRANCH_CFG (rtcbranch) once. Same values, same units
+  in the source, yet stage A ran +2.9..+3.7 kV (sec 108). So the difference is in the variable branch's companion model / start-up
+  (CFX is 0 in STOF until the first DSDYN pass, and the branch is "updated only when a value changes"), not in the data.
+- Next (needs PSCAD, not done yet): a 1-bus identity case (source + Rf-Cf rtcbranch vs the same as var_impedance, and var_impedance
+  with CFX initialised to Cf in #BEGIN) through the desk runner; if one variant matches to < 0.1 kV, rebuild patch_cftrip with it
+  and run a stage-A identity check, then a cold chain. Until then the ~170 Mvar artefact stays, labelled (it acts after the trips,
+  r > 76.4, mostly after r 79.75).
+- The ~3.7 GW zone step at r 82.3: stage 3 of SCE / PTS / WAN during the collapse (zone_loss r 82 -> 83); after Fig 3-7a ends
+  (r ~79.8), so the report neither supports nor rules it out; the frequency to r 83.1 matches with it (Y1 late bias +0.007 Hz).
+  Stays [fit], labelled.
+Signed: claude-mac.
