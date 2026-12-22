@@ -22378,3 +22378,28 @@ settings identical to Q3s (spec mitigation/stagec_mit3c.txt, jobs mitigation/job
 figs/mit3c_cmp.png, overlay_v58mQ5sk3ec_z.png). Brackets the boundary between 1.07675 (M2, trips at r 76.42) and 1.085 (Q3s, holds).
 Pickup is a static setting, unchanged during the run. Started 00:42:28 on cpu 6 (3 solvers live), what-if watcher rules.
 Signed: claude-mac.
+
+### 24. Modular readable case built; old snapshot incompatible; Q5s requeued; r 56-65 diagnosis (2026-12-23 01:35 PC, agent: claude-mac)
+Owner: "breaking snapshot is okay, we can do another cold settle, but design it properly and make it modular". Design in
+iberia_eq/pscad/sld/DESIGN.md.
+- Generator: sld_build.py (SLD_MODULAR=1, 50 px grid; exports panel membership) + sld_modular.py. Case v58mod: Main = SLD + DC rail +
+  9 single-instance subsystems (SCENARIO, DEFENCE, ZONE_NORTH / CENTRE / SOUTH, PORTUGAL, FRANCE_TIE, MOROCCO_TIE, RECORDERS);
+  217 crossing signals as 477 radio links (receiver stubs left, transmitters right of each page).
+- Offline checks: 1,302 data inputs and 125 parameter references keep their driver; 163 electrical nets identical; every receiver
+  has its transmitter. legacy_out.load strips RECORDERS(0): so channel names are unchanged.
+- Build (v58modb2, 2 ms): 0 errors; no position / floating / contention warnings; 16 gfortran "unary operator" notes come from the
+  x**-4.0 load terms that Main.f of v58mY1k3e already contains. NPAGES 58 (was 49); NODES 192, BRANCHES 1441, PGBS 770 and all
+  STOR counts identical.
+- v58modc (stage C from v58kgb.snp): EMTDC "Snapshot file is incompatible" (UPDATE_MAP). The storage map is ordered by page, so
+  the modular case needs a cold settle.
+- The accepted best is a chain of different builds (v52 restart -> v58k / v58kg with parked relays -> v58mY1k3e, Moroccan PSS
+  limit from r 76; stage_diff in this section's commit). A cold run of the final settings is a new run, not a replay of v58mY1k3ec.
+- Q5s (batch 3c) was stopped by run_guard at r 77.0 ("4a not tripped"): I had not added its tag to MITIGATION_RUNS.txt. Added;
+  requeued as jobs_mit3d (started 01:24).
+- Owner asked about r 56-65 (Carmona dip and slow swing). B2 run v58kgb: Granada (event 3, scheduled r 57.22) first raises every
+  bus (CAR +1.8 kV, GRA_TS +9 kV, as the report), then the France AC tie import grows -700 -> -1,190 MW in 1 s (QFR 380 -> 486
+  Mvar) and all buses dip 4-5 kV at r 58.2 (CAR 417.4 kV); the tie then swings +-100 MW with a ~3 s period to r ~65. Frequency
+  -26 -> -61 mHz at r 58. Synchronous and pump Q sums barely move. Cause: the CE / France equivalent (overshoot of the tie
+  pick-up and weak damping of the Iberia-CE swing; the gap noted in sec 20514 of S34). Granada's model plant is 394 MW vs the
+  report's 355 MW.
+Signed: claude-mac.
