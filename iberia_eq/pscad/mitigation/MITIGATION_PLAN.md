@@ -52,7 +52,9 @@ power_balance, report_overlay, fig_runs_cmp.
 |---|---|---|---|---|
 | mit1 | M0, P5 | v58kg r 76 snapshot (provisional best set-up) | 2026-12-22 21:22 | M0 collapses (trips within 0.13 s of Table 3-3, BRKFR 81.48, f to 47 Hz by r 83.4); P5 prevents: no relay or zone trip, RES loss ~0, BRKFR closed, f 49.96-50.0 Hz, Carmona / Madrid 420-435 kV to r 84.5 |
 | mit1b | P5a, P5b | same | 22:05 | running |
-| mit2 | M1 (M0 + Y6 Segovia / Malaga refit), Q1 (M1 + 4a 1.10 pu), Q2 (M1 + 4a, 4b 1.10 pu) | same | 22:12 | running |
+| mit2 | M1 (M0 + Y6 Segovia / Malaga refit), Q1 (M1 + 4a 1.10 pu), Q2 (M1 + 4a, 4b 1.10 pu) | same | 22:12 | see RUNLOG S35 sec 18 |
+| mit2b | Q3 / Q4 (M1 + Badajoz 4a pickup 1.085 / 1.090 pu) | same | 22:56 | prevented: 4a holds, no trip until r 84.2 (4b, Segovia, Cuenca at the run end while the scheduled events still act), f 49.96-50.0 Hz, BRKFR closed; identical to Q1 (1.10 pu) |
+| mit3 | M2 (every scheduled event after r 76 off), Q1s / Q3s / Q4s (M2 + 4a 1.100 / 1.085 / 1.090 pu) | same | 23:24 | M2 still collapses (trips identical to M1 within 0.02 s, BRKFR 81.46, f below 47 Hz by r 83.4): the cascade is emergent; Q*s: no relay or zone trip at all to r 84.5, f 50.0 Hz, Carmona 427-429 kV; the three pickups give identical results |
 
 The provisional best carries the Moroccan PSS limit added at r 76 (RUNLOG S35 sec 9). Results here are preliminary until the
 same runs are repeated on the clean chain v67 (stage E, PSS limit from r 0).

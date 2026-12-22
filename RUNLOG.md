@@ -22353,3 +22353,21 @@ Signed: claude-mac.
   x, candidate orthogonal routes (V-H-V at several heights, V-H-V-H-V detours), cost = crossings x 10 + zone-box hits x 1000 +
   length. 41 branches: crossings 2 (first draft: many). Preview sld/main_layout_preview.png.
 Signed: claude-mac.
+
+### 22. Mitigation batches 2b and 3 results (2026-12-23 00:40 PC, agent: claude-mac)
+Runs (stage C from v58kgb r 76, what-if, mitigation watcher; summaries in iberia_eq/pscad/mitigation/logs/mit2b_*.txt, mit3_*.txt,
+figures mitigation/figs/mit2b_cmp.png, mit3_cmp.png, overlay_v58m{Q3,Q4,M2,Q1s,Q3s,Q4s}k3ec_z.png):
+- M2 (M1 with every scheduled event after r 76 off: rforce none, CCGT, unlate, HVDC block, PT DG loss parked at 99999): relay trips
+  identical to M1 within 0.02 s (mean |err| vs Table 3-3 0.09 s), BRKFR 81.46, frequency below 47 Hz by r 83.4, Carmona tracks Fig 3-7b.
+  The cascade does not need any scheduled event: it is driven by the emergent overvoltage trips.
+- Q3 / Q4 (M1 + Badajoz 4a pickup 1.085 / 1.090 pu, fitted 1.07675) and Q1 (1.10 pu): identical. 4a does not trip, no other relay or
+  zone trips until r 84.2, when 4b, Segovia and Cuenca trip as the Badajoz 400 kV bus rises to 1.104 pu (200 ms mean) under the
+  still-active scheduled events; the run ends at r 84.5, so what follows is not seen.
+- Q1s / Q3s / Q4s (M2 + 4a at 1.100 / 1.085 / 1.090 pu): identical; no trip at all to r 84.5, frequency 49.97-50.0 Hz, Carmona 427-429 kV,
+  BRKFR closed. Badajoz 400 kV bus (200 ms mean) 1.088 pu at r 76.4 drifting to 1.094 pu at r 84.
+- Reading: one relay (Badajoz 4a) with a pickup at or above 1.085 pu stops the cascade in this model. The pickup sweep cannot separate
+  1.085 from 1.10 because nothing trips in any of them; the boundary lies between 1.0768 (trips) and 1.085 (holds).
+  Badajoz bus voltage exceeds 1.085 pu in Q3s without a 4a trip, so the relay's measured voltage is not the 400 kV bus value;
+  this is not yet traced in the case and the margin should not be quoted in kV until it is.
+- Results remain preliminary (provisional best carries the r 76 Moroccan PSS limit; repeat on the clean v67 chain).
+Signed: claude-mac.
