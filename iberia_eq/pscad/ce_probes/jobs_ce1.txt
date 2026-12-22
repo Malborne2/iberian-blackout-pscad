@@ -1,0 +1,8 @@
+# CE-equivalent probes (S35 sec 25; owner: "fit it first"): B2 restarts from the r 55 snapshot of the accepted chain (v58kb1, copied as
+# v58kgb1) on the best B2 case v58kg; only the CE equivalent changes. CEW = SyncUnit P0 -795 (H 4 s on 50 GVA), CEE = SyncUnit H 30.
+# Screening only: an accepted change must act from r 0, so the chosen one goes into the modular cold settle.
+E1 | 1 | - | python iberia_eq/pscad/stage_variant.py --base v58kg --from b2 --name v58mE1 --cpu {cpu} --set "SyncUnit|P0=-795.0|PSSK=10"
+E2 | 1 | - | python iberia_eq/pscad/stage_variant.py --base v58kg --from b2 --name v58mE2 --cpu {cpu} --set "SyncUnit|P0=-795.0|PSSK=30"
+E3 | 1 | - | python iberia_eq/pscad/stage_variant.py --base v58kg --from b2 --name v58mE3 --cpu {cpu} --set "SyncUnit|P0=-795.0|H=12" --set "SyncUnit|H=30|H=22"
+E4 | 1 | - | python iberia_eq/pscad/stage_variant.py --base v58kg --from b2 --name v58mE4 --cpu {cpu} --set "SyncUnit|P0=-795.0|H=12,PSSK=10" --set "SyncUnit|H=30|H=22"
+SE1 | 0 | job:E1,job:E2,job:E3,job:E4 | python iberia_eq/pscad/ce_probe_score.py v58kgb v58mE1b v58mE2b v58mE3b v58mE4b --fig iberia_eq/pscad/ce_probes/ce1_cmp.png > iberia_eq/pscad/ce_probes/ce1_score.txt 2>&1

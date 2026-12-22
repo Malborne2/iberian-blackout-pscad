@@ -22403,3 +22403,17 @@ iberia_eq/pscad/sld/DESIGN.md.
   pick-up and weak damping of the Iberia-CE swing; the gap noted in sec 20514 of S34). Granada's model plant is 394 MW vs the
   report's 355 MW.
 Signed: claude-mac.
+
+### 25. CE-equivalent probes for the r 56-65 dip and swing (2026-12-23 01:55 PC, agent: claude-mac)
+Owner: "fit it first" (fit the France / CE equivalent before the modular cold run).
+- Diagnosis on the accepted B2 run v58kgb (ce_probe_score.py, new): Granada (RES_Plant(14), 0.839 pu = 331 MW, report 355 MW) is the
+  only plant lost at r 57.22. The Iberian frequency falls to 49.931 Hz at r 58.0 (Fig 1-10: 49.952 at r 58.4), the tie import
+  steps 574 MW (155 % of the loss) and Carmona dips to 417.8 kV (report 423). CAR r 56-65 rms 2.54 kV, mean -1.8; r 65-76 0.71.
+- Cause: CEW (SyncUnit P0 -795, H 4 s on 50 GVA = 200 GWs, PSSK 0) swings at ~0.5 Hz with 31 mHz peak-to-peak r 58-64; the report's
+  CE frequency (Fig 1-10) is smooth. Spectral peaks of CAR / PFR r 58.5-68: 0.16, 0.43-0.47 and 0.53-0.57 Hz.
+- Levers (best_chain v58m allow + SyncUnit.H, SyncUnit.PSSK): CEW damping PSSK (no report value: fitted) and the CEW / CEE inertia split
+  with the CE total KE 1,700 GWs kept (the CE fit of sec 19580 of S34). Granada's MW is left as is (model 331 MW, below the report).
+- Probes (ce_probes/jobs_ce1.txt), B2 restarts on v58kg from the accepted r 55 snapshot (v58kb1.snp copied as v58kgb1):
+  E1 CEW PSSK 10; E2 CEW PSSK 30; E3 CEW H 12 / CEE H 22; E4 E3 + CEW PSSK 10. Screening only: the chosen setting acts from r 0 in
+  the modular cold settle (owner rule: no mid-run changes); probe records are never a result.
+Signed: claude-mac.

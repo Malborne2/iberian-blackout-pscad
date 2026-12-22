@@ -1324,6 +1324,8 @@
     "RES_Plant.Tt1",
     "RES_Plant.Tt2",
     "RES_Plant.Tt3",
+    "SyncUnit.H",
+    "SyncUnit.PSSK",
     "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Ttrip",
@@ -1370,7 +1372,8 @@
     "varrlc0.CV",
     "varrlc0.CX"
    ],
-   "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
+   "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18",
+   "_note_ce": "S35 sec 25 (owner: calibrate r 56-65): CE equivalent probes v58mE*: CEW damping (PSSK, no report value: fitted) and CEW/CEE inertia split with the CE total KE 1,700 GWs kept (ce_fit / v6j CE fit)"
   },
   "v65": {
    "_note": "sec 225: v56 B1 + Moroccan PSS lower limit -0.03 from r 55",
