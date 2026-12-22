@@ -109,11 +109,21 @@ STARTS = os.environ.get("PSCAD_QUEUE_STARTS") or (os.path.join(r"C:\PSCAD_work",
 
 
 def last_start():                                       # S35 sec 16: newest slot start of any queue (STARTS file)
-    try: return max((float(x.split()[0]) for x in open(STARTS) if x.strip()), default=0.0)
-    except OSError: return 0.0
+    best = 0.0
+    try:
+        for x in open(STARTS):
+            try: best = max(best, float(x.split()[0]))
+            except (ValueError, IndexError): pass          # old malformed lines (e.g. 'n:Q400') are ignored
+    except OSError: pass
+    return best
 def young_all():
-    try: return sum(1 for x in open(STARTS) if time.time() - float(x.split()[0]) < 180)
-    except Exception: return 0
+    n = 0                                                    # S35 sec 17: per-line parse; two malformed lines ('n:Q400') made the
+    try:                                                     # whole sum raise, so this returned 0 and the cross-queue check was off
+        for x in open(STARTS):
+            try: n += time.time() - float(x.split()[0]) < 180
+            except (ValueError, IndexError): pass
+    except OSError: pass
+    return n
 
 
 def cpus_in_use():                                               # S34 sec 118: CPUs of every solver on the machine

@@ -26,8 +26,8 @@ the overvoltage cascade and collapse of 28 April 2025, with the operating point 
    restart and is shown to be dormant before r 76 (it would not have acted on the B1 / B2 records).
 4. **What-if guard rule (owner, 12-22).** Relays are expected NOT to trip as in the event. run_guard judges the records listed in
    `MITIGATION_RUNS.txt` and logs every departure, but never stops them. Calibration runs keep the strict rules.
-5. **Slots.** 9 PSCAD runs at once (owner rule; the earlier "7-solver licence" was a misread launch race, RUNLOG S35 sec 15). Mitigation jobs may wait on dependencies so the total
-   never exceeds 9; a failed launch from a queue-level retry leaves a half-patched case, which must be deleted first.
+5. **Solvers.** 7 PSCAD solvers at once: an 8th fails at solver start (RUNLOG S35 sec 17, S34 sec 71; the queue allows 9). Mitigation jobs wait on dependencies so the total
+   never exceeds 7; a failed launch from a queue-level retry leaves a half-patched case, which must be deleted first.
 6. Every measure value is sourced (report page) or labelled [fit] / [inf] with its reasoning; new sources go to SOURCES.md.
 
 ## 3. Outcome per run (what every batch reports)

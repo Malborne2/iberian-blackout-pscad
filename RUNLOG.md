@@ -22290,3 +22290,19 @@ Signed: claude-mac.
   jobs) and re-skipped every old dependent job; no old job started. jobs_s35r2 (G / D / E / F, SR) and SM1b / SM2 wait as before.
   The old start job (which re-copied jobs_s35r.txt) is retired so a later restart cannot requeue that file.
 Signed: claude-mac.
+
+### 17. Correction to sec 15: 7 solvers is the working limit; queue_runner start-file fixes (2026-12-22 22:50 PC, agent: claude-mac)
+- Owner asked for 2 more runs with 7 live: Q3 / Q4 = M1 + Badajoz 4a at 1.085 / 1.090 pu (threshold margin between the fit
+  1.07675 and the 1.10 requirement; stagec_mit2b.txt). Both builds passed, both solvers failed at start ("RUN FAILED: run ended
+  early at t = None", no EMTDC output), 23 s apart, so not the launch race. Same failure as T1b / T4b tonight and S34 sec 71
+  (12-14: an 8th solver fails at start; rule then --slots 7). **Sec 15's "no 7-solver cap" is withdrawn**: on this model the PC
+  runs 7 solvers; the 8th fails at solver start (cause not identified: licence or host limit). Two different failures exist:
+  this one, and the launch race (ConnectionRefused, P5b 22:05), which the stagger handles.
+- Q3 / Q4 retries dropped (jobs_mit2b out of queue.d), their failed folders (v58mQ3k3e, v58mQ4k3e + records, made minutes
+  before) deleted, requeued as jobs_mit2c behind M1 / Q1 (job: deps). Overnight count stays <= 7: ~22:55 K66 K67 Q3 Q4,
+  ~23:00 G66f G67f replace K, ~00:45 D / E / F x 2 = 6.
+- queue_runner crash at 22:37: the new last_start() parsed every line of C:\PSCAD_work\queue_starts.txt; two old malformed
+  lines ('n:Q400', 'n:Q800') raised. Fixed (per-line parse) and the watcher restarted (desk job queue_watch3). Same lines made
+  young_all() raise inside its try and return 0 every time: the cross-queue "young starts" check had been off. Fixed too.
+- The queue still allows 9 slots (owner setting); --slots 7 would stop an 8th start (owner decision).
+Signed: claude-mac.
