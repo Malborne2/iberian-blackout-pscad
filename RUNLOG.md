@@ -22203,3 +22203,28 @@ Signed: claude-mac.
   real files: v66k b1, v67k b1, v58mY6k3e c all PASS. The running chains keep going (their next stages are checked against v58).
 - AGENTS.md sec 8 and STATUS updated.
 Signed: claude-mac.
+
+### 11. Segovia / Malaga refit results; mitigation studies started -> iberia_eq/pscad/mitigation/ (2026-12-22 21:30 PC, agent: claude-mac)
+**Y6-Y8 (jobs_s35s, exit 0, 39-49 min; logs_s35/s35s_*; figs/overlay_v58mY{6,7,8}k3ec_z.png):**
+| run | trip err | Segovia / Malaga | Carmona dip / plateau / end | f 3rd window | La Cereal |
+| Y1 | 0.11 s | 78.50 / 79.08 | 6.6 / 6.5 / 7.1 kV | 0.152 Hz | 13.5 |
+| **Y6** both | **0.03 s** | 77.94 / 78.85 (report 77.94 / 78.85) | 6.7 / 6.4 / 7.9 | 0.156 | 13.1 |
+| Y7 Segovia | 0.06 s | 77.94 / 79.08 | 6.7 / 6.4 / 7.5 | 0.154 | 13.3 |
+| Y8 Malaga | 0.09 s | 78.50 / 78.85 | 6.5 / 5.9 / 9.3 | 0.158 | 12.6 |
+Y6 puts every named relay within 0.06 s of Table 3-3 with the curves unchanged: the refit settings go into the next chain stage C.
+**T runs:** T2b / T3b exit 0; T1b / T4b were refused (licence) and their retries then failed on half-patched case folders
+(patch_macable "0 dividers": a refused first attempt leaves the patched case, the retry re-patches it). Folders removed by me;
+T1c / T4c run since 21:19-21:21. A retry should delete the case folder first (tool fix pending, noted for claude-main).
+**Mitigation (owner: start the mitigation runs, review the plan first, follow the report and the original goal, separate folder):**
+- Plan reviewed against PLAN.md WP11 (P1-P7, report pages) and rules C6 (emergent only) / C7 (operating point kept), plus the
+  no-mid-run rule. Written to **iberia_eq/pscad/mitigation/MITIGATION_PLAN.md**: goal, rules, outcome metrics, measure table with
+  status, batch index. All mitigation specs, jobs, logs and figures live in that folder from now on.
+- Batch mit1 (21:22): M0 = emergent control (v58mY1k3e without rforce, CCGT r 80.1 off, unlate x0) and P5 = M0 + every named
+  relay and zone stage >= 1.10 pu ([FR] p.141-142). Batch mit1b (waits for mit1): P5a relays only, P5b zones only.
+- run_guard: new mitigation rule (owner: what-if runs, relays are expected not to trip as in the event): records listed in
+  mitigation/MITIGATION_RUNS.txt are judged and every departure logged, never stopped. Old guard PID 19776 stopped by me,
+  restarted as desk job run_guard2 (21:23:48; log claude-mac/logs/run_guard2.log). Without this, P5 would have been stopped at
+  r 76.943 (stage-C rule "4a must trip by then").
+- Next: P2 / P6 need new zero-node patches (reactor switching, HVDC reactive support); P1 / P3 / P4 / P7 are r 0 chains, queued
+  after the calibration chains so the 7-solver licence is never exceeded.
+Signed: claude-mac.

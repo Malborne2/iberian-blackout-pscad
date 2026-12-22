@@ -1,0 +1,6 @@
+# Mitigation (what-if) records: run_guard judges them and logs departures but never stops them (S35 sec 11, owner).
+# One stage record tag per line.
+v58mM0k3ec
+v58mP5k3ec
+v58mP5ak3ec
+v58mP5bk3ec

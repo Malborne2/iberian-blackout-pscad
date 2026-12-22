@@ -204,6 +204,9 @@ Granada by a 1.03 pu fitted threshold) and rode on the Moroccan PSS fault after 
 **Dormancy (owner rule, checked S35 sec 3):** zone aggregates (stage-C levels margin >= 0.024 pu before r 76), cores (VMF max
 1.104 pu < knee), named relays except 4a: dormant. Check every new stage C with relay_prehold.py (TREL=Sbase:s for stage-C lags).
 
+**Mitigation studies (S35 sec 11):** everything in `iberia_eq/pscad/mitigation/` (MITIGATION_PLAN.md = goal, rules, measure
+table, batch index). Mitigation records listed in `mitigation/MITIGATION_RUNS.txt` are log-only for run_guard (what-if runs).
+
 **Open gaps (RUNLOG S35 sec 3 list):**
 1. RES loss ~3.3 GW above the Table 3-1 tally at r 80.5 (not a zone stage-2 share problem: smaller share -> more loss).
 2. France import peak -2.4 vs -3.5 GW; pre-event exchange -300 MW on the v58 path.

@@ -22,6 +22,13 @@ ap.add_argument("--test-r", type=float, default=76.0, help="judge only trips up 
 ap.add_argument("--gra", type=float, default=57.27, help="reference Granada trip, report time (best run v38gk3ec = report 57.27; S34 sec 153, was c4t 57.12)")
 ap.add_argument("--r2", type=float, default=76.943, help="stage C approach-B step 2 (*k3ec): R2_Badajoz4a must trip by this r (report 76.443 + 0.5; S34 sec 153: v41t / v43 tripped r 80.6)"); A = ap.parse_args()
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); LOG = os.path.join(HERE, "run_guard.log")
+MITF = os.path.join(HERE, "mitigation", "MITIGATION_RUNS.txt")   # S35 sec 11 (claude-mac, owner): mitigation (what-if) records, one tag per line
+def mit_tags():
+    """Mitigation rule: these runs are what-if studies, so relays are EXPECTED to behave differently from the event. They are judged and
+    every departure is logged, but they are never stopped (re-read each cycle; new tags apply at once)."""
+    try: return {l.split()[0] for l in open(MITF, encoding="utf-8") if l.strip() and not l.startswith("#")}
+    except OSError: return set()
+MLOG = set()
 EX = set(x for x in A.exempt.split(",") if x); STOPPED = set()  # sec 150: granada_probe stages (*gpb, Granada parked on purpose) are not judged; sec 148: (tag, pid) of stopped stages; a rerun with the same tag is watched again
 def log(m):
     line = time.strftime("%H:%M:%S ") + m; print(line, flush=True); open(LOG, "a", encoding="utf-8").write(line + "\n")
@@ -80,10 +87,17 @@ if A.test:
         why, r_now, g = judge(tag, work); first_trips = first_trips_saved
         print(f"{tag}: r {r_now:.1f} " + ("DEVIATES: " + "; ".join(why) if why else "ok") + (f" (Granada r {g - 12:.2f})" if g else ""))
     sys.exit(0)
-log(f"run_guard start: tol {A.tol} s, every {A.every:g} s, dry {A.dry}, exempt {sorted(EX)}")
+log(f"run_guard start: tol {A.tol} s, every {A.every:g} s, dry {A.dry}, exempt {sorted(EX)}, mitigation (log only) {sorted(mit_tags())}")
 while True:
     P = procs(); runs = [(pid, ppid, re.search(r"run_v2\.py\"?\s+(\S+)", cl).group(1), cl) for pid, ppid, cl in P if re.search(r"run_v2\.py\"?\s+(\S+)", cl)]
     for pid, ppid, tag, cl in runs:
+        if tag in mit_tags():
+            w = re.search(r"--work\s+(\S+)", cl)
+            try: why, r_now, g = judge(tag, w.group(1)) if w else (None, None, None)
+            except Exception as e: why, r_now = f"not judged ({e})", None
+            why = "; ".join(why) if isinstance(why, (list, tuple)) else why
+            if why and (tag, why) not in MLOG: MLOG.add((tag, why)); log(f"{tag}: MITIGATION what-if run, not stopped: {why}")
+            continue
         if tag in EX or tag.endswith("gpb") or (tag, pid) in STOPPED or not (tag.endswith("b1") or tag.endswith("k3ec") or (tag.endswith("b") and not tag.endswith("ab"))): continue
         w = re.search(r"--work\s+(\S+)", cl)
         if not w: continue
