@@ -22235,7 +22235,7 @@ Signed: claude-mac.
   Granada scheduled) after K66 / K67 (ok:jobs_s35r:K*), then per chain D (knee 1.25), E (+ zone stage-2 1.7 s), F (+ Segovia /
   Malaga refit of Y6: v66X7k3e new line in stagec_s35y.txt with Segovia moved by the same -0.0098 pu as on v58; v67Y6k3e from
   stagec_s35s.txt), SR scoring into logs_s35/s35r_*. C (knee 1.17 controls) dropped: knee settled in sec 3.
-- Solver plan (licence 7, queue 9 slots): now K66 K67 T1c T4c M0 P5 = 6; ~22:05 K K P5a P5b = 4; ~23:00-00:45 G66f G67f (+ P5a/b
+- Solver plan (queue 9 slots; "licence 7" withdrawn in sec 15): now K66 K67 T1c T4c M0 P5 = 6; ~22:05 K K P5a P5b = 4; ~23:00-00:45 G66f G67f (+ P5a/b
   until ~22:50); from ~00:45 D / E / F x 2 = 6. Never above 7.
 Signed: claude-mac.
 
@@ -22266,4 +22266,17 @@ Signed: claude-mac.
   field does not act on this build (tool check open).
 **Batch mit2 (22:12, 3 free licence seats):** M1 = M0 + the Y6 Segovia / Malaga refit; Q1 = M1 + only Badajoz 4a at 1.10 pu;
   Q2 = M1 + 4a and 4b at 1.10 pu (the smallest compliant set). Scoring SM2 also covers P5a / P5b.
+Signed: claude-mac.
+
+### 15. Dashboard solver count fixed; correction: no 7-solver licence cap (2026-12-22 22:35 PC, agent: claude-mac)
+- Owner: the dashboard showed 7 running but only 6 on cores. Cause: run_dashboard.py's long-lived process used psutil 7.2.2
+  process_iter, which caches processes across calls; a stale cache entry hid P5b's live solver (PID 33136, CPU 0) from both
+  the solver count and the core map (a fresh Python saw all 7). Fix: process_iter.cache_clear() on every refresh (sysstat,
+  cores). Dashboard restarted by me (old PID 25876, new desk job dashboard2): 7 solvers, one per core 0-6.
+- **Correction to sec 7, 11, 12, 14:** "the PSCAD licence allows 7 solvers" was wrong. P5b's first launch (22:05:37) failed
+  with only 4 solvers running; the failures are the known launch race (run_v2.py, S30: ConnectionRefusedError 10061 when
+  several PSCAD instances start within seconds; P5a / P5b started 1 s apart, T1b / T4b within 2 s of T2b / T3b). make_stagec's
+  own relaunch then works (P5b attempt 2), but a queue-level retry hits the half-patched case (T1b / T4b). The slot rule
+  stays the owner's: **9 slots**, CPUs 2,4,6,0,8,10,12,14,16. Open tool fix: stagger slot starts in queue_runner (>= 45 s apart)
+  so launches never race; needs a queue_runner restart (owner decision).
 Signed: claude-mac.

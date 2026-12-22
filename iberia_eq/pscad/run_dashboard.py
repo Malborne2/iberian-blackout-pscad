@@ -242,6 +242,7 @@ def opts(filtered=True):                                          # S34c sec 110
     return out
 def sysstat():                                      # owner request (S31 sec 81): CPU / memory on every refresh
     import psutil
+    getattr(psutil.process_iter, "cache_clear", lambda: None)()   # S35 sec 15: psutil >= 6 caches process_iter across calls; a stale entry hid a live solver (7 running, 6 shown)
     vm = psutil.virtual_memory(); nproc = {"v2.exe": 0, "Pscad.exe": 0, "twin": 0}
     for pr in psutil.process_iter(["name", "cmdline"]):
         try:
@@ -258,6 +259,7 @@ NFAST = 4                                            # Zen 5 = physical cores 0-
 
 def cores():                                         # owner request (S34 sec 121): which physical core runs which solver
     import psutil
+    getattr(psutil.process_iter, "cache_clear", lambda: None)()   # S35 sec 15 (see sysstat)
     load = psutil.cpu_percent(interval=0.3, percpu=True); nphys = len(load) // 2
     C = [dict(core=k, fast=k < NFAST, load=round(max(load[2 * k], load[2 * k + 1])), jobs=[]) for k in range(nphys)]
     loose = []
