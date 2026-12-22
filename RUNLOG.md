@@ -22228,3 +22228,13 @@ T1c / T4c run since 21:19-21:21. A retry should delete the case folder first (to
 - Next: P2 / P6 need new zero-node patches (reactor switching, HVDC reactive support); P1 / P3 / P4 / P7 are r 0 chains, queued
   after the calibration chains so the 7-solver licence is never exceeded.
 Signed: claude-mac.
+
+### 12. Overnight queue (2026-12-22 21:30 PC, agent: claude-mac)
+- Owner: queue all runs to start on their own overnight as slots free, and watch them.
+- jobs_s35r out of queue.d (21:28; its waiting G / C / D / E dropped, K66 / K67 keep running); **jobs_s35r2**: G66f / G67f (B2,
+  Granada scheduled) after K66 / K67 (ok:jobs_s35r:K*), then per chain D (knee 1.25), E (+ zone stage-2 1.7 s), F (+ Segovia /
+  Malaga refit of Y6: v66X7k3e new line in stagec_s35y.txt with Segovia moved by the same -0.0098 pu as on v58; v67Y6k3e from
+  stagec_s35s.txt), SR scoring into logs_s35/s35r_*. C (knee 1.17 controls) dropped: knee settled in sec 3.
+- Solver plan (licence 7, queue 9 slots): now K66 K67 T1c T4c M0 P5 = 6; ~22:05 K K P5a P5b = 4; ~23:00-00:45 G66f G67f (+ P5a/b
+  until ~22:50); from ~00:45 D / E / F x 2 = 6. Never above 7.
+Signed: claude-mac.
