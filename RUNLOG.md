@@ -22192,3 +22192,14 @@ report's shape without it.
   v56zB has two (4a hidden hold, Granada by an unrealistic fitted 1.03 pu threshold) and no PSS limit (its PSS fault drives its path).
 - The clean version of the candidate is chain v67 stage E (v67Y1k3e: same set-up, PSS limit from r 0), running in jobs_s35r.
 Signed: claude-mac.
+
+### 10. v58mY1k3ec is the provisional best (2026-12-22 21:15 PC, agent: claude-mac)
+- Owner (chat): "Yes, provisional best". best_chain.json: best v58mY1k3ec; stage_build b1 v58k, b2 v58kg, c / c1 / c2 / c_forced
+  v58mY1k3e, b_rt v52 (v58 restarts from v52a). _best_note names the one rule break (Moroccan PSS limit added at r 76, not dormant)
+  and the clean successor (v67 stage E, v67Y1k3e). best_twin stays v38gk3ec.
+- ref_check against the new best, dry run first (copy of the tools + edited json in claude-mac\rc, then removed):
+  v67k b1 PASS; v58mY6k3e / v58mT2k3e c PASS; v66k b1 refused (DG driver upramp.Y2 456 vs 228 MW) until v66 declared upramp.Y2
+  (varrlc.C for the tsoq trims was already declared); a v56-path stage C (v56moX4k3e as v66X4k3e) PASS. After the change, with the
+  real files: v66k b1, v67k b1, v58mY6k3e c all PASS. The running chains keep going (their next stages are checked against v58).
+- AGENTS.md sec 8 and STATUS updated.
+Signed: claude-mac.
