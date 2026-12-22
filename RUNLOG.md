@@ -22168,3 +22168,27 @@ Signed: claude-mac.
   (r ~79.8), so the report neither supports nor rules it out; the frequency to r 83.1 matches with it (Y1 late bias +0.007 Hz).
   Stays [fit], labelled.
 Signed: claude-mac.
+
+### 9. Candidate v58mY1k3ec vs best v56zBVk3ec: scores and a rule audit of every timed event and restart change (2026-12-22 21:00 PC, agent: claude-mac)
+Owner: v58 looks like a new best candidate; compare with the current best; any forced trips, unusual control events or mid-run setting changes?
+**Scores (same tools; logs_s35/c225_* and s35b_*; figs/cmp_v56zB_v58mY1.png):**
+| | v56zBVk3ec (best) | v58mY1k3ec (candidate) |
+| named-relay trip err (mean) | 0.14 s (Sevilla 0.29 s early, Segovia 0.30 late) | 0.11 s (Segovia 0.56 / Malaga 0.23 late; refit Y6-Y8 running) |
+| Carmona rise / dip / plateau / end rms | 5.5 / 11.8 / 8.2 / 13.7 kV | 2.1 / 6.6 / 6.5 / 7.1 kV |
+| f rms 76-80.4 / 80.4-81.7 / 81.7-83.1 | 0.065 / 0.113 / 0.156 Hz | 0.066 / 0.124 / 0.152 Hz (late bias +0.007) |
+| La Cereal (Fig 4-90) rms | 7.4 kV | 13.5 kV (dip 404 kV at r 80.62, report ~420 at 80.45; overshoot r 81.7-83 ~10-15 kV high) |
+| France separation BRKFR | 81.39 | 81.50 |
+v56zB's Carmona after r 80.3 rides on the +42 kV step of the Moroccan PSS fault (compensating error); the candidate follows the
+report's shape without it.
+**Audit, from the built cases (stage_diff.py, new: every parameter that differs between two pscx files):**
+- Timed events in v58mY1k3e (all at report times, labelled "scheduled"): Granada r 57.22 (Tforce 69.22, from B2; owner 12-21),
+  Badajoz 4a r 76.443 (rforce), CCGT 330 MW r 80.1 (Table 3-1 12b), unnamed Table 3-1 losses 2,198 MW from r 80 (patch_unscale x1),
+  plus the documented pre-r 76 loss drivers shared with every run. No other Ttrip / Tforce < 1e5.
+- Control settings: Kpf, PSSK, Ptrip identical in B1, B2 and C; Krt1 0 on G4-G7 in all stages (no krt switch). Nothing else changes.
+- r 55 restart (B1 v58k -> B2 v58kg): named relays and zone aggregates parked (never reached in B1: dormant) + Granada Tforce.
+- r 76 restart (B2 -> C): relay / zone levels and delays, Trel 0.15 -> 0.04, hysteresis (all dormancy-checked, sec 3), transformer
+  cores (dormant: VMF < knee), Strait cable model (acts at BRKMA only) and the Moroccan PSS lower limit 0.03 (hlimpss).
+- **One rule break left: the PSS limit is added at r 76 and is not dormant** (it binds in B1 r ~24.6 and after Granada, sec 2).
+  v56zB has two (4a hidden hold, Granada by an unrealistic fitted 1.03 pu threshold) and no PSS limit (its PSS fault drives its path).
+- The clean version of the candidate is chain v67 stage E (v67Y1k3e: same set-up, PSS limit from r 0), running in jobs_s35r.
+Signed: claude-mac.
