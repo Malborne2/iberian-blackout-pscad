@@ -1,0 +1,4 @@
+# CE probes E3 / E4 requeued (S35 sec 25): the CEE match 'H=30' found no instance; CEE is the only SyncUnit with P0 0.0
+E3b | 1 | - | python iberia_eq/pscad/stage_variant.py --base v58kg --from b2 --name v58mE3 --cpu {cpu} --set "SyncUnit|P0=-795.0|H=12" --set "SyncUnit|P0=0.0|H=22"
+E4b | 1 | - | python iberia_eq/pscad/stage_variant.py --base v58kg --from b2 --name v58mE4 --cpu {cpu} --set "SyncUnit|P0=-795.0|H=12,PSSK=10" --set "SyncUnit|P0=0.0|H=22"
+SE1b | 0 | job:E3b,job:E4b,job:jobs_ce1:E1,job:jobs_ce1:E2 | python iberia_eq/pscad/ce_probe_score.py v58kgb v58mE1b v58mE2b v58mE3b v58mE4b --fig iberia_eq/pscad/ce_probes/ce1_cmp.png > iberia_eq/pscad/ce_probes/ce1_score.txt 2>&1
