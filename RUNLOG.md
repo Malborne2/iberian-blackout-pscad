@@ -22371,3 +22371,10 @@ figures mitigation/figs/mit2b_cmp.png, mit3_cmp.png, overlay_v58m{Q3,Q4,M2,Q1s,Q
   this is not yet traced in the case and the margin should not be quoted in kV until it is.
 - Results remain preliminary (provisional best carries the r 76 Moroccan PSS limit; repeat on the clean v67 chain).
 Signed: claude-mac.
+
+### 23. Mitigation batch 3c queued: Badajoz 4a pickup boundary (2026-12-23 00:42 PC, agent: claude-mac)
+Owner asked for the 1.080 pu run. Q5s = v58mQ5sk3e: M2 (every scheduled event after r 76 off) + Badajoz 4a OV pickup 1.080 pu; all other
+settings identical to Q3s (spec mitigation/stagec_mit3c.txt, jobs mitigation/jobs_mit3c.txt, summary SM3c -> logs/mit3c_*.txt,
+figs/mit3c_cmp.png, overlay_v58mQ5sk3ec_z.png). Brackets the boundary between 1.07675 (M2, trips at r 76.42) and 1.085 (Q3s, holds).
+Pickup is a static setting, unchanged during the run. Started 00:42:28 on cpu 6 (3 solvers live), what-if watcher rules.
+Signed: claude-mac.
