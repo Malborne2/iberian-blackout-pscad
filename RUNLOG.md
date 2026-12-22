@@ -22454,3 +22454,9 @@ Signed: claude-mac.
   the snapshot), so an inertia split needs a new cold stage A. ce is now damping only, ce=PSSK_CEW[:PSSK_CEE]:
   C1 ce=10, C2 ce=30, C3 ce=60, C4 ce=30:10. Dry runs of v67C1k / v67C4k pass (63 / 64 sets, snap_gate clean).
 Signed: claude-mac.
+
+### 29. Mitigation Q5s (Badajoz 4a pickup 1.080 pu) result (2026-12-23 02:25 PC, agent: claude-mac)
+v58mQ5sk3ec (batch 3c retry, what-if): 4a trips at r 79.06 (event 76.44) and the cascade follows 2.6 s late (Badajoz 4b 79.33 ...
+Cuenca 80.31), RES lost 2.8 GW by r 82 and 6.2 GW by r 83, France separation BRKFR r 83.93: NOT prevented. With Q1s/Q3s/Q4s
+(1.085-1.10) prevented, the boundary of the 4a pickup is between 1.080 and 1.085 pu (sec 22-23). Logs mitigation/logs/mit3c_*.txt.
+Signed: claude-mac.
