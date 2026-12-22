@@ -1,0 +1,5 @@
+# S35 sec 6 (claude-mac): Segovia / Malaga refit on the Y1 path (stage C on the v58kg r 76 snapshot)
+Y6 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35s.txt --only v58mY6k3e
+Y7 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35s.txt --only v58mY7k3e
+Y8 | 1 | - | python iberia_eq/pscad/make_stagec.py --base v58kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s35s.txt --only v58mY8k3e
+SS | 0 | ok:Y6,ok:Y7,ok:Y8 | R="v58mY1k3ec v58mY6k3ec v58mY7k3ec v58mY8k3ec"; for t in trip_times curve_score dip_min zone_loss; do python iberia_eq/pscad/$t.py $R > iberia_eq/pscad/logs_s35/s35s_$t.txt 2>&1; done; for r in Y6 Y7 Y8; do python iberia_eq/pscad/report_overlay.py v58m${r}k3ec --tw 1 --xlim 50 86 --zoom 70 --prefix v58kgb,v58kb1; done

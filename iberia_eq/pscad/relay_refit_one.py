@@ -3,7 +3,7 @@
 # depend on its settings, so a setting that reproduces the trip time reproduces the run exactly, and the r 76 hold is no
 # longer load-bearing for it. Reads each record with its own build folder (channel-map trap).
 # usage: python relay_refit_one.py NAME VMIN stageC_rec:build stageB_rec:build [...]   VMIN = lowest allowed Vt1 (pu)
-# env: DV (Vt1 step, 0.0005), DT (Tt1 step, 0.02), TOL (trip-time tolerance s, 0.005), MARGIN (pu over the pre-76 max, 0.0005)
+# env: TARGET (trip time to match instead of the record's, must be earlier), DV (Vt1 step, 0.0005), DT (Tt1 step, 0.02), TOL (trip-time tolerance s, 0.005), MARGIN (pu over the pre-76 max, 0.0005)
 import os,re,sys,numpy as np
 sys.path.insert(0,"iberia_eq/pscad"); from legacy_out import load
 name,vmin=sys.argv[1],float(sys.argv[2]); root=os.environ.get("PSCAD_RUNROOT",r"C:\PSCAD_work\claude-main")
@@ -16,7 +16,8 @@ def vmf_of(rb):
     t,c=load(os.path.join(os.environ["PSCAD_RUNS"],rec),"v2"); r=t-12; dt=r[1]-r[0]
     for ch,v in zip(order,cl):
         if v[2][2:]==name:
-            trel=float(v[28]); vdf=np.asarray(c[ch+":VDF"],float); y=np.empty_like(vdf); y[0]=vdf[0]
+            trel=float(os.environ.get("TRELV",v[28]));   # S35 sec 6: TRELV = stage-C measuring lag applied to every record
+            vdf=np.asarray(c[ch+":VDF"],float); y=np.empty_like(vdf); y[0]=vdf[0]
             for k in range(1,len(vdf)): y[k]=y[k-1]+(vdf[k]-y[k-1])*dt/max(trel,dt)
             tr=c.get(ch+":TRIP"); return r,y,dt,float(v[14]),float(v[15]),(None if tr is None else np.asarray(tr,float))
     sys.exit(f"{name} not in {bld}")
@@ -28,6 +29,9 @@ def first_trip(r,y,dt,vt,td):
     return None
 rc,yc,dtc,vt0,td0,trc=vmf_of(sys.argv[3]); t_now=first_trip(rc,yc,dtc,vt0,td0)
 print(f"{name}: stage-C settings Vt1 {vt0:.4f} Tt1 {td0:.2f} -> trip r {t_now:.4f} (record sample {dtc*1000:g} ms)")
+if os.environ.get("TARGET"):   # S35 sec 6 (claude-mac): re-time to a target (report) time; exact while the relay is the next event on the record path
+    tg=float(os.environ["TARGET"]); assert tg<=t_now+1e-9, "TARGET after the record trip: the record path past it is not this relay's"
+    print(f"target trip r {tg:.4f} (env TARGET)"); t_now=tg
 B=[vmf_of(x) for x in sys.argv[4:]]; mx=max(b[1][b[0]<76].max() for b in B); print(f"max VMF before r 76 (stage B): {mx:.4f}")
 m=(rc>=76.0)&(rc<=t_now+1e-9); print(f"VMF r 76 -> {t_now:.2f}: min {yc[m].min():.4f} max {yc[m].max():.4f}")
 DV,DT,TOL,MG=(float(os.environ.get(k,d)) for k,d in (("DV","0.0005"),("DT","0.02"),("TOL","0.005"),("MARGIN","0.0005")))

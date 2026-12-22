@@ -22121,3 +22121,14 @@ Signed: claude-mac.
   runner are up. Runner output this time in logs_s34/queue_watch_stdout.log (not queue_watch.log). 18:35: K66 / K67 started
   (B1 from r 0); the rest of jobs_s35r waits on them. SY (jobs_s35z) skipped as expected (its Y4 / Y5 were stopped and rerun as s35z2).
 Signed: claude-mac.
+
+### 6. Segovia / Malaga re-timed on the Y1 path (2026-12-22 18:55 PC, agent: claude-mac)
+Owner: work the remaining gaps in parallel on the free slots, commit and push after every step.
+- relay_refit_one.py: new env TARGET (match a report time earlier than the record's trip: exact, the path up to it does not depend
+  on this relay) and TRELV (stage-C measuring lag applied to the stage-B records too, so "no trip before r 76" is checked with the
+  lag the relay really has). Run on v58mY1k3ec + v58kb1 / v58kgb, TRELV 0.04, grid 0.0002 pu / 10 ms, margin 0.0005 pu:
+  - R5 Segovia (report 77.94, Y1 78.50): 8 settings; chosen Vt1 1.0367 pu, Tt1 1.42 s (was 1.0465 / 0.5) [fit].
+  - R10 Malaga (report 78.846, Y1 79.08): chosen Vt1 1.0916 pu, Tt1 0.95 s (was 1.0989 / 1.0) [fit].
+  Both remote relays sit on zone-bus proxies (S34 sec 38: remote relays need lower bus thresholds than the plant's own reading).
+- jobs_s35s (stagec_s35s.txt): Y6 both, Y7 Segovia only, Y8 Malaga only; SS scores into logs_s35/s35s_* + overlays.
+Signed: claude-mac.
