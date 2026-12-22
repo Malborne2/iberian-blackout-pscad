@@ -1,13 +1,13 @@
 {
  "_doc": "RUNLOG S34 sec 153 (owner, strict): every staged PSCAD run is diffed against the best run's build of the same stage. Only the chain's declared levers and the per-build relay levels (derived) may differ. Change 'best' only when the owner names a new best run. A new chain needs an entry here (its levers, and twin keys for the pre-launch benchmark) before any of its stages can start.",
- "best": "v58mY1k3ec",
+ "best": "v67Y6k3ec",
  "stage_build": {
-  "b1": "v58k",
-  "b2": "v58kg",
-  "c": "v58mY1k3e",
-  "c1": "v58mY1k3e",
-  "c2": "v58mY1k3e",
-  "c_forced": "v58mY1k3e",
+  "b1": "v67k",
+  "b2": "v67kg",
+  "c": "v67Y6k3e",
+  "c1": "v67Y6k3e",
+  "c2": "v67Y6k3e",
+  "c_forced": "v67Y6k3e",
   "b_rt": "v52"
  },
  "best_twin": {
@@ -1501,6 +1501,8 @@
     "RES_Plant.Tt1",
     "RES_Plant.Tt2",
     "RES_Plant.Tt3",
+    "SyncUnit.H",
+    "SyncUnit.PSSK",
     "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Ttrip",
@@ -1546,7 +1548,8 @@
     "varrlc0.CV",
     "varrlc0.CX"
    ],
-   "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
+   "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18",
+   "_note_ce": "S35 sec 27: CE equivalent levers (CEW damping PSSK, fitted; CEW/CEE inertia split with CE total KE kept) for the r 0 CE fix"
   }
  },
  "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",
@@ -1565,7 +1568,7 @@
   "v46c116": "owner 2026-12-18 (chat): 'Yes, override and run both' - captrip 1.16 pu / 0.2 s (captrip_design: first bank after the cascade start); bench FAIL post 465.1, f495 79.92 / f48 82.33",
   "v46c116u": "owner 2026-12-18 (chat): 'Yes, override and run both' - captrip 1.16 pu / 0.2 s (captrip_design: first bank after the cascade start); bench FAIL post 459.9, f48 82.35"
  },
- "_best_note": "owner 2026-12-22 (chat, S35 sec 10): v58mY1k3ec is the PROVISIONAL best run (stages b1 v58k, b2 v58kg, c v58mY1k3e; b_rt v52 since v58 restarts from v52a). Carries one rule break: the Moroccan PSS lower limit is added at r 76 and is not dormant (S35 sec 2 / 9); its clean version is chain v67 stage E (v67Y1k3e). Was v56zBVk3ec (2026-12-20), v49hyVk3ec, v48csAk3ec, v38gk3ec. best_twin stays v38gk3ec",
+ "_best_note": "owner 2026-12-23 (chat, S35 sec 27): v67Y6k3ec is the best run (stages b_rt v52, b1 v67k, b2 v67kg, c v67Y6k3e). No mid-run setting change (Moroccan PSS limit from r 0). Scheduled at report times (owner-approved): Granada r 57.22, Badajoz 4a r 76.443, CCGT r 80.1, unnamed Table 3-1 losses from r 80. Was v58mY1k3ec (provisional, 2026-12-22), v56zBVk3ec, v49hyVk3ec, v48csAk3ec, v38gk3ec. best_twin stays v38gk3ec",
  "_withdrawn": {
   "v50 / v51": "sec 213: shunt trim has no effect on the level (taken up by the units at start-up); chains stopped after stage A, declarations removed so that queue retries are refused"
  }

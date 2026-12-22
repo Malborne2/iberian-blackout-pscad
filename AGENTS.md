@@ -185,12 +185,11 @@ stopped, not waited for. `iberia_eq/pscad/run_guard.py` runs continuously (desk-
 
 Full detail: RUNLOG Session 35 sec 1-5. The S33 state of 12-09 that stood here is superseded (see RUNLOG S33 / S34).
 
-**Best run (provisional, owner 2026-12-22):** `v58mY1k3ec` (best_chain.json; stages b1 v58k, b2 v58kg, c v58mY1k3e, b_rt v52).
-Carmona rms 2.1 / 6.6 / 6.5 / 7.1 kV (rise / dip / plateau / end), late f bias +0.007 Hz, trip err 0.11 s, La Cereal 13.5 kV
-(RUNLOG S35 sec 9). Scheduled at report times: Granada r 57.22, Badajoz 4a r 76.443, CCGT r 80.1, unnamed Table 3-1 losses from r 80.
-**One rule break left:** the Moroccan PSS lower limit is added at r 76 and is not dormant. Its clean version is chain v67 stage E
-(v67Y1k3e, limit from r 0): promote it when it reproduces. Previous best v56zBVk3ec had two breaks (Badajoz 4a hidden hold,
-Granada by a 1.03 pu fitted threshold) and rode on the Moroccan PSS fault after r 80.3.
+**Best run (owner 2026-12-23):** `v67Y6k3ec` (best_chain.json; stages b_rt v52, b1 v67k, b2 v67kg, c v67Y6k3e).
+Carmona rms 1.9 / 6.7 / 5.9 / 9.6 kV (rise / dip / plateau / end), f rms 0.063 / 0.096 / 0.161 Hz, trip err 0.03 s, La Cereal
+12.6 kV (RUNLOG S35 sec 26). No mid-run setting change (Moroccan PSS limit from r 0). Scheduled at report times (owner-approved):
+Granada r 57.22, Badajoz 4a r 76.443, CCGT r 80.1, unnamed Table 3-1 losses from r 80. Open: the r 56-65 dip / CEW swing after
+Granada (sec 25) and the end of the window (83.0-83.7, -9.2 kV). Previous best v58mY1k3ec added the Moroccan PSS limit at r 76.
 
 **Fixes in progress (chains declared in best_chain.json: v66 = v56 path, v67 = v58 path):**
 - Moroccan PSS limit 0.03 from r 0 (`stagec_s35k.txt`: v66k / v67k, B1 from r 0).

@@ -22432,3 +22432,11 @@ mid-run switch). Scores (curve_score / trip_times / dip_min; best v58mY1k3ec fir
 - CEW activity before r 55 on v67kb1: washed-out speed deviation up to 6 mHz (r 2-55), so a CEW damping change is not dormant before
   r 55; it goes in from stage B1 (r 0, v67 A snapshot) as a v67 chain run through B1-B2-C, after the E1-E4 ranking.
 Signed: claude-mac.
+
+### 27. v67Y6k3ec accepted as the best run (2026-12-23 02:10 PC, agent: claude-mac)
+Owner (chat): "accept it as new best", after the side-by-side figure figs/sbs_v58mY1k3ec_v67Y6k3ec.png (best vs candidate, same
+panels). best_chain.json: best v67Y6k3ec, stages b_rt v52, b1 v67k, b2 v67kg, c v67Y6k3e; AGENTS.md and STATUS.md updated.
+Scores in sec 26. No mid-run setting change. Open: r 56-65 dip / CEW swing (sec 25) and the end of the window (r 83-83.7).
+Next (owner): restart the v67 chain from r 0 (v52a snapshot, stage B1) with the CE fix chosen from probes E1-E4, through B2 and
+stage C with the v67Y6k3e settings. Chain v67 now declares SyncUnit.H and SyncUnit.PSSK.
+Signed: claude-mac.
