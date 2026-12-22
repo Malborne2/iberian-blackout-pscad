@@ -22343,3 +22343,13 @@ Signed: claude-mac.
 - Batch 3 failures: verify_case matched hvb / ptdg on the old X (selector key itself set; fixed: match the new value); ref_check
   refused compare.X (now declared for chain v58m in best_chain.json); queue retries reused the changed case (folders deleted).
 Signed: claude-mac.
+
+### 21. Readable SLD: wiring router; sec 19 correction (2026-12-22 23:35 PC, agent: claude-mac)
+- Correction to sec 19: the owner said not to split the model into page modules if that invalidates the snapshot. Plan now: one
+  Main page, every component keeps its ID and parameters (snapshot v58kgb stays usable); "subsystems" become labelled zone groups
+  and control panels on that page, placed next to their busbar. Equivalence check: same node / STOF map, stage C from v58kgb
+  identical to v58mY1k3ec.
+- Owner on the first preview: locations good, too many crossing wires. sld/route.py: taps on each busbar ordered by the far end's
+  x, candidate orthogonal routes (V-H-V at several heights, V-H-V-H-V detours), cost = crossings x 10 + zone-box hits x 1000 +
+  length. 41 branches: crossings 2 (first draft: many). Preview sld/main_layout_preview.png.
+Signed: claude-mac.
