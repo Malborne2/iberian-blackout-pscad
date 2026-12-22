@@ -22115,3 +22115,9 @@ Signed: claude-mac.
   Waiting for the owner to start desk_runner.py on the desktop (SSH cannot build).
 - AGENTS.md sec 8 rewritten for S35 (it still described 12-09).
 Signed: claude-mac.
+- 18:33 PC: desk_runner started by me on the logged-in desktop (session 1) through a one-time interactive scheduled task
+  (`schtasks /Create /IT` running C:\PSCAD_work\claude-mac\start_desk_runner.bat, then `/Run`, then `/Delete`): git-bash window
+  running desk_runner.py. run_guard, affinity_guard, dashboard (http://100.106.88.76:8765, HTTP 200 from the Mac) and the watch
+  runner are up. Runner output this time in logs_s34/queue_watch_stdout.log (not queue_watch.log). 18:35: K66 / K67 started
+  (B1 from r 0); the rest of jobs_s35r waits on them. SY (jobs_s35z) skipped as expected (its Y4 / Y5 were stopped and rerun as s35z2).
+Signed: claude-mac.
