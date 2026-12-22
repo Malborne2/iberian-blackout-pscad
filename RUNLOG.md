@@ -22251,3 +22251,19 @@ before the overshoot fix; delete the rest (results already in this log). Approve
 - Kept: v49 + v49a -> v56k/kb1 -> v56kg/kgb -> v56zBVk3e(c); v52 + v52a -> v58k/kb1 -> v58kg/kgb -> all v58m*; v66*/v67*
   (running), v6j CE cases, repo clones. Checked present after the delete; queue unaffected (P5a / P5b started 22:05).
 Signed: claude-mac.
+
+### 14. Mitigation batch 1 result; T runs rejected; batch 2 queued (2026-12-22 22:15 PC, agent: claude-mac)
+**Mitigation mit1 (iberia_eq/pscad/mitigation/logs/mit1_*, figs/mit1_cmp.png, overlays):**
+- M0 (emergent: no scheduled trip after r 76, CCGT off, unnamed losses x0) still collapses like the report: named trips within
+  0.13 s mean of Table 3-3, RES lost 6.3 GW by r 80 (best 6.3), BRKFR 81.48 (best 81.50), f below 47 Hz by r 83.4. The cascade is
+  emergent in the model: the base for the prevention claim (PLAN C6) holds.
+- P5 (every named relay and zone stage >= 1.10 pu, [FR] p.141-142): nothing trips. RES loss ~0, France tie stays closed,
+  f 49.96-50.0 Hz, Carmona 420-430 kV and Madrid ~420-435 kV to r 84.5. Prevention, with the operating point unchanged (same
+  r 76 snapshot; the raised levels are dormant before r 76). Preliminary until repeated on the clean v67 chain.
+  run_guard logged P5's departure (4a not tripped) and did not stop it (sec 11 rule works).
+**T1-T4 (agg1 stage-1 aggregate variants of Y1; logs_s35/s35t_*):** all worse. Early separation (BRKFR 80.0-80.3), plateau RMS
+  136-193 kV, slipping units. Rejected; Y1's agg1 stays. T1 and T4 (share 0.20 vs 0.30) give identical records: the second agg1
+  field does not act on this build (tool check open).
+**Batch mit2 (22:12, 3 free licence seats):** M1 = M0 + the Y6 Segovia / Malaga refit; Q1 = M1 + only Badajoz 4a at 1.10 pu;
+  Q2 = M1 + 4a and 4b at 1.10 pu (the smallest compliant set). Scoring SM2 also covers P5a / P5b.
+Signed: claude-mac.

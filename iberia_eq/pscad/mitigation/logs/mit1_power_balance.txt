@@ -1,0 +1,37 @@
+REPORT  r     | imbalance  impFR   inertia_rep |  f
+         77.00 |       722     343         238 | 49.888
+         78.00 |      1652    1350         527 | 49.831
+         79.00 |      2845    3206         551 | 49.770
+         79.50 |      3821    3379         930 | 49.688
+         80.00 |       nan    2036        1456 | 49.602
+
+v58mY1k3ec: 16 Iberian SyncUnits, 7 pump motors, 21 RES plants; MW change since r 76.2
+        r     | RESlost  inert   gov  pump  impFR  impMA |  load | f      | inert+gov per GW lost
+         77.00 |     589    329    10    75    337     34 |   195 | 49.893 |    575
+         78.00 |    1345    146    39    33   1115    104 |    93 | 49.910 |    138
+         79.00 |    2172    150    69    24   1844    143 |    57 | 49.858 |    101
+         79.50 |    2356     14    86    21   2037      7 |  -191 | 49.839 |     42
+         80.00 |    6265   2060   131   874   1816    872 |  -512 | 49.576 |    350
+
+v58mM0k3ec: 16 Iberian SyncUnits, 7 pump motors, 21 RES plants; MW change since r 76.2
+        r     | RESlost  inert   gov  pump  impFR  impMA |  load | f      | inert+gov per GW lost
+         77.00 |     639    338    11    75    388     29 |   203 | 49.889 |    547
+         78.00 |    1273    147    43    42   1209     90 |   259 | 49.898 |    150
+         79.00 |    2406    162    76    17   1934    152 |   -66 | 49.845 |     99
+         79.50 |    5470   2147    95   365   2053    367 |  -442 | 49.818 |    410
+         80.00 |    6315   2317   163  1072   1010    611 | -1142 | 49.467 |    393
+
+v58mP5k3ec: 16 Iberian SyncUnits, 7 pump motors, 21 RES plants; MW change since r 76.2
+        r     | RESlost  inert   gov  pump  impFR  impMA |  load | f      | inert+gov per GW lost
+         77.00 |     -20    -11     0     1     -1     -1 |     8 | 49.966 | -10665
+         78.00 |     -56    -66     1    -6     11     -5 |    -8 | 49.966 | -64899
+         79.00 |     -43      3     1    -2     14      2 |    61 | 49.964 |   4702
+         79.50 |     -90    -14     2    -3     29      5 |   108 | 49.965 | -12124
+         80.00 |     -87    -37     2   -12     29     -5 |    63 | 49.965 | -34936
+
+SWING-EQUATION DEFICIT (MW)   r    | report: D_est  Fig3-7a | v58mY1k3ec: D_est RESlost | v58mM0k3ec: D_est RESlost | v58mP5k3ec: D_est RESlost
+                              77.00 |           565      722 |          817     589 |          863     639 |           10     -20
+                              78.00 |          1853     1652 |         1285    1345 |         1483    1273 |            7     -56
+                              79.00 |          3769     2845 |         1986    2172 |         2232    2406 |           28     -43
+                              79.50 |          4185     3821 |         2923    2356 |         3851    5470 |           19     -90
+                              80.00 |          3185      nan |         5432    6265 |         4086    6315 |           21     -87

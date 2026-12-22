@@ -1,0 +1,5 @@
+v58mY1k3ec  MAD 404@80.62 | MAD 416@81.38 | rms vs La Cereal 13.5 | CAT 266@80.52 | CAT 286@81.36 | BRKFR 81.50 | slipping []
+v58mT1k3ec  MAD 361@79.96 | MAD 318@81.78 | rms vs La Cereal 83.3 | CAT 173@79.94 | CAT 298@81.78 | BRKFR 80.04 | slipping ['(2) 53.0Hz', '(1) 47.4Hz']
+v58mT2k3ec  MAD 395@79.62 | MAD 328@81.88 | rms vs La Cereal 91.1 | CAT 230@79.60 | CAT 308@81.88 | BRKFR 80.27 | slipping ['(5) 45.5Hz', '(13) 47.6Hz']
+v58mT3k3ec  MAD 391@79.64 | MAD 350@81.88 | rms vs La Cereal 76.0 | CAT 219@79.60 | CAT 326@81.88 | BRKFR 80.26 | slipping ['(14) 43.9Hz', '(15) 47.5Hz']
+v58mT4k3ec  MAD 361@79.96 | MAD 318@81.78 | rms vs La Cereal 83.3 | CAT 173@79.94 | CAT 298@81.78 | BRKFR 80.04 | slipping ['(8) 53.0Hz', '(6) 47.4Hz']

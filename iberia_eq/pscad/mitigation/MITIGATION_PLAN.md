@@ -38,8 +38,8 @@ power_balance, report_overlay, fig_runs_cmp.
 ## 4. Measures (PLAN.md WP11) and status
 | # | Measure (report source) | How in the model | Start | Status |
 |---|---|---|---|---|
-| M0 | Emergent control (no scheduled trip after r 76) | v58mY1k3e - rforce, CCGT off, unlate x0 | r 76 | batch 1, running |
-| P5 | OV protection compliant with 1.10 pu / 60 min (p.141-142) | every named relay and zone stage >= 1.10 pu (CAC stage 2 +0.56 kV, PT_S stage 2 +4.88 kV / stage 3 440 kV; Segovia, Malaga, Sevilla, Cuenca, Cadiz, 4a, 4b raised); delays unchanged. Dormant: higher levels than M0 | r 76 | batch 1 (P5) + 1b (P5a relays only, P5b zones only) |
+| M0 | Emergent control (no scheduled trip after r 76) | v58mY1k3e - rforce, CCGT off, unlate x0 | r 76 | **done: collapses like the report** (emergent base valid) |
+| P5 | OV protection compliant with 1.10 pu / 60 min (p.141-142) | every named relay and zone stage >= 1.10 pu (CAC stage 2 +0.56 kV, PT_S stage 2 +4.88 kV / stage 3 440 kV; Segovia, Malaga, Sevilla, Cuenca, Cadiz, 4a, 4b raised); delays unchanged. Dormant: higher levels than M0 | r 76 | **P5 done: prevents** (no trip, no separation, f 49.96 Hz); 1b P5a / P5b and 2 Q1 / Q2 (4a / 4a+4b only) running |
 | P2 | Automatic shunt-reactor connection on the voltage rise (sec 4.4.3.4) | signal-switched reactors at the 400 kV reactor buses (zero-node: lower the zone shunt C on a latched V > trigger for T); trigger above the pre-r 76 maximum (~1.09 pu) so it is dormant before r 76 | r 76 | needs a new patch (patch_shrx), next |
 | P6 | HVDC reactive support (-600 Mvar, p.102) / power reversal (sec 4.4.2.4) | HVDC Q at its absorption limit during the rise; P 1 GW export -> 1 GW import at maximum import; triggered on the rise (dormant before r 76) | r 76 | needs a new patch (HVDC model is P-only today) |
 | P1 | RES in voltage control instead of fixed PF (p.298, sec 4.4.3.4) | `Qmode 1` Q(V) droop on the 21 RES_Plant, Vset = each plant's pre-event voltage so the operating point stays (C7) | r 0 chain | after the calibration chains (needs a chain declaration + bench) |
@@ -50,8 +50,9 @@ power_balance, report_overlay, fig_runs_cmp.
 ## 5. Batches
 | batch | runs | base | started (PC) | result |
 |---|---|---|---|---|
-| mit1 | M0, P5 | v58kg r 76 snapshot (provisional best set-up) | 2026-12-22 21:22 | running |
-| mit1b | P5a, P5b | same | after M0 / P5 | queued |
+| mit1 | M0, P5 | v58kg r 76 snapshot (provisional best set-up) | 2026-12-22 21:22 | M0 collapses (trips within 0.13 s of Table 3-3, BRKFR 81.48, f to 47 Hz by r 83.4); P5 prevents: no relay or zone trip, RES loss ~0, BRKFR closed, f 49.96-50.0 Hz, Carmona / Madrid 420-435 kV to r 84.5 |
+| mit1b | P5a, P5b | same | 22:05 | running |
+| mit2 | M1 (M0 + Y6 Segovia / Malaga refit), Q1 (M1 + 4a 1.10 pu), Q2 (M1 + 4a, 4b 1.10 pu) | same | 22:12 | running |
 
 The provisional best carries the Moroccan PSS limit added at r 76 (RUNLOG S35 sec 9). Results here are preliminary until the
 same runs are repeated on the clean chain v67 (stage E, PSS limit from r 0).
