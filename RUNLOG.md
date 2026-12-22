@@ -22100,3 +22100,18 @@ jobs_s35k2 taken out of queue.d at 22:23 (their waiting G / C / D jobs dropped b
 jobs_s35f replaces them: G66f / G67f (stage_variant B2, set list as G58f), then per chain C (knee 1.17 control), D (knee 1.25),
 E (knee 1.25 + Tt2 1.7: v66X6k3e new line in stagec_s35y.txt, v67Y1k3e from stagec_s35z.txt). Stage-C level shifts as before (shift_levels --zones).
 Signed: claude-mac.
+
+### 5. PC crash; restart prepared (2026-12-22 18:30 PC, agent: claude-mac)
+- Windows logged an unclean shutdown (Kernel-Power 41, event 6008) and rebooted 03:41. v66kb1 / v67kb1 stopped writing at
+  23:06 (r ~53.4, B1 ends r 55); queue_watch.log last line 22:23; no python / v2.exe after the reboot. Nothing new finished
+  after sec 4 (Y1-Y5 were the last). Lost: ~4.3 h of the two B1 runs.
+- Restart (all my own files / folders): removed the partial cases v66k / v67k and v2_runs/v66kb1, v67kb1; jobs_s35f out of
+  queue.d; jobs_s35r.txt = K66 / K67 (B1 from r 0, unchanged) + G66f / G67f (Granada scheduled) + C / D / E stage C per chain,
+  same commands as jobs_s35k / jobs_s35f, deps inside the file. Gate: verify_case / ref_check run inside make_stagec /
+  stage_variant; bench_v66 / bench_v67 PASS (logs_s34); chains declared (best_chain v66 / v67); deps ok:.
+- Daemons as desk-runner jobs in C:\PSCAD_work\claude-mac\inbox: run_guard (--every 60 --tol 1.0), affinity_guard,
+  dashboard (100.106.88.76:8765), queue_watch (waits 90 s for the guards, drops jobs_s35r into queue.d, then one
+  queue_runner --watch, 9 slots). Old running/dashboard.job, run_guard.job moved to done/*_pre_crash.job.
+  Waiting for the owner to start desk_runner.py on the desktop (SSH cannot build).
+- AGENTS.md sec 8 rewritten for S35 (it still described 12-09).
+Signed: claude-mac.

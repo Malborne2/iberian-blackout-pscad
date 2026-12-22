@@ -2,7 +2,7 @@
 
 | Agent | Working on | Files | Since |
 |---|---|---|---|
-| claude-mac | S35 (2026-12-21): took over from claude-main (owner). Batch S35a: path studies v58mX0-X3 / v56moX4 (stage C, CPUs 2,4,6,0,8) and r 0 chains v66 / v67 with the Moroccan PSS limit from r 0 (CPUs 10, 12), queue.d watch runner. RUNLOG S35 sec 1-2 | `stagec_s35*.txt`, `jobs_s35*.txt`, best_chain.json v66 / v67 | 2026-12-21 |
+| claude-mac | S35 (2026-12-21/22): took over from claude-main (owner). Audit + fixes: Moroccan PSS limit from r 0, Granada and Badajoz 4a scheduled; path studies X (core knee 1.25) / Y (zone stage-2 1.7 s) done. After the 12-22 PC crash: r 0 chains v66 / v67 requeued (jobs_s35r.txt, B1 -> B2 -> stage C, D, E). RUNLOG S35 sec 1-5 | `stagec_s35*.txt`, `jobs_s35*.txt`, best_chain.json v66 / v67 | 2026-12-22 |
 
 # STATUS — Session 34c banner (14 Dec 2026; agent: claude-main; branch agent/claude-main/s34)
 
