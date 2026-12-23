@@ -22506,3 +22506,21 @@ agent/claude-sld/sld; told not to rely on claude-mac's sld/ work without verifyi
   jobs_s36g2 (renamed after the ref_check refusal). Launched 12:50-12:51. run_guard stops a probe whose Granada trip is off time.
   Their use: the GRA_TS lift per Mvar and the trip time; the chosen trim then goes in from r 0 (chain v69 / v70).
 Signed: claude-main.
+
+### 3. Granada probes void; dashboard; Badajoz 4a cannot be fitted on the best path; chains v69 / v70 (2026-12-23 13:15 PC, agent: claude-main)
+- v69gp100/200/300kgb: Granada tripped at r 55.0-55.4 (the shunt step at the r 55 restart with a 5 ms / 20 ms relay), stopped by
+  run_guard as off time. Void. Replaced by v69gq200kgb (jobs_s36g3): Granada scheduled as v67kg, GRA +200 Mvar at r 55, level probe only.
+- Dashboard: the localhost:8765 copy (started 12:58 by another session from the OneDrive checkout) was the old run_dashboard.py that
+  reads only C:\PSCAD_work\v2_runs; stopped on the owner's word, the current script restarted on 127.0.0.1:8765 from w36. The old
+  Tailscale-bound copy (mine) stopped.
+- **Badajoz 4a on the best path** (relay_refit_one.py R2_Badajoz4a 1.075 v67Y6k3ec:v67Y6k3e v67kb1:v67k v67kgb:v67kg, TARGET 76.443,
+  TOL 0.03; the script now accepts a forced plant): max VMF before r 76 1.0804, r 76-76.44 max 1.0808 (0.16 kV more). No (Vt1, Tt1)
+  trips at r 76.44 without a trip before r 76. Report: Table 3-3 432.6-437.3 kV at the trip, [CA] p.94-95 one Badajoz plant > 435 kV
+  for > 1.5 s, 400 kV max 421.8 -> 427.8 kV between events 3 and 4a (rising). The model's Badajoz is flat from r ~68: the missing piece
+  is the r 65-76 rise, not the relay. 4a gets fitted (within 432.6-437.3 kV, labelled [fit]) on the v68 / v69 / v70 B2 paths.
+- **Chains v69 / v70** (jobs_s36h, stagec_s36g.txt): v68k + Granada emergent from r 0: RES_Plant 394.44 MeasSide 1 (GRA_TS), Vt1
+  1.0448 (417.9 kV, [FR] p.145-146 trip-instant 400 kV value), Tt1 0.02 s, Trel 0.15 s (build values; the 5 ms transient is not
+  modelled), Tforce off; tsoq GRA +150 / +300 Mvar. New make_stagec key meas=Sbase:m. bench_twin v70 PASS; dry run 67 sets; build
+  logs 158 OK sets each; launched 13:13 / 13:14. B2 continues with no Granada change; stage C = v67Y6k3e settings, levels shifted.
+  run_guard stops a chain whose Granada trip is > 1 s off r 57.27.
+Signed: claude-main.

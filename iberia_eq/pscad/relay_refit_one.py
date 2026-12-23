@@ -28,7 +28,8 @@ def first_trip(r,y,dt,vt,td):
         if run>=td-1e-9: return r[k]
     return None
 rc,yc,dtc,vt0,td0,trc=vmf_of(sys.argv[3]); t_now=first_trip(rc,yc,dtc,vt0,td0)
-print(f"{name}: stage-C settings Vt1 {vt0:.4f} Tt1 {td0:.2f} -> trip r {t_now:.4f} (record sample {dtc*1000:g} ms)")
+print(f"{name}: stage-C settings Vt1 {vt0:.4f} Tt1 {td0:.2f} -> trip r " + ("none (relay parked / forced; S36)" if t_now is None else f"{t_now:.4f}") + f" (record sample {dtc*1000:g} ms)")
+if t_now is None: t_now = float(os.environ.get("TARGET", 1e9))   # S36 (claude-main): forced plant, fit to TARGET
 if os.environ.get("TARGET"):   # S35 sec 6 (claude-mac): re-time to a target (report) time; exact while the relay is the next event on the record path
     tg=float(os.environ["TARGET"]); assert tg<=t_now+1e-9, "TARGET after the record trip: the record path past it is not this relay's"
     print(f"target trip r {tg:.4f} (env TARGET)"); t_now=tg
