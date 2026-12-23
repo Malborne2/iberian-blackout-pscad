@@ -1,0 +1,143 @@
+19:37:37 variant v68gw4 of v68k from b2 (C:\PSCAD_work\claude-main\v2_runs\v68kb1\v68kb1.snp); sets: ['RES_Plant|Sbase=394.44|Vt1=1.0277,Tforce=1e9', 'RES_Plant|Sbase=170|Vt1=1.2000', 'RES_Plant|Sbase=611.11|Vt1=1.2000', 'RES_Plant|Sbase=171.11|Vt1=1.2000', 'RES_Plant|Sbase=120|Vt1=1.2000', 'RES_Plant|Sbase=131.11|Vt1=1.2000', 'RES_Plant|Sbase=161.11|Vt1=1.2000', 'RES_Plant|Sbase=646.67|Vt1=1.0775,Tt1=6.77,Tforce=1e9', 'RES_Plant|Sbase=588.89|Vt1=1.2000', 'RES_Plant|Sbase=87.22|Vt1=1.2000', 'RES_Plant|Sbase=130|Vt1=1.2000', 'RES_Plant|Sbase=1902.22|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1536.67|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1541.67|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=3988.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1421.11|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=998.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=2015.56|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1497.78|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=2978.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000', 'RES_Plant|Sbase=1784.44|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000']
+19:37:37 set RES_Plant|Sbase=394.44|Vt1=1.0277,Tforce=1e9:
+RES_Plant: 1 instance(s) matching {'Sbase': '394.44'} set {'Vt1': '1.0277', 'Tforce': '1e9'}
+
+19:37:37 set RES_Plant|Sbase=170|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '170'} set {'Vt1': '1.2000'}
+
+19:37:37 set RES_Plant|Sbase=611.11|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '611.11'} set {'Vt1': '1.2000'}
+
+19:37:37 set RES_Plant|Sbase=171.11|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '171.11'} set {'Vt1': '1.2000'}
+
+19:37:37 set RES_Plant|Sbase=120|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '120'} set {'Vt1': '1.2000'}
+
+19:37:38 set RES_Plant|Sbase=131.11|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '131.11'} set {'Vt1': '1.2000'}
+
+19:37:38 set RES_Plant|Sbase=161.11|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '161.11'} set {'Vt1': '1.2000'}
+
+19:37:38 set RES_Plant|Sbase=646.67|Vt1=1.0775,Tt1=6.77,Tforce=1e9:
+RES_Plant: 1 instance(s) matching {'Sbase': '646.67'} set {'Vt1': '1.0775', 'Tt1': '6.77', 'Tforce': '1e9'}
+
+19:37:38 set RES_Plant|Sbase=588.89|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '588.89'} set {'Vt1': '1.2000'}
+
+19:37:38 set RES_Plant|Sbase=87.22|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '87.22'} set {'Vt1': '1.2000'}
+
+19:37:38 set RES_Plant|Sbase=130|Vt1=1.2000:
+RES_Plant: 1 instance(s) matching {'Sbase': '130'} set {'Vt1': '1.2000'}
+
+19:37:38 set RES_Plant|Sbase=1902.22|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1902.22'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:38 set RES_Plant|Sbase=1536.67|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1536.67'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:39 set RES_Plant|Sbase=1541.67|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1541.67'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:39 set RES_Plant|Sbase=3988.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '3988.89'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:39 set RES_Plant|Sbase=1421.11|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1421.11'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:39 set RES_Plant|Sbase=998.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '998.89'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:39 set RES_Plant|Sbase=2015.56|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '2015.56'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:39 set RES_Plant|Sbase=1497.78|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1497.78'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:39 set RES_Plant|Sbase=2978.89|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '2978.89'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:39 set RES_Plant|Sbase=1784.44|Vt1=1.5000,Vt2=1.5000,Vt3=1.5000:
+RES_Plant: 1 instance(s) matching {'Sbase': '1784.44'} set {'Vt1': '1.5000', 'Vt2': '1.5000', 'Vt3': '1.5000'}
+
+19:37:40 verify_case (sets present, no other change vs base):
+OK   set RES_Plant[Sbase=394.44].Vt1: built 1.0277, expected 1.0277
+OK   set RES_Plant[Sbase=394.44].Tforce: built 1000000000.0, expected 1000000000.0
+OK   set RES_Plant[Sbase=170].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=611.11].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=171.11].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=120].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=131.11].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=161.11].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=646.67].Vt1: built 1.0775, expected 1.0775
+OK   set RES_Plant[Sbase=646.67].Tt1: built 6.77, expected 6.77
+OK   set RES_Plant[Sbase=646.67].Tforce: built 1000000000.0, expected 1000000000.0
+OK   set RES_Plant[Sbase=588.89].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=87.22].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=130].Vt1: built 1.2, expected 1.2
+OK   set RES_Plant[Sbase=1902.22].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1902.22].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1902.22].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1536.67].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1536.67].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1536.67].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1541.67].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1541.67].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1541.67].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=3988.89].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=3988.89].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=3988.89].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1421.11].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1421.11].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1421.11].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=998.89].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=998.89].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=998.89].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2015.56].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2015.56].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2015.56].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1497.78].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1497.78].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1497.78].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2978.89].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2978.89].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=2978.89].Vt3: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1784.44].Vt1: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1784.44].Vt2: built 1.5, expected 1.5
+OK   set RES_Plant[Sbase=1784.44].Vt3: built 1.5, expected 1.5
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5112 -> 1.5000; Vt2 1.1013 -> 1.5000; Vt3 1.1004 -> 1.5000
+diff RES_Plant : Tforce 88.443 -> 1e9; Tt1 0.42 -> 6.77; Vt1 1.5 -> 1.0775
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5293 -> 1.5000; Vt2 1.1193 -> 1.5000; Vt3 1.1184 -> 1.5000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5010 -> 1.5000; Vt2 1.0910 -> 1.5000; Vt3 1.0902 -> 1.5000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.0385 -> 1.0277
+diff RES_Plant : Vt1 1.5297 -> 1.5000; Vt2 1.1198 -> 1.5000; Vt3 1.1189 -> 1.5000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5 -> 1.2000
+diff RES_Plant : Vt1 1.5148 -> 1.5000; Vt2 1.1047 -> 1.5000; Vt3 1.1039 -> 1.5000
+diff RES_Plant : Vt1 1.5305 -> 1.5000; Vt2 1.1205 -> 1.5000; Vt3 1.1197 -> 1.5000
+diff RES_Plant : Vt1 1.5403 -> 1.5000; Vt2 1.1302 -> 1.5000; Vt3 1.1295 -> 1.5000
+diff RES_Plant : Vt1 1.5195 -> 1.5000; Vt2 1.1095 -> 1.5000; Vt3 1.1087 -> 1.5000
+diff RES_Plant : Vt1 1.5305 -> 1.5000; Vt2 1.1205 -> 1.5000; Vt3 1.1197 -> 1.5000
+diff RES_Plant : Vt1 1.5250 -> 1.5000; Vt2 1.1150 -> 1.5000; Vt3 1.1142 -> 1.5000
+full diff vs C:\PSCAD_work\claude-main\v68k\v2.pscx: 21 components differ
+verify_case: PASS
+
+19:37:41 ref_check (best chain, same stage; S34 sec 153):
+reference chain: v68gw4 (chain v68, stage b2) vs v67kg (best v67Y6k3ec)
+full diff vs C:\PSCAD_work\claude-main\v67kg\v2.pscx: 54 components differ
+verify_case: PASS
+twin benchmark: C:\PSCAD_work\claude-main\w36\iberia_eq\pscad\logs_s34\bench_v68.txt BENCH PASS
+ref_check: PASS
+
+19:37:41 launched v68gw4b (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v68kb1\v68kb1.snp --dur 88.05 --snap 88.0
+21:06:35 v68gw4b done
+21:06:35 v68gw4: b2 done

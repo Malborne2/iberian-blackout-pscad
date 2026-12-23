@@ -22741,3 +22741,21 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
   'valid to r' 80.08 -> 79.40 / 80.03 -> 79.40 (the 600 MW ramp moves the r 79.4 frequency first). Verdict: better in the mean on unseen
   runs, but its validity limit is earlier there: partly over-fitted. best_twin NOT moved (ref_check of chains in flight would go stale);
   the v67 set is recorded here for the paper (twin_cfg unchanged).
+
+### 17. v68gw4: Granada + 4a emergent on time, cascade early; zone-level variants; r 55-65 probe results (2026-12-23 22:00, agent: claude-main)
+- v68gw4Y6k3ec (B2 v68gw4b: 4a Vt1 1.0775 Tt1 6.77; C: Cuenca 1.0820, unskip=23): Granada r 57.25, **4a r 76.44 emergent**.
+  Not a candidate: Cuenca 77.72 (78.95), mean |trip err| 0.19 s (best 0.03); zone step at r 79.50 (A8_PTS 2,049 MW, BAD / CAC / SCE),
+  BRKFR 81.04 (81.47 best, report 81.40); f rms 80.4-81.7 0.345 Hz (0.096), Carmona end 39 kV rms. Fig figs/overlay_v68gw4Y6k3ec_z.png.
+- Cause: the emergent B2 path ends +0.3..+0.7 kV above v67kgb at r 76 and the stage-C rise r 76.4-79.4 runs +2.5..+3.5 kV above
+  v67Y6k3ec (F68 forced-trip path: +1.0..+1.9). Parameter diff F68 vs gw4 stage-C builds: thresholds only (+ UN23 gain 0); TRIP of
+  Granada / 4a latched in both; forced and relay trips share the plant's TRIP path (RES_Plant.f TRIPSUM = TRIP0 + FORCE2). So the
+  difference is the B2 end state, amplified by the cascade. zone_stage2: PTS stage 2 r 79.42 (best 82.32), BAD / CAC 79.41 (79.54).
+- Offline on the gw4 path (relay_fit_delay): Cuenca 1.0845 -> r 78.952; Malaga delay-bound (78.69 for Vt1 up to 1.098; left);
+  Sevilla has hysteresis (offline tool has none; PSCAD 77.70 vs report 77.78; left). New zone_level_fit.py (stage-2 level bound).
+- jobs_s36n (stagec_v68gwz.txt): v68gw4Z1/Z2/Z3Y6k3e = gw4 stage C with all zone levels (agz, v3z) +1.5 / +2.5 / +3.5 kV and
+  Cuenca 1.0845; verify_case PASS, ref_check PASS. From v68gw4b.snp; Granada and 4a stay emergent.
+- r 55-65 probes (sec 14; figs/r55_65_d.png, ce_probe_score): D1 Iberian PSSK 20: CEW p-p 28.9 -> 21.4 mHz, f min 49.934 -> 49.943,
+  PFR step -538 -> -465 MW, p-p r 60-66 281 -> 192 MW, but CAR r 56-65 rms 2.40 (2.38), min -5.5 kV: the frequency swing is damped,
+  the Carmona dip / trough is not. D2 PSSK 60: CAR 1.78 kV but a +3 kV level drift r 65-76 (rms 3.43): rejected. D3 / D4 identical to
+  base / D1: H set from a snapshot has no effect (machine parameters frozen in the snapshot, S27 trap). The r 61.5-64.5 trough is
+  not the swing: a slower voltage effect (next: Q-hold / AVR / PV latch states across r 58-65).

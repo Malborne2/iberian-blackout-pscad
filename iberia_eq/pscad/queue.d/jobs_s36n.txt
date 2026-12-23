@@ -1,0 +1,5 @@
+# S36 sec 17: stage C zone-level variants on v68gw4b.snp (Granada + 4a emergent)
+FZ1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwz.txt --only v68gw4Z1Y6k3e
+FZ2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwz.txt --only v68gw4Z2Y6k3e
+FZ3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwz.txt --only v68gw4Z3Y6k3e
+SZ | 0 | ok:FZ1,ok:FZ2,ok:FZ3 | cd /c/PSCAD_work/claude-main/w36 && R="v67Y6k3ec v68gw4Z1Y6k3ec v68gw4Z2Y6k3ec v68gw4Z3Y6k3ec"; for t in trip_times curve_score dip_min zone_loss; do python iberia_eq/pscad/$t.py $R > iberia_eq/pscad/logs_s36/s36n_$t.txt 2>&1; done
