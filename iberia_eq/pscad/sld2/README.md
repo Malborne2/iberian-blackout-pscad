@@ -7,11 +7,14 @@ keeps its id, definition and parameters; the result is proven equivalent before 
 ## Layout
 - **Main**: 33 busbars at the owner-approved geographic anchors (`geo.json`), 47 branches (pi sections, transformers, BRKFR, BRKMA)
   on orthogonal routes that never cross a busbar, equipment hanging under its busbar (units, RES plants, loads, shunts, frequency
-  meters; pumps and E3 behind their breakers), DC rail by node labels RAILP / RAILN, a block per module, and a panel of the radio
-  links to the modules.
+  meters; pumps and E3 behind their breakers), DC rail by node labels RAILP / RAILN, and one block per module next to its zone
+  with its inputs (left) and outputs (right) as named pins. Compact scale KX 32 / KY 42 px per geo unit (SLD_KX / SLD_KY).
 - **Modules** (`classify.py`): SCENARIO, DEFENCE_PLAN, ZONE_NORTHWEST / NORTHEAST / CENTRE / SOUTH / PORTUGAL (per bus: load voltage
   dependence, DSO shedding, rooftop PV band), FRANCE_TIE, MOROCCO_TIE, RECORDERS. Inside: titled rows, one signal chain per line,
-  inputs from other pages on the left (radio receivers, `[source page] name`), outputs on the right.
+  the module's input ports (import) on the left, output ports (export) on the right. Labels sit on short stubs pointing away
+  from the block, so PSCAD's centred label text never covers a symbol.
+- Signals between pages go through the module pins (SLD_LINKMODE=ports, default), so PSCAD orders the calls by data flow. Radio
+  links (SLD_LINKMODE=radio) read 0 at t = 0 when the transmitting page runs later, which changes the cold start.
 - Channel names are unchanged (`legacy_out` strips `RECORDERS(0):`). Pages 59 / 64, NODES 192 (Educational limits 64 / 200).
 
 ## Make and check a readable case
@@ -38,6 +41,9 @@ env `SLD_NODEORDER` (and `SLD_LINKS` for a chain).
 3. Bus-voltage signals `V_*` of measuring node labels are 3-phase: their radio links have dim 3.
 4. EMTDC numbers the nodes along the busbars in XML order; the order sets the network-matrix fill-in. Geographic order ran 1.65x
    slower; Main is therefore written in the source build's node order (speed as the source).
+
+5. Radio links deliver 0 at the first time step if the receiving page runs first: use module ports (default).
+6. PSCAD centres datalabel text on its point: put labels on stubs away from the symbol.
 
 ## Pictures
 `figs/pscad_*.png` are screenshots of the case in PSCAD (`shot.py`), `figs/preview_*.png` drawings from the file (`render.py`).

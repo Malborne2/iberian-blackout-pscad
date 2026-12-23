@@ -72,9 +72,26 @@ for pg, steps in PAGES:
     if pg != "Main" and steps:                                  # modules: zoom out from the opening view (anchored at the top left)
         for _ in range(steps): btn["Zoom Out"].GetInvokePattern().Invoke(); time.sleep(1.2)
         time.sleep(2); capture(os.path.join(OUT, f"pscad_{pg}_out{steps}.png")); continue
-    if pg == "Main" and steps:                                 # Main detail: Zoom In on the centre of the page after Zoom Extent
+    if pg == "Main" and steps:                                 # Main tiles: Zoom In, then step the view over the page (scroll pattern)
         for _ in range(steps): btn["Zoom In"].GetInvokePattern().Invoke(); time.sleep(1.5)
-        time.sleep(2); capture(os.path.join(OUT, f"pscad_Main_in{steps}.png")); continue
+        sc = []
+        def walk3(c, d=0):                                   # every scrollable control; the schematic is the largest
+            if d > 14: return
+            for ch in c.GetChildren():
+                try:
+                    p_ = ch.GetScrollPattern()
+                    if p_ and (p_.HorizontallyScrollable or p_.VerticallyScrollable):
+                        r_ = ch.BoundingRectangle; sc.append(((r_.right - r_.left) * (r_.bottom - r_.top), ch))
+                except Exception: pass
+                walk3(ch, d + 1)
+        walk3(win); sc = [c for a_, c in sorted(sc, key=lambda t: -t[0])]
+        if not sc: time.sleep(2); capture(os.path.join(OUT, f"pscad_Main_in{steps}.png")); continue
+        sp_ = sc[0].GetScrollPattern(); nt = int(os.environ.get("SHOT_TILES", 3))
+        for iy in range(nt):
+            for ix in range(nt):
+                sp_.SetScrollPercent(100.0 * ix / (nt - 1), 100.0 * iy / (nt - 1)); time.sleep(2.5)
+                capture(os.path.join(OUT, f"pscad_Main_tile_r{iy + 1}c{ix + 1}.png"))
+        continue
     for pct in ([steps] if steps else []):     # zoom level set in the ribbon's zoom box, view at the top left
         try: zc[0].GetValuePattern().SetValue(f"{pct}%"); time.sleep(3); print("zoom", zc[0].GetValuePattern().Value, flush=True)
         except Exception as x: print("zoom box failed", x, flush=True)

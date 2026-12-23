@@ -14,7 +14,8 @@ machine and at most 2 of this agent's; >= 15 GB free. Log: iberia_eq\pscad\sld2\
 import argparse, os, sys, subprocess, time, shutil, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); PS = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True)
-ap.add_argument("--from-stage", default="a"); ap.add_argument("--only"); A = ap.parse_args()
+ap.add_argument("--from-stage", default="a"); ap.add_argument("--only")
+ap.add_argument("--cases", default="", help="folder holding sld_a .. sld_c (default PSCAD_RUNROOT)"); A = ap.parse_args()
 ROOT = os.environ.get("PSCAD_RUNROOT", ""); RUNS = os.environ.get("PSCAD_RUNS", "")
 if not ROOT.lower().startswith(r"c:\pscad_work\claude-sld") or not RUNS.lower().startswith(r"c:\pscad_work\claude-sld") or not os.environ.get("PSCAD_WORK", "").lower().startswith(r"c:\pscad_work\claude-sld"):
     sys.exit("run_chain: PSCAD_RUNROOT / PSCAD_RUNS / PSCAD_WORK must point to C:\\PSCAD_work\\claude-sld")
@@ -32,7 +33,7 @@ def solvers():
 order = [s[0] for s in STAGES]; todo = STAGES[order.index(A.from_stage):]
 if A.only: todo = [s for s in STAGES if s[0] == A.only]
 for st, case, src, tag, prev, dur, snap in todo:
-    work = os.path.join(ROOT, case)
+    work = os.path.join(A.cases or ROOT, case)
     r = subprocess.run([sys.executable, os.path.join(HERE, "verify.py"), os.path.join(SRC, src, "v2.pscx"), os.path.join(work, "v2.pscx")], capture_output=True, text=True)
     log(f"[{st}] gate verify {case} vs {src}: " + " | ".join(l for l in r.stdout.splitlines() if l.startswith(("OK", "FAIL", "VERIFY"))))
     if r.returncode: log(f"[{st}] gate FAILED: stopped"); sys.exit(1)

@@ -22549,3 +22549,28 @@ Signed: claude-sld.
 - Screenshots of the case in PSCAD (sld2/shot.py: own PSCAD, UI-Automation zoom, PrintWindow capture) and file previews
   (sld2/render.py) are in iberia_eq/pscad/sld2/figs/.
 Signed: claude-sld.
+
+### 5. Radio links replaced by module ports; compact Main; labels off the symbols; second chain sld67p (2026-12-23 17:30, agent: claude-sld)
+Owner (chat): put the receivers next to their equipment, grouped, not 96 on one panel; the SLD is too big (long lines, small
+equipment); fix the label placement; check every part in PSCAD.
+- Finding (sld67na vs src52Aa): a radio receiver reads 0 at the first time step when its transmitter's page runs later, so at
+  t = 0 constants (ONE_ -> MHV, PV band) and the loads' R / L reached their pages one step late; the PV-band integrators keep that
+  offset and the cold-start swing takes another path (PFR 27 MW off at t 11-12 s, while the Q-hold sample is taken at 11.5 s).
+  The module-level data flow has no cycles (checked: Main blocks individual, modules contracted), so ports are possible.
+- Design now (gen.py, SLD_LINKMODE=ports, default): every subsystem block on Main carries its inputs (left) and outputs (right)
+  as named pins with a label each; inside, the pins are import / export components with their labels in titled columns. No
+  radio links. This is the grouping asked for: each subsystem's links on its own block next to its zone. (Radio mode with
+  per-substation link groups stays available, SLD_LINKMODE=radio.)
+- 1 s cold probe, port mode vs source: every channel equal at t = 0 (the glitch is gone); first differences at t = 1 ms in the
+  7th-8th digit (floating-point order), which the switching converters then amplify in the instantaneous waveforms only.
+- Compact Main: separate x / y scales (KX 32, KY 42 px per geo unit, was 46 / 46); routes never cross a busbar or an equipment row
+  (hard rules, wider 5-segment detours as fallback); Main 10.1k x 10.5k px (was 13.6k x 11.4k plus the 96-link panel).
+- Labels: PSCAD centres a datalabel's text on its point, so labels on a port printed over the block. Labels now sit at the end of
+  a short stub pointing away from the block (72 px sideways, 36 px up / down); slots widened; bus titles above the bus-voltage
+  tags; module pins not named twice. gen.py refuses to write a layout with any wire contact, splice or label on a wire.
+- Checks of the port-mode stage cases (C:\PSCAD_work\claude-sld\p, make_stages.py): VERIFY PASS x4 (verify.py follows the pins
+  through import / export), STAGES PASS, builds 0 errors / no splice, dta_compare PASS (a and c), maps agree, mutate_test 4/4.
+  View case p_view (graphics fixes only) compiles to the same 30 Fortran / data files as p/sld_c.
+- Chains: sld67n (radio mode, started 15:19) continues for the comparison of the two link designs; sld67p (port mode) started
+  17:27 in my second slot (7 solvers on the machine). Both show on the dashboard through the junction claude-sld\v2_runs -> runs.
+Signed: claude-sld.

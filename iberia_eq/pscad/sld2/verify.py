@@ -14,7 +14,7 @@ Independent of gen.py: it reads both files and compares
 import sys, os, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pscx as X
 SRC, NEW = sys.argv[1], sys.argv[2]
-FILLER = {"master:datalabel", "master:ground", "master:annotation", "master:radiolink"}
+FILLER = {"master:datalabel", "master:ground", "master:annotation", "master:radiolink", "master:import", "master:export"}
 def pages(case):
     names = ["Main"] + [d for d in re.findall(r'<Definition classid="UserCmpDefn" name="(\w+)"', case.T)
                         if re.search(rf'<User [^>]*defn="v2:{d}"', case.T) and d not in ("RES_Plant", "SyncUnit", "PumpUnit", "varrlc0", "hlimpss", "cmphys", "divcab")]
@@ -29,7 +29,8 @@ def flat(path):
     for pg in pgs:
         us, ws = case.items(pg); u2, pl, tc = X.connect(case, us, ws)
         bus_segs = {w["id"] for w in ws if w["kind"] == "Bus"}
-        for p, wid in tc: tcon[(pg, "splice" if str(wid).startswith("splice:") else "bus" if wid in bus_segs else "wire")] += 1
+        labpts = {(u["x"], u["y"]) for u in us if u["defn"] in ("master:datalabel", "master:radiolink")}
+        for p, wid in tc: tcon[(pg, "splice" if str(wid).startswith("splice:") else "label-on-wire" if p in labpts else "bus" if wid in bus_segs else "wire")] += 1
         for uid, n, md, p in pl:
             k = (pg, u2.f(p)); uf.f(k)
             if real(next(u for u in us if u["id"] == uid), pgs) if False else None: pass
@@ -50,6 +51,16 @@ def flat(path):
                     tx[(pg, u["P"]["Name"])] = k
                 else: rx.append((u["P"]["Source"], u["P"]["Name"], k, pg))
         # two different real components with ports on one point (would short in PSCAD if not intended)
+    for pg in pgs[1:]:                                       # module ports: pin on the Main instance <-> import / export inside
+        mu, mw = case.items("Main"); inst = [u for u in mu if u["defn"] == f"v2:{pg}"]
+        if len(inst) != 1: continue
+        u2m, plm, _ = X.connect(case, mu, mw); pins = {n: (x, y) for x, y, n, md in X.uports(case, inst[0])}
+        iu, iw = case.items(pg); u2i, pli, _ = X.connect(case, iu, iw)
+        for u in iu:
+            if u["defn"] in ("master:import", "master:export"):
+                n = u["P"]["Name"]; p = next((x, y) for x, y, nn, md in X.uports(case, u))
+                if n not in pins: raise SystemExit(f"{path}: {u['defn']} {n} on {pg} has no pin on the block")
+                uf.u(("Main", u2m.f(pins[n])), (pg, u2i.f(p)))
     for src_pg, n, k, pg in rx:
         if (src_pg, n) not in tx: raise SystemExit(f"{path}: receiver {n} on {pg} has no transmitter on {src_pg}")
         uf.u(k, tx[(src_pg, n)])
@@ -99,6 +110,6 @@ if Ds != Dn: fail(f"driver check differs: source {len(Ds)} new {len(Dn)}: {[d fo
 else: print(f"OK   every read net driven once (undriven as in the source: {len(Ds)})")
 # 5. hygiene
 print("     T-contacts source", dict(Ts), "readable", dict(Tn), "| radio links tx", ntx, "rx", nrx)
-if any(k[1] in ("wire", "splice") for k in Tn): fail("wire T-contacts or wires crossing a busbar in the readable case (only busbar taps allowed)")
+if any(k[1] in ("wire", "splice", "label-on-wire") for k in Tn): fail("wire T-contacts or wires crossing a busbar in the readable case (only busbar taps allowed)")
 print("VERIFY", "PASS" if not bad else f"FAIL ({bad})")
 sys.exit(1 if bad else 0)

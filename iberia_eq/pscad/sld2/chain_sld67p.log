@@ -1,0 +1,3 @@
+2026-12-23 17:27:08 [a] gate verify sld_a vs v52A: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+2026-12-23 17:27:09 [a] gate: 6 solvers on the machine (1 mine), 65 GB free
+2026-12-23 17:27:09 [a] launched sld67pa: sld67pa --work C:\PSCAD_work\claude-sld\p\sld_a --dur 12.05 --snap 12.0 --no-health --affinity 12 --priority High --gui-affinity 8-23
