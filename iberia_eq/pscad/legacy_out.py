@@ -23,7 +23,7 @@ def load(folder, case):
         npz = os.path.join(RECORDS, os.path.basename(os.path.normpath(folder)) + ".npz")
         if os.path.exists(npz):
             d = np.load(npz, allow_pickle=False)
-            return d["t"].astype(float), {n: d["data"][k].astype(float) for k, n in enumerate(d["names"])}
+            D = d["data"]; return d["t"].astype(float), {n: D[k].astype(float) for k, n in enumerate(d["names"])}   # S36: unpack the array once (was once per channel)
     root = ET.parse(os.path.join(folder, f"{case}.infx")).getroot()
     names = []
     for a in root.iter("Analog"):
