@@ -707,7 +707,7 @@ supporting).
 - **Load voltage dependency** ([FR] §4.3.3.3, p.291-295) — **exact**: exponential model P = P0 (V/V0)^alpha,
   Q = Q0 (V/V0)^beta; Table 4-23 typical exponents (residential summer 1.2 / 2.9, winter 1.5 / 3.2; commercial summer
   0.99 / 3.5, winter 1.3 / 3.1; industrial 0.18 / 6.0); load model #2 = 1/3 residential, commercial, industrial (summer)
-  -> alpha 0.79, beta 4.13 (the model's 0.8 / 4.1). Fitted by the report on DSO / REE measurements 09:00-12:33
+  -> alpha 0.79, beta 4.13 (the model's 0.8 / 4.1 at the time; **correction 2026-12-23, S36 sec 10: the current builds use P ~ V^0.8 and Q ~ V^6.0** (Main.f: R scaled by VF^1.2, L by VF^-4; SOURCES sec 15, beta 6.0 [fit])). Fitted by the report on DSO / REE measurements 09:00-12:33
   (Zaragoza, Barcelona, Sevilla, Madrid; Fig 4-85 to 4-88), i.e. slow changes near 1 pu.
 - **Fig 3-7 definition** ([FR] p.129, footnote 27) — **exact**: "Net load increase and accumulated generation loss is based
   on the events reported in Table 3-1"; event 1 (317 MW) shown as one step at 12:32:00. Checked by tally (`fig37_tally.py`,
@@ -869,6 +869,12 @@ pickup threshold", 5 % "common in many devices" (p.157) -> hysteresis **0.05**.
 
 Model use: Sevilla, Caceres, Malaga as published. Segovia and Cuenca: published delay, threshold shifted by the local offset of the reduced network (the plant
 sits on the CYL / VAL hub): -21 and -7.5 kV [fit]. Measuring lag 0.04 s [inf].
+**Update 2026-12-23 (claude-main, RUNLOG S36 sec 10): the best-run build v67Y6k3e does NOT use the published values for three plants.**
+It uses re-timed settings (S35 approach B, relay_refit_one, fitted to the report trip times): Badajoz 4b Vt1 1.0948 / Tt1 0.2 s
+(published 1.089 / 1.5 s), Malaga 1.0916 / 0.95 s (published 1.0989 / 1.0 s), Segovia 1.0366 / 1.42 s (published delay 0.5 s).
+Offline on the best path (`relay_fit_delay.py ... EVAL=`), the published settings trip 4b at r 78.0 (report 76.82), Malaga at
+r 79.06 (78.846) and Segovia at r 77.02 (77.94). The re-timed values are [fit]. They compensate model voltage-path errors near
+these plants.
 
 ## 22. Morocco tie: reactive flow and trip sequence (2026-12-20, RUNLOG S34 sec 222)
 - [FR] Fig 2-94 (p.100), Spain to Morocco, labels at 12:30: Puerto de la Cruz - Tarifa 1 -249 Mvar, Tarifa 2 -115 Mvar (Spain receives ~364 Mvar).

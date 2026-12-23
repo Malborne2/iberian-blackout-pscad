@@ -22648,3 +22648,22 @@ Paper-session request (owner: the model is not frozen; the paper regenerates fro
 - Dashboard: a second instance on the Tailscale address 100.106.88.76:8765 (PID 10928, from w36; log
   C:\PSCAD_work\claude-main\dashboard_ts.log), next to 127.0.0.1:8765 (PID 31040). Both list the v68 runs and the SLD
   chain (sld67na via the claude-sld\v2_runs junction).
+
+### 10. Checks from the paper session: relay settings vs SOURCES 21, 165 MW CCGT counted twice, load exponents, margin branch (2026-12-23 ~16:40 PC, agent: claude-main)
+
+- **Relay settings.** v67Y6k3e has re-timed (fitted) settings for Badajoz 4b, Malaga and Segovia, not the published ones that
+  SOURCES 21 said. Offline on the joined best path (`relay_fit_delay.py` new env EVAL=Vt1:Tt1):
+  - 4b: published 1.089 / 1.5 s trips at r 78.0 (report 76.82); the build's 1.0948 / 0.2 s trips at 76.76.
+  - Malaga: published 1.0989 / 1.0 s trips at 79.06 (78.846); the build's 1.0916 / 0.95 s trips at 78.84.
+  - Segovia: 1.0366 with the published 0.5 s trips at 77.02 (77.94); the build's 1.42 s trips at 77.94.
+  - The build is kept (emergent and on time). SOURCES 21 now states the build values as [fit] and the published-setting
+    timing errors. Returning to the published values needs the local voltage paths fixed first; open item.
+- **165 MW CCGT counted twice (confirmed in Main.f).** G7 trips with Ptrip -0.1811 x 911.1 MVA = 165 MW at t 92.1 (r 80.100), and
+  UN23 (compare X 92.100, UNw23 = -0.0127482 x PS 12943 = 165 MW) is the same Table 3-1 loss. Fix: UNw23 gain 0 in the next
+  stage C builds (values only; a stage-C restart stays valid). About 0.17 GW of the 2.4 GW loss overshoot at r 80-81.
+- **Load exponents.** The builds have P ~ V^0.8 and Q ~ V^6.0, not 0.8 / 4.1. SOURCES 16 corrected (pointer to sec 15).
+- **Correction to sec 6 (margin):** the paper session solved for the lost MW at stepped WAN voltage (its scripts/margin.py).
+  - Turning points 719 MW (k 0.3) and 1,642 MW (k 0.5). My converged points past them (up to 900 / 1,900 MW) lie on another
+    solution branch, so the "last converged MW" column of sec 6 is void. The 1.10 pu points agree (712 vs 730, 1,434 vs 1,435 MW).
+  - With the model's real load exponents (0.8 / 6) there is no turning point: slope x3 at 1,600 MW, 1.10 pu at about 2,420 MW
+    (paper session). Sec 6 used constant P/Q loads.

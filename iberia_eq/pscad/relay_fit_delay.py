@@ -4,7 +4,7 @@ relay may cross earlier as long as no crossing lasts Tt1. Valid only if the chos
 B2 and C): a relay parked in B2 restarts its timer at r 76.
 usage: python iberia_eq\pscad\relay_fit_delay.py NAME rec:build [rec:build ...]  (records in time order, e.g. B1, B2, C)
 env: TARGET (r, default 76.443), VLO / VHI (kV, default 432.6 / 437.3 = [FR] Table 3-3 4a), TT (comma list of Tt1, default 0.1..3.0),
-     TRELV (measuring lag, default each build's own), TOL (s, 0.03), TRACE (comma list of r: print VMF there)
+     TRELV (measuring lag, default each build's own), TOL (s, 0.03), TRACE (comma list of r: print VMF there), EVAL (Vt1:Tt1,... : print the trip time of given settings and stop)
 """
 import os, re, sys
 import numpy as np
@@ -40,6 +40,11 @@ def first(vt, td):
     for k in range(len(r)):
         run = run + dt[k] if y[k] > vt else 0.0
         if run >= td - 1e-9: return r[k]
+if os.environ.get("EVAL"):
+    for q in os.environ["EVAL"].split(","):
+        vt, td = (float(z) for z in q.split(":")); t1 = first(vt, td)
+        print(f"  EVAL Vt1 {vt:.4f} ({vt * 400:.1f} kV) Tt1 {td:.2f}: first trip r {t1 if t1 is None else round(t1, 3)} (target {tg})")
+    sys.exit(0)
 ok = []
 for vt in np.arange(vlo, vhi + 1e-9, 0.00025):
     for td in TT:
