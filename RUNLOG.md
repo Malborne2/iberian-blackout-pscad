@@ -22736,3 +22736,8 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
   driver 521.9 + 228 MW Fig 3-5 shape, PV band 7..19, aggregates with v67 stage-C levels, named trips forced at v67Y6k3ec's times.
   Fails: 4-12 kV below v67kb1 from r 1 (the twin has no tsoq trims / dv0 / Q-hold sample of v52-v67), PV band fully tripped
   (657 MW) by r 45, numerical collapse at t 61.2 (r 49.2). twin_dyn_cmp vs v67kb1 at r 1/20/40: GRA -4/-8/-8, BAD-TS -5/-10/-12 kV.
+- Hold-out (logs_s36/refit_h1.txt, refit_h2.txt; runs not used in the fit), J ref0 -> n6x20: v68Y6k3ec 8.52 -> 6.10, v68gw1Y6k3ec
+  7.44 -> 5.98. r 79.5-83 MAD 14.3 -> 10.6 / 13.4 -> 9.0 kV, tie 2,268 -> 1,323 / 1,844 -> 1,038 MW; f 0.180 -> 0.147 / 0.157 -> 0.198 Hz;
+  'valid to r' 80.08 -> 79.40 / 80.03 -> 79.40 (the 600 MW ramp moves the r 79.4 frequency first). Verdict: better in the mean on unseen
+  runs, but its validity limit is earlier there: partly over-fitted. best_twin NOT moved (ref_check of chains in flight would go stale);
+  the v67 set is recorded here for the paper (twin_cfg unchanged).
