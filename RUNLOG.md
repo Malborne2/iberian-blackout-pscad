@@ -22627,3 +22627,24 @@ Paper-session request (owner: the model is not frozen; the paper regenerates fro
   - These are the parked-relay / dormancy practice (relay_prehold) and the stage-C core fix. For the paper they must be stated or
     removed by a cold run with the C values from r 0.
 - data/params/CHANGES.md started at v67Y6k3ec, with the S36 candidates (v68 PV band, Granada emergent) listed as not accepted.
+
+### 9. Badajoz 4a emergent with a definite-time delay; B2 runs with Granada + 4a emergent; dashboard on Tailscale (2026-12-23 16:15 PC, agent: claude-main)
+
+- Granada sweep result (sec 7, run_guard): Vt1 1.0274 / 1.0275 / 1.0276 trip at r 55.50 / 55.60 / 55.85 (stopped).
+  **1.0277 trips at r 57.25** (report 57.22). 1.0278 trips at r 57.40 (stopped by claude-main to free the slot).
+  v68gv77b continues to r 76.
+- Badajoz 4a on the best path, new tool `relay_fit_delay.py` (fit on the JOINED B1 + B2 + C VDF, so a delay may span r 55 / 76):
+  - `TRACE=... python iberia_eq\pscad\relay_fit_delay.py R2_Badajoz4a v67kb1:v67k v67kgb:v67kg v67Y6k3ec:v67Y6k3e`.
+  - VMF is flat at about 432 kV from r 68 to r 76.2 (max 1.0804 pu r 55-76), while the report rises into the trip. Nothing in
+    the [FR] Table 3-3 range 432.6-437.3 kV works.
+  - With long delays (TT 1.5-9 s), 6 settings trip within 30 ms of r 76.443: Vt1 1.0770-1.07775 pu (430.8-431.1 kV),
+    Tt1 6.85-7.20 s (crossing at about r 69.5). B1 maximum 1.0589 pu, so the setting is dormant in B1.
+  - [fit]: no 4a settings were delivered ([FR] Table 3-3). The [CA] p.94-95 Badajoz structure (435 kV / 1.5 s) is the closest
+    reference. The model level is 1.5-2 kV under the report range.
+  - The timer spans the r 76 restart, so the setting must be in B2 too (parked-in-B2 relays restart the timer at r 76).
+- jobs_s36j GW1-GW3 (B2 from v68kb1.snp, G68 sets + Granada Vt1 1.0277 Tforce 1e9 + 4a Vt1/Tt1 1.0775/6.95, 1.07775/6.85,
+  1.0770/7.10, Tforce 1e9). verify_case and ref_check PASS for all three. Launched 16:13-16:15. Stage C follows on the run whose
+  4a timer is running at r 76, with nothing forced for Granada and 4a.
+- Dashboard: a second instance on the Tailscale address 100.106.88.76:8765 (PID 10928, from w36; log
+  C:\PSCAD_work\claude-main\dashboard_ts.log), next to 127.0.0.1:8765 (PID 31040). Both list the v68 runs and the SLD
+  chain (sld67na via the claude-sld\v2_runs junction).
