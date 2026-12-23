@@ -22460,3 +22460,49 @@ v58mQ5sk3ec (batch 3c retry, what-if): 4a trips at r 79.06 (event 76.44) and the
 Cuenca 80.31), RES lost 2.8 GW by r 82 and 6.2 GW by r 83, France separation BRKFR r 83.93: NOT prevented. With Q1s/Q3s/Q4s
 (1.085-1.10) prevented, the boundary of the 4a pickup is between 1.080 and 1.085 pu (sec 22-23). Logs mitigation/logs/mit3c_*.txt.
 Signed: claude-mac.
+
+## Session 36 — 2026-12-23 — agent: claude-main
+
+### 1. Owner requests; the r 56-65 dip traced to the rooftop-PV latch (2026-12-23 12:00-12:50 PC, agent: claude-main)
+Owner: make Granada (r 57.22) and Badajoz 4a (r 76.443) emergent like the other relays; fix r 55-65 (dip / swing after Granada);
+in parallel, a human-readable SLD PSCAD version (separate session `claude-sld`, own folder C:\PSCAD_work\claude-sld, branch
+agent/claude-sld/sld; told not to rely on claude-mac's sld/ work without verifying it). Work tree: C:\PSCAD_work\claude-main\w36
+(git worktree, branch agent/claude-main/s36 from origin/main bc355f76); the shared checkout `repo` is left as claude-mac left it.
+- **Where the extra import after Granada comes from** (p_balance.py v67kb1 v67kgb v67Y6k3ec, new env PB_T2 / PB_H2 for finer B2 times):
+  Granada -340 MW at r 57.6; synchronous units +50 MW at r 57.6; the residual demand (load + losses + embedded PV) rises
+  1,453 -> 1,709 -> 1,833 -> 1,973 MW at r 56.8 / 57.6 / 58.0 / 58.3. The tie takes the loss plus this rise (574 MW, sec 25 of S35).
+- **Rooftop-PV latch** (build_v2 track band 9..21 kV above the held reference, 3.15 % of each load bus at s = 1, ~66 MW/kV over Spain):
+  recorded PVF_MAD 1.00722 -> 1.01875 from r 57 to r 58. New offline replica pv_latch.py (per bus, recorded bus voltages, 20 ms
+  pole, reference held at r 0; checked on MAD: replica 1.00895 / 1.02159 / 1.02578 vs recorded 1.00722 / 1.01875 / 1.02415 at r 57 /
+  58 / 75.9). Model: 146 MW tripped by r 57, **+105 MW within 1 s of the Granada trip**, +138 MW by r 76.
+- **[FR] Fig 4-80** (p.289, zoom 12:31:30-12:33:15): disconnected LV-PV 154 -> 231 MW (+77) from 12:32:00 to 12:32:57 and only
+  ~+30-40 MW more by 12:33:10 (read from the figure), while the transmission voltage rises ~409 -> ~425 kV: about 7 MW/kV, a tenth of
+  the model band's slope. The model band sits at its foot at r 57, so Granada's +2..9 kV step dumps ~100 MW of load at once.
+- Band from Fig 4-80: 0..30 kV above the held reference, 200 MW in all (6.7 MW/kV, shared by load): replica 67 MW by r 57, +21 MW at
+  Granada, +31 MW by r 76 (report +77 / ~+20 / ~+35). Fig: iberia_eq/pscad/figs/pv_latch_v67.png.
+- The r 0-52.5 load the smaller band no longer trips (+80 MW by r 52.5) goes back into the 14 segments of the fitted pre-event
+  driver (DSG, Fig 3-5 shape) so the calibrated r 0-55 path stays: pv_latch.py ../v67C1k v67kb1 v67kgb --alt 0:30:200 (PV_PLAN=1)
+  -> patch_pvfig480.py --g 13.3333 --pvo 0 --pvm 0.00939374 --dsg=(14 increments, sum +0.003913 = +80.6 MW). New make_stagec key
+  pvb=G:PVo:PVm:d1;..;d14 (from b1), snap_gate whitelist patch_pvfig480.py (values only: gains / consts / upramp Y2).
+- **Chain v68** (jobs_s36a -> jobs_s36b after a bench_twin refusal): v68k = v67k + pvb, B1 from v52a.snp (r 0); v68kg = B2 with
+  Granada scheduled as v67kg (isolates the dip fix); v68Y6k3e = v67Y6k3e stage-C settings with levels shifted to v68's own B2 path
+  (shift_levels --zones). Gate: build_v68k.log: PV patch on 13 buses + DSG; full diff vs v67k 52 components (39 band values + 13
+  changed DSG segments; one increment is 0) = the intended set; verify_case PASS; bench_twin v68 PASS (J 6.65 vs 7.92); relays parked
+  as in v67k (dormancy as v67; to re-check with relay_prehold on v68kb1 + v68kgb). best_chain.json: chains v68 (v67 allow + const.Value).
+  Launched 12:41 (v68kb1, ETA B1 ~17:15, B2 ~19:15, C ~20:00).
+- Risk: after r 57 v68 carries ~100-150 MW less load than v67 (no ratchet), so r 60-76 voltages may sit 1-2 kV higher; Badajoz 4a's
+  margin before r 76 (S35 sec 2) gets thinner.
+
+### 2. Granada emergent: the report's numbers and probes (2026-12-23 12:50 PC, agent: claude-main)
+- [FR] p.145-146 / p.122: GS 1 Granada 400/220 kV transformer tripped on its 220 kV overvoltage function, 242 kV (1.10 pu), t = 0,
+  set off by a 5 ms phase-B transient (242.9 kV) not seen 500 m away; steady 220 kV value 237.5 kV (1.079 pu); 400 kV side at the
+  trip 417.9 kV (1.045 pu, line-protection COMTRADE); SCADA 233.4 kV at 12:32:56; Q at the TS -165 -> -96 Mvar over the minute
+  (p.226; three units 123.4 -> 41.6 MW, fixed PF).
+- The model cannot make a 5 ms switching transient, so the emergent relay is defined at the measured trip instant: POI side
+  (MeasSide 1, GRA_TS), Vt1 = 417.9 / 400 = 1.0448 pu, Tt1 5 ms, Trel 20 ms, no Tforce. The model's GRA_TS sits at 410-412 kV at
+  r 55-57.2 (v67kgb), 6-7 kV below the report, so a Granada-zone level lift is needed for any emergent trip.
+- Probes (screening only, mid-run change at r 55 from v67kb1.snp, chain v69 in best_chain.json with RES_Plant.MeasSide / Vt1 allowed,
+  bench_twin v69 PASS): v69gp100kg / v69gp200kg / v69gp300kg = that relay + patch_tsoq GRA +100 / +200 / +300 Mvar. jobs_s36g ->
+  jobs_s36g2 (renamed after the ref_check refusal). Launched 12:50-12:51. run_guard stops a probe whose Granada trip is off time.
+  Their use: the GRA_TS lift per Mvar and the trip time; the chosen trim then goes in from r 0 (chain v69 / v70).
+Signed: claude-main.

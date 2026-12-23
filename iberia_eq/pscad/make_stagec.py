@@ -30,6 +30,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   ce=Kw[:Ke]        CE equivalent damping (S35 sec 28): PSSK of CEW (SyncUnit P0 -795) [and CEE (P0 0)]; from b1 = from r 0.
                     (Inertia H is FROZEN in the snapshot (snap_gate): an inertia split needs a new cold stage A.)
   psstw=P0:Tw,..    PSS washout time constant of these units (patch_psstw; sec 224)
+  pvb=G:PVo:PVm:d1;..;d14  rooftop-PV band of [FR] Fig 4-80 + DSG driver compensation (patch_pvfig480; S36), from b1
   psslim=0.03       lower PSS limit of the Moroccan unit (patch_psslim; sec 225)
   macab=13.8        Strait cable charging [uF] leaves Spain when BRKMA opens (patch_macable; sec 222)
   agz=ZONE:dkV,..   shift of every stage level of a zone (chain level before the event minus the --pre-from build; sec 220, shift_levels.py --zones)
@@ -90,6 +91,8 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         kk = P["ce"].split(":"); sets.append(f"SyncUnit|P0=-795.0|PSSK={float(kk[0]):g}")
         if len(kk) > 1: sets.append(f"SyncUnit|P0=0.0|PSSK={float(kk[1]):g}")
     if "kpss2" in P: sets.append(f"SyncUnit|P0=4033.4|PSSK={float(P['kpss2']):g}")   # S34 sec 224: PSS gain of the Moroccan unit (key pss holds one value for all its units)
+    if "pvb" in P:                                              # S36 (claude-main): rooftop-PV band of [FR] Fig 4-80, driver compensated
+        g_, o_, m_, ds_ = P["pvb"].split(":"); sets.append(f"PATCH|patch_pvfig480.py|--g {float(g_):g} --pvo {float(o_):g} --pvm {float(m_):g} --dsg={ds_.replace(';', ',')}")
     if "psslim" in P: sets.append(f"PATCH|patch_psslim.py|--ll {float(P['psslim']):g}")   # S34 sec 225: lower PSS limit of the Moroccan unit
     if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)
         for zt in P["t2z"].split(","):

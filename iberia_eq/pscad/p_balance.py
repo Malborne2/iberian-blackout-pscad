@@ -2,14 +2,15 @@ r"""Where the change of the French exchange comes from before the cascade: activ
 usage: python iberia_eq\pscad\p_balance.py <B1> <B2> <C>   (env PSCAD_RUNS, PSCAD_WORK). SyncUnit P = POUT x Sbase, RES P = (VD ID + VQ IQ) x Sbase; 1 s means (0.2 s in stage C). Residual = load + losses + embedded PV."""
 import os, re, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from legacy_out import load
-runs = sys.argv[1:4]; T = [[2, 10, 20, 30, 40, 50, 54], [56.5, 60, 65, 70, 75], [76.2, 76.8, 77.4, 78, 78.5, 79, 79.4]]; R = {}; W = os.environ["PSCAD_WORK"]
+runs = sys.argv[1:4]; T = [[2, 10, 20, 30, 40, 50, 54], [56.5, 60, 65, 70, 75], [76.2, 76.8, 77.4, 78, 78.5, 79, 79.4]]; R = {}
+if os.environ.get("PB_T2"): T[1] = [float(x) for x in os.environ["PB_T2"].split(",")]; W = os.environ["PSCAD_WORK"]  # PB_T2: finer B2 times (S36)
 def maps(bf):
     m = open(os.path.join(bf, "v2.gf81_x86", "v2.map"), encoding="latin-1").read(); f = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "v2.gf81_x86", "Main.f"), encoding="latin-1").read()); out = {}
     for d in ("SyncUnit", "RES_Plant"):
         o = list(dict.fromkeys(re.findall(r'Path="Main.0..(%s.\d+.):' % d, m))); A = [[z.strip() for z in v.split(",")] for v in re.findall(r"CALL %sDyn.(.*?).\s*\n" % d, f, flags=re.S)]; out[d] = list(zip(o, A))
     return out
 for run, TT in zip(runs, T):
-    bf = next(p for p in (os.path.join(W, run[:-1]), os.path.join(W, run[:-2])) if os.path.exists(os.path.join(p, "v2.gf81_x86", "v2.map"))); M = maps(bf); t, c = load(os.path.join(os.environ["PSCAD_RUNS"], run), "v2"); r = t - 12; h = .1 if TT[0] > 76 else .5
+    bf = next(p for p in (os.path.join(W, run[:-1]), os.path.join(W, run[:-2])) if os.path.exists(os.path.join(p, "v2.gf81_x86", "v2.map"))); M = maps(bf); t, c = load(os.path.join(os.environ["PSCAD_RUNS"], run), "v2"); r = t - 12; h = .1 if TT[0] > 76 else float(os.environ.get("PB_H2", .5))
     x = open(os.path.join(bf, "v2.pscx"), encoding="utf-8", errors="ignore").read(); SB = {}
     for u in re.findall(r'<User [^>]*?defn="v2:SyncUnit".*?</User>', x, re.S): q = dict(re.findall(r'name="(\w+)" value="([^"]*)"', u)); SB[f"{float(q['P0']):g}"] = float(q["Sbase"])
     w = lambda y, a: float(np.mean(y[np.abs(r - a) < h])); n = {}
