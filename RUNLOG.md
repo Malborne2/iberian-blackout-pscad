@@ -22536,3 +22536,24 @@ Signed: claude-main.
   (TS Q -165 -> -96 Mvar, [FR] p.226; 400 kV side 417.9 kV at the trip). A fixed trim cannot make the trip emergent at
   r 57; the rise over r 0-57 must come from the driver (TS Q path, PV latch). v69 (+150 Mvar, +3.9 kV) is expected to stay
   below 417.9 kV (about 415 kV at r 57) unless the v68-type PV band lifts it; it keeps running to show this.
+
+### 5. Correction to S36 sec 4: the v70 early trip is a relay-frame error; Granada emergence gate (2026-12-23 15:30 PC, agent: claude-main)
+
+Correction to sec 4 (by claude-main): the Granada 400 kV level is **not** flat. v67kb1 GRA_TS rises 396.5 (r 1) -> 400.2 (r 16)
+-> 407.3 (r 45) -> 410.6 kV (r 52.5) (`python iberia_eq\pscad\gra_level.py 1,8,16,25,35,45,50,52.5,54.9 v67kb1`).
+- Cause of the v70 trip at r 16.17: with MeasSide 1 the relay reads VPOIRMS = DGTL_RMS of VA_PU, the plant terminal phase-A
+  voltage with converter ripple. In v70 it is about 0.018 pu above GRA_TS (1.0458 vs 1.0274 at r 16) with ripple maxima
+  +0.03 (`gra_poi_frame.py <v70k build folder> 1,8,16,16.1,16.16`). The threshold 1.0448 was set in the GRA_TS frame. Wrong frame.
+- VDF (MeasSide 0) tracks GRA_TS within 0.001-0.003 pu (v70, v69gq200kgb, v67kb1/kgb). So MeasSide 0 with Vt1 1.0448 is
+  the [FR] 417.9 kV in the right frame.
+- From-r 0 shunt gain in B1: +300 Mvar lifts GRA_TS about +11-12.5 kV (3.8 kV per 100 Mvar); at the r 55 restart +200 Mvar
+  gives +5.2 kV (2.6 per 100).
+- Offline gate (`gra_emerge.py v67kb1 v67kgb --dq ... [--ramp 69]`, relay MeasSide 0, Vt1 1.0448, Tt1 0.02, Trel 0.15):
+  constant trim <= +170 Mvar never trips before the scheduled r 57.22; +180 trips at r 53.4, +200 at r 51.0. With the
+  report's TS Q ramp (-165 -> -96 Mvar = +69 linear over r 0-57.22) + 110 Mvar the VMF maximum before r 57.2 (1.0448) still equals
+  its r 57.0-57.22 value (1.0447). On the best path, the Granada voltage at r 57.2 is no higher than its r ~52.7 peak, so no fixed
+  threshold trips emergently at r 57.22. The report's ramp (owner-approved lever) is too small to create the rise.
+- v69kb1 (MeasSide 1, +150 Mvar) is predicted to trip near r 37 in the wrong frame. Stopped by claude-main at 15:25 (job
+  PID tree 20564). G69 / F69 will not start (dep ok:K69).
+- Next: v68 (PV band fix) changes the r 52-58 path. Run gra_emerge on the v68 B1 + B2 records (B2 about 19:15). Launch
+  Granada-emergent v71 only if a window of >= 0.002 pu (0.8 kV) separates the r 57.2 level from the earlier maximum.
