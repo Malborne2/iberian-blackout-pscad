@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); G = 18
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--uscale", type=float, default=1.5)
 ap.add_argument("--from", dest="r0", type=float, default=80.0); ap.add_argument("--ps", type=float, default=12943.0)
-ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--skip", default="", help="UN<j> indices kept at 0, e.g. 23 (S36 sec 13: UN23 = G7 CCGT trip, double count)"); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
 src = open(os.path.join(HERE, "patch_v8.py"), encoding="utf-8").read()
 UNNAMED = eval(re.search(r"^UNNAMED = (\[.*?\])\n", src, flags=re.S | re.M).group(1))
 UNNAMED = UNNAMED + eval(re.search(r"^LATE_ROWS = (\[.*?\])", src, flags=re.S | re.M).group(1))   # S34 sec 197: present only in --late-rows builds
@@ -26,6 +26,7 @@ for g in (u for u in us if u.get("defn") == "master:gain"):
     if not ins: continue
     j = int(ins[0][2:]); rr, mw = UNNAMED[j]
     if rr < a.r0: continue
+    if str(j) in a.skip.split(","): pv(g)["G"].set("value", "0"); print(f"UN{j} ({mw} MW at r {rr}) kept at 0 (--skip)"); continue
     pv(g)["G"].set("value", f"{-a.uscale * mw / a.ps:.6g}"); n += 1; mw_on += mw
 print(f"unnamed Table 3-1 losses at r >= {a.r0:g}: {n} gains set, {mw_on:.0f} MW x {a.uscale:g} / {a.ps:g} on RF_S")
 if n == 0: sys.exit("no UN<j> gains found (case not built with patch_v8?)")

@@ -9,6 +9,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   gra=kV            Granada (event 3) relay threshold, absolute kV at GRA
   alpha=a           load P voltage exponent of the zone loads (patch_alpha.py, base 0.8; S34c sec 58), apply from b1 (r 0)
   unlate=s@r0       unnamed Table 3-1 losses at r >= r0 with uscale s (patch_unscale.py; S34b sec 42)
+  unskip=j,..       with unlate: these UN<j> stay 0 (S36 sec 13: unskip=23, the 165 MW CCGT already tripped as G7, owner 2026-12-23)
   ctrip=share:V:T   capacitor-bank OV trip in the DSO shunts (patch_captrip; sec 171)
   core=ES:PT:knee:xair  transformer-core saturation on the load buses, GVA Spain / Portugal, knee flux pu, air-core pu (patch_core; sec 194)
   tforce=Sbase:r,.. named plants forced at report time r, relay threshold kept (sec 155, as v38gk3e)
@@ -123,7 +124,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "alpha" in P:                                            # S34c sec 58: load P voltage exponent (patch_alpha.py); from r 0 only
         sets.append(f"PATCH|patch_alpha.py|--alpha {float(P['alpha']):g}")
     if "unlate" in P:                                           # S34b sec 42: unnamed Table 3-1 losses at r >= r0, uscale (patch_unscale.py)
-        sc_, r0_ = P["unlate"].split("@"); sets.append(f"PATCH|patch_unscale.py|--uscale {float(sc_):g} --from {float(r0_):g}")
+        sc_, r0_ = P["unlate"].split("@"); sets.append(f"PATCH|patch_unscale.py|--uscale {float(sc_):g} --from {float(r0_):g}" + (f" --skip {P['unskip']}" if "unskip" in P else ""))
     if "core" in P:                                             # S34 sec 194: transformer cores (patch_core.py), code + values, no storage
         es_, pt_, kn_, xa_ = P["core"].split(":"); sets.append(f"PATCH|patch_core.py|--es {es_} --pt {pt_} --knee {kn_} --xair {xa_}")
     if "macab" in P: sets.append(f"PATCH|patch_macable.py|--c {float(P['macab']):g}")   # S34 sec 222: Strait cable charging leaves Spain when the Morocco tie opens
