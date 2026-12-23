@@ -22850,3 +22850,10 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
 - dip_opt osc1 stage 1 (logs_s34/opt_osc1.txt): base J 10.09; improving levers cew 2 (8.64), catfr 1.5 (8.83), cew 1.5 (8.87),
   ka.C 1.5 (9.37, post overshoot +22 kV), ccs 0.7, vrmax.A 9, D 6, dce 10 (small). Stage 2 combinations running. The absolute J
   carries the twin's CAT offset; winners are re-ranked by the delta method on the PSCAD record before any run.
+
+### 24. Moroccan PSS limit on the r 79-82 swings (owner request) (2026-12-24 02:00, agent: claude-main)
+- Owner: "test the Morocco PSS limit on the 79-82 swings too". patch_psslim (S34 sec 225) sets the Moroccan PSS lower limit -LM,
+  active while the unit's PSSK > 50 (with PSSK 20 / 30, as in M1 / M4-M6, the stock -0.1 limit applies: a confound to keep in mind).
+- jobs_s36r (stagec_v68gwl.txt, the best run's stage C with only psslim changed; from v68gw4b.snp): L1 0.015, L2 0.06, L3 0.1 (no
+  tighter limit). The limit also binds at the r 58 frequency drop, so it is an always-active lever: screening in stage C, a chosen
+  value then goes in from r 0 (owner rule, sec 22 memory stage-c-only-levers).

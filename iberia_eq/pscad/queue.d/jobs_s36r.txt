@@ -1,0 +1,4 @@
+# S36 sec 24: Moroccan PSS limit on the r 79-82 swings (stage C from the best run's B2 snapshot)
+FL1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwl.txt --only v68gw4L1Y6k3e
+FL2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwl.txt --only v68gw4L2Y6k3e
+FL3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwl.txt --only v68gw4L3Y6k3e
