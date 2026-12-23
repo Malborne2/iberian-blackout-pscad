@@ -185,7 +185,7 @@ stopped, not waited for. `iberia_eq/pscad/run_guard.py` runs continuously (desk-
 
 Full detail: RUNLOG Session 35 sec 1-5. The S33 state of 12-09 that stood here is superseded (see RUNLOG S33 / S34).
 
-**Best run (owner 2026-12-23):** `v67Y6k3ec` (best_chain.json; stages b_rt v52, b1 v67k, b2 v67kg, c v67Y6k3e).
+**Best run (owner 2026-12-23, S36 sec 20):** `v68gw4S1Y6k3ec` (best_chain.json; stages b_rt v52, b1 v68k, b2 v68gw4, c v68gw4S1Y6k3e). Every named relay emergent (Granada, Badajoz 4a included); was `v67Y6k3ec`.
 Carmona rms 1.9 / 6.7 / 5.9 / 9.6 kV (rise / dip / plateau / end), f rms 0.063 / 0.096 / 0.161 Hz, trip err 0.03 s, La Cereal
 12.6 kV (RUNLOG S35 sec 26). No mid-run setting change (Moroccan PSS limit from r 0). Scheduled at report times (owner-approved):
 Granada r 57.22, Badajoz 4a r 76.443, CCGT r 80.1, unnamed Table 3-1 losses from r 80. Open: the r 56-65 dip / CEW swing after

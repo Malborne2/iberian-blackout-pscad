@@ -1,13 +1,13 @@
 {
  "_doc": "RUNLOG S34 sec 153 (owner, strict): every staged PSCAD run is diffed against the best run's build of the same stage. Only the chain's declared levers and the per-build relay levels (derived) may differ. Change 'best' only when the owner names a new best run. A new chain needs an entry here (its levers, and twin keys for the pre-launch benchmark) before any of its stages can start.",
- "best": "v67Y6k3ec",
+ "best": "v68gw4S1Y6k3ec",
  "stage_build": {
-  "b1": "v67k",
-  "b2": "v67kg",
-  "c": "v67Y6k3e",
-  "c1": "v67Y6k3e",
-  "c2": "v67Y6k3e",
-  "c_forced": "v67Y6k3e",
+  "b1": "v68k",
+  "b2": "v68gw4",
+  "c": "v68gw4S1Y6k3e",
+  "c1": "v68gw4S1Y6k3e",
+  "c2": "v68gw4S1Y6k3e",
+  "c_forced": "v68gw4S1Y6k3e",
   "b_rt": "v52"
  },
  "best_twin": {
@@ -1759,7 +1759,7 @@
   "v46c116": "owner 2026-12-18 (chat): 'Yes, override and run both' - captrip 1.16 pu / 0.2 s (captrip_design: first bank after the cascade start); bench FAIL post 465.1, f495 79.92 / f48 82.33",
   "v46c116u": "owner 2026-12-18 (chat): 'Yes, override and run both' - captrip 1.16 pu / 0.2 s (captrip_design: first bank after the cascade start); bench FAIL post 459.9, f48 82.35"
  },
- "_best_note": "owner 2026-12-23 (chat, S35 sec 27): v67Y6k3ec is the best run (stages b_rt v52, b1 v67k, b2 v67kg, c v67Y6k3e). No mid-run setting change (Moroccan PSS limit from r 0). Scheduled at report times (owner-approved): Granada r 57.22, Badajoz 4a r 76.443, CCGT r 80.1, unnamed Table 3-1 losses from r 80. Was v58mY1k3ec (provisional, 2026-12-22), v56zBVk3ec, v49hyVk3ec, v48csAk3ec, v38gk3ec. best_twin stays v38gk3ec",
+ "_best_note": "owner 2026-12-23 (chat, S36 sec 20): v68gw4S1Y6k3ec is the best run (stages b_rt v52, b1 v68k (PV band from [FR] Fig 4-80), b2 v68gw4, c v68gw4S1Y6k3e). Every named relay emergent: Granada (Vt1 1.0277, own VDF) r 57.25, Badajoz 4a (Vt1 1.0775, Tt1 6.77 from r 55) r 76.44. Scheduled at report times: CCGT G7 r 80.1, unnamed Table 3-1 losses from r 80 (UN23 removed: double count of G7), HVDC block r 83.96; pre-event RES / DG driver r 0-52.5 (Fig 3-5 shape). Was v67Y6k3ec, v58mY1k3ec, v56zBVk3ec, v49hyVk3ec, v48csAk3ec, v38gk3ec. best_twin stays v38gk3ec.",
  "_withdrawn": {
   "v50 / v51": "sec 213: shunt trim has no effect on the level (taken up by the units at start-up); chains stopped after stage A, declarations removed so that queue retries are refused"
  }

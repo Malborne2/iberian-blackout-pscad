@@ -1,0 +1,1478 @@
+group,component,bus,parameter,symbol,value,unit,stage,source,tag
+1,R1 Granada (event 3),GRA-TS,stage 1 threshold,Vt1,1.0277 pu = 411.1 kV,pu / kV,all,RUNLOG S36 sec 7 (own-node threshold fitted to r 57.22); [FR] p.145-146,fit
+1,R1 Granada (event 3),GRA-TS,stage 1 pickup time,Tt1,0.02,s,all,RUNLOG S36 sec 7 (own-node threshold fitted to r 57.22); [FR] p.145-146,fit
+1,R1 Granada (event 3),GRA-TS,stage 1 share of plant MW,Share1,1.0,-,all,RUNLOG S36 sec 7 (own-node threshold fitted to r 57.22); [FR] p.145-146,fit
+1,R1 Granada (event 3),GRA-TS,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,R1 Granada (event 3),GRA-TS,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R1 Granada (event 3),GRA-TS,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R10 Malaga 6a8,GRA,stage 1 threshold,Vt1,1.0916 pu = 436.6 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R10 Malaga 6a8,GRA,stage 1 pickup time,Tt1,1.11,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R10 Malaga 6a8,GRA,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R10 Malaga 6a8,GRA,measurement filter (release),Trel,0.04,s,all,missing,inf
+1,R10 Malaga 6a8,GRA,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R10 Malaga 6a8,GRA,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R11 Cuenca 6b,VAL,stage 1 threshold,Vt1,1.0845 pu = 433.8 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R11 Cuenca 6b,VAL,stage 1 pickup time,Tt1,1.2,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R11 Cuenca 6b,VAL,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R11 Cuenca 6b,VAL,measurement filter (release),Trel,0.04,s,all,missing,inf
+1,R11 Cuenca 6b,VAL,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R11 Cuenca 6b,VAL,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R2 Badajoz 4a,BAD-TS,stage 1 threshold,Vt1,1.0775 pu = 431.0 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R2 Badajoz 4a,BAD-TS,stage 1 pickup time,Tt1,6.77,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R2 Badajoz 4a,BAD-TS,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R2 Badajoz 4a,BAD-TS,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,R2 Badajoz 4a,BAD-TS,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R2 Badajoz 4a,BAD-TS,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R3 Badajoz 4b,BAD-TS,stage 1 threshold,Vt1,1.0957 pu = 438.3 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R3 Badajoz 4b,BAD-TS,stage 1 pickup time,Tt1,0.2,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R3 Badajoz 4b,BAD-TS,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R3 Badajoz 4b,BAD-TS,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,R3 Badajoz 4b,BAD-TS,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R3 Badajoz 4b,BAD-TS,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R4 Badajoz 5b1,BAD-TS,stage 1 threshold,Vt1,1.1029 pu = 441.2 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R4 Badajoz 5b1,BAD-TS,stage 1 pickup time,Tt1,0.95,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R4 Badajoz 5b1,BAD-TS,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R4 Badajoz 5b1,BAD-TS,measurement filter (release),Trel,0.04,s,all,missing,inf
+1,R4 Badajoz 5b1,BAD-TS,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R4 Badajoz 5b1,BAD-TS,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R5 Segovia 5a1,CYL,stage 1 threshold,Vt1,1.0365 pu = 414.6 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R5 Segovia 5a1,CYL,stage 1 pickup time,Tt1,1.42,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R5 Segovia 5a1,CYL,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R5 Segovia 5a1,CYL,measurement filter (release),Trel,0.04,s,all,missing,inf
+1,R5 Segovia 5a1,CYL,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R5 Segovia 5a1,CYL,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R6 Sevilla 5a2,WAN-TS,stage 1 threshold,Vt1,1.0915 pu = 436.6 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R6 Sevilla 5a2,WAN-TS,stage 1 pickup time,Tt1,1.08,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R6 Sevilla 5a2,WAN-TS,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R6 Sevilla 5a2,WAN-TS,measurement filter (release),Trel,0.04,s,all,missing,inf
+1,R6 Sevilla 5a2,WAN-TS,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R6 Sevilla 5a2,WAN-TS,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R7 Badajoz TS3 6a3,BAD-TS,stage 1 threshold,Vt1,1.1034 pu = 441.4 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R7 Badajoz TS3 6a3,BAD-TS,stage 1 pickup time,Tt1,1.8,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R7 Badajoz TS3 6a3,BAD-TS,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R7 Badajoz TS3 6a3,BAD-TS,measurement filter (release),Trel,0.04,s,all,missing,inf
+1,R7 Badajoz TS3 6a3,BAD-TS,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R7 Badajoz TS3 6a3,BAD-TS,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R8 Caceres 6a4,CAC,stage 1 threshold,Vt1,1.1000 pu = 440.0 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R8 Caceres 6a4,CAC,stage 1 pickup time,Tt1,1.5,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R8 Caceres 6a4,CAC,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R8 Caceres 6a4,CAC,measurement filter (release),Trel,0.04,s,all,missing,inf
+1,R8 Caceres 6a4,CAC,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R8 Caceres 6a4,CAC,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,R9 Cadiz 6a7,WAN-TS,stage 1 threshold,Vt1,1.0822 pu = 432.9 kV,pu / kV,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R9 Cadiz 6a7,WAN-TS,stage 1 pickup time,Tt1,2.1,s,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R9 Cadiz 6a7,WAN-TS,stage 1 share of plant MW,Share1,1.0,-,all,SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip),fit
+1,R9 Cadiz 6a7,WAN-TS,measurement filter (release),Trel,0.04,s,all,missing,inf
+1,R9 Cadiz 6a7,WAN-TS,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,R9 Cadiz 6a7,WAN-TS,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 1421.11,GRA,stage 2 threshold,Vt2,1.1223 pu = 448.9 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1421.11,GRA,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1421.11,GRA,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1421.11,GRA,stage 3 threshold,Vt3,1.1215 pu = 448.6 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1421.11,GRA,stage 3 pickup time,Tt3,1.5,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1421.11,GRA,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1421.11,GRA,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 1421.11,GRA,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 1421.11,GRA,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 1497.78,SE,stage 2 threshold,Vt2,1.1105 pu = 444.2 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1497.78,SE,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1497.78,SE,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1497.78,SE,stage 3 threshold,Vt3,1.1097 pu = 443.9 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1497.78,SE,stage 3 pickup time,Tt3,1.5,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1497.78,SE,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1497.78,SE,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 1497.78,SE,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 1497.78,SE,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 1536.67,BAD,stage 2 threshold,Vt2,1.1206 pu = 448.2 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1536.67,BAD,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1536.67,BAD,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1536.67,BAD,stage 3 threshold,Vt3,1.1416 pu = 456.6 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1536.67,BAD,stage 3 pickup time,Tt3,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1536.67,BAD,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1536.67,BAD,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 1536.67,BAD,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 1536.67,BAD,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 1541.67,CAC,stage 2 threshold,Vt2,1.1034 pu = 441.4 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1541.67,CAC,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1541.67,CAC,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1541.67,CAC,stage 3 threshold,Vt3,1.1206 pu = 448.2 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1541.67,CAC,stage 3 pickup time,Tt3,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1541.67,CAC,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1541.67,CAC,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 1541.67,CAC,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 1541.67,CAC,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 1784.44,missing,stage 2 threshold,Vt2,1.1175 pu = 447.0 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1784.44,missing,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1784.44,missing,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1784.44,missing,stage 3 threshold,Vt3,1.1167 pu = 446.7 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1784.44,missing,stage 3 pickup time,Tt3,1.5,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1784.44,missing,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1784.44,missing,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 1784.44,missing,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 1784.44,missing,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 1902.22,WAN,stage 2 threshold,Vt2,1.1202 pu = 448.1 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1902.22,WAN,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1902.22,WAN,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1902.22,WAN,stage 3 threshold,Vt3,1.1195 pu = 447.8 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1902.22,WAN,stage 3 pickup time,Tt3,1.5,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 1902.22,WAN,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 1902.22,WAN,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 1902.22,WAN,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 1902.22,WAN,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 2015.56,missing,stage 2 threshold,Vt2,1.1209 pu = 448.4 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 2015.56,missing,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 2015.56,missing,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 2015.56,missing,stage 3 threshold,Vt3,1.1201 pu = 448.0 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 2015.56,missing,stage 3 pickup time,Tt3,1.5,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 2015.56,missing,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 2015.56,missing,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 2015.56,missing,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 2015.56,missing,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 2978.89,missing,stage 2 threshold,Vt2,1.0915 pu = 436.6 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 2978.89,missing,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 2978.89,missing,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 2978.89,missing,stage 3 threshold,Vt3,1.1020 pu = 440.8 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 2978.89,missing,stage 3 pickup time,Tt3,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 2978.89,missing,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 2978.89,missing,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 2978.89,missing,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 2978.89,missing,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 3988.89,SCE,stage 2 threshold,Vt2,1.1341 pu = 453.6 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 3988.89,SCE,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 3988.89,SCE,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 3988.89,SCE,stage 3 threshold,Vt3,1.1456 pu = 458.2 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 3988.89,SCE,stage 3 pickup time,Tt3,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 3988.89,SCE,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 3988.89,SCE,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 3988.89,SCE,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 3988.89,SCE,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+1,zone aggregate Sbase 998.89,missing,stage 2 threshold,Vt2,1.1078 pu = 443.1 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 998.89,missing,stage 2 pickup time,Tt2,1.7,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 998.89,missing,stage 2 share of plant MW,Share2,0.5500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 998.89,missing,stage 3 threshold,Vt3,1.1070 pu = 442.8 kV,pu / kV,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 998.89,missing,stage 3 pickup time,Tt3,1.5,s,all,SOURCES 21 (0.1 s),fit
+1,zone aggregate Sbase 998.89,missing,stage 3 share of plant MW,Share3,0.2500,-,all,RUNLOG S31 sec 39 (stage thresholds vs own pre-event V); [FR] Table 3-1,fit
+1,zone aggregate Sbase 998.89,missing,measurement filter (release),Trel,0.15,s,all,missing,inf
+1,zone aggregate Sbase 998.89,missing,"measuring side (0 plant terminal VDF, 1 POI RMS)",MeasSide,0,-,all,RUNLOG S36 sec 5,inf
+1,zone aggregate Sbase 998.89,missing,relay hysteresis (cmphys HY in RES_Plant),HY,0.05,pu,all,SOURCES 21 (hysteresis),inf
+2,Morocco tie under-frequency transfer trip,,BRKMAb,X,49.4,Hz,all,"[CA] p.55-57 (49.4 Hz, 50 ms [inf])",inf
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT0b,X,49.0,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT1b,X,48.8,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT2b,X,48.6,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT3b,X,48.4,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT4b,X,48.2,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT5b,X,48.0,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT6b,X,49.2,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT7b,X,49.8,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,Portuguese LFDD / industry / DSO-generation stage,,SPT8b,X,49.5,Hz,all,"[FR] Tables 3-4, 3-12, 3-13",FR
+2,"Portuguese pump trip, under-frequency",,BRKM3b,X,49.8,Hz,all,[FR] Table 3-11,FR
+2,"Portuguese pump trip, under-frequency",,BRKM4b,X,49.7,Hz,all,[FR] Table 3-11,FR
+2,"Portuguese pump trip, under-frequency",,BRKM5b,X,49.6,Hz,all,[FR] Table 3-11,FR
+2,"Portuguese pump trip, under-frequency",,BRKM6b,X,49.5,Hz,all,[FR] Table 3-11,FR
+2,"Portuguese pump trip, under-frequency",,BRKM7b,X,49.3,Hz,all,[FR] Table 3-11,FR
+2,Spanish LFDD stage,,SES0b,X,49.0,Hz,all,[FR] Tables 3-9 / 3-10,FR
+2,Spanish LFDD stage,,SES1b,X,48.8,Hz,all,[FR] Tables 3-9 / 3-10,FR
+2,Spanish LFDD stage,,SES2b,X,48.6,Hz,all,[FR] Tables 3-9 / 3-10,FR
+2,Spanish LFDD stage,,SES3b,X,48.4,Hz,all,[FR] Tables 3-9 / 3-10,FR
+2,Spanish LFDD stage,,SES4b,X,48.2,Hz,all,[FR] Tables 3-9 / 3-10,FR
+2,Spanish LFDD stage,,SES5b,X,48.0,Hz,all,[FR] Tables 3-9 / 3-10,FR
+2,Spanish LFDD stage,,SES6b,X,49.3,Hz,all,[FR] Tables 3-9 / 3-10,FR
+2,"Spanish pump trip, under-frequency",,BRKM1b,X,49.5,Hz,all,[FR] Table 3-9,FR
+2,"Spanish pump trip, under-frequency",,BRKM2b,X,49.5,Hz,all,[FR] Table 3-9,FR
+3,E embedded unit,missing,P0,P0,1520.0,MW,all,missing,inf
+3,E embedded unit,missing,Q0,Q0,-205.2,Mvar,all,missing,inf
+3,E embedded unit,missing,Sbase,Sbase,1688.9,MVA,all,missing,inf
+3,E embedded unit,missing,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,E embedded unit,missing,KA,KA,2,-,all,missing,inf
+3,E embedded unit,missing,ExTA,ExTA,1,s,all,missing,inf
+3,E embedded unit,missing,Kuel,Kuel,2,-,all,missing,inf
+3,E embedded unit,missing,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,E embedded unit,missing,PSSK,PSSK,0,-,all,missing,inf
+3,E embedded unit,missing,Kgov,Kgov,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Tgov,Tgov,2.0,s,all,missing,inf
+3,E embedded unit,missing,Kdrp,Kdrp,0.0,-,all,missing,inf
+3,E embedded unit,missing,GovLim,GovLim,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Kiq,Kiq,0.005,-,all,missing,inf
+3,E embedded unit,missing,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,E embedded unit,missing,Ptrip,Ptrip,-0.9000,pu,all,missing,inf
+3,E embedded unit,missing,Wuf,Wuf,0,pu,all,missing,inf
+3,E embedded unit,missing,Wof,Wof,315.4159,pu,all,missing,inf
+3,E embedded unit,missing,PSS,PSS on/off,off,-,all,missing,inf
+3,E embedded unit,missing,P0,P0,760.0,MW,all,missing,inf
+3,E embedded unit,missing,Q0,Q0,-102.6,Mvar,all,missing,inf
+3,E embedded unit,missing,Sbase,Sbase,844.4,MVA,all,missing,inf
+3,E embedded unit,missing,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,E embedded unit,missing,KA,KA,2,-,all,missing,inf
+3,E embedded unit,missing,ExTA,ExTA,1,s,all,missing,inf
+3,E embedded unit,missing,Kuel,Kuel,2,-,all,missing,inf
+3,E embedded unit,missing,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,E embedded unit,missing,PSSK,PSSK,0,-,all,missing,inf
+3,E embedded unit,missing,Kgov,Kgov,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Tgov,Tgov,2.0,s,all,missing,inf
+3,E embedded unit,missing,Kdrp,Kdrp,0.0,-,all,missing,inf
+3,E embedded unit,missing,GovLim,GovLim,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Kiq,Kiq,0.005,-,all,missing,inf
+3,E embedded unit,missing,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,E embedded unit,missing,Ptrip,Ptrip,-0.9000,pu,all,missing,inf
+3,E embedded unit,missing,Wuf,Wuf,0,pu,all,missing,inf
+3,E embedded unit,missing,Wof,Wof,315.4159,pu,all,missing,inf
+3,E embedded unit,missing,PSS,PSS on/off,off,-,all,missing,inf
+3,E embedded unit,missing,P0,P0,760.0,MW,all,missing,inf
+3,E embedded unit,missing,Q0,Q0,-102.6,Mvar,all,missing,inf
+3,E embedded unit,missing,Sbase,Sbase,844.4,MVA,all,missing,inf
+3,E embedded unit,missing,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,E embedded unit,missing,KA,KA,2,-,all,missing,inf
+3,E embedded unit,missing,ExTA,ExTA,1,s,all,missing,inf
+3,E embedded unit,missing,Kuel,Kuel,2,-,all,missing,inf
+3,E embedded unit,missing,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,E embedded unit,missing,PSSK,PSSK,0,-,all,missing,inf
+3,E embedded unit,missing,Kgov,Kgov,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Tgov,Tgov,2.0,s,all,missing,inf
+3,E embedded unit,missing,Kdrp,Kdrp,0.0,-,all,missing,inf
+3,E embedded unit,missing,GovLim,GovLim,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Kiq,Kiq,0.005,-,all,missing,inf
+3,E embedded unit,missing,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,E embedded unit,missing,Ptrip,Ptrip,-0.9000,pu,all,missing,inf
+3,E embedded unit,missing,Wuf,Wuf,0,pu,all,missing,inf
+3,E embedded unit,missing,Wof,Wof,315.4159,pu,all,missing,inf
+3,E embedded unit,missing,PSS,PSS on/off,off,-,all,missing,inf
+3,E embedded unit,missing,P0,P0,1035.0,MW,all,missing,inf
+3,E embedded unit,missing,Q0,Q0,-139.7,Mvar,all,missing,inf
+3,E embedded unit,missing,Sbase,Sbase,1150.0,MVA,all,missing,inf
+3,E embedded unit,missing,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,E embedded unit,missing,KA,KA,2,-,all,missing,inf
+3,E embedded unit,missing,ExTA,ExTA,1,s,all,missing,inf
+3,E embedded unit,missing,Kuel,Kuel,2,-,all,missing,inf
+3,E embedded unit,missing,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,E embedded unit,missing,PSSK,PSSK,0,-,all,missing,inf
+3,E embedded unit,missing,Kgov,Kgov,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Tgov,Tgov,2.0,s,all,missing,inf
+3,E embedded unit,missing,Kdrp,Kdrp,0.0,-,all,missing,inf
+3,E embedded unit,missing,GovLim,GovLim,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Kiq,Kiq,0.005,-,all,missing,inf
+3,E embedded unit,missing,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,E embedded unit,missing,Ptrip,Ptrip,-0.9000,pu,all,missing,inf
+3,E embedded unit,missing,Wuf,Wuf,0,pu,all,missing,inf
+3,E embedded unit,missing,Wof,Wof,315.4159,pu,all,missing,inf
+3,E embedded unit,missing,PSS,PSS on/off,off,-,all,missing,inf
+3,E embedded unit,missing,P0,P0,621.0,MW,all,missing,inf
+3,E embedded unit,missing,Q0,Q0,-83.8,Mvar,all,missing,inf
+3,E embedded unit,missing,Sbase,Sbase,690.0,MVA,all,missing,inf
+3,E embedded unit,missing,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,E embedded unit,missing,KA,KA,2,-,all,missing,inf
+3,E embedded unit,missing,ExTA,ExTA,1,s,all,missing,inf
+3,E embedded unit,missing,Kuel,Kuel,2,-,all,missing,inf
+3,E embedded unit,missing,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,E embedded unit,missing,PSSK,PSSK,0,-,all,missing,inf
+3,E embedded unit,missing,Kgov,Kgov,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Tgov,Tgov,2.0,s,all,missing,inf
+3,E embedded unit,missing,Kdrp,Kdrp,0.0,-,all,missing,inf
+3,E embedded unit,missing,GovLim,GovLim,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Kiq,Kiq,0.005,-,all,missing,inf
+3,E embedded unit,missing,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,E embedded unit,missing,Ptrip,Ptrip,-0.9000,pu,all,missing,inf
+3,E embedded unit,missing,Wuf,Wuf,0,pu,all,missing,inf
+3,E embedded unit,missing,Wof,Wof,315.4159,pu,all,missing,inf
+3,E embedded unit,missing,PSS,PSS on/off,off,-,all,missing,inf
+3,E embedded unit,missing,P0,P0,414.0,MW,all,missing,inf
+3,E embedded unit,missing,Q0,Q0,-55.9,Mvar,all,missing,inf
+3,E embedded unit,missing,Sbase,Sbase,460.0,MVA,all,missing,inf
+3,E embedded unit,missing,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,E embedded unit,missing,KA,KA,2,-,all,missing,inf
+3,E embedded unit,missing,ExTA,ExTA,1,s,all,missing,inf
+3,E embedded unit,missing,Kuel,Kuel,2,-,all,missing,inf
+3,E embedded unit,missing,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,E embedded unit,missing,PSSK,PSSK,0,-,all,missing,inf
+3,E embedded unit,missing,Kgov,Kgov,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Tgov,Tgov,2.0,s,all,missing,inf
+3,E embedded unit,missing,Kdrp,Kdrp,0.0,-,all,missing,inf
+3,E embedded unit,missing,GovLim,GovLim,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Kiq,Kiq,0.005,-,all,missing,inf
+3,E embedded unit,missing,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,E embedded unit,missing,Ptrip,Ptrip,-0.9000,pu,all,missing,inf
+3,E embedded unit,missing,Wuf,Wuf,0,pu,all,missing,inf
+3,E embedded unit,missing,Wof,Wof,315.4159,pu,all,missing,inf
+3,E embedded unit,missing,PSS,PSS on/off,off,-,all,missing,inf
+3,E embedded unit,missing,P0,P0,535.0,MW,all,missing,inf
+3,E embedded unit,missing,Q0,Q0,-72.2,Mvar,all,missing,inf
+3,E embedded unit,missing,Sbase,Sbase,594.4,MVA,all,missing,inf
+3,E embedded unit,missing,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,E embedded unit,missing,KA,KA,2,-,all,missing,inf
+3,E embedded unit,missing,ExTA,ExTA,1,s,all,missing,inf
+3,E embedded unit,missing,Kuel,Kuel,2,-,all,missing,inf
+3,E embedded unit,missing,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,E embedded unit,missing,PSSK,PSSK,0,-,all,missing,inf
+3,E embedded unit,missing,Kgov,Kgov,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Tgov,Tgov,2.0,s,all,missing,inf
+3,E embedded unit,missing,Kdrp,Kdrp,0.0,-,all,missing,inf
+3,E embedded unit,missing,GovLim,GovLim,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Kiq,Kiq,0.005,-,all,missing,inf
+3,E embedded unit,missing,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,E embedded unit,missing,Ptrip,Ptrip,-0.9001,pu,all,missing,inf
+3,E embedded unit,missing,Wuf,Wuf,0,pu,all,missing,inf
+3,E embedded unit,missing,Wof,Wof,315.4159,pu,all,missing,inf
+3,E embedded unit,missing,PSS,PSS on/off,off,-,all,missing,inf
+3,E embedded unit,missing,P0,P0,535.0,MW,all,missing,inf
+3,E embedded unit,missing,Q0,Q0,-72.2,Mvar,all,missing,inf
+3,E embedded unit,missing,Sbase,Sbase,594.4,MVA,all,missing,inf
+3,E embedded unit,missing,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,E embedded unit,missing,KA,KA,2,-,all,missing,inf
+3,E embedded unit,missing,ExTA,ExTA,1,s,all,missing,inf
+3,E embedded unit,missing,Kuel,Kuel,2,-,all,missing,inf
+3,E embedded unit,missing,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,E embedded unit,missing,PSSK,PSSK,0,-,all,missing,inf
+3,E embedded unit,missing,Kgov,Kgov,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Tgov,Tgov,2.0,s,all,missing,inf
+3,E embedded unit,missing,Kdrp,Kdrp,0.0,-,all,missing,inf
+3,E embedded unit,missing,GovLim,GovLim,0.0,pu,all,missing,inf
+3,E embedded unit,missing,Kiq,Kiq,0.005,-,all,missing,inf
+3,E embedded unit,missing,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,E embedded unit,missing,Ptrip,Ptrip,-0.9001,pu,all,missing,inf
+3,E embedded unit,missing,Wuf,Wuf,0,pu,all,missing,inf
+3,E embedded unit,missing,Wof,Wof,315.4159,pu,all,missing,inf
+3,E embedded unit,missing,PSS,PSS on/off,off,-,all,missing,inf
+3,G1 Almaraz II,CAC,P0,P0,660.0,MW,all,missing,inf
+3,G1 Almaraz II,CAC,Q0,Q0,-75.3,Mvar,all,missing,inf
+3,G1 Almaraz II,CAC,Sbase,Sbase,1111.1,MVA,all,missing,inf
+3,G1 Almaraz II,CAC,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,G1 Almaraz II,CAC,KA,KA,80,-,all,missing,inf
+3,G1 Almaraz II,CAC,ExTA,ExTA,0.02,s,all,missing,inf
+3,G1 Almaraz II,CAC,Kuel,Kuel,2,-,all,missing,inf
+3,G1 Almaraz II,CAC,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,G1 Almaraz II,CAC,PSSK,PSSK,0,-,all,missing,inf
+3,G1 Almaraz II,CAC,Kgov,Kgov,5.726,pu,all,missing,inf
+3,G1 Almaraz II,CAC,Tgov,Tgov,2.0,s,all,missing,inf
+3,G1 Almaraz II,CAC,Kdrp,Kdrp,0.4645,-,all,missing,inf
+3,G1 Almaraz II,CAC,GovLim,GovLim,0.054,pu,all,missing,inf
+3,G1 Almaraz II,CAC,Kiq,Kiq,0.003887,-,all,missing,inf
+3,G1 Almaraz II,CAC,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,G1 Almaraz II,CAC,Ptrip,Ptrip,-0.5940,pu,all,missing,inf
+3,G1 Almaraz II,CAC,Wuf,Wuf,293.538,pu,all,missing,inf
+3,G1 Almaraz II,CAC,Wof,Wof,1e9,pu,all,missing,inf
+3,G1 Almaraz II,CAC,PSS,PSS on/off,off,-,all,missing,inf
+3,G2 Cat nuclear A,CAT,P0,P0,1045.0,MW,all,missing,inf
+3,G2 Cat nuclear A,CAT,Q0,Q0,-245.9,Mvar,all,missing,inf
+3,G2 Cat nuclear A,CAT,Sbase,Sbase,1222.2,MVA,all,missing,inf
+3,G2 Cat nuclear A,CAT,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,G2 Cat nuclear A,CAT,KA,KA,80,-,all,missing,inf
+3,G2 Cat nuclear A,CAT,ExTA,ExTA,0.02,s,all,missing,inf
+3,G2 Cat nuclear A,CAT,Kuel,Kuel,2,-,all,missing,inf
+3,G2 Cat nuclear A,CAT,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,G2 Cat nuclear A,CAT,PSSK,PSSK,0,-,all,missing,inf
+3,G2 Cat nuclear A,CAT,Kgov,Kgov,5.726,pu,all,missing,inf
+3,G2 Cat nuclear A,CAT,Tgov,Tgov,2.0,s,all,missing,inf
+3,G2 Cat nuclear A,CAT,Kdrp,Kdrp,1,-,all,missing,inf
+3,G2 Cat nuclear A,CAT,GovLim,GovLim,0.054,pu,all,missing,inf
+3,G2 Cat nuclear A,CAT,Kiq,Kiq,0.001945,-,all,missing,inf
+3,G2 Cat nuclear A,CAT,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,G2 Cat nuclear A,CAT,Ptrip,Ptrip,-0.8550,pu,all,missing,inf
+3,G2 Cat nuclear A,CAT,Wuf,Wuf,300.864,pu,all,missing,inf
+3,G2 Cat nuclear A,CAT,Wof,Wof,1e9,pu,all,missing,inf
+3,G2 Cat nuclear A,CAT,PSS,PSS on/off,off,-,all,missing,inf
+3,G3 Cat nuclear B,CAT,P0,P0,1692.0,MW,all,missing,inf
+3,G3 Cat nuclear B,CAT,Q0,Q0,-372.4,Mvar,all,missing,inf
+3,G3 Cat nuclear B,CAT,Sbase,Sbase,2144.4,MVA,all,missing,inf
+3,G3 Cat nuclear B,CAT,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,G3 Cat nuclear B,CAT,KA,KA,80,-,all,missing,inf
+3,G3 Cat nuclear B,CAT,ExTA,ExTA,0.02,s,all,missing,inf
+3,G3 Cat nuclear B,CAT,Kuel,Kuel,2,-,all,missing,inf
+3,G3 Cat nuclear B,CAT,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,G3 Cat nuclear B,CAT,PSSK,PSSK,0,-,all,missing,inf
+3,G3 Cat nuclear B,CAT,Kgov,Kgov,5.726,pu,all,missing,inf
+3,G3 Cat nuclear B,CAT,Tgov,Tgov,2.0,s,all,missing,inf
+3,G3 Cat nuclear B,CAT,Kdrp,Kdrp,1,-,all,missing,inf
+3,G3 Cat nuclear B,CAT,GovLim,GovLim,0.054,pu,all,missing,inf
+3,G3 Cat nuclear B,CAT,Kiq,Kiq,0.001945,-,all,missing,inf
+3,G3 Cat nuclear B,CAT,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,G3 Cat nuclear B,CAT,Ptrip,Ptrip,-0.7890,pu,all,missing,inf
+3,G3 Cat nuclear B,CAT,Wuf,Wuf,293.538,pu,all,missing,inf
+3,G3 Cat nuclear B,CAT,Wof,Wof,1e9,pu,all,missing,inf
+3,G3 Cat nuclear B,CAT,PSS,PSS on/off,off,-,all,missing,inf
+3,G4 N thermal,N,P0,P0,570.0,MW,all,missing,inf
+3,G4 N thermal,N,Q0,Q0,-249.8,Mvar,all,missing,inf
+3,G4 N thermal,N,Sbase,Sbase,1611.1,MVA,all,missing,inf
+3,G4 N thermal,N,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,G4 N thermal,N,KA,KA,80,-,all,missing,inf
+3,G4 N thermal,N,ExTA,ExTA,0.02,s,all,missing,inf
+3,G4 N thermal,N,Kuel,Kuel,2,-,all,missing,inf
+3,G4 N thermal,N,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,G4 N thermal,N,PSSK,PSSK,0,-,all,missing,inf
+3,G4 N thermal,N,Kgov,Kgov,5.726,pu,all,missing,inf
+3,G4 N thermal,N,Tgov,Tgov,2.0,s,all,missing,inf
+3,G4 N thermal,N,Kdrp,Kdrp,1,-,all,missing,inf
+3,G4 N thermal,N,GovLim,GovLim,0.054,pu,all,missing,inf
+3,G4 N thermal,N,Kiq,Kiq,0.001945,-,all,missing,inf
+3,G4 N thermal,N,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,G4 N thermal,N,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,G4 N thermal,N,Wuf,Wuf,0,pu,all,missing,inf
+3,G4 N thermal,N,Wof,Wof,1e9,pu,all,missing,inf
+3,G4 N thermal,N,PSS,PSS on/off,off,-,all,missing,inf
+3,G5 N hydro,N,P0,P0,290.0,MW,all,missing,inf
+3,G5 N hydro,N,Q0,Q0,-84.4,Mvar,all,missing,inf
+3,G5 N hydro,N,Sbase,Sbase,1222.2,MVA,all,missing,inf
+3,G5 N hydro,N,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,G5 N hydro,N,KA,KA,80,-,all,missing,inf
+3,G5 N hydro,N,ExTA,ExTA,0.02,s,all,missing,inf
+3,G5 N hydro,N,Kuel,Kuel,2,-,all,missing,inf
+3,G5 N hydro,N,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,G5 N hydro,N,PSSK,PSSK,0,-,all,missing,inf
+3,G5 N hydro,N,Kgov,Kgov,5.726,pu,all,missing,inf
+3,G5 N hydro,N,Tgov,Tgov,2.0,s,all,missing,inf
+3,G5 N hydro,N,Kdrp,Kdrp,1,-,all,missing,inf
+3,G5 N hydro,N,GovLim,GovLim,0.054,pu,all,missing,inf
+3,G5 N hydro,N,Kiq,Kiq,0.001945,-,all,missing,inf
+3,G5 N hydro,N,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,G5 N hydro,N,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,G5 N hydro,N,Wuf,Wuf,0,pu,all,missing,inf
+3,G5 N hydro,N,Wof,Wof,1e9,pu,all,missing,inf
+3,G5 N hydro,N,PSS,PSS on/off,off,-,all,missing,inf
+3,G6 SW CCGT,GRA,P0,P0,320.0,MW,all,missing,inf
+3,G6 SW CCGT,GRA,Q0,Q0,-54.9,Mvar,all,missing,inf
+3,G6 SW CCGT,GRA,Sbase,Sbase,844.4,MVA,all,missing,inf
+3,G6 SW CCGT,GRA,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,G6 SW CCGT,GRA,KA,KA,80,-,all,missing,inf
+3,G6 SW CCGT,GRA,ExTA,ExTA,0.02,s,all,missing,inf
+3,G6 SW CCGT,GRA,Kuel,Kuel,2,-,all,missing,inf
+3,G6 SW CCGT,GRA,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,G6 SW CCGT,GRA,PSSK,PSSK,20,-,all,missing,inf
+3,G6 SW CCGT,GRA,Kgov,Kgov,5.726,pu,all,missing,inf
+3,G6 SW CCGT,GRA,Tgov,Tgov,2.0,s,all,missing,inf
+3,G6 SW CCGT,GRA,Kdrp,Kdrp,1.5483,-,all,missing,inf
+3,G6 SW CCGT,GRA,GovLim,GovLim,0.054,pu,all,missing,inf
+3,G6 SW CCGT,GRA,Kiq,Kiq,0.014623,-,all,missing,inf
+3,G6 SW CCGT,GRA,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,G6 SW CCGT,GRA,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,G6 SW CCGT,GRA,Wuf,Wuf,0,pu,all,missing,inf
+3,G6 SW CCGT,GRA,Wof,Wof,1e9,pu,all,missing,inf
+3,G6 SW CCGT,GRA,PSS,PSS on/off,on,-,all,missing,inf
+3,G7 E CCGT,VAL,P0,P0,330.0,MW,all,missing,inf
+3,G7 E CCGT,VAL,Q0,Q0,25.0,Mvar,all,missing,inf
+3,G7 E CCGT,VAL,Sbase,Sbase,911.1,MVA,all,missing,inf
+3,G7 E CCGT,VAL,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,G7 E CCGT,VAL,KA,KA,80,-,all,missing,inf
+3,G7 E CCGT,VAL,ExTA,ExTA,0.02,s,all,missing,inf
+3,G7 E CCGT,VAL,Kuel,Kuel,2,-,all,missing,inf
+3,G7 E CCGT,VAL,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,G7 E CCGT,VAL,PSSK,PSSK,20,-,all,missing,inf
+3,G7 E CCGT,VAL,Kgov,Kgov,5.726,pu,all,missing,inf
+3,G7 E CCGT,VAL,Tgov,Tgov,2.0,s,all,missing,inf
+3,G7 E CCGT,VAL,Kdrp,Kdrp,1,-,all,missing,inf
+3,G7 E CCGT,VAL,GovLim,GovLim,0.054,pu,all,missing,inf
+3,G7 E CCGT,VAL,Kiq,Kiq,0.014623,-,all,missing,inf
+3,G7 E CCGT,VAL,Ttrip,Ttrip,92.1,s,all,missing,inf
+3,G7 E CCGT,VAL,Ptrip,Ptrip,-0.1811,pu,all,missing,inf
+3,G7 E CCGT,VAL,Wuf,Wuf,0,pu,all,missing,inf
+3,G7 E CCGT,VAL,Wof,Wof,1e9,pu,all,missing,inf
+3,G7 E CCGT,VAL,PSS,PSS on/off,on,-,all,missing,inf
+3,G8 PT conventional,PT,P0,P0,600.0,MW,all,missing,inf
+3,G8 PT conventional,PT,Q0,Q0,-627.4,Mvar,all,missing,inf
+3,G8 PT conventional,PT,Sbase,Sbase,1666.7,MVA,all,missing,inf
+3,G8 PT conventional,PT,H,H,5.3,s,all,SOURCES 6 (inertia),inf
+3,G8 PT conventional,PT,KA,KA,80,-,all,missing,inf
+3,G8 PT conventional,PT,ExTA,ExTA,0.02,s,all,missing,inf
+3,G8 PT conventional,PT,Kuel,Kuel,2,-,all,missing,inf
+3,G8 PT conventional,PT,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,G8 PT conventional,PT,PSSK,PSSK,20,-,all,missing,inf
+3,G8 PT conventional,PT,Kgov,Kgov,5.726,pu,all,missing,inf
+3,G8 PT conventional,PT,Tgov,Tgov,2.0,s,all,missing,inf
+3,G8 PT conventional,PT,Kdrp,Kdrp,4.0,-,all,missing,inf
+3,G8 PT conventional,PT,GovLim,GovLim,0.054,pu,all,missing,inf
+3,G8 PT conventional,PT,Kiq,Kiq,0.005,-,all,missing,inf
+3,G8 PT conventional,PT,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,G8 PT conventional,PT,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,G8 PT conventional,PT,Wuf,Wuf,0,pu,all,missing,inf
+3,G8 PT conventional,PT,Wof,Wof,1e9,pu,all,missing,inf
+3,G8 PT conventional,PT,PSS,PSS on/off,on,-,all,missing,inf
+3,M1 Duero pumps,PS-CYL,P0,P0,-1049.0,MW,all,missing,inf
+3,M1 Duero pumps,PS-CYL,Q0,Q0,-32.3,Mvar,all,missing,inf
+3,M1 Duero pumps,PS-CYL,Sbase,Sbase,1215.5,MVA,all,missing,inf
+3,M1 Duero pumps,PS-CYL,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,M1 Duero pumps,PS-CYL,KA,KA,80,-,all,missing,inf
+3,M1 Duero pumps,PS-CYL,ExTA,ExTA,0.02,s,all,missing,inf
+3,M1 Duero pumps,PS-CYL,Kuel,Kuel,2,-,all,missing,inf
+3,M1 Duero pumps,PS-CYL,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,M1 Duero pumps,PS-CYL,PSSK,PSSK,-10,-,all,missing,inf
+3,M1 Duero pumps,PS-CYL,Kgov,Kgov,0.0,pu,all,missing,inf
+3,M1 Duero pumps,PS-CYL,Tgov,Tgov,5.0,s,all,missing,inf
+3,M1 Duero pumps,PS-CYL,GovLim,GovLim,0.0,pu,all,missing,inf
+3,M1 Duero pumps,PS-CYL,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,M1 Duero pumps,PS-CYL,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,M1 Duero pumps,PS-CYL,PSS,PSS on/off,on,-,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,P0,P0,-1017.0,MW,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,Q0,Q0,-42.3,Mvar,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,Sbase,Sbase,1178.4,MVA,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,H,H,5.25,s,all,SOURCES 6 (inertia),inf
+3,M2 Ebro pumps,PS-ARA,KA,KA,80,-,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,ExTA,ExTA,0.02,s,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,Kuel,Kuel,2,-,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,PSSK,PSSK,-10,-,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,Kgov,Kgov,0.0,pu,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,Tgov,Tgov,5.0,s,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,GovLim,GovLim,0.0,pu,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,M2 Ebro pumps,PS-ARA,PSS,PSS on/off,on,-,all,missing,inf
+3,M3 PT pump,PS-PT,P0,P0,-381.0,MW,all,missing,inf
+3,M3 PT pump,PS-PT,Q0,Q0,-32.0,Mvar,all,missing,inf
+3,M3 PT pump,PS-PT,Sbase,Sbase,441.5,MVA,all,missing,inf
+3,M3 PT pump,PS-PT,H,H,5.3,s,all,SOURCES 6 (inertia),inf
+3,M3 PT pump,PS-PT,KA,KA,80,-,all,missing,inf
+3,M3 PT pump,PS-PT,ExTA,ExTA,0.02,s,all,missing,inf
+3,M3 PT pump,PS-PT,Kuel,Kuel,2,-,all,missing,inf
+3,M3 PT pump,PS-PT,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,M3 PT pump,PS-PT,PSSK,PSSK,-10,-,all,missing,inf
+3,M3 PT pump,PS-PT,Kgov,Kgov,0.0,pu,all,missing,inf
+3,M3 PT pump,PS-PT,Tgov,Tgov,5.0,s,all,missing,inf
+3,M3 PT pump,PS-PT,GovLim,GovLim,0.0,pu,all,missing,inf
+3,M3 PT pump,PS-PT,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,M3 PT pump,PS-PT,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,M3 PT pump,PS-PT,PSS,PSS on/off,on,-,all,missing,inf
+3,M4 PT pump,PS-PT,P0,P0,-450.0,MW,all,missing,inf
+3,M4 PT pump,PS-PT,Q0,Q0,-37.7,Mvar,all,missing,inf
+3,M4 PT pump,PS-PT,Sbase,Sbase,521.4,MVA,all,missing,inf
+3,M4 PT pump,PS-PT,H,H,5.3,s,all,SOURCES 6 (inertia),inf
+3,M4 PT pump,PS-PT,KA,KA,80,-,all,missing,inf
+3,M4 PT pump,PS-PT,ExTA,ExTA,0.02,s,all,missing,inf
+3,M4 PT pump,PS-PT,Kuel,Kuel,2,-,all,missing,inf
+3,M4 PT pump,PS-PT,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,M4 PT pump,PS-PT,PSSK,PSSK,-10,-,all,missing,inf
+3,M4 PT pump,PS-PT,Kgov,Kgov,0.0,pu,all,missing,inf
+3,M4 PT pump,PS-PT,Tgov,Tgov,5.0,s,all,missing,inf
+3,M4 PT pump,PS-PT,GovLim,GovLim,0.0,pu,all,missing,inf
+3,M4 PT pump,PS-PT,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,M4 PT pump,PS-PT,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,M4 PT pump,PS-PT,PSS,PSS on/off,on,-,all,missing,inf
+3,M5 PT pump,PS-PT,P0,P0,-438.0,MW,all,missing,inf
+3,M5 PT pump,PS-PT,Q0,Q0,-36.7,Mvar,all,missing,inf
+3,M5 PT pump,PS-PT,Sbase,Sbase,507.5,MVA,all,missing,inf
+3,M5 PT pump,PS-PT,H,H,5.3,s,all,SOURCES 6 (inertia),inf
+3,M5 PT pump,PS-PT,KA,KA,80,-,all,missing,inf
+3,M5 PT pump,PS-PT,ExTA,ExTA,0.02,s,all,missing,inf
+3,M5 PT pump,PS-PT,Kuel,Kuel,2,-,all,missing,inf
+3,M5 PT pump,PS-PT,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,M5 PT pump,PS-PT,PSSK,PSSK,-10,-,all,missing,inf
+3,M5 PT pump,PS-PT,Kgov,Kgov,0.0,pu,all,missing,inf
+3,M5 PT pump,PS-PT,Tgov,Tgov,5.0,s,all,missing,inf
+3,M5 PT pump,PS-PT,GovLim,GovLim,0.0,pu,all,missing,inf
+3,M5 PT pump,PS-PT,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,M5 PT pump,PS-PT,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,M5 PT pump,PS-PT,PSS,PSS on/off,on,-,all,missing,inf
+3,M6 PT pump,PS-PT,P0,P0,-470.0,MW,all,missing,inf
+3,M6 PT pump,PS-PT,Q0,Q0,-39.4,Mvar,all,missing,inf
+3,M6 PT pump,PS-PT,Sbase,Sbase,544.6,MVA,all,missing,inf
+3,M6 PT pump,PS-PT,H,H,5.3,s,all,SOURCES 6 (inertia),inf
+3,M6 PT pump,PS-PT,KA,KA,80,-,all,missing,inf
+3,M6 PT pump,PS-PT,ExTA,ExTA,0.02,s,all,missing,inf
+3,M6 PT pump,PS-PT,Kuel,Kuel,2,-,all,missing,inf
+3,M6 PT pump,PS-PT,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,M6 PT pump,PS-PT,PSSK,PSSK,-10,-,all,missing,inf
+3,M6 PT pump,PS-PT,Kgov,Kgov,0.0,pu,all,missing,inf
+3,M6 PT pump,PS-PT,Tgov,Tgov,5.0,s,all,missing,inf
+3,M6 PT pump,PS-PT,GovLim,GovLim,0.0,pu,all,missing,inf
+3,M6 PT pump,PS-PT,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,M6 PT pump,PS-PT,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,M6 PT pump,PS-PT,PSS,PSS on/off,on,-,all,missing,inf
+3,M7 PT pump,PS-PT,P0,P0,-359.0,MW,all,missing,inf
+3,M7 PT pump,PS-PT,Q0,Q0,-30.1,Mvar,all,missing,inf
+3,M7 PT pump,PS-PT,Sbase,Sbase,416.0,MVA,all,missing,inf
+3,M7 PT pump,PS-PT,H,H,5.3,s,all,SOURCES 6 (inertia),inf
+3,M7 PT pump,PS-PT,KA,KA,80,-,all,missing,inf
+3,M7 PT pump,PS-PT,ExTA,ExTA,0.02,s,all,missing,inf
+3,M7 PT pump,PS-PT,Kuel,Kuel,2,-,all,missing,inf
+3,M7 PT pump,PS-PT,Uelq,Uelq,-0.45,pu,all,missing,inf
+3,M7 PT pump,PS-PT,PSSK,PSSK,-10,-,all,missing,inf
+3,M7 PT pump,PS-PT,Kgov,Kgov,0.0,pu,all,missing,inf
+3,M7 PT pump,PS-PT,Tgov,Tgov,5.0,s,all,missing,inf
+3,M7 PT pump,PS-PT,GovLim,GovLim,0.0,pu,all,missing,inf
+3,M7 PT pump,PS-PT,Ttrip,Ttrip,1e6,s,all,missing,inf
+3,M7 PT pump,PS-PT,Ptrip,Ptrip,0.0,pu,all,missing,inf
+3,M7 PT pump,PS-PT,PSS,PSS on/off,on,-,all,missing,inf
+4,R1 Granada (event 3),GRA-TS,rating,Sbase,394.44,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R1 Granada (event 3),GRA-TS,Q/P feed-forward,Kpf,-0.4650,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R1 Granada (event 3),GRA-TS,Imax,Imax,1.1,pu,all,missing,inf
+4,R1 Granada (event 3),GRA-TS,Ki,Ki,1.242,-,all,missing,inf
+4,R1 Granada (event 3),GRA-TS,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R1 Granada (event 3),GRA-TS,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R1 Granada (event 3),GRA-TS,Qmode,Qmode,0,-,all,missing,inf
+4,R1 Granada (event 3),GRA-TS,Vset,Vset,1.0,pu,all,missing,inf
+4,R10 Malaga 6a8,GRA,rating,Sbase,171.11,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R10 Malaga 6a8,GRA,Q/P feed-forward,Kpf,-0.15,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R10 Malaga 6a8,GRA,Imax,Imax,1.1,pu,all,missing,inf
+4,R10 Malaga 6a8,GRA,Ki,Ki,2.86305,-,all,missing,inf
+4,R10 Malaga 6a8,GRA,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R10 Malaga 6a8,GRA,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R10 Malaga 6a8,GRA,Qmode,Qmode,0,-,all,missing,inf
+4,R10 Malaga 6a8,GRA,Vset,Vset,1.0,pu,all,missing,inf
+4,R11 Cuenca 6b,VAL,rating,Sbase,588.89,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R11 Cuenca 6b,VAL,Q/P feed-forward,Kpf,-0.15,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R11 Cuenca 6b,VAL,Imax,Imax,1.1,pu,all,missing,inf
+4,R11 Cuenca 6b,VAL,Ki,Ki,0.831906,-,all,missing,inf
+4,R11 Cuenca 6b,VAL,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R11 Cuenca 6b,VAL,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R11 Cuenca 6b,VAL,Qmode,Qmode,0,-,all,missing,inf
+4,R11 Cuenca 6b,VAL,Vset,Vset,1.0,pu,all,missing,inf
+4,R2 Badajoz 4a,BAD-TS,rating,Sbase,646.67,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R2 Badajoz 4a,BAD-TS,Q/P feed-forward,Kpf,-0.2840,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R2 Badajoz 4a,BAD-TS,Imax,Imax,1.1,pu,all,missing,inf
+4,R2 Badajoz 4a,BAD-TS,Ki,Ki,0.757577,-,all,missing,inf
+4,R2 Badajoz 4a,BAD-TS,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R2 Badajoz 4a,BAD-TS,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R2 Badajoz 4a,BAD-TS,Qmode,Qmode,0,-,all,missing,inf
+4,R2 Badajoz 4a,BAD-TS,Vset,Vset,1.0,pu,all,missing,inf
+4,R3 Badajoz 4b,BAD-TS,rating,Sbase,161.11,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R3 Badajoz 4b,BAD-TS,Q/P feed-forward,Kpf,-0.2550,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R3 Badajoz 4b,BAD-TS,Imax,Imax,1.1,pu,all,missing,inf
+4,R3 Badajoz 4b,BAD-TS,Ki,Ki,3.04076,-,all,missing,inf
+4,R3 Badajoz 4b,BAD-TS,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R3 Badajoz 4b,BAD-TS,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R3 Badajoz 4b,BAD-TS,Qmode,Qmode,0,-,all,missing,inf
+4,R3 Badajoz 4b,BAD-TS,Vset,Vset,1.0,pu,all,missing,inf
+4,R4 Badajoz 5b1,BAD-TS,rating,Sbase,131.11,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R4 Badajoz 5b1,BAD-TS,Q/P feed-forward,Kpf,-0.1860,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R4 Badajoz 5b1,BAD-TS,Imax,Imax,1.1,pu,all,missing,inf
+4,R4 Badajoz 5b1,BAD-TS,Ki,Ki,3.73653,-,all,missing,inf
+4,R4 Badajoz 5b1,BAD-TS,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R4 Badajoz 5b1,BAD-TS,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R4 Badajoz 5b1,BAD-TS,Qmode,Qmode,0,-,all,missing,inf
+4,R4 Badajoz 5b1,BAD-TS,Vset,Vset,1.0,pu,all,missing,inf
+4,R5 Segovia 5a1,CYL,rating,Sbase,130,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R5 Segovia 5a1,CYL,Q/P feed-forward,Kpf,-0.3320,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R5 Segovia 5a1,CYL,Imax,Imax,1.1,pu,all,missing,inf
+4,R5 Segovia 5a1,CYL,Ki,Ki,3.76846,-,all,missing,inf
+4,R5 Segovia 5a1,CYL,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R5 Segovia 5a1,CYL,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R5 Segovia 5a1,CYL,Qmode,Qmode,0,-,all,missing,inf
+4,R5 Segovia 5a1,CYL,Vset,Vset,1.0,pu,all,missing,inf
+4,R6 Sevilla 5a2,WAN-TS,rating,Sbase,611.11,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R6 Sevilla 5a2,WAN-TS,Q/P feed-forward,Kpf,-0.3550,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R6 Sevilla 5a2,WAN-TS,Imax,Imax,1.1,pu,all,missing,inf
+4,R6 Sevilla 5a2,WAN-TS,Ki,Ki,0.801655,-,all,missing,inf
+4,R6 Sevilla 5a2,WAN-TS,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R6 Sevilla 5a2,WAN-TS,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R6 Sevilla 5a2,WAN-TS,Qmode,Qmode,0,-,all,missing,inf
+4,R6 Sevilla 5a2,WAN-TS,Vset,Vset,1.0,pu,all,missing,inf
+4,R7 Badajoz TS3 6a3,BAD-TS,rating,Sbase,120,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R7 Badajoz TS3 6a3,BAD-TS,Q/P feed-forward,Kpf,-0.2230,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R7 Badajoz TS3 6a3,BAD-TS,Imax,Imax,1.1,pu,all,missing,inf
+4,R7 Badajoz TS3 6a3,BAD-TS,Ki,Ki,4.0825,-,all,missing,inf
+4,R7 Badajoz TS3 6a3,BAD-TS,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R7 Badajoz TS3 6a3,BAD-TS,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R7 Badajoz TS3 6a3,BAD-TS,Qmode,Qmode,0,-,all,missing,inf
+4,R7 Badajoz TS3 6a3,BAD-TS,Vset,Vset,1.0,pu,all,missing,inf
+4,R8 Caceres 6a4,CAC,rating,Sbase,87.22,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R8 Caceres 6a4,CAC,Q/P feed-forward,Kpf,-0.1870,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R8 Caceres 6a4,CAC,Imax,Imax,1.1,pu,all,missing,inf
+4,R8 Caceres 6a4,CAC,Ki,Ki,5.61669,-,all,missing,inf
+4,R8 Caceres 6a4,CAC,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R8 Caceres 6a4,CAC,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R8 Caceres 6a4,CAC,Qmode,Qmode,0,-,all,missing,inf
+4,R8 Caceres 6a4,CAC,Vset,Vset,1.0,pu,all,missing,inf
+4,R9 Cadiz 6a7,WAN-TS,rating,Sbase,170,MVA,all,SOURCES 4 / [FR] Table 3-3,FR
+4,R9 Cadiz 6a7,WAN-TS,Q/P feed-forward,Kpf,-0.15,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,R9 Cadiz 6a7,WAN-TS,Imax,Imax,1.1,pu,all,missing,inf
+4,R9 Cadiz 6a7,WAN-TS,Ki,Ki,2.88176,-,all,missing,inf
+4,R9 Cadiz 6a7,WAN-TS,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,R9 Cadiz 6a7,WAN-TS,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,R9 Cadiz 6a7,WAN-TS,Qmode,Qmode,0,-,all,missing,inf
+4,R9 Cadiz 6a7,WAN-TS,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 1421.11,GRA,rating,Sbase,1421.11,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 1421.11,GRA,Q/P feed-forward,Kpf,-0.1120,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 1421.11,GRA,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 1421.11,GRA,Ki,Ki,0.34473,-,all,missing,inf
+4,zone aggregate Sbase 1421.11,GRA,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 1421.11,GRA,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 1421.11,GRA,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 1421.11,GRA,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 1497.78,SE,rating,Sbase,1497.78,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 1497.78,SE,Q/P feed-forward,Kpf,-0.15,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 1497.78,SE,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 1497.78,SE,Ki,Ki,0.327085,-,all,missing,inf
+4,zone aggregate Sbase 1497.78,SE,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 1497.78,SE,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 1497.78,SE,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 1497.78,SE,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 1536.67,BAD,rating,Sbase,1536.67,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 1536.67,BAD,Q/P feed-forward,Kpf,-0.1120,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 1536.67,BAD,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 1536.67,BAD,Ki,Ki,0.318807,-,all,missing,inf
+4,zone aggregate Sbase 1536.67,BAD,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 1536.67,BAD,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 1536.67,BAD,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 1536.67,BAD,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 1541.67,CAC,rating,Sbase,1541.67,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 1541.67,CAC,Q/P feed-forward,Kpf,-0.1120,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 1541.67,CAC,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 1541.67,CAC,Ki,Ki,0.317773,-,all,missing,inf
+4,zone aggregate Sbase 1541.67,CAC,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 1541.67,CAC,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 1541.67,CAC,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 1541.67,CAC,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 1784.44,missing,rating,Sbase,1784.44,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 1784.44,missing,Q/P feed-forward,Kpf,-0.15,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 1784.44,missing,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 1784.44,missing,Ki,Ki,0.274539,-,all,missing,inf
+4,zone aggregate Sbase 1784.44,missing,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 1784.44,missing,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 1784.44,missing,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 1784.44,missing,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 1902.22,WAN,rating,Sbase,1902.22,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 1902.22,WAN,Q/P feed-forward,Kpf,-0.1120,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 1902.22,WAN,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 1902.22,WAN,Ki,Ki,0.257541,-,all,missing,inf
+4,zone aggregate Sbase 1902.22,WAN,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 1902.22,WAN,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 1902.22,WAN,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 1902.22,WAN,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 2015.56,missing,rating,Sbase,2015.56,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 2015.56,missing,Q/P feed-forward,Kpf,-0.15,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 2015.56,missing,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 2015.56,missing,Ki,Ki,0.24306,-,all,missing,inf
+4,zone aggregate Sbase 2015.56,missing,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 2015.56,missing,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 2015.56,missing,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 2015.56,missing,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 2978.89,missing,rating,Sbase,2978.89,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 2978.89,missing,Q/P feed-forward,Kpf,-0.15,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 2978.89,missing,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 2978.89,missing,Ki,Ki,0.164457,-,all,missing,inf
+4,zone aggregate Sbase 2978.89,missing,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 2978.89,missing,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 2978.89,missing,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 2978.89,missing,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 3988.89,SCE,rating,Sbase,3988.89,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 3988.89,SCE,Q/P feed-forward,Kpf,-0.1120,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 3988.89,SCE,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 3988.89,SCE,Ki,Ki,0.122816,-,all,missing,inf
+4,zone aggregate Sbase 3988.89,SCE,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 3988.89,SCE,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 3988.89,SCE,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 3988.89,SCE,Vset,Vset,1.0,pu,all,missing,inf
+4,zone aggregate Sbase 998.89,missing,rating,Sbase,998.89,MVA,all,SOURCES 4 / [FR] Table 3-3,inf
+4,zone aggregate Sbase 998.89,missing,Q/P feed-forward,Kpf,-0.15,-,all,[CA] p.42 / [FR] Fig 4-2,fit
+4,zone aggregate Sbase 998.89,missing,Imax,Imax,1.1,pu,all,missing,inf
+4,zone aggregate Sbase 998.89,missing,Ki,Ki,0.490445,-,all,missing,inf
+4,zone aggregate Sbase 998.89,missing,Kv,Kv,0.0030618621784789728,-,all,missing,inf
+4,zone aggregate Sbase 998.89,missing,RampLim,RampLim,1000000,pu/s,all,missing,inf
+4,zone aggregate Sbase 998.89,missing,Qmode,Qmode,0,-,all,missing,inf
+4,zone aggregate Sbase 998.89,missing,Vset,Vset,1.0,pu,all,missing,inf
+5,CE equivalent (inertia),CE,P0,P0,0.0,MW,all,missing,inf
+5,CE equivalent (inertia),CE,Q0,Q0,0.0,Mvar,all,missing,inf
+5,CE equivalent (inertia),CE,Sbase,Sbase,50000.0,MVA,all,missing,inf
+5,CE equivalent (inertia),CE,H,H,30,s,all,SOURCES 6 (inertia),inf
+5,CE equivalent (inertia),CE,KA,KA,80,-,all,missing,inf
+5,CE equivalent (inertia),CE,ExTA,ExTA,0.02,s,all,missing,inf
+5,CE equivalent (inertia),CE,Kuel,Kuel,0,-,all,missing,inf
+5,CE equivalent (inertia),CE,Uelq,Uelq,-9,pu,all,missing,inf
+5,CE equivalent (inertia),CE,PSSK,PSSK,0,-,all,missing,inf
+5,CE equivalent (inertia),CE,Kgov,Kgov,60,pu,all,missing,inf
+5,CE equivalent (inertia),CE,Tgov,Tgov,8,s,all,missing,inf
+5,CE equivalent (inertia),CE,Kdrp,Kdrp,0.0,-,all,missing,inf
+5,CE equivalent (inertia),CE,GovLim,GovLim,0.06,pu,all,missing,inf
+5,CE equivalent (inertia),CE,Kiq,Kiq,0.0,-,all,missing,inf
+5,CE equivalent (inertia),CE,Ttrip,Ttrip,1e6,s,all,missing,inf
+5,CE equivalent (inertia),CE,Ptrip,Ptrip,0.0,pu,all,missing,inf
+5,CE equivalent (inertia),CE,Wuf,Wuf,0,pu,all,missing,inf
+5,CE equivalent (inertia),CE,Wof,Wof,1e9,pu,all,missing,inf
+5,CE equivalent (inertia),CE,PSS,PSS on/off,off,-,all,missing,inf
+5,France / CE-West equivalent,FR,P0,P0,-795.0,MW,all,missing,inf
+5,France / CE-West equivalent,FR,Q0,Q0,-242.7,Mvar,all,missing,inf
+5,France / CE-West equivalent,FR,Sbase,Sbase,50000.0,MVA,all,missing,inf
+5,France / CE-West equivalent,FR,H,H,4,s,all,SOURCES 6 (inertia),inf
+5,France / CE-West equivalent,FR,KA,KA,80,-,all,missing,inf
+5,France / CE-West equivalent,FR,ExTA,ExTA,0.02,s,all,missing,inf
+5,France / CE-West equivalent,FR,Kuel,Kuel,0,-,all,missing,inf
+5,France / CE-West equivalent,FR,Uelq,Uelq,-9,pu,all,missing,inf
+5,France / CE-West equivalent,FR,PSSK,PSSK,0,-,all,missing,inf
+5,France / CE-West equivalent,FR,Kgov,Kgov,1.76,pu,all,missing,inf
+5,France / CE-West equivalent,FR,Tgov,Tgov,8,s,all,missing,inf
+5,France / CE-West equivalent,FR,Kdrp,Kdrp,0.0,-,all,missing,inf
+5,France / CE-West equivalent,FR,GovLim,GovLim,0.06,pu,all,missing,inf
+5,France / CE-West equivalent,FR,Kiq,Kiq,0.0,-,all,missing,inf
+5,France / CE-West equivalent,FR,Ttrip,Ttrip,1e6,s,all,missing,inf
+5,France / CE-West equivalent,FR,Ptrip,Ptrip,0.0,pu,all,missing,inf
+5,France / CE-West equivalent,FR,Wuf,Wuf,0,pu,all,missing,inf
+5,France / CE-West equivalent,FR,Wof,Wof,1e9,pu,all,missing,inf
+5,France / CE-West equivalent,FR,PSS,PSS on/off,off,-,all,missing,inf
+5,Morocco equivalent,MA,P0,P0,4033.4,MW,all,missing,inf
+5,Morocco equivalent,MA,Q0,Q0,810.1,Mvar,all,missing,inf
+5,Morocco equivalent,MA,Sbase,Sbase,5556.0,MVA,all,missing,inf
+5,Morocco equivalent,MA,H,H,4.0,s,all,SOURCES 6 (inertia),inf
+5,Morocco equivalent,MA,KA,KA,80,-,all,missing,inf
+5,Morocco equivalent,MA,ExTA,ExTA,0.02,s,all,missing,inf
+5,Morocco equivalent,MA,Kuel,Kuel,0,-,all,missing,inf
+5,Morocco equivalent,MA,Uelq,Uelq,-9,pu,all,missing,inf
+5,Morocco equivalent,MA,PSSK,PSSK,60,-,all,missing,inf
+5,Morocco equivalent,MA,Kgov,Kgov,5.726,pu,all,missing,inf
+5,Morocco equivalent,MA,Tgov,Tgov,2.0,s,all,missing,inf
+5,Morocco equivalent,MA,Kdrp,Kdrp,0.0,-,all,missing,inf
+5,Morocco equivalent,MA,GovLim,GovLim,0.054,pu,all,missing,inf
+5,Morocco equivalent,MA,Kiq,Kiq,0.0,-,all,missing,inf
+5,Morocco equivalent,MA,Ttrip,Ttrip,1e6,s,all,missing,inf
+5,Morocco equivalent,MA,Ptrip,Ptrip,0.0,pu,all,missing,inf
+5,Morocco equivalent,MA,Wuf,Wuf,0,pu,all,missing,inf
+5,Morocco equivalent,MA,Wof,Wof,1e9,pu,all,missing,inf
+5,Morocco equivalent,MA,PSS,PSS on/off,on,-,all,missing,inf
+5,source3 Source,missing,Es,Es,372.121 [kV],,all,missing,inf
+5,source3 Source,missing,F,F,50.0 [Hz],,all,missing,inf
+5,source3 Source,missing,Z1,Z1,20 [ohm],,all,missing,inf
+5,source3 Source,missing,Phi1,Phi1,85.0 [deg],,all,missing,inf
+5,source3 Source,missing,MVA,MVA,100.0,,all,missing,inf
+5,source3 Source,missing,Type,Type,4,,all,missing,inf
+6,load model exponent (x^y block) XLLoad_ARA,,XLLoad_ARA,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_BAD,,XLLoad_BAD,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_CAC,,XLLoad_CAC,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_CAT,,XLLoad_CAT,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_CYL,,XLLoad_CYL,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_GRA,,XLLoad_GRA,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_MA,,XLLoad_MA,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_MAD,,XLLoad_MAD,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_N,,XLLoad_N,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_NW,,XLLoad_NW,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_PT_N,,XLLoad_PT_N,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_PT_S,,XLLoad_PT_S,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_SCE,,XLLoad_SCE,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_SE,,XLLoad_SE,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_VAL,,XLLoad_VAL,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XLLoad_WAN,,XLLoad_WAN,Y,-4.0000,-,all,missing,inf
+6,load model exponent (x^y block) XRHVDC_to_FR,,XRHVDC_to_FR,Y,2.0000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_ARA,,XRLoad_ARA,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_BAD,,XRLoad_BAD,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_CAC,,XRLoad_CAC,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_CAT,,XRLoad_CAT,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_CYL,,XRLoad_CYL,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_GRA,,XRLoad_GRA,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_MA,,XRLoad_MA,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_MAD,,XRLoad_MAD,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_N,,XRLoad_N,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_NW,,XRLoad_NW,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_PT_N,,XRLoad_PT_N,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_PT_S,,XRLoad_PT_S,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_SCE,,XRLoad_SCE,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_SE,,XRLoad_SE,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_VAL,,XRLoad_VAL,Y,1.2000,-,all,missing,inf
+6,load model exponent (x^y block) XRLoad_WAN,,XRLoad_WAN,Y,1.2000,-,all,missing,inf
+6,pre-event driver / ramp ,,,"X1, X2, Y2","1000, 1001, 0","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DGR0,,DGR0,"X1, X2, Y2","12, 67, 0.0","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG0,,DSG0,"X1, X2, Y2","12, 16, 0.000085","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG1,,DSG1,"X1, X2, Y2","16, 20, 0.000314","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG10,,DSG10,"X1, X2, Y2","52, 56, 0.002700","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG11,,DSG11,"X1, X2, Y2","56, 60, 0.001201","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG12,,DSG12,"X1, X2, Y2","60, 64, 0.004196","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG13,,DSG13,"X1, X2, Y2","64, 64.5, 0.000747","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG2,,DSG2,"X1, X2, Y2","20, 24, 0.001363","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG3,,DSG3,"X1, X2, Y2","24, 28, 0.001494","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG4,,DSG4,"X1, X2, Y2","28, 32, 0.001670","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG5,,DSG5,"X1, X2, Y2","32, 36, 0.004073","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG6,,DSG6,"X1, X2, Y2","36, 40, 0.006833","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG7,,DSG7,"X1, X2, Y2","40, 44, 0.004340","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG8,,DSG8,"X1, X2, Y2","44, 48, 0.004349","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp DSG9,,DSG9,"X1, X2, Y2","48, 52, 0.006969","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR10u,,PR10u,"X1, X2, Y2","0.3, 1.5, 0.868140","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR11u,,PR11u,"X1, X2, Y2","0.3, 1.5, 0.870291","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR12u,,PR12u,"X1, X2, Y2","0.3, 1.5, 0.878058","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR13u,,PR13u,"X1, X2, Y2","0.3, 1.5, 0.878787","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR14u,,PR14u,"X1, X2, Y2","0.3, 1.5, 0.852984","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR15u,,PR15u,"X1, X2, Y2","0.3, 1.5, 0.875142","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR16u,,PR16u,"X1, X2, Y2","0.3, 1.5, 0.886167","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR17u,,PR17u,"X1, X2, Y2","0.3, 1.5, 0.867159","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR18u,,PR18u,"X1, X2, Y2","0.3, 1.5, 0.863775","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR19u,,PR19u,"X1, X2, Y2","0.3, 1.5, 0.872955","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR1u,,PR1u,"X1, X2, Y2","0.3, 1.5, 0.866394","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR20u,,PR20u,"X1, X2, Y2","0.3, 1.5, 0.881163","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR21u,,PR21u,"X1, X2, Y2","0.3, 1.5, 0.878616","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR2u,,PR2u,"X1, X2, Y2","0.3, 1.5, 0.865647","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR3u,,PR3u,"X1, X2, Y2","0.3, 1.5, 0.857817","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR4u,,PR4u,"X1, X2, Y2","0.3, 1.5, 0.862767","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR5u,,PR5u,"X1, X2, Y2","0.3, 1.5, 0.865476","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR6u,,PR6u,"X1, X2, Y2","0.3, 1.5, 0.865935","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR7u,,PR7u,"X1, X2, Y2","0.3, 1.5, 0.872964","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR8u,,PR8u,"X1, X2, Y2","0.3, 1.5, 0.871785","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp PR9u,,PR9u,"X1, X2, Y2","0.3, 1.5, 0.857142","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp RRAMP,,RRAMP,"X1, X2, Y2","12, 60, 0.0","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,pre-event driver / ramp VTEST,,VTEST,"X1, X2, Y2","1000, 1001, 0","s, s, pu",all,[FR] Fig 3-5 shape; RUNLOG S36 sec 1,fit
+6,rooftop-PV latch PVa_ARA,,PVa_ARA,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_BAD,,PVa_BAD,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_CAC,,PVa_CAC,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_CAT,,PVa_CAT,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_CYL,,PVa_CYL,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_GRA,,PVa_GRA,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_MAD,,PVa_MAD,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_N,,PVa_N,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_NW,,PVa_NW,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_SCE,,PVa_SCE,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_SE,,PVa_SE,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_VAL,,PVa_VAL,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVa_WAN,,PVa_WAN,G / Value,13.3333,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_ARA,,PVm_ARA,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_BAD,,PVm_BAD,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_CAC,,PVm_CAC,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_CAT,,PVm_CAT,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_CYL,,PVm_CYL,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_GRA,,PVm_GRA,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_MAD,,PVm_MAD,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_N,,PVm_N,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_NW,,PVm_NW,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_SCE,,PVm_SCE,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_SE,,PVm_SE,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_VAL,,PVm_VAL,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVm_WAN,,PVm_WAN,G / Value,0.00939374,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_ARA,,PVo_ARA,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_BAD,,PVo_BAD,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_CAC,,PVo_CAC,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_CAT,,PVo_CAT,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_CYL,,PVo_CYL,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_GRA,,PVo_GRA,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_MAD,,PVo_MAD,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_N,,PVo_N,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_NW,,PVo_NW,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_SCE,,PVo_SCE,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_SE,,PVo_SE,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_VAL,,PVo_VAL,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch PVo_WAN,,PVo_WAN,G / Value,0,-,all,"RUNLOG S34 sec 22, S36 sec 1; [FR] Fig 4-80 p.289",fit
+6,rooftop-PV latch enable,,PVEN,X,t 12.000 = r 0.000,s,all,RUNLOG S34 sec 22,inf
+6,rooftop-PV latch enable,,PVNOT,X,t 12.000 = r 0.000,s,all,RUNLOG S34 sec 22,inf
+6,shunt CSH_ARA,,C,C,21.5358,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_BAD,,C,C,8.86146,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_CAC,,C,C,12.1428,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_CAT,,C,C,40.7395,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_CYL,,C,C,12.0607,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_GRA,,C,C,10.3421,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_MAD,,C,C,20.0428,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_N,,C,C,24.0987,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_NW,,C,C,13.9298,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_PT_N,,C,C,37.2211,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_PT_S,,C,C,26.132,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_SCE,,C,C,16.0806,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_SE,,C,C,9.8545,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_VAL,,C,C,24.6314,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt CSH_WAN,,C,C,0.317623,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt RPump_ARA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt RPump_CAT,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt RPump_N,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt RPump_NW,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt RPump_VAL,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt RPump_WAN,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_ARA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_BAD,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_CAC,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_CAT,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_CYL,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_GRA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_MAD,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_N,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_PT_N,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_PT_S,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_SCE,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VDSO_VAL,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VHVDC_to_FR,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_ARA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_ARA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_BAD,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_BAD,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CAC,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CAC,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CAR,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CAR,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CAT,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CAT,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CATs,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CATs,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CYL,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_CYL,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_GRA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_GRA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_MA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_MA,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_MAD,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_MAD,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_N,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_N,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_NW,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_NW,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_PT_N,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_PT_N,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_PT_S,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_PT_S,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_SCE,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_SCE,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_SE,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_SE,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_VAL,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_VAL,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_WAN,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+6,shunt VLoad_WAN,,C,C,1.0,uF,all,RUNLOG S34 sec 212 (CSH trims),fit
+7,France AC tie time back-up,,BRKFRt (disabled),X,1000.000,s,all,missing,inf
+7,G7 E CCGT,VAL,unit trip time (scheduled),Ttrip,t 92.1 = r 80.100,s,all,[FR] Table 3-1,FR
+7,HVDC France blocked (event 51),,HVB,X,t 95.960 = r 83.960,s,all,[FR] Table 3-1 event 51,FR
+7,"Portuguese DSO generation loss (event 25, 1,073 MW)",,PTDGs,X,t 93.000 = r 81.000,s,all,[FR] Table 3-1 event 25,FR
+7,"RES driver step, events 2a / 2b",,EN0 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,EN1 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,EN2 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,EN3 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,EN4 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,EN5 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,EN6 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,ES0 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,ES1 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,ES2 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,"RES driver step, events 2a / 2b",,ES3 (disabled),X,1000.000,s,all,[FR] Table 3-1 / p.122-126,FR
+7,unnamed Table 3-1 loss,,UN0,X,t 89.547 = r 77.547,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw0,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN1,X,t 89.940 = r 77.940,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw1,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN2,X,t 89.975 = r 77.975,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw2,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN3,X,t 90.020 = r 78.020,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw3,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN4,X,t 90.102 = r 78.102,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw4,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN5,X,t 90.220 = r 78.220,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw5,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN6,X,t 90.540 = r 78.540,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw6,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN7,X,t 90.630 = r 78.630,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw7,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN8,X,t 91.095 = r 79.095,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw8,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN9,X,t 91.252 = r 79.252,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw9,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN10,X,t 91.260 = r 79.260,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw10,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN11,X,t 91.320 = r 79.320,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw11,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN12,X,t 91.339 = r 79.339,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw12,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN13,X,t 91.380 = r 79.380,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw13,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN14,X,t 91.396 = r 79.396,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw14,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN15,X,t 91.407 = r 79.407,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw15,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN16,X,t 91.920 = r 79.920,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw16,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN17,X,t 91.951 = r 79.951,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw17,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN18,X,t 91.960 = r 79.960,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw18,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN19,X,t 91.973 = r 79.973,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw19,G (MW = -G x 12943),-0 -> 0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN20,X,t 92.020 = r 80.020,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw20,G (MW = -G x 12943),-0.024183 -> 313 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN21,X,t 92.040 = r 80.040,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw21,G (MW = -G x 12943),-0.00388627 -> 50 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN22,X,t 92.100 = r 80.100,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw22,G (MW = -G x 12943),-0.0037781 -> 49 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN23,X,t 92.100 = r 80.100,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw23,G (MW = -G x 12943),0 -> -0 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN24,X,t 92.175 = r 80.175,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw24,G (MW = -G x 12943),-0.00585645 -> 76 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN25,X,t 92.200 = r 80.200,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw25,G (MW = -G x 12943),-0.0235649 -> 305 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN26,X,t 92.235 = r 80.235,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw26,G (MW = -G x 12943),-0.010778 -> 139 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN27,X,t 92.300 = r 80.300,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw27,G (MW = -G x 12943),-0.00270416 -> 35 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN28,X,t 92.420 = r 80.420,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw28,G (MW = -G x 12943),-0.0101213 -> 131 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN29,X,t 92.476 = r 80.476,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw29,G (MW = -G x 12943),-0.0164104 -> 212 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN30,X,t 92.650 = r 80.650,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw30,G (MW = -G x 12943),-0.0129568 -> 168 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN31,X,t 92.740 = r 80.740,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw31,G (MW = -G x 12943),-0.0068763 -> 89 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN32,X,t 93.080 = r 81.080,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw32,G (MW = -G x 12943),-0.0131863 -> 171 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN33,X,t 93.254 = r 81.254,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw33,G (MW = -G x 12943),-0.00996678 -> 129 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN34,X,t 93.440 = r 81.440,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw34,G (MW = -G x 12943),-0.00200881 -> 26 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+7,unnamed Table 3-1 loss,,UN35,X,t 93.503 = r 81.503,s,all,[FR] Table 3-1,FR
+7,unnamed Table 3-1 loss,,UNw35,G (MW = -G x 12943),-0.0108167 -> 140 MW,pu of PS,all,[FR] Table 3-1; patch_unscale (uscale),fit
+8,master:div id 189408069,,parameter absent in an earlier stage (definition changed),BL,B1 None | B2 None | C 0.953403,,B1/B2/C,missing,inf
+8,master:div id 189408069,,parameter absent in an earlier stage (definition changed),W,B1 None | B2 None | C BRKMAi,,B1/B2/C,missing,inf
+8,master:gain id 1398000230,,G,G,B1 -0.0127482 | B2 -0.0127482 | C 0,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1203599056,,Tforce,Tforce,B1 90.360 | B2 90.360 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1203599056,,Trel,Trel,B1 0.15 | B2 0.15 | C 0.04,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1203599056,,Tt1,Tt1,B1 0.3 | B2 0.3 | C 1.8,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1203599056,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.1034,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1235164919,,Tforce,Tforce,B1 89.940 | B2 89.940 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1235164919,,Trel,Trel,B1 0.15 | B2 0.15 | C 0.04,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1235164919,,Tt1,Tt1,B1 0.111 | B2 0.111 | C 1.42,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1235164919,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.0365,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 132997898,,Tforce,Tforce,B1 88.820 | B2 88.820 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 132997898,,Tt1,Tt1,B1 0.3 | B2 0.3 | C 0.2,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 132997898,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.0957,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1465689742,,Tforce,Tforce,B1 90.680 | B2 90.680 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1465689742,,Trel,Trel,B1 0.15 | B2 0.15 | C 0.04,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1465689742,,Tt1,Tt1,B1 0.7 | B2 0.7 | C 2.1,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1465689742,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.0822,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1466775482,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1466775482,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1466775482,,Vt1,Vt1,B1 1.5010 | B2 1.5000 | C 1.5015,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1466775482,,Vt2,Vt2,B1 1.0910 | B2 1.5000 | C 1.0915,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1466775482,,Vt3,Vt3,B1 1.0902 | B2 1.5000 | C 1.1020,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1475572214,,Tforce,Tforce,B1 90.951 | B2 90.951 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1475572214,,Trel,Trel,B1 0.15 | B2 0.15 | C 0.04,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1475572214,,Tt1,Tt1,B1 1.16 | B2 1.16 | C 1.2,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1475572214,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.0845,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1633923128,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1633923128,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1633923128,,Vt1,Vt1,B1 1.5293 | B2 1.5000 | C 1.5306,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1633923128,,Vt2,Vt2,B1 1.1193 | B2 1.5000 | C 1.1206,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1633923128,,Vt3,Vt3,B1 1.1184 | B2 1.5000 | C 1.1416,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1683243096,,Tforce,Tforce,B1 90.846 | B2 90.846 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1683243096,,Trel,Trel,B1 0.15 | B2 0.15 | C 0.04,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1683243096,,Tt1,Tt1,B1 1.1 | B2 1.1 | C 1.11,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1683243096,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.0916,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1902556892,,Tforce,Tforce,B1 89.780 | B2 89.780 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1902556892,,Trel,Trel,B1 0.15 | B2 0.15 | C 0.04,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1902556892,,Tt1,Tt1,B1 1.1 | B2 1.1 | C 1.08,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1902556892,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.0915,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 193556126,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 193556126,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.5,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 193556126,,Vt1,Vt1,B1 1.5250 | B2 1.5000 | C 1.5274,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 193556126,,Vt2,Vt2,B1 1.1150 | B2 1.5000 | C 1.1175,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 193556126,,Vt3,Vt3,B1 1.1142 | B2 1.5000 | C 1.1167,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1938471732,,Tforce,Tforce,B1 1e9 | B2 1e9 | C 1000000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 1938471732,,Vt1,Vt1,B1 1.0385 | B2 1.0277 | C 1.0277,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 227980883,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 227980883,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.5,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 227980883,,Vt1,Vt1,B1 1.5305 | B2 1.5000 | C 1.5323,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 227980883,,Vt2,Vt2,B1 1.1205 | B2 1.5000 | C 1.1223,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 227980883,,Vt3,Vt3,B1 1.1197 | B2 1.5000 | C 1.1215,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 228965363,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 228965363,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 228965363,,Vt1,Vt1,B1 1.5403 | B2 1.5000 | C 1.5441,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 228965363,,Vt2,Vt2,B1 1.1302 | B2 1.5000 | C 1.1341,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 228965363,,Vt3,Vt3,B1 1.1295 | B2 1.5000 | C 1.1456,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 355293666,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 355293666,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.5,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 355293666,,Vt1,Vt1,B1 1.5297 | B2 1.5000 | C 1.5309,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 355293666,,Vt2,Vt2,B1 1.1198 | B2 1.5000 | C 1.1209,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 355293666,,Vt3,Vt3,B1 1.1189 | B2 1.5000 | C 1.1201,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 459769881,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 459769881,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.5,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 459769881,,Vt1,Vt1,B1 1.5305 | B2 1.5000 | C 1.5303,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 459769881,,Vt2,Vt2,B1 1.1205 | B2 1.5000 | C 1.1202,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 459769881,,Vt3,Vt3,B1 1.1197 | B2 1.5000 | C 1.1195,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 464529003,,Tforce,Tforce,B1 90.410 | B2 90.410 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 464529003,,Trel,Trel,B1 0.15 | B2 0.15 | C 0.04,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 464529003,,Tt1,Tt1,B1 0.3 | B2 0.3 | C 1.5,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 464529003,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.1000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 493416799,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 493416799,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.5,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 493416799,,Vt1,Vt1,B1 1.5195 | B2 1.5000 | C 1.5205,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 493416799,,Vt2,Vt2,B1 1.1095 | B2 1.5000 | C 1.1105,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 493416799,,Vt3,Vt3,B1 1.1087 | B2 1.5000 | C 1.1097,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 544146729,,Tforce,Tforce,B1 88.443 | B2 1e9 | C 1000000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 544146729,,Tt1,Tt1,B1 0.42 | B2 6.77 | C 6.77,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 544146729,,Vt1,Vt1,B1 1.5 | B2 1.0775 | C 1.0775,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 686387528,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 686387528,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 686387528,,Vt1,Vt1,B1 1.5112 | B2 1.5000 | C 1.5134,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 686387528,,Vt2,Vt2,B1 1.1013 | B2 1.5000 | C 1.1034,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 686387528,,Vt3,Vt3,B1 1.1004 | B2 1.5000 | C 1.1206,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 771219225,,Tt2,Tt2,B1 1.9 | B2 1.9 | C 1.7,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 771219225,,Tt3,Tt3,B1 0.5 | B2 0.5 | C 1.5,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 771219225,,Vt1,Vt1,B1 1.5148 | B2 1.5000 | C 1.5178,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 771219225,,Vt2,Vt2,B1 1.1047 | B2 1.5000 | C 1.1078,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 771219225,,Vt3,Vt3,B1 1.1039 | B2 1.5000 | C 1.1070,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 970898468,,Tforce,Tforce,B1 89.520 | B2 89.520 | C 1000012.000,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 970898468,,Trel,Trel,B1 0.15 | B2 0.15 | C 0.04,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 970898468,,Tt1,Tt1,B1 0.6 | B2 0.6 | C 0.95,,B1/B2/C,missing,inf
+8,v2:RES_Plant id 970898468,,Vt1,Vt1,B1 1.5 | B2 1.2000 | C 1.1029,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1029069741,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1029069741,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1029069741,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1029069741,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1029069741,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1029069741,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1046551300,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1046551300,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1046551300,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1046551300,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1046551300,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1046551300,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1052273561,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_CAC,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1052273561,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1052273561,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1052273561,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 793.1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1052273561,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_CAC,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1052273561,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1089811642,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_WAN,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1089811642,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1089811642,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1089811642,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 2146.1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1089811642,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_WAN,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1089811642,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1139182553,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1139182553,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1139182553,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1139182553,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1139182553,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1139182553,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1253996794,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_CAT,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1253996794,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1253996794,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1253996794,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 14616.3,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1253996794,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_CAT,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1253996794,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 126599573,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_ARA,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 126599573,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 126599573,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 126599573,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 5566.6,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 126599573,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_ARA,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 126599573,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1266946238,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1266946238,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1266946238,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1266946238,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1266946238,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1266946238,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1344800819,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_PT_N,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1344800819,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1344800819,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1344800819,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 8859.1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1344800819,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_PT_N,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1344800819,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1366307531,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1366307531,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1366307531,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1366307531,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1366307531,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1366307531,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1407371721,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_N,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1407371721,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1407371721,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1407371721,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 13323.1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1407371721,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_N,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1407371721,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1466583666,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1466583666,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1466583666,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1466583666,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1466583666,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1466583666,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1474596616,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1474596616,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1474596616,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1474596616,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1474596616,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1474596616,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000021,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000021,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000021,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000021,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000021,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000021,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000043,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000043,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000043,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000043,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000043,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000043,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000065,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000065,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000065,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000065,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000065,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000065,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000087,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000087,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000087,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000087,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000087,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000087,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000109,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000109,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000109,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000109,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000109,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000109,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000131,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000131,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000131,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000131,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000131,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000131,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000153,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000153,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000153,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000153,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000153,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000153,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000175,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000175,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000175,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000175,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000175,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000175,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000197,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000197,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000197,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000197,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000197,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000197,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000219,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000219,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000219,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000219,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000219,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000219,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000241,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000241,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000241,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000241,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000241,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000241,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000263,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000263,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000263,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000263,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000263,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1530000263,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1565481345,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1565481345,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1565481345,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1565481345,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1565481345,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1565481345,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000007,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000007,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000007,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000007,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000007,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000007,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000016,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_CAT,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000016,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000016,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000016,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 4872.1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000016,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_CAT,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1580000016,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1615343761,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1615343761,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1615343761,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1615343761,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1615343761,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1615343761,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1718386760,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_WAN,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1718386760,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1718386760,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1718386760,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 5007.5,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1718386760,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_WAN,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1718386760,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1738761373,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1738761373,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1738761373,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1738761373,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1738761373,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1738761373,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1751007122,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1751007122,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1751007122,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1751007122,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1751007122,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1751007122,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1758097483,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_PT_S,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1758097483,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1758097483,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1758097483,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 31840.9,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1758097483,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_PT_S,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1758097483,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1830728834,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_MAD,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1830728834,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1830728834,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1830728834,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 6428.3,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1830728834,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_MAD,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1830728834,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1937110552,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1937110552,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1937110552,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1937110552,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1937110552,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 1937110552,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 204125792,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 204125792,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 204125792,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 204125792,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 204125792,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 204125792,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 222053669,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_SCE,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 222053669,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 222053669,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 222053669,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 4917.3,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 222053669,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_SCE,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 222053669,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 263202219,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 263202219,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 263202219,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 263202219,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 263202219,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 263202219,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 345192683,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_SE,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 345192683,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 345192683,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 345192683,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 5735.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 345192683,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_SE,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 345192683,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 379514889,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 379514889,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 379514889,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 379514889,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 379514889,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 379514889,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 438376343,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_BAD,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 438376343,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 438376343,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 438376343,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 1189.7,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 438376343,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_BAD,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 438376343,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 503182204,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_CYL,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 503182204,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 503182204,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 503182204,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 5018.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 503182204,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_CYL,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 503182204,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512370262,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512370262,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512370262,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512370262,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512370262,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512370262,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512377507,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512377507,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512377507,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512377507,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512377507,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 512377507,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 567192327,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_GRA,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 567192327,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 567192327,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 567192327,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 4769.4,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 567192327,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_GRA,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 567192327,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 754833652,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_VAL,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 754833652,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 754833652,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 754833652,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 9177.9,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 754833652,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_VAL,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 754833652,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 845424458,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 845424458,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 845424458,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 845424458,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 845424458,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 845424458,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 948294007,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C F_NW,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 948294007,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 948294007,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 948294007,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 11439.6,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 948294007,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C VF_NW,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 948294007,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 981530257,,parameter absent in an earlier stage (definition changed),CF,B1 None | B2 None | C 50.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 981530257,,parameter absent in an earlier stage (definition changed),CK,B1 None | B2 None | C 1.25,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 981530257,,parameter absent in an earlier stage (definition changed),CR,B1 None | B2 None | C 1,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 981530257,,parameter absent in an earlier stage (definition changed),CS,B1 None | B2 None | C 0.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 981530257,,parameter absent in an earlier stage (definition changed),CV,B1 None | B2 None | C 1.0,,B1/B2/C,missing,inf
+8,v2:varrlc0 id 981530257,,parameter absent in an earlier stage (definition changed),CX,B1 None | B2 None | C 0.2,,B1/B2/C,missing,inf

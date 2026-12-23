@@ -22788,3 +22788,20 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
 - New relay_reset_check.py <spec> <name> <B1 rec:build> <B2 rec:build> [--b2-set Sbase,..]: exit 1 when a relay parked in B2 has
   VMF above its stage-C Vt1 before r 76. stagec_v68gws.txt v68gw4S2Y6k3e on v68kb1 + v68gw4b: RESET CHECK PASS (4a carried).
   To run before every stage-C launch with new relay settings (with relay_fit_delay timing).
+
+### 20. New best run v68gw4S1Y6k3ec: every named relay emergent (2026-12-23 23:55, agent: claude-main)
+- jobs_s36o exit 0. Scores (trip_times / curve_score / dip_min):
+| run | trips mean err s | Carmona rms rise / dip / plateau / end kV | f rms 76-80.4 / 80.4-81.7 / 81.7-83.1 Hz | La Cereal kV | BRKFR |
+| v67Y6k3ec (old best) | 0.03 | 1.9 / 6.7 / 5.9 / 9.6 | 0.063 / 0.096 / 0.161 | 12.6 | 81.47 |
+| v68gw4Z2Y6k3ec | 0.07 | 3.1 / 5.6 / 5.1 / 3.7 | 0.063 / 0.144 / 0.134 | 12.6 | 81.49 |
+| **v68gw4S1Y6k3ec** (Z1 zones + Malaga Tt1 1.11, Sevilla Tt1 1.08) | 0.05 | 2.7 / 5.9 / 5.3 / 3.7 | 0.067 / 0.132 / 0.138 | 13.5 | 81.50 |
+| v68gw4S2Y6k3ec (Z2 zones + same) | 0.05 | 2.7 / 6.2 / 6.1 / 5.6 | 0.067 / 0.165 / 0.162 | 15.3 | 81.57 |
+  S1 trips: 4a 76.44, 4b 76.74, 5b1 77.46, Sevilla 77.78, Segovia 77.94, TS3 78.32, Caceres 78.26, Cadiz 78.61, Malaga 78.92, Cuenca 79.01.
+- Owner (chat): "This is a new best run for sure especially given that all relays now are emergent". best_chain.json best
+  v68gw4S1Y6k3ec (b_rt v52, b1 v68k, b2 v68gw4, c v68gw4S1Y6k3e); AGENTS.md line updated; export_params.py v68gw4S1Y6k3ec
+  (data/params/v68gw4S1Y6k3ec_params.csv/.json, 1,477 rows, 387 stage differences); CHANGES.md row added.
+- Still scheduled (Main.f of v68gw4S1Y6k3e): CCGT G7 trip t 92.1 (r 80.1, SyncUnit Ttrip / Ptrip -0.1811); unnamed Table 3-1
+  losses at their report times from r 80 (UN23 = 0); HVDC block t 95.96 (r 83.96, comparator HVB); the pre-event RES / DG driver
+  r 0-52.5 (Fig 3-5 shape, DSG segments). Emergent: all named relays, zone aggregates, pump UF, LFDD, nuclear UF, Morocco tie (UF
+  relay with integrator, BRKMAi), France ties (DRS two-beat out-of-step relay), Portugal DG and the rest by relays. Restart-reset
+  check PASS (sec 19).

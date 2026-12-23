@@ -1,0 +1,41 @@
+{
+ "run": "v68gw4S1Y6k3ec",
+ "chain": [
+  {
+   "stage": "A",
+   "run": "v52a",
+   "build": "v52"
+  },
+  {
+   "stage": "B1",
+   "run": "v68kb1",
+   "build": "v68k"
+  },
+  {
+   "stage": "B2",
+   "run": "v68gw4b",
+   "build": "v68gw4"
+  },
+  {
+   "stage": "C",
+   "run": "v68gw4S1Y6k3ec",
+   "build": "v68gw4S1Y6k3e"
+  }
+ ],
+ "git_commit": "02819214",
+ "solver_step_us": "20",
+ "sample_step_us": "1000",
+ "pscad_version": "5.1.0",
+ "counts": {
+  "bus_labels": 54,
+  "synchronous_units": 19,
+  "pumps": 7,
+  "converter_plants": 21,
+  "lines": 41,
+  "breakers": 10,
+  "transformers": 4
+ },
+ "rows": 1477,
+ "stage_differences": 387,
+ "missing_sources": 1014
+}
