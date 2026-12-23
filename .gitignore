@@ -31,3 +31,17 @@ iberia_eq/pscad/dumps/
 
 # process ids of finished runs
 *.pid
+
+# Third-party documents, their text extracts and page images: keep locally, never publish. See Resources/README.md.
+Resources/*.pdf
+iberia_eq/ext/csn/
+notes/Active_and_Reactive_Powers*
+notes/ENTSOE_CE_Dynamic_Model_v2_user_manual.txt
+notes/Final_Report_on_the_Grid_Incident_*.txt
+notes/FR_*.png
+notes/HE_IBERIAN_BLACKOUT_*.txt
+notes/Iberian_Peninsula_Blackout_Model*
+notes/Informe-no-confidencial-*.txt
+notes/Spain Portogal 28-April Blackout.txt
+notes/iberian_blackout_sequence.txt
+notes_img/
