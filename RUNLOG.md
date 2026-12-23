@@ -22705,3 +22705,13 @@ Paper-session request (owner: the model is not frozen; the paper regenerates fro
 - jobs_s36m (screening only, B2 from v68kb1.snp on v68kg, Granada forced; snapshot + run.log copied as v2_runs/v68kgb1):
   D1 PSSK 20 on the 11 Iberian units at 0 (P0 660 1045 1692 570 290 1520 760 760 1035 621 414 535 535); D2 the same at 60;
   D3 CEW H 12 / CEE H 22 (CE KE kept); D4 D1 + D3. ref_check PASS each. A chosen lever then goes in from B1 (r 0) as a chain.
+
+### 15. The r 58 dip / r 62-64 trough in every previous best (2026-12-23 20:30, agent: claude-main)
+- Owner: "this dip was absent in previous runs". Panel 1 (Carmona r 50-86) of overlay_<best>_z.png stacked: figs/r50_86_bests_panel1.png
+  (v38gk3ec, v48csAk3ec, v49hyVk3ec, v56zBVk3ec, v58mY1k3ec, v67Y6k3ec; the older B records were deleted, the figures remain).
+- Every best has the same post-Granada shape: dip ~4 kV at r 58.3, peak at r 60.5, trough r 61.5-64.5, recovery by r 66.
+  Against each run's own level the shape is the same: v38 / v49 sat +1..+2.5 kV above the report before Granada and +3..+4 after r 66,
+  so the dip (420-421 kV) and the trough (422-423) fell onto the report curve. The level calibration of v55-v58 (S34 sec 216-218:
+  tsoq trims and the halved DG driver, owner request to fit r 0-78) brought r 0-76 onto the report and exposed the dip (v56 / v58 417,
+  v67 419 kV). The DSG driver segments end at r 52.5 (upramp t 64-64.5): nothing scheduled acts in r 58-65.
+- So the fix is the response to the Granada step itself (sec 14 probes D1-D4), not a setting that earlier runs had.
