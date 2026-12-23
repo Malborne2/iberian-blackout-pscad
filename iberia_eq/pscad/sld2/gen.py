@@ -221,8 +221,12 @@ def set_hdr(raw, x, y, orient=None, newid_=False):
     return raw.replace(h, h2, 1)
 def setp(raw, k, v): return re.sub(rf'<param name="{k}" value="[^"]*" />', f'<param name="{k}" value="{v}" />', raw, count=1)
 def esc(t): return t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+KEY = [10 ** 6]                                            # node-order key of the Main items being emitted (SLD_NODEORDER)
+class KList(list):
+    def append(s, x): super().append((KEY[0], len(s), x))
+    def texts(s, keyed): return [x for k, i, x in (sorted(s) if keyed else s)]
 class Pg:
-    def __init__(s, name): s.name = name; s.xml = []; s.occ = []
+    def __init__(s, name): s.name = name; s.xml = KList(); s.occ = []; s.xmax = 0
     def user(s, raw, x, y, orient=None): s.xml.append(set_hdr(raw, x, y, orient))
     def dl(s, name, x, y): s.xml.append(setp(set_hdr(TPL["master:datalabel"], x, y, newid_=True), "Name", name))
     def nl(s, name, x, y): s.xml.append(setp(set_hdr(TPL["nodelabel"], x, y, newid_=True), "Name", name))
@@ -274,67 +278,97 @@ def place(pg, u, x, y, o, skip=()):
             (DRV.__setitem__(sig(r), pg.name) if md == 2 else USED[pg.name].add(sig(r)))
     param_refs(pg, u)
 TITLES = {b: g["title"] for b, g in GEO.items()}
-BUSNAME = {}
-for r, w in BUSW.items(): BUSNAME[enet(r)] = (w["name"], w["raw"])
-for r, ns in NODELAB.items():
-    e = enet(r)
-    if e in GEO and e not in BUSNAME: BUSNAME[e] = (next(n for n in sorted(ns) if (n[2:] if n.startswith("B_") else n) == e), None)
-for b, (x, y, l) in BX.items():                             # busbars with their titles
-    MAIN.bus(BUSNAME[b][0], x, y, l, BUSNAME[b][1]); MAIN.ann(x, y - 54, TITLES[b])
-nl_i = collections.Counter()
-for u in sorted(KEEPNL, key=lambda u: ORDER[u["id"]]):      # measuring node labels sit on their busbar (left end)
-    b = enet(P.uf.f((u["x"], u["y"]))); nl_i[b] += 1; x, y, l = BX[b]
-    MAIN.user(u["raw"], x + 18 * nl_i[b], y, 0); param_refs(MAIN, u)
-EQPOS = {}
-for b, lst in ((b, eq_list(b)) for b in BX):
-    x, y, l = BX[b]; cx = x + 36
-    for u in lst:
-        w = hang_w(u); d = u["defn"]
-        if d in KIND:                                       # vertical two-terminal: A on the drop, B below (orient 1)
-            xt = cx + 54; n, dx, dy = term(u, b); o = 1 if n == "A" else 3
-            ox, oy = xt, y + 72
-            if n != "A": oy = y + 108
-            MAIN.wire([(xt, y), (xt, oy if n == "A" else y + 72)]); place(MAIN, u, ox, oy, o)
-        elif d == "master:breaker3":                        # chain: breaker (vertical) + unit behind it
-            xt = cx + w - 36; unit = U[CHAIN[u["id"]]]; n, dx, dy = term(u, b)
-            o = 3 if n == "N1" else 1                       # bus-side port on top
-            by = y + 108; MAIN.wire([(xt, y), (xt, by - 36)]); place(MAIN, u, xt, by, o)
-            un, udx, udy = next((nn, dx_, dy_) for nn, md, dx_, dy_, r in raw_ports(unit) if md == 3)
-            ux, uy = xt - 36 - udx, by + 144 - udy
-            MAIN.wire([(xt, by + 36), (xt, by + 144), (xt - 36, by + 144)]); place(MAIN, unit, ux, uy, 0)
-            ie = next(e for nn, e in eports(u["id"]) if e.startswith("int:"))           # keep the source's node name (P_M1 ..)
-            nm_ = sorted(NODELAB.get(next(r for nn, md, dx_, dy_, r in PORTS[u["id"]] if md == 3 and enet(r) == ie), set()))
-            if nm_: MAIN.nl(nm_[0], xt, by + 144)
+if os.environ.get("SLD_KEEPMAIN"):                         # diagnostic variant (S36 speed test): source Main electrical layer verbatim
+    EP = {(x, y) for uid in P.E for x, y, n, md in X.uports(case, U[uid])}
+    for u in P.us:
+        if u["id"] in P.E or (u["defn"] == "master:datalabel" and (u["x"], u["y"]) in EP):
+            MAIN.xml.append(u["raw"])
+            if u["id"] in P.E:
+                param_refs(MAIN, u)
+                for n, md, dx, dy, r in PORTS[u["id"]]:
+                    if md in (1, 2) and sig(r): (DRV.__setitem__(sig(r), "Main") if md == 2 else USED["Main"].add(sig(r)))
+    for w in P.ws: MAIN.xml.append(w["raw"])
+    ROUTES = {}; EQPOS = {}; NODEORD = []
+else:
+    BUSNAME = {}
+    for r, w in BUSW.items(): BUSNAME[enet(r)] = (w["name"], w["raw"])
+    for r, ns in NODELAB.items():
+        e = enet(r)
+        if e in GEO and e not in BUSNAME: BUSNAME[e] = (next(n for n in sorted(ns) if (n[2:] if n.startswith("B_") else n) == e), None)
+    # EMTDC numbers the network nodes in the XML order of the items that first touch them, and the numbering sets the fill-in of
+    # the network matrix (refactorised at every converter switching). SLD_NODEORDER = the node order of the source build (from its
+    # Main.dta, node_order.py): Main items are written in that order, so the readable case gets the source's numbering.
+    NODEORD = [l.strip() for l in open(os.environ["SLD_NODEORDER"]) if l.strip()] if os.environ.get("SLD_NODEORDER") else []
+    def nname(e, uid=None):
+        if e in GEO: return BUSNAME[e][0]
+        if e.startswith("int:"):
+            r = next((r for nn, md, dx, dy, r in PORTS[uid] if md == 3 and enet(r) == e), None) if uid else None
+            ns = sorted(NODELAB.get(r, set())) if r is not None else []
+            return ns[0] if ns else "NT"
+        return e
+    def rank(names):
+        rs = [NODEORD.index(n) for n in names if n in NODEORD and n != "GND"]
+        return min(rs) if rs else 10 ** 5
+    def setkey(uids):
+        KEY[0] = rank([nname(e, uid) for uid in uids for n, e in eports(uid)]) if NODEORD else 10 ** 6
+    for b in BX:                                                # busbars with their titles
+        x, y, l = BX[b]; KEY[0] = rank([BUSNAME[b][0]]) if NODEORD else 10 ** 6
+        MAIN.bus(BUSNAME[b][0], x, y, l, BUSNAME[b][1]); MAIN.ann(x, y - 54, TITLES[b])
+    nl_i = collections.Counter()
+    for u in sorted(KEEPNL, key=lambda u: ORDER[u["id"]]):      # measuring node labels sit on their busbar (left end)
+        b = enet(P.uf.f((u["x"], u["y"]))); nl_i[b] += 1; x, y, l = BX[b]
+        KEY[0] = rank([BUSNAME[b][0]]) if NODEORD else 10 ** 6; MAIN.user(u["raw"], x + 18 * nl_i[b], y, 0); param_refs(MAIN, u)
+    EQPOS = {}
+    for b, lst in ((b, eq_list(b)) for b in BX):
+        x, y, l = BX[b]; cx = x + 36
+        for u in lst:
+            w = hang_w(u); d = u["defn"]; setkey([u["id"]] + ([CHAIN[u["id"]]] if u["id"] in CHAIN else []))
+            if d in KIND:                                       # vertical two-terminal: A on the drop, B below (orient 1)
+                xt = cx + 54; n, dx, dy = term(u, b); o = 1 if n == "A" else 3
+                ox, oy = xt, y + 72
+                if n != "A": oy = y + 108
+                MAIN.wire([(xt, y), (xt, oy if n == "A" else y + 72)]); place(MAIN, u, ox, oy, o)
+            elif d == "master:breaker3":                        # chain: breaker (vertical) + unit behind it
+                xt = cx + w - 36; unit = U[CHAIN[u["id"]]]; n, dx, dy = term(u, b)
+                o = 3 if n == "N1" else 1                       # bus-side port on top
+                by = y + 108; MAIN.wire([(xt, y), (xt, by - 36)]); place(MAIN, u, xt, by, o)
+                un, udx, udy = next((nn, dx_, dy_) for nn, md, dx_, dy_, r in raw_ports(unit) if md == 3)
+                ux, uy = xt - 36 - udx, by + 144 - udy
+                MAIN.wire([(xt, by + 36), (xt, by + 144), (xt - 36, by + 144)]); place(MAIN, unit, ux, uy, 0)
+                ie = next(e for nn, e in eports(u["id"]) if e.startswith("int:"))           # keep the source's node name (P_M1 ..)
+                nm_ = sorted(NODELAB.get(next(r for nn, md, dx_, dy_, r in PORTS[u["id"]] if md == 3 and enet(r) == ie), set()))
+                if nm_: MAIN.nl(nm_[0], xt, by + 144)
+            else:
+                n, dx, dy = next((nn, dx_, dy_) for nn, md, dx_, dy_, r in raw_ports(u) if md == 3 and enet(r) == b)
+                if dx > 0:                                      # terminal on the right: body left of the drop
+                    xt = cx + w - 36; py = y + 144; ox, oy = xt - 36 - dx, py - dy
+                    MAIN.wire([(xt, y), (xt, py), (xt - 36, py)])
+                else:                                           # terminal on the left (meter): body right of the drop
+                    xt = cx + 18; py = y + 108; ox, oy = xt + 36 - dx, py - dy
+                    MAIN.wire([(xt, y), (xt, py), (xt + 36, py)])
+                place(MAIN, u, ox, oy, 0, skip=(n,))
+            EQPOS[u["id"]] = (cx, y); cx += w
+    for u, a, c in BRA:                                         # branches: element in the longest straight run of its route
+        pl = ROUTES[u["id"]]; e = dict(eports(u["id"])); setkey([u["id"]])
+        k = max(range(len(pl) - 1), key=lambda i: (u["defn"] != "master:xfmr-3p2w" or pl[i][1] == pl[i + 1][1], abs(pl[i][0] - pl[i + 1][0]) + abs(pl[i][1] - pl[i + 1][1])))
+        A, B = pl[k], pl[k + 1]; hor = A[1] == B[1]
+        n1 = "N1" if "N1" in e else "N1:Dim"; n2 = "N2" if n1 == "N1" else "N2:Dim"
+        fwd = (B[0] > A[0]) if hor else (B[1] > A[1])           # route runs from the N1 bus (a) to the N2 bus (c)
+        p1 = dict((n, (dx, dy)) for n, md, dx, dy, r in raw_ports(u))
+        if hor: o = 0 if (p1[n1][0] < p1[n2][0]) == fwd else 2
         else:
-            n, dx, dy = next((nn, dx_, dy_) for nn, md, dx_, dy_, r in raw_ports(u) if md == 3 and enet(r) == b)
-            if dx > 0:                                      # terminal on the right: body left of the drop
-                xt = cx + w - 36; py = y + 144; ox, oy = xt - 36 - dx, py - dy
-                MAIN.wire([(xt, y), (xt, py), (xt - 36, py)])
-            else:                                           # terminal on the left (meter): body right of the drop
-                xt = cx + 18; py = y + 108; ox, oy = xt + 36 - dx, py - dy
-                MAIN.wire([(xt, y), (xt, py), (xt + 36, py)])
-            place(MAIN, u, ox, oy, 0, skip=(n,))
-        EQPOS[u["id"]] = (cx, y); cx += w
-for u, a, c in BRA:                                         # branches: element in the longest straight run of its route
-    pl = ROUTES[u["id"]]; e = dict(eports(u["id"]))
-    k = max(range(len(pl) - 1), key=lambda i: (u["defn"] != "master:xfmr-3p2w" or pl[i][1] == pl[i + 1][1], abs(pl[i][0] - pl[i + 1][0]) + abs(pl[i][1] - pl[i + 1][1])))
-    A, B = pl[k], pl[k + 1]; hor = A[1] == B[1]
-    n1 = "N1" if "N1" in e else "N1:Dim"; n2 = "N2" if n1 == "N1" else "N2:Dim"
-    fwd = (B[0] > A[0]) if hor else (B[1] > A[1])           # route runs from the N1 bus (a) to the N2 bus (c)
-    p1 = dict((n, (dx, dy)) for n, md, dx, dy, r in raw_ports(u))
-    if hor: o = 0 if (p1[n1][0] < p1[n2][0]) == fwd else 2
-    else:
-        o = 1 if (X.xform(*p1[n1], 1)[1] < X.xform(*p1[n2], 1)[1]) == fwd else 3
-        if u["defn"] == "master:xfmr-3p2w": raise SystemExit("transformer on a vertical run")
-    q1, q2 = X.xform(*p1[n1], o), X.xform(*p1[n2], o)
-    if hor: mx = sn((A[0] + B[0]) / 2 - (q1[0] + q2[0]) / 2); my = A[1] - q1[1]
-    else: mx = A[0] - q1[0]; my = sn((A[1] + B[1]) / 2 - (q1[1] + q2[1]) / 2)
-    P1, P2 = (mx + q1[0], my + q1[1]), (mx + q2[0], my + q2[1])
-    MAIN.wire(pl[:k + 1] + [P1]); MAIN.wire([P2] + pl[k + 1:]); place(MAIN, u, mx, my, o, skip=(n1, n2))
-# DC rail and other free components: a box at the top left
-fx, fy = 360, 360
-MAIN.ann(fx, fy - 54, "Shared DC rail of all RES plants (node labels RAILP / RAILN)")
-for u in FREE: place(MAIN, u, fx + 90, fy + 36, 0); fx += 270
+            o = 1 if (X.xform(*p1[n1], 1)[1] < X.xform(*p1[n2], 1)[1]) == fwd else 3
+            if u["defn"] == "master:xfmr-3p2w": raise SystemExit("transformer on a vertical run")
+        q1, q2 = X.xform(*p1[n1], o), X.xform(*p1[n2], o)
+        if hor: mx = sn((A[0] + B[0]) / 2 - (q1[0] + q2[0]) / 2); my = A[1] - q1[1]
+        else: mx = A[0] - q1[0]; my = sn((A[1] + B[1]) / 2 - (q1[1] + q2[1]) / 2)
+        P1, P2 = (mx + q1[0], my + q1[1]), (mx + q2[0], my + q2[1])
+        MAIN.wire(pl[:k + 1] + [P1]); MAIN.wire([P2] + pl[k + 1:]); place(MAIN, u, mx, my, o, skip=(n1, n2))
+    # DC rail and other free components: a box at the top left
+    fx, fy = 360, 360
+    MAIN.ann(fx, fy - 54, "Shared DC rail of all RES plants (node labels RAILP / RAILN)")
+    for u in FREE: setkey([u["id"]]); place(MAIN, u, fx + 90, fy + 36, 0); fx += 270
+    KEY[0] = 10 ** 6
 json.dump({"bus": BX, "routes": ROUTES, "eq": EQPOS}, open(OUT + ".layout.json", "w"))
 print("Main laid out; canvas", max(x + l for x, y, l in BX.values()), max(y for x, y, l in BX.values()) + DEPTH)
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -401,7 +435,7 @@ for m in CL.MODULES:
                 for n, md, dx, dy, r in raw_ports(u2):
                     if md == 1 and dx < 0 and sig(r) in outs_ and y1 + outs_[sig(r)][1] == y2 + dy:
                         pg.wire([(x1 + outs_[sig(r)][0], y1 + outs_[sig(r)][1]), (x2 + dx, y2 + dy)]); skip[u2["id"]].add(n); USED[pg.name].add(sig(r)); break
-            for u, ox, oy in pos: place(pg, u, ox, oy, U[u["id"]]["orient"], skip=tuple(skip[u["id"]]))
+            for u, ox, oy in pos: place(pg, u, ox, oy, U[u["id"]]["orient"], skip=tuple(skip[u["id"]])); pg.xmax = max(pg.xmax, ox + 144)
             return y + sn(h)
         for ch in chains:                                   # one signal chain per line; short chains share a line
             wch = sum(max(216, extent(u)[1] - extent(u)[0] + 180) for u in ch)
@@ -478,7 +512,7 @@ for m in ("SCENARIO", "DEFENCE_PLAN", "RECORDERS"): MPOS[m] = free_spot(360, sy)
 # ---------------------------------------------------------------------------------------------------------------------------
 def gfx_rect(x, y, w, h, color="Navy"):
     return (f'<Gfx classid="Graphics.Rectangle" id="{newid()}" x="{x}" y="{y}" w="{w}" h="{h}"><paramlist><param name="color" value="{color}" /><param name="dasharray" value="0" />'
-            f'<param name="thickness" value="2" /><param name="port" value="" /><param name="fill_style" value="1" /><param name="fill_fg" value="LightYellow" /><param name="fill_bg" value="LightYellow" />'
+            f'<param name="thickness" value="2" /><param name="port" value="" /><param name="fill_style" value="0" /><param name="fill_fg" value="Black" /><param name="fill_bg" value="Black" />'
             f'<param name="cond" value="true" /><param name="x" value="{x}" /><param name="y" value="{y}" /><param name="w" value="{w}" /><param name="h" value="{h}" /><param name="lock" value="false" /></paramlist></Gfx>')
 def gfx_text(x, y, t, size=13, bold=False):
     return (f'<Gfx classid="Graphics.Text" id="{newid()}" x="{x}" y="{y}"><paramlist><param name="text" value="{esc(t)}" /><param name="anchor" value="-1" />'
@@ -500,9 +534,14 @@ for m in CL.MODULES:
     defs.append(f'<Definition classid="UserCmpDefn" name="{m}" id="{newid()}" group="" url="" version="" build="" crc="0" view="false" date="0">'
                 f'<paramlist name=""><param name="Description" value="{esc(CL.TITLE[m])}" /></paramlist><form name="" w="320" h="400" splitter="60" />'
                 f'<graphics viewBox="-200 -200 200 200" size="2">{g}<paramlist><param name="lock_style" value="3" /><param name="lock_cx" value="0" /><param name="lock_cy" value="0" /></paramlist></graphics>'
-                f'{CANVAS}{"".join(PAGES[m].xml)}</schematic></Definition>')
+                f'{CANVAS}{"".join(PAGES[m].xml.texts(False))}</schematic></Definition>')
     MAIN.xml.append(f'<User classid="UserCmp" id="{newid()}" name="v2:{m}" x="{MPOS[m][0]}" y="{MPOS[m][1]}" w="{BW}" h="{BH}" z="-1" orient="0" defn="v2:{m}" link="-1" disable="false"><paramlist name="" link="-1" crc="0" /></User>')
-newmain = mdef[:sp] + "".join(MAIN.xml) + mdef[s1:]
+_mx = MAIN.xml.texts(bool(NODEORD))
+if os.environ.get("SLD_SRCORDER"):                         # real components in the source's XML order, before everything else
+    def _k(ix):
+        m_ = re.match(r'<User [^>]*? id="(\d+)"', ix[1]); return (0, ORDER[m_.group(1)]) if m_ and m_.group(1) in ORDER else (1, ix[0])
+    _mx = [x for i, x in sorted(enumerate(_mx), key=_k)]
+newmain = mdef[:sp] + "".join(_mx) + mdef[s1:]
 T2 = case.T[:a0] + newmain + "</Definition>" + "".join(defs) + case.T[a1 + len("</Definition>"):]
 open(OUT, "w", encoding="utf-8").write(T2)
 print("written", OUT, "pages", 1 + len(CL.MODULES), "module heights", {m: PAGES[m].h for m in CL.MODULES})
