@@ -1,0 +1,170 @@
+{
+ "_doc": "Geographic busbar anchors (x east, y south; units of the PowerFactory-style preview, sld/pf_sld.py: layout.BUS x 1.7 plus the CE / Morocco chain). Bus positions approved by the owner on the S35 sec 19/21 preview; titles from the Main annotations of v67Y6k3e. Copied by claude-sld (S36).",
+ "bus": {
+  "FR": {
+   "x": 255.0,
+   "y": 6.8,
+   "title": "FR  France"
+  },
+  "N": {
+   "x": 163.2,
+   "y": 23.8,
+   "title": "N  Basque C. / Navarra / Cantabria"
+  },
+  "NW": {
+   "x": 68.0,
+   "y": 23.8,
+   "title": "NW  Galicia / Asturias / Leon"
+  },
+  "CAT": {
+   "x": 255.0,
+   "y": 37.4,
+   "title": "CAT  Catalonia"
+  },
+  "CAT_S": {
+   "x": 255.0,
+   "y": 64.6,
+   "title": "CAT-S  Catalonia south (Asco / Vandellos)"
+  },
+  "ARA": {
+   "x": 210.8,
+   "y": 51.0,
+   "title": "ARA  Aragon"
+  },
+  "PS_ARA": {
+   "x": 210.8,
+   "y": 74.8,
+   "title": "pumped storage ARA"
+  },
+  "CYL": {
+   "x": 119.0,
+   "y": 51.0,
+   "title": "CYL  Castilla y Leon"
+  },
+  "PS_CYL": {
+   "x": 119.0,
+   "y": 74.8,
+   "title": "pumped storage CYL"
+  },
+  "PT_N": {
+   "x": 34.0,
+   "y": 64.6,
+   "title": "PT-N  Portugal north"
+  },
+  "PS_PT": {
+   "x": 34.0,
+   "y": 88.4,
+   "title": "pumped storage PT"
+  },
+  "MAD": {
+   "x": 163.2,
+   "y": 81.6,
+   "title": "MAD  Madrid"
+  },
+  "CAC": {
+   "x": 88.4,
+   "y": 98.6,
+   "title": "CAC  Caceres (Almaraz)"
+  },
+  "VAL": {
+   "x": 221.0,
+   "y": 102.0,
+   "title": "VAL  Valencia / Cuenca"
+  },
+  "PT_S": {
+   "x": 34.0,
+   "y": 122.4,
+   "title": "PT-S  Portugal south"
+  },
+  "BAD": {
+   "x": 65.28,
+   "y": 129.2,
+   "title": "BAD  Badajoz"
+  },
+  "BAD_TS": {
+   "x": 78.2,
+   "y": 146.2,
+   "title": "BAD-TS  Badajoz RES substations"
+  },
+  "BAD_TS2": {
+   "x": 102.0,
+   "y": 146.2,
+   "title": "BAD-TS2"
+  },
+  "BAD_TS3": {
+   "x": 57.8,
+   "y": 146.2,
+   "title": "BAD-TS3"
+  },
+  "SCE": {
+   "x": 142.8,
+   "y": 125.8,
+   "title": "SCE  Cordoba / Ciudad Real"
+  },
+  "SE": {
+   "x": 217.6,
+   "y": 142.8,
+   "title": "SE  Murcia / Almeria"
+  },
+  "WAN": {
+   "x": 95.2,
+   "y": 166.6,
+   "title": "WAN  Sevilla / Huelva / Cadiz"
+  },
+  "WAN_TS": {
+   "x": 71.4,
+   "y": 183.6,
+   "title": "WAN-TS  Sevilla RES substations"
+  },
+  "GRA": {
+   "x": 163.2,
+   "y": 163.2,
+   "title": "GRA  Granada / Malaga / Jaen"
+  },
+  "GRA_TS": {
+   "x": 187.0,
+   "y": 180.2,
+   "title": "GRA-TS  Granada RES substation"
+  },
+  "MA_B": {
+   "x": 112.2,
+   "y": 193.8,
+   "title": "MA-B  Spanish end of the Morocco tie"
+  },
+  "MA": {
+   "x": 112.2,
+   "y": 214.2,
+   "title": "MA  Morocco"
+  },
+  "Morocco_term": {
+   "x": 139.4,
+   "y": 214.2,
+   "title": "Morocco generation"
+  },
+  "CAR": {
+   "x": 74.8,
+   "y": 176.8,
+   "title": "CAR  Carmona 400 kV"
+  },
+  "FR_S": {
+   "x": 255.0,
+   "y": -13.6,
+   "title": "CE source"
+  },
+  "CEW": {
+   "x": 210.8,
+   "y": -13.6,
+   "title": "CE-West equivalent"
+  },
+  "CEE": {
+   "x": 166.6,
+   "y": -13.6,
+   "title": "CE-East equivalent"
+  },
+  "MA_TIE": {
+   "x": 112.2,
+   "y": 204.0,
+   "title": "Strait cable"
+  }
+ }
+}
