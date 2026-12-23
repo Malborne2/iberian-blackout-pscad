@@ -1,0 +1,43 @@
+# Readable single-line-diagram (SLD) PSCAD case — `iberia_eq/pscad/sld2/` (claude-sld, RUNLOG Session 36-sld)
+
+A generated PSCAD 5.1 case of a v2 chain stage that reads like the classic 39-bus PSCAD example: the network as a geographic
+single-line diagram on Main, the control logic in labelled subsystem modules placed next to what they act on. Every component
+keeps its id, definition and parameters; the result is proven equivalent before it is run.
+
+## Layout
+- **Main**: 33 busbars at the owner-approved geographic anchors (`geo.json`), 47 branches (pi sections, transformers, BRKFR, BRKMA)
+  on orthogonal routes that never cross a busbar, equipment hanging under its busbar (units, RES plants, loads, shunts, frequency
+  meters; pumps and E3 behind their breakers), DC rail by node labels RAILP / RAILN, a block per module, and a panel of the radio
+  links to the modules.
+- **Modules** (`classify.py`): SCENARIO, DEFENCE_PLAN, ZONE_NORTHWEST / NORTHEAST / CENTRE / SOUTH / PORTUGAL (per bus: load voltage
+  dependence, DSO shedding, rooftop PV band), FRANCE_TIE, MOROCCO_TIE, RECORDERS. Inside: titled rows, one signal chain per line,
+  inputs from other pages on the left (radio receivers, `[source page] name`), outputs on the right.
+- Channel names are unchanged (`legacy_out` strips `RECORDERS(0):`). Pages 59 / 64, NODES 192 (Educational limits 64 / 200).
+
+## Make and check a readable case
+```
+python iberia_eq\pscad\sld2\make_stages.py C:\PSCAD_work\claude-sld a=src\v52A\v2.pscx b1=src\v67k\v2.pscx b2=src\v67kg\v2.pscx c=src\v67Y6k3e\v2.pscx
+```
+writes `sld_<stage>\v2.pscx` for every stage (same structure in all, union of the radio links, Main in the source build's node
+order `node_order_v67.txt`), runs `verify.py` on each and the cross-stage structure check. Single case: `gen.py <src> <out>` with
+env `SLD_NODEORDER` (and `SLD_LINKS` for a chain).
+
+| check | tool | what it proves |
+|---|---|---|
+| offline equivalence | `verify.py <src> <readable>` | text outside Main / modules identical; same components and parameter lists; flattened nets of every port and parameter reference identical; drivers |
+| verifier works | `mutate_test.py <src> <readable>` | four kinds of corruption are each detected |
+| PSCAD build | `build_probe.py <work>` | 0 errors; lists messages with component ids |
+| compiled network | `dta_compare.py <src build> <readable build>` | Main.dta identical after node renumbering; NODES / BRANCHES |
+| PSCAD read-back | `pos_check.py <work>` | PSCAD keeps every component where the file puts it (a moved one loses its labels) |
+| stage A of a build_rt chain | `stage_a_case.py <build log> <case> <out> --src <source>` | the cold-stage case, values restored from the build log |
+| runs | `rec_compare.py A B --pair 2` | channel by channel; unit instances paired by their traces (instance numbers differ per build) |
+
+## Traps (each found the hard way)
+1. A module canvas of size 0 makes PSCAD move some components by one grid step on load: modules use canvas size 5.
+2. A wire that crosses a Bus wire is spliced to it ("implied connection"): routes never cross a busbar; `pscx.py` models the splice.
+3. Bus-voltage signals `V_*` of measuring node labels are 3-phase: their radio links have dim 3.
+4. EMTDC numbers the nodes along the busbars in XML order; the order sets the network-matrix fill-in. Geographic order ran 1.65x
+   slower; Main is therefore written in the source build's node order (speed as the source).
+
+## Pictures
+`figs/pscad_*.png` are screenshots of the case in PSCAD (`shot.py`), `figs/preview_*.png` drawings from the file (`render.py`).
