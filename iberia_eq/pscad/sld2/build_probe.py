@@ -1,5 +1,6 @@
 r"""Build-only probe of a case in its own PSCAD (claude-sld, S36): load, build, list every message with its component, quit.
-usage: python build_probe.py <work folder with v2.pscx> [--keep-build]   (writes <work>\build_messages.txt)"""
+usage: python build_probe.py <work folder with v2.pscx> [--keep-build] [--save]  (--save: save the case after the build, so PSCAD
+writes its sequence numbers z into it)   (writes <work>\build_messages.txt)"""
 import sys, os, time, atexit
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import mhi.pscad
@@ -11,6 +12,7 @@ atexit.register(lambda: pscad.quit())
 ensure_licence(pscad, L)
 pscad.load(os.path.join(WORK, "v2.pscx")); prj = pscad.project("v2"); L("loaded")
 prj.build(); L("built")
+if "--save" in sys.argv: prj.save(); L("saved")
 out = []
 for m in prj.messages():
     c = getattr(m, "component", None); st = getattr(m, "status", "")
