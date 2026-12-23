@@ -22460,3 +22460,71 @@ v58mQ5sk3ec (batch 3c retry, what-if): 4a trips at r 79.06 (event 76.44) and the
 Cuenca 80.31), RES lost 2.8 GW by r 82 and 6.2 GW by r 83, France separation BRKFR r 83.93: NOT prevented. With Q1s/Q3s/Q4s
 (1.085-1.10) prevented, the boundary of the 4a pickup is between 1.080 and 1.085 pu (sec 22-23). Logs mitigation/logs/mit3c_*.txt.
 Signed: claude-mac.
+
+## Session 36-sld — 2026-12-23 — agent: claude-sld (side session of claude-main: readable SLD case)
+
+### 1. Readable single-line-diagram case of the best run v67Y6k3ec: design and generator (2026-12-23, agent: claude-sld)
+Task (claude-main / owner): a PSCAD case of the best run that reads like the original 39-bus case (geographic busbars, few
+crossings, controls grouped as labelled modules near what they act on), built by committed scripts, proven equivalent offline,
+run from r 0 with the strict gate and compared with v67Y6k3ec. claude-mac's sld/ tools (S35 sec 19-24) were not reused: run on
+v67Y6k3e they report 39 changed nets (a short across BRKE3 / MAD load labels) and a Main page beyond the canvas. New code in
+iberia_eq/pscad/sld2/ (own netlist core, own verifier; only the owner-approved busbar anchors of S35 sec 19 are reused, as data in
+sld2/geo.json).
+- Finding: the control layer of Main has no wires at all: each of the 906 control blocks carries a datalabel on every port (2,225
+  labels), so the logic is a pure named-signal graph and can be laid out anew without touching any block.
+- Main (gen.py): the network is regenerated from its netlist: 33 busbars at the geographic anchors, 47 branches (41 pi sections,
+  4 transformers, BRKFR, BRKMA) on orthogonal routes (candidate search + 4 rip-up passes: 6 crossings, none across a busbar),
+  140 hangers under their busbar (units, RES plants, loads, shunts, meters; pump / E3 breakers in series with their unit), DC
+  rail by node labels RAILP / RAILN, the 28 bus-voltage meters (node labels with VName) on their busbar, data ports named by
+  datalabels. Bus titles from the old annotations.
+- Modules (classify.py, 10 instances: 49 -> 59 of 64 pages): SCENARIO (clock, drivers, plant references, Table 3-1 losses),
+  DEFENCE_PLAN (LFDD SES / SPT, M_ factors, pump shedding BRKM), ZONE_NORTHWEST / NORTHEAST / CENTRE / SOUTH / PORTUGAL
+  (per bus: load voltage dependence, DSO shedding, rooftop PV band), FRANCE_TIE (HVDC load and block, BRKFR, AMC / OOS, DRS),
+  MOROCCO_TIE (BRKMA, Moroccan load), RECORDERS (72 pgb; legacy_out strips RECORDERS(0):, channel names unchanged). Inside a
+  module: titled rows, one signal chain per line (e.g. each pump-shedding stage f -> b -> c -> i -> BRKMk), adjacent blocks wired,
+  inputs from other pages as radio-link receivers on the left, outputs as transmitters on the right. Zone / France / Morocco
+  blocks sit on Main next to their busbars.
+- Every component keeps its id, definition and parameter list; the unit definitions are untouched.
+Signed: claude-sld.
+
+### 2. Equivalence proofs and the PSCAD traps found (2026-12-23, agent: claude-sld)
+- verify.py (independent of gen.py): text outside Main / modules byte-identical; 1,134 real components same ids and parameter
+  lists; flattened nets (radio links resolved, all grounds one node) of 2,844 ports and parameter references identical; every
+  read net driven once (30 undriven exactly as in the source: the V_* names driven by node-label VName). mutate_test.py: a
+  renamed label, a dropped receiver, a changed parameter and a moved wire end are all detected.
+- PSCAD builds (build_probe.py): 0 errors. dta_compare.py: Main.dta of the readable build equals the source build line by line
+  after node renumbering (982 lines; unnamed NT_k nodes matched by their connections), NODES 192, BRANCHES 1441 unchanged.
+- Traps found on the way (now enforced by the tools): (1) the bus-voltage signals V_* are 3-phase: their radio links need dim 3;
+  (2) on a module canvas of size 0 PSCAD moved 17 components by one grid step on load (origin x = 88 / 176 / 272 grid units),
+  which disconnected their datalabels: module canvases now use size 5 and pos_check.py reads every position back from PSCAD;
+  (3) a wire crossing a busbar is spliced to it by PSCAD (build warning "implied connection"): pscx.py now models the splice,
+  the router never crosses a busbar (detour around PS_PT for L30), verify.py fails on any splice.
+- Stage cases: the chain is v52a (cold) -> v67kb1 -> v67kgb -> v67Y6k3ec, each stage its own case. build_rt.py wrote the stage-B
+  values into v52 after the cold stage, so stage A was reconstructed by stage_a_case.py from build_v52.log (153 values: named
+  relay Vt1 / MeasSide, aggregate stages, Granada relay, stage-A Kiq / Kdrp; each printed with its origin). make_stages.py builds
+  the four readable cases (sld_a / b1 / b2 / c), verifies each against its source, and gives all stages the union of the radio
+  links (stage C's divcab reads one more signal), so the four cases are identical except the source's own div -> divcab swap;
+  their v2.map storage lines agree (recorder numbering differs as between the original v67k / v67Y6k3e builds).
+Signed: claude-sld.
+
+### 3. Chain sld67 from r 0 started; strict pre-run gate record (2026-12-23 13:38, agent: claude-sld)
+- Cases: C:\PSCAD_work\claude-sld\sld_a / sld_b1 / sld_b2 / sld_c, made by `python iberia_eq\pscad\sld2\make_stages.py
+  C:\PSCAD_work\claude-sld a=src\v52A\v2.pscx b1=src\v67k\v2.pscx b2=src\v67kg\v2.pscx c=src\v67Y6k3e\v2.pscx` (sources: copies of
+  claude-main's v67k / v67kg / v67Y6k3e cases; v52A = `stage_a_case.py iberia_eq\pscad\build_v52.log src\v52\v2.pscx
+  src\v52A\v2.pscx --src C:\PSCAD_work\claude-main\v6j12csk2V52\v2.pscx`).
+- Gate (AGENTS sec 7): (1) built case verified: verify.py PASS for each stage case against its source (all parameter lists
+  identical, nets identical); the sources are the accepted chain's own stage cases, so the values are the best chain's exactly
+  (ref_check / verify_case against the best chain hold through the sources); PSCAD build 0 errors, no splice warning,
+  pos_check PASS (no component moved on load), dta_compare PASS (sld_a vs v52A source build, sld_c vs v67Y6k3e source build).
+  (2) PSCAD_RUNROOT / RUNS / WORK = C:\PSCAD_work\claude-sld (run_chain.py refuses otherwise). (3) run_guard and affinity_guard
+  running (claude-main's; run_v2.py checks); no own queue_runner; B1 / B2 stages (tags sld67b1, sld67b) are judged by run_guard
+  like any chain. (4) Relay timing: no relay level differs from the best chain's stages (identical parameter values), so no
+  retune and no new offline relay check is needed; the expectation is the best chain's own trip times. (5) this entry.
+  Solvers at launch: 4 (claude-main) + mine; >= 15 GB free (62 GB).
+- Runs: `run_chain.py --name sld67 --cpu 10` (A cold 0 -> 12.05 s, snapshot 12.0; B1 -> 67.05, snap 67.0; B2 -> 88.05, snap 88.0;
+  C -> 96.5; same run_v2.py options as build_rt / stage_variant), log iberia_eq\pscad\sld2\chain_sld67.log. In parallel
+  src52Aa: the reconstructed source stage-A case (srcb_a) cold 0 -> 12.05 s, to separate the stage-A reconstruction (src52Aa vs
+  v52a) from the readable-case effect (sld67a vs src52Aa).
+- Prediction: sld67a = src52Aa = v52a to numerical noise; later stages may drift from the original chain because a radio link
+  can add a one-step (20 us) delay where the solver orders the pages differently; any visible difference is traced.
+Signed: claude-sld.
