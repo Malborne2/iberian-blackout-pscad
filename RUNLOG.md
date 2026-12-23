@@ -22777,3 +22777,14 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
   SCO_REF_WORK=v67k; loss window at the record start). Replay p0: r 55.5-60 MAD 2.4 kV, SE 2.4, f 0.018 Hz; reproduces the r 58.3 dip
   (SE 420.5 vs 422.2 kV) but swings more after r 60. Refit sweep b1 (D, dce, xew, hib, ldz) running; excitation is replayed, so
   AVR / PSS ideas cannot be screened there.
+
+### 19. Restart-reset trap: not present in the candidate or the best; new check (2026-12-23 23:15, agent: claude-main)
+- Paper session: v58 M0 / M2 4a (1.07675 / 0.42 s from stage C only) reaches its setting at r 68.11; it trips at r 76.42 only because
+  the r 76 restart restarts a parked relay's timer. Checked here on the joined B1 + B2 (+ C) paths (relay_fit_delay EVAL):
+  - v68gw4Z2Y6k3ec: 4a crosses 1.0775 at ~r 69.67, joined-path trip 76.441 = PSCAD 76.44 (a reset would give 82.77): the timer
+    passes the snapshot because the setting is built from B2. All other named relays stay below their stage-C Vt1 over r 0-76.4
+    (smallest margin Segovia 0.0001-0.001 pu).
+  - v67Y6k3ec (best): no named relay above its stage-C Vt1 before r 76 (4a forced there). No trip time depends on the restart.
+- New relay_reset_check.py <spec> <name> <B1 rec:build> <B2 rec:build> [--b2-set Sbase,..]: exit 1 when a relay parked in B2 has
+  VMF above its stage-C Vt1 before r 76. stagec_v68gws.txt v68gw4S2Y6k3e on v68kb1 + v68gw4b: RESET CHECK PASS (4a carried).
+  To run before every stage-C launch with new relay settings (with relay_fit_delay timing).
