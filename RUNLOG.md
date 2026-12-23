@@ -22574,3 +22574,28 @@ equipment); fix the label placement; check every part in PSCAD.
 - Chains: sld67n (radio mode, started 15:19) continues for the comparison of the two link designs; sld67p (port mode) started
   17:27 in my second slot (7 solvers on the machine). Both show on the dashboard through the junction claude-sld\v2_runs -> runs.
 Signed: claude-sld.
+
+### 6. Chain results: the readable case does not reproduce v67Y6k3ec; cause = per-page block order (2026-12-24 03:00, agent: claude-sld)
+- Runs (records C:\PSCAD_work\claude-sld\runs; logs iberia_eq/pscad/sld2/chain_sld67n.log, chain_sld67p.log): sld67n (radio
+  links) a/b1/b/c and sld67p (module ports) a/b1/b/c, each stage gate-verified (verify.py PASS against its source stage).
+- trip_times.py, mean |error| vs [FR] Table 3-3: v67Y6k3ec 0.03 s | sld67nc 0.52 s | sld67pc 0.59 s. Late in both readable runs:
+  Sevilla 79.5-79.6 (report 77.78), Caceres 79.7-79.8 (78.41), Malaga 80.5-80.6 (78.85). curve_score.py f rms 80.4-81.7:
+  0.096 / 0.705 / 0.907 Hz; Carmona plateau 5.9 / 19.4 / 19.1 kV. Figures (report_overlay --xlim 0 85 --zoom 70, build log
+  build_v52a.out for the RES list): iberia_eq/pscad/figs/overlay_v67Y6k3ec_z.png, overlay_sld67pc_z.png.
+- Not rounding: control test perm_case.py (source v67 case with all 153 gains moved to the end of Main; verify PASS; Main.f
+  differs) run 1 s as spd_perm: bit-identical to spd_srcb_v67 on all channels. The solver is not sensitive to build order.
+- Cause: the readable case differs from t = 1 ms (PVr_CAT +1.5e-5, PVr_MAD +5e-6; spd_ports and spd_qa vs v52a). PSCAD sorts
+  control blocks per page and breaks each feedback loop where its data flow leaves it. Example: Catalonia pilot-voltage loop
+  PVd = VF - PVr, PVk = PVd*PVNOT, PVr = integral(PVk). Source Main.f order PVk, PVr, PVd (VF_CAT is made in MainOut after the
+  freq meter, so the loop is entered at the mult, PVd one step old); module ZONE_NORTHEAST order PVd, PVk, PVr (VF_CAT is a
+  module input, realpole moves to Dyn; PVr one step old). Both are valid PSCAD sequences.
+- Not fixable inside modules: source XML order in the module pages (q\sld_a, spd_qa) - no change; source sequence numbers z
+  (build_probe.py --save on the source, zinject.py) - PSCAD re-sequences, loop order unchanged.
+- Why one step matters: the pilot-voltage integrators freeze by t ~ 15-20 s. PVr_MAD freezes at 1.01372 (source) vs 1.01308
+  (readable), PVr_CAT 1.01198 vs 1.01194, so the pre-event state differs (Carmona 2-3 kV lower from r ~30 to r 76) and the
+  cascade is ~1.5 s late. The best run's pre-event state depends on the cold-start path (frozen states), not only on
+  parameters: a one-step change in a control loop's order moves trips by up to 1.8 s. Relevant to robustness of v67Y6k3ec.
+- Status of the readable case: same components, parameters and connections as the source (verify.py) and the same compiled
+  network (dta_compare.py). Not a bit-exact copy of the run. For exact results the controls must stay on one page (Main) in
+  the source's data flow; option left to the owner.
+Signed: claude-sld.
