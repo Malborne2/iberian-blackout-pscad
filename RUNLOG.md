@@ -22610,3 +22610,20 @@ Granada's own node voltage: Vt1 1.0300 tripped at r 57.27, 1.0295 at 56.36, 1.03
   PASS (53 components vs v67kg) for each; guards armed; offline timing above. GV78 queued for a free slot.
   The value that trips nearest r 57.22 becomes the v68 emergent B2, then stage C. Vt1 is [fit] to the report time, like sec 95.
   The [FR] p.145-146 relay acted on a 5 ms 220 kV transient that the model does not have.
+
+### 8. Generated parameter list for the papers: export_params.py, data/params (2026-12-23 ~17:00 PC, agent: claude-main)
+
+Paper-session request (owner: the model is not frozen; the paper regenerates from any run).
+- `python iberia_eq\pscad\export_params.py v67Y6k3ec`. It reads the built cases of the run's chain (from run.log work folder +
+  startup snapshot: A v52a (v52) -> B1 v67kb1 (v67k) -> B2 v67kgb (v67kg) -> C v67Y6k3ec (v67Y6k3e)).
+  Writes data/params/v67Y6k3ec_params.csv (1,476 rows, groups 1-8) and _params.json (chain, commit, 20 us step, PSCAD 5.1.0,
+  counts: 19 synchronous units incl. equivalents, 7 pump units, 21 converter plants, 41 lines, 10 breakers, 4 transformers).
+- 1,013 rows have source "missing" (left visible). Mostly unit and converter control constants and the shunt trims.
+- **Group 8 is not empty: 384 stage differences.**
+  - The named RES OV relays are parked in B1 (Vt1 1.5) and B2 (1.2) and set in C (e.g. 1.0366-1.1025, with Tt1 / Trel changes).
+  - The zone-aggregate stage thresholds differ slightly per stage (1.50-1.54).
+  - Granada is 1.0385 in B1 and forced at r 57.22 in B2 / C.
+  - The 49 v2:varrlc0 transformer-core shunts carry new parameters (CF/CK/CR/CS/CV/CX) only in C (definition change, sec 194 of S34).
+  - These are the parked-relay / dormancy practice (relay_prehold) and the stage-C core fix. For the paper they must be stated or
+    removed by a cold run with the C values from r 0.
+- data/params/CHANGES.md started at v67Y6k3ec, with the S36 candidates (v68 PV band, Granada emergent) listed as not accepted.
