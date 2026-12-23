@@ -108,7 +108,7 @@ def ubus(d, p0, ph0):
     if d == "PumpUnit": return {-1049.0: "PS-CYL", -1017.0: "PS-ARA"}.get(p0, "PS-PT")
     cand = [b for b, v in LF.items() if abs(np.radians(v["va"]) - ph0) < 2e-5 and " term" not in b]
     return cand[0] if len(cand) == 1 else None
-late = r[0] > 77.0                                               # a c2 run (starts r 80): identity window = its first 50 ms
+late = r[0] > 77.0 or os.environ.get("SCO_EARLY") == "1"          # a c2 run (starts r 80): identity window = its first 50 ms; S36 sec 18: SCO_EARLY=1 for B2 records (r 55-76)
 pre = (r <= r[0] + 0.05) if late else (r >= 75.5) & (r <= 76.0)
 if not late and not pre.any(): pre = (r <= r[0] + 0.05)          # S34c sec 72: stage-C records start at r 76.0, so r 75.5-76 was empty (NaN check passed silently)
 TP = r[0] + 0.025 if late else 76.25; units = []   # S32 sec 23: identity window r 75.5-76 (was 76-76.5: report-timed relays, 4a at 76.34, move pumps inside it)

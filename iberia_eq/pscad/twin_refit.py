@@ -17,7 +17,7 @@ env = dict(os.environ, **ENV); os.makedirs("dumps", exist_ok=True); os.makedirs(
 def launch(v):
     nm, ks = v.split(":", 1); keys = ",".join(x for x in (base, ks) if x)
     log = open(os.path.join("logs_s36", f"refit_{tag}_{nm}.log"), "w")
-    p = subprocess.Popen([sys.executable, "fullnet_swing.py", run, "--from", "76.1", "--to", "83.0", "--quiet", "--var", f"{nm}:{keys}"],
+    p = subprocess.Popen([sys.executable, "fullnet_swing.py", run, "--from", os.environ.get("REFIT_FROM", "76.1"), "--to", os.environ.get("REFIT_TO", "83.0"), "--quiet", "--var", f"{nm}:{keys}"] + (["--work", os.environ["REFIT_WORK"]] if os.environ.get("REFIT_WORK") else []),
                          env=dict(env, FULLNET_DUMP=f"dumps/refit_{tag}"), stdout=log, stderr=subprocess.STDOUT)
     return nm, keys, p
 todo = list(vars_); running = []; done = []
@@ -29,7 +29,8 @@ while todo or running:
 def score(p):
     d = np.load(p); t = d["t"]; out = {}; J = 0.0; vt = np.inf
     ch = [(b, d["mod_" + b], d["rec_" + b], 10.0) for b in ("MAD", "SE", "GRA")] + [("f", d["mod_fIb"], d["mod_recFIb"], 0.1), ("tie", d["mod_tieAC"], d["mod_recPfr"], 500.0)]
-    for w, (a, b) in enumerate(((76.1, 79.5), (79.5, 83.0))):
+    WIN = tuple(tuple(map(float, w.split("-"))) for w in os.environ.get("FID_WIN", "76.1-79.5,79.5-83.0").split(","))[:2]   # S36 sec 18: env REFIT_FROM / REFIT_TO / REFIT_WORK / FID_WIN (B2 window)
+    for w, (a, b) in enumerate(WIN):
         k = (t >= a) & (t <= b); vs = []
         for nm, m, r, s in ch:
             e = np.sqrt(np.mean((m[k] - r[k]) ** 2)); out[f"{nm}{w}"] = e
@@ -38,7 +39,7 @@ def score(p):
         J += np.mean(vs)
     for nm, m, r, s in ch:
         bad = np.abs(m - r) > s; n = max(1, int(round(0.2 / np.median(np.diff(t))))); run_ = np.convolve(bad.astype(float), np.ones(n), "valid") >= n
-        j = np.flatnonzero(run_ & (t[:len(run_)] > 76.3)); vt = min(vt, t[j[0]] if len(j) else np.inf)
+        j = np.flatnonzero(run_ & (t[:len(run_)] > t[0] + 0.2)); vt = min(vt, t[j[0]] if len(j) else np.inf)
     return J, out, vt
 rows = []
 for nm, keys, p in done:

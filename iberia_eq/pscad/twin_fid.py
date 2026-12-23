@@ -8,7 +8,8 @@ its limit for 0.2 s (V 10 kV, f 0.10 Hz, tie 500 MW; none of them on any channel
 import sys
 import numpy as np
 LIM = {"V": 10.0, "f": 0.10, "tie": 500.0}
-W = ((76.1, 79.5), (79.5, 83.0))
+import os
+W = tuple(tuple(map(float, w.split("-"))) for w in os.environ.get("FID_WIN", "76.1-79.5,79.5-83.0").split(","))   # S36 sec 18: env FID_WIN (e.g. 55.5-57.2,57.2-66 for B2)
 def chans(d):
     t = d["t"]; out = []
     for b in ("MAD", "SE", "GRA", "CAT"): out.append((b, "V", t, d["mod_" + b], np.interp(t, t, d["rec_" + b])))
@@ -24,7 +25,7 @@ for p in sys.argv[1:]:
     for nm, kind, t, m, r in chans(d):
         e = m - r; s = []
         for a, b in W:
-            k = (t >= a) & (t <= b); s.append(f"{np.sqrt(np.mean(e[k] ** 2)):7.3f} ({np.mean(e[k]):+7.3f})")
+            k = (t >= a) & (t <= b); s.append(f"r {a:g}-{b:g} {np.sqrt(np.mean(e[k] ** 2)):7.3f} ({np.mean(e[k]):+7.3f})")
         v = valid_to(t, e, LIM[kind]); vt.append(v if v is not None else np.inf)
-        print(f"  {nm:7s} r 76.1-79.5 {s[0]}  r 79.5-83 {s[1]}  valid to r {v if v is not None else 'end'}")
+        print(f"  {nm:7s} " + "  ".join(s) + f"  valid to r {v if v is not None else 'end'}")
     print(f"  twin valid (all channels within limits) to r {min(vt):.2f}" if np.isfinite(min(vt)) else "  twin valid over the whole window")

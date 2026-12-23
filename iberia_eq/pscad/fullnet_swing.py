@@ -77,7 +77,7 @@ ap.add_argument("--quiet", action="store_true", help="levers: summary line only"
 ap.add_argument("--fig", help="sec 118: save a figure (G2 and Iberian speeds, CAT 400 kV) of the base vs PSCAD and each variant"); A = ap.parse_args()
 if not A.work:                                                   # sec 124: default build folder under the work root
     from legacy_out import WORK as _W; A.work = os.path.join(_W, re.sub(r"(c|c1|c2)$", "", A.run))
-sys.argv = [sys.argv[0], A.run, "--work", A.work, "--at", str(A.x0), "--xd", "0.6"]
+sys.argv = [sys.argv[0], A.run, "--work", A.work, "--at", str(A.x0), "--xd", "0.6"] + (["--ref", os.environ["SCO_REF"]] + (["--ref-work", os.environ["SCO_REF_WORK"]] if os.environ.get("SCO_REF_WORK") else []) if os.environ.get("SCO_REF") else [])   # S36 sec 18: env SCO_REF / SCO_REF_WORK (identity check of a restarted record, e.g. B2 against its B1)
 import slip_centre_op as S
 S.RESMAP_CALLS = True; S.resmap(); S.centre_phasors(A.x0, A.to)                       # sec 118: centred 1 kHz phasors (resmap first: it reads r 76)
 W0 = 2 * np.pi * 50; SB, VB = S.SB, S.VB
@@ -546,11 +546,12 @@ def sim(var):
                 dpm[i] = (Pe - S.ch(i + ":POUT", kk)) if var.get("pmfix", 1.0) else 0.0   # (U4 fit: CEW / CEE 0.0030, Iberian 0.0045-0.0056
                 if var.get("loss") and (i + ":TMECH") in S.c:    # pu, D ~ 0, rms 3e-5 pu); without it the model reads it as accelerating torque
                     if var["loss"] >= 3:                         # loss from the steady pre-event window r 76.1-76.4 (a later start is
-                        ka_ = int(np.searchsorted(S.r, 76.1)); sl_ = slice(ka_, int(np.searchsorted(S.r, 76.4)))   # not in equilibrium)
+                        LW0 = S.r[0] + 0.1 if os.environ.get("SCO_EARLY") == "1" else 76.1   # S36 sec 18: B2 records: loss window at the record start
+                        ka_ = int(np.searchsorted(S.r, LW0)); sl_ = slice(ka_, int(np.searchsorted(S.r, LW0 + 0.3)))   # not in equilibrium)
                         LOSS3[i] = [0.0, 0, -float(np.mean(S.c[i + ":TMECH"][sl_] * S.c[i + ":Wspd"][sl_] / W0 - S.c[i + ":POUT"][sl_]))]
                         dpm[i] += LOSS3[i][2]
                     elif var["loss"] >= 2:                         # loss 2: Pm = TMECH w - (record mean of TMECH w - POUT over r 76.1-76.4),
-                        sl_ = slice(int(np.searchsorted(S.r, 76.1)), int(np.searchsorted(S.r, 76.4)))   # no single-sample model Pe offset
+                        LW0 = S.r[0] + 0.1 if os.environ.get("SCO_EARLY") == "1" else 76.1; sl_ = slice(int(np.searchsorted(S.r, LW0)), int(np.searchsorted(S.r, LW0 + 0.3)))   # no single-sample model Pe offset
                         dpm[i] = -float(np.mean(S.c[i + ":TMECH"][sl_] * S.c[i + ":Wspd"][sl_] / W0 - S.c[i + ":POUT"][sl_]))
                     else: dpm[i] -= S.ch(i + ":TMECH", kk) * S.c[i + ":Wspd"][kk] / W0 - S.ch(i + ":POUT", kk)
             if var.get("loss", 0) >= 3 and i in LOSS3:       # loss 3: record-mean loss + the model's own Pe - POUT offset averaged over
