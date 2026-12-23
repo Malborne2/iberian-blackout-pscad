@@ -22837,3 +22837,16 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
   OPT_FIX xew=25; 13 levers incl. Moroccan PSS, unit PSS / AVR, corridor reactances, damping, H), par 3.
 - Owner: the cap on parallel model processes is dynamic (free memory at launch), not fixed. Duplicate d1 sweep (my PID 35632)
   stopped at 23:55.
+
+### 23. Moroccan PSS sets the r 58 dip and damps the 0.22 Hz swing; combined PSS probes; optimizer stage 1 (2026-12-24 01:50, agent: claude-main)
+- jobs_s36p scored at r ~73 from the live build outputs (ce_probe_score; figs/r55_65_m.png): CAR r 56-65 rms / min, r 65-76 rms,
+  CEW p-p, PFR p-p r 60-66: base PSSK 60 (v68kgb) 2.38 / -5.0, 0.65, 28.9 mHz, 281 MW; **PSSK 20 1.91 / -4.3**, 1.51, 23.8, 455 MW;
+  PSSK 0 2.51 / -5.5, 4.02, 37.3, 1,234 MW (growing ~0.22 Hz oscillation); PSSK 120 = base (output on the 0.03 pu limit, psslim).
+  Reading: the Moroccan PSS answers the post-Granada frequency drop by lowering its field (Q -222 Mvar, sec 22) and so makes the
+  r 58 dip; the r 62-68 trough is the ~0.22 Hz Iberia-CE mode ([FR] 0.20 Hz inter-area mode), which the Moroccan PSS alone damps.
+- The swing model's excitation emulation does not include the Moroccan unit (pssk.4033.4 changes nothing: refit_ma, osc1 S1-S3).
+- jobs_s36q (screening, B2 from v68kb1.snp, Granada forced): M4 Moroccan PSSK 20 + Iberian 11 units PSSK 20; M5 Moroccan 20 +
+  Iberian 40; M6 Moroccan 30 + Iberian 20. PSS gains act all the time: a chosen set goes in as a chain from r 0.
+- dip_opt osc1 stage 1 (logs_s34/opt_osc1.txt): base J 10.09; improving levers cew 2 (8.64), catfr 1.5 (8.83), cew 1.5 (8.87),
+  ka.C 1.5 (9.37, post overshoot +22 kV), ccs 0.7, vrmax.A 9, D 6, dce 10 (small). Stage 2 combinations running. The absolute J
+  carries the twin's CAT offset; winners are re-ranked by the delta method on the PSCAD record before any run.
