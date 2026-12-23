@@ -6,7 +6,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pscx as X
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 c = X.Case(sys.argv[1]); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
-pgs = sys.argv[3:] or ["Main"] + [d for d in re.findall(r'<Definition classid="UserCmpDefn" name="(\w+)"', c.T) if re.search(rf'<User [^>]*defn="v2:{d}"[^>]*x=', c.T) and d not in ("RES_Plant", "SyncUnit", "PumpUnit")]
+import classify as CL
+pgs = sys.argv[3:] or ["Main"] + [m for m in CL.MODULES if f'name="{m}"' in c.T]
 SHORT = {"v2:RES_Plant": "RES", "v2:SyncUnit": "G", "v2:PumpUnit": "M", "master:pi_section": "", "master:breaker3": "BRK", "master:xfmr-3p2w": "T",
          "master:freq-meas": "f", "v2:varrlc0": "Z", "master:varrlc": "C", "master:source3": "SRC"}
 for pg in pgs:

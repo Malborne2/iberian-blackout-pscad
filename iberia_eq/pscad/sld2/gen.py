@@ -364,6 +364,21 @@ def sections(m):
         return out
     keys = list(dict.fromkeys(SEC[u["id"]][0] for u in sorted(blk, key=lambda u: ORDER[u["id"]])))
     return [(k, [u for u in blk if SEC[u["id"]][0] == k]) for k in keys]
+def chain_order(blk):
+    """chains in signal-flow order: from each block not fed by the section, follow its first consumer in the section"""
+    ids = {u["id"] for u in blk}; done = set(); out = []
+    cons = collections.defaultdict(list)
+    for u in blk:
+        for n in INS[u["id"]]:
+            d = drv_of.get(n)
+            if d in ids and d != u["id"]: cons[d].append(u)
+    for u in blk:                                           # blk is sorted by level: sources first
+        if u["id"] in done: continue
+        ch = []; v = u
+        while v is not None and v["id"] not in done:
+            ch.append(v); done.add(v["id"]); v = next((w for w in cons[v["id"]] if w["id"] not in done), None)
+        out.append(ch)
+    return out
 def extent(u):
     ps = [(dx, dy) for n, md, dx, dy, r in raw_ports(u)] or [(0, 0)]
     return min(p[0] for p in ps), max(p[0] for p in ps), min(p[1] for p in ps), max(p[1] for p in ps)
@@ -373,18 +388,29 @@ for m in CL.MODULES:
     pg.ann(X0, 90, m + ": " + CL.TITLE[m])
     for title, blk in sections(m):
         blk.sort(key=lambda u: (LEVEL[u["id"]], (OUTS[u["id"]] or [u["P"].get("Name", "")])[0], ORDER[u["id"]]))
+        chains = chain_order(blk)
         pg.ann(X0, y + 18, title); y += 72; x = X0; rowh = 0; line = []
         def flush(line, y):
             h = max([e[3] - e[2] for u, e in line] + [36]) + 108
-            xx = X0
+            xx = X0; pos = []
             for u, e in line:
-                w = max(216, e[1] - e[0] + 180); ox = sn(xx + 72 - e[0]); oy = sn(y + 36 - e[2])
-                place(pg, u, ox, oy, U[u["id"]]["orient"]); xx += w
+                w = max(216, e[1] - e[0] + 180); pos.append((u, sn(xx + 72 - e[0]), sn(y + 36 - e[2]))); xx += w
+            skip = collections.defaultdict(set)
+            for (u1, x1, y1), (u2, x2, y2) in zip(pos, pos[1:]):   # signal flow to the next block at the same height: a wire
+                outs_ = {sig(r): (dx, dy) for n, md, dx, dy, r in raw_ports(u1) if md == 2 and sig(r)}
+                for n, md, dx, dy, r in raw_ports(u2):
+                    if md == 1 and dx < 0 and sig(r) in outs_ and y1 + outs_[sig(r)][1] == y2 + dy:
+                        pg.wire([(x1 + outs_[sig(r)][0], y1 + outs_[sig(r)][1]), (x2 + dx, y2 + dy)]); skip[u2["id"]].add(n); USED[pg.name].add(sig(r)); break
+            for u, ox, oy in pos: place(pg, u, ox, oy, U[u["id"]]["orient"], skip=tuple(skip[u["id"]]))
             return y + sn(h)
-        for u in blk:
-            e = extent(u); w = max(216, e[1] - e[0] + 180)
-            if x + w > X0 + PAGEW and line: y = flush(line, y); line = []; x = X0
-            line.append((u, e)); x += w
+        for ch in chains:                                   # one signal chain per line; short chains share a line
+            wch = sum(max(216, extent(u)[1] - extent(u)[0] + 180) for u in ch)
+            if line and (len(ch) >= 3 or x + wch > X0 + PAGEW): y = flush(line, y); line = []; x = X0
+            for u in ch:
+                e = extent(u); w = max(216, e[1] - e[0] + 180)
+                if x + w > X0 + PAGEW and line: y = flush(line, y); line = []; x = X0
+                line.append((u, e)); x += w
+            if len(ch) >= 3: y = flush(line, y); line = []; x = X0
         if line: y = flush(line, y)
         y += 54
     pg.h = y
@@ -394,6 +420,11 @@ for m in CL.MODULES:
 ALLP = {"Main": MAIN, **PAGES}
 undriven = sorted({n for p in ALLP for n in USED[p] if n not in DRV})
 if undriven: print("names read but driven on no page (left as in the source):", undriven)
+LINKS = os.environ.get("SLD_LINKS")                        # union of the radio links of all stages of a chain (make_stages.py)
+if LINKS:
+    for p, n in json.load(open(LINKS)):
+        if n in DRV: USED[p].add(n)
+        else: raise SystemExit(f"union link {n} on {p} has no driver in this stage")
 TX = collections.defaultdict(set); RX = collections.defaultdict(set)
 for p in ALLP:
     for n in USED[p]:
@@ -415,6 +446,7 @@ def stubs(pg, x0, y0, rx, tx, ncol=1, title=True):
     return y
 for m in CL.MODULES:
     stubs(PAGES[m], 90, 216, RX[m], set()); stubs(PAGES[m], X0 + PAGEW + 180, 216, set(), TX[m])
+json.dump(sorted([p, n] for p in RX for n, src in RX[p]), open(OUT + ".links.json", "w"))
 print("radio links: tx", sum(map(len, TX.values())), "rx", sum(map(len, RX.values())), {p: (len(TX[p]), len(RX[p])) for p in ALLP})
 # Main: signal exchange panel below the diagram, module blocks near what they act on
 ymax = max(y for x, y, l in BX.values()) + DEPTH + 360

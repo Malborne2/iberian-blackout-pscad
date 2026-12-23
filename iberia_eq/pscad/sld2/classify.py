@@ -45,14 +45,14 @@ def classify(outs, defn):
     fams = [("SCENARIO", "Clock, constants, test ramps, enables", r"^(TT|TR|FRC|ZERO|ONE_|UFEN|FTEST|VTEST|PVEN|PVNOT|PLD0)$"),
             ("SCENARIO", "RES drivers: ramp RRAMP, DG ramp DGR, driver shape DSG / DSA", r"^(RRAMP|RRAMPT|DGR\d*|DSG\d+|DSA\d+)$"),
             ("SCENARIO", "RES group factors RF_ (N, S, O groups)", r"^RF_"),
-            ("SCENARIO", "RES plant references PR<k> (ramped PR<k>u -> PR<k>)", r"^PR\d+u?$"),
+            ("SCENARIO", "RES plant references PRk (ramp PRku, then PRk)", r"^PR\d+u?$"),
             ("SCENARIO", "Old driver steps EN / ES (parked at t 1000)", r"^(EN|ES)\d+$"),
             ("SCENARIO", "Table 3-1 unnamed generation losses: timers UN, weights UNw, sums UNs", r"^UN[ws]?\d+$"),
             ("SCENARIO", "Portugal DG loss step PTDG", r"^PTDG"),
-            ("DEFENCE_PLAN", "LFDD Spain: stages SES<j> (f < threshold for T -> shed)", r"^SES\d"),
-            ("DEFENCE_PLAN", "LFDD Portugal: stages SPT<j>", r"^SPT\d"),
+            ("DEFENCE_PLAN", "LFDD Spain: stages SESj (shed when f is below the threshold for T)", r"^SES\d"),
+            ("DEFENCE_PLAN", "LFDD Portugal: stages SPTj", r"^SPT\d"),
             ("DEFENCE_PLAN", "Load factors per country M_ES / M_PT / M_MA", r"^M_"),
-            ("DEFENCE_PLAN", "Pump shedding BRKM<k> (pumped storage, under-frequency)", r"^BRKM\d"),
+            ("DEFENCE_PLAN", "Pump shedding BRKMk (pumped storage, under-frequency)", r"^BRKM\d"),
             ("FRANCE_TIE", "HVDC block HVB and HVDC multiplier MHV", r"^(HVB|MHV)"),
             ("FRANCE_TIE", "AC tie breaker BRKFR: out-of-step relay AMC / OOS, two-beat separation DRS", r"^(AMC|OOS|BRKFR|DR|DS\d)")]
     for mod, sec, rx in fams:
