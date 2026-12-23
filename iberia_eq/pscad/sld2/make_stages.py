@@ -1,13 +1,16 @@
 r"""Readable cases of every stage of a chain, each verified against its source, plus a cross-stage structure check (claude-sld, S36).
 
-usage: python make_stages.py <out root> <stage>=<source v2.pscx> [...]      e.g. a=..\v52A\v2.pscx b1=..\v67k\v2.pscx b2=.. c=..
+usage: [SLD_NODEORDER=<node order file>] python make_stages.py <out root> <stage>=<source v2.pscx> [...]      e.g. a=..\v52A\v2.pscx b1=..\v67k\v2.pscx b2=.. c=..
 Writes <out root>\sld_<stage>\v2.pscx. The stages restart from each other's snapshots, so their storage maps must agree: the
 readable cases must have the same pages and the same components (ids, definitions, positions) as each other wherever their
 sources do; only parameter values (and the definition swaps the sources themselves have) may differ. Exit 1 on any failure."""
 import sys, os, re, subprocess, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import pscx as X, classify as CL
-ROOT = sys.argv[1]; ST = [a.split("=", 1) for a in sys.argv[2:]]
+ROOT = sys.argv[1]; ST = [a.split("=", 1) for a in sys.argv[2:] if not a.startswith("--")]
+# S36 speed fix: Main is written in the node order of the source build, so EMTDC numbers the nodes as in the source (the
+# numbering sets the network-matrix fill-in; geographic order ran 1.65x slower). Default: node_order_v67.txt (from the v67Y6k3e build).
+os.environ.setdefault("SLD_NODEORDER", os.path.join(HERE, "node_order_v67.txt"))
 bad = 0
 U_ = set()
 for st, src in ST:                                          # pass 1: the links each stage needs

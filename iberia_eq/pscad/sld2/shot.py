@@ -72,6 +72,9 @@ for pg, steps in PAGES:
     if pg != "Main" and steps:                                  # modules: zoom out from the opening view (anchored at the top left)
         for _ in range(steps): btn["Zoom Out"].GetInvokePattern().Invoke(); time.sleep(1.2)
         time.sleep(2); capture(os.path.join(OUT, f"pscad_{pg}_out{steps}.png")); continue
+    if pg == "Main" and steps:                                 # Main detail: Zoom In on the centre of the page after Zoom Extent
+        for _ in range(steps): btn["Zoom In"].GetInvokePattern().Invoke(); time.sleep(1.5)
+        time.sleep(2); capture(os.path.join(OUT, f"pscad_Main_in{steps}.png")); continue
     for pct in ([steps] if steps else []):     # zoom level set in the ribbon's zoom box, view at the top left
         try: zc[0].GetValuePattern().SetValue(f"{pct}%"); time.sleep(3); print("zoom", zc[0].GetValuePattern().Value, flush=True)
         except Exception as x: print("zoom box failed", x, flush=True)

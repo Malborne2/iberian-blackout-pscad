@@ -22528,3 +22528,24 @@ Signed: claude-sld.
 - Prediction: sld67a = src52Aa = v52a to numerical noise; later stages may drift from the original chain because a radio link
   can add a one-step (20 us) delay where the solver orders the pages differently; any visible difference is traced.
 Signed: claude-sld.
+
+### 4. Stage-A reconstruction exact; the readable case ran 1.65x slower: node numbering, fixed; chain restarted (2026-12-23 15:20, agent: claude-sld)
+- src52Aa (reconstructed source stage A, cold 0 -> 12.05 s) vs the original v52a: all 770 channels bit-identical
+  (`python iberia_eq\pscad\sld2\rec_compare.py src52Aa C:\PSCAD_work\claude-main\v2_runs\v52a --pair 2`, PSCAD_RUNS =
+  claude-sld\runs). Unit channels are named by instance number, which differs between builds even for identical code: rec_compare
+  --pair matches instances by their traces (linear assignment over t <= 2 s). The map / CALL-order pairing of
+  slip_centre_op.map_calls did not hold on these builds (every trace had an exact twin, the names did not).
+- Speed: sld67a ran at 450 s wall per simulated s against 296 for src52Aa on the same core class (also after swapping the two
+  solvers' cores). 1 s cold probes (run_v2.py, core 12): source v67Y6k3e 305 s/s; keepm (source Main kept as it is, controls in the
+  10 modules with radio links) 306 s/s, so the modules and radio links cost nothing; readable case 503 s/s. Cause: PSCAD numbers
+  the network nodes along the busbars in their XML order (moving the Bus wires within the file does not change it; component
+  order does). The geographic order put the large busbars first, which raises the fill-in of the network matrix that is
+  refactorised at every converter switching. Fix: gen.py writes Main in the node order of the source build (node_order.py ->
+  node_order_v67.txt; make_stages.py sets SLD_NODEORDER). Probe nord: 317 s/s (source 305; only the internal nodes P_M, NT, RAIL
+  are still numbered last). Layout and pictures are unchanged.
+- Chain sld67 (geographic order) stopped by me at t ~7.5 s of stage A (my own PIDs). The four stage cases were regenerated
+  (make_stages.py, VERIFY PASS x4, STAGES PASS, builds 0 errors / no splice, dta_compare PASS for a and c, maps agree) and
+  chain sld67n started at 15:19 with the same gate (log sld2/chain_sld67n.log). Expected end of stage C ~8.5 h later.
+- Screenshots of the case in PSCAD (sld2/shot.py: own PSCAD, UI-Automation zoom, PrintWindow capture) and file previews
+  (sld2/render.py) are in iberia_eq/pscad/sld2/figs/.
+Signed: claude-sld.

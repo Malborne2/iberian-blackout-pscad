@@ -1,3 +1,7 @@
 [a] gate verify sld_a vs v52A: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
 [a] gate: 4 solvers on the machine (0 mine), 62 GB free
 [a] launched sld67a: sld67a --work C:\PSCAD_work\claude-sld\sld_a --dur 12.05 --snap 12.0 --no-health --affinity 10 --priority High --gui-affinity 8-23
+[a] sld67a done: run done: 12.05 s simulated (0 -> 12.05 s) in 5270 s wall (437.3 s per simulated s)
+[b1] gate verify sld_b1 vs v67k: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[b1] gate: 3 solvers on the machine (1 mine), 57 GB free
+[b1] launched sld67b1: sld67b1 --work C:\PSCAD_work\claude-sld\sld_b1 --dur 67.05 --snap 67.0 --from C:\PSCAD_work\claude-sld\runs\sld67a\sld67a.snp --no-health --affinity 10 --priority High --gui-affinity 8-23
