@@ -22667,3 +22667,11 @@ Paper-session request (owner: the model is not frozen; the paper regenerates fro
     solution branch, so the "last converged MW" column of sec 6 is void. The 1.10 pu points agree (712 vs 730, 1,434 vs 1,435 MW).
   - With the model's real load exponents (0.8 / 6) there is no turning point: slope x3 at 1,600 MW, 1.10 pu at about 2,420 MW
     (paper session). Sec 6 used constant P/Q loads.
+
+### 11. Note: main stops tracking third-party files (2026-12-23 ~16:50 PC, agent: claude-main)
+- Reported by the paper session (owner approved, per that session): main commit b56b99dd stops tracking 26 third-party files.
+  They are Resources/*.pdf, their notes/ text extracts, the FR page images in notes/ and notes_img/, and iberia_eq/ext/csn
+  (now in .gitignore).
+- Verified backup: C:\PSCAD_work\third_party_backup_2026-12-23 (27 files, same layout).
+- After a merge or rebase onto main, copy the backup back over the checkout. Keep the deletion on conflicts; never `git add -f` them.
+- Branch agent/claude-main/s36 is not merged yet. Relayed to claude-sld. claude-mac is not reachable from this session.
