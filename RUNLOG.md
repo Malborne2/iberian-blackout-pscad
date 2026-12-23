@@ -22694,3 +22694,14 @@ Paper-session request (owner: the model is not frozen; the paper regenerates fro
   (patch_unscale.py --skip). In stagec_v68gw*.txt; v67Y6k3ec stays as recorded.
 - Queued jobs_s36k GW4 (B2 v68gw4b = GW1 with 4a Tt1 6.77) -> FW4 (stage C v68gw4Y6k3e: Cuenca 1.0820, unskip=23) -> SW4 score.
 - relay_fit_delay.py: stage-C-only paths allowed. F68 v68Y6k3ec (forced trips, v68 PV band): Cuenca 77.70, mean err 0.16: not a candidate.
+
+### 14. r 55-65 swing: what the earlier fixes did, new Iberian-PSS probes (2026-12-23 19:55, agent: claude-main)
+- ce_probe_score.py (CAR r 56-65 rms / min, f min, CEW p-p, PFR step): v67kgb 2.69 kV / -5.5 / 49.929 / 31.5 mHz / -603 MW;
+  CE-damping chains v67C1/C2/C3kgb (CEW PSSK 10/30/60 from r 0, S35 sec 28) 2.69 / 2.63 / 2.56 kV, CEW p-p 29-31 mHz: no effect on
+  the swing; v58mE1b/E2b the same. v68kgb (PV band from Fig 4-80, sec 1) 2.38 kV, PFR -538 MW; v68gw1b 2.36. Fig figs/r55_65_ce.png.
+  The dip is the first swing of a ~0.5 Hz Iberia - CEW mode (f 49.93 at r 58.0 vs report 49.952; tie import overshoot ~1.7x the loss).
+- [FR] p.268-271 (SOURCES sec 12): CCGT PSSs in service (removing them costs 1.12 damping points). Model: 12 of 17 Iberian SyncUnits
+  have PSSK 0 (only P0 320 / 330 / 600 at 20, Morocco 4033 at 60). Lever on the Iberian side, where the mode lives.
+- jobs_s36m (screening only, B2 from v68kb1.snp on v68kg, Granada forced; snapshot + run.log copied as v2_runs/v68kgb1):
+  D1 PSSK 20 on the 11 Iberian units at 0 (P0 660 1045 1692 570 290 1520 760 760 1035 621 414 535 535); D2 the same at 60;
+  D3 CEW H 12 / CEE H 22 (CE KE kept); D4 D1 + D3. ref_check PASS each. A chosen lever then goes in from B1 (r 0) as a chain.
