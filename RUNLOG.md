@@ -22557,3 +22557,38 @@ Correction to sec 4 (by claude-main): the Granada 400 kV level is **not** flat. 
   PID tree 20564). G69 / F69 will not start (dep ok:K69).
 - Next: v68 (PV band fix) changes the r 52-58 path. Run gra_emerge on the v68 B1 + B2 records (B2 about 19:15). Launch
   Granada-emergent v71 only if a window of >= 0.002 pu (0.8 kV) separates the r 57.2 level from the earlier maximum.
+
+### 6. Static overvoltage margin vs Rouco et al. 2025 (validation, no retune) (2026-12-23 16:30 PC, agent: claude-main)
+
+Requested by the paper session (owner request). Source: SOURCES sec 23.
+- Command: `python iberia_eq\rouco_margin.py` (defaults --ks 0.3,0.5 --step 50); log `iberia_eq/cal_rouco_margin.txt`;
+  figure `iberia_eq/figs/rouco_margin.png`.
+- Network: `iberia_eq/cal_s29/base_vk3_net.p`. This is the solved accepted S29 state (base_v2.py, BASE_ENV with OPEN_LINES=1)
+  that build_v2.py builds the PSCAD v2 case from. It has no GRA-TS node and constant P/Q loads.
+- Pool: RES GRA, WAN, BAD, CAC + RESTS WAN, RESTS BAD = 8,496 MW. Variant +SCE (12,184 MW): SCE spans Cordoba / Badajoz /
+  Ciudad Real, so it is shown both ways.
+- Cut pro rata at fixed Q/P, no taps, no relays, no recalibration. The lost MW is picked up by the France ext_grid (slack).
+  The Morocco gen keeps its P. The France export of 1,288 MW turns toward import.
+- Absorption limits: G1-G8 and M1-M3-7 with Qmin = min(Q_base, -k Sn), k 0.3 / 0.5 [inf]. Explicit PV <-> PQ switching, one unit
+  per pass. pandapower's enforce_q_lims gave a false branch jump. (b) no limits.
+- Results, Carmona proxy WAN (V0 413.5 kV):
+
+| case | knee (slope x3) MW | 1.10 pu MW | max kV (MW) | last converged MW |
+|---|---|---|---|---|
+| a k 0.3 | 500 | 730 | 459 (850) | 900 |
+| a k 0.3 +SCE | 500 | 773 | 454 (800) | 900 |
+| a k 0.5 | 1350 | 1435 | 460 (1650) | 1900 |
+| a k 0.5 +SCE | 1250 | 1357 | 458 (1600) | 1800 |
+| b no limits | none | not reached | 432 (3000) | 3000 |
+
+- Southern hubs (k 0.5, max): GRA 455, BAD 465, CAC 452, SCE 468, BAD-TS 465, WAN-TS 460 kV.
+- 1.15 / 1.2 pu are not reached: the load flow loses its solution at 1.10-1.17 pu. Past the knee it is multi-valued
+  (jumps of about 10-20 kV between 50 MW steps).
+- Reading:
+  - The model has the mechanism Rouco et al. describe: a slope change when machines reach their absorption limit, and no rise
+    without limits.
+  - The knee (500-1350 MW) and the static limit (900-1900 MW) bracket their 1268 MW. The bracket width comes from the
+    unknown capability (k).
+  - Their 1.2 pu is reached in their model before the solution is lost; ours loses the solution at about 1.1-1.17 pu.
+    Our loads are constant P/Q here and the hubs are zone averages. Consistent with a margin of about 1000-1700 MW;
+    not a reason to refit.

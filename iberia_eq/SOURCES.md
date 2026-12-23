@@ -874,3 +874,14 @@ sits on the CYL / VAL hub): -21 and -7.5 kV [fit]. Measuring lag 0.04 s [inf].
 - [FR] Fig 2-94 (p.100), Spain to Morocco, labels at 12:30: Puerto de la Cruz - Tarifa 1 -249 Mvar, Tarifa 2 -115 Mvar (Spain receives ~364 Mvar).
 - [FR] p.180-181: 16a Beni Harchane opens 12:33:20.229 (underfrequency), Spanish end 161 ms later by transfer trip; 16b Melloussa 12:33:20.473, Spanish end 91 ms later. No loss of synchronism with Morocco.
 - Strait cable charging 230 nF/km x 30 km x 2 = 13.8 uF is [inf] (pp_v2.py), not from the report.
+
+## 23. Static overvoltage margin, Rouco, Lobato and Echavarren (2026-12-23, agent: claude-main; RUNLOG S36 sec 6)
+
+- Source: L. Rouco, E. Lobato, F. Echavarren, summary report IIT-25-412I, Oct 2025, http://hdl.handle.net/11531/118352, sec 6
+  (pp. 23-29). Commissioned by Endesa and Iberdrola. Supplementary to [FR] (AGENTS.md sec 1). Used for **validation only**.
+- PSS/E load flow at 12:30. All RES in Andalusia and Extremadura reduced uniformly at constant power factor. No relays.
+- MW of generation lost until 1.2 pu: Carmona 400 kV 1268; all 400 kV nodes 1213-1625; 220 kV nodes 1019-1286 (p. 27).
+  The slope steepens after about 1000 MW (p. 25). With RES in voltage control the voltage hardly changes.
+- Not given: the slack or the pick-up of the lost MW, and the machine reactive limits.
+- Model use: `iberia_eq/rouco_margin.py`. The absorption limits Qmin = -0.3 / -0.5 Sn are [inf] typical synchronous-machine capability.
+  No unit capability data are public ([FR] p. 211-212: the panel got data for two southern plants only, no numbers).

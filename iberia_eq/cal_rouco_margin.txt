@@ -1,0 +1,23 @@
+   no convergence at 950 MW
+a Qmin -0.3 Sn: RES pool 8496 MW, solved to 900 MW (France slack -1288 -> -594 MW); initial slope 8.6 kV/GW; knee (slope x3) 500 MW; WAN max 459 kV at 850 MW; first MW at 1.10 / 1.15 / 1.20 pu:730 / nan / nan
+   hubs at the knee-1 step (kV): WAN 417 GRA 413 BAD 417 CAC 408 SCE 420 BAD-TS 416 WAN-TS 417
+   hubs max (kV): WAN 459 GRA 459 BAD 463 CAC 451 SCE 468 BAD-TS 462 WAN-TS 459
+   no convergence at 950 MW
+a Qmin -0.3 Sn +SCE: RES pool 12184 MW, solved to 900 MW (France slack -1288 -> -537 MW); initial slope 9.1 kV/GW; knee (slope x3) 500 MW; WAN max 454 kV at 800 MW; first MW at 1.10 / 1.15 / 1.20 pu:773 / nan / nan
+   hubs at the knee-1 step (kV): WAN 418 GRA 414 BAD 418 CAC 409 SCE 421 BAD-TS 417 WAN-TS 418
+   hubs max (kV): WAN 454 GRA 453 BAD 457 CAC 445 SCE 462 BAD-TS 456 WAN-TS 454
+   no convergence at 1950 MW
+a Qmin -0.5 Sn: RES pool 8496 MW, solved to 1900 MW (France slack -1288 -> +287 MW); initial slope 8.5 kV/GW; knee (slope x3) 1350 MW; WAN max 460 kV at 1650 MW; first MW at 1.10 / 1.15 / 1.20 pu:1435 / nan / nan
+   hubs at the knee-1 step (kV): WAN 429 GRA 417 BAD 432 CAC 421 SCE 433 BAD-TS 431 WAN-TS 429
+   hubs max (kV): WAN 460 GRA 455 BAD 465 CAC 452 SCE 468 BAD-TS 465 WAN-TS 460
+   no convergence at 1850 MW
+a Qmin -0.5 Sn +SCE: RES pool 12184 MW, solved to 1800 MW (France slack -1288 -> +191 MW); initial slope 9.0 kV/GW; knee (slope x3) 1250 MW; WAN max 458 kV at 1600 MW; first MW at 1.10 / 1.15 / 1.20 pu:1357 / nan / nan
+   hubs at the knee-1 step (kV): WAN 428 GRA 417 BAD 431 CAC 421 SCE 433 BAD-TS 430 WAN-TS 428
+   hubs max (kV): WAN 458 GRA 453 BAD 463 CAC 450 SCE 467 BAD-TS 462 WAN-TS 458
+b no limits: RES pool 8496 MW, solved to 3000 MW (France slack -1288 -> +1309 MW); initial slope 8.5 kV/GW; knee (slope x3) nan MW; WAN max 432 kV at 3000 MW; first MW at 1.10 / 1.15 / 1.20 pu:nan / nan / nan
+
+   hubs max (kV): WAN 432 GRA 419 BAD 435 CAC 420 SCE 434 BAD-TS 435 WAN-TS 432
+b no limits +SCE: RES pool 12184 MW, solved to 3000 MW (France slack -1288 -> +1294 MW); initial slope 9.0 kV/GW; knee (slope x3) nan MW; WAN max 433 kV at 3000 MW; first MW at 1.10 / 1.15 / 1.20 pu:nan / nan / nan
+
+   hubs max (kV): WAN 433 GRA 419 BAD 436 CAC 420 SCE 437 BAD-TS 436 WAN-TS 433
+figure C:\PSCAD_work\claude-main\w36\iberia_eq\figs\rouco_margin.png
