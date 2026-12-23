@@ -22817,3 +22817,23 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
   emergent as a converter AC-undervoltage block (threshold not published: fitted, e.g. < 0.5-0.7 pu for ~0.1 s at CAT); acts only
   r 83.5-84.5 after the AC separation. Kept scheduled for now (owner).
 - Pre-event RES / DG driver r 0-52.5 (Fig 3-5 shape): the input of the minute, not a protection.
+
+### 22. Swing-model refit on the new best v68gw4S1Y6k3ec; r 55-65 cause = Morocco excitation; r 79-82 optimizer (2026-12-24 00:45, agent: claude-main)
+- Refit (twin_refit c1 / c2, base BASE0 + CL with aggcl=0, no RT): v67 settings unchanged (nli 600, xew 20) J 7.41 -> 4.42, valid
+  to r 78.57; nli 400 + xew 20 J 4.52, valid to r 81.07; **without nli: xew 25 J 5.33, valid to r 80.61 (chosen; owner / paper:
+  no ramp preferred)**; xew 20 6.28; nli 200 + xew 20 5.25. xew 25 is also the best single lever on the B2 window (refit_b1:
+  J 2.11 -> 1.68, valid to r 64.86 vs 60.18). Fitted value without PSCAD counterpart: CE west-east reactance 25 ohm (PSCAD 15).
+- x25 on v68gw4S1Y6k3ec (dumps/refit_c2_x25.npz; twin_fid): r 76.1-79.5 / 79.5-83 rms: MAD 2.6 / 10.9, SE 2.9 / 9.2, GRA 0.9 / 11.0,
+  CAT 8.6 / 46.0 kV, f 0.028 / 0.108 Hz, tie 152 / 1,207 MW; valid to r 80.61 without CAT, 78.71 with CAT (static CAT offset).
+- Hold-out (J r0 -> x25, valid to): v68gw1Y6k3ec 7.44 -> 5.17 (80.03 -> 79.52); v68Y6k3ec 8.52 -> 5.90 (80.08 -> 79.68);
+  v67Y6k3ec (earlier fit run) 8.51 -> 6.51 (78.91 -> 80.39). Better in the mean on all, validity earlier on the two hold-outs.
+- r 55-65 dip, new q_balance.py (Q of every SyncUnit / RES / tie over a window) on v68gw4b: the Morocco equivalent (P0 4033.4,
+  PSSK 60) moves -222 / -14 / -155 Mvar at r 58.3 / 60.5 / 63.5 while CAR is 420.0 / 427.2 / 421.4 kV; CEW mirrors it (+238 at
+  r 59); Iberian units absorb 340-620 Mvar more than at r 56.8. Swing-model screen d1 (delta method, dip_twin_screen.py): CE inertia
+  split, CE governor, CE damping, load P exponent, Iberian H, xew all flat or worse (CAR r 56-65 rms 2.66-3.17 vs 2.69 kV).
+  -> PSCAD probes jobs_s36p (B2 from v68kb1.snp, Granada forced): Moroccan PSSK 20 / 0 / 120; and the same in the swing model
+  (refit_ma, pssk.4033.4, exc=1) as a validity check of the model for excitation levers.
+- r 79-82: dip_opt.py osc1 on v68gw4S1Y6k3ec (OPT_OBJ=osc adds Carmona area SE vs Fig 3-7b r 79.5-82 / 5 kV; OPT_CL aggcl=0, OPT_RT=0,
+  OPT_FIX xew=25; 13 levers incl. Moroccan PSS, unit PSS / AVR, corridor reactances, damping, H), par 3.
+- Owner: the cap on parallel model processes is dynamic (free memory at launch), not fixed. Duplicate d1 sweep (my PID 35632)
+  stopped at 23:55.

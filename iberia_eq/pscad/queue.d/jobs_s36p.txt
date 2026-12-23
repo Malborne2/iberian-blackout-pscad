@@ -1,0 +1,5 @@
+# S36 sec 22: r 55-65 trough = Morocco equivalent Q swing (q_balance.py on v68gw4b: -222 / -14 / -155 Mvar at r 58.3 / 60.5 / 63.5 with CAR 420 / 427 / 421): Moroccan PSS gain probes (screening, B2 from v68kb1.snp, Granada forced as v68kg)
+M1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68m1 --set "SyncUnit|P0=4033.4|PSSK=20"
+M2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68m2 --set "SyncUnit|P0=4033.4|PSSK=0"
+M3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68m3 --set "SyncUnit|P0=4033.4|PSSK=120"
+SM | 0 | ok:M1,ok:M2,ok:M3 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/ce_probe_score.py v68kgb v68m1b v68m2b v68m3b --fig iberia_eq/pscad/figs/r55_65_m.png > iberia_eq/pscad/logs_s36/s36p_score.txt 2>&1

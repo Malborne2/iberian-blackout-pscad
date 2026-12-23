@@ -1,0 +1,4 @@
+twin_refit v68Y6k3ec tag h4; base: catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=0,cl=1,rpre=1,dsoshed=1,fnet=1,excka=0.03,vrclip=1
+name            J | MAD SE GRA f tie rms r 76.1-79.5 | same r 79.5-83 | valid to r | keys
+x25          5.90 |  3.2  3.0  1.0 0.019  151 | 13.5 11.7 11.2 0.132  1315 | 79.68 | xew=25
+r0           8.52 |  2.5  2.4  0.8 0.044  182 | 14.3 11.6 10.0 0.180  2268 | 80.08 | (base)

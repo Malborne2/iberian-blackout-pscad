@@ -8,12 +8,15 @@ around their best levels. Objective (lower = better; 0 = report):
 usage: python iberia_eq/pscad/dip_opt.py <tag> [--n2 60] [--par 7] [--run v38gk3ec]
 """
 import argparse, os, random, re, subprocess, sys, itertools, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rms"))
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--n2", type=int, default=60); ap.add_argument("--par", type=int, default=7)
 ap.add_argument("--run", default="v38gk3ec"); A = ap.parse_args()
 from twin_cfg import BASE0, CL, RT                              # S34 sec 153: shared with bench_twin.py
 BASE = BASE0 + ("," + os.environ["OPT_FIX"] if os.environ.get("OPT_FIX") else "")
+if os.environ.get("OPT_CL"): CL = os.environ["OPT_CL"]          # S36 sec 22: closed-loop set override (e.g. aggcl=0, RES from the record)
+if os.environ.get("OPT_RT") == "0": RT = "rshift=0"                 # S36 sec 22: no report-time shift (record trips already at report times)
 # lever: levels (A = controls, B = network); keys as fullnet_swing / exc_chain
 LEV = {"ka.C": [1.5, 2, 3], "ka.T": [1.5, 2], "ka.E": [1.5, 2], "vrmax.A": [9, 12], "pssk.P": [0, 0.5], "pssl.P": [0.05],
        "kiq.T": [0], "kiq.C": [0], "kuel.A": [0], "emof": [50.2],
@@ -52,6 +55,9 @@ def metrics(name):
     if os.environ.get("OPT_OBJ") == "joint": J += max(0.0, float(mad[w2].max()) - 460.0) / 20.0
     w3 = (t >= 81.5) & (t <= 83.0); wanm = float(np.mean(d["mod_WAN"][w3]))   # S34 sec 166: inverse calibration, report plateau ~458 kV (WAN ~ Carmona)
     if os.environ.get("OPT_OBJ") == "inv": J += abs(wanm - 458.0) / 10.0 + max(0.0, float(mad[w2].max()) - 470.0) / 20.0   # S34 sec 156 (owner): dip and overshoot together; report Carmona 456-461 kV
+    if os.environ.get("OPT_OBJ") == "osc":                       # S36 sec 22 (owner): the r 79-82 swings; Carmona area (SE) vs [FR] Fig 3-7b
+        import carmona_ref as _C; _t, _v = _C.fig37b(); _k = np.isfinite(_v); w4 = (t >= 79.5) & (t <= 82.0)
+        J += float(np.sqrt(np.mean((d["mod_SE"][w4] - np.interp(t[w4], _t[_k], _v[_k])) ** 2))) / 5.0
     return dict(J=J, mad=float(mad[m].min()), cat=rms, f495=f495, f49=f49, f48=f48, ex=ex, post=float(mad[w2].max()), wan=wanm)
 def batch(cands):
     res = {}; q = list(cands.items()); live = []

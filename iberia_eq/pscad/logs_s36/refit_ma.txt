@@ -1,0 +1,6 @@
+twin_refit v68kgb tag ma; base: catls=0.25,ptdg=1073,ccl=165,xew=25,exc=1,fnet=1,excka=0.03,vrclip=1
+name            J | MAD SE GRA f tie rms r 76.1-79.5 | same r 79.5-83 | valid to r | keys
+m60          1.47 |  2.4  2.2  2.4 0.008  120 |  2.1  2.4  1.0 0.018   272 |   inf | (base)
+m20          1.47 |  2.4  2.2  2.4 0.008  120 |  2.1  2.4  1.0 0.018   272 |   inf | pssk.4033.4=20
+m0           1.47 |  2.4  2.2  2.4 0.008  120 |  2.1  2.4  1.0 0.018   272 |   inf | pssk.4033.4=0
+m120         1.47 |  2.4  2.2  2.4 0.008  120 |  2.1  2.4  1.0 0.018   272 |   inf | pssk.4033.4=120
