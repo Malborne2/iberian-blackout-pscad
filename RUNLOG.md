@@ -22681,3 +22681,16 @@ Paper-session request (owner: the model is not frozen; the paper regenerates fro
   The v26c4t PSCAD record is gone.
 - Recalibrate fullnet_swing (twin_cfg.py) on the final best run (now on v38gk3ec) and keep the dump.
 - Tell the paper session the file paths. Nothing to do before the model is final.
+
+### 13. Granada + Badajoz 4a both emergent: first full chain, refit, UN23 removed (2026-12-23, agent: claude-main)
+- v68gw1Y6k3ec (B2 v68gw1b: Granada Vt1 1.0277 Tt1 0.02 Trel 0.15 MeasSide 0; 4a Vt1 1.0775 Tt1 6.95 from r 55; stage C
+  stagec_v68gw.txt, both Tforce 1e9; make_stagec verify + ref_check PASS). Granada r 57.25 (report 57.22), 4a r 76.62 (76.443):
+  both emergent. Offline replay relay_fit_delay.py on the joined B1+B2+C path gives 76.621 for that setting (matches PSCAD).
+- Not a candidate: mean |trip err| 0.20 s (best 0.03); the cascade follows 4a +0.15 s; Cuenca r 77.88 (78.95), as F68 v68Y6k3ec
+  (77.70); f rms r 80.4-81.7 0.257 Hz (best 0.096), r 81.7-83.1 0.353 (0.161); Carmona end 25.2 kV rms (9.6).
+- Refit: 4a Tt1 6.77 -> r 76.441 on the same path. Cuenca on the F68 path (4a at 76.443): Vt1 1.0820 (432.8 kV, inside [FR]
+  Table 3-3 432.6-437.3) Tt1 1.2 -> r 78.952; 1.0806 -> 78.944; 1.07871 -> 77.70 (the F68 value). Margin thin (VMF 1.0906 at r 77.7).
+- UN23 (165 MW, r 80.1 = G7 CCGT Ptrip, double count; owner "Yes remove it" via paper session): new make_stagec key unskip=23
+  (patch_unscale.py --skip). In stagec_v68gw*.txt; v67Y6k3ec stays as recorded.
+- Queued jobs_s36k GW4 (B2 v68gw4b = GW1 with 4a Tt1 6.77) -> FW4 (stage C v68gw4Y6k3e: Cuenca 1.0820, unskip=23) -> SW4 score.
+- relay_fit_delay.py: stage-C-only paths allowed. F68 v68Y6k3ec (forced trips, v68 PV band): Cuenca 77.70, mean err 0.16: not a candidate.

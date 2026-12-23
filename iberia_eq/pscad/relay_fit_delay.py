@@ -31,7 +31,8 @@ TT = [float(x) for x in os.environ.get("TT", "0.1,0.2,0.3,0.5,0.75,1.0,1.25,1.5,
 trel = float(os.environ.get("TRELV", trel))
 y = np.empty_like(v); y[0] = v[0]
 for k in range(1, len(v)): y[k] = y[k - 1] + (v[k] - y[k - 1]) * dt[k] / max(trel, 1e-4)
-print(f"VMF (Trel {trel}) max before r 55 {y[r < 55].max():.4f}, r 55-76 {y[(r >= 55) & (r < 76)].max():.4f}, r 76-{tg} {y[(r >= 76) & (r <= tg)].max():.4f}")
+mx = lambda m: f"{y[m].max():.4f}" if m.any() else "-"   # S36 sec 13: a stage-C-only path has no r < 76 samples
+print(f"VMF (Trel {trel}) max before r 55 {mx(r < 55)}, r 55-76 {mx((r >= 55) & (r < 76))}, r 76-{tg} {mx((r >= 76) & (r <= tg))}")
 if os.environ.get("TRACE"):
     for x in [float(q) for q in os.environ["TRACE"].split(",")]:
         m = (r > x - 0.25) & (r <= x + 0.25); print(f"  r {x:6.2f}: VMF mean {y[m].mean():.4f} max {y[m].max():.4f} = {y[m].max() * 400:.1f} kV")
