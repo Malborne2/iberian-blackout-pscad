@@ -22715,3 +22715,24 @@ Paper-session request (owner: the model is not frozen; the paper regenerates fro
   tsoq trims and the halved DG driver, owner request to fit r 0-78) brought r 0-76 onto the report and exposed the dip (v56 / v58 417,
   v67 419 kV). The DSG driver segments end at r 52.5 (upramp t 64-64.5): nothing scheduled acts in r 58-65.
 - So the fix is the response to the Granada step itself (sec 14 probes D1-D4), not a setting that earlier runs had.
+
+### 16. Swing model (fullnet_swing) refit on v67Y6k3ec; first RMS-twin pass (2026-12-23 21:00, agent: claude-main)
+Request (owner via the paper session): recalibrate the swing model and the RMS twin on v67Y6k3ec, keep the npz with the PSCAD records,
+report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-out runs.
+- New tools: twin_fid.py (model minus PSCAD rms / mean per window; MAD / SE / GRA / CAT, f_Ib, AC France tie; 'valid to r' at
+  10 kV / 0.1 Hz / 500 MW held 0.2 s), twin_refit.py (parallel variants scored against the PSCAD record, J = V/10 + f/0.1 + tie/500
+  per window). build_v67Y6k3e.log / build_v67Y6k3ec.out copied into w36 (fullnet_swing resmap needs them).
+- Old set-up (twin_cfg BASE0 + CL + RT) on v67Y6k3ec: r 79.5-83 MAD 21.8 kV, f 0.62 Hz, tie 2,494 MW (on v38gk3ec, its own fit run:
+  7.7 / 0.114 / 773). Cause: model RES 2.5 GW above PSCAD from r 80 (15.1 vs 12.6 GW at r 80.0): the closed-loop zone aggregates
+  (aggcl=1) with v38-era levels keep plants on. aggcl=0 (RES from the record): RES within 10 MW, f 0.176 Hz, tie 2,181 MW (J 8.51).
+- Sweep s1 (logs_s36/refit_s1.txt; note: fullnet_swing also writes <prefix>_base.npz = plain replay, so the row 'base' there is the
+  uncalibrated replay): nli 600 J 5.03, xew 25 6.51, nli 300 6.81; ptdg=0 / ccl=0 worse (the twin needs those load steps).
+- Sweep s2 (refit_s2.txt): **nli=600 (r 77 -> 79.6), xew=20: J 4.32**; r 76.1-79.5 MAD 3.3 SE 3.1 GRA 0.9 kV, f 0.020 Hz, tie 238 MW;
+  r 79.5-83 MAD 8.8 SE 7.7 GRA 11.0 kV, f 0.091 Hz, tie 789 MW; valid to r 79.98 (was 78.91). Fitted values that differ from the
+  PSCAD case: nli 600 MW (PSCAD has no such ramp; the PV latch replica gives only +154 MW over r 76-77) and xew 20 ohm (PSCAD 15).
+  CAT stays 7-8 kV low before r 79.5 (twin static offset, as on v38: 13 kV in the plain replay).
+- Hold-out check queued: v68Y6k3ec, v68gw1Y6k3ec (not used in the fit), ref0 vs n6x20.
+- RMS twin, first pass (twin_s36/tw_full_v67_forced.cmd/.log/.npz; rms_replay new --unnamed-from r): c4tce design, v52 root,
+  driver 521.9 + 228 MW Fig 3-5 shape, PV band 7..19, aggregates with v67 stage-C levels, named trips forced at v67Y6k3ec's times.
+  Fails: 4-12 kV below v67kb1 from r 1 (the twin has no tsoq trims / dv0 / Q-hold sample of v52-v67), PV band fully tripped
+  (657 MW) by r 45, numerical collapse at t 61.2 (r 49.2). twin_dyn_cmp vs v67kb1 at r 1/20/40: GRA -4/-8/-8, BAD-TS -5/-10/-12 kV.

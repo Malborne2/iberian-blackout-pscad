@@ -1,0 +1,12 @@
+split: BAD-TS2 behind 14 ohm from BAD with R3_Badajoz4b: V 411.7 kV (412.4 at BAD)
+split: BAD-TS3 behind 14 ohm from BAD with R7_BadajozTS3: V 411.9 kV (412.4 at BAD)
+RES groups MW N 2622, S 12943, O 5025; ramp 521.9 MW over 57.0 s; E2 x 0.0; dg 228.0 MW at r = 0
+driver shape from Fig 3-5: export 4182 -> 3311 MW by r 52.5; share at r 10/20/30/40/50: 0.07 / 0.16 / 0.53 / 0.85 / 0.92
+rooftop PV: on, 667 MW on 13 buses, band +7..+19 kV
+aggregate pre-event V from build_v52.log: A1_WAN 412.2, A2_BAD 411.7, A3_CAC 404.5, A4_SCE 416.1, A5_GRA 412.2, A6_CYL 405.9, A7_VAL 411.9, A7b_SE_R12 407.8, A8_PTS 400.4, A9_ARA 410.0
+cascade: relays on R1_Granada, R2_Badajoz4a, R3_Badajoz4b, R4_Badajoz5b1, R7_BadajozTS3, R6_Sevilla, R9_Cadiz, R8_Caceres, R5_Segovia, R10_Malaga, R11_Cuenca; ties / HVDC / nuclear as events; UF stages 7 pumps + LFDD
+C:\PSCAD_work\claude-main\w36\iberia_eq\rms\rms_sim.py:170: RuntimeWarning: overflow encountered in multiply
+  np.add.at(I, s.eb, -(ge - s.ye0 * s.lm) * V[s.eb])
+numerical collapse at t = 61.176 s (ValueError); run ended, series kept
+rooftop PV tripped [MW] at r 30 / 57 / 76 / 79.6 / end: 48 / 657 / 657 / 657 / 657
+written ../pscad/twin_s36/tw_full_v67_forced.npz
