@@ -22805,3 +22805,15 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
   r 0-52.5 (Fig 3-5 shape, DSG segments). Emergent: all named relays, zone aggregates, pump UF, LFDD, nuclear UF, Morocco tie (UF
   relay with integrator, BRKMAi), France ties (DRS two-beat out-of-step relay), Portugal DG and the rest by relays. Restart-reset
   check PASS (sec 19).
+
+### 21. Events kept scheduled, with reasons (owner 2026-12-24: "keep it scheduled for now, note these things in the runlog") (agent: claude-main)
+- CCGT G7 trip, r 80.1 (165 MW, [FR] Table 3-1 ev 12a 12:33:20.100): neither report gives a cause. [CA] p.~55 (plant name redacted)
+  gives the conditions at the trip: 419.6 kV at its node, 49.549 Hz, i.e. normal voltage and a frequency far above the grid-code
+  stay-connected band (47.5 Hz), so no modelled protection would act. An emergent stand-in would be a fitted trigger (f < 49.55 Hz),
+  i.e. a modelled malfunction. Kept scheduled, labelled "cause not published".
+- Unnamed Table 3-1 losses r >= 80 (~1.9 GW, UN23 removed): the report gives time, MW and technology only (no location, setting
+  or protection type); placed pro rata on the southern zone aggregates at their report times. Kept scheduled.
+- HVDC Baixas - Santa Llogaia block, r 83.96 ([CA] p.56: 23.960 blocked on the Santa Llogaia voltage collapse; [FR] p.136): could be
+  emergent as a converter AC-undervoltage block (threshold not published: fitted, e.g. < 0.5-0.7 pu for ~0.1 s at CAT); acts only
+  r 83.5-84.5 after the AC separation. Kept scheduled for now (owner).
+- Pre-event RES / DG driver r 0-52.5 (Fig 3-5 shape): the input of the minute, not a protection.
