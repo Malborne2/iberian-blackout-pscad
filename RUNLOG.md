@@ -22675,3 +22675,9 @@ Paper-session request (owner: the model is not frozen; the paper regenerates fro
 - Verified backup: C:\PSCAD_work\third_party_backup_2026-12-23 (27 files, same layout).
 - After a merge or rebase onto main, copy the backup back over the checkout. Keep the deletion on conflicts; never `git add -f` them.
 - Branch agent/claude-main/s36 is not merged yet. Relayed to claude-sld. claude-mac is not reachable from this session.
+
+### 12. Deferred to "model final" (paper session request, 2026-12-23, agent: claude-main)
+- Run the RMS twin (rms_replay.py) on the final build over the whole minute. Keep its .npz with the PSCAD records (B1, B2, C).
+  The v26c4t PSCAD record is gone.
+- Recalibrate fullnet_swing (twin_cfg.py) on the final best run (now on v38gk3ec) and keep the dump.
+- Tell the paper session the file paths. Nothing to do before the model is final.
