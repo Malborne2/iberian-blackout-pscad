@@ -1,0 +1,3 @@
+# S36 sec 17b: Z2 / Z1 + Malaga / Sevilla delay fits
+FS1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gws.txt --only v68gw4S1Y6k3e
+FS2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gws.txt --only v68gw4S2Y6k3e

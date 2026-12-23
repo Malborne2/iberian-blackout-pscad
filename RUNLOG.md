@@ -22759,3 +22759,21 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
   the Carmona dip / trough is not. D2 PSSK 60: CAR 1.78 kV but a +3 kV level drift r 65-76 (rms 3.43): rejected. D3 / D4 identical to
   base / D1: H set from a snapshot has no effect (machine parameters frozen in the snapshot, S27 trap). The r 61.5-64.5 trough is
   not the swing: a slower voltage effect (next: Q-hold / AVR / PV latch states across r 58-65).
+
+### 17b. Zone-level variants: v68gw4Z2Y6k3ec is a best-run candidate with every named trip emergent (2026-12-23 22:50, agent: claude-main)
+- jobs_s36n exit 0. Scores (trip_times / curve_score / dip_min; logs_s36/s36n_*), best v67Y6k3ec first:
+| run | trips mean err s | Carmona rms rise / dip / plateau / end kV | f rms 76-80.4 / 80.4-81.7 / 81.7-83.1 Hz | La Cereal rms kV | BRKFR |
+| v67Y6k3ec (best; Granada, 4a forced) | 0.03 | 1.9 / 6.7 / 5.9 / 9.6 | 0.063 / 0.096 / 0.161 | 12.6 | 81.47 |
+| v68gw4Z1Y6k3ec (zones +1.5 kV) | 0.07 | 3.1 / 5.2 / 5.5 / 6.6 | 0.065 / 0.131 / 0.162 | 11.5 | 81.44 |
+| **v68gw4Z2Y6k3ec (zones +2.5 kV)** | 0.07 | 3.1 / 5.6 / 5.1 / 3.7 | 0.063 / 0.144 / 0.134 | 12.6 | 81.49 |
+| v68gw4Z3Y6k3ec (zones +3.5 kV) | 0.07 | 3.1 / 5.7 / 5.4 / 3.8 | 0.061 / 0.148 / 0.138 | 13.1 | 81.51 |
+- Z2 against the best: better in dip, plateau, end (3.7 vs 9.6 kV) and f 81.7-83.1; equal f 76-80.4 and La Cereal; worse in the rise
+  (+2.4 kV mean: the emergent path, sec 17), f 80.4-81.7 and trip timing (Sevilla 77.70, Malaga 78.69; Cuenca 78.94 now right).
+  Granada (r 57.25) and Badajoz 4a (r 76.44) emergent, no forced named trip; UN23 removed (unskip=23); CCGT G7 trip and unnamed
+  Table 3-1 losses r >= 80 as in v67. Fig figs/overlay_v68gw4Z2Y6k3ec_z.png. Candidate for the owner.
+- jobs_s36o (stagec_v68gws.txt): S2 = Z2, S1 = Z1, each with Malaga Tt1 1.11 (offline on Z2: r 78.834-78.884) and Sevilla Tt1 1.08;
+  verify_case PASS, ref_check PASS.
+- Swing model on B2 records (sec 18 in progress): fullnet_swing now runs on v67kgb over r 55.1-66 (SCO_EARLY=1, SCO_REF=v67kb1,
+  SCO_REF_WORK=v67k; loss window at the record start). Replay p0: r 55.5-60 MAD 2.4 kV, SE 2.4, f 0.018 Hz; reproduces the r 58.3 dip
+  (SE 420.5 vs 422.2 kV) but swings more after r 60. Refit sweep b1 (D, dce, xew, hib, ldz) running; excitation is replayed, so
+  AVR / PSS ideas cannot be screened there.

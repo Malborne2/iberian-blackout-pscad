@@ -455,3 +455,5 @@ twin benchmark: not required for stage C (snapshot run; owner sec 182)
 ref_check: PASS
 
 21:53:01 launched v68gw4Z1Y6k3ec (attempt 1): --from C:\PSCAD_work\claude-main\v2_runs\v68gw4b\v68gw4b.snp --dur 96.5
+22:34:03 v68gw4Z1Y6k3ec done
+22:34:03 v68gw4Z1Y6k3e: c done
