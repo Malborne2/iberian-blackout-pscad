@@ -22592,3 +22592,21 @@ Requested by the paper session (owner request). Source: SOURCES sec 23.
   - Their 1.2 pu is reached in their model before the solution is lost; ours loses the solution at about 1.1-1.17 pu.
     Our loads are constant P/Q here and the hubs are zone averages. Consistent with a margin of about 1000-1700 MW;
     not a reason to refit.
+
+### 7. Granada emergent again: own-voltage threshold sweep on the v68 path (2026-12-23 ~15:50 PC, agent: claude-main)
+
+Owner: no forced trips. Granada must be emergent. Earlier emergence (S34 sec 95, v38) came from a threshold fitted on
+Granada's own node voltage: Vt1 1.0300 tripped at r 57.27, 1.0295 at 56.36, 1.0305 at 57.82. Since S34 the chains forced it
+(graf / Tforce 69.22) because the per-plant-Q path moved the level. Same method on the v68 path:
+- Offline: `gra_emerge.py v68kb1 <v68kg build> --dq 0 --vt1 1.0265,...,1.0279 --tt1 0.02,0.3,1.0 --trel 0.15,1.0`
+  (multi-value options added). The relay is Granada's own VDF (MeasSide 0, tracks GRA_TS within 0.003 pu) with the build's
+  Tt1 0.02 / Trel 0.15.
+  - Vt1 1.0265 trips at r 53.1, 1.0270 at r 55.6, 1.0273 at r 55.4, 1.0276 at r 56.99.
+  - At Vt1 >= 1.0277 the VMF peak (1.0277 at r 57.03) is not crossed before the v68kgb scheduled trip.
+  - The v68kb1 B1 maximum is below 1.0270, so Vt1 >= 1.0274 is dormant in B1. A B2 sweep from v68kb1.snp equals the setting
+    from r 0 (same check as sec 95).
+- PSCAD sweep jobs_s36i (GV74-GV78): stage_variant --base v68k --from b2, the G68 sets with Granada `Vt1=1.0274..1.0278,
+  Tforce=1e9` (nothing forced). Chain v68 allow list + RES_Plant.Vt1 (best_chain.json). Gate: verify_case PASS and ref_check
+  PASS (53 components vs v67kg) for each; guards armed; offline timing above. GV78 queued for a free slot.
+  The value that trips nearest r 57.22 becomes the v68 emergent B2, then stage C. Vt1 is [fit] to the report time, like sec 95.
+  The [FR] p.145-146 relay acted on a 5 ms 220 kV transient that the model does not have.
