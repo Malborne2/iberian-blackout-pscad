@@ -22524,3 +22524,15 @@ Signed: claude-main.
   logs 158 OK sets each; launched 13:13 / 13:14. B2 continues with no Granada change; stage C = v67Y6k3e settings, levels shifted.
   run_guard stops a chain whose Granada trip is > 1 s off r 57.27.
 Signed: claude-main.
+
+### 4. v70 stopped (Granada at r 16.17); GQ200 probe level (2026-12-23 14:50 PC, agent: claude-main)
+
+- v70kb1 (GRA shunt +300 Mvar from r 0, Granada relay at POI Vt1 1.0448 pu / Tt1 0.02 s / Trel 0.15 s) tripped Granada at
+  r 16.17. run_guard stopped it at 14:34:46 (best 57.27, tol 1.0). Void.
+- GQ200 probe (`python iberia_eq\pscad\gra_trip_check.py v67kgb:57.22 v69gq200kgb:57.22`): +200 Mvar at the r 55 restart
+  lifts GRA_TS 411.4 -> 416.6 kV at r 57.22 (+5.2 kV, about 2.6 kV per 100 Mvar). GRA 424.1 -> 431.3, MAD 416.9 -> 419.0.
+- Finding: the model's Granada level is nearly flat from r ~16 to r 57 (about 410-411 kV). A constant shunt shifts the whole
+  curve, so a level that reaches 417.9 kV at r 57 already reaches it near r 16. The report rises over the last minute
+  (TS Q -165 -> -96 Mvar, [FR] p.226; 400 kV side 417.9 kV at the trip). A fixed trim cannot make the trip emergent at
+  r 57; the rise over r 0-57 must come from the driver (TS Q path, PV latch). v69 (+150 Mvar, +3.9 kV) is expected to stay
+  below 417.9 kV (about 415 kV at r 57) unless the v68-type PV band lifts it; it keeps running to show this.
