@@ -66,6 +66,21 @@ for u in CTRL:
     outs = [sig(r) for n, md, dx, dy, r in PORTS[u["id"]] if md == 2 and sig(r)]
     MOD[u["id"]], SEC[u["id"]], _ = CL.classify(outs, u["defn"]); SEC[u["id"]] = (SEC[u["id"]], _)
 def eports(uid): return [(n, enet(r)) for n, md, dx, dy, r in PORTS[uid] if md == 3]
+# SLD_EXACT (S36-sld sec 7): PSCAD puts a block in DSOUT (after the network solution) when a DSOUT-only block (the meters) feeds it
+# on the same page. A load voltage-dependence chain whose input arrives through a module pin would run in DSDYN, a step earlier
+# than in the source. Each such pin therefore feeds a one-line DSOUT pass-through ('sampled after the network solution', smpout)
+# and the chain reads its output <name>_s: the chain is in DSOUT again, as on the source page.
+EXACT = os.environ.get("SLD_EXACT") == "1"
+_drv0 = {sig(r): u["id"] for u in CTRL for n, md, dx, dy, r in PORTS[u["id"]] if md == 2 and sig(r)}
+OUTPASS = collections.defaultdict(set)                     # module -> input names sampled after the network solution
+if EXACT:
+    for u in CTRL:
+        m = MOD[u["id"]]; row = SEC[u["id"]][1]
+        if row in ("load voltage dependence", "HVDC voltage dependence", "load"):
+            for n, md, dx, dy, r in PORTS[u["id"]]:
+                if md == 1 and sig(r) and sig(r).startswith(("VPU_", "VF_")) and (sig(r) not in _drv0 or MOD[_drv0[sig(r)]] != m):
+                    OUTPASS[m].add(sig(r))                  # meter outputs and their filters (DSOUT in the source); not M_ factors
+print("sampled after the network solution:", {m: sorted(v) for m, v in OUTPASS.items()})
 BRANCH, HANG, FREE = [], collections.defaultdict(list), []
 CHAIN = {}                                                 # breaker id -> unit id hanging behind it
 inner = collections.defaultdict(list)
@@ -343,6 +358,7 @@ def place(pg, u, x, y, o, skip=(), nostub=()):              # of a stub pointing
                 pg.wire([(px, py), (px + sx, py + sy)]); pg.dl(sig(r), px + sx, py + sy)
             else: pg.dl(sig(r), px, py)
             (DRV.__setitem__(sig(r), pg.name) if md == 2 else USED[pg.name].add(sig(r)))
+            if md == 1 and sig(r) in OUTPASS.get(pg.name, ()): pg.xml[-1] = pg.xml[-1][:2] + (setp(pg.xml[-1][2], "Name", sig(r) + "_s"),)
     param_refs(pg, u)
 TITLES = {b: g["title"] for b, g in GEO.items()}
 if os.environ.get("SLD_KEEPMAIN"):                         # diagnostic variant (S36 speed test): source Main electrical layer verbatim
@@ -546,19 +562,59 @@ def stubs(pg, x0, y0, rx, tx):
     return y
 TPL["import"] = re.search(r'<User [^>]*defn="master:import".*?</User>', case.T, re.S).group(0)
 TPL["export"] = re.search(r'<User [^>]*defn="master:export".*?</User>', case.T, re.S).group(0)
+def _port(n, x, mode):
+    return (f'<Port id="{newid()}" classid="Port" x="{x}" y="0"><paramlist><param name="name" value="{n}" /><param name="internal" value="false" />'
+            f'<param name="cond" value="true" /><param name="mode" value="{mode}" /><param name="datatype" value="3" /><param name="electype" value="0" />'
+            f'<param name="dim" value="1" /></paramlist></Port>')
+SMP_DEF = ('<Definition classid="UserCmpDefn" name="smpout" url="" view="false" instances="0" date="0" crc="0" id="1200000990" group="">'
+           '<paramlist><param name="Description" value="Sampled after the network solution (DSOUT pass-through)" /></paramlist>'
+           '<form name="Sampled after the network solution" w="280" h="200" splitter="50" commentlines="4"><category name="Configuration" visible="true">'
+           '<parameter name="Name" desc="Name for Identification" type="Text" group="" helpmode="Overwrite" allowemptystr="true"><value /><cond type="Enable">true</cond>'
+           '<help>Enter a name for identification</help><regex /><error_msg /></parameter><cond>true</cond></category></form>'
+           '<script><segment name="Dsout" id="1072449990" classid="CoreSegment">      $OUT = $IN\n</segment>'
+           '<segment name="FlyBy" id="1072449991" classid="CoreSegment">Sampled after the network solution\n\n:IN\nInput\n:OUT\nOutput (DSOUT)</segment></script>'
+           '<graphics size="4">' + _port("IN", -36, 1) + _port("OUT", 36, 2) +
+           '<Gfx classid="Graphics.Rectangle" id="1200000991" x="-27" y="-14" w="54" h="28"><paramlist><param name="color" value="Black" /><param name="dasharray" value="0" />'
+           '<param name="thickness" value="0" /><param name="port" value="" /><param name="fill_style" value="0" /><param name="fill_fg" value="Black" /><param name="fill_bg" value="Black" />'
+           '<param name="cond" value="true" /><param name="lock" value="false" /></paramlist></Gfx>'
+           '<Gfx classid="Graphics.Line" id="1200000992" x="-36" y="0"><vertex x="0" y="0" /><vertex x="9" y="0" /><paramlist><param name="color" value="Black" /><param name="dasharray" value="0" /><param name="thickness" value="0" /><param name="port" value="" /><param name="cond" value="true" /><param name="lock" value="false" /></paramlist></Gfx>'
+           '<Gfx classid="Graphics.Line" id="1200000993" x="27" y="0"><vertex x="0" y="0" /><vertex x="9" y="0" /><paramlist><param name="color" value="Black" /><param name="dasharray" value="0" /><param name="thickness" value="0" /><param name="port" value="" /><param name="cond" value="true" /><param name="lock" value="false" /></paramlist></Gfx>'
+           '<Gfx classid="Graphics.Text" id="1200000994" x="0" y="4"><paramlist><param name="color" value="Black" /><param name="font_size" value="0" /><param name="anchor" value="0" />'
+           '<param name="cond" value="true" /><param name="text" value="DSOUT" /><param name="full_font" value="Tahoma, 10world" /><param name="angle" value="0" /><param name="lock" value="false" /></paramlist></Gfx>'
+           '<paramlist><param name="auto_sequence" value="1" /><param name="show_border" value="0" /><param name="monitor_bus_voltage" value="0" /><param name="show_grid" value="0" />'
+           '<param name="show_signal" value="0" /><param name="show_terminals" value="0" /><param name="show_sequence" value="0" /><param name="show_virtual" value="0" /><param name="size" value="0" />'
+           '<param name="orient" value="1" /><param name="layers" value="*" /><param name="virtual_filter" value="" /><param name="lock_style" value="3" /><param name="lock_cx" value="0" /><param name="lock_cy" value="0" /></paramlist>'
+           '</graphics></Definition>')
+def SMP_INST(x, y):
+    return (f'<User classid="UserCmp" id="{newid()}" name="v2:smpout" x="{x}" y="{y}" w="54" h="28" z="-1" orient="0" defn="v2:smpout" link="-1" disable="false">'
+            f'<paramlist name="" link="-1" crc="0"><param name="Name" value="" /></paramlist></User>')
 def ie(pg, kind, n, x, y):                                  # module port inside the page: import (input) / export (output)
     pg.xml.append(setp(set_hdr(TPL[kind], x, y, newid_=True), "Name", n))
 PIN_IN = {m: sorted({n for n, src in RX[m]}) for m in CL.MODULES}; PIN_OUT = {m: sorted(TX[m]) for m in CL.MODULES}
+OUTTX = collections.defaultdict(set)                       # page -> names it transmits for the DSOUT radio feeds
 if LINKMODE == "ports":
     for m in CL.MODULES:
         pg = PAGES[m]; y = 216
         if PIN_IN[m]:
             pg.ann(90, y, "inputs (module ports)"); y += 54
-            for n in PIN_IN[m]: ie(pg, "import", n, 90, y); pg.wire([(126, y), (234, y)]); pg.dl(n, 234, y); y += 54
+            for n in PIN_IN[m]:
+                ie(pg, "import", n, 90, y); pg.wire([(126, y), (234, y)]); pg.dl(n, 234, y); y += 54
+                if n in OUTPASS[m]:
+                    # A module's DSOUT code gets its pin inputs as copied at its DSDYN call, one step old (PSCAD module rule,
+                    # S36-sld sec 7). The DSOUT chain therefore reads the current value through a radio link (a global),
+                    # sampled after the network solution: [radio from the driving page] -> smpout -> n_s.
+                    pg.radio(n, 90, y, False, DRV[n]); pg.wire([(90, y), (90, y + 18), (306, y + 18), (306, y)])
+                    pg.xml.append(SMP_INST(342, y)); pg.wire([(378, y), (450, y)]); pg.dl(n + "_s", 450, y)
+                    OUTTX[DRV[n]].add(n); y += 72
         x = sn(pg.xmax + 216); y = 216
         if PIN_OUT[m]:
             pg.ann(x, y, "outputs (module ports)"); y += 54
             for n in PIN_OUT[m]: pg.dl(n, x, y); pg.wire([(x, y), (x + 108, y)]); ie(pg, "export", n, x + 72, y); y += 54
+    for m in CL.MODULES:                                    # transmitters on a module page for the DSOUT radio feeds
+        pg = PAGES[m]
+        if OUTTX.get(m):
+            x = sn(pg.xmax + 216) + 360; y = 216; pg.ann(x, y, "outputs read after the network solution (radio links)"); y += 54
+            for n in sorted(OUTTX[m]): tx_cell(pg, n, x, y); y += 54
     TX = collections.defaultdict(set); RX = collections.defaultdict(set)
 else:
     for m in CL.MODULES:
@@ -609,6 +665,14 @@ for m in CL.MODULES:
     if m in anchor: a = anchor[m]; MPOS[m] = free_spot((a[0] + a[1]) / 2, (a[2] + a[3]) / 2, *bsize(m), mx=108 if PINS else 0)
 sy = 900
 for m in ("SCENARIO", "DEFENCE_PLAN", "RECORDERS"): MPOS[m] = free_spot(360, sy, *bsize(m), mx=108 if PINS else 0); sy = MPOS[m][1] + bsize(m)[1] + 108
+if OUTTX.get("Main"):                                       # Main transmitters of the meter outputs read in module DSOUT code
+    for m in CL.MODULES:
+        ns_ = sorted(n for n in OUTPASS.get(m, ()) if DRV.get(n) == "Main")
+        if not ns_: continue
+        GW, GH = 360, 54 * len(ns_) + 72
+        gx, gy = free_spot(MPOS[m][0] - GW - 144, MPOS[m][1], GW, GH)
+        MAIN.ann(gx, gy, f"to {m} (read after the network solution)")
+        for k, n in enumerate(ns_): tx_cell(MAIN, n, gx, gy + 54 + 54 * k)
 # ---------------------------------------------------------------------------------------------------------------------------
 # 7. write the case
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -630,6 +694,32 @@ def wrap(t, n=46):
         else: cur = (cur + " " + w_).strip()
     return out + ([cur] if cur else [])
 defs = []
+if EXACT: defs.append(SMP_DEF)
+SEQ = {}                                                   # SLD_SEQ = source case saved by PSCAD after a build: its sequence numbers z
+if os.environ.get("SLD_SEQ"):
+    _S = open(os.environ["SLD_SEQ"], encoding="utf-8").read()
+    _M = re.search(r'<Definition [^>]*name="Main"[^>]*>.*?</Definition>', _S, re.S).group(0)
+    SEQ = {i: int(z) for i, z in re.findall(r'<User [^>]*? id="(\d+)"[^>]*? z="(-?\d+)"', _M) if z != "-1"}
+    CANVAS = CANVAS.replace('<param name="auto_sequence" value="1" />', '<param name="auto_sequence" value="0" />', 1)
+def zseq(txt):
+    """manual sequence: module inputs and their pass-throughs first (page order), the moved blocks in the source's order, outputs
+    last; renumbered 10, 20, .. so every number in the module is unique (PSCAD: duplicates give an undefined order)"""
+    if not SEQ: return txt
+    heads = list(re.finditer(r'<User [^>]*>', txt)); rank = {}
+    for k, mm in enumerate(heads):
+        h = mm.group(0); i = re.search(r' id="(\d+)"', h).group(1); d = (re.search(r' defn="([^"]+)"', h) or [None, ""])[1]
+        if i in SEQ: rank[k] = (2, SEQ[i], k)
+        elif d == "master:import": rank[k] = (0, 0, k)
+        elif d == "v2:smpout": rank[k] = (1, 0, k)
+        elif d == "master:export": rank[k] = (3, 0, k)
+        elif d == "master:radiolink": rank[k] = (0, 0, k) if 'name="Mode" value="0"' in h + txt[mm.end():mm.end() + 600].split("</User>")[0] else (3, 0, k)
+        elif d not in ("master:datalabel", "master:annotation", "master:ground"): raise SystemExit(f"no sequence number for {d} {i}")
+    znew = {k: 10 * (n + 1) for n, k in enumerate(sorted(rank, key=rank.get))}
+    out, last = [], 0
+    for k, mm in enumerate(heads):
+        out.append(txt[last:mm.start()]); h = mm.group(0)
+        out.append(re.sub(r' z="-?\d+"', f' z="{znew[k]}"', h, count=1) if k in znew else h); last = mm.end()
+    return "".join(out) + txt[last:]
 for m in CL.MODULES:
     BW, BH = bsize(m); lines = wrap(CL.TITLE[m], max(30, BW // 8))[:2 if PINS else 4]
     g = gfx_rect(0, 0, BW, BH) + gfx_text(9, 22, m, 15, True) + "".join(gfx_text(9, 46 + 20 * k, ln, 12) for k, ln in enumerate(lines))
@@ -646,13 +736,34 @@ for m in CL.MODULES:
     defs.append(f'<Definition classid="UserCmpDefn" name="{m}" id="{newid()}" group="" url="" version="" build="" crc="0" view="false" date="0">'
                 f'<paramlist name=""><param name="Description" value="{esc(CL.TITLE[m])}" /></paramlist><form name="" w="320" h="400" splitter="60" />'
                 f'<graphics viewBox="-200 -200 200 200" size="2">{g}<paramlist><param name="lock_style" value="3" /><param name="lock_cx" value="0" /><param name="lock_cy" value="0" /></paramlist></graphics>'
-                f'{CANVAS}{"".join(PAGES[m].xml.texts(False))}</schematic></Definition>')
+                f'{CANVAS}{zseq("".join(PAGES[m].xml.texts(False)))}</schematic></Definition>')
     MAIN.xml.append(f'<User classid="UserCmp" id="{newid()}" name="v2:{m}" x="{MPOS[m][0]}" y="{MPOS[m][1]}" w="40" h="40" z="-1" orient="0" defn="v2:{m}" link="-1" disable="false"><paramlist name="" link="-1" crc="0" /></User>')
 _mx = MAIN.xml.texts(bool(NODEORD))
 if os.environ.get("SLD_SRCORDER"):                         # real components in the source's XML order, before everything else
     def _k(ix):
         m_ = re.match(r'<User [^>]*? id="(\d+)"', ix[1]); return (0, ORDER[m_.group(1)]) if m_ and m_.group(1) in ORDER else (1, ix[0])
     _mx = [x for i, x in sorted(enumerate(_mx), key=_k)]
+if os.environ.get("SLD_MAINSEQ"):
+    # Main in manual sequence (S36-sld sec 7): the numbers PSCAD gave this readable case in an automatic build (saved with
+    # build_probe.py --save), except that each DSOUT radio transmitter follows its meter directly (automatic sequencing moves
+    # sinks to the bottom, after the module calls that read them).
+    _R = open(os.environ["SLD_MAINSEQ"], encoding="utf-8").read()
+    _RM = re.search(r'<Definition [^>]*name="Main"[^>]*>.*?</Definition>', _R, re.S).group(0)
+    _ZM = {i: int(z) for i, z in re.findall(r'<User [^>]*? id="(\d+)"[^>]*? z="(-?\d+)"', _RM) if z != "-1"}
+    _meter = {sig(r): u["id"] for u in ELEC for n_, md, dx, dy, r in PORTS[u["id"]] if md == 2 and sig(r)}
+    def _mz(txt):
+        h = re.match(r'<User [^>]*>', txt)
+        if not h: return txt
+        h = h.group(0); i = re.search(r' id="(\d+)"', h).group(1); z = _ZM.get(i)
+        if 'defn="master:radiolink"' in h and 'name="Mode" value="1"' in txt:
+            n_ = re.search(r'name="Name" value="([^"]*)"', txt).group(1)
+            if _meter.get(n_) not in _ZM: raise SystemExit(f"no sequence number for the meter of transmitter {n_}")
+            z = _ZM[_meter[n_]] + 1
+        return txt.replace(h, re.sub(r' z="-?\d+"', f' z="{z}"', h, count=1), 1) if z is not None else txt
+    _mx = [_mz(x) for x in _mx]
+    _hd = mdef[:sp].replace('<param name="auto_sequence" value="1" />', '<param name="auto_sequence" value="0" />')
+    if _hd == mdef[:sp]: raise SystemExit("Main canvas: auto_sequence not found")
+    mdef = _hd + mdef[sp:]
 newmain = mdef[:sp] + "".join(_mx) + mdef[s1:]
 T2 = case.T[:a0] + newmain + "</Definition>" + "".join(defs) + case.T[a1 + len("</Definition>"):]
 open(OUT, "w", encoding="utf-8").write(T2)

@@ -14,10 +14,11 @@ Independent of gen.py: it reads both files and compares
 import sys, os, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pscx as X
 SRC, NEW = sys.argv[1], sys.argv[2]
-FILLER = {"master:datalabel", "master:ground", "master:annotation", "master:radiolink", "master:import", "master:export"}
+FILLER = {"master:datalabel", "master:ground", "master:annotation", "master:radiolink", "master:import", "master:export", "v2:smpout"}
+# v2:smpout (gen.py SLD_EXACT, S36-sld sec 7) = 'sampled after the network solution', a DSOUT pass-through OUT = IN: one net here
 def pages(case):
     names = ["Main"] + [d for d in re.findall(r'<Definition classid="UserCmpDefn" name="(\w+)"', case.T)
-                        if re.search(rf'<User [^>]*defn="v2:{d}"', case.T) and d not in ("RES_Plant", "SyncUnit", "PumpUnit", "varrlc0", "hlimpss", "cmphys", "divcab")]
+                        if re.search(rf'<User [^>]*defn="v2:{d}"', case.T) and d not in ("RES_Plant", "SyncUnit", "PumpUnit", "varrlc0", "hlimpss", "cmphys", "divcab", "smpout")]
     return [n for n in dict.fromkeys(names)]
 def real(u, pgnames):
     if u["defn"] in FILLER or u["defn"].split(":")[1] in pgnames: return False
@@ -38,6 +39,7 @@ def flat(path):
         for uid, n, md, p in pl:
             k = (pg, u2.f(p)); u = U[uid]
             if u["defn"] == "master:ground": uf.u(k, gnd)
+            if u["defn"] == "v2:smpout": uf.u(k, ("smp", uid))
             if real(u, pgs): ports[(uid, n)] = (k, md)
         for u in us:
             if real(u, pgs):
@@ -88,7 +90,7 @@ def strip(T, pgs):
     for p in pgs:
         a = T.find(f'<Definition classid="UserCmpDefn" name="{p}"'); b = T.find("</Definition>", a) + len("</Definition>"); T = T[:a] + f"<<{p}>>" + T[b:]
     return re.sub(r"(<<\w+>>)+", "<<pages>>", T)
-if strip(cs.T, pgs_s) != strip(cn.T, pgs_n): fail("text outside the Main / module pages differs")
+if strip(cs.T, pgs_s) != strip(cn.T, pgs_n + (["smpout"] if '<Definition classid="UserCmpDefn" name="smpout"' in cn.T else [])): fail("text outside the Main / module pages differs")
 else: print("OK   unit models, settings and other definitions byte-identical")
 # 2. components
 miss = set(Cs) - set(Cn); extra = set(Cn) - set(Cs)
@@ -109,6 +111,7 @@ if set(Pn) - set(Ps): fail(f"extra ports {list(set(Pn) - set(Ps))[:5]}")
 if Ds != Dn: fail(f"driver check differs: source {len(Ds)} new {len(Dn)}: {[d for d in Dn if d not in Ds][:5]}")
 else: print(f"OK   every read net driven once (undriven as in the source: {len(Ds)})")
 # 5. hygiene
+print("     DSOUT pass-throughs (smpout):", cn.T.count('defn="v2:smpout"'))
 print("     T-contacts source", dict(Ts), "readable", dict(Tn), "| radio links tx", ntx, "rx", nrx)
 if any(k[1] in ("wire", "splice", "label-on-wire") for k in Tn): fail("wire T-contacts or wires crossing a busbar in the readable case (only busbar taps allowed)")
 print("VERIFY", "PASS" if not bad else f"FAIL ({bad})")

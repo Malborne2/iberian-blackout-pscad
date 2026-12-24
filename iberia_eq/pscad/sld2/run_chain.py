@@ -15,17 +15,21 @@ import argparse, os, sys, subprocess, time, shutil, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); PS = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True)
 ap.add_argument("--from-stage", default="a"); ap.add_argument("--only")
-ap.add_argument("--cases", default="", help="folder holding sld_a .. sld_c (default PSCAD_RUNROOT)"); A = ap.parse_args()
+ap.add_argument("--cases", default="", help="folder holding sld_a .. sld_c (default PSCAD_RUNROOT)")
+ap.add_argument("--chain", default="v52A,v67k,v67kg,v67Y6k3e", help="source cases of stages a,b1,b2,c under <root>\\src")
+ap.add_argument("--dur", default="", help="override the stage end time (short probe; no snapshot)"); A = ap.parse_args()
 ROOT = os.environ.get("PSCAD_RUNROOT", ""); RUNS = os.environ.get("PSCAD_RUNS", "")
 if not ROOT.lower().startswith(r"c:\pscad_work\claude-sld") or not RUNS.lower().startswith(r"c:\pscad_work\claude-sld") or not os.environ.get("PSCAD_WORK", "").lower().startswith(r"c:\pscad_work\claude-sld"):
     sys.exit("run_chain: PSCAD_RUNROOT / PSCAD_RUNS / PSCAD_WORK must point to C:\\PSCAD_work\\claude-sld")
 LOG = os.path.join(HERE, f"chain_{A.name}.log")
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%Y-%m-%d %H:%M:%S ") + m + "\n"); print(m, flush=True)
 SRC = os.path.join(ROOT, "src")
-STAGES = [("a", "sld_a", "v52A", f"{A.name}a", None, "12.05", "12.0"),
-          ("b1", "sld_b1", "v67k", f"{A.name}b1", f"{A.name}a", "67.05", "67.0"),
-          ("b2", "sld_b2", "v67kg", f"{A.name}b", f"{A.name}b1", "88.05", "88.0"),
-          ("c", "sld_c", "v67Y6k3e", f"{A.name}c", f"{A.name}b", "96.5", None)]
+_c = A.chain.split(",")
+STAGES = [("a", "sld_a", _c[0], f"{A.name}a", None, "12.05", "12.0"),
+          ("b1", "sld_b1", _c[1], f"{A.name}b1", f"{A.name}a", "67.05", "67.0"),
+          ("b2", "sld_b2", _c[2], f"{A.name}b", f"{A.name}b1", "88.05", "88.0"),
+          ("c", "sld_c", _c[3], f"{A.name}c", f"{A.name}b", "96.5", None)]
+if A.dur: STAGES = [(st, c, s_, t, p, A.dur, None) for st, c, s_, t, p, d, sn in STAGES]
 def solvers():
     out = subprocess.run(["powershell", "-NoProfile", "-c", "Get-CimInstance Win32_Process -Filter \"Name='v2.exe'\" | % { $_.ExecutablePath }"],
                          capture_output=True, text=True).stdout.split("\n")

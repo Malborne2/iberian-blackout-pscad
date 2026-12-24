@@ -6,6 +6,7 @@ import argparse, os, sys, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); from legacy_out import load
 ap = argparse.ArgumentParser(); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("--t0", type=float, default=-1e9)
 ap.add_argument("--t1", type=float, default=1e9); ap.add_argument("--top", type=int, default=15)
+ap.add_argument("--first", action="store_true", help="list the channels by the first sample where A and B differ at all (bit-exactness probe)")
 ap.add_argument("--system", action="store_true", help="only channels not named by a module instance number (SyncUnit(4):..)")
 ap.add_argument("--work-a"); ap.add_argument("--work-b", help="build folders (with v2.gf81_x86): unit channels SyncUnit(k):X etc. are renamed by the unit's\n"
                 "identity (numeric CALL arguments in Main.f, paired with the v2.map instance order as slip_centre_op.map_calls), so they compare across builds")
@@ -61,6 +62,16 @@ for k in keys:
     rng = max(np.ptp(ya), np.abs(ya).max() * 1e-3, 1e-9); d = np.abs(ya - yb); i = int(d.argmax())
     rows.append((d[i] / rng, k, d[i], t[i], rng))
 rows.sort(reverse=True)
+if A.first:
+    fr = []
+    for k in keys:
+        ya = np.asarray(ca[k])[m]; yb = np.interp(t, tb, np.asarray(cb[k])); nz = np.nonzero(ya != yb)[0]
+        if len(nz): fr.append((t[nz[0]], k, ya[nz[0]], yb[nz[0]]))
+    fr.sort(); print(f"bit-identical channels: {len(keys) - len(fr)}/{len(keys)}; first differences:")
+    for tt, k, x, y in fr[:A.top]: print(f"  t {tt:9.4f}  {k[-40:]:40s} A {x:.17g}  B {y:.17g}")
+    sy = [f for f in fr if "<" not in f[1] and "(" not in f[1].split(":")[0]]
+    print("first differences of system channels:")
+    for tt, k, x, y in sy[:A.top]: print(f"  t {tt:9.4f}  {k:28s} A {x:.17g}  B {y:.17g}")
 print(f"compared {len(rows)} channels over t {t[0]:.3f}-{t[-1]:.3f} s ({len(t)} samples)")
 for r, k, d, tt, rng in rows[:A.top]: print(f"  {k:28s} max |A-B| {d:11.5g} at t {tt:8.3f}  ({100 * r:7.3f} % of range {rng:.4g})")
 rel = np.array([r[0] for r in rows])
