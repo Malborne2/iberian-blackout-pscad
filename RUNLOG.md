@@ -23042,3 +23042,13 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   parameters at the v52a values (switchable) and show that a rebuild reproduces v68gw4b's Granada (r 57.25 +-0.03) and the S1 trips.
   Consequences here: probes and chains that start from the v52a snapshot (all M / D probes, v69m4) share the frozen values; v71 has its own
   stage A (A71), so its results are indicative until the pinning exists. run_guard read sld68e's time as r -12 (missed the Granada miss): to fix.
+
+### 29. M4 chain stage C fails; twin Moroccan exciter gain (2026-12-24, agent: claude-main)
+- v69m4S1Y6k3ec (jobs_s36m4e; B1 v69m4b1, B2 v69m4gkb with Granada emergent r 57.36, stage C = S1 levels shifted, stagec_v69m4.txt): trips
+  4a 76.65 (0.21 s late), 4b 76.93, 5b1 77.66, Sevilla 77.98, Segovia none, TS3 78.51, Caceres 78.46, Cadiz 78.81, Malaga 79.13, Cuenca 79.22;
+  Carmona rms rise / dip / plateau / end 2.2 / 10.1 / 36.4 / 22.2 kV (best 2.7 / 5.9 / 5.3 / 3.7), f 0.096 / 0.524 / 0.764 Hz, MAD 373,
+  La Cereal rms 44.4, a unit slipping (52 Hz). Rejected. With FP1 / FP2 (sec 27): PSS on the Iberian units ruins the r 76-84 collapse; the
+  dip fix must come from the Moroccan unit alone, keeping the damping of the 0.2 Hz Morocco-Iberia mode (M2: it grows without any PSS).
+- Twin: the emulated AVR deviation gain is scaled by excka 0.03 (Iberian fit, S34c sec 92 / 173), i.e. KA_eff 2.4 for Morocco; the Moroccan
+  EMF change for PSSK 60 -> 0 was 0.008 pu in the twin vs ~0.03 pu (12 kV at the terminal, r 58.3) in PSCAD. New per-unit lever kfit.<P0|group>
+  (exc_chain; default excka). Fit batch kf1 (kfit.M 0.1 / 0.3 / 1.0 with pssk.M 0; 0.3 with pssk.M 20) against PSCAD M2 / M1 running.

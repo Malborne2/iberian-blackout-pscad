@@ -177,7 +177,7 @@ class DevUnit:
         s.kam = lever(var, "ka", p0, 1.0); s.vrmax = lever(var, "vrmax", p0, AC1C["VRMAX"]); s.efdmax = lever(var, "efdmax", p0)
         s.kacold = bool(var.get("kacold", 0))                    # sec 173: KA set before the cold start (v43): the record VR is already the steady state, not scaled by KA
         s.vrclip = bool(var.get("vrclip", 0))                    # sec 173: clip the record VR estimate at the built ceiling before a vrmax lever (its noise above 6.03 gave a spurious field boost)
-        s.kfit = var.get("excka", 1.0)                           # S34c sec 92: AVR deviation gain x excka (record fit: KA_eff ~ 0.1 KA)
+        s.kfit = lever(var, "kfit", p0, var.get("excka", 1.0))   # S34c sec 92: AVR deviation gain x excka (record fit: KA_eff ~ 0.1 KA); S36 sec 29: kfit.<P0|group> per unit
         s.dvri = S["dvri"][k0 - 1]; s.ps2d = PSS(dict(P, PSSK=1.0), lim=1e9); s.ps2d.init(1.0)
         # S34c sec 87: PSS input-filter levers (rebuild changes): pssw = washout Tw [s] (built 10), pssw2 = second washout [s] (ramp
         # tracking); psslo = lower output limit magnitude (asymmetric: VSS in [-psslo, pssl]). The changed filter runs on the record's
