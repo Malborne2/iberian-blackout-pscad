@@ -23193,3 +23193,6 @@ one r 76 snapshot for every delay and size.
   spread of roughly -1.3 to +2.7 s under rebuild round-off.** Consequences: emergent Granada is not reproducible across builds; chains that need
   comparability force Granada at r 57.22 (Part II r 0 / delayed chains, dip probes). The readable SLD case is a viewing copy, not a results model.
   No round-off rebuild series tonight (slots: 6 Part II + 2 dip, owner).
+- **sec 33 cont. (01:10):** SLD stopped (no runs), so the second dip slot holds the control chain v75 again (jobs_s36v75b: A75 / B75 / K75 / G75; same
+  build as v74 without the second washout) to separate the washout effect from rebuild drift in G74. Campaign slots 6 -> 5 while chain v76 runs
+  (the driver does not count v76, queued outside it): 5 campaign + v76 + v74 + v75 = 8 solvers. Back to 6 when v76 ends.
