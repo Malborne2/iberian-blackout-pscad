@@ -27,7 +27,7 @@ for n, desc, v in (("HQ", "HVDC reactive absorption on this bus [Mvar at 400 kV]
     cat.append(ET.fromstring(f'<parameter type="Real" name="{n}" desc="{desc}" content_type="Constant" min="0" max="1E+308" unit="" group="" helpmode="Append"'
                              f' animate="false"><value>{v}</value><cond type="Enable">(RLC==1)</cond><help /></parameter>'))
 seg = [s for s in d.iter("segment") if s.get("name") == "Dsdyn"][0]; t = seg.text
-core_end = t.find("      ENDIF\n#ENDIF\n")
+core_end = t.find("      ENDIF\n#ENDIF\n", t.find("TCL = 1.0/(1.0/TCL"))   # anchored on the core block (patch_hvdc_p adds an RLC==0 block that ends the same way)
 if core_end < 0 or "TCL = 1.0/(1.0/TCL" not in t: sys.exit("varrlc0 Dsdyn: patch_core block not found")
 calc = """      IF ($HQ .GT. 0.0 .AND. $CV .GT. $HV1) THEN
         TCL = 1.0/(1.0/TCL + MIN(1.0,($CV-$HV1)/($HV2-$HV1))*TWO_PI*50.0*$HQ/(400.0**2))

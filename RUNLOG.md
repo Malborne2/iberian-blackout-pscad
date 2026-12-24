@@ -23156,3 +23156,11 @@ already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RU
   patch_core block (combinable with P2), snapshot-safe. Dormant: HV1 = VF_CAT's 40 ms max before r 76 in v68gw4b (412.2 kV) + 2 kV, full 4 kV
   higher (414.2 -> 418.2 kV). snap_gate list, chain v68lim allow, part2_runs P6aB / P6aA ready; P6aBd1 (delay) not buildable from the snapshot.
   auto_shunt_mvar.py --hvdc gives its delivered Mvar from the record.
+- New patch_hvdc_p.py (P6b): the France HVDC link reverses with the Iberian frequency: s = clip((49.85 - F_CAT) / 0.15, 0, 1); the export branch
+  RHVDC_to_FR is scaled by (1 - s) and the CAT load branch (RLoad_CATm) loses s x --mw of constant-power conductance at VF_CAT (floor 1 % of
+  its own), i.e. the link imports --mw instead of exporting 1,000 MW. Own RLC==0 block in varrlc0 Dsdyn (params PH / PX / PF1 / PF2 / PV /
+  PFQ), snapshot-safe; dormant (Iberian f before r 76 >= 49.932 Hz). patch_auto_shunt / patch_hvdc_q now anchor on the core block (their
+  first ENDIF search would otherwise hit P6b's block); all three patches combine in any order (checked). snap_gate list, v68lim allow,
+  part2_runs P6bB ready.
+- run_guard in the repo checkout updated to the merged version (mitigation tags logged, never stopped; MITIGATION_RUNS.txt in repo) and restarted
+  (00:13, PID 29468 replaced). Needed before the r 0 chains; their tags go into repo\iberia_eq\pscad\mitigation\MITIGATION_RUNS.txt when built.

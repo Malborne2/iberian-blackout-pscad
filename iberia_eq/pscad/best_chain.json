@@ -2074,7 +2074,13 @@
     "varrlc0.CX",
     "varrlc0.HQ",
     "varrlc0.HV1",
-    "varrlc0.HV2"
+    "varrlc0.HV2",
+    "varrlc0.PF1",
+    "varrlc0.PF2",
+    "varrlc0.PFQ",
+    "varrlc0.PH",
+    "varrlc0.PV",
+    "varrlc0.PX"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
   }

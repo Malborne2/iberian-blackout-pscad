@@ -198,10 +198,11 @@
    ],
    "tol": 250,
    "max": 4000,
-   "ready": false,
+   "ready": true,
    "keys": {
     "pat": "patch_hvdc_p.py:--mw={s}"
-   }
+   },
+   "note": "patch_hvdc_p.py: export (RHVDC_to_FR) x (1-s), import --mw as CAT load reduction, s from 49.85 to 49.70 Hz on F_CAT (snapshot-safe, RUNLOG S36 sec 32)"
   },
   {
    "id": "P2Bd1",
