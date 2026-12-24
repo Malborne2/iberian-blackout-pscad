@@ -1,0 +1,5 @@
+# S36 sec 29d: around D13 (CEW Kgov x5). D16 x8; D17 x5 + Moroccan PSSK 30; D18 x5 with CEE Kgov 60 -> 52.96 (CE FCR total kept); FG1 = S1 stage C + CEW Kgov 8.8 from r 76 (slip-window effect, screening)
+D16 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68d16 --set "SyncUnit|P0=-795.0|Kgov=14.08"
+D17 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68d17 --set "SyncUnit|P0=-795.0|Kgov=8.8" --set "SyncUnit|P0=4033.4|PSSK=30"
+D18 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68d18 --set "SyncUnit|P0=-795.0|Kgov=8.8" --set "SyncUnit|P0=0.0|Kgov=52.96"
+FG1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwg.txt --only v68gwG1Y6k3e

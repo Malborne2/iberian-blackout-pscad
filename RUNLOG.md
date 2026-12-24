@@ -23074,3 +23074,9 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
 - **sec 29 cont. (19:15).** G71 (v71kgb: chain v71, L_CEW x1.5 = France path 31.9 ohm; own stage A; B2 Granada forced): CAR r56-65 rms 3.04 kV,
   mean -2.37, r65-76 1.06, f min 49.9380 (base 2.38 / -1.36 / 0.65 / 49.9339). Indicative (other frozen stage-A values, sec 28), but no dip gain;
   with the twin and the bench gate (sec 27) the France-path hypothesis is dropped for both problems. No further v71 stages.
+- **sec 29 cont. (19:10-19:25).** Disk at 12.3 GB (run_v2 floor 15 GB) refused D16-D18 / FG1. Deleted (owner rule: recorded results; all scored in
+  sec 25-29): v2_runs v71kb1, v69m4b1, v67C1kb1-v67C4kb1 (B1, superseded or rejected chains), v68d8b, v68d9b, v68d15b, v68r0b, v69m4g[a-e]b,
+  v69m4gwb, v69m4S1Y6k3ec, v68gw4L1-L3Y6k3ec, v68gwP1-P2Y6k3ec, and the case folders v69m4g[a-e], v69m4gw, v68d15, v68r0, v68d8, v68d9, v72.
+  21 GB free. Kept: best chain, v67 (old best), base / M / D10-D13 probes (comparison baselines), v69m4gkb, v71kgb.
+- Queued and running (jobs_s36n2): D16 CEW Kgov x8; D17 x5 + Moroccan PSSK 30; D18 x5 with CEE Kgov 60 -> 52.96 (CE FCR total kept);
+  FG1 = S1 stage C + CEW Kgov 8.8 from r 76 (slip-window effect of the lever, screening). Chain v68f5 B1 running.
