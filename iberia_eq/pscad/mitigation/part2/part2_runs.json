@@ -147,11 +147,11 @@
    ],
    "tol": 75,
    "max": 4000,
-   "ready": true,
+   "ready": false,
    "keys": {
     "pat": "patch_hvdc_q.py:--mvar={s}"
    },
-   "note": "patch_hvdc_q.py: VSC reactive absorption at the CAT zone bus, from its pre-r 76 max + 2 kV (snapshot-safe, RUNLOG S36 sec 32)"
+   "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation"
   },
   {
    "id": "P5A",
@@ -261,7 +261,7 @@
    "keys": {
     "pat": "patch_hvdc_q.py:--mvar={s},--delay=1"
    },
-   "note": "not buildable from the r 76 snapshot: a delay needs new storage (cold chain)"
+   "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation"
   },
   {
    "id": "P1B",
