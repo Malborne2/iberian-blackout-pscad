@@ -23065,3 +23065,9 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
     kfit.M 1.0, r 55-70) running.
   - Note: CEW Kgov is a share of the CE FCR (SOURCES sec 12: SO GL 15 GW/Hz, CEE carries the rest with a fitted Kgov 60); x5 raises CE-West's share
     without lowering CEE in these runs.
+- **sec 29 cont. (19:05).** M7 (Morocco PSSK 0 + Iberian CCGT / thermal 40, nuclear without PSS) CAR r56-65 1.77 / r65-76 1.29, f rms 14.7 mHz;
+  M8 (Morocco 10 + Iberian 40) 1.76 / 1.14 / 11.2: dip better, the 0.2 Hz mode less damped; Iberian PSS also ruins stage C (v69m4): rejected.
+  D15 (patch_psslim --ll 0.03 in B2) is bit-identical to the base: the Moroccan lower limit 0.03 is already in the v68 chain from r 0 (stagec_s36k
+  v68k psslim=0.03, S34 sec 225 / S35a); the r 58 dip happens with it. My error in queuing it; the twin psslo screen (ps1) is moot for the same reason.
+  Twin ps1 for the record (kfit.M 1.0): psslo.M 0.05 / 0.03 / 0.015 / 0.003 -> CAR r56-65 2.47 / 2.81 / 2.83 / 3.27, pssk.M 30 2.32 (base 2.38).
+  D13 (CEW Kgov x5) stays the lead; its chain v68f5 B1 is running.
