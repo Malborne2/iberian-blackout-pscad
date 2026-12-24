@@ -22987,3 +22987,13 @@ Owner: work autonomously, keep PSCAD and the twin busy, fix the r 55-65 dip and 
   dips, import and timing together; a heavier French side gives Madrid's depth (cew 4) only with a 2.6 GW import and a slip 0.4 s early.
   The twin replays RES P / Q and the non-emulated excitation from the record, so RES reactive control and machine data cannot be
   screened there; in PSCAD the exciter / machine data are frozen in the snapshots (cold chains only).
+- **sec 27 cont. (13:00-13:45), PSCAD results.**
+  - CE / France-equivalent PSS (key ce, stage C from r 76; stagec_v68gwc.txt): FC1 (20) / FC2 (60): trips mean err 0.06 / 0.06 s, MAD
+    404 / 403 kV @ 80.6, La Cereal rms 14.1 / 13.4 (best 13.5), CAT 263 / 264, import 3.31 GW (FC2): no effect on the slip dips.
+  - Moroccan PSS washout (B2 probes, Granada forced): D8b Tw 2 s CAR r56-65 rms 2.48 kV (base 2.38), r65-76 1.02; D9b Tw 2 + PSSK 20
+    2.44 / 1.98. Rejected; the twin's Morocco predictions (pssk.M 0, pssw.M 2) do not carry to PSCAD (figs/r55_65_d89.png). M4 (Morocco
+    + Iberian CCGT PSSK 20) stays the PSCAD best for the dip (1.92 / 0.80 kV, f min 49.942).
+  - M4 chain B2 (v69m4gw*, jobs_s36m4 / s36m4b): Granada Vt1 1.0270 tripped at r 55.15 (guard stop), 1.0277 at r 55.39 (v69m4gab,
+    missed by run_guard: no lines for that run; stopped by PID). 1.0283 / 1.0290 pending (solver-start refusals at 8 solvers).
+  - v71 chain (L_CEW x1.5) B1 v71kb1 running (bench_twin v71 PASS); B2 G71 (Granada forced) follows. v72 stopped at the bench gate.
+  - Queued D10 (France equivalent Kgov 1.76 -> 5.28) / D11 (Iberian non-nuclear Kgov x2): primary response vs the r 57-58 nadir.

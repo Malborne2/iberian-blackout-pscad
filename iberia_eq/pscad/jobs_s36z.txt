@@ -1,0 +1,3 @@
+# S36 sec 27f
+FC1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwc.txt --only v68gwC1Y6k3e
+FC2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwc.txt --only v68gwC2Y6k3e
