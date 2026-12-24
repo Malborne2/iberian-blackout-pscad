@@ -44,6 +44,13 @@ env `SLD_NODEORDER` (and `SLD_LINKS` for a chain).
 
 5. Radio links deliver 0 at the first time step if the receiving page runs first: use module ports (default).
 6. PSCAD centres datalabel text on its point: put labels on stubs away from the symbol.
+7. A block goes to DSOUT only if a DSOUT-only block feeds it on the same page; behind a module pin it falls into DSDYN.
+   SLD_EXACT=1 puts a DSOUT pass-through (smpout) at such inputs.
+8. A module's DSOUT code reads its pins as copied at its DSDYN call (one step old). DSOUT chains read the meter through a radio
+   link; Main runs in manual sequence so each transmitter follows its meter (SLD_MAINSEQ, two-pass build in make_exact.py).
+9. Module pages keep the source's loop break points only in manual sequence with the source's numbers (SLD_SEQ).
+10. EMTDC numbers busbar nodes first (file order) and lists branches in component order: exact_order.py (stubs + source order).
+    Check data flow with seq_compare.py, the network with cmp of the .dta files. Exact chain cases: make_exact.py.
 
 ## Pictures
 `figs/pscad_*.png` are screenshots of the case in PSCAD (`shot.py`), `figs/preview_*.png` drawings from the file (`render.py`).

@@ -22599,3 +22599,38 @@ Signed: claude-sld.
   network (dta_compare.py). Not a bit-exact copy of the run. For exact results the controls must stay on one page (Main) in
   the source's data flow; option left to the owner.
 Signed: claude-sld.
+
+### 7. Readable case now reproduces the source step by step (controls stay in modules); v68 chain (2026-12-24 10:20, agent: claude-sld)
+Owner (2026-12-24): update to the current best (v68gw4S1Y6k3ec), make the modules work without cluttering Main, check initial
+conditions before long runs. Correction to sec 6: the per-page sort was only part of the cause; three PSCAD rules were found and
+each is now handled in the generator (iberia_eq/pscad/sld2, commit on agent/claude-sld/sld).
+- Rule 1 (DSDYN/DSOUT): a block is put in DSOUT (after the network solution) when a DSOUT-only block (the meters) feeds it on the
+  same page. Behind a module pin the 22 load voltage-dependence chains and the HVDC chain fell into DSDYN (154 blocks).
+  Fix: `v2:smpout`, a one-line DSOUT pass-through ("sampled after the network solution") at the chain's input (gen.py SLD_EXACT=1).
+- Rule 2 (module Out has no arguments): a module's DSOUT code reads its pin inputs as copied at its DSDYN call, one step old; at
+  t = 0 the load filters started from 0 instead of the measured voltage. Fix: the DSOUT chains read the meter through a radio
+  link (a global, current value); the pin stays for the call order. Main is set to manual sequence with PSCAD's own automatic
+  numbers (build pass 1, saved) except that each such transmitter follows its meter (SLD_MAINSEQ).
+- Rule 3 (loop break points): module pages in manual sequence with the source's sequence numbers (saved source builds, SLD_SEQ):
+  the 9 PV-loop break points match.
+- Network order: EMTDC lists the branches in component XML order and numbers busbar nodes first, in XML order. exact_order.py
+  writes Main's components in the source order and adds 36 px busbar stubs (13: P_M1-7, NT_1-5) so the nodes get the source's
+  numbers; branch order identical to the source in all 4 stages. Left: the two single-phase DC-rail nodes RAILP/RAILN are numbered
+  last (a single-phase busbar stub is numbered in a later pass); not fixable with busbars.
+- New checker seq_compare.py: two-step symbolic simulation of the generated Fortran (module argument copies, Out transfer, radio
+  globals, pass-throughs modelled). Source vs shuffled source: 0 differences (that pair runs bit-identical). Old ports case:
+  154 section + 132 input differences. v68e stages a, b1, b2, c: 0 / 0.
+- Initial-condition probes, 1 s from cold vs the source run spd_srcA1 (max |diff| over 0-1 s):
+    old ports case spd_ports  PVr_CAT 2.2e-5  PVr_MAD 9.2e-4  AMC 0.56  PFR 0.087
+    new case ex_a8            PVr_CAT 7.6e-8  PVr_MAD 1.9e-5  AMC 0.65  PFR 0.093
+    source, pi_section XML order shuffled (spd_permE, pure round-off)  PVr_CAT 5.0e-8  PVr_MAD 3.1e-5  AMC 0.63  PFR 0.092
+  The new case differs from the source exactly as much as a reshuffled copy of the source itself: the switching converters
+  amplify a 1e-19 round-off within a millisecond. Bit-exactness is not reachable by any rebuild; the readable case is at the
+  model's round-off floor (source 1 s vs source 12 s run: bit-identical, the reference is sound).
+- Commands: `python iberia_eq\pscad\sld2\make_exact.py C:\PSCAD_work\claude-sld\v68e a=..\src\v52A\v2.pscx@..\zs_a\v2.pscx
+  b1=..\v68k@zs_v68k c=..` (EXACT STAGES PASS); controls `perm_case.py <src> <out> master:pi_section` per stage (verify PASS).
+- Launched under the strict gate (verify PASS per stage in run_chain.py, guards armed, 2 of my solvers, 42 GB free; no setting or
+  relay level differs from the source, so no relay retune): chain sld68e (readable, v68e) and control chain prm68 (shuffled
+  source, permc), both v52A -> v68k -> v68gw4 -> v68gw4S1Y6k3e from r 0. Both are compared with v68gw4S1Y6k3ec when done: the
+  control gives the spread a pure rebuild of the best run shows.
+Signed: claude-sld.

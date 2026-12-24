@@ -20,15 +20,17 @@ def genv(st, base):
 os.environ.setdefault("SLD_NODEORDER", os.path.join(HERE, "node_order_v67.txt"))
 bad = 0
 U_ = set()
-for st, src in ST:                                          # pass 1: the links each stage needs
+LAYOUT_ONLY = "--layout-only" in sys.argv                   # only the cross-stage structure check (make_exact.py)
+for st, src in ([] if LAYOUT_ONLY else ST):                 # pass 1: the links each stage needs
     o = os.path.join(ROOT, f"sld_{st}"); os.makedirs(o, exist_ok=True); o = os.path.join(o, "v2.pscx")
     env = {k: v for k, v in os.environ.items() if k != "SLD_LINKS"}
     r = subprocess.run([sys.executable, os.path.join(HERE, "gen.py"), src, o], capture_output=True, text=True, env=genv(st, env))
     if r.returncode: sys.exit(f"[{st}] gen failed: {r.stdout[-500:]} {r.stderr[-500:]}")
     U_ |= {tuple(x) for x in __import__("json").load(open(o + ".links.json"))}
-UNION = os.path.join(ROOT, "links_union.json"); __import__("json").dump(sorted(U_), open(UNION, "w"))
-print("union of radio links over the stages:", len(U_)); os.environ["SLD_LINKS"] = UNION
-for st, src in ST:
+if not LAYOUT_ONLY:
+    UNION = os.path.join(ROOT, "links_union.json"); __import__("json").dump(sorted(U_), open(UNION, "w"))
+    print("union of radio links over the stages:", len(U_)); os.environ["SLD_LINKS"] = UNION
+for st, src in ([] if LAYOUT_ONLY else ST):
     out = os.path.join(ROOT, f"sld_{st}"); os.makedirs(out, exist_ok=True); o = os.path.join(out, "v2.pscx")
     r = subprocess.run([sys.executable, os.path.join(HERE, "gen.py"), src, o], capture_output=True, text=True, env=genv(st, os.environ))
     print(f"[{st}] gen:", (r.stdout.strip().splitlines() or ["?"])[-1][:120], r.stderr[-300:])
