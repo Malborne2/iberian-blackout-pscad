@@ -23128,3 +23128,16 @@ already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RU
 - Records stay plottable: the driver keeps every channel at 1 ms (`<run>/v2.npz`, about 50 MB per run to r 100), `run.log`, the case and the Fortran
   files; `legacy_out.load` reads them. Check on a copy of v68gw4S1Y6k3ec: paper curves rebuilt from the kept files equal the published ones (largest
   relative difference 3e-8). Budget about 4 GB in total (owner; a little more is fine), disk floor unchanged.
+
+### 31. Part II campaign started; P2 automatic reactors built (2026-12-24 22:57-23:50, agent: claude-main)
+- Merged agent/claude-paper/part2-campaign (5f3f0886; RUNLOG both sides, best_chain union). part2_test.py PASS, part2_start.sh --dry fine;
+  started 22:57: A0, B0, P5B 1.09 / 1.10 / 1.12 built (verify_case + ref_check PASS) and launched from v68gw4b.snp (--dur 112).
+  Control chain v75 stopped (owner: 5 slots Part II, 2 shared by SLD and dip work; v74 keeps one). Queue runner still --slots 9 (v74 depends
+  on it; the driver caps at 7 solvers). run_guard MITIGATION_RUNS update pending (needed before the r 0 chains P1 / P3 / P4 / P7).
+- New patch_auto_shunt.py (P2): voltage-controlled reactor in each zone load's inductive branch (v2:varrlc0 Dsdyn after the patch_core block,
+  1/L += s w0 Qr / 400^2, s = clip((VF - AV1) / (AV2 - AV1), 0, 1)); code + values only (snapshot-safe, as patch_core). Qr pro rata to load,
+  Spain + Portugal (--south: WAN CAR SE GRA BAD CAC SCE PT_S). Dormancy: a fixed 434 kV would act in B2 (v68gw4b 40 ms max before r 76:
+  SCE 443.4, BAD 436.9, GRA 436.0, WAN 433.2 kV; SCE > 434 kV for 18 s), so each bus starts at its own pre-r 76 max + 2 kV (--pre v68gw4b,
+  --margin 2) and is full 4 kV higher (e.g. SCE 445.4 -> 449.4, GRA 438.0 -> 442.0, NW 413.2 -> 417.2 kV). No delay / latch (new storage
+  voids the snapshot): P2Bd1 / P2Bd2 left not ready (cold chain). Delivered Mvar from the record: auto_shunt_mvar.py (no new channel, so
+  the snapshot stays valid). part2_runs.json: P2B, P2A, P2sB (--south) ready; chain v68lim allows varrlc0.AR / AV1 / AV2.
