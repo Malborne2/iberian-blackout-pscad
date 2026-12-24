@@ -37,6 +37,9 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   macab=13.8        Strait cable charging [uF] leaves Spain when BRKMA opens (patch_macable; sec 222)
   agz=ZONE:dkV,..   shift of every stage level of a zone (chain level before the event minus the --pre-from build; sec 220, shift_levels.py --zones)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
+  vmin=pu           every RES overvoltage threshold (named plants and zone stages, Vt1-Vt3) raised to at least this value (Part II, P5)
+  tmin=s            every RES overvoltage delay (Tt1-Tt3) raised to at least this value (Part II, P5c)
+  pat=SCRIPT.py:--a=1,--b=2   any other patch script on the variant's case (';' between several; Part II measures)
   kiq=P0,P0,..:v  kdrp=P0,..:v  kgov=P0,..:v  pss=P0,..:v   SyncUnit Kiq / Kdrp / Kgov / PSSK (sec 103, 118) on these P0; P0 'emb' =
                     the embedded units E1-E3 (1520, 760, 1035, 621, 414, 535); Kiq 0 = pure AVR from r 76 (Q-hold loop frozen)
 Each variant: stage_variant.py --from c (restart from <base>b.snp at t 88 = r 76), one CPU each, in parallel.
@@ -48,6 +51,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import snap_gate
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--cpus", required=True); ap.add_argument("--spec", required=True)
 ap.add_argument("--dry", action="store_true"); ap.add_argument("--snapbase"); ap.add_argument("--only", help="sec 116: run only this variant of the spec (queue jobs)"); ap.add_argument("--from", dest="frm", default="c", choices=("b1", "b2", "c", "c1", "c2"), help="sec 91: b2 = restart at r 55; sec 112: c1 = r 76-80 + snapshot, c2 = r 80-82.5 from --snapbase c1")
+ap.add_argument("--dur-c", help="end time t [s] of stage C (stage_variant default 96.5)")
 ap.add_argument("--through", action="store_true"); ap.add_argument("--pre-from", help="sec 91: build whose log holds the aggregate pre-event values (variant bases: the original build, e.g. v17)"); a = ap.parse_args()
 blog = open(os.path.join(HERE, f"build_{a.pre_from or a.base}.log"), encoding="utf-8", errors="replace").read()
 PRE = {m.group(1): float(m.group(3)) for m in re.finditer(r"aggregate Sbase ([\d.]+) at (\S+): pre ([\d.]+)", blog)}
@@ -150,12 +154,18 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
             us, rr = grp.split("@")
             for up in us.split(","):
                 p0, ptr = up.split("/"); sets.append(f"SyncUnit|P0={float(p0)}|Ttrip={12 + float(rr):g},Ptrip={ptr}")
+    if "pat" in P:                                              # Part II campaign: generic patch, dormancy checked by the patch author
+        for one in P["pat"].split(";"): sc_, ar_ = one.split(":", 1); sets.append(f"PATCH|{sc_}|" + ar_.replace(",", " "))
+    for key_, par_ in (("vmin", "Vt"), ("tmin", "Tt")):         # Part II P5 / P5c: floor on every relay threshold / delay set above
+        if key_ in P:
+            fl_ = float(P[key_]); sets = [re.sub(par_ + r"([123])=([\d.]+)", lambda m: f"{par_}{m.group(1)}={max(float(m.group(2)), fl_):.4f}", s)
+                                          if s.startswith("RES_Plant|") else s for s in sets]
     if "oos" in P: live.append(f"cmp:120={P['oos']}")
     if "drs" in P:                                              # sec 88: DRS beat / return angles (patch_drs, live compares 170 / 90)
         d1_, d2_ = P["drs"].split(":"); live += [f"cmp:170={d1_}", f"cmp:90={d2_}"]
     bad = snap_gate.check(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), a.base, "v2.gf81_x86"), sets, os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), a.base, "v2.pscx"))
     if bad: sys.exit(f"{name}: snap_gate refuses (cannot act after the snapshot restore, sec 113):\n  " + "\n  ".join(bad))
-    cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else []) + (["--snapbase", a.snapbase] if a.snapbase else [])
+    cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else []) + (["--dur-c", a.dur_c] if a.dur_c else []) + (["--snapbase", a.snapbase] if a.snapbase else [])
     for s in sets: cmd += ["--set", s]
     for s in live: cmd += ["--live", s]
     print(name, f"cpu {cpus[k % len(cpus)]}:", len(sets), "sets,", live)

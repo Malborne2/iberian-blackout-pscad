@@ -23087,3 +23087,15 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   (figs/r55_65_d1318.png). The D13 gain comes from MORE CE primary response on top of the already fitted CE equivalent (CEE Kgov 60 ~
   62 GW/Hz static vs SO GL 15 GW/Hz, SOURCES sec 12), not from its location: no source supports it. Chain v68f5 continues as a sensitivity
   run, not as a candidate. The dip's cause stays the Moroccan PSS (sec 28); Morocco's PSS / inertia / exciter data are [inf] / [fit].
+
+## Session P1 — 2026-12-24 — agent: claude-paper
+
+### 1. Part II limit campaign: driver, run list, tests (2026-12-24, agent: claude-paper)
+
+- New folder `iberia_eq/pscad/mitigation/part2/` (README there). The driver feeds the persistent queue runner, scores and cleans up its own runs
+  and narrows the limit size of each measure. 5 slots for Part II, 2 for the SLD and dip work (owner, 2026-12-24).
+- Order (owner): original measures P1-P7 first, then the added cases; P9 (ramp split) optional, only at the end.
+- `make_stagec.py`: keys `vmin`, `tmin`, `pat`; option `--dur-c` (also `stage_variant.py`). Defaults unchanged. `best_chain.json`: chain `v68lim`
+  = v68 levers + `compare.X`.
+- Tested without PSCAD: `python iberia_eq/pscad/mitigation/part2/part2_test.py` (22 checks pass); `make_stagec --dry` on A0, B0, P5B, P5aA, P5cB; the
+  scorer gives v68gw4S1Y6k3ec = collapsed (separation r 81.505) and v58mP5k3ec = prevented (to r 84.5). No PSCAD run was made.
