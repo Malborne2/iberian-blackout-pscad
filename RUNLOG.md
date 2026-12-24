@@ -23071,3 +23071,6 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   v68k psslim=0.03, S34 sec 225 / S35a); the r 58 dip happens with it. My error in queuing it; the twin psslo screen (ps1) is moot for the same reason.
   Twin ps1 for the record (kfit.M 1.0): psslo.M 0.05 / 0.03 / 0.015 / 0.003 -> CAR r56-65 2.47 / 2.81 / 2.83 / 3.27, pssk.M 30 2.32 (base 2.38).
   D13 (CEW Kgov x5) stays the lead; its chain v68f5 B1 is running.
+- **sec 29 cont. (19:15).** G71 (v71kgb: chain v71, L_CEW x1.5 = France path 31.9 ohm; own stage A; B2 Granada forced): CAR r56-65 rms 3.04 kV,
+  mean -2.37, r65-76 1.06, f min 49.9380 (base 2.38 / -1.36 / 0.65 / 49.9339). Indicative (other frozen stage-A values, sec 28), but no dip gain;
+  with the twin and the bench gate (sec 27) the France-path hypothesis is dropped for both problems. No further v71 stages.
