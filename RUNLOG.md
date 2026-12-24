@@ -22973,3 +22973,17 @@ Owner: work autonomously, keep PSCAD and the twin busy, fix the r 55-65 dip and 
   shapes the voltage, not the frequency. PSCAD probes D8b (Tw 2) / D9b (Tw 2 + PSSK 20) running (jobs_s36x; PSSTw set by
   patch_psstw, chain allow SyncUnit.PSSTw added). Queue trap: renaming a failed job id in its file does not cancel the old id's retries;
   they relaunched the new command (refused by run_v2.lock). The old retries were stopped by PID.
+- **sec 27 cont. (12:45-13:10), France-path chains stopped.** A71 / A72 (stage A, L_CEW x1.5 / x1.0) exit 0. make_stagec B1 needs the
+  aggregate pre-event levels of a stage-B run (as B52): B71 / B72 (jobs_s36y) were refused by ref_check: no passing twin benchmark.
+  bench_twin.py v72: BENCH FAIL (J, f<49 at r 80.91 vs 80.75 required). Not bypassed (owner gate, AGENTS sec 7). Free-tie twin on
+  the stage-C window agrees (refit_xc1 / xc2, shape_score.py, record v68gw4S1Y6k3ec: CAR p-p 28 kV, MAD 405, CAT 264, import 3.43 GW):
+  | cew (x16 ohm) | CAR p-p / rms | MAD min1 / min2 | CAT min | import peak @ r | zero crossing |
+  | 1.0 | 46.7 / 15.9 | 394 / 409 | 216 | 3.74 GW @ 78.84 | 80.55 |
+  | 1.5 | 29.2 / 8.3 | 400 / 426 | 249 | 3.40 @ 78.96 | 80.45 |
+  | 3.0 | 46.5 / 7.6 | 407 / 416 | 251 | 3.41 @ 79.58 | 80.16 |
+  | 4.0 | 36.8 / 10.3 | 422 / 432 | 283 | 2.62 @ 78.95 | 79.90 |
+  | 3.0 + Spanish corridors x0.65 | 37.2 / 5.0 | 406 / 424 | 300 | 3.71 @ 79.75 | 80.37 |
+  (report: p-p 16, 420 / ~430, ~356, 4.61 GW @ 79.62, 80.26). No French-side / Spanish-corridor geometry gives the report's shallow
+  dips, import and timing together; a heavier French side gives Madrid's depth (cew 4) only with a 2.6 GW import and a slip 0.4 s early.
+  The twin replays RES P / Q and the non-emulated excitation from the record, so RES reactive control and machine data cannot be
+  screened there; in PSCAD the exciter / machine data are frozen in the snapshots (cold chains only).
