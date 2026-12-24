@@ -22715,3 +22715,15 @@ free-settling behaviour behind a switch, and check that a rebuild reproduces Gra
   with junction pinR -> v68P/sld_c); report_overlay.py pinRc --prefix pinRb,pinRb1,pinRa --xlim 0 85 --zoom 70 --build build_v52a.out
   (PSCAD_RUNROOT=claude-sld/v68P).
 Signed: claude-sld.
+
+### 10. Readable case = viewing copy of the best run, not for producing results (2026-12-25 02:00, agent: claude-sld)
+Decision (simulation session, under the owner's slot split 6 Part II + 2 dip work): no round-off rebuild series now.
+- The readable SLD case (sld2, cases v68P/sld_a..sld_c, pinned with pins_v52a.json) is a viewing and debugging copy of the best run
+  v68gw4S1Y6k3ec. Its model is the same: every stage passes the gate diff (VERIFY PASS) and make_exact EXACT STAGES PASS against the
+  source. It is not a results case.
+- Evidence (sec 8, 9): Granada trip time varies across rebuilds that differ only in round-off: best 57.25, pinned source pinS 55.95,
+  pinned readable pinR 59.95, unpinned prm68 / sld68e no trip by r 58.5 / 60.5. The readable chain's S1 cascade has the best run's order
+  and shape, ~3.1 s late, explained by its later Granada trip (r 59.95, +2.7 s).
+- The best run's Granada r 57.25 is one sample of a spread of about -1.3..+2.7 s. If the owner wants the spread measured, 3
+  round-off-only source rebuilds can run when PSCAD slots free up.
+Signed: claude-sld.
