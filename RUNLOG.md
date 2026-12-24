@@ -22857,3 +22857,41 @@ report model-vs-PSCAD errors before / after r 79.5 and the validity time, hold-o
 - jobs_s36r (stagec_v68gwl.txt, the best run's stage C with only psslim changed; from v68gw4b.snp): L1 0.015, L2 0.06, L3 0.1 (no
   tighter limit). The limit also binds at the r 58 frequency drop, so it is an always-active lever: screening in stage C, a chosen
   value then goes in from r 0 (owner rule, sec 22 memory stage-c-only-levers).
+
+### 25. M4–M6, psslim L1–L3, optimizer osc1: results; the r 79–82 swings are the report's pole slips (2026-12-24, agent: claude-main)
+
+**Dip probes** (B2 from v68kb1.snp, Granada forced r 57.22). Command: `python iberia_eq/pscad/ce_probe_score.py v68kgb v68m1b v68m4b v68m5b v68m6b --fig iberia_eq/pscad/figs/r55_65_m456.png`.
+
+| probe | Morocco / Iberian PSSK | CAR r56–65 rms kV | r65–76 rms kV | f min Hz (rep 49.952) | tie p-p r60–66 MW |
+|---|---|---|---|---|---|
+| v68kgb | 60 / 0 | 2.38 | 0.65 | 49.9339 | 281 |
+| M1 | 20 / 0 | 1.91 | 1.30 | 49.9345 | 455 |
+| M4 | 20 / 20 | 1.92 | 0.80 | 49.9424 | 288 |
+| M5 | 20 / 40 | 2.00 | 0.72 | 49.9436 | 249 |
+| M6 | 30 / 20 | 2.16 | 0.73 | 49.9425 | 246 |
+
+M4 keeps M1's smaller dip without its undamped swing and lifts the frequency minimum by 8 mHz. Modest gain (0.46 kV rms). PSSK acts from r 0, so a full chain is needed: queued B1 `v69m4` (jobs_s36s.txt N1, stage_variant --base v68k --from b1). B2 and C follow only after granada_vt1 on the B1 record (gate item 4).
+
+**psslim stage C** (S1 spec, psslim 0.015 / 0.06 / 0.1). trip_times / curve_score:
+
+| run | trips mean err s | Carmona rms rise/dip/plateau/end kV | f rms Hz 76–80.4 / 80.4–81.7 / 81.7–83.1 |
+|---|---|---|---|
+| v68gw4S1Y6k3ec (best, 0.03) | 0.05 | 2.7 / 5.9 / 5.3 / 3.7 | 0.067 / 0.132 / 0.138 |
+| L1 0.015 | 0.28 (Malaga, Cuenca 1.2 s early) | 4.3 / 7.2 / 21.1 / 77.3 | 0.228 / 0.565 / 1.246 |
+| L2 0.06 | 0.08 | 3.0 / 4.5 / 9.6 / 15.5 | 0.083 / 0.290 / 0.285 |
+| L3 0.1 | 0.19 | 4.3 / 7.3 / 13.1 / 21.9 | 0.098 / 0.427 / 0.474 |
+
+All worse. psslim 0.03 stays. L1 collapses too early; L2/L3 delay the slip by 0.25/0.4 s and the frequency path.
+
+**Optimizer osc1** (dip_opt.py, OPT_OBJ=osc, 53 variants, logs_s34/opt_osc1.txt). Twin J best M6 (cew 2, ccs 0.7, lx.ARA-CAT 0.7, dce 10, vrmax.A 9) 8.03 vs base 10.09. Delta re-rank on the PSCAD record (`dip_twin_screen.py v68gw4S1Y6k3ec dumps/opt_osc1_base.npz dumps/opt_osc1_{M6,...}.npz --win 79.5-82 --cref fig37b`): PSCAD best CAR rms 6.30 kV, f 111 mHz; every top-10 variant predicts worse (CAR 10.3–20.9 kV, f 126–237 mHz). The twin J gain came from its own offsets: the swing model is valid only to r 80.6 (sec 22), so it cannot screen r 79.5–82. No PSCAD run follows from it.
+
+**What the r 79–82 swings are.** New tool `osc_compare.py` (Carmona vs Fig 3-7b, Iberian f vs Fig 1-10, France AC tie with the [CA] p.54/105 times, SOURCES 12.5): `python iberia_eq/pscad/osc_compare.py v68gw4S1Y6k3ec v68gw4L1Y6k3ec v68gw4L2Y6k3ec v68gw4L3Y6k3ec --fig iberia_eq/pscad/figs/osc_psslim_L.png`. The swings are the two pole slips Iberia–France that the report describes; the DRS out-of-step relay trips after the second slip ([FR] p.182–183).
+
+| event | report r | best run r |
+|---|---|---|
+| max import (90°) | 79.62 | ≈79.7 |
+| zero crossing | 80.26 | ≈80.35 |
+| max export (270°) | 80.52 | ≈80.65 |
+| second slip, Vic–Baixas open | 81.407 | BRKFR 81.50 |
+
+The Carmona dips at r 80.8 and 81.3 are the electrical-centre voltage dips of those slips. Removing the swings would remove the slips and the emergent out-of-step trip, so they are not a defect to remove. Remaining gaps here: tie amplitude (model AC ≈3.4 GW import / 2.5 GW export vs [CA] 4.6 GW AC import / 5.6 GW net export) and timing ≈0.1 s late. Fig 3-7b is a coarse curve, so the depth of the Carmona dips cannot be scored against it.
