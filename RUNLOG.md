@@ -22895,3 +22895,42 @@ All worse. psslim 0.03 stays. L1 collapses too early; L2/L3 delay the slip by 0.
 | second slip, Vic–Baixas open | 81.407 | BRKFR 81.50 |
 
 The Carmona dips at r 80.8 and 81.3 are the electrical-centre voltage dips of those slips. Removing the swings would remove the slips and the emergent out-of-step trip, so they are not a defect to remove. Remaining gaps here: tie amplitude (model AC ≈3.4 GW import / 2.5 GW export vs [CA] 4.6 GW AC import / 5.6 GW net export) and timing ≈0.1 s late. Fig 3-7b is a coarse curve, so the depth of the Carmona dips cannot be scored against it.
+
+### 26. r 78-82 shape: France path 34% too reactive since v49; twin network fixed; dip is not the tie (2026-12-24, agent: claude-main)
+Owner: "The voltage curve between model and report look different between 78 to 82 ... the swing dynamics are different"; fix the
+tie swing amplitude (model ~3.4 GW import / 2.5 export vs report 4.6 / 5.6); fix the twin; is the dip root cause truly Morocco?
+
+**PSCAD: the import has a hard cap.** New tools tie_peak.py (PFR 20 ms + path voltages at listed r) and tie_pdelta.py (PFR vs
+Iberia-CE rotor angle from SyncUnit THETA). Peak AC import before the slip: v68gw4S1Y6k3ec -3,426 MW @ 79.75, v67Y6k3ec -3,404,
+v56zBVk3ec -3,411, v58mY1 -3,412, and v58mT1-T4 (much larger deficit, f 49.36 at r 79) -3,424..-3,427 @ 78.9-79.1. v38gk3ec
+-4,518 @ 79.46, v18g2c_tv803c -4,388 (report AC 4,609 @ 79.62). The peak comes at the same angle (-72 deg from r 76) in v38 and
+v68, but dP/d(delta) over r 78-79 is 50 MW/deg in v38 and 33 MW/deg in v68, with higher path voltages in v68 (FR 333 vs 293 kV,
+CAT 377 vs 358 at the peak): the path reactance grew.
+**Cause** (new net_diff.py v18g2 vs v68gw4S1Y6k3e pscx): chain v49 (sec 197, --linex L11=0.5,L17=0.5,L_CEW=2.18) halved both
+ties and raised L_CEW 16 -> 34.9 ohm "at constant total". The two ties are in parallel (30.4 || 33.3 = 15.9 ohm -> 7.95), so
+the halving saved 8 ohm while L_CEW added 19: France path 31.9 -> 42.8 ohm (x1.34; v49 also L_CEE 65 -> 15, L19 x0.54).
+The cew formula of sec 196 (cew = 1 + 37.8 (1 - s) / 16) treats one tie alone.
+**Trade-off (figs/tie_cap_pscad.png):** v38 (31.9 ohm) has the 4.5 GW import and the report's frequency slope r 78-80, but
+Carmona collapses to 412 kV at r 80.5 (the Catalonia slip of CATALONIA_OPTIONS.md, which v49 fixed). The current ties
+(7.95 ohm) are close to the physical lines (Vic-Baixas ~23, Hernani-Argia ~9 ohm, parallel ~6.5); the excess sits on the French side.
+**Twin fixed.** twin_refit / dip_opt replayed v49+ records on the v38 France network (best_chain chains[v68].twin keys
+tieadj=1,catfr=0.5,nfr=0.5,cew=2.18 + cores never applied). twin_cfg.chain_keys(run) now prepends the build's chain keys
+(TWIN_NOCHAIN=1 turns it off); twin_refit and dip_opt use it. Refit on v68gw4S1Y6k3ec (logs_s36/refit_n1/n3.txt):
+| twin | J | tie rms r 79.5-83 MW | f rms Hz | GRA r 79.5-83 kV | valid to r |
+| old (v38 network) | 7.41 | 1,843 | 0.143 | 10.5 | 78.48 |
+| ties + cew only (t1) | 3.11 | 416 | 0.065 | 11.9 | 80.46 |
+| full chain keys (k0) | 2.95 | 466 | 0.058 | 5.8 | whole window |
+B2 window (v68gw4b, r 55.1-66, SCO_EARLY): J 1.64, valid over the whole window (refit_n4). The osc1 optimizer winners
+(cew 2, sec 25) were the twin recovering the missing 2.18.
+**Twin screens (delta method on the PSCAD record; dip_twin_screen --win 78-82 --cref fig37b):**
+- cew 1.8 / 1.5 / 1.2 / 1.0 (refit_n2): first import peak -3.35..-3.71 GW only, slip later, CAR r78-82 rms 6.2 / 8.2 / 13.2 / 12.1 kV
+  (PSCAD 5.28), Carmona min -17..-44 kV: the Catalonia-type dip returns, as in v38.
+- deficit ramp nli 600 / 1000 MW over r 78.8-79.6 (+ cew 1.5 / 1.8) (refit_n5): first peak stays -3.46..-3.51 GW; CAR rms 6.3-6.7 kV.
+  No twin variant reaches 4.6 GW. Caveat: tieadj holds the border current near the record, so the twin may understate tie
+  changes; PSCAD v38 is the stronger evidence that 31.9 ohm gives ~4.5 GW.
+**Dip r 56-65:** cew 1.8 / 1.5 on the B2 window: CAR rms 2.36 -> 2.37 / 2.48 kV; the tie is not the dip cause. Morocco: PSCAD probe
+evidence only (twin replays excitation): Morocco PSSK 60 -> 20 cuts rms 2.38 -> 1.91 (M1) / 1.92 (M4, with Iberian PSS 20), i.e. ~20 %
+of the error; q_balance shows Morocco Q -222 / -14 / -155 Mvar at r 58.3 / 60.5 / 63.5 in phase with the dip. A contributor, not
+the whole cause: ~1.9 kV rms remains with any PSS setting tried.
+**PSCAD:** jobs_s36t A71 (stage A, --linex L11=0.5,L17=0.5,L_CEW=1.5 -> 31.9 ohm) failed at make_replay: its source run v6i_b20s
+was deleted in a disk clean-up; a cold rebuild needs a copy of the v52 case + patch_linex instead. M4 chain B1 v69m4b1 running.

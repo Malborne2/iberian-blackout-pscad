@@ -1,0 +1,5 @@
+twin_refit v68gw4S1Y6k3ec tag n3; base: emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18,catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,relay=1,rfix=1,rfixtol=0.3,aggcl=0,cl=1,rpre=1,dsoshed=1,fnet=1,excka=0.03,vrclip=1
+name            J | MAD SE GRA f tie rms r 76.1-79.5 | same r 79.5-83 | valid to r | keys
+k25          2.36 |  3.4  3.1  0.9 0.015  114 |  4.6  6.3  5.2 0.060   300 | 79.88 | xew=25
+k20          2.52 |  3.3  3.0  0.9 0.022  133 |  4.8  6.4  5.5 0.060   320 | 80.79 | xew=20
+k0           2.95 |  3.1  2.9  0.9 0.028  175 |  5.1  6.6  5.8 0.058   466 |   inf | (base)

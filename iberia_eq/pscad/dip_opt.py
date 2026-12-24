@@ -13,8 +13,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--n2", type=int, default=60); ap.add_argument("--par", type=int, default=7)
 ap.add_argument("--run", default="v38gk3ec"); A = ap.parse_args()
-from twin_cfg import BASE0, CL, RT                              # S34 sec 153: shared with bench_twin.py
-BASE = BASE0 + ("," + os.environ["OPT_FIX"] if os.environ.get("OPT_FIX") else "")
+from twin_cfg import BASE0, CL, RT, chain_keys                  # S34 sec 153: shared with bench_twin.py
+BASE = ",".join(x for x in (chain_keys(A.run), BASE0) if x) + ("," + os.environ["OPT_FIX"] if os.environ.get("OPT_FIX") else "")
 if os.environ.get("OPT_CL"): CL = os.environ["OPT_CL"]          # S36 sec 22: closed-loop set override (e.g. aggcl=0, RES from the record)
 if os.environ.get("OPT_RT") == "0": RT = "rshift=0"                 # S36 sec 22: no report-time shift (record trips already at report times)
 # lever: levels (A = controls, B = network); keys as fullnet_swing / exc_chain

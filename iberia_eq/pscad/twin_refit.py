@@ -9,10 +9,12 @@ env: as bench_twin (twin_cfg.ENV is applied).
 import os, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0, HERE)
-from twin_cfg import ENV
+from twin_cfg import ENV, chain_keys
 args = [a for a in sys.argv[1:]]; par = 4
 if "--par" in args: i = args.index("--par"); par = int(args[i + 1]); del args[i:i + 2]
 run, tag, base, vars_ = args[0], args[1], args[2], args[3:]
+CK = chain_keys(run); base = ",".join(x for x in (CK, base) if x)   # S36 sec 26: build network keys first; later keys override
+print("chain twin keys:", CK or "(none)")
 env = dict(os.environ, **ENV); os.makedirs("dumps", exist_ok=True); os.makedirs("logs_s36", exist_ok=True)
 def launch(v):
     nm, ks = v.split(":", 1); keys = ",".join(x for x in (base, ks) if x)
