@@ -1,0 +1,12 @@
+2026-12-24 10:13:55 [a] gate verify sld_a vs v52A: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+2026-12-24 10:13:55 [a] gate: 2 solvers on the machine (1 mine), 42 GB free
+2026-12-24 10:13:55 [a] launched sld68ea: sld68ea --work C:\PSCAD_work\claude-sld\v68e\sld_a --dur 12.05 --snap 12.0 --no-health --affinity 12 --priority High --gui-affinity 8-23
+2026-12-24 11:09:48 [a] sld68ea done: run done: 12.05 s simulated (0 -> 12.05 s) in 3327 s wall (276.1 s per simulated s)
+2026-12-24 11:09:51 [b1] gate verify sld_b1 vs v68k: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+2026-12-24 11:09:51 [b1] gate: 4 solvers on the machine (1 mine), 20 GB free
+2026-12-24 11:09:51 [b1] launched sld68eb1: sld68eb1 --work C:\PSCAD_work\claude-sld\v68e\sld_b1 --dur 67.05 --snap 67.0 --from C:\PSCAD_work\claude-sld\runs\sld68ea\sld68ea.snp --no-health --affinity 12 --priority High --gui-affinity 8-23
+2026-12-24 15:32:58 [b1] sld68eb1 done: run done: 55.05 s simulated (12 -> 67.05 s) in 15746 s wall (286.0 s per simulated s)
+2026-12-24 15:33:00 [b2] gate verify sld_b2 vs v68gw4: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+2026-12-24 15:33:01 [b2] gate: 4 solvers on the machine (0 mine), 24 GB free
+2026-12-24 15:33:01 [b2] launched sld68eb: sld68eb --work C:\PSCAD_work\claude-sld\v68e\sld_b2 --dur 88.05 --snap 88.0 --from C:\PSCAD_work\claude-sld\runs\sld68eb1\sld68eb1.snp --no-health --affinity 12 --priority High --gui-affinity 8-23
+2026-12-24 15:57:43 [b2] sld68eb FAILED (rc 1, see C:\PSCAD_work\claude-sld\repo\iberia_eq\pscad\sld2\run_v2_sld68eb.out): chain stopped

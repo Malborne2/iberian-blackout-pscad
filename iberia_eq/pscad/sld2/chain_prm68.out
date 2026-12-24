@@ -1,0 +1,13 @@
+[a] gate verify sld_a vs v52A: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[a] gate: 1 solvers on the machine (0 mine), 43 GB free
+[a] launched prm68a: prm68a --work C:\PSCAD_work\claude-sld\permc\sld_a --dur 12.05 --snap 12.0 --no-health --affinity 10 --priority High --gui-affinity 8-23
+[a] prm68a done: run done: 12.05 s simulated (0 -> 12.05 s) in 3581 s wall (297.2 s per simulated s)
+[b1] gate verify sld_b1 vs v68k: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[b1] gate: 4 solvers on the machine (1 mine), 21 GB free
+[b1] launched prm68b1: prm68b1 --work C:\PSCAD_work\claude-sld\permc\sld_b1 --dur 67.05 --snap 67.0 --from C:\PSCAD_work\claude-sld\runs\prm68a\prm68a.snp --no-health --affinity 10 --priority High --gui-affinity 8-23
+[b1] prm68b1 done: run done: 55.05 s simulated (12 -> 67.05 s) in 16782 s wall (304.9 s per simulated s)
+[b2] gate verify sld_b2 vs v68gw4: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[b2] waiting: 4 solvers (1 mine), 13 GB free
+[b2] gate: 5 solvers on the machine (1 mine), 24 GB free
+[b2] launched prm68b: prm68b --work C:\PSCAD_work\claude-sld\permc\sld_b2 --dur 88.05 --snap 88.0 --from C:\PSCAD_work\claude-sld\runs\prm68b1\prm68b1.snp --no-health --affinity 10 --priority High --gui-affinity 8-23
+[b2] prm68b FAILED (rc 1, see C:\PSCAD_work\claude-sld\repo\iberia_eq\pscad\sld2\run_v2_prm68b.out): chain stopped

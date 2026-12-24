@@ -22634,3 +22634,27 @@ each is now handled in the generator (iberia_eq/pscad/sld2, commit on agent/clau
   source, permc), both v52A -> v68k -> v68gw4 -> v68gw4S1Y6k3e from r 0. Both are compared with v68gw4S1Y6k3ec when done: the
   control gives the spread a pure rebuild of the best run shows.
 Signed: claude-sld.
+
+### 8. Both v68 rebuild chains lose the Granada trip at r 57.25: the best run sits on a round-off knife edge (2026-12-24 16:30, agent: claude-sld)
+- Control chain prm68 (shuffled source, verify PASS every stage) was stopped by claude-main's run_guard at r 58.49:
+  "DEVIATES from the best run: Granada not tripped by r 58.49 (best 57.27)". The readable chain sld68e had no Granada trip by
+  r 60.5 either (T_R1_Granada still 0; the guard read its time as r -12, so I stopped it myself, own PIDs, rule stop-deviating-runs).
+- Reference check: my rerun of the source stage A (src52Aa) is bit-identical to the best's v52a (126/126 channels, 0-12.05 s),
+  so the target is right; what differs is the rebuild only.
+- Why: the model freezes values from a chaotic stage A. Pilot references PVr_* are integrators tracking VF_* until PVNOT
+  drops, unit TMECH trims are captured at release. The switching converters turn 1e-19 round-off into a different
+  trajectory, so each rebuild freezes different values: PVr_MAD 1.01372 (best) / 1.01266 (control) / 1.01184 (readable),
+  PVr_CAT 1.01198 / 1.01199 / 1.01113, pump TMECH spread about 1 %. Stage-B1 end (r 54.9, per-cycle RMS): V_GRA 244.9 /
+  243.1 / 242.9 kV; V_GRA_TS before the trip (r 56-57) 239.4-241.2 in the best vs 237.4-237.6 kV in the readable run.
+  Granada trips in the best run with about 1 % voltage margin, which a pure rebuild removes.
+- Consequence: no rebuild of v68gw4S1Y6k3ec (readable or shuffled source) can be judged against its trip times; the readable
+  case behaves like the control (same failure, same size of drift). The best run's Granada trip and the cascade after it are
+  not robust to round-off. For the owner / claude-main: freeze the references at fixed values (parameters, not stage-A
+  samples) or widen the Granada margin, then the best run becomes reproducible and the readable case can be checked on trips.
+- Tools: sld2/slow_state.py (per-cycle RMS / means at given times; --held lists frozen channels that differ between runs;
+  --works renames unit channels across builds), sld2/recnames.py (renaming shared with rec_compare). Unit labels need each
+  record's own build folder; claude-main/v52 has been rebuilt since v52a, so its unit labels do not map (infinite-bus
+  VREFO swapped) and the unit rows of the v52a column are not trusted.
+  Commands: python sld2/slow_state.py --t 12.5,20,30,40,50,60,66.9 <v68kb1> <prm68b1> <sld68eb1>;
+  python sld2/rec_compare.py <v52a> <src52Aa> --first --system.
+Signed: claude-sld.
