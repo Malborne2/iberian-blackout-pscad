@@ -1,0 +1,6 @@
+[a] VERIFY PASS | build: 197 messages; errors 0 | data flow: section differs: 0   inputs (origin, age) differ: 0 | dta identical: {'Main.dta': False, 'RES_Plant.dta': True, 'SyncUnit.dta': True, 'PumpUnit.dta': True, 'DS.dta': True} OK
+[b1] VERIFY PASS | build: 197 messages; errors 0 | data flow: section differs: 0   inputs (origin, age) differ: 0 | dta identical: {'Main.dta': False, 'RES_Plant.dta': True, 'SyncUnit.dta': True, 'PumpUnit.dta': True, 'DS.dta': True} OK
+[b2] VERIFY PASS | build: 197 messages; errors 0 | data flow: section differs: 0   inputs (origin, age) differ: 0 | dta identical: {'Main.dta': False, 'RES_Plant.dta': True, 'SyncUnit.dta': True, 'PumpUnit.dta': True, 'DS.dta': True} OK
+[c] VERIFY PASS | build: 197 messages; errors 0 | data flow: section differs: 0   inputs (origin, age) differ: 0 | dta identical: {'Main.dta': False, 'RES_Plant.dta': True, 'SyncUnit.dta': True, 'PumpUnit.dta': True, 'DS.dta': True} OK
+STAGES PASS
+EXACT STAGES PASS

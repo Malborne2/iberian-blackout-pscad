@@ -1,0 +1,11 @@
+2026-12-24 16:21:55 [a] gate verify sld_a vs v52A_F: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+2026-12-24 16:21:56 [a] waiting: 7 solvers (0 mine), 27 GB free
+2026-12-24 16:26:57 [a] waiting: 7 solvers (0 mine), 26 GB free
+2026-12-24 16:31:58 [a] waiting: 7 solvers (0 mine), 26 GB free
+2026-12-24 16:36:59 [a] waiting: 7 solvers (0 mine), 26 GB free
+2026-12-24 16:42:00 [a] waiting: 7 solvers (0 mine), 26 GB free
+2026-12-24 16:47:01 [a] waiting: 7 solvers (0 mine), 18 GB free
+2026-12-24 16:52:02 [a] gate: 6 solvers on the machine (0 mine), 18 GB free
+2026-12-24 16:52:02 [a] launched spd_freea: spd_freea --work C:\PSCAD_work\claude-sld\pinfree\sld_a --dur 1.05 --no-health --affinity 12 --priority High --gui-affinity 8-23
+2026-12-24 16:58:36 [a] spd_freea done: run done: 1.05 s simulated (0 -> 1.05 s) in 327 s wall (311.6 s per simulated s)
+2026-12-24 16:58:36 chain done
