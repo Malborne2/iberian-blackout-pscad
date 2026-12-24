@@ -91,10 +91,11 @@
    ],
    "tol": 150,
    "max": 4000,
-   "ready": false,
+   "ready": true,
    "keys": {
     "pat": "patch_hvdc_q.py:--mvar={s}"
-   }
+   },
+   "note": "patch_hvdc_q.py: VSC reactive absorption at the CAT zone bus, from its pre-r 76 max + 2 kV (snapshot-safe, RUNLOG S36 sec 32)"
   },
   {
    "id": "P5B",
@@ -146,10 +147,11 @@
    ],
    "tol": 75,
    "max": 4000,
-   "ready": false,
+   "ready": true,
    "keys": {
     "pat": "patch_hvdc_q.py:--mvar={s}"
-   }
+   },
+   "note": "patch_hvdc_q.py: VSC reactive absorption at the CAT zone bus, from its pre-r 76 max + 2 kV (snapshot-safe, RUNLOG S36 sec 32)"
   },
   {
    "id": "P5A",
@@ -257,7 +259,8 @@
    "ready": false,
    "keys": {
     "pat": "patch_hvdc_q.py:--mvar={s},--delay=1"
-   }
+   },
+   "note": "not buildable from the r 76 snapshot: a delay needs new storage (cold chain)"
   },
   {
    "id": "P1B",

@@ -11,7 +11,8 @@ import numpy as np
 import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
-ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("build"); ap.add_argument("--csv"); ap.add_argument("--every", type=float, default=0.5); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("build"); ap.add_argument("--csv"); ap.add_argument("--every", type=float, default=0.5); ap.add_argument("--hvdc", action="store_true", help="P6a (patch_hvdc_q): HQ / HV1 / HV2 instead of AR / AV1 / AV2"); A = ap.parse_args()
+KR, K1, K2 = ("HQ", "HV1", "HV2") if A.hvdc else ("AR", "AV1", "AV2")
 W = os.environ.get("PSCAD_WORK", r"C:\PSCAD_work\claude-main"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs")
 root = ET.parse(os.path.join(W, A.build, "v2.pscx")).getroot(); sch = [d for d in root.iter("Definition") if d.get("name") == "Main"][0].find("schematic")
 pv = lambda u: {q.get("name"): q.get("value") for q in u.iter("param")}
@@ -19,8 +20,8 @@ B = []
 for u in sch.findall("User"):
     if u.get("defn") != "v2:varrlc0": continue
     q = pv(u)
-    if float(q.get("AR", "0") or 0) > 0: B.append((re.sub(r"^LLoad_", "", q["L"]), q["CV"][3:], float(q["AR"]), float(q["AV1"]), float(q["AV2"])))
-if not B: sys.exit("no automatic reactors (AR > 0) in this build")
+    if float(q.get(KR, "0") or 0) > 0: B.append((re.sub(r"^LLoad_", "", q["L"]), q["CV"][3:], float(q[KR]), float(q[K1]), float(q[K2])))
+if not B: sys.exit(f"no {KR} > 0 in this build")
 t, c = load(os.path.join(RUNS, A.run), "v2"); r = t - 12; n = max(1, int(0.04 / (t[1] - t[0])))
 Q = {}
 for b, m, ar, v1, v2 in B:

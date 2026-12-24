@@ -2071,7 +2071,10 @@
     "varrlc0.CR",
     "varrlc0.CS",
     "varrlc0.CV",
-    "varrlc0.CX"
+    "varrlc0.CX",
+    "varrlc0.HQ",
+    "varrlc0.HV1",
+    "varrlc0.HV2"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
   }

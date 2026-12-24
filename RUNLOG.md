@@ -23147,3 +23147,12 @@ already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RU
   Set slots 6 / machine_slots 8 (Part II 6, SLD + dip 2). Stops tonight, all intended: the driver ends collapsed runs after r 85 (A0, B0, P5B
   1.09 / 1.10); run_guard stopped Granada deviations (my sweeps, M4 B2, SLD prm68b / pinSb). Known gap: run_guard twice did not see a run
   (v69m4gab, sld68e: time read as r -12); to fix.
+
+### 32. P6a HVDC reactive absorption built; slots 6 / 2 (2026-12-25 00:15, agent: claude-main)
+- Owner: "keep working on the dip and part II with 8, 6 for P2 and 2 for dip problems; ... use twin more and only run PSCAD if you are sure"
+  (memory slot-split-twin-first). Campaign slots 6 / machine_slots 8 (sec 31).
+- New patch_hvdc_q.py (P6a): voltage-controlled reactive absorption HQ (the campaign size, Mvar) on the CAT zone load's inductive branch
+  (Santa Llogaia, Girona; the model's HVDC is a P-only voltage-dependent load at CAT), own parameters HQ / HV1 / HV2 and code block after the
+  patch_core block (combinable with P2), snapshot-safe. Dormant: HV1 = VF_CAT's 40 ms max before r 76 in v68gw4b (412.2 kV) + 2 kV, full 4 kV
+  higher (414.2 -> 418.2 kV). snap_gate list, chain v68lim allow, part2_runs P6aB / P6aA ready; P6aBd1 (delay) not buildable from the snapshot.
+  auto_shunt_mvar.py --hvdc gives its delivered Mvar from the record.
