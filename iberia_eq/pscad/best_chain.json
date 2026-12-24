@@ -91,51 +91,51 @@
   },
   "v38guT": {
    "allow": [
-    "SyncUnit.Uelq",
-    "SyncUnit.Kuel"
+    "SyncUnit.Kuel",
+    "SyncUnit.Uelq"
    ],
    "twin": "uelq.T=-0.8,uelq.660=-0.45"
   },
   "v38guA": {
    "allow": [
-    "SyncUnit.Uelq",
-    "SyncUnit.Kuel"
+    "SyncUnit.Kuel",
+    "SyncUnit.Uelq"
    ],
    "twin": "uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5"
   },
   "v42uguT": {
    "allow": [
-    "L11",
-    "L17",
-    "L_CEW",
-    "L_CEWB",
-    "L_FRBA",
     "B_FR",
     "B_FR_B",
     "CEW",
     "FR_B_S",
     "FR_S",
-    "new:breaker3",
+    "L11",
+    "L17",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "SyncUnit.Kuel",
     "SyncUnit.Uelq",
-    "SyncUnit.Kuel"
+    "new:breaker3"
    ],
    "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,uelq.T=-0.8,uelq.660=-0.45"
   },
   "v42uguA": {
    "allow": [
-    "L11",
-    "L17",
-    "L_CEW",
-    "L_CEWB",
-    "L_FRBA",
     "B_FR",
     "B_FR_B",
     "CEW",
     "FR_B_S",
     "FR_S",
-    "new:breaker3",
+    "L11",
+    "L17",
+    "L_CEW",
+    "L_CEWB",
+    "L_FRBA",
+    "SyncUnit.Kuel",
     "SyncUnit.Uelq",
-    "SyncUnit.Kuel"
+    "new:breaker3"
    ],
    "twin": "catfr=1.15,lx.FR-N=0.29,frsplit=4,frl=50,uelq.A=-0.8,uelq.660=-0.45,kuel.A=0.5"
   },
@@ -144,13 +144,13 @@
     "RES_Plant.Dr1",
     "RES_Plant.Dr2",
     "RES_Plant.Dr3",
+    "RES_Plant.Tforce",
+    "SyncUnit.Kuel",
+    "SyncUnit.Uelq",
     "datalabel.Name",
     "new:datalabel",
     "new:import",
-    "new:ratelimit",
-    "SyncUnit.Uelq",
-    "SyncUnit.Kuel",
-    "RES_Plant.Tforce"
+    "new:ratelimit"
    ],
    "twin": "",
    "_note": "sec 161: v38 network + graded RES stages (patch_gradestage); Dr1-3 / UEL set at stage C. Twin keys empty: identical to the best run until Dr is set (bench = best); named relays emergent where approach B trips within 0.1 s of the report (Tforce freed), forced fallback otherwise (sec 161)"
@@ -449,13 +449,13 @@
     "M_ES",
     "M_PT",
     "datalabel.Name",
-    "new:datalabel",
-    "new:import",
     "new:compare",
+    "new:const",
+    "new:datalabel",
+    "new:gain",
+    "new:import",
     "new:integral",
     "new:mult",
-    "new:gain",
-    "new:const",
     "new:sumjct"
    ],
    "twin": "captrip=1.0,capv=1.16"
@@ -463,9 +463,9 @@
   "v48": {
    "_note": "sec 190 (owner): v38 + embedded-unit over-frequency turbine trip (build_rt --emb-of 50.2:0.15, patch_embof, [FR] Table 3-4); fixes the E3-CAT runaway (sec 189)",
    "allow": [
+    "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Wof",
-    "SyncUnit.Ptrip",
     "datalabel.Name",
     "new:compare",
     "new:datalabel",
@@ -480,21 +480,21 @@
   "v38cs": {
    "_note": "sec 194: transformer-core saturation on the load buses (patch_core.py); stage C from the v38g0300b r 76 snapshot",
    "allow": [
-    "varrlc0.CS",
+    "varrlc0.CF",
     "varrlc0.CK",
-    "varrlc0.CX",
     "varrlc0.CR",
+    "varrlc0.CS",
     "varrlc0.CV",
-    "varrlc0.CF"
+    "varrlc0.CX"
    ],
    "twin": "tsat=95,tspt=40.7,tsk=1.17,tsx=0.2"
   },
   "v48cs": {
    "_note": "sec 194: v48 (embedded OF trip) + transformer cores, stage C from the v48kgb r 76 snapshot",
    "allow": [
+    "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Wof",
-    "SyncUnit.Ptrip",
     "datalabel.Name",
     "new:compare",
     "new:datalabel",
@@ -503,22 +503,25 @@
     "new:import",
     "new:integral",
     "new:sumjct",
-    "varrlc0.CS",
+    "varrlc0.CF",
     "varrlc0.CK",
-    "varrlc0.CX",
     "varrlc0.CR",
+    "varrlc0.CS",
     "varrlc0.CV",
-    "varrlc0.CF"
+    "varrlc0.CX"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2"
   },
   "v48dp": {
    "_note": "sec 197: v48cs + report-timed Table 3-1 losses r 77.5-80 instead of the zone stage-3 burst; nuclear trips at report times",
    "allow": [
-    "SyncUnit.Tof",
-    "SyncUnit.Wof",
+    "RES_Plant.Tt2",
     "SyncUnit.Ptrip",
+    "SyncUnit.Tof",
+    "SyncUnit.Ttrip",
+    "SyncUnit.Wof",
     "datalabel.Name",
+    "gain.G",
     "new:compare",
     "new:datalabel",
     "new:delay",
@@ -526,16 +529,12 @@
     "new:import",
     "new:integral",
     "new:sumjct",
-    "varrlc0.CS",
-    "varrlc0.CK",
-    "varrlc0.CX",
-    "varrlc0.CR",
-    "varrlc0.CV",
     "varrlc0.CF",
-    "gain.G",
-    "RES_Plant.Tt2",
-    "SyncUnit.Ttrip",
-    "SyncUnit.Ptrip"
+    "varrlc0.CK",
+    "varrlc0.CR",
+    "varrlc0.CS",
+    "varrlc0.CV",
+    "varrlc0.CX"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2"
   },
@@ -589,9 +588,11 @@
   "v48em": {
    "_note": "sec 198: v48cs with the 10 named relays emergent (threshold + delay from relay_emergent.py, no Tforce backstop)",
    "allow": [
+    "RES_Plant.Tforce",
+    "RES_Plant.Tt1",
+    "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Wof",
-    "SyncUnit.Ptrip",
     "datalabel.Name",
     "new:compare",
     "new:datalabel",
@@ -600,14 +601,12 @@
     "new:import",
     "new:integral",
     "new:sumjct",
-    "varrlc0.CS",
-    "varrlc0.CK",
-    "varrlc0.CX",
-    "varrlc0.CR",
-    "varrlc0.CV",
     "varrlc0.CF",
-    "RES_Plant.Tt1",
-    "RES_Plant.Tforce"
+    "varrlc0.CK",
+    "varrlc0.CR",
+    "varrlc0.CS",
+    "varrlc0.CV",
+    "varrlc0.CX"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2"
   },
@@ -1479,14 +1478,14 @@
     "removed:compare",
     "removed:div",
     "removed:hardlimit",
+    "upramp.Y2",
     "varrlc.C",
     "varrlc0.CF",
     "varrlc0.CK",
     "varrlc0.CR",
     "varrlc0.CS",
     "varrlc0.CV",
-    "varrlc0.CX",
-    "upramp.Y2"
+    "varrlc0.CX"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
   },
@@ -2006,6 +2005,71 @@
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18",
    "_note_ce": "S35 sec 27: CE equivalent levers (CEW damping PSSK, fitted; CEW/CEE inertia split with CE total KE kept) for the r 0 CE fix"
+  },
+  "v68lim": {
+   "_note": "Part II limit campaign (part2_campaign.py): v68 levers plus compare.X (HVDC block and PT DG step parked, as v58m); add the parameters a new measure patch changes here",
+   "allow": [
+    "RES_Plant.Share1",
+    "RES_Plant.Share2",
+    "RES_Plant.Share3",
+    "RES_Plant.Tforce",
+    "RES_Plant.Trel",
+    "RES_Plant.Tt1",
+    "RES_Plant.Tt2",
+    "RES_Plant.Tt3",
+    "RES_Plant.Vt1",
+    "SyncUnit.H",
+    "SyncUnit.Kgov",
+    "SyncUnit.PSSK",
+    "SyncUnit.PSSTw",
+    "SyncUnit.Ptrip",
+    "SyncUnit.Tof",
+    "SyncUnit.Ttrip",
+    "SyncUnit.Wof",
+    "breaker3.NAME",
+    "cmphys.HY",
+    "cmphys.NS",
+    "cmphys.SB",
+    "cmphys.TD",
+    "cmphys.TM",
+    "compare.X",
+    "const.Value",
+    "datalabel.Name",
+    "divcab.BL",
+    "divcab.W",
+    "gain.G",
+    "hlimpss.KM",
+    "hlimpss.KP",
+    "hlimpss.LM",
+    "new:breaker3",
+    "new:cmphys",
+    "new:compare",
+    "new:datalabel",
+    "new:delay",
+    "new:divcab",
+    "new:export",
+    "new:gain",
+    "new:hlimpss",
+    "new:import",
+    "new:integral",
+    "new:sumjct",
+    "pi_section.Lp1",
+    "pi_section.Lz1",
+    "pi_section.Rp1",
+    "pi_section.Rz1",
+    "removed:compare",
+    "removed:div",
+    "removed:hardlimit",
+    "upramp.Y2",
+    "varrlc.C",
+    "varrlc0.CF",
+    "varrlc0.CK",
+    "varrlc0.CR",
+    "varrlc0.CS",
+    "varrlc0.CV",
+    "varrlc0.CX"
+   ],
+   "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
   }
  },
  "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",

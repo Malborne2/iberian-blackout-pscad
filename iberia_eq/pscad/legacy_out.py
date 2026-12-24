@@ -21,6 +21,8 @@ RECORDS = os.path.join(REPO, "data", "records")
 def load(folder, case):
     if os.environ.get("PSCAD_RECORDS_ONLY") or not os.path.exists(os.path.join(folder, f"{case}.infx")):   # sec 124: exported record
         npz = os.path.join(RECORDS, os.path.basename(os.path.normpath(folder)) + ".npz")
+        own = os.path.join(folder, f"{case}.npz")                     # Part II campaign: full record kept in the run folder, raw .out deleted
+        if os.path.exists(own) and not os.environ.get("PSCAD_RECORDS_ONLY"): npz = own
         if os.path.exists(npz):
             d = np.load(npz, allow_pickle=False)
             D = d["data"]; return d["t"].astype(float), {n: D[k].astype(float) for k, n in enumerate(d["names"])}   # S36: unpack the array once (was once per channel)

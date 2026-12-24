@@ -23,6 +23,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add
 ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True); ap.add_argument("--set", action="append", default=[])
 ap.add_argument("--through", action="store_true"); ap.add_argument("--snapbase", help="sec 112: variant whose c1 snapshot --from c2 uses")
 ap.add_argument("--allow-extra", default="", help="sec 142: extra verify_case --allow entries (components a PATCH set changes)")
+ap.add_argument("--dur-c", default="96.5", help="end time t [s] of a stage-C run (default 96.5 = r 84.5; Part II campaign: 112 = r 100)")
 ap.add_argument("--live", action="append", default=[], help="sec 84: live compare/gain values via set_live.py, e.g. 'cmp:120=150' or 'gain:-0.03=-0.05'"); A = ap.parse_args()
 for _e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_WORK"):            # sec 142 (owner, strict): no defaults -> no stray folders
     if not os.environ.get(_e): sys.exit(f"stage_variant: environment {_e} not set: stopped")
@@ -40,7 +41,7 @@ def run(tag, args):
         if "outputs copied" in txt and "RUN FAILED" not in txt: log(f"{tag} done"); return
         if "stage 'launch'" not in txt: break
     log(f"{tag} failed (see {out}): {A.name} stopped"); sys.exit(1)
-SNAP = {"b1": (f"{A.base}a", "67.05", "67.0", f"{A.name}b1"), "b2": (f"{A.base}b1", "88.05", "88.0", f"{A.name}b"), "c": (f"{A.base}b", "96.5", None, f"{A.name}c"),
+SNAP = {"b1": (f"{A.base}a", "67.05", "67.0", f"{A.name}b1"), "b2": (f"{A.base}b1", "88.05", "88.0", f"{A.name}b"), "c": (f"{A.base}b", A.dur_c, None, f"{A.name}c"),
         "c1": (f"{A.base}b", "92.05", "92.0", f"{A.name}c1"), "c2": (f"{A.snapbase or A.base}c1", "94.5", None, f"{A.name}c2")}
 src = os.path.join(RUNS, SNAP[A.frm][0], f"{SNAP[A.frm][0]}.snp")
 if not os.path.exists(src): sys.exit(f"no snapshot {src}")

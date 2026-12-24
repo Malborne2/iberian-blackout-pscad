@@ -1,0 +1,341 @@
+r"""Part II limit campaign: keeps the Part II PSCAD slots full without an agent (README.md).
+
+usage: python iberia_eq/pscad/mitigation/part2/part2_campaign.py [--once] [--dry] [--status]
+       --once: one cycle; --dry: show what would start, write nothing; --status: print STATUS.md and exit
+Every cycle (20 s): finished runs are scored, exported and their raw output deleted; runs that have already collapsed are
+stopped; the next runs are chosen from part2_runs.json and handed to the one persistent queue runner (one p2_<run>.txt per run in
+its watch folder). It never starts PSCAD itself. It stops and deletes only runs whose name starts with the campaign prefix.
+
+Search per measure and base: the listed sizes first, then the gap between the largest size that fails and the smallest that
+prevents the collapse is halved until it is <= tol. If no size prevents it, sizes go up to max.
+Outcome at the end time: prevented (tie to France closed, |f - 50| <= 0.5 Hz, no trip in the last 8 s, f and Carmona voltage
+flat), collapsed (f < 47.5 Hz or the tie open), unsettled (neither; counted as not prevented and shown).
+Files here: state.json, STATUS.md, results.csv, events.log (only lines with WAKE need an agent; part2_wait.sh waits for them).
+"""
+import argparse, csv, glob, json, os, re, shutil, subprocess, sys, time
+import xml.etree.ElementTree as ET
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(TOOLS))
+sys.path.insert(0, TOOLS)
+COLLAPSE_HZ, STOP_HZ = 47.5, 47.0
+HOLD_WAKE_S, MAX_TRIES = 1800, 3
+PERMANENT = r"snap_gate refuses|spec leaves out|REFUSED|FAIL |verify_case.*failed|patch .* failed|set .* failed|ref_check.* failed|No such file|KeyError|SyntaxError|unrecognized arguments"
+RESOURCE = r"GB free on C:|No space left|MemoryError|paging file"
+LICENCE = r"licen[cs]e|certificate"
+
+
+def read(p):
+    try: return open(p, encoding="utf-8", errors="replace").read()
+    except OSError: return ""
+
+
+def write(p, s):
+    """Atomic: a reader never sees half a file."""
+    tmp = p + ".tmp"; open(tmp, "w", encoding="utf-8", newline="\n").write(s)
+    for _ in range(20):
+        try: os.replace(tmp, p); return
+        except PermissionError: time.sleep(0.25)
+    raise PermissionError(p)
+
+
+def ps(cmd):
+    return subprocess.run(["powershell", "-NoProfile", "-Command", cmd], capture_output=True, text=True).stdout
+
+
+class Machine:
+    """Everything that touches the machine; the test replaces it."""
+    def __init__(s, cfg):
+        need = [e for e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_QUEUE") if not os.environ.get(e)]
+        if need: sys.exit(f"part2_campaign: set {', '.join(need)} (start it with part2_start.sh)")
+        s.root, s.runs, s.queue = (os.environ[e] for e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_QUEUE"))
+        s.qhome = os.path.dirname(os.path.abspath(s.queue)); s.cfg = cfg; s.low = {}
+    now = staticmethod(time.time)
+    def free(s):
+        o = ps("$o=Get-CimInstance Win32_OperatingSystem; \"$($o.FreePhysicalMemory) $($o.FreeVirtualMemory)\"").split()
+        ram, com = (float(x) / 1048576 for x in o) if len(o) == 2 else (99.0, 99.0)
+        return {"disk": shutil.disk_usage(s.root).free / 1e9, "ram": ram, "commit": com}
+    def solvers(s):
+        return subprocess.run(["tasklist", "/FI", "IMAGENAME eq v2.exe"], capture_output=True, text=True).stdout.count("v2.exe")
+    def daemons(s):
+        out = ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | % { $_.CommandLine }")
+        return [d for d in ("queue_runner.py", "run_guard.py", "affinity_guard.py") if d not in out]
+    def start_daemons(s):
+        c = os.environ.get("PART2_DAEMONS")
+        if c: subprocess.run(["C:/Program Files/Git/bin/bash.exe", c], capture_output=True, timeout=120)
+    def submit(s, active):
+        """One jobs file per run, so a failed run can be withdrawn at once (the runner drops a waiting job whose file is gone)."""
+        want = {f"p2_{r['jid']}.txt": r["line"] for r in active}
+        for f in glob.glob(os.path.join(s.queue, "p2_*.txt")):
+            if os.path.basename(f) not in want: os.remove(f)
+        for f, ln in want.items():
+            if not os.path.exists(os.path.join(s.queue, f)): write(os.path.join(s.queue, f), "# part2_campaign.py\n" + ln + "\n")
+    def ended(s, jid):
+        """None while the job waits or runs, else its exit code. A failed job counts as ended at once: the campaign decides about retries."""
+        for ln in read(os.path.join(s.qhome, f"p2_{jid}.log")).splitlines():
+            m = re.match(r"\S+ +(end|skip|drop) +(\S+?):?(?: |$)(?:exit (-?\d+|\?))?", ln)
+            if m and m.group(2) == jid: return int(m.group(3)) if m.group(1) == "end" and m.group(3) not in (None, "?") else -1
+    def records_gb(s):
+        return sum(os.path.getsize(f) for f in glob.glob(os.path.join(s.runs, s.cfg["prefix"] + "*", "v2.npz"))) / 1e9
+    def why(s, r):
+        return "\n".join(read(p)[-6000:] for p in (os.path.join(s.qhome, f"q_p2_{r['jid']}_{r['jid']}.log"), os.path.join(TOOLS, f"build_{r['name']}.log"),
+                                                     os.path.join(TOOLS, f"run_v2_{r['name']}c.out"), os.path.join(s.runs, r["name"] + "c", "run.log")))
+    def folder(s, r):
+        for d in (os.path.join(s.runs, r["name"] + "c"), os.path.join(s.root, r["name"], "v2.gf81_x86")):
+            if glob.glob(os.path.join(d, "v2_*.out")) and os.path.exists(os.path.join(d, "v2.infx")): return d
+    def live(s, r):
+        """(report time, median Iberian frequency, tie open) from the last complete row of the files that hold them."""
+        d = os.path.join(s.root, r["name"], "v2.gf81_x86"); ix = os.path.join(d, "v2.infx")
+        try:
+            if r["name"] not in s.low:
+                k, want = 0, {}
+                for a in ET.parse(ix).getroot().iter("Analog"):
+                    n = re.sub(r"^Main\(0\)[:\\]", "", a.get("name"))
+                    if re.match(r"SyncUnit\(\d+\):Wspd$", n) or n == "BRKFR": want.setdefault(k // 10 + 1, []).append((n, k % 10 + 1))
+                    k += int(a.get("dim", "1"))
+                s.low[r["name"]] = want
+            W, tt, tie = [], [], 0.0
+            for f, cols in s.low[r["name"]].items():
+                with open(os.path.join(d, f"v2_{f:02d}.out"), "rb") as fh:
+                    fh.seek(0, 2); fh.seek(max(0, fh.tell() - 4096)); row = [float(x) for x in fh.read().split(b"\n")[-2].split()]
+                tt.append(row[0])
+                for n, c in cols:
+                    if n == "BRKFR": tie = row[c]
+                    else: W.append(row[c] / (2 * np.pi))
+            return min(tt) - 12, float(np.median(W)), tie > 0.5
+        except (OSError, IndexError, ValueError, ET.ParseError): return None
+    def stop(s, r):
+        """Stop one campaign run: its make_stagec / stage_variant / run_v2 process tree, by PID."""
+        tag = r["name"]
+        if not tag.startswith(s.cfg["prefix"]): return
+        for ln in ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | % { \"$($_.ProcessId)`t$($_.CommandLine)\" }").splitlines():
+            pid, _, cl = ln.partition("\t")
+            if re.search(r"(make_stagec|stage_variant|run_v2)\.py", cl) and re.search(rf"\s{re.escape(tag)}c?(\s|$)", cl):
+                subprocess.run(["taskkill", "/T", "/F", "/PID", pid], capture_output=True)
+    def score(s, r):
+        d = s.folder(r)
+        return score_folder(d, s.cfg["t_end"], os.path.join(s.runs, r["name"] + "c", "v2.npz")) if d else None
+    def clean(s, r, raw=True, keep=True):
+        """Free the disk after one campaign run. keep: the record (every channel, 1 ms), run.log and the build files that the figure
+        scripts read stay where they always are; without keep (before a retry) everything of the run goes."""
+        n = r["name"]
+        if not n.startswith(s.cfg["prefix"]) or not re.fullmatch(r"\w+", n): return
+        rd, wd = os.path.join(s.runs, n + "c"), os.path.join(s.root, n)
+        if not keep: shutil.rmtree(rd, ignore_errors=True); shutil.rmtree(wd, ignore_errors=True)
+        else:
+            if not os.path.exists(os.path.join(rd, "v2.npz")): return
+            for top, _, fs in [x for d in ([rd] if raw else []) + [wd] for x in os.walk(d)]:
+                for f in fs:
+                    if f in ("v2.npz", "run.log", "v2.pscx", "v2.map", "replay_settings.txt") or f.endswith(".f"): continue
+                    try: os.remove(os.path.join(top, f))
+                    except OSError: pass
+        for f in glob.glob(os.path.join(s.qhome, f"*p2_{r['jid']}*.log*")):
+            try: os.remove(f)
+            except OSError: pass
+
+
+def score_folder(folder, t_end, record=None):
+    """Outcome and key numbers of one finished (or stopped) stage-C run; optionally writes its full record."""
+    from legacy_out import load
+    from pmu import pmu
+    t, c = load(folder, "v2")
+    if len(t) < 100: return None
+    r = t - 12.0; g = np.arange(r[0], r[-1], 0.005)
+    F = np.median([c[k] / (2 * np.pi) for k in c if re.match(r"SyncUnit\(\d+\):Wspd$", k)], axis=0)
+    bus = [k[2:-3] for k in c if re.match(r"V_\w+\[1\]$", k)]; V = {}
+    for b in bus:
+        try: p = pmu(t, *(c[f"V_{b}[{k}]"] for k in (1, 2, 3)), cycles=3); V[b] = np.interp(g, p["t"] - 12, p["V"])
+        except Exception: pass
+    first = lambda n: float(r[np.flatnonzero(c[n] > 0.5)[0]]) if n in c and (c[n] > 0.5).any() else None
+    trips = {n[2:]: first(n) for n in c if re.match(r"T_[RA]\d", n)}; trips = {k: round(v, 3) for k, v in trips.items() if v is not None and v > 76.01}
+    sep, end = first("BRKFR"), float(r[-1]); f = np.interp(g, r, F); last = g > end - 5; car = V.get("CAR")
+    sl = lambda y: float(np.polyfit(g[last][:-20], y[last][:-20], 1)[0])
+    out = {"r_end": round(end, 2), "f_min": round(float(f.min()), 3), "f_end": round(float(f[last].mean()), 3), "f_slope": round(sl(f), 4), "sep": sep and round(sep, 3),
+           "n_trips": len(trips), "trips": trips, "vcar_max": car is not None and round(float(car[20:-20].max()), 1), "vcar_end": car is not None and round(float(car[last][:-20].mean()), 1),
+           "vcar_slope": car is not None and round(sl(car), 3)}
+    if sep or f.min() < COLLAPSE_HZ: out["outcome"] = "collapsed"
+    elif end < t_end - 12.0 - 0.3: out["outcome"] = "incomplete"
+    else:
+        calm = abs(out["f_end"] - 50) <= 0.5 and abs(out["f_slope"]) <= 0.02 and abs(out["vcar_slope"] or 0) <= 0.3 and not any(x > end - 8 for x in trips.values())
+        out["outcome"] = "prevented" if calm else "unsettled"
+    if record:                                                   # every channel at the recorded step, same format as export_records.py
+        os.makedirs(os.path.dirname(record), exist_ok=True); names = list(c); D = np.array([c[k] for k in names], dtype=np.float32)
+        np.savez_compressed(record, t=t, names=np.array(names), data=D)
+        with np.load(record) as z: assert np.array_equal(z["data"], D, equal_nan=True) and len(z["t"]) == len(t)     # reads back before anything is deleted
+    return out
+
+
+class Campaign:
+    def __init__(s, cfg, m, home=HERE, dry=False):
+        s.cfg, s.m, s.home, s.dry = cfg, m, home, dry
+        st = read(os.path.join(home, "state.json")); s.S = json.loads(st) if st else {"runs": {}, "parked": {}, "told": {}, "seq": 0, "hold": None}
+    # ---- small helpers
+    def event(s, m, wake=False, key=None):
+        """key: said once until told[key] is cleared."""
+        if key:
+            if s.S["told"].get(key): return
+            s.S["told"][key] = 1
+        ln = time.strftime("%m-%d %H:%M ", time.localtime(s.m.now())) + ("WAKE " if wake else "info ") + m
+        print(ln, flush=True)
+        if not s.dry: open(os.path.join(s.home, "events.log"), "a", encoding="utf-8").write(ln + "\n")
+    def runs(s, sid): return [r for r in s.S["runs"].values() if r["sid"] == sid]
+    def active(s): return [r for r in s.S["runs"].values() if r["state"] == "active"]
+    def result(s, sid):
+        """size -> outcome of the finished runs of a search."""
+        return {r["size"]: r["res"]["outcome"] for r in s.runs(sid) if r["state"] == "done"}
+    def bracket(s, q):
+        R = s.result(q["id"]); ok = sorted(k for k, v in R.items() if v == "prevented"); bad = sorted(k for k, v in R.items() if v != "prevented")
+        hi = ok[0] if ok else None; lo = max([k for k in bad if hi is None or k < hi], default=None)
+        return lo, hi, bool(ok and bad and bad[-1] > ok[0])
+    def ready(s, q): return bool(q.get("ready")) and q["id"] not in s.S["parked"] and not ("cmd" in q and "TO BE SET" in q["cmd"])
+    def sizes(s, q):
+        if "rel" not in q: return q["sizes"]
+        p = next((x for x in s.cfg["searches"] if x["id"] == q["rel"]), None); hi = s.bracket(p)[1] if p and s.finished(p) else None
+        if hi is None: return []
+        return sorted({min(round(hi * f / 50) * 50 if hi > 100 else round(hi * f, 4), q["max"]) for f in q["factors"]})
+    def limit_open(s, q):
+        """Next sizes that narrow the limit: [first choice, then spares used only to fill a slot that would idle]."""
+        if q.get("baseline"): return []
+        lo, hi, _ = s.bracket(q); tol = q["tol"]
+        if hi is None:
+            top = max(s.result(q["id"]), default=0)
+            return [round(min(top * 1.5 if top > 2 else (top + q["max"]) / 2 if q["max"] - top > 2 * tol else q["max"], q["max"]), 6)] if top < q["max"] - 1e-9 else []
+        if lo is None:                                           # even the smallest size prevents it: go down towards the no-measure value
+            z = q.get("zero", 1.0775 if q.get("unit") == "pu" else 0.0); lo = z
+        if hi - lo <= tol * 1.0001: return []
+        return [round(lo + (hi - lo) * x, 6) for x in ((0.5, 0.25, 0.75) if hi - lo > 2 * tol else (0.5,))]
+    def finished(s, q):
+        S_ = s.sizes(q); R = s.result(q["id"]); bad = {r["size"] for r in s.runs(q["id"]) if r["state"] == "failed"}
+        return bool(S_) and all(x in R or x in bad for x in S_) and not any(r["state"] == "active" for r in s.runs(q["id"])) and not [x for x in s.limit_open(q)[:1] if x not in bad]
+    def candidates(s):
+        """(search, size, attempt) in the order they should start; spares last."""
+        main, spare = [], []
+        for q in s.cfg["searches"]:
+            if not s.ready(q): continue
+            b0 = s.result(q["base"] + "0")
+            if not q.get("baseline") and "prevented" in b0.values(): continue       # base does not collapse: no limit to find
+            mine = {r["size"]: r for r in s.runs(q["id"])}; S_ = s.sizes(q); lo, hi, _ = s.bracket(q)
+            for x in S_:
+                if x in mine and mine[x]["state"] != "retry": continue
+                if x not in mine and hi is not None and x > hi and lo is not None: continue     # above a proven limit: adds nothing
+                main.append((q, x))
+            for x, r in mine.items():
+                if r["state"] == "retry" and x not in S_: main.append((q, x))
+            if S_ and not any(r["state"] in ("active", "retry") for r in mine.values()) and all(x in mine or (hi is not None and x > hi) for x in S_):
+                nx = [x for x in s.limit_open(q) if x not in mine]
+                main += [(q, x) for x in nx[:1]]; spare += [(q, x) for x in nx[1:]]
+        return main + spare, len(main)
+    # ---- cycle
+    def spec_line(s, q, size, name):
+        b = s.cfg["best"]; ln = next((l for l in read(os.path.join(TOOLS, b["spec"])).splitlines() if l.split("|")[0].strip() == b["line"]), None)
+        if not ln: raise ValueError(f"{b['line']} not in {b['spec']}")
+        P = dict(x.split("=", 1) for x in ln.split("|", 1)[1].split())
+        for src in (s.cfg["overrides"], s.cfg["bases"][q["base"]]["keys"], q.get("keys", {})):
+            for k, v in src.items():
+                if v is None: P.pop(k, None); continue
+                v = str(v).replace("{s}", f"{size:g}")
+                if k.endswith("+"):                              # 'rvt+': replace single entries of a list key, keep the rest
+                    k = k[:-1]; D = dict(x.split(":", 1) for x in P.get(k, "").split(",") if x); D.update(x.split(":", 1) for x in v.split(",")); v = ",".join(f"{a}:{c}" for a, c in D.items())
+                P[k] = v
+        return f"{name} | " + " ".join(f"{k}={v}" for k, v in P.items())
+    def launch(s, q, size):
+        key = f"{q['id']}@{size:g}"; old = s.S["runs"].get(key); n = old["tries"] + 1 if old else 1
+        name = f"{s.cfg['prefix']}{q['id']}_" + f"{size:g}".replace(".", "p").replace("-", "m"); jid = f"{name}_{n}"
+        r = {"sid": q["id"], "size": size, "name": name, "jid": jid, "tries": n, "state": "active", "t0": s.m.now()}
+        if old: s.m.clean(r, keep=False)                                     # a retry starts from a fresh copy of the base case
+        b, u = s.cfg["best"], lambda p: p.replace("\\", "/")
+        if "cmd" in q: cmd = q["cmd"].replace("{name}", name).replace("{s}", f"{size:g}")
+        else:
+            sp = os.path.join(s.home, "specs", name + ".txt"); os.makedirs(os.path.dirname(sp), exist_ok=True); write(sp, s.spec_line(q, size, name) + "\n")
+            cmd = (f"python {u(TOOLS)}/make_stagec.py --base {b['base']} --pre-from {b['pre_from']} --cpus {{cpu}} --spec {u(sp)} --only {name} --dur-c {s.cfg['t_end']:g}")
+        r["line"] = f"{jid} | 1 | - | cd {u(REPO)} && {cmd}"; s.S["runs"][key] = r; s.event(f"start {q['id']} size {size:g} {q.get('unit', '')} (try {n})")
+    def finish(s, r, rc):
+        q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); r["t1"] = s.m.now()
+        try: res = s.m.score(r) if rc == 0 or r.get("stopped") else None
+        except Exception as e: res = None; r["err"] = f"scoring: {type(e).__name__} {e}"
+        if res and res["outcome"] != "incomplete":
+            r.update(state="done", res=res); s.m.clean(r, raw=not q.get("keep_raw")); s.S["fails"] = 0
+            s.event(f"{r['sid']} size {r['size']:g}: {res['outcome']} (f end {res['f_end']}, separation {res['sep']}, {res['n_trips']} trips, {(r['t1'] - r['t0']) / 3600:.1f} h)")
+            if q.get("baseline") and res["outcome"] == "prevented": s.event(f"base {q['base']} does not collapse without a measure: its searches are paused, check the base", True)
+            return
+        txt = s.m.why(r); s.S["fails"] = s.S.get("fails", 0) + 1
+        kind = "resource" if re.search(RESOURCE, txt) else "build" if re.search(PERMANENT, txt) else "licence" if re.search(LICENCE, txt, re.I) and re.search(r"RUN FAILED|not acquired|expired", txt) else "run"
+        r["err"] = r.get("err") or kind; tail = next((l.strip() for l in reversed(txt.splitlines()) if re.search(r"RUN FAILED|refus|fail|Error", l, re.I)), "no message")[:200]
+        if kind == "build":
+            r["state"] = "failed"; s.S["parked"][r["sid"]] = tail; s.event(f"{r['sid']} parked: its case does not build or verify; the other measures go on. {tail}", True)
+        elif kind in ("resource", "licence") or s.S["fails"] >= 4:          # not this run's fault: try again after a pause, no try used up
+            r["state"] = "retry"; r["tries"] -= kind != "run"; s.S["pause"] = s.m.now() + 600
+            s.event(f"starts paused 10 min ({kind}): {tail}", s.S["fails"] >= 4, key=f"pause{int(s.m.now() // 7200)}")
+        elif r["tries"] < MAX_TRIES: r["state"] = "retry"; s.event(f"{r['sid']} size {r['size']:g} failed, tried again: {tail}")
+        else:
+            r["state"] = "failed"; s.event(f"{r['sid']} size {r['size']:g} failed {MAX_TRIES} times, left out: {tail}", True)
+            if sum(x["state"] == "failed" for x in s.runs(r["sid"])) >= 2: s.S["parked"][r["sid"]] = tail
+    def cycle(s):
+        now = s.m.now(); cfg = s.cfg
+        for r in s.active():
+            rc = s.m.ended(r["jid"])
+            if rc is not None: s.finish(r, rc); continue
+            if now - r.get("seen", 0) >= 120:
+                r["seen"] = now; L = s.m.live(r)
+                if L:
+                    if L[0] > r.get("r", 0) + 0.005: r["moved"] = now
+                    r["r"], r["f"] = round(L[0], 2), round(L[1], 2); r["low"] = r.get("low", 0) + 1 if L[1] < STOP_HZ and L[0] >= 84.5 else 0
+                    if r["low"] >= 2 and not r.get("stopped"): r["stopped"] = True; s.event(f"{r['sid']} size {r['size']:g} collapsed by r {L[0]:.1f}: stopped, slot free"); s.m.stop(r)
+                if r.get("moved") and now - r["moved"] > 2400 and not r.get("stopped"):
+                    r["moved"] = now; s.event(f"{r['sid']} size {r['size']:g} stands still at r {r.get('r')}: stopped, tried again"); s.m.stop(r)
+        if now - s.S.get("dcheck", 0) >= 300:
+            s.S["dcheck"] = now; gone = s.m.daemons(); s.S["gone"] = s.S.get("gone", 0) + 1 if gone else 0
+            if s.S["gone"] == 2: s.m.start_daemons(); s.event(f"restarted: {', '.join(gone)}", True)
+            elif s.S["gone"] > 2 and s.S["gone"] % 12 == 0: s.event(f"still missing: {', '.join(gone)}", True)
+            s.S["rec_gb"] = round(s.m.records_gb(), 2)
+            if s.S["rec_gb"] > cfg["records_cap_gb"]: s.event(f"kept records reach {s.S['rec_gb']} GB (soft budget {cfg['records_cap_gb']} GB; the disk floor is what stops new starts)", key="cap")
+        cand, n_main = s.candidates(); hold = None; started = 0
+        while cand and len(s.active()) < cfg["slots"]:
+            F, n = s.m.free(), len(s.active())
+            fresh = sum(1 for r in s.active() if now - r["t0"] < 300); left = F["disk"] - cfg["disk_per_run_gb"] * n
+            if now < s.S.get("pause", 0): hold = "pause after failures"
+            elif left - cfg["disk_per_run_gb"] < cfg["disk_floor_gb"]: hold = f"disk {F['disk']:.1f} GB free"
+            elif F["commit"] - 1.5 * fresh < cfg["commit_floor_gb"] or F["ram"] < cfg["ram_floor_gb"]: hold = f"memory: {F['ram']:.1f} GB RAM, {F['commit']:.1f} GB commit free"
+            elif s.m.solvers() + sum(1 for r in s.active() if now - r["t0"] < 120) >= cfg["machine_slots"]: hold = "all solver slots of the machine are taken"
+            if hold: break
+            q, x = cand.pop(0); started += 1
+            try: s.launch(q, x)
+            except Exception as e: s.S["parked"][q["id"]] = str(e); s.event(f"{q['id']} parked: {type(e).__name__} {e}", True); cand = [c for c in cand if c[0]["id"] != q["id"]]
+        if hold:
+            s.S["hold"] = s.S["hold"] if s.S.get("hold") else now
+            if now - s.S["hold"] > HOLD_WAKE_S: s.event(f"slots idle for 30 min: {hold}", True, key="hold")
+        else: s.S["hold"] = None; s.S["told"].pop("hold", None)
+        for q in cfg["searches"]:
+            if not q.get("baseline") and q["id"] not in s.S["parked"] and s.ready(q) and s.finished(q):
+                lo, hi, odd = s.bracket(q)
+                s.event(f"{q['id']} limit: " + (f"no size up to {q['max']:g} {q.get('unit', '')} prevents the collapse" if hi is None else f"{hi:g} {q.get('unit', '')} prevents, {'nothing smaller tested fails' if lo is None else f'{lo:g} does not'}")
+                        + (" (NOT MONOTONE: a larger size failed)" if odd else ""), odd, key="lim" + q["id"])
+        todo = max(0, n_main - started) + len(s.active()); nxt = [q["id"] for q in cfg["searches"] if not q.get("ready")]
+        if todo < cfg["slots"] + 3 and nxt: s.event(f"only {todo} runs left before slots idle; build next: {', '.join(nxt[:3])}", True, key="low" + ",".join(nxt))
+        if not s.active() and not cand and not nxt: s.event("campaign finished", True, key="end")
+        if not s.dry: s.save(hold, len(cand))
+    def save(s, hold, waiting):
+        s.m.submit(s.active()); write(os.path.join(s.home, "state.json"), json.dumps(s.S, indent=1))
+        o = [f"# Part II campaign, {time.strftime('%Y-%m-%d %H:%M', time.localtime(s.m.now()))}", "",
+             f"{len(s.active())}/{s.cfg['slots']} slots busy, {waiting} more ready, records {s.S.get('rec_gb', 0)} GB" + (f", HOLD: {hold}" if hold else ""), "", "| search | what | done | running | limit | note |", "|---|---|---|---|---|---|"]
+        for q in s.cfg["searches"]:
+            lo, hi, odd = s.bracket(q); R = s.result(q["id"]); a = [f"{r['size']:g}" + (f" (r {r['r']:.0f})" if r.get("r") else "") for r in s.runs(q["id"]) if r["state"] == "active"]
+            lim = "" if q.get("baseline") else f"{'?' if lo is None else format(lo, 'g')} to {format(hi, 'g')} {q.get('unit', '')}" if hi is not None else (f"> {lo:g}" if lo is not None else "")
+            note = "PARKED: " + s.S["parked"][q["id"]][:80] if q["id"] in s.S["parked"] else "" if q.get("ready") else "to be built"
+            o.append(f"| {q['id']} | {q['what']} | " + " ".join(f"{k:g}:{v[:4]}" for k, v in sorted(R.items())) + f" | {' '.join(a)} | {lim}{' (not monotone)' if odd else ''} | {note} |")
+        write(os.path.join(s.home, "STATUS.md"), "\n".join(o) + "\n")
+        rows = [r for r in s.S["runs"].values() if r["state"] == "done"]; H = ["outcome", "sep", "n_trips", "f_min", "f_end", "f_slope", "vcar_max", "vcar_end", "vcar_slope", "r_end"]
+        write(os.path.join(s.home, "results.csv"), "search,size,run," + ",".join(H) + ",first_trips\n" + "".join(
+            f"{r['sid']},{r['size']:g},{r['name']}c," + ",".join("" if r["res"][h] is None else str(r["res"][h]) for h in H) + ',"' + " ".join(f"{k}@{v:.2f}" for k, v in sorted(r["res"]["trips"].items(), key=lambda kv: kv[1])[:6]) + '"\n' for r in rows))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--once", action="store_true"); ap.add_argument("--dry", action="store_true"); ap.add_argument("--status", action="store_true"); A = ap.parse_args()
+    if A.status: print(read(os.path.join(HERE, "STATUS.md"))); sys.exit()
+    CF = os.path.join(HERE, "part2_runs.json"); cfg = json.load(open(CF, encoding="utf-8")); C = Campaign(cfg, Machine(cfg), dry=A.dry)
+    if A.dry: C.launch = lambda q, x: (C.S["runs"].__setitem__(f"{q['id']}@{x:g}", {"sid": q["id"], "size": x, "state": "active", "t0": 0, "jid": "dry", "name": "dry"}), print("would start", q["id"], x, "\n ", C.spec_line(q, x, "NAME")[:3000] if "cmd" not in q else q["cmd"]))
+    while True:
+        try: C.cfg = C.m.cfg = json.load(open(CF, encoding="utf-8")); C.S["told"].pop("cfg", None)
+        except ValueError as e: C.event(f"part2_runs.json cannot be read, last good version kept: {e}", True, key="cfg")
+        C.cycle()
+        if A.once or A.dry: break
+        time.sleep(20)

@@ -1,0 +1,43 @@
+{
+ "_doc": "Part II limit campaign: what to run, in priority order (list order). Read again every cycle: edits apply at once, no restart. See README.md.",
+ "best": {"base": "v68gw4", "pre_from": "v49", "spec": "stagec_v68gws.txt", "line": "v68gw4S1Y6k3e"},
+ "prefix": "v68lim",
+ "slots": 5, "machine_slots": 7,
+ "t_end": 112.0,
+ "records_cap_gb": 4.0, "disk_floor_gb": 30.0, "disk_per_run_gb": 0.6, "commit_floor_gb": 3.0, "ram_floor_gb": 2.0,
+ "overrides": {"trip": "330/-0.1811@99999", "unlate": "0@80", "unskip": null, "hvb": "99999", "ptdg": "99999"},
+ "bases": {
+  "A": {"_doc": "own relays start the cascade", "keys": {}},
+  "B": {"_doc": "Granada and Badajoz 4a trip at the report times whatever the measure does (Granada is already in the r 76 snapshot)", "keys": {"rforce": "646.67:76.443"}}
+ },
+ "searches": [
+  {"id": "A0", "what": "no measure, base A", "base": "A", "sizes": [0], "keys": {}, "ready": true, "baseline": true, "keep_raw": true},
+  {"id": "B0", "what": "no measure, base B", "base": "B", "sizes": [0], "keys": {}, "ready": true, "baseline": true, "keep_raw": true},
+
+  {"id": "P2B", "what": "automatic reactors, all zones", "unit": "Mvar", "base": "B", "sizes": [1000, 2000, 4000, 8000], "tol": 250, "max": 8000, "ready": false, "keys": {"pat": "patch_auto_shunt.py:--mvar={s}"}},
+  {"id": "P6aB", "what": "HVDC links absorb reactive power", "unit": "Mvar", "base": "B", "sizes": [600, 1200, 2400, 4000], "tol": 150, "max": 4000, "ready": false, "keys": {"pat": "patch_hvdc_q.py:--mvar={s}"}},
+  {"id": "P5B", "what": "all overvoltage thresholds at least this value", "unit": "pu", "base": "B", "sizes": [1.10, 1.12, 1.09, 1.14], "tol": 0.0025, "max": 1.15, "ready": true, "keys": {"vmin": "{s}"}},
+  {"id": "P2A", "what": "automatic reactors, all zones", "unit": "Mvar", "base": "A", "sizes": [250, 500, 1000, 2000], "tol": 100, "max": 8000, "ready": false, "keys": {"pat": "patch_auto_shunt.py:--mvar={s}"}},
+  {"id": "P6aA", "what": "HVDC links absorb reactive power", "unit": "Mvar", "base": "A", "sizes": [150, 300, 600, 1200], "tol": 75, "max": 4000, "ready": false, "keys": {"pat": "patch_hvdc_q.py:--mvar={s}"}},
+  {"id": "P5A", "what": "all overvoltage thresholds at least this value", "unit": "pu", "base": "A", "sizes": [1.10, 1.081, 1.085], "tol": 0.001, "max": 1.15, "ready": true, "keys": {"vmin": "{s}"}},
+  {"id": "P5aA", "what": "threshold of Badajoz 4a only", "unit": "pu", "base": "A", "sizes": [1.10, 1.081], "tol": 0.001, "max": 1.15, "ready": true, "keys": {"rvt+": "646.67:{s}"}},
+  {"id": "P6bB", "what": "HVDC links power reversal", "unit": "MW", "base": "B", "sizes": [1000, 2000, 4000], "tol": 250, "max": 4000, "ready": false, "keys": {"pat": "patch_hvdc_p.py:--mw={s}"}},
+
+  {"id": "P2Bd1", "what": "automatic reactors, 1 s delay", "unit": "Mvar", "base": "B", "rel": "P2B", "factors": [1.0, 1.25, 1.5, 2.0], "tol": 400, "max": 8000, "ready": false, "keys": {"pat": "patch_auto_shunt.py:--mvar={s},--delay=1"}},
+  {"id": "P2Bd2", "what": "automatic reactors, 2 s delay", "unit": "Mvar", "base": "B", "rel": "P2B", "factors": [1.0, 1.5, 2.0], "tol": 400, "max": 8000, "ready": false, "keys": {"pat": "patch_auto_shunt.py:--mvar={s},--delay=2"}},
+  {"id": "P6aBd1", "what": "HVDC reactive power, 1 s delay", "unit": "Mvar", "base": "B", "rel": "P6aB", "factors": [1.0, 1.25, 1.5, 2.0], "tol": 250, "max": 4000, "ready": false, "keys": {"pat": "patch_hvdc_q.py:--mvar={s},--delay=1"}},
+
+  {"id": "P1B", "what": "RES plants in voltage control (share of plants)", "unit": "share", "base": "B", "sizes": [1.0, 0.5, 0.25], "tol": 0.1, "max": 1.0, "ready": false, "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}"},
+  {"id": "P3B", "what": "synchronous units absorb their full requirement", "unit": "share", "base": "B", "sizes": [1.0, 0.5], "tol": 0.1, "max": 1.0, "ready": false, "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}"},
+  {"id": "P4B", "what": "synchronous condensers", "unit": "MVA", "base": "B", "sizes": [2000, 1000, 4000], "tol": 500, "max": 4000, "ready": false, "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}"},
+  {"id": "P7B", "what": "more inertia", "unit": "x", "base": "B", "sizes": [1.2, 1.5], "tol": 0.1, "max": 1.5, "ready": false, "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}"},
+
+  {"id": "P5cB", "what": "ADDED: minimum overvoltage trip delay", "unit": "s", "base": "B", "sizes": [2.0, 1.0, 5.0, 3.0], "tol": 0.25, "max": 5.0, "ready": true, "keys": {"tmin": "{s}"}},
+  {"id": "P2sB", "what": "ADDED: automatic reactors, south only", "unit": "Mvar", "base": "B", "rel": "P2B", "factors": [1.0, 0.75, 1.5], "tol": 400, "max": 8000, "ready": false, "keys": {"pat": "patch_auto_shunt.py:--mvar={s},--zones=south"}},
+  {"id": "C1B", "what": "ADDED: load shedding blocked", "unit": "on", "base": "B", "sizes": [1], "tol": 1, "max": 1, "ready": false, "keys": {"pat": "patch_no_shed.py:--on={s}"}},
+  {"id": "P4bB", "what": "ADDED: STATCOM", "unit": "Mvar", "base": "B", "sizes": [1000, 2000, 4000], "tol": 250, "max": 8000, "ready": false, "keys": {"pat": "patch_statcom.py:--mvar={s}"}},
+  {"id": "P8B", "what": "ADDED: small PV rides through", "unit": "share", "base": "B", "sizes": [1.0, 0.5], "tol": 0.1, "max": 1.0, "ready": false, "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}"},
+  {"id": "P10B", "what": "ADDED: lower initial voltage", "unit": "kV", "base": "B", "sizes": [5, 2.5, 10], "tol": 1, "max": 10, "ready": false, "cmd": "TO BE SET: new cold stage with {name} {s} {cpu}"}
+ ],
+ "optional_later": ["P9 slower solar ramp: needs the ramp split between plants and net load; owner 2026-12-24: only if there is time at the end"]
+}

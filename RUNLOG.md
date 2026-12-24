@@ -23113,3 +23113,18 @@ already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RU
 - C:\PSCAD_work\v2_runs (v17-v20 era, 112 runs, ~11 GB) deleted except v6i_b20s. Loose files in C:\PSCAD_work (incl. the archived iberia4) untouched.
 - Not ours, reported to the owner: C:\pagefile.sys allocated 33 GB (5 GB in use); Android emulator images (.android Pixel_8_Pro 8.7 GB
   written today; another session's scratchpad AVD ~5.8 GB under %LOCALAPPDATA%\Temp\claude\s\218562740547).
+
+## Session P1 — 2026-12-24 — agent: claude-paper
+
+### 1. Part II limit campaign: driver, run list, tests (2026-12-24, agent: claude-paper)
+
+- New folder `iberia_eq/pscad/mitigation/part2/` (README there). The driver feeds the persistent queue runner, scores and cleans up its own runs
+  and narrows the limit size of each measure. 5 slots for Part II, 2 for the SLD and dip work (owner, 2026-12-24).
+- Order (owner): original measures P1-P7 first, then the added cases; P9 (ramp split) optional, only at the end.
+- `make_stagec.py`: keys `vmin`, `tmin`, `pat`; option `--dur-c` (also `stage_variant.py`). Defaults unchanged. `best_chain.json`: chain `v68lim`
+  = v68 levers + `compare.X`.
+- Tested without PSCAD: `python iberia_eq/pscad/mitigation/part2/part2_test.py` (22 checks pass); `make_stagec --dry` on A0, B0, P5B, P5aA, P5cB; the
+  scorer gives v68gw4S1Y6k3ec = collapsed (separation r 81.505) and v58mP5k3ec = prevented (to r 84.5). No PSCAD run was made.
+- Records stay plottable: the driver keeps every channel at 1 ms (`<run>/v2.npz`, about 50 MB per run to r 100), `run.log`, the case and the Fortran
+  files; `legacy_out.load` reads them. Check on a copy of v68gw4S1Y6k3ec: paper curves rebuilt from the kept files equal the published ones (largest
+  relative difference 3e-8). Budget about 4 GB in total (owner; a little more is fine), disk floor unchanged.
