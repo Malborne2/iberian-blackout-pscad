@@ -29,7 +29,7 @@ for i, a in inst("RES_Plant"):
     k = [i + ":" + q for q in ("VD", "VQ", "ID", "IQ")]
     if not all(x in c for x in k): continue
     nm = a[2][2:] if len(a) > 3 else i; sb = float(a[3]) if len(a) > 3 else 1.0
-    q = (np.asarray(c[k[1]]) * np.asarray(c[k[2]]) - np.asarray(c[k[0]]) * np.asarray(c[k[3]])) * sb
+    q = -(np.asarray(c[k[1]]) * np.asarray(c[k[2]]) - np.asarray(c[k[0]]) * np.asarray(c[k[3]])) * sb   # S36 sec 28: sign fixed (VQ ID - VD IQ is absorbed Q here: Granada Q/P +0.46 with Kpf -0.465 absorbing, [CA] p.42 -165 Mvar)
     rows.append((f"RES {nm}", np.array([mean(q, x) for x in T])))
 for i, a in inst("PumpUnit"):
     if i + ":QOUT" in c: rows.append((f"Pump {i}", np.array([mean(c[i + ":QOUT"], q) for q in T])))

@@ -22997,3 +22997,22 @@ Owner: work autonomously, keep PSCAD and the twin busy, fix the r 55-65 dip and 
     missed by run_guard: no lines for that run; stopped by PID). 1.0283 / 1.0290 pending (solver-start refusals at 8 solvers).
   - v71 chain (L_CEW x1.5) B1 v71kb1 running (bench_twin v71 PASS); B2 G71 (Granada forced) follows. v72 stopped at the bench gate.
   - Queued D10 (France equivalent Kgov 1.76 -> 5.28) / D11 (Iberian non-nuclear Kgov x2): primary response vs the r 57-58 nadir.
+
+### 28. Granada loss size vs Fig 3-7a; is the frequency the cause of the r 56-65 Carmona dip? (2026-12-24, agent: claude-main)
+Owner: "check the Granada loss size against Fig 3-7a, the frequency difference seems very small, is it really the cause for the dip in voltage?"
+- New res_breakdown.py (RES MW lost per plant since r0, power_balance method). v68gw4b from r 57.0: Granada (Sbase 394.44) 339-340 MW
+  ([FR] Table 3-3 / [CA] p.42: 355 MW, -165 Mvar), the zone aggregates +-70 MW following the voltage swing (SCE, PT_S, WAN); total 292 /
+  380 / 343 / 376 / 470 / 319 MW at r 57.3 / 57.6 / 58.0 / 58.5 / 59.5 / 60.5 (Fig 3-7a 287 from r 57.2). The trip itself is not
+  oversized; the extra is aggregate output moving with voltage.
+- **Frequency is not the cause.** Causal probes (B2, Granada forced): M1 (Morocco PSSK 20) CAR r56-65 rms 2.38 -> 1.91 with f min unchanged
+  (49.9339 -> 49.9345); M4 lifts f min by 8 mHz (49.9424) with no further CAR gain (1.92); D10 / D11 (France eq Kgov x3 / Iberian non-nuclear
+  Kgov x2) move f min by < 1 mHz (49.9346 / 49.9345). The 18 mHz nadir gap and the Carmona dip are both symptoms of the post-Granada swing;
+  the voltage path also depends on the Moroccan unit's voltage control (PSS 60 on speed).
+- Correlations on the base B2 record (r 57.6-65.5, 0.2 s means): CAR vs France tie PFR R2 0.11 (M1 0.49, M4 0.55, M2 0.89 when the swing
+  grows), CAR vs Morocco Q R2 0.39 (M1 0.15, D8 0.43). A joint fit over all unit / RES Q is meaningless (R2 1.00 with ~40 inputs; unit Q
+  responds to V). No single source explains the dip; the definitive mechanism is not established.
+- q_balance.py RES rows had the wrong sign label: (VQ ID - VD IQ) is absorbed Q in the RES dq frame (Granada Q/P +0.46 with Kpf -0.465,
+  absorbing as [CA] -165 Mvar). Fixed (generated > 0 now). sec 22 / sec 27 RES rows read with the old sign; the model itself is right
+  (Granada's trip removes 150 Mvar of absorption: the +2 kV step at r 57.2).
+- At r 60.6-61.0 (CAR 426.5 -> 421.9): load -160..-280 MW (voltage dependence at alpha 1.2 accounts for most), France import -250 MW: the
+  second half-cycle of the swing, not a scheduled step.
