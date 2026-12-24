@@ -228,8 +228,11 @@ class Campaign:
                 main += [(q, x) for x in nx[:1]]; spare += [(q, x) for x in nx[1:]]
         return main + spare, len(main)
     # ---- cycle
+    def best(s, q):
+        """Start case of a search: the best run, or the chain named in its base (bases.<X>.best)."""
+        return {**s.cfg["best"], **s.cfg["bases"][q["base"]].get("best", {})}
     def spec_line(s, q, size, name):
-        b = s.cfg["best"]; ln = next((l for l in read(os.path.join(TOOLS, b["spec"])).splitlines() if l.split("|")[0].strip() == b["line"]), None)
+        b = s.best(q); ln = next((l for l in read(os.path.join(TOOLS, b["spec"])).splitlines() if l.split("|")[0].strip() == b["line"]), None)
         if not ln: raise ValueError(f"{b['line']} not in {b['spec']}")
         P = dict(x.split("=", 1) for x in ln.split("|", 1)[1].split())
         for src in (s.cfg["overrides"], s.cfg["bases"][q["base"]]["keys"], q.get("keys", {})):
@@ -245,7 +248,7 @@ class Campaign:
         name = f"{s.cfg['prefix']}{q['id']}_" + f"{size:g}".replace(".", "p").replace("-", "m"); jid = f"{name}_{n}"
         r = {"sid": q["id"], "size": size, "name": name, "jid": jid, "tries": n, "state": "active", "t0": s.m.now()}
         if old: s.m.clean(r, keep=False)                                     # a retry starts from a fresh copy of the base case
-        b, u = s.cfg["best"], lambda p: p.replace("\\", "/")
+        b, u = s.best(q), lambda p: p.replace("\\", "/")
         if "cmd" in q: cmd = q["cmd"].replace("{name}", name).replace("{s}", f"{size:g}")
         else:
             sp = os.path.join(s.home, "specs", name + ".txt"); os.makedirs(os.path.dirname(sp), exist_ok=True); write(sp, s.spec_line(q, size, name) + "\n")

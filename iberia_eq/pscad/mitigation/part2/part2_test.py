@@ -87,4 +87,7 @@ if len(sys.argv) > 1: PARTS[int(sys.argv[1])](); sys.exit(0 if res and all(res) 
 import subprocess                                               # the parts are independent: run together
 P = [subprocess.Popen([sys.executable, "-X", "utf8", os.path.abspath(__file__), str(k)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8") for k in range(len(PARTS))]
 for p in P: real(p.communicate()[0].rstrip())
-sys.exit(max(p.returncode for p in P))
+cfg = json.load(open(os.path.join(HERE, "part2_runs.json"), encoding="utf-8")); cfg["bases"]["D"] = {"best": {"base": "v99x"}, "keys": {}}; m = Fake(cfg); C = pc.Campaign(cfg, m, home=tempfile.mkdtemp())
+C.launch({"id": "D0", "base": "D", "keys": {}}, 0); C.launch(q(C, "B0"), 0); L = [r["line"] for r in C.S["runs"].values()]
+check("a base can start from its own chain", "--base v99x " in L[0] and f"--base {cfg['best']['base']} " in L[1])
+sys.exit(max([p.returncode for p in P] + [not all(res)]))
