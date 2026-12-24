@@ -22658,3 +22658,60 @@ Signed: claude-sld.
   Commands: python sld2/slow_state.py --t 12.5,20,30,40,50,60,66.9 <v68kb1> <prm68b1> <sld68eb1>;
   python sld2/rec_compare.py <v52a> <src52Aa> --first --system.
 Signed: claude-sld.
+
+### 9. Pinned stage-A references: pinning alone does not reproduce the best run's Granada trip (2026-12-25 01:30, agent: claude-sld)
+Task (simulation session): pin the frozen stage-A states as build parameters set to the best chain's v52a values, keep the old
+free-settling behaviour behind a switch, and check that a rebuild reproduces Granada r 57.25 +-0.03 and the S1 trip list within 0.05 s.
+- Tool: iberia_eq/pscad/pin_refs.py (commit da2724b5). `extract <build> <stage-A snp>` reads the STOF values; `apply <zcase> <pins.json>
+  <in> <out> --mode pin|free`. Pin: the 13 PVr_* integrators start at the value (Yo) and PVNOT OL=0 so they never track; in SyncUnit and
+  PumpUnit each hold input becomes input*PinG + X0 (new unit parameters PinG, PMH0, VH0, QH0, VR0; pin: PinG=0 and X0=value; free:
+  PinG=1, X0=0). Applied to all four stage cases of the chain (snapshot compatibility).
+- Source of the values: run , snapshot C:/PSCAD_work/claude-main/v52/v2.gf81_x86/v52a.snp, build C:/PSCAD_work/claude-main/../claude-sld/srcb_a (whose own rerun src52Aa is bit-identical to
+  v52a over 0-12.05 s). STOF used/snapshot: 8654/8654. Values in iberia_eq/pscad/pins/pins_v52a.json (all 26 units by z).
+  Pilot references (pu): ARA 1.025934, BAD 1.030577, CAC 1.011925, CAT 1.011982, CYL 1.015616, GRA 1.030052, MAD 1.013722, N 1.020259, NW 1.012072, SCE 1.043786, SE 1.022166, VAL 1.031123, WAN 1.033591.
+  Units (z: PMH / VH / QH / exciter ref RT_7):
+  SyncUnit z20: 0.359997 / 1.010916 / -0.129558 / 1.027165
+  SyncUnit z30: 0.889552 / 1.010916 / -0.131684 / 2.419169
+  SyncUnit z120: 1.567165 / 1.020051 / -0.161119 / 3.374892
+  SyncUnit z450: -0.007543 / 0.947248 / -0.006945 / 0.964242
+  SyncUnit z460: 0.369696 / 1.001208 / -0.349159 / 1.003694
+  SyncUnit z470: 0.000171 / 0.946991 / -0.002941 / 0.964402
+  SyncUnit z570: 0.260935 / 1.014554 / -0.003641 / 1.035924
+  SyncUnit z580: 0.894716 / 1.014554 / -0.104220 / 2.446238
+  PumpUnit z620: -0.853779 / - / - / 1.026951
+  PumpUnit z640: -0.851950 / - / - / 1.026888
+  PumpUnit z660: -0.852275 / - / - / 1.026900
+  PumpUnit z680: -0.851360 / - / - / 1.026867
+  PumpUnit z700: -0.854394 / - / - / 1.026974
+  PumpUnit z800: -0.855969 / - / - / 1.045619
+  SyncUnit z830: 0.804489 / 0.992294 / -0.040027 / 1.027581
+  SyncUnit z840: 0.739376 / 0.992294 / -0.071848 / 1.027128
+  SyncUnit z850: 0.521586 / 1.013116 / 0.023764 / 2.105797
+  SyncUnit z910: 0.646548 / 1.014731 / 0.021535 / 1.044348
+  PumpUnit z970: -0.818941 / - / - / 1.056442
+  SyncUnit z1070: 0.521303 / 1.031187 / -0.001520 / 1.061228
+  SyncUnit z1090: 1.039901 / 1.031187 / -0.138234 / 2.610475
+  SyncUnit z1250: 1.023063 / 1.030273 / -0.170784 / 2.553131
+  SyncUnit z1360: 1.061564 / 1.042209 / -0.097374 / 2.667303
+  SyncUnit z1530: 1.124344 / 1.033795 / -0.000870 / 2.822035
+  SyncUnit z1620: 0.363561 / 1.028643 / -0.084427 / 1.051789
+  SyncUnit z1830: 0.726921 / 0.955291 / 0.144919 / 1.004767
+- Checks: free mode bit-identical to the unpinned case over 1 s (126/126 channels); pinned stage A of the source (pinSa) and of the
+  readable case (pinRa): PVr and held values within 5e-12 of v52a; gate VERIFY PASS for every stage of both chains.
+- Results (chains v52A_P -> v68k_P -> v68gw4_P -> v68gw4S1Y6k3e_P, runs in C:\PSCAD_work\claude-sld\runs):
+  * pinned source pinS: Granada trips at r 55.95 (best 57.25) -> stopped by claude-main's run_guard at 22:29:59 (deviation > 1 s).
+  * pinned readable pinR (all stages done): Granada r 59.95; S1 cascade same order and shape, all ~3.1 s late
+    (R2 79.55, R3 79.85, R4 80.57, R6 80.90, R5 81.04, R7 81.42, R8 81.37, R9 81.72, R10 80.72, R11 80.92; best run 0.05 s mean error
+    to [FR], pinRc 2.83 s). Figure figs/overlay_pinRc_z.png.
+  * unpinned rebuilds (sec 8): no Granada trip by r 58.5 / 60.5.
+- Cause: pinSb1 vs v68kb1 (best B1) agree in the slow state (V_GRA within 0.6 kV, V_CAR/V_MAD within 0.5 kV, pinned values exact), but
+  V_GRA_TS differs by -1.7 / +3.4 / -1.6 / +2.1 kV at t = 30 / 50 / 60 / 66.9 s: the slow oscillation has drifted in phase and amplitude.
+  Granada trips on an oscillation peak, so its time follows round-off amplified by the switching converters, not only the frozen
+  references. The +-0.03 s criterion cannot be met by any rebuild with the switching models kept; the best run's r 57.25 is one sample
+  of a spread of about -1.3 / +2.7 s.
+- Proposal: judge the readable chain against an ensemble of round-off-only rebuilds of the source (e.g. 3 shuffled controls) on the
+  spread of Granada times and the S1 order/spacing, not against the single best run. Pending the owner's or simulation session's choice.
+  Commands: python sld2/slow_state.py <v68kb1> <pinSb1> --t 12.5,20,35,50,66.9 / --held 49,51; trip_times.py pinRc (PSCAD_WORK=claude-sld
+  with junction pinR -> v68P/sld_c); report_overlay.py pinRc --prefix pinRb,pinRb1,pinRa --xlim 0 85 --zoom 70 --build build_v52a.out
+  (PSCAD_RUNROOT=claude-sld/v68P).
+Signed: claude-sld.

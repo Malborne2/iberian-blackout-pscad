@@ -1,0 +1,21 @@
+[a] gate verify sld_a vs v52A_P: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[a] waiting: 7 solvers (1 mine), 18 GB free
+[a] gate: 5 solvers on the machine (1 mine), 17 GB free
+[a] launched pinRa: pinRa --work C:\PSCAD_work\claude-sld\v68P\sld_a --dur 12.05 --snap 12.0 --no-health --affinity 12 --priority High --gui-affinity 8-23
+[a] pinRa done: run done: 12.05 s simulated (0 -> 12.05 s) in 3507 s wall (291.0 s per simulated s)
+chain done
+[b1] gate verify sld_b1 vs v68k_P: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[b1] gate: 4 solvers on the machine (1 mine), 35 GB free
+[b1] launched pinRb1: pinRb1 --work C:\PSCAD_work\claude-sld\v68P\sld_b1 --dur 67.05 --snap 67.0 --from C:\PSCAD_work\claude-sld\runs\pinRa\pinRa.snp --no-health --affinity 12 --priority High --gui-affinity 8-23
+[b1] pinRb1 done: run done: 55.05 s simulated (12 -> 67.05 s) in 15990 s wall (290.5 s per simulated s)
+[b2] gate verify sld_b2 vs v68gw4_P: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[b2] waiting: 2 solvers (0 mine), 7 GB free
+[b2] gate: 2 solvers on the machine (0 mine), 25 GB free
+[b2] launched pinRb: pinRb --work C:\PSCAD_work\claude-sld\v68P\sld_b2 --dur 88.05 --snap 88.0 --from C:\PSCAD_work\claude-sld\runs\pinRb1\pinRb1.snp --no-health --affinity 12 --priority High --gui-affinity 8-23
+[b2] pinRb done: run done: 21.05 s simulated (67 -> 88.05 s) in 5292 s wall (251.4 s per simulated s)
+[c] gate verify sld_c vs v68gw4S1Y6k3e_P: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2844 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[c] waiting: 7 solvers (0 mine), 93 GB free
+[c] gate: 5 solvers on the machine (0 mine), 93 GB free
+[c] launched pinRc: pinRc --work C:\PSCAD_work\claude-sld\v68P\sld_c --dur 96.5 --from C:\PSCAD_work\claude-sld\runs\pinRb\pinRb.snp --no-health --affinity 12 --priority High --gui-affinity 8-23
+[c] pinRc done: run done: 8.5 s simulated (88 -> 96.5 s) in 2027 s wall (238.5 s per simulated s)
+chain done

@@ -5,3 +5,13 @@
 2026-12-23 16:21:42 [b1] gate verify sld_b1 vs v67k: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
 2026-12-23 16:21:43 [b1] gate: 5 solvers on the machine (0 mine), 67 GB free
 2026-12-23 16:21:43 [b1] launched sld67nb1: sld67nb1 --work C:\PSCAD_work\claude-sld\sld_b1 --dur 67.05 --snap 67.0 --from C:\PSCAD_work\claude-sld\runs\sld67na\sld67na.snp --no-health --affinity 10 --priority High --gui-affinity 8-23
+2026-12-23 21:59:18 [b1] sld67nb1 done: run done: 55.05 s simulated (12 -> 67.05 s) in 20219 s wall (367.3 s per simulated s)
+2026-12-23 21:59:20 [b2] gate verify sld_b2 vs v67kg: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+2026-12-23 21:59:21 [b2] gate: 4 solvers on the machine (1 mine), 59 GB free
+2026-12-23 21:59:21 [b2] launched sld67nb: sld67nb --work C:\PSCAD_work\claude-sld\sld_b2 --dur 88.05 --snap 88.0 --from C:\PSCAD_work\claude-sld\runs\sld67nb1\sld67nb1.snp --no-health --affinity 10 --priority High --gui-affinity 8-23
+2026-12-23 23:51:17 [b2] sld67nb done: run done: 21.05 s simulated (67 -> 88.05 s) in 6689 s wall (317.8 s per simulated s)
+2026-12-23 23:51:19 [c] gate verify sld_c vs v67Y6k3e: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2844 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+2026-12-23 23:51:20 [c] gate: 1 solvers on the machine (1 mine), 40 GB free
+2026-12-23 23:51:20 [c] launched sld67nc: sld67nc --work C:\PSCAD_work\claude-sld\sld_c --dur 96.5 --from C:\PSCAD_work\claude-sld\runs\sld67nb\sld67nb.snp --no-health --affinity 10 --priority High --gui-affinity 8-23
+2026-12-24 00:34:37 [c] sld67nc done: run done: 8.5 s simulated (88 -> 96.5 s) in 2560 s wall (301.2 s per simulated s)
+2026-12-24 00:34:37 chain done

@@ -1,0 +1,17 @@
+[a] gate verify sld_a vs v52A: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[a] gate: 6 solvers on the machine (1 mine), 65 GB free
+[a] launched sld67pa: sld67pa --work C:\PSCAD_work\claude-sld\p\sld_a --dur 12.05 --snap 12.0 --no-health --affinity 12 --priority High --gui-affinity 8-23
+[a] sld67pa done: run done: 12.05 s simulated (0 -> 12.05 s) in 3614 s wall (299.9 s per simulated s)
+[b1] gate verify sld_b1 vs v67k: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[b1] gate: 2 solvers on the machine (1 mine), 64 GB free
+[b1] launched sld67pb1: sld67pb1 --work C:\PSCAD_work\claude-sld\p\sld_b1 --dur 67.05 --snap 67.0 --from C:\PSCAD_work\claude-sld\runs\sld67pa\sld67pa.snp --no-health --affinity 12 --priority High --gui-affinity 8-23
+[b1] sld67pb1 done: run done: 55.05 s simulated (12 -> 67.05 s) in 20211 s wall (367.1 s per simulated s)
+[b2] gate verify sld_b2 vs v67kg: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2809 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[b2] gate: 1 solvers on the machine (1 mine), 57 GB free
+[b2] launched sld67pb: sld67pb --work C:\PSCAD_work\claude-sld\p\sld_b2 --dur 88.05 --snap 88.0 --from C:\PSCAD_work\claude-sld\runs\sld67pb1\sld67pb1.snp --no-health --affinity 12 --priority High --gui-affinity 8-23
+[b2] sld67pb done: run done: 21.05 s simulated (67 -> 88.05 s) in 6638 s wall (315.3 s per simulated s)
+[c] gate verify sld_c vs v67Y6k3e: OK   unit models, settings and other definitions byte-identical | OK   1134 real components: same ids, definitions and parameter lists | OK   2844 ports and parameter references: identical nets (1018 nets) | OK   every read net driven once (undriven as in the source: 30) | VERIFY PASS
+[c] gate: 3 solvers on the machine (0 mine), 46 GB free
+[c] launched sld67pc: sld67pc --work C:\PSCAD_work\claude-sld\p\sld_c --dur 96.5 --from C:\PSCAD_work\claude-sld\runs\sld67pb\sld67pb.snp --no-health --affinity 12 --priority High --gui-affinity 8-23
+[c] sld67pc done: run done: 8.5 s simulated (88 -> 96.5 s) in 2614 s wall (307.5 s per simulated s)
+chain done
