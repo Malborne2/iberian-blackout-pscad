@@ -11,8 +11,9 @@ import numpy as np
 import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
-ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("build"); ap.add_argument("--csv"); ap.add_argument("--every", type=float, default=0.5); ap.add_argument("--hvdc", action="store_true", help="P6a (patch_hvdc_q): HQ / HV1 / HV2 instead of AR / AV1 / AV2"); A = ap.parse_args()
-KR, K1, K2 = ("HQ", "HV1", "HV2") if A.hvdc else ("AR", "AV1", "AV2")
+ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("build"); ap.add_argument("--csv"); ap.add_argument("--every", type=float, default=0.5); ap.add_argument("--hvdc", action="store_true", help="P6a (patch_hvdc_q): HQ / HV1 / HV2 instead of AR / AV1 / AV2")
+ap.add_argument("--statcom", action="store_true", help="P4b (patch_statcom): SQ / SV1 / SV2, Q ~ VF"); A = ap.parse_args()
+KR, K1, K2 = ("HQ", "HV1", "HV2") if A.hvdc else ("SQ", "SV1", "SV2") if A.statcom else ("AR", "AV1", "AV2")
 W = os.environ.get("PSCAD_WORK", r"C:\PSCAD_work\claude-main"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs")
 root = ET.parse(os.path.join(W, A.build, "v2.pscx")).getroot(); sch = [d for d in root.iter("Definition") if d.get("name") == "Main"][0].find("schematic")
 pv = lambda u: {q.get("name"): q.get("value") for q in u.iter("param")}
@@ -26,7 +27,7 @@ t, c = load(os.path.join(RUNS, A.run), "v2"); r = t - 12; n = max(1, int(0.04 / 
 Q = {}
 for b, m, ar, v1, v2 in B:
     vf = np.convolve(np.sqrt(sum(c[f"V_{m}[{i}]"] ** 2 for i in (1, 2, 3))), np.ones(n) / n, "same") / 400.0
-    Q[b] = ar * np.clip((vf - v1) / (v2 - v1), 0.0, 1.0) * vf ** 2
+    Q[b] = ar * np.clip((vf - v1) / (v2 - v1), 0.0, 1.0) * (vf if A.statcom else vf ** 2)
 tot = sum(Q.values()); T = np.arange(76.0, r[-1], A.every)
 print(f"{A.run}: {len(B)} reactor buses, rating {sum(x[2] for x in B):.0f} Mvar; absorbed Mvar from r 76")
 for x in T:
