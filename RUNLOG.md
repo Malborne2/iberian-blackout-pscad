@@ -23167,3 +23167,18 @@ already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RU
 - New patch_statcom.py (P4b, added case): built from patch_auto_shunt with own parameters SQ / SV1 / SV2 (combinable with P2), current-limited
   law Q = s x SQ x VF (1/L += s w0 SQ / (VF 400^2)), same per-bus dormant thresholds (pre-r 76 max + 2 kV, width 4 kV), all zones pro rata.
   snap_gate list, v68lim allow, part2_runs P4bB ready. Delivered Mvar: auto_shunt_mvar.py law with VF instead of VF^2 (to add).
+
+### 33. One cold chain for the delayed Part II measures (2026-12-25 00:20-00:45, agent: claude-main)
+Paper session's proposal (owner asked whether the order minimises PSCAD time), agreed: delays need storage, so build it once, off, and take
+one r 76 snapshot for every delay and size.
+- Merged f869f9c7 (driver: stops runs another size already answers; skipped-size bug; r 0 cases start at the largest size): 7a3386b6,
+  part2_test PASS, driver restarted (STOP / merge / restart); slots 6 / 8 and my ready flags kept.
+- New patch_delay_shunt.py (cold build, build_rt --delayshunt, BASELINE opt-in): per zone meter (15: WAN SE GRA BAD CAC SCE MAD CYL NW N ARA
+  CAT VAL PT_N PT_S) DA = (VF > DV_zone), DI = integral of DA (latched time above), DS = (DI > DT); consts DV_zone 9.0 pu and DT 1e6 s (off),
+  Main controls only (grid 150,360), no node. New patch_delay_apply.py (stage C, values + code): DT := delay, DV_zone := the chain's own pre-r 76
+  40 ms max + 2 kV, varrlc0 DR (rating) / DSW (= DS_zone): a fully switched, latched reactor once the zone has spent the delay above its threshold;
+  all 17 load buses pro rata (P2Bd1 / P2Bd2) or --bus CATm (P6aBd1). Checked: the three patches + patch_auto_shunt combine on a case copy.
+- Chain v76 (jobs_s36v76: A76 = A52 options + --delayshunt, B76 short B, K76 B1 v68k set-up, G76 B2 Granada forced as G68) started 00:23.
+  Its delayed-measure stage C runs are to be judged against its own size-0 runs (rebuild drift, sec 28), added when the snapshot exists.
+- The disk clean-up (sec 30) removed the v38gk3e build that bench_twin replays (best_twin v38gk3ec): restored from data/pscad_work/v38gk3e
+  (its record falls back to data/records/v38gk3ec.npz). bench_twin v76 running (gate before B76).
