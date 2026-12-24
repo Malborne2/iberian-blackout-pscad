@@ -1562,8 +1562,10 @@
     "RES_Plant.Tt1",
     "RES_Plant.Tt2",
     "RES_Plant.Tt3",
+    "RES_Plant.Vt1",
     "SyncUnit.H",
     "SyncUnit.PSSK",
+    "SyncUnit.PSSTw",
     "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Ttrip",
@@ -1608,8 +1610,7 @@
     "varrlc0.CR",
     "varrlc0.CS",
     "varrlc0.CV",
-    "varrlc0.CX",
-    "RES_Plant.Vt1"
+    "varrlc0.CX"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18",
    "_note_ce": "S35 sec 27: CE equivalent levers (CEW damping PSSK, fitted; CEW/CEE inertia split with CE total KE kept) for the r 0 CE fix"
@@ -1757,6 +1758,7 @@
     "RES_Plant.Vt1",
     "SyncUnit.H",
     "SyncUnit.PSSK",
+    "SyncUnit.PSSTw",
     "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Ttrip",
@@ -1821,6 +1823,7 @@
     "RES_Plant.Vt1",
     "SyncUnit.H",
     "SyncUnit.PSSK",
+    "SyncUnit.PSSTw",
     "SyncUnit.Ptrip",
     "SyncUnit.Tof",
     "SyncUnit.Ttrip",

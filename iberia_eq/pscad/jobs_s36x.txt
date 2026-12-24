@@ -1,0 +1,3 @@
+# S36 sec 27d: Moroccan PSS washout probes (twin xb2: Tw 2 s CAR r56-65 rms 2.38 -> 1.97), B2 from v68kb1.snp, Granada forced, as M1-M6. PSSTw is a definition default: set by patch_psstw
+D8b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68d8 --set "PATCH|patch_psstw.py|--p0 4033.4 --tw 2" --allow-extra SyncUnit.PSSTw
+D9b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68d9 --set "PATCH|patch_psstw.py|--p0 4033.4 --tw 2" --set "SyncUnit|P0=4033.4|PSSK=20" --allow-extra SyncUnit.PSSTw

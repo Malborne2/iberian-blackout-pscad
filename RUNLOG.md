@@ -22961,3 +22961,15 @@ Owner: work autonomously, keep PSCAD and the twin busy, fix the r 55-65 dip and 
   24 ohm), then B1 v71k / v72k (v68k set-up, stagec_s36w.txt). best_chain chains v71 / v72 added (allow L_CEW, twin cew 1.5 / 1.0).
   B2 / C follow after granada_vt1 and the relay retune on the B1 records. Prediction to test: higher AC import peak; risk: the
   Catalonia slip of v38 (Carmona 412 kV at r 80.5).
+- **sec 27 cont. (12:00-12:50).** Granada-event power balance (power_balance.py, new env PB_R0 / PB_BUILD for B-stage records) on
+  v68gw4b from r 57.0: RES lost 292 / 380 / 343 MW at r 57.3 / 57.6 / 58.0 ([FR] Fig 3-7a 287); France import pickup 12 / 104 / 389
+  MW; swing-equation deficit 211 / 426 / 366 MW vs the report's 177 / 73 / 34 (from Fig 1-10 with KE 119.5 GWs): the model's deficit
+  stays uncovered ~0.5 s longer, hence the 49.929 Hz nadir (report 49.952) and the 0.22 Hz swing behind the Carmona dip.
+- Twin B2, tie left free (TWIN_NOCHAIN=1, catfr / nfr 0.5, no tieadj; refit_xb4): cew 2.18 (build) J 1.53 valid over the window (better
+  than tieadj, 1.64); cew 1.5 / 1.0: CAR r56-65 rms 2.50 / 2.87 (PSCAD 2.38), f min 49.935 / 49.935, PFR step -590 / -642 MW. In the
+  twin a stronger French side does not lift the nadir; the PSCAD chains v71 / v72 (B2 with Granada forced, G71 / G72 queued) decide.
+- Twin Morocco PSS washout (EXC_ALL=1, refit_xb2 / xb3; built 10 s): Tw 1 / 2 / 3 / 5 s -> CAR r56-65 rms 1.98 / 1.97 / 2.04 / 2.18
+  (base 2.38); Tw 2 s with PSSK 40 / 80: 2.00 / 1.97; PSSK 30 / 40 alone 2.18 / 2.23; f min unchanged (49.934) in every variant: the PSS
+  shapes the voltage, not the frequency. PSCAD probes D8b (Tw 2) / D9b (Tw 2 + PSSK 20) running (jobs_s36x; PSSTw set by
+  patch_psstw, chain allow SyncUnit.PSSTw added). Queue trap: renaming a failed job id in its file does not cancel the old id's retries;
+  they relaunched the new command (refused by run_v2.lock). The old retries were stopped by PID.

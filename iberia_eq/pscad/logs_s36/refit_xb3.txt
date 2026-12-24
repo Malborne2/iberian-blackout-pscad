@@ -1,0 +1,7 @@
+twin_refit v68kgb tag xb3; base: emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18,catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,fnet=1,excka=0.03,vrclip=1
+name            J | MAD SE GRA f tie rms r 76.1-79.5 | same r 79.5-83 | valid to r | keys
+w1           1.49 |  2.4  1.9  2.6 0.011  125 |  2.0  1.9  2.1 0.017   262 | 63.39 | pssw.M=1
+w2m40        1.49 |  2.4  1.9  2.6 0.011  129 |  2.0  2.0  2.0 0.017   260 | 63.39 | pssw.M=2,pssk.M=40
+w3           1.51 |  2.5  1.9  2.6 0.011  119 |  2.3  2.2  1.8 0.018   266 | 63.43 | pssw.M=3
+w2m80        1.51 |  2.5  2.0  2.5 0.011  115 |  2.3  2.2  1.9 0.018   271 | 63.42 | pssw.M=2,pssk.M=80
+w5           1.52 |  2.5  1.9  2.5 0.012  118 |  2.6  2.4  1.7 0.018   267 |   inf | pssw.M=5

@@ -28,7 +28,7 @@ from hvdc_model import hvdc_mw
 ap = argparse.ArgumentParser(); ap.add_argument("runs", nargs="+"); ap.add_argument("--t0", type=float, default=12.0)
 ap.add_argument("--at", type=float, nargs="+", default=[76.5, 77.0, 77.5, 78.0, 78.5, 79.0, 79.25, 79.5, 79.75, 80.0, 80.25, 80.5])
 A = ap.parse_args()
-R0 = 76.2; KE = 119474.0
+R0 = float(os.environ.get("PB_R0", "76.2")); KE = 119474.0   # S36 sec 27: PB_R0 = reference time (57.0 for the Granada event)
 D = os.path.join(HERE, "..", "..", "data")
 
 
@@ -53,7 +53,7 @@ for x in A.at:
     print(f"        {x:6.2f} | {imb:9.0f} {imp:7.0f} {-2 * KE * dfdt / 50:11.0f} | {np.interp(x, fx, ff):6.3f}")
 
 for run in A.runs:
-    work = os.path.join(WORK, re.sub(r"(c|c1|c2)$", "", run), "v2.gf81_x86")
+    work = os.path.join(WORK, os.environ.get("PB_BUILD") or re.sub(r"(c|c1|c2)$", "", run), "v2.gf81_x86")   # S36 sec 27: PB_BUILD for B-stage records (v68gw4b -> v68gw4)
     mp = open(os.path.join(work, "v2.map"), encoding="latin-1").read()
     fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(work, "Main.f"), encoding="latin-1").read())
     uord = []
@@ -108,7 +108,7 @@ imp_rep = lambda x: -(np.mean([np.interp(x + d, ex, ep) for d in np.linspace(-W,
 print("\nSWING-EQUATION DEFICIT (MW)   r    | report: D_est  Fig3-7a | " + " | ".join(f"{run}: D_est RESlost" for run in A.runs))
 cache = {}
 for run in A.runs:
-    work = os.path.join(WORK, re.sub(r"(c|c1|c2)$", "", run), "v2.gf81_x86")
+    work = os.path.join(WORK, os.environ.get("PB_BUILD") or re.sub(r"(c|c1|c2)$", "", run), "v2.gf81_x86")   # S36 sec 27: PB_BUILD for B-stage records (v68gw4b -> v68gw4)
     t, c = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), run), "v2"); r = t - A.t0
     mp = open(os.path.join(work, "v2.map"), encoding="latin-1").read()
     fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(work, "Main.f"), encoding="latin-1").read())
