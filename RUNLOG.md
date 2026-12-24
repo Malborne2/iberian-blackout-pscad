@@ -23164,3 +23164,6 @@ already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RU
   part2_runs P6bB ready.
 - run_guard in the repo checkout updated to the merged version (mitigation tags logged, never stopped; MITIGATION_RUNS.txt in repo) and restarted
   (00:13, PID 29468 replaced). Needed before the r 0 chains; their tags go into repo\iberia_eq\pscad\mitigation\MITIGATION_RUNS.txt when built.
+- New patch_statcom.py (P4b, added case): built from patch_auto_shunt with own parameters SQ / SV1 / SV2 (combinable with P2), current-limited
+  law Q = s x SQ x VF (1/L += s w0 SQ / (VF 400^2)), same per-bus dormant thresholds (pre-r 76 max + 2 kV, width 4 kV), all zones pro rata.
+  snap_gate list, v68lim allow, part2_runs P4bB ready. Delivered Mvar: auto_shunt_mvar.py law with VF instead of VF^2 (to add).

@@ -385,10 +385,11 @@
    ],
    "tol": 250,
    "max": 8000,
-   "ready": false,
+   "ready": true,
    "keys": {
     "pat": "patch_statcom.py:--mvar={s}"
-   }
+   },
+   "note": "patch_statcom.py: current-limited Q absorption (Q ~ VF) on the zone load buses, per-bus start from the pre-r 76 max + 2 kV (snapshot-safe, RUNLOG S36 sec 32)"
   },
   {
    "id": "P8B",
