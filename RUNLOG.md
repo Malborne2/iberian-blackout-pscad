@@ -23098,3 +23098,18 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   measure the rebuild drift (sec 28: unpinned stage A freezes other values). bench_twin v74 / v75 PASS (twin keys as v68: the second
   washout is not in the bench). Disk: A74 / A75 refused at 14.9 GB; deleted v66kb1, v58kb1, v56kb1, v68f5b1, v68d1-d4b, v68gw1-3b,
   v68gv77b, v69gq200kgb, v71kgb (recorded): 22 GB free.
+
+### 30. Disk clean-up before the Part II campaign (2026-12-24 ~22:40-23:20, agent: claude-main)
+Owner (via the paper session, and in chat): delete all old experiments, also in claude-mac, and unneeded twin / offline / old run outputs
+already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RUNLOG (S31-S36) or exported (data/records).
+- claude-main\v2_runs: 86 run records deleted (16.5 GB). Kept: v68gw4S1Y6k3ec, v68gw4b, v68kb1, v68kgb, v68kgb1 (B2 probe snapshot), v68ka,
+  v52a, v67Y6k3ec / v67kgb / v67kb1, v58mM2k3ec, v58mP5k3ec, v58mQ*k3ec (paper figures), v6i_b20s (make_replay), v68m1b / m2b / m4b /
+  d10b / d13b (dip baselines), v74a / v75a (live).
+- claude-main build folders: 138 deleted (~1.8 GB). Kept: v52, v49, v6j12csk2V52, v67k / v67kg / v67Y6k3e, v68k / v68kg / v68gw4 /
+  v68gw4S1Y6k3e, the v58mM2 / P5 / Q* builds, v68m1 / m2 / m4 / d10 / d13, v74 / v75.
+- Twin dumps: repo\iberia_eq\pscad\dumps (3.1 GB, untracked) emptied; w36 dumps reduced to today's refits (n3, n4, kf2, w2a, xb1, xc1, ps1, hm1).
+- claude-mac (owner, chat): v2_runs and the build folders v18g2, v21d*, v22*, v23*, v24*, v25r, v6j12cs*, tst_rescf, lt6, pc_copies
+  deleted; its repo, logs, paper, scripts kept; no claude-mac process was running.
+- C:\PSCAD_work\v2_runs (v17-v20 era, 112 runs, ~11 GB) deleted except v6i_b20s. Loose files in C:\PSCAD_work (incl. the archived iberia4) untouched.
+- Not ours, reported to the owner: C:\pagefile.sys allocated 33 GB (5 GB in use); Android emulator images (.android Pixel_8_Pro 8.7 GB
+  written today; another session's scratchpad AVD ~5.8 GB under %LOCALAPPDATA%\Temp\claude\s\218562740547).
