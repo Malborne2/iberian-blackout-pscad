@@ -65,6 +65,7 @@ ap.add_argument("--dv0", help="S34 sec 213: change of units' starting voltage, P
 ap.add_argument("--tsoq", help="S34 sec 212: fixed shunt trim per zone [Mvar, + capacitive], e.g. WAN=-65,MAD=45 (patch_tsoq.py after patch_linex); name tsoq in --deviate")
 ap.add_argument("--emb-brk", action="store_true", help="S34 sec 197: the Catalan embedded unit's breaker opens on its OF trip (patch_embbrk.py, needs --emb-of); name emb-brk in --deviate")
 ap.add_argument("--late-rows", action="store_true", help="S34 sec 197: Table 3-1 PV / wind rows after r 82 as extra RF_S steps, gain at stage C (patch_v8 --late-rows); name late-rows in --deviate")
+ap.add_argument("--pss2w", help="S36 sec 29: second PSS washout (PSS2B-style) on one unit, P0:Tw2 (patch_pss2w.py after patch_tsoq); name pss2w in --deviate")
 ap.add_argument("--deviate", default="", help="S32 sec 26: options allowed to differ from BASELINE_build.txt (a deliberate test), comma list")
 A = ap.parse_args(); N = A.name
 def _baseline_check():                                             # S32 sec 26 (claude-mac): accepted build state (BASELINE_build.txt)
@@ -133,6 +134,8 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     if A.linex: step([os.path.join(HERE, "patch_linex.py"), "--pscx", PX, "--scale", A.linex], f"patch_linex {A.linex} (S34c sec 112)")
     if A.dv0: step([os.path.join(HERE, "patch_v0.py"), "--pscx", PX, "--dv", A.dv0], f"patch_v0 {A.dv0} (S34 sec 213)")
     if A.tsoq: step([os.path.join(HERE, "patch_tsoq.py"), "--pscx", PX, "--dq", A.tsoq], f"patch_tsoq {A.tsoq} (S34 sec 212)")
+    if A.pss2w:
+        p0_, tw2_ = A.pss2w.split(":"); step([os.path.join(HERE, "patch_pss2w.py"), "--pscx", PX, "--p0", p0_, "--tw2", tw2_], f"patch_pss2w {A.pss2w} (S36 sec 29)")
     if A.gradestage: step([os.path.join(HERE, "patch_gradestage.py"), "--pscx", PX], "patch_gradestage (S34 sec 161)")
     if A.captrip: step([os.path.join(HERE, "patch_captrip.py"), "--pscx", PX], "patch_captrip (S34 sec 171)")
     if A.res_cf_trip: step([os.path.join(HERE, "patch_cftrip.py"), "--pscx", PX], "patch_cftrip (tripped RES plant's filter Cf off, S34c sec 101)")

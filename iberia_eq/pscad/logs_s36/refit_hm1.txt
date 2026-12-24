@@ -1,0 +1,8 @@
+twin_refit v68kgb tag hm1; base: emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18,catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,fnet=1,excka=0.03,vrclip=1,kfit.M=1.0
+name            J | MAD SE GRA f tie rms r 76.1-79.5 | same r 79.5-83 | valid to r | keys
+h8           1.35 |  2.6  2.1  2.6 0.009  116 |  3.0  2.8  1.9 0.016   187 |   inf | hma=8
+h6           1.42 |  2.5  2.1  2.6 0.010  115 |  2.8  2.6  1.7 0.018   221 |   inf | hma=6
+h8k30        1.45 |  2.3  1.9  3.0 0.013  174 |  2.6  2.4  1.9 0.015   177 |   inf | hma=8,pssk.M=30
+b0           1.48 |  2.5  2.0  2.5 0.012  117 |  2.7  2.5  1.5 0.019   245 |   inf | (base)
+h12k20       1.55 |  2.4  2.1  3.3 0.012  190 |  3.0  2.8  2.4 0.018   167 |   inf | hma=12,pssk.M=20
+h8k20        1.59 |  2.4  2.0  3.4 0.015  208 |  2.5  2.3  2.0 0.017   186 |   inf | hma=8,pssk.M=20

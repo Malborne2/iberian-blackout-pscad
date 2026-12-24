@@ -342,6 +342,7 @@ def sim(var):
                 h, s_ = UH[i]; H[i] = h * (var.get("hc", 1.0) if b in CATB else var.get("hib", 1.0) if b not in ("CEW", "CEE") else var.get("hce", 1.0)); sb[i] = s_
                 if b == "CEW" and var.get("hw"): H[i] = var["hw"]    # S34 sec 5: CE inertia per machine [s on its own 50 GVA base]
                 if b == "CEE" and var.get("he"): H[i] = var["he"]
+                if b == "Morocco term" and var.get("hma"): H[i] = var["hma"]   # S36 sec 29: Moroccan equivalent inertia [s on its own base, built 4.0]
                 if b in CATB: E0[i] *= var.get("ec", 1.0)
             if i in off: Ya[idx(b), idx(b)] -= y; continue        # tripped embedded unit (interface protection): out of the network
             if ((var.get("pinma") and b == "Morocco term") or (var.get("pince") and b in ("CEW", "CEE"))

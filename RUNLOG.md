@@ -23087,3 +23087,14 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   (figs/r55_65_d1318.png). The D13 gain comes from MORE CE primary response on top of the already fitted CE equivalent (CEE Kgov 60 ~
   62 GW/Hz static vs SO GL 15 GW/Hz, SOURCES sec 12), not from its location: no source supports it. Chain v68f5 continues as a sensitivity
   run, not as a candidate. The dip's cause stays the Moroccan PSS (sec 28); Morocco's PSS / inertia / exciter data are [inf] / [fit].
+- **sec 29 cont. (21:30-22:25), second PSS washout on the Moroccan unit.** Twin batches (kfit.M 1.0, r 55-70): Moroccan inertia hma 6 / 8 s
+  -> CAR r56-65 2.47 / 2.57 and r65-70 1.36 / 2.03 kV (base 2.38 / 0.60): worse (new twin key hma). PSS2B-style second washout pssw2.M
+  2 / 5 / 10 s (5 s + PSSK 80): CAR r56-65 2.20 / 1.90 / 1.99 (1.82), r65-70 f rms 4.5 / 6.9 / 9.7 mHz (base 14.8): dip and damping both
+  better, but Carmona sits +1.1..+1.6 kV above Fig 1-8 over r 65-70 (the base level there was held down by the PSS's ramp response).
+  Chain v68f5 stopped after B1 (sec 29: unsourced CE response).
+  New patch_pss2w.py (SyncUnit definition: realpole PSSTw2 + gain PW2 + sumjct after the first washout; lead-lag 1 reads PSYW; PW2 0 = as
+  built, 1 on --p0 only) and build_rt --pss2w P0:Tw2 (BASELINE_build.txt opt-in). Structure changes -> cold chain: jobs_s36v74 (A74 A, B74
+  short B, K74 B1 v68k set-up, G74 B2 Granada forced) with Tw2 5 s on P0 4033.4; control chain jobs_s36v75 (same, no second washout) to
+  measure the rebuild drift (sec 28: unpinned stage A freezes other values). bench_twin v74 / v75 PASS (twin keys as v68: the second
+  washout is not in the bench). Disk: A74 / A75 refused at 14.9 GB; deleted v66kb1, v58kb1, v56kb1, v68f5b1, v68d1-d4b, v68gw1-3b,
+  v68gv77b, v69gq200kgb, v71kgb (recorded): 22 GB free.
