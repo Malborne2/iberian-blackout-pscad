@@ -1,0 +1,7 @@
+# S36 sec 27: stage-C AVR probes (stagec_v68gwk.txt) + B2 dip probes (Morocco KA 40; Iberian KA 200), B2 from v68kb1.snp as M1-M6
+FK1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwk.txt --only v68gwK1Y6k3e
+FK2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwk.txt --only v68gwK2Y6k3e
+FK3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwk.txt --only v68gwK3Y6k3e
+FK4 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v68gwk.txt --only v68gwK4Y6k3e
+D5 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68d5 --set "SyncUnit|P0=4033.4|KA=40"
+D7 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68d7 --set "SyncUnit|P0=660.0|KA=200" --set "SyncUnit|P0=1045.0|KA=200" --set "SyncUnit|P0=1692.0|KA=200" --set "SyncUnit|P0=570.0|KA=200" --set "SyncUnit|P0=290.0|KA=200" --set "SyncUnit|P0=1520.0|KA=200" --set "SyncUnit|P0=760.0|KA=200" --set "SyncUnit|P0=1035.0|KA=200" --set "SyncUnit|P0=621.0|KA=200" --set "SyncUnit|P0=414.0|KA=200" --set "SyncUnit|P0=535.0|KA=200"

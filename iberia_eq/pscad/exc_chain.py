@@ -42,6 +42,9 @@ NAME = {660.0: "G1", 1045.0: "G2", 1692.0: "G3", 570.0: "G4", 290.0: "G5", 320.0
 GROUPS = {"T": (660.0, 570.0, 290.0, 320.0, 330.0, 600.0), "C": (1045.0, 1692.0), "E": (1520.0, 760.0, 1035.0, 621.0, 414.0, 535.0),
           "P": (660.0, 320.0, 330.0, 600.0)}                    # P: units with a PSS or the S34 screen's PSS set (G1, G6-G8)
 GROUPS["A"] = GROUPS["T"] + GROUPS["C"] + GROUPS["E"]
+GROUPS["M"] = (4033.4,); GROUPS["F"] = (-795.0,)                # S36 sec 27: Moroccan and France / CE-West equivalents
+import os as _os
+if _os.environ.get("EXC_ALL") == "1": GROUPS["A"] = GROUPS["A"] + GROUPS["M"] + GROUPS["F"]   # S36 sec 27: emulate their AVR / PSS too (ka.M, pssk.M, ka.F ..)
 
 
 def unit_params(work):

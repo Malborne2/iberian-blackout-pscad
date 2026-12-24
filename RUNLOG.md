@@ -22934,3 +22934,30 @@ of the error; q_balance shows Morocco Q -222 / -14 / -155 Mvar at r 58.3 / 60.5 
 the whole cause: ~1.9 kV rms remains with any PSS setting tried.
 **PSCAD:** jobs_s36t A71 (stage A, --linex L11=0.5,L17=0.5,L_CEW=1.5 -> 31.9 ohm) failed at make_replay: its source run v6i_b20s
 was deleted in a disk clean-up; a cold rebuild needs a copy of the v52 case + patch_linex instead. M4 chain B1 v69m4b1 running.
+
+### 27. Autonomous batch: snapshot-frozen levers, Spanish-network and exciter twin screens, cold chains v71 / v72 (2026-12-24, agent: claude-main)
+Owner: work autonomously, keep PSCAD and the twin busy, fix the r 55-65 dip and the r 78-82 swing shape.
+- **Correction to sec 26:** the twin screen of a lower L_CEW is not evidence against it: fullnet's tieadj holds the border current to
+  the record, so tie / network levers barely move the slip in the twin (Madrid slip minimum 403-407 kV for every network variant).
+  Network levers on the slip are judged in PSCAD only.
+- **Reference check:** Fig 3-7b equals the Fig 4-99 Carmona PMU at r 80.1 / 81.2 (445 / 455 kV), so it is Carmona-level to r ~81.5
+  (r 82.4: 3-7b 461, Fig 4-99 424). Model swing p-p r 79.5-81.7: CAR 28 kV vs report 16; La Cereal PMU minima 420 @ 80.43 / ~430 vs
+  model MAD 405 @ 80.50 / 423; CAT 264 vs ~356 (report). The model's slip dips are too deep, 0.1 s late. q_balance r 79.5-81.3: the
+  France equivalent swings +-3 Gvar with each slip (QFR +-1.1 Gvar); southern units 0.5-0.8 Gvar.
+- **Twin, Spanish 400 kV corridors** (shape_score.py, new; dumps/refit_sp1): all corridors x0.8 / 0.65 / 0.5, north x0.5, Catalonia
+  x0.5, south x0.7: Madrid minimum 403-407 kV in all, CAR p-p 27-37 (PSCAD 28), CAT min 264 -> 309 (x0.5), import peak 3.32-3.43 GW.
+  No gain (and see the tieadj caveat).
+- **Twin exciter emulation extended:** exc_chain GROUPS M (Morocco 4033.4) and F (France eq -795); env EXC_ALL=1 adds them to the
+  emulated set (default unchanged). C window: e0 reproduces the base (J 2.95); pssk.M=20 J 2.70 (valid to 80.23); ka.F 20 / 300
+  diverge (J 14-15: the F emulation is not trustworthy). B2 window vs PSCAD probes: pssk.M 20 predicts CAR r56-65 rms 2.38 -> 2.15
+  (PSCAD M1 1.91, same sign, half size); pssk.M 0 predicts 2.18 (PSCAD M2 2.51 with a growing oscillation: missed). Semi-quantitative.
+- **PSCAD probes:** KA (exciter gain) is frozen in the snapshot (snap_gate refused FK1-4, D5, D7): exciter and network levers need a
+  cold chain. krt probes (FQ1/2) refused by ref_check (Krt1 not a declared v68 lever): dropped. Iberian CCGT PSS 20 / 40 from r 76
+  (FP1 / FP2, stagec_v68gwp.txt; nuclear units kept without PSS as [FR]): trips mean err 0.77 s, MAD 386 / 384 kV, La Cereal rms
+  30.9 / 36.5 kV, units slipping: rejected.
+- **Cold route repaired:** build_rt's make_replay needs run v6i_b20s; copied from C:\PSCAD_work\v2_runs into claude-main\v2_runs.
+  run_notify.sh kept only basenames (the watcher tailed a missing file): fixed.
+- **Cold chains started** (jobs_s36w.txt): A71 / A72 = A52 options with --linex L11=0.5,L17=0.5,L_CEW=1.5 / 1.0 (France path 31.9 /
+  24 ohm), then B1 v71k / v72k (v68k set-up, stagec_s36w.txt). best_chain chains v71 / v72 added (allow L_CEW, twin cew 1.5 / 1.0).
+  B2 / C follow after granada_vt1 and the relay retune on the B1 records. Prediction to test: higher AC import peak; risk: the
+  Catalonia slip of v38 (Carmona 412 kV at r 80.5).
