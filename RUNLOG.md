@@ -23173,7 +23173,7 @@ Paper session's proposal (owner asked whether the order minimises PSCAD time), a
 one r 76 snapshot for every delay and size.
 - Merged f869f9c7 (driver: stops runs another size already answers; skipped-size bug; r 0 cases start at the largest size): 7a3386b6,
   part2_test PASS, driver restarted (STOP / merge / restart); slots 6 / 8 and my ready flags kept.
-- New patch_delay_shunt.py (cold build, build_rt --delayshunt, BASELINE opt-in): per zone meter (15: WAN SE GRA BAD CAC SCE MAD CYL NW N ARA
+- New patch_delay_shunt.py (cold build, build_rt --delayshunt, BASELINE opt-in; 00:50 revision: the timer resets below the level until it latches, so DT is a continuous time above the level, paper session; A76 restarted as A76b): per zone meter (15: WAN SE GRA BAD CAC SCE MAD CYL NW N ARA
   CAT VAL PT_N PT_S) DA = (VF > DV_zone), DI = integral of DA (latched time above), DS = (DI > DT); consts DV_zone 9.0 pu and DT 1e6 s (off),
   Main controls only (grid 150,360), no node. New patch_delay_apply.py (stage C, values + code): DT := delay, DV_zone := the chain's own pre-r 76
   40 ms max + 2 kV, varrlc0 DR (rating) / DSW (= DS_zone): a fully switched, latched reactor once the zone has spent the delay above its threshold;
