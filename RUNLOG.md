@@ -23080,3 +23080,10 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   21 GB free. Kept: best chain, v67 (old best), base / M / D10-D13 probes (comparison baselines), v69m4gkb, v71kgb.
 - Queued and running (jobs_s36n2): D16 CEW Kgov x8; D17 x5 + Moroccan PSSK 30; D18 x5 with CEE Kgov 60 -> 52.96 (CE FCR total kept);
   FG1 = S1 stage C + CEW Kgov 8.8 from r 76 (slip-window effect of the lever, screening). Chain v68f5 B1 running.
+- **sec 29 cont. (20:05-21:05), the France / CE governor lever.** FG1 (S1 stage C + CEW Kgov 8.8 from r 76): trips mean err 0.05 s, Carmona rms
+  2.7 / 5.9 / 5.4 / 3.6 kV, f 0.068 / 0.127 / 0.137 Hz, MAD 403 / 418, La Cereal 13.5, import 3.42 GW: neutral on r 76-84 (figs/osc_FG1.png).
+  B2 probes, CAR r56-65 / r65-76 rms kV, f rms mHz: D10 CEW Kgov x3 2.12 / 0.65 / 10.0; D13 x5 1.91 / 0.67 / 11.2; D16 x8 1.84 / 0.60 / 12.6;
+  D17 x5 + Moroccan PSSK 30 1.87 / 0.89 / 11.6; **D18 x5 with CEE Kgov 60 -> 52.96 (CE governor total kept) 2.31 / 0.59 / 9.3**
+  (figs/r55_65_d1318.png). The D13 gain comes from MORE CE primary response on top of the already fitted CE equivalent (CEE Kgov 60 ~
+  62 GW/Hz static vs SO GL 15 GW/Hz, SOURCES sec 12), not from its location: no source supports it. Chain v68f5 continues as a sensitivity
+  run, not as a candidate. The dip's cause stays the Moroccan PSS (sec 28); Morocco's PSS / inertia / exciter data are [inf] / [fit].
