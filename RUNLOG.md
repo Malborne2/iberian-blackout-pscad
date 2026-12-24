@@ -23020,3 +23020,17 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   D11 (Iberian non-nuclear Kgov x2) 2.23 / 0.57 / 49.9345 (figs/r55_65_d1011.png). The voltage responds to the France-side power path over
   seconds, not to the nadir. CE-West Kgov is a share of the SO GL 15 GW/Hz CE FCR (SOURCES sec 12, CEE carries the rest), so moving FCR
   toward France at constant total is admissible. Queued D12 (CEW Kgov 5.28 + M4 PSS set) and D13 (CEW Kgov 8.8), jobs_s36h.
+- **sec 28 cont. (15:35), what drives the r 56-65 Carmona dip: the Moroccan PSS** (new q_diff.py, ma_q_fig.py; figs/ma_q_pss.png).
+  - Base B2 (v68kgb), q_balance from r 56.8: Granada's trip removes 154 Mvar of absorption (CAR +2.3 kV); the Spanish AVR units then
+    absorb 370-470 Mvar (responding to the rise). The Moroccan unit moves the other way: Q -92 / -218 / -85 / -18 / -34 / -103 / -138 Mvar at
+    r 57.6 / 58.3 / 59.5 / 60.5 / 61.5 / 62.5 / 63.5, while its terminal voltage falls (387.7 -> 375.5 kV at r 58.3) and its speed drops
+    (-24 -> -58 mHz). An AVR would raise Q on a falling terminal voltage: the field is pushed down by the speed signal (PSS gain 60).
+  - Dose-response at r 58.3 (Moroccan PSSK 120 / 60 / 20 / 0): Moroccan Q -206 / -218 / -156 / -64 Mvar, Carmona 420.1 / 419.4 / 421.3 /
+    426.0 kV (report ~423). Without the Moroccan PSS (M2) the r 58.3 dip is gone, but a Morocco-Iberia ~0.22 Hz oscillation grows (Moroccan
+    speed +-80..120 mHz). The r 61-64 low follows Moroccan Q too (base -103 / -138, M4 -56 / -76).
+  - D10 vs base (q_diff): zone voltages within +-1 kV, Q within +-30 Mvar; D10's CAR gain (2.38 -> 2.12) is near the run-to-run noise
+    level. Noise floor: D14 (v68r0, unchanged v68kg) queued.
+  - Next (jobs_s36j, rewritten: it held yesterday's GW1-GW3 batch, which had finished; its copy jobs_s36m78.txt is a duplicate whose
+    starts are stopped by PID): M7 Morocco PSSK 0 + Iberian CCGT / thermal PSSK 40, M8 Morocco 10 + Iberian 40 (nuclear units without PSS,
+    as [FR]): can Iberian PSS damp the mode so the Moroccan PSS can be lowered? Note: M4 / M5 / M6 also set PSSK on the nuclear units
+    660 / 1045 / 1692, contrary to [FR] ("NO PSS"): screening only.

@@ -1,0 +1,2 @@
+# S36 sec 28c: noise floor of the B2 probes: v68kg rerun with no change (compare with v68kgb)
+D14 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68r0
