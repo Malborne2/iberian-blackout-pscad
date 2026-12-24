@@ -23186,3 +23186,10 @@ one r 76 snapshot for every delay and size.
   1.92 / 2.12 / 1.94 kV (base 2.38), Carmona r65-70 mean +1.59 / +1.45 / +1.29 / +1.35 / +1.69 kV (base +0.17), f rms r65-70 5.2 / 6.9 / 8.3 / 5.4 /
   5.0 mHz (base 14.8). Tw2 5 s (chain v74) is near the best. Every variant lifts Carmona ~1.3-1.7 kV above Fig 1-8 after r 65: the base level
   there is held down by the Moroccan PSS's ramp response (a compensating error). No new dip PSCAD run until v74 (G74, ~05:00) checks the twin.
+- **sec 33 cont., reproducibility (claude-sld RUNLOG sec 9, 2301f5cd on agent/claude-sld/sld):** with the 13 pilot references and 6 per-unit holds pinned to
+  v52a, the pinned source rebuild trips Granada at r 55.95 (stopped), the pinned readable case at r 59.95 (cascade same order and shape, ~3.1 s late, mean
+  error 2.83 s); unpinned rebuilds: no trip by r 58.5 / 60.5. The slow voltages match within ~0.6 kV, but the Granada TS voltage oscillation drifts
+  2-3 kV in phase (converter-amplified round-off) and Granada trips on one of its peaks. **The best run's Granada time r 57.25 is one sample of a
+  spread of roughly -1.3 to +2.7 s under rebuild round-off.** Consequences: emergent Granada is not reproducible across builds; chains that need
+  comparability force Granada at r 57.22 (Part II r 0 / delayed chains, dip probes). The readable SLD case is a viewing copy, not a results model.
+  No round-off rebuild series tonight (slots: 6 Part II + 2 dip, owner).
