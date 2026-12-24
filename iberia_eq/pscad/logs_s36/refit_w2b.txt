@@ -1,0 +1,6 @@
+twin_refit v68kgb tag w2b; base: emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18,catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,fnet=1,excka=0.03,vrclip=1,kfit.M=1.0
+name            J | MAD SE GRA f tie rms r 76.1-79.5 | same r 79.5-83 | valid to r | keys
+w2_7         1.46 |  2.4  1.9  2.6 0.011  126 |  1.9  1.8  2.0 0.018   247 | 63.37 | pssw2.M=7
+w2_5w5       1.50 |  2.3  1.8  2.8 0.011  138 |  1.7  1.6  2.6 0.018   253 | 63.32 | pssw2.M=5,pssw.M=5
+w2_3         1.50 |  2.3  1.8  2.8 0.011  140 |  1.7  1.7  2.5 0.018   251 | 63.32 | pssw2.M=3
+w2_5k40      1.55 |  2.2  1.7  3.0 0.014  170 |  1.7  1.6  2.2 0.018   238 | 63.35 | pssw2.M=5,pssk.M=40

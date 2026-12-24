@@ -23182,3 +23182,7 @@ one r 76 snapshot for every delay and size.
   Its delayed-measure stage C runs are to be judged against its own size-0 runs (rebuild drift, sec 28), added when the snapshot exists.
 - The disk clean-up (sec 30) removed the v38gk3e build that bench_twin replays (best_twin v38gk3ec): restored from data/pscad_work/v38gk3e
   (its record falls back to data/records/v38gk3ec.npz). bench_twin v76 running (gate before B76).
+- **sec 33 cont., dip twin (refit_w2b, kfit.M 1.0):** second washout Tw2 3 / 5 / 7 s, 5 s + PSSK 40, 5 s + first washout 5 s: CAR r56-65 1.99 / 1.90 /
+  1.92 / 2.12 / 1.94 kV (base 2.38), Carmona r65-70 mean +1.59 / +1.45 / +1.29 / +1.35 / +1.69 kV (base +0.17), f rms r65-70 5.2 / 6.9 / 8.3 / 5.4 /
+  5.0 mHz (base 14.8). Tw2 5 s (chain v74) is near the best. Every variant lifts Carmona ~1.3-1.7 kV above Fig 1-8 after r 65: the base level
+  there is held down by the Moroccan PSS's ramp response (a compensating error). No new dip PSCAD run until v74 (G74, ~05:00) checks the twin.
