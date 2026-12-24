@@ -22,7 +22,7 @@ class Fake:
                 f = s.fault.get(r["name"], {}).get(r["tries"]) or s.fault.get(r["sid"], {}).get("all")
                 s.runs[r["jid"]] = {"r": dict(r), "t0": s.t, "end": s.t + (60 if f == "build" else 900 if f else 1.9 * H), "f": f}
         s.peak = max(s.peak, len(s.up()))
-    def ended(s, jid): j = s.runs[jid]; return None if j["end"] > s.t else (1 if j["f"] else 0)
+    def ended(s, jid): j = s.runs[jid]; return None if j["end"] > s.t else (1 if j["f"] or jid in s.stops else 0)
     def why(s, r): return {"build": "snap_gate refuses (cannot act)", "disk": "RUN FAILED: only 14.9 GB free on C:"}.get(s.runs[r["jid"]]["f"], "RUN FAILED: solver aborted")
     def live(s, r):
         j = s.runs[r["jid"]]; x = 76 + 24 * (s.t - j["t0"]) / (1.9 * H)
@@ -56,10 +56,10 @@ def limits(C, ids):
 ALL = ("P2B", "P6aB", "P2A", "P6aA", "P2Bd1", "P2Bd2")
 PARTS = []
 def part0():
-    C, m, ev = run(14); done = sum(r["state"] == "done" for r in C.S["runs"].values())
+    C, m, ev = run(30); done = sum(r["state"] == "done" for r in C.S["runs"].values())
     for i, ok, inf in limits(C, ("P5B", "P5A", "P5aA", "P5cB")): check(f"tonight's set: limit {i}", ok, inf)
-    check("never more than 5 campaign runs", m.peak == 5, m.peak); check("warns before slots run dry", "runs left before slots idle" in ev); check("collapsed runs stopped early", len(m.stops) >= 5, len(m.stops))
-    real(f"     {done} runs in 14 h, slots used while work was ready: {100 * m.busy / max(m.tot, 1):.0f} %")
+    check("never more than the campaign slots", m.peak == m.cfg["slots"], m.peak); check("runs already answered are stopped, not scored", any(r["state"] == "skipped" for r in C.S["runs"].values())); check("warns before slots run dry", "runs left before slots idle" in ev); check("collapsed runs stopped early", len(m.stops) >= 5, len(m.stops))
+    real(f"     {done} runs in 30 h, slots used while work was ready: {100 * m.busy / max(m.tot, 1):.0f} %")
 PARTS.append(part0)
 def part1():
     C, m, ev = run(60, ready=ALL)
@@ -78,7 +78,7 @@ def part3():
 PARTS.append(part3)
 def part4():
     def oth(m, C): m.others = 4
-    C, m, ev = run(8, during=oth); check("never above 7 solvers with others running", m.peak <= 3, m.peak)
+    C, m, ev = run(8, during=oth); check("never above the machine slots with others running", m.peak <= m.cfg["machine_slots"] - 4, m.peak)
 PARTS.append(part4)
 def part5():
     C, m, ev = run(5, lambda m, c: TRUE.update(A0=0)); check("base that does not collapse: paused and reported", "base A does not collapse" in ev and "start P5A" not in ev.split("base A does not collapse")[1])

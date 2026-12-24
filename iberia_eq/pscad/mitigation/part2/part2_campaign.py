@@ -203,9 +203,12 @@ class Campaign:
             z = q.get("zero", 1.0775 if q.get("unit") == "pu" else 0.0); lo = z
         if hi - lo <= tol * 1.0001: return []
         return [round(lo + (hi - lo) * x, 6) for x in ((0.5, 0.25, 0.75) if hi - lo > 2 * tol else (0.5,))]
+    def settled(s, q, x):
+        """True if other runs already give the answer for this size: above one that prevents, or below one that collapses."""
+        lo, hi, odd = s.bracket(q); return not odd and ((hi is not None and x > hi) or (lo is not None and x < lo))
     def finished(s, q):
         S_ = s.sizes(q); R = s.result(q["id"]); bad = {r["size"] for r in s.runs(q["id"]) if r["state"] == "failed"}
-        return bool(S_) and all(x in R or x in bad for x in S_) and not any(r["state"] == "active" for r in s.runs(q["id"])) and not [x for x in s.limit_open(q)[:1] if x not in bad]
+        return bool(S_) and all(x in R or x in bad or s.settled(q, x) for x in S_) and not any(r["state"] == "active" for r in s.runs(q["id"])) and not [x for x in s.limit_open(q)[:1] if x not in bad]
     def candidates(s):
         """(search, size, attempt) in the order they should start; spares last."""
         main, spare = [], []
@@ -213,14 +216,14 @@ class Campaign:
             if not s.ready(q): continue
             b0 = s.result(q["base"] + "0")
             if not q.get("baseline") and "prevented" in b0.values(): continue       # base does not collapse: no limit to find
-            mine = {r["size"]: r for r in s.runs(q["id"])}; S_ = s.sizes(q); lo, hi, _ = s.bracket(q)
+            mine = {r["size"]: r for r in s.runs(q["id"])}; S_ = s.sizes(q)
             for x in S_:
                 if x in mine and mine[x]["state"] != "retry": continue
-                if x not in mine and hi is not None and x > hi and lo is not None: continue     # above a proven limit: adds nothing
+                if s.settled(q, x): continue                     # answered by another size
                 main.append((q, x))
             for x, r in mine.items():
-                if r["state"] == "retry" and x not in S_: main.append((q, x))
-            if S_ and not any(r["state"] in ("active", "retry") for r in mine.values()) and all(x in mine or (hi is not None and x > hi) for x in S_):
+                if r["state"] == "retry" and x not in S_ and not s.settled(q, x): main.append((q, x))
+            if S_ and not any(r["state"] in ("active", "retry") for r in mine.values()) and all(x in mine or s.settled(q, x) for x in S_):
                 nx = [x for x in s.limit_open(q) if x not in mine]
                 main += [(q, x) for x in nx[:1]]; spare += [(q, x) for x in nx[1:]]
         return main + spare, len(main)
@@ -250,13 +253,14 @@ class Campaign:
         r["line"] = f"{jid} | 1 | - | cd {u(REPO)} && {cmd}"; s.S["runs"][key] = r; s.event(f"start {q['id']} size {size:g} {q.get('unit', '')} (try {n})")
     def finish(s, r, rc):
         q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); r["t1"] = s.m.now()
-        try: res = s.m.score(r) if rc == 0 or r.get("stopped") else None
+        try: res = s.m.score(r) if (rc == 0 or r.get("stopped")) and not (r.get("cut") and rc != 0) else None
         except Exception as e: res = None; r["err"] = f"scoring: {type(e).__name__} {e}"
         if res and res["outcome"] != "incomplete":
             r.update(state="done", res=res); s.m.clean(r, raw=not q.get("keep_raw")); s.S["fails"] = 0
             s.event(f"{r['sid']} size {r['size']:g}: {res['outcome']} (f end {res['f_end']}, separation {res['sep']}, {res['n_trips']} trips, {(r['t1'] - r['t0']) / 3600:.1f} h)")
             if q.get("baseline") and res["outcome"] == "prevented": s.event(f"base {q['base']} does not collapse without a measure: its searches are paused, check the base", True)
             return
+        if r.get("cut"): r["state"] = "skipped"; s.m.clean(r, keep=False); return
         txt = s.m.why(r); s.S["fails"] = s.S.get("fails", 0) + 1
         kind = "resource" if re.search(RESOURCE, txt) else "build" if re.search(PERMANENT, txt) else "licence" if re.search(LICENCE, txt, re.I) and re.search(r"RUN FAILED|not acquired|expired", txt) else "run"
         r["err"] = r.get("err") or kind; tail = next((l.strip() for l in reversed(txt.splitlines()) if re.search(r"RUN FAILED|refus|fail|Error", l, re.I)), "no message")[:200]
@@ -282,6 +286,10 @@ class Campaign:
                     if r["low"] >= 2 and not r.get("stopped"): r["stopped"] = True; s.event(f"{r['sid']} size {r['size']:g} collapsed by r {L[0]:.1f}: stopped, slot free"); s.m.stop(r)
                 if r.get("moved") and now - r["moved"] > 2400 and not r.get("stopped"):
                     r["moved"] = now; s.event(f"{r['sid']} size {r['size']:g} stands still at r {r.get('r')}: stopped, tried again"); s.m.stop(r)
+        for q in cfg["searches"]:                                # stop runs whose answer another run has given in the meantime
+            for r in s.runs(q["id"]):
+                if r["state"] == "active" and not r.get("stopped") and not r.get("cut") and not q.get("baseline") and r.get("r", 0) < 97 and s.settled(q, r["size"]):
+                    r["cut"] = True; s.event(f"{r['sid']} size {r['size']:g} stopped at r {r.get('r', 76):.0f}: another size already answers it"); s.m.stop(r)
         if now - s.S.get("dcheck", 0) >= 300:
             s.S["dcheck"] = now; gone = s.m.daemons(); s.S["gone"] = s.S.get("gone", 0) + 1 if gone else 0
             if s.S["gone"] == 2: s.m.start_daemons(); s.event(f"restarted: {', '.join(gone)}", True)
