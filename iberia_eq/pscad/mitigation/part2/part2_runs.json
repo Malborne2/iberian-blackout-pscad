@@ -4,7 +4,7 @@
  "prefix": "v68lim",
  "slots": 5, "machine_slots": 7,
  "t_end": 112.0,
- "records_cap_gb": 4.0, "disk_floor_gb": 15.0, "disk_per_run_gb": 0.6, "commit_floor_gb": 3.0, "ram_floor_gb": 2.0,
+ "records_cap_gb": 4.0, "disk_floor_gb": 30.0, "disk_per_run_gb": 0.6, "commit_floor_gb": 3.0, "ram_floor_gb": 2.0,
  "overrides": {"trip": "330/-0.1811@99999", "unlate": "0@80", "unskip": null, "hvb": "99999", "ptdg": "99999"},
  "bases": {
   "A": {"_doc": "own relays start the cascade", "keys": {}},
