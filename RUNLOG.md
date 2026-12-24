@@ -23016,3 +23016,7 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   (Granada's trip removes 150 Mvar of absorption: the +2 kV step at r 57.2).
 - At r 60.6-61.0 (CAR 426.5 -> 421.9): load -160..-280 MW (voltage dependence at alpha 1.2 accounts for most), France import -250 MW: the
   second half-cycle of the swing, not a scheduled step.
+- **sec 28 cont. (15:30)**: D10 (France / CE-West Kgov 1.76 -> 5.28) CAR r56-65 rms 2.12 kV (base 2.38), r65-76 0.65 (same), f min 49.9346;
+  D11 (Iberian non-nuclear Kgov x2) 2.23 / 0.57 / 49.9345 (figs/r55_65_d1011.png). The voltage responds to the France-side power path over
+  seconds, not to the nadir. CE-West Kgov is a share of the SO GL 15 GW/Hz CE FCR (SOURCES sec 12, CEE carries the rest), so moving FCR
+  toward France at constant total is admissible. Queued D12 (CEW Kgov 5.28 + M4 PSS set) and D13 (CEW Kgov 8.8), jobs_s36h.
