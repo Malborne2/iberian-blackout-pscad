@@ -48,7 +48,7 @@ class Machine:
         need = [e for e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_QUEUE") if not os.environ.get(e)]
         if need: sys.exit(f"part2_campaign: set {', '.join(need)} (start it with part2_start.sh)")
         s.root, s.runs, s.queue = (os.environ[e] for e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_QUEUE"))
-        s.qhome = os.path.dirname(os.path.abspath(s.queue)); s.rec = os.path.join(s.root, "part2_records"); s.cfg = cfg; s.low = {}
+        s.qhome = os.path.dirname(os.path.abspath(s.queue)); s.cfg = cfg; s.low = {}
     now = staticmethod(time.time)
     def free(s):
         o = ps("$o=Get-CimInstance Win32_OperatingSystem; \"$($o.FreePhysicalMemory) $($o.FreeVirtualMemory)\"").split()
@@ -74,6 +74,8 @@ class Machine:
         for ln in read(os.path.join(s.qhome, f"p2_{jid}.log")).splitlines():
             m = re.match(r"\S+ +(end|skip|drop) +(\S+?):?(?: |$)(?:exit (-?\d+|\?))?", ln)
             if m and m.group(2) == jid: return int(m.group(3)) if m.group(1) == "end" and m.group(3) not in (None, "?") else -1
+    def records_gb(s):
+        return sum(os.path.getsize(f) for f in glob.glob(os.path.join(s.runs, s.cfg["prefix"] + "*", "v2.npz"))) / 1e9
     def why(s, r):
         return "\n".join(read(p)[-6000:] for p in (os.path.join(s.qhome, f"q_p2_{r['jid']}_{r['jid']}.log"), os.path.join(TOOLS, f"build_{r['name']}.log"),
                                                      os.path.join(TOOLS, f"run_v2_{r['name']}c.out"), os.path.join(s.runs, r["name"] + "c", "run.log")))
@@ -111,19 +113,28 @@ class Machine:
                 subprocess.run(["taskkill", "/T", "/F", "/PID", pid], capture_output=True)
     def score(s, r):
         d = s.folder(r)
-        return score_folder(d, s.cfg["t_end"], os.path.join(s.rec, r["name"] + "c.npz")) if d else None
-    def clean(s, r, raw=True):
-        """Delete the raw output and work folder of one campaign run (only after its record reads back)."""
+        return score_folder(d, s.cfg["t_end"], os.path.join(s.runs, r["name"] + "c", "v2.npz")) if d else None
+    def clean(s, r, raw=True, keep=True):
+        """Free the disk after one campaign run. keep: the record (every channel, 1 ms), run.log and the build files that the figure
+        scripts read stay where they always are; without keep (before a retry) everything of the run goes."""
         n = r["name"]
         if not n.startswith(s.cfg["prefix"]) or not re.fullmatch(r"\w+", n): return
-        for d in ([os.path.join(s.runs, n + "c")] if raw else []) + [os.path.join(s.root, n)]: shutil.rmtree(d, ignore_errors=True)
+        rd, wd = os.path.join(s.runs, n + "c"), os.path.join(s.root, n)
+        if not keep: shutil.rmtree(rd, ignore_errors=True); shutil.rmtree(wd, ignore_errors=True)
+        else:
+            if not os.path.exists(os.path.join(rd, "v2.npz")): return
+            for top, _, fs in [x for d in ([rd] if raw else []) + [wd] for x in os.walk(d)]:
+                for f in fs:
+                    if f in ("v2.npz", "run.log", "v2.pscx", "v2.map", "replay_settings.txt") or f.endswith(".f"): continue
+                    try: os.remove(os.path.join(top, f))
+                    except OSError: pass
         for f in glob.glob(os.path.join(s.qhome, f"*p2_{r['jid']}*.log*")):
             try: os.remove(f)
             except OSError: pass
 
 
 def score_folder(folder, t_end, record=None):
-    """Outcome and key numbers of one finished (or stopped) stage-C run; optionally writes its reduced record."""
+    """Outcome and key numbers of one finished (or stopped) stage-C run; optionally writes its full record."""
     from legacy_out import load
     from pmu import pmu
     t, c = load(folder, "v2")
@@ -146,11 +157,10 @@ def score_folder(folder, t_end, record=None):
     else:
         calm = abs(out["f_end"] - 50) <= 0.5 and abs(out["f_slope"]) <= 0.02 and abs(out["vcar_slope"] or 0) <= 0.3 and not any(x > end - 8 for x in trips.values())
         out["outcome"] = "prevented" if calm else "unsettled"
-    if record:
-        os.makedirs(os.path.dirname(record), exist_ok=True)
-        ch = {"f_median": f, **{"Vrms_" + b: v for b, v in V.items()}, **{k: np.interp(g, r, v) for k, v in c.items() if not re.match(r"V_\w+\[\d\]$|.*VIT\[", k)}}
-        np.savez_compressed(record, t=g + 12, names=np.array(list(ch)), data=np.array(list(ch.values()), dtype=np.float32))
-        with np.load(record) as z: assert z["data"].shape == (len(ch), len(g))      # reads back before anything is deleted
+    if record:                                                   # every channel at the recorded step, same format as export_records.py
+        os.makedirs(os.path.dirname(record), exist_ok=True); names = list(c); D = np.array([c[k] for k in names], dtype=np.float32)
+        np.savez_compressed(record, t=t, names=np.array(names), data=D)
+        with np.load(record) as z: assert np.array_equal(z["data"], D, equal_nan=True) and len(z["t"]) == len(t)     # reads back before anything is deleted
     return out
 
 
@@ -231,7 +241,7 @@ class Campaign:
         key = f"{q['id']}@{size:g}"; old = s.S["runs"].get(key); n = old["tries"] + 1 if old else 1
         name = f"{s.cfg['prefix']}{q['id']}_" + f"{size:g}".replace(".", "p").replace("-", "m"); jid = f"{name}_{n}"
         r = {"sid": q["id"], "size": size, "name": name, "jid": jid, "tries": n, "state": "active", "t0": s.m.now()}
-        if old: s.m.clean(r)                                     # a retry starts from a fresh copy of the base case
+        if old: s.m.clean(r, keep=False)                                     # a retry starts from a fresh copy of the base case
         b, u = s.cfg["best"], lambda p: p.replace("\\", "/")
         if "cmd" in q: cmd = q["cmd"].replace("{name}", name).replace("{s}", f"{size:g}")
         else:
@@ -276,6 +286,8 @@ class Campaign:
             s.S["dcheck"] = now; gone = s.m.daemons(); s.S["gone"] = s.S.get("gone", 0) + 1 if gone else 0
             if s.S["gone"] == 2: s.m.start_daemons(); s.event(f"restarted: {', '.join(gone)}", True)
             elif s.S["gone"] > 2 and s.S["gone"] % 12 == 0: s.event(f"still missing: {', '.join(gone)}", True)
+            s.S["rec_gb"] = round(s.m.records_gb(), 2)
+            if s.S["rec_gb"] > cfg["records_cap_gb"]: s.event(f"kept records reach {s.S['rec_gb']} GB (soft budget {cfg['records_cap_gb']} GB; the disk floor is what stops new starts)", key="cap")
         cand, n_main = s.candidates(); hold = None; started = 0
         while cand and len(s.active()) < cfg["slots"]:
             F, n = s.m.free(), len(s.active())
@@ -304,7 +316,7 @@ class Campaign:
     def save(s, hold, waiting):
         s.m.submit(s.active()); write(os.path.join(s.home, "state.json"), json.dumps(s.S, indent=1))
         o = [f"# Part II campaign, {time.strftime('%Y-%m-%d %H:%M', time.localtime(s.m.now()))}", "",
-             f"{len(s.active())}/{s.cfg['slots']} slots busy, {waiting} more ready" + (f", HOLD: {hold}" if hold else ""), "", "| search | what | done | running | limit | note |", "|---|---|---|---|---|---|"]
+             f"{len(s.active())}/{s.cfg['slots']} slots busy, {waiting} more ready, records {s.S.get('rec_gb', 0)} GB" + (f", HOLD: {hold}" if hold else ""), "", "| search | what | done | running | limit | note |", "|---|---|---|---|---|---|"]
         for q in s.cfg["searches"]:
             lo, hi, odd = s.bracket(q); R = s.result(q["id"]); a = [f"{r['size']:g}" + (f" (r {r['r']:.0f})" if r.get("r") else "") for r in s.runs(q["id"]) if r["state"] == "active"]
             lim = "" if q.get("baseline") else f"{'?' if lo is None else format(lo, 'g')} to {format(hi, 'g')} {q.get('unit', '')}" if hi is not None else (f"> {lo:g}" if lo is not None else "")

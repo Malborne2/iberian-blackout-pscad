@@ -14,6 +14,7 @@ class Fake:
     def solvers(s): return s.others + len(s.up())
     def daemons(s): return s.gone
     def start_daemons(s): s.gone = []; s.rest += 1
+    def records_gb(s): return 1.0
     def bad(s, r): return r["size"] < TRUE.get(r["sid"], 1e9)
     def submit(s, active):
         for r in active:
@@ -30,7 +31,7 @@ class Fake:
     def stop(s, r): s.stops.append(r["jid"]); s.runs[r["jid"]]["end"] = s.t
     def score(s, r):
         b = s.bad(r); return {"outcome": "collapsed" if b else "prevented", "f_end": 50, "sep": None, "n_trips": 0, "trips": {}, "f_min": 50, "f_slope": 0, "vcar_max": 1, "vcar_end": 1, "vcar_slope": 0, "r_end": 100}
-    def clean(s, r, raw=True): pass
+    def clean(s, r, raw=True, keep=True): pass
 
 
 def run(hours, setup=None, during=None, ready=()):

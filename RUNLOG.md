@@ -23099,3 +23099,6 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
   = v68 levers + `compare.X`.
 - Tested without PSCAD: `python iberia_eq/pscad/mitigation/part2/part2_test.py` (22 checks pass); `make_stagec --dry` on A0, B0, P5B, P5aA, P5cB; the
   scorer gives v68gw4S1Y6k3ec = collapsed (separation r 81.505) and v58mP5k3ec = prevented (to r 84.5). No PSCAD run was made.
+- Records stay plottable: the driver keeps every channel at 1 ms (`<run>/v2.npz`, about 50 MB per run to r 100), `run.log`, the case and the Fortran
+  files; `legacy_out.load` reads them. Check on a copy of v68gw4S1Y6k3ec: paper curves rebuilt from the kept files equal the published ones (largest
+  relative difference 3e-8). Budget about 4 GB in total (owner; a little more is fine), disk floor unchanged.

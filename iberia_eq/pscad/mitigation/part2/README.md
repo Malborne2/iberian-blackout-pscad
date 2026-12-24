@@ -25,8 +25,9 @@ model (SLD) and the voltage-dip tests together. It uses the one persistent queue
 
 ## What the driver does alone
 - Collapsed run (median frequency below 47 Hz at two checks after r 84.5): stopped, slot refilled.
-- Finished run: scored, reduced record written to `<PSCAD_RUNROOT>/part2_records/<run>.npz` (5 ms, voltages as rms) and read back, then
-  its raw output and work folder are deleted. The two runs without a measure (A0, B0) keep their raw output.
+- Finished run: scored, full record (every channel, 1 ms, about 50 MB) written to `<PSCAD_RUNS>/<run>/v2.npz` and read back, then the
+  raw .out files are deleted. `legacy_out.load` reads the record, so the figure scripts work on these runs as on any other.
+  `run.log`, the case and the generated Fortran files that they need also stay. The two runs without a measure (A0, B0) keep their raw output.
 - Failed run: tried up to 3 times. Case that does not build or verify: the measure is parked, the others go on.
 - Disk or memory low, licence lapsed: starts pause and go on by themselves; WAKE after 30 min of idle slots.
 - Queue runner or guard gone: started again through `start_queue_watch.sh`.
