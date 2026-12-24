@@ -1,0 +1,2 @@
+# S36 sec 28e: M4 chain stage C (B1 v69m4b1, B2 v69m4gkb Granada emergent r 57.36): S1 spec with levels shifted to the M4 B2 path (shift_levels --zones, agz within 0.35 kV of S1); relay_reset_check PASS (4a carried)
+FM4 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v69m4gk --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v69m4.txt --only v69m4S1Y6k3e

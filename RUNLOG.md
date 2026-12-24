@@ -23034,3 +23034,11 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
     starts are stopped by PID): M7 Morocco PSSK 0 + Iberian CCGT / thermal PSSK 40, M8 Morocco 10 + Iberian 40 (nuclear units without PSS,
     as [FR]): can Iberian PSS damp the mode so the Moroccan PSS can be lowered? Note: M4 / M5 / M6 also set PSSK on the nuclear units
     660 / 1045 / 1692, contrary to [FR] ("NO PSS"): screening only.
+- **sec 28 cont. (16:10), reproducibility (claude-sld report, their RUNLOG sec 8, commit 45809b2f on agent/claude-sld/sld).** A rebuild of the best
+  run's source with only the file order shuffled (prm68) loses the Granada trip (none by r 58.49, stopped by run_guard); the readable chain
+  sld68e too. Cause: stage A freezes the pilot references PVr_* and the unit TMECH trims from a converter-amplified start-up, so every build
+  freezes other values (PVr_MAD best 1.01372, control 1.01266, readable 1.01184); V_GRA_TS r 56-57 ~239-241 kV (best) vs ~237.5 kV; the best
+  trips Granada with ~1 % margin, so it is not reproducible under a rebuild. Asked claude-sld to pin PVr_* / TMECH trims as build
+  parameters at the v52a values (switchable) and show that a rebuild reproduces v68gw4b's Granada (r 57.25 +-0.03) and the S1 trips.
+  Consequences here: probes and chains that start from the v52a snapshot (all M / D probes, v69m4) share the frozen values; v71 has its own
+  stage A (A71), so its results are indicative until the pinning exists. run_guard read sld68e's time as r -12 (missed the Granada miss): to fix.
