@@ -23141,3 +23141,9 @@ already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RU
   --margin 2) and is full 4 kV higher (e.g. SCE 445.4 -> 449.4, GRA 438.0 -> 442.0, NW 413.2 -> 417.2 kV). No delay / latch (new storage
   voids the snapshot): P2Bd1 / P2Bd2 left not ready (cold chain). Delivered Mvar from the record: auto_shunt_mvar.py (no new channel, so
   the snapshot stays valid). part2_runs.json: P2B, P2A, P2sB (--south) ready; chain v68lim allows varrlc0.AR / AV1 / AV2.
+- **sec 31 cont. (00:05), 9 parallel solvers tested** (owner: "increase the PSCAD parallel runs from 7 to 9 and test"). part2_runs.json slots 7 /
+  machine_slots 9: 8 solvers ran together (campaign 6 + v74 + SLD); the 9th (v68limP2B_8000c, 23:53) compiled but EMTDC never started ("run ended
+  early at t = None", no output, no message); the driver paused starts 10 min (licence). Limit on this machine / licence: 8 concurrent solvers.
+  Set slots 6 / machine_slots 8 (Part II 6, SLD + dip 2). Stops tonight, all intended: the driver ends collapsed runs after r 85 (A0, B0, P5B
+  1.09 / 1.10); run_guard stopped Granada deviations (my sweeps, M4 B2, SLD prm68b / pinSb). Known gap: run_guard twice did not see a run
+  (v69m4gab, sld68e: time read as r -12); to fix.
