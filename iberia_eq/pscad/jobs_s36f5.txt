@@ -1,0 +1,2 @@
+# S36 sec 29c: D13 lever as a chain (France / CE-West Kgov 1.76 -> 8.8 from r 0; B2 probe D13 CAR r56-65 2.38 -> 1.91, r65-76 0.67; no Iberian PSS). B1 from v52a (v68ka.snp copy), as N1b
+F5B1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68k --from b1 --cpu {cpu} --name v68f5 --set "SyncUnit|P0=-795.0|Kgov=8.8"

@@ -1,0 +1,6 @@
+twin_refit v68kgb tag kf2; base: emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18,catls=0.25,ptdg=1073,ccl=165,xew=15,exc=1,fnet=1,excka=0.03,vrclip=1
+name            J | MAD SE GRA f tie rms r 76.1-79.5 | same r 79.5-83 | valid to r | keys
+m120k10      1.74 |  3.3  2.8  2.8 0.011   92 |  4.0  3.8  2.5 0.021   298 | 60.23 | pssk.M=120,kfit.M=1.0
+m20k20       1.75 |  2.2  1.8  3.4 0.018  215 |  1.8  1.8  2.0 0.020   254 | 63.33 | pssk.M=20,kfit.M=2.0
+m20k10       1.75 |  2.2  1.8  3.4 0.018  218 |  1.8  1.8  2.0 0.020   251 | 63.33 | pssk.M=20,kfit.M=1.0
+m0k20        2.60 |  2.9  2.6  4.7 0.025  309 |  2.4  2.4  3.1 0.035   385 | 58.70 | pssk.M=0,kfit.M=2.0

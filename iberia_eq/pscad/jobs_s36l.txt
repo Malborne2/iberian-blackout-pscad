@@ -1,0 +1,2 @@
+# S36 sec 29b: Moroccan PSS lower limit -0.03 (patch_psslim, as the best's stage C) from the B2 start: does it remove the r 58 dip and keep the damping? B2 from v68kb1.snp, Granada forced
+D15 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68kg --from b2 --cpu {cpu} --name v68d15 --set "PATCH|patch_psslim.py|--ll 0.03"

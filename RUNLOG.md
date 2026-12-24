@@ -23052,3 +23052,16 @@ Owner: "check the Granada loss size against Fig 3-7a, the frequency difference s
 - Twin: the emulated AVR deviation gain is scaled by excka 0.03 (Iberian fit, S34c sec 92 / 173), i.e. KA_eff 2.4 for Morocco; the Moroccan
   EMF change for PSSK 60 -> 0 was 0.008 pu in the twin vs ~0.03 pu (12 kV at the terminal, r 58.3) in PSCAD. New per-unit lever kfit.<P0|group>
   (exc_chain; default excka). Fit batch kf1 (kfit.M 0.1 / 0.3 / 1.0 with pssk.M 0; 0.3 with pssk.M 20) against PSCAD M2 / M1 running.
+- **sec 29 cont. (17:00-17:30).**
+  - Twin Moroccan exciter calibration (twin_delta_check.py, new: twin delta vs PSCAD delta per lever): kfit.M 0.03 (old) / 0.3 / 1.0 / 2.0 for
+    PSSK 60 -> 0 (PSCAD M2): Carmona gain 0.09 / 0.43 / 0.57 / 0.57, corr -0.63 / +0.30 / +0.55 / +0.56; f gain -0.02 / 0.56 / 0.70 / 0.67, corr
+    -0.18 / 0.81 / 0.90 / 0.89. PSSK 20 (M1) with kfit 1.0: Carmona gain 0.84 corr 0.56, f gain 1.22 corr 0.83. kfit.M = 1.0 (the built KA 80,
+    no record-fit scaling) adopted for Moroccan screens: semi-quantitative (Carmona), good on frequency.
+  - D12 (CEW Kgov 5.28 + M4 PSS set) CAR r56-65 1.87 / r65-76 0.70; D13 (CEW Kgov 8.8 alone) 1.91 / 0.67, f min 49.9352: the dip gain of the PSS
+    probes without touching the Iberian units. D14 (v68kg rerun unchanged) is bit-identical to v68kgb (V_CAR max |diff| 0.0 kV): snapshot probes
+    have no run-to-run noise; every probe difference above is real.
+  - Started: F5B1 (jobs_s36f5, chain v68f5: B1 from v52a with CEW Kgov 8.8, then B2 Granada threshold search, then C) and D15 (jobs_s36l: Moroccan
+    PSS lower limit -0.03 from the B2 start, patch_psslim as the best's stage C). Twin batch ps1 (psslo.M 0.003 / 0.015 / 0.03 / 0.05, pssk.M 30;
+    kfit.M 1.0, r 55-70) running.
+  - Note: CEW Kgov is a share of the CE FCR (SOURCES sec 12: SO GL 15 GW/Hz, CEE carries the rest with a fitted Kgov 60); x5 raises CE-West's share
+    without lowering CEE in these runs.
