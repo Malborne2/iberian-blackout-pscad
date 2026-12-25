@@ -23763,3 +23763,13 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   |Q| < max(30 Mvar, 0.25 pu); VDF reported only; a plant fails only if both windows (Tforce + 0.3-0.5 s and + 0.8-1.0 s) fail. Tested: the five valid
   records PASS, v78gkgb and v78pkgb FAIL. All watches restarted on this version. v78gkg2Dc: 4a passed live (|I| 0.074 pu); v78pkg2Dc waits for a slot.
   Rule (owner, via the paper session): any check that can stop a run is first tested on finished valid runs, and its watches are restarted after every change.
+
+### 72. Dashboard stop reasons; two more watch faults fixed (2026-12-25 23:20-23:55, agent: claude-main)
+- Owner: a run that stops normally must say why. run_dashboard.py stop_reason(): campaign collapse / cut ("- normal"), run_guard deviations, live
+  early check and forced-trip check stops (forced_check now writes a WAKE line to events.log when it stops a run). Dashboards restarted (58696, 77816).
+- v78pkg2Dc was stopped at ~23:40 by forced_check: it had started while the supervisor still waited for a slot and judged the stale v2_01.out of the
+  earlier attempt (Cpf2). The live record shows 4a disconnected (|I| 0.09-0.15 pu, P about -10 MW from r 76.45); forced_check on it now PASSES.
+  forced_check and early_watch judge only output written after the supervisor started. v78p stage C requeued (jobs_s36v78p4, Cpf4); watch restarted.
+- Campaign cap counts non-campaign run_v2 supervisors that wait for a slot (v78p waited 25 min while the campaign kept its slots); run_v2 waits up to
+  4 h for a slot (was 60 min).
+- P6aT 1200: collapsed (f below 47 Hz by r 85.4), stopped normally.
