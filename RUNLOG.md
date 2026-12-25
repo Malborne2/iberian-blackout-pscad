@@ -22780,5 +22780,5 @@ C:\PSCAD_work\claude-sld\rail. Reference: pinned source stage A saved after a bu
   item order + manual sequence, both stored in the .pscx); not identical -> the readable layout must keep the source's
   top-to-bottom order of the 41 lines and 42 varrlc, or the exact match is not reachable. Needs one solver slot (~1 h).
 - The order lives in the saved .pscx: a case built this way works in PSCAD alone, no scripts; editing Main by hand may change it.
-Scripts: sld2/net_items.py, geom_probe.py, zseq_probe.py; probes EXO_LABEL / EXO_COMPFIRST in exact_order.py; numbering_rules.py
+Scripts: sld2/net_items.py, geom_probe.py, zseq_probe.py; probe EXO_LABEL in exact_order.py (the EXO_COMPFIRST probe was removed after p2); numbering_rules.py
 extended with sorted rules. Signed: claude-sld.
