@@ -23392,3 +23392,21 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   it does not stop the repeats. Reported to the owner by the paper session before v78g/v78p.
 - v78 stage A (job A78, queue.d/jobs_s36v78.txt): verify_case EFMX 6.03 PASS, launched 13:36 cpu 12, solver running 13:37. Next: measure_gate --state
   v78 v78a against v76a plus max diff over shared channels.
+
+### 43. PSSK probe ended; what makes the Carmona low at r 61-64 (offline) (2026-12-25 13:45-14:10, agent: claude-main)
+- Paper session scored v68kp30b (Moroccan PSSK 30, KM 25): fails the dip pass rule (CAR r 56-65 rms 2.04, r 65-76 0.88 vs 0.65 base; 0.15-0.35 Hz
+  France-exchange swing larger and slower to decay with less PSS). No chain with a lower gain. The M1 figure 1.51 (sec 23) was scored at r ~73 from
+  live outputs (window r 65-73), not r 65-76 (paper: 1.30 with ce_probe_score over the full window). K60Cb dropped (jobs file moved to
+  jobs_s36p30b.done at 13:47; P30Cb runs to its end); Part II campaign slots 6 -> 7, the 7th starts when P30Cb frees its solver.
+- Disk: campaign held on the disk floor (32.8 GB free). Raw .out of 37 NREL bench cases deleted; each has its all-channel float32 copy in
+  OneDrive Paper_data/gfm (spot check A10_n1, A8v115_n1: names equal, max relative difference 6e-8). 36 GB free after.
+- New `iberia_eq/pscad/dip_low_probe.py` (bus rms, ties, bus angles against France) and `q_balance.py --p` (active power instead of Q).
+  `python iberia_eq/pscad/dip_low_probe.py v68kgb v68m1b --at 59.5,60,60.5,61,61.5,62,62.5,63,64`; `q_balance.py v68kgb:v68kg / v68kp30b:v68kp30 /
+  v68m1b:v68m1 [--p] --at ...`.
+- Result (PSSK 60 / 20 alike): the r 60.5 -> 62 fall is south-western: BAD_TS -7..-11, BAD -7, CAC -7, WAN_TS, CAR -6, SCE -6, PT_S -6 kV; north,
+  Catalonia and France -1..-2 kV. No south-western plant changes its own P or Q enough (RES P +-20-50 MW; BAD/CAC/R2-R8 Q within +-25 Mvar); the
+  Spanish AVR units raise Q (+30..+90 Mvar each) in response. The CE equivalents and the France tie carry the large Q moves, and those grow with
+  lower PSSK while the Carmona low does not. Angles against France, r 60.5 -> 62: BAD +2.3 / +3.3 deg, SCE +2.4 / +3.1, Moroccan bus +2.9 / +4.0,
+  MAD +1.2 / +1.8, CAT +0.2 / +0.5; France export falls 1,116 -> 956 / 1,128 -> 850 MW. Reading: the low is the first trough of the south
+  (incl. Morocco) against north / France swing; its first half-swing is nearly gain-independent, PSSK sets only the decay after r 63. Levers that
+  could change the first trough are the size of the exciting step and the stiffness of the south-north path, not the Moroccan PSS. Offline only.
