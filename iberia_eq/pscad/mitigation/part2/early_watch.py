@@ -28,8 +28,6 @@ while (lt := last_t()) is None or lt < A.by + 12.0 + 0.1:
 pid = sup() or pid
 r = subprocess.run([sys.executable, os.path.join(H, "early_check.py"), os.path.join(ROOT, A.name), "--control", A.control, "--by", str(A.by)] + (["--allow"] + A.allow if A.allow else []), capture_output=True, text=True)
 out = (r.stdout + r.stderr).strip(); print(out)
-growing_only = r.returncode == 1 and "GROWING" in out and not any(k in out for k in ("NO EFFECT", "OSCILLATION", "SETTINGS", "SAME"))
-if growing_only: A.nostop = True                                  # sec 70: a switched device's step reads as GROWING at 5 Hz (P6aT, r 77.44): report, do not stop
 if r.returncode == 1:
     if pid and not A.nostop: subprocess.run(["taskkill", "/T", "/F", "/PID", str(pid)], capture_output=True)
     event(f"early_check flagged {A.name} at r {A.by} ({'stopped' if pid and not A.nostop else 'not stopped'}): " + " | ".join(l for l in out.splitlines() if l.strip())[-300:])
