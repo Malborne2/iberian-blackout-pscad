@@ -23620,3 +23620,19 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - Disk: campaign held at 31.8 GB (4 / 6 slots). Deleted the .out files (snapshots and run.log kept) of recorded diagnostic records: v74kb1,
   v74kgb, v75kb1, v75kgb (washout rejected, sec 36), v77ga (dropped, sec 40), v68d10b, v68d13b, v68m2b, v68m4b (dip probes, sec 23-28): 4 GB,
   34 GB free. Kept v68m1b (PSSK 20) and v68kp30b (dip results), all reference chains and snapshots.
+
+### 61. P3 and P10 chains queued; P7 / P4 need cold chains (2026-12-25 21:00, agent: claude-main)
+- Paper specification (paper repo docs/PART2_SPECS_UNTESTED.md). Checked against the tools: P3 (Kdrp / Kiq, live across a snapshot restart) and
+  P10 (patch_auto_shunt, values and code only) start at the r 0 restart from v76a like v76k, so no cold stage; P7 (H, stored in the snapshot) and
+  P4 (new machines) need cold chains. P1B dropped (v78p covers it).
+- New make_stagec key `sync=P0:K=V/K=V;...`. stagec_s36p310.txt: v76p3k = v76k line + sync=1045:Kdrp=8/Kiq=0.0097;320:Kdrp=3.4;330:Kdrp=5.8;
+  v76p10k = v76k line + pat=patch_auto_shunt.py:--mvar=2000,--pre=,--v1=0.90,--v2=0.91 (always fully on). stagec_s36p310c.txt: stage C = the
+  D0K line (Granada tforce 57.22, 4a rforce 76.443, Kiq 0 on G1-G7). The relay thresholds, PV band and aggregate stages come from the same
+  absolute values as the control (--pre-from v76 at B1, v49 at C, both fixed builds), not from the measure's own voltage; the gate's full
+  diff against the control shows it.
+- Chains v76p3 / v76p10 in best_chain.json (measure gate: controls b1 v76k, b2 v76kg, c v68limD0K_0; control_a v76a); predictions committed
+  (P3 collapsed, P10 unsettled); measure_gate --state v76p3 / v76p10 v76a: STATE PASS. Queue jobs_s36v76p3 / jobs_s36v76p10 (21:02): W -> K (B1)
+  -> G (B2) -> C. Campaign cap 4 so that these untested measures take the next free slots (6 long runs in flight continue).
+- To do: P10 size check at r 5-7 of v76p10kb1 (mean V of GRA, BAD, SCE, CAC 10 +/- 1.5 kV below v76kb1; rescale if not); P3 check on B1 / B2
+  (Q within 15 % of the rule at r 75); P7 and P4 cold chains (build_rt options needed: H x 1.2 on the Iberian SyncUnits and PumpUnits;
+  eight 250 MVA condensers after a node check).
