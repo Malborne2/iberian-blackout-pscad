@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 # settings that each measure is meant to change (longest matching start of the run name after v68lim is used); --allow adds to them
 PRESET = {"P2": "varrlc0.A*", "P2s": "varrlc0.A*", "P2Bd": "varrlc0.D* const.Value", "P2sBd": "varrlc0.D* const.Value", "P4b": "varrlc0.S*", "P5": "RES_Plant.Vt*", "P5c": "RES_Plant.Tt*",
           "P6a": "varrlc0.H*", "P6aT": "varrlc0.D* const.Value", "P6b": "varrlc0.P*", "P6bT": "varrlc0.D* varrlc0.P* const.Value"}
+TRIG, EARLY = 76.42, 5.0                                          # Badajoz 4a trips at r 76.443 (P2Bd0K: a 0 s timer fired at the restart, 397 instead of 426 kV)
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); T0, KV, SAME, OSC, WIN, FLO = 76.05, 1.0, 0.05, 8.0, 0.6, 8.0      # FLO: a switching step leaks into 5-7 Hz (P6aT, 29 kV step)
 
 def zones(rec, by):
@@ -73,6 +74,9 @@ def judge(X, C, sizes=()):
     if len(X[0]) < 1000: return ["TOO SHORT"], ""
     fl = []; e = effect(X, C); txt = f"effect {e[0]:.1f} kV ({e[1]}, r {e[2]:.1f})"
     if e[0] < KV: fl.append("NO EFFECT")
+    q = X[0] < TRIG; p = effect((X[0][q], {z: (v[0][q],) for z, v in X[1].items()}), C)                     # before the first cascade trip every measure must still be dormant
+    txt += f", before r {TRIG:g}: {p[0]:.1f} kV"
+    if p[0] > EARLY: fl.append(f"TOO EARLY {p[0]:.0f} kV at {p[1]} before the trigger")
     for n, S in sizes:
         q = effect(X, S)[0]; txt += f", against {n} {q:.2f} kV"
         if q < SAME: fl.append("SAME as " + n)
