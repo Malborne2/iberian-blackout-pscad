@@ -7,7 +7,7 @@ H = 3600
 
 
 class Fake:
-    def __init__(s, cfg): s.t = 0.0; s.cfg = cfg; s.runs, s.others, s.disk, s.gone, s.stops, s.rest = {}, 1, 80.0, [], [], 0; s.busy = s.tot = 0.0; s.peak = 0; s.fault = {}
+    def __init__(s, cfg): s.t = 0.0; s.cfg = cfg; s.runs, s.others, s.disk, s.gone, s.stops, s.rest = {}, 1, 80.0, [], [], 0; s.busy = s.tot = 0.0; s.peak = 0; s.fault = {}; s.wiped = set()
     def now(s): return s.t
     def free(s): return {"disk": s.disk - 0.5 * len(s.up()), "ram": 6.0, "commit": 20.0}
     def up(s): return [j for j, r in s.runs.items() if r["end"] > s.t]
@@ -19,19 +19,24 @@ class Fake:
     def submit(s, active):
         for r in active:
             if r["jid"] not in s.runs:
-                f = s.fault.get(r["name"], {}).get(r["tries"]) or s.fault.get(r["sid"], {}).get("all")
-                s.runs[r["jid"]] = {"r": dict(r), "t0": s.t, "end": s.t + (60 if f == "build" else 900 if f else 1.9 * H), "f": f}
+                f = s.fault.get(r["name"], {}).get(r.get("go", r["tries"])) or s.fault.get(r["sid"], {}).get("all")
+                s.runs[r["jid"]] = {"r": dict(r), "t0": s.t, "end": s.t + (60 if f == "build" else 99 * H if f == "silent" else 900 if f else 1.9 * H), "f": f}
         s.peak = max(s.peak, len(s.up()))
-    def ended(s, jid): j = s.runs[jid]; return None if j["end"] > s.t else (1 if j["f"] or jid in s.stops else 0)
+    def ended(s, jid):
+        j = s.runs[jid]
+        if jid in s.wiped: return None                       # its log was removed and the queue ignores the name: the job never runs
+        return None if j["end"] > s.t else (1 if j["f"] or jid in s.stops else 0)
     def why(s, r): return {"build": "snap_gate refuses (cannot act)", "disk": "RUN FAILED: only 14.9 GB free on C:"}.get(s.runs[r["jid"]]["f"], "RUN FAILED: solver aborted")
     def live(s, r):
         j = s.runs[r["jid"]]; x = 76 + 24 * (s.t - j["t0"]) / (1.9 * H)
+        if j["f"] == "silent": return None
         if j["f"] == "stall": x = min(x, 78)
         return x, (46.0 if s.bad(r) and x > 83.5 else 50.0), False
     def stop(s, r): s.stops.append(r["jid"]); s.runs[r["jid"]]["end"] = s.t
     def score(s, r):
         b = s.bad(r); return {"outcome": "collapsed" if b else "prevented", "f_end": 50, "sep": None, "n_trips": 0, "trips": {}, "f_min": 50, "f_slope": 0, "vcar_max": 1, "vcar_end": 1, "vcar_slope": 0, "r_end": 100}
-    def clean(s, r, raw=True, keep=True): pass
+    def clean(s, r, raw=True, keep=True):
+        if not keep and r["jid"] in s.runs: s.wiped.add(r["jid"])
 
 
 def run(hours, setup=None, during=None, ready=()):
@@ -83,8 +88,16 @@ PARTS.append(part4)
 def part5():
     C, m, ev = run(5, lambda m, c: TRUE.update(A0=0)); check("base that does not collapse: paused and reported", "base A does not collapse" in ev and "start P5A" not in ev.split("base A does not collapse")[1])
 PARTS.append(part5)
+def part6():
+    for f, what in (("disk", "a refused run starts again under a new job name"), ("silent", "a run without any output frees its slot and starts again")):
+        C, m, ev = run(9, lambda m, c: m.fault.update({"v68limP5B_1p12": {1: f}})); r = C.S["runs"].get("P5B@1.12", {})
+        check(what, r.get("state") == "done" and r.get("go", 0) == 2, (r.get("state"), r.get("go")))
+PARTS.append(part6)
 if len(sys.argv) > 1: PARTS[int(sys.argv[1])](); sys.exit(0 if res and all(res) else 1)
 import subprocess                                               # the parts are independent: run together
 P = [subprocess.Popen([sys.executable, "-X", "utf8", os.path.abspath(__file__), str(k)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8") for k in range(len(PARTS))]
 for p in P: real(p.communicate()[0].rstrip())
-sys.exit(max(p.returncode for p in P))
+cfg = json.load(open(os.path.join(HERE, "part2_runs.json"), encoding="utf-8")); cfg["bases"]["D"] = {"best": {"base": "v99x"}, "keys": {}}; m = Fake(cfg); C = pc.Campaign(cfg, m, home=tempfile.mkdtemp())
+C.launch({"id": "D0", "base": "D", "keys": {}}, 0); C.launch(q(C, "B0"), 0); L = [r["line"] for r in C.S["runs"].values()]
+check("a base can start from its own chain", "--base v99x " in L[0] and f"--base {cfg['best']['base']} " in L[1])
+sys.exit(max([p.returncode for p in P] + [not all(res)]))

@@ -41,4 +41,8 @@ All pre-run checks (snap_gate, verify_case, ref_check) still run in `make_stagec
    A `cmd` job must end with a stage-C run named `<name>c`, to t = 112 s.
 4. A parked measure: fix it, remove its entry from `parked` in `state.json` while the driver is stopped.
 
+Measures that start from another chain: add a base with its own start case, for example
+`"D": {"best": {"base": "<chain build>", "pre_from": "<build with the aggregate levels>"}, "keys": {...}}`, a search `D0` with `"baseline": true` and size 0,
+and set `"base": "D"` in the searches. They are then judged against `D0`.
+
 A new best run: change `best` in `part2_runs.json` and use a new `prefix` (with its chain in `best_chain.json`), so old and new runs do not mix.
