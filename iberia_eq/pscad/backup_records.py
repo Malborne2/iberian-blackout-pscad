@@ -3,6 +3,7 @@ r"""Copy the records behind the paper figures to a synced folder (owner, 2026-12
 usage: python iberia_eq/pscad/backup_records.py --dest <folder> [--root C:/PSCAD_work/claude-main] [--runs <run> ...] [--bench <pattern> ...] [--no-part2] [--jobs 3]
 - Part II runs (v2_runs/v68lim*c/v2.npz, finished only) are copied byte for byte and compared by SHA-256; model file, settings and run log go along.
 - --runs (best run and its earlier stages, control chain) and --bench (gfm/<pattern>) are raw .out folders: written as npz (all channels, float32), read back and compared.
+- Records in which Granada is back in service at r 76 are refused (INVALID).
 - Only new or changed records are written; nothing is deleted, neither at the source nor at the destination.
 Layout: <dest>/v2_runs/<run>/v2.npz, <dest>/gfm/<case>/gfmb.gf81_x86/gfmb.npz, <dest>/results. legacy_out.load() reads it, so figure scripts run with --root <dest>.
 """
@@ -18,9 +19,14 @@ def sha(p):
 def small(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src) or os.path.getmtime(dst) < os.path.getmtime(src) - 2: shutil.copy2(src, dst)
+def granada_out(npz):
+    """A Part II record starts at r 76 with Granada tripped; False if the plant is back in service there (base D fault of 2026-12-25)."""
+    with np.load(npz, allow_pickle=True) as z:
+        n = [str(x) for x in z["names"]]; return "T_R1_Granada" not in n or z["data"][n.index("T_R1_Granada")][:50].min() > 0.5
 def one(job):
     kind, src, dst, extra = job
     try:
+        if kind == "copy" and not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src) - 2) and not granada_out(src): return "INVALID (Granada back in service at r 76)", src, 0
         for s, d in extra:
             if os.path.exists(s): small(s, d)
         if kind == "copy":
@@ -54,5 +60,5 @@ if __name__ == "__main__":
     if shutil.disk_usage(R).free / 1e9 < A.floor_gb: sys.exit("not enough free disk: nothing copied")
     S = {}; tot = 0
     with ProcessPoolExecutor(A.jobs) as e:
-        for s, p, n in e.map(one, J): S[s.split()[0]] = S.get(s.split()[0], 0) + 1; tot += n; (s.startswith("FAILED") and print(s, p))
+        for s, p, n in e.map(one, J): S[s.split()[0]] = S.get(s.split()[0], 0) + 1; tot += n; (s.startswith(("FAILED", "INVALID")) and print(s, p))
     print(f"{len(J)} records: {S}, new {tot / 1e6:.0f} MB; folder now {sum(os.path.getsize(os.path.join(a, f)) for a, _, b in os.walk(W) for f in b) / 1e6:.0f} MB"); sys.exit(any(k.startswith("FAILED") for k in S))
