@@ -128,7 +128,8 @@
    "single": true,
    "keys": {
     "pat": "patch_auto_shunt.py:--mvar={s}"
-   }
+   },
+   "note": "4000 unsettled (Malaga r 96.56, no split): long run P2BL, no more sizes"
   },
   {
    "id": "P5aArK",
@@ -499,6 +500,24 @@
    },
    "t_end": 142,
    "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then)"
+  },
+  {
+   "id": "P2BL",
+   "what": "automatic reactors, all zones, LONG run to r 130, Q-hold frozen (P2BK 4000 unsettled without a split)",
+   "unit": "Mvar",
+   "base": "B",
+   "sizes": [
+    4000
+   ],
+   "tol": 100,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   },
+   "t_end": 142,
+   "note": "paper 2026-12-25 under _doc_unsettled"
   },
   {
    "id": "P5B",

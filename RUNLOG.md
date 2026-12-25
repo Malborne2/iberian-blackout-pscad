@@ -23538,3 +23538,6 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   (RES_Plant GFon / Tgfm / TV..., new tvektag / sumgfm / sumilim / hlimqt / gfmctl / import / datalabel / pgb, removed tvekta / sumjct / hardlimit): PASS.
 - P5ArKa: sizes 1.085 / 1.08125 / 1.08312, single: 1.08219 (driver, 16:02) cut at r 77; limit 1.08125-1.08312 pu. Campaign cap 6 while v78g and
   v78p both run.
+- (sec 54 cont., 16:15) P2BK 4000 (frozen): no split by r 100, f 49.95 Hz, Carmona 431.7 kV, Malaga trips r 96.56: unsettled -> long run P2BL
+  (base B, 4000 Mvar, frozen, single, t_end 142) after P4bBL; no more P2BK sizes. P6bB closed (1000 / 2000 / 4000 all collapse; 4000 frozen split
+  r 81.54 vs B0K 81.88). HVDC power channel for P6: not added (a new pgb changes the channel count and so invalidates the r 76 snapshot).
