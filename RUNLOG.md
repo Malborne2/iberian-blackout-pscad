@@ -23808,3 +23808,12 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   test (P2Bd1KL) passes and every measure has had its first test.
 - (sec 74 cont., 01:00) Two slots idle with no untested measure ready (P4 not built, P8B without a specification): refinements released into them,
   P2Bd1K size search (first size 1000, bisecting below 4000) and P2Bd005K 4000 (0.05 s delay). 8 slots busy again.
+
+### 75. Batch valid; v78p to r 130 queued; P4 / P8B specifications asked (2026-12-26 03:00, agent: claude-main)
+- Paper session: v78pkg2Dc prevented, C1B collapsed, P2Bd1K 1000 collapsed, P2Bd005K 4000 prevented, P2Bd1KL prevented to r 130 (its first 100 s equal
+  the 100 s run, so the continuation is consistent). measures_progress.json copied from agent/claude-paper/part2-campaign 5f44897.
+- jobs_s36v78gL.pending: L78p added (v78pkg2Dc from its t 112 snapshot to t 142), released with L78g.
+- Order for free slots: P8B, P4, then P3 / P10 / P7 as their chains allow; reactor sizes only for slots that would otherwise be idle.
+- P4 node check: the SyncUnit definition holds no transformer, line or meter (sync_machine, exciter, governor blocks only), so a condenser on an existing
+  bus costs 0 nodes and 1 page; v78 case 192/200 nodes, 49/64 pages, so eight units fit (57 pages). Buses, H, exciter and the SOURCES entry asked from the
+  paper session; P8B element and ride-through change asked too.

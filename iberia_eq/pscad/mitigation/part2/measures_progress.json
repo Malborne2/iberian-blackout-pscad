@@ -1,25 +1,25 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 01:00",
- "now": "First tests of renewable plants with voltage control, synchronous units, lower starting voltage and no load shedding; one long reactor run.",
+ "updated": "26 Dec 2026, 02:55",
+ "now": "First tests of synchronous units, lower starting voltage and more inertia; smaller sizes of the reactors switched in after 1 s.",
  "next": "Try every measure that has not been tested yet, once each. Exact limits come last.",
  "measures": [
   {"code": "P5", "name": "Higher trip thresholds, all plants", "status": "works", "done": 9, "need": 9, "running": 0, "note": "Needs 1.083 p.u.; 1.125 if Badajoz 4a trips anyway (holds to 130 s)"},
   {"code": "P5a", "name": "Higher threshold, Badajoz 4a only", "status": "works", "done": 1, "need": 1, "running": 0, "note": "Works at 1.12 p.u., but not with the slow control active"},
-  {"code": "P2d", "name": "Reactors switched in after 1–2 s", "status": "works", "done": 3, "need": 5, "running": 1, "note": "4,000 Mvar works after 1 s (100 s run) and 2 s (130 s run). The 0 s test switched too early", "invalid": 1},
+  {"code": "P2d", "name": "Reactors switched in after 1–2 s", "status": "works", "done": 6, "need": 9, "running": 3, "note": "4,000 Mvar works after 0.05 s and 1 s; after 2 s only just. 1,000 Mvar after 1 s fails", "invalid": 1},
   {"code": "P2", "name": "Reactors that follow the voltage", "status": "works", "done": 6, "need": 6, "running": 0, "note": "3,000 Mvar holds to 130 s with 7 plants lost; 2,000 fails"},
   {"code": "P4b", "name": "STATCOM", "status": "works", "done": 4, "need": 4, "running": 0, "note": "4,000 Mvar holds to 130 s with 7 plants lost; 1,000 fails"},
   {"code": "GFM", "name": "Grid-forming renewable plants", "status": "works", "done": 1, "need": 1, "running": 0, "note": "Only Granada and Badajoz 4a trip; run to 100 s. First test was invalid", "invalid": 1},
   {"code": "P2s", "name": "Reactors in the south only", "status": "works", "done": 1, "need": 1, "running": 0, "note": "4,000 Mvar after 1 s works up to 100 s. First test: control oscillation", "invalid": 1},
+  {"code": "P1", "name": "Renewable plants control voltage", "status": "works", "done": 1, "need": 1, "running": 0, "note": "Only Granada and Badajoz 4a trip; run to 100 s. Nearly the same as grid-forming. First test was invalid", "invalid": 1},
   {"code": "P5c", "name": "Longer trip delay", "status": "fails", "done": 3, "need": 3, "running": 0, "note": "5 s only delays the collapse by 8 s"},
   {"code": "P6a", "name": "HVDC links absorb reactive power", "status": "fails", "done": 1, "need": 1, "running": 0, "note": "1,200 Mvar does not stop it. First tests: the control never started", "invalid": 4},
   {"code": "P6b", "name": "HVDC links reverse power", "status": "fails", "done": 1, "need": 1, "running": 0, "note": "1 GW import only delays separation by 0.7 s. First tests: control oscillation", "invalid": 3},
-  {"code": "P1", "name": "Renewable plants control voltage", "status": "running", "done": 0, "need": 1, "running": 1, "note": "Old test: tripped plant kept running; repeat from 55 s", "invalid": 1},
+  {"code": "C1", "name": "No load shedding (control case)", "status": "fails", "done": 1, "need": 1, "running": 0, "note": "Without load shedding: separates at the same time, frequency then falls faster"},
   {"code": "P3", "name": "Synchronous units absorb more", "status": "running", "done": 0, "need": 1, "running": 1, "note": ""},
   {"code": "P10", "name": "Lower starting voltage", "status": "running", "done": 0, "need": 1, "running": 1, "note": "First start stopped after 1.5 s; restarts with a gradual start"},
-  {"code": "C1", "name": "No load shedding (control case)", "status": "running", "done": 0, "need": 1, "running": 1, "note": ""},
+  {"code": "P7", "name": "More inertia", "status": "running", "done": 0, "need": 1, "running": 1, "note": ""},
   {"code": "P4", "name": "Synchronous condensers", "status": "todo", "done": 0, "need": 1, "running": 0, "note": ""},
-  {"code": "P7", "name": "More inertia", "status": "todo", "done": 0, "need": 1, "running": 0, "note": ""},
   {"code": "P8", "name": "Small PV rides through", "status": "todo", "done": 0, "need": 1, "running": 0, "note": ""}
  ]
 }
