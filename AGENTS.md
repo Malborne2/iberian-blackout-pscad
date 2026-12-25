@@ -243,3 +243,12 @@ No PSCAD run starts until all of these hold. The tools enforce 1-3; a missing ch
    stage; `run_guard.py` stops B stages off the best run's Granada (r 57.27 +- 0.5) or with any other trip before r 76,
    and stage-C `*k3ec` runs whose R2 has not tripped by r 76.94.
 8. Record in RUNLOG what was verified (values and diff result) when a run starts.
+9. **Prevention measures have their own rule** (owner, 2026-12-25): by design they differ from the real event, so points 5 and 6 are
+   replaced for them. All other points stay. A measure chain has a `"measure"` entry in `best_chain.json`; `ref_check.py` then
+   runs `measure_gate.py`, which asks for
+   (a) an offline run of the measure and its prediction, written and committed before the PSCAD run
+   (`iberia_eq/pscad/mitigation/predictions/<chain>.md`);
+   (b) the same state as the control chain in the last second before the event (`measure_gate.py --state`), and a built case that
+   differs from the control chain's build only in the measure's own settings.
+   Replay chains (anything meant to match the event) keep points 5 and 6. A relay trip that the measure moves or avoids is its result
+   and no violation of point 4 or 7; exempt such runs in run_guard by name.
