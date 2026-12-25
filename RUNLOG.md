@@ -22782,3 +22782,17 @@ C:\PSCAD_work\claude-sld\rail. Reference: pinned source stage A saved after a bu
 - The order lives in the saved .pscx: a case built this way works in PSCAD alone, no scripts; editing Main by hand may change it.
 Scripts: sld2/net_items.py, geom_probe.py, zseq_probe.py; probe EXO_LABEL in exact_order.py (the EXO_COMPFIRST probe was removed after p2); numbering_rules.py
 extended with sorted rules. Signed: claude-sld.
+
+### 14. g2 probe: moving parts on the page changes the arithmetic (2026-12-25 10:15, agent: claude-sld)
+Run g2p1: case rail/g2 (pinned source stage A with every geometric cluster moved, Main in manual sequence with the source's z;
+node numbering and all 1486 control blocks identical to the source build; differs only in the position-ordered PI-section list of
+Main.dta and the order of the 119 z = 1 electrical code blocks). Gate: verify.py vs pin/zsP_a VERIFY PASS; 6 solvers on the machine;
+58 GB free; CPU 12 (slot given by the simulation session). Command: run_v2.py g2p1 --work rail/g2 --dur 1.05 --no-health
+--affinity 12 --priority High --gui-affinity 8-23 (log sld2/run_v2_g2p1.out), 337 s wall.
+- Against pinSa (pinned source, identical to the unpinned source until t = 2.107 s): NOT bit-identical. System channels differ
+  from the first step (t = 0.001 s: AMC 25.5787991 vs 25.5788004, V_ARA[1] 0.54472626 vs 0.54472631), i.e. round-off size that
+  then grows as in sec 12. Unit-instance channels are not comparable across these builds (instance labels pair differently).
+- So the order PSCAD derives from positions is part of the arithmetic: a readable layout reproduces the best run exactly only if
+  the 41 line models, 42 varrlc, 8 transformer blocks and 28 measuring labels keep the source's position-derived order, under
+  PSCAD's internal spatial rule, which is not known (sec 13).
+Signed: claude-sld.
