@@ -124,7 +124,9 @@
     "kiq": "660,1045,1692,570,290,320,330:0"
    },
    "ready": true,
-   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
+   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit",
+   "tol": 1.0,
+   "max": 0
   },
   {
    "id": "B0K",
@@ -137,7 +139,9 @@
     "kiq": "660,1045,1692,570,290,320,330:0"
    },
    "ready": true,
-   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
+   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit",
+   "tol": 1.0,
+   "max": 0
   },
   {
    "id": "P5BK",
