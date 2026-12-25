@@ -16,6 +16,8 @@ ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1G = 2.0; T1 = T1G
 t1of = lambda p: 4.0 if p.startswith("n") else T1G     # NREL Dev4 settles in ~3 s after its 1 s release (P/Q set-point ramps): its events at 4.0 s (NREL_COMPARISON.md sec 2)
 KPF = -0.4650; P0 = 0.9
 PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2.67:.4f}", "Itot=1.1", "Kqv=2.67"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"]), "gfmk": ("RES_GFM", ["KIC=2.0"]), "gfmtv4": ("RES_GFM", ["TV=0.004"]),
+          "gfmtv4q0": ("RES_GFM", ["TV=0.004", "Kpf=0"]), "n1q0": ("GFM_Inverter_Dev4", ["q_ref_pu=0"]), "n1lim2": ("GFM_Inverter_Dev4", ["cur_limit_val=2.0"]),
+          "n2w31": ("GFM_Inverter_Dev4", ["Rp=0.02", "Rq=0.20", "P_max_pu=0.9", "P_min_pu=0", "Freq_limit_min=-6", "Freq_limit_max=6", "q_ref_pu=0"] + ["Wc_s_meas=31.4"]), "n2w63": ("GFM_Inverter_Dev4", ["Rp=0.02", "Rq=0.20", "P_max_pu=0.9", "P_min_pu=0", "Freq_limit_min=-6", "Freq_limit_max=6", "q_ref_pu=0"] + ["Wc_s_meas=62.8"]), "n2w126": ("GFM_Inverter_Dev4", ["Rp=0.02", "Rq=0.20", "P_max_pu=0.9", "P_min_pu=0", "Freq_limit_min=-6", "Freq_limit_max=6", "q_ref_pu=0"] + ["Wc_s_meas=125.7"]),   # NREL amendment 2026-12-25: P 0.5, Q 0; N2 filter by A1 stability
           "n1": ("GFM_Inverter_Dev4", []),                                   # NREL Kenyon Dev4 as published (NREL_COMPARISON.md); files not committed
           "n2": ("GFM_Inverter_Dev4", ["Rp=0.02", "Wc_s_meas=10", "Rq=0.20", "P_max_pu=0.9", "P_min_pu=0", "Freq_limit_min=-6", "Freq_limit_max=6"])}   # gfmq0: Q = 0 before the split (A5 check of the operating point)
 # test id: (kind, amp, dur_event, run length, extra bench args)
@@ -30,6 +32,9 @@ TESTS = {"A1": (0, 0, 0, 3.0, []),
          "A8v110": (6, 1.10, 5.0, 7.5, []), "A8v115": (6, 1.15, 5.0, 7.5, []), "A8v120": (6, 1.20, 5.0, 7.5, [])}
 for s in (2.7, 2.2):                                                               # paper session 2026-12-25: the SCE aggregate's SCR (2.7) and a margin case (2.2); scr_check.py rules a-d
     TESTS[f"A8s{s:g}"] = (6, 1.15, 5.0, 7.5, ["--scr", str(s)])
+for k_ in ("A1", "A2p05", "A2m05", "A3p10", "A3m10", "A4m1"):                      # NREL comparison at P 0.5, Q 0 (amendment): same tests, "L5" suffix
+    TESTS[k_ + "L5"] = TESTS[k_][:4] + (TESTS[k_][4] + ["--p", "0.5"],)
+TESTS["A3p30L"] = (2, 30, 0, 5.0, [])                                              # damping follow-up: 3 s after the +30 deg jump
 TESTS["B1s2.7"] = (0, 0, 0, 3.0, ["--scr", "2.7", "--nplants", "2"]); TESTS["B1s2.7p"] = (2, 10, 0, 3.0, ["--scr", "2.7", "--nplants", "2"]); TESTS["B1s2.7v"] = (1, 0.05, 0, 2.6, ["--scr", "2.7", "--nplants", "2"])   # gate B step 1
 for s in (20, 3, 1.5, 2.7, 2.2):                                                   # A6: weak / strong grid, a voltage step, a phase jump and a ramp
     TESTS[f"A6s{s:g}v"] = (1, 0.05, 0, 2.6, ["--scr", str(s)]); TESTS[f"A6s{s:g}p"] = (2, 10, 0, 3.0, ["--scr", str(s)]); TESTS[f"A6s{s:g}f"] = (3, -1.0, 0, 4.0, ["--scr", str(s), "--flo", "49.0"])

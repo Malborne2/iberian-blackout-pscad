@@ -66,7 +66,7 @@ if NREL:
                cur_limit_time="1.5", cur_limit_val="1.1", anti_windup_type="0", xmin="0.0", xmax="1.0", ymin="-1", ymax="1")   # published 9-bus GFM_3 values (Rp 0.05, Wc_s_meas 120), our bench base
     PUB.update(dict(x.split("=", 1) for x in a.set))
     P = user("v2:GFM_Inverter_Dev4", 1800, 1800, PUB); nlab(1890, 1800, "PCC"); dlab(1746, 1764, "PREF"); dlab(1746, 1800, "FRC")
-    kpf = -0.41 / a.p
+    kpf = float(PUB["q_ref_pu"]) / a.p                                         # source sized for the NREL plant's own Q set-point
 if not NREL:
   P = user("v2:" + a.plant, 1800, 1800, base=pl0)
   setp = dict(s.split("=", 1) for s in a.set); setp.setdefault("Tforce", "1000"); setp.setdefault("Vt1", "1.5")
