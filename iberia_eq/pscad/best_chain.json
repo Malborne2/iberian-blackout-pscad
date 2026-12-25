@@ -2083,9 +2083,11 @@
     "varrlc0.PX",
     "varrlc0.SQ",
     "varrlc0.SV1",
-    "varrlc0.SV2"
+    "varrlc0.SV2",
+    "SyncUnit.Kiq"
    ],
-   "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18"
+   "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18",
+   "_note_qhold": "S36 sec 45: owner 2026-12-25 ~14:04: G1-G7 Q-hold frozen from r 76 (Kiq 0) in every Part II stage C; SyncUnit.Kiq allowed (stage_variant verifies the exact set)"
   },
   "v76": {
    "_note": "S36 sec 33 (claude-main): v68 set-up + latched zone voltage timers (patch_delay_shunt, off until stage C) for the delayed Part II measures; Granada forced in B2",
@@ -2247,10 +2249,12 @@
     "varrlc0.PX",
     "varrlc0.SQ",
     "varrlc0.SV1",
-    "varrlc0.SV2"
+    "varrlc0.SV2",
+    "SyncUnit.Kiq"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18",
-   "_doc": "Part II base D runs (v68limD*): stage C of the v76 control chain; same allow list as v76 (delay blocks built cold, off unless patch_delay_apply)"
+   "_doc": "Part II base D runs (v68limD*): stage C of the v76 control chain; same allow list as v76 (delay blocks built cold, off unless patch_delay_apply)",
+   "_note_qhold": "S36 sec 45: owner 2026-12-25 ~14:04: G1-G7 Q-hold frozen from r 76 (Kiq 0) in every Part II stage C; SyncUnit.Kiq allowed (stage_variant verifies the exact set)"
   },
   "v68limP2Bd": {
    "_note": "S36 sec 33 (claude-main): v68 set-up + latched zone voltage timers (patch_delay_shunt, off until stage C) for the delayed Part II measures; Granada forced in B2",
@@ -2330,10 +2334,15 @@
     "varrlc0.PX",
     "varrlc0.SQ",
     "varrlc0.SV1",
-    "varrlc0.SV2"
+    "varrlc0.SV2",
+    "SyncUnit.Kiq",
+    "varrlc0.DR",
+    "varrlc0.DSW"
    ],
    "twin": "emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=2.18",
-   "_doc": "Part II base D runs (v68limP2Bd*): stage C of the v76 control chain; same allow list as v76 (delay blocks built cold, off unless patch_delay_apply)"
+   "_doc": "Part II base D runs (v68limP2Bd*): stage C of the v76 control chain; same allow list as v76 (delay blocks built cold, off unless patch_delay_apply)",
+   "_note_qhold": "S36 sec 45: owner 2026-12-25 ~14:04: G1-G7 Q-hold frozen from r 76 (Kiq 0) in every Part II stage C; SyncUnit.Kiq allowed (stage_variant verifies the exact set)",
+   "_note_dsw": "S36 sec 45: patch_delay_apply.py (the P2Bd measure) writes varrlc0 DR / DSW; allowed here"
   },
   "v68limP5ArK": {
    "_note": "S36 sec 40 (claude-main): Q-hold sensitivity, owner's request 2026-12-25 ('consider fixing this controller if it has direct effect on conclusions'): Kiq 0 from r 76 on the named units (G1 or G1-G7); every other check as v68lim",

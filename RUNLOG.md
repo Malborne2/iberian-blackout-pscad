@@ -23441,3 +23441,18 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   P5BL 1.1275 (r 77). Started 14:07-14:08: P2AK 2000, P2AK 3000, P2BK 4000, P6bB 4000, P2Bd1 4000. Kept: v78, P5ArKa 1.08125, P5BK 1.10125.
 - Open: "Q1 1.12 single size" (paper item e) not created: no search of that name; asked the paper session what it is. Check run (P.O. 7.4 follower
   from r 76, low priority, after the main runs) not built; the paper session writes its specification.
+
+### 46. Q-hold freeze: ref_check gap fixed; v78 stage A = v76; GFM / P1 repeats (2026-12-25 14:10-15:00, agent: claude-main)
+- First starts after sec 45 were refused by ref_check: SyncUnit.Kiq was allowed only in the K chains. Added to v68lim, v68limD, v68limP2Bd
+  (best_chain.json, note _note_qhold). P2Bd0 was refused for a second, older reason: patch_delay_apply.py writes varrlc0 DR / DSW (never allowed;
+  P2Bd* had never passed): added to v68limP2Bd. Six searches parked by the refusals were unparked; the stale build / queue logs of the refused
+  attempts moved to iberia_eq/pscad/logs_s34/refused_1407 (the driver re-reads them). Trap: deleting a run entry from state.json resets its job
+  counter `go`, and the queue ignores a job name that has ended once; the reset entries were written back as `retry` with go 3. P2AK 2000 / 3000
+  then passed ref_check and launched 14:28.
+- v78 stage A (A78) ended 14:32, exit 0. `measure_gate.py --state v78 v78a`: STATE PASS, every listed quantity diff 0.0000. Full records
+  v78a vs v76a: 126 Main channels max |diff| 0; 21 plant instances paired by their ID / VD signature (module index order differs between the two
+  builds) max |diff| 0: bit-identical, so v76 is the control. `bench_diff.py` now also reads run records (v2_runs/<rec>).
+- Bench repeats on the merged definition (gate_a_run26-28): gfl1t (restored: it had slipped into a comment) and new gfmp1t (RES_GFM, GFM off,
+  P1 on at Tp1 1.0) A1 PASS and bit-identical to each other (bench_diff). gfmtv4b: A7z0 PASS (|I| 1.116), A3p10 PASS (was a miss at TV 4 ms,
+  sec 38), A3m10 miss as before (P change 0.067 vs 0.102), A6s2.7p miss as before (damping -0.2 %; earlier -4.5 %; SCR 2.7 limitation).
+- Campaign slots 8 while the v78 slot waits for the start of v78g / v78p (paper session reports the repeats to the owner first).
