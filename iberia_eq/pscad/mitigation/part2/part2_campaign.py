@@ -361,6 +361,9 @@ class Campaign:
             pre = s.cfg["prefix"].lower(); sl = ss_._slots(clean=False); claimed = set(sl.values())
             other = sum(1 for d in ss_._solver_dirs() if d not in claimed and pre not in d.lower()) + sum(1 for d in sl.values() if pre not in d.lower())
             waiting = ps("(Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | ?{ $_.CommandLine -match 'wait_solver\\.py' }).Count").strip()
+            sup_ = ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | % { $_.CommandLine }")          # sec 72: a non-campaign run_v2 that waits for
+            nsup = sum(1 for l in sup_.splitlines() if re.search(r"run_v2\.py\s+(\S+)", l) and not re.search(r"run_v2\.py\s+" + re.escape(s.cfg["prefix"]), l, re.I))   # a slot needs one too
+            other = max(other, nsup)
             free = s.cfg["machine_slots"] - other - int(waiting or 0)
         except Exception: free = 4
         lim = s.cfg["slots"]; return max(0, free if lim == "auto" else min(free, int(lim)))
