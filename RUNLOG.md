@@ -22796,3 +22796,21 @@ Main.dta and the order of the 119 z = 1 electrical code blocks). Gate: verify.py
   the 41 line models, 42 varrlc, 8 transformer blocks and 28 measuring labels keep the source's position-derived order, under
   PSCAD's internal spatial rule, which is not known (sec 13).
 Signed: claude-sld.
+
+### 15. PSCAD's position rule for electrical code order found: x + K*y, K ~ 9.9 (2026-12-25 10:40, agent: claude-sld)
+Owner chose option 1 (make the readable layout give PSCAD's position-derived order exactly). Build-only probes (no EMTDC),
+one PSCAD instance at a time, folder C:\PSCAD_work\claude-sld\rail:
+- Whole-page shift by 18 px (geom_probe.py --shift 18,0): Main.f and Main.dta byte-identical to the source build.
+- Single-cluster moves (move_probe.py) of a varrlc pair (dy 594, 2970) and of the lines L_CAR (dx 3600; dy 216; dy 1188) and
+  L_CEW (-9000, 216): each lands where sorting by x + K*y puts it.
+- order_fit.py OF_LINEAR (range of K consistent with every consecutive pair, all types, all builds): source + 6 single moves:
+  K in (9.62, 10.21); source + scrambled g1: (9.85, 10.00). No equal-y pair out of x order. So within each type (varrlc;
+  voltage-measuring nodelabel; pi_section and xfmr-3p2w together) PSCAD orders the z = 1 electrical blocks, and the PI-section
+  list of Main.dta, by x + K*y with K ~ 9.9: a row-major index over rows about 10x wider than tall.
+- Distance of the current readable case (v68P/sld_a) from the source order (OF_GAP, longest subsequence already in order):
+  pi_section 15 of 41, nodelabel 19 of 28, varrlc 12 of 21, xfmr 3 of 4.
+- Plan: keep the diagram; slide each line's pi symbol along its drawn route, and each measuring label / varrlc / transformer
+  within its bus area, so that their keys increase in the source's order (each item has a range of keys; a greedy pick of the
+  smallest feasible key above the previous one decides feasibility). Then build-check Main.f / Main.dta byte-identical, then
+  a 1 s probe.
+Signed: claude-sld.
