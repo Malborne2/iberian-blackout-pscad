@@ -122,7 +122,7 @@ class Machine:
             others = [os.path.basename(d) for d in glob.glob(os.path.join(s.runs, f"{s.cfg['prefix']}{r['sid']}_*c")) if os.path.basename(d) != r["name"] + "c"
                       and (glob.glob(os.path.join(d, "v2_*.out")) or os.path.exists(os.path.join(d, "v2.npz")))]   # sec 72: s.runs is the runs folder here
             ec = subprocess.run([sys.executable, os.path.join(PART2, "early_check.py"), r["name"] + "c", "--control", CONTROL.get(q_.get("base", "B"), "v68limB0K_0c"), "--by", str(q_.get("by", 79.5))]
-                                + (["--sizes"] + others if others else []), capture_output=True, text=True, cwd=PART2)
+                                + (["--sizes"] + others if others else []) + (["--allow"] + q_["allow"] if q_.get("allow") else []), capture_output=True, text=True, cwd=PART2)
             tail_ = " | ".join(l for l in (ec.stdout + ec.stderr).strip().splitlines() if l.strip())[-240:]
             if ec.returncode == 0: res["early"] = "OK"
             elif ec.returncode == 1: res["early"] = tail_; res["outcome"] = "invalid"
@@ -329,7 +329,7 @@ class Campaign:
         if "cmd" not in q and not q.get("baseline"):                        # S36 sec 70 rule 4: live early_check at r --by, stops a run that does nothing or oscillates
             try:
                 lg = os.path.join(s.home, "logs", f"early_{name}.txt"); os.makedirs(os.path.dirname(lg), exist_ok=True)
-                subprocess.Popen([sys.executable, os.path.join(s.home, "early_watch.py"), "--name", name, "--control", CONTROL[q["base"]], "--by", str(q.get("by", 79.5))],
+                subprocess.Popen([sys.executable, os.path.join(s.home, "early_watch.py"), "--name", name, "--control", CONTROL[q["base"]], "--by", str(q.get("by", 79.5))] + (["--allow"] + q["allow"] if q.get("allow") else []),
                                  cwd=s.home, stdout=open(lg, "w"), stderr=subprocess.STDOUT, creationflags=0x00000008 | 0x00000200)
             except Exception as e_: s.event(f"early_watch not started for {name}: {e_!r}", True)
     def finish(s, r, rc):

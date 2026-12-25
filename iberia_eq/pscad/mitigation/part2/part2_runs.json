@@ -277,7 +277,7 @@
   },
   {
    "id": "C1B",
-   "what": "ADDED: load shedding blocked",
+   "what": "load shedding (LFDD) blocked: ES0-5 and PT0-5 under-frequency stages at 0 Hz (counterfactual)",
    "unit": "on",
    "base": "B",
    "sizes": [
@@ -285,10 +285,16 @@
    ],
    "tol": 1,
    "max": 1,
-   "ready": false,
+   "ready": true,
    "keys": {
     "pat": "patch_no_shed.py:--on={s}"
-   }
+   },
+   "single": true,
+   "by": 81.8,
+   "allow": [
+    "compare.X"
+   ],
+   "note": "S36 sec 73; LFDD acts after f < 49 Hz (about r 81.3 in B0K), so the early check is at r 81.8"
   },
   {
    "id": "P8B",
