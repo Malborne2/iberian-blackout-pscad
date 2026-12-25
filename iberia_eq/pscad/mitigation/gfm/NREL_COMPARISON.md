@@ -58,3 +58,17 @@ the internal angle `THETA` as a channel.
 - If N1 is stable at P 0.5, Q 0, the comparison of the control laws (A1, A2 +-5 %, A3 +-10 deg, A4m1) is made there for N1, N2 and RES_GFM. The P 0.9 results are reported as they are.
 - The N2 filter is chosen by stability in A1 only, before any comparison. RES_GFM is also run with the same filter time (bench case `gfmw`); its design value stays 0.1 s.
 - P and Q are read at the PCC breaker for every plant. The pass rules are unchanged.
+
+## Results at half load, P 0.5, Q 0 (2026-12-25; `nrel_fig.py`, figure `nrel_half_load.png`)
+
+Cases: N1 (`n1q0`), N2 with Wc_s_meas 31.4 rad/s (`n2f`), RES_GFM with TV 4 ms (`gfmtv4q0`), RES_GFM with TW = 1/31.4 s (`gfmw`).
+
+| Rule | Result |
+|---|---|
+| 1 sign and order | met by all in A3: P falls, internal frequency rises at once, then both return. Loss of the grid: N1 and RES_GFM hold (at P 0.9); N2 not run |
+| 2 steady state | dQ/dV at the terminal: RES_GFM -2.87 / -2.74 (target 2.9 +-15 %), N2 -2.54 / -2.45 (the second is 0.5 % outside; N2 is still settling). RES_GFM frequency after loss of the grid is within 0.01 Hz of its droop line; N2 open |
+| 3 transient | A3p10: peak frequency change 0.179 Hz (RES_GFM) and 0.186 Hz (N2); peak P change 0.295 and 0.439 pu, 33 % apart: not met (30 %). A3m10: 0.228 and 0.427 pu, 47 % apart: not met. Suspected cause: the power cap (available P 0.5 against P_max 0.9); one-item test open |
+| 4 limit | N1 at P 0.9 with cur_limit_val 2.0 is steady after A3p10, so its swings at P 0.9 come from its current limiter |
+
+N2 loses stability in the frequency ramp (A4m1) once its power reaches about 1 pu; RES_GFM and N1 follow the ramp. Rules 1 and 2 are met by
+RES_GFM, so rule 5 does not stop the network runs. Rule 3 stays reported as not met until the one-item test is done.
