@@ -257,22 +257,25 @@ SHORT = ("make_stagec", "relay_report_thr", "approach_b_next", "emergent")   # s
 NFAST = 4                                            # Zen 5 = physical cores 0-3 (logical 0-7), Zen 5c = 4-11 (logical 8-23)
 
 
+_PY = {}                                             # (pid, create time) -> command line of the solver's python parent
 def cores():                                         # owner request (S34 sec 121): which physical core runs which solver
     import psutil
     getattr(psutil.process_iter, "cache_clear", lambda: None)()   # S35 sec 15 (see sysstat)
     load = psutil.cpu_percent(interval=0.3, percpu=True); nphys = len(load) // 2
     C = [dict(core=k, fast=k < NFAST, load=round(max(load[2 * k], load[2 * k + 1])), jobs=[]) for k in range(nphys)]
     loose = []
-    for pr in psutil.process_iter(["name", "exe", "create_time"]):
+    for pr in psutil.process_iter(["name"]):                                   # S36: exe / create_time only for solvers (all 850 processes cost ~4.5 s)
         if (pr.info["name"] or "").lower() != "v2.exe": continue
         try:
-            aff = pr.cpu_affinity(); exe = pr.info["exe"] or ""
-            py = next((" ".join(q.cmdline()) for q in pr.parents() if (q.name() or "").lower().startswith("python")), "")
+            aff = pr.cpu_affinity(); exe = pr.exe() or ""; ct = pr.create_time()
+            kp = (pr.pid, ct)                              # S36: the parent walk costs ~0.5 s per solver; cache it per process
+            if kp not in _PY: _PY[kp] = next((" ".join(q.cmdline()) for q in pr.parents() if (q.name() or "").lower().startswith("python")), "")
+            py = _PY[kp]
         except Exception: continue
         short = any(k in py for k in SHORT) and "--from b1" not in py and "--from a" not in py
         t = last_t(os.path.join(os.path.dirname(exe), "v2_01.out"))
         j = dict(name=os.path.basename(os.path.dirname(os.path.dirname(exe))), pid=pr.pid, short=short,
-                 r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                 r=None if t is None else round(t - 12, 1), age=round(time.time() - ct))
         if len(aff) == 1: C[aff[0] // 2]["jobs"].append(j)
         else: j["aff"] = len(aff); loose.append(j)
     return dict(cores=C, loose=loose)
