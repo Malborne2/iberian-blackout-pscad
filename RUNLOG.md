@@ -23758,3 +23758,8 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - (sec 71 cont., 23:10) Cgf3 failed at once: v78gkg2D carried the .variant_done marker copied from its base folder v78gkg2, so the half-patched case was
   reused (compare X already 100011). stage_variant no longer copies the marker; markers removed from v78gkg2D / v78pkg2D. Cpf2 (v78p stage C) was stopped
   at 23:05 by an old forced_check watch with the 30 Mvar limit. Both requeued as jobs_s36v78c4 (Cgf4, Cpf3); new watches running.
+- (sec 71 cont., 23:15) forced_check limits from the measured valid tripped plants (paper session: D0K, P2BK 4000, P5BK 1.125, v78gkg2b, v78pkg2b:
+  |I| <= 0.150 pu, |P| <= 15.7 MW, |Q| <= 0.157 pu; faulty v78pkgb |I| 0.46, v78gkgb |I| 1.97 / P 381 MW): |I| < 0.25 pu, |P| < max(20 MW, 0.05 pu),
+  |Q| < max(30 Mvar, 0.25 pu); VDF reported only; a plant fails only if both windows (Tforce + 0.3-0.5 s and + 0.8-1.0 s) fail. Tested: the five valid
+  records PASS, v78gkgb and v78pkgb FAIL. All watches restarted on this version. v78gkg2Dc: 4a passed live (|I| 0.074 pu); v78pkg2Dc waits for a slot.
+  Rule (owner, via the paper session): any check that can stop a run is first tested on finished valid runs, and its watches are restarted after every change.
