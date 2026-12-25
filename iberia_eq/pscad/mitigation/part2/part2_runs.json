@@ -7,7 +7,7 @@
   "line": "v68gw4S1Y6k3e"
  },
  "prefix": "v68lim",
- "slots": 5,
+ "slots": 6,
  "machine_slots": 8,
  "t_end": 112.0,
  "records_cap_gb": 4.0,
@@ -32,9 +32,33 @@
    "keys": {
     "rforce": "646.67:76.443"
    }
+  },
+  "D": {
+   "_doc": "control chain v76 (cold, delayed-switch blocks built in, off); Granada forced r 57.22 in B2, Badajoz 4a at r 76.443 as base B; relay levels = best run shifted by the chain's pre-event level change (shift_levels --zones, -0.2 to -0.7 kV)",
+   "best": {
+    "base": "v76kg",
+    "pre_from": "v49",
+    "spec": "stagec_v76d.txt",
+    "line": "v76kgS1Y6k3e"
+   },
+   "keys": {
+    "rforce": "646.67:76.443"
+   }
   }
  },
  "searches": [
+  {
+   "id": "D0",
+   "what": "no measure, base D (control chain v76)",
+   "base": "D",
+   "sizes": [
+    0
+   ],
+   "keys": {},
+   "ready": true,
+   "baseline": true,
+   "keep_raw": true
+  },
   {
    "id": "A0",
    "what": "no measure, base A",
@@ -208,40 +232,35 @@
    "id": "P2Bd1",
    "what": "automatic reactors, 1 s delay",
    "unit": "Mvar",
-   "base": "B",
-   "rel": "P2B",
-   "factors": [
-    1.0,
-    1.25,
-    1.5,
-    2.0
-   ],
+   "base": "D",
    "tol": 400,
    "max": 8000,
-   "ready": false,
+   "ready": true,
    "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s},--delay=1"
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
    },
-   "note": "not buildable from the r 76 snapshot: a delay needs new storage (cold chain)"
+   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level",
+   "sizes": [
+    4000,
+    8000
+   ]
   },
   {
    "id": "P2Bd2",
    "what": "automatic reactors, 2 s delay",
    "unit": "Mvar",
-   "base": "B",
-   "rel": "P2B",
-   "factors": [
-    1.0,
-    1.5,
-    2.0
-   ],
+   "base": "D",
    "tol": 400,
    "max": 8000,
-   "ready": false,
+   "ready": true,
    "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s},--delay=2"
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
    },
-   "note": "not buildable from the r 76 snapshot: a delay needs new storage (cold chain)"
+   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level",
+   "sizes": [
+    4000,
+    8000
+   ]
   },
   {
    "id": "P6aBd1",
@@ -416,6 +435,21 @@
    "ready": false,
    "cmd": "TO BE SET: new cold stage with {name} {s} {cpu}",
    "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+  },
+  {
+   "id": "P2Bd0",
+   "what": "automatic reactors on the delay blocks, no delay (check of the D blocks against P2B)",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 400,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=0,--pre=v76kgb"
+   }
   }
  ],
  "optional_later": [
