@@ -357,6 +357,15 @@ class Campaign:
             for r in s.runs(q["id"]):
                 if r["state"] == "active" and not r.get("stopped") and not r.get("cut") and not q.get("baseline") and r.get("r", 0) < 97 and s.settled(q, r["size"]):
                     r["cut"] = True; s.event(f"{r['sid']} size {r['size']:g} stopped at r {r.get('r', 76):.0f}: another size already answers it"); s.m.stop(r)
+        if now - s.S.get("qcheck", 0) >= 120:                    # S36 sec 69 (owner): failures of the queued chain jobs (jobs_s36*.log) wake the agent
+            s.S["qcheck"] = now; seen = set(s.S.get("qseen", []))
+            for lf in glob.glob(os.path.join(s.qhome, "jobs_s36*.log")):
+                try:
+                    for ln in open(lf, encoding="utf-8", errors="ignore").read().splitlines()[-40:]:
+                        if re.search(r"end\s+\S+\s+exit [1-9]|skip\s", ln) and (os.path.basename(lf) + ln) not in seen:
+                            seen.add(os.path.basename(lf) + ln); s.event(f"queue job failed: {os.path.basename(lf)}: {ln.strip()}", True, key="q" + str(hash(lf + ln)))
+                except OSError: pass
+            s.S["qseen"] = sorted(seen)[-400:]
         if now - s.S.get("fwcheck", 0) >= 60:                    # S36 sec 69 (owner): close the firewall notices each new solver opens (= Cancel)
             s.S["fwcheck"] = now
             try:
