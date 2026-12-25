@@ -114,6 +114,49 @@
    "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
   },
   {
+   "id": "A0K",
+   "what": "SENSITIVITY: no measure, base A, G1-G7 Q-hold frozen from r 76",
+   "base": "A",
+   "sizes": [
+    0
+   ],
+   "keys": {
+    "kiq": "660,1045,1692,570,290,320,330:0"
+   },
+   "ready": true,
+   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
+  },
+  {
+   "id": "B0K",
+   "what": "SENSITIVITY: no measure, base B, G1-G7 Q-hold frozen from r 76",
+   "base": "B",
+   "sizes": [
+    0
+   ],
+   "keys": {
+    "kiq": "660,1045,1692,570,290,320,330:0"
+   },
+   "ready": true,
+   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
+  },
+  {
+   "id": "P5BK",
+   "what": "SENSITIVITY: P5B 1.125 with the G1-G7 Q-hold frozen from r 76",
+   "unit": "pu",
+   "base": "B",
+   "sizes": [
+    1.125
+   ],
+   "tol": 0.0025,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}",
+    "kiq": "660,1045,1692,570,290,320,330:0"
+   },
+   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
+  },
+  {
    "id": "P2Bw",
    "what": "automatic reactors, all zones, control band max(4, size/1000) kV (gain <= 1,000 Mvar/kV)",
    "unit": "Mvar",
@@ -161,49 +204,6 @@
     "vmin": "{s}"
    },
    "t_end": 142
-  },
-  {
-   "id": "A0K",
-   "what": "SENSITIVITY: no measure, base A, G1-G7 Q-hold frozen from r 76",
-   "base": "A",
-   "sizes": [
-    0
-   ],
-   "keys": {
-    "kiq": "660,1045,1692,570,290,320,330:0"
-   },
-   "ready": true,
-   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
-  },
-  {
-   "id": "B0K",
-   "what": "SENSITIVITY: no measure, base B, G1-G7 Q-hold frozen from r 76",
-   "base": "B",
-   "sizes": [
-    0
-   ],
-   "keys": {
-    "kiq": "660,1045,1692,570,290,320,330:0"
-   },
-   "ready": true,
-   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
-  },
-  {
-   "id": "P5BK",
-   "what": "SENSITIVITY: P5B 1.125 with the G1-G7 Q-hold frozen from r 76",
-   "unit": "pu",
-   "base": "B",
-   "sizes": [
-    1.125
-   ],
-   "tol": 0.0025,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "vmin": "{s}",
-    "kiq": "660,1045,1692,570,290,320,330:0"
-   },
-   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
   },
   {
    "id": "P2Bw6",
