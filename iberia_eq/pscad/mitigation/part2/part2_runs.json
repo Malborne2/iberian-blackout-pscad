@@ -20,7 +20,8 @@
   "unlate": "0@80",
   "unskip": null,
   "hvb": "99999",
-  "ptdg": "99999"
+  "ptdg": "99999",
+  "kiq": "660,1045,1692,570,290,320,330:0"
  },
  "bases": {
   "A": {
@@ -60,43 +61,6 @@
    "keep_raw": true
   },
   {
-   "id": "P5ArL",
-   "what": "all overvoltage thresholds at least this value, 4a released, LONG run to r 130",
-   "unit": "pu",
-   "base": "A",
-   "sizes": [
-    1.12
-   ],
-   "tol": 0.001,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "vmin": "{s}",
-    "pat": "patch_holdreset.py:--sb=646.67"
-   },
-   "note": "patch_holdreset.py: no hold-in for 4a in the first 50 ms after the r 76 restart; below ~1.083 pu the snapshot cannot answer; single size, no bisection (paper session 2026-12-25)",
-   "t_end": 142,
-   "single": true
-  },
-  {
-   "id": "P5ArK",
-   "what": "SENSITIVITY: P5Ar 1.085 with G1 Almaraz II Q-hold frozen from r 76 (Kiq 0)",
-   "unit": "pu",
-   "base": "A",
-   "sizes": [
-    1.085
-   ],
-   "tol": 0.001,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "vmin": "{s}",
-    "pat": "patch_holdreset.py:--sb=646.67",
-    "kiq": "660:0"
-   },
-   "note": "paper session 2026-12-25: is the post-r 76 creep G1's Q-hold? 4b tripped at r 89.69 in P5Ar 1.085; not a limit, reported as a sensitivity"
-  },
-  {
    "id": "P5ArKa",
    "what": "SENSITIVITY: P5Ar 1.085 with the G1-G7 Q-hold frozen from r 76",
    "unit": "pu",
@@ -113,6 +77,55 @@
     "kiq": "660,1045,1692,570,290,320,330:0"
    },
    "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
+  },
+  {
+   "id": "P5BK",
+   "what": "SENSITIVITY: P5B 1.125 with the G1-G7 Q-hold frozen from r 76",
+   "unit": "pu",
+   "base": "B",
+   "sizes": [
+    1.125
+   ],
+   "tol": 0.0025,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}",
+    "kiq": "660,1045,1692,570,290,320,330:0"
+   },
+   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
+  },
+  {
+   "id": "P2AK",
+   "what": "automatic reactors, all zones, Q-hold frozen from r 76",
+   "unit": "Mvar",
+   "base": "A",
+   "sizes": [
+    2000,
+    3000
+   ],
+   "tol": 100,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   }
+  },
+  {
+   "id": "P2BK",
+   "what": "automatic reactors, all zones, Q-hold frozen from r 76; 2000 and the gentler 8000 (width 8) only if 4000 does not settle it",
+   "unit": "Mvar",
+   "base": "B",
+   "sizes": [
+    4000
+   ],
+   "tol": 100,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   }
   },
   {
    "id": "A0K",
@@ -145,91 +158,6 @@
    "max": 0
   },
   {
-   "id": "P5BK",
-   "what": "SENSITIVITY: P5B 1.125 with the G1-G7 Q-hold frozen from r 76",
-   "unit": "pu",
-   "base": "B",
-   "sizes": [
-    1.125
-   ],
-   "tol": 0.0025,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "vmin": "{s}",
-    "kiq": "660,1045,1692,570,290,320,330:0"
-   },
-   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
-  },
-  {
-   "id": "P2Bw",
-   "what": "automatic reactors, all zones, control band max(4, size/1000) kV (gain <= 1,000 Mvar/kV)",
-   "unit": "Mvar",
-   "base": "B",
-   "sizes": [
-    8000
-   ],
-   "tol": 250,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s},--width=8"
-   },
-   "note": "paper session 2026-12-25: counts only if the 8-35 Hz amplitude at Carmona stays below 5 kV before the split"
-  },
-  {
-   "id": "P2AL",
-   "what": "automatic reactors, all zones, LONG run to r 130",
-   "unit": "Mvar",
-   "base": "A",
-   "sizes": [
-    3750
-   ],
-   "tol": 100,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s}"
-   },
-   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31); single size, no bisection (paper session 2026-12-25)",
-   "t_end": 142,
-   "single": true
-  },
-  {
-   "id": "P5BL",
-   "what": "all overvoltage thresholds at least this value, LONG run to r 130",
-   "unit": "pu",
-   "base": "B",
-   "sizes": [
-    1.1275
-   ],
-   "tol": 0.0025,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "vmin": "{s}"
-   },
-   "t_end": 142,
-   "single": true,
-   "note": "single size, no bisection (paper session 2026-12-25)"
-  },
-  {
-   "id": "P2Bw6",
-   "what": "automatic reactors, all zones, band 6 kV (only if P2Bw 8000 prevents)",
-   "unit": "Mvar",
-   "base": "B",
-   "sizes": [
-    6000
-   ],
-   "tol": 250,
-   "max": 8000,
-   "ready": false,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s},--width=6"
-   },
-   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 8000: NOT VALID, control oscillation (19 Hz at Carmona, 13.6 kV by r 79.6; reactors in all zones hunt at 2,000 Mvar/kV); limit: none up to 4000 (unsettled at 4000); repeated as P2Bw"
-  },
-  {
    "id": "A0",
    "what": "no measure, base A",
    "base": "A",
@@ -254,25 +182,6 @@
    "keep_raw": true
   },
   {
-   "id": "P2B",
-   "what": "automatic reactors, all zones",
-   "unit": "Mvar",
-   "base": "B",
-   "sizes": [
-    1000,
-    2000,
-    4000,
-    8000
-   ],
-   "tol": 250,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s}"
-   },
-   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 8000: NOT VALID, control oscillation (19 Hz at Carmona, 13.6 kV by r 79.6; reactors in all zones hunt at 2,000 Mvar/kV); limit: none up to 4000 (unsettled at 4000); repeated as P2Bw"
-  },
-  {
    "id": "P6aB",
    "what": "HVDC links absorb reactive power",
    "unit": "Mvar",
@@ -292,43 +201,6 @@
    "note": "patch_hvdc_q.py: VSC reactive absorption at the CAT zone bus, from its pre-r 76 max + 2 kV (snapshot-safe, RUNLOG S36 sec 32)"
   },
   {
-   "id": "P5B",
-   "what": "all overvoltage thresholds at least this value",
-   "unit": "pu",
-   "base": "B",
-   "sizes": [
-    1.1,
-    1.12,
-    1.09,
-    1.14
-   ],
-   "tol": 0.0025,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "vmin": "{s}"
-   }
-  },
-  {
-   "id": "P2A",
-   "what": "automatic reactors, all zones",
-   "unit": "Mvar",
-   "base": "A",
-   "sizes": [
-    250,
-    500,
-    1000,
-    2000
-   ],
-   "tol": 100,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s}"
-   },
-   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 4500: NOT VALID, control oscillation (8-35 Hz at Carmona 6.3 kV, r 88.6, 18 Hz; hunt_check.py); limit unchanged: 3750 valid and prevents (2.5 kV) | 2000: not a clean point, control oscillation 5.8 kV at r 88.4 (collapsed in any case)"
-  },
-  {
    "id": "P6aA",
    "what": "HVDC links absorb reactive power",
    "unit": "Mvar",
@@ -346,79 +218,6 @@
     "pat": "patch_hvdc_q.py:--mvar={s}"
    },
    "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation"
-  },
-  {
-   "id": "P5A",
-   "what": "all overvoltage thresholds at least this value",
-   "unit": "pu",
-   "base": "A",
-   "sizes": [
-    1.1,
-    1.081,
-    1.085
-   ],
-   "tol": 0.001,
-   "max": 1.15,
-   "ready": false,
-   "keys": {
-    "vmin": "{s}"
-   },
-   "note": "NOT VALID below 1.1375: Badajoz 4a timer in the r 76 snapshot held by the 5 % hold-in (paper session 2026-12-25); repeated as P5Ar"
-  },
-  {
-   "id": "P5Ar",
-   "what": "all overvoltage thresholds at least this value (4a timer released after the restart)",
-   "unit": "pu",
-   "base": "A",
-   "sizes": [
-    1.085,
-    1.1,
-    1.12
-   ],
-   "tol": 0.001,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "vmin": "{s}",
-    "pat": "patch_holdreset.py:--sb=646.67"
-   },
-   "note": "patch_holdreset.py: no hold-in for 4a in the first 50 ms after the r 76 restart; below ~1.083 pu the snapshot cannot answer"
-  },
-  {
-   "id": "P5aA",
-   "what": "threshold of Badajoz 4a only",
-   "unit": "pu",
-   "base": "A",
-   "sizes": [
-    1.1,
-    1.081
-   ],
-   "tol": 0.001,
-   "max": 1.15,
-   "ready": false,
-   "keys": {
-    "rvt+": "646.67:{s}"
-   },
-   "note": "NOT VALID below 1.1375: Badajoz 4a timer in the r 76 snapshot held by the 5 % hold-in (paper session 2026-12-25); repeated as P5aAr"
-  },
-  {
-   "id": "P5aAr",
-   "what": "threshold of Badajoz 4a only (4a timer released after the restart)",
-   "unit": "pu",
-   "base": "A",
-   "sizes": [
-    1.085,
-    1.1,
-    1.12
-   ],
-   "tol": 0.001,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "rvt+": "646.67:{s}",
-    "pat": "patch_holdreset.py:--sb=646.67"
-   },
-   "note": "patch_holdreset.py: no hold-in for 4a in the first 50 ms after the r 76 restart; below ~1.083 pu the snapshot cannot answer"
   },
   {
    "id": "P6bB",
@@ -571,7 +370,7 @@
    "what": "ADDED: automatic reactors, south only",
    "unit": "Mvar",
    "base": "B",
-   "rel": "P2B",
+   "rel": "P2BK",
    "factors": [
     1.0,
     0.75,
@@ -660,10 +459,259 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0,--pre=v76kgb"
    }
+  },
+  {
+   "id": "P5B",
+   "what": "all overvoltage thresholds at least this value",
+   "unit": "pu",
+   "base": "B",
+   "sizes": [
+    1.1,
+    1.12,
+    1.09,
+    1.14
+   ],
+   "tol": 0.0025,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}"
+   },
+   "retired": true,
+   "note": "retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search"
+  },
+  {
+   "id": "P2B",
+   "what": "automatic reactors, all zones",
+   "unit": "Mvar",
+   "base": "B",
+   "sizes": [
+    1000,
+    2000,
+    4000,
+    8000
+   ],
+   "tol": 250,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   },
+   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 8000: NOT VALID, control oscillation (19 Hz at Carmona, 13.6 kV by r 79.6; reactors in all zones hunt at 2,000 Mvar/kV); limit: none up to 4000 (unsettled at 4000); repeated as P2Bw; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P2A",
+   "what": "automatic reactors, all zones",
+   "unit": "Mvar",
+   "base": "A",
+   "sizes": [
+    250,
+    500,
+    1000,
+    2000
+   ],
+   "tol": 100,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   },
+   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 4500: NOT VALID, control oscillation (8-35 Hz at Carmona 6.3 kV, r 88.6, 18 Hz; hunt_check.py); limit unchanged: 3750 valid and prevents (2.5 kV) | 2000: not a clean point, control oscillation 5.8 kV at r 88.4 (collapsed in any case); retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P5A",
+   "what": "all overvoltage thresholds at least this value",
+   "unit": "pu",
+   "base": "A",
+   "sizes": [
+    1.1,
+    1.081,
+    1.085
+   ],
+   "tol": 0.001,
+   "max": 1.15,
+   "ready": false,
+   "keys": {
+    "vmin": "{s}"
+   },
+   "note": "NOT VALID below 1.1375: Badajoz 4a timer in the r 76 snapshot held by the 5 % hold-in (paper session 2026-12-25); repeated as P5Ar; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P5aA",
+   "what": "threshold of Badajoz 4a only",
+   "unit": "pu",
+   "base": "A",
+   "sizes": [
+    1.1,
+    1.081
+   ],
+   "tol": 0.001,
+   "max": 1.15,
+   "ready": false,
+   "keys": {
+    "rvt+": "646.67:{s}"
+   },
+   "note": "NOT VALID below 1.1375: Badajoz 4a timer in the r 76 snapshot held by the 5 % hold-in (paper session 2026-12-25); repeated as P5aAr; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P5Ar",
+   "what": "all overvoltage thresholds at least this value (4a timer released after the restart)",
+   "unit": "pu",
+   "base": "A",
+   "sizes": [
+    1.085,
+    1.1,
+    1.12
+   ],
+   "tol": 0.001,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}",
+    "pat": "patch_holdreset.py:--sb=646.67"
+   },
+   "note": "patch_holdreset.py: no hold-in for 4a in the first 50 ms after the r 76 restart; below ~1.083 pu the snapshot cannot answer; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P5aAr",
+   "what": "threshold of Badajoz 4a only (4a timer released after the restart)",
+   "unit": "pu",
+   "base": "A",
+   "sizes": [
+    1.085,
+    1.1,
+    1.12
+   ],
+   "tol": 0.001,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "rvt+": "646.67:{s}",
+    "pat": "patch_holdreset.py:--sb=646.67"
+   },
+   "note": "patch_holdreset.py: no hold-in for 4a in the first 50 ms after the r 76 restart; below ~1.083 pu the snapshot cannot answer; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P5ArL",
+   "what": "all overvoltage thresholds at least this value, 4a released, LONG run to r 130",
+   "unit": "pu",
+   "base": "A",
+   "sizes": [
+    1.12
+   ],
+   "tol": 0.001,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}",
+    "pat": "patch_holdreset.py:--sb=646.67"
+   },
+   "note": "patch_holdreset.py: no hold-in for 4a in the first 50 ms after the r 76 restart; below ~1.083 pu the snapshot cannot answer; single size, no bisection (paper session 2026-12-25); retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "t_end": 142,
+   "single": true,
+   "retired": true
+  },
+  {
+   "id": "P5ArK",
+   "what": "SENSITIVITY: P5Ar 1.085 with G1 Almaraz II Q-hold frozen from r 76 (Kiq 0)",
+   "unit": "pu",
+   "base": "A",
+   "sizes": [
+    1.085
+   ],
+   "tol": 0.001,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}",
+    "pat": "patch_holdreset.py:--sb=646.67",
+    "kiq": "660:0"
+   },
+   "note": "paper session 2026-12-25: is the post-r 76 creep G1's Q-hold? 4b tripped at r 89.69 in P5Ar 1.085; not a limit, reported as a sensitivity; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P2Bw",
+   "what": "automatic reactors, all zones, control band max(4, size/1000) kV (gain <= 1,000 Mvar/kV)",
+   "unit": "Mvar",
+   "base": "B",
+   "sizes": [
+    8000
+   ],
+   "tol": 250,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s},--width=8"
+   },
+   "note": "paper session 2026-12-25: counts only if the 8-35 Hz amplitude at Carmona stays below 5 kV before the split; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P2AL",
+   "what": "automatic reactors, all zones, LONG run to r 130",
+   "unit": "Mvar",
+   "base": "A",
+   "sizes": [
+    3750
+   ],
+   "tol": 100,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   },
+   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31); single size, no bisection (paper session 2026-12-25); retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "t_end": 142,
+   "single": true,
+   "retired": true
+  },
+  {
+   "id": "P5BL",
+   "what": "all overvoltage thresholds at least this value, LONG run to r 130",
+   "unit": "pu",
+   "base": "B",
+   "sizes": [
+    1.1275
+   ],
+   "tol": 0.0025,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}"
+   },
+   "t_end": 142,
+   "single": true,
+   "note": "single size, no bisection (paper session 2026-12-25); retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
+  },
+  {
+   "id": "P2Bw6",
+   "what": "automatic reactors, all zones, band 6 kV (only if P2Bw 8000 prevents)",
+   "unit": "Mvar",
+   "base": "B",
+   "sizes": [
+    6000
+   ],
+   "tol": 250,
+   "max": 8000,
+   "ready": false,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s},--width=6"
+   },
+   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 8000: NOT VALID, control oscillation (19 Hz at Carmona, 13.6 kV by r 79.6; reactors in all zones hunt at 2,000 Mvar/kV); limit: none up to 4000 (unsettled at 4000); repeated as P2Bw; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
+   "retired": true
   }
  ],
  "optional_later": [
   "P9 slower solar ramp: needs the ramp split between plants and net load; owner 2026-12-24: only if there is time at the end"
  ],
- "_doc_slots": "S36 sec 33: slots 5 while chain v76 (Part II, queued outside the driver) runs; back to 6 when it ends | 2026-12-25 12:30: 5 while the measure chains v77g / v77p run in the queue (owner: dip slot to Part II; SLD slot untouched; 8 solvers in total) | 12:45: 5 (SLD slot CPU 12 on loan to Part II, owner via paper session; SLD gets the next free slot when it has a candidate) | 13:05: 6 (v77p stage A failed, its slot to the campaign until the time-gated P1 is verified)"
+ "_doc_slots": "S36 sec 33: slots 5 while chain v76 (Part II, queued outside the driver) runs; back to 6 when it ends | 2026-12-25 12:30: 5 while the measure chains v77g / v77p run in the queue (owner: dip slot to Part II; SLD slot untouched; 8 solvers in total) | 12:45: 5 (SLD slot CPU 12 on loan to Part II, owner via paper session; SLD gets the next free slot when it has a candidate) | 13:05: 6 (v77p stage A failed, its slot to the campaign until the time-gated P1 is verified)",
+ "_doc_qhold": "Owner 2026-12-25 ~14:04 (via paper session): G1-G7 Q-hold frozen from r 76 (Kiq 0 on P0 660,1045,1692,570,290,320,330) in every new Part II stage C (overrides.kiq); AVR and PSS active. Searches whose results depend on the active loop are retired (kept as the paper's sensitivity)."
 }

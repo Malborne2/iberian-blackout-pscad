@@ -188,7 +188,7 @@ class Campaign:
         R = s.result(q["id"]); ok = sorted(k for k, v in R.items() if v == "prevented"); bad = sorted(k for k, v in R.items() if v != "prevented")
         hi = ok[0] if ok else None; lo = max([k for k in bad if hi is None or k < hi], default=None)
         return lo, hi, bool(ok and bad and bad[-1] > ok[0])
-    def ready(s, q): return bool(q.get("ready")) and q["id"] not in s.S["parked"] and not ("cmd" in q and "TO BE SET" in q["cmd"])
+    def ready(s, q): return bool(q.get("ready")) and not q.get("retired") and q["id"] not in s.S["parked"] and not ("cmd" in q and "TO BE SET" in q["cmd"])
     def sizes(s, q):
         if "rel" not in q: return q["sizes"]
         p = next((x for x in s.cfg["searches"] if x["id"] == q["rel"]), None); hi = s.bracket(p)[1] if p and s.finished(p) else None
@@ -297,8 +297,8 @@ class Campaign:
                     r["moved"] = now; s.event(f"{r['sid']} size {r['size']:g} stands still at r {r.get('r')}: stopped, tried again"); s.m.stop(r)
         for q in cfg["searches"]:                                # S36 sec 44: a "single" search runs only its listed sizes; others are cut
             for r in s.runs(q["id"]):
-                if q.get("single") and r["state"] == "active" and not r.get("cut") and r["size"] not in q["sizes"]:
-                    r["cut"] = True; s.event(f"{r['sid']} size {r['size']:g} stopped at r {r.get('r', 76):.0f}: single-size search"); s.m.stop(r)
+                if r["state"] == "active" and not r.get("cut") and (q.get("retired") or (q.get("single") and r["size"] not in q["sizes"])):
+                    r["cut"] = True; s.event(f"{r['sid']} size {r['size']:g} stopped at r {r.get('r', 76):.0f}: " + ("search retired" if q.get("retired") else "single-size search")); s.m.stop(r)
         for q in cfg["searches"]:                                # stop runs whose answer another run has given in the meantime
             for r in s.runs(q["id"]):
                 if r["state"] == "active" and not r.get("stopped") and not r.get("cut") and not q.get("baseline") and r.get("r", 0) < 97 and s.settled(q, r["size"]):

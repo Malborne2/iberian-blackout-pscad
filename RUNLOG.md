@@ -23425,3 +23425,19 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   `limit_open` returns no bisection sizes and cuts active runs of other sizes. Driver restarted (STOP procedure); P5ArL 1.09875 (bisection,
   started 13:52) cut at r 77 at 13:58.
 - Slots: v78 (GFM / P1) 1, all others Part II (campaign 7), at most 8 solvers; the SLD session gets the next free slot when it asks.
+
+### 45. Q-hold frozen from r 76 in all Part II runs (owner decision); campaign restructured (2026-12-25 14:04-14:15, agent: claude-main)
+- **Owner, 2026-12-25 ~14:04 (via the paper session): "Yes freeze it from 76 s and add the check run but make it later as low priority after we finish
+  the main runs".** Setting: kiq=660,1045,1692,570,290,320,330:0 at stage C (as P5ArKa), AVR and PSS active, in every new Part II stage C (bases A, B,
+  D, P1, GFM and controls, all queued and unbuilt measures; in P3 the measure's control sets Q). Best run and Part I chain unchanged. Assumption with
+  reasons in SOURCES sec 26.
+- part2_runs.json: `overrides.kiq` (applies to every search; stage_variant sets and verifies Kiq=0 on the seven units: checked in the builds of
+  P2AK 2000, P2BK 4000, P6bB 4000 and P2Bd1 4000 (base D), 1 instance each). New `"retired": true` (part2_campaign.py: not ready, active runs cut):
+  P5B, P2B, P2A, P5A, P5aA, P5Ar, P5aAr, P5ArL, P5ArK, P2Bw, P2AL, P5BL, P2Bw6 (loop-active results, the paper's sensitivity; records kept).
+  Still valid with the loop active (collapse before r 85): A0, B0, D0, P6aB, P6bB, P2A up to 1000. New searches: P2AK (base A, 2000 / 3000, bisect),
+  P2BK (base B, 4000 single; 2000 / width-8 8000 only if 4000 does not settle it). Priority order: D0, P5ArKa (main P5 base A), P5BK (main P5 base B),
+  P2AK, P2BK, A0K, B0K, then the queue as planned. P2sB now follows P2BK.
+- Driver restarted (STOP procedure) 14:07. Cut (search retired): P2A 3468.75 (r 77), P5Ar 1.105 (r 77), P5ArK 1.08312 (r 76), P2AL 3750 (r 90),
+  P5BL 1.1275 (r 77). Started 14:07-14:08: P2AK 2000, P2AK 3000, P2BK 4000, P6bB 4000, P2Bd1 4000. Kept: v78, P5ArKa 1.08125, P5BK 1.10125.
+- Open: "Q1 1.12 single size" (paper item e) not created: no search of that name; asked the paper session what it is. Check run (P.O. 7.4 follower
+  from r 76, low priority, after the main runs) not built; the paper session writes its specification.
