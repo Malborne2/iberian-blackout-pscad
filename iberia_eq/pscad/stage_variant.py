@@ -54,7 +54,7 @@ if os.path.exists(PX) and os.path.exists(_BPX) and os.path.getmtime(_BPX) > os.p
     log(f"{A.name}: work folder older than its base {A.base} (base rebuilt): re-copied"); shutil.rmtree(WORK)
 if os.path.exists(WORK) and not os.path.exists(os.path.join(WORK, ".variant_done")):   # S36 sec 53: a failed attempt left its patches applied
     log(f"{A.name}: work folder from an unfinished attempt: re-copied"); shutil.rmtree(WORK)            # (patch_pvfig480 then found nothing to patch)
-if not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout", "run_v2.lock"))
+if not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout", "run_v2.lock", ".variant_done"))
 log(f"variant {A.name} of {A.base} from {A.frm} ({src}); sets: {A.set}")
 for s in A.set:
     d, m, kv = s.split("|")
