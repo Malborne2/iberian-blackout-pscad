@@ -318,7 +318,7 @@
    "keys": {
     "pat": "patch_auto_shunt.py:--mvar={s}"
    },
-   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 4500: NOT VALID, control oscillation (8-35 Hz at Carmona 6.3 kV, r 88.6, 18 Hz; hunt_check.py); limit unchanged: 3750 valid and prevents (2.5 kV)"
+   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 4500: NOT VALID, control oscillation (8-35 Hz at Carmona 6.3 kV, r 88.6, 18 Hz; hunt_check.py); limit unchanged: 3750 valid and prevents (2.5 kV) | 2000: not a clean point, control oscillation 5.8 kV at r 88.4 (collapsed in any case)"
   },
   {
    "id": "P6aA",
