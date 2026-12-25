@@ -23755,3 +23755,6 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   v78gkgb / v78pkgb still fail. v78g stage C requeued (jobs_s36v78gfix3, Cgf3); live watches restarted for v78gkg2Dc / v78pkg2Dc.
 - P6aT / P6bT first attempts ended at 22:56 with no message (cause not found; run_guard and disk_guard silent); retried automatically.
 - From now on (owner, via the paper session): fewer messages; routine notes go to RUNLOG / STATUS.md only.
+- (sec 71 cont., 23:10) Cgf3 failed at once: v78gkg2D carried the .variant_done marker copied from its base folder v78gkg2, so the half-patched case was
+  reused (compare X already 100011). stage_variant no longer copies the marker; markers removed from v78gkg2D / v78pkg2D. Cpf2 (v78p stage C) was stopped
+  at 23:05 by an old forced_check watch with the 30 Mvar limit. Both requeued as jobs_s36v78c4 (Cgf4, Cpf3); new watches running.
