@@ -23348,3 +23348,18 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - P5Ar 1.085: part2_check pass (4 thresholds changed, first difference from A0 at r 76.46), collapse at r 95.1. The 4a hold-in fix is accepted.
 - P5aAr 1.12 failed at 09:20 with "run ended early", classed as "licence" (the run log holds only the Educational-licence notice): a false positive, retried after the pause.
 - The readable-SLD session's probes build only, with no solver runs. On the owner's slot split it has one solver (CPU 12) for its rail/g2 1 s identity probe.
+
+### 39. Part II: reactor control oscillation, long runs, creep after r 76 (2026-12-25 10:00-10:30, agent: claude-main)
+
+- P2B 8000 and P2A 4500 are **not valid: control oscillation**. The 8-35 Hz tone at Carmona (20 ms phasor, 0.5 s windows) reached 13.6 / 12.1 kV and 6.3 / 6.2 kV (paper session's hunt_check.py / part2_check check 5), over the 5 kV rule set before judging.
+  Cause: reactors going from 0 to full over 4 kV behind the 40 ms VF filter, so 2,000 Mvar/kV at 8,000 Mvar; all zones hunt on the same voltage at 18-19 Hz.
+  Limits: P2B none up to 4000 (unsettled at 4000); P2A unchanged, 3750 valid (2.5 kV) and prevents.
+- New searches, in this order after D0:
+  - P5ArL 1.12, P2AL 3750 (3562.5 if that size prevents) and P5BL 1.1275, all to r 130 (the driver now takes a per-search "t_end", here 142);
+  - P2Bw 8000 with patch_auto_shunt --width 8 (band max(4, size/1000) kV, gain at most 1,000 Mvar/kV);
+  - P2Bw6 6000, only if P2Bw 8000 prevents.
+- Creep after r 76 in prevented runs (`mitigation/part2/creep_check.py v68limP5Ar_1p12c`):
+  - Carmona 427.7 kV (r 77) -> 431.3 kV (r 99), +0.18 kV/s, against +0.073 kV/s before r 76.4 in the best chain's B2.
+  - Frequency flat (49.969 -> 49.966 Hz).
+  - G1 Almaraz II (SyncUnit 10, P0 660) Q -0.29 -> -0.18 pu (about +122 Mvar less absorption); all other units 0.01-0.04 pu. France exchange -129 MW.
+  - Reading: G1's Q-hold integrator still settling after r 76 drives most of it. Not yet proven: a stage-C copy with G1's Kiq frozen at r 76 is the test.
