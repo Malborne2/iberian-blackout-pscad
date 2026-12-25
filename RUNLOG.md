@@ -23541,3 +23541,9 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - (sec 54 cont., 16:15) P2BK 4000 (frozen): no split by r 100, f 49.95 Hz, Carmona 431.7 kV, Malaga trips r 96.56: unsettled -> long run P2BL
   (base B, 4000 Mvar, frozen, single, t_end 142) after P4bBL; no more P2BK sizes. P6bB closed (1000 / 2000 / 4000 all collapse; 4000 frozen split
   r 81.54 vs B0K 81.88). HVDC power channel for P6: not added (a new pgb changes the channel count and so invalidates the r 76 snapshot).
+- (sec 54 cont., 16:25) P5aArK 1.12 (paper's Q1, frozen; paper session check): built case against A0K differs only in Vt1 of 4a (646.67:
+  1.0775 -> 1.12); no trip besides Granada to r 100. Its record equals P5ArKa 1.08312 in all 126 plain channels and in all plants and machines
+  (units matched by content): 4a at 1.08312 never picks up and the plants with their own thresholds never trip on that trajectory. It equals
+  P5ArKa 1.08125 until r 88.397, when 4a trips and the cascade follows (the only other difference of that case from Q1 at 1.08125 is the 130 MVA
+  plant, 1.0365 instead of 1.08125). **So the Q1 limit is 1.08125-1.08312 pu from the runs we have**; the driver line "1.12 prevents, nothing
+  smaller tested fails" is not an open limit. No more sizes.

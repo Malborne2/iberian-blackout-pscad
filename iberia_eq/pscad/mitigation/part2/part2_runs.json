@@ -147,7 +147,7 @@
     "rvt+": "646.67:{s}",
     "pat": "patch_holdreset.py:--sb=646.67"
    },
-   "note": "paper session 2026-12-25: Q1 = P5aAr frozen, single size"
+   "note": "paper session 2026-12-25: Q1 = P5aAr frozen, single size; limit 1.08125-1.08312 pu from the runs we have (paper 2026-12-25): the 1.12 record equals P5ArKa 1.08312 in all channels (4a at 1.08312 never picks up; the other plants never trip on that trajectory) and equals P5ArKa 1.08125 until r 88.397 (4a trips); 'nothing smaller tested fails' is not an open limit"
   },
   {
    "id": "A0K",
