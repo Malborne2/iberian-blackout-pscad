@@ -92,7 +92,7 @@ VS = abs(E) * VLL; ph0 = math.degrees(math.atan2(E.imag, E.real))
 lib("source3", 2600, 1800, Name="GRID", Type="4", Ctrl="2", Imp="1", Z1=f"{Z:.4f}", Phi1=f"{phi:.3f}", View="1", MVA=f"{S}", Vm=f"{VLL}", F="50.0", F0="50.0",
     Es=f"{VS:.4f}", Tc="0.0005", Exph="1", P="PS", Q="QS", ZSeq="0")
 dlab(2564, 1764, "EVS"); dlab(2600, 1764, "EFS"); dlab(2636, 1764, "EPS"); nlab(2636, 1800, "GRIDB"); lib("ground", 2564, 1800)
-lib("breaker3", 2300, 1800, View="1", NAME="BRK", ROFF="1.0e6", RON="0.005", PRER="0.5")
+lib("breaker3", 2300, 1800, View="1", NAME="BRK", ROFF="1.0e6", RON="0.005", PRER="0.5", BP="BPCC", BQ="BQCC")   # P, Q through the PCC breaker (grid side of PCC): same point for every plant type
 nlab(2336, 1800, "GRIDB"); nlab(2264, 1800, "PCC")
 pld = max(a.load * a.p * S, 0.01) / 3.0
 lib("fixed_load", 2000, 1950, PO=f"{pld:.4f}", QO="0.0", VBO=f"{VLL / math.sqrt(3):.4f}", NP="2", NQ="2", NPB="2", NQB="2", NPC="2", NQC="2", FR="50", KPF="0", KQF="0")
@@ -134,7 +134,7 @@ if not a.replay: open(rf, "w").write("".join(f"{0.1 * i:.1f} 1.0 0.0\n" for i in
 lib("fileread", 1000, 1500, fname=os.path.abspath(rf), path="1", nch="2", tinfo="0", repeat="0", start="1", delay="0.0"); dlab(1072, 1500, "RPL"); dlab(1264, 1500, "RPL")
 user("v2:gfmsig", 1300, 1500, {k: f"{v:.6g}" for k, v in PRM.items()})
 for i, n in enumerate(["EVS", "EFS", "EPS", "BRK", "PREF", "FRC"]): dlab(1336, 1500 - 90 + 36 * i, n)
-for i, n in enumerate(["EVS", "EFS", "EPS", "BRK", "PS", "QS"]): rec(900, 2300 + 72 * i, n)
+for i, n in enumerate(["EVS", "EFS", "EPS", "BRK", "PS", "QS", "BPCC", "BQCC"]): rec(900, 2300 + 72 * i, n)
 # ---- run settings, project name
 st = {p.get("name"): p for p in root[0].iter("param")}
 for k, v in (("time_duration", f"{a.dur:g}"), ("time_step", "20"), ("sample_step", "100"), ("StartType", "0"), ("SnapType", "0"), ("PlotType", "1")): st[k].set("value", v)

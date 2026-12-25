@@ -11,11 +11,23 @@ dur = float(re.search(r'name="time_duration" value="([^"]+)"', open(a.pscx, enco
 import mhi.pscad
 os.environ["PATH"] = OUT + os.pathsep + os.environ.get("PATH", "")
 os.environ.pop("NoDefaultCurrentDirectoryInExePath", None)
-pscad = mhi.pscad.launch(minimize=True, splash=False, timeout=90)
+LOCK = r"C:\PSCAD_work\claude-main\gfm\launch.lock"                       # one PSCAD launch + licence at a time (simultaneous launches lost runs, 2026-12-25)
+for _ in range(120):
+    try: fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.close(fd); break
+    except FileExistsError:
+        if time.time() - os.path.getmtime(LOCK) > 180: os.remove(LOCK)          # stale lock
+        time.sleep(2)
+def unlock():
+    try: os.remove(LOCK)
+    except OSError: pass
+try: pscad = mhi.pscad.launch(minimize=True, splash=False, timeout=90)
+except Exception: unlock(); raise
 rc = 1
 try:
-    if not pscad.licensed():
-        c = pscad.get_available_certificates(); c = next(iter(c.values())) if isinstance(c, dict) else c[0]; pscad.get_certificate(c)
+    try:
+        if not pscad.licensed():                                             # launch and licence inside the lock
+            c = pscad.get_available_certificates(); c = next(iter(c.values())) if isinstance(c, dict) else c[0]; pscad.get_certificate(c)
+    finally: unlock()
     pscad.load(a.pscx); prj = pscad.project(a.project); prj.build()
     msgs = [(str(getattr(m, "status", "")), str(getattr(m, "text", m))) for m in prj.messages()]
     open(os.path.join(W, "build.txt"), "w", encoding="utf-8").write("\n".join(f"{s}: {t}" for s, t in msgs))
