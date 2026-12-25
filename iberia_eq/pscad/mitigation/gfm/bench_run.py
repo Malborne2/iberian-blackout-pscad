@@ -1,0 +1,38 @@
+r"""Build and run one gate-A bench case (made by build_bench.py) in its own PSCAD instance; prints build errors, waits for the end.
+
+usage: python iberia_eq/pscad/mitigation/gfm/bench_run.py C:\PSCAD_work\claude-main\gfm\<case>\gfmb.pscx [--build-only]
+Output: <case>\gfmb.gf81_x86\gfmb_*.out (legacy format, read with legacy_out.load(folder, "gfmb")) and <case>\build.txt (messages).
+"""
+import argparse, glob, os, re, sys, time
+ap = argparse.ArgumentParser(); ap.add_argument("pscx"); ap.add_argument("--build-only", action="store_true"); a = ap.parse_args()
+W = os.path.dirname(os.path.abspath(a.pscx)); OUT = os.path.join(W, "gfmb.gf81_x86")
+if not W.upper().startswith(r"C:\PSCAD_WORK\CLAUDE-MAIN"): sys.exit("bench must live under C:\\PSCAD_work\\claude-main")
+dur = float(re.search(r'name="time_duration" value="([^"]+)"', open(a.pscx, encoding="utf-8").read()).group(1))
+import mhi.pscad
+os.environ["PATH"] = OUT + os.pathsep + os.environ.get("PATH", "")
+os.environ.pop("NoDefaultCurrentDirectoryInExePath", None)
+pscad = mhi.pscad.launch(minimize=True, splash=False, timeout=90)
+rc = 1
+try:
+    if not pscad.licensed():
+        c = pscad.get_available_certificates(); c = next(iter(c.values())) if isinstance(c, dict) else c[0]; pscad.get_certificate(c)
+    pscad.load(a.pscx); prj = pscad.project("gfmb"); prj.build()
+    msgs = [(str(getattr(m, "status", "")), str(getattr(m, "text", m))) for m in prj.messages()]
+    open(os.path.join(W, "build.txt"), "w", encoding="utf-8").write("\n".join(f"{s}: {t}" for s, t in msgs))
+    bad = [t for s, t in msgs if s.lower() == "error" or re.search(r"short circuit|open circuit|floating|unresolved|contention", t, re.I)]
+    if bad: print("BUILD PROBLEMS:", *bad[:20], sep="\n  "); raise SystemExit(2)
+    print(f"built, {len(msgs)} messages")
+    if a.build_only: rc = 0; raise SystemExit(0)
+    for f in glob.glob(os.path.join(OUT, "gfmb_*.out")): os.remove(f)
+    t0 = time.time(); prj.run()
+    while True:
+        time.sleep(3); outs = sorted(glob.glob(os.path.join(OUT, "gfmb_*.out")))
+        try: tend = float(open(outs[0]).read().rstrip().split("\n")[-1].split()[0]) if outs else 0.0
+        except Exception: tend = 0.0
+        if tend >= dur - 1e-3 and not pscad.is_busy(): rc = 0; break
+        if outs and not pscad.is_busy() and time.time() - t0 > 20: print(f"run stopped at t = {tend:.3f} s"); break
+        if time.time() - t0 > 3600: print("timeout"); break
+    print(f"run end t = {tend:.3f} s in {time.time() - t0:.0f} s")
+finally:
+    pscad.quit()
+sys.exit(rc)
