@@ -23746,3 +23746,12 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   (runs from before count as passed). (4) at launch the driver starts early_watch.py: early_check on the running case at r `by` (default 79.5; P6bT
   80.5); a flag stops the run and raises WAKE. (5) after scoring early_check with the other sizes; a flag makes the outcome "invalid" (res["early"]).
 - osc_check.py stays as a second opinion. Live test of early_watch (with --nostop) running on P6aT (by 79.5) and P6bT (by 80.5).
+
+### 71. v78 stage 2 reruns pass; forced_check false alarm (2026-12-25 23:00-23:15, agent: claude-main)
+- v78gkg2b / v78pkg2b (gate fix): Granada after its forced trip |I| 0.074 pu, P -1.5 MW, Q -30 Mvar (filter capacitor, gates blocked), PASS.
+- The live watch stopped v78gkg2Dc at 23:00 (r 77): 4a |I| 0.074, P -6.6 MW, Q -49.4 Mvar, VDF 0 -> FAIL on |Q| < 30 Mvar and VDF. False alarm: with the
+  gates blocked the filter capacitor stays on the bus (0.074 pu x 646.67 MVA = 48 Mvar), as for every relay-tripped plant; a tripped GFM plant
+  holds VDF at 0. forced_check: |Q| < max(30 Mvar, 0.1 pu of the rating), VDF 0.8-1.2 or held at 0. v78gkg2D 4a now passes; the invalid
+  v78gkgb / v78pkgb still fail. v78g stage C requeued (jobs_s36v78gfix3, Cgf3); live watches restarted for v78gkg2Dc / v78pkg2Dc.
+- P6aT / P6bT first attempts ended at 22:56 with no message (cause not found; run_guard and disk_guard silent); retried automatically.
+- From now on (owner, via the paper session): fewer messages; routine notes go to RUNLOG / STATUS.md only.
