@@ -288,6 +288,8 @@ def sc_report():
     for z, t in SC_T.items():
         sk = net.res_bus_sc.at[B[VB(z)], "ikss_ka"] * np.sqrt(3) * 400
         print(f"   {z:4s} {sk:7.0f} {t:8.0f}  ({100 * (sk / t - 1):+.0f} %)")
+    if os.environ.get("SC_ALL") == "1":                                                    # S36 sec 38: every bus (P11 plant SCR), off by default
+        print("SC_ALL bus ikss_kA Ssc_MVA"); [print(f"SC_ALL {n} {net.res_bus_sc.at[i, 'ikss_ka']:.3f} {net.res_bus_sc.at[i, 'ikss_ka'] * np.sqrt(3) * net.bus.at[i, 'vn_kv']:.0f}") for i, n in zip(net.bus.index, net.bus.name)]
 
 
 if a.quick:

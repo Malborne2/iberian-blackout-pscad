@@ -1,0 +1,73 @@
+corridor lengths (OSM border-line mean km -> hub-to-hub 1.2 x centroid km):
+    ARA-CAT   x3->3:    92 ->   200
+    ARA-MAD   x3->3:   183 ->   338
+    ARA-N     x3->3:    59 ->   316
+    ARA-VAL   x1->1:    77 ->   276
+    BAD-CAC   x3->3:   155 ->   163
+    BAD-PT-S  x1->1:    81 ->   250
+    BAD-WAN   x3->3:   105 ->   249
+    CAC-CYL   x1->1:   178 ->   232
+    CAC-MAD   x6->6:   193 ->   309
+    CAC-PT-N  x1->1:    25 ->   276
+    CAC-SCE   x3->3:   150 ->   291
+    CAT-FR    x1->1:    92 ->   288
+    CYL-MAD   x4->4:   169 ->   224
+    CYL-N     x3->3:   136 ->   271
+    CYL-NW    x5->5:   143 ->   231
+    CYL-PT-N  x1->1:     5 ->   305
+     FR-N     x3->3:    13 ->   473
+    GRA-SCE   x1->1:    67 ->   168
+    GRA-SE    x1->1:    59 ->   281
+    GRA-WAN   x2->2:    80 ->   187
+    MAD-VAL   x4->4:   116 ->   273
+      N-NW    x4->4:   116 ->   330
+     NW-PT-N  x3->3:    61 ->   283
+   PT-S-WAN   x1->1:    58 ->   406
+    SCE-WAN   x4->4:   175 ->   251
+     SE-VAL   x4->4:    63 ->   201
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandapower\build_branch.py:1591: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  power_station_unit = trafo_df.power_station_unit.fillna(False).values.astype(bool)
+C:\Users\Ibrahim\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandapower\build_branch.py:1591: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  power_station_unit = trafo_df.power_station_unit.fillna(False).values.astype(bool)
+
+short-circuit (MVA, IEC 60909 max): zone  model  Table 4-26
+   MAD    20028    10555  (+90 %)
+   VAL    12292    11167  (+10 %)
+   N      17392    10158  (+71 %)
+   CAT    18832     9967  (+89 %)
+   NW     21439     9665  (+122 %)
+   WAN     9163    12271  (-25 %)
+   BAD     6153     8386  (-27 %)
+SC_ALL bus ikss_kA Ssc_MVA
+SC_ALL GRA 14.661 10157
+SC_ALL WAN 20.546 14235
+SC_ALL BAD 17.510 12132
+SC_ALL CAC 27.351 18949
+SC_ALL SCE 15.762 10920
+SC_ALL MAD 28.908 20028
+SC_ALL CYL 38.414 26614
+SC_ALL NW 30.944 21439
+SC_ALL N 25.103 17392
+SC_ALL ARA 30.135 20878
+SC_ALL CAT 27.182 18832
+SC_ALL VAL 17.743 12292
+SC_ALL SE 11.254 7797
+SC_ALL PS-CYL 25.025 17338
+SC_ALL PS-ARA 24.718 17125
+SC_ALL PS-PT 32.310 22385
+SC_ALL PT-N 33.674 23330
+SC_ALL PT-S 13.134 9099
+SC_ALL FR 29.265 20275
+SC_ALL MA-B 19.670 13628
+SC_ALL MA 31.024 21494
+SC_ALL BAD-TS 8.881 6153
+SC_ALL WAN-TS 13.225 9163
+SC_ALL G1 Almaraz II term 16.628 11520
+SC_ALL G2 Cat nuclear A term 17.891 12395
+SC_ALL G3 Cat nuclear B term 26.836 18592
+SC_ALL G4 N thermal term 22.777 15780
+SC_ALL G5 N hydro term 19.151 13268
+SC_ALL G6 SW CCGT term 11.628 8056
+SC_ALL G7 E CCGT term 12.927 8956
+SC_ALL G8 PT conventional term 23.856 16528
+SC_ALL Morocco term 48.669 33719
