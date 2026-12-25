@@ -79,7 +79,7 @@ if not NREL:
 for k_ in range(1, a.nplants):                                               # gate B step 1: identical plants on the same PCC (labels join them), 300 units apart
     Pk = copy.deepcopy(P); Pk.set("id", str(rid())); Pk.set("y", str(1800 + 300 * k_)); sch.append(Pk)
     if NREL: nlab(1890, 1800 + 300 * k_, "PCC")
-    else: nlab(1854, 1764 + 300 * k_, "PCC"); nlab(1854, 1800 + 300 * k_, "RAILP"); nlab(1854, 1836 + 300 * k_, "RAILN"); dlab(1746, 1764 + 300 * k_, "PREF"); dlab(1746, 1800 + 300 * k_, "FRC"); dlab(1746, 1836 + 300 * k_, "TRIPX")
+    else: nlab(1854, 1764 + 300 * k_, "PCC"); nlab(1854, 1800 + 300 * k_, "RAILP"); nlab(1854, 1836 + 300 * k_, "RAILN"); dlab(1746, 1764 + 300 * k_, "PREF"); dlab(1746, 1800 + 300 * k_, "FRC"); dlab(1746, 1836 + 300 * k_, f"TRIPX{k_}")
 S = S * a.nplants                                                              # grid and load sized on the total rating
 # ---- grid: source3 behind Z (SCR at the plant rating), breaker, local load
 Zb = VLL**2 / S; Z = Zb / a.scr; phi = math.degrees(math.atan(a.xr))
