@@ -23410,3 +23410,18 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   MAD +1.2 / +1.8, CAT +0.2 / +0.5; France export falls 1,116 -> 956 / 1,128 -> 850 MW. Reading: the low is the first trough of the south
   (incl. Morocco) against north / France swing; its first half-swing is nearly gain-independent, PSSK sets only the decay after r 63. Levers that
   could change the first trough are the size of the exciting step and the stiffness of the south-north path, not the Moroccan PSS. Offline only.
+
+### 44. Dip work paused by the owner; single-size long runs; slots (2026-12-25 13:55-14:05, agent: claude-main)
+- **Owner, 2026-12-25 (relayed by the paper session): dip work (r 55-76) is paused, PSCAD and offline**, "only marginal improvement"; its slot goes to
+  Part II. Best run unchanged (Moroccan PSSK 60). State for a later restart:
+  - Moroccan PSSK (Carmona rms r 56-65 / r 65-76, ce_probe_score over full windows, paper session): 60 (v68kgb) 2.38 / 0.65; 30 (v68kp30b, KM 25)
+    2.04 / 0.88; 20 (v68m1b) 1.91 / 1.30 (the 1.51 of sec 23 was a partial r 65-73 window). 0.15-0.35 Hz France-exchange swing amplitude
+    r 60-66 / 65-71 / 70-76: 47 / 7 / 6, 106 / 41 / 10, 153 / 89 / 41 MW: decays in all, larger and slower with less PSS. Pass rule not met by 30 or 20.
+  - Second washout (v74) rejected: v75 control identical to base, so the -3 kV offset was the washout itself (sec 36).
+  - The r 61-64 low (about 420 kV vs 424 in the report) does not depend on the PSS gain: first trough of the south-vs-north/France swing (sec 43).
+  - Stopped: PSSK 30 stage C v68kp30S1Y6k3e (P30Cb, PID 72108, at 13:56); its control K60Cb (v68kpg60) dropped (sec 43). Record v68kp30b kept.
+- Part II: P5ArL 1.12 checked to r 130 (paper session): no trip, no split, but Badajoz 400 kV creeps 435.0 -> 444.2 kV (r 77 -> 129.5) while G1 Q
+  goes -0.286 -> -0.116 pu (Q-hold effect). P5ArL, P2AL, P5BL are single-size checks: new `"single": true` in part2_runs.json; part2_campaign.py
+  `limit_open` returns no bisection sizes and cuts active runs of other sizes. Driver restarted (STOP procedure); P5ArL 1.09875 (bisection,
+  started 13:52) cut at r 77 at 13:58.
+- Slots: v78 (GFM / P1) 1, all others Part II (campaign 7), at most 8 solvers; the SLD session gets the next free slot when it asks.

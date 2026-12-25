@@ -196,7 +196,7 @@ class Campaign:
         return sorted({min(round(hi * f / 50) * 50 if hi > 100 else round(hi * f, 4), q["max"]) for f in q["factors"]})
     def limit_open(s, q):
         """Next sizes that narrow the limit: [first choice, then spares used only to fill a slot that would idle]."""
-        if q.get("baseline"): return []
+        if q.get("baseline") or q.get("single"): return []          # S36 sec 44: "single" = the listed sizes only, no bisection
         lo, hi, _ = s.bracket(q); tol = q["tol"]
         if hi is None:
             top = max(s.result(q["id"]), default=0)
@@ -295,6 +295,10 @@ class Campaign:
                     s.m.stop(r); r["state"] = "retry" if r["tries"] < MAX_TRIES else "failed"; s.event(f"{r['sid']} size {r['size']:g} gave no output for 90 min: slot freed, {r['state']}", True); continue
                 if r.get("moved") and now - r["moved"] > 2400 and not r.get("stopped"):
                     r["moved"] = now; s.event(f"{r['sid']} size {r['size']:g} stands still at r {r.get('r')}: stopped, tried again"); s.m.stop(r)
+        for q in cfg["searches"]:                                # S36 sec 44: a "single" search runs only its listed sizes; others are cut
+            for r in s.runs(q["id"]):
+                if q.get("single") and r["state"] == "active" and not r.get("cut") and r["size"] not in q["sizes"]:
+                    r["cut"] = True; s.event(f"{r['sid']} size {r['size']:g} stopped at r {r.get('r', 76):.0f}: single-size search"); s.m.stop(r)
         for q in cfg["searches"]:                                # stop runs whose answer another run has given in the meantime
             for r in s.runs(q["id"]):
                 if r["state"] == "active" and not r.get("stopped") and not r.get("cut") and not q.get("baseline") and r.get("r", 0) < 97 and s.settled(q, r["size"]):

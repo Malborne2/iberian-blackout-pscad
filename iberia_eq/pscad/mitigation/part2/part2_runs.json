@@ -7,7 +7,7 @@
   "line": "v68gw4S1Y6k3e"
  },
  "prefix": "v68lim",
- "slots": 6,
+ "slots": 7,
  "machine_slots": 8,
  "t_end": 112.0,
  "records_cap_gb": 4.0,
@@ -74,8 +74,9 @@
     "vmin": "{s}",
     "pat": "patch_holdreset.py:--sb=646.67"
    },
-   "note": "patch_holdreset.py: no hold-in for 4a in the first 50 ms after the r 76 restart; below ~1.083 pu the snapshot cannot answer",
-   "t_end": 142
+   "note": "patch_holdreset.py: no hold-in for 4a in the first 50 ms after the r 76 restart; below ~1.083 pu the snapshot cannot answer; single size, no bisection (paper session 2026-12-25)",
+   "t_end": 142,
+   "single": true
   },
   {
    "id": "P5ArK",
@@ -190,8 +191,9 @@
    "keys": {
     "pat": "patch_auto_shunt.py:--mvar={s}"
    },
-   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31)",
-   "t_end": 142
+   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31); single size, no bisection (paper session 2026-12-25)",
+   "t_end": 142,
+   "single": true
   },
   {
    "id": "P5BL",
@@ -207,7 +209,9 @@
    "keys": {
     "vmin": "{s}"
    },
-   "t_end": 142
+   "t_end": 142,
+   "single": true,
+   "note": "single size, no bisection (paper session 2026-12-25)"
   },
   {
    "id": "P2Bw6",
