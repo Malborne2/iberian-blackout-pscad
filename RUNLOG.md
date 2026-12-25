@@ -23600,3 +23600,11 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   55.05 s simulated in 11807 s wall", outputs and v78gkb1.snp copied); recover_stage.py did nothing. It was silent from t 44.78 to the end (stuck
   in the loop, cause not found; it resumed when the solver ended). K78g2 exit 0 at 19:21; G78g2 (v78g B2) started 19:21. The jobs_s36v78g3.recover
   file is not used.
+
+### 59. Switched reactors with delay: P2Bd1K 4000 prevents; size search opened (2026-12-25 19:40, agent: claude-main)
+- P2Bd1K 4000 (paper session check): Granada out, three trips (4a, 4b, 5b1, last r 77.48), then flat to r 100 (Carmona 418.5 kV, Badajoz 432.9 kV,
+  f 49.96 Hz, lowest zone 392.7 kV PT_N at r 78, no hunting); against D0K only the delay thresholds, DR and DSW differ. First reactor case with a
+  clean prevention: search opened below 4000 (2000 next, bisect, tol 250 Mvar).
+- Correction (paper session) to sec 57: P2Bd0K does not reproduce P2BK 4000; P2BK is proportional (share follows the voltage above v1), P2Bd a
+  latched full step per zone. P2Bd0K is a measure of its own (switched, no delay); its check is the same zone steps as P2Bd1K, 1 s earlier, same
+  end state. Table names: "proportional reactors" (P2AK, P2BK, P2AKL, P2BL), "switched reactors with delay" (P2Bd0K / 1K / 2K).

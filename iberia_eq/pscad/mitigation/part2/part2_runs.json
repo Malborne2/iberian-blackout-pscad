@@ -141,7 +141,7 @@
   },
   {
    "id": "P2AK",
-   "what": "automatic reactors, all zones, Q-hold frozen from r 76",
+   "what": "proportional reactors: automatic reactors, all zones, Q-hold frozen from r 76",
    "unit": "Mvar",
    "base": "A",
    "sizes": [
@@ -160,7 +160,7 @@
   },
   {
    "id": "P2BK",
-   "what": "automatic reactors, all zones, Q-hold frozen from r 76; 2000 and the gentler 8000 (width 8) only if 4000 does not settle it",
+   "what": "proportional reactors: automatic reactors, all zones, Q-hold frozen from r 76; 2000 and the gentler 8000 (width 8) only if 4000 does not settle it",
    "unit": "Mvar",
    "base": "B",
    "sizes": [
@@ -555,7 +555,7 @@
   },
   {
    "id": "P2BL",
-   "what": "automatic reactors, all zones, LONG run to r 130, Q-hold frozen (P2BK 4000 unsettled without a split)",
+   "what": "proportional reactors: automatic reactors, all zones, LONG run to r 130, Q-hold frozen (P2BK 4000 unsettled without a split)",
    "unit": "Mvar",
    "base": "B",
    "sizes": [
@@ -575,7 +575,7 @@
   {
    "id": "P2AKL",
    "long_of": "P2AK",
-   "what": "automatic reactors, all zones, LONG run to r 130, Q-hold frozen (P2AK 3000 / 4500 unsettled without a split)",
+   "what": "proportional reactors: automatic reactors, all zones, LONG run to r 130, Q-hold frozen (P2AK 3000 / 4500 unsettled without a split)",
    "unit": "Mvar",
    "base": "A",
    "sizes": [
@@ -593,24 +593,25 @@
   },
   {
    "id": "P2Bd1K",
-   "what": "automatic reactors, 1 s delay, base D (Granada kept tripped), Q-hold frozen",
+   "what": "switched reactors with 1 s delay, base D (Granada kept tripped), Q-hold frozen",
    "unit": "Mvar",
    "base": "D",
    "sizes": [
-    4000
+    4000,
+    2000
    ],
-   "tol": 400,
+   "tol": 250,
    "max": 8000,
    "ready": true,
-   "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
    },
-   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split"
+   "note": "4000 prevents (paper 2026-12-25: 3 trips, flat to r 100); size search below 4000: 2000 next, bisect to ~250 Mvar",
+   "zero": 0.0
   },
   {
    "id": "P2Bd2K",
-   "what": "automatic reactors, 2 s delay, base D (Granada kept tripped), Q-hold frozen",
+   "what": "switched reactors with 2 s delay, base D (Granada kept tripped), Q-hold frozen",
    "unit": "Mvar",
    "base": "D",
    "sizes": [
@@ -627,7 +628,7 @@
   },
   {
    "id": "P2Bd0K",
-   "what": "automatic reactors on the delay blocks, no delay (check: should equal P2BK 4000), base D, Q-hold frozen",
+   "what": "switched reactors, no delay (a measure of its own), base D, Q-hold frozen",
    "unit": "Mvar",
    "base": "D",
    "sizes": [
@@ -640,7 +641,7 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0,--pre=v76kgb"
    },
-   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split"
+   "note": "paper 2026-12-25 correction: not a check against P2BK (proportional); check = the same zone steps as P2Bd1K, 1 s earlier, same end state"
   },
   {
    "id": "P5B",
