@@ -319,6 +319,16 @@ class Campaign:
             for r in s.runs(q["id"]):
                 if r["state"] == "active" and not r.get("stopped") and not r.get("cut") and not q.get("baseline") and r.get("r", 0) < 97 and s.settled(q, r["size"]):
                     r["cut"] = True; s.event(f"{r['sid']} size {r['size']:g} stopped at r {r.get('r', 76):.0f}: another size already answers it"); s.m.stop(r)
+        if now - s.S.get("supcheck", 0) >= 300:                  # S36 sec 58: a run_v2.py supervisor that stopped logging while its solver writes on
+            s.S["supcheck"] = now
+            try:
+                for ln in ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | % { \"$($_.ProcessId)`t$($_.CommandLine)\" }").splitlines():
+                    pid, _, cl = ln.partition("\t"); m_ = re.search(r"run_v2\.py\s+(\S+)\s+--work\s+(\S+)", cl)
+                    if not m_: continue
+                    rl, o1 = os.path.join(s.m.runs, m_.group(1), "run.log"), os.path.join(m_.group(2), "v2.gf81_x86", "v2_01.out")
+                    if os.path.exists(rl) and os.path.exists(o1) and now - os.path.getmtime(rl) > 300 and now - os.path.getmtime(o1) < 120:
+                        s.event(f"supervisor of {m_.group(1)} (PID {pid}) silent for {(now - os.path.getmtime(rl)) / 60:.0f} min while its solver writes: recover_stage.py at its end", True, key="sup" + m_.group(1))
+            except Exception as e_: s.event(f"supervisor check failed: {e_!r}", key="supchk")
         if now - s.S.get("dcheck", 0) >= 300:
             s.S["dcheck"] = now; gone = s.m.daemons(); s.S["gone"] = s.S.get("gone", 0) + 1 if gone else 0
             if s.S["gone"] == 2: s.m.start_daemons(); s.event(f"restarted: {', '.join(gone)}", True)

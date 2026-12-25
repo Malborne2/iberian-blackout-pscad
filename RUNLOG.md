@@ -23581,3 +23581,18 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   interchangeable controls; D0K is the stage-C control of v78g / v78p (best_chain v78 control c = v68limD0K_0).
 - New searches (frozen, single, 4000 Mvar, after P2AKL): P2Bd1K (1 s), P2Bd2K (2 s), P2Bd0K (no delay; check of the delay blocks, should equal
   P2BK 4000). Larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split.
+
+### 58. Hung run_v2 supervisor (v78gkb1); P5BK closed, long run P5BKL (2026-12-25 18:20-18:30, agent: claude-main)
+- Paper session: the run_v2.py supervisor of v78gkb1 (PID 83668) is silent since 18:04 (run.log at t 44.78; 0 ms CPU in two windows) while the
+  solver (v2.exe 21716) writes on (t 49.42 at 18:21). No child process; the 10 s loop only reads the .out tails and writes the log to files
+  (stdout is a file, not a pipe), so no blocking call was found by reading the code; a stack dump needs py-spy (not installed). Solver and PSCAD
+  (62648) left running.
+- New `recover_stage.py` (running in the background for v78gkb1): waits for the solver to exit, gives the supervisor 3 min to log again; if it
+  stays silent, checks v78gkb1.snp (non-empty, stable 30 s) and the output end (>= 67.04), copies v2_*.out / v2.infx / *.snp to
+  v2_runs/v78gkb1 (run.log with SnapAbs 67 already there), stops 83668 and 62648 by PID after checking their command lines, appends a note to
+  run.log and queues jobs_s36v78g3 (G78g3 B2 -> C78g3 C; K78g2 will end failed, so G78g2 / C78g2 are skipped).
+- Driver: every 5 min a run_v2.py supervisor whose run.log is older than 5 min while its v2_01.out grew in the last 2 min is a WAKE event.
+  First event 18:24: "supervisor of v78gkb1 (PID 83668) silent for 20 min".
+- P5BK (frozen, base B): 1.12203 collapses (split r 95.45); the split moves later with the threshold (r 82.7, 85.2, 93.5, 95.4), so 1.125
+  "prevented" to r 100 is not proven. Closed at 1.12203-1.125 (single); 1.12352 cut at r 76 (18:21); long run P5BKL (1.125, base B, frozen,
+  t_end 142) right after P5BK.
