@@ -23196,3 +23196,13 @@ one r 76 snapshot for every delay and size.
 - **sec 33 cont. (01:10):** SLD stopped (no runs), so the second dip slot holds the control chain v75 again (jobs_s36v75b: A75 / B75 / K75 / G75; same
   build as v74 without the second washout) to separate the washout effect from rebuild drift in G74. Campaign slots 6 -> 5 while chain v76 runs
   (the driver does not count v76, queued outside it): 5 campaign + v76 + v74 + v75 = 8 solvers. Back to 6 when v76 ends.
+
+## Session P1 (continued) — 2026-12-25 — agent: claude-paper
+
+### 2. P11 grid-forming plants: design and phasor check (2026-12-25, agent: claude-paper)
+
+- Owner: design a proper grid-forming model with current limit and fault ride-through (1.1 or 1.2 pu) and test it alone first.
+- `iberia_eq/pscad/mitigation/gfm/GFM_DESIGN.md`: control, stand-alone tests with pass limits (gate A), then two plants / network (gate B). Sources: SOURCES sec 24.
+- `python -X utf8 iberia_eq/pscad/mitigation/gfm/gfm_bench_rms.py`: 54 of 54 cases stable at Imax 1.1 and 1.2; without the power cap 46 of 54 (falling frequency
+  ends at the current limit). Phasor model only; no PSCAD run was made.
+- Noted: `RES_Plant` limits only the active-current reference (stage3/build_resplant.py, `hardlimit` on IDREF); no total-current limit.

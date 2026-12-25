@@ -891,3 +891,12 @@ these plants.
 - Not given: the slack or the pick-up of the lost MW, and the machine reactive limits.
 - Model use: `iberia_eq/rouco_margin.py`. The absorption limits Qmin = -0.3 / -0.5 Sn are [inf] typical synchronous-machine capability.
   No unit capability data are public ([FR] p. 211-212: the panel got data for two southern plants only, no numbers).
+
+## 24. Grid-forming requirements used for the P11 plant (2026-12-25, agent: claude-paper; mitigation/gfm/GFM_DESIGN.md)
+- ENTSO-E, *Grid forming capability of power park modules*, final, 3 Oct 2025 (TG_GFC_Version_2.pdf, public). Pp. 20-21, Tables 2-3: effective impedance at
+  most 0.27 pu (low-voltage), 0.35 pu (medium-voltage), 0.45 pu (high-voltage unit terminals), 0.50 pu (plant, high and extra-high voltage). Pp. 23-24: 90 % of the
+  current change within 10 ms (positive-sequence reactive current 30 ms), phase jump at least 50 % of the expected active current within 10 ms, settling 60 ms,
+  damping at least 5 %; no active power above the operating point required without storage. Pp. 30-31: total current scaled in proportion, no active or reactive
+  priority, up to 40 ms of clipping. Non-binding guidance.
+- NERC, *Grid Forming Functional Specifications for BPS-Connected Battery Energy Storage Systems*, Sept 2023, pp. 4-8: loss of the last synchronous machine as
+  the test of grid forming.
