@@ -7,7 +7,7 @@
   "line": "v68gw4S1Y6k3e"
  },
  "prefix": "v68lim",
- "slots": 4,
+ "slots": 0,
  "machine_slots": 8,
  "t_end": 112.0,
  "records_cap_gb": 4.0,
@@ -195,15 +195,33 @@
    "base": "B",
    "tol": 400,
    "max": 8000,
-   "ready": true,
+   "ready": false,
    "keys": {
     "pat": "patch_auto_shunt.py:--mvar={s},--south"
    },
-   "note": "south zones WAN CAR SE GRA BAD CAC SCE PT_S only; one size (owner 2026-12-25: every measure tried once); P2BK has no limit, so rel gave no size",
+   "note": "south zones WAN CAR SE GRA BAD CAC SCE PT_S only; one size (owner 2026-12-25: every measure tried once); P2BK has no limit, so rel gave no size; INVALID: control oscillation (paper 2026-12-25): a 20-22 Hz voltage oscillation grows after r 78 (PT_S 1.5 -> 21 kV, CAR 20.8 kV); --south puts 4000 Mvar on 8 buses with the 4 kV width, about 3 x the gain per bus of P2BK; not a result for \"south only\"",
    "sizes": [
     4000
    ],
-   "single": true
+   "single": true,
+   "invalid": true
+  },
+  {
+   "id": "P2sBd1K",
+   "what": "switched reactors with 1 s delay, south only (WAN CAR SE GRA BAD CAC SCE PT_S), base D, Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 250,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb,--south"
+   },
+   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV)"
   },
   {
    "id": "P6aBd1",
@@ -216,7 +234,7 @@
    "keys": {
     "pat": "patch_hvdc_q.py:--mvar={s},--delay=1"
    },
-   "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation; one size (owner 2026-12-25); P6aB has no limit, so rel gave no size; NOT buildable on a snapshot: patch_hvdc_q --delay needs new storage -> cold chain (2026-12-25 23:00)",
+   "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation; one size (owner 2026-12-25); P6aB has no limit, so rel gave no size; NOT buildable on a snapshot: patch_hvdc_q --delay needs new storage -> cold chain (2026-12-25 23:00); kept parked (paper 2026-12-25): optional run at the end",
    "sizes": [
     2400
    ],
@@ -377,11 +395,12 @@
    ],
    "tol": 150,
    "max": 4000,
-   "ready": true,
+   "ready": false,
    "keys": {
     "pat": "patch_hvdc_q.py:--mvar={s}"
    },
-   "note": "patch_hvdc_q.py: VSC reactive absorption at the CAT zone bus, from its pre-r 76 max + 2 kV (snapshot-safe, RUNLOG S36 sec 32)"
+   "note": "patch_hvdc_q.py: VSC reactive absorption at the CAT zone bus, from its pre-r 76 max + 2 kV (snapshot-safe, RUNLOG S36 sec 32); INVALID: control never started (paper 2026-12-25): start level 414.2 kV at CAT never reached before the split (CAT 411.1 at r 76.5, max ~413.0); 600 and 4000 give identical voltages to r 80; also ran with the slow reactive control active",
+   "invalid": true
   },
   {
    "id": "P6aA",
