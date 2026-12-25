@@ -159,7 +159,7 @@ button{font:12px system-ui;border:1px solid var(--bar);background:var(--card);co
 .mc h3 i,.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}.mr{display:grid;grid-template-columns:42px 1fr auto;gap:2px 8px;align-items:center;padding:3px 0;border-top:1px solid var(--bar);font-size:13px}
 .mr code{font:600 12px Consolas,monospace;color:var(--mut)}.mr small{grid-column:2/-1;color:var(--mut);font-size:12px;line-height:1.3}
 .pp{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--mut)}.pp i{width:7px;height:7px;border-radius:50%;border:1px solid var(--mut)}.pp i.d{background:var(--fg);border-color:var(--fg)}.pp i.r{border-color:var(--run);background:var(--run)}
-.pp span{margin-left:4px}.nx{font-size:13px;margin-top:8px}.nx b{color:var(--mut);font-weight:600}
+.pp span{margin-left:4px}.inv{font-style:normal;font-size:11px;font-weight:600;color:var(--bad);border:1px solid var(--bad);border-radius:4px;padding:0 4px;margin-right:5px;white-space:nowrap}.nx{font-size:13px;margin-top:8px}.nx b{color:var(--mut);font-weight:600}
 </style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
 const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
@@ -171,9 +171,9 @@ function meas(M){const e=document.getElementById('meas');if(!M||!M.measures){e.i
  const pips=m=>{const n=Math.max(m.need,m.done+(m.running||0));return `<span class="pp" title="${m.done} tests done, ${m.running||0} running, ${n} planned">`+Array.from({length:n},(_,i)=>`<i class="${i<m.done?'d':i<m.done+(m.running||0)?'r':''}"></i>`).join('')+`<span>${m.done}/${n}</span></span>`};
  e.innerHTML=`<div class="top"><b>Prevention measures: ${tried} of ${A.length} tried</b><span class="meta">analysed ${esc(M.updated)}</span></div>`+
  `<div class="ms">${MS.map(([k,l,c])=>by(k).map(m=>`<i style="background:${c}" title="${esc(m.name)}: ${l}"></i>`).join('')).join('')}</div>`+
- `<div class="mg">${MS.filter(([k])=>by(k).length).map(([k,l,c])=>`<div class="mc"><h3><i style="background:${c}"></i>${l} (${by(k).length})</h3>${by(k).map(m=>`<div class="mr"><code>${esc(m.code)}</code><span>${esc(m.name)}</span>${pips(m)}${m.note?`<small>${esc(m.note)}</small>`:''}</div>`).join('')}</div>`).join('')}</div>`+
+ `<div class="mg">${MS.filter(([k])=>by(k).length).map(([k,l,c])=>`<div class="mc"><h3><i style="background:${c}"></i>${l} (${by(k).length})</h3>${by(k).map(m=>`<div class="mr"><code>${esc(m.code)}</code><span>${esc(m.name)}</span>${pips(m)}${m.note||m.invalid?`<small>${m.invalid?`<em class="inv" title="Not counted, must be repeated">${m.invalid} invalid</em>`:''}${esc(m.note)}</small>`:''}</div>`).join('')}</div>`).join('')}</div>`+
  `<div class="nx"><b>Now</b> ${esc(M.now)}</div><div class="nx" style="margin-top:2px"><b>Next</b> ${esc(M.next)}</div>`+
- `<div class="meta" style="margin-top:6px"><span>Dots = tests: filled done, blue running, empty still planned</span></div>`}
+ `<div class="meta" style="margin-top:6px"><span>Dots = tests: filled done, blue running, empty still planned. Red label = invalid tests, not counted and repeated</span></div>`}
 const FIN=['done','failed','stopped'];
 async function post(u){try{await fetch(u,{method:'POST'})}catch(e){}tick()}
 const lvl=(v)=>v>=90?'var(--bad)':v>=75?'var(--warn)':'var(--ok)';
