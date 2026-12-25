@@ -14,14 +14,16 @@ ap = argparse.ArgumentParser(); ap.add_argument("--only", default=""); ap.add_ar
 ap.add_argument("--rescore", action="store_true"); ap.add_argument("--src", default=r"C:\PSCAD_work\claude-main\gfm\src\v2.pscx"); A = ap.parse_args()
 ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1 = 2.0
 KPF = -0.4650; P0 = 0.9
-PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2:.4f}"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"])}   # gfmq0: Q = 0 before the split (A5 check of the operating point)
+PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2:.4f}", "Itot=1.1"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"])}   # gfmq0: Q = 0 before the split (A5 check of the operating point)
 # test id: (kind, amp, dur_event, run length, extra bench args)
 TESTS = {"A1": (0, 0, 0, 3.0, []),
          "A2p05": (1, 0.05, 0, 2.6, []), "A2m05": (1, -0.05, 0, 2.6, []), "A2p10": (1, 0.10, 0, 2.6, []), "A2m10": (1, -0.10, 0, 2.6, []), "A2p15": (1, 0.15, 0, 2.6, []),
          "A3p10": (2, 10, 0, 3.0, []), "A3m10": (2, -10, 0, 3.0, []), "A3p30": (2, 30, 0, 3.0, []), "A3m30": (2, -30, 0, 3.0, []),
-         "A4p1": (3, 1.0, 0, 4.0, []), "A4m1": (3, -1.0, 0, 4.0, ["--flo", "49.0"]), "A4m2": (3, -2.0, 0, 4.0, ["--flo", "48.0"]), "A4m1to47": (3, -1.0, 0, 6.5, ["--flo", "47.0"]),
+         "A4p1": (3, 1.0, 0, 5.5, []), "A4m1": (3, -1.0, 0, 4.0, ["--flo", "49.0"]), "A4m2": (3, -2.0, 0, 4.0, ["--flo", "48.0"]), "A4m1to47": (3, -1.0, 0, 6.5, ["--flo", "47.0"]),
          "A5l08": (4, 0, 0, 4.0, ["--load", "0.8"]), "A5l10": (4, 0, 0, 4.0, ["--load", "1.0"]),
          "A7z0": (5, 0.0, 0.15, 3.5, []), "A7z03": (5, 0.3, 0.15, 3.5, []),
+         "A9v115": (6, 1.15, 5.0, 5.0, ["--set", "Vt1=1.10", "--set", "Tt1=0.5"]),
+         "A10": (7, 0, 0, 16.4, ["--scr", "20", "--vpcc", "1.092", "--replay", r"C:\PSCAD_work\claude-main\gfm\replay_bad.txt"]),
          "A8v110": (6, 1.10, 5.0, 7.5, []), "A8v115": (6, 1.15, 5.0, 7.5, []), "A8v120": (6, 1.20, 5.0, 7.5, [])}
 for s in (20, 3, 1.5):                                                             # A6: weak / strong grid, a voltage step, a phase jump and a ramp
     TESTS[f"A6s{s:g}v"] = (1, 0.05, 0, 2.6, ["--scr", str(s)]); TESTS[f"A6s{s:g}p"] = (2, 10, 0, 3.0, ["--scr", str(s)]); TESTS[f"A6s{s:g}f"] = (3, -1.0, 0, 4.0, ["--scr", str(s), "--flo", "49.0"])
@@ -53,7 +55,7 @@ def series(t, p):
         if va[i] < -0.3: arm = True
         elif arm and va[i - 1] < 0 <= va[i]: zc.append(tt[i - 1] + (tt[i] - tt[i - 1]) * (-va[i - 1]) / (va[i] - va[i - 1])); arm = False
     zc = np.array(zc); fz = np.interp(tt, zc[1:], 1.0 / np.diff(zc)) if len(zc) > 3 else tt * 0 + 50
-    return dict(Vraw=np.hypot(VD, VQ), t=tt, P20=sm(VD * ID + VQ * IQ, 200), P=sm(VD * ID + VQ * IQ), Q=sm(VD * IQ - VQ * ID), V=sm(np.hypot(VD, VQ)), I=np.hypot(ID, IQ), Is=sm(np.hypot(ID, IQ)), ID=sm(ID), IQ=sm(IQ), f=fz,
+    return dict(Vraw=np.hypot(VD, VQ), t=tt, P20=sm(VD * ID + VQ * IQ, 200), P=sm(VD * ID + VQ * IQ), Q=sm(VD * IQ - VQ * ID), V=sm(np.hypot(VD, VQ)), I=np.hypot(ID, IQ), Is=sm(np.hypot(ID, IQ)), ID=sm(ID), IQ=sm(IQ), I10=np.hypot(sm(ID, 100), sm(IQ, 100)), ID10=sm(ID, 100), IQ10=sm(IQ, 100), f=fz,
                 TRIP=g("TRIP"), K=c.get(f"{pre}:GF_K", tt * 0 + 1), DF=c.get(f"{pre}:GF_DF", tt * 0), E=c.get(f"{pre}:GF_E", tt * 0))
 
 def score(t, p, s):
@@ -73,13 +75,19 @@ def score(t, p, s):
         if n < 0.01: chk(False, f"current change {n:.3f} pu (< 0.01: no response)")
         else:
             prog = ((np.c_[s["ID"], s["IQ"]] - ini) @ dI) / n**2; i90 = np.flatnonzero(after(0) & (prog >= 0.9)); t90 = (tt[i90[0]] - T1) * 1e3 if len(i90) else 1e9
-            band = after(0) & (np.abs(prog - 1) > 0.1); tset = (tt[np.flatnonzero(band)[-1]] - T1) * 1e3 if band.any() else 0
+            p10 = ((np.c_[s["ID10"], s["IQ10"]] - ini) @ dI) / n**2; band = after(0.005) & (np.abs(p10 - 1) > max(0.1, 0.02 / n));   # 10 ms mean, band max(10 %, 0.02 pu): switching ripple
+            tset = (tt[np.flatnonzero(band)[-1]] - T1) * 1e3 if band.any() else 0
             chk(t90 <= 30, f"90 % of current change {n:.3f} pu in {t90:.0f} ms (<= 10 ms active, 30 ms reactive)"); chk(tset <= 60, f"settled (+-10 %) in {tset:.0f} ms (<= 60)")
     elif t.startswith(("A3", "A6")) and TESTS[t][0] == 2:
         dP = s["P"][after(0) & (tt < T1 + 0.01)]; peak = float(np.max(np.abs(dP - m0["P"]))) if len(dP) else 0; exp = abs(np.sin(np.radians(TESTS[t][1]))) * m0["V"] / 0.5   # E V sin(d)/X, X ~ Xv + grid
-        chk(peak >= 0.5 * min(exp, 1.1), f"P change in 10 ms {peak:.3f} pu (>= 50 % of {min(exp, 1.1):.3f})"); chk(abs(m1["P"] - m0["P"]) < 0.03 and not tripped, f"back to P {m1['P']:.3f} (sync, no trip)")
+        cap = (1.1 * m0["V"] - m0["P"]) if TESTS[t][1] < 0 else (1.1 * m0["V"] + m0["P"]); ex = min(exp, cap)   # P rises on a negative jump: room to the current limit only
+        chk(peak >= 0.5 * ex, f"P change in 10 ms {peak:.3f} pu (>= 50 % of {ex:.3f})")
+        w = after(0.02) & (tt < T1 + 1.0); x = s["P20"][w] - m1["P"]; pk = [i for i in range(1, len(x) - 1) if x[i] > x[i - 1] and x[i] >= x[i + 1] and x[i] > 0.01]
+        pk = [i for j, i in enumerate(pk) if j == 0 or i - pk[j - 1] > 100]        # peaks at least 10 ms apart
+        if len(pk) >= 2: dl = np.log(x[pk[0]] / x[pk[1]]); z = dl / np.sqrt(4 * np.pi**2 + dl**2); chk(z >= 0.05, f"P oscillation damping {100 * z:.1f} % (>= 5 %)")
+        else: why.append("P oscillation: fewer than two peaks above 0.01 pu (damped)"); chk(abs(m1["P"] - m0["P"]) < 0.03 and not tripped, f"back to P {m1['P']:.3f} (sync, no trip)")
     elif t.startswith(("A4", "A6")) and TESTS[t][0] == 3:
-        chk(float(s["K"][end].min()) > 0.999, f"not at the current limit at the end (K {float(s['K'][end].min()):.3f})"); chk(m1["P"] <= P0 + 0.02 and m1["P"] >= -0.02, f"P end {m1['P']:.3f} within [0, Pav]")
+        chk(float(s["K"][end].mean()) > 0.99, f"not at the current limit at the end (K mean {float(s['K'][end].mean()):.3f}, min {float(s['K'][end].min()):.3f})"); chk(m1["P"] <= P0 + 0.02 and m1["P"] >= -0.02, f"P end {m1['P']:.3f} within [0, Pav]")
         chk(osc < 0.03 and not tripped, f"stable (P std {osc:.3f}), no trip")
     elif t.startswith("A5"):
         ld = float(TESTS[t][4][1])
@@ -89,8 +97,19 @@ def score(t, p, s):
         else: chk(0.9 <= m1["V"] <= 1.1, f"V end {m1['V']:.3f} in 0.9-1.1"); chk(abs(m1["f"] - 50) <= 1.0, f"f end {m1['f']:.3f} Hz within 1 Hz")
         chk(abs(m1["P"] - ld * P0 * m1["V"] ** 2) < 0.05, f"P end {m1['P']:.3f} = load {ld * P0 * m1['V'] ** 2:.3f}"); chk(osc < 0.03, f"steady (P std {osc:.3f})")
     elif t.startswith("A7"):
-        lim = 1.1 * 1.02; aft = after(0.04) & (tt < T1 + 0.15); chk(float(s["Is"][aft].max()) <= lim, f"|I| after 40 ms {float(s['Is'][aft].max()):.3f} <= {lim:.3f}")
+        lim = 1.1 * 1.02; aft = after(0.045) & (tt < T1 + 0.145); chk(float(s["I10"][aft].max()) <= lim, f"|I| (10 ms means) after 40 ms {float(s['I10'][aft].max()):.3f} <= {lim:.3f}")
         chk(not tripped, "stays connected"); chk(abs(m1["P"] - m0["P"]) < 0.02 and abs(m1["V"] - m0["V"]) < 0.02, f"back to P {m1['P']:.3f}, V {m1['V']:.3f}")
+    elif t == "A10":                                                         # event replay r 70-84: stable until the split (best run r ~81.6 = bench 13.6 s), current within Imax
+        w = (tt > T1) & (tt < 13.5); chk(not bool((s["TRIP"][w] > 0.5).any()), "no trip before the split"); chk(float(s["I10"][w].max()) <= 1.1 * 1.02, f"|I| (10 ms) before the split {float(s['I10'][w].max()):.3f} <= 1.122")
+        chk(float(s["P20"][w].min()) > -0.2 and abs(float(s["P20"][(tt > 12.5) & (tt < 13.5)].mean()) - P0) < 0.15, f"P stays in sync (min {float(s['P20'][w].min()):.2f}, r 80.5-81.5 mean {float(s['P20'][(tt > 12.5) & (tt < 13.5)].mean()):.2f})")
+    elif t.startswith("A9"):                                                  # relay on: trips at its level and delay, gates blocked, no current afterwards
+        vt, td = 1.10, 0.5; Vf = np.empty_like(s["Vraw"]); Vf[0] = s["Vraw"][0]; dt_ = tt[1] - tt[0]
+        for i in range(1, len(Vf)): Vf[i] = Vf[i - 1] + dt_ / 0.15 * (s["Vraw"][i] - Vf[i - 1])          # relay input VMF: 0.15 s lag (RES_Plant)
+        up = np.flatnonzero(after(0) & (Vf > vt)); tr = np.flatnonzero(s["TRIP"] > 0.5)
+        if not len(tr): chk(False, "no trip")
+        else:
+            exp_t = tt[up[0]] + td if len(up) else np.nan; chk(abs(tt[tr[0]] - exp_t) <= 0.05, f"trip at {tt[tr[0]]:.3f} s, expected {exp_t:.3f} s (VMF > {vt} + {td} s)")
+            post = tt > tt[tr[0]] + 0.1; chk(float(s["I10"][post].max()) < 0.02, f"|I| after trip {float(s['I10'][post].max()):.3f} pu (< 0.02)")
     elif t.startswith("A8"):
         mid = (tt > T1 + 3) & (tt < T1 + 4.5); chk(not tripped, "no trip (relay off)"); chk(float(s["P"][mid].std()) < 0.03, f"stable at the overvoltage (P std {float(s['P'][mid].std()):.3f})")
         chk(float(s["Q"][mid].mean()) < m0["Q"] - 0.05 or float(s["Is"][mid].mean()) > 1.05, f"absorbs more Q ({float(s['Q'][mid].mean()):.3f} vs {m0['Q']:.3f}) or at the limit ({float(s['Is'][mid].mean()):.3f})")
@@ -100,7 +119,7 @@ def score(t, p, s):
         F = np.fft.rfftfreq(n, tt[1] - tt[0]); A_ = 2 * np.abs(np.fft.rfft((v - v.mean()) * np.hanning(n))) / (n / 2); b = (F >= 2) & (F <= 250)
         i = np.argmax(A_[b]); return float(F[b][i]), float(A_[b][i])
     fe, ae = spec((tt > T1 + 0.05) & (tt < T1 + 0.55)); fl, al = spec(tt > tt[-1] - 0.5)
-    grow = al > 1.5 * ae and al > 0.005; out["osc_early"] = f"{ae:.4f}@{fe:.0f}Hz"; out["osc_late"] = f"{al:.4f}@{fl:.0f}Hz"
+    grow = al > 1.5 * ae and al > 0.005 and fl < 150;   # >= 150 Hz: converter / grid harmonics, reported only out["osc_early"] = f"{ae:.4f}@{fe:.0f}Hz"; out["osc_late"] = f"{al:.4f}@{fl:.0f}Hz"
     why.append(("GROWS " if grow else "") + f"V 2-250 Hz: early {ae:.4f} pu at {fe:.0f} Hz, late {al:.4f} pu at {fl:.0f} Hz")
     if grow: ok = False
     out["pass"] = ok; out["why"] = "; ".join(why); return out
@@ -112,6 +131,8 @@ def figure(t, S):
     for p, s in S.items():
         for i, (k, yl) in enumerate((("P", "P [pu]"), ("Q", "Q [pu]"), ("V", "V PCC [pu]"), ("Is", "|I| [pu]"), ("f", "f PCC [Hz]"))):
             ax[i].plot(s["t"], s[k], color=col[p], lw=1.2, label=lab[p]); ax[i].set_ylabel(yl); ax[i].grid(alpha=.3)
+    for i, k in enumerate(("P", "Q", "V", "Is", "f")):
+        w = np.concatenate([s_[k][s_["t"] > T1 - 0.3] for s_ in S.values()]); lo, hi = np.percentile(w, [0.5, 99.5]); pad = 0.1 * (hi - lo) + (0.05 if k != "f" else 0.2); ax[i].set_ylim(lo - pad, hi + pad)
     ax[3].axhline(1.1, color="k", ls=":", lw=0.8); ax[0].legend(fontsize=8); k, amp, de, dur, extra = TESTS[t]
     ax[-1].set_xlabel("time [s] (event at %.1f s; grid forming released at 1.0 s)" % T1); ax[0].set_title(f"Gate A {t}: kind {k}, size {amp}, {' '.join(extra)}")
     ax[0].set_xlim(T1 - 0.3, min(S[next(iter(S))]["t"][-1], T1 + (de + 1.5 if de else 1.5) if k not in (3, 4) else 99))

@@ -43,6 +43,10 @@ if not [p for p in rp.iter("parameter") if p.get("name") == "Itot"]:
     cat.append(ET.fromstring('<parameter type="Real" name="Itot" desc="Total current limit [pu], 0 = off (patch_ilim)" content_type="Constant" min="0" max="10" unit="" group="" '
                              'helpmode="Append" animate="false"><value>0.0</value><cond type="Enable">true</cond><help /></parameter>'))
 [p for p in rp.iter("parameter") if p.get("name") == "Itot"][0].find("value").text = f"{a.itot:g}"
+if not [u for u in sch.findall("User") if u.get("defn") == "master:import" and pv(u)["Name"].get("value") == "Itot"]:   # publish Itot inside the canvas (else: "Input parameter 'Itot' has no matching")
+    xy = [(int(u.get("x")), int(u.get("y"))) for u in sch.findall("User")]
+    if [q for q in xy if abs(q[0] - 1800) < 80 and abs(q[1] - 72) < 40]: sys.exit("place for the Itot import not free")
+    v = copy.deepcopy([u for u in sch.findall("User") if u.get("defn") == "master:import"][0]); v.set("id", "1200000911"); v.set("x", "1800"); v.set("y", "72"); pv(v)["Name"].set("value", "Itot"); sch.append(v)
 n = 0
 for u in root.iter("User"):
     if u.get("defn", "").endswith(":RES_Plant"):

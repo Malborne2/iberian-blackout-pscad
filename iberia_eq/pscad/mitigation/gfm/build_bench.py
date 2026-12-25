@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True); ap.add_argument("--out", required=True); ap.add_argument("--plant", default="RES_Plant")
 ap.add_argument("--set", action="append", default=[]); ap.add_argument("--scr", type=float, default=5.0); ap.add_argument("--xr", type=float, default=10.0)
 ap.add_argument("--test", default="0,0,1.5,0"); ap.add_argument("--load", type=float, default=0.0); ap.add_argument("--dur", type=float, default=3.0)
-ap.add_argument("--p", type=float, default=0.9); ap.add_argument("--vpcc", type=float, default=1.0); ap.add_argument("--flo", type=float, default=47.0); ap.add_argument("--fhi", type=float, default=52.0)
+ap.add_argument("--p", type=float, default=0.9); ap.add_argument("--vpcc", type=float, default=1.0); ap.add_argument("--flo", type=float, default=47.0); ap.add_argument("--fhi", type=float, default=52.0); ap.add_argument("--replay", default="")
 a = ap.parse_args()
 LIB = ET.parse(r"C:\Program Files (x86)\PSCAD\5.1.0\master.pslx").getroot()
 root = ET.parse(a.src).getroot(); defs = root.find("definitions"); pv = lambda u: {q.get("name"): q for q in u.iter("param")}
@@ -90,6 +90,8 @@ if not [d for d in defs if d.get("name") == "gfmsig"]:
             "        IF (NINT($KIND) .EQ. 3) $EF = MIN($FHI, MAX($FLO,",
             "     &      50.0 + $AMP*(TT_ - $T1)))",
             "        IF (NINT($KIND) .EQ. 4) $BRK = 1.0",
+            "        IF (NINT($KIND) .EQ. 7) $EV = $VS*$RP(1)",
+            "        IF (NINT($KIND) .EQ. 7) $EP = $PH0 + $RP(2)",
             "        IF (NINT($KIND) .GE. 5 .AND. TT_ .LT. $T1+$DUR)",
             "     &      $EV = $VS*$AMP",
             "      ENDIF"]
@@ -99,7 +101,12 @@ if not [d for d in defs if d.get("name") == "gfmsig"]:
     for i, n in enumerate(OUT):
         pt = ET.SubElement(g, "Port", id=str(920000100 + i), classid="Port", x="36", y=str(-90 + 36 * i)); pl = ET.SubElement(pt, "paramlist")
         for k, v in (("name", n), ("internal", "false"), ("cond", "true"), ("mode", "2"), ("datatype", "3"), ("electype", "0"), ("dim", "1")): ET.SubElement(pl, "param", name=k, value=v)
+    pt = ET.SubElement(g, "Port", id="920000199", classid="Port", x="-36", y="0"); pl = ET.SubElement(pt, "paramlist")     # replay table input (kind 7)
+    for k, v in (("name", "RP"), ("internal", "false"), ("cond", "true"), ("mode", "1"), ("datatype", "3"), ("electype", "0"), ("dim", "2")): ET.SubElement(pl, "param", name=k, value=v)
     defs.append(d)
+rf = a.replay or os.path.join(os.path.dirname(os.path.abspath(a.out)), "replay_const.txt")
+if not a.replay: open(rf, "w").write("0.0 1.0 0.0\n1000.0 1.0 0.0\n")
+lib("fileread", 1000, 1500, fname=os.path.abspath(rf), path="1", nch="2", tinfo="0", repeat="0", start="1", delay="0.0"); dlab(1072, 1500, "RPL"); dlab(1264, 1500, "RPL")
 user("v2:gfmsig", 1300, 1500, {k: f"{v:.6g}" for k, v in PRM.items()})
 for i, n in enumerate(["EVS", "EFS", "EPS", "BRK", "PREF", "FRC"]): dlab(1336, 1500 - 90 + 36 * i, n)
 for i, n in enumerate(["EVS", "EFS", "EPS", "BRK", "PS", "QS"]): rec(900, 2300 + 72 * i, n)
