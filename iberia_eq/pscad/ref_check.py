@@ -5,7 +5,7 @@ Only the chain's declared levers and the per-build relay levels (derived) may di
 the v4x B2 cases, built without the stage-C Kpf / PSS / Krt values the best chain (v38k3fb1 / v38g0300) carried from r 0 (sec 152).
 
 For any chain other than the best run's own, a pre-launch twin benchmark against the best run must also exist and pass
-(stages A / B1 / B2 only; stage-C snapshot runs are exempt, owner sec 182):
+(replay chains; prevention-measure chains follow measure_gate.py instead; stages A / B1 / B2 only; stage-C snapshot runs are exempt, owner sec 182):
 logs_s34/bench_<chain>.txt with the line 'BENCH PASS' (bench_twin.py).
 
 usage: python iberia_eq\pscad\ref_check.py --name <variant> --stage b1|b2|c|c1|c2 [--pscx <case>]
@@ -20,6 +20,11 @@ ROOT = os.environ.get("PSCAD_RUNROOT") or sys.exit("ref_check: PSCAD_RUNROOT not
 keys = [k for k in J["chains"] if A.name.startswith(k)]
 if not keys: sys.exit(f"ref_check: REFUSED: chain of {A.name} not declared in best_chain.json (levers + twin keys)")
 ch = max(keys, key=len); C = J["chains"][ch]
+if "measure" in C:                                              # owner 2026-12-25: prevention measures have their own rule set (AGENTS.md sec 7.9)
+    sys.path.insert(0, HERE); from measure_gate import gate
+    e = gate(ch, C, A.stage, A.pscx or os.path.join(ROOT, A.name, "v2.pscx"), ROOT)
+    if e: sys.exit(f"ref_check: REFUSED: measure chain {ch}: {e}")
+    print("ref_check: PASS"); sys.exit(0)
 stg = "c_forced" if A.stage == "c" and A.name.endswith("k3f") else A.stage                 # approach B step 1 (forced relays)
 ref = os.path.join(ROOT, J["stage_build"][stg], "v2.pscx")
 if not os.path.exists(ref): sys.exit(f"ref_check: REFUSED: reference build {ref} missing")
