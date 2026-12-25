@@ -23718,3 +23718,18 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - P10 cores: patch_core adds nothing below the knee (I1 = 0 for flux < 1.25 pu). Control v76kb1 r 0-55, load buses, 40 ms mean: max flux 1.088 pu
   (SCE, r 53.09), so the cores carry exactly 0 Mvar before the event in the control and in P10 (lower voltage). 10 kV check of P10 pending (record
   at r 1.5).
+
+### 69. Firewall notices closed; P10 ramp; P6aT / P6bT; slots filled automatically (2026-12-25 22:00-22:30, agent: claude-main)
+- Owner asked to cancel the firewall notices: 382 PickerHost.exe ("FirewallNotificationDialogServer") closed (16.6 GB): commit 83 -> 44.5 GB, C: free
+  15.3 -> 67.3 GB. New close_fw_notices.py (closing = Cancel, no firewall rule or setting changed); the part2 driver closes notices older than 30 s
+  every minute. Start hold lifted.
+- P10 was stopped by run_guard at r 1.35 (Granada trip and BRKM3 before r 76): the 2000 Mvar step at the restart (machine spread 220-616 mHz vs 7.5-8.3
+  in v76kb1). patch_auto_shunt --ramp T0:T1 (code only, parameters AT0 / AT1 only when used): P10 ramps from t 12.5 to 16.5; 10 kV check at r 6-8.
+  The ramp parameters were missing from the v76p10 levers (refusal 22:17): added.
+- P6bB 1000-4000 invalid (37-40 Hz control oscillation at CAT from the reversal). P6aT (1200 Mvar at CAT, switched 1 s after 4a: patch_delay_apply
+  --bus CATm --dv CAT:0 --delay 1.44) and P6bT (export ~1 GW to import 1 GW at r 79.5, fixed conductance: patch_delay_apply --dv CAT:0 --delay 3.5 +
+  patch_hvdc_p --switch DS_CAT) added; chains v68limP6aT / P6bT; both started 22:15. P2sBd1K refused by ref_check (chain v68lim, not v68limP2Bd):
+  chain v68limP2sBd added, search unparked.
+- osc_check.py early line: r 76.5-79.2 without the plant stations (BAD_TS, GRA_TS, WAN_TS); controls 4.7-6.3 kV, P2sB 32, P6bB 4000 48: warning at 10 kV.
+- Owner: keep all slots busy without being asked. part2_campaign.py `cap()`: slots "auto" = machine slots minus the solvers of other jobs (running,
+  building with a slot file, or waiting in wait_solver.py); queued chain failures (jobs_s36*.log) raise WAKE events; the event watcher stays armed.
