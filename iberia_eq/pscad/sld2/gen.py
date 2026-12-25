@@ -431,21 +431,64 @@ else:
                     MAIN.wire([(xt, y), (xt, py), (xt + 36, py)])
                 place(MAIN, u, ox, oy, 0, skip=(n,))
             EQPOS[u["id"]] = (cx, y); cx += w
-    for u, a, c in BRA:                                         # branches: element in the longest straight run of its route
-        pl = ROUTES[u["id"]]; e = dict(eports(u["id"])); setkey([u["id"]])
-        k = max(range(len(pl) - 1), key=lambda i: (u["defn"] != "master:xfmr-3p2w" or pl[i][1] == pl[i + 1][1], abs(pl[i][0] - pl[i + 1][0]) + abs(pl[i][1] - pl[i + 1][1])))
-        A, B = pl[k], pl[k + 1]; hor = A[1] == B[1]
+    def br_at(u, pl, k, cpos=None):                            # element of branch u on straight run k of its route, centred at cpos
+        e = dict(eports(u["id"])); A, B = pl[k], pl[k + 1]; hor = A[1] == B[1]
         n1 = "N1" if "N1" in e else "N1:Dim"; n2 = "N2" if n1 == "N1" else "N2:Dim"
         fwd = (B[0] > A[0]) if hor else (B[1] > A[1])           # route runs from the N1 bus (a) to the N2 bus (c)
         p1 = dict((n, (dx, dy)) for n, md, dx, dy, r in raw_ports(u))
         if hor: o = 0 if (p1[n1][0] < p1[n2][0]) == fwd else 2
         else:
             o = 1 if (X.xform(*p1[n1], 1)[1] < X.xform(*p1[n2], 1)[1]) == fwd else 3
-            if u["defn"] == "master:xfmr-3p2w": raise SystemExit("transformer on a vertical run")
+            if u["defn"] == "master:xfmr-3p2w": return None
         q1, q2 = X.xform(*p1[n1], o), X.xform(*p1[n2], o)
-        if hor: mx = sn((A[0] + B[0]) / 2 - (q1[0] + q2[0]) / 2); my = A[1] - q1[1]
-        else: mx = A[0] - q1[0]; my = sn((A[1] + B[1]) / 2 - (q1[1] + q2[1]) / 2)
+        c0 = cpos if cpos is not None else ((A[0] + B[0]) / 2 if hor else (A[1] + B[1]) / 2)
+        if hor: mx = sn(c0 - (q1[0] + q2[0]) / 2); my = A[1] - q1[1]
+        else: mx = A[0] - q1[0]; my = sn(c0 - (q1[1] + q2[1]) / 2)
         P1, P2 = (mx + q1[0], my + q1[1]), (mx + q2[0], my + q2[1])
+        lo, hi = (min(A[0], B[0]), max(A[0], B[0])) if hor else (min(A[1], B[1]), max(A[1], B[1]))
+        for P_ in ((P1, P2) if cpos is not None else ()):    # both terminals inside the run, clear of its corners
+            v = P_[0] if hor else P_[1]
+            if not (lo + 36 <= v <= hi - 36 or (v in (lo, hi) and (P_ == A or P_ == B))): return None
+        return mx, my, o, n1, n2, P1, P2
+    PICK = {}
+    if os.environ.get("SLD_ORDERKEY"):                          # S36-sld sec 15: PSCAD orders these blocks by x + K*y
+        KK = (9.8, 9.92, 10.05); SU = {v["id"]: v for v in P.us}
+        def kk(x, y): return [x + K_ * y for K_ in KK]
+        tgt = sorted([u for u, a, c in BRA], key=lambda u: SU[u["id"]]["x"] + 9.92 * SU[u["id"]]["y"])
+        prev, boxes = None, []
+        RNG = {}                                                # key range of each branch over every route candidate (diagnostic)
+        for u in tgt:
+            ks = [br_at(u, q, k, cp) for q in CAND[u["id"]] for k in range(len(q) - 1)
+                  for cp in range(int(min(q[k][0] if q[k][1] == q[k + 1][1] else q[k][1], q[k + 1][0] if q[k][1] == q[k + 1][1] else q[k + 1][1])),
+                                  int(max(q[k][0] if q[k][1] == q[k + 1][1] else q[k][1], q[k + 1][0] if q[k][1] == q[k + 1][1] else q[k + 1][1])) + 1, 54)]
+            ks = [r[0] + 9.92 * r[1] for r in ks if r]; RNG[u["id"]] = (min(ks), max(ks)) if ks else None
+        best_end = []                                           # longest chain in target order with increasing picks (DP on min end key)
+        for i, u in enumerate(tgt):
+            lo, hi = RNG[u["id"]]; e = lo; prv = [j for j in range(i) if best_end[j][1] is not None and best_end[j][1] + 18 < hi]
+            if prv: j = max(prv, key=lambda j: (best_end[j][0], -best_end[j][1])); best_end.append((best_end[j][0] + 1, max(lo, best_end[j][1] + 18)))
+            else: best_end.append((1, lo))
+        print(f"SLD_ORDERKEY diagnostic: {len(tgt)} branches, longest orderable chain over all route candidates: {max(c for c, e in best_end)}")
+        print("  target order with key ranges:", " ".join(f"{u['P'].get('Name')}[{RNG[u['id']][0]:.0f},{RNG[u['id']][1]:.0f}]" for u in tgt))
+        if os.environ.get("SLD_ORDERKEY") == "diag": sys.exit(3)
+        for u in tgt:
+            pl = ROUTES[u["id"]]; cand = []
+            for k in range(len(pl) - 1):
+                A, B = pl[k], pl[k + 1]; hor = A[1] == B[1]; lo, hi = sorted((A[0], B[0]) if hor else (A[1], B[1]))
+                for cp in range(int(lo), int(hi) + 1, G):
+                    r = br_at(u, pl, k, cp)
+                    if r and all(abs(r[0] - bx) >= 108 or abs(r[1] - by) >= 108 for bx, by in boxes): cand.append((kk(r[0], r[1]), k, cp, r))
+            ok = [c for c in cand if prev is None or all(a > b + 18 for a, b in zip(c[0], prev))]
+            if not ok: raise SystemExit(f"SLD_ORDERKEY: no position for {u['P'].get('Name')} after the previous branch (route {pl})")
+            best = min(ok, key=lambda c: c[0][1]); PICK[u["id"]] = best[1:]; prev = best[0]; boxes.append(best[3][:2])
+        print(f"SLD_ORDERKEY: {len(PICK)} branch elements placed in the source's x + K*y order")
+    for u, a, c in BRA:                                         # branches: element in the longest straight run of its route
+        pl = ROUTES[u["id"]]; setkey([u["id"]])
+        if u["id"] in PICK: k, cp, r = PICK[u["id"]]
+        else:
+            k = max(range(len(pl) - 1), key=lambda i: (u["defn"] != "master:xfmr-3p2w" or pl[i][1] == pl[i + 1][1], abs(pl[i][0] - pl[i + 1][0]) + abs(pl[i][1] - pl[i + 1][1])))
+            r = br_at(u, pl, k)
+            if r is None: raise SystemExit(f"no element place for {u['P'].get('Name')}")
+        mx, my, o, n1, n2, P1, P2 = r
         MAIN.wire(pl[:k + 1] + [P1]); MAIN.wire([P2] + pl[k + 1:]); place(MAIN, u, mx, my, o, skip=(n1, n2))
     # DC rail and other free components: a box at the top left
     fx, fy = 360, 360

@@ -22814,3 +22814,14 @@ one PSCAD instance at a time, folder C:\PSCAD_work\claude-sld\rail:
   smallest feasible key above the previous one decides feasibility). Then build-check Main.f / Main.dta byte-identical, then
   a 1 s probe.
 Signed: claude-sld.
+
+### 16. Order-constrained placement (gen.py SLD_ORDERKEY): 34 of 47 branch elements can follow the source order (2026-12-25 11:00, agent: claude-sld)
+gen.py SLD_ORDERKEY=1 slides each branch element (pi_section, xfmr) along its route and picks, in the source's x + K*y order,
+the smallest key above the previous one (checked for K = 9.8, 9.92, 10.05, 18-unit margin, elements >= 108 px apart).
+On stage A it stops at the second element: L_CAR (Carmona, south in the geographic layout) is first in the source order
+because the source draws it in its top row. SLD_ORDERKEY=diag prints each branch's key range over all its route candidates and
+the longest chain that can be ordered: 34 of 47. The other 13 (the source draws them away from their geography, e.g. L_CAR,
+L23, L22, L17, L_CEW, L_CEE, L14, L15, L2, L11, L_CSV, L_ARAC, L19T) need a place outside their geographic route, or the bus
+anchors must move. Decision taken to the owner (layout trade-off). Command: gen.py src/v52A_P/v2.pscx rail/diag/v2.pscx with
+SLD_ORDERKEY=diag SLD_EXACT=1 SLD_SEQ=pin/zsP_a/v2.pscx SLD_NODEORDER=node_order_v67.txt SLD_LINKS=v68P/links_union.json.
+Signed: claude-sld.

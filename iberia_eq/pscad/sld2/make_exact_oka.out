@@ -1,0 +1,5 @@
+[a] gen failed: ', 'VPU_BAD_TS', 'VPU_GRA', 'VPU_SCE', 'VPU_SE', 'VPU_WAN', 'VPU_WAN_TS'], 'ZONE_CENTRE': ['VPU_CAC', 'VPU_MAD', 'VPU_VAL'], 'ZONE_NORTHWEST': ['VPU_CYL', 'VPU_N', 'VPU_NW', 'VPU_PS_CYL'], 'MOROCCO_TIE': ['VPU_MA', 'VPU_MA_B'], 'ZONE_PORTUGAL': ['VPU_PS_PT', 'VPU_PT_N', 'VPU_PT_S'], 'FRANCE_TIE': ['VF_CAT']}
+branches 47 hangers 140 chains 8 free ['master:source1']
+routes 47 crossings 9 bar hits 0
+ SLD_ORDERKEY: no position for L23 after the previous branch (route [(4014, 2088), (4014, 2520), (2790, 2520), (2790, 3798)])
+
