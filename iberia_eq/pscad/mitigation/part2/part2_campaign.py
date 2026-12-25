@@ -117,6 +117,15 @@ class Machine:
         q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); b_ = s.cfg["bases"].get(q.get("base"), {}).get("best", s.cfg["best"])["base"] + "b"
         res = score_folder(d, te, os.path.join(s.runs, r["name"] + "c", "v2.npz"), snap=os.path.join(s.runs, b_)) if d else None   # S36 sec 56: trip carry-over check
         res = settle(res, r["name"] + "c")
+        if res and res.get("outcome") not in ("incomplete", None):           # S36 sec 70 rule 5: early_check with the other sizes; only OK runs count
+            q_ = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {})
+            others = [x["name"] + "c" for x in s.runs(r["sid"]) if x["state"] == "done" and x["name"] != r["name"]]
+            ec = subprocess.run([sys.executable, os.path.join(s.home, "early_check.py"), r["name"] + "c", "--control", CONTROL.get(q_.get("base", "B"), "v68limB0K_0c"), "--by", str(q_.get("by", 79.5))]
+                                + (["--sizes"] + others if others else []), capture_output=True, text=True, cwd=s.home)
+            tail_ = " | ".join(l for l in (ec.stdout + ec.stderr).strip().splitlines() if l.strip())[-240:]
+            if ec.returncode == 0: res["early"] = "OK"
+            elif ec.returncode == 1: res["early"] = tail_; res["outcome"] = "invalid"
+            else: res["early"] = "not checked: " + tail_
         if res:                                                  # S36 sec 68: control-oscillation warning (reported, never a relabel); controls reach 7.5-12.4 kV
             try:
                 from osc_check import check as oscc
@@ -150,6 +159,7 @@ class Machine:
             except OSError: pass
 
 
+CONTROL = {"A": "v68limA0K_0c", "B": "v68limB0K_0c", "D": "v68limD0K_0c"}   # S36 sec 70: frozen-control runs without a measure per base
 OSC_WARN = 20.0                                                  # S36 sec 68: kV, about twice the 5-45 Hz amplitude of the no-measure controls
 OSC_EARLY = 10.0                                                 # S36 sec 69: kV, r 76.5-79.2 without the plant stations (controls 4.7-6.3, P2sB 32, P6bB 4000 48)
 
@@ -261,6 +271,9 @@ class Campaign:
             b0 = s.result(q["base"] + "0")
             if not q.get("baseline") and "prevented" in b0.values(): continue       # base does not collapse: no limit to find
             mine = {r["size"]: r for r in s.runs(q["id"])}; S_ = s.sizes(q)
+            ok1 = q.get("baseline") or any(r["state"] == "done" and (r.get("res") or {}).get("early", "OK") == "OK" for r in mine.values())   # S36 sec 70 rule 3
+            if not ok1 and any(r["state"] == "active" for r in mine.values()): continue          # one size first: wait until it passed early_check
+            m0, sp0 = len(main), len(spare)
             for x in S_:
                 if x in mine and mine[x]["state"] != "retry": continue
                 if s.settled(q, x): continue                     # answered by another size
@@ -270,6 +283,7 @@ class Campaign:
             if S_ and not any(r["state"] in ("active", "retry") for r in mine.values()) and all(x in mine or s.settled(q, x) for x in S_):
                 nx = [x for x in s.limit_open(q) if x not in mine]
                 main += [(q, x) for x in nx[:1]]; spare += [(q, x) for x in nx[1:]]
+            if not ok1: del main[m0 + 1:]; del spare[sp0:]                       # rule 3: a single size of an unchecked measure
         return main + spare, len(main)
     # ---- cycle
     def best(s, q):
@@ -299,6 +313,12 @@ class Campaign:
             sp = os.path.join(s.home, "specs", name + ".txt"); os.makedirs(os.path.dirname(sp), exist_ok=True); write(sp, s.spec_line(q, size, name) + "\n")
             cmd = (f"python {u(TOOLS)}/make_stagec.py --base {b['base']} --pre-from {b['pre_from']} --cpus {{cpu}} --spec {u(sp)} --only {name} --dur-c {q.get('t_end', s.cfg['t_end']):g}")   # per-search t_end (long runs to r 130: 142)
         r["line"] = f"{jid} | 1 | - | cd {u(REPO)} && {cmd}"; s.S["runs"][key] = r; s.event(f"start {q['id']} size {size:g} {q.get('unit', '')} (try {n})")
+        if "cmd" not in q and not q.get("baseline"):                        # S36 sec 70 rule 4: live early_check at r --by, stops a run that does nothing or oscillates
+            try:
+                lg = os.path.join(s.home, "logs", f"early_{name}.txt"); os.makedirs(os.path.dirname(lg), exist_ok=True)
+                subprocess.Popen([sys.executable, os.path.join(s.home, "early_watch.py"), "--name", name, "--control", CONTROL[q["base"]], "--by", str(q.get("by", 79.5))],
+                                 cwd=s.home, stdout=open(lg, "w"), stderr=subprocess.STDOUT, creationflags=0x00000008 | 0x00000200)
+            except Exception as e_: s.event(f"early_watch not started for {name}: {e_!r}", True)
     def finish(s, r, rc):
         q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); r["t1"] = s.m.now()
         try: res = s.m.score(r) if (rc == 0 or r.get("stopped")) and not (r.get("cut") and rc != 0) else None

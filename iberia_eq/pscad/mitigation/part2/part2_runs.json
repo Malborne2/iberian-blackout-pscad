@@ -255,7 +255,8 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar=0.001,--delay=3.5,--pre=v76kgb,--dv=CAT:0;patch_hvdc_p.py:--mw={s},--switch=DS_CAT"
    },
-   "note": "paper 2026-12-25: expected collapse as in the report; check the net change is about 2 GW; replaces P6bB (oscillated)"
+   "note": "paper 2026-12-25: expected collapse as in the report; check the net change is about 2 GW; replaces P6bB (oscillated)",
+   "by": 80.5
   },
   {
    "id": "P6aBd1",
@@ -988,5 +989,6 @@
  "_doc_baseD": "2026-12-25: base D stage C line (stagec_v76d.txt) now keeps Granada's forced trip (tforce 394.44:57.22 = Tforce 69.220, as in v76kgb). D0 / P2Bd* before this are invalid.",
  "_doc_order": "Owner 2026-12-25 ~20:45: every untested measure gets one run first (one size likely to show an effect); refinements and long runs only fill slots no untested measure can use.",
  "_doc_outcome": "Owner 2026-12-25: outcome rule of settled_check.py for runs without a separation (driver settle()); new runs to r 100 with a snapshot there; r 130 for the paper by continuation.",
- "_doc_slots_auto": "2026-12-25 owner: slots 'auto' = machine slots minus the solvers of other jobs (queue chains running, building or waiting); see part2_campaign.cap()"
+ "_doc_slots_auto": "2026-12-25 owner: slots 'auto' = machine slots minus the solvers of other jobs (queue chains running, building or waiting); see part2_campaign.cap()",
+ "_doc_checks": "Owner 2026-12-25 (via paper session): one size first (rule 3), live early_check at r 'by' (default 79.5; switching time + 1 s for later devices) stops a run that does nothing or oscillates (rule 4), early_check with the other sizes after scoring, only OK runs count (rule 5)."
 }
