@@ -14,8 +14,10 @@ def ps(c): return subprocess.run(["powershell", "-NoProfile", "-Command", c], ca
 def sup():
     o = ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | % { \"$($_.ProcessId)`t$($_.CommandLine)\" }")
     m = [l.split("\t")[0] for l in o.splitlines() if re.search(rf"run_v2\.py\s+{re.escape(tag)}\s", l)]; return int(m[0]) if m else None
+T_SUP = [0.0]
 def last_t():
     try:
+        if T_SUP[0] and os.path.getmtime(os.path.join(B, "v2_01.out")) < T_SUP[0] + 20: return None   # sec 72: stale output of an earlier attempt
         with open(os.path.join(B, "v2_01.out"), "rb") as fh: fh.seek(0, 2); n = fh.tell(); fh.seek(max(0, n - 3000)); return float(fh.read().decode(errors="replace").strip().split("\n")[-2].split()[0])
     except Exception: return None
 def event(msg):
@@ -23,6 +25,8 @@ def event(msg):
 pid = None
 while (lt := last_t()) is None or lt < A.by + 12.0 + 0.1:
     pid = sup() or pid
+    if pid and not T_SUP[0]:
+        import psutil; T_SUP[0] = psutil.Process(pid).create_time()
     if pid is None and lt is not None and time.time() - os.path.getmtime(os.path.join(B, "v2_01.out")) > 300: print("run ended before --by"); sys.exit(2)
     time.sleep(30)
 pid = sup() or pid

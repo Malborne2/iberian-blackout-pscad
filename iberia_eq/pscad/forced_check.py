@@ -17,6 +17,7 @@ if A.tag:                                                         # find the sup
         m = [l.split("\t")[0] for l in o.splitlines() if re.search(rf"run_v2\.py\s+{re.escape(A.tag)}\s", l)]
         if m: A.stop = int(m[0]); print(f"watching {A.tag} (supervisor PID {A.stop})", flush=True)
         else: time.sleep(30)
+    import psutil; T_SUP = psutil.Process(A.stop).create_time()   # sec 72: a stale v2_01.out of an earlier attempt must not be judged (v78pkg2Dc, 23:40)
 b = os.path.join(A.case, "v2.gf81_x86"); names = list(dict.fromkeys(re.findall(r"(RES_Plant\(\d+\)):", open(os.path.join(b, "v2.map"), encoding="latin-1").read())))
 f = re.sub(r"&\s*\n\s*&", "", open(os.path.join(b, "Main.f"), encoding="latin-1").read())
 sb = [f"{float(v.split(',')[3]):g}" for v in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n", f, flags=re.S)]
@@ -24,8 +25,10 @@ px = open(os.path.join(A.case, "v2.pscx"), encoding="utf-8", errors="ignore").re
 for u in re.findall(r'<User [^>]*defn="v2:RES_Plant".*?</User>', px, re.S):
     q = dict(re.findall(r'name="(\w+)" value="([^"]*)"', u)); TF[f"{float(q['Sbase'].split()[0]):g}"] = float(q.get("Tforce", "1e9").split()[0])
 src = os.path.join(A.rec, "v2.gf81_x86") if os.path.isdir(os.path.join(A.rec, "v2.gf81_x86")) else A.rec
+T_SUP = globals().get("T_SUP", 0.0)                     # set by the --tag block above
 def last_t():
     try:
+        if os.path.getmtime(os.path.join(src, "v2_01.out")) < T_SUP + 20: return None   # written by an earlier attempt
         with open(os.path.join(src, "v2_01.out"), "rb") as fh: fh.seek(0, 2); n = fh.tell(); fh.seek(max(0, n - 3000)); return float(fh.read().decode(errors="replace").strip().split("\n")[-2].split()[0])
     except Exception: return None
 cand = sorted((TF[s] + 0.3, n, s) for n, s in zip(names, sb) if s in TF and TF[s] < 1e5)
