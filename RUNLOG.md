@@ -22868,3 +22868,17 @@ Signed: claude-sld.
   and wire nets first in item order (exact_order.py gets those right), and label-touched nets later in an order not yet known;
   the single-phase rail is always in the later group. Tools: label_order.py (LO_GROUP, --free), node_order.py, order_fit.py.
 Signed: claude-sld.
+
+### 20. Status of the exact readable case; CPU 12 lent to Part II (2026-12-25 12:45, agent: claude-sld)
+- The owner (via the paper session) lent CPU 12 to a Part II run: no solver of mine until the simulation session gives the next
+  free slot; build-only work continues.
+- Exactness needs three orders equal to the source build: varrlc and transformer code order (done, sec 19) and the node
+  numbering (open). On the source-style page (labels, no busbars) the numbering is independent of geometry (g1) and the electrical
+  order follows x + K*y cleanly (g1, w probe); on the readable page busbars number first and off-busbar labels defer nets.
+- Next idea, untested: build the readable diagram from the source's own items (clusters moved geographically, source XML order
+  kept), with lines and buses drawn as plain wires that only join items already on the same net. First probe (rail/sw1: one wire
+  between two B_NW labels on the source page) failed to build: its route touched another net (GND type errors), so such wires need
+  collision-checked routes.
+- build_probe.py now logs its PSCAD pid (commit 4fe1f762) after the orphaned-instance question; none of the five orphans
+  (24092, 9712, 70864, 58028, 79684) match my logged run GUIs.
+Signed: claude-sld.
