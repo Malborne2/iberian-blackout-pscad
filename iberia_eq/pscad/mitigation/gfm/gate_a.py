@@ -14,7 +14,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--only", default=""); ap.add_ar
 ap.add_argument("--rescore", action="store_true"); ap.add_argument("--src", default=r"C:\PSCAD_work\claude-main\gfm\src\v2.pscx"); A = ap.parse_args()
 ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1 = 2.0
 KPF = -0.4650; P0 = 0.9
-PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2:.4f}"]), "gfm": ("RES_GFM", [])}
+PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2:.4f}"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"])}   # gfmq0: Q = 0 before the split (A5 check of the operating point)
 # test id: (kind, amp, dur_event, run length, extra bench args)
 TESTS = {"A1": (0, 0, 0, 3.0, []),
          "A2p05": (1, 0.05, 0, 2.6, []), "A2m05": (1, -0.05, 0, 2.6, []), "A2p10": (1, 0.10, 0, 2.6, []), "A2m10": (1, -0.10, 0, 2.6, []), "A2p15": (1, 0.15, 0, 2.6, []),
@@ -49,7 +49,7 @@ def series(t, p):
         if va[i] < -0.3: arm = True
         elif arm and va[i - 1] < 0 <= va[i]: zc.append(tt[i - 1] + (tt[i] - tt[i - 1]) * (-va[i - 1]) / (va[i] - va[i - 1])); arm = False
     zc = np.array(zc); fz = np.interp(tt, zc[1:], 1.0 / np.diff(zc)) if len(zc) > 3 else tt * 0 + 50
-    return dict(t=tt, P20=sm(VD * ID + VQ * IQ, 200), P=sm(VD * ID + VQ * IQ), Q=sm(VD * IQ - VQ * ID), V=sm(np.hypot(VD, VQ)), I=np.hypot(ID, IQ), Is=sm(np.hypot(ID, IQ)), ID=sm(ID), IQ=sm(IQ), f=fz,
+    return dict(Vraw=np.hypot(VD, VQ), t=tt, P20=sm(VD * ID + VQ * IQ, 200), P=sm(VD * ID + VQ * IQ), Q=sm(VD * IQ - VQ * ID), V=sm(np.hypot(VD, VQ)), I=np.hypot(ID, IQ), Is=sm(np.hypot(ID, IQ)), ID=sm(ID), IQ=sm(IQ), f=fz,
                 TRIP=g("TRIP"), K=c.get(f"{pre}:GF_K", tt * 0 + 1), DF=c.get(f"{pre}:GF_DF", tt * 0), E=c.get(f"{pre}:GF_E", tt * 0))
 
 def score(t, p, s):
@@ -79,7 +79,7 @@ def score(t, p, s):
         chk(osc < 0.03 and not tripped, f"stable (P std {osc:.3f}), no trip")
     elif t.startswith("A5"):
         ld = float(TESTS[t][4][1])
-        if p == "gfm":                                                       # on its droop: f = 50 (1 + MP (P* - P)), P* = Pav min(1, V/0.9); V = E R/|R + Zv| (resistive load, Q droop in E)
+        if p.startswith("gfm"):                                              # on its droop: f = 50 (1 + MP (P* - P)), P* = Pav min(1, V/0.9); V = E R/|R + Zv| (resistive load, Q droop in E)
             E = float(s["E"][end].mean()); R = 1.0 / (ld * P0); vp = E * R / abs(complex(R + 0.06, 0.30)); fp = 50 * (1 + 0.02 * (P0 * min(1, m1["V"] / 0.9) - m1["P"]))
             chk(abs(m1["V"] - vp) <= 0.03 and 0.85 <= m1["V"] <= 1.1, f"V end {m1['V']:.3f} on the droop ({vp:.3f}; 0.85-1.1)"); chk(abs(m1["f"] - fp) <= 0.1, f"f end {m1['f']:.3f} Hz on the droop ({fp:.3f})")
         else: chk(0.9 <= m1["V"] <= 1.1, f"V end {m1['V']:.3f} in 0.9-1.1"); chk(abs(m1["f"] - 50) <= 1.0, f"f end {m1['f']:.3f} Hz within 1 Hz")
@@ -90,12 +90,21 @@ def score(t, p, s):
     elif t.startswith("A8"):
         mid = (tt > T1 + 3) & (tt < T1 + 4.5); chk(not tripped, "no trip (relay off)"); chk(float(s["P"][mid].std()) < 0.03, f"stable at the overvoltage (P std {float(s['P'][mid].std()):.3f})")
         chk(float(s["Q"][mid].mean()) < m0["Q"] - 0.05 or float(s["Is"][mid].mean()) > 1.05, f"absorbs more Q ({float(s['Q'][mid].mean()):.3f} vs {m0['Q']:.3f}) or at the limit ({float(s['Is'][mid].mean()):.3f})")
+    def spec(w):                                                         # largest non-switching component of |V| between 2 and 250 Hz in a window
+        v = s["Vraw"][w]; n = len(v)
+        if n < 200: return 0.0, 0.0
+        F = np.fft.rfftfreq(n, tt[1] - tt[0]); A_ = 2 * np.abs(np.fft.rfft((v - v.mean()) * np.hanning(n))) / (n / 2); b = (F >= 2) & (F <= 250)
+        i = np.argmax(A_[b]); return float(F[b][i]), float(A_[b][i])
+    fe, ae = spec((tt > T1 + 0.05) & (tt < T1 + 0.55)); fl, al = spec(tt > tt[-1] - 0.5)
+    grow = al > 1.5 * ae and al > 0.005; out["osc_early"] = f"{ae:.4f}@{fe:.0f}Hz"; out["osc_late"] = f"{al:.4f}@{fl:.0f}Hz"
+    why.append(("GROWS " if grow else "") + f"V 2-250 Hz: early {ae:.4f} pu at {fe:.0f} Hz, late {al:.4f} pu at {fl:.0f} Hz")
+    if grow: ok = False
     out["pass"] = ok; out["why"] = "; ".join(why); return out
 
 def figure(t, S):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(5, 1, figsize=(10, 11), sharex=True); col = {"gfl0": "tab:gray", "gfl1": "tab:blue", "gfm": "tab:red"}
-    lab = {"gfl0": "grid following, fixed PF (event)", "gfl1": "grid following, voltage control (P1)", "gfm": "grid forming (P11)"}
+    fig, ax = plt.subplots(5, 1, figsize=(10, 11), sharex=True); col = {"gfl0": "tab:gray", "gfl1": "tab:blue", "gfm": "tab:red", "gfmq0": "tab:orange"}
+    lab = {"gfl0": "grid following, fixed PF (event)", "gfl1": "grid following, voltage control (P1)", "gfm": "grid forming (P11)", "gfmq0": "grid forming, Q = 0 before"}
     for p, s in S.items():
         for i, (k, yl) in enumerate((("P", "P [pu]"), ("Q", "Q [pu]"), ("V", "V PCC [pu]"), ("Is", "|I| [pu]"), ("f", "f PCC [Hz]"))):
             ax[i].plot(s["t"], s[k], color=col[p], lw=1.2, label=lab[p]); ax[i].set_ylabel(yl); ax[i].grid(alpha=.3)
@@ -115,6 +124,6 @@ for t in tests:
         except Exception as e: rows[(t, p)] = dict(test=t, plant=p, **{"pass": False, "why": f"no result: {e}"})
         r = rows[(t, p)]; print(f"{t:9s} {p:5s} {'PASS' if r['pass'] in (True, 'True') else 'fail'}  {r['why']}")
     if S: print("  figure", figure(t, S))
-H = ["test", "plant", "pass", "trip", "P_end", "Q_end", "V_end", "Imax", "f_end", "osc", "why"]
+H = ["test", "plant", "pass", "trip", "P_end", "Q_end", "V_end", "Imax", "f_end", "osc", "osc_early", "osc_late", "why"]
 with open(csvp, "w", newline="") as f:
     w = csv.DictWriter(f, H, extrasaction="ignore"); w.writeheader(); [w.writerow(rows[k]) for k in sorted(rows)]
