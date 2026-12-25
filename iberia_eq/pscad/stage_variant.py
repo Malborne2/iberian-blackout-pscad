@@ -76,6 +76,19 @@ if not any(x.startswith("PATCH|") for x in A.set) or A.allow_extra: step(_vc, "v
 else: log("verify_case: PATCH sets present and no --allow-extra: full diff skipped, --sets still checked"); step([os.path.join(HERE, "verify_case.py"), "--pscx", PX, "--root", os.environ["PSCAD_RUNROOT"]] + [a for x in _sets for a in ("--sets", x)], "verify_case (sets)")
 for s in A.live:
     kind, kv = s.split(":", 1); step([os.path.join(HERE, "set_live.py"), "--pscx", PX, f"--{kind}", f" {kv}"], f"live {s}")   # set_live fails if none matched
+def _tforce(px):                                                 # S36 sec 55: Tforce of every RES plant by Sbase
+    import re as _re; t_ = open(px, encoding="utf-8", errors="ignore").read(); o_ = {}
+    for u_ in _re.findall(r'<User [^>]*defn="v2:RES_Plant".*?</User>', t_, _re.S):
+        q_ = dict(_re.findall(r'name="(\w+)" value="([^"]*)"', u_))
+        try: o_[f"{float(q_['Sbase'].split()[0]):g}"] = float(q_.get("Tforce", "1e9").split()[0])
+        except (KeyError, ValueError): pass
+    return o_
+_t0 = {"b1": 12.0, "q": 12.0, "b2": 67.0, "c": 88.0, "c1": 88.0, "c2": 92.0}[A.frm]
+_tb, _tv = _tforce(_BPX), _tforce(PX)
+_lost = [f"{k} (base Tforce {_tb[k]:g} <= t {_t0:g}, variant {_tv.get(k, 1e9):g})" for k in _tb if _tb[k] <= _t0 < _tv.get(k, 1e9)]
+if _lost:                                                       # owner via paper session: a plant forced off before the snapshot must stay off after it
+    log(f"forced-trip check FAILED: these plants were forced off before the restart and would reconnect: {', '.join(_lost)}"); sys.exit(f"{A.name}: forced trip lost at the restart")
+log(f"forced-trip check: {sum(1 for k in _tb if _tb[k] <= _t0)} plant(s) forced off before t {_t0:g} stay off")
 step([os.path.join(HERE, "ref_check.py"), "--name", A.name, "--stage", A.frm, "--pscx", PX], "ref_check (best chain, same stage; S34 sec 153)")   # owner, strict
 order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through and A.frm in order else [A.frm]
 prev = src

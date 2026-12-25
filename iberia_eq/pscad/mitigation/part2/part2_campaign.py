@@ -347,13 +347,14 @@ class Campaign:
              f"{len(s.active())}/{s.cfg['slots']} slots busy, {waiting} more ready, records {s.S.get('rec_gb', 0)} GB" + (f", HOLD: {hold}" if hold else ""), "", "| search | what | done | running | limit | note |", "|---|---|---|---|---|---|"]
         for q in s.cfg["searches"]:
             lo, hi, odd = s.bracket(q); R = s.result(q["id"]); a = [f"{r['size']:g}" + (f" (r {r['r']:.0f})" if r.get("r") else "") for r in s.runs(q["id"]) if r["state"] == "active"]
-            lim = "" if q.get("baseline") else f"{'?' if lo is None else format(lo, 'g')} to {format(hi, 'g')} {q.get('unit', '')}" if hi is not None else (f"> {lo:g}" if lo is not None else "")
+            lim = "INVALID (see note)" if q.get("invalid") else "" if q.get("baseline") else f"{'?' if lo is None else format(lo, 'g')} to {format(hi, 'g')} {q.get('unit', '')}" if hi is not None else (f"> {lo:g}" if lo is not None else "")
             note = "PARKED: " + s.S["parked"][q["id"]][:80] if q["id"] in s.S["parked"] else "" if q.get("ready") else "to be built"
             o.append(f"| {q['id']} | {q['what']} | " + " ".join(f"{k:g}:{v[:4]}" for k, v in sorted(R.items())) + f" | {' '.join(a)} | {lim}{' (not monotone)' if odd else ''} | {note} |")
         write(os.path.join(s.home, "STATUS.md"), "\n".join(o) + "\n")
+        INV = {q["id"] for q in s.cfg["searches"] if q.get("invalid")}            # S36 sec 55: searches whose results are invalid (base D Granada reconnect)
         rows = [r for r in s.S["runs"].values() if r["state"] == "done"]; H = ["outcome", "sep", "n_trips", "f_min", "f_end", "f_slope", "vcar_max", "vcar_end", "vcar_slope", "r_end"]
         write(os.path.join(s.home, "results.csv"), "search,size,run," + ",".join(H) + ",first_trips\n" + "".join(
-            f"{r['sid']},{r['size']:g},{r['name']}c," + ",".join("" if r["res"][h] is None else str(r["res"][h]) for h in H) + ',"' + " ".join(f"{k}@{v:.2f}" for k, v in sorted(r["res"]["trips"].items(), key=lambda kv: kv[1])[:6]) + '"\n' for r in rows))
+            f"{r['sid']},{r['size']:g},{r['name']}c," + ",".join(("INVALID:" if h == "outcome" and r["sid"] in INV else "") + ("" if r["res"][h] is None else str(r["res"][h])) for h in H) + ',"' + " ".join(f"{k}@{v:.2f}" for k, v in sorted(r["res"]["trips"].items(), key=lambda kv: kv[1])[:6]) + '"\n' for r in rows))
 
 
 if __name__ == "__main__":

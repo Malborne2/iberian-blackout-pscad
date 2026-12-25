@@ -23547,3 +23547,17 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   P5ArKa 1.08125 until r 88.397, when 4a trips and the cascade follows (the only other difference of that case from Q1 at 1.08125 is the 130 MVA
   plant, 1.0365 instead of 1.08125). **So the Q1 limit is 1.08125-1.08312 pu from the runs we have**; the driver line "1.12 prevents, nothing
   smaller tested fails" is not an open limit. No more sizes.
+
+### 55. Base D invalid: Granada reconnected at the r 76 restart; fixed, D0 rerun frozen (2026-12-25 17:15-17:30, agent: claude-main)
+- Found by the paper session from the records: v76kgb trips Granada (394.44) by Tforce 69.220 with Vt1 1.1000, so no voltage latch is set. The base D
+  stage C line (stagec_v76d.txt, copied into every D spec, and stagec_s36v78c.txt) set tforce=394.44:1e9; the Tforce comparator has no memory, so
+  TRIP returned to 0 at the first step after the restart (v68limD0_0c from r 76.001: TRIP 0, STGSH 1, ID 0.79-0.83; T_R1 0 until r 81.59; same in
+  v68limP2Bd1_4000c). Bases A and B are right (Granada tripped on voltage, latched; v68limB0K_0c TRIP 1, ID 0).
+- **All base D results are invalid: D0, P2Bd0, P2Bd1 ("4000 prevented" must not be quoted), P2Bd2.** Searches retired with `"invalid": true`;
+  results.csv outcome "INVALID:..." and STATUS limit "INVALID (see note)" (part2_campaign.py). Cut 17:21: P2Bd1 2000 (r 76), P2Bd2 4000 (r 88),
+  P2Bd2 8000 (r 79). The P2Bd builds had Kiq 0 on the seven units (specs and verified sets).
+- Fix: tforce=...,394.44:57.22 (= Tforce 69.220, as v76kgb) in stagec_v76d.txt and stagec_s36v78c.txt (v78gkgD / v78pkgD). P6aBd1 and P2sB use
+  base B (not affected).
+- New check in stage_variant.py (every stage restart, so every campaign and queue stage): a plant whose Tforce in the base is at or before the
+  restart time must keep it at or before that time in the variant, else the run is refused ("forced trip lost at the restart"). It would have
+  refused D0 (base 69.22, variant 1e9). D0K (D0 rerun, frozen): "forced-trip check: 1 plant(s) forced off before t 88 stay off", launched 17:22.

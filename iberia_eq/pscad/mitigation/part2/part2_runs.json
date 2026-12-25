@@ -49,6 +49,19 @@
  },
  "searches": [
   {
+   "id": "D0K",
+   "what": "no measure, base D (control chain v76), Granada kept tripped (tforce 394.44:57.22), Q-hold frozen",
+   "base": "D",
+   "sizes": [
+    0
+   ],
+   "keys": {},
+   "ready": true,
+   "baseline": true,
+   "keep_raw": true,
+   "note": "rerun of D0 after the Granada reconnect fault; send to the paper session before the delayed reactors go again"
+  },
+  {
    "id": "D0",
    "what": "no measure, base D (control chain v76)",
    "base": "D",
@@ -58,7 +71,10 @@
    "keys": {},
    "ready": true,
    "baseline": true,
-   "keep_raw": true
+   "keep_raw": true,
+   "retired": true,
+   "invalid": true,
+   "note": "INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)"
   },
   {
    "id": "P5ArKa",
@@ -270,11 +286,13 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
    },
-   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level",
+   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level; INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)",
    "sizes": [
     4000,
     8000
-   ]
+   ],
+   "retired": true,
+   "invalid": true
   },
   {
    "id": "P2Bd2",
@@ -287,11 +305,13 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
    },
-   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level",
+   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level; INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)",
    "sizes": [
     4000,
     8000
-   ]
+   ],
+   "retired": true,
+   "invalid": true
   },
   {
    "id": "P6aBd1",
@@ -481,7 +501,10 @@
    "ready": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0,--pre=v76kgb"
-   }
+   },
+   "retired": true,
+   "invalid": true,
+   "note": "INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)"
   },
   {
    "id": "P4bBL",
@@ -773,5 +796,6 @@
  ],
  "_doc_slots": "S36 sec 33: slots 5 while chain v76 (Part II, queued outside the driver) runs; back to 6 when it ends | 2026-12-25 12:30: 5 while the measure chains v77g / v77p run in the queue (owner: dip slot to Part II; SLD slot untouched; 8 solvers in total) | 12:45: 5 (SLD slot CPU 12 on loan to Part II, owner via paper session; SLD gets the next free slot when it has a candidate) | 13:05: 6 (v77p stage A failed, its slot to the campaign until the time-gated P1 is verified)",
  "_doc_qhold": "Owner 2026-12-25 ~14:04 (via paper session): G1-G7 Q-hold frozen from r 76 (Kiq 0 on P0 660,1045,1692,570,290,320,330) in every new Part II stage C (overrides.kiq); AVR and PSS active. Searches whose results depend on the active loop are retired (kept as the paper's sensitivity).",
- "_doc_unsettled": "Paper session 2026-12-25: a measure that ends 'unsettled' at its largest size without a split gets one LONG run to r 130 (t_end 142, frozen, single size), not more sizes (P4bB -> P4bBL; P2BK 4000 if it ends so)."
+ "_doc_unsettled": "Paper session 2026-12-25: a measure that ends 'unsettled' at its largest size without a split gets one LONG run to r 130 (t_end 142, frozen, single size), not more sizes (P4bB -> P4bBL; P2BK 4000 if it ends so).",
+ "_doc_baseD": "2026-12-25: base D stage C line (stagec_v76d.txt) now keeps Granada's forced trip (tforce 394.44:57.22 = Tforce 69.220, as in v76kgb). D0 / P2Bd* before this are invalid."
 }
