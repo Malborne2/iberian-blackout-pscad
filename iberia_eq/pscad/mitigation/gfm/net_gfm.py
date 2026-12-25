@@ -64,6 +64,7 @@ else:
     hq = [u for u in sch.findall("User") if u.get("defn") in ("master:hardlimit", "v2:hlimqt") and pv(u).get("UL") is not None and pv(u)["UL"].get("value") == "Qmode"]
     if len(hq) != 2: sys.exit(f"{len(hq)} Qmode selector hardlimits found (expected 2)")
     for u in hq: u.set("defn", "v2:hlimqt"); u.set("name", "v2:hlimqt"); put(u, "TP", "Tp1")
+    for u in [w for w in sch.findall("User") if w.get("defn") == "v2:sumilim"]: put(u, "TP", "Tp1")   # total current limit also from Tp1 (start-up currents reach ~5 pu; RES_GFM limits only after release)
     if not [p_ for p_ in rp.iter("parameter") if p_.get("name") == "Tp1"]:
         rp.find("form/category").append(ET.fromstring('<parameter type="Real" name="Tp1" desc="Qmode acts from this time [s]; before: constant power factor (net_gfm)" content_type="Constant" min="0" max="1E+12" unit="" group="" helpmode="Append" animate="false"><value>0.0</value><cond type="Enable">true</cond><help /></parameter>'))
     if not [u for u in sch.findall("User") if u.get("defn") == "master:import" and pv(u)["Name"].get("value") == "Tp1"]:

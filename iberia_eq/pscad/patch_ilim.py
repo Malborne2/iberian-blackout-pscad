@@ -25,7 +25,7 @@ if sorted(J) != ["IDREF", "IQREF"]: sys.exit(f"inner-loop junctions not found: {
 if not [d for d in defs if d.get("name") == "sumilim"]:
     lib = ET.parse(r"C:\Program Files (x86)\PSCAD\5.1.0\master.pslx").getroot(); d = copy.deepcopy([x for x in lib.iter("Definition") if x.get("name") == "sumjct"][0])
     d.set("name", "sumilim"); d.set("id", "1200000910"); d.set("crc", "0"); d.set("group", ""); cat = d.find("form/category")
-    for n, desc, ct in (("IT", "Total current limit [pu], 0 = off", "Constant"), ("XO", "The other current reference (signal)", "Variable")):
+    for n, desc, ct in (("IT", "Total current limit [pu], 0 = off", "Constant"), ("XO", "The other current reference (signal)", "Variable"), ("TP", "Limit acts from this time [s] (0 = always; P1: Tp1)", "Constant")):
         cat.append(ET.fromstring(f'<parameter type="Real" name="{n}" desc="{desc}" content_type="{ct}" min="-1E+308" max="1E+308" unit="" group="" helpmode="Append"'
                                  + (' intent="Input" dim="1"' if ct == "Variable" else "") + ' animate="false"><value>0.0</value><cond type="Enable">true</cond><help /></parameter>'))
     s = [x for x in d.iter("segment") if x.get("name") == "Fortran"][0]
