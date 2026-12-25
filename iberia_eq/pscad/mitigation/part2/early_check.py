@@ -24,7 +24,9 @@ RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); T0, K
 
 def zones(rec, by):
     from legacy_out import load
-    t, c = load(rec if os.path.isabs(rec) else os.path.join(RUNS, rec), "v2"); r = np.asarray(t) - 12.0; n = 1e-3 / float(np.median(np.diff(r)))
+    src = rec if os.path.isabs(rec) else os.path.join(RUNS, rec)
+    if os.path.isdir(os.path.join(src, "v2.gf81_x86")): src = os.path.join(src, "v2.gf81_x86")   # a running case folder: its record is in the build folder
+    t, c = load(src, "v2"); r = np.asarray(t) - 12.0; n = 1e-3 / float(np.median(np.diff(r)))
     w = (r > T0 - 0.05) & (r < by + 0.05); g = np.arange(T0, min(by, float(r[-1]) - 0.05), 1e-3); V = {}
     for z in sorted({k[2:-3] for k in c if k.startswith("V_") and k.endswith("[1]") and not k.endswith("_TS[1]") and "Morocco" not in k and k != "V_MA[1]"}):
         v = np.sqrt(sum(np.asarray(c[f"V_{z}[{i}]"])[w] ** 2 for i in (1, 2, 3))); m = lambda k: np.convolve(v, np.ones(k) / k, mode="same")

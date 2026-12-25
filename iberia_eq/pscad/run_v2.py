@@ -142,7 +142,9 @@ stage("launch", 300)
 # under a lock (solver_slots.py: live solvers + runs that hold a slot and are still building), so two runs that build together cannot both see
 # the same free slot. Waits at most 60 min; the slot is released when this script exits.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from solver_slots import acquire as _acq
+stage(None)                                                       # the wait for a slot is not part of the 300 s launch limit (P10 failed so, 22:33)
 if not _acq(BUILD, log=L): L("RUN FAILED: no free solver slot within 60 min"); raise SystemExit(8)
+stage("launch", 300)
 for k_ in range(4):                                                  # S30: launch races when several start together
     before_ = _pscad_pids()
     try: pscad = mhi.pscad.launch(minimize=False, splash=False, timeout=60); break
