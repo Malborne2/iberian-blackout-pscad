@@ -23363,3 +23363,32 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   - Frequency flat (49.969 -> 49.966 Hz).
   - G1 Almaraz II (SyncUnit 10, P0 660) Q -0.29 -> -0.18 pu (about +122 Mvar less absorption); all other units 0.01-0.04 pu. France exchange -129 MW.
   - Reading: G1's Q-hold integrator still settling after r 76 drives most of it. Not yet proven: a stage-C copy with G1's Kiq frozen at r 76 is the test.
+
+### 40. Q-hold sensitivity, P1 time gate, v77 failures (2026-12-25 10:30-13:30, agent: claude-main)
+- Q-hold sensitivity chains (Kiq of the fitted Q-holds set to 0): P5ArK 1.085 (G1) prevented, P5ArKa 1.085 (G1-G7) prevented, so the base-A limit depends on
+  the fitted G1 Q-hold (rule c holds). A0K split r 81.722 (base 81.639), B0K 81.877 (base ~81.85): rule a not met. P5BK 1.125 prevented (paper session check:
+  Kiq of the seven units is the only difference), rule b holds. The choice between freezing the seven Q-holds from r 76 and a refit goes to the owner
+  through the paper session; the queue is not changed until the answer.
+- v77p stage A failed "pre-release balance, gross start-up offset" (Qmode 1 from t 0). Fix: Qmode and Itot gated at Tp1 (net_gfm.py hlimqt, sumilim TP).
+  Bench: gfl0 vs gfl0n max diff 0.0; gfl1n (Tp1 1e9) vs gfl0n 0.0 after Itot gating; gfl1t switch at 1.0 s IQ step 0.006, settles.
+- v77g stage A finished 13:11; state check FAIL (V_BAD_TS +1.29, V_GRA -1.26 kV ...). Cause: transforms used the previous step's THETA plus a second lag on
+  IDREF/IQREF. v77g and v77p dropped; one chain v78 (--gfm-both) carries both measures switched by live parameters. v77p (A77p2) stopped 13:20; the queue
+  retried it 13:23 (kill within 150 s counts as refused solver) and it was stopped again 13:31 (8 min in, no retry).
+
+### 41. RES_GFM override copies; block-order problem (2026-12-25 12:30-13:20, agent: claude-main)
+- make_resgfm.py: no label renames; tvektag (copy of master tvekta) and sumgfm (copy of sumjct) take GFTH / GFID / GFIQ when GFREL > 0.5, passed as
+  Variable parameters. Bench: A1 gfmoff (Tgfm 1e9) vs gfl0n identical to t 0.0788 s, then 532 V apart on VbrA. Cause: the parameter references create
+  dependency loops (tvektag - gfmctl - transforms; sumgfm - gfmctl), so PSCAD reorders blocks (block lists of RES_GFM.f and RES_Plant.f differ).
+
+### 42. Literal-name fix: gfmoff bit-identical to gfl0n; v78 stage A started (2026-12-25 13:20-13:40, agent: claude-main)
+- Fix proposed by the paper session: the copies read GFREL, GFTH, GFID, GFIQ by literal name (no $ parameters): tvektag `IF (GFREL .GT. 0.5) $Theta = GFTH`,
+  two sum definitions sumgfmd / sumgfmq (`$OUT = GFID` / `GFIQ`). best_chain v78 allow list: new:sumgfmd, new:sumgfmq.
+- Generated code (A1_gfmoff RES_GFM.f): the four signals declared, loaded from STOF(ISTOF+221..224) at step start and stored at step end; read at lines
+  644/991/1014, written by gfmctl at 1173-1224. Block-header order equals RES_Plant.f of gfl0n except the 3 renames plus gfmctl and 5 pgbs.
+- Acceptance: `python iberia_eq/pscad/mitigation/gfm/bench_diff.py C:/PSCAD_work/claude-main/gfm/A1_gfl0n C:/PSCAD_work/claude-main/gfm/A1_gfmoff`:
+  22 shared channels, max |diff| 0, BIT-IDENTICAL (the sec 41 build: first difference t 0.0788 s). Paper session confirmed 0.0 on its 8 paired channels.
+- Released GFM (gfmtv4b, TV 4 ms; gate_a_run24/25): A1 PASS, A5l08 PASS (V 0.896, f 50.321 Hz on the droop). A10 MISS: |I| (10 ms) before the split
+  1.123 vs score line 1.122 (sec 41 build 1.114). The P1 plant gfl1 has the same miss (1.123, gate_a.csv). Line kept; recorded as a miss for GFM and P1;
+  it does not stop the repeats. Reported to the owner by the paper session before v78g/v78p.
+- v78 stage A (job A78, queue.d/jobs_s36v78.txt): verify_case EFMX 6.03 PASS, launched 13:36 cpu 12, solver running 13:37. Next: measure_gate --state
+  v78 v78a against v76a plus max diff over shared channels.
