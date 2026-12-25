@@ -23701,3 +23701,20 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   (2.9 GB). Kept raw: A1_gfl0n, A1_gfmoff, A1_gfl1t, A1_gfmp1t, F9_* (bit-identity references). gate_a.py --rescore now needs the npz copies for
   the others (not yet supported).
 - P2sB 4000 (first run of south-only proportional reactors, frozen): collapsed, split r 82.9, stopped at r 87 by the driver (normal end).
+
+### 68. Disk cause, holds, invalid P2sB / P6aB, P2sBd1K, oscillation check, P10 cores (2026-12-25 22:00-23:10, agent: claude-main)
+- Disk (paper session): pagefile.sys grew to 55.5 GB (committed memory 83 of 86.6 GB); 382 PickerHost.exe ("FirewallNotificationDialogServer")
+  hold 15.9 GB, apparently one firewall notice per newly built solver exe, never closed. Owner's decision; firewall not touched. New starts held
+  (campaign cap 0; queued next stages start only when the current ones end); disk_guard.py running (stops v76p10kb1 first below 3 GB). The gfm raw
+  deletion of sec 67 was done at the owner's own request in this session, after the npz copies were written and read back.
+- P2sB 4000 invalid (20-22 Hz control oscillation from r 78, PT_S to 21 kV; --south = 3 x the gain per bus of P2BK); P6aB 600-4000 invalid (the
+  HVDC reactive control never started: start level 414.2 kV at CAT not reached; identical voltages to r 80; loop active). Records kept.
+- P2sBd1K (switched reactors, 1 s delay, south only, base D, frozen; replaces P2sB): patch_delay_apply.py --south (dry run on the D0K case: 4000 Mvar
+  on 8 load branches, thresholds v76kgb + 2 kV as P2Bd1K). Ready, held by the start hold. P6aBd1 stays parked (optional at the end).
+- osc_check.py: sustained 5-45 Hz zone-voltage oscillation (three overlapping 0.6 s windows in a row, from r 76.5 to the split). The 3 kV line
+  flags every run including the controls (A0 9.5, A0K 8.7, B0K 12.4, D0K 9.9 kV during the cascade); clear outliers: P2sB 4000 32.3 kV 20 Hz, P2B
+  8000 49.5 kV 48 Hz, P6bB 1000 / 2000 / 4000 25.8 / 40.9 / 50.6 kV at CAT 35-40 Hz. Driver: res["osc"] stored for every run, WAKE warning above
+  20 kV (~2 x the controls); never a relabel. List: mitigation/part2/osc_state_20261225.txt.
+- P10 cores: patch_core adds nothing below the knee (I1 = 0 for flux < 1.25 pu). Control v76kb1 r 0-55, load buses, 40 ms mean: max flux 1.088 pu
+  (SCE, r 53.09), so the cores carry exactly 0 Mvar before the event in the control and in P10 (lower voltage). 10 kV check of P10 pending (record
+  at r 1.5).
