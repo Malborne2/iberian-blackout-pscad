@@ -24,8 +24,8 @@ PRM = [("GFon", 1.0, "1 = grid forming after Tgfm, 0 = grid following"), ("Tgfm"
        ("TW", 0.1, "Frequency filter [s]"), ("NQ", 0.05, "Voltage droop [pu V / pu Q]"), ("TQ", 0.05, "Q filter [s]"), ("Rv", 0.06, "Virtual resistance [pu]"),
        ("Xv", 0.30, "Virtual reactance [pu]"), ("Igfm", 1.1, "Total current limit [pu]"), ("KIC", 0.2, "Power cap integral gain [pu f / pu P / s]"),
        ("KPC", 0.01, "Power cap proportional gain"), ("FCAP", 0.12, "Power cap frequency range [pu] (6 Hz)"), ("TV", 0.002, "Voltage filter of the virtual admittance [s]")]
-SIG = [("VD", "VD"), ("VQ", "VQ"), ("IDF", "IDF"), ("IQF", "IQF"), ("THP", "THPLL"), ("IDR", "IDREF_O"), ("IQR", "IQREF_O"), ("PAV", "Pref"), ("TRP", "TRIP")]
-OUT = [("THO", "THETA"), ("IDO", "IDREF"), ("IQO", "IQREF"), ("GFO", "GF_DF"), ("GPO", "GF_PU"), ("GEO", "GF_E"), ("GKO", "GF_K")]
+SIG = [("VD", "VD"), ("VQ", "VQ"), ("IDF", "IDF"), ("IQF", "IQF"), ("THP", "THETA"), ("IDR", "IDREF"), ("IQR", "IQREF"), ("PAV", "Pref"), ("TRP", "TRIP")]   # S36 sec 41: reads the ORIGINAL signals
+OUT = [("THO", "GFTH"), ("IDO", "GFID"), ("IQO", "GFIQ"), ("GFO", "GF_DF"), ("GPO", "GF_PU"), ("GEO", "GF_E"), ("GKO", "GF_K"), ("RLO", "GFREL")]
 CODE = r"""#STORAGE REAL:10
 #LOCAL REAL DL_,DW_,QF_,CN_,CP_,E0_,PH_,Q0_,VRF_,VIF_
 #LOCAL REAL VR_,VI_,IR_,II_,ER_,EI_,EM_,ZZ_,UR_,UI_,AM_,KK_
@@ -51,6 +51,7 @@ CODE = r"""#STORAGE REAL:10
         $IDO = $IDR
         $IQO = $IQR
         $GFO = 0.0
+        $RLO = 0.0
         $GPO = VR_*$IDR - VI_*$IQR
         $GKO = 1.0
         IR_ = $IDR
@@ -97,6 +98,7 @@ CODE = r"""#STORAGE REAL:10
         $IDO = KK_*UR_
         $IQO = -KK_*UI_
         $GFO = DW_ + CN_ + CP_
+        $RLO = 1.0
         $GPO = PU_
         $GEO = EM_
         $GKO = KK_
@@ -138,11 +140,28 @@ defs.append(d)
 g2 = copy.deepcopy(rp); g2.set("name", "RES_GFM"); g2.set("id", "1200000931"); g2.set("crc", "0")
 sch = g2.find("schematic"); xy = lambda u: (int(u.get("x")), int(u.get("y")))
 lab = lambda n, p: [u for u in sch.findall("User") if u.get("defn") == "master:datalabel" and pv(u)["Name"].get("value") == n and xy(u) == p]
-REN = [("THETA", (504, 1152), "THPLL"), ("IDREF", (1152, 5040), "IDREF_O"), ("IQREF", (1152, 5256), "IQREF_O")]
-for n, p, new in REN:
-    L = lab(n, p)
-    if len(L) != 1: sys.exit(f"label {n} at {p} not found: RES_Plant changed, check the producer positions")
-    pv(L[0])["Name"].set("value", new)
+# S36 sec 41 (paper session + claude-main): no label renames. Before release every original block runs in its original place and order
+# (bit-identical to RES_Plant); the PLL and the two final reference sums are copies that take the grid-forming values only once GFREL = 1.
+def override(defname, newname, newid, anchor_ok, extra_params, code):
+    if not [d for d in defs if d.get("name") == newname]:
+        d_ = copy.deepcopy([x for x in LIB.iter("Definition") if x.get("name") == defname][0]); d_.set("name", newname); d_.set("id", newid); d_.set("crc", "0"); d_.set("group", "")
+        for n_, ds_ in extra_params: d_.find("form/category").append(par(n_, "Variable", 0.0, ds_))
+        sg_ = [x for x in d_.iter("segment") if x.get("name") == "Fortran"][0]; t_ = sg_.text
+        if not anchor_ok(t_): sys.exit(f"master:{defname} script not as expected")
+        sg_.text = code(t_); defs.append(d_)
+override("tvekta", "tvektag", "1200000932", lambda t: t.count(" #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n#ELSE") == 1,
+         [("GREL", "release flag (signal)"), ("GTH", "grid-forming angle (signal)")],
+         lambda t: t.replace(" #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n#ELSE", " #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n      IF ($GREL .GT. 0.5) $Theta = $GTH\n#ELSE"))
+override("sumjct", "sumgfm", "1200000933", lambda t: t.rstrip().endswith("#ENDIF") and t.count("#IF DPath<10") == 1,
+         [("GREL", "release flag (signal)"), ("GI", "grid-forming current reference (signal)")],
+         lambda t: t.rstrip()[:-len("#ENDIF")] + "      IF ($GREL .GT. 0.5) $OUT = $GI\n#ENDIF")
+pll = [u for u in sch.findall("User") if u.get("defn") == "master:tvekta"]
+if len(pll) != 1: sys.exit(f"{len(pll)} PLLs in RES_Plant")
+pll[0].set("defn", "v2:tvektag"); pll[0].set("name", "v2:tvektag"); [ET.SubElement(pll[0].find("paramlist"), "param", name=k, value=v) for k, v in (("GREL", "GFREL"), ("GTH", "GFTH"))]
+for (x_, y_), gi in (((1116, 5040), "GFID"), ((1116, 5256), "GFIQ")):        # the sums whose outputs are IDREF / IQREF (labels at x + 36)
+    sj = [u for u in sch.findall("User") if u.get("defn") == "master:sumjct" and xy(u) == (x_, y_)]
+    if len(sj) != 1 or not lab("IDREF" if gi == "GFID" else "IQREF", (x_ + 36, y_)): sys.exit(f"reference sum at {x_},{y_} not found")
+    sj[0].set("defn", "v2:sumgfm"); sj[0].set("name", "v2:sumgfm"); [ET.SubElement(sj[0].find("paramlist"), "param", name=k, value=v) for k, v in (("GREL", "GFREL"), ("GI", gi))]
 cat2 = g2.find("form/category")
 for n, v, ds in PRM: cat2.append(ET.fromstring(f'<parameter type="Real" name="{n}" desc="{ds} (RES_GFM)" content_type="Constant" min="-1E+308" max="1E+308" unit="" group="" helpmode="Append" animate="false"><value>{v}</value><cond type="Enable">true</cond><help /></parameter>'))
 X0, Y0 = 1908, 216
@@ -163,7 +182,7 @@ for i, (n, _, _) in enumerate(PRM):                                          # p
     assert not [p for p in occ if abs(p[0] - x) < 60 and abs(p[1] - y) < 30], f"import place {x},{y} not free"
     v = copy.deepcopy(imp); v.set("id", str(930000300 + i)); v.set("x", str(x)); v.set("y", str(y)); pv(v)["Name"].set("value", n); sch.append(v)
 pg = [u for u in sch.findall("User") if u.get("defn") == "master:pgb"][0]
-for i, (_, s_) in enumerate(OUT[3:] + [(None, "THETA")]):                     # record the internal signals (and the grid-forming angle THETA): label - wire - pgb
+for i, (_, s_) in enumerate(OUT[3:7] + [(None, "THETA")]):                     # record the internal signals (and the grid-forming angle THETA): label - wire - pgb
     x, y = X0 + 436, Y0 + 72 + 36 * i
     v = copy.deepcopy([w for w in sch.findall("User") if w.get("defn") == "master:datalabel"][0]); v.set("id", str(930000400 + i)); v.set("x", str(x)); v.set("y", str(y)); pv(v)["Name"].set("value", s_); sch.append(v)
     w = ET.SubElement(sch, "Wire", classid="WireOrthogonal", id=str(930000410 + i), name="", x=str(x), y=str(y), w="82", h="10", orient="0", disable="false")
