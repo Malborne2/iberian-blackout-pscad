@@ -114,7 +114,7 @@ def hang_w(u):
     if u["defn"] == "master:freq-meas": return 342
     return 306
 DEPTH = 432                                                # equipment zone under a busbar [px]
-def eq_list(b): return sorted(HANG[b], key=lambda u: (EQORD.get(u["defn"], 8), u["P"].get("Name", ""), ORDER[u["id"]]))
+def eq_list(b): return sorted(HANG[b], key=lambda u: (EQORD.get(u["defn"], 8), (u["x"] + 9.92 * u["y"]) if (u["defn"] == "master:varrlc" and os.environ.get("SLD_ORDERKEY")) else 0, u["P"].get("Name", ""), ORDER[u["id"]]))
 SPAN = {b: sum(hang_w(u) for u in eq_list(b)) for b in GEO}
 nbr = collections.defaultdict(list)
 for u in BRANCH:
@@ -162,8 +162,17 @@ ZW = {b: max(SPAN[b], NCOL[b] * CW if GROUP[b] else 0) for b in GEO}
 DEP = {b: EQD + ((len(GROUP[b]) + NCOL[b] - 1) // NCOL[b]) * 54 + 72 if GROUP[b] else (EQD if SPAN[b] else 144) for b in GEO}
 KX = float(os.environ.get("SLD_KX", os.environ.get("SLD_K", 32))); KY = float(os.environ.get("SLD_KY", os.environ.get("SLD_K", 42)))   # px per geo unit
 BX = {}
+SRCPOS = {}                                                 # S36-sld sec 17 (owner: option 2): SLD_ANCHOR=src puts each busbar where the
+if os.environ.get("SLD_ANCHOR") == "src":                   # source draws its bus (its voltage-measuring node label, else its first label)
+    for b in GEO:
+        L_ = [v for v in P.us if v["defn"] == "master:nodelabel" and v["P"].get("Name") in (b, "B_" + b)]
+        L_ = sorted(L_, key=lambda v: (v["P"].get("MeasV") != "1", v["y"], v["x"]))
+        if L_: SRCPOS[b] = (L_[0]["x"], L_[0]["y"])
+    print("SLD_ANCHOR=src: busbars without a source label (geographic):", [b for b in GEO if b not in SRCPOS])
+SAX, SAY = float(os.environ.get("SLD_SAX", 0.75)), float(os.environ.get("SLD_SAY", 1.5))
 for b, g in GEO.items():
     x, y = sn(g["x"] * KX) + 360, sn(g["y"] * KY) + 1080
+    if b in SRCPOS: x, y = sn(SRCPOS[b][0] * SAX) + 360, sn(SRCPOS[b][1] * SAY) + 360
     nb_dn = sum(GEO[o]["y"] > g["y"] for o in nbr[b]); nb_up = len(nbr[b]) - nb_dn
     L = max(36 + ZW[b] + 54 + 108 * max(nb_dn, 1) + 36, 108 * (nb_up + 1) + 36, 252)
     BX[b] = [x, y, sn(L)]
@@ -239,6 +248,42 @@ for u in sorted(BRANCH, key=lambda u: ORDER[u["id"]]):
     BRA.append((u, e[n1], e[n2]))
 def ov(a, c): return min(BX[a][0] + BX[a][2], BX[c][0] + BX[c][2]) - max(BX[a][0], BX[c][0])
 BRA.sort(key=lambda t: (ov(t[1], t[2]) < 72, -abs(BX[t[1]][1] - BX[t[2]][1])))
+if os.environ.get("SLD_BUSMOVE"):                            # S36-sld sec 17 (owner: option 2): move busbars vertically until every
+    _SU = {v["id"]: v for v in P.us}                          # branch element can sit on its route in the source's x + K*y order
+    _T = sorted(BRA, key=lambda t: _SU[t[0]["id"]]["x"] + 9.92 * _SU[t[0]["id"]]["y"])
+    def _iv(a, c):                                            # key range of an element on an orthogonal route between two busbars
+        (xa, ya, la), (xc, yc, lc) = BX[a], BX[c]
+        return min(xa, xc) + 72 + 9.92 * min(ya, yc), max(xa + la, xc + lc) - 72 + 9.92 * max(ya, yc)
+    def _fails():
+        prev, bad = -1e18, []
+        for i, (u, a, c) in enumerate(_T):
+            lo, hi = _iv(a, c); v = max(lo, prev + 400)
+            if v > hi: bad.append(i)
+            else: prev = v
+        return bad
+    def _free(b, y):
+        x, _, l = BX[b]
+        return all(not (x - 144 < xo + lo_ and xo - 144 < x + l and y - 144 < yo + DEP[o] and yo - 144 < y + DEP[b]) for o, (xo, yo, lo_) in BX.items() if o != b)
+    y0 = {b: BX[b][1] for b in BX}; moves = 0
+    if os.environ.get("SLD_ORDERKEY") == "dump":
+        for u, a, c in _T: print(f"  {u['P'].get('Name') or u['defn']:8s} src {_SU[u['id']]['x']:5d},{_SU[u['id']]['y']:5d}  {a:12s} y {BX[a][1]:5d} x {BX[a][0]:5d}  {c:12s} y {BX[c][1]:5d} x {BX[c][0]:5d}")
+        sys.exit(3)
+    for it in range(400):
+        bad = _fails()
+        if not bad: break
+        u, a, c = _T[bad[0]]; best = None
+        for b in (a, c):
+            for k in range(1, 80):
+                for sgn in (-1, 1):
+                    y = BX[b][1] + sgn * 54 * k
+                    if y < 360 or not _free(b, y): continue
+                    old = BX[b][1]; BX[b][1] = y; nb = _fails(); BX[b][1] = old
+                    sc = (len(nb), (nb[0] if nb else 10 ** 6) * -1, k)
+                    if best is None or sc < best[0]: best = (sc, b, y)
+        if best is None or best[0][0] >= len(bad) and -best[0][1] <= bad[0]: print(f"SLD_ORDERKEY: busbar search stuck at {u['P'].get('Name')} ({len(bad)} left)"); break
+        BX[best[1]][1] = best[2]; moves += 1
+    print(f"SLD_ORDERKEY: busbar moves {moves}; branches out of order (route model): {len(_fails())}; "
+          + ", ".join(f"{b} {BX[b][1] - y0[b]:+d}" for b in BX if BX[b][1] != y0[b]))
 CAND = {}
 for u, a, c in BRA:
     CAND[u["id"]] = [q for q in cands(a, c, u["defn"] == "master:xfmr-3p2w") if not any(bar_hit(s_, (a, c)) for s_ in segs(q))]   # never across a busbar (PSCAD splices)
@@ -401,7 +446,21 @@ else:
     for u in sorted(KEEPNL, key=lambda u: ORDER[u["id"]]):      # measuring node labels sit on their busbar (left end)
         b = enet(P.uf.f((u["x"], u["y"]))); nl_i[b] += 1; x, y, l = BX[b]
         KEY[0] = rank([BUSNAME[b][0]]) if NODEORD else 10 ** 6; MAIN.user(u["raw"], x + 18 * nl_i[b], y, 0); param_refs(MAIN, u)
-    EQPOS = {}
+    EQPOS = {}; VDROP = {}
+    if os.environ.get("SLD_ORDERKEY"):                          # sec 18: varrlc order changes the arithmetic; PSCAD orders them by x + K*y
+        base = {}
+        for b in BX:
+            x, y, l = BX[b]; cx = x + 36
+            for u in eq_list(b):
+                if u["defn"] == "master:varrlc" and u["defn"] in KIND:
+                    n, dx, dy = term(u, b); base[u["id"]] = (cx + 54, y + 72 if n == "A" else y + 108)
+                cx += hang_w(u)
+        prev = None
+        for uid in sorted(base, key=lambda v: U[v]["x"] + 9.92 * U[v]["y"]):
+            bx_, by_ = base[uid]; e = 0
+            while prev is not None and not all(bx_ + K_ * (by_ + e) > p_ + 18 for K_, p_ in zip((9.86, 9.92, 9.99), prev)): e += 18
+            VDROP[uid] = e; prev = [bx_ + K_ * (by_ + e) for K_ in (9.86, 9.92, 9.99)]
+        print("SLD_ORDERKEY: varrlc extra drops:", {U[k]["P"].get("Name"): v for k, v in VDROP.items() if v})
     for b, lst in ((b, eq_list(b)) for b in BX):
         x, y, l = BX[b]; cx = x + 36
         for u in lst:
@@ -410,7 +469,8 @@ else:
                 xt = cx + 54; n, dx, dy = term(u, b); o = 1 if n == "A" else 3
                 ox, oy = xt, y + 72
                 if n != "A": oy = y + 108
-                MAIN.wire([(xt, y), (xt, oy if n == "A" else y + 72)]); place(MAIN, u, ox, oy, o)
+                oy += VDROP.get(u["id"], 0)
+                MAIN.wire([(xt, y), (xt, oy if n == "A" else oy - 36)]); place(MAIN, u, ox, oy, o)
             elif d == "master:breaker3":                        # chain: breaker (vertical) + unit behind it
                 xt = cx + w - 36; unit = U[CHAIN[u["id"]]]; n, dx, dy = term(u, b)
                 o = 3 if n == "N1" else 1                       # bus-side port on top
@@ -450,11 +510,12 @@ else:
             v = P_[0] if hor else P_[1]
             if not (lo + 36 <= v <= hi - 36 or (v in (lo, hi) and (P_ == A or P_ == B))): return None
         return mx, my, o, n1, n2, P1, P2
-    PICK = {}
+    PICK = {}; REMWIN = {}
+    ORDTYPES = os.environ.get("SLD_ORDTYPES", "master:xfmr-3p2w").split(",")   # sec 18: pi_section order does not change the arithmetic
     if os.environ.get("SLD_ORDERKEY"):                          # S36-sld sec 15: PSCAD orders these blocks by x + K*y
-        KK = (9.8, 9.92, 10.05); SU = {v["id"]: v for v in P.us}
+        KK = (9.86, 9.92, 9.99); SU = {v["id"]: v for v in P.us}
         def kk(x, y): return [x + K_ * y for K_ in KK]
-        tgt = sorted([u for u, a, c in BRA], key=lambda u: SU[u["id"]]["x"] + 9.92 * SU[u["id"]]["y"])
+        tgt = sorted([u for u, a, c in BRA if u["defn"] in ORDTYPES], key=lambda u: SU[u["id"]]["x"] + 9.92 * SU[u["id"]]["y"])
         prev, boxes = None, []
         RNG = {}                                                # key range of each branch over every route candidate (diagnostic)
         for u in tgt:
@@ -470,19 +531,47 @@ else:
         print(f"SLD_ORDERKEY diagnostic: {len(tgt)} branches, longest orderable chain over all route candidates: {max(c for c, e in best_end)}")
         print("  target order with key ranges:", " ".join(f"{u['P'].get('Name')}[{RNG[u['id']][0]:.0f},{RNG[u['id']][1]:.0f}]" for u in tgt))
         if os.environ.get("SLD_ORDERKEY") == "diag": sys.exit(3)
+        CANDS = []                                              # per branch in target order: [(keys at K = 9.8 / 9.92 / 10.05, k, cp, r)]
         for u in tgt:
             pl = ROUTES[u["id"]]; cand = []
             for k in range(len(pl) - 1):
                 A, B = pl[k], pl[k + 1]; hor = A[1] == B[1]; lo, hi = sorted((A[0], B[0]) if hor else (A[1], B[1]))
                 for cp in range(int(lo), int(hi) + 1, G):
                     r = br_at(u, pl, k, cp)
-                    if r and all(abs(r[0] - bx) >= 108 or abs(r[1] - by) >= 108 for bx, by in boxes): cand.append((kk(r[0], r[1]), k, cp, r))
-            ok = [c for c in cand if prev is None or all(a > b + 18 for a, b in zip(c[0], prev))]
-            if not ok: raise SystemExit(f"SLD_ORDERKEY: no position for {u['P'].get('Name')} after the previous branch (route {pl})")
-            best = min(ok, key=lambda c: c[0][1]); PICK[u["id"]] = best[1:]; prev = best[0]; boxes.append(best[3][:2])
-        print(f"SLD_ORDERKEY: {len(PICK)} branch elements placed in the source's x + K*y order")
+                    if r: cand.append((kk(r[0], r[1]), k, cp, r))
+            CANDS.append(sorted(cand, key=lambda c: c[0][1]))
+        def after(c, prev): return prev is None or all(x > y + 18 for x, y in zip(c[0], prev))
+        best = []                                               # longest chain: best[i] = (length, end candidate, back pointer)
+        for i, cs in enumerate(CANDS):
+            bi = None
+            for c in cs:
+                if any(abs(c[3][0] - CANDS[j][0][3][0]) < 0 for j in ()): continue
+                L, back = 1, None
+                for j in range(i):
+                    if best[j] and after(c, best[j][1][0]) and best[j][0] + 1 > L: L, back = best[j][0] + 1, j
+                if bi is None or L > bi[0] or (L == bi[0] and c[0][1] < bi[1][0][1]): bi = (L, c, back)
+            best.append(bi)
+        i = max(range(len(best)), key=lambda j: best[j][0] if best[j] else 0); chain = {}
+        while i is not None: chain[i] = best[i][1]; i = best[i][2]
+        boxes = []
+        for i, u in enumerate(tgt):
+            if i in chain:
+                c = chain[i]; PICK[u["id"]] = c[1:]; boxes.append(c[3][:2])
+        REMOTE = [(i, u) for i, u in enumerate(tgt) if i not in chain]
+        print(f"SLD_ORDERKEY: {len(chain)} of {len(tgt)} branch elements on their route; {len(REMOTE)} placed apart: "
+              + ", ".join(u["P"].get("Name") or u["defn"] for i, u in REMOTE))
+        REMWIN = {}                                             # key window of each apart element (between its chain neighbours)
+        for i, u in REMOTE:
+            lo_ = max([chain[j][0][1] for j in chain if j < i] + [-1e18]); hi_ = min([chain[j][0][1] for j in chain if j > i] + [1e18])
+            REMWIN[u["id"]] = (i, lo_, hi_)
     for u, a, c in BRA:                                         # branches: element in the longest straight run of its route
         pl = ROUTES[u["id"]]; setkey([u["id"]])
+        if u["id"] in REMWIN:                                   # placed apart: a tagged stub at each busbar, element below
+            for q in (pl[:2], pl[::-1][:2]):
+                (x0, y0), (x1, y1) = q; d = max(abs(x1 - x0), abs(y1 - y0)) or 1; L_ = min(72, d)
+                ex, ey = x0 + (x1 - x0) * L_ // d, y0 + (y1 - y0) * L_ // d
+                MAIN.wire([(x0, y0), (ex, ey)]); MAIN.ann(ex, ey + 18, f"line {u['P'].get('Name') or ''}", "model placed apart (same name)")
+            continue
         if u["id"] in PICK: k, cp, r = PICK[u["id"]]
         else:
             k = max(range(len(pl) - 1), key=lambda i: (u["defn"] != "master:xfmr-3p2w" or pl[i][1] == pl[i + 1][1], abs(pl[i][0] - pl[i + 1][0]) + abs(pl[i][1] - pl[i + 1][1])))
@@ -494,6 +583,38 @@ else:
     fx, fy = 360, 360
     MAIN.ann(fx, fy - 54, "Shared DC rail of all RES plants (node labels RAILP / RAILN)")
     for u in FREE: setkey([u["id"]]); place(MAIN, u, fx + 90, fy + 36, 0); fx += 270
+    if REMWIN:                                                  # sec 17: branch elements placed apart, at a free spot with their key
+        pts_, segs_ = [], []
+        for t_ in MAIN.xml.texts(False):
+            h_ = re.match(r"<(User|Wire) [^>]*>", t_)
+            if not h_: continue
+            x_, y_ = int(X.attr(h_.group(0), "x")), int(X.attr(h_.group(0), "y")); pts_.append((x_, y_))
+            vv = [(x_ + int(a_), y_ + int(b_)) for a_, b_ in re.findall(r'<vertex x="(-?\d+)" y="(-?\d+)"', t_)]
+            segs_ += list(zip(vv, vv[1:]))
+        W_ = max(p_[0] for p_ in pts_) + 360
+        def clear(x, y):
+            if any(abs(px - x) < 162 and abs(py - y) < 90 for px, py in pts_): return False
+            for (a_, b_), (c_, d_) in segs_:
+                if max(min(a_, c_), x - 162) <= min(max(a_, c_), x + 162) and max(min(b_, d_), y - 90) <= min(max(b_, d_), y + 90): return False
+            return True
+        last = None
+        for uid in sorted(REMWIN, key=lambda v: REMWIN[v][0]):
+            i_, lo_, hi_ = REMWIN[uid]; u = next(t[0] for t in BRA if t[0]["id"] == uid); pl = ROUTES[uid]
+            lo_ = max(lo_, last if last is not None else -1e18); mid = pl[len(pl) // 2]; spot = None
+            for y in range(360, 30000, 18):
+                for x in range(360, W_, 54):
+                    ks = kk(x, y)
+                    if not all(lo_ + 18 * (1 + abs(9.92 - K_)) < k_ < hi_ - 18 for k_, K_ in zip(ks, KK)): continue
+                    if all(k_ > l_ + 18 for k_, l_ in zip(ks, [lo_] * 3)) and clear(x, y):
+                        d_ = abs(x - mid[0]) + abs(y - mid[1])
+                        if spot is None or d_ < spot[0]: spot = (d_, x, y)
+                if spot and y > spot[2] + 2000: break
+            if spot is None: raise SystemExit(f"SLD_ORDERKEY: no free spot for {u['P'].get('Name')} in key window ({lo_:.0f}, {hi_:.0f})")
+            _, x, y = spot; e = dict(eports(uid)); n1 = "N1" if "N1" in e else "N1:Dim"; n2 = "N2" if n1 == "N1" else "N2:Dim"
+            place(MAIN, u, x, y, 0, skip=(n1, n2)); p1 = dict((n, (dx, dy)) for n, md, dx, dy, r in raw_ports(u))
+            for n_ in (n1, n2): MAIN.nl(nname(e[n_]), x + p1[n_][0], y + p1[n_][1])
+            MAIN.ann(x - 36, y - 54, f"line {u['P'].get('Name') or ''} (placed apart)"); pts_.append((x, y)); last = max(kk(x, y))
+        print(f"SLD_ORDERKEY: {len(REMWIN)} branch elements placed apart")
     KEY[0] = 10 ** 6
 json.dump({"bus": BX, "routes": ROUTES, "eq": EQPOS}, open(OUT + ".layout.json", "w"))
 print("Main laid out; canvas", max(x + l for x, y, l in BX.values()), max(y + DEP[b] for b, (x, y, l) in BX.items()))
@@ -809,6 +930,10 @@ if os.environ.get("SLD_MAINSEQ"):
     mdef = _hd + mdef[sp:]
 newmain = mdef[:sp] + "".join(_mx) + mdef[s1:]
 T2 = case.T[:a0] + newmain + "</Definition>" + "".join(defs) + case.T[a1 + len("</Definition>"):]
+if os.environ.get("SLD_MAINSIZE") or os.environ.get("SLD_ORDERKEY"):   # sec 18: Main page size 5 (as PSCAD saves the source): on a smaller
+    _a = T2.find('<Definition classid="UserCmpDefn" name="Main"'); _s = T2.find("<schematic", _a); _e = T2.find("</paramlist>", _s)   # page,
+    _h = re.sub(r'<param name="size" value="\d+" />', f'<param name="size" value="{os.environ.get("SLD_MAINSIZE", "5")}" />', T2[_s:_e], count=1)
+    T2 = T2[:_s] + _h + T2[_e:]                                # items past its edge wrap in PSCAD's electrical code order
 open(OUT, "w", encoding="utf-8").write(T2)
 print("written", OUT, "pages", 1 + len(CL.MODULES), "module heights", {m: PAGES[m].h for m in CL.MODULES})
 # ---------------------------------------------------------------------------------------------------------------------------

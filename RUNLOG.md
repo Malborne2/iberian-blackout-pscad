@@ -22824,3 +22824,24 @@ the longest chain that can be ordered: 34 of 47. The other 13 (the source draws 
 one, the set is not yet listed) need a place outside their geographic route, or the bus anchors must move. Decision taken to the owner (layout trade-off). Command: gen.py src/v52A_P/v2.pscx rail/diag/v2.pscx with
 SLD_ORDERKEY=diag SLD_EXACT=1 SLD_SEQ=pin/zsP_a/v2.pscx SLD_NODEORDER=node_order_v67.txt SLD_LINKS=v68P/links_union.json.
 Signed: claude-sld.
+
+### 17. Which position-derived orders change the arithmetic: only the varrlc order (2026-12-25 12:00, agent: claude-sld)
+1 s cold probes from stage A of the pinned source, one at a time on CPU 12 (the SLD slot given by the simulation session), each
+gated (verify.py vs pin/zsP_a VERIFY PASS, 6 solvers on the machine), compared with pinSa as the set of all 770 traces (instance
+labels pair differently across builds):
+- pip1 (rail/p_1189348631_0_216: L_CAR moved 216 px; only the pi_section order and the PI list of Main.dta change): all 770
+  traces identical as a set -> the pi_section order does not matter.
+- lbl1 (rail/p_1392000001_-9000_216: only pi_section and measuring-nodelabel orders change): identical -> nodelabel order does not matter.
+- var1 (rail/v1: manual-sequence source, one RPump/CSH pair moved 594 px; varrlc, nodelabel and pi_section orders change):
+  NOT identical (AMC differs) -> the varrlc order changes the arithmetic. The transformer order is untested.
+Logs sld2/run_v2_pip1.out, run_v2_lbl1.out, run_v2_var1.out.
+
+### 18. Readable stage A with ordered varrlc: the x + K*y rule does not hold on the readable page (2026-12-25 12:30, agent: claude-sld)
+gen.py SLD_ORDERKEY now constrains only varrlc (order within each bus by source key; extra drops so keys rise across buses:
+CSH_CYL +216, ARA +18, CAT +468, CSH_MAD +594 px) and the transformers (SLD_ORDTYPES); Main page size 5 as PSCAD saves the
+source. make_exact (rail/oka): VERIFY PASS, 0 build errors, EXACT STAGES PASS. But the build orders the varrlc as the key predicts
+only above y ~7800: CSH_GRA (6912,8010) and the WAN pair (y 8154) come after the CAT pair and before CSH_CAC, and CSH_WAN
+(x 4428) precedes RPump_WAN (x 4320) on the same row, which never happens on the source page or its scrambled copies (no K fits
+the readable build; K fits source and g1). Not explained by page size (0 vs 5), orientation, overflow/wrap or Morton order
+(order_fit.py OF_WRAP / OF_MORTON). A source varrlc pair moved to (4806, 8010) on the source page sorts last, as predicted.
+Signed: claude-sld.

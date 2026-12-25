@@ -64,3 +64,34 @@ if os.environ.get("OF_GAP"):
             for j in range(i):
                 if k[j] < k[i]: best[i] = max(best[i], best[j] + 1)
         print(f"{t:11s} n={len(k):3d}  already in order (LIS): {max(best) if k else 0}  to move: {len(k) - (max(best) if k else 0)}")
+# sec 18: wrap-around: key = (x + K*y) mod M, or x + K*(y mod M); count consecutive pairs out of order for a grid of K and M
+if os.environ.get("OF_WRAP"):
+    D = [order(c, b) for c, b in zip(args[::2], args[1::2])]
+    res = []
+    for K in [9.80 + 0.01 * i for i in range(26)]:
+        for M in (list(range(6000, 12000, 18)) if os.environ.get("OF_FINE") else list(range(4096, 140000, 512))):
+            for mode in ("key", "y"):
+                bad = 0
+                for o in D:
+                    for t, L in o.items():
+                        k = [((u["x"] + K * u["y"]) % M) if mode == "key" else (u["x"] + K * (u["y"] % M)) for u in L]
+                        bad += sum(a >= b for a, b in zip(k, k[1:]))
+                res.append((bad, mode, round(K, 2), M))
+    res.sort(); print(res[:8])
+# sec 18: quadtree / Morton order: count consecutive pairs out of order for bit-interleaved cell indices (y-major or x-major)
+if os.environ.get("OF_MORTON"):
+    D = [order(c, b) for c, b in zip(args[::2], args[1::2])]
+    def mort(a, b, n=20):
+        r = 0
+        for i in range(n): r |= ((a >> i) & 1) << (2 * i) | ((b >> i) & 1) << (2 * i + 1)
+        return r
+    res = []
+    for B in (9, 18, 36, 72, 144, 288, 576):
+        for ox in (0, 9, 18):
+            for f, nm in ((lambda u: mort((u["x"] + ox) // B, (u["y"] + ox) // B), "xlow"), (lambda u: mort((u["y"] + ox) // B, (u["x"] + ox) // B), "ylow")):
+                bad = tot = 0
+                for o in D:
+                    for t, L in o.items():
+                        k = [f(u) for u in L]; bad += sum(a >= b for a, b in zip(k, k[1:])); tot += len(k) - 1
+                res.append((bad, tot, nm, B, ox))
+    res.sort(); print(res[:6])
