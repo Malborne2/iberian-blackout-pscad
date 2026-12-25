@@ -147,16 +147,16 @@ def score_folder(folder, t_end, record=None):
         except Exception: pass
     first = lambda n: float(r[np.flatnonzero(c[n] > 0.5)[0]]) if n in c and (c[n] > 0.5).any() else None
     trips = {n[2:]: first(n) for n in c if re.match(r"T_[RA]\d", n)}; trips = {k: round(v, 3) for k, v in trips.items() if v is not None and v > 76.01}
-    ties = {n: round(first(n), 3) for n in c if n.startswith("BRKM") and (first(n) or 0) > 76.01}          # Morocco tie breakers that open
+    opened = {lab: round(first(n), 3) for n, lab in (("BRKM3", "pumps 49.8 Hz"), ("BRKM1", "pumps 49.5 Hz"), ("BRKMA", "Morocco tie")) if (first(n) or 0) > 76.01}
     sep, end = first("BRKFR"), float(r[-1]); f = np.interp(g, r, F); last = g > end - 5; car = V.get("CAR")
     sl = lambda y: float(np.polyfit(g[last][:-20], y[last][:-20], 1)[0])
     out = {"r_end": round(end, 2), "f_min": round(float(f.min()), 3), "f_end": round(float(f[last].mean()), 3), "f_slope": round(sl(f), 4), "sep": sep and round(sep, 3),
-           "n_trips": len(trips), "trips": trips, "ties": ties, "vcar_max": car is not None and round(float(car[20:-20].max()), 1), "vcar_end": car is not None and round(float(car[last][:-20].mean()), 1),
+           "n_trips": len(trips), "trips": trips, "opened": opened, "vcar_max": car is not None and round(float(car[20:-20].max()), 1), "vcar_end": car is not None and round(float(car[last][:-20].mean()), 1),
            "vcar_slope": car is not None and round(sl(car), 3)}
     if sep or f.min() < COLLAPSE_HZ: out["outcome"] = "collapsed"
     elif end < t_end - 12.0 - 0.3: out["outcome"] = "incomplete"
     else:
-        calm = abs(out["f_end"] - 50) <= 0.5 and abs(out["f_slope"]) <= 0.02 and abs(out["vcar_slope"] or 0) <= 0.3 and not any(x > end - 8 for x in [*trips.values(), *ties.values()])
+        calm = abs(out["f_end"] - 50) <= 0.5 and abs(out["f_slope"]) <= 0.02 and abs(out["vcar_slope"] or 0) <= 0.3 and not any(x > end - 8 for x in [*trips.values(), opened.get("Morocco tie", 0)])     # pump steps are a planned defence action: listed, not counted
         out["outcome"] = "prevented" if calm else "unsettled"
     if record:                                                   # every channel at the recorded step, same format as export_records.py
         os.makedirs(os.path.dirname(record), exist_ok=True); names = list(c); D = np.array([c[k] for k in names], dtype=np.float32)
@@ -353,7 +353,7 @@ if __name__ == "__main__":
             f = os.path.join(C.m.runs, r["name"] + "c")
             if r["state"] == "done" and os.path.exists(os.path.join(f, "v2.npz")):
                 new = score_folder(f, cfg["t_end"])
-                if new and new["outcome"] != r["res"]["outcome"]: C.event(f"{k} scored again: {r['res']['outcome']} -> {new['outcome']} (Morocco ties open: {new['ties']})")
+                if new and new["outcome"] != r["res"]["outcome"]: C.event(f"{k} scored again: {r['res']['outcome']} -> {new['outcome']} ({new['opened']})")
                 r["res"] = new or r["res"]
         C.save(None, []); sys.exit()
     if A.dry: C.launch = lambda q, x: (C.S["runs"].__setitem__(f"{q['id']}@{x:g}", {"sid": q["id"], "size": x, "state": "active", "t0": 0, "jid": "dry", "name": "dry"}), print("would start", q["id"], x, "\n ", C.spec_line(q, x, "NAME")[:3000] if "cmd" not in q else q["cmd"]))
