@@ -8,7 +8,7 @@ usage: python iberia_eq/pscad/mitigation/part2/early_check.py <record> --control
   --sizes: other sizes of the same measure; two sizes with the same voltages mean that the size does nothing.
 Flags:  NO EFFECT  no zone voltage differs from the control by more than 1 kV for 0.1 s between r 76.05 and --by;
         SAME       the largest difference to another size is below 0.05 kV in the same window;
-        OSCILLATION  5-45 Hz part of a zone voltage above 8 kV and above twice the control in the same 0.6 s window;
+        OSCILLATION  8-45 Hz part of a zone voltage above 8 kV and above twice the control in the same 0.6 s window;
         GROWING    the same part more than doubles from one window to the next twice in a row, to above 3 kV and twice the control;
         SETTINGS   a value differs from the control's case and is not in --allow (P6aB ran with another reactive control than its control).
 Voltages: line-to-line rms of V_<zone>, 40 ms mean (effect) or 5 ms mean (oscillation). Exit code 0 = OK, 1 = flagged, 2 = error or too short.
@@ -20,11 +20,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 # settings that each measure is meant to change (longest matching start of the run name after v68lim is used); --allow adds to them
 PRESET = {"P2": "varrlc0.A*", "P2s": "varrlc0.A*", "P2Bd": "varrlc0.D* const.Value", "P2sBd": "varrlc0.D* const.Value", "P4b": "varrlc0.S*", "P5": "RES_Plant.Vt*", "P5c": "RES_Plant.Tt*",
           "P6a": "varrlc0.H*", "P6aT": "varrlc0.D* const.Value", "P6b": "varrlc0.P*", "P6bT": "varrlc0.D* varrlc0.P* const.Value"}
-RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); T0, KV, SAME, OSC, WIN = 76.05, 1.0, 0.05, 8.0, 0.6
+RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); T0, KV, SAME, OSC, WIN, FLO = 76.05, 1.0, 0.05, 8.0, 0.6, 8.0      # FLO: a switching step leaks into 5-7 Hz (P6aT, 29 kV step)
 
 def zones(rec, by):
     from legacy_out import load
-    t, c = load(rec if os.path.isabs(rec) else os.path.join(RUNS, rec), "v2"); r = np.asarray(t) - 12.0; n = 1e-3 / float(np.median(np.diff(r)))
+    src = rec if os.path.isabs(rec) else os.path.join(RUNS, rec)
+    if os.path.isdir(os.path.join(src, "v2.gf81_x86")): src = os.path.join(src, "v2.gf81_x86")   # a running case folder: its record is in the build folder
+    t, c = load(src, "v2"); r = np.asarray(t) - 12.0; n = 1e-3 / float(np.median(np.diff(r)))
     w = (r > T0 - 0.05) & (r < by + 0.05); g = np.arange(T0, min(by, float(r[-1]) - 0.05), 1e-3); V = {}
     for z in sorted({k[2:-3] for k in c if k.startswith("V_") and k.endswith("[1]") and not k.endswith("_TS[1]") and "Morocco" not in k and k != "V_MA[1]"}):
         v = np.sqrt(sum(np.asarray(c[f"V_{z}[{i}]"])[w] ** 2 for i in (1, 2, 3))); m = lambda k: np.convolve(v, np.ones(k) / k, mode="same")
@@ -34,7 +36,7 @@ def zones(rec, by):
 def osc(g, y):
     out = []; k = int(WIN * 1000)
     for a in range(0, len(g) - k + 1, k // 2):
-        x = np.arange(k); q = y[a:a + k] - np.polyval(np.polyfit(x, y[a:a + k], 2), x); f = np.fft.rfftfreq(k, 1e-3); A = np.abs(np.fft.rfft(q * np.hanning(k))) * 4 / k; A[(f < 5) | (f > 45)] = 0
+        x = np.arange(k); q = y[a:a + k] - np.polyval(np.polyfit(x, y[a:a + k], 2), x); f = np.fft.rfftfreq(k, 1e-3); A = np.abs(np.fft.rfft(q * np.hanning(k))) * 4 / k; A[(f < FLO) | (f > 45)] = 0
         out.append((float(A.max()), float(f[A.argmax()]), float(g[a])))
     return out
 
@@ -84,7 +86,7 @@ def judge(X, C, sizes=()):
             if a[0] > top[0]: top = (*a, z)
             if a[0] > OSC and (i >= len(c) or a[0] > 2 * c[i][0]): hit.append((a[0], f"OSCILLATION {a[0]:.0f} kV, {a[1]:.0f} Hz at {z} from r {a[2]:.1f}")); break
     fl += [max(h)[1] for h in (hit, grow) if h]
-    return fl, txt + f", largest 5-45 Hz part {top[0]:.1f} kV ({top[3]})"
+    return fl, txt + f", largest 8-45 Hz part {top[0]:.1f} kV ({top[3]})"
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("record"); ap.add_argument("--control", required=True); ap.add_argument("--by", type=float, default=79.5)
