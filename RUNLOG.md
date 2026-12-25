@@ -23456,3 +23456,15 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   P1 on at Tp1 1.0) A1 PASS and bit-identical to each other (bench_diff). gfmtv4b: A7z0 PASS (|I| 1.116), A3p10 PASS (was a miss at TV 4 ms,
   sec 38), A3m10 miss as before (P change 0.067 vs 0.102), A6s2.7p miss as before (damping -0.2 %; earlier -4.5 %; SCR 2.7 limitation).
 - Campaign slots 8 while the v78 slot waits for the start of v78g / v78p (paper session reports the repeats to the owner first).
+
+### 47. v78 quiet lever checks; short stage B (2026-12-25 14:35-14:50, agent: claude-main)
+- New `stage_variant.py --from q`: restart at r 0 from <base>a.snp, run to t 18.05 (6 s), no snapshot. New
+  `mitigation/gfm/quiet_sets.py --mode g|p`: per-plant --set lists (g: GFon 1, Tgfm 13, TV 0.004; p: Qmode 1, Kqv 2.67, Itot 1.1, Tp1 13,
+  Vset = VDF0 + IQ0 / Kqv from v78a at t 11.95). best_chain v78: control q = v76, lever SyncUnit.Kiq (Q-hold freeze at stage C).
+- First try (Q78g on the stage-A build) refused by the measure gate: the v76 control folder holds the stage-B build (B76b: Kiq / Kdrp of the
+  twin, Trel 0.15, MeasSide 0, Vt1 / Tforce of the stage-B set-up), the v78 folder the stage-A build. Correct order, as for v76: short stage B
+  first. Queue jobs_s36v78b: B78 (build_rt --name v78 --a-from v78, the B76b options + --gfm-both; measure gate b_rt vs v76 PASS, launched
+  14:44 cpu 16), then Q78g2 and Q78p2 (quiet 6 s from v78a.snp on the stage-B build).
+- Plan for v78g / v78p: stage B with the switches (GFM from r 0 / P1 from r 0), B1, B2, then stage C from the r 76 snapshot with
+  kiq=660,1045,1692,570,290,320,330:0 (live parameter across the snapshot restart, as the Part II campaign).
+- Campaign slots back to 7 (v78 slot in use).
