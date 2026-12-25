@@ -7,7 +7,7 @@
   "line": "v68gw4S1Y6k3e"
  },
  "prefix": "v68lim",
- "slots": 5,
+ "slots": 6,
  "machine_slots": 8,
  "t_end": 112.0,
  "records_cap_gb": 4.0,
@@ -661,5 +661,5 @@
  "optional_later": [
   "P9 slower solar ramp: needs the ramp split between plants and net load; owner 2026-12-24: only if there is time at the end"
  ],
- "_doc_slots": "S36 sec 33: slots 5 while chain v76 (Part II, queued outside the driver) runs; back to 6 when it ends | 2026-12-25 12:30: 5 while the measure chains v77g / v77p run in the queue (owner: dip slot to Part II; SLD slot untouched; 8 solvers in total) | 12:45: 5 (SLD slot CPU 12 on loan to Part II, owner via paper session; SLD gets the next free slot when it has a candidate)"
+ "_doc_slots": "S36 sec 33: slots 5 while chain v76 (Part II, queued outside the driver) runs; back to 6 when it ends | 2026-12-25 12:30: 5 while the measure chains v77g / v77p run in the queue (owner: dip slot to Part II; SLD slot untouched; 8 solvers in total) | 12:45: 5 (SLD slot CPU 12 on loan to Part II, owner via paper session; SLD gets the next free slot when it has a candidate) | 13:05: 6 (v77p stage A failed, its slot to the campaign until the time-gated P1 is verified)"
 }
