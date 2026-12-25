@@ -22738,3 +22738,22 @@ Sec 9 and 10 call the runs "rebuilds that differ only in round-off". More exactl
 - So the finding is: same inputs give the same result, but any edit that changes the floating-point order (even a pure reorder) moves
   Granada by seconds. The best run's r 57.25 depends on round-off at that level.
 Signed: claude-sld.
+
+### 12. Granada trip mechanism checked: slow ramp grazing the threshold, not an oscillation peak (2026-12-25, agent: claude-sld)
+Script iberia_eq/pscad/sld2/granada_check.py; figure figs/granada_check.png. Command (from iberia_eq/pscad):
+python sld2/granada_check.py --runs best=<v68kb1>,<v68gw4b>,<claude-main/v68k>,<claude-main/v68gw4> pinS=<pinSb1>,<pinsrc/sld_b2 build>,
+<pinsrc/sld_b1>,<pinsrc/sld_b2> pinR=<pinRb1>,<pinRb>,<v68P/sld_b1>,<v68P/sld_b2> --diverge <v52a>=<src52Aa>,<pinSa>,<pinRa>
+- Relay: Vt1 1.0277 pu (411.1 kV), Tt1 0.02 s, input VMF = lag(VDF, 0.15 s); same in all three builds.
+- Trip mechanism (measured): VMF ramps slowly (~0.25 kV/s) with only ~0.5 kV of fast ripple on its 2 s mean. In the best run it stays within
+  0.3 kV below the threshold from r 55 to 57.25 (410.8 / 411.0 / 411.1 kV at r 55 / 56 / 57) and crosses at 57.25; pinS stays at
+  410.7-410.9 and crosses at 55.95; pinR runs ~0.8-1.1 kV lower (410.0 / 409.9 / 409.9 kV at r 55 / 56 / 57) and crosses at 59.95.
+  So the trip is a near-tangent crossing of a slow ramp: a 0.1 kV difference moves it by ~0.5 s, 1 kV by ~3 s. Correction to sec 9/11:
+  it is not "a different oscillation peak"; the level of the slow ramp decides.
+- Divergence (stage A, V_GRA_TS phase a vs v52a): the unchanged rebuild src52Aa is identical (0 difference over 12 s). pinSa is identical
+  to t = 2.107 s (the pin change first acts there: a real, small value change, not round-off), then grows from ~1e-5 kV to full waveform
+  difference (~100 kV instantaneous) within 0.18 s. pinRa (reordered) differs from the first steps and is at full difference by 0.06 s.
+  So small differences are amplified to a different waveform within tenths of a second. The amplifier is not isolated (converters
+  are the likely source, not tested), and the size of the first difference in pinRa is not resolved at round-off level.
+- Open: why pinR's slow ramp sits ~1 kV lower than the best run although its frozen values are pinned (chaotic drift of the slow
+  level vs a structural difference of the readable case) is not settled.
+Signed: claude-sld.
