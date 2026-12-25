@@ -23521,3 +23521,10 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   sizes (single); long run P4bBL 4000 to r 130 queued (paper session rule `_doc_unsettled`: unsettled at the largest size without a split -> one
   long run). **Correction** to events.log 15:49 "P4bB limit: no size up to 8000 Mvar": the largest size run is 4000 (unsettled). Fixed in
   part2_campaign.py (`nolimit`: largest finished size; "unsettled at X ...: long run queued / needed"). Driver restarted (STOP procedure).
+
+### 53. Trap: a failed variant attempt leaves its patches applied (2026-12-25 16:05, agent: claude-main)
+- K78g2 failed three times within 20 s: `patch_pvfig480` found none of its targets ("unexpected matches g 0 / o 0 / m 0"). The 15:43 attempt had
+  patched C:\PSCAD_work\claude-main\v78gk and was then refused as a 9th solver; stage_variant reuses an existing work folder (recopied only when
+  its base is newer), so every retry patched an already patched case. Folder moved to v78gk_patched1543; the last retry (16:03) passed ref_check.
+- stage_variant.py now writes `.variant_done` in the work folder after a finished run and recopies a work folder without it (an unfinished
+  attempt), before the sets and patches are applied.

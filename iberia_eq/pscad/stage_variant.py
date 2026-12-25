@@ -50,6 +50,8 @@ if not os.path.exists(src): sys.exit(f"no snapshot {src}")
 _BPX = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base, "v2.pscx")   # S34 sec 170: a work folder copied before its base was
 if os.path.exists(PX) and os.path.exists(_BPX) and os.path.getmtime(_BPX) > os.path.getmtime(PX):   # rebuilt is stale (v45k kept stage A's Kiq)
     log(f"{A.name}: work folder older than its base {A.base} (base rebuilt): re-copied"); shutil.rmtree(WORK)
+if os.path.exists(WORK) and not os.path.exists(os.path.join(WORK, ".variant_done")):   # S36 sec 53: a failed attempt left its patches applied
+    log(f"{A.name}: work folder from an unfinished attempt: re-copied"); shutil.rmtree(WORK)            # (patch_pvfig480 then found nothing to patch)
 if not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout", "run_v2.lock"))
 log(f"variant {A.name} of {A.base} from {A.frm} ({src}); sets: {A.set}")
 for s in A.set:
@@ -82,3 +84,4 @@ for st in stages:
     run(tag, ["--from", prev, "--dur", dur] + (["--snap", snap] if snap else []))
     prev = os.path.join(RUNS, tag, f"{tag}.snp")
 log(f"{A.name}: {' '.join(stages)} done")
+open(os.path.join(WORK, ".variant_done"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))   # S36 sec 53
