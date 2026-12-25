@@ -448,7 +448,7 @@ class Campaign:
                 s.event(f"{q['id']} limit: " + (s.nolimit(q) if hi is None else f"{hi:g} {q.get('unit', '')} prevents, {'nothing smaller tested fails' if lo is None else f'{lo:g} does not'}")
                         + (" (NOT MONOTONE: a larger size failed)" if odd else ""), odd, key="lim" + q["id"])
         todo = max(0, n_main - started) + len(s.active()); nxt = [q["id"] for q in cfg["searches"] if not q.get("ready")]
-        if todo < cap + 3 and nxt: s.event(f"only {todo} runs left before slots idle; build next: {', '.join(nxt[:3])}", True, key="low" + ",".join(nxt))
+        if todo < cap + 3 and nxt: s.event(f"only {todo} runs left before slots idle; build next: {', '.join(nxt[:3])}", False, key="low" + ",".join(nxt))
         if not s.active() and not cand and not nxt: s.event("campaign finished", True, key="end")
         if not s.dry: s.save(hold, len(cand))
     def save(s, hold, waiting):
