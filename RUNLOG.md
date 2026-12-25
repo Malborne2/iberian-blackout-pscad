@@ -23483,3 +23483,10 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - **Correction** to sec 38 / 45 / 46: A6s2.7p is not an SCR 2.7 limitation and A3p10 at TV 4 ms was not a miss; both were the peak-finder
   artefact. Remaining GFM misses at TV 4 ms: A3m10 and A10 (1.123 vs 1.122).
 - Part II: P5aArK added (paper's Q1 = P5aAr at 1.12 with the Q-hold frozen, single size, after P2BK).
+
+### 49. Ninth-solver guard (2026-12-25 15:40, agent: claude-main)
+- v78b1 (B78, 14:44) was refused as a 9th solver (8 campaign runs: P2BK 4000 took the eighth at 14:40 while the campaign still had the lent slot);
+  clean compile, "stage: quit (limit 120 s)". Same as RUNLOG sec 31. Campaign capped at 7 again; nothing stopped.
+- `wait_solver.py --max 8 [--hold 60]`: queue gate job (W78 -> B78b -> Q78g3 -> Q78p3, queue.d/jobs_s36v78c.txt, 14:55).
+- `run_v2.py` now counts live solvers (every executable under C:\PSCAD_work, all owners) before the PSCAD launch and waits, up to 60 min,
+  while 8 or more run; it logs "8 solvers busy: waiting for a free slot" every 10 min. Applies to every run (campaign and queue).

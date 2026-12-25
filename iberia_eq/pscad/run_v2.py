@@ -138,6 +138,16 @@ def _watchdog():
             os._exit(6)
 _thw.Thread(target=_watchdog, daemon=True).start()
 stage("launch", 300)
+# S36 sec 48: the Educational licence runs at most 8 solvers; a 9th is refused ("solver not starting") and the queue does not count solvers.
+# Wait (at most 60 min) while 8 or more solvers run (any executable under C:\PSCAD_work, all owners), then launch.
+def _nsolv():
+    r_ = _sp0.run(["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_Process | ?{ $_.ExecutablePath -like 'C:\\PSCAD_work\\*' }).Count"], capture_output=True, text=True)
+    try: return int(r_.stdout.strip() or 0)
+    except ValueError: return 0
+_w0 = time.time()
+while _nsolv() >= 8 and time.time() - _w0 < 3600:
+    if int(time.time() - _w0) % 600 < 30: L(f"8 solvers busy: waiting for a free slot ({(time.time() - _w0) / 60:.0f} min)")
+    time.sleep(30)
 for k_ in range(4):                                                  # S30: launch races when several start together
     before_ = _pscad_pids()
     try: pscad = mhi.pscad.launch(minimize=False, splash=False, timeout=60); break
