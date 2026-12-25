@@ -23790,3 +23790,8 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - P7 (20 % more inertia, cold chain v79h): build_rt --set Defn|match|K=V (applied before stage A and stage B); H 5.25 -> 6.30 and 5.3 -> 6.36 on
   the 16 Iberian SyncUnits and 7 PumpUnits (France 5,556 MVA H 4.0 and the CE units unchanged). Chain v79h (levers SyncUnit.H, PumpUnit.H, Kiq),
   prediction (collapsed, separation near r 81.88), specs stagec_s36p7.txt / p7c.txt; queue jobs_s36v79h (00:00): A, state check, short B, B1, B2, C.
+- (sec 73 cont., 00:35) A7 (P7 stage A) failed: make_replay reads the settle record v6i_b20s, whose .out I deleted in the sec 67 cleanup (taken for a
+  superseded diagnostic; it is the settle record of every build_rt chain). Rebuilt by rerunning its case: C:\PSCAD_work\v6i copied to
+  claude-main\v6i_rerun, run_v2 v6i_b20r --dur 20 (same settings), outputs copied into v2_runs/v6i_b20s (snapshot and run.log kept); P7 chain behind it
+  (jobs_s36v79h2). Rule: settle and reference records are never cleaned. C1B was refused by snap_gate (patch_no_shed not on its whitelist): added
+  (with patch_trip_gate), C1B unparked.
