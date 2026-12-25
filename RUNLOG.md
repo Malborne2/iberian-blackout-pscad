@@ -23773,3 +23773,11 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - Campaign cap counts non-campaign run_v2 supervisors that wait for a slot (v78p waited 25 min while the campaign kept its slots); run_v2 waits up to
   4 h for a slot (was 60 min).
 - P6aT 1200: collapsed (f below 47 Hz by r 85.4), stopped normally.
+- (sec 72 cont., 00:00) Scoring bug of sec 70: in the Machine class s.runs is the runs folder and there is no s.home, so every stage-C score since
+  22:35 raised TypeError / AttributeError; P6aT, P6bT and P2Bd0K were marked "failed, tried again". Fixed (PART2 constant, sizes from the runs folder);
+  P6bT and P2Bd0K re-scored from their build outputs: P6bT 1000 collapsed (separation r 82.536), P2Bd0K 4000 collapsed (r 80.549); P6aT had already
+  been relaunched (try 2, running). Failure count and pause reset.
+- v78p stage C stopped twice more by the live forced_check (Cpf4 at 23:49: |I| 0.85 pu, P 549 MW = 4a's pre-trip values): the 77 output files of a
+  running case flush at different times, so channels lag the time column. The same files read later: |I| 0.073 pu, PASS. forced_check and
+  early_watch now wait until the LOWEST last time over all output files passes the check time, and confirm a failure from a fresh read 60 s later
+  before stopping. v78p stage C requeued (jobs_s36v78p5, Cpf5).

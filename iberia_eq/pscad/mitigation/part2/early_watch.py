@@ -18,7 +18,10 @@ T_SUP = [0.0]
 def last_t():
     try:
         if T_SUP[0] and os.path.getmtime(os.path.join(B, "v2_01.out")) < T_SUP[0] + 20: return None   # sec 72: stale output of an earlier attempt
-        with open(os.path.join(B, "v2_01.out"), "rb") as fh: fh.seek(0, 2); n = fh.tell(); fh.seek(max(0, n - 3000)); return float(fh.read().decode(errors="replace").strip().split("\n")[-2].split()[0])
+        import glob; ts_ = []                                     # sec 72: the lowest last time over all output files
+        for f_ in glob.glob(os.path.join(B, "v2_*.out")):
+            with open(f_, "rb") as fh: fh.seek(0, 2); n = fh.tell(); fh.seek(max(0, n - 6000)); ts_.append(float(fh.read().decode(errors="replace").strip().split("\n")[-2].split()[0]))
+        return min(ts_) if ts_ else None
     except Exception: return None
 def event(msg):
     with open(os.path.join(H, "events.log"), "a", encoding="utf-8") as f: f.write(time.strftime("%m-%d %H:%M") + " WAKE " + msg + "\n")
@@ -32,6 +35,8 @@ while (lt := last_t()) is None or lt < A.by + 12.0 + 0.1:
 pid = sup() or pid
 r = subprocess.run([sys.executable, os.path.join(H, "early_check.py"), os.path.join(ROOT, A.name), "--control", A.control, "--by", str(A.by)] + (["--allow"] + A.allow if A.allow else []), capture_output=True, text=True)
 out = (r.stdout + r.stderr).strip(); print(out)
+if r.returncode == 1:                                             # sec 72: confirm from a fresh read 60 s later before stopping
+    time.sleep(60); r = subprocess.run(r.args, capture_output=True, text=True); out = (r.stdout + r.stderr).strip(); print("re-read:", out)
 if r.returncode == 1:
     if pid and not A.nostop: subprocess.run(["taskkill", "/T", "/F", "/PID", str(pid)], capture_output=True)
     event(f"early_check flagged {A.name} at r {A.by} ({'stopped' if pid and not A.nostop else 'not stopped'}): " + " | ".join(l for l in out.splitlines() if l.strip())[-300:])

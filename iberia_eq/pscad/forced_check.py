@@ -5,7 +5,7 @@ usage: python iberia_eq\pscad\forced_check.py --case <case folder> --rec <record
   --wait: wait until the record passes the last check time (live run); --stop PID: on a failure stop that run_v2 supervisor tree (taskkill /T).
 Exit 0 pass, 1 fail, 2 error. Plants by Sbase and call order (as settled_check.py).
 """
-import argparse, os, re, subprocess, sys, time
+import argparse, glob, os, re, subprocess, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from legacy_out import load
 ap = argparse.ArgumentParser(); ap.add_argument("--case", required=True); ap.add_argument("--rec", required=True); ap.add_argument("--wait", action="store_true")
@@ -26,10 +26,13 @@ for u in re.findall(r'<User [^>]*defn="v2:RES_Plant".*?</User>', px, re.S):
     q = dict(re.findall(r'name="(\w+)" value="([^"]*)"', u)); TF[f"{float(q['Sbase'].split()[0]):g}"] = float(q.get("Tforce", "1e9").split()[0])
 src = os.path.join(A.rec, "v2.gf81_x86") if os.path.isdir(os.path.join(A.rec, "v2.gf81_x86")) else A.rec
 T_SUP = globals().get("T_SUP", 0.0)                     # set by the --tag block above
-def last_t():
+def last_t():                                                     # sec 72: the LOWEST last time over all output files (they flush at different times)
     try:
         if os.path.getmtime(os.path.join(src, "v2_01.out")) < T_SUP + 20: return None   # written by an earlier attempt
-        with open(os.path.join(src, "v2_01.out"), "rb") as fh: fh.seek(0, 2); n = fh.tell(); fh.seek(max(0, n - 3000)); return float(fh.read().decode(errors="replace").strip().split("\n")[-2].split()[0])
+        ts_ = []
+        for f_ in glob.glob(os.path.join(src, "v2_*.out")):
+            with open(f_, "rb") as fh: fh.seek(0, 2); n = fh.tell(); fh.seek(max(0, n - 6000)); ts_.append(float(fh.read().decode(errors="replace").strip().split("\n")[-2].split()[0]))
+        return min(ts_) if ts_ else None
     except Exception: return None
 cand = sorted((TF[s] + 0.3, n, s) for n, s in zip(names, sb) if s in TF and TF[s] < 1e5)
 if A.wait:
@@ -47,6 +50,11 @@ for tc, n, s in want:                                              # tc = Tforce
     ok = res[0][0] or res[1][0]                                    # fail only if both windows fail
     print(f"{s:>8} MVA forced at t {tc - 0.3:.3f}: " + "; ".join(f"|I| {I:.3f} pu, P {P:+.1f} MW, Q {Q:+.1f} Mvar, VDF {V:.3f}" for _, I, P, Q, V in res) + f"  {'ok' if ok else 'FAIL'}")
     if not ok: bad.append(s)
+if bad and A.stop and not getattr(A, "_again", False):           # sec 72: live reading: confirm a failure 60 s later from a fresh read before stopping
+    time.sleep(60); os.environ["FC_AGAIN"] = "1"
+    r2 = subprocess.run([sys.executable, os.path.abspath(__file__), "--case", A.case, "--rec", A.rec], capture_output=True, text=True)
+    print("re-read:", (r2.stdout.strip().splitlines() or [""])[-1])
+    if r2.returncode == 0: bad = []
 if bad and A.stop:
     subprocess.run(["taskkill", "/T", "/F", "/PID", str(A.stop)], capture_output=True); print(f"stopped run (PID {A.stop})")
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mitigation", "part2", "events.log"), "a", encoding="utf-8") as f_:   # sec 72: reason kept for the dashboard

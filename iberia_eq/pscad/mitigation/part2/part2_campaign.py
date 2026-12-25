@@ -121,8 +121,8 @@ class Machine:
             q_ = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {})
             others = [os.path.basename(d) for d in glob.glob(os.path.join(s.runs, f"{s.cfg['prefix']}{r['sid']}_*c")) if os.path.basename(d) != r["name"] + "c"
                       and (glob.glob(os.path.join(d, "v2_*.out")) or os.path.exists(os.path.join(d, "v2.npz")))]   # sec 72: s.runs is the runs folder here
-            ec = subprocess.run([sys.executable, os.path.join(s.home, "early_check.py"), r["name"] + "c", "--control", CONTROL.get(q_.get("base", "B"), "v68limB0K_0c"), "--by", str(q_.get("by", 79.5))]
-                                + (["--sizes"] + others if others else []), capture_output=True, text=True, cwd=s.home)
+            ec = subprocess.run([sys.executable, os.path.join(PART2, "early_check.py"), r["name"] + "c", "--control", CONTROL.get(q_.get("base", "B"), "v68limB0K_0c"), "--by", str(q_.get("by", 79.5))]
+                                + (["--sizes"] + others if others else []), capture_output=True, text=True, cwd=PART2)
             tail_ = " | ".join(l for l in (ec.stdout + ec.stderr).strip().splitlines() if l.strip())[-240:]
             if ec.returncode == 0: res["early"] = "OK"
             elif ec.returncode == 1: res["early"] = tail_; res["outcome"] = "invalid"
@@ -160,6 +160,7 @@ class Machine:
             except OSError: pass
 
 
+PART2 = os.path.dirname(os.path.abspath(__file__))                # sec 72: the Machine (scoring) has no .home
 CONTROL = {"A": "v68limA0K_0c", "B": "v68limB0K_0c", "D": "v68limD0K_0c"}   # S36 sec 70: frozen-control runs without a measure per base
 OSC_WARN = 20.0                                                  # S36 sec 68: kV, about twice the 5-45 Hz amplitude of the no-measure controls
 OSC_EARLY = 10.0                                                 # S36 sec 69: kV, r 76.5-79.2 without the plant stations (controls 4.7-6.3, P2sB 32, P6bB 4000 48)
