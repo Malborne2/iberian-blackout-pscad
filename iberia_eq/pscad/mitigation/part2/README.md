@@ -46,3 +46,7 @@ Measures that start from another chain: add a base with its own start case, for 
 and set `"base": "D"` in the searches. They are then judged against `D0`.
 
 A new best run: change `best` in `part2_runs.json` and use a new `prefix` (with its chain in `best_chain.json`), so old and new runs do not mix.
+
+## Check before use
+`python -X utf8 iberia_eq/pscad/mitigation/part2/part2_check.py` (10 s) checks every finished run: only the measure's own parameters changed and have the
+right size, plants trip only above their own thresholds, the measure had an effect, the record is complete. Do not use a result that fails.
