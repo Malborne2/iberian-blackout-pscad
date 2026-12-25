@@ -44,5 +44,8 @@ for tc, n, s in want:                                              # tc = Tforce
     ok = res[0][0] or res[1][0]                                    # fail only if both windows fail
     print(f"{s:>8} MVA forced at t {tc - 0.3:.3f}: " + "; ".join(f"|I| {I:.3f} pu, P {P:+.1f} MW, Q {Q:+.1f} Mvar, VDF {V:.3f}" for _, I, P, Q, V in res) + f"  {'ok' if ok else 'FAIL'}")
     if not ok: bad.append(s)
-if bad and A.stop: subprocess.run(["taskkill", "/T", "/F", "/PID", str(A.stop)], capture_output=True); print(f"stopped run (PID {A.stop})")
+if bad and A.stop:
+    subprocess.run(["taskkill", "/T", "/F", "/PID", str(A.stop)], capture_output=True); print(f"stopped run (PID {A.stop})")
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mitigation", "part2", "events.log"), "a", encoding="utf-8") as f_:   # sec 72: reason kept for the dashboard
+        f_.write(time.strftime("%m-%d %H:%M") + f" WAKE forced-trip check stopped {A.tag or os.path.basename(A.case)}: plant(s) {', '.join(bad)} still connected after the forced trip\n")
 print("forced_check:", "FAIL " + ", ".join(bad) if bad else "PASS"); sys.exit(1 if bad else 0)

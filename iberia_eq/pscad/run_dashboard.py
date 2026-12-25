@@ -64,6 +64,36 @@ def hidden():
     try: return json.load(open(HIDDEN))
     except Exception: return {}
 
+TOOLS_Q = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "repo", "iberia_eq", "pscad")   # run_guard.log lives in the repo clone
+_SR = [0.0, {}]
+def stop_reason(tag):
+    """S36 sec 72 (owner): why a run stopped, from the campaign state, run_guard, early_watch and forced_check logs; '(normal)' where it is."""
+    if time.time() - _SR[0] > 60:
+        D = {}; P2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mitigation", "part2")
+        try:
+            S = json.load(open(os.path.join(P2, "state.json"), encoding="utf-8"))
+            for r in S.get("runs", {}).values():
+                t_, res = r.get("name", "") + "c", r.get("res") or {}
+                if r.get("stopped"): D[t_] = "stopped by the campaign: collapsed (frequency below 47 Hz after r 84.5" + (f", separation r {res['sep']}" if res.get("sep") else "") + ") - normal"
+                elif r.get("cut"): D[t_] = "stopped by the campaign: another size or the search setting answers it (single size / retired) - normal"
+                elif r.get("state") == "retry": D[t_] = "ended without an end line; the campaign retries it"
+        except (OSError, ValueError): pass
+        for lf, pat, txt in ((os.path.join(TOOLS_Q, "run_guard.log"), r"(\S+): DEVIATES from the best run: (.*?) ->", "stopped by run_guard (departs from the best run before r 76): "),
+                             (os.path.join(P2, "events.log"), r"early_check flagged (\S+) at r [\d.]+ \(stopped\): (.*)", "stopped by the live early check: "),
+                             (os.path.join(P2, "events.log"), r"forced-trip check stopped (\S+): (.*)", "stopped by the forced-trip check: ")):
+            try:
+                for ln in open(lf, encoding="utf-8", errors="ignore").read().splitlines()[-3000:]:
+                    m_ = re.search(pat, ln)
+                    if m_: k_ = m_.group(1) if m_.group(1).endswith(("c", "b", "b1")) else m_.group(1) + "c"; D[k_] = txt + m_.group(2)[:120]
+            except OSError: pass
+        for f in glob.glob(os.path.join(WORK, "claude-main", "gfm", "fcheck_*.txt")) + glob.glob(os.path.join(WORK, "gfm", "fcheck_*.txt")):
+            try:
+                t_ = open(f, encoding="utf-8", errors="ignore").read()
+                if "stopped run" in t_: D[os.path.basename(f)[7:-4]] = "stopped by the forced-trip check: " + (re.findall(r"forced_check: (.*)", t_) or [""])[-1]
+            except OSError: pass
+        _SR[:] = [time.time(), D]
+    return _SR[1].get(tag, "stopped: no end line (killed or crashed); reason not recorded")
+
 def runs(filtered=True):
     now = time.time(); res = []; lv = live_tags()
     for log in [l for r in run_roots() for l in glob.glob(os.path.join(r, "*", "run.log"))]:
@@ -94,6 +124,7 @@ def runs(filtered=True):
         why = ""
         m = re.search(r"(RUN FAILED: .*|BUILD ERRORS:.*|\w+Error: .*)", txt)
         if m: why = m.group(1)[:160]
+        if state == "stopped" and not why: why = stop_reason(tag)
         wall = (os.path.getmtime(log) if state in ("done", "failed", "stopped") else now) - t0
         # S34 sec 128: speed from the run's own progress. Snapshot restarts start at t_from (not 0), and the build and any
         # slow early phase (CPU collisions, sec 118) must not count: rate over the last 10 min of samples, else since start
