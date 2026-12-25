@@ -78,6 +78,24 @@
    "t_end": 142
   },
   {
+   "id": "P5ArK",
+   "what": "SENSITIVITY: P5Ar 1.085 with G1 Almaraz II Q-hold frozen from r 76 (Kiq 0)",
+   "unit": "pu",
+   "base": "A",
+   "sizes": [
+    1.085
+   ],
+   "tol": 0.001,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}",
+    "pat": "patch_holdreset.py:--sb=646.67",
+    "kiq": "660:0"
+   },
+   "note": "paper session 2026-12-25: is the post-r 76 creep G1's Q-hold? 4b tripped at r 89.69 in P5Ar 1.085; not a limit, reported as a sensitivity"
+  },
+  {
    "id": "P2Bw",
    "what": "automatic reactors, all zones, control band max(4, size/1000) kV (gain <= 1,000 Mvar/kV)",
    "unit": "Mvar",
