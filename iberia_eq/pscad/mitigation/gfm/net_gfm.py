@@ -6,7 +6,8 @@ usage: python iberia_eq/pscad/mitigation/gfm/net_gfm.py --pscx <case>\v2.pscx --
 gfm: make_resgfm.py builds RES_GFM (and gfmctl); its content then REPLACES the RES_Plant definition (name kept, so stage sets and tools apply); every plant keeps its own values, plus Tgfm (grid forming from that time, default 12.5 s = r 0.5: after the stage-B Kpf (set at r 0) has settled in the 50 ms start filters;
      latched from the plant's own state, so no jump) and Igfm. Other RES_GFM values: its design defaults unless --set.
 kqv: only the Qmode-1 gain parameter Kqv (bench source case).
-p1:  patch_ilim.py --itot (total current limit, 1.1); the Qmode-1 gain block (IQREF = G (Vset - VDF), G = 2 built in) reads the new parameter Kqv;
+p1:  Qmode acts only from --tp1 (default 12.5 s; constant-PF path before, as the control chain; v77p stage A failed without it);
+     patch_ilim.py --itot (total current limit, 1.1); the Qmode-1 gain block (IQREF = G (Vset - VDF), G = 2 built in) reads the new parameter Kqv;
      Qmode 1 on every plant with Vset = VDF0 + IQ0 / Kqv from the chain's own record at t (default 12.1 s, 0.2 s mean): IQREF at r 0 equals the recorded IQ (Kpf of stage B included).
 """
 import argparse, copy, os, re, subprocess, sys
@@ -14,7 +15,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); PS = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, PS)
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mode", required=True, choices=("gfm", "p1", "kqv"))
 ap.add_argument("--tgfm", type=float, default=12.5); ap.add_argument("--igfm", type=float, default=1.1); ap.add_argument("--set", action="append", default=[])
-ap.add_argument("--kqv", type=float); ap.add_argument("--rec"); ap.add_argument("--itot", type=float, default=1.1); a = ap.parse_args()
+ap.add_argument("--kqv", type=float); ap.add_argument("--rec"); ap.add_argument("--itot", type=float, default=1.1); ap.add_argument("--tp1", type=float, default=12.5); a = ap.parse_args()
 pv = lambda u: {q.get("name"): q for q in u.iter("param")}
 def put(u, k, v): q = pv(u); (q[k].set("value", str(v)) if k in q else ET.SubElement(u.find("paramlist"), "param", name=k, value=str(v)))
 if a.mode == "gfm":
@@ -50,6 +51,24 @@ else:
     if not [u for u in sch.findall("User") if u.get("defn") == "master:import" and pv(u)["Name"].get("value") == "Kqv"]:
         if [u for u in sch.findall("User") if abs(int(u.get("x")) - 1800) < 80 and abs(int(u.get("y")) - 144) < 40]: sys.exit("place for the Kqv import not free")
         v = copy.deepcopy([u for u in sch.findall("User") if u.get("defn") == "master:import"][0]); v.set("id", "1200000912"); v.set("x", "1800"); v.set("y", "144"); pv(v)["Name"].set("value", "Kqv"); sch.append(v)
+    # time gate of the Qmode selection (v77p stage A failed 12:55: Qmode 1 from t 0 while the network voltage builds up): the two selector hardlimits
+    # (input const 1 / 2, UL = Qmode) become v2:hlimqt with UL = MERGE(Qmode, 0, TIME >= Tp1): constant-PF path before Tp1, Qmode path after; Tp1 0 = unchanged
+    defs_ = root.find("definitions")
+    if not [d for d in defs_ if d.get("name") == "hlimqt"]:
+        L_ = ET.parse(r"C:\Program Files (x86)\PSCAD\5.1.0\master.pslx").getroot(); d_ = copy.deepcopy([x for x in L_.iter("Definition") if x.get("name") == "hardlimit"][0])
+        d_.set("name", "hlimqt"); d_.set("id", "1200000913"); d_.set("crc", "0"); d_.set("group", "")
+        d_.find("form/category").append(ET.fromstring('<parameter type="Real" name="TP" desc="Upper limit acts from this time [s] (0 before)" content_type="Constant" min="-1E+308" max="1E+308" unit="" group="" helpmode="Append" animate="false"><value>0.0</value><cond type="Enable">true</cond><help /></parameter>'))
+        sg = [x for x in d_.iter("segment") if x.get("name") == "Fortran"][0]; old_ = "        $O = LIMIT($LL, $UL, $I)\n"
+        if sg.text.count(old_) != 1: sys.exit("master:hardlimit script not as expected")
+        sg.text = sg.text.replace(old_, "        $O = LIMIT($LL, MERGE($UL, 0.0, TIME .GE. $TP), $I)\n"); defs_.append(d_)
+    hq = [u for u in sch.findall("User") if u.get("defn") in ("master:hardlimit", "v2:hlimqt") and pv(u).get("UL") is not None and pv(u)["UL"].get("value") == "Qmode"]
+    if len(hq) != 2: sys.exit(f"{len(hq)} Qmode selector hardlimits found (expected 2)")
+    for u in hq: u.set("defn", "v2:hlimqt"); u.set("name", "v2:hlimqt"); put(u, "TP", "Tp1")
+    if not [p_ for p_ in rp.iter("parameter") if p_.get("name") == "Tp1"]:
+        rp.find("form/category").append(ET.fromstring('<parameter type="Real" name="Tp1" desc="Qmode acts from this time [s]; before: constant power factor (net_gfm)" content_type="Constant" min="0" max="1E+12" unit="" group="" helpmode="Append" animate="false"><value>0.0</value><cond type="Enable">true</cond><help /></parameter>'))
+    if not [u for u in sch.findall("User") if u.get("defn") == "master:import" and pv(u)["Name"].get("value") == "Tp1"]:
+        if [u for u in sch.findall("User") if abs(int(u.get("x")) - 1800) < 80 and abs(int(u.get("y")) - 216) < 40]: sys.exit("place for the Tp1 import not free")
+        v = copy.deepcopy([u for u in sch.findall("User") if u.get("defn") == "master:import"][0]); v.set("id", "1200000914"); v.set("x", "1800"); v.set("y", "216"); pv(v)["Name"].set("value", "Tp1"); sch.append(v)
     if a.mode == "kqv":                                                      # bench source case: only the gain parameter (default 2.0 = unchanged behaviour)
         open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print(f"Qmode-1 gain reads Kqv (default 2.0); written {a.pscx}"); sys.exit(0)
     # operating point of each plant at r 0 from the chain's own record (plants by Sbase; channel order from the build's map and Main.f, as shift_levels.py)
@@ -68,6 +87,6 @@ else:
         if u.get("defn") == "v2:RES_Plant":
             q = pv(u); sb = f"{float(q['Sbase'].get('value')):g}"; kpf = float(q["Kpf"].get("value"))
             if sb not in op: sys.exit(f"plant Sbase {sb} not in record {run}")
-            vdf, iq0 = op[sb]; vs = vdf + iq0 / a.kqv; put(u, "Qmode", "1"); put(u, "Kqv", f"{a.kqv:g}"); put(u, "Vset", f"{vs:.5f}"); put(u, "Itot", f"{a.itot:g}"); n += 1
+            vdf, iq0 = op[sb]; vs = vdf + iq0 / a.kqv; put(u, "Qmode", "1"); put(u, "Kqv", f"{a.kqv:g}"); put(u, "Vset", f"{vs:.5f}"); put(u, "Itot", f"{a.itot:g}"); put(u, "Tp1", f"{a.tp1:g}"); n += 1
             print(f"  Sbase {sb}: VDF0 {vdf:.4f} IQ0 {iq0:+.4f} -> Vset {vs:.5f}")
     open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print(f"{n} plants Qmode 1, Kqv {a.kqv:g}, Itot {a.itot:g}; written {a.pscx}")
