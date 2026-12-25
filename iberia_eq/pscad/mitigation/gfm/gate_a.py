@@ -15,7 +15,7 @@ ap.add_argument("--rescore", action="store_true"); ap.add_argument("--src", defa
 ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1G = 2.0; T1 = T1G
 t1of = lambda p: 4.0 if p.startswith("n") else T1G     # NREL Dev4 settles in ~3 s after its 1 s release (P/Q set-point ramps): its events at 4.0 s (NREL_COMPARISON.md sec 2)
 KPF = -0.4650; P0 = 0.9
-PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2:.4f}", "Itot=1.1"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"]), "gfmk": ("RES_GFM", ["KIC=2.0"]),
+PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2.67:.4f}", "Itot=1.1", "Kqv=2.67"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"]), "gfmk": ("RES_GFM", ["KIC=2.0"]),
           "n1": ("GFM_Inverter_Dev4", []),                                   # NREL Kenyon Dev4 as published (NREL_COMPARISON.md); files not committed
           "n2": ("GFM_Inverter_Dev4", ["Rp=0.02", "Wc_s_meas=10", "Rq=0.20", "P_max_pu=0.9", "P_min_pu=0", "Freq_limit_min=-6", "Freq_limit_max=6"])}   # gfmq0: Q = 0 before the split (A5 check of the operating point)
 # test id: (kind, amp, dur_event, run length, extra bench args)
