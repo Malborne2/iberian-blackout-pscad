@@ -23206,3 +23206,56 @@ one r 76 snapshot for every delay and size.
 - `python -X utf8 iberia_eq/pscad/mitigation/gfm/gfm_bench_rms.py`: 54 of 54 cases stable at Imax 1.1 and 1.2; without the power cap 46 of 54 (falling frequency
   ends at the current limit). Phasor model only; no PSCAD run was made.
 - Noted: `RES_Plant` limits only the active-current reference (stage3/build_resplant.py, `hardlimit` on IDREF); no total-current limit.
+
+### 34. v74 washout chain scored; base D set up; P11 grid-forming plant built and partly through gate A (2026-12-25 03:50-07:45, agent: claude-main)
+
+**v74 (Moroccan PSS second washout, Tw2 5 s, cold chain, Granada forced r 57.22).** K74 ended 03:50, G74 05:27 (exit 0).
+`python iberia_eq/pscad/ce_probe_score.py v68kgb v74kgb`:
+
+| run | CAR r 56-65 rms / mean | r 65-76 rms | f_IB min |
+|---|---|---|---|
+| v68kgb (base) | 2.38 / -1.36 kV | 0.65 | 49.9339 |
+| v74kgb | 4.52 / -3.95 kV | 2.75 | 49.9346 |
+
+Figure `iberia_eq/pscad/figs/v74_dip.png` (`ma_q_fig.py v68kgb:v68kg v74kgb:v74kg --xlim 50 76`): v74 is about 3 kV lower **already at r 55**, before
+the Granada trip. With that offset removed the dip and the r 60-65 swing have almost the base shape, and Moroccan Q follows the same path.
+The twin's prediction (CAR rms 1.90) does not carry to PSCAD. The control chain v75 (same cold chain without the washout) separates offset from lever.
+
+**Base D (control chain v76) for the delayed measures.** G76b ended 07:26. Stage-C spec `stagec_v76d.txt` comes from
+`shift_levels.py stagec_v68gws.txt v68gw4S1Y6k3e v68gw4b v76kgb v76kgS1Y6k3e --zones`. Levels move by -0.23 to -0.68 kV; published settings are not moved.
+Campaign (driver stopped and restarted, paper branch c7805839 merged):
+- base D: v76kg, pre_from v49, rforce 646.67:76.443;
+- D0: baseline;
+- P2Bd0: 4,000 Mvar, delay 0, the check of the delay blocks against P2B;
+- P2Bd1, P2Bd2: 4,000 and 8,000 Mvar via `patch_delay_apply.py --pre v76kgb`.
+
+`snap_gate.py` whitelist: + patch_delay_apply.py (values and varrlc0 code only; the storage was built cold in v76). Slots back to 6 (machine 8).
+P2B 8000 hung 90 min on try 1 (started 00:20, when 9 runs were allowed: the 9th solver never starts, sec 31). Try 2 started normally.
+
+**P11 grid-forming plant (spec GFM_DESIGN.md, paper commit 3b3f4df6).**
+- `patch_ilim.py --itot <pu>` gives RES_Plant a total current limit (needed by P1 and P11). The two inner-loop error junctions become `v2:sumilim`:
+  OUT = IDREF·min(1, Itot/|(IDREF, IQREF)|) − IDF, and the same for q. Code only, no new storage, node or block; Itot = 0 gives the library sum bit for bit.
+  Applied to the 21 plants of a v68kg copy; it can be re-run safely. A PSCAD build of a network case with Itot > 0 is still to be checked (map diff, then the snap_gate whitelist).
+- `mitigation/gfm/make_resgfm.py` makes RES_GFM, a copy of RES_Plant (bridge, filter, inner loop, relays kept) with the PLL angle renamed THPLL and the old
+  references renamed IDREF_O / IQREF_O. One Fortran block `gfmctl` (10 states) outputs THETA, IDREF and IQREF:
+  - virtual admittance (Rv 0.06, Xv 0.30) on a 2 ms-filtered voltage;
+  - the whole vector scaled at Igfm 1.1;
+  - angle loop on the virtual power (MP 0.02, TW 0.1 s); P* = Pav·min(1, V/0.9);
+  - Q droop NQ 0.05 (TQ 50 ms);
+  - power caps: cn ∈ [−6 Hz, 0] for P ≤ Pav, cp ∈ [0, 6 Hz] for P ≥ 0, each KIC 0.2 /s, KPC 0.01;
+  - PLL only until Tgfm; states held while TRIP.
+  Recorded: GF_DF, GF_PU, GF_E, GF_K. Phasor convention checked in the bench: x = d − jq, Q = vd·iq − vq·id, absorbing < 0.
+- Two control changes from the spec, found in the bench:
+  1. The raw dq voltage carries ±0.15 pu switching ripple. Through 1/|Zv| = 3.3 this drove the current to its limit within 2 ms of release
+     (a1_gfm, V 1.5 pu, PLL at its 40 Hz floor). Hence the 2 ms voltage filter: the loop Zgrid/Zv stays stable with a first-order filter.
+  2. E0, its angle and Q0 are low-pass filtered (TQ) before release. One sample made Q jump −0.414 → −0.382.
+- Bench `mitigation/gfm/build_bench.py` + `bench_run.py`:
+  - Main is rebuilt around one Granada-size plant (394.44 MVA) with the case's own DC rail;
+  - source3 with external V, f and phase, behind Z from SCR (X/R 10), then breaker BRK and a constant-Z local load;
+  - test signals come from `v2:gfmsig`;
+  - 11 live nodes, about 10 s per run.
+- Gate A driver `mitigation/gfm/gate_a.py`, three plants: gfl0 (fixed PF), gfl1 (Qmode 1, Vset bumpless 0.7937) and gfm. Scores go to `gate_a.csv`, figures to `figs/gfm/gateA_*.png`.
+  - **A1**: all three pass. GFM P 0.8975, Q −0.4109, V 1.0035; no jump at release.
+  - **A5 (loss of grid)**: GFM passes. At load 0.8: V 0.900 against 0.898 from its droop, f 50.323 Hz against 50.315. At load 1.0: V 0.880, f 50.181.
+    Both grid-following plants fail: V 1.10-1.33 and f at the PLL limit of 60 Hz. This is the proof the design asks for.
+  - A2-A4, A6-A8 are running (`gate_a_run1.txt`). A9 (relay) and A10 (event replay) are not yet built.
