@@ -32,6 +32,10 @@ def case(t, p): return os.path.join(ROOT, f"{t}_{p}")
 def run(t, p):
     k, amp, de, dur, extra = TESTS[t]; defn, sets = PLANTS[p]; d = case(t, p)
     if A.rescore and os.path.isdir(os.path.join(d, "gfmb.gf81_x86")): return t, p, 0
+    try:                                                                  # finished before (same test, same plant): skip
+        o = sorted(f for f in os.listdir(os.path.join(d, "gfmb.gf81_x86")) if f.startswith("gfmb_") and f.endswith(".out"))
+        if o and float(open(os.path.join(d, "gfmb.gf81_x86", o[0])).read().rstrip().split("\n")[-1].split()[0]) >= dur - 1e-3: return t, p, 0
+    except (OSError, ValueError, IndexError): pass
     cmd = [sys.executable, os.path.join(HERE, "build_bench.py"), "--src", A.src, "--out", os.path.join(d, "gfmb.pscx"), "--plant", defn, "--test", f"{k},{amp},{T1},{de}", "--dur", str(dur)] + extra
     for s in sets: cmd += ["--set", s]
     r = subprocess.run(cmd, capture_output=True, text=True)

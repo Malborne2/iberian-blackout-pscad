@@ -23281,3 +23281,11 @@ P2B 8000 hung 90 min on try 1 (started 00:20, when 9 runs were allowed: the 9th 
 - D0 was parked: ref_check named it chain v68lim and refused the delay blocks. best_chain.json now declares chains `v68limD` and `v68limP2Bd` with the v76 allow list.
   ref_check on v68limD0_0: PASS (549 derived differences, all allowed). D0 un-parked.
 - part2_check.py OWN: P6b names corrected to PH|PX|PF1|PF2|PV|PFQ (patch_hvdc_p); delayed P2 added (P2Bd: DT|DR|DSW|DV_*). snap_gate whitelist: + patch_holdreset.py.
+
+### 36. v75 control: the v74 offset is the washout itself; dip lever rejected (2026-12-25 07:56, agent: claude-main)
+
+G75 ended 07:56 (exit 0). `python iberia_eq/pscad/ce_probe_score.py v68kgb v74kgb v75kgb`: v75kgb is **identical** to v68kgb (CAR r 56-65 rms 2.38, mean -1.36 kV,
+f min 49.9339 in both). The cold chain reproduces the base, as identical builds do (sec 35). So the -3 kV offset of v74 at r 55 is caused by the second washout:
+it acts on the slow frequency drift before the event, and the dip shape barely changes (figure `figs/v74_v75_dip.png`). The Moroccan PSS second washout is rejected
+as a dip lever: it moves Carmona away from the report before r 57 and does not change the dip. The twin's CAR 1.90 did not carry to PSCAD (twin washout model not valid for this).
+Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases are skipped), plus A5 with Q = 0 before the split (plant gfmq0, paper session request).
