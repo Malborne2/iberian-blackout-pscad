@@ -31,6 +31,7 @@ try:
         except Exception: tend = 0.0
         if tend >= dur - 1e-3 and not pscad.is_busy(): rc = 0; break
         if outs and not pscad.is_busy() and time.time() - t0 > 20: print(f"run stopped at t = {tend:.3f} s"); break
+        if not outs and not pscad.is_busy() and time.time() - t0 > 60: print("no output 60 s after the start: run never began"); break
         if time.time() - t0 > 3600: print("timeout"); break
     print(f"run end t = {tend:.3f} s in {time.time() - t0:.0f} s")
     if tend < dur - 1e-3:                                                    # run stopped early: show the solver's messages

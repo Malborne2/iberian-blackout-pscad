@@ -50,6 +50,7 @@ def rec(x, y, n): dlab(x, y, n); wire(x, y, 72, 0); lib("pgb", x + 72, y, Name=n
 S = float(pv(pl0)["Sbase"].get("value")); VLL = 400.0
 NREL = a.plant == "GFM_Inverter_Dev4"                                       # open NREL grid-forming block (NREL_COMPARISON.md); not committed, read from --nrel-lib
 if NREL:
+    for u in rail: sch.remove(u)                                              # no DC port on the NREL block: the case's DC rail would float (singular matrix at node 2)
     L = ET.parse(a.nrel_lib).getroot(); ND = {d.get("name"): d for d in L.iter("Definition")}
     for n in ("GFM_Inverter_Dev4", "Voltage_Loop", "PhaseLocked_Loop", "Current_Loop_1", "Current_Limiter_Scale"):
         d = copy.deepcopy(ND[n])

@@ -12,7 +12,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); PS = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, PS)
 ap = argparse.ArgumentParser(); ap.add_argument("--only", default=""); ap.add_argument("--plants", default="gfl0,gfl1,gfm"); ap.add_argument("--jobs", type=int, default=1)
 ap.add_argument("--rescore", action="store_true"); ap.add_argument("--src", default=r"C:\PSCAD_work\claude-main\gfm\src\v2.pscx"); A = ap.parse_args()
-ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1 = 2.0
+ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1G = 2.0; T1 = T1G
+t1of = lambda p: 4.0 if p.startswith("n") else T1G     # NREL Dev4 settles in ~3 s after its 1 s release (P/Q set-point ramps): its events at 4.0 s (NREL_COMPARISON.md sec 2)
 KPF = -0.4650; P0 = 0.9
 PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2:.4f}", "Itot=1.1"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"]), "gfmk": ("RES_GFM", ["KIC=2.0"]),
           "n1": ("GFM_Inverter_Dev4", []),                                   # NREL Kenyon Dev4 as published (NREL_COMPARISON.md); files not committed
@@ -38,9 +39,9 @@ def run(t, p):
     if A.rescore and os.path.isdir(os.path.join(d, "gfmb.gf81_x86")): return t, p, 0
     try:                                                                  # finished before (same test, same plant): skip
         o = sorted(f for f in os.listdir(os.path.join(d, "gfmb.gf81_x86")) if f.startswith("gfmb_") and f.endswith(".out"))
-        if o and float(open(os.path.join(d, "gfmb.gf81_x86", o[0])).read().rstrip().split("\n")[-1].split()[0]) >= dur - 1e-3: return t, p, 0
+        if o and float(open(os.path.join(d, "gfmb.gf81_x86", o[0])).read().rstrip().split("\n")[-1].split()[0]) >= dur + t1of(p) - T1G - 1e-3: return t, p, 0
     except (OSError, ValueError, IndexError): pass
-    cmd = [sys.executable, os.path.join(HERE, "build_bench.py"), "--src", A.src, "--out", os.path.join(d, "gfmb.pscx"), "--plant", defn, "--test", f"{k},{amp},{T1},{de}", "--dur", str(dur)] + extra
+    t1 = t1of(p); cmd = [sys.executable, os.path.join(HERE, "build_bench.py"), "--src", A.src, "--out", os.path.join(d, "gfmb.pscx"), "--plant", defn, "--test", f"{k},{amp},{t1},{de}", "--dur", str(dur + t1 - T1G)] + extra
     for s in sets: cmd += ["--set", s]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode: print(t, p, "BENCH", r.stderr[-500:]); return t, p, 1
@@ -52,7 +53,9 @@ def series(t, p):
     tt, c = load(os.path.join(case(t, p), "gfmb.gf81_x86"), "gfmb")
     if p.startswith("n"):                                                    # NREL block: its own channel names (Vo_d, Io_d, ...); no trip relay
         pre = [k for k in c if k.endswith(":Vo_d")][0].split(":")[0]; M = dict(VD="Vo_d", VQ="Vo_q", ID="Io_d", IQ="Io_q")
-        g = lambda n: c[f"{pre}:{M.get(n, n)}"] if n != "TRIP" else tt * 0
+        Vb = 400e3 * np.sqrt(2 / 3); Ib = 394.44e6 / (np.sqrt(3) * 400e3) * np.sqrt(2); B_ = dict(VD=Vb, VQ=Vb, ID=Ib, IQ=Ib)     # SI peak values -> pu (Q = VD IQ - VQ ID checked: absorbing < 0)
+        tt = tt - (t1of(p) - T1G)                                            # NREL events at 4.0 s: shift its time axis so the event is at T1G
+        g = lambda n: c[f"{pre}:{M.get(n, n)}"] / B_.get(n, 1.0) if n != "TRIP" else tt * 0
         c[f"{pre}:VA_PU"] = c[[k for k in c if k.endswith(":Vg_abc") or k.endswith(":Vg_abc[1]")][0]] if any(k.endswith((":Vg_abc", ":Vg_abc[1]")) for k in c) else tt * 0
     else:
         pre = [k for k in c if k.endswith(":VD")][0].split(":")[0]; g = lambda n: c[f"{pre}:{n}"]
