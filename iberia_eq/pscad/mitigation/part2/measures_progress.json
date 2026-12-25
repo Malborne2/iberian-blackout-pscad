@@ -1,7 +1,7 @@
 {
- "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00.",
- "updated": "25 Dec 2026, 22:20",
- "now": "Repeats of grid-forming and P1 after a fault in the forced trips; two long reactor runs; first run of the synchronous-unit measure. New starts are on hold because memory is almost full.",
+ "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
+ "updated": "25 Dec 2026, 22:40",
+ "now": "Repeats of the tests that were invalid (both HVDC measures, grid-forming, P1); two long reactor runs; first run of the synchronous-unit measure.",
  "next": "Try every measure that has not been tested yet, once each. Exact limits come last.",
  "measures": [
   {"code": "P5", "name": "Higher trip thresholds, all plants", "status": "works", "done": 9, "need": 9, "running": 0, "note": "Needs 1.083 p.u.; 1.125 if Badajoz 4a trips anyway (holds to 130 s)"},
@@ -10,16 +10,16 @@
   {"code": "P2", "name": "Reactors that follow the voltage", "status": "works", "done": 6, "need": 6, "running": 0, "note": "3,000 Mvar holds to 130 s with 7 plants lost; 2,000 fails"},
   {"code": "P4b", "name": "STATCOM", "status": "works", "done": 4, "need": 4, "running": 0, "note": "4,000 Mvar holds to 130 s with 7 plants lost; 1,000 fails"},
   {"code": "P5c", "name": "Longer trip delay", "status": "fails", "done": 3, "need": 3, "running": 0, "note": "5 s only delays the collapse by 8 s"},
-  {"code": "P6a", "name": "HVDC links absorb reactive power", "status": "todo", "done": 0, "need": 1, "running": 0, "note": "First tests invalid: the control never started"},
-  {"code": "P6b", "name": "HVDC links reverse power", "status": "todo", "done": 0, "need": 1, "running": 0, "note": "First tests invalid: control oscillation"},
-  {"code": "P1", "name": "Renewable plants control voltage", "status": "running", "done": 0, "need": 1, "running": 1, "note": "Being repeated from 55 s"},
-  {"code": "GFM", "name": "Grid-forming renewable plants", "status": "running", "done": 0, "need": 1, "running": 1, "note": "Being repeated from 55 s"},
-  {"code": "P2s", "name": "Reactors in the south only", "status": "todo", "done": 0, "need": 1, "running": 0, "note": "First test invalid: control oscillation"},
+  {"code": "P6a", "name": "HVDC links absorb reactive power", "status": "running", "done": 0, "need": 1, "running": 1, "note": "Old tests: the control never started", "invalid": 4},
+  {"code": "P6b", "name": "HVDC links reverse power", "status": "running", "done": 0, "need": 1, "running": 1, "note": "Old tests: control oscillation", "invalid": 3},
+  {"code": "P1", "name": "Renewable plants control voltage", "status": "running", "done": 0, "need": 1, "running": 1, "note": "Old test: tripped plant kept running; repeat from 55 s", "invalid": 1},
+  {"code": "GFM", "name": "Grid-forming renewable plants", "status": "running", "done": 0, "need": 1, "running": 1, "note": "Old test: tripped plant kept running; repeat from 55 s", "invalid": 1},
+  {"code": "P2s", "name": "Reactors in the south only", "status": "todo", "done": 0, "need": 1, "running": 0, "note": "Old test: control oscillation", "invalid": 1},
   {"code": "P3", "name": "Synchronous units absorb more", "status": "running", "done": 0, "need": 1, "running": 1, "note": ""},
   {"code": "P4", "name": "Synchronous condensers", "status": "todo", "done": 0, "need": 1, "running": 0, "note": ""},
   {"code": "P7", "name": "More inertia", "status": "todo", "done": 0, "need": 1, "running": 0, "note": ""},
   {"code": "P8", "name": "Small PV rides through", "status": "todo", "done": 0, "need": 1, "running": 0, "note": ""},
-  {"code": "P10", "name": "Lower starting voltage", "status": "todo", "done": 0, "need": 1, "running": 0, "note": "First start stopped after 1.5 s; being repaired"},
+  {"code": "P10", "name": "Lower starting voltage", "status": "todo", "done": 0, "need": 1, "running": 0, "note": "First start stopped after 1.5 s; restarts with a gradual start"},
   {"code": "C1", "name": "No load shedding (control case)", "status": "todo", "done": 0, "need": 1, "running": 0, "note": ""}
  ]
 }
