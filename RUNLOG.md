@@ -23656,3 +23656,5 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   P5BK 1.125, P5aArK 1.12, P2Bd1K 4000 stay prevented (margins +0.7 to +5.4 kV); P4bB 2000 / 4000, P2AK 3000 / 4500, P2BK 4000 stay unsettled.
 - Long runs from r 76 held (ready false: P2Bd2KL, P4bBL, P2BL, P2AKL, P5BKL); those in flight finish. Unsettled runs will continue from their
   r 100 snapshot (sec 62) once the continuation test passes. P7 and P4: two separate cold chains (paper session).
+- (sec 63 cont.) P2Bd1KL (4000, base D, t_end 142, single) added after the untested measures: the one run to t 142 for the continuation test
+  (snapshot at t 112, then --from cr to t 122 and compare the 10 s overlap); the paper needs it at r 130 anyway.

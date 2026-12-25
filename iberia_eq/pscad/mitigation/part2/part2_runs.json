@@ -322,6 +322,25 @@
    "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
   },
   {
+   "id": "P2Bd1KL",
+   "long_of": "P2Bd1K",
+   "what": "switched reactors with 1 s delay, base D, run to r 130 with the r 100 snapshot: the continuation test (S36 sec 62)",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 250,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
+   },
+   "t_end": 142,
+   "note": "paper 2026-12-25: the one run to t 142 for the continuation test (snapshot at t 112; continue to t 122 and compare); needed at r 130 for the paper anyway"
+  },
+  {
    "id": "A0",
    "what": "no measure, base A",
    "base": "A",
