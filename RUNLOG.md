@@ -23566,3 +23566,11 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   stage-C record; otherwise the outcome is "invalid" (WAKE event, kept out of the limit bracket). Tested: v68limD0_0c vs v76kgb lost T_R1_Granada;
   v68limB0K_0c vs v68gw4b and the live v68limD0K_0c vs v76kgb none lost. D0K start (paper session): only Granada Tforce 69.220 and Kiq 0 differ
   from D0; T_R1 1 from the first sample.
+
+### 56. P2AK closed; unsettled rule in the driver (2026-12-25 17:35, agent: claude-main)
+- P2AK (frozen, base A): 3000 and 4500 end the same way (no split, 7 trips, f 49.94 Hz, Carmona 432 kV; paper session); larger ratings are where
+  the simplified law hunts. P2AK single 2000 / 3000 / 4500; 6750 (driver 17:34) cut at r 76. Long run P2AKL (the paper's "P2AL"; that id is the
+  retired loop-active long run): base A, 3000 Mvar, frozen, single, t_end 142, after P4bBL and P2BL. Driver: "P2AK limit: unsettled at 4500 Mvar
+  (no split by its end): long run queued".
+- part2_campaign.py applies `_doc_unsettled` itself: if the two largest finished sizes are both unsettled (no split), `limit_open` adds no larger
+  size and the limit line says "long run queued / needed" (a long run is <id>L or a search with `long_of` = <id>; set on P4bBL, P2BL, P2AKL).

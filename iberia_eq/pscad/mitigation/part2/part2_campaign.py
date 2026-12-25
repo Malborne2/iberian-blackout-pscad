@@ -205,6 +205,8 @@ class Campaign:
         if q.get("baseline") or q.get("single"): return []          # S36 sec 44: "single" = the listed sizes only, no bisection
         lo, hi, _ = s.bracket(q); tol = q["tol"]
         if hi is None:
+            R_ = s.result(q["id"]); fin = sorted(R_)                     # S36 sec 56 (_doc_unsettled): the two largest finished sizes unsettled without
+            if len(fin) >= 2 and R_[fin[-1]] == "unsettled" and R_[fin[-2]] == "unsettled": return []   # a split: no larger size, a long run instead
             top = max(s.result(q["id"]), default=0)
             return [round(min(top * 1.5 if top > 2 else (top + q["max"]) / 2 if q["max"] - top > 2 * tol else q["max"], q["max"]), 6)] if top < q["max"] - 1e-9 else []
         if lo is None:                                           # even the smallest size prevents it: go down towards the no-measure value
@@ -215,7 +217,7 @@ class Campaign:
         """S36 sec 52: no size prevents: name the largest size actually finished (not q['max']) and whether it ended unsettled."""
         R = s.result(q["id"]); u = q.get("unit", "")
         if not R: return "no finished size"
-        top = max(R); L = any(x.get("id") == q["id"] + "L" for x in s.cfg["searches"])
+        top = max(R); L = any(x.get("id") == q["id"] + "L" or x.get("long_of") == q["id"] for x in s.cfg["searches"])
         if R[top] == "unsettled": return f"unsettled at {top:g} {u} (no split by its end): " + ("long run queued" if L else "long run needed")
         return f"no size up to {top:g} {u} prevents the collapse"
     def settled(s, q, x):

@@ -121,14 +121,17 @@
    "base": "A",
    "sizes": [
     2000,
-    3000
+    3000,
+    4500
    ],
    "tol": 100,
    "max": 8000,
    "ready": true,
    "keys": {
     "pat": "patch_auto_shunt.py:--mvar={s}"
-   }
+   },
+   "single": true,
+   "note": "3000 and 4500 unsettled without a split (paper 2026-12-25): long run P2AKL, no more sizes"
   },
   {
    "id": "P2BK",
@@ -522,7 +525,8 @@
     "pat": "patch_statcom.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then)"
+   "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then)",
+   "long_of": "P4bB"
   },
   {
    "id": "P2BL",
@@ -540,7 +544,27 @@
     "pat": "patch_auto_shunt.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25 under _doc_unsettled"
+   "note": "paper 2026-12-25 under _doc_unsettled",
+   "long_of": "P2BK"
+  },
+  {
+   "id": "P2AKL",
+   "long_of": "P2AK",
+   "what": "automatic reactors, all zones, LONG run to r 130, Q-hold frozen (P2AK 3000 / 4500 unsettled without a split)",
+   "unit": "Mvar",
+   "base": "A",
+   "sizes": [
+    3000
+   ],
+   "tol": 100,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   },
+   "t_end": 142,
+   "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run)"
   },
   {
    "id": "P5B",
@@ -796,6 +820,6 @@
  ],
  "_doc_slots": "S36 sec 33: slots 5 while chain v76 (Part II, queued outside the driver) runs; back to 6 when it ends | 2026-12-25 12:30: 5 while the measure chains v77g / v77p run in the queue (owner: dip slot to Part II; SLD slot untouched; 8 solvers in total) | 12:45: 5 (SLD slot CPU 12 on loan to Part II, owner via paper session; SLD gets the next free slot when it has a candidate) | 13:05: 6 (v77p stage A failed, its slot to the campaign until the time-gated P1 is verified)",
  "_doc_qhold": "Owner 2026-12-25 ~14:04 (via paper session): G1-G7 Q-hold frozen from r 76 (Kiq 0 on P0 660,1045,1692,570,290,320,330) in every new Part II stage C (overrides.kiq); AVR and PSS active. Searches whose results depend on the active loop are retired (kept as the paper's sensitivity).",
- "_doc_unsettled": "Paper session 2026-12-25: a measure that ends 'unsettled' at its largest size without a split gets one LONG run to r 130 (t_end 142, frozen, single size), not more sizes (P4bB -> P4bBL; P2BK 4000 if it ends so).",
+ "_doc_unsettled": "Paper session 2026-12-25: a measure that ends 'unsettled' at its largest size without a split gets one LONG run to r 130 (t_end 142, frozen, single size), not more sizes (P4bB -> P4bBL; P2BK 4000 if it ends so). The driver applies it itself: when the two largest finished sizes are unsettled without a split it starts no larger size and reports 'long run queued / needed' (long run = <id>L or a search with long_of = <id>).",
  "_doc_baseD": "2026-12-25: base D stage C line (stagec_v76d.txt) now keeps Granada's forced trip (tforce 394.44:57.22 = Tforce 69.220, as in v76kgb). D0 / P2Bd* before this are invalid."
 }
