@@ -23289,3 +23289,29 @@ f min 49.9339 in both). The cold chain reproduces the base, as identical builds 
 it acts on the slow frequency drift before the event, and the dip shape barely changes (figure `figs/v74_v75_dip.png`). The Moroccan PSS second washout is rejected
 as a dip lever: it moves Carmona away from the report before r 57 and does not change the dip. The twin's CAR 1.90 did not carry to PSCAD (twin washout model not valid for this).
 Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases are skipped), plus A5 with Q = 0 before the split (plant gfmq0, paper session request).
+
+### 37. P11 / NREL preparation: NREL model fetched and built, bench fault fixed, network cases prepared (no run) (2026-12-25 08:25-09:00, agent: claude-main)
+
+**NREL comparison (owner approved the download in chat).**
+- `fetch_nrel.py C:\PSCAD_work\claude-main\nrel_src`: SHA-256 OK, 19 files (.pscx, .pslx, .f only), 2.6 MB. Not committed (no licence file).
+- `mitigation/gfm/convert_nrel.py` loaded the 4.6.3 library in PSCAD 5.1 and saved `Kenyon_Library_51.pslx`. The 9-bus case did not save; its published values were read from the original file: GFM_3 Rp 0.05, Wc_s_meas 120 rad/s, from constants.
+- `build_bench.py --plant GFM_Inverter_Dev4` copies Dev4 and its 4 sub-definitions into the bench and creates an instance with the published values on our base: f 50 Hz, 394.44 MVA, 400 kV, P 0.9, Q -0.41, VR_enable 0 (Q droop), AGC_Time 1000, Release 1.0 s, cur_limit_time 1.5 s.
+  35 live nodes, no warnings.
+- gate_a plants: n1 (published) and n2 (Rp 0.02, Wc_s_meas 10, Rq 0.20, P_max 0.9, P_min 0, f limits +-6 Hz). Tests A1, A2p05, A2m05, A3p10, A3m10, A4m1, A5l08, A7z03, A7z0, A8v115: 20 runs, running (gate_a_run6.txt).
+
+**Bench fault 08:24-08:50.** Every new bench run stopped at t = 0 ("EMTDC: Error while opening file for read: DS.dta"). Cause: the 2-row constant table given to `master:fileread` for non-replay cases (a10_test, with the real table, ran). Non-replay cases now get a regular 0.1 s table.
+All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orphaned PSCAD instances from killed bench runs were stopped by PID; they were not the cause. Also fixed: patch_ilim now publishes Itot (master:import), without which every Itot case failed to build.
+
+**Part II.** D0 had stayed "failed" from the 07:31 ref_check refusal although the check was fixed (sec 35): the state entry was reset with the driver stopped. P2B 8,000 Mvar collapsed (separation r 83.98): in base B no reactor size up to 8,000 Mvar prevents the collapse.
+
+**Network cases for P11, prepared, not run** (paper session request; owner allowed GFM work if the repeated tests pass).
+- `mitigation/gfm/net_gfm.py`, via `build_rt.py --gfm <t>` / `--p1 KQV:REC[@t]` (BASELINE lines gfm, p1; name them in --deviate):
+  - **gfm**: the RES_Plant definition content is replaced by RES_GFM, keeping the name, so every stage-B/C "RES_Plant|Sbase=..." set, every channel name and every check tool applies unchanged. All 21 plants grid forming from Tgfm 12.5 s (r 0.5).
+    Why r 0.5: stage B applies the event Kpf at r 0, and the 50 ms start filters must latch that operating point, not stage A's Kpf -0.15.
+  - **p1**: patch_ilim Itot 1.1; the Qmode-1 gain block (G 2.0 built in) reads the new parameter Kqv; Qmode 1 on every plant with Vset = VDF0 + IQ0/Kqv from the chain's own record (v76kb1, 0.2 s mean at t 12.1), so IQREF at r 0 equals the recorded IQ.
+- Generated with the v76 stage-A command plus `--gfm 12.5` (v77g) or `--p1 2.9:v76kb1@12.1` (v77p; the 2.9 is a placeholder until the A2 slope is measured), `--generate-only`. verify_case PASS (EFMX 6.03).
+  PSCAD build-only: both 0 errors, **192 live nodes** each (limit 200).
+- `net_case_diff.py v77g v77p`: only the RES_Plant control parameters differ (TV Rv MP Vset TW Igfm Qmode Tgfm KPC Kqv NQ KIC TQ GFon Itot FCAP Xv on 21 plants); other differences 0.
+  Against v76/v2.pscx: 9 SyncUnit Kiq values differ; they are fitted after the cold stage, so a generate-only case has the start values.
+- Gate B step 1: `build_bench.py --nplants 2` puts two identical plants on one PCC; grid and load are sized on the total rating; each plant has its own trip label. 14 live nodes, builds.
+- Open before any network B1 run: stage B needs a passing twin benchmark for a new chain, and the twin has no GFM model. Needs an owner exemption or a twin GFM model (GFM_DESIGN sec 6.2).
