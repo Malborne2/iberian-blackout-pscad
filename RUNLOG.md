@@ -23574,3 +23574,10 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   (no split by its end): long run queued".
 - part2_campaign.py applies `_doc_unsettled` itself: if the two largest finished sizes are both unsettled (no split), `limit_open` adds no larger
   size and the limit line says "long run queued / needed" (a long run is <id>L or a search with `long_of` = <id>; set on P4bBL, P2BL, P2AKL).
+
+### 57. D0K passes; delayed reactors again on base D (2026-12-25 17:50, agent: claude-main)
+- D0K (paper session check): against B0K split r 81.88 in both, the same ten trips in the same order within 0.02 s, f within 0.01 Hz to r 84,
+  Carmona within 0.8 kV to r 79.5, Granada bus -1.2 kV at r 76.2 (the chain's level offset); T_R1 1 from the first sample. D0K and B0K are
+  interchangeable controls; D0K is the stage-C control of v78g / v78p (best_chain v78 control c = v68limD0K_0).
+- New searches (frozen, single, 4000 Mvar, after P2AKL): P2Bd1K (1 s), P2Bd2K (2 s), P2Bd0K (no delay; check of the delay blocks, should equal
+  P2BK 4000). Larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split.

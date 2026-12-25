@@ -567,6 +567,57 @@
    "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run)"
   },
   {
+   "id": "P2Bd1K",
+   "what": "automatic reactors, 1 s delay, base D (Granada kept tripped), Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 400,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
+   },
+   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split"
+  },
+  {
+   "id": "P2Bd2K",
+   "what": "automatic reactors, 2 s delay, base D (Granada kept tripped), Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 400,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
+   },
+   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split"
+  },
+  {
+   "id": "P2Bd0K",
+   "what": "automatic reactors on the delay blocks, no delay (check: should equal P2BK 4000), base D, Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 400,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=0,--pre=v76kgb"
+   },
+   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split"
+  },
+  {
    "id": "P5B",
    "what": "all overvoltage thresholds at least this value",
    "unit": "pu",
