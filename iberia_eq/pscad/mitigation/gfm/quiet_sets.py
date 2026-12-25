@@ -12,6 +12,10 @@ ap.add_argument("--at", type=float, default=11.95); ap.add_argument("--t", type=
 ap.add_argument("--fmt", choices=("set", "res"), default="set", help="set: stage_variant --set list; res: make_stagec res= value (S36 sec 50)")
 a = ap.parse_args()
 W = os.environ.get("PSCAD_WORK", r"C:\PSCAD_work\claude-main"); R = os.environ.get("PSCAD_RUNS", os.path.join(W, "v2_runs")); bf = os.path.join(W, a.build, "v2.gf81_x86")
+import glob                                                                  # S36 sec 51: the build's plant order must be the one that wrote the record
+_rf = glob.glob(os.path.join(R, a.rec, "*.out")) or glob.glob(os.path.join(R, a.rec, "*"))
+if _rf and os.path.getmtime(os.path.join(bf, "v2.map")) > max(os.path.getmtime(f) for f in _rf):
+    sys.exit(f"quiet_sets: build {a.build} is newer than record {a.rec}: its plant order may differ (use the build that wrote the record)")
 order = []
 for x in re.findall(r'Path="Main.0..(RES_Plant.\d+.):', open(os.path.join(bf, "v2.map"), encoding="latin-1").read()):
     if x not in order: order.append(x)
