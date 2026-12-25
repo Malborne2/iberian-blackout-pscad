@@ -39,6 +39,7 @@ for s in (2.7, 2.2):                                                            
     TESTS[f"A8s{s:g}"] = (6, 1.15, 5.0, 7.5, ["--scr", str(s)])
 for k_ in ("A1", "A2p05", "A2m05", "A3p10", "A3m10", "A4m1", "A5l08"):                      # NREL comparison at P 0.5, Q 0 (amendment): same tests, "L5" suffix
     TESTS[k_ + "L5"] = TESTS[k_][:4] + (TESTS[k_][4] + ["--p", "0.5"],)
+TESTS["F9"] = (0, 0, 0, 3.5, ["--set", "Tforce=2.5"])                              # S36 sec 64: forced trip at bench t 2.5 s (relay off): gates must block, no current after
 TESTS["A3p30L"] = (2, 30, 0, 5.0, [])                                              # damping follow-up: 3 s after the +30 deg jump
 TESTS["A6s2.7m"] = (2, -10, 0, 3.0, ["--scr", "2.7"])                              # -10 deg at SCR 2.7: the event's direction (largest RES angle step r 76-79 about -5.7 deg), information
 TESTS["B1s2.7"] = (0, 0, 0, 3.0, ["--scr", "2.7", "--nplants", "2"]); TESTS["B1s2.7p"] = (2, 10, 0, 3.0, ["--scr", "2.7", "--nplants", "2"]); TESTS["B1s2.7v"] = (1, 0.05, 0, 2.6, ["--scr", "2.7", "--nplants", "2"])   # gate B step 1
@@ -135,6 +136,9 @@ def score(t, p, s):
     elif t == "A10":                                                         # event replay r 70-84: stable until the split (best run r ~81.6 = bench 13.6 s), current within Imax
         w = (tt > T1) & (tt < 13.5); chk(not bool((s["TRIP"][w] > 0.5).any()), "no trip before the split"); chk(float(s["I10"][w].max()) <= 1.1 * 1.02, f"|I| (10 ms) before the split {float(s['I10'][w].max()):.3f} <= 1.122")
         chk(float(s["P20"][w].min()) > -0.2 and abs(float(s["P20"][(tt > 12.5) & (tt < 13.5)].mean()) - P0) < 0.15, f"P stays in sync (min {float(s['P20'][w].min()):.2f}, r 80.5-81.5 mean {float(s['P20'][(tt > 12.5) & (tt < 13.5)].mean()):.2f})")
+    elif t == "F9":                                                           # S36 sec 64: the forced-trip path (FORCE2) must clear the gates like the relay
+        post = tt > 2.6; chk(bool((s["TRIP"][tt > 2.55] > 0.5).all()), "TRIP 1 after the forced time")
+        chk(float(s["I10"][post].max()) < 0.12, f"|I| after the forced trip {float(s['I10'][post].max()):.3f} pu (< 0.12)")
     elif t.startswith("A9"):                                                  # relay on: trips at its level and delay, gates blocked, no current afterwards
         vt, td = 1.10, 0.5; Vf = np.empty_like(s["Vraw"]); Vf[0] = s["Vraw"][0]; dt_ = tt[1] - tt[0]
         for i in range(1, len(Vf)): Vf[i] = Vf[i - 1] + dt_ / 0.15 * (s["Vraw"][i] - Vf[i - 1])          # relay input VMF: 0.15 s lag (RES_Plant)

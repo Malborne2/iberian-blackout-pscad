@@ -23658,3 +23658,19 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   r 100 snapshot (sec 62) once the continuation test passes. P7 and P4: two separate cold chains (paper session).
 - (sec 63 cont.) P2Bd1KL (4000, base D, t_end 142, single) added after the untested measures: the one run to t 142 for the continuation test
   (snapshot at t 112, then --from cr to t 122 and compare the 10 s overlap); the paper needs it at r 130 anyway.
+
+### 64. v78 stage 2 / 3 invalid: forced trips did not disconnect GFM / P1 plants; gate fix (2026-12-25 22:00-22:40, agent: claude-main)
+- Found by the paper session: in RES_Plant the bridge gates are g_k = h_k * EN with EN = 1 - TRIP1 (relay only); FORCE2 enters TRIPSUM -> TRIP
+  only. The old plants survive because STGSH zeroes both current references; a GFM plant (GFREL 1: IDREF / IQREF from gfmctl, THETA held) or a P1
+  plant (IQREF from the droop) keeps feeding. forced_check.py on the records: v78pkgb Granada |I| 0.434 pu, absorbs 167 Mvar; v78gkgb Granada
+  |I| 1.823 pu, P -294 MW, VDF 0.003; control v76kgb |I| 0.113, Q -2.6 Mvar; D0K 4a |I| 0.067. **v78gkgb / v78pkgb invalid from r 57.22, v78gkgDc /
+  v78pkgDc invalid (stopped 22:00); v78gkb1 / v78pkb1 valid.** Records kept, marked invalid here. Bases B / D (Qmode 0, no GFM) unaffected.
+- Fix `patch_trip_gate.py`: the six gate multipliers read STGU1 (= 1 - TRIP, computed before the gates) instead of EN: six datalabels renamed, no
+  new storage, node or component. Applied to the v78 cases only (PATCH at the B2 restart; stage C inherits). best_chain v78 lever datalabel.Name.
+- Bench (gate_a new test F9: forced trip at t 2.5, relay off; |I| after < 0.12 pu): before the fix gfmtv4b 3.221 FAIL, gfl1 0.424 FAIL, gfl0 0.022
+  pass; after it 0.069 / 0.078 / 0.078 all pass (filter capacitor current, as the relay path in A9). A1 gfmoff with the fix vs gfl0n: BIT-IDENTICAL
+  (no change before a trip). Bench source patched (old copy src/v2_pretg.pscx).
+- New `forced_check.py`: every plant forced inside a record must from Tforce + 0.3 s carry |I| < 0.15 pu, |P| < 10 MW, |Q| < 30 Mvar with VDF
+  0.8-1.2; `--tag` watches a live run and stops it on a failure. Standing: the campaign driver marks a scored run invalid if it fails.
+- Reruns queued (jobs_s36v78gfix / pfix): W -> G (stage_variant --base v78gk|v78pk --from b2 --name v78gkg2|v78pkg2, G76b sets + PATCH
+  patch_trip_gate) with live watch F, then C (make_stagec --base v78gkg2|v78pkg2 --only v78gkg2D|v78pkg2D) with live watch X.

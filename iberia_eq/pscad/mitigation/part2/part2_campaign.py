@@ -116,7 +116,12 @@ class Machine:
         te = next((x.get("t_end", s.cfg["t_end"]) for x in s.cfg["searches"] if x["id"] == r["sid"]), s.cfg["t_end"])
         q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); b_ = s.cfg["bases"].get(q.get("base"), {}).get("best", s.cfg["best"])["base"] + "b"
         res = score_folder(d, te, os.path.join(s.runs, r["name"] + "c", "v2.npz"), snap=os.path.join(s.runs, b_)) if d else None   # S36 sec 56: trip carry-over check
-        return settle(res, r["name"] + "c")
+        res = settle(res, r["name"] + "c")
+        if res and res.get("outcome") not in ("incomplete", None):           # S36 sec 64: forced plants must carry no current after their forced time
+            fc = subprocess.run([sys.executable, os.path.join(TOOLS, "forced_check.py"), "--case", os.path.join(s.root, r["name"]), "--rec", os.path.join(s.runs, r["name"] + "c")], capture_output=True, text=True)
+            res["forced"] = (fc.stdout.strip().splitlines() or [""])[-1]
+            if fc.returncode == 1: res["outcome"] = "invalid"; res["lost"] = res.get("lost", []) + ["forced plant still connected: " + res["forced"]]
+        return res
     def clean(s, r, raw=True, keep=True):
         """Free the disk after one campaign run. keep: the record (every channel, 1 ms), run.log and the build files that the figure
         scripts read stay where they always are; without keep (before a retry) everything of the run goes."""

@@ -3066,7 +3066,8 @@
      "new:hlimqt",
      "removed:hardlimit",
      "gain.G",
-     "SyncUnit.Kiq"
+     "SyncUnit.Kiq",
+     "datalabel.Name"
     ]
    },
    "_note_q": "S36 sec 47: stage q = quiet 6 s from the stage-A snapshot (control build v76); SyncUnit.Kiq lever for the owner's Q-hold freeze at stage C"

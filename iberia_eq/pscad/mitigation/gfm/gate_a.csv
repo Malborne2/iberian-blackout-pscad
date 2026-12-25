@@ -5,7 +5,7 @@ A1,gfl1,True,False,0.9012,-0.4158,1.0025,1.024,50.002,0.0016,,,"P 0.9008 within 
 A1,gfl1n,True,False,0.9008,-0.4194,1.0017,1.027,49.998,0.0032,,,"P 0.9013 within 1 % of 0.9; Q -0.4191 vs -0.4185; P std end 0.0032 < 0.01; V 2-250 Hz: early 0.0097 pu at 200 Hz, late 0.0088 pu at 200 Hz"
 A1,gfl1t,True,False,0.9009,-0.4146,1.0027,1.022,50.001,0.0021,,,"P 0.9007 within 1 % of 0.9; Q -0.4145 vs -0.4185; P std end 0.0021 < 0.01; V 2-250 Hz: early 0.0117 pu at 200 Hz, late 0.0117 pu at 200 Hz"
 A1,gfm,True,False,0.8974,-0.4112,1.0035,1.013,49.999,0.0028,,,"P 0.8975 within 1 % of 0.9; Q -0.4109 vs -0.4185; P std end 0.0028 < 0.01; V 2-250 Hz: early 0.0088 pu at 200 Hz, late 0.0086 pu at 200 Hz"
-A1,gfmoff,False,,,,,,,,,,no result: [Errno 2] No such file or directory: 'C:\\PSCAD_work\\claude-main\\gfm\\A1_gfmoff\\gfmb.gf81_x86\\gfmb.infx'
+A1,gfmoff,True,False,0.9008,-0.4194,1.0017,1.027,49.998,0.0032,,,"P 0.9013 within 1 % of 0.9; Q -0.4191 vs -0.4185; P std end 0.0032 < 0.01; V 2-250 Hz: early 0.0097 pu at 200 Hz, late 0.0088 pu at 200 Hz"
 A1,gfmp1t,True,False,0.9009,-0.4146,1.0027,1.022,50.001,0.0021,,,"P 0.9007 within 1 % of 0.9; Q -0.4145 vs -0.4185; P std end 0.0021 < 0.01; V 2-250 Hz: early 0.0117 pu at 200 Hz, late 0.0117 pu at 200 Hz"
 A1,gfmtv4b,True,False,0.8992,-0.4182,1.0019,1.023,49.996,0.0032,,,"P 0.8990 within 1 % of 0.9; Q -0.4183 vs -0.4185; P std end 0.0032 < 0.01; V 2-250 Hz: early 0.0091 pu at 200 Hz, late 0.0085 pu at 200 Hz"
 A1,n1,True,False,0.8973,-0.4168,0.9503,0.991,50.0,0.0,,,"P 0.8973 within 1 % of 0.9; Q -0.4161 vs -0.4185; P std end 0.0000 < 0.01; V 2-250 Hz: early 0.0000 pu at 2 Hz, late 0.0000 pu at 2 Hz"
@@ -231,3 +231,6 @@ B1s2.7v,gfl0,True,False,0.9007,-0.4189,1.0791,0.978,49.999,0.0023,,,"V 2-250 Hz:
 B1s2.7v,gfl1,True,False,0.9012,-0.5154,1.0353,1.042,50.002,0.0021,,,"V 2-250 Hz: early 0.0170 pu at 200 Hz, late 0.0166 pu at 200 Hz"
 B1s2.7v,gfm,True,False,0.8939,-0.5088,1.0389,1.062,49.997,0.0084,,,"V 2-250 Hz: early 0.0157 pu at 200 Hz, late 0.0155 pu at 200 Hz"
 B1s2.7v,gfmtv4,True,False,0.8962,-0.5104,1.038,1.068,50.027,0.0073,,,"V 2-250 Hz: early 0.0175 pu at 200 Hz, late 0.0178 pu at 200 Hz"
+F9,gfl0,True,True,-0.0013,0.0859,1.0973,1.027,50.0,0.0,,,"TRIP 1 after the forced time; |I| after the forced trip 0.078 pu (< 0.12); V 2-250 Hz: early 0.0103 pu at 2 Hz, late 0.0000 pu at 2 Hz"
+F9,gfl1,True,True,-0.0013,0.0859,1.0973,1.016,50.0,0.0,,,"TRIP 1 after the forced time; |I| after the forced trip 0.078 pu (< 0.12); V 2-250 Hz: early 0.0123 pu at 200 Hz, late 0.0000 pu at 2 Hz"
+F9,gfmtv4b,True,True,-0.0013,0.0859,1.0973,1.023,50.0,0.0,,,"TRIP 1 after the forced time; |I| after the forced trip 0.069 pu (< 0.12); V 2-250 Hz: early 0.0104 pu at 2 Hz, late 0.0000 pu at 196 Hz"
