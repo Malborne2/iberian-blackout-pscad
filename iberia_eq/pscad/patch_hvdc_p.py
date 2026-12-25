@@ -14,6 +14,7 @@ import argparse, sys
 import xml.etree.ElementTree as ET
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mw", type=float, required=True)
 ap.add_argument("--f1", type=float, default=49.85); ap.add_argument("--f2", type=float, default=49.70); ap.add_argument("--bus", default="CATm")
+ap.add_argument("--switch", default="", help="S36 sec 69: signal (e.g. DS_CAT, a latched zone timer): when 1 the export stops and the import is a fixed conductance of --mw at 400 kV (no voltage / frequency feedback; P6bT)")
 ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
 if not a.f1 > a.f2: sys.exit("f1 must exceed f2")
 tree = ET.parse(a.pscx); root = tree.getroot()
@@ -43,11 +44,24 @@ calc = """#IF RLC==0
       ENDIF
 #ENDIF
 """
+if a.switch: calc = """#IF RLC==0
+ #LOCAL REAL TCR
+      TCR = MERGE($X0,$R,$R .LE. 0.0)
+      IF (($PH .GT. 0.0 .OR. $PX .GT. 0.5) .AND. $PFQ .GT. 0.5) THEN
+        IF ($PX .GT. 0.5) THEN
+          TCR = TCR/0.001
+        ELSE
+          TCR = 1.0/MAX(0.01/TCR, 1.0/TCR - $PH/(400.0**2))
+        ENDIF
+      ENDIF
+#ENDIF
+"""                                                               # sec 69: switched reversal, fixed conductance (no loop)
 seg.text = t.replace(head, head + calc).replace(rold, "{~ TCR, $E)}")
 sch = [x for x in root.iter("Definition") if x.get("name") == "Main"][0].find("schematic")
 pv = lambda u: {q.get("name"): q for q in u.iter("param")}
 labs = {pv(u)["Name"].get("value") for u in sch.findall("User") if u.get("defn") == "master:datalabel"}
 if not {"VF_CAT", "F_CAT"} <= labs: sys.exit("no VF_CAT / F_CAT label")
+if a.switch and a.switch not in labs: sys.exit(f"no {a.switch} label (base D builds have DS_<zone>)")
 us = [u for u in sch.findall("User") if u.get("defn") == "v2:varrlc0"]
 imp = [u for u in us if pv(u)["RLC"].get("value") == "0" and pv(u)["R"].get("value") == f"RLoad_{a.bus}"]
 exp = [u for u in us if pv(u)["RLC"].get("value") == "0" and "HVDC" in pv(u)["R"].get("value")]
@@ -55,7 +69,7 @@ if len(imp) != 1 or len(exp) != 1: sys.exit(f"import branch {len(imp)}, HVDC exp
 for u in us:
     q = pv(u); pl = u.find("paramlist")
     vals = dict(PH=f"{a.mw:.1f}" if u is imp[0] else "0.0", PX="1.0" if u is exp[0] else "0.0", PF1=f"{a.f1:g}", PF2=f"{a.f2:g}",
-                PV="VF_CAT" if (u is imp[0] or u is exp[0]) else "1.0", PFQ="F_CAT" if (u is imp[0] or u is exp[0]) else "50.0")
+                PV="VF_CAT" if (u is imp[0] or u is exp[0]) else "1.0", PFQ=(a.switch or "F_CAT") if (u is imp[0] or u is exp[0]) else ("0.0" if a.switch else "50.0"))
     for k, v in vals.items():
         if k in q: q[k].set("value", v)
         else: ET.SubElement(pl, "param", name=k, value=v)

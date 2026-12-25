@@ -224,6 +224,40 @@
    "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV)"
   },
   {
+   "id": "P6aT",
+   "what": "HVDC links absorb 1200 Mvar at CAT (both links' absorbing capability per terminal, [FR] p. 102), switched 1 s after Badajoz 4a (r 77.44), base D, Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    1200
+   ],
+   "tol": 100,
+   "max": 4000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=1.44,--pre=v76kgb,--bus=CATm,--dv=CAT:0"
+   },
+   "note": "paper 2026-12-25: replaces P6aB / P6aBd1; zone timer from the restart (DV_CAT 0, DT 1.44 s)"
+  },
+  {
+   "id": "P6bT",
+   "what": "HVDC reversal at r 79.5: export ~1 GW to import 1 GW at once (panel variant, [FR] p. 302), fixed conductance at CAT, base D, Q-hold frozen",
+   "unit": "MW",
+   "base": "D",
+   "sizes": [
+    1000
+   ],
+   "tol": 100,
+   "max": 4000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar=0.001,--delay=3.5,--pre=v76kgb,--dv=CAT:0;patch_hvdc_p.py:--mw={s},--switch=DS_CAT"
+   },
+   "note": "paper 2026-12-25: expected collapse as in the report; check the net change is about 2 GW; replaces P6bB (oscillated)"
+  },
+  {
    "id": "P6aBd1",
    "what": "HVDC reactive power, 1 s delay",
    "unit": "Mvar",

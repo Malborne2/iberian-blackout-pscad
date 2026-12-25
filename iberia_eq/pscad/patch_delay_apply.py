@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mvar", type=float, required=True); ap.add_argument("--delay", type=float, required=True)
 ap.add_argument("--bus", default=""); ap.add_argument("--pre", required=True, help="the chain's own B2 record (run name)"); ap.add_argument("--margin", type=float, default=2.0)
 ap.add_argument("--south", action="store_true", help="S36 sec 68: only the southern load buses (WAN CAR SE GRA BAD CAC SCE PT_S), same set as patch_auto_shunt --south")
+ap.add_argument("--dv", default="", help="S36 sec 69: ZONE:pu,.. set these zone thresholds directly (CAT:0 = the timer runs from the restart; P6aT / P6bT)")
 ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
 tree = ET.parse(a.pscx); root = tree.getroot()
 sch = [x for x in root.iter("Definition") if x.get("name") == "Main"][0].find("schematic"); pv = lambda u: {q.get("name"): q for q in u.iter("param")}
@@ -42,6 +43,8 @@ for z in zones:
     v_ = np.convolve(np.sqrt(sum(c_[f"V_{z}[{i}]"] ** 2 for i in (1, 2, 3))), np.ones(k_) / k_, "same")[k_:-k_]; vmax = float(v_[r_[k_:-k_] < 76.0].max())
     pv(consts[f"DV_{z}"])["Value"].set("value", f"{(vmax + a.margin) / 400.0:.5f}"); print(f"  DV_{z} {vmax + a.margin:.1f} kV")
 pv(consts["DT"])["Value"].set("value", f"{a.delay:g}")
+for zv in [x for x in a.dv.split(",") if x]:                      # sec 69: direct thresholds (after the --pre values)
+    z_, v_ = zv.split(":"); pv(consts[f"DV_{z_}"])["Value"].set("value", f"{float(v_):.5f}"); print(f"  DV_{z_} set to {float(v_):g} pu (--dv)")
 us = [u for u in sch.findall("User") if u.get("defn") == "v2:varrlc0"]; bus = lambda s_: re.sub(r"^[RL]Load_", "", s_)
 VM = {"CATm": "CAT", "CATs": "CAT", "CAR": "WAN"}
 P = {bus(pv(u)["R"].get("value")): 400.0 ** 2 / float(pv(u)["X0"].get("value")) for u in us if pv(u)["RLC"].get("value") == "0" and pv(u)["R"].get("value").startswith("RLoad_")}
