@@ -359,7 +359,7 @@ class Campaign:
                     r["cut"] = True; s.event(f"{r['sid']} size {r['size']:g} stopped at r {r.get('r', 76):.0f}: another size already answers it"); s.m.stop(r)
         if now - s.S.get("qcheck", 0) >= 120:                    # S36 sec 69 (owner): failures of the queued chain jobs (jobs_s36*.log) wake the agent
             s.S["qcheck"] = now; seen = set(s.S.get("qseen", []))
-            for lf in glob.glob(os.path.join(s.qhome, "jobs_s36*.log")):
+            for lf in glob.glob(os.path.join(s.m.qhome, "jobs_s36*.log")):
                 try:
                     for ln in open(lf, encoding="utf-8", errors="ignore").read().splitlines()[-40:]:
                         if re.search(r"end\s+\S+\s+exit [1-9]|skip\s", ln) and (os.path.basename(lf) + ln) not in seen:
