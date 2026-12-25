@@ -26,7 +26,7 @@ while (lt := last_t()) is None or lt < A.by + 12.0 + 0.1:
     if pid is None and lt is not None and time.time() - os.path.getmtime(os.path.join(B, "v2_01.out")) > 300: print("run ended before --by"); sys.exit(2)
     time.sleep(30)
 pid = sup() or pid
-r = subprocess.run([sys.executable, os.path.join(H, "early_check.py"), B, "--control", A.control, "--by", str(A.by)] + (["--allow"] + A.allow if A.allow else []), capture_output=True, text=True)
+r = subprocess.run([sys.executable, os.path.join(H, "early_check.py"), os.path.join(ROOT, A.name), "--control", A.control, "--by", str(A.by)] + (["--allow"] + A.allow if A.allow else []), capture_output=True, text=True)
 out = (r.stdout + r.stderr).strip(); print(out)
 growing_only = r.returncode == 1 and "GROWING" in out and not any(k in out for k in ("NO EFFECT", "OSCILLATION", "SETTINGS", "SAME"))
 if growing_only: A.nostop = True                                  # sec 70: a switched device's step reads as GROWING at 5 Hz (P6aT, r 77.44): report, do not stop
