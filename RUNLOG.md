@@ -23468,3 +23468,18 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - Plan for v78g / v78p: stage B with the switches (GFM from r 0 / P1 from r 0), B1, B2, then stage C from the r 76 snapshot with
   kiq=660,1045,1692,570,290,320,330:0 (live parameter across the snapshot restart, as the Part II campaign).
 - Campaign slots back to 7 (v78 slot in use).
+
+### 48. gate_a damping score corrected; correction to S36 sec 38, 45 and 46 (2026-12-25 15:00-15:30, agent: claude-main)
+- Paper session (from the records): the A6s2.7p "damping -0.2 %" was a scoring artefact; the 20 ms mean of BPCC decays -0.22 / +0.025 /
+  -0.018 / +0.003 pu (t 2.07 / 2.38 / 2.62 / 2.93), well damped. Three faults in `gate_a.py` (A3 / A6 damping), all fixed:
+  (1) peaks closer than 10 ms to the previous *candidate* were dropped, so ripple maxima on one crest counted as two peaks: now candidates
+  closer than 100 ms form one crest and its largest value counts; (2) only positive crests were used, so a negative first swing (A3m30) was
+  read from its small positive overshoots: now crests on the side of the largest excursion; (3) the window reached the last sample, where the
+  20 ms mean is distorted by edge padding (A3m30 gfl1 "second crest" at t 2.999): now it stops 20 ms before the end. The 5 % line is kept.
+- Rescored from the stored records (`gate_a.py --rescore`, no new runs) for gfl1, gfm, gfmtv4, gfmtv4b on every stored A3 / A6 test (old csv kept
+  as C:\PSCAD_work\claude-main\gfm\gate_a_before_sec48.csv). Verdicts that move, all fail -> pass: gfl1 A3m10; gfmtv4 A3p10 (3.8 -> 30.1 %),
+  A3p30 and A3p30L (-23 -> 17.9 %), A6s2.7p (-4.5 -> 30.5 %); gfmtv4b A6s2.7p (-0.2 -> 34.5 %); gfm A6s1.5p, A6s2.2p, A6s3p. 18 further rows change
+  only the damping figure. Still failing for other reasons: A3m10 (P change in 10 ms 0.067 of 0.203 pu, gfmtv4b; accepted miss), A6s2.7m.
+- **Correction** to sec 38 / 45 / 46: A6s2.7p is not an SCR 2.7 limitation and A3p10 at TV 4 ms was not a miss; both were the peak-finder
+  artefact. Remaining GFM misses at TV 4 ms: A3m10 and A10 (1.123 vs 1.122).
+- Part II: P5aArK added (paper's Q1 = P5aAr at 1.12 with the Q-hold frozen, single size, after P2BK).

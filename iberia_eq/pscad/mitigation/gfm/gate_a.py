@@ -111,8 +111,12 @@ def score(t, p, s):
         dP = s["P"][after(0) & (tt < T1 + 0.01)]; peak = float(np.max(np.abs(dP - m0["P"]))) if len(dP) else 0; exp = abs(np.sin(np.radians(TESTS[t][1]))) * m0["V"] / 0.5   # E V sin(d)/X, X ~ Xv + grid
         cap = (1.1 * m0["V"] - m0["P"]) if TESTS[t][1] < 0 else (1.1 * m0["V"] + m0["P"]); ex = min(exp, cap)   # P rises on a negative jump: room to the current limit only
         chk(peak >= 0.5 * ex, f"P change in 10 ms {peak:.3f} pu (>= 50 % of {ex:.3f})")
-        w = after(0.02) & (tt < T1 + 1.0); x = s["P20"][w] - m1["P"]; pk = [i for i in range(1, len(x) - 1) if x[i] > x[i - 1] and x[i] >= x[i + 1] and x[i] > 0.01]
-        pk = [i for j, i in enumerate(pk) if j == 0 or i - pk[j - 1] > 100]        # peaks at least 10 ms apart
+        w = after(0.02) & (tt < min(T1 + 1.0, tt[-1] - 0.02)); x = s["P20"][w] - m1["P"]      # sec 48: not the last 20 ms (edge padding of the 20 ms mean)
+        if len(x): x = x * (1.0 if x[int(np.argmax(np.abs(x)))] >= 0 else -1.0)   # S36 sec 48: crests on the side of the largest excursion (a negative first swing was read from its small positive overshoots)
+        pk = [i for i in range(1, len(x) - 1) if x[i] > x[i - 1] and x[i] >= x[i + 1] and x[i] > 0.01]
+        gr = []                                                                  # S36 sec 48 (paper session): candidates closer than 100 ms are one crest
+        for i in pk: (gr[-1].append(i) if gr and i - gr[-1][-1] <= 1000 else gr.append([i]))   # (100 us samples); was 10 ms against the previous candidate,
+        pk = [max(g, key=lambda i: x[i]) for g in gr]                            # which counted ripple maxima on one crest as two peaks
         if len(pk) >= 2: dl = np.log(x[pk[0]] / x[pk[1]]); z = dl / np.sqrt(4 * np.pi**2 + dl**2); chk(z >= 0.05, f"P oscillation damping {100 * z:.1f} % (>= 5 %)")
         else: why.append("P oscillation: fewer than two peaks above 0.01 pu (damped)"); chk(abs(m1["P"] - m0["P"]) < 0.03 and not tripped, f"back to P {m1['P']:.3f} (sync, no trip)")
     elif t.startswith(("A4", "A6")) and TESTS[t][0] == 3:
