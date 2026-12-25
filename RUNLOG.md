@@ -23596,3 +23596,7 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - P5BK (frozen, base B): 1.12203 collapses (split r 95.45); the split moves later with the threshold (r 82.7, 85.2, 93.5, 95.4), so 1.125
   "prevented" to r 100 is not proven. Closed at 1.12203-1.125 (single); 1.12352 cut at r 76 (18:21); long run P5BKL (1.125, base B, frozen,
   t_end 142) right after P5BK.
+- (sec 58 cont., 19:21) v78gkb1: the solver exited 19:20:59; the supervisor (PID 83668) logged again within 10 s and finished normally ("run done:
+  55.05 s simulated in 11807 s wall", outputs and v78gkb1.snp copied); recover_stage.py did nothing. It was silent from t 44.78 to the end (stuck
+  in the loop, cause not found; it resumed when the solver ended). K78g2 exit 0 at 19:21; G78g2 (v78g B2) started 19:21. The jobs_s36v78g3.recover
+  file is not used.
