@@ -117,6 +117,12 @@ class Machine:
         q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); b_ = s.cfg["bases"].get(q.get("base"), {}).get("best", s.cfg["best"])["base"] + "b"
         res = score_folder(d, te, os.path.join(s.runs, r["name"] + "c", "v2.npz"), snap=os.path.join(s.runs, b_)) if d else None   # S36 sec 56: trip carry-over check
         res = settle(res, r["name"] + "c")
+        if res:                                                  # S36 sec 68: control-oscillation warning (reported, never a relabel); controls reach 7.5-12.4 kV
+            try:
+                from osc_check import check as oscc
+                a_, z_, r_, f_ = oscc(r["name"] + "c", res.get("sep")); res["osc"] = [round(a_, 1), z_, r_, round(f_ or 0, 1)]
+                if a_ > OSC_WARN: s.event(f"{r['sid']} size {r['size']:g}: WARNING sustained {f_:.0f} Hz oscillation {a_:.1f} kV at {z_} from r {r_:.1f} (controls 7.5-12.4 kV)", True, key="osc" + r["name"])
+            except Exception as e_: res["osc"] = f"osc_check error {e_!r:.80}"
         if res and res.get("outcome") not in ("incomplete", None):           # S36 sec 64: forced plants must carry no current after their forced time
             fc = subprocess.run([sys.executable, os.path.join(TOOLS, "forced_check.py"), "--case", os.path.join(s.root, r["name"]), "--rec", os.path.join(s.runs, r["name"] + "c")], capture_output=True, text=True)
             res["forced"] = (fc.stdout.strip().splitlines() or [""])[-1]
@@ -140,6 +146,8 @@ class Machine:
             try: os.remove(f)
             except OSError: pass
 
+
+OSC_WARN = 20.0                                                  # S36 sec 68: kV, about twice the 5-45 Hz amplitude of the no-measure controls
 
 def settle(res, rec):
     """S36 sec 63 (owner 2026-12-25: new outcome rule): a run without a separation is "prevented" only if settled_check.py says so, else "unsettled"."""
