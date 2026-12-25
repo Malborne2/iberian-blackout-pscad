@@ -154,7 +154,7 @@ def figure(t, S):
     lab = {"gfl0": "grid following, fixed PF (event)", "gfl1": "grid following, voltage control (P1)", "gfm": "grid forming (P11)", "gfmq0": "grid forming, Q = 0 before", "gfmk": "grid forming, KIC 2.0", "gfmtv4": "grid forming, TV 4 ms", "n1": "NREL Dev4, published", "n2": "NREL Dev4, matched"}
     for p, s in S.items():
         for i, (k, yl) in enumerate((("P", "P [pu]"), ("Q", "Q [pu]"), ("V", "V PCC [pu]"), ("Is", "|I| [pu]"), ("f", "f PCC [Hz]"))):
-            ax[i].plot(s["t"], s[k], color=col[p], lw=1.2, label=lab[p]); ax[i].set_ylabel(yl); ax[i].grid(alpha=.3)
+            ax[i].plot(s["t"], s[k], color=col.get(p), lw=1.2, label=lab.get(p, p)); ax[i].set_ylabel(yl); ax[i].grid(alpha=.3)
     for i, k in enumerate(("P", "Q", "V", "Is", "f")):
         w = np.concatenate([s_[k][s_["t"] > T1 - 0.3] for s_ in S.values()]); lo, hi = np.percentile(w, [0.5, 99.5]); pad = 0.1 * (hi - lo) + (0.05 if k != "f" else 0.2); ax[i].set_ylim(lo - pad, hi + pad)
     ax[3].axhline(1.1, color="k", ls=":", lw=0.8); ax[0].legend(fontsize=8); k, amp, de, dur, extra = TESTS[t]
