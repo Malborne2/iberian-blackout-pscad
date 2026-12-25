@@ -322,6 +322,17 @@ class Campaign:
         else:
             r["state"] = "failed"; s.event(f"{r['sid']} size {r['size']:g} failed {MAX_TRIES} times, left out: {tail}", True)
             if sum(x["state"] == "failed" for x in s.runs(r["sid"])) >= 2: s.S["parked"][r["sid"]] = tail
+    def cap(s):
+        """S36 sec 69: campaign slots = machine slots - solvers of other jobs (running, building with a slot file, or waiting in wait_solver.py);
+        a number in part2_runs.json "slots" is an upper limit, "auto" = no limit."""
+        try:
+            sys.path.insert(0, TOOLS); import solver_slots as ss_
+            pre = s.cfg["prefix"].lower(); sl = ss_._slots(clean=False); claimed = set(sl.values())
+            other = sum(1 for d in ss_._solver_dirs() if d not in claimed and pre not in d.lower()) + sum(1 for d in sl.values() if pre not in d.lower())
+            waiting = ps("(Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | ?{ $_.CommandLine -match 'wait_solver\\.py' }).Count").strip()
+            free = s.cfg["machine_slots"] - other - int(waiting or 0)
+        except Exception: free = 4
+        lim = s.cfg["slots"]; return max(0, free if lim == "auto" else min(free, int(lim)))
     def cycle(s):
         now = s.m.now(); cfg = s.cfg
         for r in s.active():
@@ -370,7 +381,8 @@ class Campaign:
             s.S["rec_gb"] = round(s.m.records_gb(), 2)
             if s.S["rec_gb"] > cfg["records_cap_gb"]: s.event(f"kept records reach {s.S['rec_gb']} GB (soft budget {cfg['records_cap_gb']} GB; the disk floor is what stops new starts)", key="cap")
         cand, n_main = s.candidates(); hold = None; started = 0
-        while cand and len(s.active()) < cfg["slots"]:
+        cap = s.cap()                                            # S36 sec 69 (owner): fill every slot the other jobs do not need
+        while cand and len(s.active()) < cap:
             F, n = s.m.free(), len(s.active())
             fresh = sum(1 for r in s.active() if now - r["t0"] < 300); left = F["disk"] - cfg["disk_per_run_gb"] * n
             if now < s.S.get("pause", 0): hold = "pause after failures"
@@ -391,7 +403,7 @@ class Campaign:
                 s.event(f"{q['id']} limit: " + (s.nolimit(q) if hi is None else f"{hi:g} {q.get('unit', '')} prevents, {'nothing smaller tested fails' if lo is None else f'{lo:g} does not'}")
                         + (" (NOT MONOTONE: a larger size failed)" if odd else ""), odd, key="lim" + q["id"])
         todo = max(0, n_main - started) + len(s.active()); nxt = [q["id"] for q in cfg["searches"] if not q.get("ready")]
-        if todo < cfg["slots"] + 3 and nxt: s.event(f"only {todo} runs left before slots idle; build next: {', '.join(nxt[:3])}", True, key="low" + ",".join(nxt))
+        if todo < cap + 3 and nxt: s.event(f"only {todo} runs left before slots idle; build next: {', '.join(nxt[:3])}", True, key="low" + ",".join(nxt))
         if not s.active() and not cand and not nxt: s.event("campaign finished", True, key="end")
         if not s.dry: s.save(hold, len(cand))
     def save(s, hold, waiting):

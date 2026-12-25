@@ -7,7 +7,7 @@
   "line": "v68gw4S1Y6k3e"
  },
  "prefix": "v68lim",
- "slots": 0,
+ "slots": "auto",
  "machine_slots": 8,
  "t_end": 112.0,
  "records_cap_gb": 4.0,
@@ -987,5 +987,6 @@
  "_doc_unsettled": "Paper session 2026-12-25: a measure that ends 'unsettled' at its largest size without a split gets one LONG run to r 130 (t_end 142, frozen, single size), not more sizes (P4bB -> P4bBL; P2BK 4000 if it ends so). The driver applies it itself: when the two largest finished sizes are unsettled without a split it starts no larger size and reports 'long run queued / needed' (long run = <id>L or a search with long_of = <id>).",
  "_doc_baseD": "2026-12-25: base D stage C line (stagec_v76d.txt) now keeps Granada's forced trip (tforce 394.44:57.22 = Tforce 69.220, as in v76kgb). D0 / P2Bd* before this are invalid.",
  "_doc_order": "Owner 2026-12-25 ~20:45: every untested measure gets one run first (one size likely to show an effect); refinements and long runs only fill slots no untested measure can use.",
- "_doc_outcome": "Owner 2026-12-25: outcome rule of settled_check.py for runs without a separation (driver settle()); new runs to r 100 with a snapshot there; r 130 for the paper by continuation."
+ "_doc_outcome": "Owner 2026-12-25: outcome rule of settled_check.py for runs without a separation (driver settle()); new runs to r 100 with a snapshot there; r 130 for the paper by continuation.",
+ "_doc_slots_auto": "2026-12-25 owner: slots 'auto' = machine slots minus the solvers of other jobs (queue chains running, building or waiting); see part2_campaign.cap()"
 }
