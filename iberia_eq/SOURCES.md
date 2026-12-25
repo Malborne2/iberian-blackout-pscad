@@ -900,3 +900,14 @@ these plants.
   priority, up to 40 ms of clipping. Non-binding guidance.
 - NERC, *Grid Forming Functional Specifications for BPS-Connected Battery Energy Storage Systems*, Sept 2023, pp. 4-8: loss of the last synchronous machine as
   the test of grid forming.
+
+## 26. Synchronous-unit Q-hold (Kiq, Kdrp): fitted, not P.O. 7.4 (2026-12-25, claude-main, with claude-paper)
+
+| Item | Value in the cases that ran | Source |
+|---|---|---|
+| G1 Almaraz II Kiq / Kdrp | 0.003887 / 0.4645 (v68gw4, v76, v76k, v76kg, all Part II stage-C cases; the build arguments --kiq-twin 0.00738777 and --g1-kdrp 0.286 are converted by build_rt) | **fitted** (twin LM lsq_block12, r 0-76 residuals, bounded by [FR] Fig 1-8); no report value (RUNLOG line 776) |
+| Q-hold behaviour of G1-G7 | the unit returns slowly towards a Q reference | represents the **weak reactive response** found in [FR]: "Reactive power output of several conventional generators reached Q-reference less than 75 % of the samples (hourly)" ([FR] p. 23; detail pp. 211-212 as read by claude-paper) |
+| P.O. 7.4 function (NOT what the model does) | below 405 kV generate at least the generation limit; above 410 kV absorb at least the absorption limit; no requirement 405-410 kV; 25 % time margin | [FR] p. 90 (regulator's reply, checked in the text extract); [FR] p. 210 (each generator sets its Q by this function and a voltage reference; as read by claude-paper) |
+
+Label for the parameter table: "Q-hold gain and droop: fitted (r 0-76, Fig 1-8), no report value; represents the weak reactive response found in [FR] pp. 211-212, not the P.O. 7.4 function".
+The P.O. 7.4 function of p. 90, with the unit capability as the limit, is the target for Part II measure P3.
