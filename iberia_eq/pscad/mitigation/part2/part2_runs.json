@@ -103,6 +103,10 @@
    "unit": "pu",
    "base": "B",
    "sizes": [
+    1.10125,
+    1.113125,
+    1.119063,
+    1.122031,
     1.125
    ],
    "tol": 0.0025,
@@ -112,7 +116,28 @@
     "vmin": "{s}",
     "kiq": "660,1045,1692,570,290,320,330:0"
    },
-   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
+   "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit; closed at 1.12203-1.125 (paper 2026-12-25): split moves later as the threshold rises (r 82.7, 85.2, 93.5, 95.4), so 1.125 \"prevented\" to r 100 is not proven -> long run P5BKL",
+   "single": true
+  },
+  {
+   "id": "P5BKL",
+   "long_of": "P5BK",
+   "what": "all overvoltage thresholds at least this value, base B, LONG run to r 130, Q-hold frozen",
+   "unit": "pu",
+   "base": "B",
+   "sizes": [
+    1.125
+   ],
+   "tol": 0.0025,
+   "max": 1.15,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "vmin": "{s}",
+    "kiq": "660,1045,1692,570,290,320,330:0"
+   },
+   "t_end": 142,
+   "note": "paper 2026-12-25: is 1.125 prevented beyond r 100?"
   },
   {
    "id": "P2AK",
