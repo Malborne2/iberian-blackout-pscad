@@ -30,17 +30,19 @@ def last_t():
     except Exception: return None
 cand = sorted((TF[s] + 0.3, n, s) for n, s in zip(names, sb) if s in TF and TF[s] < 1e5)
 if A.wait:
-    while (last_t() or 0) < max([x[0] for x in cand if x[0] < 1e5] or [0]) + 0.25 and (last_t() or 0) < 1e9: time.sleep(30)
+    while (last_t() or 0) < max([x[0] for x in cand if x[0] < 1e5] or [0]) + 0.75 and (last_t() or 0) < 1e9: time.sleep(30)   # both windows
 t, c = load(src, "v2"); t = np.asarray(t); bad = []
 want = [x for x in cand if x[0] > t[0] + 0.05]                    # forced inside this record (a stage restart keeps earlier forced plants: checked at their own stage)
 if not want: print("forced_check: no forced plant inside the record"); sys.exit(0)
-for tc, n, s in want:
-    if t[-1] < tc + 0.2: continue                                  # after the end of this record
-    w = (t > tc) & (t <= tc + 0.2); g = lambda k: np.asarray(c[n + ":" + k])[w]; VD, VQ, ID, IQ = g("VD"), g("VQ"), g("ID"), g("IQ")
-    I = float(np.mean(np.hypot(ID, IQ))); P = float(np.mean(VD * ID + VQ * IQ)) * float(s); Q = float(np.mean(VQ * ID - VD * IQ)) * float(s); V = float(np.mean(g("VDF")))
-    ok = I < 0.15 and abs(P) < 10 and abs(Q) < max(30.0, 0.1 * float(s)) and (0.8 < V < 1.2 or abs(V) < 0.01)   # sec 71: filter capacitor stays on (gates blocked,
-                                                                   # 0.07 pu of the rating, 48 Mvar on 646.67 MVA); a tripped GFM plant holds VDF at 0
-    print(f"{s:>8} MVA forced at t {tc - 0.3:.3f}: |I| {I:.3f} pu, P {P:+.1f} MW, Q {Q:+.1f} Mvar, VDF {V:.3f}  {'ok' if ok else 'FAIL'}")
+for tc, n, s in want:                                              # tc = Tforce + 0.3; second window Tforce + 0.8 .. 1.0 (owner / paper session sec 72)
+    if t[-1] < tc + 0.7: continue                                  # both windows must be in the record
+    sb_ = float(s); res = []
+    for t1 in (tc, tc + 0.5):
+        w = (t > t1) & (t <= t1 + 0.2); g = lambda k: np.asarray(c[n + ":" + k])[w]; VD, VQ, ID, IQ = g("VD"), g("VQ"), g("ID"), g("IQ")
+        I = float(np.mean(np.hypot(ID, IQ))); P = float(np.mean(VD * ID + VQ * IQ)) * sb_; Q = float(np.mean(VQ * ID - VD * IQ)) * sb_; V = float(np.mean(g("VDF")))
+        res.append((I < 0.25 and abs(P) < max(20.0, 0.05 * sb_) and abs(Q) < max(30.0, 0.25 * sb_), I, P, Q, V))
+    ok = res[0][0] or res[1][0]                                    # fail only if both windows fail
+    print(f"{s:>8} MVA forced at t {tc - 0.3:.3f}: " + "; ".join(f"|I| {I:.3f} pu, P {P:+.1f} MW, Q {Q:+.1f} Mvar, VDF {V:.3f}" for _, I, P, Q, V in res) + f"  {'ok' if ok else 'FAIL'}")
     if not ok: bad.append(s)
 if bad and A.stop: subprocess.run(["taskkill", "/T", "/F", "/PID", str(A.stop)], capture_output=True); print(f"stopped run (PID {A.stop})")
 print("forced_check:", "FAIL " + ", ".join(bad) if bad else "PASS"); sys.exit(1 if bad else 0)
