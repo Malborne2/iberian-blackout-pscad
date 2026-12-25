@@ -116,7 +116,7 @@ CODE = r"""#STORAGE REAL:10
       NSTORF = NSTORF + 10"""
 LIB = ET.parse(r"C:\Program Files (x86)\PSCAD\5.1.0\master.pslx").getroot()
 rp = [d for d in defs if d.get("name") == "RES_Plant"][0]
-for old in [d for d in defs if d.get("name") in ("RES_GFM", "gfmctl")]: defs.remove(old)
+for old in [d for d in defs if d.get("name") in ("RES_GFM", "gfmctl", "sumgfm")]: defs.remove(old)
 # ---- gfmctl definition
 d = copy.deepcopy([x for x in LIB.iter("Definition") if x.get("name") == "mult"][0]); d.set("name", "gfmctl"); d.set("id", "1200000930"); d.set("crc", "0"); d.set("group", "")
 cat = d.find("form/category")
@@ -142,26 +142,28 @@ sch = g2.find("schematic"); xy = lambda u: (int(u.get("x")), int(u.get("y")))
 lab = lambda n, p: [u for u in sch.findall("User") if u.get("defn") == "master:datalabel" and pv(u)["Name"].get("value") == n and xy(u) == p]
 # S36 sec 41 (paper session + claude-main): no label renames. Before release every original block runs in its original place and order
 # (bit-identical to RES_Plant); the PLL and the two final reference sums are copies that take the grid-forming values only once GFREL = 1.
+# S36 sec 42 (paper session proposal): the copies read the module signals GFREL/GFTH/GFID/GFIQ by literal name, not through $ parameters,
+# so PSCAD sees no dependency on gfmctl, keeps the original block order and loads the previous step's value from STOF.
 def override(defname, newname, newid, anchor_ok, extra_params, code):
-    if not [d for d in defs if d.get("name") == newname]:
+    for d in [d for d in defs if d.get("name") == newname]: defs.remove(d)    # always refresh
+    if True:
         d_ = copy.deepcopy([x for x in LIB.iter("Definition") if x.get("name") == defname][0]); d_.set("name", newname); d_.set("id", newid); d_.set("crc", "0"); d_.set("group", "")
         for n_, ds_ in extra_params: d_.find("form/category").append(par(n_, "Variable", 0.0, ds_))
         sg_ = [x for x in d_.iter("segment") if x.get("name") == "Fortran"][0]; t_ = sg_.text
         if not anchor_ok(t_): sys.exit(f"master:{defname} script not as expected")
         sg_.text = code(t_); defs.append(d_)
-override("tvekta", "tvektag", "1200000932", lambda t: t.count(" #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n#ELSE") == 1,
-         [("GREL", "release flag (signal)"), ("GTH", "grid-forming angle (signal)")],
-         lambda t: t.replace(" #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n#ELSE", " #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n      IF ($GREL .GT. 0.5) $Theta = $GTH\n#ELSE"))
-override("sumjct", "sumgfm", "1200000933", lambda t: t.rstrip().endswith("#ENDIF") and t.count("#IF DPath<10") == 1,
-         [("GREL", "release flag (signal)"), ("GI", "grid-forming current reference (signal)")],
-         lambda t: t.rstrip()[:-len("#ENDIF")] + "      IF ($GREL .GT. 0.5) $OUT = $GI\n#ENDIF")
+override("tvekta", "tvektag", "1200000932", lambda t: t.count(" #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n#ELSE") == 1, [],
+         lambda t: t.replace(" #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n#ELSE", " #IF PMode==1\n      $Theta = $Theta*BY180_PI\n #ENDIF\n      IF (GFREL .GT. 0.5) $Theta = GFTH\n#ELSE"))
+for nm_, id_, gi_ in (("sumgfmd", "1200000933", "GFID"), ("sumgfmq", "1200000934", "GFIQ")):
+    override("sumjct", nm_, id_, lambda t: t.rstrip().endswith("#ENDIF") and t.count("#IF DPath<10") == 1, [],
+             lambda t, g=gi_: t.rstrip()[:-len("#ENDIF")] + f"      IF (GFREL .GT. 0.5) $OUT = {g}\n#ENDIF")
 pll = [u for u in sch.findall("User") if u.get("defn") == "master:tvekta"]
 if len(pll) != 1: sys.exit(f"{len(pll)} PLLs in RES_Plant")
-pll[0].set("defn", "v2:tvektag"); pll[0].set("name", "v2:tvektag"); [ET.SubElement(pll[0].find("paramlist"), "param", name=k, value=v) for k, v in (("GREL", "GFREL"), ("GTH", "GFTH"))]
+pll[0].set("defn", "v2:tvektag"); pll[0].set("name", "v2:tvektag")
 for (x_, y_), gi in (((1116, 5040), "GFID"), ((1116, 5256), "GFIQ")):        # the sums whose outputs are IDREF / IQREF (labels at x + 36)
     sj = [u for u in sch.findall("User") if u.get("defn") == "master:sumjct" and xy(u) == (x_, y_)]
     if len(sj) != 1 or not lab("IDREF" if gi == "GFID" else "IQREF", (x_ + 36, y_)): sys.exit(f"reference sum at {x_},{y_} not found")
-    sj[0].set("defn", "v2:sumgfm"); sj[0].set("name", "v2:sumgfm"); [ET.SubElement(sj[0].find("paramlist"), "param", name=k, value=v) for k, v in (("GREL", "GFREL"), ("GI", gi))]
+    nm_ = "v2:sumgfmd" if gi == "GFID" else "v2:sumgfmq"; sj[0].set("defn", nm_); sj[0].set("name", nm_)
 cat2 = g2.find("form/category")
 for n, v, ds in PRM: cat2.append(ET.fromstring(f'<parameter type="Real" name="{n}" desc="{ds} (RES_GFM)" content_type="Constant" min="-1E+308" max="1E+308" unit="" group="" helpmode="Append" animate="false"><value>{v}</value><cond type="Enable">true</cond><help /></parameter>'))
 X0, Y0 = 1908, 216
