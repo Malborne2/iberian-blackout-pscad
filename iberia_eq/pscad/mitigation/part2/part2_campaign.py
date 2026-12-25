@@ -127,7 +127,7 @@ class Machine:
             if not os.path.exists(os.path.join(rd, "v2.npz")): return
             for top, _, fs in [x for d in ([rd] if raw else []) + [wd] for x in os.walk(d)]:
                 for f in fs:
-                    if f in ("v2.npz", "run.log", "v2.pscx", "v2.map", "replay_settings.txt") or f.endswith(".f"): continue
+                    if f in ("v2.npz", "run.log", "v2.pscx", "v2.map", "replay_settings.txt") or f.endswith((".f", ".snp")): continue   # sec 62: snapshots kept (r 100 continuation)
                     try: os.remove(os.path.join(top, f))
                     except OSError: pass
         for f in glob.glob(os.path.join(s.qhome, f"*p2_{r['jid']}*.log*")):

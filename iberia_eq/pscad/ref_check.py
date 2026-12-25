@@ -20,6 +20,7 @@ ROOT = os.environ.get("PSCAD_RUNROOT") or sys.exit("ref_check: PSCAD_RUNROOT not
 keys = [k for k in J["chains"] if A.name.startswith(k)]
 if not keys: sys.exit(f"ref_check: REFUSED: chain of {A.name} not declared in best_chain.json (levers + twin keys)")
 ch = max(keys, key=len); C = J["chains"][ch]
+if A.stage == "cr": A.stage = "c"                                # S36 sec 62: a continuation from the r 100 snapshot is checked as stage C
 if "measure" in C:                                              # owner 2026-12-25: prevention measures have their own rule set (AGENTS.md sec 7.9)
     sys.path.insert(0, HERE); from measure_gate import gate
     e = gate(ch, C, A.stage, A.pscx or os.path.join(ROOT, A.name, "v2.pscx"), ROOT)

@@ -23636,3 +23636,12 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - To do: P10 size check at r 5-7 of v76p10kb1 (mean V of GRA, BAD, SCE, CAC 10 +/- 1.5 kV below v76kb1; rescale if not); P3 check on B1 / B2
   (Q within 15 % of the rule at r 75); P7 and P4 cold chains (build_rt options needed: H x 1.2 on the Iberian SyncUnits and PumpUnits;
   eight 250 MVA condensers after a node check).
+
+### 62. Snapshot at r 100 for continuation (2026-12-25 21:15, agent: claude-main)
+- Paper session (P3: G2 Kiq 0.0097 is the new value, confirmed). Every stage-C run that reaches t 112 now writes a snapshot at t 112 (r 100):
+  stage_variant SNAP c = dur 112.05 with snap 112.0 for --dur-c 112, snap 112.0 for longer runs (long runs to 142). The campaign's clean() keeps
+  *.snp files (record folder and case folder; the case keeps v2.pscx, map and .f).
+- New `stage_variant.py --from cr --snapbase <run> --dur-c T`: restart at r 100 from <run>c.snp (t 112) to T; ref_check checks it as stage C;
+  forced-trip check at t 112.
+- Proof (after the untested measures have their slots): the next long run to t 142 writes the t 112 snapshot; continue once to t 122 and compare
+  the 10 s overlap (all plant trips, zone voltages, f, PFR, relay timers). About 0.6 solver-hours. The outcome rule is not changed.
