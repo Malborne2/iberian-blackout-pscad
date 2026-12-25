@@ -131,7 +131,7 @@ if not [d for d in defs if d.get("name") == "gfmsig"]:
     defs.append(d)
 os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); rf = a.replay or os.path.join(os.path.dirname(os.path.abspath(a.out)), "replay_const.txt")
 if not a.replay: open(rf, "w").write("".join(f"{0.1 * i:.1f} 1.0 0.0\n" for i in range(int(10 * a.dur) + 20)))   # regular table: a 2-row file stops EMTDC ("opening file for read: DS.dta")
-lib("fileread", 1000, 1500, fname=os.path.abspath(rf), path="1", nch="3", tinfo="0", repeat="0", start="1", delay="0.0"); dlab(1072, 1500, "RPL")   # outputs: time, V ratio, phase (RP(1) is the time column); dlab(1264, 1500, "RPL")
+lib("fileread", 1000, 1500, fname=os.path.abspath(rf), path="1", nch="3", tinfo="0", repeat="0", start="1", delay="0.0"); dlab(1072, 1500, "RPL"); dlab(1264, 1500, "RPL")   # outputs: time, V ratio, phase (RP(1) is the time column)
 user("v2:gfmsig", 1300, 1500, {k: f"{v:.6g}" for k, v in PRM.items()})
 for i, n in enumerate(["EVS", "EFS", "EPS", "BRK", "PREF", "FRC"]): dlab(1336, 1500 - 90 + 36 * i, n)
 for i, n in enumerate(["EVS", "EFS", "EPS", "BRK", "PS", "QS", "BPCC", "BQCC"]): rec(900, 2300 + 72 * i, n)
