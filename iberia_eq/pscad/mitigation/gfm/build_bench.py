@@ -104,7 +104,7 @@ if not [d for d in defs if d.get("name") == "gfmsig"]:
     pt = ET.SubElement(g, "Port", id="920000199", classid="Port", x="-36", y="0"); pl = ET.SubElement(pt, "paramlist")     # replay table input (kind 7)
     for k, v in (("name", "RP"), ("internal", "false"), ("cond", "true"), ("mode", "1"), ("datatype", "3"), ("electype", "0"), ("dim", "2")): ET.SubElement(pl, "param", name=k, value=v)
     defs.append(d)
-rf = a.replay or os.path.join(os.path.dirname(os.path.abspath(a.out)), "replay_const.txt")
+os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); rf = a.replay or os.path.join(os.path.dirname(os.path.abspath(a.out)), "replay_const.txt")
 if not a.replay: open(rf, "w").write("0.0 1.0 0.0\n1000.0 1.0 0.0\n")
 lib("fileread", 1000, 1500, fname=os.path.abspath(rf), path="1", nch="2", tinfo="0", repeat="0", start="1", delay="0.0"); dlab(1072, 1500, "RPL"); dlab(1264, 1500, "RPL")
 user("v2:gfmsig", 1300, 1500, {k: f"{v:.6g}" for k, v in PRM.items()})
