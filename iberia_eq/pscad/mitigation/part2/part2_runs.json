@@ -467,13 +467,13 @@
    ],
    "tol": 250,
    "max": 8000,
-   "ready": true,
+   "ready": false,
    "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25"
+   "note": "paper 2026-12-25; no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes"
   },
   {
    "id": "P2Bd2K",
@@ -519,13 +519,13 @@
    ],
    "tol": 250,
    "max": 8000,
-   "ready": true,
+   "ready": false,
    "single": true,
    "keys": {
     "pat": "patch_statcom.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then)",
+   "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes",
    "long_of": "P4bB"
   },
   {
@@ -538,13 +538,13 @@
    ],
    "tol": 100,
    "max": 8000,
-   "ready": true,
+   "ready": false,
    "single": true,
    "keys": {
     "pat": "patch_auto_shunt.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25 under _doc_unsettled",
+   "note": "paper 2026-12-25 under _doc_unsettled; no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes",
    "long_of": "P2BK"
   },
   {
@@ -558,13 +558,13 @@
    ],
    "tol": 100,
    "max": 8000,
-   "ready": true,
+   "ready": false,
    "single": true,
    "keys": {
     "pat": "patch_auto_shunt.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run)"
+   "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes"
   },
   {
    "id": "P5BKL",
@@ -577,14 +577,14 @@
    ],
    "tol": 0.0025,
    "max": 1.15,
-   "ready": true,
+   "ready": false,
    "single": true,
    "keys": {
     "vmin": "{s}",
     "kiq": "660,1045,1692,570,290,320,330:0"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25: is 1.125 prevented beyond r 100?"
+   "note": "paper 2026-12-25: is 1.125 prevented beyond r 100?; no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes"
   },
   {
    "id": "D0",
@@ -913,5 +913,6 @@
  "_doc_qhold": "Owner 2026-12-25 ~14:04 (via paper session): G1-G7 Q-hold frozen from r 76 (Kiq 0 on P0 660,1045,1692,570,290,320,330) in every new Part II stage C (overrides.kiq); AVR and PSS active. Searches whose results depend on the active loop are retired (kept as the paper's sensitivity).",
  "_doc_unsettled": "Paper session 2026-12-25: a measure that ends 'unsettled' at its largest size without a split gets one LONG run to r 130 (t_end 142, frozen, single size), not more sizes (P4bB -> P4bBL; P2BK 4000 if it ends so). The driver applies it itself: when the two largest finished sizes are unsettled without a split it starts no larger size and reports 'long run queued / needed' (long run = <id>L or a search with long_of = <id>).",
  "_doc_baseD": "2026-12-25: base D stage C line (stagec_v76d.txt) now keeps Granada's forced trip (tforce 394.44:57.22 = Tforce 69.220, as in v76kgb). D0 / P2Bd* before this are invalid.",
- "_doc_order": "Owner 2026-12-25 ~20:45: every untested measure gets one run first (one size likely to show an effect); refinements and long runs only fill slots no untested measure can use."
+ "_doc_order": "Owner 2026-12-25 ~20:45: every untested measure gets one run first (one size likely to show an effect); refinements and long runs only fill slots no untested measure can use.",
+ "_doc_outcome": "Owner 2026-12-25: outcome rule of settled_check.py for runs without a separation (driver settle()); new runs to r 100 with a snapshot there; r 130 for the paper by continuation."
 }

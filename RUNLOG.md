@@ -23645,3 +23645,14 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   forced-trip check at t 112.
 - Proof (after the untested measures have their slots): the next long run to t 142 writes the t 112 snapshot; continue once to t 122 and compare
   the 10 s overlap (all plant trips, zone voltages, f, PFR, relay timers). About 0.6 solver-hours. The outcome rule is not changed.
+
+### 63. New outcome rule (owner decision) in the driver; re-score (2026-12-25 21:40, agent: claude-main)
+- Owner (typed in the paper session): "yes adopt the new rule and use 130 s runs for the paper but for now we do 100 seconds initially as it is
+  faster and save the snapshot". Rule (mitigation/part2/settled_check.py, paper session, taken from agent/claude-paper/part2-campaign c8135394): a run
+  without a separation is prevented only if no plant trips in the last 15 s and, with the 10 s trend extended 30 s, f stays above 49.8 Hz and no
+  connected plant reaches its lowest overvoltage threshold; otherwise "unsettled" (results.csv word unchanged).
+- part2_campaign.py `settle()` applies it after score_folder for every run without a separation. New `rescore_settled.py` re-scored the finished
+  frozen runs (11 candidates): one change, P2Bd2K 4000 prevented -> unsettled ("frequency would reach 49.73 Hz"); P5ArKa 1.085 / 1.08312,
+  P5BK 1.125, P5aArK 1.12, P2Bd1K 4000 stay prevented (margins +0.7 to +5.4 kV); P4bB 2000 / 4000, P2AK 3000 / 4500, P2BK 4000 stay unsettled.
+- Long runs from r 76 held (ready false: P2Bd2KL, P4bBL, P2BL, P2AKL, P5BKL); those in flight finish. Unsettled runs will continue from their
+  r 100 snapshot (sec 62) once the continuation test passes. P7 and P4: two separate cold chains (paper session).

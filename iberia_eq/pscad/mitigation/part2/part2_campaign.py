@@ -115,7 +115,8 @@ class Machine:
         d = s.folder(r)
         te = next((x.get("t_end", s.cfg["t_end"]) for x in s.cfg["searches"] if x["id"] == r["sid"]), s.cfg["t_end"])
         q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); b_ = s.cfg["bases"].get(q.get("base"), {}).get("best", s.cfg["best"])["base"] + "b"
-        return score_folder(d, te, os.path.join(s.runs, r["name"] + "c", "v2.npz"), snap=os.path.join(s.runs, b_)) if d else None   # S36 sec 56: trip carry-over check
+        res = score_folder(d, te, os.path.join(s.runs, r["name"] + "c", "v2.npz"), snap=os.path.join(s.runs, b_)) if d else None   # S36 sec 56: trip carry-over check
+        return settle(res, r["name"] + "c")
     def clean(s, r, raw=True, keep=True):
         """Free the disk after one campaign run. keep: the record (every channel, 1 ms), run.log and the build files that the figure
         scripts read stay where they always are; without keep (before a retry) everything of the run goes."""
@@ -133,6 +134,15 @@ class Machine:
         for f in glob.glob(os.path.join(s.qhome, f"*p2_{r['jid']}*.log*")):
             try: os.remove(f)
             except OSError: pass
+
+
+def settle(res, rec):
+    """S36 sec 63 (owner 2026-12-25: new outcome rule): a run without a separation is "prevented" only if settled_check.py says so, else "unsettled"."""
+    if not res or res.get("outcome") not in ("prevented", "unsettled"): return res
+    from settled_check import check
+    _, v, why = check(rec); res["settled"] = why
+    if v == "error": res["settled"] = "settled_check error: " + why; return res
+    res["outcome"] = "prevented" if v == "prevented" else "unsettled"; return res
 
 
 def score_folder(folder, t_end, record=None, snap=None):
