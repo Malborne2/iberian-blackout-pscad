@@ -205,6 +205,13 @@ class Campaign:
             z = q.get("zero", 1.0775 if q.get("unit") == "pu" else 0.0); lo = z
         if hi - lo <= tol * 1.0001: return []
         return [round(lo + (hi - lo) * x, 6) for x in ((0.5, 0.25, 0.75) if hi - lo > 2 * tol else (0.5,))]
+    def nolimit(s, q):
+        """S36 sec 52: no size prevents: name the largest size actually finished (not q['max']) and whether it ended unsettled."""
+        R = s.result(q["id"]); u = q.get("unit", "")
+        if not R: return "no finished size"
+        top = max(R); L = any(x.get("id") == q["id"] + "L" for x in s.cfg["searches"])
+        if R[top] == "unsettled": return f"unsettled at {top:g} {u} (no split by its end): " + ("long run queued" if L else "long run needed")
+        return f"no size up to {top:g} {u} prevents the collapse"
     def settled(s, q, x):
         """True if other runs already give the answer for this size: above one that prevents, or below one that collapses."""
         lo, hi, odd = s.bracket(q); return not odd and ((hi is not None and x > hi) or (lo is not None and x < lo))
@@ -328,7 +335,7 @@ class Campaign:
         for q in cfg["searches"]:
             if not q.get("baseline") and q["id"] not in s.S["parked"] and s.ready(q) and s.finished(q):
                 lo, hi, odd = s.bracket(q)
-                s.event(f"{q['id']} limit: " + (f"no size up to {q['max']:g} {q.get('unit', '')} prevents the collapse" if hi is None else f"{hi:g} {q.get('unit', '')} prevents, {'nothing smaller tested fails' if lo is None else f'{lo:g} does not'}")
+                s.event(f"{q['id']} limit: " + (s.nolimit(q) if hi is None else f"{hi:g} {q.get('unit', '')} prevents, {'nothing smaller tested fails' if lo is None else f'{lo:g} does not'}")
                         + (" (NOT MONOTONE: a larger size failed)" if odd else ""), odd, key="lim" + q["id"])
         todo = max(0, n_main - started) + len(s.active()); nxt = [q["id"] for q in cfg["searches"] if not q.get("ready")]
         if todo < cfg["slots"] + 3 and nxt: s.event(f"only {todo} runs left before slots idle; build next: {', '.join(nxt[:3])}", True, key="low" + ",".join(nxt))
