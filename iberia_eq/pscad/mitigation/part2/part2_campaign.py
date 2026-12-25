@@ -301,7 +301,18 @@ class Campaign:
                     k = k[:-1]; D = dict(x.split(":", 1) for x in P.get(k, "").split(",") if x); D.update(x.split(":", 1) for x in v.split(",")); v = ",".join(f"{a}:{c}" for a, c in D.items())
                 P[k] = v
         return f"{name} | " + " ".join(f"{k}={v}" for k, v in P.items())
+    def prebuild(s, q, size):
+        """S36 sec 70 rules 1 / 2: refuse a build whose device would not start before the control's split, or whose proportional gain is too high."""
+        pat = (q.get("keys") or {}).get("pat")
+        if not pat or "cmd" in q or q.get("baseline"): return ""
+        ctl = CONTROL.get(q["base"]); sep = next((r["res"].get("sep") for r in s.S["runs"].values() if r["name"] + "c" == ctl and r.get("res")), None)
+        if not sep: return ""
+        o = subprocess.run([sys.executable, os.path.join(s.home, "prebuild_check.py"), "--pat", pat.replace("{s}", f"{size:g}"), "--control", ctl, "--sep", str(sep)], capture_output=True, text=True, cwd=s.home)
+        return (o.stdout.strip().splitlines() or [""])[-1] if o.returncode == 1 else ""
     def launch(s, q, size):
+        why = s.prebuild(q, size)
+        if why:
+            s.S["parked"][q["id"]] = why; s.event(f"{q['id']} size {size:g} refused before the build: {why}", True, key="pre" + q["id"]); return
         key = f"{q['id']}@{size:g}"; old = s.S["runs"].get(key); n = old["tries"] + 1 if old else 1
         name = f"{s.cfg['prefix']}{q['id']}_" + f"{size:g}".replace(".", "p").replace("-", "m"); go = old.get("go", old["tries"]) + 1 if old else 1
         jid = f"{name}_{go}"                                                 # never reuse a job name: the queue ignores a name that has ended

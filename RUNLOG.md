@@ -23733,3 +23733,16 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - osc_check.py early line: r 76.5-79.2 without the plant stations (BAD_TS, GRA_TS, WAN_TS); controls 4.7-6.3 kV, P2sB 32, P6bB 4000 48: warning at 10 kV.
 - Owner: keep all slots busy without being asked. part2_campaign.py `cap()`: slots "auto" = machine slots minus the solvers of other jobs (running,
   building with a slot file, or waiting in wait_solver.py); queued chain failures (jobs_s36*.log) raise WAKE events; the event watcher stays armed.
+
+### 70. Owner's robust checks built into the driver (2026-12-25 22:30-23:20, agent: claude-main)
+- Owner (via the paper session): "I don't want more errors like this that will cost us a lot of time on repeats", "You need to have more robust
+  checks"; invalid tests shown on the dashboard. Taken from agent/claude-paper/part2-campaign dde591f7: mitigation/part2/early_check.py (flags NO
+  EFFECT, SAME, OSCILLATION, GROWING, SETTINGS), run_dashboard.py and measures_progress.json (red "n invalid"); dashboards restarted (PIDs 44108 local,
+  83320 Tailscale).
+- Rules in part2_campaign.py: (1) and (2) before the build, new prebuild_check.py: the measure's own patches run with --dry on a copy of the control's
+  case and their start levels / ratings are compared with the control's record up to its split. Tested: P2sB 4000 refused (rule 2: 315 Mvar/kV at PT_S
+  > 180; P2BK 4000 178 at CAT passes), P6aB 600 refused (rule 1: CAT above the 414.2 kV start for only 0.04 s before the split), P2BK 4000, P2Bd1K 4000
+  and P6aT pass. A refusal parks the search with a WAKE event. (3) one size first: no second size of a search until one size has passed early_check
+  (runs from before count as passed). (4) at launch the driver starts early_watch.py: early_check on the running case at r `by` (default 79.5; P6bT
+  80.5); a flag stops the run and raises WAKE. (5) after scoring early_check with the other sizes; a flag makes the outcome "invalid" (res["early"]).
+- osc_check.py stays as a second opinion. Live test of early_watch (with --nostop) running on P6aT (by 79.5) and P6bT (by 80.5).
