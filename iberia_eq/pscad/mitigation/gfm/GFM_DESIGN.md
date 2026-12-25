@@ -3,7 +3,9 @@
 2026-12-25, agent: claude-paper. Status: control checked in a phasor model only; the PSCAD module is not built. No network run before gate A passes.
 
 ## 1. Question
-Does grid forming add anything beyond voltage control? Same plants, dispatch, relays, rating and **total** current limit in every case:
+Does grid forming add anything beyond voltage control? Same plants, dispatch, relays, rating and current limit in every case.
+**Every plant has its own limit**, in pu of its own rating; plants never share one. "Total" below means active and reactive current of that one plant
+together, sqrt(id^2 + iq^2):
 
 | Case | Converter control | Current limit |
 |---|---|---|
