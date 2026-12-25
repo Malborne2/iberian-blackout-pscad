@@ -101,7 +101,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         for sv in P["meas"].split(","): sb_, v_ = sv.split(":"); sets.append(f"RES_Plant|Sbase={float(sb_):g}|MeasSide={int(v_)}")
     if "pvb" in P:                                              # S36 (claude-main): rooftop-PV band of [FR] Fig 4-80, driver compensated
         g_, o_, m_, ds_ = P["pvb"].split(":"); sets.append(f"PATCH|patch_pvfig480.py|--g {float(g_):g} --pvo {float(o_):g} --pvm {float(m_):g} --dsg={ds_.replace(';', ',')}")
-    if "psslim" in P: sets.append(f"PATCH|patch_psslim.py|--ll {float(P['psslim']):g}")   # S34 sec 225: lower PSS limit of the Moroccan unit
+    if "psslim" in P: ll_, km_ = (P["psslim"].split(":") + [""])[:2]; sets.append(f"PATCH|patch_psslim.py|--ll {float(ll_):g}" + (f" --kmin {float(km_):g}" if km_ else ""))   # S36 sec 40: ll[:kmin]   # S34 sec 225: lower PSS limit of the Moroccan unit
     if "t2z" in P:                                              # sec 106: per-zone stage-2 delay, ZONE:Tt,ZONE:Tt (after the agg keys)
         for zt in P["t2z"].split(","):
             z, tt = zt.split(":"); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Tt2={float(tt):g}")
