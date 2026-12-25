@@ -62,21 +62,6 @@
    "note": "rerun of D0 after the Granada reconnect fault; send to the paper session before the delayed reactors go again"
   },
   {
-   "id": "D0",
-   "what": "no measure, base D (control chain v76)",
-   "base": "D",
-   "sizes": [
-    0
-   ],
-   "keys": {},
-   "ready": true,
-   "baseline": true,
-   "keep_raw": true,
-   "retired": true,
-   "invalid": true,
-   "note": "INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)"
-  },
-  {
    "id": "P5ArKa",
    "what": "SENSITIVITY: P5Ar 1.085 with the G1-G7 Q-hold frozen from r 76",
    "unit": "pu",
@@ -118,26 +103,6 @@
    },
    "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit; closed at 1.12203-1.125 (paper 2026-12-25): split moves later as the threshold rises (r 82.7, 85.2, 93.5, 95.4), so 1.125 \"prevented\" to r 100 is not proven -> long run P5BKL",
    "single": true
-  },
-  {
-   "id": "P5BKL",
-   "long_of": "P5BK",
-   "what": "all overvoltage thresholds at least this value, base B, LONG run to r 130, Q-hold frozen",
-   "unit": "pu",
-   "base": "B",
-   "sizes": [
-    1.125
-   ],
-   "tol": 0.0025,
-   "max": 1.15,
-   "ready": true,
-   "single": true,
-   "keys": {
-    "vmin": "{s}",
-    "kiq": "660,1045,1692,570,290,320,330:0"
-   },
-   "t_end": 142,
-   "note": "paper 2026-12-25: is 1.125 prevented beyond r 100?"
   },
   {
    "id": "P2AK",
@@ -224,6 +189,139 @@
    "max": 0
   },
   {
+   "id": "P2sB",
+   "what": "ADDED: automatic reactors, south only",
+   "unit": "Mvar",
+   "base": "B",
+   "tol": 400,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s},--south"
+   },
+   "note": "south zones WAN CAR SE GRA BAD CAC SCE PT_S only; one size (owner 2026-12-25: every measure tried once); P2BK has no limit, so rel gave no size",
+   "sizes": [
+    4000
+   ],
+   "single": true
+  },
+  {
+   "id": "P6aBd1",
+   "what": "HVDC reactive power, 1 s delay",
+   "unit": "Mvar",
+   "base": "B",
+   "tol": 250,
+   "max": 4000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_hvdc_q.py:--mvar={s},--delay=1"
+   },
+   "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation; one size (owner 2026-12-25); P6aB has no limit, so rel gave no size",
+   "sizes": [
+    2400
+   ],
+   "single": true
+  },
+  {
+   "id": "C1B",
+   "what": "ADDED: load shedding blocked",
+   "unit": "on",
+   "base": "B",
+   "sizes": [
+    1
+   ],
+   "tol": 1,
+   "max": 1,
+   "ready": false,
+   "keys": {
+    "pat": "patch_no_shed.py:--on={s}"
+   }
+  },
+  {
+   "id": "P8B",
+   "what": "ADDED: small PV rides through",
+   "unit": "share",
+   "base": "B",
+   "sizes": [
+    1.0
+   ],
+   "tol": 0.1,
+   "max": 1.0,
+   "ready": false,
+   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
+   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+  },
+  {
+   "id": "P7B",
+   "what": "more inertia",
+   "unit": "x",
+   "base": "B",
+   "sizes": [
+    1.5
+   ],
+   "tol": 0.1,
+   "max": 1.5,
+   "ready": false,
+   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
+   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+  },
+  {
+   "id": "P3B",
+   "what": "synchronous units absorb their full requirement",
+   "unit": "share",
+   "base": "B",
+   "sizes": [
+    1.0
+   ],
+   "tol": 0.1,
+   "max": 1.0,
+   "ready": false,
+   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
+   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+  },
+  {
+   "id": "P4B",
+   "what": "synchronous condensers",
+   "unit": "MVA",
+   "base": "B",
+   "sizes": [
+    4000
+   ],
+   "tol": 500,
+   "max": 4000,
+   "ready": false,
+   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
+   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+  },
+  {
+   "id": "P10B",
+   "what": "ADDED: lower initial voltage",
+   "unit": "kV",
+   "base": "B",
+   "sizes": [
+    10
+   ],
+   "tol": 1,
+   "max": 10,
+   "ready": false,
+   "cmd": "TO BE SET: new cold stage with {name} {s} {cpu}",
+   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+  },
+  {
+   "id": "P1B",
+   "what": "RES plants in voltage control (share of plants)",
+   "unit": "share",
+   "base": "B",
+   "sizes": [
+    1.0
+   ],
+   "tol": 0.1,
+   "max": 1.0,
+   "ready": false,
+   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
+   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+  },
+  {
    "id": "A0",
    "what": "no measure, base A",
    "base": "A",
@@ -304,120 +402,6 @@
    "note": "patch_hvdc_p.py: export (RHVDC_to_FR) x (1-s), import --mw as CAT load reduction, s from 49.85 to 49.70 Hz on F_CAT (snapshot-safe, RUNLOG S36 sec 32)"
   },
   {
-   "id": "P2Bd1",
-   "what": "automatic reactors, 1 s delay",
-   "unit": "Mvar",
-   "base": "D",
-   "tol": 400,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
-   },
-   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level; INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)",
-   "sizes": [
-    4000,
-    8000
-   ],
-   "retired": true,
-   "invalid": true
-  },
-  {
-   "id": "P2Bd2",
-   "what": "automatic reactors, 2 s delay",
-   "unit": "Mvar",
-   "base": "D",
-   "tol": 400,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
-   },
-   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level; INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)",
-   "sizes": [
-    4000,
-    8000
-   ],
-   "retired": true,
-   "invalid": true
-  },
-  {
-   "id": "P6aBd1",
-   "what": "HVDC reactive power, 1 s delay",
-   "unit": "Mvar",
-   "base": "B",
-   "rel": "P6aB",
-   "factors": [
-    1.0,
-    1.25,
-    1.5,
-    2.0
-   ],
-   "tol": 250,
-   "max": 4000,
-   "ready": false,
-   "keys": {
-    "pat": "patch_hvdc_q.py:--mvar={s},--delay=1"
-   },
-   "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation"
-  },
-  {
-   "id": "P1B",
-   "what": "RES plants in voltage control (share of plants)",
-   "unit": "share",
-   "base": "B",
-   "sizes": [
-    1.0
-   ],
-   "tol": 0.1,
-   "max": 1.0,
-   "ready": false,
-   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
-   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
-  },
-  {
-   "id": "P3B",
-   "what": "synchronous units absorb their full requirement",
-   "unit": "share",
-   "base": "B",
-   "sizes": [
-    1.0
-   ],
-   "tol": 0.1,
-   "max": 1.0,
-   "ready": false,
-   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
-   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
-  },
-  {
-   "id": "P4B",
-   "what": "synchronous condensers",
-   "unit": "MVA",
-   "base": "B",
-   "sizes": [
-    4000
-   ],
-   "tol": 500,
-   "max": 4000,
-   "ready": false,
-   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
-   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
-  },
-  {
-   "id": "P7B",
-   "what": "more inertia",
-   "unit": "x",
-   "base": "B",
-   "sizes": [
-    1.5
-   ],
-   "tol": 0.1,
-   "max": 1.5,
-   "ready": false,
-   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
-   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
-  },
-  {
    "id": "P5cB",
    "what": "ADDED: minimum overvoltage trip delay",
    "unit": "s",
@@ -433,40 +417,6 @@
    "ready": true,
    "keys": {
     "tmin": "{s}"
-   }
-  },
-  {
-   "id": "P2sB",
-   "what": "ADDED: automatic reactors, south only",
-   "unit": "Mvar",
-   "base": "B",
-   "rel": "P2BK",
-   "factors": [
-    1.0,
-    0.75,
-    1.5
-   ],
-   "tol": 400,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s},--south"
-   },
-   "note": "south zones WAN CAR SE GRA BAD CAC SCE PT_S only"
-  },
-  {
-   "id": "C1B",
-   "what": "ADDED: load shedding blocked",
-   "unit": "on",
-   "base": "B",
-   "sizes": [
-    1
-   ],
-   "tol": 1,
-   "max": 1,
-   "ready": false,
-   "keys": {
-    "pat": "patch_no_shed.py:--on={s}"
    }
   },
   {
@@ -489,36 +439,45 @@
    "single": true
   },
   {
-   "id": "P8B",
-   "what": "ADDED: small PV rides through",
-   "unit": "share",
-   "base": "B",
+   "id": "P2Bd1K",
+   "what": "switched reactors with 1 s delay, base D (Granada kept tripped), Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
    "sizes": [
-    1.0
+    4000
    ],
-   "tol": 0.1,
-   "max": 1.0,
-   "ready": false,
-   "cmd": "TO BE SET: r 0 chain with {name} {s} {cpu}",
-   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+   "tol": 250,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
+   },
+   "note": "4000 prevents (paper 2026-12-25: 3 trips, flat to r 100); size search below 4000: 2000 next, bisect to ~250 Mvar; size search below 4000 deferred until every measure has run once (owner 2026-12-25)",
+   "zero": 0.0,
+   "single": true
   },
   {
-   "id": "P10B",
-   "what": "ADDED: lower initial voltage",
-   "unit": "kV",
-   "base": "B",
+   "id": "P2Bd2KL",
+   "long_of": "P2Bd2K",
+   "what": "switched reactors with 2 s delay, base D, LONG run to r 130, Q-hold frozen (does f level off?)",
+   "unit": "Mvar",
+   "base": "D",
    "sizes": [
-    10
+    4000
    ],
-   "tol": 1,
-   "max": 10,
-   "ready": false,
-   "cmd": "TO BE SET: new cold stage with {name} {s} {cpu}",
-   "order": "r 0 or cold chain, about 8 h: largest size first; smaller ones follow only if it prevents"
+   "tol": 250,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
+   },
+   "t_end": 142,
+   "note": "paper 2026-12-25"
   },
   {
-   "id": "P2Bd0",
-   "what": "automatic reactors on the delay blocks, no delay (check of the D blocks against P2B)",
+   "id": "P2Bd2K",
+   "what": "switched reactors with 2 s delay, base D (Granada kept tripped), Q-hold frozen",
    "unit": "Mvar",
    "base": "D",
    "sizes": [
@@ -527,12 +486,28 @@
    "tol": 400,
    "max": 8000,
    "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
+   },
+   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split; 4000 prevented to r 100 (f sinks slowly, 49.83 Hz at r 99.5): long run P2Bd2KL; size search below 4000 only after the P2Bd1K limit, starting just above it"
+  },
+  {
+   "id": "P2Bd0K",
+   "what": "switched reactors, no delay (a measure of its own), base D, Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 400,
+   "max": 8000,
+   "ready": true,
+   "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0,--pre=v76kgb"
    },
-   "retired": true,
-   "invalid": true,
-   "note": "INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)"
+   "note": "paper 2026-12-25 correction: not a check against P2BK (proportional); check = the same zone steps as P2Bd1K, 1 s earlier, same end state"
   },
   {
    "id": "P4bBL",
@@ -592,45 +567,81 @@
    "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run)"
   },
   {
-   "id": "P2Bd1K",
-   "what": "switched reactors with 1 s delay, base D (Granada kept tripped), Q-hold frozen",
-   "unit": "Mvar",
+   "id": "P5BKL",
+   "long_of": "P5BK",
+   "what": "all overvoltage thresholds at least this value, base B, LONG run to r 130, Q-hold frozen",
+   "unit": "pu",
+   "base": "B",
+   "sizes": [
+    1.125
+   ],
+   "tol": 0.0025,
+   "max": 1.15,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "vmin": "{s}",
+    "kiq": "660,1045,1692,570,290,320,330:0"
+   },
+   "t_end": 142,
+   "note": "paper 2026-12-25: is 1.125 prevented beyond r 100?"
+  },
+  {
+   "id": "D0",
+   "what": "no measure, base D (control chain v76)",
    "base": "D",
    "sizes": [
-    4000,
-    2000
+    0
    ],
-   "tol": 250,
+   "keys": {},
+   "ready": true,
+   "baseline": true,
+   "keep_raw": true,
+   "retired": true,
+   "invalid": true,
+   "note": "INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)"
+  },
+  {
+   "id": "P2Bd1",
+   "what": "automatic reactors, 1 s delay",
+   "unit": "Mvar",
+   "base": "D",
+   "tol": 400,
    "max": 8000,
    "ready": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
    },
-   "note": "4000 prevents (paper 2026-12-25: 3 trips, flat to r 100); size search below 4000: 2000 next, bisect to ~250 Mvar",
-   "zero": 0.0
+   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level; INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)",
+   "sizes": [
+    4000,
+    8000
+   ],
+   "retired": true,
+   "invalid": true
   },
   {
-   "id": "P2Bd2KL",
-   "long_of": "P2Bd2K",
-   "what": "switched reactors with 2 s delay, base D, LONG run to r 130, Q-hold frozen (does f level off?)",
+   "id": "P2Bd2",
+   "what": "automatic reactors, 2 s delay",
    "unit": "Mvar",
    "base": "D",
-   "sizes": [
-    4000
-   ],
-   "tol": 250,
+   "tol": 400,
    "max": 8000,
    "ready": true,
-   "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
    },
-   "t_end": 142,
-   "note": "paper 2026-12-25"
+   "note": "patch_delay_apply.py on the v76 control chain (delayed-switch blocks built cold, RUNLOG S36 sec 33): latched timer per zone, reset while below the level; INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)",
+   "sizes": [
+    4000,
+    8000
+   ],
+   "retired": true,
+   "invalid": true
   },
   {
-   "id": "P2Bd2K",
-   "what": "switched reactors with 2 s delay, base D (Granada kept tripped), Q-hold frozen",
+   "id": "P2Bd0",
+   "what": "automatic reactors on the delay blocks, no delay (check of the D blocks against P2B)",
    "unit": "Mvar",
    "base": "D",
    "sizes": [
@@ -639,28 +650,12 @@
    "tol": 400,
    "max": 8000,
    "ready": true,
-   "single": true,
-   "keys": {
-    "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
-   },
-   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split; 4000 prevented to r 100 (f sinks slowly, 49.83 Hz at r 99.5): long run P2Bd2KL; size search below 4000 only after the P2Bd1K limit, starting just above it"
-  },
-  {
-   "id": "P2Bd0K",
-   "what": "switched reactors, no delay (a measure of its own), base D, Q-hold frozen",
-   "unit": "Mvar",
-   "base": "D",
-   "sizes": [
-    4000
-   ],
-   "tol": 400,
-   "max": 8000,
-   "ready": true,
-   "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0,--pre=v76kgb"
    },
-   "note": "paper 2026-12-25 correction: not a check against P2BK (proportional); check = the same zone steps as P2Bd1K, 1 s earlier, same end state"
+   "retired": true,
+   "invalid": true,
+   "note": "INVALID 2026-12-25 (paper session): base D stage C set tforce 394.44:1e9, so Granada reconnected at the r 76 restart (forced trip in v76kgb not latched)"
   },
   {
    "id": "P5B",
@@ -917,5 +912,6 @@
  "_doc_slots": "S36 sec 33: slots 5 while chain v76 (Part II, queued outside the driver) runs; back to 6 when it ends | 2026-12-25 12:30: 5 while the measure chains v77g / v77p run in the queue (owner: dip slot to Part II; SLD slot untouched; 8 solvers in total) | 12:45: 5 (SLD slot CPU 12 on loan to Part II, owner via paper session; SLD gets the next free slot when it has a candidate) | 13:05: 6 (v77p stage A failed, its slot to the campaign until the time-gated P1 is verified)",
  "_doc_qhold": "Owner 2026-12-25 ~14:04 (via paper session): G1-G7 Q-hold frozen from r 76 (Kiq 0 on P0 660,1045,1692,570,290,320,330) in every new Part II stage C (overrides.kiq); AVR and PSS active. Searches whose results depend on the active loop are retired (kept as the paper's sensitivity).",
  "_doc_unsettled": "Paper session 2026-12-25: a measure that ends 'unsettled' at its largest size without a split gets one LONG run to r 130 (t_end 142, frozen, single size), not more sizes (P4bB -> P4bBL; P2BK 4000 if it ends so). The driver applies it itself: when the two largest finished sizes are unsettled without a split it starts no larger size and reports 'long run queued / needed' (long run = <id>L or a search with long_of = <id>).",
- "_doc_baseD": "2026-12-25: base D stage C line (stagec_v76d.txt) now keeps Granada's forced trip (tforce 394.44:57.22 = Tforce 69.220, as in v76kgb). D0 / P2Bd* before this are invalid."
+ "_doc_baseD": "2026-12-25: base D stage C line (stagec_v76d.txt) now keeps Granada's forced trip (tforce 394.44:57.22 = Tforce 69.220, as in v76kgb). D0 / P2Bd* before this are invalid.",
+ "_doc_order": "Owner 2026-12-25 ~20:45: every untested measure gets one run first (one size likely to show an effect); refinements and long runs only fill slots no untested measure can use."
 }

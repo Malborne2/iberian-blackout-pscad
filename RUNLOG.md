@@ -23611,3 +23611,12 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - (sec 59 cont., 20:30) P2Bd2K 4000 (paper session check): Granada out, eight trips (last Cadiz r 78.62), no split, no hunting; Carmona 422.6 kV,
   Badajoz 438.4 kV flat; f sinks slowly (49.893 / 49.861 / 49.831 Hz at r 84 / 90 / 99.5) with ~2,660 MW import from France. Kept as "prevented to
   r 100"; long run P2Bd2KL (4000, frozen, t_end 142) after P2Bd1K. P2Bd2K size search only after the P2Bd1K limit, starting just above it.
+
+### 60. Owner: every measure tried once first; disk freed (2026-12-25 20:50, agent: claude-main)
+- Owner (via the paper session, ~20:45): untested measures first, one size each likely to show an effect; refinements and long runs only fill
+  slots that no untested measure can use. part2_runs.json reordered: D0K / P5ArKa / P5BK / P2AK / P2BK / P5aArK / A0K / B0K, then P2sB, P6aBd1,
+  C1B, P8B, P7B, P3B, P4B, P10B, P1B, then the rest, then P2Bd1K (now single 4000; search deferred), P2Bd2KL, P2Bd2K, P2Bd0K, P4bBL, P2BL, P2AKL,
+  P5BKL. P2sB (4000) and P6aBd1 (2400) given one explicit size (their `rel` searches have no limit, so they had none) and set ready.
+- Disk: campaign held at 31.8 GB (4 / 6 slots). Deleted the .out files (snapshots and run.log kept) of recorded diagnostic records: v74kb1,
+  v74kgb, v75kb1, v75kgb (washout rejected, sec 36), v77ga (dropped, sec 40), v68d10b, v68d13b, v68m2b, v68m4b (dip probes, sec 23-28): 4 GB,
+  34 GB free. Kept v68m1b (PSSK 20) and v68kp30b (dip results), all reference chains and snapshots.
