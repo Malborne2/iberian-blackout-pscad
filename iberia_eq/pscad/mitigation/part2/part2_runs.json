@@ -582,12 +582,30 @@
    ],
    "tol": 400,
    "max": 8000,
-   "ready": true,
+   "ready": false,
    "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0,--pre=v76kgb"
    },
-   "note": "paper 2026-12-25 correction: not a check against P2BK (proportional); check = the same zone steps as P2Bd1K, 1 s earlier, same end state"
+   "note": "paper 2026-12-25 correction: not a check against P2BK (proportional); check = the same zone steps as P2Bd1K, 1 s earlier, same end state; INVALID 4000 (paper 2026-12-26): with DT = 0 the delay timer fires without its input, all reactors in from the restart (CAR 397 kV at r 76.02); repeat in the fine-tuning phase as P2Bd005K",
+   "invalid": true
+  },
+  {
+   "id": "P2Bd005K",
+   "what": "switched reactors, 0.05 s delay (replaces P2Bd0K, whose 0 s delay fired without its input), base D, Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 400,
+   "max": 8000,
+   "ready": false,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=0.05,--pre=v76kgb"
+   },
+   "note": "fine-tuning phase only (paper 2026-12-26)"
   },
   {
    "id": "P4bBL",

@@ -23795,3 +23795,14 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   claude-main\v6i_rerun, run_v2 v6i_b20r --dur 20 (same settings), outputs copied into v2_runs/v6i_b20s (snapshot and run.log kept); P7 chain behind it
   (jobs_s36v79h2). Rule: settle and reference records are never cleaned. C1B was refused by snap_gate (patch_no_shed not on its whitelist): added
   (with patch_trip_gate), C1B unparked.
+
+### 74. Batch checked by the paper session; P2Bd0K invalid (2026-12-26 01:00, agent: claude-main)
+- Valid (paper session, raw records): v78gkg2Dc GFM prevented to r 100 (only Granada and 4a trip, both off at 0.08 pu; largest plant current 1.02 pu, so the
+  1.1 limit is never reached); P6aT and P6bT collapsed (controls start as intended, r 77.43 / 79.49); P2sBd1K and P2Bd2KL prevented (P2Bd2KL ends at
+  49.821 Hz, 0.02 Hz above the limit).
+- P2Bd0K 4000 INVALID: with DT = 0 the delay timer fires without its input; all reactors in from the restart (CAR 397 kV at r 76.02, D0K ~426).
+  Marked invalid; repeat as P2Bd005K (0.05 s delay) in the fine-tuning phase; prebuild_check refuses delay 0.
+- early_check.py (TOO EARLY flag: > 5 kV from the control before r 76.42) and measures_progress.json from agent/claude-paper/part2-campaign. Only campaign
+  runs (all from the r 76 snapshot) go through early_check, so the chains active from r 0 (v76 / v78 / v79) are not affected.
+- GFM to r 130: jobs_s36v78gL.pending continues v78gkg2Dc from its r 100 snapshot to t 142 (stage_variant --from cr); released after the continuation
+  test (P2Bd1KL) passes and every measure has had its first test.

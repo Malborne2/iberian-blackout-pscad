@@ -52,6 +52,7 @@ def main():
                 DV = {m.group(1): float(m.group(2)) for m in re.finditer(r"DV_(\w+) ([\d.]+) kV", out)}
                 for m in re.finditer(r"DV_(\w+) set to ([\d.]+) pu", out): DV[m.group(1)] = float(m.group(2)) * 400
                 dl = float(re.search(r"--delay=([\d.]+)", ar).group(1)) if re.search(r"--delay=([\d.]+)", ar) else 0.0
+                if dl <= 0.0: refuse.append("delay 0: the timer fires without its input (P2Bd0K 4000, 2026-12-26); use a small delay such as 0.05 s"); continue
                 bus = re.search(r"--bus=(\w+)", ar); zs = [VFZ.get(bus.group(1)[:3], bus.group(1)[:3])] if bus else list(DV)
                 st = [z for z in zs if z in DV and z in V and above(V[z], DV[z], max(dl, 0.1), dt)]
                 notes.append(f"delay_apply: zones {zs[:6]}..., delay {dl:g} s: {len(st)} start before r {A.sep:g}")
