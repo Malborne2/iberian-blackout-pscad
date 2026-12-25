@@ -38,7 +38,8 @@ for tc, n, s in want:
     if t[-1] < tc + 0.2: continue                                  # after the end of this record
     w = (t > tc) & (t <= tc + 0.2); g = lambda k: np.asarray(c[n + ":" + k])[w]; VD, VQ, ID, IQ = g("VD"), g("VQ"), g("ID"), g("IQ")
     I = float(np.mean(np.hypot(ID, IQ))); P = float(np.mean(VD * ID + VQ * IQ)) * float(s); Q = float(np.mean(VQ * ID - VD * IQ)) * float(s); V = float(np.mean(g("VDF")))
-    ok = I < 0.15 and abs(P) < 10 and abs(Q) < 30 and 0.8 < V < 1.2
+    ok = I < 0.15 and abs(P) < 10 and abs(Q) < max(30.0, 0.1 * float(s)) and (0.8 < V < 1.2 or abs(V) < 0.01)   # sec 71: filter capacitor stays on (gates blocked,
+                                                                   # 0.07 pu of the rating, 48 Mvar on 646.67 MVA); a tripped GFM plant holds VDF at 0
     print(f"{s:>8} MVA forced at t {tc - 0.3:.3f}: |I| {I:.3f} pu, P {P:+.1f} MW, Q {Q:+.1f} Mvar, VDF {V:.3f}  {'ok' if ok else 'FAIL'}")
     if not ok: bad.append(s)
 if bad and A.stop: subprocess.run(["taskkill", "/T", "/F", "/PID", str(A.stop)], capture_output=True); print(f"stopped run (PID {A.stop})")
