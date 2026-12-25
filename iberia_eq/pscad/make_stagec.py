@@ -37,6 +37,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   macab=13.8        Strait cable charging [uF] leaves Spain when BRKMA opens (patch_macable; sec 222)
   agz=ZONE:dkV,..   shift of every stage level of a zone (chain level before the event minus the --pre-from build; sec 220, shift_levels.py --zones)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
+  res=Sbase:K=V/K=V;..  per-plant RES_Plant values (S36 sec 50; the v78 measure switches)
   vmin=pu           every RES overvoltage threshold (named plants and zone stages, Vt1-Vt3) raised to at least this value (Part II, P5)
   tmin=s            every RES overvoltage delay (Tt1-Tt3) raised to at least this value (Part II, P5c)
   pat=SCRIPT.py:--a=1,--b=2   any other patch script on the variant's case (';' between several; Part II measures)
@@ -86,6 +87,9 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
         if k_ in P:
             ps, v_ = P[k_].split(":"); ps = ps.replace("emb", "1520,760,1035,621,414,535")
             for p0 in ps.split(","): sets.append(f"SyncUnit|P0={float(p0)}|{ {'kiq': 'Kiq', 'pss': 'PSSK', 'ka': 'KA'}.get(k_, k_.capitalize()) }={v_}")
+    if "res" in P:                                              # S36 sec 50: per-plant RES_Plant values, Sbase:K=V/K=V;Sbase:... (measure switches of v78g / v78p)
+        for e_ in P["res"].split(";"):
+            sb_, kv_ = e_.split(":", 1); sets.append(f"RES_Plant|Sbase={sb_}|" + kv_.replace("/", ","))
     if "agz" in P:                                              # S34 sec 220: zone levels moved with the chain's own pre-event level, ZONE:dkV (agg pre values are the --pre-from build's)
         for zt in P["agz"].split(","):
             z, dk = zt.split(":"); q = PRE[ZSB[z]] + float(dk); sets.append(f"RES_Plant|Sbase={ZSB[z]}|Vt1={(q + d1) / 400:.4f},Vt2={(q + d2) / 400:.4f},Vt3={(q + d3) / 400:.4f}")
