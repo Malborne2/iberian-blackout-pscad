@@ -28,7 +28,10 @@ TESTS = {"A1": (0, 0, 0, 3.0, []),
          "A9v115": (6, 1.15, 5.0, 5.0, ["--set", "Vt1=1.10", "--set", "Tt1=0.5"]),
          "A10": (7, 0, 0, 16.4, ["--scr", "20", "--vpcc", "1.092", "--replay", r"C:\PSCAD_work\claude-main\gfm\replay_bad.txt"]),
          "A8v110": (6, 1.10, 5.0, 7.5, []), "A8v115": (6, 1.15, 5.0, 7.5, []), "A8v120": (6, 1.20, 5.0, 7.5, [])}
-for s in (20, 3, 1.5):                                                             # A6: weak / strong grid, a voltage step, a phase jump and a ramp
+for s in (2.7, 2.2):                                                               # paper session 2026-12-25: the SCE aggregate's SCR (2.7) and a margin case (2.2); scr_check.py rules a-d
+    TESTS[f"A8s{s:g}"] = (6, 1.15, 5.0, 7.5, ["--scr", str(s)])
+TESTS["B1s2.7"] = (0, 0, 0, 3.0, ["--scr", "2.7", "--nplants", "2"]); TESTS["B1s2.7p"] = (2, 10, 0, 3.0, ["--scr", "2.7", "--nplants", "2"]); TESTS["B1s2.7v"] = (1, 0.05, 0, 2.6, ["--scr", "2.7", "--nplants", "2"])   # gate B step 1
+for s in (20, 3, 1.5, 2.7, 2.2):                                                   # A6: weak / strong grid, a voltage step, a phase jump and a ramp
     TESTS[f"A6s{s:g}v"] = (1, 0.05, 0, 2.6, ["--scr", str(s)]); TESTS[f"A6s{s:g}p"] = (2, 10, 0, 3.0, ["--scr", str(s)]); TESTS[f"A6s{s:g}f"] = (3, -1.0, 0, 4.0, ["--scr", str(s), "--flo", "49.0"])
 only = [x for x in A.only.split(",") if x]; tests = [t for t in TESTS if not only or any(t.startswith(o) for o in only)]
 plants = A.plants.split(",")
