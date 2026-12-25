@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 ap = argparse.ArgumentParser(); ap.add_argument("--work", default=os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work\claude-main")); ap.add_argument("--runs"); ap.add_argument("--only", nargs="*"); A = ap.parse_args()
 RUNS = A.runs or os.path.join(A.work, "v2_runs"); PRE = "v68lim"
 OWN = {"P5": r"Vt[123]$", "P2": r"(AR|AV1|AV2)$", "P6a": r"(HQ|HV1|HV2)$", "P6b": r"(PH|PX|PF1|PF2|PV|PFQ)$", "P2Bd": r"(DT|DR|DSW|DV_\w+)$", "P4b": r"(SQ|SV1|SV2)$", "P5c": r"Tt[123]$"}
+FORCED = [b for b, x in json.load(open(os.path.join(HERE, "part2_runs.json"), encoding="utf-8"))["bases"].items() if "rforce" in x.get("keys", {})]      # Badajoz 4a trips at the report time
 SUM = {"P2": "AR", "P6a": "HQ", "P4b": "SQ"}
 def params(run):
     o = {}
@@ -44,10 +45,10 @@ def check(a):
             low = [k for k, o, n in mine if num(n) < size - 6e-5]; info.append(f"{len(mine)} thresholds changed"); low and bad.append(f"{len(low)} changed thresholds below the size")
     for nm, ch, s, ns, trel in plants(run, c):                                              # 2 relays
         if not nm.startswith("R") or nm.startswith("R1_"): continue
-        if fam == "P5" and min(s[0], s[2], s[4]) < size - 6e-5 and not sid.startswith("P5a") and not (base[0] == "B" and nm.startswith("R2_")): bad.append(f"{nm}: threshold {min(s[0], s[2], s[4]):.4f} below the size")
+        if fam == "P5" and min(s[0], s[2], s[4]) < size - 6e-5 and not sid.startswith("P5a") and not (base[0] in FORCED and nm.startswith("R2_")): bad.append(f"{nm}: threshold {min(s[0], s[2], s[4]):.4f} below the size")
         v = np.asarray(c[ch + ":VDF"], float); d = np.diff(r, prepend=r[0]); y = v.copy(); tr = trips.get(nm); hold = 0.0
         for k in range(1, len(v)): y[k] = y[k - 1] + (v[k] - y[k - 1]) * min(1.0, d[k] / max(trel, 1e-3))
-        pre = r < (tr if tr else 1e9); forced = nm.startswith("R2_") and base[0] == "B"
+        pre = r < (tr if tr else 1e9); forced = nm.startswith("R2_") and base[0] in FORCED
         if tr and not forced and y[pre].max() < s[0] - 5e-4 and v[pre].max() < min(s[2], s[4]): bad.append(f"{nm} trips at {tr:.2f} but its voltage never passed {s[0]:.4f} (highest {y[pre].max():.4f})")
         if not tr and "BRKFR" in c and not (c["BRKFR"] > .5).any():
             on = 0.0; mx = 0.0
