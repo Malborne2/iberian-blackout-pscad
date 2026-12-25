@@ -36,6 +36,7 @@ for s in (2.7, 2.2):                                                            
 for k_ in ("A1", "A2p05", "A2m05", "A3p10", "A3m10", "A4m1", "A5l08"):                      # NREL comparison at P 0.5, Q 0 (amendment): same tests, "L5" suffix
     TESTS[k_ + "L5"] = TESTS[k_][:4] + (TESTS[k_][4] + ["--p", "0.5"],)
 TESTS["A3p30L"] = (2, 30, 0, 5.0, [])                                              # damping follow-up: 3 s after the +30 deg jump
+TESTS["A6s2.7m"] = (2, -10, 0, 3.0, ["--scr", "2.7"])                              # -10 deg at SCR 2.7: the event's direction (largest RES angle step r 76-79 about -5.7 deg), information
 TESTS["B1s2.7"] = (0, 0, 0, 3.0, ["--scr", "2.7", "--nplants", "2"]); TESTS["B1s2.7p"] = (2, 10, 0, 3.0, ["--scr", "2.7", "--nplants", "2"]); TESTS["B1s2.7v"] = (1, 0.05, 0, 2.6, ["--scr", "2.7", "--nplants", "2"])   # gate B step 1
 for s in (20, 3, 1.5, 2.7, 2.2):                                                   # A6: weak / strong grid, a voltage step, a phase jump and a ramp
     TESTS[f"A6s{s:g}v"] = (1, 0.05, 0, 2.6, ["--scr", str(s)]); TESTS[f"A6s{s:g}p"] = (2, 10, 0, 3.0, ["--scr", str(s)]); TESTS[f"A6s{s:g}f"] = (3, -1.0, 0, 4.0, ["--scr", str(s), "--flo", "49.0"])
