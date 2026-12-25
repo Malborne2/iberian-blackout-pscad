@@ -23514,3 +23514,10 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   Used by run_v2.py (replaces the sec 49 count; waits at most 60 min, exit 8 on timeout), mitigation/gfm/bench_run.py and wait_solver.py. The
   campaign and the queue start runs through run_v2.py, so all launchers use it. (C:\PSCAD_work\slots holds slot1-6 of an older tool: not used.)
   First use: P2Bd1 4000 at 15:46 "solver slot taken (8/8 busy incl. this run)".
+
+### 52. Part II notes (2026-12-25 16:00, agent: claude-main)
+- P5ArKa (frozen, base A): 1.08312 prevented (paper check: no trip besides Granada, Badajoz 436.0-436.3 kV flat r 84-100); limit 1.08125-1.08312 pu.
+- P4bB (frozen): 1000 split r 84.17; 2000 no split, Malaga / Sevilla trip r 99.28 / 99.46; 4000 no split, Malaga r 95.48: unsettled. No more
+  sizes (single); long run P4bBL 4000 to r 130 queued (paper session rule `_doc_unsettled`: unsettled at the largest size without a split -> one
+  long run). **Correction** to events.log 15:49 "P4bB limit: no size up to 8000 Mvar": the largest size run is 4000 (unsettled). Fixed in
+  part2_campaign.py (`nolimit`: largest finished size; "unsettled at X ...: long run queued / needed"). Driver restarted (STOP procedure).
