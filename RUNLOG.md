@@ -23561,3 +23561,8 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - New check in stage_variant.py (every stage restart, so every campaign and queue stage): a plant whose Tforce in the base is at or before the
   restart time must keep it at or before that time in the variant, else the run is refused ("forced trip lost at the restart"). It would have
   refused D0 (base 69.22, variant 1e9). D0K (D0 rerun, frozen): "forced-trip check: 1 plant(s) forced off before t 88 stay off", launched 17:22.
+- (sec 55 cont., 17:40) Second line, record check (part2_campaign.py `score_folder(..., snap=)`): when a stage-C run is scored, every T_R* relay
+  that is 1 at the end of the base's stage-B record (<best base>b: v68gw4b for A / B, v76kgb for D) must be 1 in the first 20 samples of the
+  stage-C record; otherwise the outcome is "invalid" (WAKE event, kept out of the limit bracket). Tested: v68limD0_0c vs v76kgb lost T_R1_Granada;
+  v68limB0K_0c vs v68gw4b and the live v68limD0K_0c vs v76kgb none lost. D0K start (paper session): only Granada Tforce 69.220 and Kiq 0 differ
+  from D0; T_R1 1 from the first sample.

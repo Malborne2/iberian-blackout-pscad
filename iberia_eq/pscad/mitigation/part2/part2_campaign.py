@@ -114,7 +114,8 @@ class Machine:
     def score(s, r):
         d = s.folder(r)
         te = next((x.get("t_end", s.cfg["t_end"]) for x in s.cfg["searches"] if x["id"] == r["sid"]), s.cfg["t_end"])
-        return score_folder(d, te, os.path.join(s.runs, r["name"] + "c", "v2.npz")) if d else None
+        q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); b_ = s.cfg["bases"].get(q.get("base"), {}).get("best", s.cfg["best"])["base"] + "b"
+        return score_folder(d, te, os.path.join(s.runs, r["name"] + "c", "v2.npz"), snap=os.path.join(s.runs, b_)) if d else None   # S36 sec 56: trip carry-over check
     def clean(s, r, raw=True, keep=True):
         """Free the disk after one campaign run. keep: the record (every channel, 1 ms), run.log and the build files that the figure
         scripts read stay where they always are; without keep (before a retry) everything of the run goes."""
@@ -134,12 +135,16 @@ class Machine:
             except OSError: pass
 
 
-def score_folder(folder, t_end, record=None):
+def score_folder(folder, t_end, record=None, snap=None):
     """Outcome and key numbers of one finished (or stopped) stage-C run; optionally writes its full record."""
     from legacy_out import load
     from pmu import pmu
     t, c = load(folder, "v2")
     if len(t) < 100: return None
+    lost = []                                                    # S36 sec 56 (paper session): every named relay tripped at the end of the snapshot
+    if snap and os.path.isdir(snap):                             # record must be tripped in the first samples of the stage-C record (base D lost Granada)
+        ts, cs = load(snap, "v2")
+        lost = [k for k in cs if k.startswith("T_R") and k in c and cs[k][-1] > 0.5 and np.asarray(c[k])[:20].min() < 0.5]
     r = t - 12.0; g = np.arange(r[0], r[-1], 0.005)
     F = np.median([c[k] / (2 * np.pi) for k in c if re.match(r"SyncUnit\(\d+\):Wspd$", k)], axis=0)
     bus = [k[2:-3] for k in c if re.match(r"V_\w+\[1\]$", k)]; V = {}
@@ -159,6 +164,7 @@ def score_folder(folder, t_end, record=None):
     else:
         calm = abs(out["f_end"] - 50) <= 0.5 and abs(out["f_slope"]) <= 0.02 and abs(out["vcar_slope"] or 0) <= 0.3 and not any(x > end - 8 for x in [*trips.values(), opened.get("Morocco tie", 0)])     # pump steps are a planned defence action: listed, not counted
         out["outcome"] = "prevented" if calm else "unsettled"
+    if lost: out["outcome"] = "invalid"; out["lost"] = lost
     if record:                                                   # every channel at the recorded step, same format as export_records.py
         os.makedirs(os.path.dirname(record), exist_ok=True); names = list(c); D = np.array([c[k] for k in names], dtype=np.float32)
         np.savez_compressed(record, t=t, names=np.array(names), data=D)
@@ -183,7 +189,7 @@ class Campaign:
     def active(s): return [r for r in s.S["runs"].values() if r["state"] == "active"]
     def result(s, sid):
         """size -> outcome of the finished runs of a search."""
-        return {r["size"]: r["res"]["outcome"] for r in s.runs(sid) if r["state"] == "done"}
+        return {r["size"]: r["res"]["outcome"] for r in s.runs(sid) if r["state"] == "done" and r["res"]["outcome"] != "invalid"}   # sec 56
     def bracket(s, q):
         R = s.result(q["id"]); ok = sorted(k for k, v in R.items() if v == "prevented"); bad = sorted(k for k, v in R.items() if v != "prevented")
         hi = ok[0] if ok else None; lo = max([k for k in bad if hi is None or k < hi], default=None)
@@ -271,6 +277,7 @@ class Campaign:
         if res and res["outcome"] != "incomplete":
             r.update(state="done", res=res); s.m.clean(r, raw=not q.get("keep_raw")); s.S["fails"] = 0
             s.event(f"{r['sid']} size {r['size']:g}: {res['outcome']} (f end {res['f_end']}, separation {res['sep']}, {res['n_trips']} trips, {(r['t1'] - r['t0']) / 3600:.1f} h)")
+            if res["outcome"] == "invalid": s.event(f"{r['sid']} size {r['size']:g} INVALID: relays tripped in the snapshot are not tripped at the restart: {res.get('lost')}", True)
             if q.get("baseline") and res["outcome"] == "prevented": s.event(f"base {q['base']} does not collapse without a measure: its searches are paused, check the base", True)
             return
         if r.get("cut"): r["state"] = "skipped"; s.m.clean(r, keep=False); return
