@@ -119,7 +119,8 @@ class Machine:
         res = settle(res, r["name"] + "c")
         if res and res.get("outcome") not in ("incomplete", None):           # S36 sec 70 rule 5: early_check with the other sizes; only OK runs count
             q_ = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {})
-            others = [x["name"] + "c" for x in s.runs(r["sid"]) if x["state"] == "done" and x["name"] != r["name"]]
+            others = [os.path.basename(d) for d in glob.glob(os.path.join(s.runs, f"{s.cfg['prefix']}{r['sid']}_*c")) if os.path.basename(d) != r["name"] + "c"
+                      and (glob.glob(os.path.join(d, "v2_*.out")) or os.path.exists(os.path.join(d, "v2.npz")))]   # sec 72: s.runs is the runs folder here
             ec = subprocess.run([sys.executable, os.path.join(s.home, "early_check.py"), r["name"] + "c", "--control", CONTROL.get(q_.get("base", "B"), "v68limB0K_0c"), "--by", str(q_.get("by", 79.5))]
                                 + (["--sizes"] + others if others else []), capture_output=True, text=True, cwd=s.home)
             tail_ = " | ".join(l for l in (ec.stdout + ec.stderr).strip().splitlines() if l.strip())[-240:]
