@@ -1,0 +1,52 @@
+# RES_GFM against the open NREL grid-forming model
+
+Purpose (owner, 2026-12-25): check our grid-forming plant against an independent model before it is used in the network.
+Source: R. W. Kenyon et al., "Open-Source PSCAD Grid-Following and Grid-Forming Inverters and A Benchmark for Zero-Inertia Power System
+Simulations", Kansas Power and Energy Conference, 2021 (https://www.osti.gov/biblio/1780982); files: github.com/NatLabRockies/PyPSCAD,
+folder "GFM-GFL Models". Fetch with `fetch_nrel.py` (checksum; no program or batch file is extracted). Definition used:
+`Kenyon_Library:GFM_Inverter_Dev4`. PSCAD 4.6.3 file; averaged converter, ideal DC side.
+
+## 1. Same and different (read from the generated Fortran)
+
+| | NREL Dev4 | RES_GFM |
+|---|---|---|
+| Frequency | held PLL frequency at release + Rp (Pset - P), P filtered by Wc_s_meas | 1 + MP (P* - Pvirtual), filter TW |
+| Angle | integral of the internal frequency | same |
+| Voltage | voltage PI + current PI on an LC filter, voltage set-point with Q droop Rq | virtual admittance 1/(Rv + jXv), E with Q droop NQ |
+| Current limit | whole vector scaled to cur_limit_val (1.1) | same, Igfm (1.1) |
+| P above / below limit | PI on measured P, P_max / P_min, at most +-0.5 Hz, slow (0.1 / 0.01) | on virtual power, 0 to available P, up to 6 Hz |
+| Under current limit | droop uses the measured P | droop uses the virtual P (keeps synchronism) |
+| Bridge | averaged | switching |
+
+Our results must therefore agree in behaviour, not in every number.
+
+## 2. Cases
+
+Same bench (`build_bench.py`), same grid, SCR 5, P 0.9, Q -0.41, 50 Hz, 400 kV, 394.44 MVA. Common settings: f_base 50, s_base 394440,
+v_base 400, p_ref_pu 0.9, q_ref_pu -0.41, v_ref_pu 1.0, cur_limit_time and Release_Time before the event, **AGC_Time 1000** (off: the
+AGC block has 60 Hz written into it), Q-droop mode (the `Vref_q_calc` branch, not the voltage regulator). Check the sign of Q in the first run.
+
+| Case | Settings |
+|---|---|
+| N1, as published | Rp 0.05, Rq 0.05, and all other values as in the published 9-bus case (Wc_s_meas: value of GFM_3_Filter) |
+| N2, matched | Rp 0.02, Wc_s_meas 10 rad/s (= TW 0.1 s), Rq 0.20 (Rq + Lc = 0.35 = NQ + Xv), P_max_pu 0.9, P_min_pu 0, Freq limits +-6 Hz |
+
+Tests for both: A1, A2 +-5 %, A3 +-10 deg, A4 -1 Hz/s to 49 Hz, A5 load 0.8, A7 (dip to 0.3 and to 0), A8 1.15 pu: 20 short runs.
+Let the plant settle before the event; if it needs longer than ours, shift the event time and say so.
+
+## 3. What counts as agreement (fixed before the runs)
+
+1. Sign and order, N1 and N2: internal frequency moves against P at once; the internal angle moves slowly while the terminal voltage
+   angle jumps; the plant holds voltage and frequency after loss of the grid.
+2. Steady state, N2 against RES_GFM: frequency after loss of the grid on each model's own droop line within 0.02 Hz, using the measured P;
+   dQ/dV in A2 within 15 % of 2.9 pu/pu.
+3. Transient, N2 against RES_GFM in A3 and A2: P and Q move in the same direction; the peak change of P within 30 %; frequency swing period
+   within 30 %. Larger differences must be explained by a line of the table in section 1, tested by changing that one item.
+4. Limit: current not above 1.1 pu (+2 %) from 40 ms after the dip. Loss of synchronism of one model and not the other is a result to
+   report, not a fault of the comparison.
+5. If 1 or 2 fails for RES_GFM, no network run starts until the cause is found. If it fails for the NREL model only, first check the
+   settings of section 2.
+
+Figure: `gfm_internal_fig.py` layout (P, Q, V, internal frequency, internal angle), RES_GFM and N2 as lines, N1 thin.
+Record the internal frequency (`Freq_Ang_Int`) and angle (`Theta_Int`) of the NREL block. In RES_GFM, `THETA_TR` is the PLL angle; add
+the internal angle `THETA` as a channel.
