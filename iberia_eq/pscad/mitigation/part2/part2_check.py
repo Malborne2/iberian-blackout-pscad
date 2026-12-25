@@ -5,6 +5,7 @@ usage: python -X utf8 iberia_eq/pscad/mitigation/part2/part2_check.py [--runs v2
             these have the size of the run (thresholds at least the size; reactive power adds up to the size)
  2. relays: no named plant trips while its own voltage is below its own thresholds; none stays above its threshold longer than its delay
  3. effect: when the run first differs from the no-measure run (Carmona, 0.5 kV); "none before the split" = the measure did nothing
+ 5. P2 measures: 8-35 Hz amplitude of the Carmona phasor below 5 kV before the split (else an oscillation, not a limit)
  4. record: reaches the end or was stopped after a collapse, no invalid numbers
 """
 import argparse, concurrent.futures as cf, glob, json, os, re, sys, xml.etree.ElementTree as ET
@@ -60,6 +61,13 @@ def check(a):
         tb, cb = load(os.path.join(RUNS, PRE + base + "c"), "v2"); xb, vb = car(tb, cb); e = min(x[-1], xb[-1]) - .1; m = (x > 76.1) & (x < e); q = np.flatnonzero(np.abs(v[m] - np.interp(x[m], xb, vb)) > 0.5)
         f = float(x[m][q[0]]) if len(q) else None; sb = float((tb - 12)[np.argmax(cb["BRKFR"] > .5)])
         info.append(f"differs from {base[:2]} from r {f:.2f}" if f and f < sb else "NO EFFECT before the split")
+    if fam.startswith("P2"):                                                          # 5 control oscillation (paper session 2026-12-25): 8-35 Hz at Carmona < 5 kV before the split
+        p_ = pmu(t, *(c[f"V_CAR[{k}]"] for k in (1, 2, 3)), cycles=1, rate=200); xr = p_["t"] - 12; vv = p_["V"]; w = (xr > 76.1) & (xr < (sep if sep else xr[-1]) - 0.05)
+        amp, at = 0.0, None; dt_ = xr[1] - xr[0]; n_ = int(round(0.5 / dt_))        # tone amplitude in sliding 0.5 s windows (0.5 s steps), Hann-corrected, largest 8-35 Hz bin
+        for i0 in range(int(np.flatnonzero(w)[0]) if w.any() else 0, (int(np.flatnonzero(w)[-1]) if w.any() else 0) - n_ + 1, n_):
+            y_ = vv[i0:i0 + n_] - vv[i0:i0 + n_].mean(); F = np.fft.rfftfreq(n_, dt_); A_ = 2 * np.abs(np.fft.rfft(y_ * np.hanning(n_))) / (n_ / 2); b_ = (F >= 8) & (F <= 35)
+            if A_[b_].max() > amp: amp, at = float(A_[b_].max()), float(xr[i0 + n_ // 2])
+        info.append(f"8-35 Hz at Carmona {amp:.1f} kV (r {at or 0:.1f})"); amp >= 5 and bad.append(f"control oscillation: 8-35 Hz at Carmona {amp:.1f} kV (>= 5) before the split: not a limit")
     if not all(np.isfinite(c[k]).all() for k in ("BRKFR", "V_CAR[1]", "PFR")): bad.append("invalid numbers in the record")      # 4 record
     if r[-1] < 99.5 and sep is None: bad.append(f"ends at r {r[-1]:.1f} without a collapse")
     return run, bad, info

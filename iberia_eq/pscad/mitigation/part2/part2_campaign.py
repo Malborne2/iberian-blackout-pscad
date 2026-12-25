@@ -113,7 +113,8 @@ class Machine:
                 subprocess.run(["taskkill", "/T", "/F", "/PID", pid], capture_output=True)
     def score(s, r):
         d = s.folder(r)
-        return score_folder(d, s.cfg["t_end"], os.path.join(s.runs, r["name"] + "c", "v2.npz")) if d else None
+        te = next((x.get("t_end", s.cfg["t_end"]) for x in s.cfg["searches"] if x["id"] == r["sid"]), s.cfg["t_end"])
+        return score_folder(d, te, os.path.join(s.runs, r["name"] + "c", "v2.npz")) if d else None
     def clean(s, r, raw=True, keep=True):
         """Free the disk after one campaign run. keep: the record (every channel, 1 ms), run.log and the build files that the figure
         scripts read stay where they always are; without keep (before a retry) everything of the run goes."""
@@ -254,7 +255,7 @@ class Campaign:
         if "cmd" in q: cmd = q["cmd"].replace("{name}", name).replace("{s}", f"{size:g}")
         else:
             sp = os.path.join(s.home, "specs", name + ".txt"); os.makedirs(os.path.dirname(sp), exist_ok=True); write(sp, s.spec_line(q, size, name) + "\n")
-            cmd = (f"python {u(TOOLS)}/make_stagec.py --base {b['base']} --pre-from {b['pre_from']} --cpus {{cpu}} --spec {u(sp)} --only {name} --dur-c {s.cfg['t_end']:g}")
+            cmd = (f"python {u(TOOLS)}/make_stagec.py --base {b['base']} --pre-from {b['pre_from']} --cpus {{cpu}} --spec {u(sp)} --only {name} --dur-c {q.get('t_end', s.cfg['t_end']):g}")   # per-search t_end (long runs to r 130: 142)
         r["line"] = f"{jid} | 1 | - | cd {u(REPO)} && {cmd}"; s.S["runs"][key] = r; s.event(f"start {q['id']} size {size:g} {q.get('unit', '')} (try {n})")
     def finish(s, r, rc):
         q = next((x for x in s.cfg["searches"] if x["id"] == r["sid"]), {}); r["t1"] = s.m.now()
