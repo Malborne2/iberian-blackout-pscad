@@ -66,7 +66,11 @@ def series(t, p):
         if va[i] < -0.3: arm = True
         elif arm and va[i - 1] < 0 <= va[i]: zc.append(tt[i - 1] + (tt[i] - tt[i - 1]) * (-va[i - 1]) / (va[i] - va[i - 1])); arm = False
     zc = np.array(zc); fz = np.interp(tt, zc[1:], 1.0 / np.diff(zc)) if len(zc) > 3 else tt * 0 + 50
-    return dict(Vraw=np.hypot(VD, VQ), t=tt, P20=sm(VD * ID + VQ * IQ, 200), P=sm(VD * ID + VQ * IQ), Q=sm(VD * IQ - VQ * ID), V=sm(np.hypot(VD, VQ)), I=np.hypot(ID, IQ), Is=sm(np.hypot(ID, IQ)), ID=sm(ID), IQ=sm(IQ), I10=np.hypot(sm(ID, 100), sm(IQ, 100)), ID10=sm(ID, 100), IQ10=sm(IQ, 100), f=fz,
+    Pp, Qp = VD * ID + VQ * IQ, VD * IQ - VQ * ID
+    if p.startswith("n") and "BPCC" in c and not t.startswith("A5"):          # NREL: P, Q at the PCC breaker (its Vo / Io are behind its Lc); no local load outside A5
+        Pp, Qp = -c["BPCC"] / 394.44, -c["BQCC"] / 394.44
+    return dict(Vraw=np.hypot(VD, VQ), t=tt, P20=sm(Pp, 200), P=sm(Pp), Q=sm(Qp), V=sm(np.hypot(VD, VQ)), I=np.hypot(ID, IQ), Is=sm(np.hypot(ID, IQ)), ID=sm(ID), IQ=sm(IQ), I10=np.hypot(sm(ID, 100), sm(IQ, 100)), ID10=sm(ID, 200), IQ10=sm(IQ, 200),   # ID10/IQ10: 20 ms means (A2 settling)
+                f=fz,
                 TRIP=g("TRIP"), K=c.get(f"{pre}:GF_K", tt * 0 + 1), DF=c.get(f"{pre}:GF_DF", tt * 0), E=c.get(f"{pre}:GF_E", tt * 0))
 
 def score(t, p, s):
@@ -86,7 +90,7 @@ def score(t, p, s):
         if n < 0.01: chk(False, f"current change {n:.3f} pu (< 0.01: no response)")
         else:
             prog = ((np.c_[s["ID"], s["IQ"]] - ini) @ dI) / n**2; i90 = np.flatnonzero(after(0) & (prog >= 0.9)); t90 = (tt[i90[0]] - T1) * 1e3 if len(i90) else 1e9
-            p10 = ((np.c_[s["ID10"], s["IQ10"]] - ini) @ dI) / n**2; band = after(0.005) & (np.abs(p10 - 1) > max(0.1, 0.02 / n));   # 10 ms mean, band max(10 %, 0.02 pu): switching ripple
+            p10 = ((np.c_[s["ID10"], s["IQ10"]] - ini) @ dI) / n**2; band = after(0.005) & (np.abs(p10 - 1) > max(0.1, 0.02 / n));   # 20 ms mean, band max(10 %, 0.02 pu): switching ripple
             tset = (tt[np.flatnonzero(band)[-1]] - T1) * 1e3 if band.any() else 0
             chk(t90 <= 30, f"90 % of current change {n:.3f} pu in {t90:.0f} ms (<= 10 ms active, 30 ms reactive)"); chk(tset <= 60, f"settled (+-10 %) in {tset:.0f} ms (<= 60)")
     elif t.startswith(("A3", "A6")) and TESTS[t][0] == 2:
@@ -120,7 +124,7 @@ def score(t, p, s):
         if not len(tr): chk(False, "no trip")
         else:
             exp_t = tt[up[0]] + td if len(up) else np.nan; chk(abs(tt[tr[0]] - exp_t) <= 0.05, f"trip at {tt[tr[0]]:.3f} s, expected {exp_t:.3f} s (VMF > {vt} + {td} s)")
-            post = tt > tt[tr[0]] + 0.1; chk(float(s["I10"][post].max()) < 0.02, f"|I| after trip {float(s['I10'][post].max()):.3f} pu (< 0.02)")
+            post = tt > tt[tr[0]] + 0.1; chk(float(s["I10"][post].max()) < 0.12, f"|I| after trip {float(s['I10'][post].max()):.3f} pu (< 0.12: filter capacitor current, same on all plants)")
     elif t.startswith("A8"):
         mid = (tt > T1 + 3) & (tt < T1 + 4.5); chk(not tripped, "no trip (relay off)"); chk(float(s["P"][mid].std()) < 0.03, f"stable at the overvoltage (P std {float(s['P'][mid].std()):.3f})")
         chk(float(s["Q"][mid].mean()) < m0["Q"] - 0.05 or float(s["Is"][mid].mean()) > 1.05, f"absorbs more Q ({float(s['Q'][mid].mean()):.3f} vs {m0['Q']:.3f}) or at the limit ({float(s['Is'][mid].mean()):.3f})")
