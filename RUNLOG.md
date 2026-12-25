@@ -23608,3 +23608,6 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - Correction (paper session) to sec 57: P2Bd0K does not reproduce P2BK 4000; P2BK is proportional (share follows the voltage above v1), P2Bd a
   latched full step per zone. P2Bd0K is a measure of its own (switched, no delay); its check is the same zone steps as P2Bd1K, 1 s earlier, same
   end state. Table names: "proportional reactors" (P2AK, P2BK, P2AKL, P2BL), "switched reactors with delay" (P2Bd0K / 1K / 2K).
+- (sec 59 cont., 20:30) P2Bd2K 4000 (paper session check): Granada out, eight trips (last Cadiz r 78.62), no split, no hunting; Carmona 422.6 kV,
+  Badajoz 438.4 kV flat; f sinks slowly (49.893 / 49.861 / 49.831 Hz at r 84 / 90 / 99.5) with ~2,660 MW import from France. Kept as "prevented to
+  r 100"; long run P2Bd2KL (4000, frozen, t_end 142) after P2Bd1K. P2Bd2K size search only after the P2Bd1K limit, starting just above it.

@@ -610,6 +610,25 @@
    "zero": 0.0
   },
   {
+   "id": "P2Bd2KL",
+   "long_of": "P2Bd2K",
+   "what": "switched reactors with 2 s delay, base D, LONG run to r 130, Q-hold frozen (does f level off?)",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 250,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
+   },
+   "t_end": 142,
+   "note": "paper 2026-12-25"
+  },
+  {
    "id": "P2Bd2K",
    "what": "switched reactors with 2 s delay, base D (Granada kept tripped), Q-hold frozen",
    "unit": "Mvar",
@@ -624,7 +643,7 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
    },
-   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split"
+   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split; 4000 prevented to r 100 (f sinks slowly, 49.83 Hz at r 99.5): long run P2Bd2KL; size search below 4000 only after the P2Bd1K limit, starting just above it"
   },
   {
    "id": "P2Bd0K",
