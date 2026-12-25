@@ -346,6 +346,13 @@ class Campaign:
             for r in s.runs(q["id"]):
                 if r["state"] == "active" and not r.get("stopped") and not r.get("cut") and not q.get("baseline") and r.get("r", 0) < 97 and s.settled(q, r["size"]):
                     r["cut"] = True; s.event(f"{r['sid']} size {r['size']:g} stopped at r {r.get('r', 76):.0f}: another size already answers it"); s.m.stop(r)
+        if now - s.S.get("fwcheck", 0) >= 60:                    # S36 sec 69 (owner): close the firewall notices each new solver opens (= Cancel)
+            s.S["fwcheck"] = now
+            try:
+                from close_fw_notices import close_notices
+                k_ = close_notices(30)
+                if k_: s.S["fw_closed"] = s.S.get("fw_closed", 0) + k_
+            except Exception: pass
         if now - s.S.get("supcheck", 0) >= 300:                  # S36 sec 58: a run_v2.py supervisor that stopped logging while its solver writes on
             s.S["supcheck"] = now
             try:
