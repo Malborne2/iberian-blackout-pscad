@@ -23528,3 +23528,13 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   its base is newer), so every retry patched an already patched case. Folder moved to v78gk_patched1543; the last retry (16:03) passed ref_check.
 - stage_variant.py now writes `.variant_done` in the work folder after a finished run and recopies a work folder without it (an unfinished
   attempt), before the sets and patches are applied.
+
+### 54. v78p released; P5ArKa closed (2026-12-25 16:07, agent: claude-main)
+- Quiet P1 run v78qp2q passed (paper session: first second = v76b1, max diff 0.0; no trip; f 49.994 Hz at t 18; V within 3.2 kV of before the
+  switch, Morocco apart; IQ = 2.67 (Vset - V) within 0.006 pu in all 21 plants, t 13.3-17.9). v78p released (queue.d/jobs_s36v78p.txt, 16:06:
+  W78p -> K78p -> G78p -> C78p).
+- v78gk build check (16:02 attempt, fresh copy of the v78 base): patch_pvfig480 "PV band ... on 13 buses; DSG over 14 segments" (expected 13 / 14),
+  patch_psslim, patch_tsoq, patch_unscale as in v76k; verify_case against v76k: 71 components differ, all GFM switches / v78 module parts
+  (RES_Plant GFon / Tgfm / TV..., new tvektag / sumgfm / sumilim / hlimqt / gfmctl / import / datalabel / pgb, removed tvekta / sumjct / hardlimit): PASS.
+- P5ArKa: sizes 1.085 / 1.08125 / 1.08312, single: 1.08219 (driver, 16:02) cut at r 77; limit 1.08125-1.08312 pu. Campaign cap 6 while v78g and
+  v78p both run.
