@@ -23504,3 +23504,13 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - Queue jobs_s36v78g (15:38): W78g (solver gate) -> K78g (B1, make_stagec --base v78 --from b1 --only v78gk) -> G78g (B2, stage_variant
   --base v78gk --from b2 --name v78gkg, the G76b sets) -> C78g (make_stagec --base v78gkg --only v78gkgD --dur-c 112). v78p prepared as
   repo/iberia_eq/pscad/jobs_s36v78p.pending, released after the quiet P1 check.
+
+### 51. Solver-slot race closed (2026-12-25 15:45-16:00, agent: claude-main)
+- v78gkb1 (K78g) was refused at 15:44 after a clean compile: P6bB 4000 (driver, 15:42) and v78gk were both building when the live solvers were
+  counted (sec 48/49 guard), so both saw a free slot. Relaunched with the same build as jobs_s36v78g2 (K78g2 -> G78g2 -> C78g2; old file moved to
+  jobs_s36v78g.done, G78g / C78g dropped). Campaign capped at 6 while v78 holds two slots (quiet P1 run v78qp2 + K78g2); back to 7 when Q78p3 ends.
+- New `iberia_eq/pscad/solver_slots.py`: every launcher takes C:\PSCAD_work\solver_slots\<pid>.slot under a lock before its PSCAD launch and
+  keeps it until it exits; busy = live slot files (owner PID alive) + live solvers whose folder no slot file claims; stale files removed by PID.
+  Used by run_v2.py (replaces the sec 49 count; waits at most 60 min, exit 8 on timeout), mitigation/gfm/bench_run.py and wait_solver.py. The
+  campaign and the queue start runs through run_v2.py, so all launchers use it. (C:\PSCAD_work\slots holds slot1-6 of an older tool: not used.)
+  First use: P2Bd1 4000 at 15:46 "solver slot taken (8/8 busy incl. this run)".

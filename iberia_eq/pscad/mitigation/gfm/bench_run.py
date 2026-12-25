@@ -11,6 +11,9 @@ dur = float(re.search(r'name="time_duration" value="([^"]+)"', open(a.pscx, enco
 import mhi.pscad
 os.environ["PATH"] = OUT + os.pathsep + os.environ.get("PATH", "")
 os.environ.pop("NoDefaultCurrentDirectoryInExePath", None)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # S36 sec 51: machine-wide solver slot (8-solver licence)
+from solver_slots import acquire as _acq
+if not getattr(a, "build_only", False) and not _acq(OUT): sys.exit("no free solver slot within 60 min")
 LOCK = r"C:\PSCAD_work\claude-main\gfm\launch.lock"                       # one PSCAD launch + licence at a time (simultaneous launches lost runs, 2026-12-25)
 for _ in range(120):
     try: fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.close(fd); break
