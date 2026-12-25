@@ -23806,3 +23806,5 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   runs (all from the r 76 snapshot) go through early_check, so the chains active from r 0 (v76 / v78 / v79) are not affected.
 - GFM to r 130: jobs_s36v78gL.pending continues v78gkg2Dc from its r 100 snapshot to t 142 (stage_variant --from cr); released after the continuation
   test (P2Bd1KL) passes and every measure has had its first test.
+- (sec 74 cont., 01:00) Two slots idle with no untested measure ready (P4 not built, P8B without a specification): refinements released into them,
+  P2Bd1K size search (first size 1000, bisecting below 4000) and P2Bd005K 4000 (0.05 s delay). 8 slots busy again.

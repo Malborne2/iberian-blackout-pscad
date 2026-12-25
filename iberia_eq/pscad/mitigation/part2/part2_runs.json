@@ -524,7 +524,8 @@
    "unit": "Mvar",
    "base": "D",
    "sizes": [
-    4000
+    4000,
+    2000
    ],
    "tol": 250,
    "max": 8000,
@@ -532,9 +533,8 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb"
    },
-   "note": "4000 prevents (paper 2026-12-25: 3 trips, flat to r 100); size search below 4000: 2000 next, bisect to ~250 Mvar; size search below 4000 deferred until every measure has run once (owner 2026-12-25)",
-   "zero": 0.0,
-   "single": true
+   "note": "4000 prevents (paper 2026-12-25: 3 trips, flat to r 100); size search below 4000: 2000 next, bisect to ~250 Mvar; size search below 4000 deferred until every measure has run once (owner 2026-12-25); size search released 2026-12-26 01:00 (slots idle, no untested measure ready)",
+   "zero": 0.0
   },
   {
    "id": "P2Bd2KL",
@@ -600,12 +600,12 @@
    ],
    "tol": 400,
    "max": 8000,
-   "ready": false,
+   "ready": true,
    "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0.05,--pre=v76kgb"
    },
-   "note": "fine-tuning phase only (paper 2026-12-26)"
+   "note": "fine-tuning phase only (paper 2026-12-26); released 2026-12-26 01:00 (slots idle)"
   },
   {
    "id": "P4bBL",
