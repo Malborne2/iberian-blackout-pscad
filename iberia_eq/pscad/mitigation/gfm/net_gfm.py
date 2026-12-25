@@ -13,11 +13,22 @@ p1:  Qmode acts only from --tp1 (default 12.5 s; constant-PF path before, as the
 import argparse, copy, os, re, subprocess, sys
 import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); PS = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, PS)
-ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mode", required=True, choices=("gfm", "p1", "kqv"))
+ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mode", required=True, choices=("gfm", "p1", "kqv", "both"))
 ap.add_argument("--tgfm", type=float, default=12.5); ap.add_argument("--igfm", type=float, default=1.1); ap.add_argument("--set", action="append", default=[])
 ap.add_argument("--kqv", type=float); ap.add_argument("--rec"); ap.add_argument("--itot", type=float, default=1.1); ap.add_argument("--tp1", type=float, default=12.5); a = ap.parse_args()
 pv = lambda u: {q.get("name"): q for q in u.iter("param")}
 def put(u, k, v): q = pv(u); (q[k].set("value", str(v)) if k in q else ET.SubElement(u.find("paramlist"), "param", name=k, value=str(v)))
+if a.mode == "both":                                                          # S36 sec 41: v78, one definition with both switches, both off; cases set them at stage B
+    for cmd in ([os.path.join(PS, "patch_ilim.py"), "--pscx", a.pscx, "--itot", "0"], [os.path.abspath(__file__), "--pscx", a.pscx, "--mode", "kqv"],
+                [os.path.abspath(__file__), "--pscx", a.pscx, "--mode", "gfm", "--tgfm", "1e9", "--set", "GFon=0"]):
+        r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip())
+        if r.returncode: sys.exit(f"step failed: {cmd[0]}")
+    root = ET.parse(a.pscx).getroot(); n = 0
+    for u in root.iter("User"):
+        if u.get("defn") == "v2:RES_Plant":
+            for k, v in (("Qmode", "0"), ("Tp1", "1e9"), ("Itot", "0"), ("GFon", "0"), ("Tgfm", "1e9")): put(u, k, v)
+            n += 1
+    open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print(f"{n} plants: one definition with both switches, both off"); sys.exit(0)
 if a.mode == "gfm":
     r = subprocess.run([sys.executable, os.path.join(HERE, "make_resgfm.py"), "--pscx", a.pscx], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip())
     if r.returncode: sys.exit("make_resgfm failed")
