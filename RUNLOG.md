@@ -23674,3 +23674,12 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   0.8-1.2; `--tag` watches a live run and stops it on a failure. Standing: the campaign driver marks a scored run invalid if it fails.
 - Reruns queued (jobs_s36v78gfix / pfix): W -> G (stage_variant --base v78gk|v78pk --from b2 --name v78gkg2|v78pkg2, G76b sets + PATCH
   patch_trip_gate) with live watch F, then C (make_stagec --base v78gkg2|v78pkg2 --only v78gkg2D|v78pkg2D) with live watch X.
+
+### 65. Unforced v78 cases prepared, held until every measure has run once (2026-12-25 22:50, agent: claude-main)
+- Owner: one unforced run each for GFM and P1, "after all measures are tested but before fine tuning runs". Levels (paper session checked from the
+  raw records): Granada Vt1 1.0277 (its VDF in the D chain equals base A to six digits up to its trip: shift 0.000 kV); Badajoz 4a Vt1 1.0761 (D
+  line, -0.5 kV against base A), Tt1 6.77, armed from the r 55 restart so that its timer can run across r 76 as in v68gw4b.
+- jobs_s36v78gu.pending / pu.pending (repo/iberia_eq/pscad): B2 = stage_variant --base v78gk|v78pk --from b2 --name v78gkgU|v78pkgU with the G76b
+  sets, Granada Vt1 1.0277 / Tforce 1e9 and 4a Vt1 1.0761 / Tt1 6.77 / Tforce 1e9, + patch_trip_gate; C = v78gkgUD / v78pkgUD (D0K line without
+  rforce 4a, Granada tforce 1e9). Chains v78gkgU / v78pkgU (v78 + levers RES_Plant Vt1 / Tt1 / Tforce), predictions (paper session: Granada and 4a
+  stay connected; outcome open), measure_gate --state: STATE PASS.
