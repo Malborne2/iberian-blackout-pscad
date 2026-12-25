@@ -33,6 +33,10 @@ try:
         if outs and not pscad.is_busy() and time.time() - t0 > 20: print(f"run stopped at t = {tend:.3f} s"); break
         if time.time() - t0 > 3600: print("timeout"); break
     print(f"run end t = {tend:.3f} s in {time.time() - t0:.0f} s")
+    if tend < dur - 1e-3:                                                    # run stopped early: show the solver's messages
+        try: print("RUN MESSAGES:", *[str(getattr(m, "text", m))[:200] for m in prj.messages()][-15:], sep="\n  ")
+        except Exception as e: print("no run messages:", e)
+        for f in glob.glob(os.path.join(OUT, "*.err")) + glob.glob(os.path.join(OUT, "*.log")): print(f, open(f, errors="replace").read()[-1500:])
 finally:
     pscad.quit()
 sys.exit(rc)

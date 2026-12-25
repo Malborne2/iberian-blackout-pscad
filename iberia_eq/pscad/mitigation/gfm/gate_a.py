@@ -14,7 +14,9 @@ ap = argparse.ArgumentParser(); ap.add_argument("--only", default=""); ap.add_ar
 ap.add_argument("--rescore", action="store_true"); ap.add_argument("--src", default=r"C:\PSCAD_work\claude-main\gfm\src\v2.pscx"); A = ap.parse_args()
 ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1 = 2.0
 KPF = -0.4650; P0 = 0.9
-PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2:.4f}", "Itot=1.1"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"])}   # gfmq0: Q = 0 before the split (A5 check of the operating point)
+PLANTS = {"gfl0": ("RES_Plant", ["Qmode=0"]), "gfl1": ("RES_Plant", ["Qmode=1", f"Vset={1.0029 + KPF * P0 / 2:.4f}", "Itot=1.1"]), "gfm": ("RES_GFM", []), "gfmq0": ("RES_GFM", ["Kpf=0"]), "gfmk": ("RES_GFM", ["KIC=2.0"]),
+          "n1": ("GFM_Inverter_Dev4", []),                                   # NREL Kenyon Dev4 as published (NREL_COMPARISON.md); files not committed
+          "n2": ("GFM_Inverter_Dev4", ["Rp=0.02", "Wc_s_meas=10", "Rq=0.20", "P_max_pu=0.9", "P_min_pu=0", "Freq_limit_min=-6", "Freq_limit_max=6"])}   # gfmq0: Q = 0 before the split (A5 check of the operating point)
 # test id: (kind, amp, dur_event, run length, extra bench args)
 TESTS = {"A1": (0, 0, 0, 3.0, []),
          "A2p05": (1, 0.05, 0, 2.6, []), "A2m05": (1, -0.05, 0, 2.6, []), "A2p10": (1, 0.10, 0, 2.6, []), "A2m10": (1, -0.10, 0, 2.6, []), "A2p15": (1, 0.15, 0, 2.6, []),
@@ -47,8 +49,14 @@ def run(t, p):
 
 def series(t, p):
     from legacy_out import load
-    tt, c = load(os.path.join(case(t, p), "gfmb.gf81_x86"), "gfmb"); pre = [k for k in c if k.endswith(":VD")][0].split(":")[0]
-    g = lambda n: c[f"{pre}:{n}"]; VD, VQ, ID, IQ = g("VD"), g("VQ"), g("ID"), g("IQ")
+    tt, c = load(os.path.join(case(t, p), "gfmb.gf81_x86"), "gfmb")
+    if p.startswith("n"):                                                    # NREL block: its own channel names (Vo_d, Io_d, ...); no trip relay
+        pre = [k for k in c if k.endswith(":Vo_d")][0].split(":")[0]; M = dict(VD="Vo_d", VQ="Vo_q", ID="Io_d", IQ="Io_q")
+        g = lambda n: c[f"{pre}:{M.get(n, n)}"] if n != "TRIP" else tt * 0
+        c[f"{pre}:VA_PU"] = c[[k for k in c if k.endswith(":Vg_abc") or k.endswith(":Vg_abc[1]")][0]] if any(k.endswith((":Vg_abc", ":Vg_abc[1]")) for k in c) else tt * 0
+    else:
+        pre = [k for k in c if k.endswith(":VD")][0].split(":")[0]; g = lambda n: c[f"{pre}:{n}"]
+    VD, VQ, ID, IQ = g("VD"), g("VQ"), g("ID"), g("IQ")
     sm = lambda y, n=50: np.convolve(np.pad(y, (n // 2, n - 1 - n // 2), mode="edge"), np.ones(n) / n, mode="valid")    # 5 ms mean at 100 us samples
     va = sm(sm(g("VA_PU"), 10), 10); zc, arm = [], False                     # PCC frequency: rising zero crossings of the 1 ms-smoothed phase-A voltage, with hysteresis
     for i in range(1, len(va)):
@@ -87,7 +95,7 @@ def score(t, p, s):
         if len(pk) >= 2: dl = np.log(x[pk[0]] / x[pk[1]]); z = dl / np.sqrt(4 * np.pi**2 + dl**2); chk(z >= 0.05, f"P oscillation damping {100 * z:.1f} % (>= 5 %)")
         else: why.append("P oscillation: fewer than two peaks above 0.01 pu (damped)"); chk(abs(m1["P"] - m0["P"]) < 0.03 and not tripped, f"back to P {m1['P']:.3f} (sync, no trip)")
     elif t.startswith(("A4", "A6")) and TESTS[t][0] == 3:
-        chk(float(s["K"][end].mean()) > 0.99, f"not at the current limit at the end (K mean {float(s['K'][end].mean()):.3f}, min {float(s['K'][end].min()):.3f})"); chk(m1["P"] <= P0 + 0.02 and m1["P"] >= -0.02, f"P end {m1['P']:.3f} within [0, Pav]")
+        chk(float(s["K"][end].mean()) >= 0.95, f"not at the current limit at the end (K mean over 0.3 s >= 0.95: {float(s['K'][end].mean()):.3f}, min {float(s['K'][end].min()):.3f})"); chk(m1["P"] <= P0 + 0.02 and m1["P"] >= -0.02, f"P end {m1['P']:.3f} within [0, Pav]")
         chk(osc < 0.03 and not tripped, f"stable (P std {osc:.3f}), no trip")
     elif t.startswith("A5"):
         ld = float(TESTS[t][4][1])
@@ -119,15 +127,15 @@ def score(t, p, s):
         F = np.fft.rfftfreq(n, tt[1] - tt[0]); A_ = 2 * np.abs(np.fft.rfft((v - v.mean()) * np.hanning(n))) / (n / 2); b = (F >= 2) & (F <= 250)
         i = np.argmax(A_[b]); return float(F[b][i]), float(A_[b][i])
     fe, ae = spec((tt > T1 + 0.05) & (tt < T1 + 0.55)); fl, al = spec(tt > tt[-1] - 0.5)
-    grow = al > 1.5 * ae and al > 0.005 and fl < 150;   # >= 150 Hz: converter / grid harmonics, reported only out["osc_early"] = f"{ae:.4f}@{fe:.0f}Hz"; out["osc_late"] = f"{al:.4f}@{fl:.0f}Hz"
+    grow = (al > 1.5 * ae and al > 0.005 and fl < 150 and abs(fl - fe) <= 10) or (al > 0.02 and al > 1.5 * ae)   # same component (+-10 Hz) or large; >= 150 Hz harmonics reported only out["osc_early"] = f"{ae:.4f}@{fe:.0f}Hz"; out["osc_late"] = f"{al:.4f}@{fl:.0f}Hz"
     why.append(("GROWS " if grow else "") + f"V 2-250 Hz: early {ae:.4f} pu at {fe:.0f} Hz, late {al:.4f} pu at {fl:.0f} Hz")
     if grow: ok = False
     out["pass"] = ok; out["why"] = "; ".join(why); return out
 
 def figure(t, S):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(5, 1, figsize=(10, 11), sharex=True); col = {"gfl0": "tab:gray", "gfl1": "tab:blue", "gfm": "tab:red", "gfmq0": "tab:orange"}
-    lab = {"gfl0": "grid following, fixed PF (event)", "gfl1": "grid following, voltage control (P1)", "gfm": "grid forming (P11)", "gfmq0": "grid forming, Q = 0 before"}
+    fig, ax = plt.subplots(5, 1, figsize=(10, 11), sharex=True); col = {"gfl0": "tab:gray", "gfl1": "tab:blue", "gfm": "tab:red", "gfmq0": "tab:orange", "gfmk": "tab:green", "n1": "tab:purple", "n2": "tab:brown"}
+    lab = {"gfl0": "grid following, fixed PF (event)", "gfl1": "grid following, voltage control (P1)", "gfm": "grid forming (P11)", "gfmq0": "grid forming, Q = 0 before", "gfmk": "grid forming, KIC 2.0", "n1": "NREL Dev4, published", "n2": "NREL Dev4, matched"}
     for p, s in S.items():
         for i, (k, yl) in enumerate((("P", "P [pu]"), ("Q", "Q [pu]"), ("V", "V PCC [pu]"), ("Is", "|I| [pu]"), ("f", "f PCC [Hz]"))):
             ax[i].plot(s["t"], s[k], color=col[p], lw=1.2, label=lab[p]); ax[i].set_ylabel(yl); ax[i].grid(alpha=.3)

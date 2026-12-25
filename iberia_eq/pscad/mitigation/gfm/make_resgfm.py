@@ -163,12 +163,12 @@ for i, (n, _, _) in enumerate(PRM):                                          # p
     assert not [p for p in occ if abs(p[0] - x) < 60 and abs(p[1] - y) < 30], f"import place {x},{y} not free"
     v = copy.deepcopy(imp); v.set("id", str(930000300 + i)); v.set("x", str(x)); v.set("y", str(y)); pv(v)["Name"].set("value", n); sch.append(v)
 pg = [u for u in sch.findall("User") if u.get("defn") == "master:pgb"][0]
-for i, (_, s_) in enumerate(OUT[3:]):                                        # record the internal signals: label - wire - pgb
+for i, (_, s_) in enumerate(OUT[3:] + [(None, "THETA")]):                     # record the internal signals (and the grid-forming angle THETA): label - wire - pgb
     x, y = X0 + 436, Y0 + 72 + 36 * i
     v = copy.deepcopy([w for w in sch.findall("User") if w.get("defn") == "master:datalabel"][0]); v.set("id", str(930000400 + i)); v.set("x", str(x)); v.set("y", str(y)); pv(v)["Name"].set("value", s_); sch.append(v)
     w = ET.SubElement(sch, "Wire", classid="WireOrthogonal", id=str(930000410 + i), name="", x=str(x), y=str(y), w="82", h="10", orient="0", disable="false")
     ET.SubElement(w, "vertex", x="0", y="0"); ET.SubElement(w, "vertex", x="72", y="0")
-    v = copy.deepcopy(pg); v.set("id", str(930000420 + i)); v.set("x", str(x + 72)); v.set("y", str(y)); q = pv(v); q["Name"].set("value", s_)
+    v = copy.deepcopy(pg); v.set("id", str(930000420 + i)); v.set("x", str(x + 72)); v.set("y", str(y)); q = pv(v); q["Name"].set("value", "THETA_GFM" if s_ == "THETA" else s_)
     for k, val in (("UseSignalName", "0"), ("Display", "0"), ("enab", "1")):
         if k in q: q[k].set("value", val)
     sch.append(v)

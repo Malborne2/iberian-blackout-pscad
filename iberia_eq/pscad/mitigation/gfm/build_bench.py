@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True); ap.add_argument("--out", required=True); ap.add_argument("--plant", default="RES_Plant")
 ap.add_argument("--set", action="append", default=[]); ap.add_argument("--scr", type=float, default=5.0); ap.add_argument("--xr", type=float, default=10.0)
 ap.add_argument("--test", default="0,0,1.5,0"); ap.add_argument("--load", type=float, default=0.0); ap.add_argument("--dur", type=float, default=3.0)
-ap.add_argument("--p", type=float, default=0.9); ap.add_argument("--vpcc", type=float, default=1.0); ap.add_argument("--flo", type=float, default=47.0); ap.add_argument("--fhi", type=float, default=52.0); ap.add_argument("--replay", default="")
+ap.add_argument("--p", type=float, default=0.9); ap.add_argument("--vpcc", type=float, default=1.0); ap.add_argument("--flo", type=float, default=47.0); ap.add_argument("--fhi", type=float, default=52.0); ap.add_argument("--replay", default=""); ap.add_argument("--nrel-lib", default=r"C:\PSCAD_work\claude-main\nrel_conv\Kenyon_Library_51.pslx")
 a = ap.parse_args()
 LIB = ET.parse(r"C:\Program Files (x86)\PSCAD\5.1.0\master.pslx").getroot()
 root = ET.parse(a.src).getroot(); defs = root.find("definitions"); pv = lambda u: {q.get("name"): q for q in u.iter("param")}
@@ -48,18 +48,37 @@ def wire(x, y, dx, dy):
 def rec(x, y, n): dlab(x, y, n); wire(x, y, 72, 0); lib("pgb", x + 72, y, Name=n, UseSignalName="0", Display="0", Max="2", Min="-2")
 # ---- plant
 S = float(pv(pl0)["Sbase"].get("value")); VLL = 400.0
-P = user("v2:" + a.plant, 1800, 1800, base=pl0)
-setp = dict(s.split("=", 1) for s in a.set); setp.setdefault("Tforce", "1000"); setp.setdefault("Vt1", "1.5")
-for k, v in setp.items():
-    q = pv(P); (q[k].set("value", v) if k in q else ET.SubElement(P.find("paramlist"), "param", name=k, value=v))
-P.set("defn", "v2:" + a.plant); P.set("name", "v2:" + a.plant)
-pdef = [d for d in defs if d.get("name") == a.plant][0]                       # parameters the copied instance lacks (e.g. RES_GFM's): definition default
-for p in pdef.iter("parameter"):
-    if p.get("name") not in pv(P) and p.find("value") is not None: ET.SubElement(P.find("paramlist"), "param", name=p.get("name"), value=p.find("value").text or "")
-nlab(1854, 1764, "PCC"); nlab(1854, 1800, "RAILP"); nlab(1854, 1836, "RAILN"); dlab(1746, 1764, "PREF"); dlab(1746, 1800, "FRC"); dlab(1746, 1836, "TRIPX")
+NREL = a.plant == "GFM_Inverter_Dev4"                                       # open NREL grid-forming block (NREL_COMPARISON.md); not committed, read from --nrel-lib
+if NREL:
+    L = ET.parse(a.nrel_lib).getroot(); ND = {d.get("name"): d for d in L.iter("Definition")}
+    for n in ("GFM_Inverter_Dev4", "Voltage_Loop", "PhaseLocked_Loop", "Current_Loop_1", "Current_Limiter_Scale"):
+        d = copy.deepcopy(ND[n])
+        for u in d.iter("User"):
+            if (u.get("defn") or "").startswith("Kenyon_Library:"): u.set("defn", "v2:" + u.get("defn").split(":", 1)[1]); u.set("name", u.get("defn"))
+        for old_ in [x for x in defs if x.get("name") == n]: defs.remove(old_)
+        defs.append(d)
+    PUB = dict(f_base="50", s_base=f"{float(pv(pl0)['Sbase'].get('value')) * 1000:g}", v_base="400", p_ref_pu=f"{a.p:g}", Release_Time="1.0", VQ_Control="0", q_ref_pu="-0.41", v_ref_pu="1.0",
+               p_calc="1", VR_enable="0", Tavr_release="0.2", Q_set_delay="0.5", P_set_delay="0.1", P_set_rate="1.0", Lf_in="0.15", Rf1_in="0.005", Cf_in="2.6", Rf2_in="0.0", Lc_in="0.15", Rc_in="0.005",
+               Rv_in="0.2", Wc_pll="500", Wc_s_meas="120", Wc_VR="60", AGC_Filter="0.5", Ki_pll="415", Kp_pll="52", Rp="0.05", Rq="0.05", G_ff_v="1.0", Ki_current="1.19", Kp_current="0.73", G_ff_i="1.0",
+               Ki_voltage="1.16", Kp_voltage="0.52", Ki_avr="10", Kp_avr="5", Ki_Q="3", Kp_Q="0.1", current_out="Iabc_out", voltage_out="Vabc_out", Q_out="Q_out", P_out="P_out", freq_out="Freq_out",
+               AGC_timestep="1", AGC_Gain="0.1", AGC_Time="1000", overload_delay="0.0", P_min_pu="0.2", P_max_pu="1.0", Freq_limit_min="-0.5", Freq_limit_max="0.5", K_limit_p="0.1", K_limit_i="0.01",
+               cur_limit_time="1.5", cur_limit_val="1.1", anti_windup_type="0", xmin="0.0", xmax="1.0", ymin="-1", ymax="1")   # published 9-bus GFM_3 values (Rp 0.05, Wc_s_meas 120), our bench base
+    PUB.update(dict(x.split("=", 1) for x in a.set))
+    P = user("v2:GFM_Inverter_Dev4", 1800, 1800, PUB); nlab(1890, 1800, "PCC"); dlab(1746, 1764, "PREF"); dlab(1746, 1800, "FRC")
+    kpf = -0.41 / a.p
+if not NREL:
+  P = user("v2:" + a.plant, 1800, 1800, base=pl0)
+  setp = dict(s.split("=", 1) for s in a.set); setp.setdefault("Tforce", "1000"); setp.setdefault("Vt1", "1.5")
+  for k, v in setp.items():
+      q = pv(P); (q[k].set("value", v) if k in q else ET.SubElement(P.find("paramlist"), "param", name=k, value=v))
+  P.set("defn", "v2:" + a.plant); P.set("name", "v2:" + a.plant)
+  pdef = [d for d in defs if d.get("name") == a.plant][0]                       # parameters the copied instance lacks (e.g. RES_GFM's): definition default
+  for p in pdef.iter("parameter"):
+      if p.get("name") not in pv(P) and p.find("value") is not None: ET.SubElement(P.find("paramlist"), "param", name=p.get("name"), value=p.find("value").text or "")
+  nlab(1854, 1764, "PCC"); nlab(1854, 1800, "RAILP"); nlab(1854, 1836, "RAILN"); dlab(1746, 1764, "PREF"); dlab(1746, 1800, "FRC"); dlab(1746, 1836, "TRIPX")
 # ---- grid: source3 behind Z (SCR at the plant rating), breaker, local load
 Zb = VLL**2 / S; Z = Zb / a.scr; phi = math.degrees(math.atan(a.xr))
-kpf = float(pv(P)["Kpf"].get("value")) if "Kpf" in pv(P) else 0.0
+if not NREL: kpf = float(pv(P)["Kpf"].get("value")) if "Kpf" in pv(P) else 0.0
 Ip = complex(a.p, -kpf * a.p) / a.vpcc                                       # I* = (P - jQ)/V*, V real: I = (P - jQ)/V  with Q = Kpf P
 Ig = Ip - complex(a.load * a.p, 0) / a.vpcc                                  # current into the grid source (load at constant Z, 1 pu)
 E = a.vpcc - Ig * (Z / Zb) * complex(math.cos(math.radians(phi)), math.sin(math.radians(phi)))
@@ -105,7 +124,7 @@ if not [d for d in defs if d.get("name") == "gfmsig"]:
     for k, v in (("name", "RP"), ("internal", "false"), ("cond", "true"), ("mode", "1"), ("datatype", "3"), ("electype", "0"), ("dim", "2")): ET.SubElement(pl, "param", name=k, value=v)
     defs.append(d)
 os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); rf = a.replay or os.path.join(os.path.dirname(os.path.abspath(a.out)), "replay_const.txt")
-if not a.replay: open(rf, "w").write("0.0 1.0 0.0\n1000.0 1.0 0.0\n")
+if not a.replay: open(rf, "w").write("".join(f"{0.1 * i:.1f} 1.0 0.0\n" for i in range(int(10 * a.dur) + 20)))   # regular table: a 2-row file stops EMTDC ("opening file for read: DS.dta")
 lib("fileread", 1000, 1500, fname=os.path.abspath(rf), path="1", nch="2", tinfo="0", repeat="0", start="1", delay="0.0"); dlab(1072, 1500, "RPL"); dlab(1264, 1500, "RPL")
 user("v2:gfmsig", 1300, 1500, {k: f"{v:.6g}" for k, v in PRM.items()})
 for i, n in enumerate(["EVS", "EFS", "EPS", "BRK", "PREF", "FRC"]): dlab(1336, 1500 - 90 + 36 * i, n)
