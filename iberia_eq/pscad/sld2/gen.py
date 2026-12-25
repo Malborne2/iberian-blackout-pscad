@@ -100,6 +100,10 @@ for u in ELEC:
     if len(set(buses)) >= 2: BRANCH.append(u)
     elif len(buses) == 1: HANG[buses[0]].append(u)
     else: FREE.append(u)
+SHUNT = {}                                                  # sec 18: SLD_SHUNTROW puts the bus shunts (varrlc: pump loads, shunt
+if os.environ.get("SLD_SHUNTROW"):                          # capacitors) in one row at the top, in the source's order (it changes the
+    for b in list(HANG):                                    # arithmetic, and PSCAD orders them by position), each tied to its bus by a
+        for u in [v for v in HANG[b] if v["defn"] == "master:varrlc"]: HANG[b].remove(u); SHUNT[u["id"]] = (u, b)   # node label
 print("branches", len(BRANCH), "hangers", sum(map(len, HANG.values())), "chains", len(CHAIN), "free", [u["defn"] for u in FREE])
 # ---------------------------------------------------------------------------------------------------------------------------
 # 3. Main layout: busbars, equipment, branch routes
@@ -140,6 +144,7 @@ for u in P.us:
         if v in ALLS and (u["defn"], k) in P_IN: READERS[v].append(u["id"])
 ONMAIN = {u["id"] for u in ELEC} | {u["id"] for u in KEEPNL}
 def station(uid):
+    if uid in SHUNT: return SHUNT[uid][1]
     for b in GEO:
         if any(v["id"] == uid for v in HANG[b]): return b
     for brk, unit in CHAIN.items():
@@ -510,9 +515,9 @@ else:
             v = P_[0] if hor else P_[1]
             if not (lo + 36 <= v <= hi - 36 or (v in (lo, hi) and (P_ == A or P_ == B))): return None
         return mx, my, o, n1, n2, P1, P2
-    PICK = {}; REMWIN = {}
+    PICK = {}; REMWIN = {}; XROW = []
     ORDTYPES = os.environ.get("SLD_ORDTYPES", "master:xfmr-3p2w").split(",")   # sec 18: pi_section order does not change the arithmetic
-    if os.environ.get("SLD_ORDERKEY"):                          # S36-sld sec 15: PSCAD orders these blocks by x + K*y
+    if os.environ.get("SLD_ORDERKEY") and not SHUNT:            # S36-sld sec 15: PSCAD orders these blocks by x + K*y
         KK = (9.86, 9.92, 9.99); SU = {v["id"]: v for v in P.us}
         def kk(x, y): return [x + K_ * y for K_ in KK]
         tgt = sorted([u for u, a, c in BRA if u["defn"] in ORDTYPES], key=lambda u: SU[u["id"]]["x"] + 9.92 * SU[u["id"]]["y"])
@@ -566,11 +571,13 @@ else:
             REMWIN[u["id"]] = (i, lo_, hi_)
     for u, a, c in BRA:                                         # branches: element in the longest straight run of its route
         pl = ROUTES[u["id"]]; setkey([u["id"]])
+        if SHUNT and u["defn"] == "master:xfmr-3p2w":           # sec 18: transformers join the shunt row (their order matters too)
+            XROW.append(u); REMWIN[u["id"]] = None
         if u["id"] in REMWIN:                                   # placed apart: a tagged stub at each busbar, element below
             for q in (pl[:2], pl[::-1][:2]):
                 (x0, y0), (x1, y1) = q; d = max(abs(x1 - x0), abs(y1 - y0)) or 1; L_ = min(72, d)
                 ex, ey = x0 + (x1 - x0) * L_ // d, y0 + (y1 - y0) * L_ // d
-                MAIN.wire([(x0, y0), (ex, ey)]); MAIN.ann(ex, ey + 18, f"line {u['P'].get('Name') or ''}", "model placed apart (same name)")
+                MAIN.wire([(x0, y0), (ex, ey)]); MAIN.ann(ex, ey + 18, f"{'transformer' if u['defn'] == 'master:xfmr-3p2w' else 'line'} {u['P'].get('Name') or ''}", "model in the top row (node labels)" if REMWIN[u["id"]] is None else "model placed apart (same name)")
             continue
         if u["id"] in PICK: k, cp, r = PICK[u["id"]]
         else:
@@ -583,7 +590,26 @@ else:
     fx, fy = 360, 360
     MAIN.ann(fx, fy - 54, "Shared DC rail of all RES plants (node labels RAILP / RAILN)")
     for u in FREE: setkey([u["id"]]); place(MAIN, u, fx + 90, fy + 36, 0); fx += 270
-    if REMWIN:                                                  # sec 17: branch elements placed apart, at a free spot with their key
+    def tie(nm, x, y, d, vert):                                 # sec 19: a short named busbar stub, not a node label: a label away from
+        if vert: MAIN.wire([(x, y), (x, y + 36 * d)]); y += 36 * d   # the busbar makes EMTDC number the net in a later pass
+        MAIN.bus(nm, x if d > 0 else x - 54, y, 54) if not vert else MAIN.bus(nm, x - 27, y, 54)
+    if SHUNT:                                                   # sec 18: shunt row (same y: PSCAD orders them left to right)
+        sx, sy = fx + 360, 216
+        MAIN.ann(sx, sy - 126, "Bus shunts (pump loads RPump_*, shunt capacitors CSH_*), tied to their busbars by node labels;",
+                 "kept in one row in the source's order: PSCAD orders their code by position, and that order is part of the arithmetic")
+        for uid in sorted(SHUNT, key=lambda v: U[v]["x"] + 9.92 * U[v]["y"]):
+            u, b = SHUNT[uid]; setkey([uid]); n, dx, dy = term(u, b)
+            o = 1 if n == "A" else 3; px, py = X.xform(dx, dy, o)
+            place(MAIN, u, sx, sy, o, skip=(n,)); tie(nname(b), sx + px, sy + py, 1 if py > 0 else -1, True)
+            MAIN.ann(sx - 18, sy + 90, u["P"].get("Name", "")); sx += 162
+        sx += 108
+        for u in sorted(XROW, key=lambda v: U[v["id"]]["x"] + 9.92 * U[v["id"]]["y"]):   # transformers, same row, source order
+            setkey([u["id"]]); e = dict(eports(u["id"])); p1 = dict((n, (dx, dy)) for n, md, dx, dy, r in raw_ports(u))
+            n1 = "N1" if "N1" in e else "N1:Dim"; n2 = "N2" if n1 == "N1" else "N2:Dim"
+            place(MAIN, u, sx, sy, 0, skip=(n1, n2))
+            for n_ in (n1, n2): tie(nname(e[n_]), sx + p1[n_][0], sy + p1[n_][1], 1 if p1[n_][0] > 0 else -1, False)
+            MAIN.ann(sx - 36, sy + 90, f"{nname(e[n1])} / {nname(e[n2])}"); sx += 270
+    if any(v is not None for v in REMWIN.values()):              # sec 17: branch elements placed apart, at a free spot with their key
         pts_, segs_ = [], []
         for t_ in MAIN.xml.texts(False):
             h_ = re.match(r"<(User|Wire) [^>]*>", t_)
@@ -598,7 +624,7 @@ else:
                 if max(min(a_, c_), x - 162) <= min(max(a_, c_), x + 162) and max(min(b_, d_), y - 90) <= min(max(b_, d_), y + 90): return False
             return True
         last = None
-        for uid in sorted(REMWIN, key=lambda v: REMWIN[v][0]):
+        for uid in sorted([v for v in REMWIN if REMWIN[v] is not None], key=lambda v: REMWIN[v][0]):
             i_, lo_, hi_ = REMWIN[uid]; u = next(t[0] for t in BRA if t[0]["id"] == uid); pl = ROUTES[uid]
             lo_ = max(lo_, last if last is not None else -1e18); mid = pl[len(pl) // 2]; spot = None
             for y in range(360, 30000, 18):

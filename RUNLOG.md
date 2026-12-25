@@ -22845,3 +22845,26 @@ only above y ~7800: CSH_GRA (6912,8010) and the WAN pair (y 8154) come after the
 the readable build; K fits source and g1). Not explained by page size (0 vs 5), orientation, overflow/wrap or Morton order
 (order_fit.py OF_WRAP / OF_MORTON). A source varrlc pair moved to (4806, 8010) on the source page sorts last, as predicted.
 Signed: claude-sld.
+
+### 19. Transformer order and node numbering also change the arithmetic; varrlc/transformer orders now match in the readable case (2026-12-25 12:40, agent: claude-sld)
+- xf1 (rail/x1: manual-sequence source, Morocco transformer cluster moved up 5382 px; only the transformer order changes among
+  the orders that matter): NOT identical to pinSa -> the transformer order matters. Gate: verify vs pin/zsP_a PASS, 6 solvers.
+- Readable stage A with the bus shunts (21 varrlc) and the 4 transformers in one row at the top, in the source's order, tied to
+  their buses by node labels (gen.py SLD_SHUNTROW=1 SLD_ORDERKEY=1; rail/oks): VERIFY PASS, 0 build errors, EXACT STAGES PASS;
+  varrlc order 21/21 and transformer order 4/4 equal to the source build (order_fit.py). The rule fails below y ~7800 on the
+  readable page (sec 18), so the row sits at the top. Compressing the layout to SLD_KY=32 fails routing (no free taps for L19T).
+- Node numbering: one non-measuring node label away from its busbar moves that net to the end of the numbering (rail/nl1: B_NW
+  14 -> 48); labels on busbar vertices do not (rail/nl2: all 39 nets labelled at a busbar vertex -> numbering identical to the
+  source except RAILP/RAILN, still last). So the row's labels push the shunt and transformer buses late (rail/oks, okl), and
+  the rail nets (labels only) are always numbered last on the readable page. Named busbar stubs instead of labels are refused
+  by PSCAD ("Multiple buses with the name 'B_BAD' detected. Implicit connections are not enabled."). Off-busbar labels on all
+  nets (rail/okf, label_order.py --free) give yet another order (rail first). On the source page a uniquely named busbar stub
+  does not change the numbering (rail/nb1).
+- num1 (rail/nl1 = readable stage A v68P/sld_a + the one B_NW label; only the numbering changes) vs pinRa (same case run on
+  12-24): NOT identical -> node numbering matters. GATE SLIP: verify.py vs src/v52A_P returned VERIFY FAIL (1) ("text outside
+  the Main / module pages differs"; components, ports/nets and drivers all OK) and my launch line did not stop on it; the 1 s
+  run went ahead. Corrected: launch lines now stop on any gate failure.
+- Open: reproduce the source numbering (NT_1, P_M1-7, B_GRA_TS, RAILP, RAILN, ...) on a page with busbars. EMTDC numbers busbar
+  and wire nets first in item order (exact_order.py gets those right), and label-touched nets later in an order not yet known;
+  the single-phase rail is always in the later group. Tools: label_order.py (LO_GROUP, --free), node_order.py, order_fit.py.
+Signed: claude-sld.
