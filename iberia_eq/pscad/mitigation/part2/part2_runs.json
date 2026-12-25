@@ -212,11 +212,11 @@
    "base": "B",
    "tol": 250,
    "max": 4000,
-   "ready": true,
+   "ready": false,
    "keys": {
     "pat": "patch_hvdc_q.py:--mvar={s},--delay=1"
    },
-   "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation; one size (owner 2026-12-25); P6aB has no limit, so rel gave no size",
+   "note": "device not reached before the split: on B the CAT voltage stays below its start level (414.2 kV) until r 81.13 (f < 49 Hz), separation 81.85 as B0 (P6aB 600 / 1200; paper session 2026-12-25); P6aB 2400 / 4000 running as confirmation; one size (owner 2026-12-25); P6aB has no limit, so rel gave no size; NOT buildable on a snapshot: patch_hvdc_q --delay needs new storage -> cold chain (2026-12-25 23:00)",
    "sizes": [
     2400
    ],

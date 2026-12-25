@@ -23683,3 +23683,11 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   sets, Granada Vt1 1.0277 / Tforce 1e9 and 4a Vt1 1.0761 / Tt1 6.77 / Tforce 1e9, + patch_trip_gate; C = v78gkgUD / v78pkgUD (D0K line without
   rforce 4a, Granada tforce 1e9). Chains v78gkgU / v78pkgU (v78 + levers RES_Plant Vt1 / Tt1 / Tforce), predictions (paper session: Granada and 4a
   stay connected; outcome open), measure_gate --state: STATE PASS.
+
+### 66. Idle slots found and filled (2026-12-25 21:35-21:50, agent: claude-main)
+- Owner asked why only 5 runs were active. Causes: (1) P10 B1 failed four times: patch_auto_shunt needs patch_core first, which the control applies
+  only at stage C -> v76p10k line now has core=95:40.7:1.25:0.2 before the patch and v76p10kgD drops core (patch_core is not idempotent); P10
+  requeued (jobs_s36v76p10b), launched 21:46. (2) P6aBd1 parked: patch_hvdc_q --delay needs new storage (snapshot void) -> needs a cold chain;
+  ready false. (3) The queue runner runs at most 9 jobs; the two live forced-trip watches (Fgf, Fpf) held two of them without a solver and blocked
+  Wp10b. Watches now run outside the queue (background forced_check --tag for v78gkg2b, v78pkg2b, v78gkg2Dc, v78pkg2Dc); the v78 stage C jobs moved
+  to jobs_s36v78gfix2 / pfix2 (ok: on the running Ggf / Gpf). 8 solvers busy after the fix.
