@@ -23817,3 +23817,14 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - P4 node check: the SyncUnit definition holds no transformer, line or meter (sync_machine, exciter, governor blocks only), so a condenser on an existing
   bus costs 0 nodes and 1 page; v78 case 192/200 nodes, 49/64 pages, so eight units fit (57 pages). Buses, H, exciter and the SOURCES entry asked from the
   paper session; P8B element and ride-through change asked too.
+
+### 76. P8B chain v76p8 queued (2026-12-26 02:55, agent: claude-main)
+- Spec (paper session, docs/PART2_SPECS_UNTESTED.md): rooftop PV rides through = the 13 PVm gains of the rooftop-PV latch set to (1 - share) x 0.00939374
+  = 0 at share 1.0; PV band, DSG driver, load driver and Portugal unchanged ([FR] p. 289, about 77 MW; p. 460). Control: the v76 chain (D0K).
+- patch_pvm.py (new, values only, gain.G): finds the 13 gains with G 0.00939374 whose input label PVs_<bus> sits 126 units left; refuses unless exactly 13.
+  Test on a copy of v76k/v2.pscx: ARA, BAD, CAC, CAT, CYL, GRA, MAD, N, NW, SCE, SE, VAL, WAN -> 0, no 0.00939374 left. Added to the snap_gate list.
+  Applied after patch_pvfig480 (pat= runs last), so the v76k set-up is kept and only the gains differ.
+- stagec_s36p8.txt = the v76k line + pat=patch_pvm.py:--share=1.0; stagec_s36p8c.txt = the v76p3kgD (D0K) line. Chain v76p8 in best_chain.json (copy of
+  v76p3, lever gain.G); prediction mitigation/predictions/v76p8.md (collapsed, split at or after r 81.88). make_stagec --dry: 64 sets, no refusal.
+  measure_gate --state v76p8 v76a: STATE PASS. Queue jobs_s36v76p8: Wp8 -> Kp8 (B1 from v76a) -> Gp8 (B2, G76b sets) -> Cp8 (C, t 112).
+- Checks after B1: identical to v76kb1 at r 0, PVF_MAD / PVF_CAT stay 1.000.
