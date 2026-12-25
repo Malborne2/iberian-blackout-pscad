@@ -12,7 +12,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "..")); from legacy_out import load; from pmu import pmu
 ap = argparse.ArgumentParser(); ap.add_argument("--work", default=os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work\claude-main")); ap.add_argument("--runs"); ap.add_argument("--only", nargs="*"); A = ap.parse_args()
 RUNS = A.runs or os.path.join(A.work, "v2_runs"); PRE = "v68lim"
-OWN = {"P5": r"Vt[123]$", "P2": r"(AR|AV1|AV2)$", "P6a": r"(HQ|HV1|HV2)$", "P6b": r"(HP|HF\w*|HR\w*)$", "P4b": r"(SQ|SV1|SV2)$", "P5c": r"Tt[123]$"}
+OWN = {"P5": r"Vt[123]$", "P2": r"(AR|AV1|AV2)$", "P6a": r"(HQ|HV1|HV2)$", "P6b": r"(PH|PX|PF1|PF2|PV|PFQ)$", "P2Bd": r"(DT|DR|DSW|DV_\w+)$", "P4b": r"(SQ|SV1|SV2)$", "P5c": r"Tt[123]$"}
 FORCED = [b for b, x in json.load(open(os.path.join(HERE, "part2_runs.json"), encoding="utf-8"))["bases"].items() if "rforce" in x.get("keys", {})]      # Badajoz 4a trips at the report time
 SUM = {"P2": "AR", "P6a": "HQ", "P4b": "SQ"}
 def params(run):

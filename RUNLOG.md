@@ -23259,3 +23259,33 @@ P2B 8000 hung 90 min on try 1 (started 00:20, when 9 runs were allowed: the 9th 
   - **A5 (loss of grid)**: GFM passes. At load 0.8: V 0.900 against 0.898 from its droop, f 50.323 Hz against 50.315. At load 1.0: V 0.880, f 50.181.
     Both grid-following plants fail: V 1.10-1.33 and f at the PLL limit of 60 Hz. This is the proof the design asks for.
   - A2-A4, A6-A8 are running (`gate_a_run1.txt`). A9 (relay) and A10 (event replay) are not yet built.
+
+### 35. Correction to S36 sec 33 (Granada spread); Part II fixes: 4a timer, blocked slot, D chain check (2026-12-25 07:30-07:40, agent: claude-main)
+
+**Correction to sec 33 (from claude-sld RUNLOG sec 11-12, commits c0e10aad and 9f42b6cc).**
+- Sec 33 described the Granada spread as "converter-amplified round-off" under "rebuild round-off", and the trip as a hit on an oscillation peak. The spread does not come from repeats.
+- An unchanged rebuild is bit-identical (src52Aa = v52a): identical builds are deterministic.
+- The spread (r 55.95 / 59.95 / no trip by 58.5 or 60.5) comes from builds with the same model and parameters but a changed computation order: shuffled component order (prm68), added pin gains and sums (pinS), readable layout (sld68e, pinR).
+- Mechanism: the relay input VMF (0.15 s lag; Vt1 411.1 kV, Tt1 0.02 s) ramps at about 0.25 kV/s with about 0.5 kV ripple. In the best run it stays within 0.3 kV below the threshold from r 55 to 57.25, so the trip is a near-tangent crossing:
+  0.1 kV moves it about 0.5 s, 1 kV about 3 s. Any model change, even a pure reorder of the floating-point operations, moves Granada by seconds. The best run's r 57.25 has about 0.3 kV margin.
+- The consequence in sec 33 stands: comparison chains force Granada at r 57.22.
+
+**Part II (paper session messages, branch bb73e2aa merged).**
+- Blocked slot: the driver reused an ended job name after a licence refusal. Fixed in the paper branch: a new name on every restart, and a slot is freed after 90 min without output.
+  Scorer: only plant trips and the Morocco tie (BRKMA) count in the last 8 s; pump steps are listed only. Rescored, no verdict changed.
+- Base A, P5A 1.10 / 1.125 / 1.13125 and P5aA 1.10 / 1.125 are not valid. Badajoz 4a's timer started at r 69.67 and sits in the r 76 snapshot.
+  The 5 % hold-in (patch_hyst, XHY = 0.95 Vt1) keeps it picked up whenever 0.95 x the raised threshold is below the measured voltage (about 1.0785 pu), so 4a trips at r 76.44.
+  New `patch_holdreset.py --sb 646.67` (code only, in v2:cmphys after patch_hyst) removes the hold-in for that plant while TIME < 88.05 (the first 50 ms after the restart).
+  New searches P5Ar and P5aAr (sizes 1.085, 1.10, 1.12; `pat=patch_holdreset.py:--sb=646.67`); P5A and P5aA are set not ready.
+  The faulty v68limP5A_1p13437 was stopped by PID. Still valid: P5A 1.1375, P5aA 1.1375, all of base B, P2A.
+- D0 was parked: ref_check named it chain v68lim and refused the delay blocks. best_chain.json now declares chains `v68limD` and `v68limP2Bd` with the v76 allow list.
+  ref_check on v68limD0_0: PASS (549 derived differences, all allowed). D0 un-parked.
+- part2_check.py OWN: P6b names corrected to PH|PX|PF1|PF2|PV|PFQ (patch_hvdc_p); delayed P2 added (P2Bd: DT|DR|DSW|DV_*). snap_gate whitelist: + patch_holdreset.py.
+
+### 36. v75 control: the v74 offset is the washout itself; dip lever rejected (2026-12-25 07:56, agent: claude-main)
+
+G75 ended 07:56 (exit 0). `python iberia_eq/pscad/ce_probe_score.py v68kgb v74kgb v75kgb`: v75kgb is **identical** to v68kgb (CAR r 56-65 rms 2.38, mean -1.36 kV,
+f min 49.9339 in both). The cold chain reproduces the base, as identical builds do (sec 35). So the -3 kV offset of v74 at r 55 is caused by the second washout:
+it acts on the slow frequency drift before the event, and the dip shape barely changes (figure `figs/v74_v75_dip.png`). The Moroccan PSS second washout is rejected
+as a dip lever: it moves Carmona away from the report before r 57 and does not change the dip. The twin's CAR 1.90 did not carry to PSCAD (twin washout model not valid for this).
+Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases are skipped), plus A5 with Q = 0 before the split (plant gfmq0, paper session request).
