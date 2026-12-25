@@ -22,14 +22,15 @@ for u in sch.findall("User"):
         x, y = int(u.get("x")), int(u.get("y")); n = lab.get((x - 36, y))
         if n in ("IDREF", "IQREF") and lab.get((x, y + 36)) in ("IDF", "IQF"): J[n] = u
 if sorted(J) != ["IDREF", "IQREF"]: sys.exit(f"inner-loop junctions not found: {sorted(J)}")
-if not [d for d in defs if d.get("name") == "sumilim"]:
+for old_ in [d for d in defs if d.get("name") == "sumilim"]: defs.remove(old_)   # always rebuild the definition (script / TP parameter may be older)
+if True:
     lib = ET.parse(r"C:\Program Files (x86)\PSCAD\5.1.0\master.pslx").getroot(); d = copy.deepcopy([x for x in lib.iter("Definition") if x.get("name") == "sumjct"][0])
     d.set("name", "sumilim"); d.set("id", "1200000910"); d.set("crc", "0"); d.set("group", ""); cat = d.find("form/category")
     for n, desc, ct in (("IT", "Total current limit [pu], 0 = off", "Constant"), ("XO", "The other current reference (signal)", "Variable"), ("TP", "Limit acts from this time [s] (0 = always; P1: Tp1)", "Constant")):
         cat.append(ET.fromstring(f'<parameter type="Real" name="{n}" desc="{desc}" content_type="{ct}" min="-1E+308" max="1E+308" unit="" group="" helpmode="Append"'
                                  + (' intent="Input" dim="1"' if ct == "Variable" else "") + ' animate="false"><value>0.0</value><cond type="Enable">true</cond><help /></parameter>'))
     s = [x for x in d.iter("segment") if x.get("name") == "Fortran"][0]
-    s.text = ("#IF DPath<10\n      $OUT = + $IND - $INF\n      IF ($IT .GT. 0.0) THEN\n        IF (SQRT($IND*$IND + $XO*$XO) .GT. $IT) THEN\n"
+    s.text = ("#IF DPath<10\n      $OUT = + $IND - $INF\n      IF ($IT .GT. 0.0 .AND. TIME .GE. $TP) THEN\n        IF (SQRT($IND*$IND + $XO*$XO) .GT. $IT) THEN\n"
               "          $OUT = $IND*$IT/SQRT($IND*$IND + $XO*$XO) - $INF\n        ENDIF\n      ENDIF\n#ENDIF")
     defs.append(d)
 for n, u in J.items():
