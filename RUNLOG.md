@@ -23490,3 +23490,17 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - `wait_solver.py --max 8 [--hold 60]`: queue gate job (W78 -> B78b -> Q78g3 -> Q78p3, queue.d/jobs_s36v78c.txt, 14:55).
 - `run_v2.py` now counts live solvers (every executable under C:\PSCAD_work, all owners) before the PSCAD launch and waits, up to 60 min,
   while 8 or more run; it logs "8 solvers busy: waiting for a free slot" every 10 min. Applies to every run (campaign and queue).
+
+### 50. v78 quiet GFM run passed; full v78g chain queued (2026-12-25 15:00-15:40, agent: claude-main)
+- B78b (v78 short stage B) ran behind the solver gate; v78b1 identical to v76b1 over 1.05 s (paper session). Quiet GFM run v78qg2 (record
+  v78qg2q): paper session check from the records: t 12-13 all 126 plain channels = v76b1 (max diff 0.0); after release at t 13 no trip, median
+  machine f 49.993 Hz at t 18, plant currents back within 0.01 pu (one plant 0.011), |I| > 1.09 pu for at most 0.06 s, GF_DF flat, bus-voltage
+  swings as in v76kb1 and not growing. PASS; go for v78g. Quiet P1 run v78qp3 running (Q78p3, 15:33).
+- New make_stagec key `res=Sbase:K=V/K=V;...` (per-plant RES values); `quiet_sets.py --fmt res`. Trap: the plant order must come from the build
+  that wrote the record (v76k with v76kb1); the v78 folder now holds the stage-B build, whose order differs from the v78a record.
+- Specs: stagec_s36v78.txt (v78gk / v78pk = v76k line + switches at t 13: GFM GFon 1 / Tgfm 13 / TV 0.004; P1 Qmode 1 / Kqv 2.67 / Itot 1.1 /
+  Tp1 13 / Vset from v76kb1 at 12.1); stagec_s36v78c.txt (v78gkgD / v78pkgD = the D0 line + kiq=660,1045,1692,570,290,320,330:0, dur-c 112).
+  best_chain v78 stage-c control = v68limD0_0.
+- Queue jobs_s36v78g (15:38): W78g (solver gate) -> K78g (B1, make_stagec --base v78 --from b1 --only v78gk) -> G78g (B2, stage_variant
+  --base v78gk --from b2 --name v78gkg, the G76b sets) -> C78g (make_stagec --base v78gkg --only v78gkgD --dur-c 112). v78p prepared as
+  repo/iberia_eq/pscad/jobs_s36v78p.pending, released after the quiet P1 check.
