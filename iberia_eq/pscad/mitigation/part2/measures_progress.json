@@ -1,0 +1,161 @@
+{
+ "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00.",
+ "updated": "25 Dec 2026, 20:45",
+ "now": "Renewable-plant voltage control and grid-forming runs (results expected late tonight); four long runs that check settled behaviour.",
+ "next": "Try every measure that has not been tested yet, once each. Exact limits come last.",
+ "measures": [
+  {
+   "code": "P5",
+   "name": "Higher trip thresholds, all plants",
+   "status": "works",
+   "done": 8,
+   "need": 9,
+   "running": 1,
+   "note": "Needs 1.083 p.u.; 1.125 if Badajoz 4a trips anyway (long check running)"
+  },
+  {
+   "code": "P5a",
+   "name": "Higher threshold, Badajoz 4a only",
+   "status": "works",
+   "done": 1,
+   "need": 1,
+   "running": 0,
+   "note": "Works at 1.12 p.u., but not with the slow control active"
+  },
+  {
+   "code": "P2d",
+   "name": "Reactors switched in after 1–2 s",
+   "status": "works",
+   "done": 2,
+   "need": 4,
+   "running": 0,
+   "note": "4,000 Mvar works up to 100 s"
+  },
+  {
+   "code": "P2",
+   "name": "Reactors that follow the voltage",
+   "status": "unclear",
+   "done": 4,
+   "need": 6,
+   "running": 2,
+   "note": "2,000 Mvar fails; 3,000 and more: late trip, long runs decide"
+  },
+  {
+   "code": "P4b",
+   "name": "STATCOM",
+   "status": "unclear",
+   "done": 3,
+   "need": 4,
+   "running": 1,
+   "note": "1,000 Mvar fails; 2,000 and more: late trip, long run decides"
+  },
+  {
+   "code": "P5c",
+   "name": "Longer trip delay",
+   "status": "fails",
+   "done": 3,
+   "need": 3,
+   "running": 0,
+   "note": "5 s only delays the collapse by 8 s"
+  },
+  {
+   "code": "P6a",
+   "name": "HVDC links absorb reactive power",
+   "status": "fails",
+   "done": 4,
+   "need": 5,
+   "running": 0,
+   "note": "Fails up to 4,000 Mvar; one test with a delay left"
+  },
+  {
+   "code": "P6b",
+   "name": "HVDC links reverse power",
+   "status": "fails",
+   "done": 3,
+   "need": 3,
+   "running": 0,
+   "note": "Fails up to 4,000 MW"
+  },
+  {
+   "code": "P1",
+   "name": "Renewable plants control voltage",
+   "status": "running",
+   "done": 0,
+   "need": 1,
+   "running": 1,
+   "note": ""
+  },
+  {
+   "code": "GFM",
+   "name": "Grid-forming renewable plants",
+   "status": "running",
+   "done": 0,
+   "need": 1,
+   "running": 1,
+   "note": ""
+  },
+  {
+   "code": "P2s",
+   "name": "Reactors in the south only",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": ""
+  },
+  {
+   "code": "P3",
+   "name": "Synchronous units absorb more",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": ""
+  },
+  {
+   "code": "P4",
+   "name": "Synchronous condensers",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": ""
+  },
+  {
+   "code": "P7",
+   "name": "More inertia",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": ""
+  },
+  {
+   "code": "P8",
+   "name": "Small PV rides through",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": ""
+  },
+  {
+   "code": "P10",
+   "name": "Lower starting voltage",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": ""
+  },
+  {
+   "code": "C1",
+   "name": "No load shedding (control case)",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": ""
+  }
+ ]
+}

@@ -14,6 +14,8 @@ Sources per run tag (C:\PSCAD_work\v2_runs\<tag>\run.log, written by run_v2.py):
     shown like a finished run), running (the .out file grows), building/starting;
   - simulated time = first column of the last line of <work>\v2.gf81_x86\v2_01.out, its age flags a stall;
   - speed and ETA from the run.log creation time.
+Prevention measures panel (owner 2026-12-25): big-picture progress from mitigation/part2/measures_progress.json, a hand-written file
+that is updated after a batch of results has been analysed (not from live runs). It replaces the core panel (--cores brings that back).
 Case generation in progress (build_v2.py) shows from <work>\build_v2.log written in the last 10 min.
 """
 import argparse, glob, json, os, re, shutil, time
@@ -21,6 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8765); ap.add_argument("--hours", type=float, default=12)
 ap.add_argument("--done-min", type=float, default=30.0); ap.add_argument("--clear", action="store_true")
+ap.add_argument("--cores", action="store_true", help="also show the CPU core panel (hidden since 2026-12-25, owner)")
 ap.add_argument("--host", default="127.0.0.1")   # e.g. the Tailscale IP to view it from the phone (tailnet only)
 a = ap.parse_args([] if __name__ != "__main__" else None)
 RUNS, WORK = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"), r"C:\PSCAD_work"
@@ -151,16 +154,32 @@ button{font:12px system-ui;border:1px solid var(--bar);background:var(--card);co
  .crow.E{grid-template-columns:repeat(3,1fr)}.core{min-height:64px;font-size:12px}.core .jn{font-size:14px}.core .ld{height:6px}
  .bar{height:16px}.sbar{grid-template-columns:58px 1fr}.sbar>span:last-child{grid-column:1/-1;color:var(--mut);font-size:12px;margin:-2px 0 4px}
  .meta{gap:4px 12px}.tag{font-size:15px}h1{font-size:17px}}.meta{color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}.why{color:var(--bad);font-size:12px;margin-top:4px}
-</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="opt"></div><div class="card" id="cores"><div class="meta">loading…</div></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
+.ms{display:flex;height:14px;gap:2px;margin:8px 0 6px}.ms i{flex:1;border-radius:3px}
+.mg{columns:260px;column-gap:20px;margin-top:4px}.mr{break-inside:avoid}.mc h3{break-after:avoid}.mc h3{font-size:12px;margin:6px 0 2px;display:flex;gap:6px;align-items:center}
+.mc h3 i,.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}.mr{display:grid;grid-template-columns:42px 1fr auto;gap:2px 8px;align-items:center;padding:3px 0;border-top:1px solid var(--bar);font-size:13px}
+.mr code{font:600 12px Consolas,monospace;color:var(--mut)}.mr small{grid-column:2/-1;color:var(--mut);font-size:12px;line-height:1.3}
+.pp{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--mut)}.pp i{width:7px;height:7px;border-radius:50%;border:1px solid var(--mut)}.pp i.d{background:var(--fg);border-color:var(--fg)}.pp i.r{border-color:var(--run);background:var(--run)}
+.pp span{margin-left:4px}.nx{font-size:13px;margin-top:8px}.nx b{color:var(--mut);font-weight:600}
+</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
 const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
+const MS=[['works','Prevents the collapse','var(--ok)'],['unclear','Tested, not settled yet','var(--warn)'],['fails','Does not prevent it','var(--bad)'],['running','First test running','var(--run)'],['todo','Not started','var(--bar)']];
+const esc=(t)=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function meas(M){const e=document.getElementById('meas');if(!M||!M.measures){e.innerHTML='<b>Prevention measures</b> <span class="meta">no progress file</span>';return}
+ const A=M.measures,by=k=>A.filter(m=>m.status==k),tried=A.length-by('running').length-by('todo').length;
+ const pips=m=>{const n=Math.max(m.need,m.done+(m.running||0));return `<span class="pp" title="${m.done} tests done, ${m.running||0} running, ${n} planned">`+Array.from({length:n},(_,i)=>`<i class="${i<m.done?'d':i<m.done+(m.running||0)?'r':''}"></i>`).join('')+`<span>${m.done}/${n}</span></span>`};
+ e.innerHTML=`<div class="top"><b>Prevention measures: ${tried} of ${A.length} tried</b><span class="meta">analysed ${esc(M.updated)}</span></div>`+
+ `<div class="ms">${MS.map(([k,l,c])=>by(k).map(m=>`<i style="background:${c}" title="${esc(m.name)}: ${l}"></i>`).join('')).join('')}</div>`+
+ `<div class="mg">${MS.filter(([k])=>by(k).length).map(([k,l,c])=>`<div class="mc"><h3><i style="background:${c}"></i>${l} (${by(k).length})</h3>${by(k).map(m=>`<div class="mr"><code>${esc(m.code)}</code><span>${esc(m.name)}</span>${pips(m)}${m.note?`<small>${esc(m.note)}</small>`:''}</div>`).join('')}</div>`).join('')}</div>`+
+ `<div class="nx"><b>Now</b> ${esc(M.now)}</div><div class="nx" style="margin-top:2px"><b>Next</b> ${esc(M.next)}</div>`+
+ `<div class="meta" style="margin-top:6px"><span>Dots = tests: filled done, blue running, empty still planned</span></div>`}
 const FIN=['done','failed','stopped'];
 async function post(u){try{await fetch(u,{method:'POST'})}catch(e){}tick()}
 const lvl=(v)=>v>=90?'var(--bad)':v>=75?'var(--warn)':'var(--ok)';
 const sb=(lab,v,txt)=>`<div class="sbar"><span>${lab}</span><div class="bar"><div class="fill" style="width:${v}%;background:${lvl(v)}"></div></div><span>${txt}</span></div>`;
-async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;const O=J.opt||[];document.getElementById('opt').innerHTML='<b>Offline dip optimizers</b>'+(O.length?O.map(o=>`<div class="meta"><span>${o.tag}</span><span>stage ${o.stage}${o.finished?' · finished':''}</span><span>${o.done} runs (${o.failed} failed)</span><span>base J ${o.baseJ==null?'–':o.baseJ.toFixed(2)}</span><span>best J ${o.bestJ==null?'–':o.bestJ.toFixed(2)} · MAD ${o.bestmad} kV · ${o.best}</span><span>updated ${f(o.age)} ago</span></div>`).join(''):'<div class="meta">none</div>');
- const K=J.cores;if(K){const C=K.cores,freeP=C.some(c=>c.fast&&!c.jobs.length),shortP=C.some(c=>c.fast&&c.jobs.some(j=>j.short));
+async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;const O=J.opt||[];document.getElementById('opt').hidden=!O.length;document.getElementById('opt').innerHTML='<b>Offline dip optimizers</b>'+(O.length?O.map(o=>`<div class="meta"><span>${o.tag}</span><span>stage ${o.stage}${o.finished?' · finished':''}</span><span>${o.done} runs (${o.failed} failed)</span><span>base J ${o.baseJ==null?'–':o.baseJ.toFixed(2)}</span><span>best J ${o.bestJ==null?'–':o.bestJ.toFixed(2)} · MAD ${o.bestmad} kV · ${o.best}</span><span>updated ${f(o.age)} ago</span></div>`).join(''):'<div class="meta">none</div>');
+ meas(J.measures);const K=J.cores;document.getElementById('cores').hidden=!K;if(K){const C=K.cores,freeP=C.some(c=>c.fast&&!c.jobs.length),shortP=C.some(c=>c.fast&&c.jobs.some(j=>j.short));
   const box=c=>{const n=c.jobs.length,lr=n==1&&!c.jobs[0].short;const cls=n>1?'bad':(!c.fast&&lr&&(freeP||shortP))?'warn':(c.fast?'P':'E');
    const tip=n>1?'SHARED: '+n+' solvers on one core':cls=='warn'?'long run on efficiency core while a performance core is free or holds a short run':'';
    return `<div class="core ${cls}" title="${tip}"><div class="cl"><span>core ${c.core} · cpu ${2*c.core}/${2*c.core+1}</span><span>${c.load}%</span></div>`+
@@ -257,30 +276,37 @@ SHORT = ("make_stagec", "relay_report_thr", "approach_b_next", "emergent")   # s
 NFAST = 4                                            # Zen 5 = physical cores 0-3 (logical 0-7), Zen 5c = 4-11 (logical 8-23)
 
 
+_PY = {}                                             # (pid, create time) -> command line of the solver's python parent
 def cores():                                         # owner request (S34 sec 121): which physical core runs which solver
     import psutil
     getattr(psutil.process_iter, "cache_clear", lambda: None)()   # S35 sec 15 (see sysstat)
     load = psutil.cpu_percent(interval=0.3, percpu=True); nphys = len(load) // 2
     C = [dict(core=k, fast=k < NFAST, load=round(max(load[2 * k], load[2 * k + 1])), jobs=[]) for k in range(nphys)]
     loose = []
-    for pr in psutil.process_iter(["name", "exe", "create_time"]):
+    for pr in psutil.process_iter(["name"]):                                   # S36: exe / create_time only for solvers (all 850 processes cost ~4.5 s)
         if (pr.info["name"] or "").lower() != "v2.exe": continue
         try:
-            aff = pr.cpu_affinity(); exe = pr.info["exe"] or ""
-            py = next((" ".join(q.cmdline()) for q in pr.parents() if (q.name() or "").lower().startswith("python")), "")
+            aff = pr.cpu_affinity(); exe = pr.exe() or ""; ct = pr.create_time()
+            kp = (pr.pid, ct)                              # S36: the parent walk costs ~0.5 s per solver; cache it per process
+            if kp not in _PY: _PY[kp] = next((" ".join(q.cmdline()) for q in pr.parents() if (q.name() or "").lower().startswith("python")), "")
+            py = _PY[kp]
         except Exception: continue
         short = any(k in py for k in SHORT) and "--from b1" not in py and "--from a" not in py
         t = last_t(os.path.join(os.path.dirname(exe), "v2_01.out"))
         j = dict(name=os.path.basename(os.path.dirname(os.path.dirname(exe))), pid=pr.pid, short=short,
-                 r=None if t is None else round(t - 12, 1), age=round(time.time() - pr.info["create_time"]))
+                 r=None if t is None else round(t - 12, 1), age=round(time.time() - ct))
         if len(aff) == 1: C[aff[0] // 2]["jobs"].append(j)
         else: j["aff"] = len(aff); loose.append(j)
     return dict(cores=C, loose=loose)
 
 
+def measures():                                      # owner 2026-12-25: progress of the prevention measures (hand-written file)
+    try: return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mitigation", "part2", "measures_progress.json"), encoding="utf-8"))
+    except Exception: return None
+
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), cores=cores())).encode() if self.path.startswith("/api") else PAGE.encode()
+        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), measures=measures(), cores=cores() if a.cores else None)).encode() if self.path.startswith("/api") else PAGE.encode()
         self.send_response(200); self.send_header("Content-Type", "application/json" if self.path.startswith("/api") else "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
     def do_POST(self):                                # Clear finished / hide one run (owner request): only edits HIDDEN
