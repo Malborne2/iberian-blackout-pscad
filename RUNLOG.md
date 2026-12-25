@@ -23315,3 +23315,36 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   Against v76/v2.pscx: 9 SyncUnit Kiq values differ; they are fitted after the cold stage, so a generate-only case has the start values.
 - Gate B step 1: `build_bench.py --nplants 2` puts two identical plants on one PCC; grid and load are sized on the total rating; each plant has its own trip label. 14 live nodes, builds.
 - Open before any network B1 run: stage B needs a passing twin benchmark for a new chain, and the twin has no GFM model. Needs an owner exemption or a twin GFM model (GFM_DESIGN sec 6.2).
+
+### 38. Gate A fixes after review; NREL N2 instability traced; plant short-circuit ratios (2026-12-25 09:15-10:00, agent: claude-main)
+
+**NREL Dev4.**
+- The bench left the case's DC rail floating (no DC port on Dev4): singular matrix at node 2. The rail is now removed for NREL. Dev4 settles in about 3 s after its 1 s release, so its events are at 4.0 s (scoring shifts its time axis to 2.0 s).
+- N2 as specified oscillates at about 8 Hz (about 0.48 pu in V) before any event. One item at a time from N1 (A1, P and Q at the PCC breaker, 4.0-4.95 s):
+  - Rp 0.02, Rq 0.20, P limits 0.9 / 0, f limits +-6 Hz: each steady (P std 0.000; the plant absorbs 0.416-0.417).
+  - Wc_s_meas 10 rad/s: P std 0.907. This is the only destabilising item.
+  The v_ref 1.0 N2 runs are kept as *_n2v1.
+- Q at the PCC breaker (new channels BPCC / BQCC, the same point for every plant type) is already -0.417 at v_ref 1.0. The -0.27 was Dev4's Vo point behind its Lc, so no v_ref trim.
+- **Plan change after seeing the N1 / N2 results** (paper session, NREL_COMPARISON.md note): first check N1 at P 0.5 / Q 0 and with the current limit out of the way, because N1 also swings after A3 / A4 / A7 / A8 at P 0.9. Then choose the N2 filter by stability in A1 only (Wc 20 / 40 / 80 at the chosen load), and run RES_GFM with TW = 1/Wc (gfmw, bench only). The pass rules are unchanged.
+  Runs after the gate A leftovers and gate B.
+
+**Gate A fixes from the paper session's review of the raw records.**
+- A10 was invalid on every plant: master:fileread outputs the time column first, so EV followed time (up to 13.8 pu). The irregular first table row also put the reader 2.0 s ahead.
+  Now RP(2) = V ratio and RP(3) = phase (nch 3), and the table has regular 5 ms rows from t 0. The A10 cases were deleted and are re-running.
+- A9 post-trip current limit 0.12 pu (filter capacitor current, the same on all plants). A2 settling on 20 ms means.
+- Bench runs failed at random when two PSCAD instances launched at once (licence race). bench_run now takes launch and licence under a lock file.
+- P1 plant at the matched gain: the A2 +-5 % GFM slope is dQ/dV -2.94 and dIq/dV -2.67 (paper session's reading). The Qmode-1 gain acts on IQREF, so Kqv = 2.67.
+  The bench src has the Kqv parameter (net_gfm --mode kqv, default 2.0); gfl1 uses Kqv 2.67 with Vset = 1.0029 + Kpf x 0.9 / 2.67. v77p regenerated with `--p1 2.67:v76kb1@12.1`; net_case_diff v77g vs v77p: only plant control parameters differ.
+
+**Plant short-circuit ratios in v76.**
+- Method: `SC_ALL=1 python iberia_eq/pp_v2.py --quick --kres 0` (new switch, off by default; IEC 60909 max, inverters excluded), then `mitigation/gfm/plant_scr.py C:\PSCAD_work\claude-main\v76\v2.pscx sc_all.txt`, which traces each plant's AC port to its bus. Where [FR] Table 4-26 is lower than the model, the table value is used.
+- SCR on the plant's own rating: SCE aggregate (3988.9 MVA) **2.7**; PT-S aggregate (2978.9) 3.1; all others 4.3 or above.
+- GRA-TS, BAD-TS2 and BAD-TS3 are PSCAD-only nodes, not in pp_v2.
+- Caveat: pp_v2's levels differ from Table 4-26 by -27 % (BAD) to +122 % (NW).
+- Reported to the paper session for a decision on the 2 ms voltage filter before the network case.
+
+**Part II.**
+- D0 was parked again at 09:18 by its stale 07:31 build log. The log was moved to build_v68limD0_0.log.0731 and the state reset.
+- P5Ar 1.085: part2_check pass (4 thresholds changed, first difference from A0 at r 76.46), collapse at r 95.1. The 4a hold-in fix is accepted.
+- P5aAr 1.12 failed at 09:20 with "run ended early", classed as "licence" (the run log holds only the Educational-licence notice): a false positive, retried after the pause.
+- The readable-SLD session's probes build only, with no solver runs. On the owner's slot split it has one solver (CPU 12) for its rail/g2 1 s identity probe.
