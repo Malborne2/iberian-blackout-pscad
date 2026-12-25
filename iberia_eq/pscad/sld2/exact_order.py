@@ -129,6 +129,9 @@ def main():
         n = byname.get(nm)
         if n is None: raise SystemExit(f"node {nm} not found in the readable case")
         if n in numbered: continue
+        if os.environ.get("EXO_LABEL") and n not in bus and not spots(n):   # sec 13 probe: a node label of the net numbers it
+            lab = [x for x in ri if x[0] == "u" and x[1]["defn"] == "master:nodelabel" and n in x[2] and x[1]["id"] not in used]
+            if lab: emit(lab[0]); numbered.add(n); stubs.append(f"{nm} by node label {lab[0][1]['id']}"); continue
         if n not in bus and spots(n): bus[n] = stub(nm, n); stubs.append(nm)
         if n in bus: emit(bus[n]); numbered.add(n); continue
         # no busbar and no place for one (single-phase DC rail; a busbar stub does not number a single-phase node): a component

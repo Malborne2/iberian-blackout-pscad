@@ -22757,3 +22757,28 @@ python sld2/granada_check.py --runs best=<v68kb1>,<v68gw4b>,<claude-main/v68k>,<
 - Open: why pinR's slow ramp sits ~1 kV lower than the best run although its frozen values are pinned (chaotic drift of the slow
   level vs a structural difference of the readable case) is not settled.
 Signed: claude-sld.
+
+### 13. Steps 1-2 (build-only): which hidden orders PSCAD takes from the page, and which from positions (2026-12-25 09:30, agent: claude-sld)
+Goal (owner via simulation session): a readable SLD case whose build is bit-identical to the source, so its emergent run equals the
+best run with no forcing and no setting change. Probes are builds only (build_probe.py: load, build, quit; no EMTDC). Folder
+C:\PSCAD_work\claude-sld\rail. Reference: pinned source stage A saved after a build (pin/zsP_a).
+- Readable case today: branch order already identical (sec 7); node numbering differs only by RAILP/RAILN (source nodes 11-12,
+  readable last), which shifts 102 node numbers by 2. Probes p2 (put the Granada RES plant before its busbar, exact_order
+  EXO_COMPFIRST) and p1 (a RAILP/RAILN node label early, EXO_LABEL): no effect; component terminals and node labels do not
+  number nodes early in the readable case (the source has no busbars: all its nodes come from labels and terminals).
+- Geometry probe g1 (geom_probe.py): the source with all 997 geometric clusters moved (XML order, ids, parameters and all
+  name-based connections unchanged): node numbering IDENTICAL and branch list identical (network multiset OK), so node
+  numbering follows item order, not position. Differences: the PI-section list of Main.dta (41 line models) and Main.f.
+- g2 = g1 with Main in manual sequence using the source's saved z numbers: all 1486 control blocks in the source's order.
+  Left: (a) the PI-section list order in Main.dta and (b) the code order of the 119 electrical blocks that all carry z = 1
+  (42 varrlc, 41 pi_section, 8 transformer, 28 voltage-measuring node labels). PSCAD sorts these by position with an internal
+  rule (close to top-to-bottom bands, not reproduced by simple keys: best 64/82 with (y//1044, x//1044)).
+- g3 (zseq_probe.py): explicit sequence numbers for those electrical blocks -> 41 build errors (constant signals used before
+  they are generated): PSCAD does not let z order electrical components.
+- Open, decisive: does (a)+(b) change the arithmetic? g2 differs from the source build only there. A 1 s probe of g2 against
+  the source run (spd_srcA1) answers it: bit-identical -> the readable case can be made standalone-identical (node order by
+  item order + manual sequence, both stored in the .pscx); not identical -> the readable layout must keep the source's
+  top-to-bottom order of the 41 lines and 42 varrlc, or the exact match is not reachable. Needs one solver slot (~1 h).
+- The order lives in the saved .pscx: a case built this way works in PSCAD alone, no scripts; editing Main by hand may change it.
+Scripts: sld2/net_items.py, geom_probe.py, zseq_probe.py; probes EXO_LABEL / EXO_COMPFIRST in exact_order.py; numbering_rules.py
+extended with sorted rules. Signed: claude-sld.

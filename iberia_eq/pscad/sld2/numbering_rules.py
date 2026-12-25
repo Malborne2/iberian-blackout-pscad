@@ -1,7 +1,7 @@
 r"""Which item order gives EMTDC's node numbering? (claude-sld, S36-sld sec 7). For each case + build: the first-touch order of
 the nets under several candidate rules, against the build's real numbering (node_order.py).
 usage: python numbering_rules.py <case.pscx> <build dir> [<case.pscx> <build dir> ...]"""
-import sys, os, subprocess
+import sys, os, subprocess, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pscx as X, exact_order as E
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +27,14 @@ for f, b in zip(args[::2], args[1::2]):
              "comps then buses": [x for x in si if iscomp(x)] + [x for x in si if isbus(x)],
              "buses then comps": [x for x in si if isbus(x)] + [x for x in si if iscomp(x)],
              "buses then labels": [x for x in si if isbus(x)] + [x for x in si if islab(x)]}
+    zz = lambda x: int(x[1].get("z") or re.search(r' z="(-?\d+)"', x[1]["raw"]).group(1))     # sec 13: sorted rules
+    for key, f2 in (("z", zz), ("id", lambda x: int(x[1]["id"])),
+                    ("y,x", lambda x: (x[1].get("y", 0), x[1].get("x", 0))), ("x,y", lambda x: (x[1].get("x", 0), x[1].get("y", 0)))):
+        rules[f"comps by {key}"] = sorted([x for x in si if iscomp(x)], key=f2)
+        rules[f"comps+labels by {key}"] = sorted([x for x in si if iscomp(x) or islab(x)], key=f2)
+    ismod = lambda x: iscomp(x) and not x[1]["defn"].startswith("master:")
+    rules["modules (XML) then comps"] = [x for x in si if ismod(x)] + [x for x in si if iscomp(x) and not ismod(x)]
+    rules["modules by z then comps"] = sorted([x for x in si if ismod(x)], key=zz) + [x for x in si if iscomp(x) and not ismod(x)]
     print("==", f, "| numbering", want[:10])
     for r, sub in rules.items():
         g = [x for x in ft(sub) if x in want]; w2 = [x for x in want if x in g]
