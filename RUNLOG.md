@@ -23167,3 +23167,32 @@ already checked and logged. C: 21 -> 56.8 GB free. All deleted results are in RU
 - New patch_statcom.py (P4b, added case): built from patch_auto_shunt with own parameters SQ / SV1 / SV2 (combinable with P2), current-limited
   law Q = s x SQ x VF (1/L += s w0 SQ / (VF 400^2)), same per-bus dormant thresholds (pre-r 76 max + 2 kV, width 4 kV), all zones pro rata.
   snap_gate list, v68lim allow, part2_runs P4bB ready. Delivered Mvar: auto_shunt_mvar.py law with VF instead of VF^2 (to add).
+
+### 33. One cold chain for the delayed Part II measures (2026-12-25 00:20-00:45, agent: claude-main)
+Paper session's proposal (owner asked whether the order minimises PSCAD time), agreed: delays need storage, so build it once, off, and take
+one r 76 snapshot for every delay and size.
+- Merged f869f9c7 (driver: stops runs another size already answers; skipped-size bug; r 0 cases start at the largest size): 7a3386b6,
+  part2_test PASS, driver restarted (STOP / merge / restart); slots 6 / 8 and my ready flags kept.
+- New patch_delay_shunt.py (cold build, build_rt --delayshunt, BASELINE opt-in; 00:50 revision: the timer resets below the level until it latches, so DT is a continuous time above the level, paper session; A76 restarted as A76b): per zone meter (15: WAN SE GRA BAD CAC SCE MAD CYL NW N ARA
+  CAT VAL PT_N PT_S) DA = (VF > DV_zone), DI = integral of DA (latched time above), DS = (DI > DT); consts DV_zone 9.0 pu and DT 1e6 s (off),
+  Main controls only (grid 150,360), no node. New patch_delay_apply.py (stage C, values + code): DT := delay, DV_zone := the chain's own pre-r 76
+  40 ms max + 2 kV, varrlc0 DR (rating) / DSW (= DS_zone): a fully switched, latched reactor once the zone has spent the delay above its threshold;
+  all 17 load buses pro rata (P2Bd1 / P2Bd2) or --bus CATm (P6aBd1). Checked: the three patches + patch_auto_shunt combine on a case copy.
+- Chain v76 (jobs_s36v76: A76 = A52 options + --delayshunt, B76 short B, K76 B1 v68k set-up, G76 B2 Granada forced as G68) started 00:23.
+  Its delayed-measure stage C runs are to be judged against its own size-0 runs (rebuild drift, sec 28), added when the snapshot exists.
+- The disk clean-up (sec 30) removed the v38gk3e build that bench_twin replays (best_twin v38gk3ec): restored from data/pscad_work/v38gk3e
+  (its record falls back to data/records/v38gk3ec.npz). bench_twin v76 running (gate before B76).
+- **sec 33 cont., dip twin (refit_w2b, kfit.M 1.0):** second washout Tw2 3 / 5 / 7 s, 5 s + PSSK 40, 5 s + first washout 5 s: CAR r56-65 1.99 / 1.90 /
+  1.92 / 2.12 / 1.94 kV (base 2.38), Carmona r65-70 mean +1.59 / +1.45 / +1.29 / +1.35 / +1.69 kV (base +0.17), f rms r65-70 5.2 / 6.9 / 8.3 / 5.4 /
+  5.0 mHz (base 14.8). Tw2 5 s (chain v74) is near the best. Every variant lifts Carmona ~1.3-1.7 kV above Fig 1-8 after r 65: the base level
+  there is held down by the Moroccan PSS's ramp response (a compensating error). No new dip PSCAD run until v74 (G74, ~05:00) checks the twin.
+- **sec 33 cont., reproducibility (claude-sld RUNLOG sec 9, 2301f5cd on agent/claude-sld/sld):** with the 13 pilot references and 6 per-unit holds pinned to
+  v52a, the pinned source rebuild trips Granada at r 55.95 (stopped), the pinned readable case at r 59.95 (cascade same order and shape, ~3.1 s late, mean
+  error 2.83 s); unpinned rebuilds: no trip by r 58.5 / 60.5. The slow voltages match within ~0.6 kV, but the Granada TS voltage oscillation drifts
+  2-3 kV in phase (converter-amplified round-off) and Granada trips on one of its peaks. **The best run's Granada time r 57.25 is one sample of a
+  spread of roughly -1.3 to +2.7 s under rebuild round-off.** Consequences: emergent Granada is not reproducible across builds; chains that need
+  comparability force Granada at r 57.22 (Part II r 0 / delayed chains, dip probes). The readable SLD case is a viewing copy, not a results model.
+  No round-off rebuild series tonight (slots: 6 Part II + 2 dip, owner).
+- **sec 33 cont. (01:10):** SLD stopped (no runs), so the second dip slot holds the control chain v75 again (jobs_s36v75b: A75 / B75 / K75 / G75; same
+  build as v74 without the second washout) to separate the washout effect from rebuild drift in G74. Campaign slots 6 -> 5 while chain v76 runs
+  (the driver does not count v76, queued outside it): 5 campaign + v76 + v74 + v75 = 8 solvers. Back to 6 when v76 ends.
