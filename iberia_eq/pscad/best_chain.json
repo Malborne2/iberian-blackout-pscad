@@ -3029,7 +3029,8 @@
     "control": {
      "b_rt": "v76",
      "b1": "v76k",
-     "b2": "v76kg"
+     "b2": "v76kg",
+     "q": "v76"
     },
     "control_a": "v76a",
     "levers": [
@@ -3063,9 +3064,11 @@
      "removed:sumjct",
      "new:hlimqt",
      "removed:hardlimit",
-     "gain.G"
+     "gain.G",
+     "SyncUnit.Kiq"
     ]
-   }
+   },
+   "_note_q": "S36 sec 47: stage q = quiet 6 s from the stage-A snapshot (control build v76); SyncUnit.Kiq lever for the owner's Q-hold freeze at stage C"
   }
  },
  "_doc_c_forced": "stage-C approach-B forced variants (name ends k3f, relays forced at report times) are diffed against the best chain's forced build",

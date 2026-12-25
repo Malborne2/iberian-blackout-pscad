@@ -6,6 +6,7 @@ usage: python iberia_eq\pscad\stage_variant.py --base v14 --from c --name v14c_x
   --from b1 : restart at r 0  (base <base>a.snp,  t 12) -> stage B1 to 67.05 s (snapshot 67.0)   [r 0-55: Q-hold, drivers]
   --from b2 : restart at r 55 (base <base>b1.snp, t 67) -> stage B2 to 88.05 s (snapshot 88.0)   [r 55-76: Granada, rise to 4a]
   --from c  : restart at r 76 (base <base>b.snp,  t 88) -> stage C  to 96.5 s                    [r 76-84.5: cascade, collapse]
+  --from q  : restart at r 0  (base <base>a.snp,  t 12) -> to 18.05 s, no snapshot                 [S36 sec 47: quiet lever check]
   --from c1 : restart at r 76 (base <base>b.snp,  t 88) -> to 92.05 s (snapshot 92.0 = r 80)      [S31 sec 112: short tests]
   --from c2 : restart at r 80 (<snapbase>c1.snp,  t 92) -> to 94.5 s (r 82.5)                     [slip / separation window]
               --snapbase = the variant whose c1 snapshot is used (default --base); its values must be repeated in --set
@@ -19,7 +20,7 @@ Log: iberia_eq\pscad\build_<name>.log.
 """
 import argparse, os, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--from", dest="frm", choices=("b1", "b2", "c", "c1", "c2"), required=True)
+ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--from", dest="frm", choices=("b1", "b2", "c", "c1", "c2", "q"), required=True)
 ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True); ap.add_argument("--set", action="append", default=[])
 ap.add_argument("--through", action="store_true"); ap.add_argument("--snapbase", help="sec 112: variant whose c1 snapshot --from c2 uses")
 ap.add_argument("--allow-extra", default="", help="sec 142: extra verify_case --allow entries (components a PATCH set changes)")
@@ -42,6 +43,7 @@ def run(tag, args):
         if "stage 'launch'" not in txt: break
     log(f"{tag} failed (see {out}): {A.name} stopped"); sys.exit(1)
 SNAP = {"b1": (f"{A.base}a", "67.05", "67.0", f"{A.name}b1"), "b2": (f"{A.base}b1", "88.05", "88.0", f"{A.name}b"), "c": (f"{A.base}b", A.dur_c, None, f"{A.name}c"),
+        "q": (f"{A.base}a", "18.05", None, f"{A.name}q"),                    # S36 sec 47: quiet 6 s from r 0 (lever check of a measure build)
         "c1": (f"{A.base}b", "92.05", "92.0", f"{A.name}c1"), "c2": (f"{A.snapbase or A.base}c1", "94.5", None, f"{A.name}c2")}
 src = os.path.join(RUNS, SNAP[A.frm][0], f"{SNAP[A.frm][0]}.snp")
 if not os.path.exists(src): sys.exit(f"no snapshot {src}")
