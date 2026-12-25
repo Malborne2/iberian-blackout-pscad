@@ -913,3 +913,13 @@ Label for the parameter table: "Q-hold gain and droop: fitted (r 0-76, Fig 1-8),
 The P.O. 7.4 function of p. 90, with the unit capability as the limit, is the target for Part II measure P3.
 
 **Part II assumption (owner, 2026-12-25 ~14:04): the G1-G7 Q-hold is frozen from r 76 (Kiq = 0 on P0 660, 1045, 1692, 570, 290, 320, 330) in every Part II stage C; AVR and PSS stay active.** An assumption, not a report value. Reasons: (1) the real event gives no data after r 76 for a system that survives; (2) with the loop active, Almaraz absorption falls from 322 to 131 Mvar by r 129 (P5ArL 1.12, RUNLOG S36 sec 44) although P.O. 7.4 ([FR] p. 90) asks for at least ~300 Mvar above 420 kV; (3) [FR] p. 212 describes one unit moving towards its reference over several minutes, not a fast return. Results with the loop active are kept as the sensitivity. Best run and Part I chain unchanged.
+
+## 27. Part II measures P4 and P8B (2026-12-26, agent: claude-main, specification by claude-paper; RUNLOG S36 sec 76-77)
+**P4, synchronous condensers.** [FR] sec. 4.4.3.2.1, p. 310: eight 250 MVA synchronous condensers with step-up transformer, from the Spanish network
+plan modification (MAP 2021-2026), typical library parameters, distributed across the network; the report's study finds no cascade with them.
+Model (patch_condensers.py): eight SyncUnit copies of G1 (reactances include the step-up transformer), 250 MVA each, on SCE, BAD, SE, VAL (nearest
+zones to the planned projects) and GRA, CAC, MAD, CAT. **Assumptions (not from the report):** the last four buses; H 6 s; AVR KA 80, TA 0.02 s,
+ExTB = ExTC = 1 (ExTB 10 if the quiet stage shows a new oscillation); UEL -0.45 pu gain 2 as the G units; no governor, no PSS, Kiq 0; P0 0.1-0.8 MW
+as unit labels (source-mode set point only, Pmec 0).
+**P8B, small PV rides through.** [FR] p. 289 (about 77 MW of rooftop / small PV lost in the voltage rise) and p. 460. Model (patch_pvm.py): the 13
+PVm gains of the rooftop-PV latch set to (1 - share) x 0.00939374; share 1.0 = no small PV lost.

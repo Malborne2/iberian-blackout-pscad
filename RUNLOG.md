@@ -23828,3 +23828,18 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   v76p3, lever gain.G); prediction mitigation/predictions/v76p8.md (collapsed, split at or after r 81.88). make_stagec --dry: 64 sets, no refusal.
   measure_gate --state v76p8 v76a: STATE PASS. Queue jobs_s36v76p8: Wp8 -> Kp8 (B1 from v76a) -> Gp8 (B2, G76b sets) -> Cp8 (C, t 112).
 - Checks after B1: identical to v76kb1 at r 0, PVF_MAD / PVF_CAT stay 1.000.
+
+### 77. P4 cold chain v76p4 queued; P8B B1 running (2026-12-26 03:00, agent: claude-main)
+- Kp8 (P8B B1 from v76a) started 02:56 on cpu 12.
+- P4 spec (paper session): eight SyncUnits, 250 MVA, SCE / BAD / SE / VAL ([FR] p. 310) + GRA / CAC / MAD / CAT (assumption); H 6, Q0 0, V0 = bus
+  pre-event voltage, Kgov 0, PSSK 0, Kiq 0, G-unit reactances, KA 80, TA 0.02, ExTB = ExTC = 1, UEL 0.45 pu. SOURCES sec 27 written, assumptions marked.
+- patch_condensers.py (new): copies G1 eight times, each with a node label B_<bus> on its T port (x + 54), at (3600 + 360 k, 10800) where no element or
+  wire lies; V0 / Ph0 from catsplit_lf_ls25.json (the load flow whose angles 17 of the 19 units of the source case carry; checked on G2 / CAT-S).
+  P0 0.1 ... 0.8 MW as unit labels: P0 0 would also hit the CE equivalent CEE in P0-keyed options; Pmec 0, so 0.1 MW is the source-mode set point only.
+- Source case v6j12csk2V52P4 = v6j12csk2V52 + patch_condensers. verify_case --ref v6j12csk2V52: 16 components differ (8 new SyncUnit, 8 new nodelabel),
+  PASS. Node / page check = the A4 build itself (it stops at once above 200 nodes or 64 pages; expected 192 nodes, 57 pages, since the SyncUnit module
+  holds no node-making element).
+- Queue jobs_s36v76p4: Wp4 -> A4 (build_rt as A76, --src ...P4) -> B4 (as B76, --verify-ref v76/v2.pscx --verify-allow new:SyncUnit,new:nodelabel)
+  -> K4 (B1, v76k line as stagec_s36p4.txt) -> G4 (B2, G76b sets) -> C4 (D0K line, t 112). Chain v76p4 in best_chain.json; prediction v76p4.md
+  (prevented or few trips, [FR] p. 310).
+- Checks before K4: each condenser |Q| < 25 Mvar and bus voltages within 0.5 kV of v76a at r -1..0; measure_gate --state v76p4 v76a after A4.
