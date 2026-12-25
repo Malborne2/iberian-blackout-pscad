@@ -114,6 +114,55 @@
    "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
   },
   {
+   "id": "P2Bw",
+   "what": "automatic reactors, all zones, control band max(4, size/1000) kV (gain <= 1,000 Mvar/kV)",
+   "unit": "Mvar",
+   "base": "B",
+   "sizes": [
+    8000
+   ],
+   "tol": 250,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s},--width=8"
+   },
+   "note": "paper session 2026-12-25: counts only if the 8-35 Hz amplitude at Carmona stays below 5 kV before the split"
+  },
+  {
+   "id": "P2AL",
+   "what": "automatic reactors, all zones, LONG run to r 130",
+   "unit": "Mvar",
+   "base": "A",
+   "sizes": [
+    3750
+   ],
+   "tol": 100,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   },
+   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31)",
+   "t_end": 142
+  },
+  {
+   "id": "P5BL",
+   "what": "all overvoltage thresholds at least this value, LONG run to r 130",
+   "unit": "pu",
+   "base": "B",
+   "sizes": [
+    1.1275
+   ],
+   "tol": 0.0025,
+   "max": 1.15,
+   "ready": true,
+   "keys": {
+    "vmin": "{s}"
+   },
+   "t_end": 142
+  },
+  {
    "id": "A0K",
    "what": "SENSITIVITY: no measure, base A, G1-G7 Q-hold frozen from r 76",
    "base": "A",
@@ -157,22 +206,6 @@
    "note": "paper session 2026-12-25: effect of the G1-G7 Q-hold after r 76 (Kiq 0 from r 76 on P0 660,1045,1692,570,290,320,330); not a limit"
   },
   {
-   "id": "P2Bw",
-   "what": "automatic reactors, all zones, control band max(4, size/1000) kV (gain <= 1,000 Mvar/kV)",
-   "unit": "Mvar",
-   "base": "B",
-   "sizes": [
-    8000
-   ],
-   "tol": 250,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s},--width=8"
-   },
-   "note": "paper session 2026-12-25: counts only if the 8-35 Hz amplitude at Carmona stays below 5 kV before the split"
-  },
-  {
    "id": "P2Bw6",
    "what": "automatic reactors, all zones, band 6 kV (only if P2Bw 8000 prevents)",
    "unit": "Mvar",
@@ -187,39 +220,6 @@
     "pat": "patch_auto_shunt.py:--mvar={s},--width=6"
    },
    "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 8000: NOT VALID, control oscillation (19 Hz at Carmona, 13.6 kV by r 79.6; reactors in all zones hunt at 2,000 Mvar/kV); limit: none up to 4000 (unsettled at 4000); repeated as P2Bw"
-  },
-  {
-   "id": "P2AL",
-   "what": "automatic reactors, all zones, LONG run to r 130",
-   "unit": "Mvar",
-   "base": "A",
-   "sizes": [
-    3750
-   ],
-   "tol": 100,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s}"
-   },
-   "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31)",
-   "t_end": 142
-  },
-  {
-   "id": "P5BL",
-   "what": "all overvoltage thresholds at least this value, LONG run to r 130",
-   "unit": "pu",
-   "base": "B",
-   "sizes": [
-    1.1275
-   ],
-   "tol": 0.0025,
-   "max": 1.15,
-   "ready": true,
-   "keys": {
-    "vmin": "{s}"
-   },
-   "t_end": 142
   },
   {
    "id": "A0",
