@@ -22727,3 +22727,14 @@ Decision (simulation session, under the owner's slot split 6 Part II + 2 dip wor
 - The best run's Granada r 57.25 is one sample of a spread of about -1.3..+2.7 s. If the owner wants the spread measured, 3
   round-off-only source rebuilds can run when PSCAD slots free up.
 Signed: claude-sld.
+
+### 11. Correction to sec 9/10: the Granada spread is from edited builds, not from repeats (2026-12-25, agent: claude-sld)
+Sec 9 and 10 call the runs "rebuilds that differ only in round-off". More exactly:
+- A repeat of the same build is deterministic: my rebuild of the unchanged source v52A (src52Aa) is bit-identical to v52a (126/126
+  channels, 0-12.05 s). No repeat of the best chain past stage A was run.
+- The spread comes from builds with the same model and parameters but a changed computation order: the shuffled control prm68
+  (component order permuted, no Granada trip by r 58.49), the pinned source pinS (pin gains and sums added, r 55.95), and the readable case
+  (different order; unpinned no trip by r 60.5, pinned r 59.95).
+- So the finding is: same inputs give the same result, but any edit that changes the floating-point order (even a pure reorder) moves
+  Granada by seconds. The best run's r 57.25 depends on round-off at that level.
+Signed: claude-sld.
