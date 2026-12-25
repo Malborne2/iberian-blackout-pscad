@@ -10,7 +10,7 @@ SCR 2.7 must pass; 2.2 is information."""
 import argparse, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(os.path.dirname(HERE))); from legacy_out import load
-ap = argparse.ArgumentParser(); ap.add_argument("--scr", default="2.7,2.2"); A = ap.parse_args(); ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1 = 2.0
+ap = argparse.ArgumentParser(); ap.add_argument("--scr", default="2.7,2.2"); ap.add_argument("--relays", default="", help="stage-C case pscx,B2 run: list the network relays whose margin lies between the gfl0 and gfm VMF rise (fact for rule d)"); A = ap.parse_args(); ROOT = r"C:\PSCAD_work\claude-main\gfm"; T1 = 2.0
 def V(t_, p):
     t, c = load(os.path.join(ROOT, f"{t_}_{p}", "gfmb.gf81_x86"), "gfmb"); pre = [k for k in c if k.endswith(":VD")][0].split(":")[0]
     return t, np.hypot(c[pre + ":VD"], c[pre + ":VQ"])
@@ -32,4 +32,26 @@ for s in A.scr.split(","):
         must = s == "2.7"; bad += must and not all(ok.values())
         print(f"{tst:9s} {'MUST' if must else 'info'} {'PASS' if all(ok.values()) else 'FAIL'}  " + "  ".join(f"{p}: hf {x['hf']:.4f} (pre {x['hf0']:.4f}) lf {x['lf']:.4f} VMFmax {x['vmf']:.4f}" for p, x in R.items() if x)
               + "  | " + " ".join(f"{k}:{'ok' if v_ else 'FAIL'}" for k, v_ in ok.items()))
+if A.relays:                                                                     # fact for rule d (no change of the rule): margin Vt - VDF(r 74-75.8) per relay stage vs the bench rises
+    import re, xml.etree.ElementTree as ET
+    pscx, b2 = A.relays.split(","); W = os.environ.get("PSCAD_WORK", r"C:\PSCAD_work\claude-main"); R = os.environ.get("PSCAD_RUNS", os.path.join(W, "v2_runs"))
+    t, v = V("A6s2.7p", "gfl0"); f0 = vmf(t, v); pre0 = float(f0[(t > T1 - 0.3) & (t < T1)].mean()); d0 = float(f0[t > T1].max()) - pre0
+    t, v = V("A6s2.7p", "gfm"); f1 = vmf(t, v); pre1 = float(f1[(t > T1 - 0.3) & (t < T1)].mean()); d1 = float(f1[t > T1].max()) - pre1
+    bf = os.path.join(W, re.sub(r"b$", "", b2), "v2.gf81_x86"); order = []
+    for x in re.findall(r'Path="Main.0..(RES_Plant.\d+.):', open(os.path.join(bf, "v2.map"), encoding="latin-1").read()):
+        if x not in order: order.append(x)
+    fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read()); tb, cb = load(os.path.join(R, b2), "v2"); m = (tb - 12 > 74) & (tb - 12 < 75.8)
+    vdf = {f"{float([q.strip() for q in a.split(',')][3]):g}": float(cb[i + ":VDF"][m].mean()) for i, a in zip(order, re.findall(r"CALL RES_PlantDyn.(.*?).\s*\n", fs, flags=re.S))}
+    pv = lambda u: {q.get("name"): q.get("value") for q in u.iter("param")}; hit = []
+    print(f"\nrule d fact: bench VMF rise after the 10 deg jump at SCR 2.7: gfl0 {d0:.4f} pu, gfm {d1:.4f} pu (pre-event {pre0:.4f} / {pre1:.4f})")
+    for u in ET.parse(pscx).getroot().iter("User"):
+        if u.get("defn") == "v2:RES_Plant":
+            q = pv(u); sb = f"{float(q['Sbase']):g}"; x0 = vdf.get(sb)
+            for st in ("1", "2", "3"):
+                vt = float(q.get("Vt" + st, "9")); sh = float(q.get("Share" + st, "1" if st == "1" else "0"))
+                if vt >= 1.4 or (st != "1" and sh <= 0) or x0 is None: continue
+                mg = vt - x0; tag = "BETWEEN" if d0 < mg <= d1 else ("below gfl0 rise" if mg <= d0 else "")
+                if tag: hit.append((sb, st, vt, x0, mg, tag))
+    for h in sorted(hit, key=lambda h: h[4]): print(f"  Sbase {h[0]:>8s} stage {h[1]}: Vt {h[2]:.4f}, VDF(r 75) {h[3]:.4f}, margin {h[4]:+.4f} pu  {h[5]}")
+    print(f"  {sum(h[5] == 'BETWEEN' for h in hit)} relay stages lie between the two rises (a timer would start with gfm and not with gfl0)")
 sys.exit(1 if bad else 0)
