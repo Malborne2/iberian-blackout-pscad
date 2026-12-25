@@ -121,6 +121,9 @@ class Machine:
             try:
                 from osc_check import check as oscc
                 a_, z_, r_, f_ = oscc(r["name"] + "c", res.get("sep")); res["osc"] = [round(a_, 1), z_, r_, round(f_ or 0, 1)]
+                from osc_check import early as osce
+                e_, ez_ = osce(r["name"] + "c", res.get("sep")); res["osc_early"] = [round(e_, 1), ez_]
+                if e_ > OSC_EARLY: s.event(f"{r['sid']} size {r['size']:g}: WARNING early 5-45 Hz oscillation {e_:.1f} kV at {ez_} between r 76.5 and 79.2 (controls 4.7-6.3 kV)", True, key="osce" + r["name"])
                 if a_ > OSC_WARN: s.event(f"{r['sid']} size {r['size']:g}: WARNING sustained {f_:.0f} Hz oscillation {a_:.1f} kV at {z_} from r {r_:.1f} (controls 7.5-12.4 kV)", True, key="osc" + r["name"])
             except Exception as e_: res["osc"] = f"osc_check error {e_!r:.80}"
         if res and res.get("outcome") not in ("incomplete", None):           # S36 sec 64: forced plants must carry no current after their forced time
@@ -148,6 +151,7 @@ class Machine:
 
 
 OSC_WARN = 20.0                                                  # S36 sec 68: kV, about twice the 5-45 Hz amplitude of the no-measure controls
+OSC_EARLY = 10.0                                                 # S36 sec 69: kV, r 76.5-79.2 without the plant stations (controls 4.7-6.3, P2sB 32, P6bB 4000 48)
 
 def settle(res, rec):
     """S36 sec 63 (owner 2026-12-25: new outcome rule): a run without a separation is "prevented" only if settled_check.py says so, else "unsettled"."""

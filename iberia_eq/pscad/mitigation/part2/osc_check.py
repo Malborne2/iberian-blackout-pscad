@@ -10,6 +10,23 @@ from scipy.signal import butter, sosfiltfilt
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); from legacy_out import load
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"); LIMIT, WIN = 3.0, 0.6
 
+EXCL = {"BAD_TS", "GRA_TS", "WAN_TS"}                            # plant transformer stations (named plants trip there)
+
+def early(rec, sep=None, r1=79.2):
+    """S36 sec 69 (paper session): largest 5-45 Hz amplitude of any zone voltage in 0.6 s windows from r 76.5 to r 79.2 (or the split); B0K < 2 kV,
+    P2sB 13 kV; warning above 5 kV."""
+    t, c = load(os.path.join(RUNS, rec), "v2"); t = np.asarray(t); r = t - 12.0; dt = float(np.median(np.diff(t))); n = int(WIN / dt)
+    end = min(r1, float(sep) if sep else 1e9, float(r[-1])); w = (r >= 76.5) & (r <= end)
+    if w.sum() < n: return 0.0, ""
+    sos = butter(4, [5.0, 45.0], btype="band", fs=1.0 / dt, output="sos"); best = (0.0, "")
+    for z in sorted({k.split(":")[-1][2:-3] for k in c if k.startswith("V_") and k.endswith("[1]")} - EXCL):   # plant stations excluded: trip steps
+        v = np.sqrt(sum(np.asarray(c[f"V_{z}[{i}]"], dtype=float) ** 2 for i in (1, 2, 3)) * 2 / 3) * np.sqrt(3) / np.sqrt(2)
+        y = sosfiltfilt(sos, v)[w]
+        for i in range(0, len(y) - n + 1, n // 2):
+            a = (y[i:i + n].max() - y[i:i + n].min()) / 2
+            if a > best[0]: best = (float(a), z)
+    return best
+
 def check(rec, sep=None):
     t, c = load(os.path.join(RUNS, rec), "v2"); t = np.asarray(t); r = t - 12.0; dt = float(np.median(np.diff(t)))
     end = min(float(sep) if sep else 1e9, float(r[-1])) - 0.05; n = int(WIN / dt); h = n // 2

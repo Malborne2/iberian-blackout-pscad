@@ -15,7 +15,7 @@ Needs patch_core.py first (the inductance TCL it hands to the branch); make_stag
 import argparse, re, sys
 import xml.etree.ElementTree as ET
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mvar", type=float, required=True)
-ap.add_argument("--v1", type=float, default=1.085); ap.add_argument("--v2", type=float, default=1.095); ap.add_argument("--south", action="store_true")
+ap.add_argument("--v1", type=float, default=1.085); ap.add_argument("--v2", type=float, default=1.095); ap.add_argument("--south", action="store_true"); ap.add_argument("--ramp", default="", help="S36 sec 69: T0:T1 absolute times; the reactors come in linearly between them (code only; P10)")
 ap.add_argument("--pre", default="v68gw4b", help="B2 record: per-bus start = its own 40 ms max before r 76 + --margin kV (dormant before r 76 by construction); '' = fixed --v1 / --v2")
 ap.add_argument("--margin", type=float, default=2.0); ap.add_argument("--width", type=float, default=4.0)
 ap.add_argument("--delay", type=float, default=0.0); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
@@ -28,7 +28,7 @@ if "CS" not in have: sys.exit("patch_core.py must be applied first (no CS parame
 if "AR" in have: sys.exit("already patched (AR parameter exists)")
 cat = d.find("form/category")
 for n, desc, v in (("AR", "Automatic reactor rating on this bus [Mvar at 400 kV], 0 = off", "0.0"), ("AV1", "Reactor start voltage [pu]", "1.085"),
-                   ("AV2", "Reactor full voltage [pu]", "1.095")):
+                   ("AV2", "Reactor full voltage [pu]", "1.095")) + ((("AT0", "Ramp start time [s]", "0.0"), ("AT1", "Ramp end time [s]", "0.0")) if a.ramp else ()):
     cat.append(ET.fromstring(f'<parameter type="Real" name="{n}" desc="{desc}" content_type="Constant" min="0" max="1E+308" unit="" group="" helpmode="Append"'
                              f' animate="false"><value>{v}</value><cond type="Enable">(RLC==1)</cond><help /></parameter>'))
 seg = [s for s in d.iter("segment") if s.get("name") == "Dsdyn"][0]; t = seg.text; anchor = "#ENDIF\n"
@@ -38,6 +38,7 @@ calc = """      IF ($AR .GT. 0.0 .AND. $CV .GT. $AV1) THEN
         TCL = 1.0/(1.0/TCL + MIN(1.0,($CV-$AV1)/($AV2-$AV1))*TWO_PI*50.0*$AR/(400.0**2))
       ENDIF
 """
+if a.ramp: calc = calc.replace("MIN(1.0,($CV-$AV1)/($AV2-$AV1))*", "MIN(1.0,($CV-$AV1)/($AV2-$AV1))*MIN(1.0,MAX(0.0,(TIME-$AT0)/($AT1-$AT0)))*")   # sec 69
 i = core_end + len("      ENDIF\n"); seg.text = t[:i] + calc + t[i:]
 sch = [x for x in root.iter("Definition") if x.get("name") == "Main"][0].find("schematic")
 us = [u for u in sch.findall("User") if u.get("defn") == "v2:varrlc0"]; pv = lambda u: {q.get("name"): q for q in u.iter("param")}
@@ -62,7 +63,7 @@ for u in us:
         r_ = a.mvar * P[b] / ptot; n += 1; tot += r_; print(f"  {b:5s} load {P[b]:6.0f} MW  reactor {r_:7.1f} Mvar  ({q['CV'].get('value')}: {v1 * 400:.1f} -> {v2 * 400:.1f} kV)")
     else: v1, v2 = a.v1, a.v2
     pl = u.find("paramlist")
-    for k, v in (("AR", f"{r_:.2f}"), ("AV1", f"{v1:.5f}"), ("AV2", f"{v2:.5f}")):
+    for k, v in (("AR", f"{r_:.2f}"), ("AV1", f"{v1:.5f}"), ("AV2", f"{v2:.5f}")) + ((("AT0", a.ramp.split(":")[0]), ("AT1", a.ramp.split(":")[1])) if a.ramp else ()):
         if k in q: q[k].set("value", v)
         else: ET.SubElement(pl, "param", name=k, value=v)
 if n < (6 if a.south else 15): sys.exit(f"only {n} load buses patched")
