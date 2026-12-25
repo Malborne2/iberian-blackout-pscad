@@ -50,3 +50,11 @@ Let the plant settle before the event; if it needs longer than ours, shift the e
 Figure: `gfm_internal_fig.py` layout (P, Q, V, internal frequency, internal angle), RES_GFM and N2 as lines, N1 thin.
 Record the internal frequency (`Freq_Ang_Int`) and angle (`Theta_Int`) of the NREL block. In RES_GFM, `THETA_TR` is the PLL angle; add
 the internal angle `THETA` as a channel.
+
+## Amendment 2026-12-25 (made after the first N1 and N2 runs)
+
+- N2 with Wc_s_meas 10 rad/s oscillates at about 8 Hz before any event at P 0.9 (one-item test by claude-main: this is the only matched item that does it).
+- N1 (as published) is steady at P 0.9, Q -0.41, but oscillates after A3p10, A3m10, A4m1to47, A7z03 and A8v115. The cause is being checked (current limiter suspected).
+- If N1 is stable at P 0.5, Q 0, the comparison of the control laws (A1, A2 +-5 %, A3 +-10 deg, A4m1) is made there for N1, N2 and RES_GFM. The P 0.9 results are reported as they are.
+- The N2 filter is chosen by stability in A1 only, before any comparison. RES_GFM is also run with the same filter time (bench case `gfmw`); its design value stays 0.1 s.
+- P and Q are read at the PCC breaker for every plant. The pass rules are unchanged.
