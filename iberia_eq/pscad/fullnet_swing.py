@@ -212,6 +212,9 @@ def exc_prep():
 k0, k1 = int(np.searchsorted(S.r, A.x0)), int(np.searchsorted(S.r, A.to))
 kma = next((kk for kk in range(k0, k1) if S.c["BRKMA"][kk] > 0.5), None)
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mitigation", "gfm"))
+from gfm_twin import Gfm                                             # checked against the PSCAD gate A records (gfm_twin.py)
+def GFMX(var): return ("R1_Granada",)                                # tripped before every window start
 def lines(net):
     Z = {}
     for _, ln in net.line.iterrows():
@@ -292,6 +295,7 @@ def sim(var):
             st_["trip"] = RTREC[k_]                              # S34c sec 86: a relay whose recorded trip comes earlier than its own logic on
             # the recorded VDF gives (a forced / report-timed trip, e.g. R2 Badajoz4a 76.44 vs logic 76.89, R6 Sevilla 77.78 vs 78.97 on
             # v36gu10c) keeps its recorded time; without this the closed loop never tripped R2 and the whole cascade stalled (RUNLOG S34c sec 86)
+    GFMS = {}; GFMN = []                                         # P11 / P1 (RUNLOG P1): gfm=1 every RES plant grid forming, vqc=K voltage control
     RFG = {}                                                     # S34c sec 105: RfG fast reactive current state per RES plant
     LOSS3.clear(); last, pmh = {}, {}; dE = {}; dpm = {}; vc = {}; off = set(); ot = {}; ut = {}; utrip = set()   # ut / utrip: RES undervoltage timers / tripped plants;                      # off / ot: tripped embedded units / over-frequency timers; vc: valve state of the Catalan nuclear units; pmfix: start residual Pe(model) - POUT per unit, added to Pm
     # S32 sec 28 (claude-mac): lfsh 1 = LFDD follows the MODEL frequency: M_ES / M_PT taken at the record time where the record's
@@ -466,8 +470,22 @@ def sim(var):
                         lim_ = var.get("rfgmax", 0.9); iq_ = min(lim_, max(-lim_, st_["iq0"] + var["rfg"] * (st_["upre"] - v_)))
                         ip_ = In_.real; ipm_ = np.sqrt(max(0.0, 1.0 - iq_ ** 2)); ip_ = max(-ipm_, min(ipm_, ip_))
                         I = (ip_ - 1j * iq_) * rS / SB * rot_                                # S = V conj(I): Q = V iq (supplied)
+            if (var.get("gfm") or var.get("vqc")) and not var.get("_exref") and rnm not in GFMX(var):   # share still connected: named relay (model) or record; aggregates by stage share
+                on_ = (1.0 if rst[rnm]["trip"] is None or S.r[kk] < rst[rnm]["trip"] else 0.0) if rnm in rst else (smod if rnm in ast_ and vmod else
+                       (S.ch(ri + ":STGSH", kk) if (ri + ":STGSH") in S.c else 1.0) * (0.0 if S.ch(ri + ":TRIP", kk) > 0.5 else 1.0))
+                vg_ = vmod[b] if vmod else Vm[b]
+                if ri not in GFMS and on_ > 0.02:
+                    i0_ = I * SB / rS / on_
+                    GFMS[ri] = (Gfm(complex(vg_), complex(i0_), (vg_ * np.conj(i0_)).real, **{k_[4:]: v_ for k_, v_ in var.items() if k_.startswith("gfm_") and k_ != "gfm_x"}), abs(vg_), complex(i0_ / vg_ * abs(vg_)))
+                if ri in GFMS:
+                    g_, v0_, i0_ = GFMS[ri]
+                    if var.get("gfm"):
+                        J_, Y_ = g_.src(); f_ = on_ * rS / SB; Ya[idx(b), idx(b)] += Y_ * f_; I = J_ * f_; GFMN.append((ri, b, f_))
+                    else:                                        # active power held, reactive current K (V0 - V) added, |I| <= gfm_Imax, whole vector scaled
+                        g_.vf = getattr(g_, "vf", v0_); g_.vf += (abs(vg_) - g_.vf) * min(1.0, (S.r[kk + 1] - S.r[kk]) / var.get("vqt", 0.02)); iv_ = complex(g_.pav / max(abs(vg_), 0.5), i0_.imag + var["vqc"] * (g_.vf - v0_)); iv_ *= min(1.0, g_.Imax / max(abs(iv_), 1e-9))
+                        I = on_ * iv_ * rS / SB * np.exp(1j * np.angle(vg_))
             inj[idx(b)] += I
-            rp_ += ((vmod[b] if vmod else Vm[b]) * np.conj(I)).real * SB
+            if not (var.get("gfm") and GFMN and GFMN[-1][0] == ri): rp_ += ((vmod[b] if vmod else Vm[b]) * np.conj(I)).real * SB
         for vb_, key_ in (("FR", "vfr"), ("N", "vn"), ("CAT", "vcat")):   # sec 29 diagnostic: reactive current that holds |V| at the record
             if var.get(key_) and vmod:                           # (gain key_ pu current per pu V error): is the border voltage the cause?
                 vr_ = abs(S.ph(S.NB.get(vb_, vb_.replace("-", "_")) if vb_ != "FR" else "FR", S.r[kk]))
@@ -495,6 +513,9 @@ def sim(var):
                   + " ".join(f"{UB[i][:8]} {np.degrees(th[i] - np.angle(E_)):+.1f}" for (b_, E_, y_), i in zip(src, ids)))
         V = np.linalg.solve(Ya, inj); Vb = lambda nm: V[idx(nm)]
         vmod = {nm: V[idx(nm)] for nm in BI}
+        for ri_, b_, f_ in GFMN:
+            ig_ = GFMS[ri_][0].step(complex(vmod[b_]), S.r[kk + 1] - S.r[kk]); rp_ += (vmod[b_] * np.conj(ig_)).real * f_ * SB
+        GFMN.clear()
         if EXST is not None or EXM:                              # S34c sec 77: exc=1 -- terminal V, current (own base), speed per unit
             st_ = {i_: (V[idx(b_)], y_ * (E_ - V[idx(b_)]) * SB / sb[i_], w[i_], E_) for i_, (b_, y_, E_) in ys.items() if i_ in EXCP}
             if EXST is not None: EXST[kk] = st_
