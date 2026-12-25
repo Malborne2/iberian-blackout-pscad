@@ -23691,3 +23691,13 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   ready false. (3) The queue runner runs at most 9 jobs; the two live forced-trip watches (Fgf, Fpf) held two of them without a solver and blocked
   Wp10b. Watches now run outside the queue (background forced_check --tag for v78gkg2b, v78pkg2b, v78gkg2Dc, v78pkg2Dc); the v78 stage C jobs moved
   to jobs_s36v78gfix2 / pfix2 (ok: on the running Ggf / Gpf). 8 solvers busy after the fix.
+
+### 67. Disk at 7.3 GB free: cleanup (2026-12-25 22:00-22:20, agent: claude-main)
+- C: fell from 35 GB to 7.3 GB free within about an hour while C:\PSCAD_work stayed about 47 GB (claude-main 29.7 GB, claude-mac 8.1, claude-sld 7.3,
+  claude-paper 0.7) and the OneDrive Paper_data copy is 4.2 GB: the space went outside C:\PSCAD_work (not found from here).
+- Owner asked for a cleanup. Freed 7.8 GB (15 GB free after): .out of the superseded records v67kb1, v67kgb, v6i_b20s (1 GB; snapshots kept); raw
+  outputs of 118 GFM bench cases that already had their all-channel npz copy in OneDrive (3.7 GB, list gfm/raw_delete_list.txt); new
+  mitigation/gfm/gfm_backup.py copied the other 83 cases to OneDrive (read back, max relative difference <= 1e-6) and removed their raw files
+  (2.9 GB). Kept raw: A1_gfl0n, A1_gfmoff, A1_gfl1t, A1_gfmp1t, F9_* (bit-identity references). gate_a.py --rescore now needs the npz copies for
+  the others (not yet supported).
+- P2sB 4000 (first run of south-only proportional reactors, frozen): collapsed, split r 82.9, stopped at r 87 by the driver (normal end).
