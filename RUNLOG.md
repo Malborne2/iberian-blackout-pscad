@@ -23781,3 +23781,12 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   running case flush at different times, so channels lag the time column. The same files read later: |I| 0.073 pu, PASS. forced_check and
   early_watch now wait until the LOWEST last time over all output files passes the check time, and confirm a failure from a fresh read 60 s later
   before stopping. v78p stage C requeued (jobs_s36v78p5, Cpf5).
+
+### 73. C1B and P7 built (2026-12-26 00:00, agent: claude-main)
+- C1B (load shedding blocked): new patch_no_shed.py sets the under-frequency compare of the LFDD load stages ES0-5 and PT0-5 (49.0 ... 48.0 Hz) to 0 Hz
+  (values only; the compare sits 36 units right of the stage's S..f label, rows wrap); pumps (ES6 49.3 Hz), Portuguese industry (PT6 49.2 Hz) and DSO
+  generation stages (PT7 / PT8) unchanged. Dry run on A0K / B0K / D0K: 12 stages. Search C1B: base B, single, early check at r 81.8 (LFDD acts after
+  f < 49 Hz, about r 81.3 in B0K), allow compare.X. The driver now passes a search's "allow" list to early_check.
+- P7 (20 % more inertia, cold chain v79h): build_rt --set Defn|match|K=V (applied before stage A and stage B); H 5.25 -> 6.30 and 5.3 -> 6.36 on
+  the 16 Iberian SyncUnits and 7 PumpUnits (France 5,556 MVA H 4.0 and the CE units unchanged). Chain v79h (levers SyncUnit.H, PumpUnit.H, Kiq),
+  prediction (collapsed, separation near r 81.88), specs stagec_s36p7.txt / p7c.txt; queue jobs_s36v79h (00:00): A, state check, short B, B1, B2, C.

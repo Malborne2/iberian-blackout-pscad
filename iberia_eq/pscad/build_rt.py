@@ -46,6 +46,7 @@ ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
 ap.add_argument("--verify-ref", default="", help="sec 142: reference case for the full diff (verify_case --ref); --verify-allow lists the components allowed to differ")
 ap.add_argument("--verify-allow", default="")
+ap.add_argument("--set", action="append", default=[], help="S36 sec 73: Defn|match|K=V,K=V applied to the case before stage A (and again before stage B); e.g. P7 inertia")
 ap.add_argument("--verify", default="", help="sec 142: verify_case.py --expect list; checked on the written case before every stage run, mismatch stops the build")
 ap.add_argument("--efmx", type=float, help="S34 sec 141: SyncUnit exciter ceiling EFMX_1 (patch_efmx.py, built 6.03)")
 ap.add_argument("--frsplit", default="", help="S34c sec 116: French hub split XS:FRL (patch_frsplit.py: each French node XS x X_IW to CE-West, Baixas-Argia FRL ohm; +6 nodes)")
@@ -184,6 +185,7 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     for sb in NAMED: sup("RES_Plant", f"Sbase={sb}", ["Trel=0.15", "MeasSide=0"], f"Trel 0.15, MeasSide 0 on Sbase {sb}")
     o = step([os.path.join(HERE, "set_live.py"), "--pscx", PX, "--cmp", "12.0=95.960"], "HVDC block at 12 + 83.96")
     if "on 1" not in o: log("HVDC compare not set: stopped"); sys.exit(1)
+    for s_ in A.set: d_, m_, kv_ = s_.split("|"); sup(d_, m_, kv_.split(","), f"--set {s_}")   # sec 73
     verify("stage A")
     if A.generate_only: log(f"{N}: case written to {PX}, --generate-only: no run"); sys.exit(0)
     run(f"{N}a", ["--dur", "12.05", "--snap", "12.0"])
@@ -217,6 +219,7 @@ if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
     if A.a_from:                                                    # S32 sec 20: droops are values too (stage-A block skipped with --a-from)
         sup("SyncUnit", "P0=320.0", [f"Kdrp={A.g6_kdrp}"], f"stage-B G6 Kdrp {A.g6_kdrp}")
         if A.g1_kdrp: sup("SyncUnit", "P0=660.0", [f"Kdrp={A.g1_kdrp}"], f"stage-B G1 Kdrp {A.g1_kdrp}")
+    for s_ in A.set: d_, m_, kv_ = s_.split("|"); sup(d_, m_, kv_.split(","), f"--set {s_} (stage B)")   # sec 73: the B rebuild keeps them
     verify("stage B")
     if A.no_b1:
         run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
