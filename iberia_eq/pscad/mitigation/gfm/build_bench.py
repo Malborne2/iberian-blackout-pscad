@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True); ap.add_argument("--out", required=True); ap.add_argument("--plant", default="RES_Plant")
 ap.add_argument("--set", action="append", default=[]); ap.add_argument("--scr", type=float, default=5.0); ap.add_argument("--xr", type=float, default=10.0)
 ap.add_argument("--test", default="0,0,1.5,0"); ap.add_argument("--load", type=float, default=0.0); ap.add_argument("--dur", type=float, default=3.0)
-ap.add_argument("--p", type=float, default=0.9); ap.add_argument("--vpcc", type=float, default=1.0); ap.add_argument("--flo", type=float, default=47.0); ap.add_argument("--fhi", type=float, default=52.0); ap.add_argument("--replay", default=""); ap.add_argument("--nrel-lib", default=r"C:\PSCAD_work\claude-main\nrel_conv\Kenyon_Library_51.pslx")
+ap.add_argument("--p", type=float, default=0.9); ap.add_argument("--vpcc", type=float, default=1.0); ap.add_argument("--flo", type=float, default=47.0); ap.add_argument("--fhi", type=float, default=52.0); ap.add_argument("--replay", default=""); ap.add_argument("--nplants", type=int, default=1); ap.add_argument("--nrel-lib", default=r"C:\PSCAD_work\claude-main\nrel_conv\Kenyon_Library_51.pslx")
 a = ap.parse_args()
 LIB = ET.parse(r"C:\Program Files (x86)\PSCAD\5.1.0\master.pslx").getroot()
 root = ET.parse(a.src).getroot(); defs = root.find("definitions"); pv = lambda u: {q.get("name"): q for q in u.iter("param")}
@@ -76,6 +76,11 @@ if not NREL:
   for p in pdef.iter("parameter"):
       if p.get("name") not in pv(P) and p.find("value") is not None: ET.SubElement(P.find("paramlist"), "param", name=p.get("name"), value=p.find("value").text or "")
   nlab(1854, 1764, "PCC"); nlab(1854, 1800, "RAILP"); nlab(1854, 1836, "RAILN"); dlab(1746, 1764, "PREF"); dlab(1746, 1800, "FRC"); dlab(1746, 1836, "TRIPX")
+for k_ in range(1, a.nplants):                                               # gate B step 1: identical plants on the same PCC (labels join them), 300 units apart
+    Pk = copy.deepcopy(P); Pk.set("id", str(rid())); Pk.set("y", str(1800 + 300 * k_)); sch.append(Pk)
+    if NREL: nlab(1890, 1800 + 300 * k_, "PCC")
+    else: nlab(1854, 1764 + 300 * k_, "PCC"); nlab(1854, 1800 + 300 * k_, "RAILP"); nlab(1854, 1836 + 300 * k_, "RAILN"); dlab(1746, 1764 + 300 * k_, "PREF"); dlab(1746, 1800 + 300 * k_, "FRC"); dlab(1746, 1836 + 300 * k_, "TRIPX")
+S = S * a.nplants                                                              # grid and load sized on the total rating
 # ---- grid: source3 behind Z (SCR at the plant rating), breaker, local load
 Zb = VLL**2 / S; Z = Zb / a.scr; phi = math.degrees(math.atan(a.xr))
 if not NREL: kpf = float(pv(P)["Kpf"].get("value")) if "Kpf" in pv(P) else 0.0

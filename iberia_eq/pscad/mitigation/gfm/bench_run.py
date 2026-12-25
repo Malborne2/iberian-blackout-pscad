@@ -4,8 +4,8 @@ usage: python iberia_eq/pscad/mitigation/gfm/bench_run.py C:\PSCAD_work\claude-m
 Output: <case>\gfmb.gf81_x86\gfmb_*.out (legacy format, read with legacy_out.load(folder, "gfmb")) and <case>\build.txt (messages).
 """
 import argparse, glob, os, re, sys, time
-ap = argparse.ArgumentParser(); ap.add_argument("pscx"); ap.add_argument("--build-only", action="store_true"); a = ap.parse_args()
-W = os.path.dirname(os.path.abspath(a.pscx)); OUT = os.path.join(W, "gfmb.gf81_x86")
+ap = argparse.ArgumentParser(); ap.add_argument("pscx"); ap.add_argument("--build-only", action="store_true"); ap.add_argument("--project", default="gfmb"); a = ap.parse_args()
+W = os.path.dirname(os.path.abspath(a.pscx)); OUT = os.path.join(W, a.project + ".gf81_x86")
 if not W.upper().startswith(r"C:\PSCAD_WORK\CLAUDE-MAIN"): sys.exit("bench must live under C:\\PSCAD_work\\claude-main")
 dur = float(re.search(r'name="time_duration" value="([^"]+)"', open(a.pscx, encoding="utf-8").read()).group(1))
 import mhi.pscad
@@ -16,7 +16,7 @@ rc = 1
 try:
     if not pscad.licensed():
         c = pscad.get_available_certificates(); c = next(iter(c.values())) if isinstance(c, dict) else c[0]; pscad.get_certificate(c)
-    pscad.load(a.pscx); prj = pscad.project("gfmb"); prj.build()
+    pscad.load(a.pscx); prj = pscad.project(a.project); prj.build()
     msgs = [(str(getattr(m, "status", "")), str(getattr(m, "text", m))) for m in prj.messages()]
     open(os.path.join(W, "build.txt"), "w", encoding="utf-8").write("\n".join(f"{s}: {t}" for s, t in msgs))
     bad = [t for s, t in msgs if s.lower() == "error" or re.search(r"short circuit|open circuit|floating|unresolved|contention", t, re.I)]

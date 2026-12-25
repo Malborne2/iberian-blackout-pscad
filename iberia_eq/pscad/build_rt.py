@@ -66,6 +66,8 @@ ap.add_argument("--tsoq", help="S34 sec 212: fixed shunt trim per zone [Mvar, + 
 ap.add_argument("--emb-brk", action="store_true", help="S34 sec 197: the Catalan embedded unit's breaker opens on its OF trip (patch_embbrk.py, needs --emb-of); name emb-brk in --deviate")
 ap.add_argument("--late-rows", action="store_true", help="S34 sec 197: Table 3-1 PV / wind rows after r 82 as extra RF_S steps, gain at stage C (patch_v8 --late-rows); name late-rows in --deviate")
 ap.add_argument("--pss2w", help="S36 sec 29: second PSS washout (PSS2B-style) on one unit, P0:Tw2 (patch_pss2w.py after patch_tsoq); name pss2w in --deviate")
+ap.add_argument("--gfm", type=float, help="S36 sec 37: P11, every RES plant grid forming from this time [s] (mitigation/gfm/net_gfm.py --mode gfm; RES_Plant content = RES_GFM); name gfm in --deviate")
+ap.add_argument("--p1", help="S36 sec 37: P1 at the matched gain, KQV:REC[@t] (net_gfm.py --mode p1: Qmode 1, Itot 1.1, Kqv, bumpless Vset from record REC); name p1 in --deviate")
 ap.add_argument("--delayshunt", action="store_true", help="S36 sec 33: latched voltage timers per zone for the delayed Part II measures (patch_delay_shunt.py, off until stage C); name delayshunt in --deviate")
 ap.add_argument("--deviate", default="", help="S32 sec 26: options allowed to differ from BASELINE_build.txt (a deliberate test), comma list")
 A = ap.parse_args(); N = A.name
@@ -136,6 +138,9 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     if A.dv0: step([os.path.join(HERE, "patch_v0.py"), "--pscx", PX, "--dv", A.dv0], f"patch_v0 {A.dv0} (S34 sec 213)")
     if A.tsoq: step([os.path.join(HERE, "patch_tsoq.py"), "--pscx", PX, "--dq", A.tsoq], f"patch_tsoq {A.tsoq} (S34 sec 212)")
     if A.delayshunt: step([os.path.join(HERE, "patch_delay_shunt.py"), "--pscx", PX], "patch_delay_shunt (S36 sec 33)")
+    if A.gfm is not None: step([os.path.join(HERE, "mitigation", "gfm", "net_gfm.py"), "--pscx", PX, "--mode", "gfm", "--tgfm", f"{A.gfm:g}"], f"net_gfm gfm from t {A.gfm:g} s (S36 sec 37)")
+    if A.p1:
+        kq_, rec_ = A.p1.split(":", 1); step([os.path.join(HERE, "mitigation", "gfm", "net_gfm.py"), "--pscx", PX, "--mode", "p1", "--kqv", kq_, "--rec", rec_], f"net_gfm p1 Kqv {kq_} (S36 sec 37)")
     if A.pss2w:
         p0_, tw2_ = A.pss2w.split(":"); step([os.path.join(HERE, "patch_pss2w.py"), "--pscx", PX, "--p0", p0_, "--tw2", tw2_], f"patch_pss2w {A.pss2w} (S36 sec 29)")
     if A.gradestage: step([os.path.join(HERE, "patch_gradestage.py"), "--pscx", PX], "patch_gradestage (S34 sec 161)")

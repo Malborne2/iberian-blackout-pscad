@@ -37,3 +37,5 @@ tsoq | - | - | S34 sec 212: fixed shunt trim per zone (patch_tsoq.py), opt-in; n
 dv0 | - | - | S34 sec 213: units' starting voltage (patch_v0.py), opt-in; name dv0 in --deviate
 pss2w | - | - | S36 sec 29: second PSS washout on one unit (patch_pss2w.py), opt-in; name pss2w in --deviate
 delayshunt | off | off | S36 sec 33: latched voltage timers per zone (patch_delay_shunt.py), opt-in; name delayshunt in --deviate
+gfm | - | - | S36 sec 37: P11 all plants grid forming (net_gfm.py --mode gfm), opt-in; name gfm in --deviate
+p1 | - | - | S36 sec 37: P1 Qmode 1 + Itot 1.1 + matched Kqv (net_gfm.py --mode p1), opt-in; name p1 in --deviate
