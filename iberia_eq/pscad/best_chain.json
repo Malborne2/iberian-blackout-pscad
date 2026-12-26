@@ -4288,7 +4288,11 @@
      -6.0,
      0.0
     ],
-    "_state_window": "S36 sec 78 (paper 2026-12-26): set before the result; eight condensers add 12 GWs of inertia, same phase-shift reason as v79h"
+    "_state_window": "S36 sec 78 (paper 2026-12-26): set before the result; eight condensers add 12 GWs of inertia, same phase-shift reason as v79h",
+    "state_limits": {
+     "V": 2.0
+    },
+    "deviation": "S36 sec 97 (paper 2026-12-26): P4 only: existing units 30 MW (machine_check t 6-12: France eq +17.4, P0 330 +23.6 MW) and bus V 2.0 kV at r -6..0 (GRA -1.43, SE +1.17); recorded as a deviation, not a pass; result decided by < 2 kV -> not settled"
    }
   }
  },

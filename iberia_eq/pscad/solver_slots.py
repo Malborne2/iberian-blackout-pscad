@@ -20,6 +20,33 @@ def cap(maxn=None):
     try: return int(os.environ.get("PSCAD_SLOTS_MAX") or open(os.path.join(DIR, "MAX")).read().strip())
     except (OSError, ValueError): return 8
 
+PRI = False                                            # S36 sec 97: a run whose work folder is named in <DIR>\PRIORITY (one name per line) goes first
+
+def _is_pri(build_dir):
+    try: names = {x.strip().lower() for x in open(os.path.join(DIR, "PRIORITY")) if x.strip()}
+    except OSError: return False
+    parts = [x.lower() for x in os.path.normpath(os.path.abspath(build_dir)).split(os.sep)]
+    return any(n in parts for n in names)
+
+def _want(on):
+    p = os.path.join(DIR, f"{os.getpid()}.wantp")
+    if on and PRI: open(p, "w").write("1")
+    elif not on:
+        try: os.remove(p)
+        except OSError: pass
+
+def _others_want():
+    n = 0
+    for f in os.listdir(DIR) if os.path.isdir(DIR) else []:
+        if f.endswith(".wantp"):
+            try: pid = int(f[:-6])
+            except ValueError: continue
+            if pid != os.getpid() and _alive(pid): n += 1
+            elif pid != os.getpid():
+                try: os.remove(os.path.join(DIR, f))
+                except OSError: pass
+    return n
+
 def _alive(pid):
     try:
         import psutil; return psutil.pid_exists(pid)
@@ -72,13 +99,14 @@ def release():
 def acquire(build_dir, maxn=None, timeout=3600, poll=20, log=print):
     """Wait (at most timeout s) for a free solver slot and hold it until this process exits. Returns False on timeout."""
     t0 = time.time(); said = -1
+    global PRI; PRI = _is_pri(build_dir); _want(True); atexit.register(_want, False)
     while True:
         if _lock():
             try:
                 n = busy(clean=True); mx = cap(maxn)
-                if n < mx:
+                if n < mx and (PRI or not _others_want()):
                     p = os.path.join(DIR, f"{os.getpid()}.slot"); open(p, "w", encoding="utf-8").write(os.path.abspath(build_dir)); _mine.append(p)
-                    atexit.register(release); log(f"solver slot taken ({n + 1}/{mx} busy incl. this run)"); return True
+                    _want(False); atexit.register(release); log(f"solver slot taken ({n + 1}/{mx} busy incl. this run)"); return True
             finally: _unlock()
         w = int((time.time() - t0) // 600)
         if w != said: said = w; log(f"{cap(maxn)} solver slots busy (running or building): waiting for a free slot ({(time.time() - t0) / 60:.0f} min)")
@@ -104,16 +132,17 @@ def drop_pre():
 def acquire_or_prebuild(build_dir, maxn=None, timeout=4 * 3600, poll=20, log=print):
     """S36 sec 96: 'slot' when a solver slot is held (as acquire), 'pre' when this run holds the build-ahead token, None on timeout."""
     t0 = time.time(); said = -1
+    global PRI; PRI = _is_pri(build_dir); _want(True); atexit.register(_want, False)
     while True:
         if _lock():
             try:
                 n = busy(clean=True); mx = cap(maxn)
-                if n < mx:
+                if n < mx and (PRI or not _others_want()):
                     p = os.path.join(DIR, f"{os.getpid()}.slot"); open(p, "w", encoding="utf-8").write(os.path.abspath(build_dir)); _mine.append(p)
-                    atexit.register(release); log(f"solver slot taken ({n + 1}/{mx} busy incl. this run)"); return "slot"
+                    _want(False); atexit.register(release); log(f"solver slot taken ({n + 1}/{mx} busy incl. this run)"); return "slot"
                 if not [x for x in _pres(clean=True) if x != os.getpid()]:
                     p = os.path.join(DIR, f"{os.getpid()}.pre"); open(p, "w", encoding="utf-8").write(os.path.abspath(build_dir))
-                    atexit.register(drop_pre); log(f"{cap(maxn)} solver slots busy: build-ahead token taken (this run builds now, starts its solver when a slot frees)"); return "pre"
+                    _want(False); atexit.register(drop_pre); log(f"{cap(maxn)} solver slots busy: build-ahead token taken (this run builds now, starts its solver when a slot frees)"); return "pre"
             finally: _unlock()
         w = int((time.time() - t0) // 600)
         if w != said: said = w; log(f"{cap(maxn)} solver slots busy and a run is already built ahead: waiting ({(time.time() - t0) / 60:.0f} min)")

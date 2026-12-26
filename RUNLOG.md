@@ -24118,3 +24118,18 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   22 bus voltages outside 0.5 kV (GRA -1.43, SE +1.17). Chain finished (rest skipped). Sent to the paper session for a decision.
   queue_runner: every job writes its exit code to <qlog>.rc; a later runner reads it when it adopts the job (no more exit '?' as OK).
   Runner restarted 15:26. Probe PR8: 8th solver refused at 15:01 and 15:16.
+
+### 97. P4n accepted with deviation limits; slot priority; stricter 8th-seat probe (2026-12-26 15:25-15:35, agent: claude-main)
+- Paper session decision (option a), recorded as a DEVIATION, not a pass: P4 only, existing units 30 MW in machine_check (measured t 6-12:
+  France equivalent +17.4 MW, unit P0 330 +23.6 MW; condensers |P| <= 6.3 MW, Q -5..+32.5 Mvar, sum P -12.8 MW) and bus V 2.0 kV at r -6..0
+  (measured: GRA -1.43, PS_ARA -1.09, PT_S -0.99, CAC -0.93, SE +1.17, VAL +0.68 kV; f, PFR -17.9 MW, plant P 0.0022 pu, no trips ok).
+  Paper's reasons: the condensers hold Q near zero already, the offset appears at the release (t 2-3) and does not grow, much is swing.
+  Conditions: at r 5 compare v76p4n with v76kb1 (stop if a unit or PFR swing grows, or a bus differs more than the condensers' Q explains);
+  a final result decided by < 2 kV counts as "not settled".
+- measure_gate: per-chain measure.state_limits (best_chain v76p4n: V 2.0, with the deviation text); --state v76p4n v76p4na: "STATE PASS with
+  deviation limits". Chain resumed as jobs_s36v76p4n3 (B4n from v76p4na; B4n carries --machine-check only for build_rt's guard, the check runs
+  in stage A), in PRIORITY.lst; B4n started 15:29:42 (first try 15:28 refused by the guard: flag missing).
+- solver_slots: a run whose work folder is named in C:\PSCAD_work\solver_slots\PRIORITY (now v76p4n) marks itself waiting (<pid>.wantp);
+  other runs do not take a free slot while such a run waits. Runs started before 15:31 use the old code.
+- probe_8th_solver2.sh (job PR8b, replaces PR8): raises the cap only when its run started as 8/8 (a freed 7th place no longer counts).
+  Probes 1-3 (15:01, 15:16, 15:27): 8th solver refused.
