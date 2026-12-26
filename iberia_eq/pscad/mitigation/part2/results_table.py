@@ -15,8 +15,8 @@ lim = lambda se, *z: [(L(f"{se}_{str(x).replace('.', 'p')}"), x) for x in z]
 # (code, what, unit, base, [(record, size)])
 RUNS = [
  ("REF", "No measure, own relays", "", "A", lim("A0K", 0)), ("REF", "No measure, 4a forced", "", "B", lim("B0K", 0)), ("REF", "No measure, long chain, 4a forced", "", "D", lim("D0K", 0)),
- ("P1", "Voltage control, all plants", "% of plants", "D", [("v78pkg2Dc", 100)]), ("P1", "Voltage control, nothing forced", "% of plants", "unforced", [("v78pkgUDc", 100)]),
- ("GFM", "Grid-forming, share of plants", "% of plants", "D", [("v78gkS24g2Dc", 24), ("v78gkS52g2Dc", 52), ("v78gkg2Dc", 100)]), ("GFM", "Grid-forming, nothing forced", "% of plants", "unforced", [("v78gkgUDc", 100)]),
+ ("P1", "Voltage control, all plants", "% of plants", "D", [("v78pkg2DLcr", 100)]), ("P1", "Voltage control, nothing forced", "% of plants", "unforced", [("v78pkgUDc", 100)]),
+ ("GFM", "Grid-forming, share of plants", "% of plants", "D", [("v78gkS24g2Dc", 24), ("v78gkS52g2Dc", 52), ("v78gkg2DLcr", 100)]), ("GFM", "Grid-forming, nothing forced", "% of plants", "unforced", [("v78gkgUDc", 100)]),
  ("P2", "Reactors following the voltage, own relays", "Mvar", "A", lim("P2AK", 2000) + lim("P2AKL", 2500, 3000)), ("P2", "Reactors following the voltage, 4a forced", "Mvar", "B", lim("P2BL", 3000, 4000)),
  ("P2d", "Reactors, all zones, after 0.05 s", "Mvar", "B", lim("P2Bd005K", 1000, 1500, 2000, 4000)),
  ("P2d", "Reactors, all zones, after 1 s", "Mvar", "B", lim("P2Bd1K", 1000) + [("c130P2Bd1K_1750cr", 1750)] + lim("P2Bd1KL", 2125) + [("c130P2Bd1K_2500cr", 2500)] + lim("P2Bd1K", 2875, 3250) + lim("P2Bd1KL", 4000)),
@@ -30,7 +30,7 @@ RUNS = [
  ("P10", "Lower starting voltage", "Mvar", "D", [("v76p10kgDc", 2000)]), ("C1", "No load shedding", "", "B", lim("C1B", 1)),
 ]
 # First versions of runs above that were repeated or continued to r 130: they count as tests on the dashboard, the longer run decides.
-FIRST = [("P2", "own relays", "Mvar", "A", lim("P2AK", 3000, 4500)), ("P2", "4a forced", "Mvar", "B", lim("P2BK", 4000)), ("P2d", "all zones, after 1 s", "Mvar", "B", lim("P2Bd1K", 1750, 2500, 4000)),
+FIRST = [("P1", "all plants", "% of plants", "D", [("v78pkg2Dc", 100)]), ("GFM", "all plants", "% of plants", "D", [("v78gkg2Dc", 100)]), ("P2", "own relays", "Mvar", "A", lim("P2AK", 3000, 4500)), ("P2", "4a forced", "Mvar", "B", lim("P2BK", 4000)), ("P2d", "all zones, after 1 s", "Mvar", "B", lim("P2Bd1K", 1750, 2500, 4000)),
  ("P2d", "all zones, after 2 s", "Mvar", "B", lim("P2Bd2K", 4000)), ("P2s", "south, after 1 s", "Mvar", "B", lim("P2sBd1K", 1000)), ("P4b", "STATCOM", "Mvar", "B", lim("P4bB", 2000, 4000)),
  ("P5", "4a forced", "pu", "B", lim("P5BK", 1.125))]
 NOTES = """- **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain built with the measure from r 0, Granada and 4a forced. Unforced: long chain, no trip forced.
@@ -66,8 +66,8 @@ if __name__ == "__main__":
         d = os.path.join(s.RUNS, n); g, z = os.path.join(d, "run.log"), os.path.join(d, "v2.npz")
         if os.path.exists(z): return int(os.path.getmtime(z))
         return int(os.path.getmtime(g)) if os.path.exists(g) and "outputs copied" in open(g, encoding="utf-8", errors="replace").read()[-3000:] else None
-    par = lambda n: n[:-1].replace("c130", "v68lim")            # c130<x>cr continues v68lim<x>c from r 100: trips before that come from the first record
-    M = {n: mt(n) for *_, z in RUNS + FIRST for k, _ in z for n in ([k, par(k)] if k.startswith('c130') else [k])}; todo = [n for n, m in M.items() if m and (C.get(n, {}).get("mtime") != m or C[n]["outcome"] == "error")][:a.max_new]
+    par = lambda n: n.replace("DLcr", "Dc") if n.endswith("DLcr") else n[:-1].replace("c130", "v68lim")   # <x>cr continues from r 100: earlier trips come from the first record
+    M = {n: mt(n) for *_, z in RUNS + FIRST for k, _ in z for n in ([k, par(k)] if k.endswith('cr') else [k])}; todo = [n for n, m in M.items() if m and (C.get(n, {}).get("mtime") != m or C[n]["outcome"] == "error")][:a.max_new]
     with ProcessPoolExecutor(a.par) as e:
         for n, o in e.map(score, todo): C[n] = {**o, "mtime": M[n]}
     json.dump(C, open(CACHE, "w", encoding="utf-8", newline="\n"), indent=0, sort_keys=True)
@@ -81,7 +81,7 @@ if __name__ == "__main__":
             for n, x in z:
                 o = C.get(n)
                 if not o: miss.append(n); continue
-                m = re.search(r"f ([\d.]+ -> [\d.]+) Hz, margin ([+-][\d.]+)", o["detail"]); T = o["trips"]; T = [x for x in C[par(n)]["trips"] if x[0] < o["r0"]] + [x for x in T if x[0] > o["r0"] + 0.1] if n.startswith("c130") else T; f = lambda v: "-" if v is None else v
+                m = re.search(r"f ([\d.]+ -> [\d.]+) Hz, margin ([+-][\d.]+)", o["detail"]); T = o["trips"]; T = [x for x in C[par(n)]["trips"] if x[0] < o["r0"]] + [x for x in T if x[0] > o["r0"] + 0.1] if n.endswith("cr") else T; f = lambda v: "-" if v is None else v
                 W.append(f"| {code} | {what} | {x} {unit if x != '' else ''} | {base} | {o['outcome']} | {o['r_end']} | {len(T)} | {T[-1][0] if T else '-'} | {f(o['OOS'])} | {f(o['BRKFR'])} | {m[2] if m else '-'} | {m[1] if m else '-'} | {n} |")
         rows.append(len(W) - n0)
     ref = sum(1 for q in RUNS if q[0] == "REF" for n, _ in q[4] if n in C)

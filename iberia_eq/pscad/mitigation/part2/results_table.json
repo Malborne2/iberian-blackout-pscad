@@ -2229,6 +2229,25 @@
 ]
 ]
 },
+"v78gkg2DLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.967 -> 49.967 Hz, margin +3.9 kV",
+"mtime": 1798304221,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Granada"
+]
+]
+},
 "v78gkg2Dc": {
 "BRKFR": null,
 "OOS": null,
@@ -2253,6 +2272,25 @@
 "r0": 76.0,
 "r_end": 100.0,
 "trips": []
+},
+"v78pkg2DLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.968 -> 49.968 Hz, margin +4.2 kV",
+"mtime": 1798304411,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Granada"
+]
+]
 },
 "v78pkg2Dc": {
 "BRKFR": null,

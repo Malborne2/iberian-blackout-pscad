@@ -23317,3 +23317,10 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - Correction to sec 3: "56 records scored" included 3 first versions used only for their trip times. The table had 53 rows: 50 measure runs and 3 reference runs.
 - The dashboard also counts 11 first versions to r 100 that were later repeated or continued to r 130. They are now listed in a second table, so both give 61 valid tests
   (P2d corrected from 16 to 17). The 13 invalid tests are counted in neither.
+
+### 6. GFM and P1 on all plants to r 130; second stages of the P1 shares and P10 600 Mvar (2026-12-26 20:10, agent: claude-paper)
+
+- v78gkg2DLcr and v78pkg2DLcr (continued from r 100): prevented at r 130, only the two forced trips (Granada, 4a), margin +3.9 and +4.2 kV, f 49.967 and 49.968 Hz, flat.
+- Second stages (r 55-76) valid, only the forced Granada trip at r 57.22. Mean GRA voltage at r 75-76: control v76kgb 433.1 kV; P1 24 % 425.2 (GFM 426.2);
+  P1 52 % 418.7 (GFM 420.7); P10 600 Mvar 425.3. P10 600 Mvar lowers the southern zones by 8-9 kV before Granada trips and 8-9 kV at r 76 (target 10 +/- 3 kV).
+- PART2_RESULTS.md: 63 valid measure tests (dashboard file: 63 of 75).
