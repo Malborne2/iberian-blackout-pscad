@@ -24252,3 +24252,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - bench_twin v71 rerun on the corrected targets_fig4-91: BENCH PASS (J 7.62 best / 7.02 chain), verdict unchanged.
 - No A71 files left, so the chain is rebuilt from stage A: `queue_jobs_s36v71b.txt` (W71 waits for P2r B2 and P3F B1 to start; A71t, B71t, K71t = B1, G71t = B2 with the original commands of jobs_s36w / s36y; C71t = `stagec_s36v71c.txt`, the v68gw4S1Y6k3e line + tforce 394.44:57.22 + rforce 646.67:76.443, Q-hold not frozen, to t 96.5). Sequential, one place. B71t adds --verify-ref v52 --verify-allow L_CEW.
 - Stage A is rebuilt separately from the best chain's (frozen values differ, sec 28): the comparison is indicative.
+
+### 117. Dashboard labels (paper 2026-12-27, owner's request) (agent: claude-main)
+- run_dashboard.py: report cases C2 / P2r / P3F and the v71 trial have a badge and title; P5Ar, P4 half size and P10 size named; the stage is now the report-time range from the run's own start and end (r 76-100), replacing "stage n of 3" / "to 130 s"; a run with no label shows a red NO LABEL badge.
+- Both dashboards restarted from w36 (the local 8765 one ran the older copy in the s34 checkout): PIDs 30360 and 19040 stopped, restarted with the same arguments; logs dashboard_local.log / dashboard_ts.log. No run touched. Page checked: 9 run cards, all labelled.
+- Rule: add the label in run_dashboard.py (_CASES / _CHAINS / _CODES) when a new kind of run is queued.

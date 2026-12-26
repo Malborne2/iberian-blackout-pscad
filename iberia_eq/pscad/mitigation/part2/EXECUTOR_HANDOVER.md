@@ -191,3 +191,5 @@ superseded records), never settle records or the current reference / chain recor
   reference records, changing switching models to averaged ones, anything in AGENTS.md.
 - **Do yourself without asking:** restart failed jobs, keep all 8 slots busy, keep the watcher armed, clean disk within the rules,
   log everything in RUNLOG.
+
+**Labels (2026-12-27):** when you queue a new kind of run, add its badge and title in `iberia_eq/pscad/run_dashboard.py` (`_CASES`, `_CHAINS`, `_CODES`); an unlabelled run shows NO LABEL. Both dashboards now run from w36 (sec 117).
