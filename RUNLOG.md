@@ -24220,3 +24220,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - 8 solvers live (simulated t at 00:47): c130P5ArKa_1p08312c 140.0, v68limP2sBd1K_1250c 132.5, v68limP4bBL_2500c 105.1, v76p4nkgDLcr 117.4, v78gkN34g2Dc 90.2, v78gkS15g2b 85.4, v78pkS15b1 23.6, v76p10s1200kb1 19.0. v76p4ht built, waiting for a slot. Speed seen: 230-290 s wall per simulated s.
 - v78gkS24g2DLcr has finished (record in v2_runs). Free physical memory 1.3 GB, commit 15.9 GB, C: 32 GB.
 - Open: from about 01:30 solver places fall free with no job waiting; asked the paper session for the next runs.
+
+### 110. Paper batch 2026-12-27 00:50: S24 to r 130, two reactor sizes (agent: claude-main)
+- `queue_jobs_s36v78pS24L.txt` (queue.d `jobs_s36v78pS24L`): LpS24 = stage_variant --from cr, v78pkS24g2D -> v78pkS24g2DL, t 142. Started 00:52. Record v78pkS24g2DLcr.
+- `part2_runs.json` (STOP procedure): P2Bd005K sizes + 1250 and t_end 142 (straight to r 130); P2BL sizes + 2500. Nothing else changed. Campaign restarted 00:52 (one copy); both sizes wait for a solver place (2 ready). Checks are the campaign's usual ones at build.
+- measures_progress.json copied from 6dc851da (paper: 72 of 85).
+- Conditional (paper): if v78gkS15g2Dc reaches r 100 with no plant trip after Badajoz 4a, queue v78gkS15g2DL (r 100 -> 130). P1 on N34 on hold until the paper has checked v78gkN34g2Dc. No new run if free commit < 6 GB (18.8 GB at 00:53).
