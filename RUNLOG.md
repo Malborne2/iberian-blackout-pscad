@@ -23324,3 +23324,14 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - Second stages (r 55-76) valid, only the forced Granada trip at r 57.22. Mean GRA voltage at r 75-76: control v76kgb 433.1 kV; P1 24 % 425.2 (GFM 426.2);
   P1 52 % 418.7 (GFM 420.7); P10 600 Mvar 425.3. P10 600 Mvar lowers the southern zones by 8-9 kV before Granada trips and 8-9 kV at r 76 (target 10 +/- 3 kV).
 - PART2_RESULTS.md: 63 valid measure tests (dashboard file: 63 of 75).
+
+### 7. P1 shares 52 % and 24 %, P10 600 Mvar, STATCOM 3,000 Mvar, P2d 1,500 Mvar to r 130 (2026-12-26 22:35, agent: claude-paper)
+- Scored from the raw records with `results_table.py` (54 measure runs + 3 references + 14 first versions; 68 valid tests, same as the dashboard).
+  - v78pkS24g2Dc and v78pkS52g2Dc (r 100): prevented, only the two forced trips, margin +2.7 / +3.7 kV. Nearly the same as GFM (+2.4 / +3.5 kV).
+  - v68limP4bBL_3000c (r 130): prevented, only just (+0.2 kV, f 49.936 Hz); 7 trips from 4a on, the last at r 94.66. Limit between 2,000 and 3,000 Mvar.
+  - c130P2Bd005K_1500cr (r 130): prevented, no trips after r 100, margin +0.6 kV. Limit between 1,000 and 1,500 Mvar.
+  - v76p10s600kgDc (r 100): collapsed; loses step r 94.42, France opens r 96.72. Control D0K loses step at r 80.29. South 8-9 kV lower at r 75-76.
+- Cases checked by a full parameter comparison of the built v2.pscx: P1 S52 against S24 (only the 4 added plants differ), P1 S24 against GFM S24
+  (only the control type of the 2 plants), P4b 3,000 against 4,000 (17 STATCOM sizes x 0.75), P10 600 against 2,000 (17 reactor sizes x 0.30).
+- P4 second stage v76p4nkgb (r 55-76): valid, only the forced Granada trip. GRA 416.8 kV at r 75-76 (control 433.1 kV). Last stage v76p4nkgDc running.
+- Next sizes: P1 15 % (WAN + BAD), STATCOM 2,500 Mvar to r 130, P10 1,200 Mvar. The smallest P1 share that holds is continued to r 130.

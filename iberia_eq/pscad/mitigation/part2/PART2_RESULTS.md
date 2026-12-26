@@ -1,11 +1,11 @@
 # Part II results, scored from the raw records
 
-Generated 2026-12-26 20:00 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
+Generated 2026-12-26 22:31 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
 
 - **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain built with the measure from r 0, Granada and 4a forced. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
 - P5c 5 s, P4b 1,000 and the control case C1 were run without the frozen slow control; they collapse, and that control only matters in long runs without a collapse.
-- P10 2,000 Mvar lowered the voltage by about 35 kV instead of 10 kV; a 600 Mvar run follows. P2s 1,000 and the c130 runs continue a 100 s run from its snapshot.
+- P10 2,000 Mvar lowered the voltage by about 35 kV, 600 Mvar by 8 to 9 kV in the south (r 75-76). P2s 1,000 and the c130 runs continue a 100 s run from its snapshot.
 - Runs with a fault in the test (HVDC first tests, first GFM and P1, P2s and P2d without damping) are left out; they are marked INVALID in results.csv and RUNLOG.
 
 | Code | Measure | Size | Base | Outcome | Run to r | Trips from 4a on | Last trip r | Loses step r | France opens r | Margin kV | Frequency Hz, now -> projected | Record |
@@ -13,7 +13,9 @@ Generated 2026-12-26 20:00 by `results_table.py`; do not edit by hand. Outcome r
 | REF | No measure, own relays | 0  | A | collapsed | 85.4 | 10 | 79.03 | 80.14 | 81.72 | - | - | v68limA0K_0c |
 | REF | No measure, 4a forced | 0  | B | collapsed | 85.4 | 10 | 79.12 | 80.29 | 81.88 | - | - | v68limB0K_0c |
 | REF | No measure, long chain, 4a forced | 0  | D | collapsed | 85.6 | 10 | 79.12 | 80.29 | 81.88 | - | - | v68limD0K_0c |
-| P1 | Voltage control, all plants | 100 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +4.2 | 49.968 -> 49.968 | v78pkg2DLcr |
+| P1 | Voltage control, share of plants | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.7 | 49.963 -> 49.950 | v78pkS24g2Dc |
+| P1 | Voltage control, share of plants | 52 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.7 | 49.964 -> 49.951 | v78pkS52g2Dc |
+| P1 | Voltage control, share of plants | 100 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +4.2 | 49.968 -> 49.968 | v78pkg2DLcr |
 | P1 | Voltage control, nothing forced | 100 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +6.4 | 49.982 -> 49.981 | v78pkgUDc |
 | GFM | Grid-forming, share of plants | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.4 | 49.962 -> 49.952 | v78gkS24g2Dc |
 | GFM | Grid-forming, share of plants | 52 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.5 | 49.964 -> 49.950 | v78gkS52g2Dc |
@@ -25,7 +27,7 @@ Generated 2026-12-26 20:00 by `results_table.py`; do not edit by hand. Outcome r
 | P2 | Reactors following the voltage, 4a forced | 3000 Mvar | B | prevented | 130.0 | 7 | 95.41 | - | - | +0.2 | 49.937 -> 49.931 | v68limP2BL_3000c |
 | P2 | Reactors following the voltage, 4a forced | 4000 Mvar | B | prevented | 130.0 | 7 | 96.56 | - | - | +0.5 | 49.939 -> 49.935 | v68limP2BL_4000c |
 | P2d | Reactors, all zones, after 0.05 s | 1000 Mvar | B | collapsed | 100.0 | 8 | 96.22 | 99.52 | - | - | - | v68limP2Bd005K_1000c |
-| P2d | Reactors, all zones, after 0.05 s | 1500 Mvar | B | prevented | 100.0 | 5 | 78.62 | - | - | +0.8 | 49.955 -> 49.961 | v68limP2Bd005K_1500c |
+| P2d | Reactors, all zones, after 0.05 s | 1500 Mvar | B | prevented | 130.0 | 5 | 78.62 | - | - | +0.6 | 49.954 -> 49.955 | c130P2Bd005K_1500cr |
 | P2d | Reactors, all zones, after 0.05 s | 2000 Mvar | B | prevented | 100.0 | 5 | 78.97 | - | - | +1.2 | 49.955 -> 49.961 | v68limP2Bd005K_2000c |
 | P2d | Reactors, all zones, after 0.05 s | 4000 Mvar | B | prevented | 100.0 | 1 | 76.44 | - | - | +2.9 | 49.966 -> 49.972 | v68limP2Bd005K_4000c |
 | P2d | Reactors, all zones, after 1 s | 1000 Mvar | B | collapsed | 86.4 | 8 | 80.97 | 81.11 | 83.15 | - | - | v68limP2Bd1K_1000c |
@@ -44,6 +46,7 @@ Generated 2026-12-26 20:00 by `results_table.py`; do not edit by hand. Outcome r
 | P3 | Synchronous units absorb more |   | D | collapsed | 100.0 | 10 | 80.74 | 81.39 | 82.99 | - | - | v76p3kgDc |
 | P4b | STATCOM | 1000 Mvar | B | collapsed | 87.6 | 9 | 79.9 | 82.31 | 84.17 | - | - | v68limP4bB_1000c |
 | P4b | STATCOM | 2000 Mvar | B | collapsed | 110.5 | 10 | 102.76 | 104.17 | 106.03 | - | - | v68limP4bBL_2000c |
+| P4b | STATCOM | 3000 Mvar | B | prevented | 130.0 | 7 | 94.66 | - | - | +0.2 | 49.936 -> 49.932 | v68limP4bBL_3000c |
 | P4b | STATCOM | 4000 Mvar | B | prevented | 130.0 | 7 | 95.48 | - | - | +0.3 | 49.938 -> 49.934 | v68limP4bBL_4000c |
 | P5 | Higher trip thresholds, own relays | 1.08125 pu | A | collapsed | 96.4 | 9 | 90.92 | 92.05 | 93.62 | - | - | v68limP5ArKa_1p08125c |
 | P5 | Higher trip thresholds, own relays | 1.08312 pu | A | prevented | 100.0 | 0 | - | - | - | +0.7 | 49.969 -> 49.969 | v68limP5ArKa_1p08312c |
@@ -61,6 +64,7 @@ Generated 2026-12-26 20:00 by `results_table.py`; do not edit by hand. Outcome r
 | P6b | HVDC links reverse power | 1000 MW | B | collapsed | 85.8 | 10 | 79.12 | 80.6 | 82.54 | - | - | v68limP6bT_1000c |
 | P7 | Inertia of the Iberian units | +20 %  | D | collapsed | 100.0 | 10 | 79.13 | 80.35 | 82.06 | - | - | v79hkgDc |
 | P8 | Small PV rides through |   | D | collapsed | 100.0 | 10 | 79.12 | 80.33 | 81.94 | - | - | v76p8kgDc |
+| P10 | Lower starting voltage | 600 Mvar | D | collapsed | 100.0 | 8 | 93.95 | 94.42 | 96.72 | - | - | v76p10s600kgDc |
 | P10 | Lower starting voltage | 2000 Mvar | D | prevented | 100.0 | 1 | 76.44 | - | - | +11.2 | 49.975 -> 49.980 | v76p10kgDc |
 | C1 | No load shedding | 1  | B | collapsed | 85.6 | 10 | 79.12 | 80.29 | 81.82 | - | - | v68limC1B_1c |
 
@@ -73,6 +77,7 @@ Generated 2026-12-26 20:00 by `results_table.py`; do not edit by hand. Outcome r
 | P2 | own relays | 3000 Mvar | A | not settled | 100.0 | 7 | 95.05 | - | - | -4.5 | 49.942 -> 49.963 | v68limP2AK_3000c |
 | P2 | own relays | 4500 Mvar | A | not settled | 100.0 | 7 | 96.1 | - | - | -4.7 | 49.948 -> 49.984 | v68limP2AK_4500c |
 | P2 | 4a forced | 4000 Mvar | B | not settled | 100.0 | 7 | 96.56 | - | - | -4.6 | 49.949 -> 49.987 | v68limP2BK_4000c |
+| P2d | all zones, after 0.05 s | 1500 Mvar | B | prevented | 100.0 | 5 | 78.62 | - | - | +0.8 | 49.955 -> 49.961 | v68limP2Bd005K_1500c |
 | P2d | all zones, after 1 s | 1750 Mvar | B | not settled | 100.0 | 8 | 83.64 | - | - | +1.8 | 49.811 -> 49.688 | v68limP2Bd1K_1750c |
 | P2d | all zones, after 1 s | 2500 Mvar | B | not settled | 100.0 | 8 | 79.63 | - | - | -2.6 | 49.872 -> 49.837 | v68limP2Bd1K_2500c |
 | P2d | all zones, after 1 s | 4000 Mvar | B | prevented | 100.0 | 3 | 77.48 | - | - | +2.0 | 49.960 -> 49.959 | v68limP2Bd1K_4000c |
@@ -82,6 +87,4 @@ Generated 2026-12-26 20:00 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | not settled | 100.0 | 7 | 95.48 | - | - | -4.4 | 49.947 -> 49.977 | v68limP4bB_4000c |
 | P5 | 4a forced | 1.125 pu | B | prevented | 100.0 | 1 | 76.44 | - | - | +5.4 | 49.959 -> 49.949 | v68limP5BK_1p125c |
 
-Count: 50 measure runs + 3 reference runs in the first table, 13 first versions in the second: 63 valid measure tests.
-
-Not finished or not found: v68limP4bBL_3000c
+Count: 54 measure runs + 3 reference runs in the first table, 14 first versions in the second: 68 valid measure tests.

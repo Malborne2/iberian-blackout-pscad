@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 20:17",
- "now": "Voltage control on 52 % and 24 % of the plants, grid-forming on 15 % and 34 %, condensers at the official sites.",
- "next": "Next share for voltage control, then the smallest working size of each measure to 130 s.",
+ "updated": "26 Dec 2026, 22:40",
+ "now": "Condensers at the official sites (last stage), grid-forming on 15 % and 34 %, south-only reactors at 1,250 Mvar, continuations to 130 s.",
+ "next": "Voltage control on 15 %, STATCOM 2,500 Mvar, starting voltage about 20 kV lower.",
  "measures": [
   {
    "code": "P5",
@@ -26,10 +26,10 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 17,
-   "need": 17,
+   "done": 18,
+   "need": 18,
    "running": 0,
-   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 2,125 not settled; 1,750 fails. After 0.05 s: 1,500 holds, 1,000 fails. After 2 s 4,000 only just holds; after 3 s it fails",
+   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 2,125 not settled; 1,750 fails. After 0.05 s: 1,500 holds to 130 s, 1,000 fails. After 2 s 4,000 only just holds; after 3 s it fails",
    "invalid": 1
   },
   {
@@ -45,10 +45,10 @@
    "code": "P4b",
    "name": "STATCOM",
    "status": "works",
-   "done": 5,
-   "need": 5,
+   "done": 6,
+   "need": 6,
    "running": 0,
-   "note": "4,000 Mvar holds to 130 s with 7 plants lost; 2,000 fails"
+   "note": "3,000 Mvar holds to 130 s, only just, with 7 plants lost; 2,000 fails"
   },
   {
    "code": "GFM",
@@ -74,10 +74,10 @@
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 3,
-   "need": 3,
+   "done": 5,
+   "need": 5,
    "running": 0,
-   "note": "All plants: holds to 130 s, nearly the same as grid-forming. With nothing forced, no plant trips at all. First test was invalid",
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 24 % of the plants (two southern zones) is enough to 100 s. With nothing forced, no plant trips at all. First test was invalid",
    "invalid": 1
   },
   {
@@ -131,10 +131,10 @@
    "code": "P10",
    "name": "Lower starting voltage",
    "status": "works",
-   "done": 1,
-   "need": 1,
+   "done": 2,
+   "need": 2,
    "running": 0,
-   "note": "Holds to 100 s, but the voltage was about 35 kV lower instead of 10 kV. Smaller size follows"
+   "note": "About 10 kV lower (600 Mvar): fails, loses step at 94 s. About 35 kV lower (2,000 Mvar): holds to 100 s"
   },
   {
    "code": "P7",
@@ -152,7 +152,7 @@
    "done": 0,
    "need": 1,
    "running": 1,
-   "note": "Eight official sites. Full test restarted 16:43 (no fault found at the early check); result around midnight",
+   "note": "Eight official sites. Lowers the voltage in Granada by 16 kV before the cascade; last stage running, result around midnight",
    "invalid": 2
   },
   {
@@ -229,7 +229,9 @@
       "v78pkS52b1",
       "v78pkS52g*b",
       "v78pkS52g*c"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 3.7 kV margin"
     },
     {
      "code": "GFM",
@@ -249,7 +251,9 @@
       "v78pkS24b1",
       "v78pkS24g*b",
       "v78pkS24g*c"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 2.7 kV margin"
     },
     {
      "code": "GFM",
@@ -263,8 +267,13 @@
     },
     {
      "code": "P1",
-     "what": "Next share",
-     "note": "15, 37 or 86 %, set by the results above"
+     "what": "15 %: Badajoz and western Andalusia zones",
+     "note": "Next, because 24 % holds",
+     "tags": [
+      "v78pkS15b1",
+      "v78pkS15g*b",
+      "v78pkS15g*c"
+     ]
     },
     {
      "code": "GFM",
@@ -282,6 +291,14 @@
      "tags": [
       "v78gkS24g2DLc*",
       "v78gkS15g2DLc*"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "Smallest share that holds, to 130 s",
+     "tags": [
+      "v78pkS24g2DLc*",
+      "v78pkS15g2DLc*"
      ]
     }
    ]
@@ -418,7 +435,9 @@
      "what": "STATCOM, 3,000 Mvar, to 130 s",
      "tags": [
       "v68limP4bBL_3000c"
-     ]
+     ],
+     "result": "holds",
+     "note": "Only just: 0.2 kV margin; 7 plants lost, the last at 94.7 s"
     },
     {
      "code": "P10",
@@ -427,7 +446,9 @@
       "v76p10s600*b1",
       "v76p10s600*gb",
       "v76p10s600*c"
-     ]
+     ],
+     "result": "fails",
+     "note": "Collapse comes later: 7 more trips after 4a, loses step at 94.4 s instead of 80.3 s"
     },
     {
      "code": "P2s",
@@ -437,6 +458,22 @@
      ],
      "result": "holds",
      "note": "Last trip at 77.5 s, then steady; 1.1 kV margin"
+    },
+    {
+     "code": "P4b",
+     "what": "STATCOM, 2,500 Mvar, to 130 s",
+     "tags": [
+      "v68limP4bBL_2500c"
+     ]
+    },
+    {
+     "code": "P10",
+     "what": "Starting voltage about 20 kV lower (1,200 Mvar)",
+     "tags": [
+      "v76p10s1200*b1",
+      "v76p10s1200*gb",
+      "v76p10s1200*c"
+     ]
     }
    ]
   },
@@ -468,7 +505,9 @@
      "tags": [
       "c130P2Bd005K_1500c*",
       "v68limP2Bd005KL_1500c"
-     ]
+     ],
+     "result": "holds",
+     "note": "No more trips after 100 s; steady; 0.6 kV margin"
     },
     {
      "code": "P2s",
