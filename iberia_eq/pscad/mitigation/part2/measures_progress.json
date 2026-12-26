@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 05:30",
- "now": "First tests of the last four measures: synchronous condensers, small PV, more inertia, lower starting voltage. Also the unforced grid-forming run and smaller reactor sizes.",
- "next": "Unforced run of voltage control, then fine tuning: share of plants that need grid-forming or voltage control, and Mvar limits (plan: docs/PART2_FINE_TUNING.md, paper repository).",
+ "updated": "26 Dec 2026, 06:03",
+ "now": "First tests of small PV, more inertia and lower starting voltage; condensers restart with a corrected start. Unforced grid-forming run.",
+ "next": "Unforced run of voltage control, then the share of plants. Free slots already run the fine tuning below.",
  "measures": [
   {
    "code": "P5",
@@ -26,10 +26,10 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 9,
-   "need": 13,
-   "running": 2,
-   "note": "After 1 s: 3,250 Mvar holds to 100 s, 1,750 and 2,500 not settled yet, 1,000 fails. After 2 s 4,000 only just holds",
+   "done": 10,
+   "need": 10,
+   "running": 0,
+   "note": "After 1 s: 3,250 Mvar holds to 100 s, 1,750 to 2,875 not settled yet, 1,000 fails. After 2 s 4,000 only just holds",
    "invalid": 1
   },
   {
@@ -37,7 +37,7 @@
    "name": "Reactors that follow the voltage",
    "status": "works",
    "done": 6,
-   "need": 9,
+   "need": 6,
    "running": 0,
    "note": "3,000 Mvar holds to 130 s with 7 plants lost; 2,000 fails"
   },
@@ -46,7 +46,7 @@
    "name": "STATCOM",
    "status": "works",
    "done": 4,
-   "need": 6,
+   "need": 4,
    "running": 0,
    "note": "4,000 Mvar holds to 130 s with 7 plants lost; 1,000 fails"
   },
@@ -55,7 +55,7 @@
    "name": "Grid-forming renewable plants",
    "status": "works",
    "done": 1,
-   "need": 6,
+   "need": 2,
    "running": 1,
    "note": "Only Granada and Badajoz 4a trip; run to 100 s. First test was invalid",
    "invalid": 1
@@ -64,10 +64,10 @@
    "code": "P2s",
    "name": "Reactors in the south only",
    "status": "works",
-   "done": 1,
-   "need": 4,
-   "running": 1,
-   "note": "4,000 Mvar after 1 s works up to 100 s. First test: control oscillation",
+   "done": 2,
+   "need": 2,
+   "running": 0,
+   "note": "2,000 Mvar after 1 s works up to 100 s. First test: control oscillation",
    "invalid": 1
   },
   {
@@ -75,7 +75,7 @@
    "name": "Renewable plants control voltage",
    "status": "works",
    "done": 1,
-   "need": 6,
+   "need": 2,
    "running": 0,
    "note": "Only Granada and Badajoz 4a trip; run to 100 s. Nearly the same as grid-forming. First test was invalid",
    "invalid": 1
@@ -134,7 +134,7 @@
    "done": 0,
    "need": 1,
    "running": 1,
-   "note": "First start stopped after 1.5 s; restarts with a gradual start"
+   "note": ""
   },
   {
    "code": "P7",
@@ -151,8 +151,9 @@
    "status": "running",
    "done": 0,
    "need": 1,
-   "running": 1,
-   "note": ""
+   "running": 0,
+   "note": "Starts wrong: the condensers carried active power. Corrected start is being prepared",
+   "invalid": 2
   },
   {
    "code": "P8",
@@ -162,6 +163,211 @@
    "need": 1,
    "running": 1,
    "note": ""
+  }
+ ],
+ "_doc_fine": "Fine-tuning runs (paper repository docs/PART2_FINE_TUNING.md). tags = run records in stage order (fnmatch); state comes from the live runs; result (holds | fails | open) is written by hand after the check against the raw records.",
+ "fine": [
+  {
+   "title": "Do the plants also stop the first trips?",
+   "note": "Granada and Badajoz 4a trip only if their own protection acts.",
+   "rows": [
+    {
+     "code": "GFM",
+     "what": "All plants, nothing forced",
+     "tags": [
+      "v78gkgUb",
+      "v78gkgUDc"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "All plants, nothing forced",
+     "tags": [
+      "v78pkgUb",
+      "v78pkgUDc"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How many plants need the control?",
+   "note": "Share of the installed renewable capacity. 100 % works for both types. Starts after the runs with nothing forced.",
+   "rows": [
+    {
+     "code": "GFM",
+     "what": "52 %: all six southern zones",
+     "tags": [
+      "v78gkS52b1",
+      "v78gkS52g*b",
+      "v78gkS52g*c"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "52 %: all six southern zones",
+     "tags": [
+      "v78pkS52b1",
+      "v78pkS52g*b",
+      "v78pkS52g*c"
+     ]
+    },
+    {
+     "code": "GFM",
+     "what": "24 %: SCE and Badajoz zones",
+     "tags": [
+      "v78gkS24b1",
+      "v78gkS24g*b",
+      "v78gkS24g*c"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "24 %: SCE and Badajoz zones",
+     "tags": [
+      "v78pkS24b1",
+      "v78pkS24g*b",
+      "v78pkS24g*c"
+     ]
+    },
+    {
+     "code": "GFM",
+     "what": "Next share",
+     "note": "15, 38 or 86 %, set by the results above"
+    },
+    {
+     "code": "P1",
+     "what": "Next share",
+     "note": "15, 38 or 86 %, set by the results above"
+    },
+    {
+     "code": "GFM/P1",
+     "what": "34 %, outside the south only",
+     "note": "Shows if the place matters"
+    }
+   ]
+  },
+  {
+   "title": "How many Mvar, and how fast?",
+   "rows": [
+    {
+     "code": "P2d",
+     "what": "All zones, 1,750 Mvar after 1 s, to 130 s",
+     "tags": [
+      "c130P2Bd1K_1750c*"
+     ],
+     "note": "Not settled at 100 s"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 2,500 Mvar after 1 s, to 130 s",
+     "tags": [
+      "c130P2Bd1K_2500c*"
+     ],
+     "note": "Not settled at 100 s"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 2,875 Mvar after 1 s",
+     "result": "open",
+     "note": "Checked to 100 s: 7 plants lost after 4a, one more would follow"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 3,250 Mvar after 1 s",
+     "result": "holds",
+     "note": "To 100 s"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 2,000 Mvar after 0.05 s",
+     "result": "holds",
+     "note": "To 100 s"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 1,000 Mvar after 0.05 s",
+     "tags": [
+      "v68limP2Bd005K_1000c"
+     ]
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 4,000 Mvar after 3 s, to 130 s",
+     "tags": [
+      "v68limP2Bd3K*_4000c"
+     ]
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 2,000 Mvar after 1 s",
+     "result": "holds",
+     "note": "To 100 s"
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 1,000 Mvar after 1 s",
+     "tags": [
+      "v68limP2sBd1K_1000c"
+     ]
+    },
+    {
+     "code": "P2",
+     "what": "Following the voltage, own relays, 2,500 Mvar, to 130 s",
+     "tags": [
+      "v68limP2AKL_2500c"
+     ]
+    },
+    {
+     "code": "P2",
+     "what": "Following the voltage, 4a forced, 3,000 Mvar, to 130 s",
+     "tags": [
+      "v68limP2BL_3000c"
+     ]
+    },
+    {
+     "code": "P4b",
+     "what": "STATCOM, 2,000 Mvar, to 130 s",
+     "tags": [
+      "v68limP4bBL_2000c"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Does the smallest working size hold to 130 s?",
+   "note": "The sizes are set when the limits above are known.",
+   "rows": [
+    {
+     "code": "GFM",
+     "what": "100 % of capacity",
+     "tags": [
+      "v78gkg2DL*"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "100 % of capacity",
+     "tags": [
+      "v78pkg2DL*"
+     ]
+    },
+    {
+     "code": "P2d",
+     "what": "Smallest size after 1 s"
+    },
+    {
+     "code": "P2d",
+     "what": "Smallest size after 0.05 s"
+    },
+    {
+     "code": "P2s",
+     "what": "Smallest size, south only"
+    },
+    {
+     "code": "P5",
+     "what": "1.083 p.u., own relays"
+    }
+   ]
   }
  ]
 }

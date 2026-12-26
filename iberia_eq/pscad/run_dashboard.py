@@ -94,6 +94,39 @@ def stop_reason(tag):
         _SR[:] = [time.time(), D]
     return _SR[1].get(tag, "stopped: no end line (killed or crashed); reason not recorded")
 
+_CODES = (                                           # owner 2026-12-26: run tag -> measure code and plain words (first match wins)
+    (r"P2sBd(\w+?)K", "P2s", "Reactors in the south only, after {d} s"), (r"P2sB", "P2s", "Reactors in the south only"),
+    (r"P2Bd(\w+?)K", "P2d", "Reactors in all zones, after {d} s"), (r"P2Bd(\d+)", "P2d", "Reactors in all zones, after {d} s"),
+    (r"P2A", "P2", "Reactors that follow the voltage, own relays"), (r"P2B", "P2", "Reactors that follow the voltage, 4a forced"),
+    (r"P4b", "P4b", "STATCOM"), (r"P5a", "P5a", "Higher threshold, Badajoz 4a only"), (r"P5c", "P5c", "Longer trip delay"),
+    (r"P5A", "P5", "Higher trip thresholds, own relays"), (r"P5B", "P5", "Higher trip thresholds, 4a forced"),
+    (r"P6a", "P6a", "HVDC reactive power"), (r"P6b", "P6b", "HVDC power reversal"), (r"C1", "C1", "No load shedding"), (r"[ABD]0", "Base", "No measure"))
+_CHAINS = ((r"v78gk", "GFM", "Grid-forming plants"), (r"v78pk", "P1", "Plants in voltage control"), (r"v79h", "P7", "More inertia"),
+           (r"v76p10", "P10", "Lower starting voltage"), (r"v76p3", "P3", "Synchronous units absorb more"), (r"v76p4", "P4", "Synchronous condensers"),
+           (r"v76p8", "P8", "Small PV rides through"))
+def label(tag):
+    """(code, plain words) of a run tag; ('', '') when it belongs to no measure. Campaign: v68lim<id>_<size>c; continued runs: c130<id>_<size>cr."""
+    m = re.match(r"(v68lim|c130)(\w+?)_([\dp]+)c", tag)
+    if m:
+        sid, size = m.group(2), m.group(3).replace("p", ".")
+        for pat, code, txt in _CODES:
+            k = re.match(pat, sid)
+            if not k: continue
+            if "{d}" in txt: d = k.group(1); txt = txt.format(d="0." + d[1:] if d.startswith("0") and len(d) > 1 else d)
+            v = float(size)
+            q = "" if code in ("Base", "C1") else f": {v:g} p.u." if code in ("P5", "P5a") else f": {v:g} s" if code == "P5c" else f": {v:,.0f} MW" if code == "P6b" else f": {v:,.0f} Mvar"
+            return code, txt + q + (", to 130 s" if m.group(1) == "c130" or sid.endswith("L") else "")
+    for pat, code, txt in _CHAINS:
+        if not re.match(pat, tag): continue
+        rest = tag[re.match(pat, tag).end():]
+        sh = re.match(r"([SN])(\d\d)", rest) if code in ("GFM", "P1") else None
+        if sh: txt += f", {sh.group(2)} % of capacity" + (" outside the south" if sh.group(1) == "N" else ""); rest = rest[3:]
+        elif rest.startswith("gU"): txt += ", nothing forced"
+        if re.search(r"DL(c|cr)$", rest): return code, txt + ", to 130 s"
+        k = "k" in rest or code in ("GFM", "P1")
+        return code, txt + (": stage 1 of 3" if k and rest.endswith("b1") else ": stage 3 of 3" if k and rest.endswith(("c", "cr")) else ": stage 2 of 3" if k and rest.endswith("b") else ": preparation")
+    return ("SLD", "Readable model") if "sld" in tag.lower() else ("", "")
+
 def runs(filtered=True):
     now = time.time(); res = []; lv = live_tags()
     for log in [l for r in run_roots() for l in glob.glob(os.path.join(r, "*", "run.log"))]:
@@ -136,7 +169,7 @@ def runs(filtered=True):
             if old_ and now - old_[0] >= 60 and ts > old_[1]: spd = (now - old_[0]) / (ts - old_[1])
             elif ts > t_from: spd = wall / (ts - t_from)
         eta = spd * (dur - ts) if (spd and dur and ts is not None and state == "running") else None
-        res.append(dict(tag=tag, state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,
+        res.append(dict(tag=tag, tfrom=float(me.group(1)) if me else 0.0, code=label(tag)[0], what=label(tag)[1], state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,
                         spd=spd, eta=eta, why=why, start=time.strftime("%H:%M", time.localtime(t0)), work=work, t0=t0,
                         tend=os.path.getmtime(log)))
     if filtered:
@@ -191,7 +224,11 @@ button{font:12px system-ui;border:1px solid var(--bar);background:var(--card);co
 .mr code{font:600 12px Consolas,monospace;color:var(--mut)}.mr small{grid-column:2/-1;color:var(--mut);font-size:12px;line-height:1.3}
 .pp{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--mut)}.pp i{width:7px;height:7px;border-radius:50%;border:1px solid var(--mut)}.pp i.d{background:var(--fg);border-color:var(--fg)}.pp i.r{border-color:var(--run);background:var(--run)}
 .pp span{margin-left:4px}.inv{font-style:normal;font-size:11px;font-weight:600;color:var(--bad);border:1px solid var(--bad);border-radius:4px;padding:0 4px;margin-right:5px;white-space:nowrap}.nx{font-size:13px;margin-top:8px}.nx b{color:var(--mut);font-weight:600}
-</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
+.cd{font:700 13px Consolas,monospace;border:1px solid var(--run);color:var(--run);border-radius:5px;padding:0 6px;margin-right:4px}.rl{font-weight:600;font-size:14px;min-width:0}.tg{font:400 12px Consolas,monospace;color:var(--mut);margin-left:6px;overflow-wrap:anywhere}
+details{margin-top:8px;border-top:1px solid var(--bar);padding-top:6px}summary{cursor:pointer;font-size:13px;line-height:1.7}summary i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}summary code{font:600 12px Consolas,monospace;color:var(--mut);margin-left:6px}
+#fine h4{font-size:12px;margin:10px 0 2px}.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 20px}.fr{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid var(--bar);font-size:13px}
+.fr code{font:600 12px Consolas,monospace;color:var(--mut)}.fr small{display:block;color:var(--mut);font-size:12px;line-height:1.3}.fc{font-size:12px;white-space:nowrap}.fc i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="fine" hidden></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
 const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
@@ -200,17 +237,30 @@ const esc=(t)=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function meas(M){const e=document.getElementById('meas');if(!M||!M.measures){e.innerHTML='<b>Prevention measures</b> <span class="meta">no progress file</span>';return}
  const A=M.measures,by=k=>A.filter(m=>m.status==k),tried=A.length-by('running').length-by('todo').length;
  const pips=m=>{const n=Math.max(m.need,m.done+(m.running||0));return `<span class="pp" title="${m.done} tests done, ${m.running||0} running, ${n} planned">`+Array.from({length:n},(_,i)=>`<i class="${i<m.done?'d':i<m.done+(m.running||0)?'r':''}"></i>`).join('')+`<span>${m.done}/${n}</span></span>`};
- e.innerHTML=`<div class="top"><b>Prevention measures: ${tried} of ${A.length} tried</b><span class="meta">analysed ${esc(M.updated)}</span></div>`+
+ const H=`<div class="top"><b>Prevention measures: ${tried} of ${A.length} tried</b><span class="meta">analysed ${esc(M.updated)}</span></div>`+
  `<div class="ms">${MS.map(([k,l,c])=>by(k).map(m=>`<i style="background:${c}" title="${esc(m.name)}: ${l}"></i>`).join('')).join('')}</div>`+
- `<div class="mg">${MS.filter(([k])=>by(k).length).map(([k,l,c])=>`<div class="mc"><h3><i style="background:${c}"></i>${l} (${by(k).length})</h3>${by(k).map(m=>`<div class="mr"><code>${esc(m.code)}</code><span>${esc(m.name)}</span>${pips(m)}${m.note||m.invalid?`<small>${m.invalid?`<em class="inv" title="Not counted, must be repeated">${m.invalid} invalid</em>`:''}${esc(m.note)}</small>`:''}</div>`).join('')}</div>`).join('')}</div>`+
+ (()=>{const row=m=>`<div class="mr"><code>${esc(m.code)}</code><span>${esc(m.name)}</span>${pips(m)}${m.note||m.invalid?`<small>${m.invalid?`<em class="inv" title="Not counted, must be repeated">${m.invalid} invalid</em>`:''}${esc(m.note)}</small>`:''}</div>`;
+  const hd=(k,l,c)=>`<h3><i style="background:${c}"></i>${l} (${by(k).length})</h3>`,dec=['works','fails'],G=MS.filter(([k])=>by(k).length);
+  return `<div class="mg">${G.filter(([k])=>!dec.includes(k)).map(([k,l,c])=>`<div class="mc">${hd(k,l,c)}${by(k).map(row).join('')}</div>`).join('')}</div>`+
+   G.filter(([k])=>dec.includes(k)).map(([k,l,c])=>fold('m'+k,`<i style="background:${c}"></i><b>${l} (${by(k).length})</b> ${by(k).map(m=>`<code title="${esc(m.name)}">${esc(m.code)}</code>`).join(' ')}`,`<div class="mg">${by(k).map(row).join('')}</div>`)).join('')})()+
  `<div class="nx"><b>Now</b> ${esc(M.now)}</div><div class="nx" style="margin-top:2px"><b>Next</b> ${esc(M.next)}</div>`+
- `<div class="meta" style="margin-top:6px"><span>Dots = tests: filled done, blue running, empty still planned. Red label = invalid tests, not counted and repeated</span></div>`}
+ `<div class="meta" style="margin-top:6px"><span>Dots = tests: filled done, blue running, empty still planned. Red label = invalid tests, not counted and repeated</span></div>`;put(e,H)}
+const FS={running:['var(--run)','running'],between:['var(--run)','next stage waits'],finished:['var(--warn)','finished, being checked'],stopped:['var(--bad)','stopped, to be repeated'],planned:['var(--mut)','planned']};
+const RS={holds:['var(--ok)','holds'],fails:['var(--bad)','fails'],open:['var(--warn)','not settled']};
+function fine(M){const G=M&&M.fine,e=document.getElementById('fine');e.hidden=!G;if(!G)return;const A=G.flatMap(g=>g.rows),n=k=>A.filter(x=>x.state==k).length;
+ const chip=x=>{const c=x.result?RS[x.result]:FS[x.state];let t=c[1];if(x.state=='running')t=(x.n>1?`stage ${x.stage} of ${x.n}, `:'')+`${x.pct} %`+(x.eta!=null?`, ${f(x.eta)} left`:'');if(x.state=='between')t=`stage ${x.stage} of ${x.n} done`;
+  return `<span class="fc"><i style="background:${c[0]}"></i>${t}</span>`};
+ const H=`<div class="top"><b>Fine tuning: ${n('checked')} of ${A.length} runs checked</b><span class="meta">${n('running')} running · ${n('finished')} being checked · ${n('planned')} planned</span></div>`+
+ (()=>{const row=x=>`<div class="fr"><code>${esc(x.code)}</code><span>${esc(x.what)}${x.note?`<small>${esc(x.note)}</small>`:''}</span>${chip(x)}</div>`,ord={running:0,between:1,finished:2,stopped:3,planned:4};
+  return G.map(g=>{const L=g.rows.filter(x=>x.state!='checked').sort((p,q)=>ord[p.state]-ord[q.state]);return L.length?`<h4>${esc(g.title)}</h4>${g.note?`<div class="meta">${esc(g.note)}</div>`:''}<div class="fg">${L.map(row).join('')}</div>`:''}).join('')+
+   (n('checked')?fold('fchk',`<b>Checked runs (${n('checked')})</b>`,`<div class="fg">${A.filter(x=>x.state=='checked').map(row).join('')}</div>`):'')})();put(e,H)}
+const OPN={};const put=(e,h)=>{const c=h.replace(/<details open/g,'<details ');if(e.dataset.h!==c){e.dataset.h=c;e.innerHTML=h}};const fold=(k,head,body)=>`<details ${OPN[k]?'open':''} ontoggle="OPN['${k}']=this.open"><summary>${head}</summary>${body}</details>`;
 const FIN=['done','failed','stopped'];
 async function post(u){try{await fetch(u,{method:'POST'})}catch(e){}tick()}
 const lvl=(v)=>v>=90?'var(--bad)':v>=75?'var(--warn)':'var(--ok)';
 const sb=(lab,v,txt)=>`<div class="sbar"><span>${lab}</span><div class="bar"><div class="fill" style="width:${v}%;background:${lvl(v)}"></div></div><span>${txt}</span></div>`;
 async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;const O=J.opt||[];document.getElementById('opt').hidden=!O.length;document.getElementById('opt').innerHTML='<b>Offline dip optimizers</b>'+(O.length?O.map(o=>`<div class="meta"><span>${o.tag}</span><span>stage ${o.stage}${o.finished?' · finished':''}</span><span>${o.done} runs (${o.failed} failed)</span><span>base J ${o.baseJ==null?'–':o.baseJ.toFixed(2)}</span><span>best J ${o.bestJ==null?'–':o.bestJ.toFixed(2)} · MAD ${o.bestmad} kV · ${o.best}</span><span>updated ${f(o.age)} ago</span></div>`).join(''):'<div class="meta">none</div>');
- meas(J.measures);const K=J.cores;document.getElementById('cores').hidden=!K;if(K){const C=K.cores,freeP=C.some(c=>c.fast&&!c.jobs.length),shortP=C.some(c=>c.fast&&c.jobs.some(j=>j.short));
+ meas(J.measures);fine(J.measures);const K=J.cores;document.getElementById('cores').hidden=!K;if(K){const C=K.cores,freeP=C.some(c=>c.fast&&!c.jobs.length),shortP=C.some(c=>c.fast&&c.jobs.some(j=>j.short));
   const box=c=>{const n=c.jobs.length,lr=n==1&&!c.jobs[0].short;const cls=n>1?'bad':(!c.fast&&lr&&(freeP||shortP))?'warn':(c.fast?'P':'E');
    const tip=n>1?'SHARED: '+n+' solvers on one core':cls=='warn'?'long run on efficiency core while a performance core is free or holds a short run':'';
    return `<div class="core ${cls}" title="${tip}"><div class="cl"><span>core ${c.core} · cpu ${2*c.core}/${2*c.core+1}</span><span>${c.load}%</span></div>`+
@@ -225,7 +275,7 @@ async function tick(){try{const J=await (await fetch('/api')).json();const r=J.r
   +`<div class="meta"><span>${S.solvers} PSCAD solvers</span><span>${S.pscad} PSCAD instances</span><span>${S.twin} twin jobs</span></div>`;
  const sub=document.getElementById('sub');sub.textContent=`${r.filter(x=>x.state=='running').length} running · disk C: ${J.free_gb} GB free · updated ${new Date().toLocaleTimeString()}`;sub.style.color=J.free_gb<15?'var(--bad)':'';
  document.getElementById('list').innerHTML=r.map(x=>{const p=(x.t!=null&&x.dur)?Math.min(100,100*x.t/x.dur):(x.state=='done'?100:0);
- return `<div class="card"><div class="top"><span class="tag">${x.tag}</span><span><span class="st" style="background:${C[x.state]||'gray'}">${x.state}</span>${FIN.includes(x.state)&&x.t0?`<button class="x" title="hide this run" onclick="post('/hide?tag=${encodeURIComponent(x.tag)}&t0=${x.t0}')">×</button>`:''}</span></div>
+ return `<div class="card"><div class="top"><span class="rl">${x.code?`<b class="cd">${esc(x.code)}</b> ${esc(x.what)} `:''}<span class="${x.code?'tg':'tag'}">${x.tag}</span></span><span><span class="st" style="background:${C[x.state]||'gray'}">${x.state}</span>${FIN.includes(x.state)&&x.t0?`<button class="x" title="hide this run" onclick="post('/hide?tag=${encodeURIComponent(x.tag)}&t0=${x.t0}')">×</button>`:''}</span></div>
  <div class="bar"><div class="fill" style="width:${p}%;background:${C[x.state]||'gray'}"></div>${x.snap&&x.dur?`<div class="snap" style="left:${100*x.snap/x.dur}%" title="snapshot"></div>`:''}</div>
  <div class="meta"><span>${x.t!=null?x.t.toFixed(2):'–'} / ${x.dur??'–'} s simulated (${p.toFixed(0)} %)</span><span>started ${x.start}</span><span>wall ${f(x.wall)}</span>
  <span>${x.spd?x.spd.toFixed(0)+' s wall per sim s':''}</span><span>${x.eta!=null?'ETA '+f(x.eta):''}</span><span>${x.age!=null&&x.state!='done'?'last write '+f(x.age)+' ago':''}</span></div>
@@ -331,13 +381,32 @@ def cores():                                         # owner request (S34 sec 12
     return dict(cores=C, loose=loose)
 
 
-def measures():                                      # owner 2026-12-25: progress of the prevention measures (hand-written file)
-    try: return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mitigation", "part2", "measures_progress.json"), encoding="utf-8"))
+def measures(R):                                     # owner 2026-12-25: progress of the prevention measures (hand-written file)
+    """R = runs(filtered=False). Fine-tuning rows (owner 2026-12-26): state comes from the live runs of the row's tags (fnmatch patterns, in stage order);
+    the outcome is shown only when the hand-written 'result' says so (checked against the raw records), else 'finished, being checked'."""
+    import fnmatch
+    try:
+        M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mitigation", "part2", "measures_progress.json"), encoding="utf-8"))
+        for g in M.get("fine", []):
+            for x in g["rows"]:
+                if x.get("result"): x["state"] = "checked"; continue
+                T = x.get("tags") or []; x["state"] = "planned"; x["n"] = len(T)
+                for i, p in enumerate(T):
+                    hit = sorted((r for r in R if fnmatch.fnmatch(r["tag"], p)), key=lambda r: r["t0"])
+                    if not hit: continue
+                    r = hit[-1]; st = r["state"]; x["stage"] = i + 1; x["pct"] = max(0, round(100 * (r["t"] - r["tfrom"]) / (r["dur"] - r["tfrom"]))) if r["t"] and r["dur"] and r["dur"] > r["tfrom"] else 0; x["eta"] = r["eta"]
+                    x["state"] = "running" if st in ("running", "building", "stalled?") else "stopped" if st in ("failed", "stopped") else "finished" if i == len(T) - 1 else "between"
+        return M
     except Exception: return None
+
+_MP = [0.0, None]
+def progress():                                      # the full run scan costs about 1 s: refresh every 20 s, not every 5 s
+    if time.time() - _MP[0] > 20: _MP[:] = [time.time(), measures(runs(filtered=False))]
+    return _MP[1]
 
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), measures=measures(), cores=cores() if a.cores else None)).encode() if self.path.startswith("/api") else PAGE.encode()
+        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), measures=progress(), cores=cores() if a.cores else None)).encode() if self.path.startswith("/api") else PAGE.encode()
         self.send_response(200); self.send_header("Content-Type", "application/json" if self.path.startswith("/api") else "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
     def do_POST(self):                                # Clear finished / hide one run (owner request): only edits HIDDEN
