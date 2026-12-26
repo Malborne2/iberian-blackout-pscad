@@ -24240,3 +24240,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - P3F (`jobs_s36p3F`): K3F (B1), G3F (B2); stage C (stagec_s36p3Fc.txt, v76p3FkgD) queued only after the Q check at r 75.
 - Chains v68limP2r and v76p3F in best_chain.json, predictions committed, STATE PASS. For v68limP2r the stage A record v68ka has no outputs left: state check on v68kb1 with window r 54-55 (identical by construction, restart at r 55).
 - queue.d PRIORITY.lst: jobs_s36c2, jobs_s36p2r, jobs_s36p3F.
+
+### 113. C2 built case verified, running (2026-12-27 01:25, agent: claude-main)
+- v68limC2B_1: v2.pscx differs from v68limB0K_0 in 12 gain.G only (verify_case PASS). Rebuilt Main.f: M_ESxw0..5 = -0.06, -0.09, -0.08, -0.08, -0.07, -0.07 x SES; M_PTxw0..5 = -0.067, -0.066, -0.069, -0.066, -0.064, -0.097 x SPT (line 2187: -0.06). ref_check PASS. Record v68limC2B_1c running (t 88.2 at 01:25).
+- P2r and P3F: waiting for a queue place. P2sBd1K 1250 finished: prevented (campaign).
