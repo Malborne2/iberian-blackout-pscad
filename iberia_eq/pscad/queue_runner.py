@@ -188,6 +188,15 @@ while True:
             rc = j["p"].returncode; j["state"] = "done" if rc == 0 else "failed"; j["rc"] = rc
             if j["slot"]: busy.pop(j.get("cpu"), None)
             log(j["stem"], f"end   {j['id']} exit {rc} ({(time.time() - j['t0']) / 60:.0f} min)")
+            hung_ = False
+            if j["slot"] and rc != 0:                            # S36 sec 98 (paper): a hung PSCAD launch (run_v2 stage watchdog) is retried once at once
+                try: hung_ = "stage 'launch' took more than" in open(qlog(j), encoding="utf-8", errors="replace").read()[-20000:]
+                except OSError: pass
+            if hung_ and not j.get("hung"):
+                j["hung"] = 1; j["state"] = "wait"; log(j["stem"], f"retry {j['id']}: PSCAD launch hung, started again once"); continue
+            if hung_:
+                try: open(os.environ.get("PART2_EVENTS", r"C:\PSCAD_work\claude-main\w36\iberia_eq\pscad\mitigation\part2\events.log"), "a").write(time.strftime("%m-%d %H:%M") + f" WAKE queue job {j['key']}: PSCAD launch hung twice\n")
+                except OSError: pass
             if j["slot"] and rc != 0 and time.time() - j["t0"] < 150 and j.get("retry", 0) < 3:
                 j["retry"] = j.get("retry", 0) + 1; j["state"] = "wait"; j["nb"] = time.time() + 300
                 log(j["stem"], f"retry {j['id']} ({j['retry']}/3) in 5 min: failed within 150 s (refused solver?)"); continue

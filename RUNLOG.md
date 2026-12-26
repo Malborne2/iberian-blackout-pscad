@@ -24138,3 +24138,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   requeued K / G / C as jobs_s36v76p4n4 with --pre-from v76 (PRIORITY.lst updated): ref_check PASS, v76p4nkb1 launched 16:10:40.
 - Probe PR8b: 8th solver started 16:08 (probe 4): MAX 8 again. The seat came back about 2 h after the restart.
 - p4n_r5_check.py default run v76p4nkb1 (the real B1); runs on its own at t 17.
+- (sec 98, 16:22) v78gkS24g2Dc (CgS24): slot 8/8 taken, then stage 'launch' > 300 s at 16:18 (no simulation; no hung PSCAD left: the
+  watchdog closed its own). Requeued as jobs_s36cgs24r (started 16:20:25). queue_runner: a job whose log shows a hung launch is started
+  again once at once; a second hung launch writes a WAKE line to the campaign events.log. Runner restarted 16:20.
+  Paper session checked v78gkS52g2b / v78gkS24g2b valid (only Granada, forced; GRA at r 76 420.7 / 426.2 kV, control 432.9).
