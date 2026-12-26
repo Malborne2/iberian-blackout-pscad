@@ -24113,3 +24113,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   PC (7 instances, all live runs). solver_slots now reads the cap at every check (cap()), so the MAX file acts on waiting runs too. Cap 7 again;
   probe_8th_solver.sh (queue job PR8) tries a 0.5 s bt96 run as the 8th every 10 min while 7 run and sets MAX 8 when it starts (24 h).
   The owner says an extra instance exists (licence seat); releasing it is the owner's step.
+- (sec 96 cont., 15:27) P4n A4n: machine_check t 6-12 FAIL (2): France equivalent +17.4 MW, unit P0 330 +23.6 MW (limit 15); condensers ok.
+  build_rt stopped the chain, but the runner restart (14:41) had adopted A4n: exit '?' counted as OK, so V4n (pass) and S4n ran; S4n FAIL:
+  22 bus voltages outside 0.5 kV (GRA -1.43, SE +1.17). Chain finished (rest skipped). Sent to the paper session for a decision.
+  queue_runner: every job writes its exit code to <qlog>.rc; a later runner reads it when it adopts the job (no more exit '?' as OK).
+  Runner restarted 15:26. Probe PR8: 8th solver refused at 15:01 and 15:16.

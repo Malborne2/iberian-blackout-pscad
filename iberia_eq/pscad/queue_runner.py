@@ -198,7 +198,11 @@ while True:
                     if x["state"] == "run": x["p"].kill()
                 sys.exit(1)
         elif j["state"] == "ext":                                # started by an earlier runner: ended when its log is quiet
-            if not ext_alive(j): j["state"] = "done"; j["rc"] = None; log(j["stem"], f"end   {j['id']} exit ? (earlier runner; its process ended)")
+            if not ext_alive(j):                                 # S36 sec 96: the job writes its exit code to <qlog>.rc; a later runner reads it
+                try: rc_ = int(open(qlog(j) + ".rc").read().split()[-1])
+                except (OSError, ValueError, IndexError): rc_ = None
+                j["state"] = "done" if rc_ in (0, None) else "failed"; j["rc"] = rc_
+                log(j["stem"], f"end   {j['id']} exit {'?' if rc_ is None else rc_} (earlier runner; its process ended)")
     running = [j for j in J.values() if j["state"] == "run" and j["slot"]]
     young = max(sum(1 for j in running if time.time() - j["t0"] < 180), young_all())
     free = A.slots - max(len(running), v2exe() + young)
@@ -223,6 +227,7 @@ while True:
             open(STARTS, "a").write(f"{time.time():.0f} {j['key']} {cpu}\n")
         else:
             cmd = j["cmd"]
+        rcf_ = qlog(j).replace("\\", "/") + ".rc"; cmd = f"( {cmd} ); __rc=$?; echo $__rc > '{rcf_}'; exit $__rc"   # S36 sec 96
         j["p"] = subprocess.Popen([BASH, "-c", cmd], cwd=ROOT, stdout=open(qlog(j), "w"), stderr=subprocess.STDOUT)
         open(qlog(j) + ".pid", "w").write(str(j["p"].pid))                      # sec 142: liveness for a later runner
         j["state"] = "run"; j["t0"] = time.time(); log(j["stem"], f"start {j['id']}" + (f" cpu {j['cpu']}" if j["slot"] else ""))
