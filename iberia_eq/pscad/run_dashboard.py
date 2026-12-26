@@ -153,11 +153,14 @@ def runs(filtered=True):
         elif "run done" in txt: state = "done"
         elif lv is not None and tag not in lv: state = "stopped"          # process gone without an end line (killed)
         elif ts is not None: state = "stalled?" if age > 300 else "running"
-        else: state = "building"
+        else:                                                         # S36 sec 85 (owner): run_v2 waits for a solver slot before it builds;
+            lastl_ = [l for l in txt.splitlines() if l.strip()][-1:]      # say "waiting" (with the minutes) instead of "building"
+            state = "waiting" if lastl_ and "waiting for a free slot" in lastl_[0] else "building"
         why = ""
         m = re.search(r"(RUN FAILED: .*|BUILD ERRORS:.*|\w+Error: .*)", txt)
         if m: why = m.group(1)[:160]
         if state == "stopped" and not why: why = stop_reason(tag)
+        if state == "waiting": why = re.sub(r"^\d\d:\d\d:\d\d\s*", "", lastl_[0].strip())[:120]   # "8 solver slots busy ...: waiting for a free slot (30 min)"
         wall = (os.path.getmtime(log) if state in ("done", "failed", "stopped") else now) - t0
         # S34 sec 128: speed from the run's own progress. Snapshot restarts start at t_from (not 0), and the build and any
         # slow early phase (CPU collisions, sec 118) must not count: rate over the last 10 min of samples, else since start
@@ -189,7 +192,7 @@ def runs(filtered=True):
             res.append(dict(tag="generating " + os.path.basename(os.path.dirname(bl)), state="generating", t=None, dur=None,
                             snap=None, age=now - os.path.getmtime(bl), wall=None, spd=None, eta=None,
                             why=last, start="–"))
-    order = {"running": 0, "stalled?": 0, "building": 1, "generating": 1, "failed": 2, "stopped": 3, "done": 3}
+    order = {"running": 0, "stalled?": 0, "building": 1, "waiting": 1, "generating": 1, "failed": 2, "stopped": 3, "done": 3}
     return sorted(res, key=lambda r: (order.get(r["state"], 9), -(r["wall"] or 0)))
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSCAD runs</title>
@@ -231,7 +234,7 @@ details{margin-top:8px;border-top:1px solid var(--bar);padding-top:6px}summary{c
 .fr code{font:600 12px Consolas,monospace;color:var(--mut)}.fr small{display:block;color:var(--mut);font-size:12px;line-height:1.3}.fc{font-size:12px;white-space:nowrap}.fc i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
 </style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="fine" hidden></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
-const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
+const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',waiting:'var(--warn)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
 const MS=[['works','Prevents the collapse','var(--ok)'],['unclear','Tested, not settled yet','var(--warn)'],['fails','Does not prevent it','var(--bad)'],['running','First test running','var(--run)'],['todo','Not started','var(--bar)']];
 const esc=(t)=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -396,7 +399,7 @@ def measures(R):                                     # owner 2026-12-25: progres
                     hit = sorted((r for r in R if fnmatch.fnmatch(r["tag"], p)), key=lambda r: r["t0"])
                     if not hit: continue
                     r = hit[-1]; st = r["state"]; x["stage"] = i + 1; x["pct"] = max(0, round(100 * (r["t"] - r["tfrom"]) / (r["dur"] - r["tfrom"]))) if r["t"] and r["dur"] and r["dur"] > r["tfrom"] else 0; x["eta"] = r["eta"]
-                    x["state"] = "running" if st in ("running", "building", "stalled?") else "stopped" if st in ("failed", "stopped") else "finished" if i == len(T) - 1 else "between"
+                    x["state"] = "running" if st in ("running", "building", "waiting", "stalled?") else "stopped" if st in ("failed", "stopped") else "finished" if i == len(T) - 1 else "between"
         return M
     except Exception: return None
 
