@@ -24075,3 +24075,20 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   12:44, not 12:48 as told to the paper session. measures_progress.json from paper commit f97fd6a8.
 - (sec 94 cont., 12:50) Each runner restart re-skipped old waiting jobs of finished files (51 WAKE lines). 136 jobs files whose log ends
   "queue finished" moved from repo/iberia_eq/pscad/queue.d to queue.done (logs stay); queue.d keeps the 5 live files and PRIORITY.lst.
+
+### 95. PC restart at about 12:59; all runs restarted from their last snapshot; cleanup (2026-12-26 14:15-14:35, agent: claude-main)
+- The PC restarted unexpectedly (last record writes 12:59, boot 14:14). No PSCAD, runner, guard or driver survived. Eight runs were cut off:
+  A4n v76p4na (stage A, t 2.9) -> cold start again; KpS52 v78pkS52b1 (B1; its solver had stalled at t 65.30 since 12:32, supervisor silent,
+  no b1 snapshot) and KpS24 v78pkS24b1 (B1, t 60.2) -> B1 again from v78a; K10s v76p10s600kb1 (B1, t 51.5) -> B1 again from v76a;
+  GgS52 / GgS24 v78gkS52g2b / v78gkS24g2b (B2, t 72.7 / 71.6) -> B2 again from the saved v78gkS52b1 / v78gkS24b1 snapshots;
+  campaign v68limP2sBd1K_1500c (C, t 99.9) and v68limP4bBL_3000c (C, t 125.8) -> stage C again from the r 76 snapshot (no snapshot is
+  written inside a stage except at its end; P4bBL's r 100 snapshot exists, but the driver has no continuation path for a run in flight).
+- New queue_reset_interrupted.py: removes a queue log's dangling "start <id>" lines whose bash is not alive (backup .log.bak_reset), so the
+  restarted runner starts those jobs again instead of judging them ended ("exit ?", which would release their dependents). Reset exactly the 8.
+- Stale locks removed (11 run_v2.lock, campaign .lock, 8 solver_slots entries); the cut-off record folders (run.log only) deleted.
+- start_queue_watch.sh now starts the runner with --slots 8 --cpus 2,4,6,0,8,10,12,14 --stagger 15. Started run_guard, affinity_guard,
+  queue runner, campaign driver (it closes firewall notices every 60 s: fw_closed 54 so far, 0 open), both dashboards (local and Tailscale
+  100.106.88.76:8765, HTTP 200), event watcher. All 8 jobs started 14:21-14:25, A4n first.
+- Cleanup (owner): deleted records v76p4a_lfv0 / v76p4a_mean (old wrong-layout P4 starts) and v76p4nt_1 / v76p4nt_2 (failed short tests;
+  results in sec 93), partial work outputs of v68limP5A_1p13437 and v78gkgD: 0.9 GB, 43 GB free. Records of the current chains (B1 / B2 / C,
+  continuations, settle) are kept: later stages, state gates and the paper read them.
