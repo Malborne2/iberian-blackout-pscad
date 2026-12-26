@@ -26,8 +26,8 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 16,
-   "need": 16,
+   "done": 17,
+   "need": 17,
    "running": 0,
    "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 2,125 not settled; 1,750 fails. After 0.05 s: 1,500 holds, 1,000 fails. After 2 s 4,000 only just holds; after 3 s it fails",
    "invalid": 1

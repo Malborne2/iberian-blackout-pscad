@@ -29,6 +29,10 @@ RUNS = [
  ("P7", "Inertia of the Iberian units", "", "D", [("v79hkgDc", "+20 %")]), ("P8", "Small PV rides through", "", "D", [("v76p8kgDc", "")]),
  ("P10", "Lower starting voltage", "Mvar", "D", [("v76p10kgDc", 2000)]), ("C1", "No load shedding", "", "B", lim("C1B", 1)),
 ]
+# First versions of runs above that were repeated or continued to r 130: they count as tests on the dashboard, the longer run decides.
+FIRST = [("P2", "own relays", "Mvar", "A", lim("P2AK", 3000, 4500)), ("P2", "4a forced", "Mvar", "B", lim("P2BK", 4000)), ("P2d", "all zones, after 1 s", "Mvar", "B", lim("P2Bd1K", 1750, 2500, 4000)),
+ ("P2d", "all zones, after 2 s", "Mvar", "B", lim("P2Bd2K", 4000)), ("P2s", "south, after 1 s", "Mvar", "B", lim("P2sBd1K", 1000)), ("P4b", "STATCOM", "Mvar", "B", lim("P4bB", 2000, 4000)),
+ ("P5", "4a forced", "pu", "B", lim("P5BK", 1.125))]
 NOTES = """- **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain built with the measure from r 0, Granada and 4a forced. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
 - P5c 5 s, P4b 1,000 and the control case C1 were run without the frozen slow control; they collapse, and that control only matters in long runs without a collapse.
@@ -63,18 +67,24 @@ if __name__ == "__main__":
         if os.path.exists(z): return int(os.path.getmtime(z))
         return int(os.path.getmtime(g)) if os.path.exists(g) and "outputs copied" in open(g, encoding="utf-8", errors="replace").read()[-3000:] else None
     par = lambda n: n[:-1].replace("c130", "v68lim")            # c130<x>cr continues v68lim<x>c from r 100: trips before that come from the first record
-    M = {n: mt(n) for *_, z in RUNS for k, _ in z for n in ([k, par(k)] if k.startswith('c130') else [k])}; todo = [n for n, m in M.items() if m and (C.get(n, {}).get("mtime") != m or C[n]["outcome"] == "error")][:a.max_new]
+    M = {n: mt(n) for *_, z in RUNS + FIRST for k, _ in z for n in ([k, par(k)] if k.startswith('c130') else [k])}; todo = [n for n, m in M.items() if m and (C.get(n, {}).get("mtime") != m or C[n]["outcome"] == "error")][:a.max_new]
     with ProcessPoolExecutor(a.par) as e:
         for n, o in e.map(score, todo): C[n] = {**o, "mtime": M[n]}
     json.dump(C, open(CACHE, "w", encoding="utf-8", newline="\n"), indent=0, sort_keys=True)
     W = ["# Part II results, scored from the raw records", "", f"Generated {time.strftime('%Y-%m-%d %H:%M')} by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.", "", NOTES, "",
          "| Code | Measure | Size | Base | Outcome | Run to r | Trips from 4a on | Last trip r | Loses step r | France opens r | Margin kV | Frequency Hz, now -> projected | Record |", "|" + "---|" * 13]
-    miss = []
-    for code, what, unit, base, z in RUNS:
-        for n, x in z:
-            o = C.get(n)
-            if not o: miss.append(n); continue
-            m = re.search(r"f ([\d.]+ -> [\d.]+) Hz, margin ([+-][\d.]+)", o["detail"]); T = o["trips"]; T = [x for x in C[par(n)]["trips"] if x[0] < o["r0"]] + [x for x in T if x[0] > o["r0"] + 0.1] if n.startswith("c130") else T; f = lambda v: "-" if v is None else v
-            W.append(f"| {code} | {what} | {x} {unit if x != '' else ''} | {base} | {o['outcome']} | {o['r_end']} | {len(T)} | {T[-1][0] if T else '-'} | {f(o['OOS'])} | {f(o['BRKFR'])} | {m[2] if m else '-'} | {m[1] if m else '-'} | {n} |")
-    if miss: W += ["", "Not finished or not found: " + ", ".join(miss)]
-    open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(W) + "\n"); print(len(todo), "scored;", len(C), "in the table; missing", miss, [n for n in C if C[n]["outcome"] == "error"])
+    miss, H, rows = [], W[-2:], []
+    for title, RR in (("", RUNS), ("## First versions to r 100, repeated or continued later", FIRST)):
+        if title: W += ["", title, ""] + H
+        n0 = len(W)
+        for code, what, unit, base, z in RR:
+            for n, x in z:
+                o = C.get(n)
+                if not o: miss.append(n); continue
+                m = re.search(r"f ([\d.]+ -> [\d.]+) Hz, margin ([+-][\d.]+)", o["detail"]); T = o["trips"]; T = [x for x in C[par(n)]["trips"] if x[0] < o["r0"]] + [x for x in T if x[0] > o["r0"] + 0.1] if n.startswith("c130") else T; f = lambda v: "-" if v is None else v
+                W.append(f"| {code} | {what} | {x} {unit if x != '' else ''} | {base} | {o['outcome']} | {o['r_end']} | {len(T)} | {T[-1][0] if T else '-'} | {f(o['OOS'])} | {f(o['BRKFR'])} | {m[2] if m else '-'} | {m[1] if m else '-'} | {n} |")
+        rows.append(len(W) - n0)
+    ref = sum(1 for q in RUNS if q[0] == "REF" for n, _ in q[4] if n in C)
+    W += ["", f"Count: {rows[0] - ref} measure runs + {ref} reference runs in the first table, {rows[1]} first versions in the second: {rows[0] - ref + rows[1]} valid measure tests."]
+    if miss: W += ["", "Not finished or not found: " + ", ".join(dict.fromkeys(miss))]
+    open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(W) + "\n"); print(len(todo), "scored;", rows, "rows; missing", miss, [n for n in C if C[n]["outcome"] == "error"])

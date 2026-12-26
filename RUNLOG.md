@@ -23311,3 +23311,9 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - All 21 RES plants: sum Q within 20 of 3,000 Mvar, sum P within 11 of 19,860 MW. Condensers: sum Q +68 -> +20 Mvar while the voltage rises about 1.2 kV
   (the control rises 3.4 kV at GRA). The difference shrinks after r 5. Conclusion: most likely the condensers' own effect, not a fault; not proven from 5 s.
   The run was started again (16:43) and is judged again at r 50. The scripts for this one-off reading were not kept; the partial record was replaced by the new run.
+
+### 5. Count of Part II tests: dashboard against PART2_RESULTS.md; correction to sec 3 (2026-12-26 19:45, agent: claude-paper)
+
+- Correction to sec 3: "56 records scored" included 3 first versions used only for their trip times. The table had 53 rows: 50 measure runs and 3 reference runs.
+- The dashboard also counts 11 first versions to r 100 that were later repeated or continued to r 130. They are now listed in a second table, so both give 61 valid tests
+  (P2d corrected from 16 to 17). The 13 invalid tests are counted in neither.
