@@ -24053,3 +24053,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   Short test 3 jobs_s36v76p4nt3; jobs_s36v76p4n.pending now on P4n3 / p4n3.json, released when T9m passes. Paper session told only if test 3 fails.
 - (sec 93 cont., 11:45) P2Bd3K 4000: early_check at the default r 79.5 flagged NO EFFECT and stopped it; the 3 s delay switches at r 79.44, so
   no effect can show by r 79.5. part2_runs.json P2Bd3K "by" 82.8; driver restarted (STOP procedure), the retry uses it.
+- (sec 93 cont., 12:40) Short test 3 (v76p4nt): condenser_verify PASS, MACHINE CHECK PASS (all six |P| <= 4.7 MW, sum -6.7 MW) at 11:53. The
+  release watcher did not fire: it searched "end T9m", the queue log writes "end   T9m" (several spaces), so it waited on. Found by the paper
+  session at 12:37; jobs_s36v76p4n released by hand 12:37:26, A4n started 12:39:55 (cpu 12). Watcher (my shell task) stopped.
+- Rule from now on (paper request): a chain gated on a short test goes into queue.d at once, its first job depending on the test across files,
+  e.g. "A4n | 1 | ok:jobs_s36v76p4nt3:T9m | ..." (queue_runner resolves "ok:<stem>:<id>"; a failed test skips the chain). No watcher scripts.
