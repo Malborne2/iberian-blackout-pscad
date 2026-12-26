@@ -23335,3 +23335,13 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
   (only the control type of the 2 plants), P4b 3,000 against 4,000 (17 STATCOM sizes x 0.75), P10 600 against 2,000 (17 reactor sizes x 0.30).
 - P4 second stage v76p4nkgb (r 55-76): valid, only the forced Granada trip. GRA 416.8 kV at r 75-76 (control 433.1 kV). Last stage v76p4nkgDc running.
 - Next sizes: P1 15 % (WAN + BAD), STATCOM 2,500 Mvar to r 130, P10 1,200 Mvar. The smallest P1 share that holds is continued to r 130.
+
+### 8. P4 (synchronous condensers) prevents the collapse; unforced GFM and P1 to r 130 (2026-12-27 00:20, agent: claude-paper)
+- v76p4nkgDc (r 100): prevented, only the two forced trips, margin +5.2 kV, f 49.965 -> 49.952 Hz (projected). GRA 418.2 kV at r 100.
+  Condensers: SCE, BAD, VAL, CAC 250 MVA, SE, NW 500 MVA = 2,000 MVA. Total Q -373 Mvar just before 4a, -604 at r 79-80, -534 at r 95-100.
+  BAD is near its absorption limit (UEL -0.45 p.u.: -106 of -112.5 Mvar at r 95-100, mean; short dips to -142); SCE and CAC -86 and -107 Mvar.
+- Case check: v76p4nkgD against v76p3kgD differs only in the six added units and the three Kdrp values that belong to P3.
+- P4 acts from r 0, like P1, GFM and P10: the voltage is already 16 kV lower at r 76. P2 and P4b act later, so sizes are not directly comparable.
+- The recorded start-state deviation (within 30 MW / 2.0 kV) does not decide the result: the margin is above 2 kV.
+- v78gkgUDLcr and v78pkgUDLcr (r 130, nothing forced): no plant trips at all, f 49.981 Hz, margin +5.5 and +6.2 kV.
+- Stage B1 of GFM S15 and N34 (r 0-55): no trips. Next for P4: continue to r 130, then half size (1,000 MVA, same sites).

@@ -1,6 +1,6 @@
 # Part II results, scored from the raw records
 
-Generated 2026-12-26 22:31 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
+Generated 2026-12-27 00:14 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
 
 - **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain built with the measure from r 0, Granada and 4a forced. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
@@ -16,11 +16,11 @@ Generated 2026-12-26 22:31 by `results_table.py`; do not edit by hand. Outcome r
 | P1 | Voltage control, share of plants | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.7 | 49.963 -> 49.950 | v78pkS24g2Dc |
 | P1 | Voltage control, share of plants | 52 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.7 | 49.964 -> 49.951 | v78pkS52g2Dc |
 | P1 | Voltage control, share of plants | 100 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +4.2 | 49.968 -> 49.968 | v78pkg2DLcr |
-| P1 | Voltage control, nothing forced | 100 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +6.4 | 49.982 -> 49.981 | v78pkgUDc |
+| P1 | Voltage control, nothing forced | 100 % of plants | unforced | prevented | 130.0 | 0 | - | - | - | +6.2 | 49.982 -> 49.981 | v78pkgUDLcr |
 | GFM | Grid-forming, share of plants | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.4 | 49.962 -> 49.952 | v78gkS24g2Dc |
 | GFM | Grid-forming, share of plants | 52 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.5 | 49.964 -> 49.950 | v78gkS52g2Dc |
 | GFM | Grid-forming, share of plants | 100 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +3.9 | 49.967 -> 49.967 | v78gkg2DLcr |
-| GFM | Grid-forming, nothing forced | 100 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +5.6 | 49.981 -> 49.980 | v78gkgUDc |
+| GFM | Grid-forming, nothing forced | 100 % of plants | unforced | prevented | 130.0 | 0 | - | - | - | +5.5 | 49.981 -> 49.980 | v78gkgUDLcr |
 | P2 | Reactors following the voltage, own relays | 2000 Mvar | A | collapsed | 93.4 | 10 | 89.58 | 87.16 | 90.91 | - | - | v68limP2AK_2000c |
 | P2 | Reactors following the voltage, own relays | 2500 Mvar | A | collapsed | 108.6 | 10 | 104.71 | 102.06 | 106.11 | - | - | v68limP2AKL_2500c |
 | P2 | Reactors following the voltage, own relays | 3000 Mvar | A | prevented | 130.0 | 7 | 95.05 | - | - | +0.5 | 49.933 -> 49.927 | v68limP2AKL_3000c |
@@ -48,6 +48,7 @@ Generated 2026-12-26 22:31 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 2000 Mvar | B | collapsed | 110.5 | 10 | 102.76 | 104.17 | 106.03 | - | - | v68limP4bBL_2000c |
 | P4b | STATCOM | 3000 Mvar | B | prevented | 130.0 | 7 | 94.66 | - | - | +0.2 | 49.936 -> 49.932 | v68limP4bBL_3000c |
 | P4b | STATCOM | 4000 Mvar | B | prevented | 130.0 | 7 | 95.48 | - | - | +0.3 | 49.938 -> 49.934 | v68limP4bBL_4000c |
+| P4 | Synchronous condensers, six official sites | 2000 MVA | D | prevented | 100.0 | 1 | 76.44 | - | - | +5.2 | 49.965 -> 49.952 | v76p4nkgDc |
 | P5 | Higher trip thresholds, own relays | 1.08125 pu | A | collapsed | 96.4 | 9 | 90.92 | 92.05 | 93.62 | - | - | v68limP5ArKa_1p08125c |
 | P5 | Higher trip thresholds, own relays | 1.08312 pu | A | prevented | 100.0 | 0 | - | - | - | +0.7 | 49.969 -> 49.969 | v68limP5ArKa_1p08312c |
 | P5 | Higher trip thresholds, own relays | 1.085 pu | A | prevented | 100.0 | 0 | - | - | - | +1.5 | 49.969 -> 49.969 | v68limP5ArKa_1p085c |
@@ -72,6 +73,8 @@ Generated 2026-12-26 22:31 by `results_table.py`; do not edit by hand. Outcome r
 
 | Code | Measure | Size | Base | Outcome | Run to r | Trips from 4a on | Last trip r | Loses step r | France opens r | Margin kV | Frequency Hz, now -> projected | Record |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | nothing forced | 100 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +6.4 | 49.982 -> 49.981 | v78pkgUDc |
+| GFM | nothing forced | 100 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +5.6 | 49.981 -> 49.980 | v78gkgUDc |
 | P1 | all plants | 100 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +4.7 | 49.967 -> 49.954 | v78pkg2Dc |
 | GFM | all plants | 100 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +4.1 | 49.966 -> 49.955 | v78gkg2Dc |
 | P2 | own relays | 3000 Mvar | A | not settled | 100.0 | 7 | 95.05 | - | - | -4.5 | 49.942 -> 49.963 | v68limP2AK_3000c |
@@ -87,4 +90,4 @@ Generated 2026-12-26 22:31 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | not settled | 100.0 | 7 | 95.48 | - | - | -4.4 | 49.947 -> 49.977 | v68limP4bB_4000c |
 | P5 | 4a forced | 1.125 pu | B | prevented | 100.0 | 1 | 76.44 | - | - | +5.4 | 49.959 -> 49.949 | v68limP5BK_1p125c |
 
-Count: 54 measure runs + 3 reference runs in the first table, 14 first versions in the second: 68 valid measure tests.
+Count: 55 measure runs + 3 reference runs in the first table, 16 first versions in the second: 71 valid measure tests.

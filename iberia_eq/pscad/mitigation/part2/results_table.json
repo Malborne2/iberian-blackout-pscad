@@ -2265,6 +2265,21 @@
 ]
 ]
 },
+"v76p4nkgDc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.965 -> 49.952 Hz, margin +5.2 kV",
+"mtime": 1798319546,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
 "v76p8kgDc": {
 "BRKFR": 81.94,
 "OOS": 80.33,
@@ -2380,6 +2395,16 @@
 ]
 ]
 },
+"v78gkgUDLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 0.00, f 49.981 -> 49.980 Hz, margin +5.5 kV",
+"mtime": 1798317427,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": []
+},
 "v78gkgUDc": {
 "BRKFR": null,
 "OOS": null,
@@ -2453,6 +2478,16 @@
 "Badajoz4a"
 ]
 ]
+},
+"v78pkgUDLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 0.00, f 49.982 -> 49.981 Hz, margin +6.2 kV",
+"mtime": 1798318148,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": []
 },
 "v78pkgUDc": {
 "BRKFR": null,
