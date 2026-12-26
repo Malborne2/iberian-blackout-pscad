@@ -8,7 +8,7 @@ Report data (data/targets_*.csv, digitised earlier, RUNLOG stage 0 sec 3; time i
   Carmona (S32 sec 18, owner): two panels, each report figure as printed, never stitched (rms/carmona_ref.py):
     panel 1 Fig 1-8 (p.15) Carmona, r 0-78.8;  panel 2 Fig 3-7b (p.129), r 70-83.7, a Carmona-level trace (not the
     network maximum: [FR] p.123 PMU maxima 442.5 / 451.4 kV at r 77 / 78 are drawn against the model maximum instead).
-    Model: WAN zone bus as is, and WAN - ZOFF (3.9 kV, WAN starts at the 413 kV zone mean, Carmona at 409.1 kV).
+    Model: bus CAR directly, no offset; only old cases without a CAR bus: WAN, and WAN - ZOFF (3.9 kV).
   Fig 4-89 / 4-90 (p.299)  PMU frequency; La Cereal (north of Madrid) voltage in pu
 Model (report time r = (t - t0) * tw for r < 76 s, then real time):
   400 kV maximum over the Spanish buses (PMU, 3 cycles); bus WAN as the Carmona proxy

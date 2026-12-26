@@ -23414,3 +23414,9 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - Owner: the model's MAD bus is an equivalent of the whole Madrid zone, not a substation, so it is not compared with La Cereal in figures.
 - Removed from report_variants.py (event figure), fig_event_check.py, report_overlay.py (--full) and from Part I (fig_ties, map, scorecard, criteria).
   The known difference (minimum 404 against 420 kV; too high after the separation) stays stated in the Part I limitations and in REPORT_COMPARISON.md.
+
+### 18. Carmona has its own bus, no offset; exchange cited from Fig 4-93 (2026-12-27, agent: claude-paper)
+- Checked in v68gw4S1Y6k3e/v2.pscx: node B_CAR with its own local load behind L_CAR (0.9 + j9.0 ohm) from WAN, recorded as V_CAR. extract_curves.py uses V_CAR directly.
+  The 3.9 kV offset (S31 sec 86) was replaced by this bus in S32 sec 18-19 and is not used in any present result. My statement to the owner that it was is wrong.
+- Owner: the remark on the swapped names of Fig 4-91 is not needed. Papers and figures now cite Fig 4-93 (p. 301), the same curves with the right names;
+  the proof stays in SOURCES.md and sec 14 only.

@@ -31,7 +31,7 @@ voltage at La Cereal is 17 kV too high on average (at most 20 kV; Part I curve d
 source: `fig_event_check.py`. The Part II base cases (slow reactive control frozen, 4a forced) lose step 0.2 s later than our best run: that is the
 delay visible in `report_variants.png`.
 
-The legend of Fig 4-91 swaps "Simulation" and "PMUs" (proof in SOURCES.md); the script corrects this.
+Exchange curves: Fig 4-93 (p. 301) shows the measurement and the base simulation with the right names.
 
 ## What does not match
 - Without a measure, our import maximum is 2.4 GW; the report model gives 3.6 GW and the measurement 3.8 GW.
