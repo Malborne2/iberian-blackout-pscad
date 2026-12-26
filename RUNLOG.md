@@ -24152,3 +24152,10 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   the voltage difference; stop only on the health guard, a growing f / PFR / unit P swing or a relay trip before Granada; at r 20 and r 50 log
   condenser Q next to the bus voltages (p4n_q_check.py, output logs_s34/p4n_q_check.txt). K / G / C requeued (jobs_s36v76p4n5, priority
   again); v76p4nkb1 simulating since 16:43 (8/8).
+
+### 99. GFM shares S15 and N34 queued; r 130 continuations started (2026-12-26, agent: claude-main)
+- Paper session: v78gkS24g2Dc and v78gkS52g2Dc valid and prevented to r 100 (margin +2.4 / +3.5 kV, only the two forced trips).
+- Queued `queue.d/jobs_s36gfm2.txt` (copy `iberia_eq/pscad/queue_jobs_s36gfm2.txt`): chain as v78gkS24 for v78gkS15 (GFM on WAN 1902.22 + BAD 1536.67, 15 %) and v78gkN34 (PT_S 2978.89, VAL 2015.56, ARA 1784.44, CYL 998.89, 34 %). Specs added to `stagec_s36v78.txt` (only `res=` differs from v78gkS24) and `stagec_s36v78c.txt` (same as v78gkS24g2D). Records: v78gk{S15,N34}b1, ...g2b, ...g2Dc.
+- 18:04: released `jobs_s36v78gL` (L78g GFM and L78p P1 to r 130 from the r 100 snapshots) into the slot freed by CgS52.
+- P4n r 20 check: flags on BAD and VAL dismissed by the paper session (|dV| < 0.6 kV); the r 50 check still applies.
+- Dashboard `mitigation/part2/measures_progress.json` copied from paper commit 632fbc82.
