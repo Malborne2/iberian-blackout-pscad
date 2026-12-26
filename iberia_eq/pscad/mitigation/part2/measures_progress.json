@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 07:35",
+ "updated": "26 Dec 2026, 08:38",
  "now": "First tests of small PV and more inertia; condensers restart with a corrected start. Unforced grid-forming run.",
  "next": "Unforced run of voltage control, then the share of plants. Free slots already run the fine tuning below.",
  "measures": [
@@ -36,19 +36,19 @@
    "code": "P2",
    "name": "Reactors that follow the voltage",
    "status": "works",
-   "done": 6,
-   "need": 6,
+   "done": 7,
+   "need": 7,
    "running": 0,
-   "note": "3,000 Mvar holds to 130 s with 7 plants lost; 2,000 fails"
+   "note": "3,000 Mvar holds to 130 s with 7 plants lost; 2,500 fails"
   },
   {
    "code": "P4b",
    "name": "STATCOM",
    "status": "works",
-   "done": 4,
-   "need": 4,
+   "done": 5,
+   "need": 5,
    "running": 0,
-   "note": "4,000 Mvar holds to 130 s with 7 plants lost; 1,000 fails"
+   "note": "4,000 Mvar holds to 130 s with 7 plants lost; 2,000 fails"
   },
   {
    "code": "GFM",
@@ -343,7 +343,9 @@
      "what": "Following the voltage, own relays, 2,500 Mvar, to 130 s",
      "tags": [
       "v68limP2AKL_2500c"
-     ]
+     ],
+     "result": "fails",
+     "note": "Quiet for 16 s, then three late trips (94 to 97 s); loses step at 102 s"
     },
     {
      "code": "P2",
@@ -357,6 +359,15 @@
      "what": "STATCOM, 2,000 Mvar, to 130 s",
      "tags": [
       "v68limP4bBL_2000c"
+     ],
+     "result": "fails",
+     "note": "Quiet for 19 s, then late trips from 99 s; loses step at 104 s"
+    },
+    {
+     "code": "P4b",
+     "what": "STATCOM, 3,000 Mvar, to 130 s",
+     "tags": [
+      "v68limP4bBL_3000c"
      ]
     },
     {
