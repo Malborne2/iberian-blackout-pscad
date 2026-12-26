@@ -24003,3 +24003,4 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - One correction (paper step 3), x = -S / k with the k of sec 88: SE dV +0.000471, dphi +0.046 deg (V0 1.022043, Ph0 0.543514); VAL dV -0.000112,
   dphi -0.001 deg (V0 1.031576, Ph0 0.471609). condenser_state_fit2.json; short test 3 (jobs_s36v76p4t3) starts when the test-2 queue ends; the held
   full rerun now uses fit2.
+- (08:28, sec 81 cont.) Both unforced reruns reached stage C (Cgu2, Cpu2): group A released (jobs_s36ftA: four share chains GFM / P1 at S52 / S24, and P10 at 600 Mvar; 25 jobs).
