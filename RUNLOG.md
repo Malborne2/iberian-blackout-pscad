@@ -24247,3 +24247,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### 115. v78pkS15b1 supervisor silent; recovery armed (2026-12-27 01:43, agent: claude-main)
 - run_v2 supervisor PID 30820 silent from 01:32 (t 35.4) while its solver writes (run_guard ok to r 25.7). `recover_stage.py --tag v78pkS15b1 --work ...\v78pkS15 --dur 67.05 --sup 30820 --pscad 13048 --then recover/jobs_s36p1s15r.txt` running (log recover_pS15.log): acts only after the solver exits (about 04:00).
+
+### 116. France swing trial, chain v71 (paper 2026-12-27) (agent: claude-main)
+- bench_twin v71 rerun on the corrected targets_fig4-91: BENCH PASS (J 7.62 best / 7.02 chain), verdict unchanged.
+- No A71 files left, so the chain is rebuilt from stage A: `queue_jobs_s36v71b.txt` (W71 waits for P2r B2 and P3F B1 to start; A71t, B71t, K71t = B1, G71t = B2 with the original commands of jobs_s36w / s36y; C71t = `stagec_s36v71c.txt`, the v68gw4S1Y6k3e line + tforce 394.44:57.22 + rforce 646.67:76.443, Q-hold not frozen, to t 96.5). Sequential, one place. B71t adds --verify-ref v52 --verify-allow L_CEW.
+- Stage A is rebuilt separately from the best chain's (frozen values differ, sec 28): the comparison is indicative.
