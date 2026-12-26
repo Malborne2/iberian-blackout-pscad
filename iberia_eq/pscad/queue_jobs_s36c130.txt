@@ -1,0 +1,11 @@
+# S36 sec 102: r 130 runs (paper 2026-12-26), in this order behind P4n; frozen Kiq as the K/L runs. P2sBd1K 1250 goes through the campaign (size added).
+W1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/wait_solver.py --max 8
+L1 | 1 | ok:W1 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68limP2Bd005K_1500 --from cr --snapbase v68limP2Bd005K_1500 --name c130P2Bd005K_1500 --cpu {cpu} --dur-c 142
+W2 | 1 | ok:W1 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/wait_solver.py --max 8
+K2 | 1 | ok:W2 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/mitigation/part2/specs/c130P5ArKa_1p08312.txt --only c130P5ArKa_1p08312 --dur-c 142
+W4 | 1 | ok:W2 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/wait_solver.py --max 8
+L4 | 1 | ok:W4 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78gkgUD --from cr --snapbase v78gkgUD --name v78gkgUDL --cpu {cpu} --dur-c 142
+W5 | 1 | ok:W4 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/wait_solver.py --max 8
+L5 | 1 | ok:W5 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78pkgUD --from cr --snapbase v78pkgUD --name v78pkgUDL --cpu {cpu} --dur-c 142
+W6 | 1 | ok:W5 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/wait_solver.py --max 8
+L6 | 1 | ok:W6 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78gkS24g2D --from cr --snapbase v78gkS24g2D --name v78gkS24g2DL --cpu {cpu} --dur-c 142

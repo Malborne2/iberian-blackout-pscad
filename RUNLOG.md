@@ -24166,3 +24166,11 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### 101. P4n condenser Q check at r 50: pass (2026-12-26, agent: claude-main)
 - `p4n_q_check.py --rec v76p4nkb1 --build v76p4nk --r 50` (output in `logs_s34/p4n_q_check.txt`): all six condensers absorb more as the bus voltage rises (dV +0.8 to +3.5 kV, dQ -19 to -42 Mvar, -9 to -24 Mvar/kV), far from the UEL (-112 / -225 Mvar). "Q CHECK: Q falls where V rises, within the UEL". The r 20 flags (BAD, VAL, |dV| < 0.6 kV) were dismissed by the paper session.
+
+### 102. r 130 batch queued (paper 2026-12-26) (2026-12-26, agent: claude-main)
+- `queue.d/jobs_s36c130.txt` (copy `iberia_eq/pscad/queue_jobs_s36c130.txt`), in order, each behind a `wait_solver` gate chained to the previous one:
+  1. c130P2Bd005K_1500: from the r 100 snapshot of v68limP2Bd005K_1500c (t 112 -> 142).
+  2. c130P5ArKa_1p08312: from r 76 to t 142 (no r 100 snapshot was saved), spec = campaign spec of v68limP5ArKa_1p08312 renamed (`mitigation/part2/specs/c130P5ArKa_1p08312.txt`), own relays, Kiq frozen. Also stands for P5aArK 1.12 (records identical to r 100) unless a plant trips after r 100.
+  4.-6. v78gkgUDL, v78pkgUDL, v78gkS24g2DL: from their r 100 snapshots (all present). Note to self: if v78gkS15 holds before L6 starts, replace L6 by the S15 continuation.
+- 3. P2sBd1K 1250 added to the campaign search (`part2_runs.json`, t_end 142), so it gets the campaign's early checks and scoring.
+- On hold until v78pkS24g2Dc / v78pkS52g2Dc are checked: P1 S15/N34 and group A round 2. No more P2d sizes after 1 s.

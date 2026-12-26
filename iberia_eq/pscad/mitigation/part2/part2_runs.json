@@ -1024,7 +1024,8 @@
     4000,
     2000,
     1000,
-    1500
+    1500,
+    1250
    ],
    "tol": 500,
    "max": 8000,
@@ -1032,7 +1033,7 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb,--south"
    },
-   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval; 1000 unsettled: continued to r 130 (c130P2sBd1K_1000); no size in between until known (paper 2026-12-26); c130P2sBd1K_1000cr: no trips, in step at r 130 but not settled (margin -0.3 kV, f proj 49.820 Hz): 1000 not proven; 1500 straight to r 130, low priority after share runs and P4 (paper 2026-12-26 10:00)",
+   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval; 1000 unsettled: continued to r 130 (c130P2sBd1K_1000); no size in between until known (paper 2026-12-26); c130P2sBd1K_1000cr: no trips, in step at r 130 but not settled (margin -0.3 kV, f proj 49.820 Hz): 1000 not proven; 1500 straight to r 130, low priority after share runs and P4 (paper 2026-12-26 10:00) | 1250 added straight to r 130 (paper 2026-12-26, S36 sec 102)",
    "single": true,
    "t_end": 142
   }
