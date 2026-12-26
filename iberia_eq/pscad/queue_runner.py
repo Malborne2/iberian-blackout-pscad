@@ -202,13 +202,17 @@ while True:
     running = [j for j in J.values() if j["state"] == "run" and j["slot"]]
     young = max(sum(1 for j in running if time.time() - j["t0"] < 180), young_all())
     free = A.slots - max(len(running), v2exe() + young)
-    for j in J.values():
+    try: PRI = {x.strip() for x in open(os.path.join(A.watch or '.', 'PRIORITY.lst')) if x.strip() and not x.startswith('#')}
+    except OSError: PRI = set()                                 # S36 sec 94 (owner via paper): stems in queue.d/PRIORITY.lst start first; while such a chain
+    pj = [j for j in J.values() if j['stem'] in PRI and j['slot']]   # has a slot job waiting and none running, one slot stays reserved for it
+    reserve = 1 if any(j['state'] == 'wait' and not dep_failed(j) for j in pj) and not any(j['state'] in ('run', 'ext') for j in pj) else 0
+    for j in sorted(J.values(), key=lambda x: x['stem'] not in PRI):
         if j["state"] == "wait" and dep_failed(j):
             j["state"] = "failed"; j["rc"] = -1; log(j["stem"], f"skip  {j['id']}: an ok: dependency failed")
             continue
         if j["state"] != "wait" or not ready(j) or time.time() < j.get("nb", 0): continue
         if j["slot"]:
-            if free <= 0: continue
+            if free - (0 if j['stem'] in PRI else reserve) <= 0: continue
             used = cpus_in_use()                                 # S34 sec 155: a booking counts only during the build (10 min); then the solver's real
             hold = {c for c, k in busy.items() if k in J and time.time() - J[k].get("t0", 0) < 600}   # affinity decides (affinity_guard moves solvers)
             cpu = next((c for c in cpus if c not in hold and c not in used), None)

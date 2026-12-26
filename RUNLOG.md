@@ -24058,3 +24058,14 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   session at 12:37; jobs_s36v76p4n released by hand 12:37:26, A4n started 12:39:55 (cpu 12). Watcher (my shell task) stopped.
 - Rule from now on (paper request): a chain gated on a short test goes into queue.d at once, its first job depending on the test across files,
   e.g. "A4n | 1 | ok:jobs_s36v76p4nt3:T9m | ..." (queue_runner resolves "ok:<stem>:<id>"; a failed test skips the chain). No watcher scripts.
+
+### 94. P4n gets priority in the queue; P2Bd3K 4000 stopped (2026-12-26 12:50, agent: claude-main)
+- Owner request via the paper session: P4 (v76p4n) takes the next free slot, before every other run, at every stage. A4n had started 12:39:55.
+- queue_runner.py: stems listed in queue.d/PRIORITY.lst start first; while such a chain has a slot job waiting (no failed ok: dependency) and none
+  running, one slot stays reserved for it (other files may not take the last free slot). PRIORITY.lst = jobs_s36v76p4n. The live runner runs
+  from repo/iberia_eq/pscad (branch s34 copy, older on disk than the running process; backup queue_runner.py.bak_s34); the w36 file was copied
+  there. Runner PID 11892 stopped (not its children) and restarted 12:44 with the same command line (out: queue_runner_s36.out); dry run first:
+  running jobs come back as "ext" (bash pid alive), none restarted.
+- v68limP2Bd3K_4000c: machine frequency spread 2.9 -> 3.7 Hz from t 99.3 to 100.3 (r 87.3-88.3), mean f 47.9 Hz: loss of synchronism, i.e.
+  collapsed (the driver's 47.0 Hz stop rule had not fired yet). Stopped by hand through the driver path (STOP, state stopped/low 2, process tree
+  by PID, driver restarted); event logged. P2Bd3K 4000 counts as collapsed (paper session to confirm from the record).
