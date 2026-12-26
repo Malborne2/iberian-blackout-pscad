@@ -1,0 +1,2 @@
+# S36 sec 110 (paper 2026-12-27): continue v78pkS24g2Dc from its r 100 snapshot (t 112) to r 130 (t 142). Record v78pkS24g2DLcr.
+LpS24 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78pkS24g2D --from cr --snapbase v78pkS24g2D --name v78pkS24g2DL --cpu {cpu} --dur-c 142
