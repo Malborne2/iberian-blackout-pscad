@@ -24142,3 +24142,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   watchdog closed its own). Requeued as jobs_s36cgs24r (started 16:20:25). queue_runner: a job whose log shows a hung launch is started
   again once at once; a second hung launch writes a WAKE line to the campaign events.log. Runner restarted 16:20.
   Paper session checked v78gkS52g2b / v78gkS24g2b valid (only Granada, forced; GRA at r 76 420.7 / 426.2 kV, control 432.9).
+- (sec 98 cont., 16:38) P4n r 5 check (p4n_r5_check.py on the live build folder; records are copied only at the end): bus V of the control
+  rises 3-4 kV over r 0-5 (GRA 411.2 -> 414.5, BAD 410.7 -> 415.2), P4n stays flat (411); mean diff grows at 19 buses (to -3.6 kV);
+  condenser Q at t 16-17 only -13..+33 Mvar (sum about +20). Units: France eq +30.8 -> -15.5 MW (sign change), P0 330 +23.7 constant, PFR not
+  growing. Paper condition 2 met (bus differs beyond the condensers' Q): v76p4nkb1 stopped at t 17.3 (make_stagec tree by PID), K4n exit 1
+  read from its .rc file; G4n / C4n not started; P4n removed from the priority lists. Sent to the paper session for a decision.
