@@ -172,7 +172,9 @@ def runs(filtered=True):
             if old_ and now - old_[0] >= 60 and ts > old_[1]: spd = (now - old_[0]) / (ts - old_[1])
             elif ts > t_from: spd = wall / (ts - t_from)
         eta = spd * (dur - ts) if (spd and dur and ts is not None and state == "running") else None
-        res.append(dict(tag=tag, tfrom=float(me.group(1)) if me else 0.0, code=label(tag)[0], what=label(tag)[1], state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,
+        lb_ = label(tag)
+        if lb_[0] and dur and dur >= 142 and "130 s" not in lb_[1]: lb_ = (lb_[0], lb_[1] + ", to 130 s")   # the end time decides, not the name
+        res.append(dict(tag=tag, tfrom=float(me.group(1)) if me else 0.0, code=lb_[0], what=lb_[1], state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,
                         spd=spd, eta=eta, why=why, start=time.strftime("%H:%M", time.localtime(t0)), work=work, t0=t0,
                         tend=os.path.getmtime(log)))
     if filtered:
@@ -249,13 +251,13 @@ function meas(M){const e=document.getElementById('meas');if(!M||!M.measures){e.i
    G.filter(([k])=>dec.includes(k)).map(([k,l,c])=>fold('m'+k,`<i style="background:${c}"></i><b>${l} (${by(k).length})</b> ${by(k).map(m=>`<code title="${esc(m.name)}">${esc(m.code)}</code>`).join(' ')}`,`<div class="mg">${by(k).map(row).join('')}</div>`)).join('')})()+
  `<div class="nx"><b>Now</b> ${esc(M.now)}</div><div class="nx" style="margin-top:2px"><b>Next</b> ${esc(M.next)}</div>`+
  `<div class="meta" style="margin-top:6px"><span>Dots = tests: filled done, blue running, empty still planned. Red label = invalid tests, not counted and repeated</span></div>`;put(e,H)}
-const FS={running:['var(--run)','running'],between:['var(--run)','next stage waits'],finished:['var(--warn)','finished, being checked'],stopped:['var(--bad)','stopped, to be repeated'],planned:['var(--mut)','planned']};
+const FS={running:['var(--run)','running'],waiting:['var(--warn)','waiting for a slot'],between:['var(--run)','next stage waits'],finished:['var(--warn)','finished, being checked'],stopped:['var(--bad)','stopped, to be repeated'],planned:['var(--mut)','planned']};
 const RS={holds:['var(--ok)','holds'],fails:['var(--bad)','fails'],open:['var(--warn)','not settled']};
 function fine(M){const G=M&&M.fine,e=document.getElementById('fine');e.hidden=!G;if(!G)return;const A=G.flatMap(g=>g.rows),n=k=>A.filter(x=>x.state==k).length;
  const chip=x=>{const c=x.result?RS[x.result]:FS[x.state];let t=c[1];if(x.state=='running')t=(x.n>1?`stage ${x.stage} of ${x.n}, `:'')+`${x.pct} %`+(x.eta!=null?`, ${f(x.eta)} left`:'');if(x.state=='between')t=`stage ${x.stage} of ${x.n} done`;
   return `<span class="fc"><i style="background:${c[0]}"></i>${t}</span>`};
- const H=`<div class="top"><b>Fine tuning: ${n('checked')} of ${A.length} runs checked</b><span class="meta">${n('running')} running · ${n('finished')} being checked · ${n('planned')} planned</span></div>`+
- (()=>{const row=x=>`<div class="fr"><code>${esc(x.code)}</code><span>${esc(x.what)}${x.note?`<small>${esc(x.note)}</small>`:''}</span>${chip(x)}</div>`,ord={running:0,between:1,finished:2,stopped:3,planned:4};
+ const H=`<div class="top"><b>Fine tuning: ${n('checked')} of ${A.length} runs checked</b><span class="meta">${n('running')} running · ${n('finished')} being checked · ${n('planned')+n('waiting')} planned or waiting</span></div>`+
+ (()=>{const row=x=>`<div class="fr"><code>${esc(x.code)}</code><span>${esc(x.what)}${x.note?`<small>${esc(x.note)}</small>`:''}</span>${chip(x)}</div>`,ord={running:0,waiting:1,between:1,finished:2,stopped:3,planned:4};
   return G.map(g=>{const L=g.rows.filter(x=>x.state!='checked').sort((p,q)=>ord[p.state]-ord[q.state]);return L.length?`<h4>${esc(g.title)}</h4>${g.note?`<div class="meta">${esc(g.note)}</div>`:''}<div class="fg">${L.map(row).join('')}</div>`:''}).join('')+
    (n('checked')?fold('fchk',`<b>Checked runs (${n('checked')})</b>`,`<div class="fg">${A.filter(x=>x.state=='checked').map(row).join('')}</div>`):'')})();put(e,H)}
 const OPN={};const put=(e,h)=>{const c=h.replace(/<details open/g,'<details ');if(e.dataset.h!==c){e.dataset.h=c;e.innerHTML=h}};const fold=(k,head,body)=>`<details ${OPN[k]?'open':''} ontoggle="OPN['${k}']=this.open"><summary>${head}</summary>${body}</details>`;
@@ -399,7 +401,7 @@ def measures(R):                                     # owner 2026-12-25: progres
                     hit = sorted((r for r in R if fnmatch.fnmatch(r["tag"], p)), key=lambda r: r["t0"])
                     if not hit: continue
                     r = hit[-1]; st = r["state"]; x["stage"] = i + 1; x["pct"] = max(0, round(100 * (r["t"] - r["tfrom"]) / (r["dur"] - r["tfrom"]))) if r["t"] and r["dur"] and r["dur"] > r["tfrom"] else 0; x["eta"] = r["eta"]
-                    x["state"] = "running" if st in ("running", "building", "waiting", "stalled?") else "stopped" if st in ("failed", "stopped") else "finished" if i == len(T) - 1 else "between"
+                    x["state"] = "waiting" if st == "waiting" else "running" if st in ("running", "building", "stalled?") else "stopped" if st in ("failed", "stopped") else "finished" if i == len(T) - 1 else "between"
         return M
     except Exception: return None
 
