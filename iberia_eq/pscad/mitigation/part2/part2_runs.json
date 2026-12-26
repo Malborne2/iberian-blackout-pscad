@@ -622,6 +622,7 @@
    "base": "B",
    "sizes": [
     4000,
+    3000,
     2000
    ],
    "tol": 250,
@@ -632,7 +633,7 @@
     "pat": "patch_statcom.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes; Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): 2000 to r 130",
+   "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes; Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): 2000 to r 130; 2000 collapsed (OOS r 104.17); 3000 straight to r 130 (paper 2026-12-26)",
    "long_of": "P4bB"
   },
   {
@@ -653,7 +654,7 @@
     "pat": "patch_auto_shunt.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes; Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): 2500 to r 130"
+   "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes; Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): 2500 to r 130; limit closed: 2500 collapsed (OOS r 102.06), 3000 holds to r 130 (paper 2026-12-26)"
   },
   {
    "id": "P2BL",
