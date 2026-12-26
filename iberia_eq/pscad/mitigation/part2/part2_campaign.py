@@ -73,7 +73,13 @@ class Machine:
         """None while the job waits or runs, else its exit code. A failed job counts as ended at once: the campaign decides about retries."""
         for ln in read(os.path.join(s.qhome, f"p2_{jid}.log")).splitlines():
             m = re.match(r"\S+ +(end|skip|drop) +(\S+?):?(?: |$)(?:exit (-?\d+|\?))?", ln)
-            if m and m.group(2) == jid: return int(m.group(3)) if m.group(1) == "end" and m.group(3) not in (None, "?") else -1
+            if m and m.group(2) == jid:
+                if m.group(1) == "end" and m.group(3) == "?":  # S36 sec 100: adopted job without an exit code: read .rc, else the run log
+                    rc = read(os.path.join(s.qhome, f"q_p2_{jid}_{jid}.log.rc")).strip()
+                    if rc.lstrip("-").isdigit(): return int(rc)
+                    nm = re.sub(r"_\d+$", "", jid)
+                    return 0 if "run done:" in read(os.path.join(s.runs, nm + "c", "run.log")) else -1
+                return int(m.group(3)) if m.group(1) == "end" and m.group(3) is not None else -1
     def records_gb(s):
         return sum(os.path.getsize(f) for f in glob.glob(os.path.join(s.runs, s.cfg["prefix"] + "*", "v2.npz"))) / 1e9
     def why(s, r):

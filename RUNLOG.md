@@ -24159,3 +24159,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - 18:04: released `jobs_s36v78gL` (L78g GFM and L78p P1 to r 130 from the r 100 snapshots) into the slot freed by CgS52.
 - P4n r 20 check: flags on BAD and VAL dismissed by the paper session (|dV| < 0.6 kV); the r 50 check still applies.
 - Dashboard `mitigation/part2/measures_progress.json` copied from paper commit 632fbc82.
+
+### 100. Campaign: adopted job without an exit code no longer counts as failed (2026-12-26, agent: claude-main)
+- v68limP2sBd1K_1500 try 3 ran to t 142 ("run done" 19:11), but it was started before the `.rc` wrapper (sec 96), so the runner logged "exit ?". `part2_campaign.py` `ended()` read that as failed, set the run to retry and paused starts for 10 min.
+- Fix in `ended()`: for "exit ?" read `q_p2_<jid>_<jid>.log.rc`, else exit 0 if the record's `run.log` has "run done:", else failed. The run state was set back to active, and the campaign scored it at 19:20: P2sBd1K 1500 prevented to r 130 (f end 49.96 Hz, 3 trips, 4.2 h). P2sBd1K now: 1000 unsettled, 1500 prevented (r 130), 2000 prevented.
