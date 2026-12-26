@@ -23859,3 +23859,4 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - (sec 78 cont., paper session 03:25) r -6..0 confirmed for v79h (its raw-record check: the mean differences shrink with the window, BAD_TS +2.39 / +0.33 /
   +0.16 kV for 1 / 6 / 9.4 s, a phase shift with about the same swing size). Same window set now for v76p4 (condensers add inertia), before its stage A
   result exists; chains without an inertia change keep r -1..0. To do: v79h B1, means over r 45..55 against v76kb1, recorded here, no stop on them.
+- (sec 77 cont.) A4 built 03:00: 192 nodes, 57 pages, as expected; stage A running (health: frequency spread 0.0 mHz at t 2.85 s).
