@@ -13,8 +13,8 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUSES = ("SCE", "BAD", "SE", "VAL", "GRA", "CAC", "MAD", "CAT")
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--sbase", type=float, default=250.0); ap.add_argument("--h", type=float, default=6.0)
-ap.add_argument("--extb", type=float, default=1.0); ap.add_argument("--lf", default="catsplit_lf_ls25.json"); ap.add_argument("--v0", default="", help="json bus -> V0 pu (the control's pre-event bus voltage, spec; S36 sec 79: condenser_v0_v76a.json); default the load-flow vm"); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
-LF = json.load(open(os.path.join(HERE, a.lf), encoding="utf-8")); V0J = json.load(open(os.path.join(HERE, a.v0), encoding="utf-8")) if a.v0 else {}
+ap.add_argument("--extb", type=float, default=1.0); ap.add_argument("--lf", default="catsplit_lf_ls25.json"); ap.add_argument("--state", default="", help="json bus -> {vm, ph}: start state from condenser_state.py (S36 sec 83: the control's bus state just before the release); wins over --v0 and the load flow"); ap.add_argument("--v0", default="", help="json bus -> V0 pu (the control's pre-event bus voltage, spec; S36 sec 79: condenser_v0_v76a.json); default the load-flow vm"); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+LF = json.load(open(os.path.join(HERE, a.lf), encoding="utf-8")); V0J = json.load(open(os.path.join(HERE, a.v0), encoding="utf-8")) if a.v0 else {}; STJ = json.load(open(os.path.join(HERE, a.state), encoding="utf-8")) if a.state else {}
 tree = ET.parse(a.pscx); root = tree.getroot(); m = [x for x in root.iter("Definition") if x.get("name") == "Main"][0].find("schematic")
 pv = lambda u: {q.get("name"): q for q in u.iter("param")}
 su = [u for u in m.findall("User") if u.get("defn") == "v2:SyncUnit"]
@@ -36,8 +36,8 @@ for k, b in enumerate(BUSES):
     if any(abs(ox - x) < 180 and abs(oy - y) < 180 for ox, oy in occ): sys.exit(f"patch_condensers: place ({x}, {y}) not free")
     u = copy.deepcopy(g1[0]); u.set("id", newid()); u.set("x", str(x)); u.set("y", str(y)); p = pv(u)
     ib = a.sbase / (math.sqrt(3) * 400.0)
-    vals = dict(Sbase=f"{a.sbase:.1f}", Ibase=f"{ib:.4f}", H=f"{a.h:g}", P0=f"{0.1 * (k + 1):.1f}", Q0="0.0", V0=f"{V0J.get(b, LF[b]['vm']):.5f}",
-                Ph0=f"{math.radians(LF[b]['va']):.6f}", Pmec="0.000000", Kgov="0", PSSK="0", Kiq="0", Kdrp="0", KA="80", ExTA="0.02",
+    vals = dict(Sbase=f"{a.sbase:.1f}", Ibase=f"{ib:.4f}", H=f"{a.h:g}", P0=f"{0.1 * (k + 1):.1f}", Q0="0.0", V0=f"{STJ[b]['vm'] if b in STJ else V0J.get(b, LF[b]['vm']):.5f}",
+                Ph0=f"{STJ[b]['ph'] if b in STJ else math.radians(LF[b]['va']):.6f}", Pmec="0.000000", Kgov="0", PSSK="0", Kiq="0", Kdrp="0", KA="80", ExTA="0.02",
                 ExTB=f"{a.extb:g}", ExTC="1", Uelq="-0.45", Kuel="2", Ttrip="1e6", Ptrip="0.0")
     pl = u.find("paramlist")
     for kk, vv in vals.items():

@@ -23912,3 +23912,20 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   Morocco -1.01, MA -0.90, CAR -0.88 kV, PFR -51.6 MW; f, plant P and pre-event trips ok. Same pattern as the load-flow-V0 run, so V0 is not the cause:
   2 GVA of condensers on AVR resist the pre-event voltage rise from r 0. Decision asked from the paper session (accept as a measure acting from r 0,
   or hold the condensers at Q 0 until r 0). P4 B stage blocked by ref_check until then.
+
+### 83. P4 start fault: condensers kept the power they had at the release (2026-12-26 05:35, agent: claude-main)
+- Paper session (raw record v76p4a): the condensers run at P -208 / -262 / +155 / -345 / +66 / -201 / -7 / -295 MW (SCE ... CAT, sum about -1,100),
+  Q +114 ... +154 Mvar; the other units shift by up to +564 MW. SyncUnit.f confirms the cause: TMECH = PMH + trim + governor, PMH = sample-and-hold
+  of the filtered POUT at the release from source mode, so a unit released with P != 0 keeps it. The load-flow Ph0 is not the PSCAD bus angle
+  (SE 31.61 deg in the load flow, 26.70 deg in v76a before the release). Decision (paper): option (c), v76p4a not accepted.
+- condenser_state.py (new): fits V_<bus>[1] = M sin(wt + phi) over t 0.30-0.48 s of the control record; calibration on CAT_S (G2 / G3 directly on the
+  bus: V 0.99596 vs V0 0.99592; phase offset +0.006082 rad, the other unit buses agree within 0.001 rad). condenser_state_v76a.json:
+  V0 1.03782 / 1.02656 / 1.01802 / 1.02967 / 1.02873 / 1.01030 / 1.01129 / 1.01386, Ph0 60.19 / 56.97 / 26.70 / 27.04 / 56.76 / 46.60 / 24.84 / -4.03 deg.
+  patch_condensers --state json applies them (source case v6j12csk2V52P4 rebuilt).
+- machine_check.py (new): maps the record's SyncUnit POUT channels, sorted by their v2.infx index, to the Main.f call order; new units |P| < 5 MW,
+  |Q| < 25 Mvar; other units' P within 0.5 % (or 3 MW) of the control unit with the same Sbase / P0. On v76p4a (t 6-12): reproduces the paper's values,
+  FAIL (22). build_rt --machine-check "CTLREC;CTLBUILD" runs it after the cold stage and stops the chain on a failure; build_rt refuses a chain whose
+  levers add machines (new:SyncUnit / new:PumpUnit) without it.
+- Short test queued (jobs_s36v76p4t: generate-only, run_v2 t 0-3.05 s, machine_check over t 2-3 s). The full rerun (jobs_s36v76p4d.pending: A4d with
+  --machine-check, S4d state gate, B4d --levels-from v76, K / G / C) is released when the short test passes.
+- Continuations c130P2Bd1K_1750 / _2500 refused by ref_check (chain c130 not declared): chain c130 added (copy of v68limP2Bd); the queue retries pick it up.

@@ -46,6 +46,7 @@ ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
 ap.add_argument("--verify-ref", default="", help="sec 142: reference case for the full diff (verify_case --ref); --verify-allow lists the components allowed to differ")
 ap.add_argument("--verify-allow", default="")
+ap.add_argument("--machine-check", default="", help="S36 sec 83: CTLREC;CTLBUILD; after the cold stage, machine_check.py (new units |P| < 5 MW, |Q| < 25 Mvar, other units within 0.5 %% of the control, t 6-12 s); a failure stops the chain. Required for chains that add machines")
 ap.add_argument("--levels-from", default="", help="S36 sec 78: copy every RES_Plant Vt1-Vt3 (matched by Sbase) from this case before the stage-B check, so a lever that shifts the cold-stage swing (P7 inertia) keeps the control's relay levels")
 ap.add_argument("--set", action="append", default=[], help="S36 sec 73: Defn|match|K=V,K=V applied to the case before stage A (and again before stage B); e.g. P7 inertia")
 ap.add_argument("--verify", default="", help="sec 142: verify_case.py --expect list; checked on the written case before every stage run, mismatch stops the build")
@@ -94,6 +95,11 @@ def _baseline_check():                                             # S32 sec 26 
 _baseline_check()
 for _e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_WORK"):            # sec 142 (owner, strict): no defaults -> no stray folders
     if not os.environ.get(_e): sys.exit(f"build_rt: environment {_e} not set (use start_queue_watch.sh / gen_v42fam.sh exports): stopped")
+try:                                                                # S36 sec 83: a measure chain that adds machines must run machine_check
+    import json as _j; _lev = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "best_chain.json"), encoding="utf-8"))["chains"].get(A.name, {}).get("measure", {}).get("levers", [])
+except Exception: _lev = []
+if any(l.startswith("new:SyncUnit") or l.startswith("new:PumpUnit") for l in _lev) and not A.machine_check and not A.generate_only:
+    sys.exit(f"build_rt: chain {A.name} adds machines: --machine-check CTLREC;CTLBUILD is required (S36 sec 83)")
 if not A.verify: sys.exit("build_rt: --verify is required (sec 142 owner rule: every built case is checked before any run): stopped")
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), N); PX = os.path.join(WORK, "v2.pscx"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 AT = f"{A.a_from}a" if A.a_from else f"{N}a"; W0, W1 = map(float, A.pre.split(","))
@@ -197,6 +203,10 @@ if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
     verify("stage A")
     if A.generate_only: log(f"{N}: case written to {PX}, --generate-only: no run"); sys.exit(0)
     run(f"{N}a", ["--dur", "12.05", "--snap", "12.0"])
+    if A.machine_check:
+        cr_, cb_ = A.machine_check.split(";", 1)                     # CTLREC;CTLBUILD (a Windows path holds ':')
+        o_ = step([os.path.join(HERE, "machine_check.py"), "--rec", f"{N}a", "--build", WORK, "--ctl", cr_, "--ctl-build", cb_, "--t", "6.0:12.0"], "machine_check after the cold stage")
+        if "MACHINE CHECK PASS" not in (o_ or ""): log("machine_check FAILED after the cold stage: stopped"); sys.exit(1)
 if A.a_only: log(f"{N}: cold stage only (--a-only)"); sys.exit(0)
 from legacy_out import load
 from pmu import pmu
