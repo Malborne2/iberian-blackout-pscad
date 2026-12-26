@@ -23879,3 +23879,4 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
 - Old record kept as v2_runs/v76p4a_lfv0. Queue jobs_s36v76p4c: A4c (source v6j12csk2V52P4 rebuilt with --v0) -> B4c (--levels-from v76) -> K4c
   -> G4c -> C4c.
 - (04:58, owner order: unforced v78 runs before fine tuning) Slot freed by the P3 chain end (Cp3 04:09): unforced v78g released (jobs_s36v78gu: Ggu B2 from the r 55 restart, own Granada / 4a relays, then Cgu). P2Bd2K 3500 not run: below an unsettled 4000 it is answered (driver rule).
+- P3 (v76p3kgDc, Cp3 02:30-04:09, exit 0): forced_check PASS (4a off: 0.063 pu); settled_check: collapsed (last trip r 80.74, f 32.5 Hz at r 100 falling). Matches the prediction (collapsed).
