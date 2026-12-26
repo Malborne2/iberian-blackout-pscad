@@ -24046,3 +24046,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   differs from v6j12csk2V52P4n only in the NW V0 / Ph0 (diff without ids). condenser_verify PASS.
 - Old record renamed v76p4nt_1. Short test 2 jobs_s36v76p4nt2 (T8g..T8m); jobs_s36v76p4n.pending now uses P4n2 / p4n2.json and is released when
   T8m passes. If NW still misses, k from the two runs (condenser_correct --prev condenser_state_p4n.json --sprev 28.3,72.2).
+- (sec 93 cont., 11:25) Short test 2 (v76p4nt, now v76p4nt_2): NW P -740.6 MW, Q +475.5 Mvar (FAIL; SyncUnit(9)/(10) +361 / +379 MW vs control);
+  the other five pass. The estimate (2 x SE k) was wrong. Two-run k (condenser_correct --prev condenser_state_p4n.json --sprev 28.3,72.2):
+  369,388 - 138,419j MW/pu, = 2.02 x the SCE k of sec 88 (stiff parallel source, scales with rating). Step -> condenser_state_p4n3.json NW V0
+  1.011050, Ph0 0.241036 (the SCE-based estimate gave 1.011051 / 0.241037). Source v6j12csk2V52P4n3 (diff vs P4n: NW V0 / Ph0 only), verify PASS.
+  Short test 3 jobs_s36v76p4nt3; jobs_s36v76p4n.pending now on P4n3 / p4n3.json, released when T9m passes. Paper session told only if test 3 fails.
