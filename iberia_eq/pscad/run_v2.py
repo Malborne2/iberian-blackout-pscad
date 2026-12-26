@@ -357,3 +357,6 @@ finally:
     stage("quit", 120); pscad.quit(); stage(None)
 copy_outputs()
 L("outputs copied to", OUTD)
+# S36 sec 104: keep the slot 60 s after PSCAD quits, so the licence seat is free before the next run starts its solver
+# (20:34 a run that took a slot freed seconds earlier was refused as if 9th; one minute later the 8th seat worked).
+L("holding the solver slot 60 s for the licence seat to free"); time.sleep(int(os.environ.get("PSCAD_SLOT_COOL", "60")))
