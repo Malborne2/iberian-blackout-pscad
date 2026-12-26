@@ -23886,3 +23886,18 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   timer only when candidates exist but cannot start; with no candidate ready (every untested measure in flight, refinements settled) nothing fired.
 - part2_campaign.py: when the campaign's share of the slots (cap - active) is > 0 and there is no candidate, a 15-min timer wakes the agent ("slot(s)
   free for 15 min and nothing ready"). Driver restarted 05:00. The slot went to the unforced v78g run (owner order: before fine tuning).
+
+### 81. Fine-tuning plan queued (2026-12-26 05:15, agent: claude-main)
+Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced GFM / P1 -> group A share runs; group B restarts fill free slots).
+- Group A (how many plants need GFM / P1), round 1: v78gkS52, v78gkS24, v78pkS52, v78pkS24. Spec lines in stagec_s36v78.txt = the v78gk / v78pk line with
+  res= cut to the set (S52: SCE 3988.89, WAN 1902.22, CAC 1541.67, BAD 1536.67, SE 1497.78, GRA 1421.11; S24: SCE, BAD); C lines in stagec_s36v78c.txt
+  = the v78gkg2D / v78pkg2D lines. make_stagec --dry: 65 / 69 sets, no refusal.
+  share_check.py (new): the listed plants carry the switch (GFon 1 / Qmode 1), every other plant parameter equals v76k (parameters v76k lacks: the
+  v78 base default). Test: v78gk and v78pk at all 21 plants: 0 differences, PASS; v78pk checked as a 2-plant set: FAIL (114 differences), as it must.
+  Jobs (jobs_s36ftA.pending, copy in mitigation/part2): W -> K (B1 from v78a) -> X (share_check) -> G (B2: Ggf / Gpf command, gate fix, G76b sets)
+  -> C (t 112). Held until the unforced runs are in; rounds 2 and 3 by the plan's rules.
+- Unforced v78p released (jobs_s36v78pu), after v78g (04:58).
+- Group B: campaign searches P4bBL 2000, P2AKL 2500, P2BL 3000 (to r 130, from r 76; P4bB 2000 has no r 100 snapshot) and new P2Bd3K 4000 (3 s delay,
+  to r 130), placed after the running searches; P2sBd1K / P2Bd005K tol 500 (halve to a 500 Mvar interval). P2Bd1K 1750 / 2500 continued from their
+  r 100 snapshots to t 142 as queue jobs (jobs_s36ftB: c130P2Bd1K_1750 / _2500, stage_variant --from cr): the first use of --from cr.
+- measures_progress.json from agent/claude-paper/part2-campaign.

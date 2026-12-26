@@ -215,13 +215,13 @@
     4000,
     2000
    ],
-   "tol": 250,
+   "tol": 500,
    "max": 8000,
    "ready": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb,--south"
    },
-   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight)"
+   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval"
   },
   {
    "id": "P6aT",
@@ -599,13 +599,13 @@
     4000,
     2000
    ],
-   "tol": 400,
+   "tol": 500,
    "max": 8000,
    "ready": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0.05,--pre=v76kgb"
    },
-   "note": "fine-tuning phase only (paper 2026-12-26); released 2026-12-26 01:00 (slots idle); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight)"
+   "note": "fine-tuning phase only (paper 2026-12-26); released 2026-12-26 01:00 (slots idle); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval"
   },
   {
    "id": "P4bBL",
@@ -613,37 +613,19 @@
    "unit": "Mvar",
    "base": "B",
    "sizes": [
-    4000
+    4000,
+    2000
    ],
    "tol": 250,
    "max": 8000,
-   "ready": false,
+   "ready": true,
    "single": true,
    "keys": {
     "pat": "patch_statcom.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes",
+   "note": "paper 2026-12-25: 2000 only if 4000 has no split and no trip after r 100 (add by hand then); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes; Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): 2000 to r 130",
    "long_of": "P4bB"
-  },
-  {
-   "id": "P2BL",
-   "what": "proportional reactors: automatic reactors, all zones, LONG run to r 130, Q-hold frozen (P2BK 4000 unsettled without a split)",
-   "unit": "Mvar",
-   "base": "B",
-   "sizes": [
-    4000
-   ],
-   "tol": 100,
-   "max": 8000,
-   "ready": false,
-   "single": true,
-   "keys": {
-    "pat": "patch_auto_shunt.py:--mvar={s}"
-   },
-   "t_end": 142,
-   "note": "paper 2026-12-25 under _doc_unsettled; no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes",
-   "long_of": "P2BK"
   },
   {
    "id": "P2AKL",
@@ -652,17 +634,56 @@
    "unit": "Mvar",
    "base": "A",
    "sizes": [
-    3000
+    3000,
+    2500
    ],
    "tol": 100,
    "max": 8000,
-   "ready": false,
+   "ready": true,
    "single": true,
    "keys": {
     "pat": "patch_auto_shunt.py:--mvar={s}"
    },
    "t_end": 142,
-   "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes"
+   "note": "paper 2026-12-25 under _doc_unsettled (the paper's 'P2AL'; id P2AL is the retired loop-active long run); no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes; Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): 2500 to r 130"
+  },
+  {
+   "id": "P2BL",
+   "what": "proportional reactors: automatic reactors, all zones, LONG run to r 130, Q-hold frozen (P2BK 4000 unsettled without a split)",
+   "unit": "Mvar",
+   "base": "B",
+   "sizes": [
+    4000,
+    3000
+   ],
+   "tol": 100,
+   "max": 8000,
+   "ready": true,
+   "single": true,
+   "keys": {
+    "pat": "patch_auto_shunt.py:--mvar={s}"
+   },
+   "t_end": 142,
+   "note": "paper 2026-12-25 under _doc_unsettled; no new start from r 76 (owner 2026-12-25): unsettled runs continue from their r 100 snapshot once the continuation test passes; Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): 3000 to r 130",
+   "long_of": "P2BK"
+  },
+  {
+   "id": "P2Bd3K",
+   "what": "switched reactors with 3 s delay, base D (Granada kept tripped), Q-hold frozen, to r 130",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000
+   ],
+   "tol": 400,
+   "max": 4000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=3,--pre=v76kgb"
+   },
+   "note": "Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): longest delay at 4000 Mvar (2 s holds 0.02 Hz above the limit)",
+   "single": true,
+   "t_end": 142
   },
   {
    "id": "P5BKL",
