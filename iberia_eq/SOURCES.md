@@ -923,3 +923,10 @@ ExTB = ExTC = 1 (ExTB 10 if the quiet stage shows a new oscillation); UEL -0.45 
 as unit labels (source-mode set point only, Pmec 0).
 **P8B, small PV rides through.** [FR] p. 289 (about 77 MW of rooftop / small PV lost in the voltage rise) and p. 460. Model (patch_pvm.py): the 13
 PVm gains of the rooftop-PV latch set to (1 - share) x 0.00939374; share 1.0 = no small PV lost.
+
+## 27a. P4 condenser locations, correction (2026-12-26, claude-paper; replaces the bus list of sec. 27)
+[FR] p. 310 places the eight 250 MVA synchronous condensers according to the network-plan modification of 14 July 2025. The ministry's list
+(MITECO, "Actuaciones especificas para aumentar la resiliencia de la red electrica", V1; each "CS1, 250 MVAr, 6 s", 400 kV) names: Cabra, Brovales,
+Litoral, Rocamora, Belinchon, Almaraz, Grado (Asturias), Beariz (Ourense); none in Granada, Madrid or Catalonia.
+Mapped to the v2 zones (V2_BUS_UNIT_LIST): SCE 250 (Cabra), BAD 250 (Brovales), VAL 250 (Belinchon, nearest zone), CAC 250 (Almaraz), SE one 500 MVA
+unit (Rocamora + Litoral), NW one 500 MVA unit (Grado + Beariz). Total 2,000 MVA. H 6 s now from the list ("6 s"); AVR values stay assumptions.

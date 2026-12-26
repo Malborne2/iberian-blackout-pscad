@@ -24019,3 +24019,15 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   condenser above 8 MW there stops the chain). v76p4t3: PASS (sum +11.0 MW); v76p4a_mean (the start fault): FAIL (sum -1096 MW).
 - condenser_verify and the state gate (r -6..0) unchanged; a state-gate failure counts as a failure, not as the measure acting.
 - jobs_s36v76p4d released: A4d (--machine-check) -> V4d (condenser_verify, fit2) -> S4d (state gate) -> B4d (--levels-from v76) -> K4d -> G4d -> C4d.
+
+### 92. P4 condenser locations corrected (claude-paper); new chain v76p4n (2026-12-26 09:00, agent: claude-main)
+- Correction by claude-paper: the sec 77 bus list was wrong. [FR] p. 310 follows the network-plan modification of 14 July 2025; the MITECO list
+  (SOURCES sec 27a) names Cabra, Brovales, Litoral, Rocamora, Belinchon, Almaraz, Grado, Beariz (CS1, 250 MVAr, 6 s, 400 kV). Layout: SCE 250, BAD 250,
+  VAL 250, CAC 250, SE 500 (Rocamora + Litoral), NW 500 (Grado + Beariz); none in GRA / MAD / CAT. 2000 MVA, six machines.
+- jobs_s36v76p4d removed from the queue before any job started (queue: "drop ... jobs file removed").
+- patch_condensers --layout BUS:MVA,...; source case v6j12csk2V52P4n. Start state condenser_state_p4n.json: SCE / BAD / SE / VAL / CAC from fit2, NW from
+  v76a t 1.80-1.98 (V0 1.011053, Ph0 13.80 deg). condenser_verify follows the json order (any layout): PASS on the source case. machine_check limits
+  per 250 MVA (500 MVA units: 16 MW, 50 Mvar; sum |P| 20 MW).
+- Chain v76p4n (best_chain copy of v76p4), prediction v76p4n.md, stagec_s36p4n.txt / stagec_s36p4nc.txt. Short test jobs_s36v76p4nt (T7g generate ->
+  T7v verify -> T7r t 0-3.05 -> T7m verify + machine_check); full chain jobs_s36v76p4n.pending (A4n with --machine-check, V4n, S4n, B4n --levels-from
+  v76, K4n, G4n, C4n) released automatically when T7m passes. If SE (now 500 MVA, k about doubled) misses, one correction step.

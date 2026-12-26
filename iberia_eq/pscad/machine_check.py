@@ -34,8 +34,9 @@ for u in U:
     r = match(u)
     if r is None:
         match_new[id(u)] = True
-        ok = abs(u["P"]) < a.pmax and abs(u["Q"]) < a.qmax; bad += not ok
-        print(f"  {'ok  ' if ok else 'FAIL'} NEW {u['name']:13s} S {u['S']:7.1f} P0 {u['P0']:6.1f}: P {u['P']:+8.1f} MW (< {a.pmax:g}), Q {u['Q']:+8.1f} Mvar (< {a.qmax:g})")
+        sc_ = max(1.0, u["S"] / 250.0); pm_, qm_ = a.pmax * sc_, a.qmax * sc_   # S36 sec 92: limits per 250 MVA (500 MVA units: 16 MW, 50 Mvar)
+        ok = abs(u["P"]) < pm_ and abs(u["Q"]) < qm_; bad += not ok
+        print(f"  {'ok  ' if ok else 'FAIL'} NEW {u['name']:13s} S {u['S']:7.1f} P0 {u['P0']:6.1f}: P {u['P']:+8.1f} MW (< {pm_:g}), Q {u['Q']:+8.1f} Mvar (< {qm_:g})")
     else:
         lim = max(a.rel * abs(r["P"]), a.pabs); ok = abs(u["P"] - r["P"]) <= lim; bad += not ok
         print(f"  {'ok  ' if ok else 'FAIL'}     {u['name']:13s} S {u['S']:7.1f} P0 {u['P0']:6.1f}: P {u['P']:+8.1f} vs {r['P']:+8.1f} MW (diff {u['P'] - r['P']:+.1f}, limit {lim:.1f}), Q {u['Q']:+7.1f} vs {r['Q']:+7.1f}")
