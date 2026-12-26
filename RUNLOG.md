@@ -23936,3 +23936,4 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   Both tags now in the repo copy (read each cycle). Rerun queued as jobs_s36v78pu2 (Gpu2 -> Cpu2); Ggu2 had not started yet, so it runs exempt.
   The group A release now waits for Cgu2 and Cpu2.
 - (05:50) Dashboard deployed from agent/claude-paper/part2-campaign (run_dashboard.py, measures_progress.json); both servers restarted (local PID new, Tailscale 100.106.88.76:8765), HTTP 200. label() checked on c130 / v76p4 / v76p8 / v79h / share / unforced / L / P2Bd3K names: all mapped. The fine list tags match the run names.
+- (06:00) Dashboard update deployed (paper branch: main tracker counts all runs); both servers restarted, HTTP 200.
