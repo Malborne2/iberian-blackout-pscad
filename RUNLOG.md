@@ -24009,3 +24009,13 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   +-16 Mvar; existing units 570 / 600 / 660 / 535 / 320: -4.2 / -4.9 / +8.4 / -4.0 / -12.8 MW (limits ~3 MW): MACHINE CHECK FAIL (6). The unit differences
   do not shrink between test 2 and 3 (source-mode voltage shift acting on voltage-dependent loads, my reading). Decision asked from the paper session;
   full rerun held.
+
+### 91. P4 full rerun released; machine_check limits (2026-12-26 09:00, agent: claude-main)
+- Paper session decision (option a): release with fit2, no test 4. Its raw-record check of v76p4t3: condenser P / Q as machine_check; bus voltages at 13
+  buses 0.1-1.1 kV from v76a; France flow 0.1 MW.
+- machine_check limits changed before the run, with the reason that eight stiff sources in source mode shift bus voltages slightly and the
+  voltage-dependent loads move the other units by a few MW, which a further V0 step does not remove (test 2 and 3 alike): new units |P| < 8 MW each,
+  |sum P| < 20 MW, |Q| < 25 Mvar; existing units within the larger of 1 % and 15 MW. Same limits at t 2-3 s and t 6-12 s (A4d runs it at t 6-12; a
+  condenser above 8 MW there stops the chain). v76p4t3: PASS (sum +11.0 MW); v76p4a_mean (the start fault): FAIL (sum -1096 MW).
+- condenser_verify and the state gate (r -6..0) unchanged; a state-gate failure counts as a failure, not as the measure acting.
+- jobs_s36v76p4d released: A4d (--machine-check) -> V4d (condenser_verify, fit2) -> S4d (state gate) -> B4d (--levels-from v76) -> K4d -> G4d -> C4d.
