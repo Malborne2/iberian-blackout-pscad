@@ -24201,3 +24201,12 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `queue_jobs_s36p1s15.txt` (queue.d/jobs_s36p1s15.txt): W/K/X/G/C chain for pS15 (share_check `--sbase 1902.22,1536.67`) and W/K/V/G/C for P10 1,200, copied from the S24 / P10 600 blocks of jobs_s36ftA; stage C `--dur-c 112` (snapshot at r 100). Gates: WpS15 after c130 W6, W12s after WpS15.
 - `part2_runs.json` P4bBL sizes + 2500 (straight to r 130, t_end 142); campaign stopped / restarted by the STOP procedure.
 - `measures_progress.json` copied from dc4afe11 (68 of 80).
+
+### 107. P4n prevented; priority cleared; P4n to r 130; P4 half size v76p4h queued (2026-12-27 00:20, agent: claude-main)
+- Paper session (88c4da24): v76p4nkgDc prevented to r 100 (only the two forced trips, +5.2 kV). Also valid: v78gkgUDLcr, v78pkgUDLcr (r 130, no plant trips); v78gkS15b1, v78gkN34b1 (no trips).
+- Priority removed: `solver_slots/PRIORITY` emptied, `reserve_v76p4n` and `.wantp` files deleted, jobs_s36v76p4n5 / 6 out of `queue.d/PRIORITY.lst`.
+- `queue_jobs_s36p4nL.txt`: L4n = stage_variant --from cr --snapbase v76p4nkgD --name v76p4nkgDL --dur-c 142 (record v76p4nkgDLcr); started 00:15:50.
+- P4 half size: source `C:\PSCAD_work\claude-main\v6j12csk2V52P4h` = v6j12csk2V52 + `patch_condensers.py --layout SCE:125,BAD:125,SE:250,VAL:125,CAC:125,NW:250 --state condenser_state_p4n3.json` (same start state per unit; per-unit data and UEL -0.45 pu unchanged). verify_case vs v6j12csk2V52P4n3: 6 components differ, only SyncUnit Sbase / Ibase halved (as intended).
+- best_chain `chains.v76p4h` = copy of v76p4n; prediction `mitigation/predictions/v76p4h.md`; `stagec_s36p4h.txt` / `stagec_s36p4hc.txt` = the v76p4nk / v76p4nkgD lines renamed.
+- `queue_jobs_s36v76p4h.txt`: short test Thg/Thv/Thr/Thm (as T9*, machine_check) now; then Wh (after the test and jobs_s36p1s15 W12s) -> Ah (with --machine-check) -> Vh -> Sh (measure_gate) -> Bh (--machine-check, --verify-ref v76) -> Kh (--pre-from v76) -> Qh (p4n_q_check r 50) / Gh -> Ch (--dur-c 112, snapshot r 100). Records v76p4hkb1, v76p4hkgb, v76p4hkgDc.
+- measures_progress.json from 88c4da24 (71 of 82).
