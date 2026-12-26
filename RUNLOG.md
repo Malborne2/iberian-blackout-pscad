@@ -24192,3 +24192,12 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `hold_seat.py <name>`: holds a seat (reservation + placeholder slot file, which runs started before this change also count) until the chain takes it.
 - Swap 20:50: campaign stopped, `hold_seat.py v76p4n`, then v68limP2sBd1K_1250c (youngest, r 79, 16 min) stopped by its own PID tree (35788). G4n started 20:51:16 and took the held seat ("taken over by ...v76p4nkg"). P2sBd1K 1250 removed from the campaign state, so it starts again from r 76 when a seat frees; campaign restarted.
 - Limit: runs started before this change (K2) ignore reservation files; the G4n -> C4n handover relies on the reservation only.
+
+### 106. Paper results batch 2026-12-26 (dc4afe11): P1 S15, STATCOM 2,500, P10 1,200 queued (agent: claude-main)
+- Paper session checked from raw records: P1 S24 / S52 prevented to r 100 (+2.7 / +3.7 kV); STATCOM 3,000 (P4bBL) prevented to r 130 (+0.2 kV); P2d 0.05 s 1,500 prevented to r 130 (+0.6 kV); P10 600 Mvar collapses (OOS r 94.42).
+- New spec lines (each a copy of its source, only the stated token differs; checked by token diff):
+  - `stagec_s36v78.txt` v78pkS15 = v78pkS24 with `res=1902.22:...Vset=0.99140;1536.67:...Vset=0.99173` (WAN + BAD, Vset as in the P1 all-plants line v78pkS52); `stagec_s36v78c.txt` v78pkS15g2D = v78pkS24g2D.
+  - `stagec_s36p310.txt` v76p10s1200k = v76p10s600k with `--mvar=1200`; `stagec_s36p310c.txt` v76p10s1200kgD = v76p10s600kgD.
+- `queue_jobs_s36p1s15.txt` (queue.d/jobs_s36p1s15.txt): W/K/X/G/C chain for pS15 (share_check `--sbase 1902.22,1536.67`) and W/K/V/G/C for P10 1,200, copied from the S24 / P10 600 blocks of jobs_s36ftA; stage C `--dur-c 112` (snapshot at r 100). Gates: WpS15 after c130 W6, W12s after WpS15.
+- `part2_runs.json` P4bBL sizes + 2500 (straight to r 130, t_end 142); campaign stopped / restarted by the STOP procedure.
+- `measures_progress.json` copied from dc4afe11 (68 of 80).
