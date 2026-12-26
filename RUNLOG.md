@@ -23392,3 +23392,12 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
   Catalonia (Carmona 412 kV at r 80.5). Second cause: loss of generation 0.3-1.3 GW late over r 78.5-79.5 (S35 sec 7). v71 was dropped on its r 56-65
   dip (stage B2) and its twin gate; its cascade stage (r 76-82) was never run in PSCAD.
 - Effect on Part II: a change of the France path needs a chain from r 0, so every measure run would formally belong to the older model.
+
+### 15. Swing delay and the Madrid bus against La Cereal; one trial of the France path (2026-12-27, agent: claude-paper)
+- Net exchange, measured / report model / best run: zero crossings r 80.25, 80.74, 81.15 / 80.21, 80.77, 81.13 / 80.29, 80.90, 81.23; export peak
+  5,616 MW @ 80.54 / 4,413 @ 80.55 / 3,618 @ 80.65. The best run starts on time (+0.04 s) and is 0.1-0.16 s late during the slip.
+- La Cereal is not a bus of the model. The nearest is MAD, the equivalent hub of the Madrid zone, calibrated to the zone mean of Fig 2-4 at 12:32.
+  MAD - La Cereal: -5.8 kV at r 76 (known since S34c sec 113); minimum 404 against 420 kV; r 82-83 +17 kV. RMS r 76.2-79.5: 5.2 kV, 2.2 kV without the offset.
+- In our run MAD is above Carmona after r 82 (469.7 / 460.5 kV); measured, La Cereal is below (454.8 / 461.3).
+- Correction to the plan given to the user: an earlier loss of generation alone does not raise the import (v58mT1-T4, sec 26: AC peak stayed 3.42 GW).
+  The trial is therefore the France path: chain v71 (31.9 ohm) through stage C, one solver place, best run and Part II cases unchanged.
