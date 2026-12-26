@@ -23867,3 +23867,14 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   chain restarts as jobs_s36v79h3 (B7c -> K7c -> G7c -> C7c), B7c with --levels-from v76/v2.pscx. B7c 03:31: 36 relay levels copied, verify_case PASS,
   ref_check PASS, stage B running.
 - (03:35) Two slots idle, every untested measure in flight (P3, P10, P7, P8B, P4): size searches released, P2sBd1K and P2Bd005K (2000 Mvar each, below their prevented 4000).
+
+### 79. P4 stage A rerun with pre-event V0 (2026-12-26 04:15, agent: claude-main)
+- A4 (v76p4a, 03:00-03:55, exit 0; 192 nodes, 57 pages). B4 refused by verify_case (21 RES_Plant level differences vs v76, up to 0.0024 pu).
+  measure_gate --state v76p4 v76p4a, r -6..0: V_GRA -0.98, V_MA -0.63, V_Morocco_term -0.78 kV, PFR -51.9 MW: STATE FAIL (levels, not phase).
+- Error of mine: patch_condensers set V0 to the load-flow bus voltage; the spec says the bus's pre-event voltage. New option --v0 json;
+  condenser_v0_v76a.json = v76a means over r -6..0 (SCE 416.11, BAD 411.74, SE 407.80, VAL 411.93, GRA 412.20, CAC 404.52, MAD 405.08, CAT 404.78 kV).
+  The load-flow values differ by 0.2-0.6 kV only, so V0 may not explain the whole GRA drop; the rerun shows it.
+- Condenser Q not checked yet: the record numbers SyncUnit channels in an order that is not the Main.f call order, and P / Q per unit did not
+  match the 8 condensers unambiguously. To do on the rerun: identify them (record a named channel or match by Sbase-scaled P0).
+- Old record kept as v2_runs/v76p4a_lfv0. Queue jobs_s36v76p4c: A4c (source v6j12csk2V52P4 rebuilt with --v0) -> B4c (--levels-from v76) -> K4c
+  -> G4c -> C4c.
