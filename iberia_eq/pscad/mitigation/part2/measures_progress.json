@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 08:38",
- "now": "First tests of small PV and more inertia; condensers restart with a corrected start. Unforced grid-forming run.",
- "next": "Unforced run of voltage control, then the share of plants. Free slots already run the fine tuning below.",
+ "updated": "26 Dec 2026, 10:25",
+ "now": "Share of plants for grid-forming and voltage control (52 % and 24 %), condensers at the official sites.",
+ "next": "Next share of plants, and the smallest working size of each measure to 130 s.",
  "measures": [
   {
    "code": "P5",
@@ -26,10 +26,10 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 13,
-   "need": 13,
+   "done": 14,
+   "need": 14,
    "running": 0,
-   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 1,750 fails. After 0.05 s: 2,000 holds, 1,000 fails. After 2 s 4,000 only just holds",
+   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 1,750 fails. After 0.05 s: 1,500 holds, 1,000 fails. After 2 s 4,000 only just holds",
    "invalid": 1
   },
   {
@@ -54,30 +54,30 @@
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 1,
-   "need": 1,
+   "done": 2,
+   "need": 2,
    "running": 0,
-   "note": "Only Granada and Badajoz 4a trip; run to 100 s. First test was invalid",
+   "note": "100 % of plants: holds to 100 s. With nothing forced, no plant trips at all. First test was invalid",
    "invalid": 1
   },
   {
    "code": "P2s",
    "name": "Reactors in the south only",
    "status": "works",
-   "done": 3,
-   "need": 3,
+   "done": 4,
+   "need": 4,
    "running": 0,
-   "note": "2,000 Mvar after 1 s works up to 100 s. First test: control oscillation",
+   "note": "2,000 Mvar after 1 s works up to 100 s; 1,000 keeps Iberia in step to 130 s but is not settled. First test: control oscillation",
    "invalid": 1
   },
   {
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 1,
-   "need": 1,
+   "done": 2,
+   "need": 2,
    "running": 0,
-   "note": "Only Granada and Badajoz 4a trip; run to 100 s. Nearly the same as grid-forming. First test was invalid",
+   "note": "100 % of plants: holds to 100 s, nearly the same as grid-forming. With nothing forced, no plant trips at all. First test was invalid",
    "invalid": 1
   },
   {
@@ -139,11 +139,11 @@
   {
    "code": "P7",
    "name": "More inertia",
-   "status": "running",
-   "done": 0,
+   "status": "fails",
+   "done": 1,
    "need": 1,
-   "running": 1,
-   "note": ""
+   "running": 0,
+   "note": "20 % more: same trips, separation 0.2 s later (82.1 s). Agrees with the Final Report"
   },
   {
    "code": "P4",
@@ -152,17 +152,17 @@
    "done": 0,
    "need": 1,
    "running": 0,
-   "note": "Starts wrong: the condensers carried active power. Corrected start is being prepared",
+   "note": "First starts were wrong. Being rebuilt at the eight official sites with a corrected start",
    "invalid": 2
   },
   {
    "code": "P8",
    "name": "Small PV rides through",
-   "status": "running",
-   "done": 0,
+   "status": "fails",
+   "done": 1,
    "need": 1,
-   "running": 1,
-   "note": ""
+   "running": 0,
+   "note": "No effect: same trips and separation at 81.9 s, as without it"
   }
  ],
  "_doc_fine": "Fine-tuning runs (paper repository docs/PART2_FINE_TUNING.md). tags = run records in stage order (fnmatch); state comes from the live runs; result (holds | fails | open) is written by hand after the check against the raw records.",
@@ -177,7 +177,9 @@
      "tags": [
       "v78gkgUb",
       "v78gkgUDc"
-     ]
+     ],
+     "result": "holds",
+     "note": "No plant trips up to 100 s, not even Granada or Badajoz 4a"
     },
     {
      "code": "P1",
@@ -185,7 +187,9 @@
      "tags": [
       "v78pkgUb",
       "v78pkgUDc"
-     ]
+     ],
+     "result": "holds",
+     "note": "No plant trips up to 100 s, not even Granada or Badajoz 4a"
     }
    ]
   },
@@ -320,7 +324,9 @@
      "what": "All zones, 1,500 Mvar after 0.05 s",
      "tags": [
       "v68limP2Bd005K_1500c"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 100 s"
     },
     {
      "code": "P2s",
@@ -336,7 +342,9 @@
      "what": "South only, 1,000 Mvar after 1 s, to 130 s",
      "tags": [
       "c130P2sBd1K_1000c*"
-     ]
+     ],
+     "result": "open",
+     "note": "No more trips and still in step at 130 s, but frequency and voltage still drift: 0.3 kV short of the rule"
     },
     {
      "code": "P2",
