@@ -156,11 +156,13 @@ def runs(filtered=True):
         else:                                                         # S36 sec 85 (owner): run_v2 waits for a solver slot before it builds;
             lastl_ = [l for l in txt.splitlines() if l.strip()][-1:]      # say "waiting" (with the minutes) instead of "building"
             state = "waiting" if lastl_ and "waiting for a free slot" in lastl_[0] else "building"
+            if "built ahead: waiting" in txt and "solver slot taken after" not in txt: state = "waiting"   # S36 sec 96: built ahead, not started
         why = ""
         m = re.search(r"(RUN FAILED: .*|BUILD ERRORS:.*|\w+Error: .*)", txt)
         if m: why = m.group(1)[:160]
         if state == "stopped" and not why: why = stop_reason(tag)
-        if state == "waiting": why = re.sub(r"^\d\d:\d\d:\d\d\s*", "", lastl_[0].strip())[:120]   # "8 solver slots busy ...: waiting for a free slot (30 min)"
+        if state == "waiting": why = re.sub(r"^\d\d:\d\d:\d\d\s*", "", lastl_[0].strip())[:120]
+        if state == "waiting" and "built ahead: waiting" in txt: why = "built, waiting for a slot"   # "8 solver slots busy ...: waiting for a free slot (30 min)"
         wall = (os.path.getmtime(log) if state in ("done", "failed", "stopped") else now) - t0
         # S34 sec 128: speed from the run's own progress. Snapshot restarts start at t_from (not 0), and the build and any
         # slow early phase (CPU collisions, sec 118) must not count: rate over the last 10 min of samples, else since start

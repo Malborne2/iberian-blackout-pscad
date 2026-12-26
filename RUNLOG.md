@@ -24092,3 +24092,20 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Cleanup (owner): deleted records v76p4a_lfv0 / v76p4a_mean (old wrong-layout P4 starts) and v76p4nt_1 / v76p4nt_2 (failed short tests;
   results in sec 93), partial work outputs of v68limP5A_1p13437 and v78gkgD: 0.9 GB, 43 GB free. Records of the current chains (B1 / B2 / C,
   continuations, settle) are kept: later stages, state gates and the paper read them.
+
+### 96. Build ahead (owner): slot wait moved after the build; 8th solver refused since the restart (2026-12-26 14:30-14:45, agent: claude-main)
+- Owner via paper: keep the 9th queue place, so that a built run is ready when a slot frees. solver_slots.acquire_or_prebuild: a free slot ->
+  "slot" (as before); all busy and no other run holds the build-ahead token (<pid>.pre) -> "pre": the run launches, loads and builds, then calls
+  acquire() just before prj.run() (token dropped, licence re-checked). At most one run built ahead; a .pre file is not a busy slot.
+  run_v2.py: PSCAD_BUILD_AHEAD=1 switches it on; default still the old path until the PSCAD test passes. solver_slots also reads
+  PSCAD_SLOTS_MAX / <slots folder>\MAX (cap without restarts) and PSCAD_SLOTS_SCOPE (tests count only their own solvers).
+- Offline test test_build_ahead.py: 3 processes, 1 slot: A slot, B token, C waits; B gets the slot only after A
+  exits; peak slot files 1. PASS.
+- PSCAD test (test_build_ahead_pscad.sh, private slot folder held by a dummy 240 s, v76 copy t 0-0.5): token taken, built, waited 3.5 min,
+  slot taken, prj.run() rebuild "scons: '.' is up to date" (Make 141 ms), so the build is not repeated; but the solver did not start ("no output
+  file written"), the same as v68limP2sBd1K_1500c at 14:31 (slot 8/8). Both were the 8th live solver: since the PC restart the licence accepts
+  only 7 (probably a seat still held for a PSCAD instance that died in the crash; not changed by me, licence rule). Cap set to 7
+  (C:\PSCAD_work\solver_slots\MAX); back to 8 once an 8th solver starts again.
+- Second PSCAD test BT96r on the real slots (jobs_s36bt96r): builds ahead now, must start its solver when the first real run ends.
+- Queue back to 9 places (start_queue_watch.sh --slots 9, cpus + 16; runner restarted 14:41, jobs adopted). Dashboard: a run with "built ahead:
+  waiting" and no "solver slot taken after" shows as waiting, "built, waiting for a slot"; both dashboards restarted (HTTP 200).

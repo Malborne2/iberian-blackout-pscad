@@ -9,5 +9,5 @@ if echo "$UP" | grep -q "run_guard.py"; then echo "run_guard already running"; e
 if echo "$UP" | grep -q "affinity_guard.py"; then echo "affinity_guard already running"; else
   nohup python -u iberia_eq/pscad/affinity_guard.py --every 30 --cap-existing >> iberia_eq/pscad/logs_s34/affinity_guard_stdout.log 2>&1 & echo "affinity_guard started"; fi
 if echo "$UP" | grep -q "queue_runner.py --watch"; then echo "queue runner already running: not started"; else
-  nohup python -u iberia_eq/pscad/queue_runner.py --watch iberia_eq/pscad/queue.d --cpus 2,4,6,0,8,10,12,14 --slots 8 --stagger 15 >> iberia_eq/pscad/logs_s34/queue_watch.log 2>&1 &
+  nohup python -u iberia_eq/pscad/queue_runner.py --watch iberia_eq/pscad/queue.d --cpus 2,4,6,0,8,10,12,14,16 --slots 9 --stagger 15 >> iberia_eq/pscad/logs_s34/queue_watch.log 2>&1 &
   echo "queue runner started"; fi

@@ -143,7 +143,11 @@ stage("launch", 300)
 # the same free slot. Waits at most 60 min; the slot is released when this script exits.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from solver_slots import acquire as _acq
 stage(None)                                                       # the wait for a slot is not part of the 300 s launch limit (P10 failed so, 22:33)
-if not _acq(BUILD, timeout=4 * 3600, log=L): L("RUN FAILED: no free solver slot within 4 h"); raise SystemExit(8)   # sec 72: chains may wait for a campaign run to end
+# S36 sec 96 (owner): build ahead. With all slots busy, one run may take the build-ahead token, build now and wait for a slot just
+# before its solver starts (off unless PSCAD_BUILD_AHEAD=1; default switched on only after the sec 96 test).
+from solver_slots import acquire_or_prebuild as _acqp, drop_pre as _dropp
+_MODE = _acqp(BUILD, log=L) if os.environ.get("PSCAD_BUILD_AHEAD", "0") == "1" else ("slot" if _acq(BUILD, timeout=4 * 3600, log=L) else None)
+if not _MODE: L("RUN FAILED: no free solver slot within 4 h"); raise SystemExit(8)   # sec 72: chains may wait for a campaign run to end
 stage("launch", 300)
 for k_ in range(4):                                                  # S30: launch races when several start together
     before_ = _pscad_pids()
@@ -192,6 +196,11 @@ try:
     for w, k in warns.items(): L(f"build warning x{k}: {w}")
     if errs: L("BUILD ERRORS:"); [L("  ", e) for e in errs[:20]]; raise SystemExit(1)
     if a.frm: shutil.copy(a.frm, os.path.join(BUILD, os.path.basename(a.frm)))
+    if _MODE == "pre":                                              # S36 sec 96: built ahead; the solver starts only with a slot
+        stage(None); tw_ = time.time(); L("built ahead: waiting for a solver slot")
+        if not _acq(BUILD, timeout=4 * 3600, log=L): L("RUN FAILED: built ahead, no free solver slot within 4 h"); _kill_own(); raise SystemExit(8)
+        _dropp(); L(f"solver slot taken after {(time.time() - tw_) / 60:.1f} min built ahead")
+        if not ensure_licence(pscad, L): L("RUN FAILED: no PSCAD licence certificate after the wait"); _kill_own(); raise SystemExit(7)
     # S30 sec 23: prj.run() BLOCKS until the run ends (and rebuilds first); prj.start() after prj.build() does not start
     # the solver at all. Before this fix the progress / stall / health loop and the solver pin acted only after the run.
     # Now prj.run() runs in a thread and the loop below watches the output files only (no PSCAD calls during the run);
