@@ -24213,3 +24213,10 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### 108. Executor handover written (2026-12-27 00:55, agent: claude-main)
 - Owner moves the executor role to a new session (via the paper session). Handover: `iberia_eq/pscad/mitigation/part2/EXECUTOR_HANDOVER.md` (roles, live state 00:50, processes with PIDs and session ties, takeover order, recipes, traps, who decides). claude-main keeps everything running until the takeover is confirmed, then stops only its watcher.
+
+### 109. Executor takeover by a new session (2026-12-27 00:50, agent: claude-main)
+- The owner moved the executor role to a new Sonnet 5.6 session; agent name stays `claude-main`. The paper session supervises. Old session stays idle.
+- Process check: queue_runner, run_guard, affinity_guard, part2_campaign, both dashboards running, one copy each. Nothing restarted. New watcher `part2_wait.sh` armed (background task, one copy).
+- 8 solvers live (simulated t at 00:47): c130P5ArKa_1p08312c 140.0, v68limP2sBd1K_1250c 132.5, v68limP4bBL_2500c 105.1, v76p4nkgDLcr 117.4, v78gkN34g2Dc 90.2, v78gkS15g2b 85.4, v78pkS15b1 23.6, v76p10s1200kb1 19.0. v76p4ht built, waiting for a slot. Speed seen: 230-290 s wall per simulated s.
+- v78gkS24g2DLcr has finished (record in v2_runs). Free physical memory 1.3 GB, commit 15.9 GB, C: 32 GB.
+- Open: from about 01:30 solver places fall free with no job waiting; asked the paper session for the next runs.
