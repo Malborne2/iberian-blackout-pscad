@@ -16,19 +16,45 @@ plants trip on their own protection after Badajoz 4a (p. 299). Ours is a reduced
 Loss of step = the exchange with France swings back through zero. Exchange at r 95 with condensers: -882 MW (report), -406 MW (ours);
 change from r 76.2: -623 / -551 MW.
 
+## Which model is closer to the event (no measure; `report_event.png`)
+| Quantity | Measured | Report model | Our best run v68gw4S1Y6k3ec | Our Part II base case |
+|---|---|---|---|---|
+| Exchange back through zero (loss of step) | r 80.28 | 80.21 | 80.30 | 80.49 |
+| France exchange settles after the tie opens | r 81.51 | 81.32 | 81.55 | 81.9 |
+| Largest import | 3.78 GW | 3.57 | 2.44 | 2.44 |
+| Exchange, RMS error r 76.2-80 / 80-81.9 | | 242 / 1,310 MW | 678 / 1,915 MW | |
+| Frequency, RMS error | | 0.03 / 0.08 Hz | 0.06 / 0.17 Hz | |
+| Voltage Madrid area, RMS error | | 5.6 / 13.0 kV | 5.0 / 12.6 kV | |
+
+The report model is closer in exchange and frequency; our best run is closer in the time of loss of step; voltage is about equal. After r 81.9 our
+voltage is about 30 kV too high. The Part II base cases (slow reactive control frozen, 4a forced) lose step 0.2 s later than our best run: that is the
+delay visible in `report_variants.png`.
+
+The legend of Fig 4-91 swaps "Simulation" and "PMUs" (proof in SOURCES.md); the script corrects this.
+
 ## What does not match
-- Without a measure, our import maximum is 2.4 GW; the report model gives 3.6 GW and the measurement 3.8 GW. We lose step 0.3 s later.
+- Without a measure, our import maximum is 2.4 GW; the report model gives 3.6 GW and the measurement 3.8 GW.
 - With more inertia or HVDC reversal, the report's frequency falls faster after the loss of step (more plants disconnect in the fast transient).
   In our model it falls more slowly: all ten plants have already tripped. The verdict is the same, this detail is not.
 - Our condensers are connected from r 0 and lower the voltage before r 76; the report adds them to its 12:33:16 base case.
 
 ## Indirect comparison (different method or size)
-- Perfect load shedding, Fig 4-93, 4-94 (p. 301): collapse. No run of ours yet.
+- Perfect load shedding, Fig 4-93, 4-94 (p. 301): collapse. Our run C2 is specified (below).
 - More reactive margin of the generators, Fig 4-112 (p. 309): Carmona stays at about 415 kV. Quasi-static model that ignores the AVR limiters. Our P3
   (requirement of the rules only) collapses. This is no contradiction: the assumed margin differs.
 - One 150 Mvar reactor at Caparacena just before Granada, Fig 4-113 (p. 310): lower voltage, "beneficial", but no statement on the cascade. The conclusion
   (p. 316) says automatic reactors would have limited the voltage and avoided further trips. Our P2 agrees and gives the size: 1,000-1,500 Mvar in the south after 1 s.
 - Section 4.2 varies inertia, condensers, STATCOMs, PSS and HVDC controls for the damping of the 0.2 Hz oscillation only, not for the cascade.
+
+## New runs for the missing cases (specified 2026-12-27)
+| Code | Case | Change | Start | Compare with |
+|---|---|---|---|---|
+| C2 | Load shedding exactly as planned | `patch_perfect_shed.py --on=1`: Spain 45.0 % (was 28.7), Portugal 42.9 % (was 33.3) | r 76, base B | Fig 4-93, 4-94 (`report_variants.py`) |
+| P2r | 150 Mvar reactor in Granada | `patch_auto_shunt.py --mvar 150 --only GRA`, on at r 55.5-56.5, every plant on its own relay | r 55, best-run chain | Fig 4-113, Carmona |
+| P3F | Generators use their full absorption | G1-G8: Kdrp 8, Kiq 0.0097 (G6, G7 unchanged 0.0146), limit 0.45 p.u. | r 0 restart, base D | Fig 4-112, Carmona |
+
+In the report the reactor acts at about r 47-49 and Carmona no longer jumps at Granada's trip time (r 56); our snapshot starts at r 55, so ours acts later.
+DynaFlow figures 4-99 to 4-113 are pictures; `iberia_eq/rms/digitise_fig4_99_113.py` reads them (1 pixel = 1.1 s and 0.25 kV).
 
 ## Not simulated in the report
 P1 (voltage control of renewable plants), GFM, P2 sizes and delays, P4b as a separate case, P5 / P5a / P5c (relay settings), P6a, P8, P10.

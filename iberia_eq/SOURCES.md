@@ -673,14 +673,17 @@ Neither is corrected towards the other.
 | 400 kV system maximum, 12:33:18 | Fig 3-7a/b: 440.4–441.4 kV | [FR] p.123: 451.4 kV | −10 to −11 kV | both drawn |
 | 400 kV maximum, 12:33:16.680 | Fig 3-7a/b: 430.8–431.9 kV | [FR] p.126: "exceeded 440 kV"; p.~125 Cáceres TS3 PMU 440.0 kV | −8 to −9 kV | both drawn |
 | 400 kV maximum before 12:33:16 | Fig 3-7a: 421.8 → 427.8 kV | [FR] p.126: below 435 kV | consistent | — |
-| Spain–France net exchange, import peak | Fig 4-91 PMU: −3,505 MW at 12:33:19.3–19.5 | [CA] p.105: −3,807 MW net at 19.620 (AC 4,609 − HVDC 802) | +302 MW | both drawn |
-| Spain–France exchange, export peak | Fig 4-91 PMU: 4,371 MW at ~20.5 | [CA] p.105: 5,587 MW at 20.520 | −1,216 MW | both drawn |
+| Spain–France net exchange, import peak | Fig 4-91 measured: −3,776 MW at 12:33:19.55 (legend swapped, see below) | [CA] p.105: −3,807 MW net at 19.620 (AC 4,609 − HVDC 802) | +31 MW | consistent |
+| Spain–France exchange, export peak | Fig 4-91 measured: 5,643 MW at 20.52 (legend swapped, see below) | [CA] p.105: 5,587 MW at 20.520 | +56 MW | consistent |
 | Frequency 48.6 / 48.4 Hz crossing | Figs 1-10 / 4-89: 80.87 / 81.63–81.66 s | [FR] p.200 LFDD steps: 81.00 / 81.38 s | −0.13 / +0.25 s | both drawn (step times are relay activations) |
 | Carmona 400 kV at the same instant | Fig 3-5 vs Fig 1-10 | — | 4–5 kV (stage 0 §3) | both drawn |
 
+**Correction 2026-12-27: the legend of Fig 4-91 (p.300) swaps "Simulation" and "PMUs".** Figs 4-93, 4-95, 4-97, 4-114 and 4-116 name the same two curves the
+other way round, and [CA] p.105 gives the measured peaks (−3,807 and 5,587 MW), which are those of the curve called "Simulation". The columns of
+`data/targets_fig4-91.csv` are exchanged accordingly. Figs 4-89 (frequency) and 4-90 (voltage) are named correctly.
+
 Possible reasons (not stated by the report): Fig 3-7 may use a subset of buses or a slower sampling than the PMU
-values quoted in the text; Fig 4-91 is a PMU-derived curve in a model-validation chapter, while [CA] quotes the
-operator's own records. For gates, the text values are used where they exist ([FR] is the reference; the figures are
+values quoted in the text. For gates, the text values are used where they exist ([FR] is the reference; the figures are
 supporting).
 
 ## 15. Values used by twin design v7 / v7e (2026-11-30, agent: claude-main; RUNLOG S31 §57–58)

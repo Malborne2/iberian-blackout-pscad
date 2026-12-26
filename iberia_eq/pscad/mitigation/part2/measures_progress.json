@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 01:00",
+ "updated": "27 Dec 2026, 01:30",
  "now": "Grid-forming on 15 % and 34 %, voltage control on 15 %, south-only reactors at 1,250 Mvar, STATCOM 2,500 Mvar, continuations to 130 s.",
- "next": "Condensers to 130 s and at half size, starting voltage about 20 kV lower.",
+ "next": "Three cases from the Final Report: planned load shedding, one 150 Mvar reactor, full generator absorption.",
  "measures": [
   {
    "code": "P5",
@@ -123,9 +123,9 @@
    "name": "Synchronous units absorb more",
    "status": "fails",
    "done": 1,
-   "need": 1,
+   "need": 2,
    "running": 0,
-   "note": "Full requirement of the rules: all plants still trip and Iberia separates"
+   "note": "Full requirement of the rules: all plants still trip and Iberia separates. Second test P3F: generators use their full absorption, as in the Final Report"
   },
   {
    "code": "P10",
@@ -163,6 +163,24 @@
    "need": 1,
    "running": 0,
    "note": "No effect: same trips and separation at 81.9 s, as without it"
+  },
+  {
+   "code": "C2",
+   "name": "Load shedding exactly as planned",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": "Comparison with the Final Report, p. 301"
+  },
+  {
+   "code": "P2r",
+   "name": "One 150 Mvar reactor in Granada",
+   "status": "todo",
+   "done": 0,
+   "need": 1,
+   "running": 0,
+   "note": "Comparison with the Final Report, p. 310. Connected just before Granada trips"
   }
  ],
  "_doc_fine": "Fine-tuning runs (paper repository docs/PART2_FINE_TUNING.md). tags = run records in stage order (fnmatch); state comes from the live runs; result (holds | fails | open) is written by hand after the check against the raw records.",

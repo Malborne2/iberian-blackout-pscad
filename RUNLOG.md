@@ -23359,3 +23359,14 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - v78gkS24g2DLcr (r 130): prevented, only the two forced trips, f 49.963 Hz, flat, margin +2.2 kV.
 - Executor role taken over by a new session (executor RUNLOG sec 109); checked: one copy of each daemon, 8 solvers.
 - New sizes sent: P2d 1,250 Mvar after 0.05 s (base D), P2 2,500 Mvar with 4a forced (base B), P1 24 % continued to r 130; all to r 130.
+
+### 11. Fig 4-91 legend is swapped; three more cases of the Final Report (2026-12-27 01:30, agent: claude-paper)
+- **Correction to every use of `data/targets_fig4-91.csv`:** the report's legend swaps "Simulation" and "PMUs". Figs 4-93, 4-95, 4-97, 4-114 and 4-116 and
+  [CA] p.105 (-3,807 / +5,587 MW) prove it. Columns exchanged in the file; header unchanged, so the scripts read the true measurement from now on.
+  Error of the best run in the exchange, r 76-81.4: 1,281 MW, not 1,112 MW. Fits that used the old curve (ce_fit, ce_sysid, ce_modes) are not redone;
+  the measured import peak is 3.78 GW instead of 3.5 GW. Trips, frequency and voltage targets are not affected.
+- Measured against both models (`report_variants.py`, `report_event.png`): the report model is closer in exchange and frequency, our best run in the time of
+  loss of step (80.30 against 80.28 measured, report 80.21). The Part II base cases are 0.2 s later. Table: `mitigation/part2/REPORT_COMPARISON.md`.
+- `python iberia_eq/rms/digitise_fig4_99_113.py --pdf "<Final Report pdf>"` -> `data/targets_fig4-99_113.csv` (15 pictures of the DynaFlow study).
+- New: `patch_perfect_shed.py` (C2; dry run on v68limB0K_0: 12 gains), `patch_auto_shunt.py --only` (P2r; dry run: only GRA, 150 Mvar). `--ramp` taken over from s36.
+- Specified and sent to the executor: C2, P2r, P3F (REPORT_COMPARISON.md).
