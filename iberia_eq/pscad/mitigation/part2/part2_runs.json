@@ -564,13 +564,13 @@
     4000
    ],
    "tol": 400,
-   "max": 8000,
+   "max": 4000,
    "ready": true,
-   "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=2,--pre=v76kgb"
    },
-   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split; 4000 prevented to r 100 (f sinks slowly, 49.83 Hz at r 99.5): long run P2Bd2KL; size search below 4000 only after the P2Bd1K limit, starting just above it"
+   "note": "paper 2026-12-25: larger sizes only if 4000 splits; if unsettled without a split, one long run for the longest delay that does not split; 4000 prevented to r 100 (f sinks slowly, 49.83 Hz at r 99.5): long run P2Bd2KL; size search below 4000 only after the P2Bd1K limit, starting just above it",
+   "single": true
   },
   {
    "id": "P2Bd0K",
