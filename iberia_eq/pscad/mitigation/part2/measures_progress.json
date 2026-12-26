@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 01:30",
+ "updated": "27 Dec 2026, 01:20",
  "now": "Grid-forming on 15 % and 34 %, voltage control on 15 %, south-only reactors at 1,250 Mvar, STATCOM 2,500 Mvar, continuations to 130 s.",
  "next": "Three cases from the Final Report: planned load shedding, one 150 Mvar reactor, full generator absorption.",
  "measures": [
@@ -8,10 +8,10 @@
    "code": "P5",
    "name": "Higher trip thresholds, all plants",
    "status": "works",
-   "done": 9,
-   "need": 9,
+   "done": 10,
+   "need": 10,
    "running": 0,
-   "note": "Needs 1.083 p.u.; 1.125 if Badajoz 4a trips anyway (holds to 130 s)"
+   "note": "Needs 1.083-1.085 p.u.; 1.125 if Badajoz 4a trips anyway (holds to 130 s)"
   },
   {
    "code": "P5a",
@@ -574,7 +574,9 @@
      "tags": [
       "c130P5ArKa_1p08312c*",
       "v68limP5ArKaL_1p08312c"
-     ]
+     ],
+     "result": "open",
+     "note": "No plant trips at all and steady to 130 s, but 0.2 kV short of the rule"
     },
     {
      "code": "P4",

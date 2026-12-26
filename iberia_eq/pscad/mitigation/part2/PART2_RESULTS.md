@@ -1,6 +1,6 @@
 # Part II results, scored from the raw records
 
-Generated 2026-12-27 00:51 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
+Generated 2026-12-27 01:13 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
 
 - **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain, Granada and 4a forced; P1, GFM, P3, P4, P7, P8 and P10 are in the model from r 0, P2d, P2s and P6 act after 4a. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
@@ -50,8 +50,8 @@ Generated 2026-12-27 00:51 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | prevented | 130.0 | 7 | 95.48 | - | - | +0.3 | 49.938 -> 49.934 | v68limP4bBL_4000c |
 | P4 | Synchronous condensers, six official sites | 2000 MVA | D | prevented | 100.0 | 1 | 76.44 | - | - | +5.2 | 49.965 -> 49.952 | v76p4nkgDc |
 | P5 | Higher trip thresholds, own relays | 1.08125 pu | A | collapsed | 96.4 | 9 | 90.92 | 92.05 | 93.62 | - | - | v68limP5ArKa_1p08125c |
-| P5 | Higher trip thresholds, own relays | 1.08312 pu | A | prevented | 100.0 | 0 | - | - | - | +0.7 | 49.969 -> 49.969 | v68limP5ArKa_1p08312c |
 | P5 | Higher trip thresholds, own relays | 1.085 pu | A | prevented | 100.0 | 0 | - | - | - | +1.5 | 49.969 -> 49.969 | v68limP5ArKa_1p085c |
+| P5 | Higher trip thresholds, own relays | 1.08312 pu | A | not settled | 130.0 | 0 | - | - | - | -0.2 | 49.969 -> 49.969 | c130P5ArKa_1p08312c |
 | P5 | Higher trip thresholds, 4a forced | 1.10125 pu | B | collapsed | 85.5 | 8 | 80.7 | 81.33 | 82.73 | - | - | v68limP5BK_1p10125c |
 | P5 | Higher trip thresholds, 4a forced | 1.11312 pu | B | collapsed | 88.3 | 7 | 83.87 | 82.81 | 85.23 | - | - | v68limP5BK_1p11312c |
 | P5 | Higher trip thresholds, 4a forced | 1.11906 pu | B | collapsed | 96.7 | 7 | 92.21 | 91.5 | 93.54 | - | - | v68limP5BK_1p11906c |
@@ -73,6 +73,7 @@ Generated 2026-12-27 00:51 by `results_table.py`; do not edit by hand. Outcome r
 
 | Code | Measure | Size | Base | Outcome | Run to r | Trips from 4a on | Last trip r | Loses step r | France opens r | Margin kV | Frequency Hz, now -> projected | Record |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P5 | Higher trip thresholds, own relays | 1.08312 pu | A | prevented | 100.0 | 0 | - | - | - | +0.7 | 49.969 -> 49.969 | v68limP5ArKa_1p08312c |
 | GFM | share of plants | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.4 | 49.962 -> 49.952 | v78gkS24g2Dc |
 | P1 | nothing forced | 100 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +6.4 | 49.982 -> 49.981 | v78pkgUDc |
 | GFM | nothing forced | 100 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +5.6 | 49.981 -> 49.980 | v78gkgUDc |
@@ -91,4 +92,4 @@ Generated 2026-12-27 00:51 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | not settled | 100.0 | 7 | 95.48 | - | - | -4.4 | 49.947 -> 49.977 | v68limP4bB_4000c |
 | P5 | 4a forced | 1.125 pu | B | prevented | 100.0 | 1 | 76.44 | - | - | +5.4 | 49.959 -> 49.949 | v68limP5BK_1p125c |
 
-Count: 55 measure runs + 3 reference runs in the first table, 17 first versions in the second: 72 valid measure tests.
+Count: 55 measure runs + 3 reference runs in the first table, 18 first versions in the second: 73 valid measure tests.

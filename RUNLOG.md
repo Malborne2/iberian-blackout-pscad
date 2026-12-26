@@ -23377,3 +23377,9 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - The frequency used in Part I (Fig 1-10) and the PMU curve of Fig 4-89 are the same measurement (0.02 Hz RMS); Carmona Fig 1-8 and Fig 4-99: 0.6 kV.
 - Confirmed: Carmona r 0-56 0.8 kV, r 58-75 1.3 kV (report simulation 1.0 / 3.3); exchange back through zero 80.29 (measured 80.30, report 80.22);
   tie opens 81.50 (event list 81.41). Not matched: import peak 2.4 GW (3.8 measured), frequency up to 0.25 Hz high at r 81-82.
+
+### 13. P5 at 1.08312 p.u. to r 130 (2026-12-27 01:20, agent: claude-paper)
+- c130P5ArKa_1p08312c (r 76-130, own relays): no plant trips after Granada, in step, f 49.969 Hz flat, but the 646.67 MVA plant (Badajoz 4a) is the closest one:
+  projected 1.0831 p.u., margin -0.2 kV, so "not settled" by the outcome rule. 1.08125 collapses, 1.085 prevents: limit 1.081-1.085 p.u.
+- Second stages v78gkN34g2b and v78gkS15g2b (r 55-76): valid, only the forced Granada trip. Granada voltage 430.5 / 429.0 kV at r 76 (control 433.1).
+- v76p4ht: start test of the half-size condensers (1,000 MVA) ran to r -9 without a failure.

@@ -183,6 +183,16 @@
 ]
 ]
 },
+"c130P5ArKa_1p08312c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 76.00, f 49.969 -> 49.969 Hz, margin -0.2 kV: plant 646.67 MVA would reach 1.0831 pu (now 1.0819)",
+"mtime": 1798321937,
+"outcome": "not settled",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": []
+},
 "v68limA0K_0c": {
 "BRKFR": 81.72,
 "OOS": 80.14,
