@@ -36,7 +36,7 @@ for k, b in enumerate(BUSES):
     if any(abs(ox - x) < 180 and abs(oy - y) < 180 for ox, oy in occ): sys.exit(f"patch_condensers: place ({x}, {y}) not free")
     u = copy.deepcopy(g1[0]); u.set("id", newid()); u.set("x", str(x)); u.set("y", str(y)); p = pv(u)
     ib = a.sbase / (math.sqrt(3) * 400.0)
-    vals = dict(Sbase=f"{a.sbase:.1f}", Ibase=f"{ib:.4f}", H=f"{a.h:g}", P0=f"{0.1 * (k + 1):.1f}", Q0="0.0", V0=f"{STJ[b]['vm'] if b in STJ else V0J.get(b, LF[b]['vm']):.5f}",
+    vals = dict(Sbase=f"{a.sbase:.1f}", Ibase=f"{ib:.4f}", H=f"{a.h:g}", P0=f"{0.1 * (k + 1):.1f}", Q0="0.0", V0=f"{STJ[b]['vm'] if b in STJ else V0J.get(b, LF[b]['vm']):.6f}",
                 Ph0=f"{STJ[b]['ph'] if b in STJ else math.radians(LF[b]['va']):.6f}", Pmec="0.000000", Kgov="0", PSSK="0", Kiq="0", Kdrp="0", KA="80", ExTA="0.02",
                 ExTB=f"{a.extb:g}", ExTC="1", Uelq="-0.45", Kuel="2", Ttrip="1e6", Ptrip="0.0")
     pl = u.find("paramlist")

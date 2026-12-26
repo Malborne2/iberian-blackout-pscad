@@ -23968,3 +23968,17 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Mapping doubt: with the infx-index mapping some v76a units sit far from their dispatch in source mode (a 760 MW unit at 1325 MW); an assignment by
   source-mode P / Q is not clean either (residuals 100-500 MW in v76a). Reported to the paper session with two proposals (labelled channels; one-
   condenser bench). P4 full rerun held (jobs_s36v76p4d.pending not released).
+
+### 88. P4 short test ran an old case; start state solved (2026-12-26 07:20, agent: claude-main)
+- Paper session: v76p4t used the OLD condenser values (work case v76p4/v2.pscx still V0 1.04029 ..., SE Ph0 0.551691). Cause (build_rt): the case is
+  written only inside the stage-A block, which is skipped when <name>a.snp exists; v76p4a existed, so --generate-only wrote nothing and exited at
+  --a-only. Fix: --generate-only always runs the stage-A block. The paper session also settled the mapping (VIT[1] of SyncUnit 20/23/13/18/14/24/22/25 fits
+  the eight buses; the generator on each bus rises by what the condenser takes) and the cause: in source mode the condenser and the bus generator are
+  two near-ideal sources in parallel, P follows the voltage error at about 185,000 MW per pu.
+- Start state: v76p4a_lfv0 (load-flow V0) and v76p4a (v76a-mean V0) differ only in V0, so k = dS/dV0 per condenser (SCE 183,021 - 69,426j MW/pu,
+  SE 4,339 + 17,073j); with the angle sensitivity -j V0 k, S + k (dV - j V0 dphi) = 0 gives condenser_state_fit.json: V0 1.041447 / 1.030910 / 1.021572 /
+  1.031688 / 1.030097 / 1.012426 / 1.014062 / 1.013904, Ph0 60.157 / 56.905 / 31.095 / 27.022 / 56.732 / 46.568 / 25.039 / -4.018 deg (paper fit
+  1.0416 / 1.0309 / 1.0219 / 1.0316 / 1.0301 / 1.0125 / 1.0137 / 1.0139, SE about 31.1 deg). condenser_state.py now fits t 1.80-1.98 s, 6 digits.
+- condenser_verify.py (new): the condensers in the work case (and the built Main.f, if newer) carry exactly the json values; PASS on the source case.
+- Short test 2 queued (jobs_s36v76p4t2: generate -> verify -> run t 0-3.05 -> verify Main.f + machine_check). v76p4a renamed v76p4a_mean (else stage A
+  of the full rerun is skipped). Full rerun held, now with V4d (condenser_verify after A4d).

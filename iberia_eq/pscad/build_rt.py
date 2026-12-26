@@ -143,7 +143,7 @@ if A.kiq_twin:                                                      # sec 85: tw
 NAMED = {"646.67": ("BAD_TS", 435.0 - 412.5), "161.11": ("BAD_TS", 438.7 - 412.5), "131.11": ("BAD_TS", 443.0 - 412.5), "120.00": ("BAD_TS", 447.7 - 412.5),
          "611.11": ("WAN_TS", 437.7 - 413.5), "170.00": ("WAN_TS", 26.6), "87.22": ("CAC", 444.3 - 406.0), "130.00": ("CYL", 17.4),
          "171.11": ("GRA", 448.6 - 415.0), "588.89": ("VAL", 28.4)}
-if not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):
+if A.generate_only or not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):   # S36 sec 88: --generate-only always writes the case (v76p4t ran an old case because the A snapshot existed)
     step([os.path.join(HERE, "make_replay.py"), N, "--settle", "v6i_b20s", "--src", A.src, "--t0", "12", "--tw", "1", "--pre", "10,11.4",
           "--relays", "--nuclear"], f"make_replay {N}")
     if A.ce_params: step([os.path.join(HERE, "update_ce_pscad.py"), "--pscx", PX, "--params", A.ce_params] + (["--vscale", f"{A.ce_vscale:g}"] if A.ce_vscale != 1.0 else []), f"CE equivalent from {A.ce_params} (V0 x {A.ce_vscale:g})")   # sec 142: CE first (it rewrites L_CEW / L_CEE), then the line patches
