@@ -23852,3 +23852,7 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   through the whole window.
 - measure_gate.py: a chain may name `measure.state_window` (default r -1..0 kept). v79h: r -6..0 (about 2.5 periods). Result: STATE PASS, every
   quantity within its limit. v76p8 rechecked with the default window: PASS. S7b retries (queue retry 1/3) with the new window.
+- (sec 78 cont.) S7b retry passed 03:14. B7b failed at 03:15: `--set SyncUnit|H=5.25|H=6.30 (stage B)`: no instance matches H 5.25, because stage A
+  already wrote 6.30 into the case (--a-from keeps the A case). build_rt.py: a stage-B --set whose match key is one of the values it sets is skipped
+  as "already in the case" when no instance carries the old value and some carry the new one. v79h case now: SyncUnit H 6.30 x15, 6.36 x1 (plus CE
+  4.0 / 4 / 30 and Morocco untouched), PumpUnit 6.36 x5, 6.30 x2, so all four H sets are skipped. B7b retry follows.

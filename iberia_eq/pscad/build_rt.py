@@ -102,6 +102,13 @@ def step(args, what):
     r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)
     if r.returncode: log(f"{what} failed: {N} stopped"); sys.exit(1)
     return r.stdout
+def set_done(defn, match, kv):                                     # S36 sec 78: a --set that changes its own match key (P7: H=5.25 -> H=6.30) finds no
+    import xml.etree.ElementTree as ET_                            # instance at stage B, because stage A already wrote it; done if none carries the old
+    mk, mv = match.split("="); new = dict(x.split("=") for x in kv.split(","))   # value and some carry the new one
+    if mk not in new: return False
+    pv_ = [{q.get("name"): q.get("value") for q in u.iter("param")} for u in ET_.parse(PX).getroot().iter("User") if u.get("defn", "").split(":")[-1] == defn]
+    eq = lambda a, b: a is not None and abs(float(a) - float(b)) < 1e-9
+    return not any(eq(p.get(mk), mv) for p in pv_) and any(eq(p.get(mk), new[mk]) for p in pv_)
 def sup(defn, match, sets, what): return step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", defn, "--match", match, "--set", *sets], what)
 def run(tag, args):
     shutil.copy(os.path.join(HERE, "build_v6j.out"), os.path.join(HERE, f"build_{tag}.out"))
@@ -219,7 +226,10 @@ if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
     if A.a_from:                                                    # S32 sec 20: droops are values too (stage-A block skipped with --a-from)
         sup("SyncUnit", "P0=320.0", [f"Kdrp={A.g6_kdrp}"], f"stage-B G6 Kdrp {A.g6_kdrp}")
         if A.g1_kdrp: sup("SyncUnit", "P0=660.0", [f"Kdrp={A.g1_kdrp}"], f"stage-B G1 Kdrp {A.g1_kdrp}")
-    for s_ in A.set: d_, m_, kv_ = s_.split("|"); sup(d_, m_, kv_.split(","), f"--set {s_} (stage B)")   # sec 73: the B rebuild keeps them
+    for s_ in A.set:                                                # sec 73: the B rebuild keeps them
+        d_, m_, kv_ = s_.split("|")
+        if set_done(d_, m_, kv_): log(f"--set {s_} (stage B): already in the case (its match key is one of the values set), kept"); continue
+        sup(d_, m_, kv_.split(","), f"--set {s_} (stage B)")
     verify("stage B")
     if A.no_b1:
         run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))
