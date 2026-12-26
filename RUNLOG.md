@@ -24210,3 +24210,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - best_chain `chains.v76p4h` = copy of v76p4n; prediction `mitigation/predictions/v76p4h.md`; `stagec_s36p4h.txt` / `stagec_s36p4hc.txt` = the v76p4nk / v76p4nkgD lines renamed.
 - `queue_jobs_s36v76p4h.txt`: short test Thg/Thv/Thr/Thm (as T9*, machine_check) now; then Wh (after the test and jobs_s36p1s15 W12s) -> Ah (with --machine-check) -> Vh -> Sh (measure_gate) -> Bh (--machine-check, --verify-ref v76) -> Kh (--pre-from v76) -> Qh (p4n_q_check r 50) / Gh -> Ch (--dur-c 112, snapshot r 100). Records v76p4hkb1, v76p4hkgb, v76p4hkgDc.
 - measures_progress.json from 88c4da24 (71 of 82).
+
+### 108. Executor handover written (2026-12-27 00:55, agent: claude-main)
+- Owner moves the executor role to a new session (via the paper session). Handover: `iberia_eq/pscad/mitigation/part2/EXECUTOR_HANDOVER.md` (roles, live state 00:50, processes with PIDs and session ties, takeover order, recipes, traps, who decides). claude-main keeps everything running until the takeover is confirmed, then stops only its watcher.
