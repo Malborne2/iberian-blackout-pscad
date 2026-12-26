@@ -23345,3 +23345,12 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - The recorded start-state deviation (within 30 MW / 2.0 kV) does not decide the result: the margin is above 2 kV.
 - v78gkgUDLcr and v78pkgUDLcr (r 130, nothing forced): no plant trips at all, f 49.981 Hz, margin +5.5 and +6.2 kV.
 - Stage B1 of GFM S15 and N34 (r 0-55): no trips. Next for P4: continue to r 130, then half size (1,000 MVA, same sites).
+
+### 9. Our runs against the what-if simulations of the Final Report (2026-12-27 00:55, agent: claude-paper)
+- `python iberia_eq/pscad/mitigation/part2/report_variants.py --pdf "<Final Report pdf>"` reads the plotted curves of Fig 4-95 to 4-98 and 4-114 to
+  4-117 from the vector drawings of the PDF and compares them with P7, P6b, C1 and P4. Write-up: `mitigation/part2/REPORT_COMPARISON.md`.
+- Same verdict in all four cases: +20 % inertia, HVDC reversal and no load shedding collapse; eight 250 MVA condensers prevent the collapse
+  (r 95: 49.933 Hz in the report, 49.968 Hz here).
+- Not matched: import maximum without a measure 2.4 GW (report model 3.6, measured 3.8); after the loss of step the frequency falls faster with more
+  inertia or HVDC reversal in the report, slower here.
+- Correction to sec 3: base of P2d, P2s, P6a and P6b in PART2_RESULTS.md is D, not B (part2_runs.json). Both controls open the France tie at r 81.88.

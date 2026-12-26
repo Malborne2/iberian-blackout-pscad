@@ -18,23 +18,23 @@ RUNS = [
  ("P1", "Voltage control, share of plants", "% of plants", "D", [("v78pkS24g2Dc", 24), ("v78pkS52g2Dc", 52), ("v78pkg2DLcr", 100)]), ("P1", "Voltage control, nothing forced", "% of plants", "unforced", [("v78pkgUDLcr", 100)]),
  ("GFM", "Grid-forming, share of plants", "% of plants", "D", [("v78gkS24g2Dc", 24), ("v78gkS52g2Dc", 52), ("v78gkg2DLcr", 100)]), ("GFM", "Grid-forming, nothing forced", "% of plants", "unforced", [("v78gkgUDLcr", 100)]),
  ("P2", "Reactors following the voltage, own relays", "Mvar", "A", lim("P2AK", 2000) + lim("P2AKL", 2500, 3000)), ("P2", "Reactors following the voltage, 4a forced", "Mvar", "B", lim("P2BL", 3000, 4000)),
- ("P2d", "Reactors, all zones, after 0.05 s", "Mvar", "B", lim("P2Bd005K", 1000) + [("c130P2Bd005K_1500cr", 1500)] + lim("P2Bd005K", 2000, 4000)),
- ("P2d", "Reactors, all zones, after 1 s", "Mvar", "B", lim("P2Bd1K", 1000) + [("c130P2Bd1K_1750cr", 1750)] + lim("P2Bd1KL", 2125) + [("c130P2Bd1K_2500cr", 2500)] + lim("P2Bd1K", 2875, 3250) + lim("P2Bd1KL", 4000)),
- ("P2d", "Reactors, all zones, after 2 s", "Mvar", "B", lim("P2Bd2KL", 4000)), ("P2d", "Reactors, all zones, after 3 s", "Mvar", "B", lim("P2Bd3K", 4000)),
- ("P2s", "Reactors, south incl. southern Portugal, after 1 s", "Mvar", "B", [("c130P2sBd1K_1000cr", 1000)] + lim("P2sBd1K", 1500, 2000, 4000)),
+ ("P2d", "Reactors, all zones, after 0.05 s", "Mvar", "D", lim("P2Bd005K", 1000) + [("c130P2Bd005K_1500cr", 1500)] + lim("P2Bd005K", 2000, 4000)),
+ ("P2d", "Reactors, all zones, after 1 s", "Mvar", "D", lim("P2Bd1K", 1000) + [("c130P2Bd1K_1750cr", 1750)] + lim("P2Bd1KL", 2125) + [("c130P2Bd1K_2500cr", 2500)] + lim("P2Bd1K", 2875, 3250) + lim("P2Bd1KL", 4000)),
+ ("P2d", "Reactors, all zones, after 2 s", "Mvar", "D", lim("P2Bd2KL", 4000)), ("P2d", "Reactors, all zones, after 3 s", "Mvar", "D", lim("P2Bd3K", 4000)),
+ ("P2s", "Reactors, south incl. southern Portugal, after 1 s", "Mvar", "D", [("c130P2sBd1K_1000cr", 1000)] + lim("P2sBd1K", 1500, 2000, 4000)),
  ("P3", "Synchronous units absorb more", "", "D", [("v76p3kgDc", "")]), ("P4b", "STATCOM", "Mvar", "B", lim("P4bB", 1000) + lim("P4bBL", 2000, 3000, 4000)),
  ("P4", "Synchronous condensers, six official sites", "MVA", "D", [("v76p4nkgDc", 2000)]),
  ("P5", "Higher trip thresholds, own relays", "pu", "A", lim("P5ArKa", 1.08125, 1.08312, 1.085)), ("P5", "Higher trip thresholds, 4a forced", "pu", "B", lim("P5BK", 1.10125, 1.11312, 1.11906, 1.12203) + lim("P5BKL", 1.125)),
  ("P5a", "Higher threshold, Badajoz 4a only", "pu", "A", lim("P5aArK", 1.12)), ("P5c", "Longer trip delay", "s", "B", lim("P5cB", 2, 3, 5)),
- ("P6a", "HVDC links absorb reactive power", "Mvar", "B", lim("P6aT", 1200)), ("P6b", "HVDC links reverse power", "MW", "B", lim("P6bT", 1000)),
+ ("P6a", "HVDC links absorb reactive power", "Mvar", "D", lim("P6aT", 1200)), ("P6b", "HVDC links reverse power", "MW", "D", lim("P6bT", 1000)),
  ("P7", "Inertia of the Iberian units", "", "D", [("v79hkgDc", "+20 %")]), ("P8", "Small PV rides through", "", "D", [("v76p8kgDc", "")]),
  ("P10", "Lower starting voltage", "Mvar", "D", [("v76p10s600kgDc", 600), ("v76p10kgDc", 2000)]), ("C1", "No load shedding", "", "B", lim("C1B", 1)),
 ]
 # First versions of runs above that were repeated or continued to r 130: they count as tests on the dashboard, the longer run decides.
-FIRST = [("P1", "nothing forced", "% of plants", "unforced", [("v78pkgUDc", 100)]), ("GFM", "nothing forced", "% of plants", "unforced", [("v78gkgUDc", 100)]), ("P1", "all plants", "% of plants", "D", [("v78pkg2Dc", 100)]), ("GFM", "all plants", "% of plants", "D", [("v78gkg2Dc", 100)]), ("P2", "own relays", "Mvar", "A", lim("P2AK", 3000, 4500)), ("P2", "4a forced", "Mvar", "B", lim("P2BK", 4000)), ("P2d", "all zones, after 0.05 s", "Mvar", "B", lim("P2Bd005K", 1500)), ("P2d", "all zones, after 1 s", "Mvar", "B", lim("P2Bd1K", 1750, 2500, 4000)),
- ("P2d", "all zones, after 2 s", "Mvar", "B", lim("P2Bd2K", 4000)), ("P2s", "south, after 1 s", "Mvar", "B", lim("P2sBd1K", 1000)), ("P4b", "STATCOM", "Mvar", "B", lim("P4bB", 2000, 4000)),
+FIRST = [("P1", "nothing forced", "% of plants", "unforced", [("v78pkgUDc", 100)]), ("GFM", "nothing forced", "% of plants", "unforced", [("v78gkgUDc", 100)]), ("P1", "all plants", "% of plants", "D", [("v78pkg2Dc", 100)]), ("GFM", "all plants", "% of plants", "D", [("v78gkg2Dc", 100)]), ("P2", "own relays", "Mvar", "A", lim("P2AK", 3000, 4500)), ("P2", "4a forced", "Mvar", "B", lim("P2BK", 4000)), ("P2d", "all zones, after 0.05 s", "Mvar", "D", lim("P2Bd005K", 1500)), ("P2d", "all zones, after 1 s", "Mvar", "D", lim("P2Bd1K", 1750, 2500, 4000)),
+ ("P2d", "all zones, after 2 s", "Mvar", "D", lim("P2Bd2K", 4000)), ("P2s", "south, after 1 s", "Mvar", "D", lim("P2sBd1K", 1000)), ("P4b", "STATCOM", "Mvar", "B", lim("P4bB", 2000, 4000)),
  ("P5", "4a forced", "pu", "B", lim("P5BK", 1.125))]
-NOTES = """- **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain built with the measure from r 0, Granada and 4a forced. Unforced: long chain, no trip forced.
+NOTES = """- **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain, Granada and 4a forced; P1, GFM, P3, P4, P7, P8 and P10 are in the model from r 0, P2d, P2s and P6 act after 4a. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
 - P5c 5 s, P4b 1,000 and the control case C1 were run without the frozen slow control; they collapse, and that control only matters in long runs without a collapse.
 - P10 2,000 Mvar lowered the voltage by about 35 kV, 600 Mvar by 8 to 9 kV in the south (r 75-76). P2s 1,000 and the c130 runs continue a 100 s run from its snapshot.
