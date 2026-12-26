@@ -101,11 +101,11 @@ _CODES = (                                           # owner 2026-12-26: run tag
     (r"P4b", "P4b", "STATCOM"), (r"P5a", "P5a", "Higher threshold, Badajoz 4a only"), (r"P5c", "P5c", "Longer trip delay"),
     (r"P5A", "P5", "Higher trip thresholds, own relays"), (r"P5B", "P5", "Higher trip thresholds, 4a forced"),
     (r"P6a", "P6a", "HVDC reactive power"), (r"P6b", "P6b", "HVDC power reversal"), (r"C1", "C1", "No load shedding"), (r"[ABD]0", "Base", "No measure"))
-_CASES = (                                            # paper 2026-12-27: Final Report cases and trials (full tag, checked first): badge, title
-    (r"v68limC2B", "C2, Final Report case (Fig 4-93)", "Load shedding exactly as planned, base B"),
-    (r"v68limP2r", "P2r, Final Report case (Fig 4-113)", "One 150 Mvar reactor at Granada"),
-    (r"v76p3F", "P3F, Final Report case (Fig 4-112)", "Stronger voltage control of the synchronous units (Kdrp 8)"),
-    (r"v71", "Calibration of the France swing, NOT a prevention measure", "Trial: stronger path to France (31.9 ohm)"))
+_CASES = (                                            # paper 2026-12-27: Final Report cases and trials (full tag, checked first): short badge (owner 2026-12-27), longer title
+    (r"v68limC2B", "C2", "Load shedding exactly as planned, base B, Final Report Fig 4-93"),
+    (r"v68limP2r", "P2r", "One 150 Mvar reactor at Granada, Final Report Fig 4-113"),
+    (r"v76p3F", "P3F", "Stronger voltage control of the synchronous units (Kdrp 8), Final Report Fig 4-112"),
+    (r"v71", "CAL", "Trial: stronger path to France (31.9 ohm), not a prevention measure"))
 _CHAINS = ((r"v78gk", "GFM", "Grid-forming plants"), (r"v78pk", "P1", "Plants in voltage control"), (r"v79h", "P7", "More inertia"),
            (r"v76p10", "P10", "Lower starting voltage"), (r"v76p3", "P3", "Synchronous units absorb more"), (r"v76p4h", "P4", "Synchronous condensers, half size"), (r"v76p4", "P4", "Synchronous condensers"),
            (r"v76p8", "P8", "Small PV rides through"))
