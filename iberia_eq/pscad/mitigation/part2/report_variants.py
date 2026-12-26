@@ -60,15 +60,15 @@ def t_f(r, f, lim): i = np.flatnonzero((r > 76.5) & (f < lim)); return round(flo
 
 # --- the event itself: measured, report model, our best run
 BEST = "v68gw4S1Y6k3ec"; P, _ = curves(300, "P"); P = {"pmu": P["base"], "base": P["pmu"]}   # the legend of Fig 4-91 is swapped in the report (see REPORT_COMPARISON.md)
-F, _ = curves(299, "f"); U, _ = curves(299, "V"); t, c = load(os.path.join(RUNS, BEST), "v2"); p = pmu(t, *(c[f"V_MAD[{j}]"] for j in (1, 2, 3)), cycles=1)
-X, Fo = ours(BEST); Vo = (np.asarray(p["t"]) - 12.0, np.asarray(p["V"])); fig, ax = plt.subplots(3, 1, figsize=(9, 9), sharex=True)
-for x, Z, o, lab, lim in ((ax[0], P, X, "Exchange with France (MW)", (-6000, 6500)), (ax[1], F, Fo, "Frequency, Madrid area (Hz)", (47, 50.2)), (ax[2], U, Vo, "Voltage, Madrid area (kV)", (380, 500))):
+F, _ = curves(299, "f"); U, _ = curves(299, "V")
+X, Fo = ours(BEST); fig, ax = plt.subplots(2, 1, figsize=(9, 6.5), sharex=True)   # no Madrid voltage: the MAD bus is a zone equivalent (owner, 2026-12-27)
+for x, Z, o, lab, lim in ((ax[0], P, X, "Exchange with France (MW)", (-6000, 6500)), (ax[1], F, Fo, "Frequency (Hz)", (47, 50.2))):
     x.plot(*Z["pmu"], c="k", lw=2, label="Measured"); x.plot(*Z["base"], c="#1f6fb2", lw=1.5, label="Report model"); x.plot(*o, c="#c2410c", lw=1.5, label="Our model"); x.set_ylabel(lab); x.set_ylim(*lim); x.grid(alpha=.3)
     for a0, b0 in ((76.2, 80), (80, 81.9)):
         g = np.arange(a0, b0, .02); m = np.interp(g, *Z["pmu"]); print(f"event {lab[:22]:22s} r {a0}-{b0}: RMS error report {np.sqrt(np.mean((np.interp(g, *Z['base']) - m) ** 2)):.2f}, ours {np.sqrt(np.mean((np.interp(g, *o) - m) ** 2)):.2f}")
 def t_open(r, y): i = np.flatnonzero((r > 81) & (y > 2500)); j = np.flatnonzero((r > r[i[0]]) & (y < 1500)) if len(i) else i; return round(float(r[j[0]]), 2) if len(j) else None
 for n, z in (("measured", P["pmu"]), ("report", P["base"]), ("ours", X)): print(f"event {n}: back through zero r {t_step(*z)}, tie open r {t_open(*z)}")
-ax[0].legend(fontsize=8, loc="upper left"); ax[2].set_xlim(76, 83); ax[2].set_xlabel("Seconds after 12:32:00"); fig.tight_layout(); fig.savefig(os.path.join(a.out, "report_event.png"), dpi=130); fig.savefig(os.path.join(a.out, "report_event.pdf"))
+ax[0].legend(fontsize=8, loc="upper left"); ax[1].set_xlim(76, 83); ax[1].set_xlabel("Seconds after 12:32:00"); fig.tight_layout(); fig.savefig(os.path.join(a.out, "report_event.png"), dpi=130); fig.savefig(os.path.join(a.out, "report_event.pdf"))
 rows0 = [("event", k, q, round(float(u), 3), round(float(v), 3)) for q, Z in (("P_MW", P), ("f_Hz", F), ("V_kV", U)) for k in ("pmu", "base") for u, v in list(zip(*Z[k]))[::3]]
 fig, ax = plt.subplots(len(CASES), 2, figsize=(12, 3 * len(CASES))); rows = []
 for i, (title, pg, ctl, rec) in enumerate(CASES):

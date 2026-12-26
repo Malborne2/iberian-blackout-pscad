@@ -11,7 +11,7 @@ Report data (data/targets_*.csv, digitised earlier, RUNLOG stage 0 sec 3; time i
     Model: WAN zone bus as is, and WAN - ZOFF (3.9 kV, WAN starts at the 413 kV zone mean, Carmona at 409.1 kV).
   Fig 4-89 / 4-90 (p.299)  PMU frequency; La Cereal (north of Madrid) voltage in pu
 Model (report time r = (t - t0) * tw for r < 76 s, then real time):
-  400 kV maximum over the Spanish buses (PMU, 3 cycles); bus WAN as the Carmona proxy; bus MAD as the La Cereal proxy
+  400 kV maximum over the Spanish buses (PMU, 3 cycles); bus WAN as the Carmona proxy
   mean / min / max machine frequency (SyncUnit speeds)
   RES generation lost since 12:32:00 in MW: each RES_Plant instance's ID * VD (pu) times its Sbase. Instances are
     matched to plant names by their TRIP signal (= the Main channel T_<name>) and, for those that never trip fully, by
@@ -129,7 +129,6 @@ _t, _v = CRF.fig499(); _m = _t >= 70
 x.plot(_t[_m], _v[_m], ".", color="#8e44ad", ms=4, alpha=0.6, label="Report: Fig 4-99 Carmona PMU (raster ~1.1 s/px, level check)")
 x.plot(r[s & (r >= 70)], Vmax[s & (r >= 70)], color="#5d6d7e", lw=0.9, ls=":", label="Model: 400 kV maximum over all buses")
 x.plot([77.0, 78.0], [442.5, 451.4], "*", color="#5d6d7e", ms=12, label="Final Report p.123: network-wide 400 kV maximum (any bus, not Carmona) - compare with the dotted model maximum")
-if a.full and "MAD" in VB: x.plot(r[s], VB["MAD"][s], color="#a569bd", lw=1.0, ls="--", label="Model: MAD (La Cereal proxy)")
 x.set_ylim(400, 500)
 x = ax[2]
 x.plot(F110["t_sim_s"], F110["f_iberia_Hz"], color=CR, lw=2.2, label="Report: Iberian frequency (Fig 1-10)")

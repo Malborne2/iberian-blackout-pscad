@@ -24,7 +24,7 @@ change from r 76.2: -623 / -551 MW.
 | Largest import | 3.78 GW | 3.57 | 2.44 | 2.44 |
 | Exchange, RMS error r 76.2-80 / 80-81.9 | | 242 / 1,310 MW | 678 / 1,915 MW | |
 | Frequency, RMS error | | 0.03 / 0.08 Hz | 0.06 / 0.17 Hz | |
-| Voltage Madrid area, RMS error | | 5.6 / 13.0 kV | 5.0 / 12.6 kV | |
+| Voltage Madrid area, RMS error (for information: our bus is a zone equivalent, not La Cereal; not shown in figures) | | 5.6 / 13.0 kV | 5.0 / 12.6 kV | |
 
 The report model is closer in exchange and frequency; our best run is closer in the time of loss of step; voltage is about equal. After r 82 our
 voltage at La Cereal is 17 kV too high on average (at most 20 kV; Part I curve definition). Labelled figure of all curves with their

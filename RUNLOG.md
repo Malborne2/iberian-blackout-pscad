@@ -23409,3 +23409,8 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - v71 (7.95 + 24 = 31.9 ohm) is what v49 was meant to be. Stopped after stage B2 (S36 sec 29) because it did not improve the r 56-65 dip and the free-tie
   twin showed deeper dips (Carmona rms 8.3 kV); no PSCAD run of the collapse. Its snapshots and records were deleted, so it needs a cold start.
 - Decision: finish v71 (same set-up), not a new design. Record compared: w36 data/records/v38gk3ec.npz.
+
+### 17. Madrid voltage no longer compared in figures (2026-12-27, agent: claude-paper)
+- Owner: the model's MAD bus is an equivalent of the whole Madrid zone, not a substation, so it is not compared with La Cereal in figures.
+- Removed from report_variants.py (event figure), fig_event_check.py, report_overlay.py (--full) and from Part I (fig_ties, map, scorecard, criteria).
+  The known difference (minimum 404 against 420 kV; too high after the separation) stays stated in the Part I limitations and in REPORT_COMPARISON.md.
