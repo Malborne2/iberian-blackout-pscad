@@ -23958,3 +23958,13 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   Tested: P2Bd005K_1000c collapsed, sep 99.518 (OOS); v68limD0K_0c sep stays 81.88 (breaker; OOS 80.29 recorded); P2sBd1K_1000c and P2Bd1K_3250c
   unchanged. state.json P2Bd005K@1000 re-scored (results.csv: collapsed, 99.518). Driver restarted.
 - measures_progress.json from the paper branch (the dashboard reads it on every request).
+
+### 87. P4 short test failed; start state is not the cause (2026-12-26 07:30, agent: claude-main)
+- v76p4t (condenser state from v76a t 0.30-0.48 s), machine_check t 2-3 s: FAIL (19). Condensers (index mapping) -203 / -256 / +148 / -345 / +66 / -195 /
+  -6 / -291 MW, the same as v76p4a (load-flow state) although SE Ph0 moved 4.9 deg; VAL -345 MW in both with Ph0 equal within 0.0004 rad.
+- SyncUnit.f: source mode until S2M (t 2.0), speed locked until L2N (t 5.0), PMH holds the filtered POUT from L2N. The condensers carry this P already
+  in source mode (t 1.5-1.98). t 0.1-0.45 is the start-up inrush (every unit 2-7x its dispatch, also in v76a), so the calibration window was wrong;
+  at t 1.8-1.98 the bus state is close to the load flow again (SE 31.20 deg).
+- Mapping doubt: with the infx-index mapping some v76a units sit far from their dispatch in source mode (a 760 MW unit at 1325 MW); an assignment by
+  source-mode P / Q is not clean either (residuals 100-500 MW in v76a). Reported to the paper session with two proposals (labelled channels; one-
+  condenser bench). P4 full rerun held (jobs_s36v76p4d.pending not released).
