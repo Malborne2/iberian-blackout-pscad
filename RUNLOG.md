@@ -23383,3 +23383,12 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
   projected 1.0831 p.u., margin -0.2 kV, so "not settled" by the outcome rule. 1.08125 collapses, 1.085 prevents: limit 1.081-1.085 p.u.
 - Second stages v78gkN34g2b and v78gkS15g2b (r 55-76): valid, only the forced Granada trip. Granada voltage 430.5 / 429.0 kV at r 76 (control 433.1).
 - v76p4ht: start test of the half-size condensers (1,000 MVA) ran to r -9 without a failure.
+
+### 14. Fig 4-91: proof of the swapped names; what the import and La Cereal gaps mean for Part II (2026-12-27, agent: claude-paper)
+- `python iberia_eq/pscad/fig_legend_swap.py --pdf "<Final Report pdf>" --out <dir>` marks the place (p.300, legend below Fig 4-91) beside Fig 4-93 (p.301).
+  Proof: (1) p.301 names the same curve "PMUs"; (2) [CA] p.105 gives measured -3,807 and +5,587 MW, the peaks of the curve named "Simulation"; (3) that
+  curve falls when the line really opened (r 81.407), the other one about 0.1 s before it.
+- Known cause of the small import (S36 sec 26-27, 29): France path 42.8 ohm since chain v49; 31.9 ohm (v38) gave 4.5 GW AC import but the slip in
+  Catalonia (Carmona 412 kV at r 80.5). Second cause: loss of generation 0.3-1.3 GW late over r 78.5-79.5 (S35 sec 7). v71 was dropped on its r 56-65
+  dip (stage B2) and its twin gate; its cascade stage (r 76-82) was never run in PSCAD.
+- Effect on Part II: a change of the France path needs a chain from r 0, so every measure run would formally belong to the older model.
