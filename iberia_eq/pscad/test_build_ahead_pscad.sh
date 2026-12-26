@@ -11,8 +11,8 @@ if [ "${2:-}" != "real" ]; then                     # private slot folder held b
   python -c "import sys,time; sys.path.insert(0,'.'); import solver_slots as s; s.acquire('dummy'); print('dummy holds the slot', flush=True); time.sleep(240)" &
   sleep 8
 fi                                                   # "real": the machine's slot folder; waits until a real run ends
-python run_v2.py bt96 --work $R/bt96 --dur 0.5 --no-health --affinity "${1:-14}" --priority High --gui-affinity 8-23; rc=$?
-L=$R/v2_runs/bt96/run.log; ok=1
+python run_v2.py bt96 --work $R/bt96 --dur 0.5 --no-health --affinity "${1:-14}" --priority High --gui-affinity 8-23 2>&1 | tee $R/bt96/test.log; rc=${PIPESTATUS[0]}
+L=$R/bt96/test.log; ok=1   # sec 103: grep the run's own output (the record folder follows PSCAD_RUNS)
 for k in "build-ahead token taken" "built ahead: waiting" "solver slot taken after" "run done"; do grep -q "$k" $L && echo "ok   $k" || { echo "MISS $k"; ok=0; }; done
 grep -E "solver slot taken after|stage: rebuild|simulated" $L | head -5
 [ $rc -eq 0 ] && [ $ok -eq 1 ] && echo "BUILD AHEAD TEST PASS" || { echo "BUILD AHEAD TEST FAIL (rc $rc)"; exit 1; }

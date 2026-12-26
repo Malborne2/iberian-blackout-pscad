@@ -144,9 +144,9 @@ stage("launch", 300)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from solver_slots import acquire as _acq
 stage(None)                                                       # the wait for a slot is not part of the 300 s launch limit (P10 failed so, 22:33)
 # S36 sec 96 (owner): build ahead. With all slots busy, one run may take the build-ahead token, build now and wait for a slot just
-# before its solver starts (off unless PSCAD_BUILD_AHEAD=1; default switched on only after the sec 96 test).
+# before its solver starts (on by default since S36 sec 103, after the real-slot test passed; PSCAD_BUILD_AHEAD=0 turns it off).
 from solver_slots import acquire_or_prebuild as _acqp, drop_pre as _dropp
-_MODE = _acqp(BUILD, log=L) if os.environ.get("PSCAD_BUILD_AHEAD", "0") == "1" else ("slot" if _acq(BUILD, timeout=4 * 3600, log=L) else None)
+_MODE = _acqp(BUILD, log=L) if os.environ.get("PSCAD_BUILD_AHEAD", "1") == "1" else ("slot" if _acq(BUILD, timeout=4 * 3600, log=L) else None)
 if not _MODE: L("RUN FAILED: no free solver slot within 4 h"); raise SystemExit(8)   # sec 72: chains may wait for a campaign run to end
 stage("launch", 300)
 for k_ in range(4):                                                  # S30: launch races when several start together

@@ -24174,3 +24174,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   4.-6. v78gkgUDL, v78pkgUDL, v78gkS24g2DL: from their r 100 snapshots (all present). Note to self: if v78gkS15 holds before L6 starts, replace L6 by the S15 continuation.
 - 3. P2sBd1K 1250 added to the campaign search (`part2_runs.json`, t_end 142), so it gets the campaign's early checks and scoring.
 - On hold until v78pkS24g2Dc / v78pkS52g2Dc are checked: P1 S15/N34 and group A round 2. No more P2d sizes after 1 s.
+
+### 103. Build ahead: real-slot PSCAD test passes, default switched on (2026-12-26, agent: claude-main)
+- `test_build_ahead_pscad.sh 16` (private slot folder, 20:21): token, build, 3.5 min wait and slot all correct, but the solver was refused ("no output file written") because queue job L1 took the real 8th seat meanwhile, so the test was the 9th solver. A flaw of the private-scope test, not of run_v2.
+- `test_build_ahead_pscad.sh 18 real` (20:24-20:34, all 8 real slots busy; output `logs_s34/test_build_ahead_pscad3.txt`): "8 solver slots busy: build-ahead token taken", "built ahead: waiting", "solver slot taken (8/8 busy incl. this run)", "solver slot taken after 7.6 min built ahead", "run done: 0.5 s simulated". The count never went above 8, and the run that waited 7.6 min started correctly. The script's "MISS" lines came from grepping a record folder that follows PSCAD_RUNS; fixed to grep its own output.
+- `run_v2.py`: PSCAD_BUILD_AHEAD now defaults to 1 (one run at a time holds the token; `PSCAD_BUILD_AHEAD=0` turns it off). Runs already started keep the old path.
