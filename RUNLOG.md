@@ -24232,3 +24232,11 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - C2 spec `stagec_s36c2.txt` (C1B line, pat=patch_perfect_shed.py:--on=1). patch --dry: 12 stages found. make_stagec --dry: snap_gate refuses the unlisted patch script. Not queued.
 - P2r: patch_auto_shunt --only GRA on v68k refused (patch_core not in the r 55 case). Not queued.
 - P2r / P3F: measure chain and prediction needed. Asked the paper session.
+
+### 112. C2, P2r, P3F queued (paper reply 2026-12-27) (2026-12-27 01:11, agent: claude-main)
+- snap_gate.py lists patch_perfect_shed.py (gain.G literals run every step). C2 queued (`jobs_s36c2`, record v68limC2B_1c). To check after build: Main.f M_ESxw0 = -0.06 and the other 11.
+- P2r (`jobs_s36p2r`): B2 v68limP2rG (v68k from b2, v68gw4 sets + patch_core 95/40.7/1.25/0.2 + Granada 150 Mvar, ramp t 67.5-68.5), C v68limP2r_1 (A0K line without core=, already in the case). Trial patch of a copy of v68k: both patches apply, all 49 differing components within varrlc0.CS..AT1. v68limP2rGb added to MITIGATION_RUNS.txt (w36 and the live repo copy): run_guard logs, does not stop.
+- patch_core has no --check-map option (docstring only). Instead: compare v2.map of the built B2 case with the v68k build. Flux <= 1.25 p.u. to r 76 to be checked on the B2 record.
+- P3F (`jobs_s36p3F`): K3F (B1), G3F (B2); stage C (stagec_s36p3Fc.txt, v76p3FkgD) queued only after the Q check at r 75.
+- Chains v68limP2r and v76p3F in best_chain.json, predictions committed, STATE PASS. For v68limP2r the stage A record v68ka has no outputs left: state check on v68kb1 with window r 54-55 (identical by construction, restart at r 55).
+- queue.d PRIORITY.lst: jobs_s36c2, jobs_s36p2r, jobs_s36p3F.
