@@ -24147,3 +24147,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   condenser Q at t 16-17 only -13..+33 Mvar (sum about +20). Units: France eq +30.8 -> -15.5 MW (sign change), P0 330 +23.7 constant, PFR not
   growing. Paper condition 2 met (bus differs beyond the condensers' Q): v76p4nkb1 stopped at t 17.3 (make_stagec tree by PID), K4n exit 1
   read from its .rc file; G4n / C4n not started; P4n removed from the priority lists. Sent to the paper session for a decision.
+- (sec 98 cont., 16:45) Paper: the r 5 difference is the condensers' own effect (their change in Q counts, not the total: Q sum +68 -> +20 Mvar while V
+  rises 1.2 kV, about 40 Mvar/kV; the control hump GRA +3.4 kV is damped; the difference shrinks after r 5). Condition 2 replaced: no stop on
+  the voltage difference; stop only on the health guard, a growing f / PFR / unit P swing or a relay trip before Granada; at r 20 and r 50 log
+  condenser Q next to the bus voltages (p4n_q_check.py, output logs_s34/p4n_q_check.txt). K / G / C requeued (jobs_s36v76p4n5, priority
+  again); v76p4nkb1 simulating since 16:43 (8/8).
