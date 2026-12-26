@@ -23401,3 +23401,11 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - In our run MAD is above Carmona after r 82 (469.7 / 460.5 kV); measured, La Cereal is below (454.8 / 461.3).
 - Correction to the plan given to the user: an earlier loss of generation alone does not raise the import (v58mT1-T4, sec 26: AC peak stayed 3.42 GW).
   The trial is therefore the France path: chain v71 (31.9 ohm) through stage C, one solver place, best run and Part II cases unchanged.
+
+### 16. History of the France path; why v71 is the test to finish (2026-12-27, agent: claude-paper)
+- v38 (ties 15.9 + 16 = 31.9 ohm): net import 3.54 GW @ r 79.47 (measured 3.78 @ 79.57), but Madrid 365 kV and Carmona 411 kV at r 80.5.
+- v49 (S34 sec 196-197) moved reactance from the ties to the French side "at constant total" to protect Catalonia. The formula treated the two parallel
+  ties as one, so the total rose to 42.8 ohm (sec 26). Best run (same path): import 2.43 GW, Carmona minimum 433 kV, Madrid 404 kV.
+- v71 (7.95 + 24 = 31.9 ohm) is what v49 was meant to be. Stopped after stage B2 (S36 sec 29) because it did not improve the r 56-65 dip and the free-tie
+  twin showed deeper dips (Carmona rms 8.3 kV); no PSCAD run of the collapse. Its snapshots and records were deleted, so it needs a cold start.
+- Decision: finish v71 (same set-up), not a new design. Record compared: w36 data/records/v38gk3ec.npz.
