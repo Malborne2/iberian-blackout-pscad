@@ -24257,3 +24257,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - run_dashboard.py: report cases C2 / P2r / P3F and the v71 trial have a badge and title; P5Ar, P4 half size and P10 size named; the stage is now the report-time range from the run's own start and end (r 76-100), replacing "stage n of 3" / "to 130 s"; a run with no label shows a red NO LABEL badge.
 - Both dashboards restarted from w36 (the local 8765 one ran the older copy in the s34 checkout): PIDs 30360 and 19040 stopped, restarted with the same arguments; logs dashboard_local.log / dashboard_ts.log. No run touched. Page checked: 9 run cards, all labelled.
 - Rule: add the label in run_dashboard.py (_CASES / _CHAINS / _CODES) when a new kind of run is queued.
+
+### 118. Dashboard sets "First test running" itself (paper 2026-12-27) (agent: claude-main)
+- measures_progress.json from 33237284. run_dashboard.py measures(): for a measure that is "todo" or "running" in the file, status and running count come from the live runs (card badge's first word = measure code; P3F -> P3). Done, need, checked status and notes stay with the file; v71 matches no measure. Measures already checked keep the file's values (so a P3F run does not show in the P3 row).

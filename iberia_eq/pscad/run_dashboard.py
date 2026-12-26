@@ -403,6 +403,15 @@ def measures(R):                                     # owner 2026-12-25: progres
     import fnmatch
     try:
         M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mitigation", "part2", "measures_progress.json"), encoding="utf-8"))
+        live = {}                                        # paper 2026-12-27: a measure not yet checked shows its live runs (badge code -> measure; P3F -> P3)
+        for r in R:
+            if r.get("state") == "running" and r.get("code"):
+                c = r["code"].split(",")[0].strip(); c = "P3" if c == "P3F" else c
+                live[c] = live.get(c, 0) + 1
+        for m in M.get("measures", []):                  # done, need, checked status and notes stay with the hand-written file
+            if m.get("status") in ("todo", "running"):
+                n = live.get(m.get("code"), 0); m["running"] = n
+                if n: m["status"] = "running"
         for g in M.get("fine", []):
             for x in g["rows"]:
                 if x.get("result"): x["state"] = "checked"; continue
