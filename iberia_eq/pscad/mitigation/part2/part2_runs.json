@@ -207,25 +207,6 @@
    "invalid": true
   },
   {
-   "id": "P2sBd1K",
-   "what": "switched reactors with 1 s delay, south only (WAN CAR SE GRA BAD CAC SCE PT_S), base D, Q-hold frozen",
-   "unit": "Mvar",
-   "base": "D",
-   "sizes": [
-    4000,
-    2000,
-    1000
-   ],
-   "tol": 500,
-   "max": 8000,
-   "ready": true,
-   "keys": {
-    "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb,--south"
-   },
-   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval; 1000 unsettled: continued to r 130 (c130P2sBd1K_1000); no size in between until known (paper 2026-12-26)",
-   "single": true
-  },
-  {
    "id": "P6aT",
    "what": "HVDC links absorb 1200 Mvar at CAT (both links' absorbing capability per terminal, [FR] p. 102), switched 1 s after Badajoz 4a (r 77.44), base D, Q-hold frozen",
    "unit": "Mvar",
@@ -1032,6 +1013,27 @@
    },
    "note": "patch_auto_shunt.py: per-bus voltage-controlled reactors in the load branch (code + values, snapshot-safe), each bus from its own pre-r 76 max + 2 kV (RUNLOG S36 sec 31) | 8000: NOT VALID, control oscillation (19 Hz at Carmona, 13.6 kV by r 79.6; reactors in all zones hunt at 2,000 Mvar/kV); limit: none up to 4000 (unsettled at 4000); repeated as P2Bw; retired 2026-12-25: Q-hold loop active (sensitivity), replaced by a frozen search",
    "retired": true
+  },
+  {
+   "id": "P2sBd1K",
+   "what": "switched reactors with 1 s delay, south only (WAN CAR SE GRA BAD CAC SCE PT_S), base D, Q-hold frozen",
+   "unit": "Mvar",
+   "base": "D",
+   "sizes": [
+    4000,
+    2000,
+    1000,
+    1500
+   ],
+   "tol": 500,
+   "max": 8000,
+   "ready": true,
+   "keys": {
+    "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb,--south"
+   },
+   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval; 1000 unsettled: continued to r 130 (c130P2sBd1K_1000); no size in between until known (paper 2026-12-26); c130P2sBd1K_1000cr: no trips, in step at r 130 but not settled (margin -0.3 kV, f proj 49.820 Hz): 1000 not proven; 1500 straight to r 130, low priority after share runs and P4 (paper 2026-12-26 10:00)",
+   "single": true,
+   "t_end": 142
   }
  ],
  "optional_later": [
