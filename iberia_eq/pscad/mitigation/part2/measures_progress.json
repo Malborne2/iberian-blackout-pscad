@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 12:50",
+ "updated": "26 Dec 2026, 16:20",
  "now": "Share of plants for grid-forming and voltage control (52 % and 24 %), condensers at the official sites.",
  "next": "Next share of plants, and the smallest working size of each measure to 130 s.",
  "measures": [
@@ -152,7 +152,7 @@
    "done": 0,
    "need": 1,
    "running": 1,
-   "note": "Eight official sites. Start test passed; full test running",
+   "note": "Eight official sites. Start stage done (up to 1.4 kV below the reference, accepted); full test running",
    "invalid": 2
   },
   {
