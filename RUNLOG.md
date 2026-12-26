@@ -23938,3 +23938,13 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - (05:50) Dashboard deployed from agent/claude-paper/part2-campaign (run_dashboard.py, measures_progress.json); both servers restarted (local PID new, Tailscale 100.106.88.76:8765), HTTP 200. label() checked on c130 / v76p4 / v76p8 / v79h / share / unforced / L / P2Bd3K names: all mapped. The fine list tags match the run names.
 - (06:00) Dashboard update deployed (paper branch: main tracker counts all runs); both servers restarted, HTTP 200.
 - (06:20, owner) run_dashboard.py: a run whose run.log ends with run_v2's 'waiting for a free slot' line shows state 'waiting' (amber) with that line as the reason, not 'building'. Checked: v68limP2AKL_2500c waiting (30 min). Both servers restarted.
+
+### 85. P10 at 600 Mvar queued with the share runs (2026-12-26 06:40, agent: claude-main)
+- Paper session (raw records): v76p10kgDc prevented to r 100, only Granada and 4a trip; but the four buses GRA / BAD / SCE / CAC sit about 35 kV below
+  the control (8-15 kV at r 7, ~32 at r 50, 33-38 at r 76), not 10 kV: valid as "about 35 kV lower". New chain v76p10s600 (--mvar=600, else as v76p10).
+- v10_check.py (new): mean drop of the four buses vs v76kb1; pass 5-15 kV at r 29.5-30.5 and 10 +/- 3 kV over r 50-55. On v76p10kb1 (2000 Mvar):
+  27.2 / 34.6 kV, FAIL as expected; a linear scale gives about 10.4 kV for 600 Mvar. Used as a gate job after B1 (not a live stop at r 30: B1 ends at
+  r 55, so a failure costs at most 25 s of simulated time more).
+- Spec lines v76p10s600k (the v76p10k line, mvar 600) / v76p10s600kgD; make_stagec --dry: 65 sets, no refusal. Jobs W10s -> K10s -> V10s -> G10s -> C10s
+  appended to jobs_s36ftA.pending (released with the share runs after the unforced runs reach stage C).
+- Dashboard: measures_progress.json and run_dashboard.py from the paper branch (latest); both servers restarted, HTTP 200.
