@@ -23901,3 +23901,10 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   to r 130), placed after the running searches; P2sBd1K / P2Bd005K tol 500 (halve to a 500 Mvar interval). P2Bd1K 1750 / 2500 continued from their
   r 100 snapshots to t 142 as queue jobs (jobs_s36ftB: c130P2Bd1K_1750 / _2500, stage_variant --from cr): the first use of --from cr.
 - measures_progress.json from agent/claude-paper/part2-campaign.
+
+### 82. Unforced GFM stopped by run_guard; P4 chain control (2026-12-26 05:20, agent: claude-main)
+- Ggu (v78gkgUb, unforced GFM B2) stopped by run_guard 05:16 at r 58.47: "Granada not tripped by r 58.47 (best 57.27)". With Granada on its own relay
+  under GFM control a late or missing trip is the result being measured, not a fault. v78gkgUb and v78pkgUb added to mitigation/MITIGATION_RUNS.txt
+  (run_guard judges and logs, never stops). Rerun queued as jobs_s36v78gu2 (Ggu2 -> Cgu2). The group A release now waits for Cgu2 and Cpu.
+- B4c refused by ref_check: "measure chain v76p4: no control build declared for stage b_rt". best_chain v76p4 measure.control gets b_rt = v76 (as v79h).
+  The queue's automatic retry (same command) uses the fixed entry.

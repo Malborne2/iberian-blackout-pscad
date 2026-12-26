@@ -4088,7 +4088,8 @@
     "control": {
      "b1": "v76k",
      "b2": "v76kg",
-     "c": "v68limD0K_0"
+     "c": "v68limD0K_0",
+     "b_rt": "v76"
     },
     "control_a": "v76a",
     "levers": [

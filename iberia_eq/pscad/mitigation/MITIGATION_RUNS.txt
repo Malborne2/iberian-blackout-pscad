@@ -14,3 +14,5 @@ v58mQ1sk3ec
 v58mQ3sk3ec
 v58mQ4sk3ec
 v58mQ5sk3ec
+v78gkgUb  # S36 sec 82: unforced GFM, Granada / 4a on their own relays: a late or missing trip is a result, not a fault
+v78pkgUb  # S36 sec 82: unforced P1, same
