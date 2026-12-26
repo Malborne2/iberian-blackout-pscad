@@ -24031,3 +24031,18 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Chain v76p4n (best_chain copy of v76p4), prediction v76p4n.md, stagec_s36p4n.txt / stagec_s36p4nc.txt. Short test jobs_s36v76p4nt (T7g generate ->
   T7v verify -> T7r t 0-3.05 -> T7m verify + machine_check); full chain jobs_s36v76p4n.pending (A4n with --machine-check, V4n, S4n, B4n --levels-from
   v76, K4n, G4n, C4n) released automatically when T7m passes. If SE (now 500 MVA, k about doubled) misses, one correction step.
+
+### 93. P4n short test 1: NW condenser off; one correction step; recovery net for v78pkS52b1 (2026-12-26 10:50, agent: claude-main)
+- Paper batch 10:00 (raw records): P7 and P8 collapse (separation r 82.06 / 81.94, control 81.88); GFM and P1 unforced: no trips to r 100;
+  P2Bd005K 1500 prevented to r 100; c130P2sBd1K_1000cr not settled (margin -0.3 kV, f proj 49.820 Hz): 1000 not proven. P2sBd1K gets 1500
+  straight to r 130 (t_end 142), moved to the end of the search list (low priority). measures_progress.json from paper commit fd5909ce.
+- v78pkS52b1 (B1): supervisor PID 74156 silent from 10:16 (t 21.7) while its solver writes. recover_stage.py armed (log recover_pS52.log;
+  --then jobs_s36pS52.recover = XpS52r / GpS52r / CpS52r). First start used forward-slash --work: the solver looked gone at once; stopped by me
+  (PID 66716) within its 180 s grace, nothing touched. recover_stage.py now normalises the path.
+- v76p4nt (t 0-3.05, v76p4n): condenser_verify PASS; machine_check FAIL (3): NW (500 MVA) P +28.3 MW, Q +72.2 Mvar; sum new P +33.1 MW;
+  SyncUnit(16) P -15.5 MW vs control (limit 15). The other five condensers pass (SE 500 MVA: P +9.2, Q -0.6).
+- New condenser_correct.py: one step S + k (dV - j V0 dPh) = 0, k from --k or from two runs (--prev / --sprev). NW with k = 2 x SE k of sec 88
+  (8678 + 34146j, estimate): V0 1.011053 -> 1.008869, Ph0 0.240841 -> 0.240570 -> condenser_state_p4n2.json. Source case v6j12csk2V52P4n2:
+  differs from v6j12csk2V52P4n only in the NW V0 / Ph0 (diff without ids). condenser_verify PASS.
+- Old record renamed v76p4nt_1. Short test 2 jobs_s36v76p4nt2 (T8g..T8m); jobs_s36v76p4n.pending now uses P4n2 / p4n2.json and is released when
+  T8m passes. If NW still misses, k from the two runs (condenser_correct --prev condenser_state_p4n.json --sprev 28.3,72.2).

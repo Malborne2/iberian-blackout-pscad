@@ -1,0 +1,27 @@
+{
+ "_note": "S36 sec 92: P4 corrected layout (SOURCES 27a): SCE / BAD / SE / VAL / CAC from condenser_state_fit2.json (SE now one 500 MVA unit), NW from v76a t 1.80-1.98 s (condenser_state.py); S36 sec 93: NW corrected from S +28.3+72.2j with k 8678+34146j (estimate): dV -0.002184, dPh -0.000271 rad; k = 2 x SE k of sec 88 (500 vs 250 MVA; reactive-dominant like a stiff source; estimate, the run gives the second point for a two-run k); short test v76p4nt NW P +28.3 Q +72.2",
+ "SCE": {
+  "vm": 1.041447,
+  "ph": 1.049945
+ },
+ "BAD": {
+  "vm": 1.03091,
+  "ph": 0.993179
+ },
+ "SE": {
+  "vm": 1.022043,
+  "ph": 0.543514
+ },
+ "VAL": {
+  "vm": 1.031576,
+  "ph": 0.471609
+ },
+ "CAC": {
+  "vm": 1.012426,
+  "ph": 0.812773
+ },
+ "NW": {
+  "vm": 1.008869,
+  "ph": 0.24057
+ }
+}
