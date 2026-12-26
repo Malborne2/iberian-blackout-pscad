@@ -24133,3 +24133,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   other runs do not take a free slot while such a run waits. Runs started before 15:31 use the old code.
 - probe_8th_solver2.sh (job PR8b, replaces PR8): raises the cap only when its run started as 8/8 (a freed 7th place no longer counts).
   Probes 1-3 (15:01, 15:16, 15:27): 8th solver refused.
+- (sec 97 cont., 16:12) B4n (build_rt stage B, v76p4nb1 t 12-13.05) exit 0 at 16:06. K4n refused by ref_check: 10 RES_Plant relay levels
+  0.002 pu off the control v76k, because K4n had --pre-from v76p4n (levels from P4n's own, shifted pre-event state). P7 used --pre-from v76;
+  requeued K / G / C as jobs_s36v76p4n4 with --pre-from v76 (PRIORITY.lst updated): ref_check PASS, v76p4nkb1 launched 16:10:40.
+- Probe PR8b: 8th solver started 16:08 (probe 4): MAX 8 again. The seat came back about 2 h after the restart.
+- p4n_r5_check.py default run v76p4nkb1 (the real B1); runs on its own at t 17.

@@ -1,12 +1,12 @@
 r"""S36 sec 97 (paper condition 2): P4n stage B1 at r 5 against the control v76kb1. Per 400 kV bus: mean difference over r 0-1 and r 4-5;
 PFR difference: peak-to-peak over r 0-2.5 and r 2.5-5. GROWING if the late value exceeds the early one by more than 30 % and 0.3 kV / 10 MW.
 Unit swings: run machine_check.py over t 12-14.5 and 14.5-17 separately and compare.
-usage: python iberia_eq\pscad\p4n_r5_check.py [--run v76p4nb1] [--ctl v76kb1]
+usage: python iberia_eq\pscad\p4n_r5_check.py [--run v76p4nkb1] [--ctl v76kb1]
 """
 import argparse, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); from legacy_out import load; from pmu import pmu
-ap = argparse.ArgumentParser(); ap.add_argument("--run", default="v76p4nb1"); ap.add_argument("--ctl", default="v76kb1"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--run", default="v76p4nkb1"); ap.add_argument("--ctl", default="v76kb1"); a = ap.parse_args()
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs")
 ta, ca = load(os.path.join(RUNS, a.run), "v2"); tb, cb = load(os.path.join(RUNS, a.ctl), "v2")
 r_a, r_b = ta - 12.0, tb - 12.0
