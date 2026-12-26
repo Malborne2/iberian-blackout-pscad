@@ -24005,3 +24005,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   full rerun now uses fit2.
 - (08:28, sec 81 cont.) Both unforced reruns reached stage C (Cgu2, Cpu2): group A released (jobs_s36ftA: four share chains GFM / P1 at S52 / S24, and P10 at 600 Mvar; 25 jobs).
 - (08:35) Paper batch accepted: P4bBL 2000 collapsed (OOS r 104.17), P2AKL 2500 collapsed (OOS r 102.06; limit 2500-3000 closed), v76p8kgb / v79hkgb (Granada 57.22 only), v78pkgUb (no trips to r 76). P4bBL 3000 added (to r 130). P4 full rerun released automatically when short test 3 passes (paper agrees with fit2 and the twin pairing).
+- (sec 90 cont., 08:45) Short test 3 (v76p4t3, fit2, condenser_verify PASS): condensers +1.1 / +0.4 / +5.9 (SE) / -4.6 / +3.3 / +2.1 / +3.0 / -0.1 MW, Q within
+  +-16 Mvar; existing units 570 / 600 / 660 / 535 / 320: -4.2 / -4.9 / +8.4 / -4.0 / -12.8 MW (limits ~3 MW): MACHINE CHECK FAIL (6). The unit differences
+  do not shrink between test 2 and 3 (source-mode voltage shift acting on voltage-dependent loads, my reading). Decision asked from the paper session;
+  full rerun held.
