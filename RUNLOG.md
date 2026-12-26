@@ -23856,3 +23856,6 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   already wrote 6.30 into the case (--a-from keeps the A case). build_rt.py: a stage-B --set whose match key is one of the values it sets is skipped
   as "already in the case" when no instance carries the old value and some carry the new one. v79h case now: SyncUnit H 6.30 x15, 6.36 x1 (plus CE
   4.0 / 4 / 30 and Morocco untouched), PumpUnit 6.36 x5, 6.30 x2, so all four H sets are skipped. B7b retry follows.
+- (sec 78 cont., paper session 03:25) r -6..0 confirmed for v79h (its raw-record check: the mean differences shrink with the window, BAD_TS +2.39 / +0.33 /
+  +0.16 kV for 1 / 6 / 9.4 s, a phase shift with about the same swing size). Same window set now for v76p4 (condensers add inertia), before its stage A
+  result exists; chains without an inertia change keep r -1..0. To do: v79h B1, means over r 45..55 against v76kb1, recorded here, no stop on them.

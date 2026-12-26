@@ -4094,7 +4094,12 @@
     "levers": [
      "new:SyncUnit",
      "new:nodelabel"
-    ]
+    ],
+    "state_window": [
+     -6.0,
+     0.0
+    ],
+    "_state_window": "S36 sec 78 (paper 2026-12-26): set before the result; eight condensers add 12 GWs of inertia, same phase-shift reason as v79h"
    }
   }
  },
