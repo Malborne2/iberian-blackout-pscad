@@ -212,16 +212,16 @@
    "unit": "Mvar",
    "base": "D",
    "sizes": [
-    4000
+    4000,
+    2000
    ],
    "tol": 250,
    "max": 8000,
    "ready": true,
-   "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb,--south"
    },
-   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV)"
+   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight)"
   },
   {
    "id": "P6aT",
@@ -596,16 +596,16 @@
    "unit": "Mvar",
    "base": "D",
    "sizes": [
-    4000
+    4000,
+    2000
    ],
    "tol": 400,
    "max": 8000,
    "ready": true,
-   "single": true,
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0.05,--pre=v76kgb"
    },
-   "note": "fine-tuning phase only (paper 2026-12-26); released 2026-12-26 01:00 (slots idle)"
+   "note": "fine-tuning phase only (paper 2026-12-26); released 2026-12-26 01:00 (slots idle); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight)"
   },
   {
    "id": "P4bBL",

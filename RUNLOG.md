@@ -23866,3 +23866,4 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   P7 relays sit at the control's absolute levels. The queue runner keeps the command read at start, so the edit did not reach the B7b retries; the
   chain restarts as jobs_s36v79h3 (B7c -> K7c -> G7c -> C7c), B7c with --levels-from v76/v2.pscx. B7c 03:31: 36 relay levels copied, verify_case PASS,
   ref_check PASS, stage B running.
+- (03:35) Two slots idle, every untested measure in flight (P3, P10, P7, P8B, P4): size searches released, P2sBd1K and P2Bd005K (2000 Mvar each, below their prevented 4000).
