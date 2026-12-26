@@ -24244,3 +24244,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### 113. C2 built case verified, running (2026-12-27 01:25, agent: claude-main)
 - v68limC2B_1: v2.pscx differs from v68limB0K_0 in 12 gain.G only (verify_case PASS). Rebuilt Main.f: M_ESxw0..5 = -0.06, -0.09, -0.08, -0.08, -0.07, -0.07 x SES; M_PTxw0..5 = -0.067, -0.066, -0.069, -0.066, -0.064, -0.097 x SPT (line 2187: -0.06). ref_check PASS. Record v68limC2B_1c running (t 88.2 at 01:25).
 - P2r and P3F: waiting for a queue place. P2sBd1K 1250 finished: prevented (campaign).
+
+### 115. v78pkS15b1 supervisor silent; recovery armed (2026-12-27 01:43, agent: claude-main)
+- run_v2 supervisor PID 30820 silent from 01:32 (t 35.4) while its solver writes (run_guard ok to r 25.7). `recover_stage.py --tag v78pkS15b1 --work ...\v78pkS15 --dur 67.05 --sup 30820 --pscad 13048 --then recover/jobs_s36p1s15r.txt` running (log recover_pS15.log): acts only after the solver exits (about 04:00).
