@@ -1,0 +1,2049 @@
+{
+"c130P2Bd1K_1750cr": {
+"BRKFR": 128.35,
+"OOS": 124.29,
+"detail": "",
+"mtime": 1798259381,
+"outcome": "collapsed",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Badajoz4b"
+],
+[
+100.0,
+"Badajoz5b1"
+],
+[
+100.0,
+"BadajozTS3"
+],
+[
+100.0,
+"Caceres"
+],
+[
+100.0,
+"Cadiz"
+],
+[
+100.0,
+"Granada"
+],
+[
+100.0,
+"Segovia"
+],
+[
+100.0,
+"Sevilla"
+],
+[
+127.11,
+"Cuenca"
+],
+[
+127.11,
+"Malaga"
+]
+]
+},
+"c130P2Bd1K_2500cr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.841 -> 49.817 Hz, margin +0.3 kV",
+"mtime": 1798259176,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Badajoz4b"
+],
+[
+100.0,
+"Badajoz5b1"
+],
+[
+100.0,
+"BadajozTS3"
+],
+[
+100.0,
+"Caceres"
+],
+[
+100.0,
+"Cadiz"
+],
+[
+100.0,
+"Granada"
+],
+[
+100.0,
+"Segovia"
+],
+[
+100.0,
+"Sevilla"
+]
+]
+},
+"c130P2sBd1K_1000cr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.844 -> 49.820 Hz, margin -0.3 kV: plant 588.89 MVA would reach 1.0833 pu (now 1.0818)",
+"mtime": 1798266507,
+"outcome": "not settled",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Badajoz4b"
+],
+[
+100.0,
+"Badajoz5b1"
+],
+[
+100.0,
+"BadajozTS3"
+],
+[
+100.0,
+"Caceres"
+],
+[
+100.0,
+"Cadiz"
+],
+[
+100.0,
+"Granada"
+],
+[
+100.0,
+"Segovia"
+],
+[
+100.0,
+"Sevilla"
+]
+]
+},
+"v68limA0K_0c": {
+"BRKFR": 81.72,
+"OOS": 80.14,
+"detail": "",
+"mtime": 1798189727,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 85.4,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.74,
+"Badajoz4b"
+],
+[
+77.46,
+"Badajoz5b1"
+],
+[
+77.79,
+"Sevilla"
+],
+[
+77.94,
+"Segovia"
+],
+[
+78.26,
+"Caceres"
+],
+[
+78.32,
+"BadajozTS3"
+],
+[
+78.61,
+"Cadiz"
+],
+[
+78.94,
+"Malaga"
+],
+[
+79.03,
+"Cuenca"
+]
+]
+},
+"v68limB0K_0c": {
+"BRKFR": 81.88,
+"OOS": 80.29,
+"detail": "",
+"mtime": 1798190868,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 85.4,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.76,
+"Badajoz4b"
+],
+[
+77.49,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+77.94,
+"Segovia"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.03,
+"Malaga"
+],
+[
+79.12,
+"Cuenca"
+]
+]
+},
+"v68limC1B_1c": {
+"BRKFR": 81.82,
+"OOS": 80.29,
+"detail": "",
+"mtime": 1798236701,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 85.6,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.76,
+"Badajoz4b"
+],
+[
+77.49,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+77.94,
+"Segovia"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.03,
+"Malaga"
+],
+[
+79.12,
+"Cuenca"
+]
+]
+},
+"v68limD0K_0c": {
+"BRKFR": 81.88,
+"OOS": 80.29,
+"detail": "",
+"mtime": 1798211181,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 85.6,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+77.93,
+"Segovia"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.05,
+"Malaga"
+],
+[
+79.12,
+"Cuenca"
+]
+]
+},
+"v68limP2AKL_2500c": {
+"BRKFR": 106.11,
+"OOS": 102.06,
+"detail": "",
+"mtime": 1798263404,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 108.6,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.76,
+"Badajoz4b"
+],
+[
+77.46,
+"Badajoz5b1"
+],
+[
+77.97,
+"Segovia"
+],
+[
+78.32,
+"BadajozTS3"
+],
+[
+78.61,
+"Cadiz"
+],
+[
+94.38,
+"Malaga"
+],
+[
+95.52,
+"Sevilla"
+],
+[
+97.06,
+"Caceres"
+],
+[
+104.71,
+"Cuenca"
+]
+]
+},
+"v68limP2AKL_3000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 95.05, f 49.933 -> 49.927 Hz, margin +0.5 kV",
+"mtime": 1798223362,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.77,
+"Badajoz4b"
+],
+[
+77.47,
+"Badajoz5b1"
+],
+[
+77.99,
+"Segovia"
+],
+[
+78.32,
+"BadajozTS3"
+],
+[
+78.61,
+"Cadiz"
+],
+[
+95.05,
+"Malaga"
+]
+]
+},
+"v68limP2AK_2000c": {
+"BRKFR": 90.91,
+"OOS": 87.16,
+"detail": "",
+"mtime": 1798202045,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 93.4,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.76,
+"Badajoz4b"
+],
+[
+77.46,
+"Badajoz5b1"
+],
+[
+77.98,
+"Segovia"
+],
+[
+78.32,
+"BadajozTS3"
+],
+[
+78.61,
+"Cadiz"
+],
+[
+80.18,
+"Caceres"
+],
+[
+80.82,
+"Sevilla"
+],
+[
+84.33,
+"Malaga"
+],
+[
+89.58,
+"Cuenca"
+]
+]
+},
+"v68limP2BL_3000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 95.41, f 49.937 -> 49.931 Hz, margin +0.2 kV",
+"mtime": 1798272280,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.79,
+"Badajoz4b"
+],
+[
+77.53,
+"Badajoz5b1"
+],
+[
+77.99,
+"Segovia"
+],
+[
+78.39,
+"BadajozTS3"
+],
+[
+78.63,
+"Cadiz"
+],
+[
+95.41,
+"Malaga"
+]
+]
+},
+"v68limP2BL_4000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 96.56, f 49.939 -> 49.935 Hz, margin +0.5 kV",
+"mtime": 1798222916,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.79,
+"Badajoz4b"
+],
+[
+77.58,
+"Badajoz5b1"
+],
+[
+77.99,
+"Segovia"
+],
+[
+78.49,
+"BadajozTS3"
+],
+[
+78.68,
+"Cadiz"
+],
+[
+96.56,
+"Malaga"
+]
+]
+},
+"v68limP2Bd005K_1000c": {
+"BRKFR": null,
+"OOS": 99.52,
+"detail": "",
+"mtime": 1798256747,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.76,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.28,
+"Segovia"
+],
+[
+80.16,
+"Caceres"
+],
+[
+96.22,
+"Sevilla"
+]
+]
+},
+"v68limP2Bd005K_1500c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 78.62, f 49.955 -> 49.961 Hz, margin +0.8 kV",
+"mtime": 1798265873,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.57,
+"Badajoz4b"
+],
+[
+78.62,
+"Cadiz"
+]
+]
+},
+"v68limP2Bd005K_2000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 78.97, f 49.955 -> 49.961 Hz, margin +1.2 kV",
+"mtime": 1798251376,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+78.97,
+"Badajoz4b"
+]
+]
+},
+"v68limP2Bd005K_4000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.966 -> 49.972 Hz, margin +2.9 kV",
+"mtime": 1798242510,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
+"v68limP2Bd1KL_2125c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 84.88, f 49.841 -> 49.814 Hz, margin -1.2 kV: plant 1536.67 MVA would reach 1.1191 pu (now 1.1188)",
+"mtime": 1798275768,
+"outcome": "not settled",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+84.88,
+"Segovia"
+]
+]
+},
+"v68limP2Bd1KL_4000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 77.48, f 49.960 -> 49.960 Hz, margin +1.9 kV",
+"mtime": 1798237357,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+]
+]
+},
+"v68limP2Bd1K_1000c": {
+"BRKFR": 83.15,
+"OOS": 81.11,
+"detail": "",
+"mtime": 1798238932,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 86.4,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+80.97,
+"Malaga"
+]
+]
+},
+"v68limP2Bd1K_1750c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 83.64, f 49.811 -> 49.688 Hz, margin +1.8 kV: frequency would reach 49.69 Hz",
+"mtime": 1798244995,
+"outcome": "not settled",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+83.64,
+"Segovia"
+]
+]
+},
+"v68limP2Bd1K_2500c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 79.63, f 49.872 -> 49.837 Hz, margin -2.6 kV: plant 588.89 MVA would reach 1.0833 pu (now 1.0770)",
+"mtime": 1798245171,
+"outcome": "not settled",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.63,
+"Segovia"
+]
+]
+},
+"v68limP2Bd1K_2875c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 79.67, f 49.877 -> 49.848 Hz, margin -2.0 kV: plant 588.89 MVA would reach 1.0833 pu (now 1.0767)",
+"mtime": 1798252353,
+"outcome": "not settled",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.67,
+"Segovia"
+]
+]
+},
+"v68limP2Bd1K_3250c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 78.62, f 49.956 -> 49.956 Hz, margin +1.2 kV",
+"mtime": 1798245699,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+]
+]
+},
+"v68limP2Bd2KL_4000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 78.62, f 49.820 -> 49.812 Hz, margin +0.9 kV",
+"mtime": 1798233808,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+77.93,
+"Segovia"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+]
+]
+},
+"v68limP2Bd3K_4000c": {
+"BRKFR": 86.45,
+"OOS": 81.83,
+"detail": "",
+"mtime": 1798278270,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 88.5,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+77.93,
+"Segovia"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.05,
+"Malaga"
+],
+[
+79.12,
+"Cuenca"
+]
+]
+},
+"v68limP2sBd1K_1000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 79.62, f 49.874 -> 49.840 Hz, margin -3.1 kV: plant 588.89 MVA would reach 1.0833 pu (now 1.0783)",
+"mtime": 1798257024,
+"outcome": "not settled",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.62,
+"Segovia"
+]
+]
+},
+"v68limP2sBd1K_1500c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 77.48, f 49.960 -> 49.959 Hz, margin +1.1 kV",
+"mtime": 1798301978,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+]
+]
+},
+"v68limP2sBd1K_2000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 77.48, f 49.962 -> 49.964 Hz, margin +2.0 kV",
+"mtime": 1798251331,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+]
+]
+},
+"v68limP2sBd1K_4000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 82.49, f 49.964 -> 49.959 Hz, margin +11.6 kV",
+"mtime": 1798234443,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+82.49,
+"Segovia"
+]
+]
+},
+"v68limP4bBL_2000c": {
+"BRKFR": 106.03,
+"OOS": 104.17,
+"detail": "",
+"mtime": 1798260139,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 110.5,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.79,
+"Badajoz4b"
+],
+[
+77.55,
+"Badajoz5b1"
+],
+[
+77.99,
+"Segovia"
+],
+[
+78.4,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+80.44,
+"Caceres"
+],
+[
+99.28,
+"Malaga"
+],
+[
+99.46,
+"Sevilla"
+],
+[
+102.76,
+"Cuenca"
+]
+]
+},
+"v68limP4bBL_4000c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 95.48, f 49.938 -> 49.934 Hz, margin +0.3 kV",
+"mtime": 1798222573,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.79,
+"Badajoz4b"
+],
+[
+77.54,
+"Badajoz5b1"
+],
+[
+77.99,
+"Segovia"
+],
+[
+78.41,
+"BadajozTS3"
+],
+[
+78.68,
+"Cadiz"
+],
+[
+95.48,
+"Malaga"
+]
+]
+},
+"v68limP4bB_1000c": {
+"BRKFR": 84.17,
+"OOS": 82.31,
+"detail": "",
+"mtime": 1798199971,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 87.6,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.77,
+"Badajoz4b"
+],
+[
+77.52,
+"Badajoz5b1"
+],
+[
+77.94,
+"Segovia"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.77,
+"Malaga"
+],
+[
+79.77,
+"Sevilla"
+],
+[
+79.9,
+"Caceres"
+]
+]
+},
+"v68limP5ArKa_1p08125c": {
+"BRKFR": 93.62,
+"OOS": 92.05,
+"detail": "",
+"mtime": 1798197513,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 96.4,
+"trips": [
+[
+88.4,
+"Badajoz4a"
+],
+[
+88.67,
+"Badajoz4b"
+],
+[
+89.41,
+"Badajoz5b1"
+],
+[
+89.68,
+"Sevilla"
+],
+[
+90.17,
+"Caceres"
+],
+[
+90.26,
+"BadajozTS3"
+],
+[
+90.56,
+"Cadiz"
+],
+[
+90.83,
+"Malaga"
+],
+[
+90.92,
+"Cuenca"
+]
+]
+},
+"v68limP5ArKa_1p08312c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.00, f 49.969 -> 49.969 Hz, margin +0.7 kV",
+"mtime": 1798202974,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": []
+},
+"v68limP5ArKa_1p085c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.00, f 49.969 -> 49.969 Hz, margin +1.5 kV",
+"mtime": 1798191101,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": []
+},
+"v68limP5BKL_1p125c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 76.44, f 49.960 -> 49.961 Hz, margin +4.6 kV",
+"mtime": 1798226004,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
+"v68limP5BK_1p10125c": {
+"BRKFR": 82.73,
+"OOS": 81.33,
+"detail": "",
+"mtime": 1798198610,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 85.5,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.85,
+"Badajoz4b"
+],
+[
+77.49,
+"Badajoz5b1"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.39,
+"Caceres"
+],
+[
+79.56,
+"Sevilla"
+],
+[
+80.58,
+"Cadiz"
+],
+[
+80.7,
+"Malaga"
+]
+]
+},
+"v68limP5BK_1p11312c": {
+"BRKFR": 85.23,
+"OOS": 82.81,
+"detail": "",
+"mtime": 1798201847,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 88.3,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+77.08,
+"Badajoz4b"
+],
+[
+77.66,
+"Badajoz5b1"
+],
+[
+78.52,
+"BadajozTS3"
+],
+[
+80.46,
+"Caceres"
+],
+[
+82.85,
+"Sevilla"
+],
+[
+83.87,
+"Cadiz"
+]
+]
+},
+"v68limP5BK_1p11906c": {
+"BRKFR": 93.54,
+"OOS": 91.5,
+"detail": "",
+"mtime": 1798206606,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 96.7,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+78.82,
+"Badajoz4b"
+],
+[
+79.37,
+"Badajoz5b1"
+],
+[
+80.25,
+"BadajozTS3"
+],
+[
+89.84,
+"Caceres"
+],
+[
+91.19,
+"Sevilla"
+],
+[
+92.21,
+"Cadiz"
+]
+]
+},
+"v68limP5BK_1p12203c": {
+"BRKFR": 95.45,
+"OOS": 93.36,
+"detail": "",
+"mtime": 1798211876,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 99.1,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+79.23,
+"Badajoz4b"
+],
+[
+79.61,
+"Badajoz5b1"
+],
+[
+80.49,
+"BadajozTS3"
+],
+[
+91.92,
+"Caceres"
+],
+[
+93.13,
+"Sevilla"
+]
+]
+},
+"v68limP5aArK_1p12c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.00, f 49.969 -> 49.969 Hz, margin +1.8 kV",
+"mtime": 1798207615,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": []
+},
+"v68limP5cB_2c": {
+"BRKFR": 82.96,
+"OOS": 81.37,
+"detail": "",
+"mtime": 1798210691,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 86.2,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+78.52,
+"Segovia"
+],
+[
+78.53,
+"BadajozTS3"
+],
+[
+78.54,
+"Badajoz5b1"
+],
+[
+78.56,
+"Badajoz4b"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+78.8,
+"Sevilla"
+],
+[
+78.82,
+"Caceres"
+],
+[
+80.15,
+"Malaga"
+]
+]
+},
+"v68limP5cB_3c": {
+"BRKFR": 84.93,
+"OOS": 83.33,
+"detail": "",
+"mtime": 1798212796,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 89.6,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+79.52,
+"Cadiz"
+],
+[
+79.52,
+"Segovia"
+],
+[
+79.53,
+"BadajozTS3"
+],
+[
+79.54,
+"Badajoz5b1"
+],
+[
+79.56,
+"Badajoz4b"
+],
+[
+79.8,
+"Sevilla"
+],
+[
+79.82,
+"Caceres"
+],
+[
+81.15,
+"Malaga"
+],
+[
+81.37,
+"Cuenca"
+]
+]
+},
+"v68limP5cB_5c": {
+"BRKFR": 90.17,
+"OOS": 87.93,
+"detail": "",
+"mtime": 1798213447,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 96.8,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+81.52,
+"Cadiz"
+],
+[
+81.53,
+"BadajozTS3"
+],
+[
+81.54,
+"Badajoz5b1"
+],
+[
+81.56,
+"Badajoz4b"
+],
+[
+81.8,
+"Sevilla"
+],
+[
+81.82,
+"Caceres"
+],
+[
+86.85,
+"Malaga"
+]
+]
+},
+"v68limP6aT_1200c": {
+"BRKFR": 81.96,
+"OOS": 80.39,
+"detail": "",
+"mtime": 1798233919,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 85.4,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.06,
+"Malaga"
+],
+[
+79.34,
+"Cuenca"
+],
+[
+79.39,
+"Segovia"
+]
+]
+},
+"v68limP6bT_1000c": {
+"BRKFR": 82.54,
+"OOS": 80.6,
+"detail": "",
+"mtime": 1798231770,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 85.8,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+77.93,
+"Segovia"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.05,
+"Malaga"
+],
+[
+79.12,
+"Cuenca"
+]
+]
+},
+"v76p10kgDc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.975 -> 49.980 Hz, margin +11.2 kV",
+"mtime": 1798254353,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
+"v76p3kgDc": {
+"BRKFR": 82.99,
+"OOS": 81.39,
+"detail": "",
+"mtime": 1798247363,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.84,
+"Badajoz4b"
+],
+[
+77.57,
+"Badajoz5b1"
+],
+[
+78.02,
+"Segovia"
+],
+[
+78.41,
+"Caceres"
+],
+[
+78.43,
+"BadajozTS3"
+],
+[
+78.73,
+"Cadiz"
+],
+[
+79.42,
+"Sevilla"
+],
+[
+80.56,
+"Malaga"
+],
+[
+80.74,
+"Cuenca"
+]
+]
+},
+"v76p8kgDc": {
+"BRKFR": 81.94,
+"OOS": 80.33,
+"detail": "",
+"mtime": 1798267481,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.76,
+"Badajoz4b"
+],
+[
+77.49,
+"Badajoz5b1"
+],
+[
+77.89,
+"Sevilla"
+],
+[
+77.94,
+"Segovia"
+],
+[
+78.32,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.05,
+"Malaga"
+],
+[
+79.12,
+"Cuenca"
+]
+]
+},
+"v78gkS24g2Dc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.962 -> 49.952 Hz, margin +2.4 kV",
+"mtime": 1798297852,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
+"v78gkS52g2Dc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.964 -> 49.950 Hz, margin +3.5 kV",
+"mtime": 1798296437,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
+"v78gkg2Dc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.966 -> 49.955 Hz, margin +4.1 kV",
+"mtime": 1798235581,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
+"v78gkgUDc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 0.00, f 49.981 -> 49.980 Hz, margin +5.6 kV",
+"mtime": 1798265312,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": []
+},
+"v78pkg2Dc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.967 -> 49.954 Hz, margin +4.7 kV",
+"mtime": 1798238586,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
+"v78pkgUDc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 0.00, f 49.982 -> 49.981 Hz, margin +6.4 kV",
+"mtime": 1798268675,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": []
+},
+"v79hkgDc": {
+"BRKFR": 82.06,
+"OOS": 80.35,
+"detail": "",
+"mtime": 1798269113,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+77.94,
+"Segovia"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.32,
+"BadajozTS3"
+],
+[
+78.61,
+"Cadiz"
+],
+[
+79.05,
+"Malaga"
+],
+[
+79.13,
+"Cuenca"
+]
+]
+}
+}

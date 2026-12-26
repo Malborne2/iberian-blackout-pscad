@@ -50,3 +50,7 @@ A new best run: change `best` in `part2_runs.json` and use a new `prefix` (with 
 ## Check before use
 `python -X utf8 iberia_eq/pscad/mitigation/part2/part2_check.py` (10 s) checks every finished run: only the measure's own parameters changed and have the
 right size, plants trip only above their own thresholds, the measure had an effect, the record is complete. Do not use a result that fails.
+
+## Results
+
+`PART2_RESULTS.md` lists every valid run, scored from the raw records by `results_table.py`. Run the script again after each batch; do not edit the table by hand.

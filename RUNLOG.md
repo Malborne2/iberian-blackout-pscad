@@ -23289,3 +23289,25 @@ f min 49.9339 in both). The cold chain reproduces the base, as identical builds 
 it acts on the slow frequency drift before the event, and the dip shape barely changes (figure `figs/v74_v75_dip.png`). The Moroccan PSS second washout is rejected
 as a dip lever: it moves Carmona away from the report before r 57 and does not change the dip. The twin's CAR 1.90 did not carry to PSCAD (twin washout model not valid for this).
 Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases are skipped), plus A5 with Q = 0 before the split (plant gfmq0, paper session request).
+
+## Session P1 (continued) — 2026-12-26 — agent: claude-paper
+
+### 3. Part II results in one table, scored again from the raw records (2026-12-26 19:35, agent: claude-paper)
+
+- Until now my checks of the finished runs were recorded only in `measures_progress.json` (dashboard notes) and in messages. They are now in
+  `iberia_eq/pscad/mitigation/part2/PART2_RESULTS.md` (scores in `results_table.json`): every valid run with base, size, trips, loss of step, margin, record.
+- Made by `results_table.py` (this commit): `PSCAD_RUNS=C:/PSCAD_work/claude-main/v2_runs PSCAD_CASES=C:/PSCAD_work/claude-main python -X utf8 iberia_eq/pscad/mitigation/part2/results_table.py --par 3`.
+  Input: the records in `C:\PSCAD_work\claude-main\v2_runs` (compact copies in the owner's OneDrive `Paper_data`). Run it again after each batch; add new runs to `RUNS`.
+- Check: 56 records scored. For the 43 that are also in the campaign's `results.csv` the outcome is the same in every case.
+- Smallest sizes so far, 4a forced unless stated (holds / does not hold): P2d after 0.05 s 1,500 / 1,000 Mvar (r 100); P2d after 1 s 2,500 / 1,750 Mvar (r 130, 2,125 not settled);
+  P2d 4,000 Mvar after 2 s holds, after 3 s fails; P2s after 1 s 1,500 holds (r 130), 1,000 not settled; P2 own relays 3,000 / 2,500 Mvar (r 130); P2 4a forced 3,000 holds (r 130);
+  P4b 4,000 / 2,000 Mvar (r 130, 3,000 running); P5 1.125 / 1.12203 pu, own relays 1.08312 / 1.08125 pu; GFM 24 % of the plants holds (r 100).
+  Fail at the tested size: P3, P5c up to 5 s, P6a 1,200 Mvar, P6b 1 GW, P7 +20 %, P8. C1 (control case) collapses too.
+- Settings checked for v68limP2sBd1K_1500: parameter diff against v68limP2sBd1K_1000 shows only the eight reactor sizes; they add up to 1,500 Mvar (31 % of it in PT_S).
+
+### 4. P4 (v76p4nk): why the voltage differs from the control over r 0-5 (2026-12-26 16:45, agent: claude-paper)
+
+- Read from the partial record of the stopped v76p4nkb1 (t 12-17.7) against v76kb1. Parameter diff v76k / v76p4nk: only the six added SyncUnits.
+- All 21 RES plants: sum Q within 20 of 3,000 Mvar, sum P within 11 of 19,860 MW. Condensers: sum Q +68 -> +20 Mvar while the voltage rises about 1.2 kV
+  (the control rises 3.4 kV at GRA). The difference shrinks after r 5. Conclusion: most likely the condensers' own effect, not a fault; not proven from 5 s.
+  The run was started again (16:43) and is judged again at r 50. The scripts for this one-off reading were not kept; the partial record was replaced by the new run.
