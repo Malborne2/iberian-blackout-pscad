@@ -12,7 +12,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--tag", required=True); ap.add_
 ap.add_argument("--sup", type=int, required=True); ap.add_argument("--pscad", type=int, required=True); ap.add_argument("--then", required=True)
 ap.add_argument("--runs", default=r"C:\PSCAD_work\claude-main\v2_runs"); ap.add_argument("--queue", default=r"C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\queue.d")
 ap.add_argument("--grace", type=int, default=180); A = ap.parse_args()
-B = os.path.join(A.work, "v2.gf81_x86"); OUT = os.path.join(A.runs, A.tag); RL = os.path.join(OUT, "run.log")
+A.work = os.path.normpath(A.work); B = os.path.join(A.work, "v2.gf81_x86")   # normpath: forward slashes never match ExecutablePath (solver looked gone at once); OUT = os.path.join(A.runs, A.tag); RL = os.path.join(OUT, "run.log")
 def L(*x): print(time.strftime("%H:%M:%S"), *x, flush=True)
 def ps(c): return subprocess.run(["powershell", "-NoProfile", "-Command", c], capture_output=True, text=True).stdout
 def solver_alive(): return bool(ps(f"Get-CimInstance Win32_Process | ?{{ $_.ExecutablePath -eq '{os.path.join(B, 'v2.exe')}' }} | % {{ $_.ProcessId }}").strip())
