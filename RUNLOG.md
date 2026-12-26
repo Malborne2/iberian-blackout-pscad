@@ -24073,3 +24073,5 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   solver_slots counts building runs). Runner restarted --slots 8 --cpus 2,4,6,0,8,10,12,14 (same restart path, running jobs adopted as ext);
   PRIORITY.lst kept. P2Bd3K 4000 confirmed collapsed by the paper session (11 trips, OOS r 81.83, BRKFR r 86.45); the hand stop was at about
   12:44, not 12:48 as told to the paper session. measures_progress.json from paper commit f97fd6a8.
+- (sec 94 cont., 12:50) Each runner restart re-skipped old waiting jobs of finished files (51 WAKE lines). 136 jobs files whose log ends
+  "queue finished" moved from repo/iberia_eq/pscad/queue.d to queue.done (logs stay); queue.d keeps the 5 live files and PRIORITY.lst.
