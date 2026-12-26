@@ -210,6 +210,7 @@ try:
     def _runner():
         try: prj.run()
         except Exception as e_: _rerr.append(repr(e_))
+    import solver_slots as _ss_; _PRI_RUN = _ss_._is_pri(BUILD); _seat_tries = 0      # S36 sec 105
     stage("rebuild + solver start", 600); t0 = time.time(); _rt = _th.Thread(target=_runner, daemon=True); _rt.start()
     last = -1; t_prog = time.time(); tl_prev = None; t_first = None; tl_first = None
     if a.affinity or a.priority or a.gui_affinity:                                      # pin / prioritise this run's solver (S30 sec 23)
@@ -316,6 +317,10 @@ try:
             except Exception: tl = None
         if tl is not None and t_first is None: t_first, tl_first = time.time(), tl; L(f"solver writing after {t_first - t0:.0f} s (t = {tl:.3f} s)"); stage(None)
         if tl is not None and tl != tl_prev: t_prog = time.time(); tl_prev = tl
+        if (not _rt.is_alive() and t_first is None and _PRI_RUN and _seat_tries < 5
+                and not (outs and os.path.getmtime(outs[0]) > t0)):          # S36 sec 105: priority run refused a seat: keep the slot, retry in place
+            _seat_tries += 1; L(f"solver did not start (seat refused?): priority run keeps its slot, retry {_seat_tries} of 5 in 60 s"); time.sleep(60)
+            ensure_licence(pscad, L); _rerr.clear(); _rt = _th.Thread(target=_runner, daemon=True); _rt.start(); t0 = time.time(); t_prog = t0; continue
         if not _rt.is_alive():                                        # prj.run() returned: judge the end
             txt = prj.output() or ""
             sc = re.findall(r"Status code\s*=\s*(-?\d+)", txt)

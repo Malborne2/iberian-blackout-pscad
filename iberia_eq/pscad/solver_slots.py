@@ -20,13 +20,14 @@ def cap(maxn=None):
     try: return int(os.environ.get("PSCAD_SLOTS_MAX") or open(os.path.join(DIR, "MAX")).read().strip())
     except (OSError, ValueError): return 8
 
-PRI = False                                            # S36 sec 97: a run whose work folder is named in <DIR>\PRIORITY (one name per line) goes first
+PRI = False; _PRI_NAME = None                                            # S36 sec 97: a run whose work folder is named in <DIR>\PRIORITY (one name per line) goes first
 
 def _is_pri(build_dir):
     try: names = {x.strip().lower() for x in open(os.path.join(DIR, "PRIORITY")) if x.strip()}
     except OSError: return False
     parts = [x.lower() for x in os.path.normpath(os.path.abspath(build_dir)).split(os.sep)]
-    return any(n in parts for n in names)
+    global _PRI_NAME; _PRI_NAME = next((n for n in names if any(x.startswith(n) for x in parts)), None)   # sec 105: prefix (v76p4n -> v76p4nk, v76p4nkg)
+    return _PRI_NAME is not None
 
 def _want(on):
     p = os.path.join(DIR, f"{os.getpid()}.wantp")
@@ -46,6 +47,33 @@ def _others_want():
                 try: os.remove(os.path.join(DIR, f))
                 except OSError: pass
     return n
+
+# S36 sec 105 (owner: P4 above every other run in all its stages): a priority chain keeps its seat between stages. When a run named in
+# PRIORITY releases its slot, it leaves <DIR>\reserve_<name> (expiry time) for RES_MIN min; the reservation counts as a busy slot for every
+# other run and is taken over by the next run of the same name. It ends when the name leaves PRIORITY or the time runs out.
+RES_MIN = 30
+def _pri_names():
+    try: return {x.strip().lower() for x in open(os.path.join(DIR, "PRIORITY")) if x.strip()}
+    except OSError: return set()
+
+def _reservations(build_dir=None):
+    """(reservations held for others, name of one this build_dir may take over or None); drops expired / no longer priority ones."""
+    names = _pri_names(); others = 0; mine = None
+    parts = [x.lower() for x in os.path.normpath(os.path.abspath(build_dir)).split(os.sep)] if build_dir else []
+    for f in os.listdir(DIR) if os.path.isdir(DIR) else []:
+        if not f.startswith("reserve_"): continue
+        nm = f[8:].lower(); p = os.path.join(DIR, f)
+        try: exp = float(open(p).read().strip() or 0)
+        except (OSError, ValueError): exp = 0
+        if nm not in names or exp < time.time():
+            try: os.remove(p)
+            except OSError: pass
+        elif any(x.startswith(nm) for x in parts) and mine is None: mine = f
+        else: others += 1
+    return others, mine
+
+def reserve(name, minutes=RES_MIN):
+    open(os.path.join(DIR, f"reserve_{name.lower()}"), "w").write(str(time.time() + 60 * minutes))
 
 def _alive(pid):
     try:
@@ -91,6 +119,9 @@ def _unlock():
     except OSError: pass
 
 def release():
+    if _mine and PRI and _PRI_NAME:                    # sec 105: hand the seat to the chain's next stage
+        try: reserve(_PRI_NAME)
+        except OSError: pass
     for p in _mine:
         try: os.remove(p)
         except OSError: pass
@@ -103,8 +134,11 @@ def acquire(build_dir, maxn=None, timeout=3600, poll=20, log=print):
     while True:
         if _lock():
             try:
-                n = busy(clean=True); mx = cap(maxn)
-                if n < mx and (PRI or not _others_want()):
+                ro_, rm_ = _reservations(build_dir); n = busy(clean=True) + ro_; mx = cap(maxn)
+                if rm_ or (n < mx and (PRI or not _others_want())):
+                    if rm_:
+                        try: os.remove(os.path.join(DIR, rm_)); log(f"reserved seat of the priority chain taken over ({rm_})")
+                        except OSError: pass
                     p = os.path.join(DIR, f"{os.getpid()}.slot"); open(p, "w", encoding="utf-8").write(os.path.abspath(build_dir)); _mine.append(p)
                     _want(False); atexit.register(release); log(f"solver slot taken ({n + 1}/{mx} busy incl. this run)"); return True
             finally: _unlock()
@@ -136,8 +170,11 @@ def acquire_or_prebuild(build_dir, maxn=None, timeout=4 * 3600, poll=20, log=pri
     while True:
         if _lock():
             try:
-                n = busy(clean=True); mx = cap(maxn)
-                if n < mx and (PRI or not _others_want()):
+                ro_, rm_ = _reservations(build_dir); n = busy(clean=True) + ro_; mx = cap(maxn)
+                if rm_ or (n < mx and (PRI or not _others_want())):
+                    if rm_:
+                        try: os.remove(os.path.join(DIR, rm_)); log(f"reserved seat of the priority chain taken over ({rm_})")
+                        except OSError: pass
                     p = os.path.join(DIR, f"{os.getpid()}.slot"); open(p, "w", encoding="utf-8").write(os.path.abspath(build_dir)); _mine.append(p)
                     _want(False); atexit.register(release); log(f"solver slot taken ({n + 1}/{mx} busy incl. this run)"); return "slot"
                 if not [x for x in _pres(clean=True) if x != os.getpid()]:

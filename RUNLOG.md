@@ -24184,3 +24184,11 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - G4n (v76p4nkgb, P4n stage B2) built, took a slot at about 20:34 ("8/8 busy incl. this run") and its solver was refused ("no output file written"). The slot it took had been freed seconds before by the build-ahead test run (ended 20:33:54). At 20:35 v68limP2sBd1K_1250c took the 8th slot the same way and simulates. The slot count is locked and also counts live solvers without a slot file, so the likely cause is the licence seat being freed a little after PSCAD quits.
 - `run_v2.py`: after a completed run it keeps its slot 60 s more (`PSCAD_SLOT_COOL`, default 60) before it exits. New runs only.
 - Requeued G4n + C4n as `queue.d/jobs_s36v76p4n6.txt` with priority (PRIORITY.lst); `solver_slots\PRIORITY` still names v76p4n.
+
+### 105. P4 first in all stages: seat reservation, retry in place, seat swap for G4n (2026-12-26, agent: claude-main)
+- Owner (via the paper session): P4 above every other run in all its stages. Found: `solver_slots._is_pri` matched whole folder names, so PRIORITY `v76p4n` never matched `v76p4nk` / `v76p4nkg`; now a prefix match.
+- `solver_slots.py`: a priority run leaves `reserve_<name>` (30 min) when it releases its slot; the reservation counts as busy for other runs and is taken over by the chain's next stage (name prefix), even when all slots are full. Offline test `test_reserve.py`: RESERVE TEST PASS.
+- `run_v2.py`: a priority run whose solver does not start keeps its slot and retries in place after 60 s, up to 5 times.
+- `hold_seat.py <name>`: holds a seat (reservation + placeholder slot file, which runs started before this change also count) until the chain takes it.
+- Swap 20:50: campaign stopped, `hold_seat.py v76p4n`, then v68limP2sBd1K_1250c (youngest, r 79, 16 min) stopped by its own PID tree (35788). G4n started 20:51:16 and took the held seat ("taken over by ...v76p4nkg"). P2sBd1K 1250 removed from the campaign state, so it starts again from r 76 when a seat frees; campaign restarted.
+- Limit: runs started before this change (K2) ignore reservation files; the G4n -> C4n handover relies on the reservation only.
