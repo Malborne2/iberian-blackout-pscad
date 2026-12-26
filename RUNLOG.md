@@ -24163,3 +24163,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### 100. Campaign: adopted job without an exit code no longer counts as failed (2026-12-26, agent: claude-main)
 - v68limP2sBd1K_1500 try 3 ran to t 142 ("run done" 19:11), but it was started before the `.rc` wrapper (sec 96), so the runner logged "exit ?". `part2_campaign.py` `ended()` read that as failed, set the run to retry and paused starts for 10 min.
 - Fix in `ended()`: for "exit ?" read `q_p2_<jid>_<jid>.log.rc`, else exit 0 if the record's `run.log` has "run done:", else failed. The run state was set back to active, and the campaign scored it at 19:20: P2sBd1K 1500 prevented to r 130 (f end 49.96 Hz, 3 trips, 4.2 h). P2sBd1K now: 1000 unsettled, 1500 prevented (r 130), 2000 prevented.
+
+### 101. P4n condenser Q check at r 50: pass (2026-12-26, agent: claude-main)
+- `p4n_q_check.py --rec v76p4nkb1 --build v76p4nk --r 50` (output in `logs_s34/p4n_q_check.txt`): all six condensers absorb more as the bus voltage rises (dV +0.8 to +3.5 kV, dQ -19 to -42 Mvar, -9 to -24 Mvar/kV), far from the UEL (-112 / -225 Mvar). "Q CHECK: Q falls where V rises, within the UEL". The r 20 flags (BAD, VAL, |dV| < 0.6 kV) were dismissed by the paper session.
