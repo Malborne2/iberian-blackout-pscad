@@ -24109,3 +24109,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Second PSCAD test BT96r on the real slots (jobs_s36bt96r): builds ahead now, must start its solver when the first real run ends.
 - Queue back to 9 places (start_queue_watch.sh --slots 9, cpus + 16; runner restarted 14:41, jobs adopted). Dashboard: a run with "built ahead:
   waiting" and no "solver slot taken after" shows as waiting, "built, waiting for a slot"; both dashboards restarted (HTTP 200).
+- (sec 96 cont., 14:56) Cap 8 again (MAX 8) and the real-slot test BT96s started as the 8th solver: refused again (14:5x). No extra PSCAD on the
+  PC (7 instances, all live runs). solver_slots now reads the cap at every check (cap()), so the MAX file acts on waiting runs too. Cap 7 again;
+  probe_8th_solver.sh (queue job PR8) tries a 0.5 s bt96 run as the 8th every 10 min while 7 run and sets MAX 8 when it starts (24 h).
+  The owner says an extra instance exists (licence seat); releasing it is the owner's step.

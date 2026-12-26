@@ -14,6 +14,12 @@ DIR = os.environ.get("PSCAD_SLOTS", r"C:\PSCAD_work\solver_slots"); LOCK = os.pa
 SCOPE = os.environ.get("PSCAD_SLOTS_SCOPE", "C:\\PSCAD_work\\*")   # S36 sec 96: tests count only their own solvers
 _mine = []
 
+def cap(maxn=None):
+    """S36 sec 96: the solver cap, read at every check (env PSCAD_SLOTS_MAX, else <DIR>\\MAX, else 8), unless a caller fixes it."""
+    if maxn: return maxn
+    try: return int(os.environ.get("PSCAD_SLOTS_MAX") or open(os.path.join(DIR, "MAX")).read().strip())
+    except (OSError, ValueError): return 8
+
 def _alive(pid):
     try:
         import psutil; return psutil.pid_exists(pid)
@@ -63,19 +69,19 @@ def release():
         except OSError: pass
     _mine.clear()
 
-def acquire(build_dir, maxn=MAXN, timeout=3600, poll=20, log=print):
+def acquire(build_dir, maxn=None, timeout=3600, poll=20, log=print):
     """Wait (at most timeout s) for a free solver slot and hold it until this process exits. Returns False on timeout."""
     t0 = time.time(); said = -1
     while True:
         if _lock():
             try:
-                n = busy(clean=True)
-                if n < maxn:
+                n = busy(clean=True); mx = cap(maxn)
+                if n < mx:
                     p = os.path.join(DIR, f"{os.getpid()}.slot"); open(p, "w", encoding="utf-8").write(os.path.abspath(build_dir)); _mine.append(p)
-                    atexit.register(release); log(f"solver slot taken ({n + 1}/{maxn} busy incl. this run)"); return True
+                    atexit.register(release); log(f"solver slot taken ({n + 1}/{mx} busy incl. this run)"); return True
             finally: _unlock()
         w = int((time.time() - t0) // 600)
-        if w != said: said = w; log(f"{maxn} solver slots busy (running or building): waiting for a free slot ({(time.time() - t0) / 60:.0f} min)")
+        if w != said: said = w; log(f"{cap(maxn)} solver slots busy (running or building): waiting for a free slot ({(time.time() - t0) / 60:.0f} min)")
         if time.time() - t0 > timeout: return False
         time.sleep(poll)
 
@@ -95,21 +101,21 @@ def drop_pre():
     try: os.remove(os.path.join(DIR, f"{os.getpid()}.pre"))
     except OSError: pass
 
-def acquire_or_prebuild(build_dir, maxn=MAXN, timeout=4 * 3600, poll=20, log=print):
+def acquire_or_prebuild(build_dir, maxn=None, timeout=4 * 3600, poll=20, log=print):
     """S36 sec 96: 'slot' when a solver slot is held (as acquire), 'pre' when this run holds the build-ahead token, None on timeout."""
     t0 = time.time(); said = -1
     while True:
         if _lock():
             try:
-                n = busy(clean=True)
-                if n < maxn:
+                n = busy(clean=True); mx = cap(maxn)
+                if n < mx:
                     p = os.path.join(DIR, f"{os.getpid()}.slot"); open(p, "w", encoding="utf-8").write(os.path.abspath(build_dir)); _mine.append(p)
-                    atexit.register(release); log(f"solver slot taken ({n + 1}/{maxn} busy incl. this run)"); return "slot"
+                    atexit.register(release); log(f"solver slot taken ({n + 1}/{mx} busy incl. this run)"); return "slot"
                 if not [x for x in _pres(clean=True) if x != os.getpid()]:
                     p = os.path.join(DIR, f"{os.getpid()}.pre"); open(p, "w", encoding="utf-8").write(os.path.abspath(build_dir))
-                    atexit.register(drop_pre); log(f"{maxn} solver slots busy: build-ahead token taken (this run builds now, starts its solver when a slot frees)"); return "pre"
+                    atexit.register(drop_pre); log(f"{cap(maxn)} solver slots busy: build-ahead token taken (this run builds now, starts its solver when a slot frees)"); return "pre"
             finally: _unlock()
         w = int((time.time() - t0) // 600)
-        if w != said: said = w; log(f"{maxn} solver slots busy and a run is already built ahead: waiting ({(time.time() - t0) / 60:.0f} min)")
+        if w != said: said = w; log(f"{cap(maxn)} solver slots busy and a run is already built ahead: waiting ({(time.time() - t0) / 60:.0f} min)")
         if time.time() - t0 > timeout: return None
         time.sleep(poll)
