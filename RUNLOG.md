@@ -23908,3 +23908,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   (run_guard judges and logs, never stops). Rerun queued as jobs_s36v78gu2 (Ggu2 -> Cgu2). The group A release now waits for Cgu2 and Cpu.
 - B4c refused by ref_check: "measure chain v76p4: no control build declared for stage b_rt". best_chain v76p4 measure.control gets b_rt = v76 (as v79h).
   The queue's automatic retry (same command) uses the fixed entry.
+- (sec 82 cont.) P4 rerun A4c (V0 = v76a pre-event) measure_gate --state v76p4 v76p4a, r -6..0: STATE FAIL, GRA -1.59, SE -1.27, SCE -1.21, GRA_TS -1.10,
+  Morocco -1.01, MA -0.90, CAR -0.88 kV, PFR -51.6 MW; f, plant P and pre-event trips ok. Same pattern as the load-flow-V0 run, so V0 is not the cause:
+  2 GVA of condensers on AVR resist the pre-event voltage rise from r 0. Decision asked from the paper session (accept as a measure acting from r 0,
+  or hold the condensers at Q 0 until r 0). P4 B stage blocked by ref_check until then.
