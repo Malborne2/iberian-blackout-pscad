@@ -442,6 +442,11 @@ class Campaign:
             s.S["hold"] = s.S["hold"] if s.S.get("hold") else now
             if now - s.S["hold"] > HOLD_WAKE_S: s.event(f"slots idle for 30 min: {hold}", True, key="hold")
         else: s.S["hold"] = None; s.S["told"].pop("hold", None)
+        free_ = cap - len(s.active())                                # S36 sec 80 (owner 2026-12-26 "one slot is free"): a slot free with NOTHING ready
+        if free_ > 0 and not cand:                                   # never set "hold" above, so it never woke; wake after 15 min
+            s.S["idle"] = s.S.get("idle") or now
+            if now - s.S["idle"] > 900: s.event(f"{free_} slot(s) free for 15 min and nothing ready: release the next job (unforced v78, continuations, refinements)", True, key="idle")
+        else: s.S["idle"] = None; s.S["told"].pop("idle", None)
         for q in cfg["searches"]:
             if not q.get("baseline") and q["id"] not in s.S["parked"] and s.ready(q) and s.finished(q):
                 lo, hi, odd = s.bracket(q)

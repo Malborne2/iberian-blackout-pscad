@@ -23880,3 +23880,9 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   -> G4c -> C4c.
 - (04:58, owner order: unforced v78 runs before fine tuning) Slot freed by the P3 chain end (Cp3 04:09): unforced v78g released (jobs_s36v78gu: Ggu B2 from the r 55 restart, own Granada / 4a relays, then Cgu). P2Bd2K 3500 not run: below an unsettled 4000 it is answered (driver rule).
 - P3 (v76p3kgDc, Cp3 02:30-04:09, exit 0): forced_check PASS (4a off: 0.063 pu); settled_check: collapsed (last trip r 80.74, f 32.5 Hz at r 100 falling). Matches the prediction (collapsed).
+
+### 80. Idle slot with nothing ready now wakes the agent (2026-12-26 05:02, agent: claude-main)
+- Owner 04:55: "One slot is free". The P3 chain ended 04:09; the slot stayed free 46 min without a WAKE. Cause: part2_campaign sets its 30-min "hold"
+  timer only when candidates exist but cannot start; with no candidate ready (every untested measure in flight, refinements settled) nothing fired.
+- part2_campaign.py: when the campaign's share of the slots (cap - active) is > 0 and there is no candidate, a 15-min timer wakes the agent ("slot(s)
+  free for 15 min and nothing ready"). Driver restarted 05:00. The slot went to the unforced v78g run (owner order: before fine tuning).
