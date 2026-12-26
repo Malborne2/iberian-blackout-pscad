@@ -46,6 +46,7 @@ ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
 ap.add_argument("--verify-ref", default="", help="sec 142: reference case for the full diff (verify_case --ref); --verify-allow lists the components allowed to differ")
 ap.add_argument("--verify-allow", default="")
+ap.add_argument("--levels-from", default="", help="S36 sec 78: copy every RES_Plant Vt1-Vt3 (matched by Sbase) from this case before the stage-B check, so a lever that shifts the cold-stage swing (P7 inertia) keeps the control's relay levels")
 ap.add_argument("--set", action="append", default=[], help="S36 sec 73: Defn|match|K=V,K=V applied to the case before stage A (and again before stage B); e.g. P7 inertia")
 ap.add_argument("--verify", default="", help="sec 142: verify_case.py --expect list; checked on the written case before every stage run, mismatch stops the build")
 ap.add_argument("--efmx", type=float, help="S34 sec 141: SyncUnit exciter ceiling EFMX_1 (patch_efmx.py, built 6.03)")
@@ -230,6 +231,18 @@ if not os.path.exists(os.path.join(RUNS, f"{N}b", f"{N}b.snp")):
         d_, m_, kv_ = s_.split("|")
         if set_done(d_, m_, kv_): log(f"--set {s_} (stage B): already in the case (its match key is one of the values set), kept"); continue
         sup(d_, m_, kv_.split(","), f"--set {s_} (stage B)")
+    if A.levels_from:
+        import xml.etree.ElementTree as ET_
+        pv_ = lambda u: {q.get("name"): q for q in u.iter("param")}
+        R_ = {pv_(u)["Sbase"].get("value"): pv_(u) for u in ET_.parse(A.levels_from).getroot().iter("User") if u.get("defn", "").endswith(":RES_Plant")}
+        tr_ = ET_.parse(PX); n_ = 0
+        for u in tr_.getroot().iter("User"):
+            if not u.get("defn", "").endswith(":RES_Plant"): continue
+            p_ = pv_(u); r_ = R_.get(p_["Sbase"].get("value"))
+            if r_ is None: sys.exit(f"build_rt: --levels-from: no RES_Plant Sbase {p_['Sbase'].get('value')} in {A.levels_from}")
+            for k_ in ("Vt1", "Vt2", "Vt3"):
+                if k_ in p_ and k_ in r_ and p_[k_].get("value") != r_[k_].get("value"): log(f"levels-from: Sbase {p_['Sbase'].get('value')} {k_} {p_[k_].get('value')} -> {r_[k_].get('value')}"); p_[k_].set("value", r_[k_].get("value")); n_ += 1
+        tr_.write(PX, encoding="utf-8", xml_declaration=True); log(f"levels-from {A.levels_from}: {n_} relay levels copied")
     verify("stage B")
     if A.no_b1:
         run(f"{N}b", ["--from", os.path.join(RUNS, AT, f"{AT}.snp"), "--dur", f"{A.b_end:g}"] + (["--snap", "88.0"] if A.b_end >= 88.05 else []))

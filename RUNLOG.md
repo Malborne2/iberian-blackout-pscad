@@ -23860,3 +23860,9 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   +0.16 kV for 1 / 6 / 9.4 s, a phase shift with about the same swing size). Same window set now for v76p4 (condensers add inertia), before its stage A
   result exists; chains without an inertia change keep r -1..0. To do: v79h B1, means over r 45..55 against v76kb1, recorded here, no stop on them.
 - (sec 77 cont.) A4 built 03:00: 192 nodes, 57 pages, as expected; stage A running (health: frequency spread 0.0 mHz at t 2.85 s).
+- (sec 78 cont., 03:32) B7b refused 3 times by ref_check before stage B: 17 RES_Plant level differences vs v76 (Vt1-Vt3 up to 0.001 pu, about 0.4 kV).
+  build_rt sets each relay level from the cold stage's pre-event mean (t 6-12); the shifted swing of P7 moves those means, the same phase effect as
+  the state check. build_rt.py --levels-from <case>: copies every RES_Plant Vt1-Vt3 (by Sbase) from the control case before the stage-B checks, so the
+  P7 relays sit at the control's absolute levels. The queue runner keeps the command read at start, so the edit did not reach the B7b retries; the
+  chain restarts as jobs_s36v79h3 (B7c -> K7c -> G7c -> C7c), B7c with --levels-from v76/v2.pscx. B7c 03:31: 36 relay levels copied, verify_case PASS,
+  ref_check PASS, stage B running.
