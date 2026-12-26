@@ -23994,3 +23994,12 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   ending in cr resolve to their case folder. Checked: c130P2Bd1K_1750cr not settled (trip r 127.78, f falling to 42 Hz), c130P2Bd1K_2500cr prevented,
   v68limP2Bd1K_3250c / P2Bd005K_2000c / P2sBd1K_2000c prevented (unchanged).
 - measures_progress.json from the paper branch.
+
+### 90. P4 short test 2: six of eight condensers in limits; one correction step (2026-12-26 08:05, agent: claude-main)
+- v76p4t2 (condenser_state_fit.json; condenser_verify PASS on case and built Main.f), machine_check t 2-3 s: condensers SCE -0.1, BAD +2.9, SE -16.0,
+  VAL +17.2, GRA +3.9, CAC +0.7, MAD +3.1, CAT -0.0 MW, Q within +-17 Mvar (was -345 ... +155 MW).
+- machine_check bug: twins (two 760 MW / 844 MVA units, two 535 MW / 594 MVA units) were compared with the same control unit (1323 vs 755, 310 vs 617).
+  Twins are now paired with the closest control twin. The remaining unit differences (4-9 MW) match what SE and VAL take.
+- One correction (paper step 3), x = -S / k with the k of sec 88: SE dV +0.000471, dphi +0.046 deg (V0 1.022043, Ph0 0.543514); VAL dV -0.000112,
+  dphi -0.001 deg (V0 1.031576, Ph0 0.471609). condenser_state_fit2.json; short test 3 (jobs_s36v76p4t3) starts when the test-2 queue ends; the held
+  full rerun now uses fit2.

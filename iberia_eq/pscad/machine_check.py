@@ -23,10 +23,15 @@ def units(rec, build):
     if not m.any(): sys.exit(f"{rec}: no samples in t {a.t}")
     return [dict(S=float(k[1]), P0=float(k[6]), name=n, P=float(np.mean(c[n + ":POUT"][m])) * float(k[1]), Q=float(np.mean(c[n + ":QOUT"][m])) * float(k[1])) for (_, n), k in zip(ch, calls)]
 U, C = units(a.rec, a.build), units(a.ctl, a.ctl_build); bad = 0
-key = lambda u: (round(u["S"], 1), round(u["P0"], 1)); CK = {key(u): u for u in C}
+key = lambda u: (round(u["S"], 1), round(u["P0"], 1)); CK = {}
+for u in C: CK.setdefault(key(u), []).append(u)                     # twins (same Sbase and P0): pair each unit with the closest control twin, once
+def match(u):
+    L = CK.get(key(u))
+    if not L: return None
+    r = min(L, key=lambda x: abs(x["P"] - u["P"])); L.remove(r); return r
 print(f"machine_check {a.rec} vs {a.ctl}, t {a.t} s: {len(U)} units, control {len(C)}")
 for u in U:
-    r = CK.get(key(u))
+    r = match(u)
     if r is None:
         ok = abs(u["P"]) < a.pmax and abs(u["Q"]) < a.qmax; bad += not ok
         print(f"  {'ok  ' if ok else 'FAIL'} NEW {u['name']:13s} S {u['S']:7.1f} P0 {u['P0']:6.1f}: P {u['P']:+8.1f} MW (< {a.pmax:g}), Q {u['Q']:+8.1f} Mvar (< {a.qmax:g})")
