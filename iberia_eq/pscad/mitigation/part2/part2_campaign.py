@@ -193,9 +193,10 @@ def score_folder(folder, t_end, record=None, snap=None):
     first = lambda n: float(r[np.flatnonzero(c[n] > 0.5)[0]]) if n in c and (c[n] > 0.5).any() else None
     trips = {n[2:]: first(n) for n in c if re.match(r"T_[RA]\d", n)}; trips = {k: round(v, 3) for k, v in trips.items() if v is not None and v > 76.01}
     opened = {lab: round(first(n), 3) for n, lab in (("BRKM3", "pumps 49.8 Hz"), ("BRKM1", "pumps 49.5 Hz"), ("BRKMA", "Morocco tie")) if (first(n) or 0) > 76.01}
-    sep, end = first("BRKFR"), float(r[-1]); f = np.interp(g, r, F); last = g > end - 5; car = V.get("CAR")
+    sep_b, oos_ = first("BRKFR"), first("OOS"); sep = sep_b if sep_b is not None else (oos_ if oos_ is not None and oos_ > 76.01 else None)   # S36 sec 86 (paper): OOS = 1 counts as separated when the breaker has not opened by the end; the breaker time stays the separation time when it opened
+    end = float(r[-1]); f = np.interp(g, r, F); last = g > end - 5; car = V.get("CAR")
     sl = lambda y: float(np.polyfit(g[last][:-20], y[last][:-20], 1)[0])
-    out = {"r_end": round(end, 2), "f_min": round(float(f.min()), 3), "f_end": round(float(f[last].mean()), 3), "f_slope": round(sl(f), 4), "sep": sep and round(sep, 3),
+    out = {"r_end": round(end, 2), "f_min": round(float(f.min()), 3), "f_end": round(float(f[last].mean()), 3), "f_slope": round(sl(f), 4), "sep": sep and round(sep, 3), "oos": oos_ and round(oos_, 3),
            "n_trips": len(trips), "trips": trips, "opened": opened, "vcar_max": car is not None and round(float(car[20:-20].max()), 1), "vcar_end": car is not None and round(float(car[last][:-20].mean()), 1),
            "vcar_slope": car is not None and round(sl(car), 3)}
     if sep or f.min() < COLLAPSE_HZ: out["outcome"] = "collapsed"

@@ -23948,3 +23948,13 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Spec lines v76p10s600k (the v76p10k line, mvar 600) / v76p10s600kgD; make_stagec --dry: 65 sets, no refusal. Jobs W10s -> K10s -> V10s -> G10s -> C10s
   appended to jobs_s36ftA.pending (released with the share runs after the unforced runs reach stage C).
 - Dashboard: measures_progress.json and run_dashboard.py from the paper branch (latest); both servers restarted, HTTP 200.
+
+### 86. Out-of-step counts as separated; P2Bd005K 1000 collapsed (2026-12-26 07:00, agent: claude-main)
+- Paper session (raw records): P2Bd005K 1000: Sevilla trips at r 96.22, OOS = 1 at r 99.52 (CAT 278 kV, France flow lost at r 100), breaker still
+  closed at r 100: collapsed, not unsettled; not continued; next size 1500. P2sBd1K 1000 unsettled is right: continued from its r 100 snapshot to
+  r 130 (jobs_s36ftB2, c130P2sBd1K_1000); no size in between until it is known (search set single). P8 B1 (v76p8kb1): pass (PVF 1.000; 1 s means
+  within 0.6 kV of v76kb1 to r 55; France flow up to 48 MW different, small PV kept).
+- part2_campaign.score_folder: separation = BRKFR opening; if the breaker has not opened, OOS = 1 (after r 76.01) counts as separated; new field "oos".
+  Tested: P2Bd005K_1000c collapsed, sep 99.518 (OOS); v68limD0K_0c sep stays 81.88 (breaker; OOS 80.29 recorded); P2sBd1K_1000c and P2Bd1K_3250c
+  unchanged. state.json P2Bd005K@1000 re-scored (results.csv: collapsed, 99.518). Driver restarted.
+- measures_progress.json from the paper branch (the dashboard reads it on every request).

@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 06:18",
+ "updated": "26 Dec 2026, 06:53",
  "now": "First tests of small PV and more inertia; condensers restart with a corrected start. Unforced grid-forming run.",
  "next": "Unforced run of voltage control, then the share of plants. Free slots already run the fine tuning below.",
  "measures": [
@@ -26,10 +26,10 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 10,
-   "need": 10,
+   "done": 11,
+   "need": 11,
    "running": 0,
-   "note": "After 1 s: 3,250 Mvar holds to 100 s, 1,750 to 2,875 not settled yet, 1,000 fails. After 2 s 4,000 only just holds",
+   "note": "After 0.05 s: 2,000 Mvar holds, 1,000 fails. After 1 s: 3,250 holds, 1,750 to 2,875 not settled, 1,000 fails. After 2 s 4,000 only just holds",
    "invalid": 1
   },
   {
@@ -64,8 +64,8 @@
    "code": "P2s",
    "name": "Reactors in the south only",
    "status": "works",
-   "done": 2,
-   "need": 2,
+   "done": 3,
+   "need": 3,
    "running": 0,
    "note": "2,000 Mvar after 1 s works up to 100 s. First test: control oscillation",
    "invalid": 1
@@ -288,7 +288,9 @@
      "what": "All zones, 1,000 Mvar after 0.05 s",
      "tags": [
       "v68limP2Bd005K_1000c"
-     ]
+     ],
+     "result": "fails",
+     "note": "Holds for 23 s, then separates at 99.5 s after a late trip (Sevilla, 96.2 s)"
     },
     {
      "code": "P2d",
@@ -304,10 +306,26 @@
      "note": "To 100 s"
     },
     {
+     "code": "P2d",
+     "what": "All zones, 1,500 Mvar after 0.05 s",
+     "tags": [
+      "v68limP2Bd005K_1500c"
+     ]
+    },
+    {
      "code": "P2s",
      "what": "South only, 1,000 Mvar after 1 s",
      "tags": [
       "v68limP2sBd1K_1000c"
+     ],
+     "result": "open",
+     "note": "7 plants lost after 4a; continues to 130 s"
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 1,000 Mvar after 1 s, to 130 s",
+     "tags": [
+      "c130P2sBd1K_1000c*"
      ]
     },
     {

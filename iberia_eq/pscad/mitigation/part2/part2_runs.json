@@ -213,7 +213,8 @@
    "base": "D",
    "sizes": [
     4000,
-    2000
+    2000,
+    1000
    ],
    "tol": 500,
    "max": 8000,
@@ -221,7 +222,8 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=1,--pre=v76kgb,--south"
    },
-   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval"
+   "note": "paper 2026-12-25: replaces P2sB (proportional, oscillated); compares with P2Bd1K 4000 (prevented); thresholds the same rule (v76kgb + 2 kV); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval; 1000 unsettled: continued to r 130 (c130P2sBd1K_1000); no size in between until known (paper 2026-12-26)",
+   "single": true
   },
   {
    "id": "P6aT",
