@@ -23843,3 +23843,12 @@ All failed cases (gfl1 A2-A4, A4p1 gfl0) were deleted and re-queued. Three orpha
   -> K4 (B1, v76k line as stagec_s36p4.txt) -> G4 (B2, G76b sets) -> C4 (D0K line, t 112). Chain v76p4 in best_chain.json; prediction v76p4.md
   (prevented or few trips, [FR] p. 310).
 - Checks before K4: each condenser |Q| < 25 Mvar and bus voltages within 0.5 kV of v76a at r -1..0; measure_gate --state v76p4 v76a after A4.
+
+### 78. P7 state check: window of whole swing periods (2026-12-26 03:20, agent: claude-main)
+- v79h (P7, H x 1.2 from cold) stage A A7b ended 03:08, exit 0 (settle record v6i_b20s rebuilt first: W6 / R6 / X6 exit 0). S7b `measure_gate --state v79h
+  v79ha` failed at r -1..0: V_BAD_TS +1.96, V_MA +0.82, V_Morocco_term +1.00, V_PS_PT -0.56 kV (limit 0.5).
+- Cause: the pre-event voltages swing with a period of about 2.5 s (BAD_TS 406.7 ... 414.5 kV in both runs, 0.5 s means r -6..0). The higher inertia acts
+  from t 0 and shifts the phase of that swing, so a 1 s window compares two phases, not two levels. The 0.5 s means track each other to 1-3 kV
+  through the whole window.
+- measure_gate.py: a chain may name `measure.state_window` (default r -1..0 kept). v79h: r -6..0 (about 2.5 periods). Result: STATE PASS, every
+  quantity within its limit. v76p8 rechecked with the default window: PASS. S7b retries (queue retry 1/3) with the new window.

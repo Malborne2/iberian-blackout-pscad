@@ -59,7 +59,8 @@ def gate(ch, C, stage, px, root):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--state", nargs=2, metavar=("CHAIN", "RECORD")); ap.add_argument("--control"); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
     ch, run = a.state; C = json.load(open(os.path.join(HERE, "best_chain.json"), encoding="utf-8"))["chains"].get(ch, {})
-    ctl = a.control if a.dry else C["measure"]["control_a"]; ok, L = state(run, ctl, os.environ.get("PSCAD_RUNS") or sys.exit("PSCAD_RUNS not set"))
-    L = [f"measure_gate state {ch}: {run} against control {ctl} , r -1..0"] + L + ["STATE PASS" if ok else "STATE FAIL"]; print("\n".join(L))
+    ctl = a.control if a.dry else C["measure"]["control_a"]; lo_, hi_ = C.get("measure", {}).get("state_window", [-1.0, 0.0])   # S36 sec 78: a lever active from t 0 (P7 inertia) shifts the phase of the pre-event swing; its chain may name a window of whole swing periods
+    ok, L = state(run, ctl, os.environ.get("PSCAD_RUNS") or sys.exit("PSCAD_RUNS not set"), lo_, hi_)
+    L = [f"measure_gate state {ch}: {run} against control {ctl} , r {lo_:g}..{hi_:g}"] + L + ["STATE PASS" if ok else "STATE FAIL"]; print("\n".join(L))
     if not a.dry: os.makedirs(os.path.join(HERE, "logs_s34"), exist_ok=True); open(os.path.join(HERE, "logs_s34", f"state_{ch}.txt"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     sys.exit(0 if ok else 1)

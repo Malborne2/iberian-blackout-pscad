@@ -3902,7 +3902,12 @@
      "SyncUnit.H",
      "PumpUnit.H",
      "SyncUnit.Kiq"
-    ]
+    ],
+    "state_window": [
+     -6.0,
+     0.0
+    ],
+    "_state_window": "S36 sec 78: H x 1.2 acts from t 0 and shifts the phase of the ~2.5 s pre-event swing (BAD_TS +-3 kV); r -1..0 compares two phases, r -6..0 spans about 2.5 periods"
    }
   },
   "v76p8": {
