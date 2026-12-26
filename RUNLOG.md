@@ -23982,3 +23982,15 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - condenser_verify.py (new): the condensers in the work case (and the built Main.f, if newer) carry exactly the json values; PASS on the source case.
 - Short test 2 queued (jobs_s36v76p4t2: generate -> verify -> run t 0-3.05 -> verify Main.f + machine_check). v76p4a renamed v76p4a_mean (else stage A
   of the full rerun is skipped). Full rerun held, now with V4d (condenser_verify after A4d).
+
+### 89. Batch: 1 s reactor limit 1750-2500 Mvar on 130 s results; settled_check fixes (2026-12-26 07:45, agent: claude-main)
+- Paper session (raw records): c130P2Bd1K_1750 collapsed (RES_Plant(4) to 20 % at r 120.88 via STGSH, OOS r 124.29, BRKFR r 128.35); c130P2Bd1K_2500
+  prevented to r 130 (f 49.841 -> 49.817 projected, margin +0.3 kV, no change after r 100); v78gkgUb OK (no trips to r 76, Granada about 8 kV below its
+  trip); v79hkb1 (P7 B1) pass: bus voltages within 1.1 kV of v76kb1, France flow within 14 MW (sec 78 condition 2: the r 45-55 comparison, no stop).
+- P2Bd1K: sizes above 2500 dropped (single, sizes 4000 / 1000 / 2500 / 1750 / 3250 / 2875); the driver stopped v68limP2Bd1K_3062.5 at r 78 (07:35).
+  2875 not continued. P2Bd1KL gets 2125 (straight to r 130). part2_campaign.limit_open: a search with an unsettled size picks no next size until
+  its r 130 result is known (flag unsettled_ok to override).
+- settled_check.py: (1) a drop of a zone aggregate's STGSH by > 0.02 counts as a trip in the 15 s rule (first 10 samples skipped); (2) record names
+  ending in cr resolve to their case folder. Checked: c130P2Bd1K_1750cr not settled (trip r 127.78, f falling to 42 Hz), c130P2Bd1K_2500cr prevented,
+  v68limP2Bd1K_3250c / P2Bd005K_2000c / P2sBd1K_2000c prevented (unchanged).
+- measures_progress.json from the paper branch.

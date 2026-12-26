@@ -34,12 +34,20 @@ def check(rec, at=None):
         t, c = load(os.path.join(RUNS, rec), "v2"); r = t - 12.0; end = min(at or 1e9, float(r[-1]) - 0.05)
         m = lambda y, a: float(np.mean(y[(r > a - 2) & (r <= a)])); why = []
         F = np.median([c[k] for k in c if k.endswith(":Wspd")], axis=0) / (2 * np.pi)
-        trips = [float(r[np.argmax(c[k] > 0.5)]) for k in c if k.startswith("T_R") and (c[k] > 0.5).any()]; last = max([x for x in trips if x <= end], default=0.0)
+        trips = [float(r[np.argmax(c[k] > 0.5)]) for k in c if k.startswith("T_R") and (c[k] > 0.5).any()]
+        for k in c:                                              # S36 sec 89 (paper): partial trips of the zone aggregates (RES_Plant(n):STGSH drops by > 0.02) count too
+            if k.endswith(":STGSH"):
+                y = np.asarray(c[k])[10:]; dn = np.flatnonzero(np.diff(y) < 0)   # skip the first samples (a restart steps the shares at its first sample)
+                if len(dn):                                       # every step down; a trip time where the cumulative drop since the step before passes 0.02
+                    y0 = y[0]
+                    for i in dn:
+                        if y0 - y[i + 1] > 0.02: trips.append(float(r[i + 11])); y0 = y[i + 1]
+        last = max([x for x in trips if x <= end], default=0.0)
         if end - last < QUIET: why.append(f"trip at r {last:.2f}")
         f1 = m(F, end); fp = f1 + (f1 - m(F, end - BACK)) / BACK * AHEAD
         if fp < FMIN: why.append(f"frequency would reach {fp:.2f} Hz")
         mar = []
-        for n, s, v in thresholds(os.path.join(CASES, rec[:-1] if rec.endswith("c") else rec)):
+        for n, s, v in thresholds(os.path.join(CASES, (rec[:-2] if rec.endswith("cr") else rec[:-1] if rec.endswith("c") else rec))):
             if (c[n + ":TRIP"][r <= end] > 0.5).any(): continue
             b = m(c[n + ":VDF"], end); mar.append((v - b - max(0.0, b - m(c[n + ":VDF"], end - BACK)) / BACK * AHEAD, s, v, b))
         lo = min(mar)

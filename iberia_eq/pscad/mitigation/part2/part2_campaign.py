@@ -243,6 +243,7 @@ class Campaign:
     def limit_open(s, q):
         """Next sizes that narrow the limit: [first choice, then spares used only to fill a slot that would idle]."""
         if q.get("baseline") or q.get("single"): return []          # S36 sec 44: "single" = the listed sizes only, no bisection
+        if any(v == "unsettled" for v in s.result(q["id"]).values()) and not q.get("unsettled_ok"): return []   # S36 sec 89 (paper): an unsettled size waits for its r 130 result before the next size is chosen
         lo, hi, _ = s.bracket(q); tol = q["tol"]
         if hi is None:
             R_ = s.result(q["id"]); fin = sorted(R_)                     # S36 sec 56 (_doc_unsettled): the two largest finished sizes unsettled without

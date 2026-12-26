@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 06:53",
+ "updated": "26 Dec 2026, 07:35",
  "now": "First tests of small PV and more inertia; condensers restart with a corrected start. Unforced grid-forming run.",
  "next": "Unforced run of voltage control, then the share of plants. Free slots already run the fine tuning below.",
  "measures": [
@@ -26,10 +26,10 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 11,
-   "need": 11,
+   "done": 13,
+   "need": 13,
    "running": 0,
-   "note": "After 0.05 s: 2,000 Mvar holds, 1,000 fails. After 1 s: 3,250 holds, 1,750 to 2,875 not settled, 1,000 fails. After 2 s 4,000 only just holds",
+   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 1,750 fails. After 0.05 s: 2,000 holds, 1,000 fails. After 2 s 4,000 only just holds",
    "invalid": 1
   },
   {
@@ -255,7 +255,8 @@
      "tags": [
       "c130P2Bd1K_1750c*"
      ],
-     "note": "Not settled at 100 s"
+     "note": "Slow voltage rise trips a zone at 120.9 s; separates at 124 s",
+     "result": "fails"
     },
     {
      "code": "P2d",
@@ -263,13 +264,22 @@
      "tags": [
       "c130P2Bd1K_2500c*"
      ],
-     "note": "Not settled at 100 s"
+     "note": "Only just: 0.02 Hz and 0.3 kV above the limits",
+     "result": "holds"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 2,125 Mvar after 1 s, to 130 s",
+     "tags": [
+      "v68limP2Bd1KL_2125c",
+      "c130P2Bd1K_2125c*"
+     ]
     },
     {
      "code": "P2d",
      "what": "All zones, 2,875 Mvar after 1 s",
      "result": "open",
-     "note": "Checked to 100 s: 7 plants lost after 4a, one more would follow"
+     "note": "Not settled at 100 s; 2,500 Mvar holds to 130 s, so not continued"
     },
     {
      "code": "P2d",
