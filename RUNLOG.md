@@ -24051,3 +24051,5 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   369,388 - 138,419j MW/pu, = 2.02 x the SCE k of sec 88 (stiff parallel source, scales with rating). Step -> condenser_state_p4n3.json NW V0
   1.011050, Ph0 0.241036 (the SCE-based estimate gave 1.011051 / 0.241037). Source v6j12csk2V52P4n3 (diff vs P4n: NW V0 / Ph0 only), verify PASS.
   Short test 3 jobs_s36v76p4nt3; jobs_s36v76p4n.pending now on P4n3 / p4n3.json, released when T9m passes. Paper session told only if test 3 fails.
+- (sec 93 cont., 11:45) P2Bd3K 4000: early_check at the default r 79.5 flagged NO EFFECT and stopped it; the 3 s delay switches at r 79.44, so
+  no effect can show by r 79.5. part2_runs.json P2Bd3K "by" 82.8; driver restarted (STOP procedure), the retry uses it.

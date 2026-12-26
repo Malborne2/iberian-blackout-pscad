@@ -671,9 +671,10 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=3,--pre=v76kgb"
    },
-   "note": "Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): longest delay at 4000 Mvar (2 s holds 0.02 Hz above the limit)",
+   "note": "Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): longest delay at 4000 Mvar (2 s holds 0.02 Hz above the limit); early_check --by 82.8 (switching at r 79.44 = 4a r 76.443 + 3 s; the default r 79.5 flagged NO EFFECT, 2026-12-26 11:37)",
    "single": true,
-   "t_end": 142
+   "t_end": 142,
+   "by": 82.8
   },
   {
    "id": "P5BKL",
