@@ -167,10 +167,10 @@
   {
    "code": "C2",
    "name": "Load shedding exactly as planned",
-   "status": "todo",
+   "status": "running",
    "done": 0,
    "need": 1,
-   "running": 0,
+   "running": 1,
    "note": "Comparison with the Final Report, p. 301"
   },
   {
