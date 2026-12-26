@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 10:25",
+ "updated": "26 Dec 2026, 12:50",
  "now": "Share of plants for grid-forming and voltage control (52 % and 24 %), condensers at the official sites.",
  "next": "Next share of plants, and the smallest working size of each measure to 130 s.",
  "measures": [
@@ -26,20 +26,20 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 14,
-   "need": 14,
+   "done": 16,
+   "need": 16,
    "running": 0,
-   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 1,750 fails. After 0.05 s: 1,500 holds, 1,000 fails. After 2 s 4,000 only just holds",
+   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 2,125 not settled; 1,750 fails. After 0.05 s: 1,500 holds, 1,000 fails. After 2 s 4,000 only just holds; after 3 s it fails",
    "invalid": 1
   },
   {
    "code": "P2",
    "name": "Reactors that follow the voltage",
    "status": "works",
-   "done": 7,
-   "need": 7,
+   "done": 8,
+   "need": 8,
    "running": 0,
-   "note": "3,000 Mvar holds to 130 s with 7 plants lost; 2,500 fails"
+   "note": "3,000 Mvar holds to 130 s with 7 or 8 plants lost; 2,500 fails"
   },
   {
    "code": "P4b",
@@ -151,8 +151,8 @@
    "status": "running",
    "done": 0,
    "need": 1,
-   "running": 0,
-   "note": "First starts were wrong. Being rebuilt at the eight official sites with a corrected start",
+   "running": 1,
+   "note": "Eight official sites. Start test passed; full test running",
    "invalid": 2
   },
   {
@@ -277,7 +277,9 @@
      "tags": [
       "v68limP2Bd1KL_2125c",
       "c130P2Bd1K_2125c*"
-     ]
+     ],
+     "result": "open",
+     "note": "In step at 130 s, last trip at 85 s, but frequency and voltage still drift: 1.2 kV short of the rule"
     },
     {
      "code": "P2d",
@@ -311,7 +313,9 @@
      "what": "All zones, 4,000 Mvar after 3 s, to 130 s",
      "tags": [
       "v68limP2Bd3K*_4000c"
-     ]
+     ],
+     "result": "fails",
+     "note": "Too late: all 11 trips follow, loses step at 81.8 s"
     },
     {
      "code": "P2s",
@@ -360,7 +364,9 @@
      "what": "Following the voltage, 4a forced, 3,000 Mvar, to 130 s",
      "tags": [
       "v68limP2BL_3000c"
-     ]
+     ],
+     "result": "holds",
+     "note": "8 plants lost; the last trips at 95.4 s"
     },
     {
      "code": "P4b",
@@ -385,6 +391,13 @@
       "v76p10s600*b1",
       "v76p10s600*gb",
       "v76p10s600*c"
+     ]
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 1,500 Mvar after 1 s, to 130 s",
+     "tags": [
+      "v68limP2sBd1K_1500c"
      ]
     }
    ]

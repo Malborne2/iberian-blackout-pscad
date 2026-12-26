@@ -24069,3 +24069,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - v68limP2Bd3K_4000c: machine frequency spread 2.9 -> 3.7 Hz from t 99.3 to 100.3 (r 87.3-88.3), mean f 47.9 Hz: loss of synchronism, i.e.
   collapsed (the driver's 47.0 Hz stop rule had not fired yet). Stopped by hand through the driver path (STOP, state stopped/low 2, process tree
   by PID, driver restarted); event logged. P2Bd3K 4000 counts as collapsed (paper session to confirm from the record).
+- (sec 94 cont., 12:47) Owner via paper: queue back to 8 places (the 9th only stages files early: run_v2 waits for a solver slot before load/build,
+  solver_slots counts building runs). Runner restarted --slots 8 --cpus 2,4,6,0,8,10,12,14 (same restart path, running jobs adopted as ext);
+  PRIORITY.lst kept. P2Bd3K 4000 confirmed collapsed by the paper session (11 trips, OOS r 81.83, BRKFR r 86.45); the hand stop was at about
+  12:44, not 12:48 as told to the paper session. measures_progress.json from paper commit f97fd6a8.
