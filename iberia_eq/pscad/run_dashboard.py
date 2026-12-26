@@ -97,15 +97,22 @@ def stop_reason(tag):
 _CODES = (                                           # owner 2026-12-26: run tag -> measure code and plain words (first match wins)
     (r"P2sBd(\w+?)K", "P2s", "Reactors in the south only, after {d} s"), (r"P2sB", "P2s", "Reactors in the south only"),
     (r"P2Bd(\w+?)K", "P2d", "Reactors in all zones, after {d} s"), (r"P2Bd(\d+)", "P2d", "Reactors in all zones, after {d} s"),
-    (r"P2A", "P2", "Reactors that follow the voltage, own relays"), (r"P2B", "P2", "Reactors that follow the voltage, 4a forced"),
+    (r"P5Ar", "P5", "Higher trip thresholds, 4a timer released"), (r"P2A", "P2", "Reactors that follow the voltage, own relays"), (r"P2B", "P2", "Reactors that follow the voltage, 4a forced"),
     (r"P4b", "P4b", "STATCOM"), (r"P5a", "P5a", "Higher threshold, Badajoz 4a only"), (r"P5c", "P5c", "Longer trip delay"),
     (r"P5A", "P5", "Higher trip thresholds, own relays"), (r"P5B", "P5", "Higher trip thresholds, 4a forced"),
     (r"P6a", "P6a", "HVDC reactive power"), (r"P6b", "P6b", "HVDC power reversal"), (r"C1", "C1", "No load shedding"), (r"[ABD]0", "Base", "No measure"))
+_CASES = (                                            # paper 2026-12-27: Final Report cases and trials (full tag, checked first): badge, title
+    (r"v68limC2B", "C2, Final Report case (Fig 4-93)", "Load shedding exactly as planned, base B"),
+    (r"v68limP2r", "P2r, Final Report case (Fig 4-113)", "One 150 Mvar reactor at Granada"),
+    (r"v76p3F", "P3F, Final Report case (Fig 4-112)", "Stronger voltage control of the synchronous units (Kdrp 8)"),
+    (r"v71", "Calibration of the France swing, NOT a prevention measure", "Trial: stronger path to France (31.9 ohm)"))
 _CHAINS = ((r"v78gk", "GFM", "Grid-forming plants"), (r"v78pk", "P1", "Plants in voltage control"), (r"v79h", "P7", "More inertia"),
-           (r"v76p10", "P10", "Lower starting voltage"), (r"v76p3", "P3", "Synchronous units absorb more"), (r"v76p4", "P4", "Synchronous condensers"),
+           (r"v76p10", "P10", "Lower starting voltage"), (r"v76p3", "P3", "Synchronous units absorb more"), (r"v76p4h", "P4", "Synchronous condensers, half size"), (r"v76p4", "P4", "Synchronous condensers"),
            (r"v76p8", "P8", "Small PV rides through"))
 def label(tag):
     """(code, plain words) of a run tag; ('', '') when it belongs to no measure. Campaign: v68lim<id>_<size>c; continued runs: c130<id>_<size>cr."""
+    for pat, code, txt in _CASES:
+        if re.match(pat, tag): return code, txt
     m = re.match(r"(v68lim|c130)(\w+?)_([\dp]+)c", tag)
     if m:
         sid, size = m.group(2), m.group(3).replace("p", ".")
@@ -115,16 +122,16 @@ def label(tag):
             if "{d}" in txt: d = k.group(1); txt = txt.format(d="0." + d[1:] if d.startswith("0") and len(d) > 1 else d)
             v = float(size)
             q = "" if code in ("Base", "C1") else f": {v:g} p.u." if code in ("P5", "P5a") else f": {v:g} s" if code == "P5c" else f": {v:,.0f} MW" if code == "P6b" else f": {v:,.0f} Mvar"
-            return code, txt + q + (", to 130 s" if m.group(1) == "c130" or sid.endswith("L") else "")
+            return code, txt + q
     for pat, code, txt in _CHAINS:
         if not re.match(pat, tag): continue
         rest = tag[re.match(pat, tag).end():]
         sh = re.match(r"([SN])(\d\d)", rest) if code in ("GFM", "P1") else None
         if sh: txt += f", {sh.group(2)} % of capacity" + (" outside the south" if sh.group(1) == "N" else ""); rest = rest[3:]
         elif rest.startswith("gU"): txt += ", nothing forced"
-        if re.search(r"DL(c|cr)$", rest): return code, txt + ", to 130 s"
-        k = "k" in rest or code in ("GFM", "P1")
-        return code, txt + (": stage 1 of 3" if k and rest.endswith("b1") else ": stage 3 of 3" if k and rest.endswith(("c", "cr")) else ": stage 2 of 3" if k and rest.endswith("b") else ": preparation")
+        q_ = re.match(r"s(\d{3,4})", rest) if code == "P10" else None
+        if q_: txt += f", {int(q_.group(1)):,} Mvar of reactors"
+        return code, txt
     return ("SLD", "Readable model") if "sld" in tag.lower() else ("", "")
 
 def runs(filtered=True):
@@ -175,7 +182,8 @@ def runs(filtered=True):
             elif ts > t_from: spd = wall / (ts - t_from)
         eta = spd * (dur - ts) if (spd and dur and ts is not None and state == "running") else None
         lb_ = label(tag)
-        if lb_[0] and dur and dur >= 142 and "130 s" not in lb_[1]: lb_ = (lb_[0], lb_[1] + ", to 130 s")   # the end time decides, not the name
+        if lb_[0] and lb_[0] != "SLD":                    # paper 2026-12-27: the stage, from the run's own start and end (report time r = t - 12)
+            lb_ = (lb_[0], lb_[1] + (f" (r {round(float(me.group(1)) - 12)}-{round(dur - 12)})" if me and dur else " (preparation)"))
         res.append(dict(tag=tag, tfrom=float(me.group(1)) if me else 0.0, code=lb_[0], what=lb_[1], state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,
                         spd=spd, eta=eta, why=why, start=time.strftime("%H:%M", time.localtime(t0)), work=work, t0=t0,
                         tend=os.path.getmtime(log)))
@@ -231,7 +239,7 @@ button{font:12px system-ui;border:1px solid var(--bar);background:var(--card);co
 .mr code{font:600 12px Consolas,monospace;color:var(--mut)}.mr small{grid-column:2/-1;color:var(--mut);font-size:12px;line-height:1.3}
 .pp{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--mut)}.pp i{width:7px;height:7px;border-radius:50%;border:1px solid var(--mut)}.pp i.d{background:var(--fg);border-color:var(--fg)}.pp i.r{border-color:var(--run);background:var(--run)}
 .pp span{margin-left:4px}.inv{font-style:normal;font-size:11px;font-weight:600;color:var(--bad);border:1px solid var(--bad);border-radius:4px;padding:0 4px;margin-right:5px;white-space:nowrap}.nx{font-size:13px;margin-top:8px}.nx b{color:var(--mut);font-weight:600}
-.cd{font:700 13px Consolas,monospace;border:1px solid var(--run);color:var(--run);border-radius:5px;padding:0 6px;margin-right:4px}.rl{font-weight:600;font-size:14px;min-width:0}.tg{font:400 12px Consolas,monospace;color:var(--mut);margin-left:6px;overflow-wrap:anywhere}
+.nl{font:700 13px Consolas,monospace;background:var(--bad);color:#fff;border-radius:5px;padding:0 6px;margin-right:4px}.cd{font:700 13px Consolas,monospace;border:1px solid var(--run);color:var(--run);border-radius:5px;padding:0 6px;margin-right:4px}.rl{font-weight:600;font-size:14px;min-width:0}.tg{font:400 12px Consolas,monospace;color:var(--mut);margin-left:6px;overflow-wrap:anywhere}
 details{margin-top:8px;border-top:1px solid var(--bar);padding-top:6px}summary{cursor:pointer;font-size:13px;line-height:1.7}summary i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}summary code{font:600 12px Consolas,monospace;color:var(--mut);margin-left:6px}
 .big{font-size:18px}.tot{display:flex;height:14px;background:var(--bar);border-radius:7px;overflow:hidden;margin:8px 0 6px}.tot i{display:block}
 #fine h4{font-size:12px;margin:10px 0 2px}.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 20px}.fr{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid var(--bar);font-size:13px}
@@ -283,7 +291,7 @@ async function tick(){try{const J=await (await fetch('/api')).json();const r=J.r
   +`<div class="meta"><span>${S.solvers} PSCAD solvers</span><span>${S.pscad} PSCAD instances</span><span>${S.twin} twin jobs</span></div>`;
  const sub=document.getElementById('sub');sub.textContent=`${r.filter(x=>x.state=='running').length} running · disk C: ${J.free_gb} GB free · updated ${new Date().toLocaleTimeString()}`;sub.style.color=J.free_gb<15?'var(--bad)':'';
  document.getElementById('list').innerHTML=r.map(x=>{const p=(x.t!=null&&x.dur)?Math.min(100,100*x.t/x.dur):(x.state=='done'?100:0);
- return `<div class="card"><div class="top"><span class="rl">${x.code?`<b class="cd">${esc(x.code)}</b> ${esc(x.what)} `:''}<span class="${x.code?'tg':'tag'}">${x.tag}</span></span><span><span class="st" style="background:${C[x.state]||'gray'}">${x.state}</span>${FIN.includes(x.state)&&x.t0?`<button class="x" title="hide this run" onclick="post('/hide?tag=${encodeURIComponent(x.tag)}&t0=${x.t0}')">×</button>`:''}</span></div>
+ return `<div class="card"><div class="top"><span class="rl">${x.code?`<b class="cd">${esc(x.code)}</b> ${esc(x.what)} `:'<b class="nl">NO LABEL</b> '}<span class="${x.code?'tg':'tag'}">${x.tag}</span></span><span><span class="st" style="background:${C[x.state]||'gray'}">${x.state}</span>${FIN.includes(x.state)&&x.t0?`<button class="x" title="hide this run" onclick="post('/hide?tag=${encodeURIComponent(x.tag)}&t0=${x.t0}')">×</button>`:''}</span></div>
  <div class="bar"><div class="fill" style="width:${p}%;background:${C[x.state]||'gray'}"></div>${x.snap&&x.dur?`<div class="snap" style="left:${100*x.snap/x.dur}%" title="snapshot"></div>`:''}</div>
  <div class="meta"><span>${x.t!=null?x.t.toFixed(2):'–'} / ${x.dur??'–'} s simulated (${p.toFixed(0)} %)</span><span>started ${x.start}</span><span>wall ${f(x.wall)}</span>
  <span>${x.spd?x.spd.toFixed(0)+' s wall per sim s':''}</span><span>${x.eta!=null?'ETA '+f(x.eta):''}</span><span>${x.age!=null&&x.state!='done'?'last write '+f(x.age)+' ago':''}</span></div>
