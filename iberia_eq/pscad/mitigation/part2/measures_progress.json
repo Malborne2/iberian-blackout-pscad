@@ -55,8 +55,8 @@
    "name": "Grid-forming renewable plants",
    "status": "works",
    "done": 1,
-   "need": 2,
-   "running": 1,
+   "need": 1,
+   "running": 0,
    "note": "Only Granada and Badajoz 4a trip; run to 100 s. First test was invalid",
    "invalid": 1
   },
@@ -75,7 +75,7 @@
    "name": "Renewable plants control voltage",
    "status": "works",
    "done": 1,
-   "need": 2,
+   "need": 1,
    "running": 0,
    "note": "Only Granada and Badajoz 4a trip; run to 100 s. Nearly the same as grid-forming. First test was invalid",
    "invalid": 1
@@ -369,5 +369,6 @@
     }
    ]
   }
- ]
+ ],
+ "_doc_total": "Main tracker: done = sum of 'done'; total = that + first tests still open (need - done) + fine rows without a result. A fine row that gets a result is added to 'done' and 'need' of its measure, so no run counts twice."
 }
