@@ -23929,3 +23929,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Short test queued (jobs_s36v76p4t: generate-only, run_v2 t 0-3.05 s, machine_check over t 2-3 s). The full rerun (jobs_s36v76p4d.pending: A4d with
   --machine-check, S4d state gate, B4d --levels-from v76, K / G / C) is released when the short test passes.
 - Continuations c130P2Bd1K_1750 / _2500 refused by ref_check (chain c130 not declared): chain c130 added (copy of v68limP2Bd); the queue retries pick it up.
+
+### 84. run_guard exemption in the wrong copy (2026-12-26 05:40, agent: claude-main)
+- Gpu (v78pkgUb, unforced P1 B2) stopped by run_guard 05:35 at r 58.58 (Granada on its own relay not tripped), although sec 82 exempted it. The live
+  run_guard runs from C:\PSCAD_work\claude-main\repo\iberia_eq\pscad and reads that folder's mitigation/MITIGATION_RUNS.txt; sec 82 wrote the w36 copy.
+  Both tags now in the repo copy (read each cycle). Rerun queued as jobs_s36v78pu2 (Gpu2 -> Cpu2); Ggu2 had not started yet, so it runs exempt.
+  The group A release now waits for Cgu2 and Cpu2.
