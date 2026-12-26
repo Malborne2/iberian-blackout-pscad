@@ -586,7 +586,8 @@
    "base": "D",
    "sizes": [
     4000,
-    2000
+    2000,
+    1250
    ],
    "tol": 500,
    "max": 8000,
@@ -594,7 +595,8 @@
    "keys": {
     "pat": "patch_delay_apply.py:--mvar={s},--delay=0.05,--pre=v76kgb"
    },
-   "note": "fine-tuning phase only (paper 2026-12-26); released 2026-12-26 01:00 (slots idle); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval"
+   "note": "fine-tuning phase only (paper 2026-12-26); released 2026-12-26 01:00 (slots idle); size search released 2026-12-26 03:35 (2 slots idle, every untested measure in flight); Fine tuning (paper plan docs/PART2_FINE_TUNING.md, 2026-12-26): halve to a 500 Mvar interval",
+   "t_end": 142
   },
   {
    "id": "P4bBL",
@@ -645,7 +647,8 @@
    "base": "B",
    "sizes": [
     4000,
-    3000
+    3000,
+    2500
    ],
    "tol": 100,
    "max": 8000,

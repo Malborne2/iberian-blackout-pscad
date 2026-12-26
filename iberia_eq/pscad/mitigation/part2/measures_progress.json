@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 00:20",
+ "updated": "27 Dec 2026, 01:00",
  "now": "Grid-forming on 15 % and 34 %, voltage control on 15 %, south-only reactors at 1,250 Mvar, STATCOM 2,500 Mvar, continuations to 130 s.",
  "next": "Condensers to 130 s and at half size, starting voltage about 20 kV lower.",
  "measures": [
@@ -54,10 +54,10 @@
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 6,
-   "need": 6,
+   "done": 7,
+   "need": 7,
    "running": 0,
-   "note": "All plants: holds to 130 s. 24 % of the plants (two southern zones) is enough to 100 s. With all plants and nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s. 24 % of the plants (two southern zones) is enough, checked to 130 s. With all plants and nothing forced, no plant trips at all up to 130 s. First test was invalid",
    "invalid": 1
   },
   {
@@ -291,18 +291,25 @@
     },
     {
      "code": "GFM",
-     "what": "Smallest share that holds, to 130 s",
+     "what": "24 %, to 130 s",
      "tags": [
-      "v78gkS24g2DLc*",
+      "v78gkS24g2DLc*"
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 2.2 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "15 %, to 130 s, if it holds to 100 s",
+     "tags": [
       "v78gkS15g2DLc*"
      ]
     },
     {
      "code": "P1",
-     "what": "Smallest share that holds, to 130 s",
+     "what": "24 %, to 130 s",
      "tags": [
-      "v78pkS24g2DLc*",
-      "v78pkS15g2DLc*"
+      "v78pkS24g2DLc*"
      ]
     }
    ]
@@ -486,6 +493,20 @@
       "v76p4h*b1",
       "v76p4h*gb",
       "v76p4h*c"
+     ]
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 1,250 Mvar after 0.05 s, to 130 s",
+     "tags": [
+      "v68limP2Bd005K*_1250c"
+     ]
+    },
+    {
+     "code": "P2",
+     "what": "Following the voltage, 4a forced, 2,500 Mvar, to 130 s",
+     "tags": [
+      "v68limP2BL_2500c"
      ]
     }
    ]
