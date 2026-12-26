@@ -16,7 +16,7 @@ lim = lambda se, *z: [(L(f"{se}_{str(x).replace('.', 'p')}"), x) for x in z]
 RUNS = [
  ("REF", "No measure, own relays", "", "A", lim("A0K", 0)), ("REF", "No measure, 4a forced", "", "B", lim("B0K", 0)), ("REF", "No measure, long chain, 4a forced", "", "D", lim("D0K", 0)),
  ("P1", "Voltage control, share of plants", "% of plants", "D", [("v78pkS24g2Dc", 24), ("v78pkS52g2Dc", 52), ("v78pkg2DLcr", 100)]), ("P1", "Voltage control, nothing forced", "% of plants", "unforced", [("v78pkgUDLcr", 100)]),
- ("GFM", "Grid-forming, share of plants", "% of plants", "D", [("v78gkS24g2Dc", 24), ("v78gkS52g2Dc", 52), ("v78gkg2DLcr", 100)]), ("GFM", "Grid-forming, nothing forced", "% of plants", "unforced", [("v78gkgUDLcr", 100)]),
+ ("GFM", "Grid-forming, share of plants", "% of plants", "D", [("v78gkS24g2DLcr", 24), ("v78gkS52g2Dc", 52), ("v78gkg2DLcr", 100)]), ("GFM", "Grid-forming, nothing forced", "% of plants", "unforced", [("v78gkgUDLcr", 100)]),
  ("P2", "Reactors following the voltage, own relays", "Mvar", "A", lim("P2AK", 2000) + lim("P2AKL", 2500, 3000)), ("P2", "Reactors following the voltage, 4a forced", "Mvar", "B", lim("P2BL", 3000, 4000)),
  ("P2d", "Reactors, all zones, after 0.05 s", "Mvar", "D", lim("P2Bd005K", 1000) + [("c130P2Bd005K_1500cr", 1500)] + lim("P2Bd005K", 2000, 4000)),
  ("P2d", "Reactors, all zones, after 1 s", "Mvar", "D", lim("P2Bd1K", 1000) + [("c130P2Bd1K_1750cr", 1750)] + lim("P2Bd1KL", 2125) + [("c130P2Bd1K_2500cr", 2500)] + lim("P2Bd1K", 2875, 3250) + lim("P2Bd1KL", 4000)),
@@ -31,7 +31,7 @@ RUNS = [
  ("P10", "Lower starting voltage", "Mvar", "D", [("v76p10s600kgDc", 600), ("v76p10kgDc", 2000)]), ("C1", "No load shedding", "", "B", lim("C1B", 1)),
 ]
 # First versions of runs above that were repeated or continued to r 130: they count as tests on the dashboard, the longer run decides.
-FIRST = [("P1", "nothing forced", "% of plants", "unforced", [("v78pkgUDc", 100)]), ("GFM", "nothing forced", "% of plants", "unforced", [("v78gkgUDc", 100)]), ("P1", "all plants", "% of plants", "D", [("v78pkg2Dc", 100)]), ("GFM", "all plants", "% of plants", "D", [("v78gkg2Dc", 100)]), ("P2", "own relays", "Mvar", "A", lim("P2AK", 3000, 4500)), ("P2", "4a forced", "Mvar", "B", lim("P2BK", 4000)), ("P2d", "all zones, after 0.05 s", "Mvar", "D", lim("P2Bd005K", 1500)), ("P2d", "all zones, after 1 s", "Mvar", "D", lim("P2Bd1K", 1750, 2500, 4000)),
+FIRST = [("GFM", "share of plants", "% of plants", "D", [("v78gkS24g2Dc", 24)]), ("P1", "nothing forced", "% of plants", "unforced", [("v78pkgUDc", 100)]), ("GFM", "nothing forced", "% of plants", "unforced", [("v78gkgUDc", 100)]), ("P1", "all plants", "% of plants", "D", [("v78pkg2Dc", 100)]), ("GFM", "all plants", "% of plants", "D", [("v78gkg2Dc", 100)]), ("P2", "own relays", "Mvar", "A", lim("P2AK", 3000, 4500)), ("P2", "4a forced", "Mvar", "B", lim("P2BK", 4000)), ("P2d", "all zones, after 0.05 s", "Mvar", "D", lim("P2Bd005K", 1500)), ("P2d", "all zones, after 1 s", "Mvar", "D", lim("P2Bd1K", 1750, 2500, 4000)),
  ("P2d", "all zones, after 2 s", "Mvar", "D", lim("P2Bd2K", 4000)), ("P2s", "south, after 1 s", "Mvar", "D", lim("P2sBd1K", 1000)), ("P4b", "STATCOM", "Mvar", "B", lim("P4bB", 2000, 4000)),
  ("P5", "4a forced", "pu", "B", lim("P5BK", 1.125))]
 NOTES = """- **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain, Granada and 4a forced; P1, GFM, P3, P4, P7, P8 and P10 are in the model from r 0, P2d, P2s and P6 act after 4a. Unforced: long chain, no trip forced.

@@ -2331,6 +2331,25 @@
 ]
 ]
 },
+"v78gkS24g2DLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.963 -> 49.963 Hz, margin +2.2 kV",
+"mtime": 1798320912,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Granada"
+]
+]
+},
 "v78gkS24g2Dc": {
 "BRKFR": null,
 "OOS": null,

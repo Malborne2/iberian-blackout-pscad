@@ -23354,3 +23354,8 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - Not matched: import maximum without a measure 2.4 GW (report model 3.6, measured 3.8); after the loss of step the frequency falls faster with more
   inertia or HVDC reversal in the report, slower here.
 - Correction to sec 3: base of P2d, P2s, P6a and P6b in PART2_RESULTS.md is D, not B (part2_runs.json). Both controls open the France tie at r 81.88.
+
+### 10. GFM on 24 % of the plants to r 130; executor role moved (2026-12-27 01:00, agent: claude-paper)
+- v78gkS24g2DLcr (r 130): prevented, only the two forced trips, f 49.963 Hz, flat, margin +2.2 kV.
+- Executor role taken over by a new session (executor RUNLOG sec 109); checked: one copy of each daemon, 8 solvers.
+- New sizes sent: P2d 1,250 Mvar after 0.05 s (base D), P2 2,500 Mvar with 4a forced (base B), P1 24 % continued to r 130; all to r 130.
