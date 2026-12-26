@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 18:25",
- "now": "Voltage control on 52 % and 24 % of the plants, condensers at the official sites, 130 s runs.",
- "next": "Grid-forming on 15 % of the plants, and on 34 % outside the south only.",
+ "updated": "26 Dec 2026, 20:00",
+ "now": "Voltage control on 52 % and 24 % of the plants, grid-forming on 15 % and 34 %, condensers at the official sites.",
+ "next": "Next share for voltage control, then the smallest working size of each measure to 130 s.",
  "measures": [
   {
    "code": "P5",
@@ -26,8 +26,8 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 16,
-   "need": 16,
+   "done": 17,
+   "need": 17,
    "running": 0,
    "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 2,125 not settled; 1,750 fails. After 0.05 s: 1,500 holds, 1,000 fails. After 2 s 4,000 only just holds; after 3 s it fails",
    "invalid": 1
@@ -54,30 +54,30 @@
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 4,
-   "need": 4,
+   "done": 5,
+   "need": 5,
    "running": 0,
-   "note": "24 % of the plants (two southern zones) is enough to 100 s: only the two forced trips. With all plants and nothing forced, no plant trips at all. First test was invalid",
+   "note": "All plants: holds to 130 s. 24 % of the plants (two southern zones) is enough to 100 s. With all plants and nothing forced, no plant trips at all. First test was invalid",
    "invalid": 1
   },
   {
    "code": "P2s",
    "name": "Reactors in the south only",
    "status": "works",
-   "done": 4,
-   "need": 4,
+   "done": 5,
+   "need": 5,
    "running": 0,
-   "note": "2,000 Mvar after 1 s works up to 100 s; 1,000 keeps Iberia in step to 130 s but is not settled. First test: control oscillation",
+   "note": "1,500 Mvar after 1 s holds to 130 s with 2 more plants lost; 1,000 keeps Iberia in step to 130 s but is not settled. First test: control oscillation",
    "invalid": 1
   },
   {
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 2,
-   "need": 2,
+   "done": 3,
+   "need": 3,
    "running": 0,
-   "note": "100 % of plants: holds to 100 s, nearly the same as grid-forming. With nothing forced, no plant trips at all. First test was invalid",
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. With nothing forced, no plant trips at all. First test was invalid",
    "invalid": 1
   },
   {
@@ -253,9 +253,14 @@
      "note": "15, 37 or 86 %, set by the results above"
     },
     {
-     "code": "GFM/P1",
+     "code": "GFM",
      "what": "34 %, outside the south only",
-     "note": "Shows if the place matters"
+     "note": "Shows if the place matters",
+     "tags": [
+      "v78gkN34b1",
+      "v78gkN34g*b",
+      "v78gkN34g*c"
+     ]
     }
    ]
   },
@@ -407,7 +412,9 @@
      "what": "South only, 1,500 Mvar after 1 s, to 130 s",
      "tags": [
       "v68limP2sBd1K_1500c"
-     ]
+     ],
+     "result": "holds",
+     "note": "Last trip at 77.5 s, then steady; 1.1 kV margin"
     }
    ]
   },
@@ -420,14 +427,18 @@
      "what": "100 % of capacity",
      "tags": [
       "v78gkg2DL*"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips"
     },
     {
      "code": "P1",
      "what": "100 % of capacity",
      "tags": [
       "v78pkg2DL*"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips"
     },
     {
      "code": "P2d",
