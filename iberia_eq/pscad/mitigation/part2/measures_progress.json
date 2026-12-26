@@ -191,7 +191,7 @@
   },
   {
    "title": "How many plants need the control?",
-   "note": "Share of the installed renewable capacity. 100 % works for both types. Starts after the runs with nothing forced.",
+   "note": "Share of the renewable plants producing at the time (Spain and Portugal). 100 % works for both types. Starts after the runs with nothing forced.",
    "rows": [
     {
      "code": "GFM",
@@ -232,12 +232,12 @@
     {
      "code": "GFM",
      "what": "Next share",
-     "note": "15, 38 or 86 %, set by the results above"
+     "note": "15, 37 or 86 %, set by the results above"
     },
     {
      "code": "P1",
      "what": "Next share",
-     "note": "15, 38 or 86 %, set by the results above"
+     "note": "15, 37 or 86 %, set by the results above"
     },
     {
      "code": "GFM/P1",

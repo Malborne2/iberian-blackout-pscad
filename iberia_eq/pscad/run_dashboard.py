@@ -153,11 +153,14 @@ def runs(filtered=True):
         elif "run done" in txt: state = "done"
         elif lv is not None and tag not in lv: state = "stopped"          # process gone without an end line (killed)
         elif ts is not None: state = "stalled?" if age > 300 else "running"
-        else: state = "building"
+        else:                                                         # S36 sec 85 (owner): run_v2 waits for a solver slot before it builds;
+            lastl_ = [l for l in txt.splitlines() if l.strip()][-1:]      # say "waiting" (with the minutes) instead of "building"
+            state = "waiting" if lastl_ and "waiting for a free slot" in lastl_[0] else "building"
         why = ""
         m = re.search(r"(RUN FAILED: .*|BUILD ERRORS:.*|\w+Error: .*)", txt)
         if m: why = m.group(1)[:160]
         if state == "stopped" and not why: why = stop_reason(tag)
+        if state == "waiting": why = re.sub(r"^\d\d:\d\d:\d\d\s*", "", lastl_[0].strip())[:120]   # "8 solver slots busy ...: waiting for a free slot (30 min)"
         wall = (os.path.getmtime(log) if state in ("done", "failed", "stopped") else now) - t0
         # S34 sec 128: speed from the run's own progress. Snapshot restarts start at t_from (not 0), and the build and any
         # slow early phase (CPU collisions, sec 118) must not count: rate over the last 10 min of samples, else since start
@@ -169,7 +172,9 @@ def runs(filtered=True):
             if old_ and now - old_[0] >= 60 and ts > old_[1]: spd = (now - old_[0]) / (ts - old_[1])
             elif ts > t_from: spd = wall / (ts - t_from)
         eta = spd * (dur - ts) if (spd and dur and ts is not None and state == "running") else None
-        res.append(dict(tag=tag, tfrom=float(me.group(1)) if me else 0.0, code=label(tag)[0], what=label(tag)[1], state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,
+        lb_ = label(tag)
+        if lb_[0] and dur and dur >= 142 and "130 s" not in lb_[1]: lb_ = (lb_[0], lb_[1] + ", to 130 s")   # the end time decides, not the name
+        res.append(dict(tag=tag, tfrom=float(me.group(1)) if me else 0.0, code=lb_[0], what=lb_[1], state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,
                         spd=spd, eta=eta, why=why, start=time.strftime("%H:%M", time.localtime(t0)), work=work, t0=t0,
                         tend=os.path.getmtime(log)))
     if filtered:
@@ -189,7 +194,7 @@ def runs(filtered=True):
             res.append(dict(tag="generating " + os.path.basename(os.path.dirname(bl)), state="generating", t=None, dur=None,
                             snap=None, age=now - os.path.getmtime(bl), wall=None, spd=None, eta=None,
                             why=last, start="–"))
-    order = {"running": 0, "stalled?": 0, "building": 1, "generating": 1, "failed": 2, "stopped": 3, "done": 3}
+    order = {"running": 0, "stalled?": 0, "building": 1, "waiting": 1, "generating": 1, "failed": 2, "stopped": 3, "done": 3}
     return sorted(res, key=lambda r: (order.get(r["state"], 9), -(r["wall"] or 0)))
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSCAD runs</title>
@@ -231,7 +236,7 @@ details{margin-top:8px;border-top:1px solid var(--bar);padding-top:6px}summary{c
 .fr code{font:600 12px Consolas,monospace;color:var(--mut)}.fr small{display:block;color:var(--mut);font-size:12px;line-height:1.3}.fc{font-size:12px;white-space:nowrap}.fc i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
 </style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="fine" hidden></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
-const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',generating:'var(--mut)'};
+const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',waiting:'var(--warn)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
 const MS=[['works','Prevents the collapse','var(--ok)'],['unclear','Tested, not settled yet','var(--warn)'],['fails','Does not prevent it','var(--bad)'],['running','First test running','var(--run)'],['todo','Not started','var(--bar)']];
 const esc=(t)=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -246,13 +251,13 @@ function meas(M){const e=document.getElementById('meas');if(!M||!M.measures){e.i
    G.filter(([k])=>dec.includes(k)).map(([k,l,c])=>fold('m'+k,`<i style="background:${c}"></i><b>${l} (${by(k).length})</b> ${by(k).map(m=>`<code title="${esc(m.name)}">${esc(m.code)}</code>`).join(' ')}`,`<div class="mg">${by(k).map(row).join('')}</div>`)).join('')})()+
  `<div class="nx"><b>Now</b> ${esc(M.now)}</div><div class="nx" style="margin-top:2px"><b>Next</b> ${esc(M.next)}</div>`+
  `<div class="meta" style="margin-top:6px"><span>Dots = tests: filled done, blue running, empty still planned. Red label = invalid tests, not counted and repeated</span></div>`;put(e,H)}
-const FS={running:['var(--run)','running'],between:['var(--run)','next stage waits'],finished:['var(--warn)','finished, being checked'],stopped:['var(--bad)','stopped, to be repeated'],planned:['var(--mut)','planned']};
+const FS={running:['var(--run)','running'],waiting:['var(--warn)','waiting for a slot'],between:['var(--run)','next stage waits'],finished:['var(--warn)','finished, being checked'],stopped:['var(--bad)','stopped, to be repeated'],planned:['var(--mut)','planned']};
 const RS={holds:['var(--ok)','holds'],fails:['var(--bad)','fails'],open:['var(--warn)','not settled']};
 function fine(M){const G=M&&M.fine,e=document.getElementById('fine');e.hidden=!G;if(!G)return;const A=G.flatMap(g=>g.rows),n=k=>A.filter(x=>x.state==k).length;
  const chip=x=>{const c=x.result?RS[x.result]:FS[x.state];let t=c[1];if(x.state=='running')t=(x.n>1?`stage ${x.stage} of ${x.n}, `:'')+`${x.pct} %`+(x.eta!=null?`, ${f(x.eta)} left`:'');if(x.state=='between')t=`stage ${x.stage} of ${x.n} done`;
   return `<span class="fc"><i style="background:${c[0]}"></i>${t}</span>`};
- const H=`<div class="top"><b>Fine tuning: ${n('checked')} of ${A.length} runs checked</b><span class="meta">${n('running')} running · ${n('finished')} being checked · ${n('planned')} planned</span></div>`+
- (()=>{const row=x=>`<div class="fr"><code>${esc(x.code)}</code><span>${esc(x.what)}${x.note?`<small>${esc(x.note)}</small>`:''}</span>${chip(x)}</div>`,ord={running:0,between:1,finished:2,stopped:3,planned:4};
+ const H=`<div class="top"><b>Fine tuning: ${n('checked')} of ${A.length} runs checked</b><span class="meta">${n('running')} running · ${n('finished')} being checked · ${n('planned')+n('waiting')} planned or waiting</span></div>`+
+ (()=>{const row=x=>`<div class="fr"><code>${esc(x.code)}</code><span>${esc(x.what)}${x.note?`<small>${esc(x.note)}</small>`:''}</span>${chip(x)}</div>`,ord={running:0,waiting:1,between:1,finished:2,stopped:3,planned:4};
   return G.map(g=>{const L=g.rows.filter(x=>x.state!='checked').sort((p,q)=>ord[p.state]-ord[q.state]);return L.length?`<h4>${esc(g.title)}</h4>${g.note?`<div class="meta">${esc(g.note)}</div>`:''}<div class="fg">${L.map(row).join('')}</div>`:''}).join('')+
    (n('checked')?fold('fchk',`<b>Checked runs (${n('checked')})</b>`,`<div class="fg">${A.filter(x=>x.state=='checked').map(row).join('')}</div>`):'')})();put(e,H)}
 const OPN={};const put=(e,h)=>{const c=h.replace(/<details open/g,'<details ');if(e.dataset.h!==c){e.dataset.h=c;e.innerHTML=h}};const fold=(k,head,body)=>`<details ${OPN[k]?'open':''} ontoggle="OPN['${k}']=this.open"><summary>${head}</summary>${body}</details>`;
@@ -396,7 +401,7 @@ def measures(R):                                     # owner 2026-12-25: progres
                     hit = sorted((r for r in R if fnmatch.fnmatch(r["tag"], p)), key=lambda r: r["t0"])
                     if not hit: continue
                     r = hit[-1]; st = r["state"]; x["stage"] = i + 1; x["pct"] = max(0, round(100 * (r["t"] - r["tfrom"]) / (r["dur"] - r["tfrom"]))) if r["t"] and r["dur"] and r["dur"] > r["tfrom"] else 0; x["eta"] = r["eta"]
-                    x["state"] = "running" if st in ("running", "building", "stalled?") else "stopped" if st in ("failed", "stopped") else "finished" if i == len(T) - 1 else "between"
+                    x["state"] = "waiting" if st == "waiting" else "running" if st in ("running", "building", "stalled?") else "stopped" if st in ("failed", "stopped") else "finished" if i == len(T) - 1 else "between"
         return M
     except Exception: return None
 
