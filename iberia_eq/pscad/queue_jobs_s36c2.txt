@@ -1,0 +1,3 @@
+# S36 sec 112 (paper 2026-12-27): C2, load shedding exactly as planned, base B, r 76 -> r 100. Record v68limC2B_1c.
+Wc2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/wait_solver.py --max 8
+Kc2 | 1 | ok:Wc2 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s36c2.txt --only v68limC2B_1 --dur-c 112
