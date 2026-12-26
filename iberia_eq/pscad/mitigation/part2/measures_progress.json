@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "26 Dec 2026, 20:00",
+ "updated": "26 Dec 2026, 20:17",
  "now": "Voltage control on 52 % and 24 % of the plants, grid-forming on 15 % and 34 %, condensers at the official sites.",
  "next": "Next share for voltage control, then the smallest working size of each measure to 130 s.",
  "measures": [
@@ -190,6 +190,20 @@
      ],
      "result": "holds",
      "note": "No plant trips up to 100 s, not even Granada or Badajoz 4a"
+    },
+    {
+     "code": "GFM",
+     "what": "All plants, nothing forced, to 130 s",
+     "tags": [
+      "v78gkgUDLc*"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "All plants, nothing forced, to 130 s",
+     "tags": [
+      "v78pkgUDLc*"
+     ]
     }
    ]
   },
@@ -260,6 +274,14 @@
       "v78gkN34b1",
       "v78gkN34g*b",
       "v78gkN34g*c"
+     ]
+    },
+    {
+     "code": "GFM",
+     "what": "Smallest share that holds, to 130 s",
+     "tags": [
+      "v78gkS24g2DLc*",
+      "v78gkS15g2DLc*"
      ]
     }
    ]
@@ -442,19 +464,26 @@
     },
     {
      "code": "P2d",
-     "what": "Smallest size after 1 s"
-    },
-    {
-     "code": "P2d",
-     "what": "Smallest size after 0.05 s"
+     "what": "All zones, 1,500 Mvar after 0.05 s, to 130 s",
+     "tags": [
+      "c130P2Bd005K_1500c*",
+      "v68limP2Bd005KL_1500c"
+     ]
     },
     {
      "code": "P2s",
-     "what": "Smallest size, south only"
+     "what": "South only, 1,250 Mvar after 1 s, to 130 s",
+     "tags": [
+      "v68limP2sBd1K*_1250c"
+     ]
     },
     {
      "code": "P5",
-     "what": "1.083 p.u., own relays"
+     "what": "1.083 p.u., own relays",
+     "tags": [
+      "c130P5ArKa_1p08312c*",
+      "v68limP5ArKaL_1p08312c"
+     ]
     }
    ]
   }
