@@ -26,8 +26,9 @@ change from r 76.2: -623 / -551 MW.
 | Frequency, RMS error | | 0.03 / 0.08 Hz | 0.06 / 0.17 Hz | |
 | Voltage Madrid area, RMS error | | 5.6 / 13.0 kV | 5.0 / 12.6 kV | |
 
-The report model is closer in exchange and frequency; our best run is closer in the time of loss of step; voltage is about equal. After r 81.9 our
-voltage is about 30 kV too high. The Part II base cases (slow reactive control frozen, 4a forced) lose step 0.2 s later than our best run: that is the
+The report model is closer in exchange and frequency; our best run is closer in the time of loss of step; voltage is about equal. After r 82 our
+voltage at La Cereal is 17 kV too high on average (at most 20 kV; Part I curve definition). Labelled figure of all curves with their
+source: `fig_event_check.py`. The Part II base cases (slow reactive control frozen, 4a forced) lose step 0.2 s later than our best run: that is the
 delay visible in `report_variants.png`.
 
 The legend of Fig 4-91 swaps "Simulation" and "PMUs" (proof in SOURCES.md); the script corrects this.

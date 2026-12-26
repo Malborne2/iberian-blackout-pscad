@@ -23370,3 +23370,10 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - `python iberia_eq/rms/digitise_fig4_99_113.py --pdf "<Final Report pdf>"` -> `data/targets_fig4-99_113.csv` (15 pictures of the DynaFlow study).
 - New: `patch_perfect_shed.py` (C2; dry run on v68limB0K_0: 12 gains), `patch_auto_shunt.py --only` (P2r; dry run: only GRA, 150 Mvar). `--ramp` taken over from s36.
 - Specified and sent to the executor: C2, P2r, P3F (REPORT_COMPARISON.md).
+
+### 12. Calibration check of the best run against the report, with every source named (2026-12-27, agent: claude-paper)
+- `python iberia_eq/pscad/fig_event_check.py --curves <paper repo>/data/curves/curves_v68gw4S1Y6k3ec.npz --out <dir>`: Carmona (Fig 1-8, 4-99), frequency
+  (Figs 1-10, 4-89), exchange (Fig 4-91, legend corrected), La Cereal (Fig 4-90).
+- The frequency used in Part I (Fig 1-10) and the PMU curve of Fig 4-89 are the same measurement (0.02 Hz RMS); Carmona Fig 1-8 and Fig 4-99: 0.6 kV.
+- Confirmed: Carmona r 0-56 0.8 kV, r 58-75 1.3 kV (report simulation 1.0 / 3.3); exchange back through zero 80.29 (measured 80.30, report 80.22);
+  tie opens 81.50 (event list 81.41). Not matched: import peak 2.4 GW (3.8 measured), frequency up to 0.25 Hz high at r 81-82.
