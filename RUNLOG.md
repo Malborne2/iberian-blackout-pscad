@@ -24226,3 +24226,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `part2_runs.json` (STOP procedure): P2Bd005K sizes + 1250 and t_end 142 (straight to r 130); P2BL sizes + 2500. Nothing else changed. Campaign restarted 00:52 (one copy); both sizes wait for a solver place (2 ready). Checks are the campaign's usual ones at build.
 - measures_progress.json copied from 6dc851da (paper: 72 of 85).
 - Conditional (paper): if v78gkS15g2Dc reaches r 100 with no plant trip after Badajoz 4a, queue v78gkS15g2DL (r 100 -> 130). P1 on N34 on hold until the paper has checked v78gkN34g2Dc. No new run if free commit < 6 GB (18.8 GB at 00:53).
+
+### 111. Paper cases C2, P2r, P3F: files taken, three points open (2026-12-27, agent: claude-main)
+- From d63bf9b5: targets_fig4-91.csv (legend columns corrected), targets_fig4-99_113.csv, patch_perfect_shed.py, patch_auto_shunt.py (+ --only), measures_progress.json (88).
+- C2 spec `stagec_s36c2.txt` (C1B line, pat=patch_perfect_shed.py:--on=1). patch --dry: 12 stages found. make_stagec --dry: snap_gate refuses the unlisted patch script. Not queued.
+- P2r: patch_auto_shunt --only GRA on v68k refused (patch_core not in the r 55 case). Not queued.
+- P2r / P3F: measure chain and prediction needed. Asked the paper session.

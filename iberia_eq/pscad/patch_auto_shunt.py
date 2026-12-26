@@ -15,7 +15,7 @@ Needs patch_core.py first (the inductance TCL it hands to the branch); make_stag
 import argparse, re, sys
 import xml.etree.ElementTree as ET
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mvar", type=float, required=True)
-ap.add_argument("--v1", type=float, default=1.085); ap.add_argument("--v2", type=float, default=1.095); ap.add_argument("--south", action="store_true"); ap.add_argument("--ramp", default="", help="S36 sec 69: T0:T1 absolute times; the reactors come in linearly between them (code only; P10)")
+ap.add_argument("--v1", type=float, default=1.085); ap.add_argument("--v2", type=float, default=1.095); ap.add_argument("--south", action="store_true"); ap.add_argument("--only", default="", help="comma list of buses that carry all of --mvar (e.g. GRA: one reactor, Part II P2r)"); ap.add_argument("--ramp", default="", help="S36 sec 69: T0:T1 absolute times; the reactors come in linearly between them (code only; P10)")
 ap.add_argument("--pre", default="v68gw4b", help="B2 record: per-bus start = its own 40 ms max before r 76 + --margin kV (dormant before r 76 by construction); '' = fixed --v1 / --v2")
 ap.add_argument("--margin", type=float, default=2.0); ap.add_argument("--width", type=float, default=4.0)
 ap.add_argument("--delay", type=float, default=0.0); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
@@ -47,6 +47,10 @@ P = {bus(pv(u)["R"].get("value")): 400.0 ** 2 / float(pv(u)["X0"].get("value")) 
 P.pop("MA", None)
 SOUTH = {"WAN", "CAR", "SE", "GRA", "BAD", "CAC", "SCE", "PT_S"}
 if a.south: P = {b: v for b, v in P.items() if b in SOUTH}
+if a.only:
+    want = set(a.only.split(",")); miss = want - set(P)
+    if miss: sys.exit(f"--only: no load bus {sorted(miss)}")
+    P = {b: v for b, v in P.items() if b in want}
 ptot = sum(P.values()); n = 0; tot = 0.0
 VMAX = {}
 if a.pre:                                                         # per-bus thresholds from the record's own levels before r 76
@@ -66,7 +70,7 @@ for u in us:
     for k, v in (("AR", f"{r_:.2f}"), ("AV1", f"{v1:.5f}"), ("AV2", f"{v2:.5f}")) + ((("AT0", a.ramp.split(":")[0]), ("AT1", a.ramp.split(":")[1])) if a.ramp else ()):
         if k in q: q[k].set("value", v)
         else: ET.SubElement(pl, "param", name=k, value=v)
-if n < (6 if a.south else 15): sys.exit(f"only {n} load buses patched")
+if n < (len(P) if a.only else 6 if a.south else 15): sys.exit(f"only {n} load buses patched")
 print(f"automatic reactors on {n} load buses: {tot:.0f} Mvar, " + (f"per bus from {a.pre} + {a.margin:g} kV, width {a.width:g} kV" if a.pre else f"{a.v1:g} -> {a.v2:g} pu") + (" (south)" if a.south else ""))
 if a.dry: raise SystemExit(0)
 open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print("written", a.pscx)
