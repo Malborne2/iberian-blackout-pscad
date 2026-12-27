@@ -7,7 +7,13 @@ keys (new start load flow with the same unit powers for any network change):
   split=x,frl=y [ohm]    two French buses: each tie end x to CEW, y between them     res=f   scale of every plant's order (1.0385 = design 0.9 pu)
   p.<unit label>=pu      unit power at the start (pu of Sbase); p.scale=MW spread over the Iberian units (negative = less)
   ff=0/1  filter of tripped plants off / on (default on as built)      bq=<exp> load Q exponent (6)   ap=<exp> load P exponent (0.8)  kf=<%/Hz> load frequency dependence
+  sched=f                plant losses at the measured times (Fig 3-7b), f = scale; sdt=s shift; xl=MW extra loss built up over r 77.3-78.6
   dt.<plant or zone>=s   shift of that plant's recorded trips          relays=1  plant relays from the model voltage (thresholds of the build)
+  marec=1  Morocco tie opens when it did in the PSCAD record (reference run for swing_free_pred.py)
+  es=s  reactance scale of all Iberian corridors
+  kae=v  exciter gain of the ten equivalent units (2 as built)     xc=s  scale of the reactive droop (XCc) of the ten equivalent units
+  ma1=Hz,ma2=Hz  two Moroccan circuits as in the report, 50 ms delay (mat=1: at the reported times)
+  ma=Hz  threshold of the Moroccan under-frequency relay (49.4)      kiq=s  slow reactive control of the units (0 = frozen)      core=s  saturation scale
   h.ce=s  inertia scale of the French equivalent       ka.<label>=v exciter gain       noclock=1  no clock-driven steps after the start"""
 import argparse, copy, math, os, re, sys, warnings, xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor
@@ -98,6 +104,7 @@ def ybus(D, var, order):
     for _, l in net.line.iterrows():
         a, b = nm[l.from_bus], nm[l.to_bus]; z = (l.r_ohm_per_km + 1j * l.x_ohm_per_km) * l.length_km / l.parallel
         f = var.get("lx." + l["name"], 1.0)
+        if not ({a, b} & {"MA", "MA-B", "BAD-TS", "WAN-TS", "FR"}): f *= var.get("es", 1.0)      # all Iberian corridors
         if l["name"] == "CAT-FR": f = var.get("cat", D["X"]["L11"]) / z.imag
         if l["name"] == "FR-N":
             f = var.get("nfr", D["X"]["L17"]) / z.imag
@@ -137,7 +144,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
     ap, bq, kf = var.get("ap", 0.8), var.get("bq", 6.0), var.get("kf", 0.0) / 100
     fql = [1.0]
     def sload(v, vf): vf = np.clip(vf, .5, 1.5); r_ = v / vs; f_ = vf / vs; return ld.real * r_ ** 2 * f_ ** (ap - 2) + 1j * (ql / fql[0] * r_ ** 2 * f_ ** (bq - 2) + qz * r_ ** 2), hv * np.minimum(1, (v / 0.5) ** 2)
-    changed = any(k in ("cat", "nfr", "cew", "split", "frl", "res") or k[:2] in ("p.", "lx") for k in var) or "ff" in var; Q = a("Q").copy()
+    changed = any(k in ("cat", "nfr", "cew", "split", "frl", "res") or k[:2] in ("p.", "lx") or k == "es" for k in var) or "ff" in var; Q = a("Q").copy()
     if changed:
         gb = sorted(set(ub)); sl = ix["CEW"]; Vg = np.abs(V2)
         def spec(Vx): s1, s2 = sload(np.abs(Vx), np.abs(Vx)); return sum_at(ub, P * kb, n) + sum_at(rb, (pr + 1j * qr) * rS, n) - s1 - s2
@@ -158,6 +165,8 @@ def simulate(D, var, r1=81.4, dt=0.002):
     # --- machines
     Xd, Xd1, Xd2, Xq, Xq1, Xq2 = (a(k) for k in ("XmD", "XmD1", "XmD2", "XmQ", "XmQ1", "XmQ2")); Ra = .002; Td01, Td02, Tq01, Tq02 = 4.3, .032, a("MTq01"), .05
     H = a("H") * np.array([var.get("h.ce", 1.0) if l in ("RT_17", "RT_18") else 1.0 for l in lab]); KA, KF, TF, XC, Kd = a("KA"), a("KF"), a("TF"), a("XCc"), a("Kdrp")
+    XC = XC * np.where(np.array([l.startswith("RT_1") and l not in ("RT_1", "RT_17", "RT_18") or l == "BRKE3" for l in lab]), var.get("xc", 1.0), 1.0)
+    if "kae" in var: KA = np.where((KA == 2.0) & ~np.array([u["pump"] for u in U]), var["kae"], KA)
     for k, v in var.items():
         if k.startswith("ka."): KA[lab.index(k[3:])] = v
     TA, TB, TC = np.maximum(a("ExTA"), .004), a("ExTB"), a("ExTC"); TBm = np.maximum(TB, 1e-3); K, Tw, T1, T2, T3, T4 = (a(k) for k in ("PSSK", "PSSTw", "PSST1", "PSST2", "PSST3", "PSST4"))
@@ -166,7 +175,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
     for _ in range(50): VE = Ef / np.maximum(FEX(.2 * Ef / VE), .1)
     VFE = VE * (1 + SE(VE)) + .38 * Ef; VREF = np.abs(Vt + 1j * XC * It) + VFE / KA; Q0, V00 = Q.copy(), np.abs(Vt); wl = x["w"] - 1; z0 = np.zeros(len(U))
     x.update(VA=VFE.copy(), VE=VE, XF=VFE.copy(), LL=VFE / KA, PW=wl.copy(), P1=z0.copy(), P2=z0.copy(), DV=z0.copy(), DPG=a("DPG"), VF=np.abs(V), ID=pr / np.abs(V[rb]), VDF=np.abs(V[rb]), TH=np.angle(V) - (D["f"][0] - 50) * 2 * np.pi * .02, WF=np.full(n, (D["f"][0] - 50)))
-    PM = a("Tm") - a("DPG") + dP; Kg, Tg, GL = a("Kgov"), np.maximum(a("Tgov"), .01), a("GovLim"); Kiq = lambda r: a("Kiq") * (1 + a("Krt1") * np.clip(a("IRmp") * (r + 12 - a("Trt")), 0, 1))
+    PM = a("Tm") - a("DPG") + dP; Kg, Tg, GL = a("Kgov"), np.maximum(a("Tgov"), .01), a("GovLim"); Kiq = lambda r: var.get("kiq", 1.0) * a("Kiq") * (1 + a("Krt1") * np.clip(a("IRmp") * (r + 12 - a("Trt")), 0, 1))
     Uq, Ku = a("Uelq"), a("Kuel"); u0 = Ku * np.clip(Uq - Q0, 0, 10); DVR0 = a("DVR"); on = np.ones(len(U), bool); Wof = a("Wof") / WB; tov = np.zeros(len(U)); ymac = kb / (Ra + 1j * Xd2)
     Kpf = np.where(np.abs(pr) > 1e-3, qr / np.where(np.abs(pr) > 1e-3, pr, 1), 0.0); im = np.array([x_["Imax"] for x_ in R]); share = np.ones(len(R)); rfn = np.ones(len(R)); ffk = var.get("ff", 1.0)
     dly = np.zeros(len(R)); bl = np.array([z["bl"] for z in R])
@@ -175,8 +184,23 @@ def simulate(D, var, r1=81.4, dt=0.002):
             for i, z in enumerate(R):
                 if k[3:] in z["name"]: dly[i] = v
     rel = bool(var.get("relays")); vm = np.abs(V[rb]).copy(); tt = np.zeros((3, len(R))); lat = np.zeros((3, len(R)), bool); vth = np.array([[z[f"Vt{j}"] for z in R] for j in (1, 2, 3)]); tdl = np.array([[z[f"Tt{j}"] for z in R] for j in (1, 2, 3)])
-    shr = np.array([[z[f"Share{j}"] for z in R] for j in (1, 2, 3)]); ns = np.array([z["Nsub"] for z in R]); vth[:, ~alive] = 99
-    off3 = {}; mes = np.ones(n); hvm = 1.0; tr_ = np.zeros(len(FREL)); fl_ = np.zeros(len(FREL), bool); fb_ = np.array([ix[q[1]] for q in FREL]); fh_ = np.array([q[2] for q in FREL]); fd_ = np.array([q[3] for q in FREL]); fs_ = np.array([q[4] for q in FREL]); fe_ = np.array([q[0] == "ES" for q in FREL]); fp_ = np.array([q[0] == "PT" for q in FREL])
+    shr = np.array([[z[f"Share{j}"] for z in R] for j in (1, 2, 3)]); ns = np.array([z["Nsub"] for z in R]); vth[:, ~alive] = 99; sh0 = np.array([max(z["sh"][0], 1e-3) for z in R]); shr = np.where(np.isfinite(shr), shr, 0)
+    for i_ in range(len(R)):
+        cs_ = np.cumsum(shr[:, i_]); lat[:, i_] = cs_ <= 1 - sh0[i_] + 1e-3; lat[shr[:, i_] == 0, i_] = False
+    STEP = None
+    if var.get("sched"):                                          # plant losses at the measured times: [FR] Fig 3-7b cumulative imbalance (loss + net load increase) after the start
+        import csv
+        Rw = [w for w in csv.DictReader(open(os.path.join(H_, "..", "..", "data", "targets_fig3-7b.csv"), encoding="utf-8")) if w["cum_imbalance_MW"]]; tm_ = np.array([float(w["t_sim_s"]) for w in Rw]); lm_ = np.maximum.accumulate([float(w["cum_imbalance_MW"]) for w in Rw])
+        lm_ = (lm_ - np.interp(D["r0"], tm_, lm_)) * var["sched"]; ev = []
+        for i, z in enumerate(R):
+            q_ = z["sh"] / max(z["sh"][0], 1e-6)
+            for k_ in np.flatnonzero(np.diff(q_) < -.01): ev.append((g[k_], i, max(0.0, q_[k_ + 1]), (q_[k_] - q_[k_ + 1]) * pr[i] * rS[i] * SB))
+            if alive[i] and not (np.diff(q_) < -.01).any(): ev.append((99 + i, i, 0.0, pr[i] * rS[i] * SB))
+        lm_ = lm_ + var.get("xl", 0.0) * np.clip((tm_ - 77.3) / 1.3, 0, 1)      # extra loss [MW] that builds up over r 77.3-78.6
+        STEP, cum = [], 0.0
+        for _, i, q_, mw in sorted(ev):
+            t2 = np.interp(cum + mw / 2, lm_, tm_, right=999.0); cum += mw; STEP.append((float(t2) + var.get("sdt", 0.0), i, q_))
+    off3 = {}; mes = np.ones(n); hvm = 1.0; tr_ = np.zeros(len(FREL)); fl_ = np.zeros(len(FREL), bool); fb_ = np.array([ix[q[1]] for q in FREL]); fh_ = np.array([q[2] for q in FREL]); fd_ = np.array([q[3] for q in FREL]); fh_[-1] = var.get("ma", 49.4); fs_ = np.array([q[4] for q in FREL]); fe_ = np.array([q[0] == "ES" for q in FREL]); fp_ = np.array([q[0] == "PT" for q in FREL])
     pmp = {("P0"): [i for i, u in enumerate(U) if u["bus"] == "PS-CYL"], "P1": [i for i, u in enumerate(U) if u["bus"] == "PS-ARA"]}; pt_ = [i for i, u in enumerate(U) if u["bus"] == "PS-PT"]; pmp.update({f"P{j + 2}": [i] for j, i in enumerate(pt_)})
     t_ = D["r0"]; ma = False; Yl = Y.copy(); y0 = np.zeros(n, complex)
     BR = [np.array(q) for q in zip(*T["_br"])]; bon = np.ones(len(BR[0]), bool); shx = np.zeros(n)
@@ -185,10 +209,10 @@ def simulate(D, var, r1=81.4, dt=0.002):
     def yfreq(f):
         i, j, r_, x_, b_ = BR; i, j = i.astype(int), j.astype(int); fx = np.where(np.isin(i, ce_) | np.isin(j, ce_), 1.0, f); y = bon / (r_ + 1j * x_ * fx); sh = 1j * b_ * fx * bon; Yf = np.zeros((n, n), complex)
         np.add.at(Yf, (i, i), y + sh); np.add.at(Yf, (j, j), y + sh); np.add.at(Yf, (i, j), -y); np.add.at(Yf, (j, i), -y); return Yf + np.diag(1j * shx * (f - 1))
-    fnow = 1.0
+    fnow = 1.0; mt_, mo_, mc_ = [0.0, 0.0], [1e9, 1e9], [False, False]; bon = bon.astype(float); bma0 = [BR[4][q_] for q_ in range(len(BR[0])) if {int(BR[0][q_]), int(BR[1][q_])} == {ix["MA-B"], ix["WAN"]}][0]
     def inv():
         Yx = (yfreq(fnow) if fnt else Yl) + np.diag(y0); np.add.at(Yx, (ub[on], ub[on]), ymac[on]); return np.linalg.inv(Yx)
-    s1, s2 = sload(np.abs(V), np.abs(V)); y0 = np.conj(s1 + s2) / np.abs(V) ** 2; Z = inv(); out = []; uo = []; ro = []; log = []; nst = int(round((r1 - D["r0"]) / dt)); IFl = Ef.copy()
+    s1, s2 = sload(np.abs(V), np.abs(V)); y0 = np.conj(s1 + s2) / np.abs(V) ** 2; Z = inv(); out = []; uo = []; ro = []; log = []; shp = share.copy(); nst = int(round((r1 - D["r0"]) / dt)); IFl = Ef.copy()
     CS = np.array([D["core"].get(b, 0.0) for b in order]) / SB * var.get("core", 1.0); ncore = CS.any()
     def net_solve(x, V):
         if ncore:
@@ -229,12 +253,17 @@ def simulate(D, var, r1=81.4, dt=0.002):
         me = 1 - (fs_ * fl_ * fe_).sum(); mp_ = 1 - (fs_ * fl_ * fp_).sum() + (0.183 if r >= 81.0 else 0.0)
         mes = np.array([me * D["PVM"][j] / D["PVM"][0], me * D["PVC"][j] / D["PVC"][0], mp_, 1.0])[cty]; hvm = D["MHV"][j]; ch = False
         for i, z in enumerate(R): rfn[i] = 1.0 if var.get("noclock") else z["rf"][j]
-        if rel:
+        if STEP is not None:
+            for t2, i, q_ in STEP:
+                if r >= t2 and share[i] > q_: share[i] = q_
+        elif rel:
             vr = np.abs(V[rb]); 
             for q in range(3): 
                 up = x["VDF"] > vth[q]; tt[q] = np.where(up, tt[q] + dt, 0); lat[q] |= tt[q] >= tdl[q]
             for i, z in enumerate(R):
-                if alive[i]: share[i] = 0.0 if (lat[0, i] and ns[i] <= 1) else 1 - (lat[:, i] * shr[:, i]).sum()
+                if alive[i]:
+                    tf_ = z["Tforce"] - 12 if isinstance(z["Tforce"], float) else 1e9; sh_ = max(0.0, 1 - (lat[:, i] * shr[:, i]).sum()) / sh0[i]
+                    share[i] = 0.0 if r >= tf_ + dly[i] and tf_ > 0 else min(1.0, sh_) if sh_ > 1e-3 else 0.0
         else:
             for i, z in enumerate(R):
                 if alive[i]: jj = int(np.clip(k - round(dly[i] / dt), 0, len(g) - 1)); share[i] = max(0.0, z["sh"][jj] / max(z["sh"][0], 1e-6))
@@ -247,10 +276,25 @@ def simulate(D, var, r1=81.4, dt=0.002):
         for q_ in np.flatnonzero(new):
             log.append((round(r, 3), FREL[q_][0], FREL[q_][2]))
             for i in pmp.get(FREL[q_][0], []): on[i] = False; ch = True
-        if not ma and fl_[-1]:
-            ma = True; ch = True; e_ = {ix["MA-B"], ix["MA"]}; bon &= np.array([{int(i), int(j)} != e_ for i, j in zip(BR[0], BR[1])])
+        if "ma1" in var:                                          # two circuits, [FR] p.180-181: Moroccan end opens (16a, 16b), the Spanish end follows by transfer trip (161 / 91 ms) and takes the cable with it
+            fm_ = 50 + x["WF"][ix["MA"]]
+            for q_, (h_, dl_) in enumerate(((var["ma1"], .161), (var["ma2"], .091))):
+                if var.get("mat"): hit = r >= (80.229, 80.473)[q_]
+                else: mt_[q_] = mt_[q_] + dt if fm_ < h_ else mt_[q_]; hit = mt_[q_] >= .05
+                if hit and mo_[q_] > 1e8: mo_[q_] = r; ch = True; log.append((round(r, 3), "MA", h_))
+                if r >= mo_[q_] + dl_ and not mc_[q_]: mc_[q_] = True; ch = True
+            if ch:
+                k1 = sum(m_ < 1e8 for m_ in mo_); kc = sum(mc_); e_ = {ix["MA-B"], ix["MA"]}; e2 = {ix["MA-B"], ix["WAN"]}
+                for q_ in range(len(BR[0])):
+                    p_ = {int(BR[0][q_]), int(BR[1][q_])}
+                    if p_ == e_: bon[q_] = max(1 - k1 / 2, 0)
+                    if p_ == e2: BR[4][q_] = bma0 * (1 - kc / 2)
+        elif not ma and (r >= D["tma"] if var.get("marec") else fl_[-1]):
+            ma = True; ch = True; e_ = {ix["MA-B"], ix["MA"]}; bon *= np.array([{int(i), int(j)} != e_ for i, j in zip(BR[0], BR[1])])
         if fnt and abs(fi / 50 - fnow) > 2e-4: fnow = fi / 50; ch = True; fql[0] = fnow
         if ch: Z = inv(); V, *m1 = net_solve(x, V)
+        for i in np.flatnonzero(np.abs(share - shp) > .01): log.append((round(r, 3), R[i]["name"], round(float(share[i]), 2)))
+        shp = share.copy()
         if k % 5 == 0:
             av = np.abs(V) * 400; out.append([r, exch(V), fi] + [av[ix[b]] for b in ("WAN", "MAD", "CAT", "N", "FR", "SE", "SCE", "BAD", "CAC")] + [float((pr * share * rfn * rS)[alive].sum() * SB)] + [float(x["w"][lab.index("RT_11")] * 50), float(x["w"][lab.index("BRKE3")] * 50)])
         d1 = deriv(x, V, *m1, r)
@@ -280,4 +324,5 @@ if __name__ == "__main__":
         for nm, q in (ex.map(_job, [(n_, v_, A.to) for n_, v_ in J]) if ex else map(_job, [(n_, v_, A.to) for n_, v_ in J])):
             if "o" in q and len(q["o"]) > 200: o = q["o"]; print(line(nm, marks(o[:, 0], o[:, 1], {b: o[:, COL.index(b)] for b in ("WAN", "MAD", "CAT", "N", "FR")}), o[:, 2], o[:, 0]), q.get("err", ""), flush=True)
             else: print(nm, q.get("err"), flush=True)
+            if "log" in q: print("      Morocco tie opens", [x[0] for x in q["log"] if x[1] == "MA"], "| pumps", [x[0] for x in q["log"] if x[1] in ("P0", "P1")], "| shedding", [(x[0], x[2]) for x in q["log"] if x[1] == "ES"][:3], flush=True)
             if A.out and "o" in q: os.makedirs(A.out, exist_ok=True); np.save(os.path.join(A.out, f"{A.run}_{nm}.npy"), q["o"])

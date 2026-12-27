@@ -940,3 +940,6 @@ these plants.
 - No source found shows any of the eight in operation by 27 Dec 2026. Permits of the other five not read.
 - MITECO, third modification of the grid plan (press document, 2026; BOE-A-2026-16735): four e-STATCOMs of 150 Mvar each (Carmona, Mudarra, Manzanares,
   Valdecaballeros; 600 Mvar in total), 8 magnetically controlled reactors (MCSR) of 250 Mvar each (2,000 Mvar), 20 new reactors and 4 renewed ones (100-150 Mvar).
+- Morocco tie, opening in two steps ([FR] p.180-181, sec 3.2.2.2-3.2.2.3): Beni Harchane end 12:33:20.229, Spanish end 161 ms later; Melloussa end 12:33:20.473, Spanish end 91 ms later; both by Moroccan under-frequency protection.
+  Frequency 49.314 Hz at the second opening ([CA] p.56). Thresholds 49.5 / 49.35 Hz with 50 ms used in `swing_free.py` are [inf] from these times.
+- Reactive flow Spain to Morocco at Puerto de la Cruz, 12:30: -249 and -115 Mvar, i.e. 364 Mvar into Spain, cable charging included ([FR] Fig 2-94, p.100, read from the labels).

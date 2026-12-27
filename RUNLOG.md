@@ -23776,3 +23776,33 @@ Owner: use the records and this log first, no repeats, no long chains yet.
   frequency earlier. Those screens predate the core model (S34 sec 195), so the plateau result needs one check before reuse; they are not a new lever for the dip.
 - Part II: none of the 111 cases has a timed loss (`part2_timed.py`).
 Signed: claude-paper.
+
+### 49. France separation and southern dip: new free-running model, offline search (2026-12-27, agent: claude-paper)
+**Question (owner):** use a fast model to bring the France swing closer to the report while the dip stays the same or gets smaller; everything offline before a long chain.
+- **New model `iberia_eq/pscad/swing_free.py`** (about 10-20 s per run). Only the start state (r 76.2) and the clock-driven inputs come from a PSCAD record. Tie flow, 7-state machines, AC1C, PSS, Q-hold, constant-power
+  RES, load law, core saturation, frequency-dependent network and all frequency relays are computed. Checks: `swing_free_check.py <run>`, `load_law_check.py <run>`. It replaces `fullnet_swing.py` for tie and loss questions (that model replays RES P / Q).
+- **Check on six records (v68gw4S1Y6k3ec, v71F1c, F6c, F9c, F10c, v71kgCc), trips as recorded:** import within 17 MW, its time within +0.03..+0.15 s, zero crossing within +0.00..+0.17 s, f within about 0.25 Hz to r 81. The minimum at WAN is 5-28 kV too high.
+  L_CEW 34.9 -> 24 ohm on the best run gives +1,048 MW (PSCAD: +1,064).
+- **Dip estimate `swing_free_pred.py`** = PSCAD record + (variant - reference run). Predicting v71F6 / F10 / F1 from the best run gives 423 / 393 / 397 kV against 418 / 410 / 399 (error +5 / -17 / -2). Between other pairs the error reaches 52 kV: use it from the best run only.
+- **Plant trips are not predicted** (`relays=1` fails: Badajoz 4a's timer starts before the record). The search uses the loss schedule as input; relays must be refitted after a design is chosen.
+
+| Change (on the best run unless noted) | Import / time / zero (model) | Carmona minimum, estimate |
+|---|---|---|
+| Best run, PSCAD | 3,426 / 79.75 / 80.37 | 434 (record, r 79.8-81.2) |
+| Path 31.9 ohm only | 4,473 / 80.13 / 80.70 | 403 |
+| + orders 0.9, N unit, filters off, area plants 0.35 s earlier, two-step Morocco opening at the reported times (C0) | 4,507 / 79.79 / 80.37 | 396 |
+| Path 31.9, orders, N unit, losses on the measured schedule (Fig 3-7b), Morocco at the reported times (s24t) | 4,509 / 80.48 / 81.16 | 417 |
+| the same with path 29.9 ohm and Iberian corridors x 1.2 (s24e) | 4,750 / 80.48 / 81.21 | 424 |
+| measured schedule + 1,500 MW extra loss over r 77.3-78.6, corridors x 1.15 (y15t) | 4,582 / 79.38 / 80.28 | 396 |
+| Measured | 4,600-4,800 / 79.6 / 80.26-80.30 | 441 |
+
+- **Result: no variant meets both targets.** Size, time and frequency of the swing can be matched. The dip then falls to about 395-425 kV, deeper than the best run (434) and the report (441).
+- **What moves the dip:** loss schedule (the model loses about 9.5 GW by r 80.0, the report 4.9; measured schedule +16..+20 kV); time of the Morocco opening (+9..+16 kV at the reported times); orders 0.9 (+14 kV at WAN in the model, with the N unit
+  corrected); Iberian corridors x 1.2-1.4 (+7..+20 kV, but also +5..+12 kV before the dip). **Worse:** filters off after a trip (-4..-8 kV), stiffer Spanish corridors (-9..-19 kV), exciter gain of the ten equivalents 2 -> 10 / 25 (-7 / -16 kV).
+  **No or little effect (0-4 kV):** split French hub, sourced Basque tie length, Q-hold frozen, load exponents, frequency dependence of loads.
+- **Open cause:** with the measured losses the model imports 400-900 MW less than measured from r 78 (start flow equal: 1,107 / 1,115 MW). S36 sec 36 found the same gap (0.5 GW). It must be explained before a chain; adding it as extra loss brings the late burst and the dip back.
+- **Morocco tie in the model:** one opening at 49.4 Hz [inf]. Report: two circuits, Moroccan ends at 20.229 and 20.473, Spanish ends 161 / 91 ms later. Mvar at Puerto de la Cruz: model about -190 (r 0-1, after the cable charging), Fig 2-94 -364 at 12:30.
+- **The report's own simulation dips too deep as well:** La Cereal 406 kV, PMU 420 kV (Fig 4-90, r 80.4-80.5, digitised).
+- Commands: `swing_free.py v68gw4S1Y6k3ec --out <dir> --var "ref:marec=1" "s24t:cew=24,res=1.0385,p.RT_11=0.9,ma1=49.5,ma2=49.35,sched=1,mat=1" "s24e:cew=22,res=1.0385,p.RT_11=0.9,ma1=49.5,ma2=49.35,sched=1,mat=1,es=1.2"
+  "y15t:cew=23,res=1.0385,p.RT_11=0.9,ma1=49.5,ma2=49.35,ff=0,sched=1,xl=1500,es=1.15,mat=1" "C0:cew=24,res=1.0385,p.RT_11=0.9,dt.A=-0.35,ma1=49.5,ma2=49.35,mat=1,ff=0"`; figure `swing_free_fig.py`, `figs/france/france_dip_offline.png`.
+Signed: claude-paper.
