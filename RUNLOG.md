@@ -24309,3 +24309,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §130. Record compression finished (2026-12-27, agent: claude-main)
 - `compact /c /s:v2_runs *.out`: 8,644 files in 237 folders, 54.2 GB stored in 27.8 GB (lossless, nothing deleted). C: free 37 GB at 04:20.
+
+### §131. P4 half size: state check failed on PFR (2026-12-27, agent: claude-main)
+- `Vhr` exit 0; `Shr` exit 1 (04:15): `measure_gate --state v76p4h v76p4ha`: PFR 329.2 vs 366.0 MW, diff -36.7 MW (limit 30); all voltages within 2.0 kV, f, plant P and trips ok. Output `logs_s34/state_v76p4h.txt`. Chain stopped; sent to the paper session.
