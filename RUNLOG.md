@@ -23546,3 +23546,21 @@ Checked from the raw records (`results_table.py`, `settled_check.py`); figure co
   module channel agrees within 1e-5 up to t 11.49; bus voltages within 1e-6 up to t 11.596. The new block (defaults) runs in every step, so it does not change the model.
 - From t 11.596 all channels differ slightly, 0.1 s after the Q-hold release (11.5 s). The parameter behind it is not identified; the reference was run before the case was rebuilt.
 - Means at t 11-12: GRA_TS +0.46, WAN_TS +0.23, others at most 0.09 kV, PFR 0.2 MW. Accepted; no second cold stage (saves about 1 h). The start of both runs is compared with v78pkS24b1 at r 0-1.
+
+### 34. Batch of 2026-12-27, 11:30: P1 outside the south, GFM 15 % unforced, late Granada reactor, France trial (2026-12-27, agent: claude-paper)
+Checked from the raw records (`results_table.py`, `settled_check.py`); v78pkN34g2D differs from v78pkS24g2D only in the controls of the six plants concerned.
+| Run | Outcome | Plants lost | Margin |
+|---|---|---|---|
+| v78pkN34g2Dc, P1 on 34 % outside the south | collapsed, separation r 88.64 (control 81.88; GFM 97.97) | 9 from 4a on | - |
+| v78gkS15UDc, GFM 15 %, nothing forced | prevented, r 100 | 0 | +1.0 kV |
+| v68limP2rL_1c, 150 Mvar at Granada from r 60-61, nothing forced | prevented, r 100 | Granada only (r 57.25) | +1.0 kV |
+- The late reactor was predicted to fail; it does not. Badajoz 4a is not forced here: its own relay does not act.
+- France trial v71 (tie 31.9 instead of 42.8 ohm), `france_trial.py`, exchange = PFR + HVDC, against Fig 4-93:
+  | | Measured | Best run | v71 |
+  |---|---|---|---|
+  | Highest import (MW) | 3,771 at r 79.57 | 2,436 at r 79.76 | 3,519 at r 80.44 |
+  | First zero crossing r | 80.25 | 80.29 | 80.95 |
+  | Lowest Carmona voltage r 79.5-82 (kV) | - | 433 | 404 |
+  | Error of the exchange, r 76.2-80 / 80-81.4 (MW, RMS) | - | 679 / 2,154 | 449 / 4,669 |
+  | Error of the frequency, r 76.2-80 / 80-81.4 (mHz, RMS) | - | 64 / 174 | 100 / 606 |
+  Cuenca trips at r 77.85 (report 78.95) because VAL starts 1.0 kV higher; thresholds were not retuned. Decision: v71 is not a better base; the best run stays. No further v71 runs.
