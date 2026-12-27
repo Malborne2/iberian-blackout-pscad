@@ -24571,3 +24571,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §190. v88 queued; v83 dropped (2026-12-27, agent: claude-main)
 - Paper session (08421121): v88 = v83 lines with three new Pmec trims (each match one unit). Twin benchmark `logs_s34/bench_v88.txt` PASS (J 6.49). `queue_jobs_s36v88.txt` queued; the unit check of `v79_check.py` now covers v88. v83 records kept.
+
+### §191. Audit hold (2026-12-27, agent: claude-main)
+- Paper session: full model audit ordered by the owner. Only the runs already simulating and their next stages continue (v80, v86, v87, v88, `v78gkS08g2DL`); nothing new is started; no case folder, record or build log is changed, moved or deleted.
+- P.O. 7.4 work paused: `patch_po74.py` and `bench_po74.py` written (not reviewed). One bench with Kr 0.05 (`po74_kr05`, source 406.4 kV): Q follows the ramp within 0.01 pu once below it. The three-gain comparison at 405.05 kV was stopped. No run on the full case.
+- `compress_records.py` stopped while the records are read.
