@@ -24,7 +24,7 @@ print(f"  PFR (France exchange) {pfr0:8.1f} -> {pfr:8.1f} MW   diff {pfr - pfr0:
 print(f"  frequency             {f0:8.3f} -> {f:8.3f} Hz   diff {f - f0:+.3f}")
 print(f"  Carmona               {car0:8.2f} -> {car:8.2f} kV   diff {car - car0:+.2f} (limit 2)")
 bad = not 280 <= pfr <= 520 or abs(car - car0) > 2   # paper 2026-12-27 (second message): v71b, not v71kb1; band about the measured 500 MW
-if re.match(r"v8[367]b", A.run):                                # paper 2026-12-27 (31dee838): no Iberian unit below 0 or above 1.2 pu mechanical power
+if re.match(r"v8[3678]b", A.run):                                # paper 2026-12-27 (31dee838): no Iberian unit below 0 or above 1.2 pu mechanical power
     import trim_calc
     W = r"C:\PSCAD_work\claude-main"; run = A.run + "1" if os.path.isdir(os.path.join(R, A.run + "1")) else A.run
     subprocess.run([sys.executable, os.path.join(HERE, "trim_calc.py"), run, os.path.join(W, A.run[:-1]), "v80b1", os.path.join(W, "v80")])

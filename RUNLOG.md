@@ -24568,3 +24568,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - v83b1: France 571.3 MW (fail), Carmona 411.00 kV, no unit out of range -> K83-C83 skipped.
 - v86 / v87 = v82 / v81 lines with new Pmec trims; twin benchmarks `logs_s34/bench_v86.txt`, `bench_v87.txt` PASS; queued.
 - `v78poS24g2DLcr` scored above; v86a and v87a started 21:25.
+
+### §190. v88 queued; v83 dropped (2026-12-27, agent: claude-main)
+- Paper session (08421121): v88 = v83 lines with three new Pmec trims (each match one unit). Twin benchmark `logs_s34/bench_v88.txt` PASS (J 6.49). `queue_jobs_s36v88.txt` queued; the unit check of `v79_check.py` now covers v88. v83 records kept.
