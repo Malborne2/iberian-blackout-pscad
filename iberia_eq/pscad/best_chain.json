@@ -4391,12 +4391,8 @@
     "state_window": [
      -6.0,
      0.0
-    ], "state_limits": {"V": 2.0}, "deviation": "S36 sec 128 (paper 2026-12-27): v76p4h only, recorded as a deviation, not a pass: machine_check limits 40 MW for the two 50,000 MVA equivalents (measured +34.8) and 30 MW for other existing units (+19.8, -15.4), bus V 2.0 kV at r -6..0; new condenser limits unchanged; result decided by < 2 kV -> not settled",
-    "_state_window": "S36 sec 78 (paper 2026-12-26): set before the result; eight condensers add 12 GWs of inertia, same phase-shift reason as v79h",
-    "state_limits": {
-     "V": 2.0
-    },
-    "deviation": "S36 sec 97 (paper 2026-12-26): P4 only: existing units 30 MW (machine_check t 6-12: France eq +17.4, P0 330 +23.6 MW) and bus V 2.0 kV at r -6..0 (GRA -1.43, SE +1.17); recorded as a deviation, not a pass; result decided by < 2 kV -> not settled"
+    ], "state_limits": {"V": 2.0, "PFR": 45.0}, "deviation": "S36 sec 128 (paper 2026-12-27): v76p4h only, recorded as a deviation, not a pass: machine_check limits 40 MW for the two 50,000 MVA equivalents (measured +34.8) and 30 MW for other existing units (+19.8, -15.4), bus V 2.0 kV at r -6..0; new condenser limits unchanged; result decided by < 2 kV -> not settled. S36 sec 132 (paper): PFR 45 MW (measured -36.7, the same offset seen at the tie; default stays 30); also PFR means over r 2-5 and r 50-55 against v76kb1 within 45 MW",
+    "_state_window": "S36 sec 78 (paper 2026-12-26): set before the result; eight condensers add 12 GWs of inertia, same phase-shift reason as v79h"
    }
   },
   "v68limP2r": {

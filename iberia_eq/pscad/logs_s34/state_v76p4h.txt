@@ -1,4 +1,4 @@
-measure_gate state v76p4h: v76p4ha against control v76a , r -6..0 (DEVIATION limits {'V': 2.0})
+measure_gate state v76p4h: v76p4ha against control v76a , r -6..0 (DEVIATION limits {'V': 2.0, 'PFR': 45.0})
 ok   V_ARA              410.489   410.032  diff  +0.4566 kV (limit 2.0)
 ok   V_BAD              411.841   411.737  diff  +0.1033 kV (limit 2.0)
 ok   V_BAD_TS           411.065   410.691  diff  +0.3740 kV (limit 2.0)
@@ -27,7 +27,7 @@ ok   V_VAL              412.432   411.931  diff  +0.5004 kV (limit 2.0)
 ok   V_WAN              411.962   412.168  diff  -0.2056 kV (limit 2.0)
 ok   V_WAN_TS           412.190   411.979  diff  +0.2114 kV (limit 2.0)
 ok   f Madrid            49.986    49.987  diff  -0.0015 Hz (limit 0.005)
-FAIL PFR                329.237   365.975  diff -36.7373 MW (limit 30.0)
+ok   PFR                329.237   365.975  diff -36.7373 MW (limit 45.0)
 ok   plant P, 21 and 21 plants, largest difference 0.0018 pu (limit 0.01)
 ok   trips before the event: none
-STATE FAIL
+STATE PASS with deviation limits

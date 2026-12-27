@@ -24312,3 +24312,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §131. P4 half size: state check failed on PFR (2026-12-27, agent: claude-main)
 - `Vhr` exit 0; `Shr` exit 1 (04:15): `measure_gate --state v76p4h v76p4ha`: PFR 329.2 vs 366.0 MW, diff -36.7 MW (limit 30); all voltages within 2.0 kV, f, plant P and trips ok. Output `logs_s34/state_v76p4h.txt`. Chain stopped; sent to the paper session.
+
+### §132. P4 half size: PFR limit 45 MW, duplicate keys removed (2026-12-27, agent: claude-main)
+- Paper session: continue; PFR limit 45 MW for v76p4h only, part of the same deviation (default 30 MW). Extra condition: PFR means against v76kb1 over r 2-5 and r 50-55 within 45 MW, else stop and tell. Other conditions stay.
+- Correction to §128: the v76p4h block already carried the copied `state_limits` / `deviation` of v76p4n, and as the later keys they won over my entry. Removed; `state_limits` of v76p4h is now V 2.0, PFR 45 (v76p4n unchanged). `measure_gate --state v76p4h v76p4ha` re-run: see `logs_s34/state_v76p4h.txt`.
+- New `p4h_pfr_check.py` (the two windows; a window not yet reached is reported open).
