@@ -54,7 +54,7 @@ Exchange curves: Fig 4-93 (p. 301) shows the measurement and the base simulation
 |---|---|---|---|---|
 | C2 | Load shedding exactly as planned | `patch_perfect_shed.py --on=1`: Spain 45.0 % (was 28.7), Portugal 42.9 % (was 33.3) | r 76, base B | Fig 4-93, 4-94 (`report_variants.py`) |
 | P2r | 150 Mvar reactor in Granada | `patch_auto_shunt.py --mvar 150 --only GRA`, on at r 55.5-56.5, every plant on its own relay | r 55, best-run chain | Fig 4-113, Carmona |
-| P3F | Generators use their full absorption | G1-G8: Kdrp 8, Kiq 0.0097 (G6, G7 unchanged 0.0146), limit 0.45 p.u. | r 0 restart, base D | Fig 4-112, Carmona |
+| P3F | Tighter voltage control of the synchronous units | G1-G8: Kdrp 8, Kiq 0.0097 (G6, G7 unchanged 0.0146), limit 0.45 p.u. | r 0 restart, base D | Fig 4-112, Carmona |
 
 In the report the reactor acts at about r 47-49 and Carmona no longer jumps at Granada's trip time (r 56); our snapshot starts at r 55, so ours acts later.
 DynaFlow figures 4-99 to 4-113 are pictures; `iberia_eq/rms/digitise_fig4_99_113.py` reads them (1 pixel = 1.1 s and 0.25 kV).

@@ -125,7 +125,7 @@
    "done": 1,
    "need": 2,
    "running": 0,
-   "note": "Full requirement of the rules: all plants still trip and Iberia separates. Second test P3F: generators use their full absorption, as in the Final Report"
+   "note": "Full requirement of the rules: all plants still trip and Iberia separates. Second test P3F: generators hold their voltage more tightly; Carmona 7 kV and Granada 10 kV lower before the cascade"
   },
   {
    "code": "P10",

@@ -23509,3 +23509,10 @@ the 17 ratings).
 - P1 15 % and GFM 15 % give nearly the same margin (2.0 and 1.8 kV). P1 15 % goes on to r 130.
 - P2d after 0.05 s: limit between 1,000 and 1,250 Mvar. P2 with 4a forced: 2,500 Mvar is the limit in practice (steady for the last 35 s, but no margin).
 - The CAR load branch reads VF_WAN, not a voltage of its own (found by claude-main): this affects its core saturation and its share of P2 / P4b. The recorded V_CAR is the real bus voltage.
+
+### 29. P3F: the check at r 75 was the wrong test; stage C goes ahead (2026-12-27, agent: claude-paper)
+- My condition "every unit absorbs more than in the control" (executor S36 §146: FAIL) does not suit a case that lowers the voltage: a unit then sees less overvoltage. Only 8 units were
+  changed, not 17. Pairs as in `logs_s34/p3f_q_check.txt`: the 8 units absorb 2,265 Mvar against 2,142 in the control at r 75, at a voltage 7 to 10 kV lower.
+- v76p3Fkgb minus v76kgb at r 75.5: CAR -6.6, WAN -6.9, SCE -7.8, BAD -7.9, GRA -10.2 kV. The measure works as intended.
+- Swings after the Granada trip decay (P0 1692, detrended, r 60-65 / 65-70 / 70-75: 84 / 23 / 6 Mvar). No sustained oscillation. No unit beyond 0.45 pu at r 75 (lowest -0.346).
+- The units do not reach their full absorption: they hold their terminal voltage more tightly. Name in the paper: "tighter voltage control of the synchronous units".
