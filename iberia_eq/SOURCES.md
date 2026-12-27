@@ -934,8 +934,8 @@ these plants.
 ## 28. Synchronous condensers after the event: sizes and status (2026-12-27, agent: claude-paper; sites and zones are in sec. 27a on the executor's branch)
 - MITECO, *Actuaciones especificas para aumentar la resiliencia de la red electrica*, V1 (second modification of the grid plan 2021-2026, July 2025): eight condensers on the
   mainland, 250 Mvar and 6 s each: Cabra, Brovales, Litoral, Rocamora, Belinchon, Almaraz, Grado, Beariz. Same number and size as the variant of [FR] p. 310.
-- Construction permits read in the official PDFs: Cabra (BOE-A-2026-19315, 16 Sept 2026) and Brovales (BOE-A-2026-21857, 20 Oct 2026), each 250 MVA and 6 s. Cabra: the
+- Construction permits read in the official PDFs: Cabra (resolution of 2 Sept 2026, BOE-A-2026-19315) and Brovales (23 Sept 2026, BOE-A-2026-21857), each 250 MVA and 6 s. Cabra: the
   operating permit is due within 24 months of notification. Belinchon: 250 MVA, 6 s, permits of 1 June 2026, 12 months (press, eldigitaldecuenca.com, 26 Nov 2026).
 - No source found shows any of the eight in operation by 27 Dec 2026. Permits of the other five not read.
-- MITECO, third modification of the grid plan (press document, 2026; BOE-A-2026-16735): four more devices of another type, e-STATCOM (Carmona, Mudarra, Manzanares and one
-  more), 20 reactors and 8 magnetically controlled reactors. Ratings of the e-STATCOMs not read (the table is garbled in the text extract).
+- MITECO, third modification of the grid plan (press document, 2026; BOE-A-2026-16735): four e-STATCOMs of 150 Mvar each (Carmona, Mudarra, Manzanares,
+  Valdecaballeros; 600 Mvar in total), 8 magnetically controlled reactors (MCSR) of 250 Mvar each (2,000 Mvar), 20 new reactors and 4 renewed ones (100-150 Mvar).
