@@ -1,0 +1,2 @@
+# S36 sec 182: continuation of the second grid code run to r 130
+L78po | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78poS24g2D --from cr --snapbase v78poS24g2D --name v78poS24g2DL --cpu {cpu} --dur-c 142
