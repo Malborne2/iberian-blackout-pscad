@@ -24365,3 +24365,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Dry run on a copy of v76k with patch_core (`bench_p4e`): SCE 300 Mvar VF_SCE 417.99 -> 425.99 kV; CYL 150 Mvar VF_CYL 406.28 -> 414.28 kV; CAR refused: its load branch reads **VF_WAN**, there is no VF_CAR (the Carmona load was split off WAN and kept the signal).
 - v76kb1 r 0.5-1: CAR 407.41, WAN 410.92 kV (CAR-WAN -3.5; the same at r 50-55); v68limD0K_0c: -3.9 (r 76) to -4.5 kV (r 79). Asked the paper session which to use; chain not built yet.
 - Restart point: v76a.snp (r 0), as for P10 (the order said "r 1 restart").
+
+### §142. P4b planned layout: chain ready (2026-12-27, agent: claude-main)
+- Paper session: option A. **Carmona's device reads the WAN voltage signal (VF_WAN)** and starts at WAN's own voltage (410.92 kV), full at +8 kV. Report CAR - WAN with the STATCOM on (control -3.5 kV; tell the paper session if it moves more than 2 kV while the output is below its limit).
+- Dry run: SCE 300 Mvar 417.99 -> 425.99 kV, CYL 150 Mvar 406.28 -> 414.28, CAR 150 Mvar (VF_WAN) 410.92 -> 418.92. On a copy with patch_core, only SQ / SV1 / SV2 differ (46 other branches get SQ = 0).
+- Chain `v76p4ek` (B1 from v76a.snp, r 0) -> D: `v76p4ekg` / `v76p4ekgD`; unforced: `v76p4ekU` / `v76p4ekUD` (D0K line without rforce, Granada tforce 1e9; no trip-gate patch, as the v76 control has none). `stagec_s36p4e.txt`, `queue_jobs_s36p4e.txt`; chains v76p4e, v76p4ekU (STATE PASS); predictions committed: D collapsed, U unsettled.
+- Not queued yet: goes in behind v78pcS24 and v78poS24. Limits: absorption only, no injection, no active power from the storage part (rating not found).

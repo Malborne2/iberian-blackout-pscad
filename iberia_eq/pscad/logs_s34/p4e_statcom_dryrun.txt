@@ -1,2 +1,5 @@
   SCE   STATCOM   300.0 Mvar  (VF_SCE: 417.99 -> 425.99 kV)
   CYL   STATCOM   150.0 Mvar  (VF_CYL: 406.28 -> 414.28 kV)
+  CAR   STATCOM   150.0 Mvar  (VF_WAN: 410.92 -> 418.92 kV)
+STATCOMs on 3 load buses: 600 Mvar, rating per bus, start at the v76kb1 voltage, width 8 kV
+written C:/PSCAD_work/claude-main/bench_p4e/v2.pscx

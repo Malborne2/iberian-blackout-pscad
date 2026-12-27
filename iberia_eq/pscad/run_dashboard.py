@@ -105,6 +105,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v68limC2B", "C2", "Load shedding exactly as planned, base B, Final Report Fig 4-93"),
     (r"v78gkS15U", "GFM", "Grid-forming, 15 % of capacity, nothing forced"),
     (r"v78gkS0[78]", "GFM", "Grid-forming, 7 % of capacity, Badajoz zone only"),
+    (r"v76p4ekU", "P4b", "Four planned e-STATCOMs, 600 Mvar, nothing forced"),
+    (r"v76p4ek", "P4b", "Four planned e-STATCOMs, 600 Mvar, first two trips forced"),
     (r"v68limP2rL", "P2r", "One 150 Mvar reactor, after the Granada trip"),
     (r"v68limP2r_1L", "P2r", "One 150 Mvar reactor at Granada"),
     (r"v68limP2r", "P2r", "One 150 Mvar reactor at Granada, Final Report Fig 4-113"),

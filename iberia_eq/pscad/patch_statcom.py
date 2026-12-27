@@ -24,6 +24,7 @@ ap.add_argument("--v1", type=float, default=1.085); ap.add_argument("--v2", type
 ap.add_argument("--pre", default="v68gw4b", help="B2 record: per-bus start = its own 40 ms max before r 76 + --margin kV (dormant before r 76 by construction); '' = fixed --v1 / --v2")
 ap.add_argument("--margin", type=float, default=2.0); ap.add_argument("--width", type=float, default=4.0)
 ap.add_argument("--delay", type=float, default=0.0); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+ALIAS = {"CAR": "WAN"}   # S36 sec 141: Carmona was split off WAN and has no filter of its own; its device reads VF_WAN, start = WAN's voltage (paper option A)
 LAY = {x.split(":")[0]: float(x.split(":")[1]) for x in a.layout.split("+") if x}
 if bool(LAY) == (a.mvar > 0): sys.exit("give --mvar or --layout, one of them")
 if bool(a.v1_from) != bool(LAY): sys.exit("--layout and --v1-from go together")
@@ -63,7 +64,7 @@ if LAY:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from legacy_out import load
     run_, r1_ = (a.v1_from.split("@") + ["1"])[:2]; r1_ = float(r1_)
     t_, c_ = load(os.path.join(os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs"), run_), "v2"); k_ = max(1, int(0.04 / (t_[1] - t_[0]))); w_ = (t_ - 12 > r1_ - 0.5) & (t_ - 12 <= r1_)
-    for key in LAY: V1[key] = float(np.convolve(np.sqrt(sum(c_[f"V_{key}[{i}]"] ** 2 for i in (1, 2, 3))), np.ones(k_) / k_, "same")[w_].mean())
+    for key in LAY: m2_ = ALIAS.get(key, key); V1[key] = float(np.convolve(np.sqrt(sum(c_[f"V_{m2_}[{i}]"] ** 2 for i in (1, 2, 3))), np.ones(k_) / k_, "same")[w_].mean())
 VMAX = {}
 if a.pre:                                                         # per-bus thresholds from the record's own levels before r 76
     import os, numpy as np
@@ -74,8 +75,9 @@ if a.pre:                                                         # per-bus thre
 for u in us:
     q = pv(u); L = q["L"].get("value"); b = bus(L); r_ = 0.0
     if LAY and q["RLC"].get("value") == "1" and L.startswith("LLoad_") and b in LAY:
-        if q["CV"].get("value") != f"VF_{b}": sys.exit(f"{b}: the branch reads {q['CV'].get('value')}, not VF_{b}")
-        v1 = V1[b] / 400.0; v2 = v1 + a.width / 400.0; r_ = LAY[b]; n += 1; tot += r_; print(f"  {b:5s} STATCOM {r_:7.1f} Mvar  (VF_{b}: {v1 * 400:.2f} -> {v2 * 400:.2f} kV)")
+        m_ = ALIAS.get(b, b)
+        if q["CV"].get("value") != f"VF_{m_}": sys.exit(f"{b}: the branch reads {q['CV'].get('value')}, not VF_{m_}")
+        v1 = V1[b] / 400.0; v2 = v1 + a.width / 400.0; r_ = LAY[b]; n += 1; tot += r_; print(f"  {b:5s} STATCOM {r_:7.1f} Mvar  (VF_{m_}: {v1 * 400:.2f} -> {v2 * 400:.2f} kV)")
     elif not LAY and q["RLC"].get("value") == "1" and L.startswith("LLoad_") and b in P:
         if q["CV"].get("value") in ("1.0", "1"): sys.exit(f"{b}: no filtered voltage on the branch (CV)")
         m_ = q["CV"].get("value")[3:]; v1 = (VMAX[m_] + a.margin) / 400.0 if a.pre else a.v1; v2 = v1 + a.width / 400.0 if a.pre else a.v2
