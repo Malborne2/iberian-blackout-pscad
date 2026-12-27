@@ -23675,3 +23675,12 @@ Command: `results_table.py --par 3` (outcome rule `settled_check.py`), from the 
 - v76p4ekUDLcr (same, nothing forced): prevented to r 130, no trips, margin +5.5 kV.
 - v78gkS07g2DLcr (7 % GFM): prevented to r 130, 6 trips, margin +0.5 kV. v68limP2rL_1Lcr (late reactor): not settled, 0 trips, margin -0.6 kV.
 - e-STATCOM and condensers act from r 0. All on the present best-run chain; to be repeated if v79 is adopted (sec 39).
+
+### 41. F8 rejected, cold chain v80 replaces v79 (2026-12-27, agent: claude-paper)
+- **F8** (v71F8c = F1 + all seven v79 trims from r 76.3): AC import 4,546 MW @ 78.58, zero 79.22 (1.1 s early), Carmona min 413, Madrid 377 kV. Within
+  0.5 s of the step the southern buses are 4-6 kV above F6 (Carmona 439.5 against 435.0, Badajoz 453.8 against 448.7 kV at r 77.0; less power
+  from the 1035, 621 and 414 MW units). The Badajoz zone then trips at r 77.51 (F6 78.75) and Caceres at 77.83 (79.15).
+  The 535 MW unit raised to 0.90 pu slips after r 80.5; it does not in F1. Caution: part of this can come from the step at r 76.3 itself.
+- The southern units at 1.0-1.1 pu are only mildly above rating and never slipped, so their correction is not needed.
+- **v80** = v71 + the two F6 trims only: N 760 -0.7378, NW 570 +0.3867 pu (sum 0 MW). v79 stops after its stage B check unless Carmona stays
+  within 2 kV of v71kb1 and I ask for more.
