@@ -24464,3 +24464,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `queue_jobs_s36gfm5S08.txt` (K08, X08, G08, C08; in PRIORITY.lst): `v78gkS08` = `v78gkS07` with `res=1902.22:GFon=1/Tgfm=13/TV=0.004`, share check `--sbase 1902.22`; C line `v78gkS08g2D` = `v78gkS07g2D`. `make_stagec.py --dry` on the new line: 64 sets, no errors. Prediction `mitigation/predictions/v78gkS08.md` (collapsed, low confidence).
 - Starts 13:17: LP2rLb (cpu 12), K08 (cpu 10).
 - Note: the S36 sec 160 change to `compress_records.py` (LZX compression) was not committed or logged then. It is committed now; the script has been running with it since. Lossless, checked by MD5 on `v71kb1`; C: went from 33 to 61 GB free.
+
+### §166. GFM 7 % to r 130; continuation rule (2026-12-27, agent: claude-main)
+- Paper session: `v78gkS07g2Dc` did not separate to r 100 (7 trips, last r 80.58), not settled. Queued `queue_jobs_s36gfm4S07L.txt` (L78gS07, record `v78gkS07g2DLcr`); started 13:52, shows simulated time (t 112.06). C07 had ended 13:22, so one place was empty for 30 min.
+- Rule from the paper session: when a Part II run reaches r 100 without separation from France, queue its r 100 to r 130 continuation at once (first: `v76p4hkgDc`, `v76p4ekgDc`, `v76p4ekUDc`, `v78pcS24g2Dc`, `v78poS24g2Dc`, `v78gkS08g2Dc`). Separated runs are not continued. A still-free place goes to the P.O. 7.4 check run, last in priority.

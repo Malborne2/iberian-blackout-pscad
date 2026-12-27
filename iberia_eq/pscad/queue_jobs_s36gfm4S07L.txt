@@ -1,0 +1,2 @@
+# S36 sec 166 (paper 2026-12-27): GFM 7 % (v78gkS07g2D) from r 100 to r 130. Record v78gkS07g2DLcr
+L78gS07 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78gkS07g2D --from cr --snapbase v78gkS07g2D --name v78gkS07g2DL --cpu {cpu} --dur-c 142
