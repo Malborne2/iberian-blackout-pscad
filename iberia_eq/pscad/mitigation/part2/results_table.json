@@ -3111,6 +3111,21 @@
 "r_end": 100.0,
 "trips": []
 },
+"v78pcS24g2Dc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.965 -> 49.951 Hz, margin +3.7 kV",
+"mtime": 1798384431,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
+},
 "v78pkN34g2Dc": {
 "BRKFR": 88.64,
 "OOS": 86.49,
@@ -3294,6 +3309,21 @@
 "r0": 76.0,
 "r_end": 100.0,
 "trips": []
+},
+"v78poS24g2Dc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.964 -> 49.954 Hz, margin +3.6 kV",
+"mtime": 1798386029,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+]
+]
 },
 "v79hkgDc": {
 "BRKFR": 82.06,

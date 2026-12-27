@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 17:35",
- "now": "Grid code settings for voltage control (to 100 s) and grid-forming on 8 % at another place. Also a new full run of the event with corrected generator powers (v79), to improve the France swing.",
- "next": "Grid code runs that hold continue to 130 s. If v79 is adopted, the key measures are repeated on it. The check run for P.O. 7.4 waits.",
+ "updated": "27 Dec 2026, 18:45",
+ "now": "Grid code settings for voltage control (to 130 s) and grid-forming on 8 % at another place. Also a new full run of the event with the overloaded generator corrected (v80), to improve the France swing.",
+ "next": "If v80 is adopted, the key measures are repeated on it. The check run for P.O. 7.4 waits.",
  "measures": [
   {
    "code": "P5",
@@ -74,10 +74,10 @@
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 10,
-   "need": 10,
+   "done": 12,
+   "need": 12,
    "running": 0,
-   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid. With the grid code settings on 24 % of the plants: holds to 100 s in both versions",
    "invalid": 1
   },
   {
@@ -738,6 +738,20 @@
      ],
      "result": "holds",
      "note": "To 130 s: no plant trips at all; 5.5 kV margin"
+    },
+    {
+     "code": "P1",
+     "what": "Grid code settings (Spanish order: 2 % slope, 1 s), 24 % of plants, to 130 s",
+     "tags": [
+      "v78pcS24g2DLcr"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "Grid code settings (P.O. 7.4 of June 2026: 3.3 % slope, 20 s), 24 % of plants, to 130 s",
+     "tags": [
+      "v78poS24g2DLcr"
+     ]
     }
    ]
   },
@@ -749,15 +763,23 @@
      "code": "P1",
      "what": "Spanish order: 2 % slope, 1 s response",
      "tags": [
-      "v78pcS24*"
-     ]
+      "v78pcS24b1",
+      "v78pcS24g2b",
+      "v78pcS24g2Dc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 3.7 kV margin"
     },
     {
      "code": "P1",
      "what": "P.O. 7.4 of June 2026: 3.3 % slope, 20 s response",
      "tags": [
-      "v78poS24*"
-     ]
+      "v78poS24b1",
+      "v78poS24g2b",
+      "v78poS24g2Dc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 3.6 kV margin"
     },
     {
      "code": "P4b",

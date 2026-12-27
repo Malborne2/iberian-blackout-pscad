@@ -1,6 +1,6 @@
 # Part II results, scored from the raw records
 
-Generated 2026-12-27 17:29 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
+Generated 2026-12-27 18:43 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
 
 - **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain, Granada and 4a forced; P1, GFM, P3, P4, P7, P8 and P10 are in the model from r 0, P2d, P2s and P6 act after 4a. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
@@ -17,6 +17,8 @@ Generated 2026-12-27 17:29 by `results_table.py`; do not edit by hand. Outcome r
 | P1 | Voltage control, share of plants | 24 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +2.5 | 49.964 -> 49.964 | v78pkS24g2DLcr |
 | P1 | Voltage control, share of plants | 52 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.7 | 49.964 -> 49.951 | v78pkS52g2Dc |
 | P1 | Voltage control, share of plants | 100 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +4.2 | 49.968 -> 49.968 | v78pkg2DLcr |
+| P1 | Voltage control, grid code: 2 % slope, 1 s response | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.7 | 49.965 -> 49.951 | v78pcS24g2Dc |
+| P1 | Voltage control, P.O. 7.4 (June 2026): 3.3 % slope, 20 s response | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.6 | 49.964 -> 49.954 | v78poS24g2Dc |
 | P1 | Voltage control, only outside the south | 34 % of plants | D | collapsed | 100.0 | 9 | 83.95 | 86.49 | 88.64 | - | - | v78pkN34g2Dc |
 | P1 | Voltage control, nothing forced | 100 % of plants | unforced | prevented | 130.0 | 0 | - | - | - | +6.2 | 49.982 -> 49.981 | v78pkgUDLcr |
 | GFM | Grid-forming, share of plants | 7 % of plants | D | prevented | 130.0 | 6 | 80.58 | - | - | +0.5 | 49.951 -> 49.950 | v78gkS07g2DLcr |
@@ -122,4 +124,4 @@ Generated 2026-12-27 17:29 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | not settled | 100.0 | 7 | 95.48 | - | - | -4.4 | 49.947 -> 49.977 | v68limP4bB_4000c |
 | P5 | 4a forced | 1.125 pu | B | prevented | 100.0 | 1 | 76.44 | - | - | +5.4 | 49.959 -> 49.949 | v68limP5BK_1p125c |
 
-Count: 73 measure runs + 3 reference runs in the first table, 30 first versions in the second: 103 valid measure tests.
+Count: 75 measure runs + 3 reference runs in the first table, 30 first versions in the second: 105 valid measure tests.

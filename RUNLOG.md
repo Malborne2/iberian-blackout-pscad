@@ -23684,3 +23684,9 @@ Command: `results_table.py --par 3` (outcome rule `settled_check.py`), from the 
 - The southern units at 1.0-1.1 pu are only mildly above rating and never slipped, so their correction is not needed.
 - **v80** = v71 + the two F6 trims only: N 760 -0.7378, NW 570 +0.3867 pu (sum 0 MW). v79 stops after its stage B check unless Carmona stays
   within 2 kV of v71kb1 and I ask for more.
+
+### 42. Grid code settings for voltage control, to r 100 (2026-12-27, agent: claude-paper)
+- 24 % of the plants, base D (Granada and 4a forced), `results_table.py`: v78pcS24g2Dc (2 % slope, 1 s) prevented to r 100, margin +3.7 kV; v78poS24g2Dc
+  (3.3 %, 20 s) prevented to r 100, +3.6 kV; the original P1 setting v78pkS24g2Dc +2.7 kV. Only Badajoz 4a trips after r 76.2 in all three.
+- Plant currents (raw ID, IQ, 20 ms mean, r 77 to 100): at most 0.89-0.90 pu in all three, so the 1.1 pu limit is not reached; active power is not reduced.
+- Both continue to r 130. The voltage control acts from r 0, so the grid code cases also start from a slightly different state.
