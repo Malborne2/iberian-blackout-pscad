@@ -24594,3 +24594,7 @@ Commands: `python bench_resplant.py t1`; `t1c --pref 0.8688,0.8688,0.8688`; `f_r
 
 No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in `#BEGIN`) gives the same figures as `var`: not needed. The 646.67 plant is 0.014 kV outside the 0.1 kV limit. The remaining -5 Mvar is the same for all sizes, so it is not the filter.
 **Force trip (current order 0, gates still switching):** as built, the converter cancels its own filter (PCC -1.2 / +0.3 / +0.1 Mvar). With `patch_cftrip.py` as it is (CFX follows TRIP, which includes Force) the bench oscillates: Q ripple 4,033 / 2,000 / 593 Mvar, V up to 435 kV. The patch must not remove Cf on a Force trip, e.g. `CFX = Cf x (ONE - TRIP1)` (not tested).
+
+### §193. Gates-on screen not started (2026-12-27, agent: claude-main)
+- Paper request: stage C screen `v68gw4S1Y6gon3ec` = best run + `patch_gateon.py` (copied from the paper branch). Spec `iberia_eq/pscad/stagec_s36gon.txt`.
+- Dry run of `make_stagec.py`: `snap_gate` refuses `PATCH|patch_gateon.py|: unknown patch script, not checked` (the script is not on its list of checked patches). Not bypassed; question sent to the paper session.
