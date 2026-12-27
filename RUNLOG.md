@@ -24476,3 +24476,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Paper session task (offline, no PSCAD). `fullnet_swing.py` in the calibrated set-up (`twin_cfg` BASE0, CL, RT, ENV) with the run's chain keys without `tieadj`, r 76.1-82.5: `bash iberia_eq/pscad/france/run_step1.sh` (from `iberia_eq/pscad`), then `python france/twin_check.py` (result `france/step1.txt`). v38 has no chain keys. The twin has no Carmona bus: WAN stands for it.
 - v71kgCc, twin - record: peak +10 MW, peak time -0.28 s, zero -0.38 s, Madrid -10 kV, WAN +23 kV: FAIL. v38gk3ec: peak -292 MW, time +0.11 s, zero -0.18 s, Madrid +4 kV, WAN +2 kV: FAIL.
 - As instructed, no tuning, and steps 2 and 3 are not started.
+
+### §169. Grid code start check v78pcS24b1: PFR outside the limit (2026-12-27, agent: claude-main)
+- `qg_start_check.py --run v78pcS24b1` (r 0-1 against `v78pkS24b1`): CAR, WAN, BAD, SCE, GRA within 0.37 kV (limit 0.5); PFR 309.54 against 319.33 MW, -9.79 (limit 5): FAIL. Reported to the paper session; the chain continues as instructed.
