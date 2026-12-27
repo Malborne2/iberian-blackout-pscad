@@ -23667,3 +23667,11 @@ Carmona about 438 kV in the slip, f 49.76 / 49.59 / 48.49 Hz at r 79 / 80 / 81.
   1.08-1.12, WAN 1.06-1.10, Carmona 1.04-1.08), above the units' case voltages V0 of about 1.00-1.04 pu. Absorbing there is what a voltage
   regulator should do; not a fault, no change. The low voltages are in the north-east: CAT 0.45, CAT_S 0.57, N 0.71, ARA 0.80 pu at r 80.5.
   The remaining Carmona gap follows from that slip, not from the southern units.
+
+### 40. Part II batch: half-size condensers, planned e-STATCOMs, 7 % grid-forming, late reactor to r 130 (2026-12-27, agent: claude-paper)
+Command: `results_table.py --par 3` (outcome rule `settled_check.py`), from the raw records.
+- v76p4hkgDLcr (condensers 1,000 MVA): prevented to r 130, 5 trips from 4a on, last r 81.04, margin +1.5 kV.
+- v76p4ekgDLcr (planned e-STATCOMs 600 Mvar, Granada and 4a forced): prevented to r 130, 3 trips, margin +2.9 kV.
+- v76p4ekUDLcr (same, nothing forced): prevented to r 130, no trips, margin +5.5 kV.
+- v78gkS07g2DLcr (7 % GFM): prevented to r 130, 6 trips, margin +0.5 kV. v68limP2rL_1Lcr (late reactor): not settled, 0 trips, margin -0.6 kV.
+- e-STATCOM and condensers act from r 0. All on the present best-run chain; to be repeated if v79 is adopted (sec 39).

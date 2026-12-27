@@ -1,6 +1,6 @@
 # Part II results, scored from the raw records
 
-Generated 2026-12-27 15:58 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
+Generated 2026-12-27 17:29 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
 
 - **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain, Granada and 4a forced; P1, GFM, P3, P4, P7, P8 and P10 are in the model from r 0, P2d, P2s and P6 act after 4a. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
@@ -61,10 +61,10 @@ Generated 2026-12-27 15:58 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 2500 Mvar | B | not settled | 130.0 | 10 | 101.7 | - | - | -0.1 | 49.735 -> 49.647 | v68limP4bBL_2500c |
 | P4b | STATCOM | 3000 Mvar | B | prevented | 130.0 | 7 | 94.66 | - | - | +0.2 | 49.936 -> 49.932 | v68limP4bBL_3000c |
 | P4b | STATCOM | 4000 Mvar | B | prevented | 130.0 | 7 | 95.48 | - | - | +0.3 | 49.938 -> 49.934 | v68limP4bBL_4000c |
-| P4 | Synchronous condensers, six official sites | 1000 MVA | D | prevented | 100.0 | 5 | 81.04 | - | - | +1.6 | 49.955 -> 49.970 | v76p4hkgDc |
+| P4 | Synchronous condensers, six official sites | 1000 MVA | D | prevented | 130.0 | 5 | 81.04 | - | - | +1.5 | 49.954 -> 49.954 | v76p4hkgDLcr |
 | P4 | Synchronous condensers, six official sites | 2000 MVA | D | prevented | 130.0 | 1 | 76.44 | - | - | +5.2 | 49.967 -> 49.968 | v76p4nkgDLcr |
-| P4e | Planned e-STATCOMs, Granada and 4a forced | 600 Mvar | D | prevented | 100.0 | 3 | 80.5 | - | - | +2.9 | 49.960 -> 49.958 | v76p4ekgDc |
-| P4e | Planned e-STATCOMs, nothing forced | 600 Mvar | unforced | prevented | 100.0 | 0 | - | - | - | +5.0 | 49.979 -> 49.976 | v76p4ekUDc |
+| P4e | Planned e-STATCOMs, Granada and 4a forced | 600 Mvar | D | prevented | 130.0 | 3 | 80.5 | - | - | +2.9 | 49.960 -> 49.961 | v76p4ekgDLcr |
+| P4e | Planned e-STATCOMs, nothing forced | 600 Mvar | unforced | prevented | 130.0 | 0 | - | - | - | +5.5 | 49.980 -> 49.983 | v76p4ekUDLcr |
 | P5 | Higher trip thresholds, own relays | 1.08125 pu | A | collapsed | 96.4 | 9 | 90.92 | 92.05 | 93.62 | - | - | v68limP5ArKa_1p08125c |
 | P5 | Higher trip thresholds, own relays | 1.085 pu | A | prevented | 100.0 | 0 | - | - | - | +1.5 | 49.969 -> 49.969 | v68limP5ArKa_1p085c |
 | P5 | Higher trip thresholds, own relays | 1.08312 pu | A | not settled | 130.0 | 0 | - | - | - | -0.2 | 49.969 -> 49.969 | c130P5ArKa_1p08312c |
@@ -91,6 +91,9 @@ Generated 2026-12-27 15:58 by `results_table.py`; do not edit by hand. Outcome r
 
 | Code | Measure | Size | Base | Outcome | Run to r | Trips from 4a on | Last trip r | Loses step r | France opens r | Margin kV | Frequency Hz, now -> projected | Record |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P4 | six official sites | 1000 MVA | D | prevented | 100.0 | 5 | 81.04 | - | - | +1.6 | 49.955 -> 49.970 | v76p4hkgDc |
+| P4e | Granada and 4a forced | 600 Mvar | D | prevented | 100.0 | 3 | 80.5 | - | - | +2.9 | 49.960 -> 49.958 | v76p4ekgDc |
+| P4e | nothing forced | 600 Mvar | unforced | prevented | 100.0 | 0 | - | - | - | +5.0 | 49.979 -> 49.976 | v76p4ekUDc |
 | GFM | share of plants | 7 % of plants | D | not settled | 100.0 | 6 | 80.58 | - | - | -4.3 | 49.949 -> 49.981 | v78gkS07g2Dc |
 | P2r | at Granada from r 60, nothing forced | 150 Mvar | A | prevented | 100.0 | 0 | - | - | - | +1.0 | 49.970 -> 49.970 | v68limP2rL_1c |
 | GFM | nothing forced | 15 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +1.0 | 49.979 -> 49.980 | v78gkS15UDc |
@@ -119,4 +122,4 @@ Generated 2026-12-27 15:58 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | not settled | 100.0 | 7 | 95.48 | - | - | -4.4 | 49.947 -> 49.977 | v68limP4bB_4000c |
 | P5 | 4a forced | 1.125 pu | B | prevented | 100.0 | 1 | 76.44 | - | - | +5.4 | 49.959 -> 49.949 | v68limP5BK_1p125c |
 
-Count: 73 measure runs + 3 reference runs in the first table, 27 first versions in the second: 100 valid measure tests.
+Count: 73 measure runs + 3 reference runs in the first table, 30 first versions in the second: 103 valid measure tests.

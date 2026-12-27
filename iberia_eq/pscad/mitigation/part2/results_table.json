@@ -2612,6 +2612,16 @@
 ]
 ]
 },
+"v76p4ekUDLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 0.00, f 49.980 -> 49.983 Hz, margin +5.5 kV",
+"mtime": 1798380379,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": []
+},
 "v76p4ekUDc": {
 "BRKFR": null,
 "OOS": null,
@@ -2621,6 +2631,33 @@
 "r0": 76.0,
 "r_end": 100.0,
 "trips": []
+},
+"v76p4ekgDLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.960 -> 49.961 Hz, margin +2.9 kV",
+"mtime": 1798381664,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Badajoz4b"
+],
+[
+100.0,
+"Badajoz5b1"
+],
+[
+100.0,
+"Granada"
+]
+]
 },
 "v76p4ekgDc": {
 "BRKFR": null,
@@ -2642,6 +2679,41 @@
 [
 80.5,
 "Badajoz5b1"
+]
+]
+},
+"v76p4hkgDLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.954 -> 49.954 Hz, margin +1.5 kV",
+"mtime": 1798378464,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Badajoz4b"
+],
+[
+100.0,
+"Badajoz5b1"
+],
+[
+100.0,
+"BadajozTS3"
+],
+[
+100.0,
+"Cadiz"
+],
+[
+100.0,
+"Granada"
 ]
 ]
 },
