@@ -914,6 +914,9 @@ these plants.
 - **Spanish default**, Orden TED/749/2020 (BOE-A-2020-8965), Annex I sec. 2.3.3 (PDF p. 23), types B, C and D unless the operator says otherwise: slope 2 %, no
   deadband (insensitivity up to +-0.2 % of nominal voltage accepted), t1 = 1 s, t2 = 5 s. Read in the official PDF. The BOE lists a later amendment of Annex I
   (Orden TED/82/2026), not yet checked.
+- **Reactive range**, same order, Annex I sec. 2.3.2.1, Figs 10 and 11 (BOE pp. 62427-62428, PDF pp. 22-23), type D, and types B/C from 15 MW: +-0.30 Q/Pmax at the
+  connection point, for P from 0.2 Pmax to Pmax. Fig 10: full absorption at 1.05 pu, and up to 1.0875 pu (300-400 kV) with up to 1 min response. Outside 0.95-1.05 pu,
+  active power has priority over reactive power.
 - **Model.** First P1 runs: Kqv = 2.67 pu current per pu voltage, matched to the measured slope of the grid-forming plant, not a grid code value. With full reactive
-  power = 0.30 pu [inf] this is a slope of 0.30/2.67 = 11 %; the only delays are the 8 ms voltage filter and the current loop. A 2 % slope is Kqv = 15 and a 5 %
+  power = 0.30 pu of Sbase (order: 0.30 Pmax; using Sbase in MVA for Pmax in MW is [inf]; 0.27 pu if Pmax = 0.9 Sbase) this is a slope of 0.30/2.67 = 11 %; the only delays are the 8 ms voltage filter and the current loop. A 2 % slope is Kqv = 15 and a 5 %
   slope Kqv = 6 on the same base; 90 % in 1 s with a first-order lag is a time constant of 0.43 s.
