@@ -23708,3 +23708,15 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
   accepted best run starts lower (v68kb1 313-346 MW at r 0.5-1; v71kb1 438-450). v80 passes (303.5; +0.7 kV) and is released; v79 fails
   on both (+9.5 kV), which confirms sec 41. Open point: v80's France exchange is likely to stay about 100 MW more negative up to r 57 than v71's
   (measured about -550 MW AC before the Granada trip; v71kb1 -539, v68kb1 -679 at r 54): check on v80kb1.
+
+### 44. Screens F9 and F10; cold chain v84 (2026-12-27, agent: claude-paper)
+| run | AC import | zero | Carmona min | Madrid min | loss since r 76.2 at 80.0 |
+|---|---|---|---|---|---|
+| F6 | 4,562 MW @ 79.67 | 80.36 | 416 | 378 | 9,540 MW |
+| F9 (SCE / PT_S stages 2.4 s) | 4,562 @ 79.67 | 80.59 | 406 | 375 | 4,797 |
+| F10 (BAD / CAC 0.65 / 1.05 s) | 4,560 @ 79.56 | 80.37 | 408 | 376 | 7,719 |
+
+- F9: the 4.8 GW loss step at r 79.8-79.9 is not the cause of the deep dip; without it the dip is 10 kV deeper at Carmona and the reversal
+  0.23 s later. F10: earlier Badajoz / Caceres stages move the import peak 0.11 s, not the reversal. The F6 delays stay.
+- The trip timing does not lift the dip; the network runs decide. **v84** = v80 + the nine north-east lines x0.7 at L_CEW 24 ohm completes
+  the set: v80 / v82 / v84 / v81 = {L_CEW 24, 28.5} x {Spanish lines 1, 0.7}. The x0.7 has no source yet (sec 43).
