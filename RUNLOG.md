@@ -23660,3 +23660,6 @@ Carmona about 438 kV in the slip, f 49.76 / 49.59 / 48.49 Hz at r 79 / 80 / 81.
 - **Cold chain v79** = v71 + Pmec trims (pu on Sbase): N 760 -0.7378, 1035 -0.1696, 414 -0.2043, 621 -0.1145, 535 at V0 1.01350 +0.2524,
   570 (NW) +0.3867, 320 +0.2582; sum 0 MW, so the import before the event should stay. The two receiving gas units are my choice (spare
   rating), not report data. F8 = the same trims from r 76.3 on F1, as a preview.
+- **F7** (v68F7c = F5 + N unit 1.57 -> 0.90 pu, same MW to the NW unit): AC import 3,482 MW @ 79.17, zero 79.86, Carmona min 422 (F5 422), Madrid 402
+  (F5 396). On the weaker France path the unit does not slip and its correction gives Carmona nothing. In F6 most southern and western gas units
+  still absorb about 0.4-0.5 pu at the bottom of the first dip (r 80.5): next place to look for the remaining 22 kV at Carmona.
