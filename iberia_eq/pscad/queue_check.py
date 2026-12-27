@@ -1,0 +1,55 @@
+r"""S36 sec 155 (paper session): check queue job files the way queue_runner reads them, so an unreadable line is reported, not skipped silently.
+The runner drops a whole file if one line cannot be read; this also reports dependencies that no file contains.
+usage: python iberia_eq\pscad\queue_check.py [--dir <queue.d>]            check the live folder (exit 1 on any problem)
+       python iberia_eq\pscad\queue_check.py --add <file> --name <stem>   check <file> and only then copy it into the folder as <stem>.txt
+"""
+import argparse, glob, os, re, shutil, sys
+QUEUE = r"C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\queue.d"
+
+
+def read(path):
+    jobs, bad = [], []
+    try: lines = open(path, encoding="utf-8").read().split("\n")
+    except (OSError, UnicodeError) as e: return [], [f"file cannot be read: {e}"]
+    for n, ln in enumerate(lines, 1):                                   # same split as queue_runner.parse
+        if not ln.strip() or ln.lstrip().startswith("#"): continue
+        p = [x.strip() for x in ln.split("|", 3)]
+        if len(p) != 4: bad.append(f"line {n}: {len(p)} fields, needs 'id | slot | deps | command'"); continue
+        try: int(p[1])
+        except ValueError: bad.append(f"line {n} ({p[0]}): slot '{p[1]}' is not a number (use 0 or 1)"); continue
+        jobs.append((n, p[0], [] if p[2] == "-" else [d.strip() for d in p[2].split(",")]))
+    ids = [i for _, i, _ in jobs]
+    bad += [f"job id {i} appears twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    return jobs, bad
+
+
+def problems(folder=QUEUE, extra=None):
+    """[(file name, problem)] for every job file in folder; extra = (stem, path) is checked as if it were already there."""
+    files = {os.path.splitext(os.path.basename(f))[0]: f for f in glob.glob(os.path.join(folder, "*.txt"))}
+    if extra: files[extra[0]] = extra[1]
+    J, out = {}, []
+    for stem, f in sorted(files.items()):
+        jobs, bad = read(f); out += [(stem + ".txt", b) for b in bad]
+        if not bad: J[stem] = jobs
+    keys = {f"{s}:{i}" for s, js in J.items() for _, i, _ in js}
+    for stem, js in J.items():
+        try: log = open(os.path.join(folder, "..", stem + ".log"), encoding="utf-8", errors="replace").read()
+        except OSError: log = ""
+        for n, i, deps in js:
+            if re.search(r" (start|end|skip) +%s\b" % re.escape(i), log): continue          # already run: its dependencies no longer matter
+            for d in deps:
+                kind, _, name = d.partition(":")
+                if kind not in ("ok", "job"): continue
+                if (name if ":" in name else f"{stem}:{name}") not in keys: out.append((stem + ".txt", f"line {n} ({i}): waits for {d}, which no readable job file has"))
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--dir", default=QUEUE); ap.add_argument("--add"); ap.add_argument("--name"); a = ap.parse_args()
+    if a.add and not a.name: sys.exit("--add needs --name <stem>")
+    P = problems(a.dir, (a.name, a.add) if a.add else None)
+    if a.add: P = [p for p in P if p[0] == a.name + ".txt"]
+    for f, m in P: print(f"QUEUE ALERT {f}: {m}")
+    if a.add and not P: shutil.copyfile(a.add, os.path.join(a.dir, a.name + ".txt")); print(f"queued {a.name}.txt")
+    if not a.add and not P: print("queue check: all job files readable")
+    sys.exit(1 if P else 0)

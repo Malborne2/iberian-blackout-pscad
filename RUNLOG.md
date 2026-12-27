@@ -24414,3 +24414,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §154. The grid-code queue file was unreadable from 07:26; fixed (2026-12-27, agent: claude-main)
 - My error in §145: slot column `-` on Iq, Xc, Xo. `queue_runner` read none of the file, so the cold stage v78qa did not start (about 2 h lost). The watcher's "slot free, nothing ready" led to it. Slot is now 0; all queue files parse. §145 and my reports that the cold stage was waiting for a slot were wrong.
+
+### §155. Queue files are now checked; unreadable lines raise an alert (2026-12-27, agent: claude-main)
+- `queue_check.py` reads job files as the runner does (fields, slot number, double ids, dependencies no file contains; jobs already started are skipped). `--add <file> --name <stem>` copies a file into the live folder only if it passes: use this from now on.
+- The dashboard shows a red "Queue alert" card; `part2_wait.sh` wakes on a failed check. The runner was not restarted and no solver was touched.
+- Tested on copies in `C:\PSCAD_work\claude-main\queue_check_test`: a `-` slot and a line with 3 fields are refused by `--add` and reported by the folder check; the live folder passes.
+- Parked `jobs_s34c222g.txt` (moved to `queue_parked/`): G59 waited for K59, which no job file has, so it could never start.
