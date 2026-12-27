@@ -24391,3 +24391,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §147. P3F stage C released; load test shown as such (2026-12-27, agent: claude-main)
 - Paper session: the §146 condition was wrong (only 8 units were changed, and they see a lower voltage; the 8 absorb 2,265 against 2,142 Mvar; its RUNLOG sec 29). No Kdrp change. Queued `queue_jobs_s36p3Fc.txt` (priority). Title "Tighter voltage control of the synchronous units".
 - Dashboard: `qlagdefb1` shows as "Load test, not a measure run: old snapshot not usable". Later load tests get a title that says so.
+
+### §148. GFM 15 % unforced: second stage without trips; last stage verified (2026-12-27, agent: claude-main)
+- `v78gkS15Ub` (r 55-76): no plant trips, Granada included (`trips_v2.py`). Stage C `v78gkS15UDc` launched 08:22.
+- Built C case: against `v78gkS15g2D` only Vt1 / Tforce of Granada and 4a differ (PASS); against `v78gkgUD` only GFon / Tgfm / TV on 19 plants (PASS).
