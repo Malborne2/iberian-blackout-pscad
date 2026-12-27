@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 07:11",
+ "updated": "27 Dec 2026, 09:58",
  "now": "Voltage control on 15 % and on plants outside the south, 1,250 Mvar after 0.05 s, 2,500 Mvar following the voltage, stronger voltage control of the generators, condensers at half size, and the France path trial.",
  "next": "Grid-forming on 15 % with nothing forced, and on 7 % (Badajoz zone only); starting voltage about 20 kV lower; Granada reactor connected later.",
  "measures": [
@@ -74,10 +74,10 @@
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 8,
-   "need": 8,
+   "done": 9,
+   "need": 9,
    "running": 0,
-   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough to 100 s; 24 % is checked to 130 s. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
    "invalid": 1
   },
   {
@@ -122,19 +122,19 @@
    "code": "P3",
    "name": "Synchronous units absorb more",
    "status": "fails",
-   "done": 1,
+   "done": 2,
    "need": 2,
    "running": 0,
-   "note": "Full requirement of the rules: all plants still trip and Iberia separates. Second test P3F: generators hold their voltage more tightly; Carmona 7 kV and Granada 10 kV lower before the cascade"
+   "note": "Full requirement of the rules: all plants still trip and Iberia separates. Units that hold their voltage more tightly (P3F): Granada starts 10 kV lower, but the plants still trip; separation 2.9 s later (84.8 s)"
   },
   {
    "code": "P10",
    "name": "Lower starting voltage",
    "status": "works",
-   "done": 2,
-   "need": 2,
+   "done": 3,
+   "need": 3,
    "running": 0,
-   "note": "About 10 kV lower (600 Mvar): fails, loses step at 94 s. About 35 kV lower (2,000 Mvar): holds to 100 s"
+   "note": "About 10 kV lower (600 Mvar): fails, loses step at 94 s. About 17 kV lower (1,200 Mvar) and 35 kV lower (2,000 Mvar): hold to 100 s"
   },
   {
    "code": "P7",
@@ -177,10 +177,10 @@
    "code": "P2r",
    "name": "One 150 Mvar reactor in Granada",
    "status": "works",
-   "done": 1,
-   "need": 1,
+   "done": 2,
+   "need": 2,
    "running": 0,
-   "note": "Connected 1.7 s before Granada would trip: Granada stays connected and no plant trips to 100 s; 2.2 kV margin. Agrees with the Final Report, p. 310"
+   "note": "Connected 1.7 s before Granada would trip: Granada stays connected and no plant trips to 130 s; 2.4 kV margin. Agrees with the Final Report, p. 310"
   }
  ],
  "_doc_fine": "Fine-tuning runs (paper repository docs/PART2_FINE_TUNING.md). tags = run records in stage order (fnmatch); state comes from the live runs; result (holds | fails | open) is written by hand after the check against the raw records.",
@@ -538,7 +538,9 @@
       "v76p10s1200*b1",
       "v76p10s1200*gb",
       "v76p10s1200*c"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips, 6.2 kV margin"
     },
     {
      "code": "P4",
@@ -634,7 +636,9 @@
      "what": "One 150 Mvar reactor at Granada, to 130 s",
      "tags": [
       "v68limP2r_1Lcr"
-     ]
+     ],
+     "result": "holds",
+     "note": "No plant trips to 130 s, 2.4 kV margin"
     },
     {
      "code": "P2r",
@@ -649,6 +653,15 @@
      "what": "15 %: Badajoz and western Andalusia zones, to 130 s",
      "tags": [
       "v78pkS15g2DLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips, 1.8 kV margin"
+    },
+    {
+     "code": "P10",
+     "what": "Starting voltage 17 kV lower (1,200 Mvar), to 130 s",
+     "tags": [
+      "v76p10s1200kgDLcr"
      ]
     }
    ]

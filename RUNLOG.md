@@ -23521,3 +23521,16 @@ the 17 ratings).
 - P4 half size (v76p4h): tie-line swing 59.7 -> 77.8 MW, control 77.2 MW (executor's figures). It met the growth rule by 0.6 MW; the run continues.
 - Rule now: growing, and more than 10 % and 5 MW above the control in the same window. Checked again at r 20-30, 30-40, 40-50; reported when met in two windows in a row.
 - The margin was set after seeing this run. The full-size run (33.3 -> 74.5 MW), which stayed settled to r 130, showed the same pattern.
+
+### 31. Batch of 2026-12-27, 10:00: P3F, P10 1,200, P1 15 % and P2r to r 130 (2026-12-27, agent: claude-paper)
+Checked from the raw records (`results_table.py`, `settled_check.py`); figure compared with v68limD0K_0c. v76p10s1200kgD differs from the 600 Mvar case only in the reactor sizes.
+| Run | Outcome | Plants lost from 4a on | Separation r | Margin |
+|---|---|---|---|---|
+| v76p3FkgDc, P3F | collapsed | 9 (+ Cuenca after the separation) | 84.80 (control 81.88) | - |
+| v76p10s1200kgDc | prevented, r 100 | 1 | - | +6.2 kV |
+| v78pkS15g2DLcr, P1 15 % | prevented, r 130 | 1 | - | +1.8 kV |
+| v68limP2r_1Lcr, nothing forced | prevented, r 130 | 0 | - | +2.4 kV |
+- P3F against Fig 4-112: before the cascade Carmona is 420.6 kV at r 75.5 (report about 416-418 kV after r 55). The report's curve then stays at 415 kV; ours rises and the cascade runs. The report
+  assumes a square capability curve without AVR limiters and a quasi-static model (p. 309); our units reach at most 0.35 pu at r 75. The two cases do not have the same margin.
+- P10: Carmona 17 kV lower at r 75.5 with 1,200 Mvar. The limit is between 600 and 1,200 Mvar. Continued to r 130.
+- `results_table.py`: `par()` now finds the first part of a run named `...Lcr`.
