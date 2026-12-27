@@ -1,0 +1,2 @@
+# S36 sec 167 (paper rule, sec 166): v76p4hkgD from r 100 to r 130. Record v76p4hkgDLcr
+L76p4h | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v76p4hkgD --from cr --snapbase v76p4hkgD --name v76p4hkgDL --cpu {cpu} --dur-c 142

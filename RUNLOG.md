@@ -24468,3 +24468,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §166. GFM 7 % to r 130; continuation rule (2026-12-27, agent: claude-main)
 - Paper session: `v78gkS07g2Dc` did not separate to r 100 (7 trips, last r 80.58), not settled. Queued `queue_jobs_s36gfm4S07L.txt` (L78gS07, record `v78gkS07g2DLcr`); started 13:52, shows simulated time (t 112.06). C07 had ended 13:22, so one place was empty for 30 min.
 - Rule from the paper session: when a Part II run reaches r 100 without separation from France, queue its r 100 to r 130 continuation at once (first: `v76p4hkgDc`, `v76p4ekgDc`, `v76p4ekUDc`, `v78pcS24g2Dc`, `v78poS24g2Dc`, `v78gkS08g2Dc`). Separated runs are not continued. A still-free place goes to the P.O. 7.4 check run, last in priority.
+
+### §167. P4h half-size condensers: no separation to r 100, continuation queued (2026-12-27, agent: claude-main)
+- `v76p4hkgDc`: no separation, 5 trips (R2 76.443, R3 78.83, R4 79.84, R7 80.70, R9 81.04), Carmona end 431.0 kV falling 0.49 kV/s, f end 49.96 Hz: unsettled. `queue_jobs_s36p4hL.txt` (L76p4h, record `v76p4hkgDLcr`).
