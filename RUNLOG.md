@@ -24294,3 +24294,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §126. P4 half size (v76p4h): machine check failed after the cold stage (2026-12-27, agent: claude-main)
 - `Ah exit 1` 03:56, chain Vh..Ch skipped. `machine_check v76p4ha vs v76a, t 6-12 s` (build_v76p4h.log): SyncUnit(18) P +202.1 vs +167.2 MW (diff +34.8, limit 15); SyncUnit(0) P +734.9 vs +715.1 (+19.8); SyncUnit(5) P +289.5 vs +304.9 (-15.4). MACHINE CHECK FAIL (3). Sent to the paper session.
+
+### §127. v71 trial stopped before stage B (2026-12-27, agent: claude-main)
+- `B71t exit 1`: `verify_case` vs v52 (allow L_CEW) found 21 RES_Plant Vt1/Vt2/Vt3 differences (max 0.0022 pu) besides L_CEW: build_rt places the thresholds from the run's own stage A levels. Output `logs_s34/v71_stageB_verify.txt`. Asked the paper session (allow RES_Plant for B71t, or pin v52's thresholds). Nothing changed.
