@@ -23621,3 +23621,19 @@ Owner: find a better model for the France swing without a deeper voltage dip; ch
   jump at r 76, so a good design still needs a cold chain. Requested from the executor.
 - Offline: `france_screen.py` runs the twin with the France tie free. Reference v38: import 4,226 MW at r 79.57, zero 80.15,
   Madrid 369 kV (record 4,518 / 79.46 / 80.33 / 365). RES reactive support in the dip (`frt`) is excluded, as decided in S34 sec 143.
+
+### 38. France swing: line screens refused, F1 result, overloaded embedded units (2026-12-27, agent: claude-paper)
+- Correction to sec 37: screens F2-F4 (line values changed at r 76) were refused by snap_gate: pi-section values are frozen in the
+  snapshot. Withdrawn; a network change needs a cold chain.
+- Twin screens on v38 (france_screen.py): line position at equal total path, stiffer Spanish lines, stiffer machines and constant-impedance
+  loads give no shallower first Madrid dip at equal import (about 350-371 kV). Hints only: with tieadj the twin holds the border current.
+- F1 (v71F1c; Tt2 / Tt3 of BAD 0.75 s, CAC 1.15 s): AC import 4,455 MW @ 79.81, zero 80.57 (v71: 4,490 @ 80.45, 81.02; best: 3,426 @
+  79.75, 80.37; measured 4.6-4.8 GW @ 79.6, 80.26-80.30). Earlier losses move the swing 0.45-0.65 s earlier at the same size.
+  First-dip minima (3-cycle PMU, france_marks.py): Carmona 398, Madrid 359 kV (v71 403 / 361, best 433 / 404). Losses since r 76.2: 4,425 MW
+  @ 79.5, 6,856 @ 80.0 (report 3,821 / 3,873).
+- Finding (unit_loading.py): mechanical power is the POUT held at the rotor release, taken during the start transient, so units keep random
+  offsets from P0. One embedded unit with weak excitation (KA 2) is far above its rating in every run checked: v38 594.4 MVA unit 1.45 pu,
+  v71 / F1 the 844.4 MVA unit at N 1.64 pu, best run 1.57 pu. It loses synchronism at r ~80.4 (v38), ~80.9 (F1), ~81.4 (v71) and takes up to
+  2.9 pu reactive power; in the best run it takes 1.5 pu at r 80.8 without slipping. Hypothesis, not yet shown: this deepens the dip.
+- Test: F6 = F1 and F7 = F5 with that unit back at P0 from r 76.3 and the same MW moved to the NW unit (stagec_france_f.txt). If confirmed,
+  a cold chain sets every unit to P0 with the Pmec trim.
