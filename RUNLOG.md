@@ -24604,3 +24604,10 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 - Build check before launch, on a copy of the best run's case (`C:\PSCAD_work\claude-main\v68gonchk`, built, not run): `RES_Plant.f` differs from `v68gw4S1Y6k3e` only in g1..g6 (`h * EN` -> `h * ONE`); `Main.f`, `SyncUnit.f`, `PumpUnit.f`, `DS.f`, `RES_Plant.dta`, `Main.dta` identical (so offsets and storage counts are the same).
 - Real build `v68gw4S1Y6gon3e`: same six lines only; `verify_case.py` against the best run reports only the six labels EN -> ONE. Its pre-run dry run: 88 sets, `snap_gate` accepts. Queued as `jobs_s36gon.txt` (`CGON`), stage C from `v68gw4b.snp` to t 94.5.
 - `v78gkS08g2DLcr` (GFM 8 %) ended: `score_folder` = prevented at r 130, f min 49.937 Hz, Carmona end 431.7 kV (+0.033 kV/s).
+
+### §195. Gates-on screen result (2026-12-27, agent: claude-main)
+`v68gw4S1Y6gon3ec` (stage C, r 76-82.5, exit 0, 34 min) against the best run `v68gw4S1Y6k3ec`. Plants matched by call order in `Main.f` (instance labels differ between the two builds).
+- Same 11 plants trip. Trip times within +0.14 s of the best run; Granada (tripped before r 76) and Badajoz 4a identical.
+- Tripped plants' Q after the trip: mean within ±0.0026 pu; 1-cycle values up to 0.039 pu. Current noise (std of ID, IQ; median) 0.093 pu, constant from r 79.2 to 82.5, not growing; running plants 0.12 pu, the best run's blocked plants 0.02-0.03 pu.
+- Carmona, mean against the best run [kV]: r 76.2-76.44 -0.7 (Granada's filter is already cancelled), 76.44-77.5 -1.7, 77.5-78.5 -4.1, 78.5-79.5 -4.0, 79.5-80.5 -2.8, 80.5-81.5 -9.2, 81.5-82.5 -13.5.
+- Loss of synchronism r 80.39 (best 80.10), separation r 81.79 (best 81.51, report 81.50). Outcome: collapsed, as the best run.
