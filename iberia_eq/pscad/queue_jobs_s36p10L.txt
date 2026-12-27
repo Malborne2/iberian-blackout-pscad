@@ -1,0 +1,2 @@
+# S36 sec 156: P10 1200 Mvar (v76p10s1200kgD) from r 100 to r 130 (paper 2026-12-27), after the grid code first stages. Record v76p10s1200kgDLcr
+L10s | 1 | job:jobs_s36v78pc:Kc,job:jobs_s36v78pc:Ko | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v76p10s1200kgD --from cr --snapbase v76p10s1200kgD --name v76p10s1200kgDL --cpu {cpu} --dur-c 142
