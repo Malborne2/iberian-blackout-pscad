@@ -905,7 +905,9 @@ these plants.
   the test of grid forming.
 
 ## 25. Voltage control settings in the grid codes (2026-12-27, agent: claude-paper; for a grid-code version of P1)
-- Not from [FR]. [FR] p. 456 recommends voltage control mode "in line with" the RfG and gives no settings; p. 208: the Spanish RES plants ran at fixed power factor.
+- [FR] p. 97 (Portugal, plants above 100 MW in the south): REN computes the reference with a 2 % slope and no deadband; maximum reactive power is due once the voltage is
+  2 % away from the set-point. This defines the slope on the maximum reactive power. [FR] gives no slope or response time for Spanish RES.
+- The values below are from the regulations, not from [FR]. [FR] p. 456 recommends voltage control mode "in line with" the RfG and gives no settings; p. 208: the Spanish RES plants ran at fixed power factor.
 - **RfG**, Commission Regulation (EU) 2016/631, Art. 21(3)(d), voltage control mode: set-point 0.95-1.05 pu in steps of at most 0.01 pu; slope 2-7 % in steps
   of at most 0.5 %; deadband 0 to +-5 %; 90 % of the reactive change within t1 = 1-5 s, settled within t2 = 5-60 s (tolerance 5 % of maximum reactive power).
   Read in the UK-retained version, https://www.legislation.gov.uk/eur/2016/631/article/21; EUR-Lex gave no text. Check the EU text before citing.
