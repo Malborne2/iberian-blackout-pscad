@@ -23756,3 +23756,23 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
 - Next: one design with a new load flow (audit sec 5). New chains stay on hold until that design is ready.
 - **Sec 47, origins (owner's question):** all five main errors were already mentioned in this log but not closed; table in MODEL_AUDIT.md sec 7. Section 5
   item 3 of the audit corrected: no breaker (63 nodes, 192 of 200 in use) but a filter branch that switches off, after a bench test.
+
+### 48. Causes of the wrong start dispatch and of the filter leak, from existing data (2026-12-27, agent: claude-paper)
+Owner: use the records and this log first, no repeats, no long chains yet.
+- **RES shortfall solved; correction to sec 47.** `res_order_check.py` (v68kb1): ID x VDF / order = 1.000 at r 0, 0.998 at r 50; ordered 19,870 MW, delivered 19,873. The
+  control is right, the orders are low: upramp Y2 0.853-0.886 instead of 0.9. Origin: cal_v4a factors (S30 sec 28), made when IDREF = PSET / ONE gave +3.6 %; the later
+  change to PSET / VDF made them obsolete. My 3.4 % figure had assumed an order of 0.9. Fix: Y2 = 0.9 for all 21 plants.
+- **Start dispatch explained.** New `start_dispatch.py`: load flow with every unit held at its old angle, network and orders as built. Offline / record [MW]:
+  N 1,323 / 1,323 (v68k), 1,383 / 1,383 (v71k); Iberian units 12,499 / 12,537 and 12,633 / 12,665; French equivalent -383 / -377 and -515 / -512. v83: N 1,493 less the 623 MW
+  trim = 870 / 876. Weak points: the split between CAT and CAT-S is off by about 170 MW each, VAL by about 95 MW, the exchange by 70-80 MW (v83 235 MW).
+  With the ties at their old full reactance N is 904 MW: halving the ties on the old angles overloads the N unit. With Y2 = 0.9 the Iberian surplus falls
+  by about 650 MW. Findings 1-3 of the audit are therefore one problem and need one new load flow with new angles (route: patch_lfstate.py, S34 sec 14).
+- **Filter leak: a way not tried before.** Tried or proposed earlier: breaker (63 nodes), cancelling current source (add_cfoff.py, S30 sec 25, unstable or too weak), patch_rescf.py
+  (cannot work, S34 sec 101), patch_cftrip.py (+3 kV before the event, S34 sec 108). `res_filter_check.py`: the current loop already includes the filter; area plants at a share of 0.2 hold
+  net IQ within 0.002-0.005 pu of Kpf x ID, while the filter alone would add 0.065-0.073 pu. Only gate-blocked plants leak: 11 plants, 285-339 Mvar at r 79.5-82.3.
+  `patch_gateon.py`: gates stay on at zero order; six labels, no component or node added; nothing changes before a trip. Expected effect
+  small: S32 sec 22 gives 0 to -3 kV offline without the filters. Not for plants with Qmode other than 0.
+- **Load exponents were already screened** (S34 sec 58, 165, 166): Q exponent 3-4.5 instead of 6 raises the voltage after the collapse by 18-40 kV in the twin; P exponent 0.3 moves the
+  frequency earlier. Those screens predate the core model (S34 sec 195), so the plateau result needs one check before reuse; they are not a new lever for the dip.
+- Part II: none of the 111 cases has a timed loss (`part2_timed.py`).
+Signed: claude-paper.

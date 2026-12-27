@@ -10,7 +10,7 @@ changed. r = t - 12 s. Status: **measured** (seen in a record or the solver inpu
 |---|---|---|---|---|
 | 1 | **The path to France is 34 % too long.** L_CEW went from 16 to 34.9 ohm in chain v49 "at constant total", but the two ties are in parallel: 31.9 -> 42.8 ohm (RUNLOG sec 26 / 27). The dossier still says 16 ohm. | `line_diff.py`; reactance N to the Continental machines 48 ohm (v71: 37) | Peak import 3,426 MW against 4.6-4.8 GW measured. v71 and its variants, with the path back at 31.9 ohm, reach 4.45-4.56 GW | measured |
 | 2 | **The start dispatch does not match the network.** Units start at the angles of an older load flow and keep the power those angles give. Sum +869 MW against design; unit N 760 MW runs at 1,323 MW on 844 MVA (1.57 pu) in the best run and all eight long Part II runs read; Catalan 535 MW unit at 310 MW; the two Catalan nuclear units -60 and -103 MW | `state_scan.py`, `run_extremes.py` | Shifts flows towards France and the timing of the slip. Every line change shifts it again | measured |
-| 3 | **Converter plants deliver 3.4 % less than ordered** (19,890 of 20,590 MW at r 0; the same 3 % gap at r 54 and r 76). Hidden, because the units of no 2 make it up | `res_delivery.py` | About 700 MW of south-western output missing | measured; cause not yet found |
+| 3 | **Converter plants are ordered 3.5 % too little** (19,870 MW ordered, 19,873 delivered, 20,590 design). The converters follow their order exactly. Corrected 2026-12-27: the first version of this row blamed the current control | `res_order_check.py` | About 720 MW of renewable output missing; the units of no 2 make it up | measured; cause known (sec 7) |
 | 4 | **Part of the generation loss follows the clock.** 15 steps cut southern renewable output by 15.7 % of its base at r 80.02-81.50; Portuguese load +18.3 % at r 81.0; HVDC off at r 83.96. The report's model has three timed trips only (one gas unit, one 220 kV line, the Morocco ties), [FR] p.299 | `timers.py` | About 0.5 GW is cut on the clock before the reversal at r 80.3 (calculated). The swing timing is partly imposed. No such step in the seven mitigation cases checked | measured |
 | 5 | **Tripped renewable plants stay connected with their filter capacitors** and feed about +300 Mvar (r 79.3-81.6). Real plants open a breaker | `state_scan.py` | Raises voltage at the tripped sites; at Badajoz about 108 Mvar on 6.6 GVA, some 6 kV | measured; kV calculated |
 
@@ -49,7 +49,7 @@ published settings used for Sevilla (delay 1.08 for 1.0 s) and Caceres.
 The errors compensate each other, so correcting one alone makes other results worse. The trials v71 to v85 showed this pattern. Proposed as one version:
 1. France path back to about 32 ohm, with the real tie lengths.
 2. New load flow on the network as built, new start angles, no hand-made power corrections; plant output corrected for no 3 first.
-3. Breaker on every renewable plant, so that a trip also removes the filter.
+3. Tripped plants keep their gates on at zero order, so their own current loop cancels the filter (`patch_gateon.py`, no nodes). A breaker per plant would cost 63 nodes.
 4. Refit of the fitted relays, then replacement of the clock-driven southern steps by relays.
 5. Load exponent 4.1 and load frequency dependence as separate tests afterwards; they affect the voltage rise and the dip.
 
@@ -65,7 +65,7 @@ Commands: see the first lines of each script in `iberia_eq/audit/`.
 |---|---|---|
 | 1 | S34 sec 197 (2026-12-19), chain v49: ties halved to cure the Catalonia collapse, L_CEW x2.18 to keep the total constant; the formula treated one tie, not two in parallel | Yes, S36 sec 26 (2026-12-24). v68 stayed the best run because the shorter path brought the deep dip back |
 | 2 | Two parts. The total surplus (+900 MW) was already in the first v2 builds. Its concentration on the N unit came with the halved ties of v49: that unit gave about 891 MW in v18g2b and 1,323 MW in v68 | Yes: total in the S30/S31 notes ("need reconciling"); overload in S34 sec 207 ("overload of an embedded unit, open"). Never closed |
-| 3 | Present since the first v2 builds (19,873 of 20,590 MW, -3.5 %). The current settles 3-4 % below its reference although the control has an integral term; cause open | Yes, same note as no 2 |
+| 3 | Calibration of 28 November (`cal_v4a`, RUNLOG S30 sec 28) cut every order by 1.5-5 %, because the plants then gave constant current and 3.6 % too much power. The control was changed to constant power soon after, but the cut stayed | Yes: RUNLOG line "RES P 19,875 MW ... as expected: the cal_v4a Pref factors"; never undone |
 | 4 | S34 sec 10 (Portugal, 1,073 MW) and S34b sec 42 (2,198 MW from r 80, 2026-12-10): added because the frequency fell too late. The report gives time and MW only, no place or setting. Owner decision 2026-12-24 (S36 sec 21): keep scheduled for now | Yes, documented |
 | 5 | S30 sec 25: plants trip by gate blocking. A breaker per plant costs 63 nodes. Variable branch without nodes (patch_cftrip) built, but it moved the pre-event voltage by about +3 kV (S34c sec 108); bench test proposed in S35 sec 8, not done | Yes, noted as ~170 Mvar; now measured about 300 Mvar at r 79.5 |
 
