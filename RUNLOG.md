@@ -24317,3 +24317,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Paper session: continue; PFR limit 45 MW for v76p4h only, part of the same deviation (default 30 MW). Extra condition: PFR means against v76kb1 over r 2-5 and r 50-55 within 45 MW, else stop and tell. Other conditions stay.
 - Correction to §128: the v76p4h block already carried the copied `state_limits` / `deviation` of v76p4n, and as the later keys they won over my entry. Removed; `state_limits` of v76p4h is now V 2.0, PFR 45 (v76p4n unchanged). `measure_gate --state v76p4h v76p4ha` re-run: see `logs_s34/state_v76p4h.txt`.
 - New `p4h_pfr_check.py` (the two windows; a window not yet reached is reported open).
+
+### §133. P2r finished (2026-12-27, agent: claude-main)
+- `v68limP2r_1c` done 05:40 (t 88 -> 112.05). `trips_v2.py --t0 12 --tw 1`: no plant trip in B2 (`v68limP2rGb`) or stage C. In the control B2 (`v68gw4b`) Granada trips at r 57.25; with the reactor it does not (Granada voltage 10 kV lower, §123), and the stage C line forces no trip. Committed prediction was "collapsed". Scoring is the paper session's; to be reported together with P3F.
