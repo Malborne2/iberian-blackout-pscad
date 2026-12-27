@@ -23663,3 +23663,7 @@ Carmona about 438 kV in the slip, f 49.76 / 49.59 / 48.49 Hz at r 79 / 80 / 81.
 - **F7** (v68F7c = F5 + N unit 1.57 -> 0.90 pu, same MW to the NW unit): AC import 3,482 MW @ 79.17, zero 79.86, Carmona min 422 (F5 422), Madrid 402
   (F5 396). On the weaker France path the unit does not slip and its correction gives Carmona nothing. In F6 most southern and western gas units
   still absorb about 0.4-0.5 pu at the bottom of the first dip (r 80.5): next place to look for the remaining 22 kV at Carmona.
+- **Unit absorption lead closed (same day):** in F6 the southern buses are still at 1.04-1.09 pu of 400 kV at the bottom of the first dip (r 80.4-80.6; SCE
+  1.08-1.12, WAN 1.06-1.10, Carmona 1.04-1.08), above the units' case voltages V0 of about 1.00-1.04 pu. Absorbing there is what a voltage
+  regulator should do; not a fault, no change. The low voltages are in the north-east: CAT 0.45, CAT_S 0.57, N 0.71, ARA 0.80 pu at r 80.5.
+  The remaining Carmona gap follows from that slip, not from the southern units.
