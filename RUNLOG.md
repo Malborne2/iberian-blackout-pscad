@@ -23564,3 +23564,15 @@ Checked from the raw records (`results_table.py`, `settled_check.py`); v78pkN34g
   | Error of the exchange, r 76.2-80 / 80-81.4 (MW, RMS) | - | 679 / 2,154 | 449 / 4,669 |
   | Error of the frequency, r 76.2-80 / 80-81.4 (mHz, RMS) | - | 64 / 174 | 100 / 606 |
   Cuenca trips at r 77.85 (report 78.95) because VAL starts 1.0 kV higher; thresholds were not retuned. Decision: v71 is not a better base; the best run stays. No further v71 runs.
+
+### 35. GFM 7 % to r 100, GFM 15 % unforced and P10 1,200 Mvar to r 130 (2026-12-27, agent: claude-paper)
+Checked from the raw records (`results_table.py`, `settled_check.py`). The extensions have the same parameters as their r 100 cases; v78gkS07g2D differs from v78gkS15g2D only in GFon, Tgfm and TV of plant 1902.22.
+| Run | Outcome | Plants lost | Margin |
+|---|---|---|---|
+| v78gkS07g2Dc, GFM 7 % (Badajoz 1536.67 only) | not settled, r 100, still in step | 6 from 4a on (last r 80.58) | -4.3 kV (plant 611.11) |
+| v78gkS15UDLcr, GFM 15 %, nothing forced | prevented, r 130 | 0 | +0.9 kV |
+| v76p10s1200kgDLcr, 1,200 Mvar from the start | prevented, r 130 | only the forced trips | +6.2 kV |
+- GFM 7 % continues to r 130 (v78gkS07g2DLcr). GFM 8 % at western Andalusia only (v78gkS08) tests location at a similar size.
+- The executor now continues every run that reaches r 100 in step to r 130 without waiting for this session. Order-only dependencies are not used while a slot is free: they left slots empty on 27 Dec.
+- Planned e-STATCOMs (v76p4ek), CAR - WAN: -5.5 kV at r 50-55 (control -3.5), so 2.0 kV more; at r 70-76 -6.9 kV with the first trip forced (control -3.9), 3.0 kV more, above my 2 kV limit.
+  The Carmona unit reads the filtered WAN voltage, so it absorbs more than it would from its own bus. This favours the measure; state it with the result, and check its size before calling the measure sufficient.

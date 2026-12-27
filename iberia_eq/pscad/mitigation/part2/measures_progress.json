@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 11:32",
- "now": "Voltage control on 15 % and on plants outside the south, 1,250 Mvar after 0.05 s, 2,500 Mvar following the voltage, stronger voltage control of the generators, condensers at half size, and the France path trial.",
- "next": "Grid-forming on 15 % with nothing forced, and on 7 % (Badajoz zone only); starting voltage about 20 kV lower; Granada reactor connected later.",
+ "updated": "27 Dec 2026, 13:55",
+ "now": "Grid code settings for voltage control, the planned e-STATCOMs, condensers at half size, grid-forming on 7 % (to 130 s) and on 8 % at another place, and the late Granada reactor to 130 s.",
+ "next": "Later parts of the grid code runs. Runs that hold to 100 s continue to 130 s. Then the check run for P.O. 7.4.",
  "measures": [
   {
    "code": "P5",
@@ -54,10 +54,10 @@
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 11,
-   "need": 11,
+   "done": 13,
+   "need": 13,
    "running": 0,
-   "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all: all plants to 130 s, 15 % to 100 s. First test was invalid",
+   "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 7 % (Badajoz only) not settled at 100 s, with 6 more plants lost. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s, with all plants or 15 %. First test was invalid",
    "invalid": 1
   },
   {
@@ -131,10 +131,10 @@
    "code": "P10",
    "name": "Lower starting voltage",
    "status": "works",
-   "done": 3,
-   "need": 3,
+   "done": 4,
+   "need": 4,
    "running": 0,
-   "note": "About 10 kV lower (600 Mvar): fails, loses step at 94 s. About 17 kV lower (1,200 Mvar) and 35 kV lower (2,000 Mvar): hold to 100 s"
+   "note": "About 10 kV lower (600 Mvar): fails, loses step at 94 s. About 17 kV lower (1,200 Mvar): holds to 130 s. 35 kV lower (2,000 Mvar): holds to 100 s"
   },
   {
    "code": "P7",
@@ -355,7 +355,18 @@
       "v78gkS07g*b",
       "v78gkS07g*c"
      ],
-     "note": "Shows how few plants are enough"
+     "note": "Still in step at 100 s with 6 more plants lost, but not settled: one plant is 4.3 kV short",
+     "result": "open"
+    },
+    {
+     "code": "GFM",
+     "what": "8 %: western Andalusia only",
+     "tags": [
+      "v78gkS08b1",
+      "v78gkS08g*b",
+      "v78gkS08g*c"
+     ],
+     "note": "Similar size to the 7 % test, at another place: shows whether location matters"
     },
     {
      "code": "P1",
@@ -668,20 +679,31 @@
      "what": "Starting voltage 17 kV lower (1,200 Mvar), to 130 s",
      "tags": [
       "v76p10s1200kgDLcr"
-     ]
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 6.2 kV margin"
     },
     {
      "code": "GFM",
      "what": "15 %, nothing forced, to 130 s",
      "tags": [
       "v78gkS15UDLcr"
-     ]
+     ],
+     "result": "holds",
+     "note": "No plant trips at all; steady; 0.9 kV margin"
     },
     {
      "code": "P2r",
      "what": "Reactor connected after the Granada trip, to 130 s",
      "tags": [
       "v68limP2rL_1Lcr"
+     ]
+    },
+    {
+     "code": "GFM",
+     "what": "7 %: Badajoz zone only, to 130 s",
+     "tags": [
+      "v78gkS07g2DLcr"
      ]
     }
    ]
@@ -708,14 +730,15 @@
      "code": "P4b",
      "what": "Four planned e-STATCOMs, 600 Mvar, first two trips forced",
      "tags": [
-      "v76p4eD*"
+      "v76p4ekb1",
+      "v76p4ekg*"
      ]
     },
     {
      "code": "P4b",
      "what": "Four planned e-STATCOMs, 600 Mvar, nothing forced",
      "tags": [
-      "v76p4eU*"
+      "v76p4ekU*"
      ]
     }
    ]
