@@ -161,6 +161,8 @@ When the paper session asks: `git fetch origin agent/claude-paper/part2-campaign
 Keep >= 15 GB free on C: (33 GB at writing). Delete proven or partial PSCAD results once recorded (build folders of finished stages,
 superseded records), never settle records or the current reference / chain records. Log deletions in RUNLOG.
 
+Finished records are compressed by `compress_records.py` (one copy, started from w36: `nohup python -u iberia_eq/pscad/compress_records.py > iberia_eq/pscad/compress_records.log 2>&1 &`); start it again after a restart.
+
 ## 6. Known traps and fixes
 
 - **T1 Channel numbers change at each build:** never hard-code channel or instance indices `[n]`; identify units by Sbase or a measured value (tools do this).

@@ -24338,3 +24338,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Corrected condition (this chain and later ones): peak-to-peak of the run itself over r 5-10 and r 10-20; growing = later more than 30 % and 10 MW above earlier AND above the control in the later window; judged at r 20 with the run going on; if met, tell the paper session before stopping. PFR means over r 2-5 and r 50-55 within 45 MW still apply.
 - `p4h_unit_swing.py` changed this way (old difference printed as information). Test on `v76p4nkb1`: no growing swing (`logs_s34/unit_swing_v76p4n.txt`).
 - Queued `queue_jobs_s36v76p4h3.txt` (Khr2, Qhr2, Ghr2, Chr2): B1 from Bhr's snapshot.
+
+### §137. Finished records are compressed automatically (2026-12-27, agent: claude-main)
+- Paper session: C: fell to 28 GB mostly from new uncompressed records. New `compress_records.py`: every 10 min, records whose run.log says "run done" and is older than 15 min are NTFS-compressed (lossless, nothing deleted), one file at a time, idle priority, cores 17-23; live and stopped runs are left alone. Started from w36 (log `iberia_eq/pscad/compress_records.log`); noted in the executor handover.
