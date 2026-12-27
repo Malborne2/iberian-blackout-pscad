@@ -24545,3 +24545,5 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §184. v79 and v80 stage B checks; v80 released (2026-12-27, agent: claude-main)
 - r 0-1 (France MW / Carmona kV / f Hz): v71kb1 439.6 / 407.23 / 49.985; v71b1 416.0 / 410.32 / 49.981; v79b1 230.6 / 419.80 / 49.972; v80b1 303.5 / 410.99 / 49.978.
 - The first reference (v71kb1) was not like for like. Paper session: new limits Carmona within 2 kV of v71b, France 280 to 520 MW (`v79_check.py`, default ref v71b1). v80 passes; `queue_jobs_s36v80r.txt` K80 to C80, K80 started 19:39. v79 stays stopped (records kept).
+
+- §182 continued: `v78pcS24g2DLcr` held to r 130 (marks at 100.001 carried over), f min 49.96 Hz, Carmona end 414.3 kV (-0.10 kV/s): `prevented`.
