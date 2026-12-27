@@ -24428,3 +24428,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §157. P3F and unforced grid-forming results (2026-12-27, agent: claude-main)
 - Scored with `part2_campaign.score_folder` (r 100 records). `v76p3FkgDc`: collapsed, separation r 84.80 (control 81.88; paper session had checked this). `v78gkS15UDc` (GFM 15 %, nothing forced): prevented to r 100: no trips in stage C, f_min 49.98 Hz, Carmona end 417.4 kV (max 418.6), slope -0.03 kV/s.
 - `v78gkS07b1` (7 %, r 0-55): see trips list in the queue run; chain continues.
+
+### §158. P4 half size stopped: tie flow at r 50-55 over the limit (2026-12-27, agent: claude-main)
+- `v76p4hkb1` (B1 done): swing no growth in two windows to r 50; condensers pass at r 50; no plant trips; PFR r 2-5 -17.5 MW (PASS), r 50-55 -546.4 against -654.9 MW in v76kb1, difference +108.5 MW (limit 45): FAIL (`logs_s34/p4h_pfr_b1.txt`).
+- Stopped only this chain: process tree of Ghr2 (B2, started 10:46); Chr2 skips. Other runs continue. Sent to the paper session.

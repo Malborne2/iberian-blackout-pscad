@@ -1,0 +1,3 @@
+ok   r 2-5: PFR    197.5 vs    215.0 MW, diff -17.5 (limit 45)
+FAIL r 50-55: PFR   -546.4 vs   -654.9 MW, diff +108.5 (limit 45)
+PFR CHECK FAIL

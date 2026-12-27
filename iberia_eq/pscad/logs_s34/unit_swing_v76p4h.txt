@@ -1,4 +1,4 @@
-ok   SyncUnit(20) S 50000 P0 -795         run r5-10   76.6  r10-20   24.2 MW | control r10-20   85.9 | (info: run-control  192.0   77.5)
-ok   SyncUnit(15) S 50000 P0 0            run r5-10   93.3  r10-20   83.5 MW | control r10-20  103.8 | (info: run-control  203.3  125.8)
-GROW PFR                                  run r5-10   59.7  r10-20   77.8 MW | control r10-20   77.2 | (info: run-control   94.4   72.6)
-UNIT SWING CHECK: GROWING PFR
+ok   SyncUnit(20) S 50000 P0 -795         r5-10   76.6 (ctl  116.5)  r10-20   24.2 (ctl   85.9)  r20-30   43.9 (ctl   65.1)  r30-40   31.9 (ctl   39.0)  r40-50   29.3 (ctl   35.1)
+ok   SyncUnit(15) S 50000 P0 0            r5-10   93.3 (ctl  116.5)  r10-20   83.5 (ctl  103.8)  r20-30  255.4 (ctl  299.7)  r30-40  258.0 (ctl  293.8)  r40-50  110.1 (ctl  151.0)
+ok   PFR                                  r5-10   59.7 (ctl   63.6)  r10-20   77.8 (ctl   77.2)  r20-30  277.3 (ctl  294.8)  r30-40  270.5 (ctl  294.3)  r40-50  102.9 (ctl  156.6)
+UNIT SWING CHECK to r 50: no swing growing in two windows in a row
