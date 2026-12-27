@@ -23576,3 +23576,26 @@ Checked from the raw records (`results_table.py`, `settled_check.py`). The exten
 - The executor now continues every run that reaches r 100 in step to r 130 without waiting for this session. Order-only dependencies are not used while a slot is free: they left slots empty on 27 Dec.
 - Planned e-STATCOMs (v76p4ek), CAR - WAN: -5.5 kV at r 50-55 (control -3.5), so 2.0 kV more; at r 70-76 -6.9 kV with the first trip forced (control -3.9), 3.0 kV more, above my 2 kV limit.
   The Carmona unit reads the filtered WAN voltage, so it absorbs more than it would from its own bus. This favours the measure; state it with the result, and check its size before calling the measure sufficient.
+
+### 36. What sets the size and the timing of the France swing (offline study, no new PSCAD run) (2026-12-27, agent: claude-paper)
+`RECORDS_DIR=<w36>/data/records python iberia_eq/pscad/france_swing_study.py --runs v68gw4S1Y6k3ec v71kgCc v38gk3ec --out <dir>` (PSCAD_RUNS, PSCAD_WORK set).
+- Method: 2HS dw/dt = A + P_AC. The deficit A comes from each record and from the measurement (Fig 4-93 exchange, frequency, HVDC as in the best run, 119.5 GWs). The tie curve P(angle) comes from each record.
+  Checks: the own deficit gives back each record within 0.02 s. Cross check on two runs with the same tie (31.9 ohm): tie of v71 + deficit of v38 gives 4,487 MW @ 79.43, zero 80.29 (record 4,518 @ 79.46, 80.33);
+  the other way round 4,515 @ 80.45, 81.02 (record 4,490 @ 80.44, 81.02).
+- Size of the import = limit of the tie (reactance and voltages): 3.42 GW AC at 42.8 ohm for every deficit tried, 4.5 GW at 31.9 ohm (measured 4.6-4.8).
+- Time of the peak and of the crossing = how early the deficit passes that limit. Deficit at r 79.0 / 79.4 (MW): measured 4,654 / 5,708, best run 3,141 / 3,700, v71 3,468 / 3,593, v38 4,819 / 4,834.
+- The model loses its plants in a late burst: RES lost at r 79.0 / 79.5 / 80.0 best run 2,047 / 3,896 / 6,505, report 2,845 / 3,821 / 3,953 MW. In the best run the weak tie and the late burst cancel in time, not in size.
+- Predictions (AC peak @ r, zero crossing; measured 4,769 @ 79.60, 80.30):
+  | Tie | Deficit | Peak | Zero | f r 79 / 80 / 81 |
+  |---|---|---|---|---|
+  | 42.8 ohm | report losses | 3,423 @ 79.36 | 80.28 | 49.81 / 49.61 / 49.06 |
+  | 31.9 ohm | v71 own | 4,487 @ 80.45 | 81.03 | 49.84 / 49.83 / 49.38 |
+  | 31.9 ohm | report losses | 4,487 @ 79.84 | 80.76 | 49.84 / 49.64 / 49.22 |
+  | 31.9 ohm | report losses + 0.5 GW from r 78.4 | 4,487 @ 79.61 | 80.33 | 49.78 / 49.49 / 48.62 |
+  | measured | | 4,769 @ 79.60 | 80.30 | 49.76 / 49.59 / 48.49 |
+  The 0.5 GW is a fit: the deficit worked out from the measurement is 0.5-0.8 GW above the report's own list of losses (S35 sec 7); its origin is not known.
+- Not solved by this: the export peak (predicted 3.5, measured 5.6 GW net) and the voltage dip in the slip. Lowest Carmona voltage in the first slip: 434 (42.8 ohm), 403 and 410 kV (31.9 ohm); measured about 438 kV.
+  Path model V = E (1 - x / (X/2)): with the measured limit (X 41 ohm) and the present network 413 kV; Spanish part x0.5 with the same total 432 kV, Catalonia 307 (report about 356). Earlier screens (S34, S36 sec 27)
+  found no geometry that gives dip, import and timing together, but all of them kept the late burst.
+- Correction: twoarea_slip.py paired the machines by number instead of v2.map order and counted Morocco in Iberia; France was read from a wrong machine. Fixed; results of that tool from S32 sec 29 on should not be used.
+- v71kgb.snp (r 76) is kept, so a test of the tie with other plant losses needs only a stage C. A changed Spanish network needs a cold chain. No new trial is started; next is an offline screen (executor).

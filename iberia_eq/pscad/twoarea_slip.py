@@ -26,7 +26,7 @@ def hs_map(build):                                               # SyncUnit / Pu
     bf = os.path.join(WORK, build, "v2.gf81_x86"); fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(bf, "Main.f"), encoding="latin-1").read())
     out = []
     for d, a in re.findall(r"CALL (SyncUnit|PumpUnit)Dyn\((.*?)\)\s*\n", fs, flags=re.S):
-        v = [x.strip() for x in a.split(",")]; o = 0 if d == "SyncUnit" else 1
+        v = [x.strip() for x in a.split(",")]; o = next(i for i, z in enumerate(v) if re.match(r"-?[\d.]", z))   # first number = Sbase (RT_n / breaker names may lead)
         out.append((d, float(v[o + 4]), float(v[o]), float(v[o + 5]) if d == "SyncUnit" else None))
     return out
 
@@ -35,12 +35,13 @@ def lp(x, n=40): return np.convolve(np.pad(x, (n // 2, n - n // 2 - 1), mode="ed
 def extract(run):
     t, c = load(os.path.join(RUNS, run), "v2"); r = t - 12; m = (r >= A.x0 - 0.2) & (r <= A.to); r = r[m]; dt = r[1] - r[0]
     hs = hs_map(re.sub(r"(c|c1|c2)$", "", run)); syn = [x for x in hs if x[0] == "SyncUnit"]
-    units = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(") and k.endswith(":Wspd")}, key=lambda u: int(u[9:-1]))
+    mp = open(os.path.join(WORK, re.sub(r"(c|c1|c2)$", "", run), "v2.gf81_x86", "v2.map"), encoding="latin-1").read()
+    units = list(dict.fromkeys(re.findall(r"(SyncUnit\(\d+\)):", mp)))   # v2.map order = CALL order (2026-12-27: was sorted by number = wrong machines)
     if len(units) != len(syn): sys.exit(f"{run}: {len(units)} SyncUnit records vs {len(syn)} CALLs")
     ib, ce = [], None
     for u, (d, H, Sb, P0) in zip(units, syn):
         if P0 == -795.0: ce = (u, H, Sb)                         # CEW (P0 -795 MW on 50 GVA); CEE (P0 0) left as the remote CE
-        elif Sb >= 20000 or P0 is None: continue
+        elif Sb >= 20000 or P0 is None or P0 == 4033.4: continue       # CEE; Morocco (2026-12-27)
         else: ib.append((u, H, Sb))
     HS_I = sum(H * Sb for _, H, Sb in ib)
     wI = sum(H * Sb * c[u + ":Wspd"][m] for u, H, Sb in ib) / HS_I / W0
