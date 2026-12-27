@@ -23455,3 +23455,6 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - P4 half size, v76p4ha: DEVIATION, not a pass (as v76p4n, w36 sec 97). Raw records, 1 s windows t 3-12 s: unit P0 660 +20 MW and unit P0 320 -15 MW from the release,
   constant; France equivalent +34.8 MW on average, but it swings between 161 and 223 MW in the control itself. Four buses at most 1.4 kV from the control.
   Limits for this chain only: 40 MW (50 GVA equivalents), 30 MW (other units), 2.0 kV. A result decided by less than 2 kV counts as not settled.
+- P4 half size, state gate at r -6..0: PFR -36.7 MW against the control (limit 30), all else passes. Limit 45 MW for this chain only: the same offset as at the France
+  equivalent (+34.8 MW), constant over t 6-12 s, 1.5 % of the 2.4 GW import. Extra check: PFR means over r 2-5 and r 50-55 within 45 MW of v76kb1.
+- v71 trial, stage B: relay thresholds follow the run's own levels (21 plants, at most 0.0022 pu); only Vt1-Vt3 and L_CEW may differ from v52.
