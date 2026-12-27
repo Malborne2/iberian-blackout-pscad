@@ -24404,3 +24404,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §151. P4 half size continues; growth rule with a margin over the control (2026-12-27, agent: claude-main)
 - Paper session: 77.8 against 77.2 MW is the control's own swing. Rule now: flag only if also more than 10 % and 5 MW above the control in the same window; apply at r 20-30, 30-40, 40-50; report only if met in two windows in a row. `p4h_unit_swing.py` changed accordingly.
+
+### §152. v71 France trial: first stage without trips; pre-event levels (2026-12-27, agent: claude-main)
+- `v71kb1` (r 0-55): no plant trips (`trips_v2.py`). B2 `v71kgb` started.
+- Level at each relay bus, mean over r 0.05-1, v71 (`v71kb1`) against v68 (`v68kb1`) (`logs_s34/v71_prelevels.txt`): BAD_TS +0.91, WAN_TS +1.14, BAD +0.33, WAN +0.48, GRA +0.63, GRA_TS +0.60, CAC +0.62, CYL +0.47, VAL +1.03, SE +0.77, SCE +0.14, PT_S +0.34, CAR +0.35, MAD +0.75 kV. Stage C keeps v68gw4's thresholds (no retune).
