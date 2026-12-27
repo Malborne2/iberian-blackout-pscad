@@ -23806,3 +23806,13 @@ Signed: claude-paper.
 - Commands: `swing_free.py v68gw4S1Y6k3ec --out <dir> --var "ref:marec=1" "s24t:cew=24,res=1.0385,p.RT_11=0.9,ma1=49.5,ma2=49.35,sched=1,mat=1" "s24e:cew=22,res=1.0385,p.RT_11=0.9,ma1=49.5,ma2=49.35,sched=1,mat=1,es=1.2"
   "y15t:cew=23,res=1.0385,p.RT_11=0.9,ma1=49.5,ma2=49.35,ff=0,sched=1,xl=1500,es=1.15,mat=1" "C0:cew=24,res=1.0385,p.RT_11=0.9,dt.A=-0.35,ma1=49.5,ma2=49.35,mat=1,ff=0"`; figure `swing_free_fig.py`, `figs/france/france_dip_offline.png`.
 Signed: claude-paper.
+
+### 50. GFM 8 % to r 130: not settled; bench result; gates-on screen (2026-12-27, agent: claude-paper)
+- **`v78gkS08g2DLcr` (grid-forming, western Andalusia, 8 %)**, raw record: no separation, 7 plant trips (last at r 80.73), f 49.94 Hz, Carmona 431.7 kV at the end. `score_folder` of the executor says prevented because it only looks for a separation;
+  `settled_check.py` says **not settled** and is right. The Badajoz-area plant (1,536.67 MVA) stands at 1.1211 pu mean against its stage-2 threshold 1.1191 (0.8 kV above) for the whole 30 s.
+- **Why it does not trip:** the relay compares the unfiltered VDF, whose 1 ms samples swing between about 1.114 and 1.128 pu. Each sample below the threshold resets the 1.7 s timer; the longest time above it is 0.06 s. (The Trel filter feeds stage 1 only.)
+  With a filtered measurement this plant would trip. The same holds in every run: stages 2 and 3 of the area plants act a few kV above their nominal threshold. The fitted thresholds include this effect. New script `iberia_eq/audit/margin_check.py <record> <case>`.
+- **Order against current (correction to sec 47):** the executor's bench confirms sec 48: converters follow their orders (P/Pref 1.001-1.009); the orders are 0.853-0.886 instead of 0.9.
+- **Filter:** on the bench a plant with zero order and gates on exports -1.2 / +0.3 / +0.1 Mvar; with gates blocked 244.7 / 44.1 / 12.6 Mvar. `patch_cftrip.py` oscillates and is dropped.
+- **`patch_gateon.py` and snap_gate:** g1..g6 = h * EN and ONE are computed every step (RES_Plant.f of v68gw4S1Y6k3e, lines 393 and 1126-1141), so the change acts after a restore. The executor adds it to the checked list; the generated code is compared before launch.
+Signed: claude-paper.

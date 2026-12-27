@@ -2954,6 +2954,49 @@
 ]
 ]
 },
+"v78gkS08g2DLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.940 -> 49.942 Hz, margin -1.1 kV: plant 1536.67 MVA would reach 1.1191 pu (now 1.1211)",
+"mtime": 1798402587,
+"outcome": "not settled",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Badajoz4b"
+],
+[
+100.0,
+"Badajoz5b1"
+],
+[
+100.0,
+"BadajozTS3"
+],
+[
+100.0,
+"Caceres"
+],
+[
+100.0,
+"Cadiz"
+],
+[
+100.0,
+"Granada"
+],
+[
+100.0,
+"Segovia"
+]
+]
+},
 "v78gkS08g2Dc": {
 "BRKFR": null,
 "OOS": null,
