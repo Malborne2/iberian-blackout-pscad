@@ -1,0 +1,4 @@
+ok   SyncUnit(20) S 50000 P0 -795         run r5-10   76.6  r10-20   24.2 MW | control r10-20   85.9 | (info: run-control  192.0   77.5)
+ok   SyncUnit(15) S 50000 P0 0            run r5-10   93.3  r10-20   83.5 MW | control r10-20  103.8 | (info: run-control  203.3  125.8)
+GROW PFR                                  run r5-10   59.7  r10-20   77.8 MW | control r10-20   77.2 | (info: run-control   94.4   72.6)
+UNIT SWING CHECK: GROWING PFR

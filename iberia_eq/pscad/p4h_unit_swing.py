@@ -27,7 +27,7 @@ for S, P0, n, p in U:
     L = pool.get((S, P0))
     if not L: continue                                                       # a unit the control lacks (condensers)
     i = min(range(len(L)), key=lambda k: abs(np.mean(np.interp(ra[ra <= 1], rb, L[k])) - np.mean(p[ra <= 1]))); rows.append((f"{n} S {S:.0f} P0 {P0:.0f}", p, L.pop(i)))
-pfr = [np.asarray(load(os.path.join(RUNS, t), "v2")[1]["PFR"]).ravel() for t in (a.run, a.ctl)]; rows.append(("PFR", pfr[0], pfr[1]))
+pfr = [np.asarray(load(os.path.join(RUNS, t), "v2")[1]["PFR"]).ravel() for t in (a.run, a.ctl)]; rows.append(("PFR", pfr[0][:len(ra)] if len(pfr[0]) >= len(ra) else np.pad(pfr[0], (0, len(ra) - len(pfr[0])), "edge"), pfr[1]))   # a live record grows between reads
 if ra[-1] < W2[1] - 0.02: print(f"UNIT SWING CHECK: open, run at r {ra[-1]:.2f} (judged at r 20)"); sys.exit(0)
 for n, p, c in rows:
     x, y = sm(p), sm(c); e, l, cl = ptp(ra, x, W1), ptp(ra, x, W2), ptp(rb, y, W2)

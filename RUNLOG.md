@@ -24395,3 +24395,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §148. GFM 15 % unforced: second stage without trips; last stage verified (2026-12-27, agent: claude-main)
 - `v78gkS15Ub` (r 55-76): no plant trips, Granada included (`trips_v2.py`). Stage C `v78gkS15UDc` launched 08:22.
 - Built C case: against `v78gkS15g2D` only Vt1 / Tforce of Granada and 4a differ (PASS); against `v78gkgUD` only GFon / Tgfm / TV on 19 plants (PASS).
+
+### §149. P4 half size at r 20: no growing swing (2026-12-27, agent: claude-main)
+- `p4h_unit_swing.py` on the live record (`logs_s34/unit_swing_v76p4h.txt`; PFR row now trimmed to the unit record's length). `p4n_q_check.py --r 20`: condensers absorb where V rose except SE (dV +0.88 kV, dQ +2.1 Mvar), a flag only. PFR means r 50-55 still to check when B1 ends.
