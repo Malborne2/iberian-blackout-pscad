@@ -29,3 +29,4 @@ v71F10 | agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.7 agg3=35.68:1.5 pss=1692:0 r
 # v81 / v85 STOPPED (start dispatch wrong, RUNLOG sec 45); v82 replaced. Pmec trims from trim_calc.py against v80b1. Same route and stage C spec as v80.
 # v86 (as v82, L_CEW 1.78): V0=1.01971 Pmec=-0.7016 ; P0=570.0 0.3867 ; V0=1.01350 0.0632 ; P0=320.0 0.0374 ; P0=330.0 -0.0272
 # v87 (as v81 linex): P0=570.0 0.3906 ; P0=1520.0 -0.1224 ; V0=1.01971 0.8067 ; V0=1.01437 -0.4240 (2 units) ; V0=0.99592 -0.1815 (2 units) ; V0=1.01350 2.1838 ; P0=660.0 -0.1336 ; V0=1.03177 -0.5830 (2 units) ; P0=320.0 0.0191
+# v88 (replaces v83, same linex L11=1.151,L17=0.290,L_CEW=1.5): V0=1.01971 Pmec=-0.8743 ; P0=570.0 0.3867 ; V0=1.01350 -0.0925

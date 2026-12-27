@@ -23736,3 +23736,6 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
   change alone (-258 MW) would lower the France exchange below the limit. v87 is a risk: two units ramp 1.5 and 2.2 pu after the release.
 - v85 stopped in stage A (same line change); a corrected version follows only if v87 passes. If a network version is adopted, the clean route is a new
   load flow with the new lines and new start angles, not trims.
+- **v83** (executor's check): France 571.3 MW (limit 520), Carmona 411.00 kV, units between 0 and 1.2 pu: held, limit not moved. Units against v80b1: N +115 MW,
+  535 MW unit +164 MW, sum +280 MW. **v88** replaces it: N trim -0.8743 (back to 760 MW), 535 unit -0.0925 (about 494 MW, 0.83 pu), sum -170 MW, expected
+  France exchange about 400 MW.
