@@ -24437,3 +24437,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Paper session: the r 50-55 difference is the measure's own effect (PFR control -655, P4 half -546, P4 full -446, P3F -549, P10 600 -394, P10 1200 -134 MW). For every measure active from r 0 the 45 MW limit applies at r 2-5 only (P10 excepted by design); at r 50-55 report, do not stop. `p4h_pfr_check.py` changed.
 - `queue_jobs_s36v76p4h4.txt` (priority): B2 `Ghr3` from the kept B1 snapshot, C `Chr3`.
 - `queue_jobs_s36gfm3L.txt`: v78gkS15UD r 100 to 130, record `v78gkS15UDLcr`, after the grid code first stages (paper accepted v78gkS15UDc: prevented to r 100, +1.0 kV).
+
+### §161. Identity check v78qa against v78a fails; both grid code chains held (2026-12-27, agent: claude-main)
+- `qa_identity.py`: 711 of 875 channels differ, first at t 0. Plant module order differs (v78 pscx is the stage-B build, §23500), so plant channels compare different plants by index. Bus channels: instantaneous values differ (largest V_BAD_TS 221, V_GRA_TS 220 kV per phase = angle drift); mean magnitudes t 1-1.5 equal to 0.1 kV; t 11-12: GRA_TS +0.5, WAN_TS +0.2, GRA +0.1, others 0.0 kV; PFR 367.7 against 367.9 MW; unit speed largest 0.037.
+- Cause, as far as checked: the reference v78a was run at 13:36 on 12-25 from a pscx that was rebuilt at 15:00 for stage B (`--gfm-both`, relay thresholds). v78q is a copy of the 15:00 pscx, so the comparison is not block against no block. My error in §145: I did not check that the reference was built from the same case.
+- Clean test (not started): a cold stage from an unpatched copy of the same v78 pscx against v78qa, about 1 h. Waiting for the paper session.
