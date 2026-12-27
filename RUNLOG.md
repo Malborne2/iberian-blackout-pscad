@@ -24271,3 +24271,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `stagec_s36v78.txt` v78pkN34 = v78pkS15 with `res=` PT_S 2978.89, VAL 2015.56, ARA 1784.44, CYL 998.89, each copied from the all-plants P1 line `v78pk`; `stagec_s36v78c.txt` v78pkN34g2D = v78pkS15g2D. `make_stagec --dry` v78pkN34: 67 sets, no refusal (same baseline rvt warnings as other runs).
 - Queued `queue_jobs_s36p1n34.txt` as `queue.d/jobs_s36p1n34.txt` (WpN34 waits for `jobs_s36v71b:A71t`; share_check sbase 2978.89,2015.56,1784.44,998.89).
 - Copied `measures_progress.json` from `agent/claude-paper/part2-campaign` a79c8388 (78 done).
+
+### §121. C2 finished; P2r map check (2026-12-27, agent: claude-main)
+- C2 `v68limC2B_1c` run done 03:06 (t 88 -> 112.05). To be reported with P2r and P3F in one message.
+- P2r map check, `v68limP2rG/v2.gf81_x86/v2.map` against `v68k`: dimensions, subsystem/node map and data structure identical; only the run time, FINISH_TIME and the order of the recorder channel list differ. `Main.f`: module (`*Dyn`) calls identical in number, order and rating; the only differing CALL lines are the load-branch `E_VARRLC1_EXE` arguments of the core patch. Pass; still to confirm on the B2 record (no change against the control before the reactor ramps at t 67.5) together with the flux check.
