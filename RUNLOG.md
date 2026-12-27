@@ -24408,3 +24408,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §152. v71 France trial: first stage without trips; pre-event levels (2026-12-27, agent: claude-main)
 - `v71kb1` (r 0-55): no plant trips (`trips_v2.py`). B2 `v71kgb` started.
 - Level at each relay bus, mean over r 0.05-1, v71 (`v71kb1`) against v68 (`v68kb1`) (`logs_s34/v71_prelevels.txt`): BAD_TS +0.91, WAN_TS +1.14, BAD +0.33, WAN +0.48, GRA +0.63, GRA_TS +0.60, CAC +0.62, CYL +0.47, VAL +1.03, SE +0.77, SCE +0.14, PT_S +0.34, CAR +0.35, MAD +0.75 kV. Stage C keeps v68gw4's thresholds (no retune).
+
+### §153. Late-reactor P2r: second stage passes its checks (2026-12-27, agent: claude-main)
+- `v68limP2rLGb`: Granada trips at r 57.25 as in the control; all buses equal `v68gw4b` up to the ramp (0.000 kV before t 71.95); after it GRA -5.3 kV, BAD -1.7 kV (mean to t 88); highest core flux 1.107 pu (`logs_s34/p2rL_flux_check.txt`). Stage C `Crl` follows.
