@@ -23599,3 +23599,25 @@ Checked from the raw records (`results_table.py`, `settled_check.py`). The exten
   found no geometry that gives dip, import and timing together, but all of them kept the late burst.
 - Correction: twoarea_slip.py paired the machines by number instead of v2.map order and counted Morocco in Iberia; France was read from a wrong machine. Fixed; results of that tool from S32 sec 29 on should not be used.
 - v71kgb.snp (r 76) is kept, so a test of the tie with other plant losses needs only a stage C. A changed Spanish network needs a cold chain. No new trial is started; next is an offline screen (executor).
+
+### 37. France swing: network against the real lines, screens F1-F4 (2026-12-27, agent: claude-paper)
+Owner: find a better model for the France swing without a deeper voltage dip; changes to the network model are allowed.
+- **Real lines** (`python -X utf8 iberia_eq/pscad/network_x_check.py`; full OSM 400 kV network, 0.253 ohm/km, no 220 kV):
+  - Rubi - Almaraz 43.2 ohm, model CAT - CAC 40.8. Vandellos - Almaraz 39.6, model CAT-S - CAC 34.7. The working idea that the
+    fitted Spanish reactances are far too high is **wrong**: the high ARA-CAT value (130 ohm) has the CAT-S path in parallel.
+  - The error is at the border. Itxaso - France is 34 km (listed line) or about 6.5 ohm for both Basque ties; the model has 33.3 ohm (v38) and
+    16.6 ohm (best run, v71). French hub - Almaraz: 29.0 ohm in the full network; model 35.2 (v38 ties), 26.7 (ties x0.5).
+- **Where the voltage fell** ([FR] 3.2.2.9, p.191-195): at Issel and Lavelanet, on the French side near Catalonia, the report gives
+  "depth" 81 % / 84 % in the first swing and 76 % / 79 % in the second. The second is the deeper one, so these are read as remaining
+  voltage [inf]. At Berge (south-west France) the first swing is given as 44 %. The model has one French bus for both sides, and it falls to 73-169 kV.
+- **Earlier split of the French side** (S34 sec 116, 142, 156, 173): Madrid dip depth 34 kV against 63 kV (v38), but 64 ohm per
+  side kept the import small, and the frequency stalled at 48.4 Hz (forced run) or reached 48 Hz 1 s late (emergent run). It has not been tried
+  with a lower French reactance, the report's loss timing or the core saturation of the present model.
+- **Plant losses** (`zone_loss.py`): lost since r 76.2 at r 79.0 / 79.25 / 79.5 / 80.0: report 2,845 / 3,547 / 3,821 / 3,873;
+  v71 2,173 / 2,400 / 2,394 / 5,258; best run 2,058 / 2,509 / 3,875 / 6,467. The zone stages of BAD, CAC, SCE and PT_S act together
+  at r 79.4-80.2.
+- **Screens in PSCAD**, `stagec_france_f.txt`, from v71kgb.snp to r 82.5: F1 zone stage delay BAD 0.75 s, CAC 1.15 s (were 1.7);
+  F2 + ties at the network fit; F3 F1 + Spanish lines towards the border x0.6 and L_CEW 28.8 ohm (sensitivity); F4 both. The line values
+  jump at r 76, so a good design still needs a cold chain. Requested from the executor.
+- Offline: `france_screen.py` runs the twin with the France tie free. Reference v38: import 4,226 MW at r 79.57, zero 80.15,
+  Madrid 369 kV (record 4,518 / 79.46 / 80.33 / 365). RES reactive support in the dip (`frt`) is excluded, as decided in S34 sec 143.
