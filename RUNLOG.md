@@ -24471,3 +24471,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §167. P4h half-size condensers: no separation to r 100, continuation queued (2026-12-27, agent: claude-main)
 - `v76p4hkgDc`: no separation, 5 trips (R2 76.443, R3 78.83, R4 79.84, R7 80.70, R9 81.04), Carmona end 431.0 kV falling 0.49 kV/s, f end 49.96 Hz: unsettled. `queue_jobs_s36p4hL.txt` (L76p4h, record `v76p4hkgDLcr`).
+
+### §168. France swing, step 1: the twin with the tie free does not give back the record; stopped (2026-12-27, agent: claude-main)
+- Paper session task (offline, no PSCAD). `fullnet_swing.py` in the calibrated set-up (`twin_cfg` BASE0, CL, RT, ENV) with the run's chain keys without `tieadj`, r 76.1-82.5: `bash iberia_eq/pscad/france/run_step1.sh` (from `iberia_eq/pscad`), then `python france/twin_check.py` (result `france/step1.txt`). v38 has no chain keys. The twin has no Carmona bus: WAN stands for it.
+- v71kgCc, twin - record: peak +10 MW, peak time -0.28 s, zero -0.38 s, Madrid -10 kV, WAN +23 kV: FAIL. v38gk3ec: peak -292 MW, time +0.11 s, zero -0.18 s, Madrid +4 kV, WAN +2 kV: FAIL.
+- As instructed, no tuning, and steps 2 and 3 are not started.

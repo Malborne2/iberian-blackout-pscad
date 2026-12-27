@@ -1,0 +1,10 @@
+v71kgCc
+                      peak MW    @ r zero r MAD kV WAN kV
+  record                 4490  80.45  81.02    361    411
+  twin, tie free         4500  80.17  80.64    351    434
+  STEP 1 FAIL: peak time, zero, MAD, WAN
+v38gk3ec
+                      peak MW    @ r zero r MAD kV WAN kV
+  record                 4518  79.46  80.33    365    414
+  twin, tie free         4226  79.57  80.15    369    416
+  STEP 1 FAIL: peak, peak time, zero
