@@ -23702,3 +23702,9 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
 - **v83** = v80 with the ties at real lengths: CAT-FR 35.0, FR-N 9.65 ohm (sec 37), parallel value 7.6 against 7.95 ohm.
 - Predictions: v82 smaller import and shallower dip than v80; v81 shallower dip than v82 at similar import; v83 higher Catalan voltage.
 - F9 (SCE / PT_S stages 2.4 s) and F10 (BAD / CAC 0.65 / 1.05 s), both on F6, from r 76.
+- **Stage B check corrected (executor's values, r 0-1: France MW / Carmona kV):** v71kb1 439.6 / 407.23, v71b 416.0 / 410.32, v80b 303.5 / 410.99,
+  v79b 230.6 / 419.80. My reference v71kb1 was wrong: a B1 record is not comparable with a short stage B, and v71b itself misses the 2 kV limit.
+  New check: Carmona within 2 kV of v71b (410.3); France between 280 and 520 MW. Basis: measured AC about 500 MW at 12:32:00 ([CA] p.104), and the
+  accepted best run starts lower (v68kb1 313-346 MW at r 0.5-1; v71kb1 438-450). v80 passes (303.5; +0.7 kV) and is released; v79 fails
+  on both (+9.5 kV), which confirms sec 41. Open point: v80's France exchange is likely to stay about 100 MW more negative up to r 57 than v71's
+  (measured about -550 MW AC before the Granada trip; v71kb1 -539, v68kb1 -679 at r 54): check on v80kb1.
