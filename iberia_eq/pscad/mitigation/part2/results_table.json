@@ -1407,6 +1407,21 @@
 ]
 ]
 },
+"v68limP2rL_1Lcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.970 -> 49.968 Hz, margin -0.6 kV: plant 646.67 MVA would reach 1.0775 pu (now 1.0764)",
+"mtime": 1798374050,
+"outcome": "not settled",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Granada"
+]
+]
+},
 "v68limP2rL_1c": {
 "BRKFR": null,
 "OOS": null,
@@ -2597,6 +2612,70 @@
 ]
 ]
 },
+"v76p4ekUDc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 0.00, f 49.979 -> 49.976 Hz, margin +5.0 kV",
+"mtime": 1798372204,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": []
+},
+"v76p4ekgDc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 80.50, f 49.960 -> 49.958 Hz, margin +2.9 kV",
+"mtime": 1798373275,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+79.19,
+"Badajoz4b"
+],
+[
+80.5,
+"Badajoz5b1"
+]
+]
+},
+"v76p4hkgDc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 81.04, f 49.955 -> 49.970 Hz, margin +1.6 kV",
+"mtime": 1798369840,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+78.83,
+"Badajoz4b"
+],
+[
+79.84,
+"Badajoz5b1"
+],
+[
+80.7,
+"BadajozTS3"
+],
+[
+81.04,
+"Cadiz"
+]
+]
+},
 "v76p4nkgDLcr": {
 "BRKFR": null,
 "OOS": null,
@@ -2726,6 +2805,45 @@
 [
 94.01,
 "Malaga"
+]
+]
+},
+"v78gkS07g2DLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.951 -> 49.950 Hz, margin +0.5 kV",
+"mtime": 1798376139,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Badajoz4b"
+],
+[
+100.0,
+"Badajoz5b1"
+],
+[
+100.0,
+"BadajozTS3"
+],
+[
+100.0,
+"Cadiz"
+],
+[
+100.0,
+"Granada"
+],
+[
+100.0,
+"Segovia"
 ]
 ]
 },

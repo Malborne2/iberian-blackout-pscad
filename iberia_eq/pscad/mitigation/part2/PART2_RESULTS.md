@@ -1,6 +1,6 @@
 # Part II results, scored from the raw records
 
-Generated 2026-12-27 13:52 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
+Generated 2026-12-27 15:58 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
 
 - **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain, Granada and 4a forced; P1, GFM, P3, P4, P7, P8 and P10 are in the model from r 0, P2d, P2s and P6 act after 4a. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
@@ -19,7 +19,7 @@ Generated 2026-12-27 13:52 by `results_table.py`; do not edit by hand. Outcome r
 | P1 | Voltage control, share of plants | 100 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +4.2 | 49.968 -> 49.968 | v78pkg2DLcr |
 | P1 | Voltage control, only outside the south | 34 % of plants | D | collapsed | 100.0 | 9 | 83.95 | 86.49 | 88.64 | - | - | v78pkN34g2Dc |
 | P1 | Voltage control, nothing forced | 100 % of plants | unforced | prevented | 130.0 | 0 | - | - | - | +6.2 | 49.982 -> 49.981 | v78pkgUDLcr |
-| GFM | Grid-forming, share of plants | 7 % of plants | D | not settled | 100.0 | 6 | 80.58 | - | - | -4.3 | 49.949 -> 49.981 | v78gkS07g2Dc |
+| GFM | Grid-forming, share of plants | 7 % of plants | D | prevented | 130.0 | 6 | 80.58 | - | - | +0.5 | 49.951 -> 49.950 | v78gkS07g2DLcr |
 | GFM | Grid-forming, share of plants | 15 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +1.8 | 49.962 -> 49.963 | v78gkS15g2DLcr |
 | GFM | Grid-forming, share of plants | 24 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +2.2 | 49.963 -> 49.963 | v78gkS24g2DLcr |
 | GFM | Grid-forming, share of plants | 52 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.5 | 49.964 -> 49.950 | v78gkS52g2Dc |
@@ -34,7 +34,7 @@ Generated 2026-12-27 13:52 by `results_table.py`; do not edit by hand. Outcome r
 | P2 | Reactors following the voltage, 4a forced | 3000 Mvar | B | prevented | 130.0 | 7 | 95.41 | - | - | +0.2 | 49.937 -> 49.931 | v68limP2BL_3000c |
 | P2 | Reactors following the voltage, 4a forced | 4000 Mvar | B | prevented | 130.0 | 7 | 96.56 | - | - | +0.5 | 49.939 -> 49.935 | v68limP2BL_4000c |
 | P2r | One reactor at Granada from r 55.5, nothing forced | 150 Mvar | A | prevented | 130.0 | 0 | - | - | - | +2.4 | 49.977 -> 49.975 | v68limP2r_1Lcr |
-| P2r | One reactor at Granada from r 60, after the Granada trip, nothing forced | 150 Mvar | A | prevented | 100.0 | 0 | - | - | - | +1.0 | 49.970 -> 49.970 | v68limP2rL_1c |
+| P2r | One reactor at Granada from r 60, after the Granada trip, nothing forced | 150 Mvar | A | not settled | 130.0 | 0 | - | - | - | -0.6 | 49.970 -> 49.968 | v68limP2rL_1Lcr |
 | P2d | Reactors, all zones, after 0.05 s | 1000 Mvar | D | collapsed | 100.0 | 8 | 96.22 | 99.52 | - | - | - | v68limP2Bd005K_1000c |
 | P2d | Reactors, all zones, after 0.05 s | 1250 Mvar | D | prevented | 130.0 | 6 | 79.2 | - | - | +2.4 | 49.952 -> 49.952 | v68limP2Bd005K_1250c |
 | P2d | Reactors, all zones, after 0.05 s | 1500 Mvar | D | prevented | 130.0 | 5 | 78.62 | - | - | +0.6 | 49.954 -> 49.955 | c130P2Bd005K_1500cr |
@@ -61,7 +61,10 @@ Generated 2026-12-27 13:52 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 2500 Mvar | B | not settled | 130.0 | 10 | 101.7 | - | - | -0.1 | 49.735 -> 49.647 | v68limP4bBL_2500c |
 | P4b | STATCOM | 3000 Mvar | B | prevented | 130.0 | 7 | 94.66 | - | - | +0.2 | 49.936 -> 49.932 | v68limP4bBL_3000c |
 | P4b | STATCOM | 4000 Mvar | B | prevented | 130.0 | 7 | 95.48 | - | - | +0.3 | 49.938 -> 49.934 | v68limP4bBL_4000c |
+| P4 | Synchronous condensers, six official sites | 1000 MVA | D | prevented | 100.0 | 5 | 81.04 | - | - | +1.6 | 49.955 -> 49.970 | v76p4hkgDc |
 | P4 | Synchronous condensers, six official sites | 2000 MVA | D | prevented | 130.0 | 1 | 76.44 | - | - | +5.2 | 49.967 -> 49.968 | v76p4nkgDLcr |
+| P4e | Planned e-STATCOMs, Granada and 4a forced | 600 Mvar | D | prevented | 100.0 | 3 | 80.5 | - | - | +2.9 | 49.960 -> 49.958 | v76p4ekgDc |
+| P4e | Planned e-STATCOMs, nothing forced | 600 Mvar | unforced | prevented | 100.0 | 0 | - | - | - | +5.0 | 49.979 -> 49.976 | v76p4ekUDc |
 | P5 | Higher trip thresholds, own relays | 1.08125 pu | A | collapsed | 96.4 | 9 | 90.92 | 92.05 | 93.62 | - | - | v68limP5ArKa_1p08125c |
 | P5 | Higher trip thresholds, own relays | 1.085 pu | A | prevented | 100.0 | 0 | - | - | - | +1.5 | 49.969 -> 49.969 | v68limP5ArKa_1p085c |
 | P5 | Higher trip thresholds, own relays | 1.08312 pu | A | not settled | 130.0 | 0 | - | - | - | -0.2 | 49.969 -> 49.969 | c130P5ArKa_1p08312c |
@@ -88,6 +91,8 @@ Generated 2026-12-27 13:52 by `results_table.py`; do not edit by hand. Outcome r
 
 | Code | Measure | Size | Base | Outcome | Run to r | Trips from 4a on | Last trip r | Loses step r | France opens r | Margin kV | Frequency Hz, now -> projected | Record |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| GFM | share of plants | 7 % of plants | D | not settled | 100.0 | 6 | 80.58 | - | - | -4.3 | 49.949 -> 49.981 | v78gkS07g2Dc |
+| P2r | at Granada from r 60, nothing forced | 150 Mvar | A | prevented | 100.0 | 0 | - | - | - | +1.0 | 49.970 -> 49.970 | v68limP2rL_1c |
 | GFM | nothing forced | 15 % of plants | unforced | prevented | 100.0 | 0 | - | - | - | +1.0 | 49.979 -> 49.980 | v78gkS15UDc |
 | P10 | Lower starting voltage | 1200 Mvar | D | prevented | 100.0 | 1 | 76.44 | - | - | +6.2 | 49.968 -> 49.959 | v76p10s1200kgDc |
 | P1 | share of plants | 15 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.0 | 49.962 -> 49.947 | v78pkS15g2Dc |
@@ -114,4 +119,4 @@ Generated 2026-12-27 13:52 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | not settled | 100.0 | 7 | 95.48 | - | - | -4.4 | 49.947 -> 49.977 | v68limP4bB_4000c |
 | P5 | 4a forced | 1.125 pu | B | prevented | 100.0 | 1 | 76.44 | - | - | +5.4 | 49.959 -> 49.949 | v68limP5BK_1p125c |
 
-Count: 70 measure runs + 3 reference runs in the first table, 25 first versions in the second: 95 valid measure tests.
+Count: 73 measure runs + 3 reference runs in the first table, 27 first versions in the second: 100 valid measure tests.
