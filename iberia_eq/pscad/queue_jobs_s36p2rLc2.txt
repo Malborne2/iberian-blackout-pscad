@@ -1,0 +1,2 @@
+# S36 sec 165 (paper 2026-12-27): replaces jobs_s36p2rLc (order-only job: dependencies removed). Record v68limP2rL_1Lcr
+LP2rLb | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68limP2rL_1 --from cr --snapbase v68limP2rL_1 --name v68limP2rL_1L --cpu {cpu} --dur-c 142

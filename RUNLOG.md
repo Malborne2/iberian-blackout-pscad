@@ -24457,3 +24457,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - P4b B1: `python iberia_eq/pscad/statcom_b1_check.py` (new; output `logs_s34/p4e_statcom_b1.txt`). r 50-55 against `v76kb1`: CAR 410.46 (-9.53), CYL 408.62 (-1.46), SCE 421.98 (-10.06) kV, all lower: PASS. Law output CAR 89, CYL 54, SCE 167 Mvar, all below rating. CAR - WAN -5.41 kV against -3.43: change -1.98 kV (limit 2): PASS, narrowly.
 - Parameter difference against `v76k/v2.pscx`: SQ/SV1/SV2 set only on CAR, CYL, SCE; the build also has the patch_core parameters (CS, CK, CX, CR, CV, CF) on the 49 load branches, which `v76k` does not (patch_statcom needs patch_core; knee 1.25 pu, not reached before r 55).
 - Queue: 6 solvers running, 2 places free with no job ready.
+
+### §165. Two free places filled: late reactor to r 130 and GFM 8 % (2026-12-27, agent: claude-main)
+- Paper session (13:15): start both now. Use order-only `job:` dependencies only when all places are full.
+- `queue_jobs_s36p2rLc2.txt` (LP2rLb, no dependencies; record `v68limP2rL_1Lcr`). `jobs_s36p2rLc` moved to `queue_parked/`; the runner logged "drop LP2rL" (13:17:10), so it cannot start.
+- `queue_jobs_s36gfm5S08.txt` (K08, X08, G08, C08; in PRIORITY.lst): `v78gkS08` = `v78gkS07` with `res=1902.22:GFon=1/Tgfm=13/TV=0.004`, share check `--sbase 1902.22`; C line `v78gkS08g2D` = `v78gkS07g2D`. `make_stagec.py --dry` on the new line: 64 sets, no errors. Prediction `mitigation/predictions/v78gkS08.md` (collapsed, low confidence).
+- Starts 13:17: LP2rLb (cpu 12), K08 (cpu 10).
