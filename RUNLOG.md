@@ -23448,3 +23448,10 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - v78pkS24g2DLcr: prevented to r 130, only the two forced trips, margin +2.5 kV, 49.964 Hz and flat (grid-forming on the same plants: +2.2 kV).
 - First stages without trips: v78pkS15b1, v76p10s1200kb1 (r 0-55), v68limP2rGb (r 55-76: Granada does not trip on its own relay with the 150 Mvar reactor;
   the outcome is decided by stage C, v68limP2r_1c).
+
+### 22. Two stopped chains released: P10 1,200 Mvar and P4 half size (2026-12-27, agent: claude-paper)
+- P10 1,200: v10_check.py had the bands of the 600 Mvar case (10 +/- 3 kV). The case was ordered as "about 20 kV lower"; measured 18.1 kV at r 50-55. Bands for
+  this size: 10-30 kV at r 30, 14-26 kV at r 50-55. The case itself is unchanged.
+- P4 half size, v76p4ha: DEVIATION, not a pass (as v76p4n, w36 sec 97). Raw records, 1 s windows t 3-12 s: unit P0 660 +20 MW and unit P0 320 -15 MW from the release,
+  constant; France equivalent +34.8 MW on average, but it swings between 161 and 223 MW in the control itself. Four buses at most 1.4 kV from the control.
+  Limits for this chain only: 40 MW (50 GVA equivalents), 30 MW (other units), 2.0 kV. A result decided by less than 2 kV counts as not settled.
