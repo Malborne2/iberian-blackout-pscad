@@ -24387,3 +24387,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §146. P3F: Q check at r 75 fails; stage C held (2026-12-27, agent: claude-main)
 - `p3f_q_check.py --run v76p3Fkgb` against v76kgb (`logs_s34/p3f_q_check.txt`): only 4 of 17 main units absorb more at r 74.5-75.5 (P0 660, 330, 320, one 760); the others absorb the same or less (largest: P0 4033 +77, P0 290 +62, P0 570 +38 Mvar). None beyond 0.45 pu. Swing over r 65-75 above the control's by more than 30 % and 10 Mvar on P0 570, 290, 1692, 4033.
 - Stage C not queued; sent to the paper session.
+
+### §147. P3F stage C released; load test shown as such (2026-12-27, agent: claude-main)
+- Paper session: the §146 condition was wrong (only 8 units were changed, and they see a lower voltage; the 8 absorb 2,265 against 2,142 Mvar; its RUNLOG sec 29). No Kdrp change. Queued `queue_jobs_s36p3Fc.txt` (priority). Title "Tighter voltage control of the synchronous units".
+- Dashboard: `qlagdefb1` shows as "Load test, not a measure run: old snapshot not usable". Later load tests get a title that says so.

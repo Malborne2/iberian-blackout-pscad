@@ -110,10 +110,11 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v78pcS24", "P1", "Voltage control, 24 % of plants, Spanish grid code settings (2 %, 1 s)"),
     (r"v78poS24", "P1", "Voltage control, 24 % of plants, P.O. 7.4 slow response (3.3 %, 20 s)"),
     (r"v78qa", "P1", "Cold stage for the grid code cases"),
+    (r"qlagdef", "TEST", "Load test, not a measure run: old snapshot not usable"),
     (r"v68limP2rL", "P2r", "One 150 Mvar reactor, after the Granada trip"),
     (r"v68limP2r_1L", "P2r", "One 150 Mvar reactor at Granada"),
     (r"v68limP2r", "P2r", "One 150 Mvar reactor at Granada, Final Report Fig 4-113"),
-    (r"v76p3F", "P3F", "Stronger voltage control of the synchronous units (Kdrp 8), Final Report Fig 4-112"),
+    (r"v76p3F", "P3F", "Tighter voltage control of the synchronous units"),
     (r"v71", "CAL", "Trial: stronger path to France (31.9 ohm), not a prevention measure"))
 _CHAINS = ((r"v78gk", "GFM", "Grid-forming plants"), (r"v78pk", "P1", "Plants in voltage control"), (r"v79h", "P7", "More inertia"),
            (r"v76p10", "P10", "Lower starting voltage"), (r"v76p3", "P3", "Synchronous units absorb more"), (r"v76p4h", "P4", "Synchronous condensers, half size"), (r"v76p4", "P4", "Synchronous condensers"),
@@ -179,6 +180,7 @@ def runs(filtered=True):
         if state == "stopped" and not why: why = stop_reason(tag)
         if state == "waiting": why = re.sub(r"^\d\d:\d\d:\d\d\s*", "", lastl_[0].strip())[:120]
         if state == "waiting" and "built ahead: waiting" in txt: why = "built, waiting for a slot"   # "8 solver slots busy ...: waiting for a free slot (30 min)"
+        if tag.startswith("qlagdef"): state, why = "done", "Load test, not a measure run: old snapshot not usable"   # paper 2026-12-27: an expected stop
         wall = (os.path.getmtime(log) if state in ("done", "failed", "stopped") else now) - t0
         # S34 sec 128: speed from the run's own progress. Snapshot restarts start at t_from (not 0), and the build and any
         # slow early phase (CPU collisions, sec 118) must not count: rate over the last 10 min of samples, else since start

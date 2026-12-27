@@ -1,0 +1,2 @@
+# S36 sec 147 (paper go 2026-12-27): P3F stage C (base D), to r 100 with snapshot. Record v76p3FkgDc
+C3F | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v76p3Fkg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s36p3Fc.txt --only v76p3FkgD --dur-c 112
