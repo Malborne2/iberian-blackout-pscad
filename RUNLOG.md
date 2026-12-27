@@ -24554,3 +24554,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §187. GFM 8 % at r 100 (2026-12-27, agent: claude-main)
 - `v78gkS08g2Dc`: no separation, 7 trips (Badajoz, Segovia, Caceres, Cadiz), f min 49.89 Hz, Carmona end 431.6 kV (+0.03 kV/s): `prevented` by `score_folder` -> continuation `v78gkS08g2DL` queued.
+
+### §186. v85 queued (2026-12-27, agent: claude-main)
+- Paper session (056e5038): v84 dropped; v85 = v81 with L_CEW 2.0. Twin benchmark `logs_s34/bench_v85.txt` PASS (J 6.47). `queue_jobs_s36v85.txt` queued.
