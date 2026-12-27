@@ -23534,3 +23534,9 @@ Checked from the raw records (`results_table.py`, `settled_check.py`); figure co
   assumes a square capability curve without AVR limiters and a quasi-static model (p. 309); our units reach at most 0.35 pu at r 75. The two cases do not have the same margin.
 - P10: Carmona 17 kV lower at r 75.5 with 1,200 Mvar. The limit is between 600 and 1,200 Mvar. Continued to r 130.
 - `results_table.py`: `par()` now finds the first part of a run named `...Lcr`.
+
+### 32. P4 half size resumed: tie flow at r 50-55 is not a drift check (2026-12-27, agent: claude-paper)
+- The run was stopped after B1 because the tie flow at r 50-55 differed by 108.5 MW from the control (my limit: 45 MW). A measure that lowers the voltage changes this flow by itself:
+  PFR r 50-55 (MW): control -655, P4 half -546, P4 full -446, P3F -549, P10 600 -394, P10 1,200 -134. Half size gives half the full-size change.
+- Rule now: 45 MW only at r 2-5 (not for P10, whose reactors are on from the start). At r 50-55 the difference is recorded, not limited.
+- v78gkS15UDc (GFM 15 %, nothing forced): prevented to r 100, no trips, margin +1.0 kV, own relays as in v78gkgUD (394.44: 1.0277, 646.67: 1.0761). Continues to r 130.
