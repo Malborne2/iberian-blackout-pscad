@@ -25,3 +25,4 @@ v71F10 | agg1=200:0.2000:2.947 agg2=36.00:0.5500:1.7 agg3=35.68:1.5 pss=1692:0 r
 # v82: --linex L11=0.5,L17=0.5,L_CEW=1.78
 # v83: --linex L11=1.151,L17=0.290,L_CEW=1.5
 # v84 (as v80 except --linex): L11=0.5,L17=0.5,L_CEW=1.5,L0=0.7,L1=0.7,L2=0.7,L3=0.7,L14=0.7,L22=0.7,L_CCS=0.7,L_CSV=0.7,L_ARAC=0.7
+# v84 DROPPED: twin benchmark refused it (J 7.99, limit 7.62). v85 (as v81 except L_CEW): L11=0.5,L17=0.5,L_CEW=2.0,L0=0.7,L1=0.7,L2=0.7,L3=0.7,L14=0.7,L22=0.7,L_CCS=0.7,L_CSV=0.7,L_ARAC=0.7

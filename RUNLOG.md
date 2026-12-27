@@ -23720,3 +23720,7 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
   0.23 s later. F10: earlier Badajoz / Caceres stages move the import peak 0.11 s, not the reversal. The F6 delays stay.
 - The trip timing does not lift the dip; the network runs decide. **v84** = v80 + the nine north-east lines x0.7 at L_CEW 24 ohm completes
   the set: v80 / v82 / v84 / v81 = {L_CEW 24, 28.5} x {Spanish lines 1, 0.7}. The x0.7 has no source yet (sec 43).
+- **v84 dropped:** the twin benchmark refuses it (executor: J 7.99 against the limit 7.62; Madrid minimum 346.9 against 368.6 kV; v81 J 7.38). The gate is an
+  owner rule and is not bypassed. The effect of the Spanish lines is read from v81 against v82 instead (both at L_CEW 28.5 ohm).
+- **v85** takes the place: v81 with L_CEW 32 ohm (x2.0). It shows whether more of the path in France keeps lifting the dip once the Spanish lines
+  are stronger, and what it costs in import. Same trims, route and checks; starts only if the benchmark passes.
