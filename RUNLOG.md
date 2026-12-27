@@ -24485,3 +24485,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §171. e-STATCOMs, nothing forced: prevented to r 100, continuation queued (2026-12-27, agent: claude-main)
 - `v76p4ekUDc`: no separation, no trips, f min 49.98 Hz, Carmona end 410.5 kV (max 412.3, slope +0.08 kV/s). `queue_jobs_s36p4eL.txt` (L76p4eU, record `v76p4ekUDLcr`).
+
+### §172. Second grid code start check, same as the first (2026-12-27, agent: claude-main)
+- `qg_start_check.py --run v78poS24b1`: PFR -9.79 MW (limit 5), CAR, WAN, BAD, SCE, GRA within 0.37 kV. Within the paper session rule of sec 170 (PFR only, under 15 MW): recorded, run continues. Places at 15:07: eight solvers.
