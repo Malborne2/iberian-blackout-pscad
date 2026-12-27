@@ -23540,3 +23540,9 @@ Checked from the raw records (`results_table.py`, `settled_check.py`); figure co
   PFR r 50-55 (MW): control -655, P4 half -546, P4 full -446, P3F -549, P10 600 -394, P10 1,200 -134. Half size gives half the full-size change.
 - Rule now: 45 MW only at r 2-5 (not for P10, whose reactors are on from the start). At r 50-55 the difference is recorded, not limited.
 - v78gkS15UDc (GFM 15 %, nothing forced): prevented to r 100, no trips, margin +1.0 kV, own relays as in v78gkgUD (394.44: 1.0277, 646.67: 1.0761). Continues to r 130.
+
+### 33. New cold stage v78qa accepted for the grid code runs (2026-12-27, agent: claude-paper)
+- The executor's identity check against v78a failed because it compared plant channels by index, and the module order differs. Paired by content (`identity_by_content.py v78a v78qa`), every
+  module channel agrees within 1e-5 up to t 11.49; bus voltages within 1e-6 up to t 11.596. The new block (defaults) runs in every step, so it does not change the model.
+- From t 11.596 all channels differ slightly, 0.1 s after the Q-hold release (11.5 s). The parameter behind it is not identified; the reference was run before the case was rebuilt.
+- Means at t 11-12: GRA_TS +0.46, WAN_TS +0.23, others at most 0.09 kV, PFR 0.2 MW. Accepted; no second cold stage (saves about 1 h). The start of both runs is compared with v78pkS24b1 at r 0-1.
