@@ -24411,3 +24411,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §153. Late-reactor P2r: second stage passes its checks (2026-12-27, agent: claude-main)
 - `v68limP2rLGb`: Granada trips at r 57.25 as in the control; all buses equal `v68gw4b` up to the ramp (0.000 kV before t 71.95); after it GRA -5.3 kV, BAD -1.7 kV (mean to t 88); highest core flux 1.107 pu (`logs_s34/p2rL_flux_check.txt`). Stage C `Crl` follows.
+
+### §154. The grid-code queue file was unreadable from 07:26; fixed (2026-12-27, agent: claude-main)
+- My error in §145: slot column `-` on Iq, Xc, Xo. `queue_runner` read none of the file, so the cold stage v78qa did not start (about 2 h lost). The watcher's "slot free, nothing ready" led to it. Slot is now 0; all queue files parse. §145 and my reports that the cold stage was waiting for a slot were wrong.
