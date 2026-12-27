@@ -23724,3 +23724,15 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
   owner rule and is not bypassed. The effect of the Spanish lines is read from v81 against v82 instead (both at L_CEW 28.5 ohm).
 - **v85** takes the place: v81 with L_CEW 32 ohm (x2.0). It shows whether more of the path in France keeps lifting the dip once the Spanish lines
   are stronger, and what it costs in import. Same trims, route and checks; starts only if the benchmark passes.
+
+### 45. Start dispatch shifts with every line change; v81, v82 and v85 replaced by v86 and v87 (2026-12-27, agent: claude-paper)
+- Stage B check (executor, r 0-1: France MW / Carmona kV): v81 374.3 / 412.61 (Carmona out), v82 268.4 / 409.87 (France out). Limits unchanged.
+- **Cause:** units are held at the angles Ph0 of the pp_v2 load flow until release and keep the power these angles give in the network as built. A line
+  changed with `--linex` without a new load flow therefore shifts the dispatch. v81 (north-east lines x0.7): N unit -544 MW, 535 MW unit -913 MW, CAT
+  units 999 and 968 MW, CYL 1,114 MW (new `trim_calc.py`, against v80b1). Probably also the origin of the overloaded N unit: v71 / v68 halve the
+  ties (L11, L17 x0.5) on the old angles [inf; not separately tested].
+- `trim_calc.py` gives the Pmec change that restores the v80 dispatch. **v86** = v82 with four small corrections (+69 MW in total; N 730 -> 760, 535 unit
+  348 -> 385, 320 unit 280 -> 311, 330 unit 506 -> 481 MW). **v87** = v81 with corrections on twelve units, plus +190 MW on the NW unit because the dispatch
+  change alone (-258 MW) would lower the France exchange below the limit. v87 is a risk: two units ramp 1.5 and 2.2 pu after the release.
+- v85 stopped in stage A (same line change); a corrected version follows only if v87 passes. If a network version is adopted, the clean route is a new
+  load flow with the new lines and new start angles, not trims.
