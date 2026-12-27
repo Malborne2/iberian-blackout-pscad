@@ -24265,3 +24265,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `v78gkS15g2Dc` reached t 112.05 (r 100). `trips_v2.py v78gkS15g2Dc`: only `R1_Granada` and `R2_Badajoz4a` tripped (the printed report times use the tool's replay map and do not apply to a stage-C record). Paper condition met.
 - Queued `queue_jobs_s36v78gS15L.txt` (L78gS15: stage_variant from cr, `v78gkS15g2DL`, t 142); job started 03:00.
 - Campaign: P2Bd005K 1250 (try 1) was dropped at 02:55 after 90 min without output: its job waited for a solver place and never started. The campaign retries it (limit 3 tries).
+
+### §120. P1 on N34 released and queued; progress file (2026-12-27, agent: claude-main)
+- Paper session: v78gkN34g2Dc collapsed; P1 on N34 released, last in order after the v71 trial.
+- `stagec_s36v78.txt` v78pkN34 = v78pkS15 with `res=` PT_S 2978.89, VAL 2015.56, ARA 1784.44, CYL 998.89, each copied from the all-plants P1 line `v78pk`; `stagec_s36v78c.txt` v78pkN34g2D = v78pkS15g2D. `make_stagec --dry` v78pkN34: 67 sets, no refusal (same baseline rvt warnings as other runs).
+- Queued `queue_jobs_s36p1n34.txt` as `queue.d/jobs_s36p1n34.txt` (WpN34 waits for `jobs_s36v71b:A71t`; share_check sbase 2978.89,2015.56,1784.44,998.89).
+- Copied `measures_progress.json` from `agent/claude-paper/part2-campaign` a79c8388 (78 done).
