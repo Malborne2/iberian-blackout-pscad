@@ -912,8 +912,9 @@ these plants.
   of at most 0.5 %; deadband 0 to +-5 %; 90 % of the reactive change within t1 = 1-5 s, settled within t2 = 5-60 s (tolerance 5 % of maximum reactive power).
   Read in the UK-retained version, https://www.legislation.gov.uk/eur/2016/631/article/21; EUR-Lex gave no text. Check the EU text before citing.
 - **Spanish default**, Orden TED/749/2020 (BOE-A-2020-8965), Annex I sec. 2.3.3 (PDF p. 23), types B, C and D unless the operator says otherwise: slope 2 %, no
-  deadband (insensitivity up to +-0.2 % of nominal voltage accepted), t1 = 1 s, t2 = 5 s. Read in the official PDF. The BOE lists a later amendment of Annex I
-  (Orden TED/82/2026), not yet checked.
+  deadband (insensitivity up to +-0.2 % of nominal voltage accepted), t1 = 1 s, t2 = 5 s. Read in the official PDF. In force on 28 April 2025.
+  Later changes (checked 2026-12-27): Orden TED/1315/2022 (BOE-A-2022-23752, final disposition 3) corrects errors, and Orden TED/82/2026 (BOE-A-2026-3213, in force
+  12 May 2026) changes Annex I sec. 3.1.1-3.1.3 and 3.3.1 (voltage dips and recovery after faults). Neither changes sec. 2.3.2 or 2.3.3, so the values here are current.
 - **Reactive range**, same order, Annex I sec. 2.3.2.1, Figs 10 and 11 (BOE pp. 62427-62428, PDF pp. 22-23), type D, and types B/C from 15 MW: +-0.30 Q/Pmax at the
   connection point, for P from 0.2 Pmax to Pmax. Fig 10: full absorption at 1.05 pu, and up to 1.0875 pu (300-400 kV) with up to 1 min response. Outside 0.95-1.05 pu,
   active power has priority over reactive power.
