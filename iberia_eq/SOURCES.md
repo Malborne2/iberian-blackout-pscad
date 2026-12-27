@@ -918,7 +918,7 @@ these plants.
 - **Reactive range**, same order, Annex I sec. 2.3.2.1, Figs 10 and 11 (BOE pp. 62427-62428, PDF pp. 22-23), type D, and types B/C from 15 MW: +-0.30 Q/Pmax at the
   connection point, for P from 0.2 Pmax to Pmax. Fig 10: full absorption at 1.05 pu, and up to 1.0875 pu (300-400 kV) with up to 1 min response. Outside 0.95-1.05 pu,
   active power has priority over reactive power.
-  Cite the numbers as Orden TED/749/2020 (as amended by Orden TED/82/2026): the 2026 order itself contains none of them (its text has no slope, t1 or Q/Pmax).
+  Cite Orden TED/749/2020 as the source (owner, 2026-12-27): the 2026 order only amends other sections and contains none of the numbers (its text has no slope, t1 or Q/Pmax).
 - **P.O. 7.4, version of 30 June 2026** (CNMC, BOE-A-2026-15127, 10 July 2026; read in the official PDF). Not in force on 28 April 2025.
   - Sec. 6.2.1 and 10.3, annex 2 (BOE pp. 96668-96669, 96686), voltage set-point mode: Q = (dU - dB)/Ubase * K * Qmax with K = 30, deadband dB = 0 kV, Qmax = 30 % Pmax.
     K = 30 is a slope of 1/30 = 3.3 %. The formula is the one used to check compliance.
