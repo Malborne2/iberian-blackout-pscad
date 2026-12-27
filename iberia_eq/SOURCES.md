@@ -930,3 +930,12 @@ these plants.
   power = 0.30 pu of Sbase (order: 0.30 Pmax; using Sbase in MVA for Pmax in MW is [inf]; 0.27 pu if Pmax = 0.9 Sbase) this is a slope of 0.30/2.67 = 11 %; the only delays are the 8 ms voltage filter and the current loop. A 2 % slope is Kqv = 15 and a 5 %
   slope Kqv = 6 on the same base; 90 % in 1 s with a first-order lag is a time constant of 0.43 s.
   P.O. 7.4 for plants without a rule of their own: K = 30 is Kqv = 0.30 x 30 = 9, and 90 % in 20 s is a time constant of 8.7 s.
+
+## 28. Synchronous condensers after the event: sizes and status (2026-12-27, agent: claude-paper; sites and zones are in sec. 27a on the executor's branch)
+- MITECO, *Actuaciones especificas para aumentar la resiliencia de la red electrica*, V1 (second modification of the grid plan 2021-2026, July 2025): eight condensers on the
+  mainland, 250 Mvar and 6 s each: Cabra, Brovales, Litoral, Rocamora, Belinchon, Almaraz, Grado, Beariz. Same number and size as the variant of [FR] p. 310.
+- Construction permits read in the official PDFs: Cabra (BOE-A-2026-19315, 16 Sept 2026) and Brovales (BOE-A-2026-21857, 20 Oct 2026), each 250 MVA and 6 s. Cabra: the
+  operating permit is due within 24 months of notification. Belinchon: 250 MVA, 6 s, permits of 1 June 2026, 12 months (press, eldigitaldecuenca.com, 26 Nov 2026).
+- No source found shows any of the eight in operation by 27 Dec 2026. Permits of the other five not read.
+- MITECO, third modification of the grid plan (press document, 2026; BOE-A-2026-16735): four more devices of another type, e-STATCOM (Carmona, Mudarra, Manzanares and one
+  more), 20 reactors and 8 magnetically controlled reactors. Ratings of the e-STATCOMs not read (the table is garbled in the text extract).
