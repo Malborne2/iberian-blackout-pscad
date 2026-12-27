@@ -23846,3 +23846,24 @@ Carmona minimum = model WAN - 17 kV is within 3 kV on these four (the 17 kV is f
 - Commands: `swing_free.py v68gw4S1Y6k3ec --out <dir> --var "ref:marec=1" "k2:ff=0,sched=1,mat=1,ma1=49.5,ma2=49.35,res=1.0385,ap=1.2,p.RT_11=0.9,p.scale=100,cew=22,nl=1900,es=1.2"`; `swing_free_fig.py <dir> figs/france/france_dip_offline.png`;
   `relay_precal.py v68gw4S1Y6k3ec --var cew=24 --test v71F6c`.
 Signed: claude-paper.
+
+### 52. First normal / pre-calibrated pair: v80 (2026-12-28, agent: claude-paper)
+Raw records `v80kgCc` (normal) and `v80kgCpc` (pre-calibrated), run by the executor (its RUNLOG 197-198). The generated code differs only in Vt1 / Tt1 of 161.11, 130, 170 and 588.89 MVA (compared by plant name). The first start of v80kgCp was refused by
+`dorm_v80p.py`, which tested the maximum voltage only; the criterion is now the longest time above the threshold against the delay (Segovia: 0.145 s, delay 1.30 s; checked in the record v80kgb).
+
+| | Best run | v80 normal | v80 pre-calibrated | Measured |
+|---|---|---|---|---|
+| Import MW at r | 3,426 at 79.75 | 4,565 at 79.52 | 4,560 at 79.72 | 4,600-4,800 at 79.6 |
+| Zero crossing r | 80.37 | 80.26 | 80.29 | 80.26-80.30 |
+| First export peak MW | 2,700 | 2,918 | 2,704 | about 4,600 |
+| Carmona minimum kV | 433 | 409 | 416 | 441 |
+| Largest trip-time error, named plants (Table 3-3) | 0.08 s | 1.12 s (Cuenca) | 0.22 s | - |
+| RES lost since r 76.2 at r 79.0 / 79.5 / 80.0 MW | 2,058 / 3,875 / 6,467 | 3,245 / 4,473 / 7,731 | 2,746 / 4,571 / 9,538 | 2,845 / 3,821 / 3,873 |
+
+- **`relay_precal.py` works on its first new design.** Cuenca: predicted 77.9 and 78.95, PSCAD 77.84 and 79.16 (report 78.951). The three small changes (<= 0.12 s) gave no gain: Segovia and Cadiz moved 0.10 s, 4b 0.03 s. Change a setting only where the predicted error is above about 0.2 s.
+- **France:** the first import swing now has the measured size and time in both runs. The change is L_CEW 24 with the N and NW units rebalanced, but part of the import comes from losses above the report after r 79.1, so it is not yet proof of the network values.
+- **Dip:** deeper than in the best run. After r 79.6 the area plants trip far beyond the report: Badajoz area r 78.67 (best 79.50), Caceres area 79.03-79.10 (79.50), southern Portugal 79.63-79.66 (82.31), and in the pre-calibrated run the south-east area at 79.79 (82.39).
+  Carmona stands 8-10 kV above Fig 3-7b from r 78.7 to 79.6, which is what trips them. `relay_precal.py` does not calibrate area plants: this is the next gap of the method.
+- The second swing of the pre-calibrated run is about 0.15 s early.
+- Neither run replaces the best run. Figure: `pair_fig.py v68gw4S1Y6k3ec v80kgCc v80kgCpc figs/france/v80_pair.png`; marks: `france_marks.py`, `zone_loss.py`.
+Signed: claude-paper.
