@@ -24424,3 +24424,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §156. P10 1200 Mvar continuation to r 130 queued (2026-12-27, agent: claude-main)
 - `queue_jobs_s36p10L.txt` (added with `queue_check.py --add`): v76p10s1200kgD from its r 100 snapshot to r 130, record `v76p10s1200kgDLcr`; starts after the two grid code first stages.
 - `measures_progress.json` copied from `agent/claude-paper/part2-campaign`.
+
+### §157. P3F and unforced grid-forming results (2026-12-27, agent: claude-main)
+- Scored with `part2_campaign.score_folder` (r 100 records). `v76p3FkgDc`: collapsed, separation r 84.80 (control 81.88; paper session had checked this). `v78gkS15UDc` (GFM 15 %, nothing forced): prevented to r 100: no trips in stage C, f_min 49.98 Hz, Carmona end 417.4 kV (max 418.6), slope -0.03 kV/s.
+- `v78gkS07b1` (7 %, r 0-55): see trips list in the queue run; chain continues.
