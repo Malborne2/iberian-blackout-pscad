@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 13:55",
- "now": "Grid code settings for voltage control, the planned e-STATCOMs, condensers at half size, grid-forming on 7 % (to 130 s) and on 8 % at another place, and the late Granada reactor to 130 s.",
- "next": "Later parts of the grid code runs. Runs that hold to 100 s continue to 130 s. Then the check run for P.O. 7.4.",
+ "updated": "27 Dec 2026, 17:35",
+ "now": "Grid code settings for voltage control (to 100 s) and grid-forming on 8 % at another place. Also a new full run of the event with corrected generator powers (v79), to improve the France swing.",
+ "next": "Grid code runs that hold continue to 130 s. If v79 is adopted, the key measures are repeated on it. The check run for P.O. 7.4 waits.",
  "measures": [
   {
    "code": "P5",
@@ -45,19 +45,19 @@
    "code": "P4b",
    "name": "STATCOM",
    "status": "works",
-   "done": 7,
-   "need": 7,
+   "done": 11,
+   "need": 11,
    "running": 0,
-   "note": "3,000 Mvar holds to 130 s, only just, with 7 plants lost; 2,500 not settled; 2,000 fails"
+   "note": "3,000 Mvar holds to 130 s, only just, with 7 plants lost; 2,500 not settled; 2,000 fails. The four planned e-STATCOMs (600 Mvar, active from the start) hold to 130 s; with nothing forced no plant trips"
   },
   {
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 13,
-   "need": 13,
+   "done": 14,
+   "need": 14,
    "running": 0,
-   "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 7 % (Badajoz only) not settled at 100 s, with 6 more plants lost. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s, with all plants or 15 %. First test was invalid",
+   "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 7 % (Badajoz only) holds to 130 s, only just, with 6 plants lost. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s, with all plants or 15 %. First test was invalid",
    "invalid": 1
   },
   {
@@ -149,10 +149,10 @@
    "code": "P4",
    "name": "Synchronous condensers",
    "status": "works",
-   "done": 2,
-   "need": 2,
+   "done": 4,
+   "need": 4,
    "running": 0,
-   "note": "Six units, 2,000 MVA in total, at the official sites (Peninsula): holds to 130 s, only the two forced trips, 5.2 kV margin. Lowers the Granada voltage by 16 kV before the cascade",
+   "note": "Six units at the official sites (Peninsula). 2,000 MVA: holds to 130 s, only the two forced trips, 5.2 kV margin. Half size, 1,000 MVA: holds to 130 s with 5 plants lost, 1.5 kV margin",
    "invalid": 2
   },
   {
@@ -177,10 +177,10 @@
    "code": "P2r",
    "name": "One 150 Mvar reactor in Granada",
    "status": "works",
-   "done": 3,
-   "need": 3,
+   "done": 4,
+   "need": 4,
    "running": 0,
-   "note": "Connected 1.7 s before Granada would trip: Granada stays connected and no plant trips to 130 s; 2.4 kV margin. Agrees with the Final Report, p. 310. Connected 3 s after the Granada trip: still no further trips to 100 s"
+   "note": "Connected 1.7 s before Granada would trip: Granada stays connected and no plant trips to 130 s; 2.4 kV margin. Agrees with the Final Report, p. 310. Connected 3 s after the Granada trip: no further trips to 130 s, but not settled"
   }
  ],
  "_doc_fine": "Fine-tuning runs (paper repository docs/PART2_FINE_TUNING.md). tags = run records in stage order (fnmatch); state comes from the live runs; result (holds | fails | open) is written by hand after the check against the raw records.",
@@ -563,8 +563,10 @@
      "tags": [
       "v76p4h*b1",
       "v76p4h*gb",
-      "v76p4h*c"
-     ]
+      "v76p4hkgDc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: 5 plant trips from Badajoz 4a on; 1.6 kV margin"
     },
     {
      "code": "P2d",
@@ -697,14 +699,45 @@
      "what": "Reactor connected after the Granada trip, to 130 s",
      "tags": [
       "v68limP2rL_1Lcr"
-     ]
+     ],
+     "result": "open",
+     "note": "To 130 s: no further trips, but the voltage still rises slowly; extended, it passes the lowest trip level by 0.6 kV"
     },
     {
      "code": "GFM",
      "what": "7 %: Badajoz zone only, to 130 s",
      "tags": [
       "v78gkS07g2DLcr"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 130 s, only just: 0.5 kV margin, 6 plant trips from Badajoz 4a on"
+    },
+    {
+     "code": "P4",
+     "what": "1,000 MVA (half size), same sites, to 130 s",
+     "tags": [
+      "v76p4hkgDLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: 5 plant trips, none after 81 s; 1.5 kV margin"
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, first two trips forced, to 130 s",
+     "tags": [
+      "v76p4ekgDLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: 3 plant trips, none after 81 s; 2.9 kV margin"
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, nothing forced, to 130 s",
+     "tags": [
+      "v76p4ekUDLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: no plant trips at all; 5.5 kV margin"
     }
    ]
   },
@@ -731,15 +764,21 @@
      "what": "Four planned e-STATCOMs, 600 Mvar, first two trips forced",
      "tags": [
       "v76p4ekb1",
-      "v76p4ekg*"
-     ]
+      "v76p4ekgb",
+      "v76p4ekgDc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: 3 plant trips from Badajoz 4a on; 2.9 kV margin"
     },
     {
      "code": "P4b",
      "what": "Four planned e-STATCOMs, 600 Mvar, nothing forced",
      "tags": [
-      "v76p4ekU*"
-     ]
+      "v76p4ekUb",
+      "v76p4ekUDc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: no plant trips at all; 5.0 kV margin"
     }
    ]
   }
