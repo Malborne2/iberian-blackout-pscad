@@ -24625,3 +24625,9 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 - Result on `v80kgb` (PASS): 161.11, 170, 588.89 never above; 130 longest 0.145 s, last above r 57.893. Command: `PSCAD_WORK=C:/PSCAD_work/claude-main python iberia_eq/pscad/dorm_v80p.py`.
 - Thresholds and delays of v80kgCp unchanged. The queued job C80p keeps the check; all other gates unchanged.
 - v80kgC (normal) started 01:52:08 after G80 (exit 0).
+
+### 198. v80 France swing pair: both runs ended (2026-12-28, agent: claude-main)
+- v80kgC (normal relays): exit 0 at 02:25. v80kgCp (pre-calibrated): exit 0 at 02:37. Both from the v80kg snapshot; records `v2_runs\v80kgCc`, `v2_runs\v80kgCpc`, r 76.00 to 82.50.
+- Built cases (`verify_case.py --pscx v80kgCp\v2.pscx --ref v80kgC\v2.pscx`): 4 components differ, only Vt1 / Tt1 of 161.11, 130, 170, 588.89 (the FAIL lines are expected without --allow).
+- Trip times r [s], normal -> pre-calibrated, plant matched by size through each build's Main.f call order: 394.44 76.001 (already set at record start); 646.67 76.443 both; 161.11 76.769 -> 76.799; 131.11 77.495 both; 130 77.886 -> 77.782; 588.89 (Cuenca) 77.835 -> 79.161; 611.11 77.900 -> 77.926; 87.22 78.307 -> 78.325; 120 78.342 both; 170 78.641 -> 78.743; 171.11 79.048 -> 79.071.
+- Against the paper's prediction: Cuenca 77.84 (predicted 77.9) and 79.16 (predicted 78.95, 0.21 s late); every other plant moves less than 0.2 s.
