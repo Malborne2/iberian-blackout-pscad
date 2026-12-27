@@ -23471,3 +23471,9 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
   more than size (1,000 Mvar in the south 1 s after Badajoz 4a is not enough), not that 150 Mvar would have been enough in reality.
 - v78gkS15g2DLcr: prevented to r 130, only the two forced trips, +1.8 kV.
 - Ordered: P2r to r 130, and P2r with the reactor at r 60 (after the Granada trip, before Badajoz 4a).
+
+### 24. P4 half size: stop at r 6.9 was a false alarm (2026-12-27, agent: claude-paper)
+- The check took the peak-to-peak of run minus control. Two slow swings that drift out of phase make this difference grow without any growth in either run.
+- Swing in the runs themselves (0.5 s mean, r 0.5-3.5 / 3.5-6.8, MW): equivalent P0 -795: half size 68 / 77, control v76kb1 157 / 114; France equivalent P0 0: 113 / 92,
+  control 159 / 113. Machine frequencies 4-6 mHz. Not growing, and below the control. B1 restarted.
+- New condition: peak-to-peak of the run itself, r 5-10 against r 10-20, growing only if also above the control; the run continues while it is checked.
