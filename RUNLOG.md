@@ -24513,3 +24513,4 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Paper session (5262fa37). `make_stagec.py`: new spec key `uset` (SyncUnit values matched by any parameter). `V0=1.01971` matches one unit (Sbase 844.4, P0 760) and `P0=570.0` one unit (Sbase 1611.1), in both `v71F1` and `v68F5`. `--dry`: F6 92 sets, F7 91 sets, accepted.
 - `queue_jobs_s36fr67.txt` (CF6 then CF7, in PRIORITY.lst), stage C from r 76, `--dur-c 94.5`. Dashboard badge FR.
 - Pmec trim for a cold stage A (from the code, not run): `build_rt.py --set "SyncUnit|V0=..|Pmec=<pu>"` before stage A and B; `build_v2.py --cal` only through a new `--src` case.
+- F6 and F7 started 16:29: `ref_check: PASS`; full diff against `v71F1` / `v68F5`: only Ttrip / Ptrip of the two units. F6 early check: N unit TMECH 1.638 (t 88.2) to 0.898 (t 88.42), the 1611.1 unit 0.363 to 0.75.
