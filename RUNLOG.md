@@ -23497,3 +23497,15 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
   Code and bench of the new block (patch_qlag.py, bench_qlag.py, commit aa52bd07) read and correct; not yet run in the network.
 - v76p4eD / v76p4eU: STATCOMs CAR 150, CYL 150, SCE 300 Mvar from r 1, start at the pre-event voltage, full 8 kV higher, absorption only. Granada and 4a forced (D) or nothing
   forced (U). Prediction: D collapsed; U not settled or prevented, low confidence.
+
+### 28. Batch of 2026-12-27, 08:00: P1 15 %, P2d 0.05 s 1,250, P2 2,500 (2026-12-27, agent: claude-paper)
+Checked from the raw records (`results_table.py`, `settled_check.py`); parameter diffs as intended (v78pkS15g2D against v78pkS24g2D: only the two plants exchanged; P2BL 2,500 against 3,000: only
+the 17 ratings).
+| Run | Outcome | Plants lost from 4a on | Last trip r | Margin |
+|---|---|---|---|---|
+| v78pkS15g2Dc, P1 15 % (BAD + WAN) | prevented, r 100 | 1 | 76.44 | +2.0 kV |
+| v68limP2Bd005K_1250c | prevented, r 130 | 6 | 79.20 | +2.4 kV |
+| v68limP2BL_2500c | prevented, r 130, at the limit | 7 | 95.14 | +0.0 kV |
+- P1 15 % and GFM 15 % give nearly the same margin (2.0 and 1.8 kV). P1 15 % goes on to r 130.
+- P2d after 0.05 s: limit between 1,000 and 1,250 Mvar. P2 with 4a forced: 2,500 Mvar is the limit in practice (steady for the last 35 s, but no margin).
+- The CAR load branch reads VF_WAN, not a voltage of its own (found by claude-main): this affects its core saturation and its share of P2 / P4b. The recorded V_CAR is the real bus voltage.

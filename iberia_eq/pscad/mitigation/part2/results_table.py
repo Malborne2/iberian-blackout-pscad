@@ -15,11 +15,11 @@ lim = lambda se, *z: [(L(f"{se}_{str(x).replace('.', 'p')}"), x) for x in z]
 # (code, what, unit, base, [(record, size)])
 RUNS = [
  ("REF", "No measure, own relays", "", "A", lim("A0K", 0)), ("REF", "No measure, 4a forced", "", "B", lim("B0K", 0)), ("REF", "No measure, long chain, 4a forced", "", "D", lim("D0K", 0)),
- ("P1", "Voltage control, share of plants", "% of plants", "D", [("v78pkS24g2DLcr", 24), ("v78pkS52g2Dc", 52), ("v78pkg2DLcr", 100)]), ("P1", "Voltage control, nothing forced", "% of plants", "unforced", [("v78pkgUDLcr", 100)]),
+ ("P1", "Voltage control, share of plants", "% of plants", "D", [("v78pkS15g2Dc", 15), ("v78pkS24g2DLcr", 24), ("v78pkS52g2Dc", 52), ("v78pkg2DLcr", 100)]), ("P1", "Voltage control, nothing forced", "% of plants", "unforced", [("v78pkgUDLcr", 100)]),
  ("GFM", "Grid-forming, share of plants", "% of plants", "D", [("v78gkS15g2DLcr", 15), ("v78gkS24g2DLcr", 24), ("v78gkS52g2Dc", 52), ("v78gkg2DLcr", 100)]), ("GFM", "Grid-forming, only outside the south", "% of plants", "D", [("v78gkN34g2Dc", 34)]), ("GFM", "Grid-forming, nothing forced", "% of plants", "unforced", [("v78gkgUDLcr", 100)]),
- ("P2", "Reactors following the voltage, own relays", "Mvar", "A", lim("P2AK", 2000) + lim("P2AKL", 2500, 3000)), ("P2", "Reactors following the voltage, 4a forced", "Mvar", "B", lim("P2BL", 3000, 4000)),
+ ("P2", "Reactors following the voltage, own relays", "Mvar", "A", lim("P2AK", 2000) + lim("P2AKL", 2500, 3000)), ("P2", "Reactors following the voltage, 4a forced", "Mvar", "B", lim("P2BL", 2500, 3000, 4000)),
  ("P2r", "One reactor at Granada from r 55.5, nothing forced", "Mvar", "A", [("v68limP2r_1c", 150)]),
- ("P2d", "Reactors, all zones, after 0.05 s", "Mvar", "D", lim("P2Bd005K", 1000) + [("c130P2Bd005K_1500cr", 1500)] + lim("P2Bd005K", 2000, 4000)),
+ ("P2d", "Reactors, all zones, after 0.05 s", "Mvar", "D", lim("P2Bd005K", 1000, 1250) + [("c130P2Bd005K_1500cr", 1500)] + lim("P2Bd005K", 2000, 4000)),
  ("P2d", "Reactors, all zones, after 1 s", "Mvar", "D", lim("P2Bd1K", 1000) + [("c130P2Bd1K_1750cr", 1750)] + lim("P2Bd1KL", 2125) + [("c130P2Bd1K_2500cr", 2500)] + lim("P2Bd1K", 2875, 3250) + lim("P2Bd1KL", 4000)),
  ("P2d", "Reactors, all zones, after 2 s", "Mvar", "D", lim("P2Bd2KL", 4000)), ("P2d", "Reactors, all zones, after 3 s", "Mvar", "D", lim("P2Bd3K", 4000)),
  ("P2s", "Reactors, south incl. southern Portugal, after 1 s", "Mvar", "D", [("c130P2sBd1K_1000cr", 1000)] + lim("P2sBd1K", 1250, 1500, 2000, 4000)),
