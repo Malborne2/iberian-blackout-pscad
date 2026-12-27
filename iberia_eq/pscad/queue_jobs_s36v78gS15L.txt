@@ -1,0 +1,2 @@
+# S36: GFM share S15 to r 130 (paper 2026-12-27: queue if v78gkS15g2Dc reaches r 100 with no plant trip after Badajoz 4a; checked: only Granada and Badajoz 4a tripped).
+L78gS15 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78gkS15g2D --from cr --snapbase v78gkS15g2D --name v78gkS15g2DL --cpu {cpu} --dur-c 142

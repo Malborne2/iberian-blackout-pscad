@@ -24260,3 +24260,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### 118. Dashboard sets "First test running" itself (paper 2026-12-27) (agent: claude-main)
 - measures_progress.json from 33237284. run_dashboard.py measures(): for a measure that is "todo" or "running" in the file, status and running count come from the live runs (card badge's first word = measure code; P3F -> P3). Done, need, checked status and notes stay with the file; v71 matches no measure. Measures already checked keep the file's values (so a P3F run does not show in the P3 row).
+
+### §119. GFM S15 continuation queued; slot events (2026-12-27, agent: claude-main)
+- `v78gkS15g2Dc` reached t 112.05 (r 100). `trips_v2.py v78gkS15g2Dc`: only `R1_Granada` and `R2_Badajoz4a` tripped (the printed report times use the tool's replay map and do not apply to a stage-C record). Paper condition met.
+- Queued `queue_jobs_s36v78gS15L.txt` (L78gS15: stage_variant from cr, `v78gkS15g2DL`, t 142); job started 03:00.
+- Campaign: P2Bd005K 1250 (try 1) was dropped at 02:55 after 90 min without output: its job waited for a solver place and never started. The campaign retries it (limit 3 tries).
