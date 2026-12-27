@@ -24332,3 +24332,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
   - `p4n_r5_check.py`: bus differences grow to -2.0 kV (GRA, r 4-5); `p4n_q_check.py --r 5`: condensers absorb where V rose (NW flag: dV -0.45, dQ -0.7). PFR swing not growing (70 -> 85 MW peak-to-peak).
   - `p4h_unit_swing.py` (new; 0.5 s mean of run minus control): the two equivalents grow. P0 -795: 138.9 (r 0.5-3) -> 193.1 MW (r 3-5.5); P0 0: 106.7 -> 162.6 MW. Same test on v76p4n (`v76p4nkb1`): 75.9 -> 45.7 and 91.8 -> 33.7 MW, no growth. All other units not growing.
 - Stopped the chain by its process tree (make_stagec PID 8692) at 05:58; Qhr / Ghr / Chr skipped; other runs untouched. Only 6.9 s were simulated, so this is an early sign, not a proven instability. Restart would be from `Bhr`'s snapshot. Sent to the paper session.
+
+### §136. P4 half size restarted; swing check corrected (2026-12-27, agent: claude-main)
+- Paper session: the §135 stop was on the wrong quantity. Run minus control grows when two equal swings drift in phase; each run's own swing (0.5 s mean) is not larger than the control's. Asking before going on was right.
+- Corrected condition (this chain and later ones): peak-to-peak of the run itself over r 5-10 and r 10-20; growing = later more than 30 % and 10 MW above earlier AND above the control in the later window; judged at r 20 with the run going on; if met, tell the paper session before stopping. PFR means over r 2-5 and r 50-55 within 45 MW still apply.
+- `p4h_unit_swing.py` changed this way (old difference printed as information). Test on `v76p4nkb1`: no growing swing (`logs_s34/unit_swing_v76p4n.txt`).
+- Queued `queue_jobs_s36v76p4h3.txt` (Khr2, Qhr2, Ghr2, Chr2): B1 from Bhr's snapshot.
