@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 09:58",
+ "updated": "27 Dec 2026, 11:32",
  "now": "Voltage control on 15 % and on plants outside the south, 1,250 Mvar after 0.05 s, 2,500 Mvar following the voltage, stronger voltage control of the generators, condensers at half size, and the France path trial.",
  "next": "Grid-forming on 15 % with nothing forced, and on 7 % (Badajoz zone only); starting voltage about 20 kV lower; Granada reactor connected later.",
  "measures": [
@@ -54,10 +54,10 @@
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 10,
-   "need": 10,
+   "done": 11,
+   "need": 11,
    "running": 0,
-   "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all: all plants to 130 s, 15 % to 100 s. First test was invalid",
    "invalid": 1
   },
   {
@@ -74,10 +74,10 @@
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 9,
-   "need": 9,
+   "done": 10,
+   "need": 10,
    "running": 0,
-   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
    "invalid": 1
   },
   {
@@ -177,10 +177,10 @@
    "code": "P2r",
    "name": "One 150 Mvar reactor in Granada",
    "status": "works",
-   "done": 2,
-   "need": 2,
+   "done": 3,
+   "need": 3,
    "running": 0,
-   "note": "Connected 1.7 s before Granada would trip: Granada stays connected and no plant trips to 130 s; 2.4 kV margin. Agrees with the Final Report, p. 310"
+   "note": "Connected 1.7 s before Granada would trip: Granada stays connected and no plant trips to 130 s; 2.4 kV margin. Agrees with the Final Report, p. 310. Connected 3 s after the Granada trip: still no further trips to 100 s"
   }
  ],
  "_doc_fine": "Fine-tuning runs (paper repository docs/PART2_FINE_TUNING.md). tags = run records in stage order (fnmatch); state comes from the live runs; result (holds | fails | open) is written by hand after the check against the raw records.",
@@ -233,7 +233,9 @@
      "tags": [
       "v78gkS15Ub",
       "v78gkS15UDc"
-     ]
+     ],
+     "result": "holds",
+     "note": "No plant trips to 100 s, not even Granada or Badajoz 4a; 1.0 kV margin"
     }
    ]
   },
@@ -362,7 +364,9 @@
       "v78pkN34b1",
       "v78pkN34g*b",
       "v78pkN34g*c"
-     ]
+     ],
+     "result": "fails",
+     "note": "All plants trip; separates at 88.6 s, 6.8 s later than without a measure"
     }
    ]
   },
@@ -646,7 +650,9 @@
      "tags": [
       "v68limP2rL*b",
       "v68limP2rL*c"
-     ]
+     ],
+     "result": "holds",
+     "note": "Granada is lost, but no other plant trips to 100 s; 1.0 kV margin"
     },
     {
      "code": "P1",
@@ -662,6 +668,20 @@
      "what": "Starting voltage 17 kV lower (1,200 Mvar), to 130 s",
      "tags": [
       "v76p10s1200kgDLcr"
+     ]
+    },
+    {
+     "code": "GFM",
+     "what": "15 %, nothing forced, to 130 s",
+     "tags": [
+      "v78gkS15UDLcr"
+     ]
+    },
+    {
+     "code": "P2r",
+     "what": "Reactor connected after the Granada trip, to 130 s",
+     "tags": [
+      "v68limP2rL_1Lcr"
      ]
     }
    ]

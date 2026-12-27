@@ -24446,3 +24446,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §162. Correction to §161; v78qa accepted and the grid code chains released (2026-12-27, agent: claude-main)
 - Paper session, comparing the raw records with module channels paired by content (not checked by me): all of them and all bus voltages agree from t 0 to 11.49 s within 1e-5 (bus voltages 1e-6). The block is active in every step there, so it does not change the model. The first difference is at t 11.596 s in all channels at once, about 0.1 s after the Q-hold release at 11.5 s: the two builds differ there in something not yet found. So §161's "plant channels compare different plants" explains the t 0 differences, not a different model from t 0.
 - v78qa accepted (no extra cold stage). Released as `queue_jobs_s36v78pc2.txt` (priority, new ids). In place of bit identity: `qg_start_check.py` (jobs Q2c, Q2o, report only): b1 against v78pkS24b1 at r 0-1, CAR, WAN, BAD, SCE, GRA within 0.5 kV, PFR within 5 MW.
+
+### §163. Late P2r to r 130 queued; v71 closed; progress file (2026-12-27, agent: claude-main)
+- `queue_jobs_s36p2rLc.txt`: v68limP2rL_1 from its r 100 snapshot to r 130 (`v68limP2rL_1Lcr`), after the grid code first stages.
+- Paper session: v71 (France trial) not adopted (import peak 3,519 MW, 0.9 s late, Carmona dips to 404 kV); no more v71 runs; keep v71kgCc, the rest may be compressed (the compression job does this; nothing deleted).
+- `measures_progress.json` copied from `agent/claude-paper/part2-campaign`.

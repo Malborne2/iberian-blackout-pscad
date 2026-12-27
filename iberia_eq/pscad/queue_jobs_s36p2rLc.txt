@@ -1,0 +1,2 @@
+# S36 sec 163 (paper 2026-12-27): late P2r (v68limP2rL_1) from r 100 to r 130, after the runs already queued. Record v68limP2rL_1Lcr
+LP2rL | 1 | job:jobs_s36v78pc2:K2c,job:jobs_s36v78pc2:K2o | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v68limP2rL_1 --from cr --snapbase v68limP2rL_1 --name v68limP2rL_1L --cpu {cpu} --dur-c 142
