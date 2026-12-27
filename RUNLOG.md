@@ -24306,3 +24306,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §129. v71 continued from v71a (2026-12-27, agent: claude-main)
 - Paper session: thresholds follow the run's own levels (no pinning). For B71t only: `--verify-allow L_CEW,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3`. No plant may trip in B1 (r 0-55): stop and tell if one does. Before stage C: list the pre-event level at each relay bus, v71 against v68gw4; no retune. v71 before P1 N34, but leave N34 if already simulating (it was: `v78pkN34b1`, t 12.4 at 04:02; left running).
 - Removed `queue.d/jobs_s36v71b.txt` (old B71t retries would build in the same folder); queued `queue_jobs_s36v71b2.txt` (B71r, K71r, G71r, C71r).
+
+### §130. Record compression finished (2026-12-27, agent: claude-main)
+- `compact /c /s:v2_runs *.out`: 8,644 files in 237 folders, 54.2 GB stored in 27.8 GB (lossless, nothing deleted). C: free 37 GB at 04:20.
