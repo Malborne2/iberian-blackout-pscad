@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 04:00",
- "now": "Voltage control on 15 %, grid-forming on 15 % to 130 s, 1,250 Mvar after 0.05 s, 2,500 Mvar following the voltage, one 150 Mvar reactor, stronger voltage control of the generators, and the France path trial.",
- "next": "Condensers at half size, starting voltage about 20 kV lower, voltage control on plants outside the south only.",
+ "updated": "27 Dec 2026, 05:55",
+ "now": "Voltage control on 15 % and on plants outside the south, 1,250 Mvar after 0.05 s, 2,500 Mvar following the voltage, stronger voltage control of the generators, condensers at half size, and the France path trial.",
+ "next": "Starting voltage about 20 kV lower; the Granada reactor to 130 s and with a later start.",
  "measures": [
   {
    "code": "P5",
@@ -54,10 +54,10 @@
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 9,
-   "need": 9,
+   "done": 10,
+   "need": 10,
    "running": 0,
-   "note": "All plants: holds to 130 s. 24 % (two southern zones) holds to 130 s, 15 % (Badajoz and western Andalusia) to 100 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
    "invalid": 1
   },
   {
@@ -176,11 +176,11 @@
   {
    "code": "P2r",
    "name": "One 150 Mvar reactor in Granada",
-   "status": "running",
-   "done": 0,
+   "status": "works",
+   "done": 1,
    "need": 1,
-   "running": 1,
-   "note": "Comparison with the Final Report, p. 310. Connected just before Granada trips"
+   "running": 0,
+   "note": "Connected 1.7 s before Granada would trip: Granada stays connected and no plant trips to 100 s; 2.2 kV margin. Agrees with the Final Report, p. 310"
   }
  ],
  "_doc_fine": "Fine-tuning runs (paper repository docs/PART2_FINE_TUNING.md). tags = run records in stage order (fnmatch); state comes from the live runs; result (holds | fails | open) is written by hand after the check against the raw records.",
@@ -323,7 +323,9 @@
      "what": "15 %, to 130 s, if it holds to 100 s",
      "tags": [
       "v78gkS15g2DLc*"
-     ]
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 1.8 kV margin"
     },
     {
      "code": "P1",

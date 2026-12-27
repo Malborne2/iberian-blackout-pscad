@@ -24320,3 +24320,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §133. P2r finished (2026-12-27, agent: claude-main)
 - `v68limP2r_1c` done 05:40 (t 88 -> 112.05). `trips_v2.py --t0 12 --tw 1`: no plant trip in B2 (`v68limP2rGb`) or stage C. In the control B2 (`v68gw4b`) Granada trips at r 57.25; with the reactor it does not (Granada voltage 10 kV lower, §123), and the stage C line forces no trip. Committed prediction was "collapsed". Scoring is the paper session's; to be reported together with P3F.
+
+### §134. P2r to r 130 and a late-start P2r queued (2026-12-27, agent: claude-main)
+- Paper session: P2r valid (prevented to r 100), GFM 15 % prevented to r 130. Two more runs at the end of the queue: P2r r 100-130 from the r 100 snapshot; P2r with the reactor at r 60.0-61.0 (t 72-73, after the Granada trip, before Badajoz 4a). In that B2, Granada must trip at r 57.22-57.25 as in `v68gw4b` and all buses must equal the control until r 60.
+- Chain `v68limP2rL` (best_chain, copy of v68limP2r), committed prediction `mitigation/predictions/v68limP2rL.md` (collapsed, low confidence), `measure_gate --state v68limP2rL v68kb1` window r 54-55: STATE PASS (the control record itself, as for v68limP2r).
+- Queue `queue_jobs_s36zp2r.txt` (LP2r; Wrl, Grl, Crl). Dashboard labels added. Progress file copied from the paper branch.
