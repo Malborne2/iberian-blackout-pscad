@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 01:20",
- "now": "Grid-forming on 15 % and 34 %, voltage control on 15 %, south-only reactors at 1,250 Mvar, STATCOM 2,500 Mvar, continuations to 130 s.",
- "next": "Three cases from the Final Report: planned load shedding, one 150 Mvar reactor, full generator absorption.",
+ "updated": "27 Dec 2026, 03:10",
+ "now": "Voltage control on 15 % and 24 % of the plants, lower starting voltage (1,200 Mvar), and three cases from the Final Report: planned load shedding, one 150 Mvar reactor, stronger voltage control of the generators.",
+ "next": "Condensers at half size, grid-forming on 15 % to 130 s, and the trial of a stronger path to France.",
  "measures": [
   {
    "code": "P5",
@@ -45,29 +45,29 @@
    "code": "P4b",
    "name": "STATCOM",
    "status": "works",
-   "done": 6,
-   "need": 6,
+   "done": 7,
+   "need": 7,
    "running": 0,
-   "note": "3,000 Mvar holds to 130 s, only just, with 7 plants lost; 2,000 fails"
+   "note": "3,000 Mvar holds to 130 s, only just, with 7 plants lost; 2,500 not settled; 2,000 fails"
   },
   {
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 7,
-   "need": 7,
+   "done": 9,
+   "need": 9,
    "running": 0,
-   "note": "All plants: holds to 130 s. 24 % of the plants (two southern zones) is enough, checked to 130 s. With all plants and nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s. 24 % (two southern zones) holds to 130 s, 15 % (Badajoz and western Andalusia) to 100 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
    "invalid": 1
   },
   {
    "code": "P2s",
    "name": "Reactors in the south only",
    "status": "works",
-   "done": 5,
-   "need": 5,
+   "done": 6,
+   "need": 6,
    "running": 0,
-   "note": "1,500 Mvar after 1 s holds to 130 s with 2 more plants lost; 1,000 keeps Iberia in step to 130 s but is not settled. First test: control oscillation",
+   "note": "1,250 Mvar after 1 s holds to 130 s with 5 more plants lost; 1,000 keeps Iberia in step to 130 s but is not settled. First test: control oscillation",
    "invalid": 1
   },
   {
@@ -149,10 +149,10 @@
    "code": "P4",
    "name": "Synchronous condensers",
    "status": "works",
-   "done": 1,
-   "need": 1,
+   "done": 2,
+   "need": 2,
    "running": 0,
-   "note": "Six units, 2,000 MVA in total, at the official sites (Peninsula): holds to 100 s, only the two forced trips, 5.2 kV margin. Lowers the Granada voltage by 16 kV before the cascade",
+   "note": "Six units, 2,000 MVA in total, at the official sites (Peninsula): holds to 130 s, only the two forced trips, 5.2 kV margin. Lowers the Granada voltage by 16 kV before the cascade",
    "invalid": 2
   },
   {
@@ -280,12 +280,13 @@
     {
      "code": "GFM",
      "what": "15 %: Badajoz and western Andalusia zones",
-     "note": "Next, because 24 % holds",
+     "note": "To 100 s: only the two forced trips; 1.8 kV margin",
      "tags": [
       "v78gkS15b1",
       "v78gkS15g*b",
       "v78gkS15g*c"
-     ]
+     ],
+     "result": "holds"
     },
     {
      "code": "P1",
@@ -300,12 +301,13 @@
     {
      "code": "GFM",
      "what": "34 %, outside the south only",
-     "note": "Shows if the place matters",
+     "note": "8 more plants trip; separates at 96 s. The place matters more than the share",
      "tags": [
       "v78gkN34b1",
       "v78gkN34g*b",
       "v78gkN34g*c"
-     ]
+     ],
+     "result": "fails"
     },
     {
      "code": "GFM",
@@ -493,7 +495,9 @@
      "what": "STATCOM, 2,500 Mvar, to 130 s",
      "tags": [
       "v68limP4bBL_2500c"
-     ]
+     ],
+     "result": "open",
+     "note": "Still in step at 130 s, but 10 plants lost and the frequency keeps falling"
     },
     {
      "code": "P10",
@@ -566,7 +570,9 @@
      "what": "South only, 1,250 Mvar after 1 s, to 130 s",
      "tags": [
       "v68limP2sBd1K*_1250c"
-     ]
+     ],
+     "result": "holds",
+     "note": "Last trip at 90 s, then steady; 1.3 kV margin"
     },
     {
      "code": "P5",
@@ -583,7 +589,9 @@
      "what": "2,000 MVA, to 130 s",
      "tags": [
       "v76p4nkgDLc*"
-     ]
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 5.2 kV margin"
     }
    ]
   }
