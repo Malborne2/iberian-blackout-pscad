@@ -1,0 +1,2 @@
+  SCE   STATCOM   300.0 Mvar  (VF_SCE: 417.99 -> 425.99 kV)
+  CYL   STATCOM   150.0 Mvar  (VF_CYL: 406.28 -> 414.28 kV)

@@ -24358,3 +24358,10 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §140. Second grid-code case v78poS24 ordered; bench traces saved (2026-12-27, agent: claude-main)
 - Paper session: after v78pcS24, the same chain with the P.O. 7.4 slow response (SOURCES sec 25, paper branch): Kqv 9, Tqv 8.7 s, limit +-0.30 pu, Vset by the same rule (v76kb1 @12.1: about 1.0331 / 1.0164); badge P1, "Voltage control, 24 % of plants, P.O. 7.4 slow response (3.3 %, 20 s)". One cold stage for both if one is needed.
 - `bench_qlag.py` now writes its traces (`logs_s34/bench_qlag_*.csv`; the first bench had written none, so these are a rerun with the same results) and has the slow step: 90 % after 20.03 s, -0.1816 pu at 60 s. PASS.
+
+### §141. P4b planned layout: options added, Carmona has no voltage filter (2026-12-27, agent: claude-main)
+- Paper session: four planned e-STATCOMs (SOURCES sec 28, paper branch): CAR 150, CYL 150, SCE 300 Mvar, start at the bus's own voltage just before r 1 (v76kb1), full 8 kV higher; after v78pcS24 and v78poS24.
+- `patch_statcom.py`: `--layout BUS:MVAR+...` and `--v1-from RUN[@r]` (mean over r-0.5..r; old behaviour unchanged; `+` because make_stagec splits `pat=` arguments at commas).
+- Dry run on a copy of v76k with patch_core (`bench_p4e`): SCE 300 Mvar VF_SCE 417.99 -> 425.99 kV; CYL 150 Mvar VF_CYL 406.28 -> 414.28 kV; CAR refused: its load branch reads **VF_WAN**, there is no VF_CAR (the Carmona load was split off WAN and kept the signal).
+- v76kb1 r 0.5-1: CAR 407.41, WAN 410.92 kV (CAR-WAN -3.5; the same at r 50-55); v68limD0K_0c: -3.9 (r 76) to -4.5 kV (r 79). Asked the paper session which to use; chain not built yet.
+- Restart point: v76a.snp (r 0), as for P10 (the order said "r 1 restart").
