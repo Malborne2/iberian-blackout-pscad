@@ -23867,3 +23867,27 @@ Raw records `v80kgCc` (normal) and `v80kgCpc` (pre-calibrated), run by the execu
 - The second swing of the pre-calibrated run is about 0.15 s early.
 - Neither run replaces the best run. Figure: `pair_fig.py v68gw4S1Y6k3ec v80kgCc v80kgCpc figs/france/v80_pair.png`; marks: `france_marks.py`, `zone_loss.py`.
 Signed: claude-paper.
+
+### 53. Area plants in the relay tool; why v80 matches the France swing (2026-12-28, agent: claude-paper)
+**Correction to sec 52.** The Badajoz and Caceres area plants trip early in v80 because of their settings, not mainly because of the voltage: v80 inherits `t2z=BAD:0.75,CAC:1.15` from the v71F line (best run: 1.7 s). Voltage explains only SCE, PT_S and WAN.
+- **Ripple as an offset.** Stages 2 and 3 compare the unfiltered voltage. Four records (v68gw4S1Y6k3ec, v71F6c, v80kgCc, v80kgCpc): the relay logic on the raw 1 ms signal reproduces the recorded trips (exception: Granada area). On the 20 ms mean the same
+  times follow with +0.0045 pu on stage 2 (every dip of the ripple resets it) and -0.003 pu on stage 3 (first crossing latches, 5 % hysteresis).
+- **`relay_precal.py --area`** predicts stage 2 / 3 of the area plants and gives a delay for the target times in `AREA`. These follow the loss curve of Fig 3-7b less the named plants: 1.4 GW by r 79.4, nothing to 80.0, 1.5 GW by 80.5, southern Portugal at 81.0.
+  The allocation to plants is ours [inf].
+- **Blind tests, trips of the other plants from the record:** best run -> v71F6c 6 of 9 stages within 0.2 s; v71F6c -> v80kgCpc 2 of 11 (late by 0.1-0.7 s, two not predicted; the predicted voltage is 1.7 kV low at the named trips). The voltage is nearly flat at the thresholds,
+  so 2 kV moves a trip by several tenths. **Not good enough for area plants from another design.** Named plants stay good (7 of 9; 9 of 9). Use --area only to see which stages are at risk; set area delays from the first PSCAD run of the design itself.
+- **v80 gets the right France swing with too much loss.** Report (Fig 3-7b, from r 76.2): 3,828 MW at r 79.5, 3,953 at 80.0, 5,360 at 80.5. v80: 4,473 / 4,571, then 7,731 / 9,538 at 80.0. With the losses on the report's curve the model gives the same import (4,549 MW) but a zero crossing at r 81.13 instead of 80.29.
+  The size of the import is the transfer limit of the path (L_CEW 24: 4,530-4,560 MW in every variant); its time is set by the power deficit. With a net load increase of 1,900 MW the time returns to r 80.30. The missing deficit is therefore the same as found from the best run (sec 51).
+- **v80 with the dip changes** (`swing_free.py v80kgCpc`; common: sched=1,nl=1900,mat=1,ma1=49.5,ma2=49.35,ff=0). WAN minimum; the model reads 431 for v80 as recorded, PSCAD 426:
+
+| Variant | Import MW / time / zero | WAN minimum kV |
+|---|---|---|
+| v80 as recorded, model | 4,544 / 79.82 / 80.33 | 431 |
+| d0 common changes only | 4,526 / 79.54 / 80.30 | 405 |
+| d1 + load P exponent 1.2 | 4,544 / 79.62 / 80.43 | 428 |
+| d2 = d1 + orders 0.9 rebalanced | 4,573 / 79.77 / 80.58 | 438 |
+| d3 = d1 + corridors x 1.2, L_CEW 22 | 4,804 / 79.65 / 80.45 | 437 |
+
+  d2 needs no unsourced value apart from the size of the net load increase. Expected Carmona minimum about 425 kV (v80 pre-calibrated 416-418, best run 433, measured 441).
+- An extension of `sched` with Table 3-3 was tried and removed: Fig 3-7b already covers the time to r 83.7 (only Fig 3-7a ends at 79.77).
+Signed: claude-paper.
