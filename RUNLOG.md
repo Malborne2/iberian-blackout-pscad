@@ -24374,3 +24374,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §143. P1 24 % to r 130 queued; progress file copied (2026-12-27, agent: claude-main)
 - Paper session accepted v78pkS15g2Dc (prevented to r 100), v68limP2Bd005K_1250c and v68limP2BL_2500c (prevented to r 130, the latter at the limit). Queued `queue_jobs_s36v78pS15L.txt` (v78pkS15g2DL, from the r 100 snapshot to r 130), ahead of the e-STATCOM chains. measures_progress.json copied from the paper branch.
+
+### §144. Grid-code block: the cold snapshot v78a does not load (2026-12-27, agent: claude-main)
+- `qlagdefb1` (patched copy, no lag, no limit) from `v78a.snp`: EMTDC "Snapshot file is incompatible", stopped at load (expected: one new storage value per plant). No simulation; the defaults-identity check in PSCAD is therefore open (the bench shows identity of the block).
+- v78pcS24 and v78poS24 need one new cold stage, shared: about 0.9 h (v78a: 12.05 s in 3314 s). Cost told to the paper session; not started.
