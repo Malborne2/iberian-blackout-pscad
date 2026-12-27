@@ -7,7 +7,7 @@ import argparse, os, re, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from legacy_out import load
-ap = argparse.ArgumentParser(); ap.add_argument("--rec", default="v68limP2rGb"); ap.add_argument("--ctl", default="v68gw4b"); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--rec", default="v68limP2rGb"); ap.add_argument("--ctl", default="v68gw4b"); ap.add_argument("--ramp", type=float, default=67.5, help="t [s] at which the reactor starts to ramp: record = control before it"); A = ap.parse_args()
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs")
 def read(tag):
     t, d = load(os.path.join(RUNS, tag), "v2"); k = {n.split(":")[-1]: d[n] for n in d}
@@ -23,9 +23,9 @@ def read(tag):
 t, V, F = read(A.rec); tc, Vc, _ = read(A.ctl)
 if len(t) != len(tc) or np.max(np.abs(t - tc)) > 1e-3: sys.exit("record and control have different time axes")
 w = (t >= t[0] + 0.05) & (t <= min(88.0, t[-1] - 0.05))          # ends trimmed: the 40 ms mean is not complete there
-pre = (t >= t[0] + 0.05) & (t <= 67.45); post = (t >= 70) & w
+pre = (t >= t[0] + 0.05) & (t <= A.ramp - 0.05); post = (t >= A.ramp + 2.5) & w
 print(f"{A.rec} vs {A.ctl}, t {t[w][0]:.2f}-{t[w][-1]:.2f}")
-print("bus        flux max   at t    f min/max Hz   |dV| before 67.5 [kV]   dV mean 70-88 [kV]")
+print("bus        flux max   at t    f min/max Hz   |dV| before ramp [kV]   dV mean after ramp [kV]")
 worst = 0
 for b in V:
     fl = V[b][w] / (F[b][w] / 50); i = int(np.argmax(fl)); worst = max(worst, fl[i])
