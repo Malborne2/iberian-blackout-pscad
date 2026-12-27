@@ -1,6 +1,6 @@
 r"""S36 sec 136 (paper's corrected condition, v76p4h and later chains): does a swing grow? Per synchronous unit and for PFR: peak-to-peak of the
-run ITSELF after a 0.5 s mean, over r 5-10 and r 10-20. GROWING if the later window is more than 30 % and 10 MW above the earlier one AND above the
-control's value in the later window. Judged when the run has reached r 20. The old measure (peak-to-peak of run minus control, sec 135) is
+run ITSELF after a 0.5 s mean, over r 5-10 and r 10-20. Rule (paper 2026-12-27, S36 sec 151): a window flags if it is more than 30 % and 10 MW above the window before AND more than 10 %
+and 5 MW above the control in the same window; windows r 5-10, 10-20, 20-30, 30-40, 40-50; reported as growing if two windows in a row flag. The old measure (peak-to-peak of run minus control, sec 135) is
 printed as information only: two runs with the same swing and different phase give a growing difference.
 Units are mapped as in machine_check.py (POUT channels in infx order = CALL SyncUnitDyn order) and paired by Sbase and P0.
 usage: python iberia_eq\pscad\p4h_unit_swing.py --run <record or folder> --build <work> [--ctl v76kb1] [--ctl-build <work>]
@@ -28,11 +28,13 @@ for S, P0, n, p in U:
     if not L: continue                                                       # a unit the control lacks (condensers)
     i = min(range(len(L)), key=lambda k: abs(np.mean(np.interp(ra[ra <= 1], rb, L[k])) - np.mean(p[ra <= 1]))); rows.append((f"{n} S {S:.0f} P0 {P0:.0f}", p, L.pop(i)))
 pfr = [np.asarray(load(os.path.join(RUNS, t), "v2")[1]["PFR"]).ravel() for t in (a.run, a.ctl)]; rows.append(("PFR", pfr[0][:len(ra)] if len(pfr[0]) >= len(ra) else np.pad(pfr[0], (0, len(ra) - len(pfr[0])), "edge"), pfr[1]))   # a live record grows between reads
-if ra[-1] < W2[1] - 0.02: print(f"UNIT SWING CHECK: open, run at r {ra[-1]:.2f} (judged at r 20)"); sys.exit(0)
+WIN = [(5.0, 10.0), (10.0, 20.0), (20.0, 30.0), (30.0, 40.0), (40.0, 50.0)]; have = [w for w in WIN if ra[-1] >= w[1] - 0.02]
+if len(have) < 2: print(f"UNIT SWING CHECK: open, run at r {ra[-1]:.2f} (first judged at r 20)"); sys.exit(0)
 for n, p, c in rows:
-    x, y = sm(p), sm(c); e, l, cl = ptp(ra, x, W1), ptp(ra, x, W2), ptp(rb, y, W2)
-    g = l > 1.3 * e and l - e > 10 and l > cl
-    if g: grow.append(n)
-    d = x - np.interp(ra, rb, y)
-    if g or n == "PFR" or max(e, l) > 30: print(f"{'GROW' if g else 'ok  '} {n:36s} run r5-10 {e:6.1f}  r10-20 {l:6.1f} MW | control r10-20 {cl:6.1f} | (info: run-control {ptp(ra, d, W1):6.1f} {ptp(ra, d, W2):6.1f})")
-print("UNIT SWING CHECK: " + ("GROWING " + ", ".join(grow) if grow else "no growing swing")); sys.exit(1 if grow else 0)
+    x, y = sm(p), sm(c); v = [ptp(ra, x, w) for w in have]; cv = [ptp(rb, y, w) for w in have]
+    g = [v[i] > 1.3 * v[i - 1] and v[i] - v[i - 1] > 10 and v[i] > 1.1 * cv[i] and v[i] - cv[i] > 5 for i in range(1, len(have))]
+    two = any(g[i] and g[i - 1] for i in range(1, len(g)))
+    if two: grow.append(n)
+    if any(g) or n == "PFR" or max(v) > 30:
+        print(f"{'GROW' if two else 'once' if any(g) else 'ok  '} {n:36s} " + "  ".join(f"r{w[0]:g}-{w[1]:g} {a_:6.1f} (ctl {b_:6.1f}){'*' if i and g[i - 1] else ''}" for i, (w, a_, b_) in enumerate(zip(have, v, cv))))
+print(f"UNIT SWING CHECK to r {have[-1][1]:g}: " + ("GROWING in two windows in a row: " + ", ".join(grow) if grow else "no swing growing in two windows in a row")); sys.exit(1 if grow else 0)

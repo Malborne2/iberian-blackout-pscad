@@ -24401,3 +24401,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §150. Correction to §149: the PFR row meets the growth rule, marginally (2026-12-27, agent: claude-main)
 - §149 and commit 400fabe4 say "no growing swing": wrong, they were written before the rerun's output. PFR peak-to-peak (0.5 s mean) r 5-10 59.7 MW, r 10-20 77.8 MW (+30.3 %, +18.1 MW), control in r 10-20 77.2 MW: all three parts of the rule are met, the last by 0.6 MW. v76p4n on the same script: 33.3 -> 74.5 MW against control 77.2 (not above the control). The two equivalents pass. Run not stopped; paper session told.
+
+### §151. P4 half size continues; growth rule with a margin over the control (2026-12-27, agent: claude-main)
+- Paper session: 77.8 against 77.2 MW is the control's own swing. Rule now: flag only if also more than 10 % and 5 MW above the control in the same window; apply at r 20-30, 30-40, 40-50; report only if met in two windows in a row. `p4h_unit_swing.py` changed accordingly.
