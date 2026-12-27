@@ -24284,3 +24284,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §123. P2r B2 checks pass; stage C running (2026-12-27, agent: claude-main)
 - `v68limP2rGb` done (t 67 -> 88.05); `Gr exit 0` 03:52, `Cr` started.
 - `python iberia_eq/pscad/p2r_flux_check.py` (rec v68limP2rGb, ctl v68gw4b; output `logs_s34/p2r_flux_check.txt`): highest flux up to r 76 is 1.093 pu (BAD_TS; limit 1.25). All buses 0.000 kV from the control before the reactor ramps at t 67.5; after it Granada is 10.1 kV lower on average (t 70-88). PASS.
+
+### §124. P10 1200 Mvar chain stopped by the V10 check (2026-12-27, agent: claude-main)
+- `v10_check.py --rec v76p10s1200kb1 --ctl v76kb1`: r 29.5-30.5 drop +14.29 kV (band 5-15, ok); r 50-55 drop +18.12 kV (band 7-13, FAIL). `V12s exit 1`; G12s / C12s skip. Exact output sent to the paper session.
