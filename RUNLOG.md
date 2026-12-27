@@ -24378,3 +24378,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §144. Grid-code block: the cold snapshot v78a does not load (2026-12-27, agent: claude-main)
 - `qlagdefb1` (patched copy, no lag, no limit) from `v78a.snp`: EMTDC "Snapshot file is incompatible", stopped at load (expected: one new storage value per plant). No simulation; the defaults-identity check in PSCAD is therefore open (the bench shows identity of the block).
 - v78pcS24 and v78poS24 need one new cold stage, shared: about 0.9 h (v78a: 12.05 s in 3314 s). Cost told to the paper session; not started.
+
+### §145. Grid-code chains and their shared cold stage queued; STATCOM chain released (2026-12-27, agent: claude-main)
+- Paper go. `queue_jobs_s36p4e.txt` released first (non-priority). `queue_jobs_s36v78pc.txt` (priority): Aq = cold stage v78qa (copy of v78 with patch_qlag at defaults; verify_case against v78: only the block and Tqv / Qlim), Iq = `qa_identity.py` against v78a (any difference fails and holds both chains), then v78pcS24 and v78poS24 (K, X = diff against v78pkS24, G, C).
+- Prebuild of the pc values on a patched copy of v78pkS24: only Kqv, Vset, Tqv, Qlim and the block differ (PASS). State checks PASS (record v78a). Predictions committed: pc prevented, po unsettled.
+- make_stagec --dry says Tqv "unknown parameter" until v78q is rebuilt by Aq (old Main.f); to repeat after the build.
