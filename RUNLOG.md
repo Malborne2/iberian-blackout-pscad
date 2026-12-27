@@ -24287,3 +24287,10 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §124. P10 1200 Mvar chain stopped by the V10 check (2026-12-27, agent: claude-main)
 - `v10_check.py --rec v76p10s1200kb1 --ctl v76kb1`: r 29.5-30.5 drop +14.29 kV (band 5-15, ok); r 50-55 drop +18.12 kV (band 7-13, FAIL). `V12s exit 1`; G12s / C12s skip. Exact output sent to the paper session.
+
+### §125. P10 1200 Mvar released; recovery tool fixed (2026-12-27, agent: claude-main)
+- Paper session: §124 was the check's fault (fixed 600 Mvar bands). `v10_check.py` now takes `--band1` / `--band2` (defaults unchanged). `v10_check.py --rec v76p10s1200kb1 --ctl v76kb1 --band1 10,30 --band2 14,26`: +14.29 / +18.12 kV, PASS (`logs_s34/v10_check_1200.txt`). Queued `queue_jobs_s36p10r.txt` (G12sr, C12sr = G12s, C12s under new ids). The old V12s retries still fail on the default bands and skip G12s / C12s: expected.
+- `recover_stage.py`: `OUT` / `RL` on their own line. Tested on scratch folders (own --runs and --queue, PIDs 0): waited, copied .out and snapshot, left the PIDs alone, queued into the scratch queue.
+
+### §126. P4 half size (v76p4h): machine check failed after the cold stage (2026-12-27, agent: claude-main)
+- `Ah exit 1` 03:56, chain Vh..Ch skipped. `machine_check v76p4ha vs v76a, t 6-12 s` (build_v76p4h.log): SyncUnit(18) P +202.1 vs +167.2 MW (diff +34.8, limit 15); SyncUnit(0) P +734.9 vs +715.1 (+19.8); SyncUnit(5) P +289.5 vs +304.9 (-15.4). MACHINE CHECK FAIL (3). Sent to the paper session.
