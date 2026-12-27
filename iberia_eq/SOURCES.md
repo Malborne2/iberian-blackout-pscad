@@ -943,3 +943,10 @@ these plants.
 - Morocco tie, opening in two steps ([FR] p.180-181, sec 3.2.2.2-3.2.2.3): Beni Harchane end 12:33:20.229, Spanish end 161 ms later; Melloussa end 12:33:20.473, Spanish end 91 ms later; both by Moroccan under-frequency protection.
   Frequency 49.314 Hz at the second opening ([CA] p.56). Thresholds 49.5 / 49.35 Hz with 50 ms used in `swing_free.py` are [inf] from these times.
 - Reactive flow Spain to Morocco at Puerto de la Cruz, 12:30: -249 and -115 Mvar, i.e. 364 Mvar into Spain, cable charging included ([FR] Fig 2-94, p.100, read from the labels).
+
+## 29. Net load increase and voltages in the slip (2026-12-27, agent: claude-paper)
+- **Rooftop PV below 1 MW:** [FR] Fig 4-80 (p. 289), digitised from the PDF vectors: estimated disconnected LV generation 231 MW at 12:33:00 and about 515 MW at 12:33:12 (end of the curve). The base is 3,340 MW, 69 % of all PV below 1 MW (p. 288), so the
+  report calls it a possible underestimate. In the last 10 s window 4.3 % of the inverters tripped. The curve stops before the cascade.
+- [FR] p. 133: by 12:33:20.56 at least 5,750 MW of generation lost in Spain; the real imbalance may be greater, and disconnected rooftop PV is named as a possible part. The 1,600-2,200 MW over r 77.5-79 used offline is [inf], fitted to the import.
+- **Voltages at the first slip** ([FR] Figs 3-4, 3-6, 3-14, 3-18; pp. 125, 128, 136, 139; read from the plots): most inland Spanish 400 kV buses 415-450 kV; only the north-east below 400; Baixas and Saucats below 350 kV.
+- **Load P exponent 1.2:** residential summer load, [FR] Table 4-23 (p. 292), P 1.2 / Q 2.9. PSCAD now has 0.8 (model #2). The offline runs change P only.

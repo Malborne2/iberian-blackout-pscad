@@ -7,6 +7,8 @@ keys (new start load flow with the same unit powers for any network change):
   split=x,frl=y [ohm]    two French buses: each tie end x to CEW, y between them     res=f   scale of every plant's order (1.0385 = design 0.9 pu)
   p.<unit label>=pu      unit power at the start (pu of Sbase); p.scale=MW spread over the Iberian units (negative = less)
   ff=0/1  filter of tripped plants off / on (default on as built)      bq=<exp> load Q exponent (6)   ap=<exp> load P exponent (0.8)  kf=<%/Hz> load frequency dependence
+  ms=s     transient strength (1/X', 1/X'') of the Iberian units, diagnostic only
+  nl=MW    net load increase in Spain, spread over the loads (rooftop PV that disconnects), ramp r nla (77.5) to nlb (79.0); nlq=1 raises the Q load with it (as PVF_* does in PSCAD)
   sched=f                plant losses at the measured times (Fig 3-7b), f = scale; sdt=s shift; xl=MW extra loss built up over r 77.3-78.6
   dt.<plant or zone>=s   shift of that plant's recorded trips          relays=1  plant relays from the model voltage (thresholds of the build)
   marec=1  Morocco tie opens when it did in the PSCAD record (reference run for swing_free_pred.py)
@@ -80,6 +82,7 @@ def prep(run, r0=76.2):
     ce = {u["lab"]: u for u in U if u["lab"] in ("RT_17", "RT_18")}; pe_ = ce["RT_18"]["P"] * ce["RT_18"]["Sbase"] / SB; V0["CEE"] = vw_ * np.exp(1j * np.arcsin(pe_ * abs(ze_) / abs(vw_) ** 2)); ie_ = (V0["CEE"] - vw_) / ze_
     for l_, v_, i_ in (("RT_18", V0["CEE"], ie_), ("RT_17", vw_, -(if_ + ie_))):
         s_ = v_ * np.conj(i_) * SB / ce[l_]["Sbase"]; ce[l_]["Tm"] += s_.real - ce[l_]["P"]; ce[l_]["P"], ce[l_]["Q"] = s_.real, s_.imag
+    V0.pop("MA-B", None)                                         # behind 1.8 ohm: its recorded phasor is too coarse for a branch flow, so it is solved
     core = {}                                                    # transformer saturation (patch_core.py): rating per bus, MVA
     for b_, m_ in re.findall(r"F_(\w+)\)\)\*([\d.]+)\*TCI", s): core[PB.get(b_, b_)] = core.get(PB.get(b_, b_), 0.0) + float(m_)
     rec = {b: None for b in ("CAR", "WAN", "MAD", "CAT", "N", "FR", "SE")}
@@ -163,7 +166,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
             if b == sl: P[m_] = Sg.real[b] / kb[m_].sum()
     V = V2; dP = P - a("P")
     # --- machines
-    Xd, Xd1, Xd2, Xq, Xq1, Xq2 = (a(k) for k in ("XmD", "XmD1", "XmD2", "XmQ", "XmQ1", "XmQ2")); Ra = .002; Td01, Td02, Tq01, Tq02 = 4.3, .032, a("MTq01"), .05
+    Xd, Xd1, Xd2, Xq, Xq1, Xq2 = (a(k) for k in ("XmD", "XmD1", "XmD2", "XmQ", "XmQ1", "XmQ2")); ms_ = np.where(ib, 1 / var.get("ms", 1.0), 1.0); Xd1, Xd2, Xq1, Xq2 = (q * ms_ for q in (Xd1, Xd2, Xq1, Xq2)); Ra = .002; Td01, Td02, Tq01, Tq02 = 4.3, .032, a("MTq01"), .05
     H = a("H") * np.array([var.get("h.ce", 1.0) if l in ("RT_17", "RT_18") else 1.0 for l in lab]); KA, KF, TF, XC, Kd = a("KA"), a("KF"), a("TF"), a("XCc"), a("Kdrp")
     XC = XC * np.where(np.array([l.startswith("RT_1") and l not in ("RT_1", "RT_17", "RT_18") or l == "BRKE3" for l in lab]), var.get("xc", 1.0), 1.0)
     if "kae" in var: KA = np.where((KA == 2.0) & ~np.array([u["pump"] for u in U]), var["kae"], KA)
@@ -200,6 +203,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         STEP, cum = [], 0.0
         for _, i, q_, mw in sorted(ev):
             t2 = np.interp(cum + mw / 2, lm_, tm_, right=999.0); cum += mw; STEP.append((float(t2) + var.get("sdt", 0.0), i, q_))
+    if D.get("STEP"): STEP = [(t2, [z["name"] for z in R].index(n_), q_) for t2, n_, q_ in D["STEP"]]      # trip times given by the caller (relay_precal.py)
     off3 = {}; mes = np.ones(n); hvm = 1.0; tr_ = np.zeros(len(FREL)); fl_ = np.zeros(len(FREL), bool); fb_ = np.array([ix[q[1]] for q in FREL]); fh_ = np.array([q[2] for q in FREL]); fd_ = np.array([q[3] for q in FREL]); fh_[-1] = var.get("ma", 49.4); fs_ = np.array([q[4] for q in FREL]); fe_ = np.array([q[0] == "ES" for q in FREL]); fp_ = np.array([q[0] == "PT" for q in FREL])
     pmp = {("P0"): [i for i, u in enumerate(U) if u["bus"] == "PS-CYL"], "P1": [i for i, u in enumerate(U) if u["bus"] == "PS-ARA"]}; pt_ = [i for i, u in enumerate(U) if u["bus"] == "PS-PT"]; pmp.update({f"P{j + 2}": [i] for j, i in enumerate(pt_)})
     t_ = D["r0"]; ma = False; Yl = Y.copy(); y0 = np.zeros(n, complex)
@@ -212,8 +216,9 @@ def simulate(D, var, r1=81.4, dt=0.002):
     fnow = 1.0; mt_, mo_, mc_ = [0.0, 0.0], [1e9, 1e9], [False, False]; bon = bon.astype(float); bma0 = [BR[4][q_] for q_ in range(len(BR[0])) if {int(BR[0][q_]), int(BR[1][q_])} == {ix["MA-B"], ix["WAN"]}][0]
     def inv():
         Yx = (yfreq(fnow) if fnt else Yl) + np.diag(y0); np.add.at(Yx, (ub[on], ub[on]), ymac[on]); return np.linalg.inv(Yx)
-    s1, s2 = sload(np.abs(V), np.abs(V)); y0 = np.conj(s1 + s2) / np.abs(V) ** 2; Z = inv(); out = []; uo = []; ro = []; log = []; shp = share.copy(); nst = int(round((r1 - D["r0"]) / dt)); IFl = Ef.copy()
+    s1, s2 = sload(np.abs(V), np.abs(V)); y0 = np.conj(s1 + s2) / np.abs(V) ** 2; Z = inv(); out = []; uo = []; ro = []; vo = []; log = []; shp = share.copy(); nst = int(round((r1 - D["r0"]) / dt)); IFl = Ef.copy()
     CS = np.array([D["core"].get(b, 0.0) for b in order]) / SB * var.get("core", 1.0); ncore = CS.any()
+    nlo = 0.0
     def net_solve(x, V):
         if ncore:
             fx = np.clip(x["VF"], .5, 1.5) * 50 / np.clip(50 + x["WF"], 45, 55); aa = np.arcsin(np.minimum(1.17 / np.maximum(fx, 1.17), 1.0)); cor = 2 * fx / (np.pi * .2) * (np.pi / 2 - aa - np.sin(2 * aa) / 2)
@@ -221,7 +226,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         for it in range(25):
             vdq = V[ub] * rot; ed, eq = x["Edpp"] - vdq.real, x["Eqpp"] - vdq.imag; idd = (Ra * ed + Xq2 * eq) / det; iq = (-Xd2 * ed + Ra * eq) / det; Im = (idd + 1j * iq) / rot
             I = np.zeros(n, complex); np.add.at(I, ub[on], (Im * kb + ymac * V[ub])[on]); va = np.abs(V); e = V / np.maximum(va, 1e-6)
-            s1, s2 = sload(va, x["VF"]); fb = 1 + kf * x["WF"]; s = s1 * mes * fb + s2 * hvm
+            s1, s2 = sload(va, x["VF"]); fb = 1 + kf * x["WF"]; s = s1 * mes * fb + s2 * hvm + nlo
             if ncore: s = s + 1j * CS * cor * (va ** 2 / np.maximum(x["VF"], .1))
             I -= np.conj(s / np.where(va > 1e-3, V, 1e-3)) - y0 * V
             ip = tht + 1j * -Kpf * tht; ip = np.where(np.abs(ip) > im, ip * im / np.maximum(np.abs(ip), 1e-9), ip); np.add.at(I, rb, ip * e[rb] * rS)
@@ -246,9 +251,9 @@ def simulate(D, var, r1=81.4, dt=0.002):
         s_ = 0
         for (i, j, y, ysh) in tie: f = ix["FRW"] if ("split" in var and (i == ix["FRW"] or j == ix["FRW"])) else ix["FR"]; o = j if i == f else i; s_ += (V[f] * np.conj((V[o] - V[f]) * y)).real
         return s_ * SB
-    stp = np.zeros(len(U), bool)
+    stp = np.zeros(len(U), bool); nlw = np.where((cty <= 1) & (ld.real > .01), ld.real, 0); nlw = nlw / nlw.sum() * var.get("nl", 0.0) / SB; nlo = 0.0; nq = np.where(np.abs(ld.real) > .01, ql / np.where(np.abs(ld.real) > .01, ld.real, 1), 0) * var.get("nlq", 0.0); nla, nlb = var.get("nla", 77.5), var.get("nlb", 79.0)
     for k in range(nst):
-        r = D["r0"] + k * dt; V, *m1 = net_solve(x, V); fi = float((x["w"][mi] * Hm).sum() / Hm.sum() * 50)
+        r = D["r0"] + k * dt; nlo = nlw * min(max((r - nla) / (nlb - nla), 0), 1) * (1 + 1j * nq); V, *m1 = net_solve(x, V); fi = float((x["w"][mi] * Hm).sum() / Hm.sum() * 50)
         j = min(k, len(g) - 1); fbus = 50 + x["WF"][fb_]; tr_ = np.where(fbus < fh_, tr_ + dt / fd_, tr_) if var.get("lfdd", 1) else tr_; new = (tr_ >= .999) & ~fl_; fl_ |= new
         me = 1 - (fs_ * fl_ * fe_).sum(); mp_ = 1 - (fs_ * fl_ * fp_).sum() + (0.183 if r >= 81.0 else 0.0)
         mes = np.array([me * D["PVM"][j] / D["PVM"][0], me * D["PVC"][j] / D["PVC"][0], mp_, 1.0])[cty]; hvm = D["MHV"][j]; ch = False
@@ -290,7 +295,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
                     if p_ == e_: bon[q_] = max(1 - k1 / 2, 0)
                     if p_ == e2: BR[4][q_] = bma0 * (1 - kc / 2)
         elif not ma and (r >= D["tma"] if var.get("marec") else fl_[-1]):
-            ma = True; ch = True; e_ = {ix["MA-B"], ix["MA"]}; bon *= np.array([{int(i), int(j)} != e_ for i, j in zip(BR[0], BR[1])])
+            ma = True; ch = True; e_ = {ix["MA-B"], ix["MA"]}; bon *= np.array([{int(i), int(j)} != e_ for i, j in zip(BR[0], BR[1])]); BR[4] = np.where([{int(i), int(j)} == {ix["MA-B"], ix["WAN"]} for i, j in zip(BR[0], BR[1])], 0.0, BR[4])      # patch_macable.py: the cable charging leaves with the tie
         if fnt and abs(fi / 50 - fnow) > 2e-4: fnow = fi / 50; ch = True; fql[0] = fnow
         if ch: Z = inv(); V, *m1 = net_solve(x, V)
         for i in np.flatnonzero(np.abs(share - shp) > .01): log.append((round(r, 3), R[i]["name"], round(float(share[i]), 2)))
@@ -298,10 +303,11 @@ def simulate(D, var, r1=81.4, dt=0.002):
         if k % 5 == 0:
             av = np.abs(V) * 400; out.append([r, exch(V), fi] + [av[ix[b]] for b in ("WAN", "MAD", "CAT", "N", "FR", "SE", "SCE", "BAD", "CAC")] + [float((pr * share * rfn * rS)[alive].sum() * SB)] + [float(x["w"][lab.index("RT_11")] * 50), float(x["w"][lab.index("BRKE3")] * 50)])
         d1 = deriv(x, V, *m1, r)
+        if k % 5 == 0: vo.append(x["VDF"].copy())
         if k % 5 == 0: Su = V[ub] * np.conj(m1[0]) * on; uo.append(np.c_[Su.real, Su.imag, PM + x["DPG"]]); bk = (share <= 0) & alive | ~alive; vb = np.abs(V[rb]); ro.append((np.minimum(np.hypot(1, Kpf) * np.abs(x["ID"]), im) / np.hypot(1, Kpf) * Kpf * vb + bk * bl * ffk * vb ** 2) * rS * SB)
         xe = {q: x[q] + dt * d1[q] for q in x}; V2_, *m2 = net_solve(xe, V); d2 = deriv(xe, V2_, *m2, r + dt); x = {q: x[q] + dt / 2 * (d1[q] + d2[q]) for q in x}; x["VE"] = np.maximum(x["VE"], 0)
         if not np.isfinite(V).all(): return dict(err=f"diverged at r {r:.2f}", o=np.array(out))
-    return dict(o=np.array(out), P=dict(zip(lab, P)), U=np.array(uo), RQ=np.array(ro), log=log)
+    return dict(o=np.array(out), P=dict(zip(lab, P)), U=np.array(uo), RQ=np.array(ro), VD=np.array(vo), log=log)
 def sum_at(i, v, n): o = np.zeros(n, complex); np.add.at(o, i, v); return o
 COL = ["r", "PFR", "f", "WAN", "MAD", "CAT", "N", "FR", "SE", "SCE", "BAD", "CAC", "RES", "fN", "fE3"]
 def marks(r, p, V):

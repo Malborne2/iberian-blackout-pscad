@@ -23816,3 +23816,33 @@ Signed: claude-paper.
 - **Filter:** on the bench a plant with zero order and gates on exports -1.2 / +0.3 / +0.1 Mvar; with gates blocked 244.7 / 44.1 / 12.6 Mvar. `patch_cftrip.py` oscillates and is dropped.
 - **`patch_gateon.py` and snap_gate:** g1..g6 = h * EN and ONE are computed every step (RES_Plant.f of v68gw4S1Y6k3e, lines 393 and 1126-1141), so the change acts after a restore. The executor adds it to the checked list; the generated code is compared before launch.
 Signed: claude-paper.
+
+### 51. Dip and France swing with the corrected fast model; relay settings before a run (2026-12-27, agent: claude-paper)
+**Correction to sec 49.** `swing_free.py` left the 690 Mvar charging of the Strait cable connected when the Morocco tie opened; PSCAD removes it (`patch_macable.py`). The model then stood 30-40 kV too high in the south, only in runs
+with the default opening. The dip estimates of sec 49 (396-425 kV) and "Morocco timing +9..+16 kV" are void. Fixed. Minimum at WAN after the fix, model against PSCAD: v68gw4S1Y6k3ec 449 / 441, v71F6c 433 / 427, F10c 427 / 417, F1c 417 / 407.
+Carmona minimum = model WAN - 17 kV is within 3 kV on these four (the 17 kV is fitted on them); record + model difference between runs: rms 10 kV.
+- **What makes the dip.** (1) Losses: the model loses more southern plants, and earlier, than Fig 3-7b. (2) Missing load: with the measured losses the import is 0.4-0.9 GW too small. A net load increase of 1.6-2.2 GW over r 77.5-79 (rooftop PV
+  disconnecting) gives the measured import, its time and the frequency. Size and ramp are fitted [inf]; see SOURCES sec 29. (3) Load response: P exponent 0.8 -> 1.2 gives about +20 kV at Madrid. (4) The N unit at 1.6 pu.
+- **Gates-on screen `v68gw4S1Y6gon3ec`** (raw record): all ten named trips within 0.13 s of the best run, area plants 0.13-0.39 s later; import 3,427 MW at 80.03, zero 80.65 (best 79.75 / 80.37); Carmona minimum 426 kV (best 432). A tripped plant without
+  its filter costs about 6 kV, as predicted (4-8). `swing_free.py` on this record: 3,428 MW, zero 80.72, WAN 446 (record 435).
+- **Candidate k2** (all: filters off after a trip, orders 0.9, N unit 0.9 pu, losses on Fig 3-7b, two-step Morocco opening at the reported times, P exponent 1.2): L_CEW 22, net load +1,900 MW, Iberian corridors x 1.2.
+
+| | Import MW / time / zero | Carmona minimum kV |
+|---|---|---|
+| Measured | 4,600-4,800 / 79.6 / 80.26-80.30 | 441 |
+| Best run, PSCAD | 3,426 / 79.75 / 80.37 | 432 |
+| k2, model (reads about 0.1 s late) | 4,702 / 79.61 / 80.53 | 425-430 |
+| k1 = k2 with corridors x 1.0, L_CEW 22.5 | 4,677 / 79.88 / 80.69 | 419-422 |
+| k1 from the v71F6c record | 4,728 / 79.78 / 80.61 | 416 |
+
+- The corridor factor 1.2 has no source and raises the voltage before the dip by 2-9 kV. The two start records agree (k1), so the result does not depend on the start run. An earlier large difference came from lowering the N unit without rebalancing (650 MW).
+- **New `relay_precal.py`** (one command, about 20 s): voltage path of every plant in a changed design -> predicted trip time with the present setting -> new threshold and delay where the error exceeds 0.1 s. Thresholds published in [FR]
+  (Sevilla, Caceres, Malaga) and the published delay of Cuenca stay fixed. Relays reset at 0.95 of the threshold except the plain ones (Malaga, Cuenca, Segovia).
+- **Test on existing records** (design changed offline, trips at the times of the target record, nine plants each; the method was adjusted on the first): best -> v71F6c 7 of 9, best -> v71F1c 7 of 9, v71F6c -> best 9 of 9 trips within 0.2 s, the
+  others within 0.28 s. Voltage at the trip: rms 3.1-3.7 kV. The other plants are assumed to trip on time, so a chain of errors is not tested.
+- **Limits.** Granada and Badajoz 4a trip at or before the start of the model: from the stage-B record. Area plants are not calibrated (ripple on the unfiltered voltage). PSCAD decides: every new design runs twice, normal and pre-calibrated.
+- **First pair: v80 stage C.** Pre-calibrated (from v71F6c with `--var p.RT_11=0.9,p.scale=620`): `rvt=161.11:1.0976,131.11:1.1029,611.11:1.0915,130:1.0376,120:1.1034,87.22:1.1000,170:1.0868,171.11:1.0916,588.89:1.0907`
+  `rtt=161.11:0.20,131.11:0.95,611.11:1.08,130:1.30,120:1.80,87.22:1.50,170:2.05,171.11:1.11,588.89:1.20`. Prediction: with the present settings Cuenca trips near r 77.9 (report 78.95), with the new ones near 78.95; all others move by less than 0.2 s.
+- Commands: `swing_free.py v68gw4S1Y6k3ec --out <dir> --var "ref:marec=1" "k2:ff=0,sched=1,mat=1,ma1=49.5,ma2=49.35,res=1.0385,ap=1.2,p.RT_11=0.9,p.scale=100,cew=22,nl=1900,es=1.2"`; `swing_free_fig.py <dir> figs/france/france_dip_offline.png`;
+  `relay_precal.py v68gw4S1Y6k3ec --var cew=24 --test v71F6c`.
+Signed: claude-paper.
