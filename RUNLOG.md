@@ -23420,3 +23420,19 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
   The 3.9 kV offset (S31 sec 86) was replaced by this bus in S32 sec 18-19 and is not used in any present result. My statement to the owner that it was is wrong.
 - Owner: the remark on the swapped names of Fig 4-91 is not needed. Papers and figures now cite Fig 4-93 (p. 301), the same curves with the right names;
   the proof stays in SOURCES.md and sec 14 only.
+
+### 19. Batch of 2026-12-27, 03:00: GFM 15 % and 34 %, STATCOM 2,500, P2s 1,250, condensers to r 130 (2026-12-27, agent: claude-paper)
+- Checked from the raw records with `settled_check.py` and `results_table.py --par 3`; built cases compared parameter by parameter (v2.pscx): only the intended differences
+  (GFon/Tgfm/TV of the named plants; reactor and STATCOM sizes in the ratio of the totals).
+
+| Run | Outcome | Plants lost after 4a | Last trip | Margin |
+|---|---|---|---|---|
+| v78gkS15g2Dc, GFM 15 % (WAN 1902.22 + BAD 1536.67) | prevented, r 100 | 0 | 76.44 | +1.8 kV |
+| v78gkN34g2Dc, GFM 34 % outside the south (PT_S, VAL, ARA, CYL) | collapsed, OOS 95.85, France open 97.97 | 8 | 94.01 before OOS | - |
+| v68limP2sBd1K_1250c, south only after 1 s | prevented, r 130 | 5 | 89.95 | +1.3 kV |
+| v68limP4bBL_2500c, STATCOM | not settled, r 130: f 49.735 Hz and falling | 9 | 101.70 | -0.1 kV |
+| v76p4nkgDLcr, condensers 2,000 MVA | prevented, r 130 | 0 | 76.44 | +5.2 kV |
+
+- The place of the grid-forming plants matters more than their share: 15 % in the south-west holds, 34 % elsewhere fails, 14 s later than without a measure.
+- Limits now: P2s 1,000-1,250 Mvar; STATCOM 2,500-3,000 Mvar; GFM south below 15 % not tested.
+- P1 on N34 is released but last in the order: the GFM pair already shows the effect of the place.

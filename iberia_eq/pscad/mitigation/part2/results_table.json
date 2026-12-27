@@ -1325,6 +1325,41 @@
 ]
 ]
 },
+"v68limP2sBd1K_1250c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 89.95, f 49.954 -> 49.953 Hz, margin +1.3 kV",
+"mtime": 1798323763,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.75,
+"Badajoz4b"
+],
+[
+77.48,
+"Badajoz5b1"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+89.95,
+"Segovia"
+]
+]
+},
 "v68limP2sBd1K_1500c": {
 "BRKFR": null,
 "OOS": null,
@@ -1445,6 +1480,57 @@
 ],
 [
 102.76,
+"Cuenca"
+]
+]
+},
+"v68limP4bBL_2500c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 101.70, f 49.735 -> 49.647 Hz, margin -0.1 kV: frequency would reach 49.65 Hz; plant 1536.67 MVA would reach 1.1206 pu (now 1.1209)",
+"mtime": 1798329421,
+"outcome": "not settled",
+"r0": 76.0,
+"r_end": 130.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.78,
+"Badajoz4b"
+],
+[
+77.54,
+"Badajoz5b1"
+],
+[
+77.99,
+"Segovia"
+],
+[
+78.41,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+94.13,
+"Malaga"
+],
+[
+97.75,
+"Sevilla"
+],
+[
+99.3,
+"Caceres"
+],
+[
+101.7,
 "Cuenca"
 ]
 ]
@@ -2275,6 +2361,25 @@
 ]
 ]
 },
+"v76p4nkgDLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.967 -> 49.968 Hz, margin +5.2 kV",
+"mtime": 1798327916,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Granada"
+]
+]
+},
 "v76p4nkgDc": {
 "BRKFR": null,
 "OOS": null,
@@ -2338,6 +2443,68 @@
 [
 79.12,
 "Cuenca"
+]
+]
+},
+"v78gkN34g2Dc": {
+"BRKFR": 97.97,
+"OOS": 95.85,
+"detail": "",
+"mtime": 1798327142,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.97,
+"Badajoz4b"
+],
+[
+77.63,
+"Badajoz5b1"
+],
+[
+78.61,
+"BadajozTS3"
+],
+[
+79.17,
+"Segovia"
+],
+[
+80.35,
+"Cadiz"
+],
+[
+91.59,
+"Sevilla"
+],
+[
+93.2,
+"Caceres"
+],
+[
+94.01,
+"Malaga"
+]
+]
+},
+"v78gkS15g2Dc": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 76.44, f 49.962 -> 49.949 Hz, margin +1.8 kV",
+"mtime": 1798329474,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
 ]
 ]
 },
