@@ -23690,3 +23690,15 @@ Command: `results_table.py --par 3` (outcome rule `settled_check.py`), from the 
   (3.3 %, 20 s) prevented to r 100, +3.6 kV; the original P1 setting v78pkS24g2Dc +2.7 kV. Only Badajoz 4a trips after r 76.2 in all three.
 - Plant currents (raw ID, IQ, 20 ms mean, r 77 to 100): at most 0.89-0.90 pu in all three, so the 1.1 pu limit is not reached; active power is not reduced.
 - Both continue to r 130. The voltage control acts from r 0, so the grid code cases also start from a slightly different state.
+
+### 43. France swing: three network versions beside v80, screens F9 and F10 (2026-12-27, agent: claude-paper)
+Owner: use the free places for the France swing. Remaining gap in F6: the first dip is too deep (Carmona 416 against about 438 kV).
+Idea: the dip at Carmona and Madrid depends on how much of the total path between the Iberian and French machines lies inside Spain.
+All chains carry the two v80 trims; `--linex` factors on the source case (CE-West 16 ohm, CAT-FR 30.4, FR-N about 33.3 ohm).
+- **v80** France path 31.9 ohm (reference). **v82** L_CEW 28.5 ohm (path 36.4): size against depth between v71 and the best run.
+- **v81** = v82 + the lines of the north-east (L0-L3, L14, L22, L_CCS, L_CSV, L_ARAC) x0.7: less reactance inside Spain, more in France.
+  Sensitivity, factor not sourced: the 400 kV network check (sec 37) gives CAT-CAC 43.2 ohm real against 40.8 in the model, so only the
+  220 kV network, which that check leaves out, could justify it. Needs a source before adoption.
+- **v83** = v80 with the ties at real lengths: CAT-FR 35.0, FR-N 9.65 ohm (sec 37), parallel value 7.6 against 7.95 ohm.
+- Predictions: v82 smaller import and shallower dip than v80; v81 shallower dip than v82 at similar import; v83 higher Catalan voltage.
+- F9 (SCE / PT_S stages 2.4 s) and F10 (BAD / CAC 0.65 / 1.05 s), both on F6, from r 76.
