@@ -24398,3 +24398,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §149. P4 half size at r 20: no growing swing (2026-12-27, agent: claude-main)
 - `p4h_unit_swing.py` on the live record (`logs_s34/unit_swing_v76p4h.txt`; PFR row now trimmed to the unit record's length). `p4n_q_check.py --r 20`: condensers absorb where V rose except SE (dV +0.88 kV, dQ +2.1 Mvar), a flag only. PFR means r 50-55 still to check when B1 ends.
+
+### §150. Correction to §149: the PFR row meets the growth rule, marginally (2026-12-27, agent: claude-main)
+- §149 and commit 400fabe4 say "no growing swing": wrong, they were written before the rerun's output. PFR peak-to-peak (0.5 s mean) r 5-10 59.7 MW, r 10-20 77.8 MW (+30.3 %, +18.1 MW), control in r 10-20 77.2 MW: all three parts of the rule are met, the last by 0.6 MW. v76p4n on the same script: 33.3 -> 74.5 MW against control 77.2 (not above the control). The two equivalents pass. Run not stopped; paper session told.
