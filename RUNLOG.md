@@ -24275,3 +24275,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §121. C2 finished; P2r map check (2026-12-27, agent: claude-main)
 - C2 `v68limC2B_1c` run done 03:06 (t 88 -> 112.05). To be reported with P2r and P3F in one message.
 - P2r map check, `v68limP2rG/v2.gf81_x86/v2.map` against `v68k`: dimensions, subsystem/node map and data structure identical; only the run time, FINISH_TIME and the order of the recorder channel list differ. `Main.f`: module (`*Dyn`) calls identical in number, order and rating; the only differing CALL lines are the load-branch `E_VARRLC1_EXE` arguments of the core patch. Pass; still to confirm on the B2 record (no change against the control before the reactor ramps at t 67.5) together with the flux check.
+
+### §122. v78pkS15b1 ended normally; recovery not needed (2026-12-27, agent: claude-main)
+- B1 reached t 67.05; `KpS15 exit 0` at 03:41 (230 min), `XpS15` (share check) exit 0, chain continues. `recover/jobs_s36p1s15r.txt` was not queued.
+- `recover_stage.py` crashed when the solver exited (NameError `RL`: the definitions of `OUT` / `RL` sit inside a line comment since commit f825670f). No effect here. Not changed: ask the paper session.
+- C: at 27 GB free was under the campaign floor of 30 GB, so the campaign held new runs from about 02:55; NTFS-compressing the finished `v2_runs/*.out` (lossless, `compact /c`).
