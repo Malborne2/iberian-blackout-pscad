@@ -24576,3 +24576,21 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Paper session: full model audit ordered by the owner. Only the runs already simulating and their next stages continue (v80, v86, v87, v88, `v78gkS08g2DL`); nothing new is started; no case folder, record or build log is changed, moved or deleted.
 - P.O. 7.4 work paused: `patch_po74.py` and `bench_po74.py` written (not reviewed). One bench with Kr 0.05 (`po74_kr05`, source 406.4 kV): Q follows the ramp within 0.01 pu once below it. The three-gain comparison at 405.05 kV was stopped. No run on the full case.
 - `compress_records.py` stopped while the records are read.
+
+### §192. Converter plant bench for audit findings 3 and 5 (2026-12-27, agent: claude-main)
+Scripts (new): `iberia_eq/pscad/bench_resplant.py`, `bench_resplant_read.py`, `bench_filter_read.py`. RES_Plant copied from `v80\v2.pscx` (read only), 3988.89 / 646.67 / 120 MVA, each on its own 400 kV source (SCR 5), DC 800 kV, 20 us step and plot step. Runs in `C:\PSCAD_work\claude-main\resbench\<tag>`.
+Commands: `python bench_resplant.py t1`; `t1c --pref 0.8688,0.8688,0.8688`; `f_rtc --trip 2.0`; `f_var --trip 2.0 --filter var`; `f_varb --trip 2.0 --filter varb`; `f_rtcF --trip 2.0 --noblock`; `f_varF --trip 2.0 --noblock --filter var`. Reading: `bench_resplant_read.py t1 t1c`, `bench_filter_read.py f_rtc f_var f_varb`.
+
+**Test 1 (shortfall).** Order 0.9 pu: ID/IDREF 0.9999-1.0001 (20 us), 0.9994-1.0018 (same data every 1 ms); P/Pref at the grid meter 1.0012 / 1.0092 / 1.0077 (PMEAS 0.9008-0.9013); IDREF 0.927 (Imax 1.1); UD within ±0.06 (limit ±1.5). Order 0.8688: same ratios. No shortfall, and the 1 ms recording does not make one. So no second run with a raised order was needed.
+**Where the 3.4 % comes from:** the order itself. The case's Pref ramps end at 0.853-0.886, not 0.9 (`cal_v4a.json` `res_pref`, S30 sec 28; factors 0.948-0.985). Ordered 19,875.8 MW of 20,590 in `v68limP5ArKa_1p08125` and `v80`; the audit measured 19,890 delivered = 100.07 % of the order. IDREF in the full-case records was not re-read.
+
+**Test 2 (filter).** Trip in the bench copy: `EN = ONE - Force` (gates block, as after a relay trip; the relay itself was not used).
+
+| plant MVA | var - rtc before: V, Q | rtc after trip | var after trip |
+|---|---|---|---|
+| 3988.89 | +0.022 kV, -0.01 % | -244.7 Mvar (exported) | -5.0 Mvar |
+| 646.67 | -0.114 kV, +0.08 % | -44.1 Mvar | -5.0 Mvar |
+| 120 | +0.039 kV, +0.10 % | -12.6 Mvar | -5.1 Mvar |
+
+No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in `#BEGIN`) gives the same figures as `var`: not needed. The 646.67 plant is 0.014 kV outside the 0.1 kV limit. The remaining -5 Mvar is the same for all sizes, so it is not the filter.
+**Force trip (current order 0, gates still switching):** as built, the converter cancels its own filter (PCC -1.2 / +0.3 / +0.1 Mvar). With `patch_cftrip.py` as it is (CFX follows TRIP, which includes Force) the bench oscillates: Q ripple 4,033 / 2,000 / 593 Mvar, V up to 435 kV. The patch must not remove Cf on a Force trip, e.g. `CFX = Cf x (ONE - TRIP1)` (not tested).
