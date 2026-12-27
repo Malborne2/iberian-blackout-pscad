@@ -1,0 +1,2 @@
+# paper 2026-12-27: v80 stage C with pre-calibrated relays, from the same v80kg snapshot as C80; starts only if the dormancy check passes
+C80p | 1 | ok:jobs_s36v80r:G80 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/dorm_v80p.py && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v80.txt --only v80kgCp --dur-c 94.5

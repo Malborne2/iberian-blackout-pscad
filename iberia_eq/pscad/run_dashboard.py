@@ -126,6 +126,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v82", "FR", "France swing: longer French path"),
     (r"v83", "FR", "France swing: real border line lengths"),
     (r"v71F8", "FR", "France swing: F1 with all generator powers corrected"),
+    (r"v80kgCp", "FR", "France swing: pre-calibrated relays"),
+    (r"v80kgC", "FR", "France swing: normal relays"),
     (r"v80", "FR", "France swing: full run, overloaded generator corrected"),
     (r"v79(?!h)", "FR", "France swing: full run with corrected generator powers"),
     (r"v71F6", "FR", "France swing: F1 with overloaded generator corrected"),

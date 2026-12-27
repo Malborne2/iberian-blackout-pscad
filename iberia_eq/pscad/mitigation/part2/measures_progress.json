@@ -763,7 +763,9 @@
      "what": "8 %: western Andalusia only, to 130 s",
      "tags": [
       "v78gkS08g2DLcr"
-     ]
+     ],
+     "result": "open",
+     "note": "To 130 s: no collapse, 7 plant trips; one area plant stays 0.8 kV above its trip voltage and only ripple keeps it connected; not settled"
     }
    ]
   },

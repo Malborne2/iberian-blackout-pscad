@@ -24611,3 +24611,9 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 - Tripped plants' Q after the trip: mean within ±0.0026 pu; 1-cycle values up to 0.039 pu. Current noise (std of ID, IQ; median) 0.093 pu, constant from r 79.2 to 82.5, not growing; running plants 0.12 pu, the best run's blocked plants 0.02-0.03 pu.
 - Carmona, mean against the best run [kV]: r 76.2-76.44 -0.7 (Granada's filter is already cancelled), 76.44-77.5 -1.7, 77.5-78.5 -4.1, 78.5-79.5 -4.0, 79.5-80.5 -2.8, 80.5-81.5 -9.2, 81.5-82.5 -13.5.
 - Loss of synchronism r 80.39 (best 80.10), separation r 81.79 (best 81.51, report 81.50). Outcome: collapsed, as the best run.
+
+### §196. v80 stage C as a pair: normal and pre-calibrated relays (2026-12-27, agent: claude-main)
+- Paper request (its RUNLOG sec 51, `e7806d7b`): `v80kgC` unchanged, plus `v80kgCp` (new line in `stagec_v80.txt`: only `rvt` / `rtt` differ, plants 161.11, 130, 170, 588.89). The paper's list gives 131.11 = 1.1029; the present 1.10293 is kept so that the difference stays four plants.
+- `queue_jobs_s36v80p.txt` (`C80p`, after `jobs_s36v80r:G80`): runs `dorm_v80p.py` (relay voltage VDF, 20 ms mean, in `v80kgb` below the new threshold before r 76) and starts only if it passes. Dry run (`--base v80k`): 90 sets, no refusal, as for `v80kgC`.
+- Prediction (paper): Cuenca near r 77.9 normal, r 78.95 pre-calibrated; others move < 0.2 s.
+- `measures_progress.json` copied from the paper branch (GFM 8 % open); dashboard titles for the two runs.
