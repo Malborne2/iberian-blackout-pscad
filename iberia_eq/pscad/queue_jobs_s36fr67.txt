@@ -1,0 +1,3 @@
+# S36 sec 177 (paper 2026-12-27, 5262fa37): France screens F6 = v71F1 + uset, F7 = v68F5 + uset (overloaded N generator corrected). Screens only
+CF6 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v71kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_france_f.txt --only v71F6 --dur-c 94.5
+CF7 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_france_f.txt --only v68F7 --dur-c 94.5

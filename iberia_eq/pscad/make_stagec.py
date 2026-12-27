@@ -38,6 +38,7 @@ FILE lines (one variant each, '#' comments):  <name> | key=value ...   keys (all
   agz=ZONE:dkV,..   shift of every stage level of a zone (chain level before the event minus the --pre-from build; sec 220, shift_levels.py --zones)
   t2z=ZONE:Tt,..  per-zone stage-2 delay of the zone aggregates (sec 106: spread the simultaneous stage-2 trips)
   sync=P0:K=V/K=V;..    per-unit SyncUnit values (S36 sec 61; P3)
+  uset=K=V:K=V:..;..  SyncUnit values on the unit(s) matched by the first K=V (e.g. V0=1.01971)
   res=Sbase:K=V/K=V;..  per-plant RES_Plant values (S36 sec 50; the v78 measure switches)
   vmin=pu           every RES overvoltage threshold (named plants and zone stages, Vt1-Vt3) raised to at least this value (Part II, P5)
   tmin=s            every RES overvoltage delay (Tt1-Tt3) raised to at least this value (Part II, P5c)
@@ -91,6 +92,9 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "sync" in P:                                             # S36 sec 61: per-unit SyncUnit values, P0:K=V/K=V;P0:... (P3: Kdrp / Kiq of G2, G6, G7)
         for e_ in P["sync"].split(";"):
             p0_, kv_ = e_.split(":", 1); sets.append(f"SyncUnit|P0={float(p0_)}|" + kv_.replace("/", ","))
+    if "uset" in P:                                             # paper 2026-12-27: SyncUnit values matched by any parameter, K=V:K2=V2:..;.. (two units share P0 760: match V0)
+        for e_ in P["uset"].split(";"):
+            m_, *kv_ = e_.split(":"); sets.append(f"SyncUnit|{m_}|" + ",".join(kv_))
     if "res" in P:                                              # S36 sec 50: per-plant RES_Plant values, Sbase:K=V/K=V;Sbase:... (measure switches of v78g / v78p)
         for e_ in P["res"].split(";"):
             sb_, kv_ = e_.split(":", 1); sets.append(f"RES_Plant|Sbase={sb_}|" + kv_.replace("/", ","))

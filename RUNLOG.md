@@ -24508,3 +24508,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - The P.O. 7.4 check run is held until the paper session sends a specification.
 - F5: `stagec_france_f.txt` line `v68F5` (8d0a0b69), `queue_jobs_s36fr5.txt` (`--base v68gw4 --pre-from v49 --dur-c 94.5`). Build log `verify_case: PASS`, `ref_check: PASS`; simulated time t 88.03. Full parameter diff against `v68gw4S1Y6k3e`: only Tt2 / Tt3 of the BAD and CAC zone plants (1.7 to 0.75 and 1.15 s).
 - Same diff for F1 against `v71kgC`: only those four values.
+
+### §177. France screens F6 and F7: overloaded N generator corrected (2026-12-27, agent: claude-main)
+- Paper session (5262fa37). `make_stagec.py`: new spec key `uset` (SyncUnit values matched by any parameter). `V0=1.01971` matches one unit (Sbase 844.4, P0 760) and `P0=570.0` one unit (Sbase 1611.1), in both `v71F1` and `v68F5`. `--dry`: F6 92 sets, F7 91 sets, accepted.
+- `queue_jobs_s36fr67.txt` (CF6 then CF7, in PRIORITY.lst), stage C from r 76, `--dur-c 94.5`. Dashboard badge FR.
+- Pmec trim for a cold stage A (from the code, not run): `build_rt.py --set "SyncUnit|V0=..|Pmec=<pu>"` before stage A and B; `build_v2.py --cal` only through a new `--src` case.
