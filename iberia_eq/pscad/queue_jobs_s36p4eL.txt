@@ -1,0 +1,2 @@
+# S36 sec 171 (paper rule, sec 166): v76p4ekUD (e-STATCOMs, unforced) from r 100 to r 130. Record v76p4ekUDLcr
+L76p4eU | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v76p4ekUD --from cr --snapbase v76p4ekUD --name v76p4ekUDL --cpu {cpu} --dur-c 142
