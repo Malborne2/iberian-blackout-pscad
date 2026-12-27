@@ -918,6 +918,15 @@ these plants.
 - **Reactive range**, same order, Annex I sec. 2.3.2.1, Figs 10 and 11 (BOE pp. 62427-62428, PDF pp. 22-23), type D, and types B/C from 15 MW: +-0.30 Q/Pmax at the
   connection point, for P from 0.2 Pmax to Pmax. Fig 10: full absorption at 1.05 pu, and up to 1.0875 pu (300-400 kV) with up to 1 min response. Outside 0.95-1.05 pu,
   active power has priority over reactive power.
+  Cite the numbers as Orden TED/749/2020 (as amended by Orden TED/82/2026): the 2026 order itself contains none of them (its text has no slope, t1 or Q/Pmax).
+- **P.O. 7.4, version of 30 June 2026** (CNMC, BOE-A-2026-15127, 10 July 2026; read in the official PDF). Not in force on 28 April 2025.
+  - Sec. 6.2.1 and 10.3, annex 2 (BOE pp. 96668-96669, 96686), voltage set-point mode: Q = (dU - dB)/Ubase * K * Qmax with K = 30, deadband dB = 0 kV, Qmax = 30 % Pmax.
+    K = 30 is a slope of 1/30 = 3.3 %. The formula is the one used to check compliance.
+  - Response to a change of the measured voltage: as the rule that applies to each plant (for plants under TED/749/2020: 1 s and 5 s); where no rule applies, 90 % within
+    20 s and settled within 1 min; overshoot below 120 %. Response to a new set-point: 2 min and 5 min (changes below 50 Mvar).
+  - Sec. 6.1.1: renewable plants stay by default in power factor control; a fixed voltage or reactive set-point is an option from 1 MW, and can be required of plants under
+    TED/749/2020. Real-time set-points from 5 MW, on request (sec. 6.2).
 - **Model.** First P1 runs: Kqv = 2.67 pu current per pu voltage, matched to the measured slope of the grid-forming plant, not a grid code value. With full reactive
   power = 0.30 pu of Sbase (order: 0.30 Pmax; using Sbase in MVA for Pmax in MW is [inf]; 0.27 pu if Pmax = 0.9 Sbase) this is a slope of 0.30/2.67 = 11 %; the only delays are the 8 ms voltage filter and the current loop. A 2 % slope is Kqv = 15 and a 5 %
   slope Kqv = 6 on the same base; 90 % in 1 s with a first-order lag is a time constant of 0.43 s.
+  P.O. 7.4 for plants without a rule of their own: K = 30 is Kqv = 0.30 x 30 = 9, and 90 % in 20 s is a time constant of 8.7 s.
