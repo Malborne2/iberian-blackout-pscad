@@ -24536,3 +24536,12 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §182. Second grid code run at r 100 (2026-12-27, agent: claude-main)
 - `v78poS24g2Dc` (C2o): no separation, only Badajoz 4a (76.443), f min 49.90 Hz, Carmona end 415.3 kV (-0.16 kV/s) -> continuation `v78poS24g2DL` queued (`queue_jobs_s36p1L2.txt`).
+
+### §183. Chains v81 to v83 and screens F9, F10 (2026-12-27, agent: claude-main)
+- Paper session (bfc5050a). `queue_jobs_s36v81/82/83.txt` = v80 route with other `--linex`; screens `queue_jobs_s36f9/f10.txt` (started 19:33, 19:34). A81 19:48, A82 19:48 started; A83 waits for CF9 (8 solvers).
+- Printed X (ohm): v81 L_CEW 28.5, L0 19.7, L1 16.5, L2 30.6, L3 30.8, L14 13.5, L22 14.6, L_CCS 6.0, L_CSV 55.3, L_ARAC 91.3 (all x0.7); v82 L_CEW 28.5.
+- Twin benchmarks `logs_s34/bench_v81..83.txt` PASS. v81 first refused: I had written `lx.L0` keys; the twin wants line names (L1 ARA-MAD, L2 ARA-N, L3 ARA-VAL, L14 CYL-N, from the sorted corridor order, which fits L0, L11, L17, L22).
+
+### §184. v79 and v80 stage B checks; v80 released (2026-12-27, agent: claude-main)
+- r 0-1 (France MW / Carmona kV / f Hz): v71kb1 439.6 / 407.23 / 49.985; v71b1 416.0 / 410.32 / 49.981; v79b1 230.6 / 419.80 / 49.972; v80b1 303.5 / 410.99 / 49.978.
+- The first reference (v71kb1) was not like for like. Paper session: new limits Carmona within 2 kV of v71b, France 280 to 520 MW (`v79_check.py`, default ref v71b1). v80 passes; `queue_jobs_s36v80r.txt` K80 to C80, K80 started 19:39. v79 stays stopped (records kept).

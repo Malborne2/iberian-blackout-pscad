@@ -1,0 +1,2 @@
+# S36 sec 183: France screen v71F10
+CF10 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v71kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_france_f.txt --dur-c 94.5 --only v71F10
