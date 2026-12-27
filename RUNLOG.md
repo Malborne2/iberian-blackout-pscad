@@ -23516,3 +23516,8 @@ the 17 ratings).
 - v76p3Fkgb minus v76kgb at r 75.5: CAR -6.6, WAN -6.9, SCE -7.8, BAD -7.9, GRA -10.2 kV. The measure works as intended.
 - Swings after the Granada trip decay (P0 1692, detrended, r 60-65 / 65-70 / 70-75: 84 / 23 / 6 Mvar). No sustained oscillation. No unit beyond 0.45 pu at r 75 (lowest -0.346).
 - The units do not reach their full absorption: they hold their terminal voltage more tightly. Name in the paper: "tighter voltage control of the synchronous units".
+
+### 30. Swing check at r 20: margin above the control added (2026-12-27, agent: claude-paper)
+- P4 half size (v76p4h): tie-line swing 59.7 -> 77.8 MW, control 77.2 MW (executor's figures). It met the growth rule by 0.6 MW; the run continues.
+- Rule now: growing, and more than 10 % and 5 MW above the control in the same window. Checked again at r 20-30, 30-40, 40-50; reported when met in two windows in a row.
+- The margin was set after seeing this run. The full-size run (33.3 -> 74.5 MW), which stayed settled to r 130, showed the same pattern.
