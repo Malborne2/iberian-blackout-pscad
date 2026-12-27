@@ -24524,3 +24524,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `v71F8` (`queue_jobs_s36fr8.txt`, 17:06): `ref_check` PASS; full diff against v71F1 = Ttrip / Ptrip of the seven units only. A79 started 17:14.
 - F5, F6, F7 ended with exit 0 (records v68F5c, v71F6c, v68F7c).
 - Dashboard progress file updated to 2009d74d (paper). Paper session outcome for `v76p4hkgDLcr`: prevented to r 130, margin +1.5 kV.
+
+### §180. Grid code runs at r 100, half-size runs to r 130 (2026-12-27, agent: claude-main)
+- `v78pcS24g2Dc` (C2c): no separation, only Badajoz 4a (76.443), f min 49.91 Hz, Carmona end 414.2 kV (-0.29 kV/s) -> continuation `v78pcS24g2DL` queued and started 18:16 (`queue_jobs_s36p1L.txt`).
+- `v76p4ekUDLcr`: no trips to r 130, Carmona end 410.3 kV. `v76p4ekgDLcr`: no new trips (4 carried over at 100.001), Carmona end 418.9 kV. Both `prevented` by `score_folder`.
+- v79 stage A done 18:16.
