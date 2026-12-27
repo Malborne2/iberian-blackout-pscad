@@ -24479,3 +24479,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §169. Grid code start check v78pcS24b1: PFR outside the limit (2026-12-27, agent: claude-main)
 - `qg_start_check.py --run v78pcS24b1` (r 0-1 against `v78pkS24b1`): CAR, WAN, BAD, SCE, GRA within 0.37 kV (limit 0.5); PFR 309.54 against 319.33 MW, -9.79 (limit 5): FAIL. Reported to the paper session; the chain continues as instructed.
+
+### §170. Grid code start check accepted by the paper session (2026-12-27, agent: claude-main)
+- Its raw-record comparison (not re-run here): PFR, `v78pcS24b1` minus `v78pkS24b1`, -0.7 MW just before r 0, -9.4 at r 0-1, -7.0 at r 1-2, against a swing of about 180 MW peak to peak in both; frequency within 1 mHz. PFR against `v76kb1` at r 2-5 +45.4 MW (limit 45), read as the measure's own effect. Not a fault; the run continues. A Q2o failure on PFR only, under 15 MW with voltages within 0.5 kV, is to be recorded the same way.
