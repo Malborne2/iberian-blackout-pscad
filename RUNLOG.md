@@ -24523,3 +24523,4 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Paper session (f207494f). v79 = v71 + seven `SyncUnit` Pmec trims; each match changes one unit. `queue_jobs_s36v79.txt`: A79, B79 (ref v71, allowed SyncUnit.Pmec and derived RES Vt), S79 = `v79_check.py` (r 0 to 1 against v71kb1; a failure stops K79), K79, G79, C79 (`stagec_v79.txt`, v71F1 line without uset, to t 94.5). `best_chain.json`: entry v79; twin benchmark `logs_s34/bench_v79.txt` PASS (same numbers as v71).
 - `v71F8` (`queue_jobs_s36fr8.txt`, 17:06): `ref_check` PASS; full diff against v71F1 = Ttrip / Ptrip of the seven units only. A79 started 17:14.
 - F5, F6, F7 ended with exit 0 (records v68F5c, v71F6c, v68F7c).
+- Dashboard progress file updated to 2009d74d (paper). Paper session outcome for `v76p4hkgDLcr`: prevented to r 130, margin +1.5 kV.
