@@ -23487,3 +23487,13 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
   whether 15 % also stops Granada and Badajoz 4a. Prediction: no trips.
 - v78gkS07: only BAD 1536.67 (6.7 % of 22,878 MVA), Granada and 4a forced, full chain from r 0. Chosen because both working sets (15 and 24 %) contain this plant.
   If it collapses: only WAN 1902.22 (8.3 %). Prediction: not settled or collapsed, low confidence.
+
+### 27. Grid code settings for P1 and the planned e-STATCOMs, asked for by the owner (2026-12-27, agent: claude-paper)
+- Sources: SOURCES.md sec 25 (RfG, Orden TED/749/2020, P.O. 7.4 of June 2026) and sec 28 (condensers and e-STATCOMs). The first P1 runs used a slope of about 11 %, matched to
+  the grid-forming plant, not a grid code value.
+- Plant currents of the P1 runs (20 ms mean, r 76.3-100, limit 1.1 pu): 100 % 0.91; 24 % 0.85 (0.90 in r 55-76). Active power within about 1 % before and after 4a.
+- v78pcS24: P1 on 24 %, slope 2 % (Kqv 15), lag 0.43 s (90 % in 1 s), limit +-0.30 pu. Prediction: prevented, low confidence.
+- v78poS24: slope 3.3 % (Kqv 9), lag 8.7 s (90 % in 20 s), same limit. Prediction: prevented with a smaller margin, or not settled, low confidence.
+  Code and bench of the new block (patch_qlag.py, bench_qlag.py, commit aa52bd07) read and correct; not yet run in the network.
+- v76p4eD / v76p4eU: STATCOMs CAR 150, CYL 150, SCE 300 Mvar from r 1, start at the pre-event voltage, full 8 kV higher, absorption only. Granada and 4a forced (D) or nothing
+  forced (U). Prediction: D collapsed; U not settled or prevented, low confidence.

@@ -640,6 +640,40 @@
      ]
     }
    ]
+  },
+  {
+   "title": "Do the official settings and plans work?",
+   "note": "Grid code settings for voltage control, on the same 24 % of the plants, and the STATCOMs that Spain has planned.",
+   "rows": [
+    {
+     "code": "P1",
+     "what": "Spanish order: 2 % slope, 1 s response",
+     "tags": [
+      "v78pcS24*"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "P.O. 7.4 of June 2026: 3.3 % slope, 20 s response",
+     "tags": [
+      "v78poS24*"
+     ]
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, first two trips forced",
+     "tags": [
+      "v76p4eD*"
+     ]
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, nothing forced",
+     "tags": [
+      "v76p4eU*"
+     ]
+    }
+   ]
   }
  ],
  "_doc_total": "Main tracker: done = sum of 'done'; total = that + first tests still open (need - done) + fine rows without a result. A fine row that gets a result is added to 'done' and 'need' of its measure, so no run counts twice."
