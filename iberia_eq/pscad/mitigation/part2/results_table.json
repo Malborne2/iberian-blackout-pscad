@@ -1333,6 +1333,16 @@
 ]
 ]
 },
+"v68limP2r_1c": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 100.0, last trip 0.00, f 49.977 -> 49.976 Hz, margin +2.2 kV",
+"mtime": 1798339159,
+"outcome": "prevented",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": []
+},
 "v68limP2sBd1K_1000c": {
 "BRKFR": null,
 "OOS": null,
@@ -2541,6 +2551,25 @@
 [
 94.01,
 "Malaga"
+]
+]
+},
+"v78gkS15g2DLcr": {
+"BRKFR": null,
+"OOS": null,
+"detail": "r 129.9, last trip 100.00, f 49.962 -> 49.963 Hz, margin +1.8 kV",
+"mtime": 1798337145,
+"outcome": "prevented",
+"r0": 100.0,
+"r_end": 130.0,
+"trips": [
+[
+100.0,
+"Badajoz4a"
+],
+[
+100.0,
+"Granada"
 ]
 ]
 },

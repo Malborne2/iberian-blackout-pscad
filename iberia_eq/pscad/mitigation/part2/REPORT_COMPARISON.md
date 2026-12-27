@@ -44,8 +44,9 @@ Exchange curves: Fig 4-93 (p. 301) shows the measurement and the base simulation
 ## Indirect comparison (different method or size)
 - More reactive margin of the generators, Fig 4-112 (p. 309): Carmona stays at about 415 kV. Quasi-static model that ignores the AVR limiters. Our P3
   (requirement of the rules only) collapses. This is no contradiction: the assumed margin differs.
-- One 150 Mvar reactor at Caparacena just before Granada, Fig 4-113 (p. 310): lower voltage, "beneficial", but no statement on the cascade. The conclusion
-  (p. 316) says automatic reactors would have limited the voltage and avoided further trips. Our P2 agrees and gives the size: 1,000-1,500 Mvar in the south after 1 s.
+- One 150 Mvar reactor at Caparacena just before Granada, Fig 4-113 (p. 310): lower voltage, "beneficial", but no statement on the cascade. Our P2r
+  (v68limP2r_1c, reactor from r 55.5, nothing forced): no plant trips up to r 100. Carmona stays flat in both models (r 60-75: 411-414 kV report, 420-421 kV
+  ours; measured rise to 427 kV). `fig_reactor_granada.py`. The report's curve after r 75 is not used: quasi-static model, p. 304. The conclusion (p. 316) says automatic reactors would have limited the voltage and avoided further trips. Our P2 agrees and gives the size: 1,000-1,500 Mvar in the south after 1 s.
 - Section 4.2 varies inertia, condensers, STATCOMs, PSS and HVDC controls for the damping of the 0.2 Hz oscillation only, not for the cascade.
 
 ## New runs for the missing cases (specified 2026-12-27)

@@ -23458,3 +23458,16 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - P4 half size, state gate at r -6..0: PFR -36.7 MW against the control (limit 30), all else passes. Limit 45 MW for this chain only: the same offset as at the France
   equivalent (+34.8 MW), constant over t 6-12 s, 1.5 % of the 2.4 GW import. Extra check: PFR means over r 2-5 and r 50-55 within 45 MW of v76kb1.
 - v71 trial, stage B: relay thresholds follow the run's own levels (21 plants, at most 0.0022 pu); only Vt1-Vt3 and L_CEW may differ from v52.
+
+### 23. One 150 Mvar reactor at Granada stops the event; GFM 15 % to r 130 (2026-12-27, agent: claude-paper)
+- P2r, v68limP2rGb (r 55-76) + v68limP2r_1c (r 76-100): no plant trip at all, prevented to r 100, margin +2.2 kV. My committed prediction ("collapsed") was wrong.
+- Checked: every plant on its own relay (Tforce off), Granada Vt1 1.0277 / 0.02 s and Badajoz 4a 1.0775 / 6.77 s as in the control; reactor 150 Mvar at GRA only, ramp r 55.5-56.5.
+  VDF in the record is unfiltered and passes 1.0277 for at most 7 ms; the relay acts on VDF smoothed with Trel 0.15 s. Smoothed peak: Granada 1.7 kV below its threshold
+  in stage C (control: reaches it at r 57.24, trip r 57.25). Same check reproduces the control trip, so the method is right.
+- Size of the effect just before the control's trip (r 56.6-57.2): Granada -6.1 kV, Carmona -2.4 kV. By r 70-76 Granada is 13.5 kV and Carmona 7.1 kV below the control:
+  most of the later rise in the model follows from the Granada trip itself.
+- Fig 4-113: Carmona flat in both models after the reactor (r 60-75: 411-414 kV report, 420-421 kV ours).
+- Limits of the statement: the reactor acts 1.7 s before the trip, and Granada's threshold is fitted to that trip time, so the margin is small. It shows that timing matters
+  more than size (1,000 Mvar in the south 1 s after Badajoz 4a is not enough), not that 150 Mvar would have been enough in reality.
+- v78gkS15g2DLcr: prevented to r 130, only the two forced trips, +1.8 kV.
+- Ordered: P2r to r 130, and P2r with the reactor at r 60 (after the Granada trip, before Badajoz 4a).
