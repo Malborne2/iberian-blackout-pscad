@@ -4391,7 +4391,7 @@
     "state_window": [
      -6.0,
      0.0
-    ],
+    ], "state_limits": {"V": 2.0}, "deviation": "S36 sec 128 (paper 2026-12-27): v76p4h only, recorded as a deviation, not a pass: machine_check limits 40 MW for the two 50,000 MVA equivalents (measured +34.8) and 30 MW for other existing units (+19.8, -15.4), bus V 2.0 kV at r -6..0; new condenser limits unchanged; result decided by < 2 kV -> not settled",
     "_state_window": "S36 sec 78 (paper 2026-12-26): set before the result; eight condensers add 12 GWs of inertia, same phase-shift reason as v79h",
     "state_limits": {
      "V": 2.0

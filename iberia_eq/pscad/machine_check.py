@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); fro
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs")
 ap = argparse.ArgumentParser(); ap.add_argument("--rec", required=True); ap.add_argument("--build", required=True); ap.add_argument("--ctl", required=True); ap.add_argument("--ctl-build", required=True)
 ap.add_argument("--t", default="2.0:3.0", help="absolute time window [s]"); ap.add_argument("--pmax", type=float, default=8.0); ap.add_argument("--qmax", type=float, default=25.0); ap.add_argument("--psum", type=float, default=20.0)   # S36 sec 91 (paper): 8 MW each, |sum| 20 MW, 25 Mvar
-ap.add_argument("--rel", type=float, default=0.01); ap.add_argument("--pabs", type=float, default=15.0); a = ap.parse_args()   # S36 sec 91: existing units, the larger of 1 % and 15 MW
+ap.add_argument("--rel", type=float, default=0.01); ap.add_argument("--pabs", type=float, default=15.0); ap.add_argument("--pabs-big", type=float, default=None, help="limit [MW] for existing units of 50,000 MVA (the equivalents); default --pabs (S36 sec 128: recorded deviations only)"); a = ap.parse_args()   # S36 sec 91: existing units, the larger of 1 % and 15 MW
 def units(rec, build):
     f = open(os.path.join(build, "v2.gf81_x86", "Main.f"), encoding="utf-8", errors="replace").read().replace("&\n     &", "")
     calls = [[x.strip() for x in m.group(1).split(",")] for m in re.finditer(r"CALL SyncUnitDyn\(([^)]*)\)", f)]
@@ -38,7 +38,7 @@ for u in U:
         ok = abs(u["P"]) < pm_ and abs(u["Q"]) < qm_; bad += not ok
         print(f"  {'ok  ' if ok else 'FAIL'} NEW {u['name']:13s} S {u['S']:7.1f} P0 {u['P0']:6.1f}: P {u['P']:+8.1f} MW (< {pm_:g}), Q {u['Q']:+8.1f} Mvar (< {qm_:g})")
     else:
-        lim = max(a.rel * abs(r["P"]), a.pabs); ok = abs(u["P"] - r["P"]) <= lim; bad += not ok
+        lim = max(a.rel * abs(r["P"]), a.pabs_big if a.pabs_big is not None and u["S"] >= 50000 else a.pabs); ok = abs(u["P"] - r["P"]) <= lim; bad += not ok
         print(f"  {'ok  ' if ok else 'FAIL'}     {u['name']:13s} S {u['S']:7.1f} P0 {u['P0']:6.1f}: P {u['P']:+8.1f} vs {r['P']:+8.1f} MW (diff {u['P'] - r['P']:+.1f}, limit {lim:.1f}), Q {u['Q']:+7.1f} vs {r['Q']:+7.1f}")
 NS = sum(u["P"] for u in U if match_new.get(id(u)))
 ok = abs(NS) < a.psum; bad += not ok; print(f"  {'ok  ' if ok else 'FAIL'} sum of new units P {NS:+.1f} MW (< {a.psum:g})")

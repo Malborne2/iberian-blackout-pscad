@@ -24297,3 +24297,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §127. v71 trial stopped before stage B (2026-12-27, agent: claude-main)
 - `B71t exit 1`: `verify_case` vs v52 (allow L_CEW) found 21 RES_Plant Vt1/Vt2/Vt3 differences (max 0.0022 pu) besides L_CEW: build_rt places the thresholds from the run's own stage A levels. Output `logs_s34/v71_stageB_verify.txt`. Asked the paper session (allow RES_Plant for B71t, or pin v52's thresholds). Nothing changed.
+
+### §128. P4 half size continued with deviation limits (2026-12-27, agent: claude-main)
+- Paper session, after its own look at the raw records (t 3-12 s): the P0 660 / P0 320 offsets are constant and do not grow, the France equivalent's difference is mostly swing. Continue from `v76p4ha`, recorded as a DEVIATION, not a pass (as §97): 40 MW for the two 50,000 MVA equivalents, 30 MW for other existing units, bus V 2.0 kV at r -6..0; new condenser limits and the default limits unchanged. Vh and Sh must pass; at r 5 compare with v76kb1 and stop if a unit or the PFR swing grows, or a bus differs more than the condensers' Q explains; a result decided by < 2 kV is "not settled".
+- `machine_check.py` has `--pabs-big` (default: `--pabs`). `--rec v76p4ha --pabs 30 --pabs-big 40`: PASS (`logs_s34/machine_check_v76p4h_dev.txt`). `best_chain.json` v76p4h: `state_limits` V 2.0 with the deviation text.
+- Queued `queue_jobs_s36v76p4h2.txt` (Vhr..Chr), normal priority.
