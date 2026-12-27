@@ -1,7 +1,7 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 03:10",
- "now": "Voltage control on 15 % and 24 % of the plants, lower starting voltage (1,200 Mvar), and three cases from the Final Report: planned load shedding, one 150 Mvar reactor, stronger voltage control of the generators.",
+ "updated": "27 Dec 2026, 03:30",
+ "now": "Voltage control on 15 % and 24 % of the plants, lower starting voltage (1,200 Mvar), and two cases from the Final Report: one 150 Mvar reactor and stronger voltage control of the generators.",
  "next": "Condensers at half size, grid-forming on 15 % to 130 s, and the trial of a stronger path to France.",
  "measures": [
   {
@@ -167,11 +167,11 @@
   {
    "code": "C2",
    "name": "Load shedding exactly as planned",
-   "status": "running",
-   "done": 0,
+   "status": "fails",
+   "done": 1,
    "need": 1,
-   "running": 1,
-   "note": "Comparison with the Final Report, p. 301"
+   "running": 0,
+   "note": "Separates at the same time (81.9 s); frequency 0.3 Hz higher at 83 s, then it still collapses. Agrees with the Final Report, p. 301"
   },
   {
    "code": "P2r",

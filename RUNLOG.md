@@ -23436,3 +23436,10 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - The place of the grid-forming plants matters more than their share: 15 % in the south-west holds, 34 % elsewhere fails, 14 s later than without a measure.
 - Limits now: P2s 1,000-1,250 Mvar; STATCOM 2,500-3,000 Mvar; GFM south below 15 % not tested.
 - P1 on N34 is released but last in the order: the GFM pair already shows the effect of the place.
+
+### 20. C2, load shedding exactly as planned, against Fig 4-93 / 4-94 (2026-12-27, agent: claude-paper)
+- v68limC2B_1c (base B, r 76-100), scored with `results_table.py --par 3` and `report_variants.py`. Collapsed: loss of step r 80.29 and last trip r 79.12 as in the
+  base case; France open r 81.91 (base 81.88).
+- Exchange back through zero: shift 0.00 s in both models. Frequency at r 83, without / with: report 47.47 / 47.72 Hz (+0.25), ours 47.94 / 48.24 Hz (+0.30).
+  47.5 Hz is reached 0.86 s later in ours (83.74 to 84.60) and not before r 83, the end of the plotted curve, in the report.
+- Five cases of the report can now be compared directly (P7, P6b, C1, C2, P4); the outcome is the same in all five.

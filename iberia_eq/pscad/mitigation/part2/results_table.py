@@ -28,7 +28,7 @@ RUNS = [
  ("P5a", "Higher threshold, Badajoz 4a only", "pu", "A", lim("P5aArK", 1.12)), ("P5c", "Longer trip delay", "s", "B", lim("P5cB", 2, 3, 5)),
  ("P6a", "HVDC links absorb reactive power", "Mvar", "D", lim("P6aT", 1200)), ("P6b", "HVDC links reverse power", "MW", "D", lim("P6bT", 1000)),
  ("P7", "Inertia of the Iberian units", "", "D", [("v79hkgDc", "+20 %")]), ("P8", "Small PV rides through", "", "D", [("v76p8kgDc", "")]),
- ("P10", "Lower starting voltage", "Mvar", "D", [("v76p10s600kgDc", 600), ("v76p10kgDc", 2000)]), ("C1", "No load shedding", "", "B", lim("C1B", 1)),
+ ("P10", "Lower starting voltage", "Mvar", "D", [("v76p10s600kgDc", 600), ("v76p10kgDc", 2000)]), ("C1", "No load shedding", "", "B", lim("C1B", 1)), ("C2", "Load shedding exactly as planned", "", "B", lim("C2B", 1)),
 ]
 # First versions of runs above that were repeated or continued to r 130: they count as tests on the dashboard, the longer run decides.
 FIRST = [("P4", "six official sites", "MVA", "D", [("v76p4nkgDc", 2000)]), ("P5", "Higher trip thresholds, own relays", "pu", "A", lim("P5ArKa", 1.08312)), ("GFM", "share of plants", "% of plants", "D", [("v78gkS24g2Dc", 24)]), ("P1", "nothing forced", "% of plants", "unforced", [("v78pkgUDc", 100)]), ("GFM", "nothing forced", "% of plants", "unforced", [("v78gkgUDc", 100)]), ("P1", "all plants", "% of plants", "D", [("v78pkg2Dc", 100)]), ("GFM", "all plants", "% of plants", "D", [("v78gkg2Dc", 100)]), ("P2", "own relays", "Mvar", "A", lim("P2AK", 3000, 4500)), ("P2", "4a forced", "Mvar", "B", lim("P2BK", 4000)), ("P2d", "all zones, after 0.05 s", "Mvar", "D", lim("P2Bd005K", 1500)), ("P2d", "all zones, after 1 s", "Mvar", "D", lim("P2Bd1K", 1750, 2500, 4000)),

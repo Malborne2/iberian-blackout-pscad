@@ -11,10 +11,12 @@ plants trip on their own protection after Badajoz 4a (p. 299). Ours is a reduced
 | Inertia +20 % | 4-95, 4-96 (p. 302) | P7 v79hkgDc | Collapse | +0.17 / +0.07 s | -0.84 / +0.30 s (opposite sign) |
 | HVDC 1 GW export to 1 GW import at r 79.5 | 4-97, 4-98 (p. 303) | P6b v68limP6bT_1000c | Collapse | +0.14 / +0.54 s | -1.15 / +0.78 s (opposite sign) |
 | No load shedding | 4-116, 4-117 (p. 312-313) | C1 v68limC1B_1c | Collapse, frequency falls faster | 0.00 / 0.00 s | -1.01 / -0.98 s |
+| Load shedding exactly as planned | 4-93, 4-94 (p. 301) | C2 v68limC2B_1c | Collapse, frequency falls more slowly | 0.00 / 0.00 s | not reached by r 83 / +0.86 s |
 | Eight 250 MVA condensers | 4-114, 4-115 (p. 311) | P4 v76p4nkgDc | Collapse prevented | no loss of step | 49.933 / 49.968 Hz at r 95 |
 
 Loss of step = the exchange with France swings back through zero. Exchange at r 95 with condensers: -882 MW (report), -406 MW (ours);
 change from r 76.2: -623 / -551 MW.
+Load shedding as planned raises the frequency at r 83 by 0.25 Hz (report, 47.47 to 47.72) and 0.30 Hz (ours, 47.94 to 48.24).
 
 ## Which model is closer to the event (no measure; `report_event.png`)
 | Quantity | Measured | Report model | Our best run v68gw4S1Y6k3ec | Our Part II base case |
@@ -40,7 +42,6 @@ Exchange curves: Fig 4-93 (p. 301) shows the measurement and the base simulation
 - Our condensers are connected from r 0 and lower the voltage before r 76; the report adds them to its 12:33:16 base case.
 
 ## Indirect comparison (different method or size)
-- Perfect load shedding, Fig 4-93, 4-94 (p. 301): collapse. Our run C2 is specified (below).
 - More reactive margin of the generators, Fig 4-112 (p. 309): Carmona stays at about 415 kV. Quasi-static model that ignores the AVR limiters. Our P3
   (requirement of the rules only) collapses. This is no contradiction: the assumed margin differs.
 - One 150 Mvar reactor at Caparacena just before Granada, Fig 4-113 (p. 310): lower voltage, "beneficial", but no statement on the cascade. The conclusion

@@ -346,6 +346,57 @@
 ]
 ]
 },
+"v68limC2B_1c": {
+"BRKFR": 81.91,
+"OOS": 80.29,
+"detail": "",
+"mtime": 1798329911,
+"outcome": "collapsed",
+"r0": 76.0,
+"r_end": 100.0,
+"trips": [
+[
+76.44,
+"Badajoz4a"
+],
+[
+76.76,
+"Badajoz4b"
+],
+[
+77.49,
+"Badajoz5b1"
+],
+[
+77.88,
+"Sevilla"
+],
+[
+77.94,
+"Segovia"
+],
+[
+78.31,
+"Caceres"
+],
+[
+78.33,
+"BadajozTS3"
+],
+[
+78.62,
+"Cadiz"
+],
+[
+79.03,
+"Malaga"
+],
+[
+79.12,
+"Cuenca"
+]
+]
+},
 "v68limD0K_0c": {
 "BRKFR": 81.88,
 "OOS": 80.29,

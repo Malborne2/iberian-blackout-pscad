@@ -1,6 +1,6 @@
 # Part II results, scored from the raw records
 
-Generated 2026-12-27 03:00 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
+Generated 2026-12-27 03:09 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
 
 - **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain, Granada and 4a forced; P1, GFM, P3, P4, P7, P8 and P10 are in the model from r 0, P2d, P2s and P6 act after 4a. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
@@ -72,6 +72,7 @@ Generated 2026-12-27 03:00 by `results_table.py`; do not edit by hand. Outcome r
 | P10 | Lower starting voltage | 600 Mvar | D | collapsed | 100.0 | 8 | 93.95 | 94.42 | 96.72 | - | - | v76p10s600kgDc |
 | P10 | Lower starting voltage | 2000 Mvar | D | prevented | 100.0 | 1 | 76.44 | - | - | +11.2 | 49.975 -> 49.980 | v76p10kgDc |
 | C1 | No load shedding | 1  | B | collapsed | 85.6 | 10 | 79.12 | 80.29 | 81.82 | - | - | v68limC1B_1c |
+| C2 | Load shedding exactly as planned | 1  | B | collapsed | 100.0 | 10 | 79.12 | 80.29 | 81.91 | - | - | v68limC2B_1c |
 
 ## First versions to r 100, repeated or continued later
 
@@ -97,4 +98,4 @@ Generated 2026-12-27 03:00 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | not settled | 100.0 | 7 | 95.48 | - | - | -4.4 | 49.947 -> 49.977 | v68limP4bB_4000c |
 | P5 | 4a forced | 1.125 pu | B | prevented | 100.0 | 1 | 76.44 | - | - | +5.4 | 49.959 -> 49.949 | v68limP5BK_1p125c |
 
-Count: 59 measure runs + 3 reference runs in the first table, 19 first versions in the second: 78 valid measure tests.
+Count: 60 measure runs + 3 reference runs in the first table, 19 first versions in the second: 79 valid measure tests.
