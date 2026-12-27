@@ -23754,3 +23754,5 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
 - Correction to earlier statements by claude-paper: the N unit does not lose synchronism in the best run (`unit_angles.py`).
 - SOURCES: label of the northern pumped storage corrected (pumping); note on L_CEW added.
 - Next: one design with a new load flow (audit sec 5). New chains stay on hold until that design is ready.
+- **Sec 47, origins (owner's question):** all five main errors were already mentioned in this log but not closed; table in MODEL_AUDIT.md sec 7. Section 5
+  item 3 of the audit corrected: no breaker (63 nodes, 192 of 200 in use) but a filter branch that switches off, after a bench test.

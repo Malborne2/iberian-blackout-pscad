@@ -58,3 +58,18 @@ No simulation was run. Effects marked calculated or judged need a test. The caus
 The ranking of the measures was not re-tested on a corrected model.
 
 Commands: see the first lines of each script in `iberia_eq/audit/`.
+
+## 7. Origin of findings 1 to 5 (RUNLOG review, added 2026-12-27 on the owner's question)
+
+| No | Origin | Known before the audit? |
+|---|---|---|
+| 1 | S34 sec 197 (2026-12-19), chain v49: ties halved to cure the Catalonia collapse, L_CEW x2.18 to keep the total constant; the formula treated one tie, not two in parallel | Yes, S36 sec 26 (2026-12-24). v68 stayed the best run because the shorter path brought the deep dip back |
+| 2 | Two parts. The total surplus (+900 MW) was already in the first v2 builds. Its concentration on the N unit came with the halved ties of v49: that unit gave about 891 MW in v18g2b and 1,323 MW in v68 | Yes: total in the S30/S31 notes ("need reconciling"); overload in S34 sec 207 ("overload of an embedded unit, open"). Never closed |
+| 3 | Present since the first v2 builds (19,873 of 20,590 MW, -3.5 %). The current settles 3-4 % below its reference although the control has an integral term; cause open | Yes, same note as no 2 |
+| 4 | S34 sec 10 (Portugal, 1,073 MW) and S34b sec 42 (2,198 MW from r 80, 2026-12-10): added because the frequency fell too late. The report gives time and MW only, no place or setting. Owner decision 2026-12-24 (S36 sec 21): keep scheduled for now | Yes, documented |
+| 5 | S30 sec 25: plants trip by gate blocking. A breaker per plant costs 63 nodes. Variable branch without nodes (patch_cftrip) built, but it moved the pre-event voltage by about +3 kV (S34c sec 108); bench test proposed in S35 sec 8, not done | Yes, noted as ~170 Mvar; now measured about 300 Mvar at r 79.5 |
+
+- Run M0 (S35 sec 14) had no scheduled trip after r 76 and still collapsed like the report (6.3 GW renewable loss by r 80, separation r 81.48 against 81.50):
+  the clock steps are not needed for the collapse.
+- Node budget: 192 of 200 in use. Corrections 1 to 4 change values or signals (no node). For no 5 the breaker (63 nodes) is excluded; section 5 item 3
+  is therefore replaced by a filter branch that switches itself off (no new node), after a small bench test.
