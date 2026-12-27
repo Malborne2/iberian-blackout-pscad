@@ -24341,3 +24341,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §137. Finished records are compressed automatically (2026-12-27, agent: claude-main)
 - Paper session: C: fell to 28 GB mostly from new uncompressed records. New `compress_records.py`: every 10 min, records whose run.log says "run done" and is older than 15 min are NTFS-compressed (lossless, nothing deleted), one file at a time, idle priority, cores 17-23; live and stopped runs are left alone. Started from w36 (log `iberia_eq/pscad/compress_records.log`); noted in the executor handover.
+
+### §138. Two more grid-forming runs queued next (2026-12-27, agent: claude-main)
+- Paper session (two runs asked by the owner): (1) GFM 15 % with nothing forced, `v78gkS15U` (B2 from `v78gkS15b1` with the v78gkgU relay / force settings, C as `v78gkgUD`); (2) GFM 7 %, Badajoz zone plant 1536.67 only, `v78gkS07` (full chain as `v78gkS15`, Granada and 4a forced). Queue `queue_jobs_s36gfm3U.txt`, `queue_jobs_s36gfm4S07.txt`, both in PRIORITY.lst.
+- Prebuild of (1) in `prebuild_v78gkS15U` (no simulation): against `v78gkS15g2` only Vt1 / Tt1 / Tforce of Granada and 4a differ. Against `v78gkgU` only GFon / Tgfm / TV of the 19 plants outside {1902.22, 1536.67} (the two "FAIL" lines there are 1000000000 against 1e9, the same number). ref_check against the control passes on the new chain `v78gkS15U` (copy of `v78gkgU`).
+- (2): `res=` keeps the plant's settings (`1536.67:GFon=1/Tgfm=13/TV=0.004`); dry run 64 sets against 65 for S15. share_check with `--sbase 1536.67`.
+- run_guard: `v78gkS15Ub`, `v78gkS15UDc` added to MITIGATION_RUNS (log only). Predictions committed: (1) prevented, (2) collapsed (low confidence).

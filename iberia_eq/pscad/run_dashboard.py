@@ -103,6 +103,8 @@ _CODES = (                                           # owner 2026-12-26: run tag
     (r"P6a", "P6a", "HVDC reactive power"), (r"P6b", "P6b", "HVDC power reversal"), (r"C1", "C1", "No load shedding"), (r"[ABD]0", "Base", "No measure"))
 _CASES = (                                            # paper 2026-12-27: Final Report cases and trials (full tag, checked first): short badge (owner 2026-12-27), longer title
     (r"v68limC2B", "C2", "Load shedding exactly as planned, base B, Final Report Fig 4-93"),
+    (r"v78gkS15U", "GFM", "Grid-forming, 15 % of capacity, nothing forced"),
+    (r"v78gkS0[78]", "GFM", "Grid-forming, 7 % of capacity, Badajoz zone only"),
     (r"v68limP2rL", "P2r", "One 150 Mvar reactor, after the Granada trip"),
     (r"v68limP2r_1L", "P2r", "One 150 Mvar reactor at Granada"),
     (r"v68limP2r", "P2r", "One 150 Mvar reactor at Granada, Final Report Fig 4-113"),
