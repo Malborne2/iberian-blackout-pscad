@@ -23857,7 +23857,7 @@ Raw records `v80kgCc` (normal) and `v80kgCpc` (pre-calibrated), run by the execu
 | Zero crossing r | 80.37 | 80.26 | 80.29 | 80.26-80.30 |
 | First export peak MW | 2,700 | 2,918 | 2,704 | about 4,600 |
 | Carmona minimum kV | 433 | 409 | 416 | 441 |
-| Largest trip-time error, named plants (Table 3-3) | 0.08 s | 1.12 s (Cuenca) | 0.22 s | - |
+| Largest trip-time error, named plants (Table 3-3) | 0.15 s (Caceres) | 1.12 s (Cuenca) | 0.22 s | - |
 | RES lost since r 76.2 at r 79.0 / 79.5 / 80.0 MW | 2,058 / 3,875 / 6,467 | 3,245 / 4,473 / 7,731 | 2,746 / 4,571 / 9,538 | 2,845 / 3,821 / 3,873 |
 
 - **`relay_precal.py` works on its first new design.** Cuenca: predicted 77.9 and 78.95, PSCAD 77.84 and 79.16 (report 78.951). The three small changes (<= 0.12 s) gave no gain: Segovia and Cadiz moved 0.10 s, 4b 0.03 s. Change a setting only where the predicted error is above about 0.2 s.
