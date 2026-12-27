@@ -24598,3 +24598,9 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 ### §193. Gates-on screen not started (2026-12-27, agent: claude-main)
 - Paper request: stage C screen `v68gw4S1Y6gon3ec` = best run + `patch_gateon.py` (copied from the paper branch). Spec `iberia_eq/pscad/stagec_s36gon.txt`.
 - Dry run of `make_stagec.py`: `snap_gate` refuses `PATCH|patch_gateon.py|: unknown patch script, not checked` (the script is not on its list of checked patches). Not bypassed; question sent to the paper session.
+
+### §194. Gates-on screen started; GFM 8 % to r 130 prevented (2026-12-27, agent: claude-main)
+- `patch_gateon.py` added to `snap_gate.py`'s checked list on the paper session's instruction, with its evidence in the comment. Nothing else changed there.
+- Build check before launch, on a copy of the best run's case (`C:\PSCAD_work\claude-main\v68gonchk`, built, not run): `RES_Plant.f` differs from `v68gw4S1Y6k3e` only in g1..g6 (`h * EN` -> `h * ONE`); `Main.f`, `SyncUnit.f`, `PumpUnit.f`, `DS.f`, `RES_Plant.dta`, `Main.dta` identical (so offsets and storage counts are the same).
+- Real build `v68gw4S1Y6gon3e`: same six lines only; `verify_case.py` against the best run reports only the six labels EN -> ONE. Its pre-run dry run: 88 sets, `snap_gate` accepts. Queued as `jobs_s36gon.txt` (`CGON`), stage C from `v68gw4b.snp` to t 94.5.
+- `v78gkS08g2DLcr` (GFM 8 %) ended: `score_folder` = prevented at r 130, f min 49.937 Hz, Carmona end 431.7 kV (+0.033 kV/s).

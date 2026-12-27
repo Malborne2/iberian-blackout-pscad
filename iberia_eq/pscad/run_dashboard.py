@@ -130,6 +130,7 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v79(?!h)", "FR", "France swing: full run with corrected generator powers"),
     (r"v71F6", "FR", "France swing: F1 with overloaded generator corrected"),
     (r"v68F7", "FR", "France swing: F5 with overloaded generator corrected"),
+    (r"v68gw4S1Y6gon3", "FR", "Filters off after a trip (gates on)"),
     (r"v68F5", "FR", "France swing: best run with earlier plant losses"),
     (r"v71F1", "FR", "France swing: earlier plant losses"),
     (r"v71F2", "FR", "France swing: + real tie lengths"),

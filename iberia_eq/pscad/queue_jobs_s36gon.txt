@@ -1,0 +1,2 @@
+# Paper screen 2026-12-27: best run v68gw4S1Y6k3e plus patch_gateon.py (tripped plants keep gates on at zero order), stage C from v68gw4b.snp to t 94.5
+CGON | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_s36gon.txt --only v68gw4S1Y6gon3e --dur-c 94.5
