@@ -1,0 +1,11 @@
+bench_twin v86 on v38gk3ec (twin keys: emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=1.78)
+twin-config ecf4dcdf70f3
+metric       best     chain  ok
+J            7.62      5.85  yes
+mad        368.62    370.05  
+swing     2599.62   2662.25  yes
+post       479.80    466.09  yes
+f495        80.09     80.07  yes
+f49         80.75     80.62  yes
+f48         82.15     82.03  yes
+BENCH PASS

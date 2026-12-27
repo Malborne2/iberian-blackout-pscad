@@ -119,6 +119,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v71F9", "FR", "France swing: F6 with later southern zone trips"),
     (r"v84", "FR", "France swing: stronger north-east lines"),
     (r"v85", "FR", "France swing: longest French path, stronger north-east lines"),
+    (r"v86", "FR", "France swing: longer French path, powers corrected"),
+    (r"v87", "FR", "France swing: longer French path, stronger north-east lines, powers corrected"),
     (r"v81", "FR", "France swing: longer French path, stronger north-east lines"),
     (r"v82", "FR", "France swing: longer French path"),
     (r"v83", "FR", "France swing: real border line lengths"),

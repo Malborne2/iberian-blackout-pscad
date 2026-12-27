@@ -24561,3 +24561,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §188. v81 and v82 held at stage B (2026-12-27, agent: claude-main)
 - r 0-1 (France MW / Carmona kV / f Hz), limits Carmona 410.3 +/- 2 and France 280 to 520: v81b1 374.3 / 412.61 / 49.987 (Carmona +2.29: fail); v82b1 268.4 / 409.87 / 49.978 (France: fail). K81-C81 and K82-C82 skipped by the ok: dependency.
 - v81b1 unit powers differ strongly from v71b1: TMECH -1.54, -0.64, 1.32, 1.63 pu at r 0-1. v82b1 shows none of these. v85 has the same north-east lines as v81.
+
+### §189. v85 stopped, v83 held, v86 and v87 queued (2026-12-27, agent: claude-main)
+- Paper session (31dee838): units keep the power their fixed start angles give, so line changes shift the dispatch. v85 stopped in stage A (job tree killed, queue parked); v81, v82 dropped, records kept. `v78poS24g2DLcr` held to r 130 (f min 49.96 Hz, Carmona end 415.6 kV): `prevented`.
+- `v79_check.py` now also runs `trim_calc.py` for v83, v86, v87: fail if a unit is outside -0.02 to 1.2 pu (-0.02 because the unit with no output reads -0.01 in v71b and v80b).
+- v83b1: France 571.3 MW (fail), Carmona 411.00 kV, no unit out of range -> K83-C83 skipped.
+- v86 / v87 = v82 / v81 lines with new Pmec trims; twin benchmarks `logs_s34/bench_v86.txt`, `bench_v87.txt` PASS; queued.
