@@ -1,0 +1,13 @@
+parameter differences against v76k: {'CF': 49, 'SV2': 49, 'CV': 49, 'CS': 49, 'CR': 49, 'CK': 49, 'CX': 49, 'SV1': 49, 'SQ': 49}
+  SQ [('LLoad_SCE', '300.00'), ('LLoad_CAR', '150.00'), ('LLoad_CYL', '150.00')]
+  SV1 []
+  SV2 []
+r 50-55 mean [kV]   run    control   diff
+  CAR:   410.46   419.99  -9.53
+  CYL:   408.62   410.08  -1.46
+  SCE:   421.98   432.04 -10.06
+  WAN:   415.87   423.42  -7.55
+CAR - WAN: run -5.41, control -3.43, change -1.98 kV
+  SCE (reads VF_SCE): rating 300 Mvar, start 418.0 kV, full 426.0 kV; law Q r50-55 = 167 Mvar (VF 422.5 kV)
+  CYL (reads VF_CYL): rating 150 Mvar, start 406.3 kV, full 414.3 kV; law Q r50-55 = 54 Mvar (VF 408.7 kV)
+  CAR (reads VF_WAN): rating 150 Mvar, start 410.9 kV, full 418.9 kV; law Q r50-55 = 89 Mvar (VF 416.2 kV)

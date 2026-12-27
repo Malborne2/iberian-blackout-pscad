@@ -24451,3 +24451,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `queue_jobs_s36p2rLc.txt`: v68limP2rL_1 from its r 100 snapshot to r 130 (`v68limP2rL_1Lcr`), after the grid code first stages.
 - Paper session: v71 (France trial) not adopted (import peak 3,519 MW, 0.9 s late, Carmona dips to 404 kV); no more v71 runs; keep v71kgCc, the rest may be compressed (the compression job does this; nothing deleted).
 - `measures_progress.json` copied from `agent/claude-paper/part2-campaign`.
+
+### §164. P10 1200 and GFM S15 hold to r 130; P4b first-stage checks (2026-12-27, agent: claude-main)
+- Scored with `part2_campaign.score_folder` (t_end 142). `v76p10s1200kgDLcr`: prevented, f min 49.97 Hz, Carmona end 417.2 kV (max 418.5, slope +0.10 kV/s); the Granada and 4a marks at r 100.001 are the base D forced trips carried over. `v78gkS15UDLcr`: prevented, no trips, f min 49.98 Hz, Carmona end 417.4 kV (max 418.4, slope -0.01).
+- P4b B1: `python iberia_eq/pscad/statcom_b1_check.py` (new; output `logs_s34/p4e_statcom_b1.txt`). r 50-55 against `v76kb1`: CAR 410.46 (-9.53), CYL 408.62 (-1.46), SCE 421.98 (-10.06) kV, all lower: PASS. Law output CAR 89, CYL 54, SCE 167 Mvar, all below rating. CAR - WAN -5.41 kV against -3.43: change -1.98 kV (limit 2): PASS, narrowly.
+- Parameter difference against `v76k/v2.pscx`: SQ/SV1/SV2 set only on CAR, CYL, SCE; the build also has the patch_core parameters (CS, CK, CX, CR, CV, CF) on the 49 load branches, which `v76k` does not (patch_statcom needs patch_core; knee 1.25 pu, not reached before r 55).
+- Queue: 6 solvers running, 2 places free with no job ready.
