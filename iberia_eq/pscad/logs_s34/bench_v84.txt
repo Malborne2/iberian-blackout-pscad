@@ -1,0 +1,11 @@
+bench_twin v84 on v38gk3ec (twin keys: emof=50.2,emd=0.15,tsat=95,tspt=40.7,tsk=1.17,tsx=0.2,tieadj=1,catfr=0.5,nfr=0.5,cew=1.5,lx.ARA-CAT=0.7,lx.ARA-MAD=0.7,lx.ARA-N=0.7,lx.ARA-VAL=0.7,lx.CYL-N=0.7,lx.N-NW=0.7,lx.CAT-CAT-S=0.7,lx.CAT-S-VAL=0.7,lx.ARA-CAT-S=0.7)
+twin-config f0b65d928f5c
+metric       best     chain  ok
+J            7.62      7.99  NO
+mad        368.62    346.87  
+swing     2599.62   2824.42  yes
+post       479.80    464.84  yes
+f495        80.09     80.15  yes
+f49         80.75     80.76  yes
+f48         82.15     82.04  yes
+BENCH FAIL: J

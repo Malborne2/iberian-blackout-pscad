@@ -24547,3 +24547,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - The first reference (v71kb1) was not like for like. Paper session: new limits Carmona within 2 kV of v71b, France 280 to 520 MW (`v79_check.py`, default ref v71b1). v80 passes; `queue_jobs_s36v80r.txt` K80 to C80, K80 started 19:39. v79 stays stopped (records kept).
 
 - §182 continued: `v78pcS24g2DLcr` held to r 130 (marks at 100.001 carried over), f min 49.96 Hz, Carmona end 414.3 kV (-0.10 kV/s): `prevented`.
+
+### §185. v84 not queued: twin benchmark fails (2026-12-27, agent: claude-main)
+- Paper session (e98ba732): v84 = v81 with L_CEW 1.5. `python iberia_eq/pscad/bench_twin.py v84` (`logs_s34/bench_v84.txt`): **BENCH FAIL: J** 7.99 against best 7.62 (mad 346.9, swing 2824, post 464.8 and f times pass). A first run ended without an error text; the second gave this result.
+- `queue_jobs_s36v84.txt`, `stagec_v84.txt` and the chain entry are written; nothing queued, gate unchanged.
