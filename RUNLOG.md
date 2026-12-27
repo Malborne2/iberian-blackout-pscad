@@ -24502,3 +24502,9 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `v78gkS07g2DLcr`: prevented to r 130, no new trips (the 7 marks at r 100.001 are carried over), f min 49.95 Hz, Carmona end 432.7 kV (max 434.6, falling 0.16 kV/s).
 - `v68limP2rL_1Lcr`: prevented to r 130, no new trips, f min 49.97 Hz, Carmona end 425.4 kV (slope +0.04 kV/s).
 - 16:13: seven solvers. The P.O. 7.4 check run named as filler has no written command or settings; asked the paper session.
+
+### §176. Correction to §175; France screen F5 (2026-12-27, agent: claude-main)
+- Correction to §175 (paper session): `v68limP2rL_1Lcr` is "not settled", not "prevented", under the outcome rule. No trips, but the voltage trend ends 0.6 kV on the wrong side of the lowest plant threshold (the paper session's figure; `score_folder` does not apply this test). `v78gkS07g2DLcr` stays "prevented" (+0.5 kV).
+- The P.O. 7.4 check run is held until the paper session sends a specification.
+- F5: `stagec_france_f.txt` line `v68F5` (8d0a0b69), `queue_jobs_s36fr5.txt` (`--base v68gw4 --pre-from v49 --dur-c 94.5`). Build log `verify_case: PASS`, `ref_check: PASS`; simulated time t 88.03. Full parameter diff against `v68gw4S1Y6k3e`: only Tt2 / Tt3 of the BAD and CAC zone plants (1.7 to 0.75 and 1.15 s).
+- Same diff for F1 against `v71kgC`: only those four values.

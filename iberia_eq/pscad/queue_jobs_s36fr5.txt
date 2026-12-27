@@ -1,0 +1,2 @@
+# S36 sec 176 (paper 2026-12-27, 8d0a0b69): France screen F5 = best run v68gw4S1Y6k3e with BAD / CAC stage delays 0.75 / 1.15 s, from v68gw4b.snp to t 94.5. Screen only
+CF5 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v68gw4 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_france_f.txt --only v68F5 --dur-c 94.5
