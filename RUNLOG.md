@@ -24567,3 +24567,4 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `v79_check.py` now also runs `trim_calc.py` for v83, v86, v87: fail if a unit is outside -0.02 to 1.2 pu (-0.02 because the unit with no output reads -0.01 in v71b and v80b).
 - v83b1: France 571.3 MW (fail), Carmona 411.00 kV, no unit out of range -> K83-C83 skipped.
 - v86 / v87 = v82 / v81 lines with new Pmec trims; twin benchmarks `logs_s34/bench_v86.txt`, `bench_v87.txt` PASS; queued.
+- `v78poS24g2DLcr` scored above; v86a and v87a started 21:25.
