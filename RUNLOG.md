@@ -24617,3 +24617,11 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 - `queue_jobs_s36v80p.txt` (`C80p`, after `jobs_s36v80r:G80`): runs `dorm_v80p.py` (relay voltage VDF, 20 ms mean, in `v80kgb` below the new threshold before r 76) and starts only if it passes. Dry run (`--base v80k`): 90 sets, no refusal, as for `v80kgC`.
 - Prediction (paper): Cuenca near r 77.9 normal, r 78.95 pre-calibrated; others move < 0.2 s.
 - `measures_progress.json` copied from the paper branch (GFM 8 % open); dashboard titles for the two runs.
+
+### 197. v80 pair: dormancy criterion changed for v80kgCp (2026-12-28, agent: claude-main)
+- The first check (`dorm_v80p.py`, commit e81fced0) failed plant 130: VDF (20 ms mean) max 1.0385 pu, above the new threshold 1.0376. C80p exit 1 at 01:52 and 01:58; no PSCAD run started.
+- Paper's instruction (2026-12-28): a relay is dormant if its timer cannot complete before r 76; testing only the maximum is wrong. New criterion, not skipped: longest continuous time above the new threshold < half the new delay, and not above it in the last 0.5 s before r 76. Delays: 161.11 0.20, 130 1.30, 170 2.05, 588.89 1.20 s.
+- Checked in the built relay (`v80kg` RES_Plant.f): comparator without hysteresis, then XONDLAY on-delay, so the timer resets when the voltage drops.
+- Result on `v80kgb` (PASS): 161.11, 170, 588.89 never above; 130 longest 0.145 s, last above r 57.893. Command: `PSCAD_WORK=C:/PSCAD_work/claude-main python iberia_eq/pscad/dorm_v80p.py`.
+- Thresholds and delays of v80kgCp unchanged. The queued job C80p keeps the check; all other gates unchanged.
+- v80kgC (normal) started 01:52:08 after G80 (exit 0).
