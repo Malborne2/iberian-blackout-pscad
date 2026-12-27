@@ -24325,3 +24325,10 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Paper session: P2r valid (prevented to r 100), GFM 15 % prevented to r 130. Two more runs at the end of the queue: P2r r 100-130 from the r 100 snapshot; P2r with the reactor at r 60.0-61.0 (t 72-73, after the Granada trip, before Badajoz 4a). In that B2, Granada must trip at r 57.22-57.25 as in `v68gw4b` and all buses must equal the control until r 60.
 - Chain `v68limP2rL` (best_chain, copy of v68limP2r), committed prediction `mitigation/predictions/v68limP2rL.md` (collapsed, low confidence), `measure_gate --state v68limP2rL v68kb1` window r 54-55: STATE PASS (the control record itself, as for v68limP2r).
 - Queue `queue_jobs_s36zp2r.txt` (LP2r; Wrl, Grl, Crl). Dashboard labels added. Progress file copied from the paper branch.
+
+### §135. P4 half size stopped at r 6.9: a unit swing grows (2026-12-27, agent: claude-main)
+- Live checks on `v76p4hkb1` (C:\PSCAD_work\claude-main\v76p4hk) against v76kb1:
+  - `p4h_pfr_check.py`: r 2-5 PFR 197.5 vs 215.0 MW (-17.5, limit 45), pass; r 50-55 not reached.
+  - `p4n_r5_check.py`: bus differences grow to -2.0 kV (GRA, r 4-5); `p4n_q_check.py --r 5`: condensers absorb where V rose (NW flag: dV -0.45, dQ -0.7). PFR swing not growing (70 -> 85 MW peak-to-peak).
+  - `p4h_unit_swing.py` (new; 0.5 s mean of run minus control): the two equivalents grow. P0 -795: 138.9 (r 0.5-3) -> 193.1 MW (r 3-5.5); P0 0: 106.7 -> 162.6 MW. Same test on v76p4n (`v76p4nkb1`): 75.9 -> 45.7 and 91.8 -> 33.7 MW, no growth. All other units not growing.
+- Stopped the chain by its process tree (make_stagec PID 8692) at 05:58; Qhr / Ghr / Chr skipped; other runs untouched. Only 6.9 s were simulated, so this is an early sign, not a proven instability. Restart would be from `Bhr`'s snapshot. Sent to the paper session.
