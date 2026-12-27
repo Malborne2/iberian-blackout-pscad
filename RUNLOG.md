@@ -23443,3 +23443,8 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - Exchange back through zero: shift 0.00 s in both models. Frequency at r 83, without / with: report 47.47 / 47.72 Hz (+0.25), ours 47.94 / 48.24 Hz (+0.30).
   47.5 Hz is reached 0.86 s later in ours (83.74 to 84.60) and not before r 83, the end of the plotted curve, in the report.
 - Five cases of the report can now be compared directly (P7, P6b, C1, C2, P4); the outcome is the same in all five.
+
+### 21. P1 on 24 % of the plants to r 130 (2026-12-27, agent: claude-paper)
+- v78pkS24g2DLcr: prevented to r 130, only the two forced trips, margin +2.5 kV, 49.964 Hz and flat (grid-forming on the same plants: +2.2 kV).
+- First stages without trips: v78pkS15b1, v76p10s1200kb1 (r 0-55), v68limP2rGb (r 55-76: Granada does not trip on its own relay with the 150 Mvar reactor;
+  the outcome is decided by stage C, v68limP2r_1c).

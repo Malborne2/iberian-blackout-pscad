@@ -1,6 +1,6 @@
 # Part II results, scored from the raw records
 
-Generated 2026-12-27 03:09 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
+Generated 2026-12-27 03:56 by `results_table.py`; do not edit by hand. Outcome rule: `settled_check.py`.
 
 - **Bases.** A: every relay acts on its own. B: Badajoz 4a trip forced at r 76.44. D: long chain, Granada and 4a forced; P1, GFM, P3, P4, P7, P8 and P10 are in the model from r 0, P2d, P2s and P6 act after 4a. Unforced: long chain, no trip forced.
 - **r** = seconds after 12:32:00. The runs start from the snapshot at r 76, so only trips after r 76.4 are counted; Granada (r 57) comes before it.
@@ -13,7 +13,7 @@ Generated 2026-12-27 03:09 by `results_table.py`; do not edit by hand. Outcome r
 | REF | No measure, own relays | 0  | A | collapsed | 85.4 | 10 | 79.03 | 80.14 | 81.72 | - | - | v68limA0K_0c |
 | REF | No measure, 4a forced | 0  | B | collapsed | 85.4 | 10 | 79.12 | 80.29 | 81.88 | - | - | v68limB0K_0c |
 | REF | No measure, long chain, 4a forced | 0  | D | collapsed | 85.6 | 10 | 79.12 | 80.29 | 81.88 | - | - | v68limD0K_0c |
-| P1 | Voltage control, share of plants | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.7 | 49.963 -> 49.950 | v78pkS24g2Dc |
+| P1 | Voltage control, share of plants | 24 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +2.5 | 49.964 -> 49.964 | v78pkS24g2DLcr |
 | P1 | Voltage control, share of plants | 52 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +3.7 | 49.964 -> 49.951 | v78pkS52g2Dc |
 | P1 | Voltage control, share of plants | 100 % of plants | D | prevented | 130.0 | 1 | 76.44 | - | - | +4.2 | 49.968 -> 49.968 | v78pkg2DLcr |
 | P1 | Voltage control, nothing forced | 100 % of plants | unforced | prevented | 130.0 | 0 | - | - | - | +6.2 | 49.982 -> 49.981 | v78pkgUDLcr |
@@ -78,6 +78,7 @@ Generated 2026-12-27 03:09 by `results_table.py`; do not edit by hand. Outcome r
 
 | Code | Measure | Size | Base | Outcome | Run to r | Trips from 4a on | Last trip r | Loses step r | France opens r | Margin kV | Frequency Hz, now -> projected | Record |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | share of plants | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.7 | 49.963 -> 49.950 | v78pkS24g2Dc |
 | P4 | six official sites | 2000 MVA | D | prevented | 100.0 | 1 | 76.44 | - | - | +5.2 | 49.965 -> 49.952 | v76p4nkgDc |
 | P5 | Higher trip thresholds, own relays | 1.08312 pu | A | prevented | 100.0 | 0 | - | - | - | +0.7 | 49.969 -> 49.969 | v68limP5ArKa_1p08312c |
 | GFM | share of plants | 24 % of plants | D | prevented | 100.0 | 1 | 76.44 | - | - | +2.4 | 49.962 -> 49.952 | v78gkS24g2Dc |
@@ -98,4 +99,4 @@ Generated 2026-12-27 03:09 by `results_table.py`; do not edit by hand. Outcome r
 | P4b | STATCOM | 4000 Mvar | B | not settled | 100.0 | 7 | 95.48 | - | - | -4.4 | 49.947 -> 49.977 | v68limP4bB_4000c |
 | P5 | 4a forced | 1.125 pu | B | prevented | 100.0 | 1 | 76.44 | - | - | +5.4 | 49.959 -> 49.949 | v68limP5BK_1p125c |
 
-Count: 60 measure runs + 3 reference runs in the first table, 19 first versions in the second: 79 valid measure tests.
+Count: 60 measure runs + 3 reference runs in the first table, 20 first versions in the second: 80 valid measure tests.

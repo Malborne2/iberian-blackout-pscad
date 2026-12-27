@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 03:30",
- "now": "Voltage control on 15 % and 24 % of the plants, lower starting voltage (1,200 Mvar), and two cases from the Final Report: one 150 Mvar reactor and stronger voltage control of the generators.",
- "next": "Condensers at half size, grid-forming on 15 % to 130 s, and the trial of a stronger path to France.",
+ "updated": "27 Dec 2026, 04:00",
+ "now": "Voltage control on 15 %, grid-forming on 15 % to 130 s, 1,250 Mvar after 0.05 s, 2,500 Mvar following the voltage, one 150 Mvar reactor, stronger voltage control of the generators, and the France path trial.",
+ "next": "Condensers at half size, starting voltage about 20 kV lower, voltage control on plants outside the south only.",
  "measures": [
   {
    "code": "P5",
@@ -74,10 +74,10 @@
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 6,
-   "need": 6,
+   "done": 7,
+   "need": 7,
    "running": 0,
-   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 24 % of the plants (two southern zones) is enough to 100 s. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 24 % of the plants (two southern zones) is enough, checked to 130 s. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
    "invalid": 1
   },
   {
@@ -176,10 +176,10 @@
   {
    "code": "P2r",
    "name": "One 150 Mvar reactor in Granada",
-   "status": "todo",
+   "status": "running",
    "done": 0,
    "need": 1,
-   "running": 0,
+   "running": 1,
    "note": "Comparison with the Final Report, p. 310. Connected just before Granada trips"
   }
  ],
@@ -330,7 +330,9 @@
      "what": "24 %, to 130 s",
      "tags": [
       "v78pkS24g2DLc*"
-     ]
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 2.5 kV margin"
     }
    ]
   },
