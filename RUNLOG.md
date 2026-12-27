@@ -24354,3 +24354,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `bench_qlag.py` (gfortran, the same Fortran): steps 0.01 / 0.05 pu end at -0.2417 / -0.3000 pu, 90 % after 0.99 s, no step at the switch; defaults equal G * IN bit for bit. PASS (`logs_s34/bench_qlag.txt`).
 - Set-points by the chain's rule (record v76kb1 @12.1): Kqv 15 gives Vset 1.03716 (3988.89) and 1.02052 (1536.67); the rule reproduces the 2.67 values to 0.0001.
 - A patched copy with defaults (`bench_qlag_v78`) differs from v78pkS24 only in the block and the two parameters. Queued `queue_jobs_s36qlag.txt`: snapshot load and identity check against v78pkS24b1.
+
+### §140. Second grid-code case v78poS24 ordered; bench traces saved (2026-12-27, agent: claude-main)
+- Paper session: after v78pcS24, the same chain with the P.O. 7.4 slow response (SOURCES sec 25, paper branch): Kqv 9, Tqv 8.7 s, limit +-0.30 pu, Vset by the same rule (v76kb1 @12.1: about 1.0331 / 1.0164); badge P1, "Voltage control, 24 % of plants, P.O. 7.4 slow response (3.3 %, 20 s)". One cold stage for both if one is needed.
+- `bench_qlag.py` now writes its traces (`logs_s34/bench_qlag_*.csv`; the first bench had written none, so these are a rerun with the same results) and has the slow step: 90 % after 20.03 s, -0.1816 pu at 60 s. PASS.
