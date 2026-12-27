@@ -24529,3 +24529,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `v78pcS24g2Dc` (C2c): no separation, only Badajoz 4a (76.443), f min 49.91 Hz, Carmona end 414.2 kV (-0.29 kV/s) -> continuation `v78pcS24g2DL` queued and started 18:16 (`queue_jobs_s36p1L.txt`).
 - `v76p4ekUDLcr`: no trips to r 130, Carmona end 410.3 kV. `v76p4ekgDLcr`: no new trips (4 carried over at 100.001), Carmona end 418.9 kV. Both `prevented` by `score_folder`.
 - v79 stage A done 18:16.
+
+### §181. v80 (two trims) started, v79 held after stage B (2026-12-27, agent: claude-main)
+- Paper session (d2ca2220): screen F8 failed, so v80 = v71 + the N and NW Pmec trims only. `queue_jobs_s36v80.txt` (A80 to C80, same gates; S80 = `v79_check.py --run v80b`), `stagec_v80.txt`, chain v80 in `best_chain.json`, `logs_s34/bench_v80.txt` PASS. A80 started 18:18.
+- `queue_jobs_s36v79.txt` moved to `queue_parked/` while B79 ran: S79, K79, G79, C79 dropped. `v79_check.py` is run by hand when B79 ends.
