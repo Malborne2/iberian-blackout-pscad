@@ -24432,3 +24432,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §158. P4 half size stopped: tie flow at r 50-55 over the limit (2026-12-27, agent: claude-main)
 - `v76p4hkb1` (B1 done): swing no growth in two windows to r 50; condensers pass at r 50; no plant trips; PFR r 2-5 -17.5 MW (PASS), r 50-55 -546.4 against -654.9 MW in v76kb1, difference +108.5 MW (limit 45): FAIL (`logs_s34/p4h_pfr_b1.txt`).
 - Stopped only this chain: process tree of Ghr2 (B2, started 10:46); Chr2 skips. Other runs continue. Sent to the paper session.
+
+### §159. P4 half size resumed; flow limit only at r 2-5; unforced grid-forming continuation queued (2026-12-27, agent: claude-main)
+- Paper session: the r 50-55 difference is the measure's own effect (PFR control -655, P4 half -546, P4 full -446, P3F -549, P10 600 -394, P10 1200 -134 MW). For every measure active from r 0 the 45 MW limit applies at r 2-5 only (P10 excepted by design); at r 50-55 report, do not stop. `p4h_pfr_check.py` changed.
+- `queue_jobs_s36v76p4h4.txt` (priority): B2 `Ghr3` from the kept B1 snapshot, C `Chr3`.
+- `queue_jobs_s36gfm3L.txt`: v78gkS15UD r 100 to 130, record `v78gkS15UDLcr`, after the grid code first stages (paper accepted v78gkS15UDc: prevented to r 100, +1.0 kV).

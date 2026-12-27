@@ -1,0 +1,2 @@
+# S36 sec 159 (paper 2026-12-27): unforced GFM 15 % (v78gkS15UD) from r 100 to r 130, after the grid code first stages. Record v78gkS15UDLcr
+L78gS15U | 1 | job:jobs_s36v78pc:Kc,job:jobs_s36v78pc:Ko | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78gkS15UD --from cr --snapbase v78gkS15UD --name v78gkS15UDL --cpu {cpu} --dur-c 142
