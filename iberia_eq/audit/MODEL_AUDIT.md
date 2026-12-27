@@ -1,0 +1,60 @@
+# Independent model audit (2026-12-27, agent: claude-paper)
+
+Object: best-run build `v68gw4S1Y6k3e` (records `v68kb1`, `v68gw4b`, `v68gw4S1Y6k3ec`), read from the built `.pscx`, the compiled solver input
+(`Main.f`, `Main.dta`) and the raw records, not from the build notes. Compared with the Final Report [FR] and `SOURCES.md`. Nothing in the model was
+changed. r = t - 12 s. Status: **measured** (seen in a record or the solver input), **calculated**, **judged** (engineering judgement, not tested).
+
+## 1. Findings that need a correction, by expected effect on the France swing
+
+| No | Finding | Evidence | Effect | Status |
+|---|---|---|---|---|
+| 1 | **The path to France is 34 % too long.** L_CEW went from 16 to 34.9 ohm in chain v49 "at constant total", but the two ties are in parallel: 31.9 -> 42.8 ohm (RUNLOG sec 26 / 27). The dossier still says 16 ohm. | `line_diff.py`; reactance N to the Continental machines 48 ohm (v71: 37) | Peak import 3,426 MW against 4.6-4.8 GW measured. v71 and its variants, with the path back at 31.9 ohm, reach 4.45-4.56 GW | measured |
+| 2 | **The start dispatch does not match the network.** Units start at the angles of an older load flow and keep the power those angles give. Sum +869 MW against design; unit N 760 MW runs at 1,323 MW on 844 MVA (1.57 pu) in the best run and all eight long Part II runs read; Catalan 535 MW unit at 310 MW; the two Catalan nuclear units -60 and -103 MW | `state_scan.py`, `run_extremes.py` | Shifts flows towards France and the timing of the slip. Every line change shifts it again | measured |
+| 3 | **Converter plants deliver 3.4 % less than ordered** (19,890 of 20,590 MW at r 0; the same 3 % gap at r 54 and r 76). Hidden, because the units of no 2 make it up | `res_delivery.py` | About 700 MW of south-western output missing | measured; cause not yet found |
+| 4 | **Part of the generation loss follows the clock.** 15 steps cut southern renewable output by 15.7 % of its base at r 80.02-81.50; Portuguese load +18.3 % at r 81.0; HVDC off at r 83.96. The report's model has three timed trips only (one gas unit, one 220 kV line, the Morocco ties), [FR] p.299 | `timers.py` | About 0.5 GW is cut on the clock before the reversal at r 80.3 (calculated). The swing timing is partly imposed. No such step in the seven mitigation cases checked | measured |
+| 5 | **Tripped renewable plants stay connected with their filter capacitors** and feed about +300 Mvar (r 79.3-81.6). Real plants open a breaker | `state_scan.py` | Raises voltage at the tripped sites; at Badajoz about 108 Mvar on 6.6 GVA, some 6 kV | measured; kV calculated |
+
+## 2. Unstated assumptions and unusual values
+
+| No | Finding | Comment |
+|---|---|---|
+| 6 | Load Q follows V^6; the report's load model gives 4.13 ([FR] Table 4-23, load model 2). At 1.1 pu this is about 1.8 Gvar more absorption (load Q 6.1 Gvar at 1 pu) | A fitted value that holds the overvoltage back; it may hide other errors. Calculated |
+| 7 | Loads do not depend on frequency | Typical 1-2 % per % would give relief of hundreds of MW below 49.5 Hz. Judged |
+| 8 | 4,047 MW of renewable output (Madrid 1,237, NW 461, N 48, Catalonia 513, northern Portugal 1,788) is subtracted from the load: no converter, no relay, wrong voltage behaviour. Load shedding acts on the net load | Should be stated in Part I |
+| 9 | Model "East" contains La Mancha and Almeria, which the report counts as South-West: area totals cannot be compared directly with Fig 2-41 | The Ebro pumps also sit in the model's North and in the report's East |
+| 10 | Zone hubs are 2.5 to 3.7 times stronger than the reported substations (`fault_levels.py`: NW 36.0 against 9.7 GVA, CAT 26.5 against 10.0, MAD 34.9 against 10.6; WAN_TS and BAD_TS +44 / +41 %) | Partly inherent: a hub lumps a whole zone, and converter current is added without angle. Not like for like, but too large to ignore. Calculated |
+| 11 | A "tripped" synchronous unit only loses mechanical power; it keeps giving inertia and voltage support | Favourable to the voltage after r 80 |
+| 12 | No over-excitation limiter; field ceiling 6.03. Under-excitation limit -0.45 pu is close to its limit in several Part II runs (unit 660 MW at -0.44 to -0.46) | Part II margins of the small sizes depend on this limit. The report has no unit capability data |
+| 13 | One data set for hydro, thermal and nuclear machines; no machine saturation; AVR controls the 400 kV bus directly | Acceptable for an equivalent, to be stated |
+| 14 | Converter current limit 1.1 pu applies to active current only; peaks up to 1.17 pu total | Small effect |
+| 15 | Fixed plant reactive ratio -0.11 to -0.47. The report's model uses cos phi 0.985 inductive (Q/P -0.175) for all; Fig 4-2 gives -0.135 | Individual values are fitted |
+| 16 | Relay settings differ from the published ones: Badajoz 4b 1.0957 pu / 0.2 s (published 1.089 / 1.5 s), Malaga 1.0916 / 1.11 s (1.0989 / 1.0), Segovia 1.0365 / 1.42 s (delay 0.5), Cuenca threshold 1.0845 (1.11). Fitted without a source: Granada 1.0277 / 0.02 s, Badajoz 4a 1.0775 / 6.77 s | Known for three of them (SOURCES sec 21); the reasons must be in Part I |
+| 17 | 20 % of every area plant has a threshold near 1.5 pu, so it never trips | Caps the possible loss |
+| 18 | HVDC is a constant 1,000 MW load without reactive power or voltage response; the report's model has a dynamic HVDC | |
+| 19 | Morocco inertia 4 s and load 5,000 MW without source; Morocco falls out of step after its tie opens | No effect before r 80.5 |
+| 20 | One ideal 800 kV DC source feeds all plants; large snubbers; filter resistor equal for all sizes | Modelling artefact; no effect found on the AC side |
+| 21 | Under-frequency timers never reset, so short dips add up | Judged small: frequency falls steadily |
+| 22 | Dossier error: Fig 2-41 pumped storage in the North is labelled "generating". The area total only adds up if it pumps. The model is right | Corrected in SOURCES |
+
+## 3. Checked and in order
+Load-shedding steps and thresholds (Spain and Portugal), pump trips and Portuguese generation loss equal Tables 3-4 and 3-9 to 3-13; start voltages
+within 1.5 kV of Fig 2-4 except CAT +5.5, WAN -3.0, PT_N +2.5 and Carmona -3.7 kV (r 0.5); France AC exchange at r 0.5 311 MW (Fig 2-41: 360);
+published settings used for Sevilla (delay 1.08 for 1.0 s) and Caceres.
+
+## 4. Corrections to our own earlier statements
+- "The overloaded N unit loses synchronism in the slip" is **wrong for the best run**: the angles between Iberian units change by less than
+  70 degrees from r 76.5 to r 84, while Iberia turns through many cycles against the Continent (`unit_angles.py`). Its overload is a dispatch error, not the cause of the voltage collapse.
+
+## 5. Consequence for the next design
+The errors compensate each other, so correcting one alone makes other results worse. The trials v71 to v85 showed this pattern. Proposed as one version:
+1. France path back to about 32 ohm, with the real tie lengths.
+2. New load flow on the network as built, new start angles, no hand-made power corrections; plant output corrected for no 3 first.
+3. Breaker on every renewable plant, so that a trip also removes the filter.
+4. Refit of the fitted relays, then replacement of the clock-driven southern steps by relays.
+5. Load exponent 4.1 and load frequency dependence as separate tests afterwards; they affect the voltage rise and the dip.
+
+## 6. Limits of this audit
+No simulation was run. Effects marked calculated or judged need a test. The cause of no 3 is open. Part II: `run_extremes.py` read 8 long runs and `timers.py` 7 mitigation cases, not all.
+The ranking of the measures was not re-tested on a corrected model.
+
+Commands: see the first lines of each script in `iberia_eq/audit/`.
