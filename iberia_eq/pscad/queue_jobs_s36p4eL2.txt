@@ -1,0 +1,2 @@
+# S36 sec 173 (paper rule, sec 166): v76p4ekgD (e-STATCOMs, first two trips forced) from r 100 to r 130. Record v76p4ekgDLcr
+L76p4eg | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v76p4ekgD --from cr --snapbase v76p4ekgD --name v76p4ekgDL --cpu {cpu} --dur-c 142
