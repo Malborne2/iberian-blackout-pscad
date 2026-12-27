@@ -23477,3 +23477,7 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 - Swing in the runs themselves (0.5 s mean, r 0.5-3.5 / 3.5-6.8, MW): equivalent P0 -795: half size 68 / 77, control v76kb1 157 / 114; France equivalent P0 0: 113 / 92,
   control 159 / 113. Machine frequencies 4-6 mHz. Not growing, and below the control. B1 restarted.
 - New condition: peak-to-peak of the run itself, r 5-10 against r 10-20, growing only if also above the control; the run continues while it is checked.
+
+### 25. Plant currents in the grid-forming runs (2026-12-27, agent: claude-paper)
+- Highest current of a grid-forming plant (20 ms mean, r 76.2 to 100, limit 1.1 pu): 100 % 1.05, 52 % 0.90, 24 % 0.90, 15 % 0.91 pu, each within 0.1 s after Badajoz 4a trips;
+  about 0.81 pu at r 100. The limit is not reached in any run that prevents the collapse. 34 % outside the south: 1.06 pu, only during the loss of step.
