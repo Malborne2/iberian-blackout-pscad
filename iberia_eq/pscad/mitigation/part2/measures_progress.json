@@ -1,7 +1,7 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 18:45",
- "now": "Grid code settings for voltage control (to 130 s) and grid-forming on 8 % at another place. Also a new full run of the event with the overloaded generator corrected (v80), to improve the France swing.",
+ "updated": "27 Dec 2026, 21:35",
+ "now": "Grid-forming on 8 % at another place, to 130 s. Most places now run new full versions of the event itself (v80, v86, v87, v88), to improve the France swing.",
  "next": "If v80 is adopted, the key measures are repeated on it. The check run for P.O. 7.4 waits.",
  "measures": [
   {
@@ -54,8 +54,8 @@
    "code": "GFM",
    "name": "Grid-forming renewable plants",
    "status": "works",
-   "done": 14,
-   "need": 14,
+   "done": 15,
+   "need": 15,
    "running": 0,
    "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 7 % (Badajoz only) holds to 130 s, only just, with 6 plants lost. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s, with all plants or 15 %. First test was invalid",
    "invalid": 1
@@ -74,10 +74,10 @@
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 12,
-   "need": 12,
+   "done": 14,
+   "need": 14,
    "running": 0,
-   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid. With the grid code settings on 24 % of the plants: holds to 100 s in both versions",
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid. With the grid code settings on 24 % of the plants: holds to 130 s in both versions",
    "invalid": 1
   },
   {
@@ -363,10 +363,11 @@
      "what": "8 %: western Andalusia only",
      "tags": [
       "v78gkS08b1",
-      "v78gkS08g*b",
-      "v78gkS08g*c"
+      "v78gkS08g2b",
+      "v78gkS08g2Dc"
      ],
-     "note": "Similar size to the 7 % test, at another place: shows whether location matters"
+     "note": "To 100 s: no collapse, but 7 plant trips and the voltage still rises towards the lowest trip level; not settled",
+     "result": "open"
     },
     {
      "code": "P1",
@@ -744,13 +745,24 @@
      "what": "Grid code settings (Spanish order: 2 % slope, 1 s), 24 % of plants, to 130 s",
      "tags": [
       "v78pcS24g2DLcr"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips; 3.8 kV margin"
     },
     {
      "code": "P1",
      "what": "Grid code settings (P.O. 7.4 of June 2026: 3.3 % slope, 20 s), 24 % of plants, to 130 s",
      "tags": [
       "v78poS24g2DLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips; 3.6 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "8 %: western Andalusia only, to 130 s",
+     "tags": [
+      "v78gkS08g2DLcr"
      ]
     }
    ]

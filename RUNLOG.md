@@ -23739,3 +23739,9 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
 - **v83** (executor's check): France 571.3 MW (limit 520), Carmona 411.00 kV, units between 0 and 1.2 pu: held, limit not moved. Units against v80b1: N +115 MW,
   535 MW unit +164 MW, sum +280 MW. **v88** replaces it: N trim -0.8743 (back to 760 MW), 535 unit -0.0925 (about 494 MW, 0.83 pu), sum -170 MW, expected
   France exchange about 400 MW.
+
+### 46. Grid code settings to r 130, 8 % grid-forming to r 100 (2026-12-27, agent: claude-paper)
+- `results_table.py`: v78pcS24g2DLcr (2 % slope, 1 s) prevented to r 130, margin +3.8 kV; v78poS24g2DLcr (3.3 %, 20 s) prevented to r 130, +3.6 kV; only
+  Badajoz 4a trips from there on in both (original P1 setting on the same 24 %: +2.5 kV).
+- v78gkS08g2Dc (grid-forming on 8 %, western Andalusia): not settled at r 100, 7 trips from 4a on, margin -5.8 kV. The 7 % case at Badajoz was -4.3 kV at r 100
+  and settled to +0.5 kV at r 130, so the location comparison waits for v78gkS08g2DLcr.
