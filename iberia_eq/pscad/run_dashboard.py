@@ -115,6 +115,10 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v68limP2r_1L", "P2r", "One 150 Mvar reactor at Granada"),
     (r"v68limP2r", "P2r", "One 150 Mvar reactor at Granada, Final Report Fig 4-113"),
     (r"v76p3F", "P3F", "Tighter voltage control of the synchronous units"),
+    (r"v71F1", "FR", "France swing: earlier plant losses"),
+    (r"v71F2", "FR", "France swing: + real tie lengths"),
+    (r"v71F3", "FR", "France swing: + stiffer Spanish lines"),
+    (r"v71F4", "FR", "France swing: + both"),
     (r"v71", "CAL", "Trial: stronger path to France (31.9 ohm), not a prevention measure"))
 _CHAINS = ((r"v78gk", "GFM", "Grid-forming plants"), (r"v78pk", "P1", "Plants in voltage control"), (r"v79h", "P7", "More inertia"),
            (r"v76p10", "P10", "Lower starting voltage"), (r"v76p3", "P3", "Synchronous units absorb more"), (r"v76p4h", "P4", "Synchronous condensers, half size"), (r"v76p4", "P4", "Synchronous condensers"),

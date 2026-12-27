@@ -1,0 +1,2 @@
+# S36 sec 174 (paper 2026-12-27): France swing screen F1 (BAD / CAC stage delays 0.75 / 1.15 s), stage C from v71kgb.snp to t 94.5. Screen only
+CF1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v71kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_france_f.txt --only v71F1 --dur-c 94.5

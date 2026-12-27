@@ -24491,3 +24491,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §173. e-STATCOMs, first two trips forced: prevented to r 100, continuation queued (2026-12-27, agent: claude-main)
 - `v76p4ekgDc`: no separation, 3 trips (R2 76.443, R3 79.19, R4 80.50), f min 49.90 Hz, Carmona end 418.8 kV (max 423.4, falling 0.20 kV/s). `queue_jobs_s36p4eL2.txt` (L76p4eg, record `v76p4ekgDLcr`).
+
+### §174. France swing screens F1-F4: F2-F4 refused by the snapshot gate, F1 queued (2026-12-27, agent: claude-main)
+- Spec `stagec_france_f.txt` (copied from the paper branch, 6e66efb8). Against the `v71kgC` line, F1 changes only `t2z=BAD:0.75,CAC:1.15` and the BAD / CAC delays in `v3z`; F2-F4 also scale line sections (`xl`).
+- `make_stagec.py --dry`: F1 90 sets, accepted; F2-F4 REFUSED by `snap_gate`: the `master:pi_section` values are network set-up data, frozen after the snapshot restore. They need a cold chain. Reported to the paper session; gate not changed.
+- `queue_jobs_s36fr.txt` (CF1, `v71F1`, `--base v71kg --pre-from v49 --dur-c 94.5`, first in PRIORITY.lst). Dashboard badge FR.
