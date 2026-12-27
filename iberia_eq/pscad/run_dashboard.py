@@ -115,6 +115,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v68limP2r_1L", "P2r", "One 150 Mvar reactor at Granada"),
     (r"v68limP2r", "P2r", "One 150 Mvar reactor at Granada, Final Report Fig 4-113"),
     (r"v76p3F", "P3F", "Tighter voltage control of the synchronous units"),
+    (r"v71F8", "FR", "France swing: F1 with all generator powers corrected"),
+    (r"v79(?!h)", "FR", "France swing: full run with corrected generator powers"),
     (r"v71F6", "FR", "France swing: F1 with overloaded generator corrected"),
     (r"v68F7", "FR", "France swing: F5 with overloaded generator corrected"),
     (r"v68F5", "FR", "France swing: best run with earlier plant losses"),

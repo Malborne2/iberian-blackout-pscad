@@ -1,0 +1,2 @@
+# S36 sec 179 (paper 2026-12-27): France screen F8 = v71F1 + the v79 trims at r 76.3. Screen only
+CF8 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v71kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_france_f.txt --only v71F8 --dur-c 94.5

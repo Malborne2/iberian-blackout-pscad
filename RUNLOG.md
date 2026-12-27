@@ -24518,3 +24518,8 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §178. Half-size condensers to r 130; two places free (2026-12-27, agent: claude-main)
 - `v76p4hkgDLcr`: no separation and no new trips to r 130 (6 marks at r 100.001 carried over), f min 49.95 Hz, Carmona end 429.7 kV (falling 0.09 kV/s). `score_folder` says prevented; the paper session's threshold margin test is not applied here.
 - F5 ended 16:45, F6 at 17:00. 17:01: six solvers, no job ready (P.O. 7.4 held for its specification).
+
+### §179. Cold chain v79 and screen v71F8 started (2026-12-27, agent: claude-main)
+- Paper session (f207494f). v79 = v71 + seven `SyncUnit` Pmec trims; each match changes one unit. `queue_jobs_s36v79.txt`: A79, B79 (ref v71, allowed SyncUnit.Pmec and derived RES Vt), S79 = `v79_check.py` (r 0 to 1 against v71kb1; a failure stops K79), K79, G79, C79 (`stagec_v79.txt`, v71F1 line without uset, to t 94.5). `best_chain.json`: entry v79; twin benchmark `logs_s34/bench_v79.txt` PASS (same numbers as v71).
+- `v71F8` (`queue_jobs_s36fr8.txt`, 17:06): `ref_check` PASS; full diff against v71F1 = Ttrip / Ptrip of the seven units only. A79 started 17:14.
+- F5, F6, F7 ended with exit 0 (records v68F5c, v71F6c, v68F7c).
