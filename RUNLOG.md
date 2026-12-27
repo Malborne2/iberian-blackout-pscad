@@ -24557,3 +24557,7 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 
 ### §186. v85 queued (2026-12-27, agent: claude-main)
 - Paper session (056e5038): v84 dropped; v85 = v81 with L_CEW 2.0. Twin benchmark `logs_s34/bench_v85.txt` PASS (J 6.47). `queue_jobs_s36v85.txt` queued.
+
+### §188. v81 and v82 held at stage B (2026-12-27, agent: claude-main)
+- r 0-1 (France MW / Carmona kV / f Hz), limits Carmona 410.3 +/- 2 and France 280 to 520: v81b1 374.3 / 412.61 / 49.987 (Carmona +2.29: fail); v82b1 268.4 / 409.87 / 49.978 (France: fail). K81-C81 and K82-C82 skipped by the ok: dependency.
+- v81b1 unit powers differ strongly from v71b1: TMECH -1.54, -0.64, 1.32, 1.63 pu at r 0-1. v82b1 shows none of these. v85 has the same north-east lines as v81.
