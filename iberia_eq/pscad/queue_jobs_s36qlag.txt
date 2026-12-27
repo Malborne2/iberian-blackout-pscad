@@ -1,0 +1,2 @@
+# S36 sec 139: patched copy of v78pkS24 with no lag and no limit, t 12-13.5 from v78a.snp: does the snapshot load, and is it bit-identical to v78pkS24b1?
+Bq | 1 | - | cd /c/PSCAD_work/claude-main/w36/iberia_eq/pscad && cp build_v6j.out build_qlagdefb1.out && python run_v2.py qlagdefb1 --work C:/PSCAD_work/claude-main/bench_qlag_v78 --from C:/PSCAD_work/claude-main/v2_runs/v78a/v78a.snp --dur 13.5 --no-health --affinity {cpu} --priority High --gui-affinity 8-23 > run_v2_qlagdefb1.out 2>&1; grep -q "outputs copied" run_v2_qlagdefb1.out

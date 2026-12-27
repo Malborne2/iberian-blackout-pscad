@@ -24347,3 +24347,10 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Prebuild of (1) in `prebuild_v78gkS15U` (no simulation): against `v78gkS15g2` only Vt1 / Tt1 / Tforce of Granada and 4a differ. Against `v78gkgU` only GFon / Tgfm / TV of the 19 plants outside {1902.22, 1536.67} (the two "FAIL" lines there are 1000000000 against 1e9, the same number). ref_check against the control passes on the new chain `v78gkS15U` (copy of `v78gkgU`).
 - (2): `res=` keeps the plant's settings (`1536.67:GFon=1/Tgfm=13/TV=0.004`); dry run 64 sets against 65 for S15. share_check with `--sbase 1536.67`.
 - run_guard: `v78gkS15Ub`, `v78gkS15UDc` added to MITIGATION_RUNS (log only). Predictions committed: (1) prevented, (2) collapsed (low confidence).
+
+### §139. Grid-code P1 (v78pcS24): droop lag and limit, bench (2026-12-27, agent: claude-main)
+- Paper session: P1 on the 24 % plants with the Spanish settings (slope 2 %, 90 % in 1 s; SOURCES sec 25): Kqv 15, lag 0.43 s, limit +-0.30 pu.
+- `patch_qlag.py` (per case; Kqv gain block -> `v2:qdroop`; RES_Plant Tqv, Qlim, default 0). Before Tp1 the lag follows IQREF_FF; limit ahead of the lag (no windup). Other cases are not touched.
+- `bench_qlag.py` (gfortran, the same Fortran): steps 0.01 / 0.05 pu end at -0.2417 / -0.3000 pu, 90 % after 0.99 s, no step at the switch; defaults equal G * IN bit for bit. PASS (`logs_s34/bench_qlag.txt`).
+- Set-points by the chain's rule (record v76kb1 @12.1): Kqv 15 gives Vset 1.03716 (3988.89) and 1.02052 (1536.67); the rule reproduces the 2.67 values to 0.0001.
+- A patched copy with defaults (`bench_qlag_v78`) differs from v78pkS24 only in the block and the two parameters. Queued `queue_jobs_s36qlag.txt`: snapshot load and identity check against v78pkS24b1.

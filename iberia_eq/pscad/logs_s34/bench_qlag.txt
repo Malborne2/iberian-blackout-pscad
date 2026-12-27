@@ -1,0 +1,4 @@
+dv 0.01: end -0.2417 pu (want -0.2417), 90 % after 0.990 s, before the step off by 0.0e+00, largest sample step 1.7e-05, 10 % of the way back after 0.045 s
+dv 0.05: end -0.3000 pu (want -0.3000), 90 % after 0.990 s, before the step off by 0.0e+00, largest sample step 2.4e-05, 10 % of the way back after 0.045 s
+defaults (no lag, no limit): output equals G * IN bit for bit: True
+BENCH QLAG: PASS
