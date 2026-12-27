@@ -24551,3 +24551,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 ### §185. v84 not queued: twin benchmark fails (2026-12-27, agent: claude-main)
 - Paper session (e98ba732): v84 = v81 with L_CEW 1.5. `python iberia_eq/pscad/bench_twin.py v84` (`logs_s34/bench_v84.txt`): **BENCH FAIL: J** 7.99 against best 7.62 (mad 346.9, swing 2824, post 464.8 and f times pass). A first run ended without an error text; the second gave this result.
 - `queue_jobs_s36v84.txt`, `stagec_v84.txt` and the chain entry are written; nothing queued, gate unchanged.
+
+### §187. GFM 8 % at r 100 (2026-12-27, agent: claude-main)
+- `v78gkS08g2Dc`: no separation, 7 trips (Badajoz, Segovia, Caceres, Cadiz), f min 49.89 Hz, Carmona end 431.6 kV (+0.03 kV/s): `prevented` by `score_folder` -> continuation `v78gkS08g2DL` queued.
