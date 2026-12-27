@@ -23745,3 +23745,12 @@ All chains carry the two v80 trims; `--linex` factors on the source case (CE-Wes
   Badajoz 4a trips from there on in both (original P1 setting on the same 24 %: +2.5 kV).
 - v78gkS08g2Dc (grid-forming on 8 %, western Andalusia): not settled at r 100, 7 trips from 4a on, margin -5.8 kV. The 7 % case at Badajoz was -4.3 kV at r 100
   and settled to +0.5 kV at r 130, so the location comparison waits for v78gkS08g2DLcr.
+
+### 47. Independent model audit (2026-12-27, agent: claude-paper)
+- Report: `iberia_eq/audit/MODEL_AUDIT.md`; tools in `iberia_eq/audit/` (usage in their first lines). Object: build v68gw4S1Y6k3e, records v68kb1, v68gw4b,
+  v68gw4S1Y6k3ec, eight long Part II runs. Read only: no model file changed, no simulation run.
+- Main findings: France path 42.8 instead of 31.9 ohm since chain v49; start dispatch +869 MW against design (N unit 1.57 pu, also in Part II); converter
+  plants deliver 3.4 % less than ordered (cause open); southern renewable steps on the clock at r 80.02-81.50; tripped plants still feed about 300 Mvar.
+- Correction to earlier statements by claude-paper: the N unit does not lose synchronism in the best run (`unit_angles.py`).
+- SOURCES: label of the northern pumped storage corrected (pumping); note on L_CEW added.
+- Next: one design with a new load flow (audit sec 5). New chains stay on hold until that design is ready.

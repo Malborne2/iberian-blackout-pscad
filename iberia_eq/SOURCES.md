@@ -29,7 +29,7 @@ Image: `figs/report_p061_fig2-40_2-41_regions.png`. All values are **exact** (pr
 | Coal P/Pmax | 230 / 350 | — | — |
 | Nuclear P/Pmax | — | 660 / 1,000 | 2,740 / 3,030 |
 | Hydro P/Pmax | 290 / 1,100 | (in "thermal RES + hydro") | (in "thermal RES + hydro") |
-| Pump storage P/Pmax | 860 / 910 (generating) | — | **−1,180** / 1,290 (pumping) |
+| Pump storage P/Pmax | **−860** / 910 (pumping; label corrected 2026-12-27: 7,030 − 860 = 6,170) | — | **−1,180** / 1,290 (pumping) |
 | Solar PV | 2,420 | **12,860** | 1,260 |
 | Wind | 710 | 2,810 | 110 |
 | Solar thermal | — | 1,420 | 70 |
@@ -754,6 +754,7 @@ supporting).
 | Inter-area mode with Iberia | ~0.2 Hz (12:19-12:22) | [FR] p.11; sec 12.6 | measured (report text) |
 | CE primary response (FCR) | 15 GW/Hz total = 3,000 MW at 200 mHz, shared by KE (Kgov 1.76 / 13.24 pu on 50 GVA), Tgov 8 s, GovLim 6 % | Regulation (EU) 2017/1485 (SO GL) Annex V, CE: reference incident 3,000 MW, full FCR at +-200 mHz, full activation <= 30 s | standard value; Tgov [inf] |
 | ENTSO-E CE dynamic model v2 | not used (full TYNDP-2027 network, PowerFactory / PSS/E, NDA) | ENTSO-E public report 4 June 2024 (notes/ENTSOE_CE_Dynamic_Model_v2_user_manual.txt): E-C-W 0.28 Hz, W Europe-Turkey 0.1 Hz, N-S 0.37 Hz modes | reference |
+**Correction 2026-12-27 (audit): builds since chain v49 use L_CEW 34.9 ohm, v71 and later trials 24 ohm, not 16 ohm (RUNLOG sec 26 / 47).**
 Kept: X_IW 16 ohm, the pre-event tie flow P_t 795 MW / Q_t 320 Mvar (v6j_x16). File: iberia_eq/rms/v6j_x16ce_params.json.
 
 ### 17.1 CE slow stiffness, refitted (2026-12-14, agent: claude-main; RUNLOG S34c sec 50-51)
