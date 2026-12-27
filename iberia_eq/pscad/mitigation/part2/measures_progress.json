@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 05:55",
+ "updated": "27 Dec 2026, 07:11",
  "now": "Voltage control on 15 % and on plants outside the south, 1,250 Mvar after 0.05 s, 2,500 Mvar following the voltage, stronger voltage control of the generators, condensers at half size, and the France path trial.",
- "next": "Starting voltage about 20 kV lower; the Granada reactor to 130 s and with a later start.",
+ "next": "Grid-forming on 15 % with nothing forced, and on 7 % (Badajoz zone only); starting voltage about 20 kV lower; Granada reactor connected later.",
  "measures": [
   {
    "code": "P5",
@@ -26,20 +26,20 @@
    "code": "P2d",
    "name": "Reactors switched in after 1–2 s",
    "status": "works",
-   "done": 18,
-   "need": 18,
+   "done": 19,
+   "need": 19,
    "running": 0,
-   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 2,125 not settled; 1,750 fails. After 0.05 s: 1,500 holds to 130 s, 1,000 fails. After 2 s 4,000 only just holds; after 3 s it fails",
+   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 2,125 not settled; 1,750 fails. After 0.05 s: 1,250 holds to 130 s, 1,000 fails. After 2 s 4,000 only just holds; after 3 s it fails",
    "invalid": 1
   },
   {
    "code": "P2",
    "name": "Reactors that follow the voltage",
    "status": "works",
-   "done": 8,
-   "need": 8,
+   "done": 9,
+   "need": 9,
    "running": 0,
-   "note": "3,000 Mvar holds to 130 s with 7 or 8 plants lost; 2,500 fails"
+   "note": "With Badajoz 4a forced, 2,500 Mvar holds to 130 s, only just, with 7 plants lost. With all relays free, 3,000 holds and 2,500 fails"
   },
   {
    "code": "P4b",
@@ -74,10 +74,10 @@
    "code": "P1",
    "name": "Renewable plants control voltage",
    "status": "works",
-   "done": 7,
-   "need": 7,
+   "done": 8,
+   "need": 8,
    "running": 0,
-   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 24 % of the plants (two southern zones) is enough, checked to 130 s. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough to 100 s; 24 % is checked to 130 s. With nothing forced, no plant trips at all up to 130 s. First test was invalid",
    "invalid": 1
   },
   {
@@ -226,6 +226,14 @@
      ],
      "result": "holds",
      "note": "No plant trips at all, not even Granada or Badajoz 4a"
+    },
+    {
+     "code": "GFM",
+     "what": "15 %, nothing forced",
+     "tags": [
+      "v78gkS15Ub",
+      "v78gkS15UDc"
+     ]
     }
    ]
   },
@@ -291,12 +299,13 @@
     {
      "code": "P1",
      "what": "15 %: Badajoz and western Andalusia zones",
-     "note": "Next, because 24 % holds",
+     "note": "To 100 s: only the two forced trips, 2.0 kV margin",
      "tags": [
       "v78pkS15b1",
       "v78pkS15g*b",
       "v78pkS15g*c"
-     ]
+     ],
+     "result": "holds"
     },
     {
      "code": "GFM",
@@ -335,6 +344,25 @@
      ],
      "result": "holds",
      "note": "Only the two forced trips; steady; 2.5 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "7 %: Badajoz zone only",
+     "tags": [
+      "v78gkS07b1",
+      "v78gkS07g*b",
+      "v78gkS07g*c"
+     ],
+     "note": "Shows how few plants are enough"
+    },
+    {
+     "code": "P1",
+     "what": "34 %, outside the south only",
+     "tags": [
+      "v78pkN34b1",
+      "v78pkN34g*b",
+      "v78pkN34g*c"
+     ]
     }
    ]
   },
@@ -526,14 +554,18 @@
      "what": "All zones, 1,250 Mvar after 0.05 s, to 130 s",
      "tags": [
       "v68limP2Bd005K*_1250c"
-     ]
+     ],
+     "result": "holds",
+     "note": "To 130 s with 5 more plants lost; 2.4 kV margin"
     },
     {
      "code": "P2",
      "what": "Following the voltage, 4a forced, 2,500 Mvar, to 130 s",
      "tags": [
       "v68limP2BL_2500c"
-     ]
+     ],
+     "result": "holds",
+     "note": "Only just: 6 more plants lost, the last at 95 s; about 0 kV margin at 130 s"
     }
    ]
   },
@@ -596,6 +628,62 @@
      ],
      "result": "holds",
      "note": "Only the two forced trips; steady; 5.2 kV margin"
+    },
+    {
+     "code": "P2r",
+     "what": "One 150 Mvar reactor at Granada, to 130 s",
+     "tags": [
+      "v68limP2r_1Lcr"
+     ]
+    },
+    {
+     "code": "P2r",
+     "what": "Same reactor, connected after the Granada trip",
+     "tags": [
+      "v68limP2rL*b",
+      "v68limP2rL*c"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "15 %: Badajoz and western Andalusia zones, to 130 s",
+     "tags": [
+      "v78pkS15g2DLcr"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do the official settings and plans work?",
+   "note": "Grid code settings for voltage control, on the same 24 % of the plants, and the STATCOMs that Spain has planned.",
+   "rows": [
+    {
+     "code": "P1",
+     "what": "Spanish order: 2 % slope, 1 s response",
+     "tags": [
+      "v78pcS24*"
+     ]
+    },
+    {
+     "code": "P1",
+     "what": "P.O. 7.4 of June 2026: 3.3 % slope, 20 s response",
+     "tags": [
+      "v78poS24*"
+     ]
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, first two trips forced",
+     "tags": [
+      "v76p4eD*"
+     ]
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, nothing forced",
+     "tags": [
+      "v76p4eU*"
+     ]
     }
    ]
   }

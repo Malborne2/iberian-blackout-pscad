@@ -1,0 +1,2 @@
+# S36 sec 143: P1 share S15 (v78pkS15g2D) from r 100 to r 130 (paper 2026-12-27). Record v78pkS15g2DLcr
+L78pS15 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/stage_variant.py --base v78pkS15g2D --from cr --snapbase v78pkS15g2D --name v78pkS15g2DL --cpu {cpu} --dur-c 142

@@ -24371,3 +24371,6 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Dry run: SCE 300 Mvar 417.99 -> 425.99 kV, CYL 150 Mvar 406.28 -> 414.28, CAR 150 Mvar (VF_WAN) 410.92 -> 418.92. On a copy with patch_core, only SQ / SV1 / SV2 differ (46 other branches get SQ = 0).
 - Chain `v76p4ek` (B1 from v76a.snp, r 0) -> D: `v76p4ekg` / `v76p4ekgD`; unforced: `v76p4ekU` / `v76p4ekUD` (D0K line without rforce, Granada tforce 1e9; no trip-gate patch, as the v76 control has none). `stagec_s36p4e.txt`, `queue_jobs_s36p4e.txt`; chains v76p4e, v76p4ekU (STATE PASS); predictions committed: D collapsed, U unsettled.
 - Not queued yet: goes in behind v78pcS24 and v78poS24. Limits: absorption only, no injection, no active power from the storage part (rating not found).
+
+### §143. P1 24 % to r 130 queued; progress file copied (2026-12-27, agent: claude-main)
+- Paper session accepted v78pkS15g2Dc (prevented to r 100), v68limP2Bd005K_1250c and v68limP2BL_2500c (prevented to r 130, the latter at the limit). Queued `queue_jobs_s36v78pS15L.txt` (v78pkS15g2DL, from the r 100 snapshot to r 130), ahead of the e-STATCOM chains. measures_progress.json copied from the paper branch.
