@@ -23481,3 +23481,9 @@ Gate A is now on the two freed dip slots (`gate_a.py --jobs 2`; finished cases a
 ### 25. Plant currents in the grid-forming runs (2026-12-27, agent: claude-paper)
 - Highest current of a grid-forming plant (20 ms mean, r 76.2 to 100, limit 1.1 pu): 100 % 1.05, 52 % 0.90, 24 % 0.90, 15 % 0.91 pu, each within 0.1 s after Badajoz 4a trips;
   about 0.81 pu at r 100. The limit is not reached in any run that prevents the collapse. 34 % outside the south: 1.06 pu, only during the loss of step.
+
+### 26. Two more grid-forming runs, asked for by the owner (2026-12-27, agent: claude-paper)
+- v78gkS15U: 15 % (WAN 1902.22 + BAD 1536.67), nothing forced. Stage B2 from the r 55 snapshot of v78gkS15b1 with the relays of v78gkgU; stage C as v78gkgUD. Shows
+  whether 15 % also stops Granada and Badajoz 4a. Prediction: no trips.
+- v78gkS07: only BAD 1536.67 (6.7 % of 22,878 MVA), Granada and 4a forced, full chain from r 0. Chosen because both working sets (15 and 24 %) contain this plant.
+  If it collapses: only WAN 1902.22 (8.3 %). Prediction: not settled or collapsed, low confidence.

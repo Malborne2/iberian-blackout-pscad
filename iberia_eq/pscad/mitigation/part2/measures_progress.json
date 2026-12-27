@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 05:55",
+ "updated": "27 Dec 2026, 06:40",
  "now": "Voltage control on 15 % and on plants outside the south, 1,250 Mvar after 0.05 s, 2,500 Mvar following the voltage, stronger voltage control of the generators, condensers at half size, and the France path trial.",
- "next": "Starting voltage about 20 kV lower; the Granada reactor to 130 s and with a later start.",
+ "next": "Grid-forming on 15 % with nothing forced, and on 7 % (Badajoz zone only); starting voltage about 20 kV lower; Granada reactor connected later.",
  "measures": [
   {
    "code": "P5",
@@ -226,6 +226,14 @@
      ],
      "result": "holds",
      "note": "No plant trips at all, not even Granada or Badajoz 4a"
+    },
+    {
+     "code": "GFM",
+     "what": "15 %, nothing forced",
+     "tags": [
+      "v78gkS15Ub",
+      "v78gkS15UDc"
+     ]
     }
    ]
   },
@@ -335,6 +343,25 @@
      ],
      "result": "holds",
      "note": "Only the two forced trips; steady; 2.5 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "7 %: Badajoz zone only",
+     "tags": [
+      "v78gkS07b1",
+      "v78gkS07g*b",
+      "v78gkS07g*c"
+     ],
+     "note": "Shows how few plants are enough"
+    },
+    {
+     "code": "P1",
+     "what": "34 %, outside the south only",
+     "tags": [
+      "v78pkN34b1",
+      "v78pkN34g*b",
+      "v78pkN34g*c"
+     ]
     }
    ]
   },
@@ -596,6 +623,21 @@
      ],
      "result": "holds",
      "note": "Only the two forced trips; steady; 5.2 kV margin"
+    },
+    {
+     "code": "P2r",
+     "what": "One 150 Mvar reactor at Granada, to 130 s",
+     "tags": [
+      "v68limP2r_1Lcr"
+     ]
+    },
+    {
+     "code": "P2r",
+     "what": "Same reactor, connected after the Granada trip",
+     "tags": [
+      "v68limP2rL*b",
+      "v68limP2rL*c"
+     ]
     }
    ]
   }
