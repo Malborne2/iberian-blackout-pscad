@@ -24463,3 +24463,4 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - `queue_jobs_s36p2rLc2.txt` (LP2rLb, no dependencies; record `v68limP2rL_1Lcr`). `jobs_s36p2rLc` moved to `queue_parked/`; the runner logged "drop LP2rL" (13:17:10), so it cannot start.
 - `queue_jobs_s36gfm5S08.txt` (K08, X08, G08, C08; in PRIORITY.lst): `v78gkS08` = `v78gkS07` with `res=1902.22:GFon=1/Tgfm=13/TV=0.004`, share check `--sbase 1902.22`; C line `v78gkS08g2D` = `v78gkS07g2D`. `make_stagec.py --dry` on the new line: 64 sets, no errors. Prediction `mitigation/predictions/v78gkS08.md` (collapsed, low confidence).
 - Starts 13:17: LP2rLb (cpu 12), K08 (cpu 10).
+- Note: the S36 sec 160 change to `compress_records.py` (LZX compression) was not committed or logged then. It is committed now; the script has been running with it since. Lossless, checked by MD5 on `v71kb1`; C: went from 33 to 61 GB free.
