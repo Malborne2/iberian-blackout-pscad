@@ -11,5 +11,5 @@ t, c = load(os.path.join(os.environ["PSCAD_RUNS"], a.run), "v2"); r = t - 12; k 
 for u, x in zip(order, cl):
     S, P0, q0 = float(x[1]), float(x[6]), float(x[7])
     if S >= 5000: continue
-    T = c[u + ":TMECH"][k] * S; tot += T - P0; print(f"  {x[0]:6s} S {S:7.1f}  P0 {P0:7.0f}  mechanical {T:7.0f}  diff {T - P0:+6.0f}  loading {T / S:5.2f} pu   Q {c[u + ':QOUT'][k - 20:k + 20].mean() * S:6.0f} (P0 case {q0:.0f})")
+    T = c[u + ":TMECH"][k] * S; tot += T - P0; print(f"  {x[0]:6s} S {S:7.1f}  P0 {P0:7.0f}  mechanical {T:7.0f}  diff {T - P0:+6.0f}  loading {T / S:5.2f} pu   governor {c[u + ':DPGOV'][k] * S:+6.0f}   Q {c[u + ':QOUT'][k - 20:k + 20].mean() * S:6.0f} (P0 case {q0:.0f})")
 print(f"  sum of differences {tot:+.0f} MW")

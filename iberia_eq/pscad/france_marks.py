@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from legacy_out 
 g = np.arange(78, 82.4, .25); print(f"{'r':22s}" + "".join(f"{x:7.2f}" for x in g))
 for run in sys.argv[1:]:
     t, c = load(os.path.join(os.environ["PSCAD_RUNS"], run), "v2"); r = t - 12; m = (r > 76.3) & (r < 82.45); p = c["PFR"]; print(run)
-    n = 20; p = np.convolve(p, np.ones(n) / n, "same"); w = m & (r > 78.5) & (r < 81); i = np.argmin(np.where(w, p, 9e9)); z = np.flatnonzero(m & (np.arange(len(r)) > i) & (p > 0)); zc = r[z[0]] if len(z) else np.nan
+    n = 20; p = np.convolve(p, np.ones(n) / n, "same"); z = np.flatnonzero(m & (r > 78.5) & (p > 0)); e0 = r[z[0]] if len(z) else 81; w = m & (r > 78) & (r < e0); i = np.argmin(np.where(w, p, 9e9)); zc = r[z[0]] if len(z) else np.nan
     e = m & (r > zc) & (r < zc + .6); print(f"  AC import {-p[i]:.0f} MW @ {r[i]:.2f}, zero {zc:.2f}, export {p[e].max():.0f} MW" + (f", ties open {r[np.flatnonzero(c['BRKFR'] > .5)[0]]:.2f}" if (c.get("BRKFR", np.zeros(1)) > .5).any() else ""))
     print(f"  {'AC exchange':20s}" + "".join(f"{np.interp(x, r, p):7.0f}" for x in g))
     for b in ("CAR", "MAD", "ARA", "N", "CAT", "FR"):

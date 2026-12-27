@@ -23637,3 +23637,26 @@ Owner: find a better model for the France swing without a deeper voltage dip; ch
   2.9 pu reactive power; in the best run it takes 1.5 pu at r 80.8 without slipping. Hypothesis, not yet shown: this deepens the dip.
 - Test: F6 = F1 and F7 = F5 with that unit back at P0 from r 76.3 and the same MW moved to the NW unit (stagec_france_f.txt). If confirmed,
   a cold chain sets every unit to P0 with the Pmec trim.
+
+### 39. France swing: F5 and F6 results, cold chain v79 (2026-12-27, agent: claude-paper)
+First swing, 3-cycle PMU magnitudes (`france_marks.py`, now takes the first reversal). Measured: AC import 4.6-4.8 GW @ 79.6, zero 80.26-80.30,
+Carmona about 438 kV in the slip, f 49.76 / 49.59 / 48.49 Hz at r 79 / 80 / 81.
+
+| run | AC import | zero | Carmona min | Madrid min |
+|---|---|---|---|---|
+| best v68gw4S1Y6k3ec | 3,426 MW @ 79.75 | 80.37 | 433 | 404 |
+| F5 (best + BAD / CAC stages 0.75 / 1.15 s) | 3,417 @ 79.21 | 79.89 | 422 | 396 |
+| F1 (v71 + the same stages) | 4,455 @ 79.81 | 80.57 | 398 | 359 |
+| F6 (F1 + N unit 1.64 -> 0.90 pu, same MW to the NW unit) | 4,562 @ 79.67 | 80.36 | 416 | 378 |
+
+- Loss timing moves the swing in time, the France path sets its size (F5 against best, F1 against F5).
+- F6 against F1 differs only in the two units' power: +18 kV Carmona, +19 kV Madrid, 0.14 s (peak) and 0.21 s (zero) earlier, import +107 MW.
+  The overloaded unit is a cause of the deep dip. F6 changes both units, so it does not separate N relief from NW support. Carmona is still
+  about 22 kV below the measurement and 17 kV below the best run. f (Carmona) 49.74 / 49.49 / 48.54 Hz.
+- F6 loses about 4.8 GW more between r 79.75 and 80.0 (PT_S 2.0, SCE 2.7 GW) than the report's tripped list; kept, since the frequency
+  after it follows the measurement.
+- `unit_loading.py` on v71kb1 (build v71k; a record needs the map of its own case, SyncUnit numbers differ between cases): units above P0:
+  N +623, 1035 MW unit +195, 414 +94, 621 +79, CAT 330 +153, 535 (CAT) +79; below: 535 (BRKE3) -150, 1692 -99, 1045 -59 MW.
+- **Cold chain v79** = v71 + Pmec trims (pu on Sbase): N 760 -0.7378, 1035 -0.1696, 414 -0.2043, 621 -0.1145, 535 at V0 1.01350 +0.2524,
+  570 (NW) +0.3867, 320 +0.2582; sum 0 MW, so the import before the event should stay. The two receiving gas units are my choice (spare
+  rating), not report data. F8 = the same trims from r 76.3 on F1, as a preview.
