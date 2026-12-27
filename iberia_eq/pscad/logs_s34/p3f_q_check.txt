@@ -1,0 +1,19 @@
+v76p3Fkgb against v76kgb: Q [Mvar] at r 74.5-75.5 (negative = absorbing)
+  FLAG SyncUnit(18)  S   1611 P0    570: Q  -323.2 vs  -361.5 (diff   +38.3; -0.201 pu); swing r65-75  29.7 vs   9.6  absorbs not more, oscillates
+  FLAG SyncUnit(12)  S   1689 P0   1520: Q  -220.9 vs  -221.5 (diff    +0.5; -0.131 pu); swing r65-75  11.5 vs   6.9  absorbs not more
+  ok   SyncUnit(15)  S    844 P0    760: Q  -111.3 vs  -104.2 (diff    -7.1; -0.132 pu); swing r65-75   9.0 vs   4.5  
+  FLAG SyncUnit(4)   S   1667 P0    600: Q  -576.1 vs  -596.2 (diff   +20.1; -0.346 pu); swing r65-75 140.7 vs 126.2  absorbs not more
+  FLAG SyncUnit(2)   S   1222 P0    290: Q  -103.4 vs  -165.7 (diff   +62.3; -0.085 pu); swing r65-75  48.7 vs  13.2  absorbs not more, oscillates
+  FLAG SyncUnit(6)   S    844 P0    760: Q   -86.3 vs   -87.3 (diff    +1.0; -0.102 pu); swing r65-75   6.8 vs   4.2  absorbs not more
+  FLAG SyncUnit(0)   S   1222 P0   1045: Q  -147.8 vs  -158.4 (diff   +10.6; -0.121 pu); swing r65-75  12.2 vs   7.0  absorbs not more
+  FLAG SyncUnit(1)   S   2144 P0   1692: Q  -304.7 vs  -328.2 (diff   +23.6; -0.142 pu); swing r65-75  48.4 vs  20.7  absorbs not more, oscillates
+  FLAG SyncUnit(11)  S    594 P0    535: Q    +9.5 vs    +8.0 (diff    +1.4; +0.016 pu); swing r65-75   3.1 vs   1.9  absorbs not more
+  ok   SyncUnit(14)  S   1111 P0    660: Q  -381.0 vs  -313.2 (diff   -67.8; -0.343 pu); swing r65-75  27.9 vs  26.9  
+  ok   SyncUnit(3)   S    911 P0    330: Q  -180.0 vs   -44.3 (diff  -135.7; -0.198 pu); swing r65-75  37.9 vs  55.3  
+  FLAG SyncUnit(10)  S    594 P0    535: Q   -85.9 vs   -87.7 (diff    +1.8; -0.144 pu); swing r65-75   5.9 vs   3.5  absorbs not more
+  FLAG SyncUnit(8)   S    690 P0    621: Q  -135.2 vs  -137.7 (diff    +2.5; -0.196 pu); swing r65-75  11.2 vs   7.2  absorbs not more
+  FLAG SyncUnit(7)   S   1150 P0   1035: Q  -117.3 vs  -123.8 (diff    +6.6; -0.102 pu); swing r65-75  16.1 vs   9.7  absorbs not more
+  FLAG SyncUnit(9)   S    460 P0    414: Q    +5.7 vs    +5.4 (diff    +0.4; +0.012 pu); swing r65-75   6.2 vs   4.4  absorbs not more
+  ok   SyncUnit(13)  S    844 P0    320: Q  -247.7 vs  -174.0 (diff   -73.7; -0.293 pu); swing r65-75  18.5 vs  17.3  
+  FLAG SyncUnit(5)   S   5556 P0   4033: Q  +819.1 vs  +742.5 (diff   +76.6; +0.147 pu); swing r65-75 106.2 vs  73.5  absorbs not more, oscillates
+P3F Q CHECK: FAIL SyncUnit(18), SyncUnit(12), SyncUnit(4), SyncUnit(2), SyncUnit(6), SyncUnit(0), SyncUnit(1), SyncUnit(11), SyncUnit(10), SyncUnit(8), SyncUnit(7), SyncUnit(9), SyncUnit(5)
