@@ -24496,3 +24496,4 @@ Plan: paper repository docs/PART2_FINE_TUNING.md (order: first tests -> unforced
 - Spec `stagec_france_f.txt` (copied from the paper branch, 6e66efb8). Against the `v71kgC` line, F1 changes only `t2z=BAD:0.75,CAC:1.15` and the BAD / CAC delays in `v3z`; F2-F4 also scale line sections (`xl`).
 - `make_stagec.py --dry`: F1 90 sets, accepted; F2-F4 REFUSED by `snap_gate`: the `master:pi_section` values are network set-up data, frozen after the snapshot restore. They need a cold chain. Reported to the paper session; gate not changed.
 - `queue_jobs_s36fr.txt` (CF1, `v71F1`, `--base v71kg --pre-from v49 --dur-c 94.5`, first in PRIORITY.lst). Dashboard badge FR.
+- Screen F1 started 15:52: build log `verify_case: PASS`, `ref_check: PASS`; shows simulated time (t 88.05).
