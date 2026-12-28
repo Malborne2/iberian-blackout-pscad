@@ -24765,3 +24765,29 @@ Signed: claude-paper.
 - Node cost with breakers: five units 15 nodes, 8 free; RT_4 + RT_8 6 nodes (fits, but gives only about half the slope).
 - Next: a unit that leaves without extra nodes, or 7 nodes saved elsewhere. Needs a new structure, so a new chain from r 0.
 Signed: claude-paper.
+
+### 130. AM3-AM5 scored; correction to sec 129; design v97 (2026-12-28, agent: claude-paper)
+
+| Run (Portuguese loss once) | Exchange MW | Zero crossings r | Dips 2 / 3 kV | 450 to 430 kV s | f Hz |
+|---|---|---|---|---|---|
+| AM3 (24 ohm, losses x1.0) | 795 | 80.22 / 80.77 / 81.23 | 437.9 / 450.3 | 0.67 | 0.24 |
+| AM4 (22 ohm, early losses x2.0, all late) | 636 | 80.26 / 80.78 / 81.20 | 437.6 / 447.1 | 0.72 | 0.40 |
+| AM5 (24 ohm, ramp 2,950) | 1,030 | 80.27 / 80.82 / 81.27 | 438.9 / 445.1 | 0.74 | 0.43 |
+| Report | | 80.30 / 80.73 / 81.21 | 440.8 / 454.0 | 0.35 | |
+
+- Against their base runs: third dip +4.4 to +6.0 kV, f 0.06-0.14 Hz better, exchange within 15 MW, second dip unchanged. With AM1 / AM2: the correction of sec 124 holds in all five.
+- **Correction to sec 129:** t3 and t5 selected units by size (>= 1,500 MVA). That also took RT_10, the embedded synchronous block (1,520 MW, 1,688.9 MVA): six units, not five. x1 with the six named units reproduces t3 exactly. Five units without RT_10 (w6) give 30 kV in 0.4 s, not 70. The node count of sec 129 for that case is 18, not 15.
+- Offline, units leaving 0.2-0.3 s after 47.5 Hz (steepest 0.4 s / 0.7 s; report 37 / 47 kV):
+
+| Units | kV | Nodes |
+|---|---|---|
+| RT_10 + RT_4 + RT_8 (x4) | 34 / 48 | 9 |
+| RT_10 + RT_3 + RT_4 (x5) | 34 / 46 | 9 |
+| RT_3 + RT_4 + RT_5 + RT_8 (x6, w5) | 35-37 / 48-50 | 12 |
+| RT_3 + RT_2 + RT_4 + RT_8 (w2) | 32 / 42 | 12 |
+| RT_10 alone (x2) | 17 / 25 | 3 |
+
+- 430 kV is crossed at r 83.82-83.84, report 83.54 (offline frequency too high there, so the units leave late).
+- **Design v97 (new structure, chain from r 0):** breakers for RT_10, RT_4 and RT_8 (9 nodes); one node triple saved by joining two Portuguese pump units on the same bus (M5 49.6 Hz + M6 49.5 Hz -> one unit of 908 MW at 49.55 Hz). 192 + 9 - 3 = 198 of 200. The 47.5 Hz limit for Portuguese transmission units is from [FR] sec 3.2.1.4; its use for these three blocks, and the delays, are [fit].
+- **Ordered:** AP1 = AM4 and AP2 = AM3, each with A8_PTS Tt2 3.1 -> 5.6 and Tt3 3.3 -> 5.8 s (recalibrated twin of the normal run). Forecast: f 0.05-0.10 Hz lower, third dip 0-3 kV higher, exchange within 20 MW. Build-only check of v97.
+Signed: claude-paper.
