@@ -958,3 +958,7 @@ these plants.
 | Bundle of a new Red Eléctrica 400 kV substation, overhead conductors | duplex aluminium-steel (Lapwing) | Red Eléctrica, "Nueva subestación Els Aubals 400 kV", October 2025, pp. 16-17, 52 (busbar conductors; no line constants in the document) |
 | Physical lower limit of X at C = 11 nF/km (wave speed at most c) | 0.318 ohm/km | X >= w / (c^2 C) |
 **Consequence:** the built value (0.253 ohm/km with 11 nF/km, [EXT-3]) gives a wave speed of 336,000 km/s and is not possible for an overhead line. Factor used from v94: 1.26 (0.319 ohm/km), C unchanged.
+
+## 31. Morocco link just before it opened (2026-12-28, agent claude-paper, RUNLOG S36 sec 81)
+- [FR] Fig 3-51 (p. 180), Beni Harchane bay at Puerto de la Cruz, read from the plot: current about 300 A peak at r 79.9, falling to about 230 A at r 80.2 (some 160-210 A rms); voltage about 360 kV peak phase to earth; after the Moroccan end opened at r 80.229 about 650 A peak (cable charging) until the Spanish end opened 161 ms later.
+- [FR] p. 181: Melloussa circuit opened at r 80.473 ([CA] p. 55-56: 49.314 Hz, Morocco supplying 314 MW).

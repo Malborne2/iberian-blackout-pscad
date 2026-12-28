@@ -15,6 +15,8 @@ keys (new start load flow with the same unit powers for any network change):
   es=s  reactance scale of all Iberian corridors
   kae=v  exciter gain of the ten equivalent units (2 as built)     xc=s  scale of the reactive droop (XCc) of the ten equivalent units
   ma1=Hz,ma2=Hz  two Moroccan circuits as in the report, 50 ms delay (mat=1: at the reported times)
+  cab=s  the cable charging fades over this time BEFORE the Morocco tie opens (fault of patch_macable.py, RUNLOG sec 81; 0 = correct)
+  pslo=pu lower PSS limit of the Moroccan unit (0.03 as built)      columns PMA / QMA: Spain to Morocco at the Spanish shore, charging included
   ma=Hz  threshold of the Moroccan under-frequency relay (49.4)      kiq=s  slow reactive control of the units (0 = frozen)      core=s  saturation scale
   h.ce=s  inertia scale of the French equivalent       ka.<label>=v exciter gain       noclock=1  no clock-driven steps after the start"""
 import argparse, copy, math, os, re, sys, warnings, xml.etree.ElementTree as ET
@@ -188,6 +190,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         if k.startswith("dt."):
             for i, z in enumerate(R):
                 if k[3:] in z["name"]: dly[i] = v
+    PLO = np.where(K > 50, -var.get("pslo", .03), -.1)          # patch_psslim.py: lower PSS limit of the Moroccan unit, 0.03 as built since v68
     rel = bool(var.get("relays")); vm = np.abs(V[rb]).copy(); tt = np.zeros((3, len(R))); lat = np.zeros((3, len(R)), bool); vth = np.array([[z[f"Vt{j}"] for z in R] for j in (1, 2, 3)]); tdl = np.array([[z[f"Tt{j}"] for z in R] for j in (1, 2, 3)])
     shr = np.array([[z[f"Share{j}"] for z in R] for j in (1, 2, 3)]); ns = np.array([z["Nsub"] for z in R]); vth[:, ~alive] = 99; sh0 = np.array([max(z["sh"][0], 1e-3) for z in R]); shr = np.where(np.isfinite(shr), shr, 0)
     for i_ in range(len(R)):
@@ -246,7 +249,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         EFD = x["VE"] * FEX(.2 * IFD / np.maximum(x["VE"], 1e-6)); dx["Eqp"] = (EFD - x["Eqp"] - (Xd - Xd1) * idd) / Td01; dx["Edp"] = (-x["Edp"] + (Xq - Xq1) * iq) / Tq01
         dx["Eqpp"] = (x["Eqp"] - x["Eqpp"] - (Xd1 - Xd2) * idd) / Td02; dx["Edpp"] = (x["Edp"] - x["Edpp"] + (Xq1 - Xq2) * iq) / Tq02
         VFE = x["VE"] * (1 + SE(x["VE"])) + .38 * IFD; VFb = KF / TF * (VFE - x["XF"]); dx["XF"] = (VFE - x["XF"]) / TF; uw = x["w"] - 1; yw = uw - x["PW"]; dx["PW"] = yw / np.maximum(Tw, .1)
-        y1 = x["P1"] + T1 / T2 * (yw - x["P1"]); dx["P1"] = (yw - x["P1"]) / T2; y2 = x["P2"] + T3 / T4 * (y1 - x["P2"]); dx["P2"] = (y1 - x["P2"]) / T4; pss = np.clip(K * y2, -.1, .1)
+        y1 = x["P1"] + T1 / T2 * (yw - x["P1"]); dx["P1"] = (yw - x["P1"]) / T2; y2 = x["P2"] + T3 / T4 * (y1 - x["P2"]); dx["P2"] = (y1 - x["P2"]) / T4; pss = np.clip(K * y2, PLO, .1)
         dv = np.clip(DVR0 + x["DV"], -.15, .15) - DVR0; er = VREF + dv + pss + Ku * np.clip(Uq - Qe, 0, 10) - u0 - np.abs(V[ub] + 1j * XC * Im) - VFb
         y = np.where(TB > 0, x["LL"] + TC / TBm * (er - x["LL"]), er); dx["LL"] = np.where(TB > 0, (er - x["LL"]) / TBm, 0); dx["VA"] = (KA * y - x["VA"]) / TA; dx["VA"] = np.where((x["VA"] > 14.5) & (dx["VA"] > 0) | (x["VA"] < -14.5) & (dx["VA"] < 0), 0, dx["VA"])
         dx["VE"] = (np.clip(x["VA"], -5.43, 6.03) - VFE) / .8; dx["DV"] = Kiq(r) * (a("QERR") - (Qe - Q0) - Kd * (av - V00)); dx["DPG"] = (np.clip(Kg * (1 - x["w"]), -.3, GL) - x["DPG"]) / Tg
@@ -258,6 +261,8 @@ def simulate(D, var, r1=81.4, dt=0.002):
         s_ = 0
         for (i, j, y, ysh) in tie: f = ix["FRW"] if ("split" in var and (i == ix["FRW"] or j == ix["FRW"])) else ix["FR"]; o = j if i == f else i; s_ += (V[f] * np.conj((V[o] - V[f]) * y)).real
         return s_ * SB
+    kma = [q_ for q_ in range(len(BR[0])) if {int(BR[0][q_]), int(BR[1][q_])} == {ix["MA-B"], ix["WAN"]}][0]
+    def shore(V): w_, m_ = ix["WAN"], ix["MA-B"]; s_ = V[w_] * np.conj((V[w_] - V[m_]) / (BR[2][kma] + 1j * BR[3][kma]) + 1j * BR[4][kma] * V[w_]) * SB; return [float(s_.real), float(s_.imag)]      # Spain to Morocco at the Spanish shore, cable charging included
     stp = np.zeros(len(U), bool); nlw = np.where((cty <= 1) & (ld.real > .01), ld.real, 0); nlw = nlw / nlw.sum() * var.get("nl", 0.0) / SB; nlo = 0.0; nq = np.where(np.abs(ld.real) > .01, ql / np.where(np.abs(ld.real) > .01, ld.real, 1), 0) * var.get("nlq", 0.0); nla, nlb = var.get("nla", 77.5), var.get("nlb", 79.0)
     for k in range(nst):
         r = D["r0"] + k * dt; nlo = nlw * min(max((r - nla) / (nlb - nla), 0), 1) * (1 + 1j * nq); V, *m1 = net_solve(x, V); fi = float((x["w"][mi] * Hm).sum() / Hm.sum() * 50)
@@ -288,6 +293,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         for q_ in np.flatnonzero(new):
             log.append((round(r, 3), FREL[q_][0], FREL[q_][2]))
             for i in pmp.get(FREL[q_][0], []): on[i] = False; ch = True
+        if var.get("cab") and not ma and "ma1" not in var and D["tma"] - var["cab"] <= r < D["tma"] and k % 5 == 0: BR[4][kma] = bma0 * (1 - (r - D["tma"] + var["cab"]) / var["cab"]); ch = True      # fault of patch_macable.py: the charging leaves with the relay timer
         if "ma1" in var:                                          # two circuits, [FR] p.180-181: Moroccan end opens (16a, 16b), the Spanish end follows by transfer trip (161 / 91 ms) and takes the cable with it
             fm_ = 50 + x["WF"][ix["MA"]]
             for q_, (h_, dl_) in enumerate(((var["ma1"], .161), (var["ma2"], .091))):
@@ -308,7 +314,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         for i in np.flatnonzero(np.abs(share - shp) > .01): log.append((round(r, 3), R[i]["name"], round(float(share[i]), 2)))
         shp = share.copy()
         if k % 5 == 0:
-            av = np.abs(V) * 400; out.append([r, exch(V), fi] + [av[ix[b]] for b in ("WAN", "MAD", "CAT", "N", "FR", "SE", "SCE", "BAD", "CAC")] + [float((pr * share * rfn * rS)[alive].sum() * SB)] + [float(x["w"][lab.index("RT_11")] * 50), float(x["w"][lab.index("BRKE3")] * 50)])
+            av = np.abs(V) * 400; out.append([r, exch(V), fi] + [av[ix[b]] for b in ("WAN", "MAD", "CAT", "N", "FR", "SE", "SCE", "BAD", "CAC")] + [float((pr * share * rfn * rS)[alive].sum() * SB)] + [float(x["w"][lab.index("RT_11")] * 50), float(x["w"][lab.index("BRKE3")] * 50)] + shore(V))
         d1 = deriv(x, V, *m1, r)
         if k % 5 == 0: vo.append(x["VDF"].copy())
         if k % 5 == 0: Su = V[ub] * np.conj(m1[0]) * on; uo.append(np.c_[Su.real, Su.imag, PM + x["DPG"]]); bk = (share <= 0) & alive | ~alive; vb = np.abs(V[rb]); ro.append((np.minimum(np.hypot(1, Kpf) * np.abs(x["ID"]), im) / np.hypot(1, Kpf) * Kpf * vb + bk * bl * ffk * vb ** 2) * rS * SB)
@@ -316,7 +322,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         if not np.isfinite(V).all(): return dict(err=f"diverged at r {r:.2f}", o=np.array(out))
     return dict(o=np.array(out), P=dict(zip(lab, P)), U=np.array(uo), RQ=np.array(ro), VD=np.array(vo), log=log)
 def sum_at(i, v, n): o = np.zeros(n, complex); np.add.at(o, i, v); return o
-COL = ["r", "PFR", "f", "WAN", "MAD", "CAT", "N", "FR", "SE", "SCE", "BAD", "CAC", "RES", "fN", "fE3"]
+COL = ["r", "PFR", "f", "WAN", "MAD", "CAT", "N", "FR", "SE", "SCE", "BAD", "CAC", "RES", "fN", "fE3", "PMA", "QMA"]
 def marks(r, p, V):
     """AC import peak, zero crossing, lowest voltages in the first slip."""
     z = np.flatnonzero((r[1:] > 78.3) & (p[:-1] < -500 * 0) & (p[1:] >= 0) & (r[1:] < 81.9)); zc = r[z[0] + 1] if len(z) else np.nan; e = zc if zc == zc else r[-1]; w = (r > 78) & (r <= e); i = np.flatnonzero(w)[np.argmin(p[w])]; s = (r > e - .4) & (r < e + .55)

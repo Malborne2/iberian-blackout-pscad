@@ -1,10 +1,10 @@
 """Second separation optimiser (RUNLOG sec 72, agent claude-paper): starts from a PSCAD run whose trips are recorded (default v80kgS5c, model error 482 MW) and moves WHEN power is lost as well as how much.
-Parameters: amp, r1, dur = net load steps (1 = as in the base run, 3,060 MW); late = losses after r 80 (1 = as in the base run); dB, dC = shift [s] of the first Badajoz / Caceres area step; d3 = shift of all area steps after r 80; ma = opening of the Morocco tie [r]; cew = path to France [ohm]. D3=ws: d3 moves only WAN and SCE.
+Parameters: amp, r1, dur = net load steps (1 = as in the base run, 3,060 MW); late = losses after r 80 (1 = as in the base run); dB, dC = shift [s] of the first Badajoz / Caceres area step; d3 = shift of all area steps after r 80; ma = opening of the Morocco tie [r]; cew = path to France [ohm]. D3=ws: d3 moves only WAN and SCE. D3A: d3 moves the area steps after this time. CEW: path of the base run. NL=-200: calibrated in RUNLOG sec 81 (400 before, with a wrong Moroccan PSS limit).
 Objective: RMS exchange error r 76.5-81.45 against Fig 4-91 (report's own simulation: 835 MW in this window) + 30 MW per kV that the WAN minimum lies below the base run's.
 usage: sep_opt2.py <generations> <out.json> ["key=val,..." fixed] [seed] | sep_opt2.py eval "key=val,..." ..."""
 import json, os, sys, time, numpy as np, curve_err as ce, swing_free as sf; from concurrent.futures import ProcessPoolExecutor
 RUN = os.environ.get("BASE", "v80kgS5c"); D3ALL = ("A1_WAN", "A2_BAD", "A3_CAC", "A4_SCE", "A5_GRA", "A6_CYL", "A7_VAL", "A7b_SE_R12", "A8_PTS", "A9_ARA"); R1, DUR = 77.84, 1.5
-K = ["amp", "r1", "dur", "late", "dB", "dC", "d3", "ma", "cew"]; X0 = np.array([1, 77.84, 1.5, 1, 0, 0, 0, float(os.environ.get("MA", "79.82")), 24]); LO = np.array([.3, 77.3, .3, .3, -.5, -.5, -1.1, 79.5, 18]); HI = np.array([1.8, 79.6, 2.5, 4, 1.3, 9, .5, 80.5, 26]); D0 = None
+C0 = float(os.environ.get("CEW", "24")); K = ["amp", "r1", "dur", "late", "dB", "dC", "d3", "ma", "cew"]; X0 = np.array([1, 77.84, 1.5, 1, 0, 0, 0, float(os.environ.get("MA", "79.82")), C0]); LO = np.array([.3, 77.3, .3, .3, -.5, -.5, -1.1, 79.5, 18]); HI = np.array([1.8, 79.6, 2.5, 4, 1.3, 9, .5, 80.5, 26]); D0 = None
 gm = np.arange(76.5, 81.45, .01); M = np.interp(gm, ce.F1["t_sim_s"][ce.ok], ce.F1["P_pmu_MW"][ce.ok]) - 1000
 def init(): global D0; D0 = sf.prep(RUN)
 def shift(g, s, a, b, d):                                         # moves the steps of the share that lie in r a..b by d seconds
@@ -15,10 +15,10 @@ def run(z, to=81.7):
         rf, sh = x["rf"], x["sh"]
         if rf[i0] < .999: rf = np.maximum(0, 1 - p["amp"] * (1 - rf[i0]) * np.clip((g - p["r1"]) / p["dur"], 0, 1) - p["late"] * np.where(np.arange(len(rf)) > i0, rf[i0] - rf, 0))
         if x["name"] in ("A2_BAD", "A3_CAC"): sh = shift(g, sh, 78.8, 80.0, p["dB" if x["name"] == "A2_BAD" else "dC"])
-        if x["name"] in (("A1_WAN", "A4_SCE") if os.environ.get("D3") == "ws" else D3ALL): sh = shift(g, sh, 80.45, 82.5, p["d3"])
+        if x["name"] in (("A1_WAN", "A4_SCE") if os.environ.get("D3") == "ws" else D3ALL): sh = shift(g, sh, float(os.environ.get("D3A", "80.45")), 82.5, p["d3"])
         R.append(dict(x, rf=rf, sh=sh))
-    D["R"] = R; D["tma"] = p["ma"]; v = {"ff": 0, "nl": 400, "ap": 1.2, "marec": 1}
-    if abs(p["cew"] - 24) > 1e-6: v["T.cew"] = p["cew"]              # path to France [ohm], base 24
+    D["R"] = R; D["tma"] = p["ma"]; v = {"ff": 0, "nl": float(os.environ.get("NL", "-200")), "ap": 1.2, "marec": 1}
+    if abs(p["cew"] - C0) > 1e-6: v["T.cew"] = p["cew"]              # path to France [ohm], base 24
     return sf.simulate(D, v, to).get("o")
 def score(z):
     try: o = run(z)

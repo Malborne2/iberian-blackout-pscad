@@ -24236,3 +24236,18 @@ Signed: claude-paper.
 - **Withdrawn:** "U2 improves the dip by 4 kV" (sec 77). Against S7 the lowest value is 1.6 kV higher, but the first dip is 2.3 kV deeper. The dip moved more than it shrank.
 - First dip: ends when Morocco opens (U2 79.822, U3 79.726, U1 80.13, U4 80.093) and is deeper the later that is. Second dip: r 80.4-80.5, at the export peak. The measured curve has only the second (440.8 @80.42).
 Signed: claude-paper.
+
+### 81. The first Carmona dip is a model fault: cable charging tied to the relay timer (2026-12-28, agent: claude-paper)
+**Question (owner):** from first principles (reactive power, relay timing), a good France swing with the smallest dip.
+- **Fault.** `patch_macable.py` (S34 sec 222) removes the charging of the Strait cables (13.8 uF, 690 Mvar at 400 kV) with W = BRKMAi, the integrator of the Moroccan under-frequency relay, not with the breaker BRKMA (Main.f of v80kgU3, lines 2469, 2482, 5857). The integrator never resets.
+  From r 79.5 the frequency at the Moroccan bus hovers at 49.60-49.62 Hz (`macable_check.py`), so the timer creeps up over 0.2-0.6 s and the south loses the charging BEFORE Morocco opens. Seen in U3: between r 79.50 and 79.55 Carmona loses 5 kV, Madrid 2 kV; no plant, unit or load switches (`first_dip.py`).
+  In the best run the frequency crosses its threshold quickly, so the effect is short there. S10 and T1-T4 (49.5 / 49.45 Hz) have no first dip for the same reason.
+- **Size, offline (key `cab`):** U3 first dip 436 as built, 442 corrected; U1 419 as built, 435 corrected (PSCAD 419.6); exchange error U1 721 -> 651, U3 700 -> 685 MW (window to r 81.45).
+- **Correction:** `patch_macable_w.py`, one parameter (W = BRKMA), dormant until the relay picks up; no cold chain needed. The creeping timer of the relay itself stays: the opening time still depends on it.
+- **Second model error found on the way:** `swing_free.py` clipped the Moroccan stabiliser at -0.1 pu; the build has -0.03 (`patch_psslim.py`). With -0.03 the flow to Morocco agrees with PSCAD (r 79.3: 527 against 541 MW). The net load offset then had to be refitted (NL 400 -> -200, on four runs).
+  Exchange error model against PSCAD (`sf_calib.py`): S7 453 -> 180, U2 440 -> 149, U3 677 -> 275, U4 539 -> 378 MW; WAN rms 7.3 -> 5.1-7.4 kV. **Offline exchange errors of sec 69-79 were made with the old limit; use them for direction only.**
+- **Check of the Moroccan flow against [FR]:** Fig 3-51 (p. 180): about 300 A peak, 200 A rms per circuit at r 79.9-80.2, some 310 MVA for two; charging current 650 A peak after the Moroccan end opened. Model at the Spanish shore: 540 MW / 320 Mvar at r 79.5, 400 MW / 150 Mvar at r 80.0 and, with the reported opening times, -312 MW
+  on the second circuit (report: Morocco supplies 314 MW at r 80.473). The flow is somewhat too high before r 80 and right at the end; a tighter stabiliser limit (0.003) does not reduce the dip and is dropped.
+- **Second dip (r 80.4-80.5, export peak):** what moves it offline: load power exponent 1.2 -> 1.5 +4 kV ([FR] Table 4-23: 1.2 summer, 1.5 winter; upper bound); Q exponent 6 -> 4 -7 kV; exciter gain 2 -> 10 -10 kV; relay times, net load, path to France, slow reactive control: 0-3 kV.
+- **Ordered:** W1 (U3 + fix), W2 (W1, WAN / SCE stage 3 at 1.90 s), W3 (U2 + fix), W4 (W2, exponent 1.5). Forecast, exchange error to r 81.45 / first dip / second dip: W1 685 / 442 / 430; W2 602 / 443 / 431; W4 629 / 442 / 435. W3 not computed; expected above U2's 428.8 in the first dip.
+Signed: claude-paper.

@@ -1,8 +1,9 @@
 r"""Morocco tie of PSCAD records: P / Q taken from Spain at the MA-B end, Moroccan 400 kV voltage, and the Moroccan unit's regulator signals (RUNLOG S34 sec 222).
-usage: python iberia_eq\pscad\ma_tie.py <run> [<run> ..]   (env PSCAD_RUNS). Line L29: R 2 ohm, X 2 pi 50 x 0.0805324 ohm (built case); + = Spain to Morocco. Unit found by its P0 argument (4033 MW) in Main.f."""
+usage: python iberia_eq\pscad\ma_tie.py <run> [<run> ..]   (env PSCAD_RUNS; AT=r1,r2,.. sets the times). Line L29: R 2 ohm, X 2 pi 50 x 0.0805324 ohm (built case); + = Spain to Morocco. Unit found by its P0 argument (4033 MW) in Main.f."""
 import os, re, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from legacy_out import load
 Z = 2 + 1j * 2 * np.pi * 50 * 0.0805324; a = np.exp(2j * np.pi / 3); T = [0, 2, 10, 20, 30, 40, 50, 54, 56.5, 58, 60, 65, 70, 75, 76.2, 77, 78, 78.5, 79, 79.5, 80, 80.2, 80.28]
+if os.environ.get("AT"): T = [float(x) for x in os.environ["AT"].split(",")]
 def unit(run):
     w = os.path.join(os.environ["PSCAD_WORK"], run[:-1], "v2.gf81_x86"); o = []
     for x in re.findall(r'Path="Main.0..(SyncUnit.\d+.):', open(os.path.join(w, "v2.map"), encoding="latin-1").read()):
