@@ -7,7 +7,9 @@ Apply to a case that already has patch_v14, patch_embof and patch_embbrk (v80kg)
        570 MW unit, Sbase 1611.1 (G4 N thermal)                   -> BRKG4
        600 MW unit, Sbase 1666.7 (G8 PT conventional)             -> BRKG8
      SyncUnit (all instances; control only): UB1 = Wspd < Wbk ; UB2 = on-delay(UB1, Tbk) (definite time, resets) ;
-     latch UBL ; output port UFB = UBL ; TTRG += 1e6 x UBL (so the turbine power goes with it, Pmec += Ptrip).
+     latch UBL ; TTRG += 1e6 x UBL (so the turbine power goes with it, Pmec += Ptrip).
+     The existing output OFB carries UBL where Wbk > 0 and the over-frequency latch OFL where Wbk = 0 (BRKE3): no new port,
+     so CALL SyncUnitDyn keeps the v80 argument layout (Wbk, Tbk appended at the end).
      Module parameters Wbk (rad/s, 0 = off) and Tbk (s) are literal arguments of the compiled call: live after a snapshot.
      Each breaker: a master:breaker3 in the unit's terminal wire (+1 three-phase bus = 3 nodes).
      The governor of G4 / G8 (Kgov, limit 0.054 pu) stays on the disconnected machine.
@@ -42,7 +44,6 @@ if [u for u in sus if 108 <= xy(u)[0] <= 150 and 80 <= xy(u)[1] <= 100]: sys.exi
 lT, gT, imT, cmT, intT = T("master:datalabel"), T("master:gain"), T("master:import"), T("master:compare", X="Ttrip"), T("master:integral")
 add = [u for u in sus if u.get("defn") == "master:sumjct" and val(u, "D") == "1" and val(u, "F") == "1"][0]
 dlT = [u for u in D["RES_Plant"].find("schematic") if u.get("defn") == "master:delay"][0]
-exT = [u for d in D.values() if d.find("schematic") is not None for u in d.find("schematic").findall("User") if u.get("defn") == "master:export"][0]
 L = lambda x, y, n: new(lT, sch, x, y, Name=n)
 x0, y = 112, 82
 new(cmT, sch, x0 + 6, y, X="Wbk", OL="1", OH="0"); L(x0 + 4, y, "Wspd"); L(x0 + 8, y, "UB1")
@@ -53,10 +54,13 @@ new(gT, sch, x0 + 30, y, G="1e6"); L(x0 + 28, y, "UBL"); L(x0 + 32, y, "UBX")
 pv(tt[0])["Name"].set("value", "TTRG1")
 new(add, sch, x0 + 6, y + 6); L(x0 + 4, y + 6, "TTRG1"); L(x0 + 6, y + 8, "UBX"); L(x0 + 8, y + 6, "TTRG")
 new(imT, sch, x0, y + 10, Name="Wbk"); new(imT, sch, x0, y + 12, Name="Tbk")
-L(x0 + 4, y + 14, "UBL"); new(exT, sch, x0 + 2, y + 14, Name="UFB")          # export input port N at x + 2
-ofb = [p for p in su.find("graphics").iter("Port") if any(q.get("name") == "name" and q.get("value") == "OFB" for q in p.iter("param"))][0]
-p = copy.deepcopy(ofb); p.set("id", "1730100001"); p.set("x", "0"); p.set("y", str(3 * G)); pv(p)["name"].set("value", "UFB"); su.find("graphics").append(p)
-for svg in su.iter("svg"): svg.append(ET.fromstring(f'<port model="Transfer" name="UFB" x="0" y="{3 * G}" dim="1" mode="Output" type="Real">true</port>'))
+# the existing output OFB (patch_embbrk: the OF latch) = UBL where Wbk > 0, else OFL as before; no new port, so the call layout stays as in v80
+ofin = [u for u in sus if u.get("defn") == "master:datalabel" and val(u, "Name") == "OFL" and xy(u) == (152, 62)]
+assert len(ofin) == 1, "patch_embbrk's OFB export input (label OFL at (152, 62)) not found"
+pv(ofin[0])["Name"].set("value", "OFBS")
+new(cmT, sch, x0 + 6, y + 16, X="0.5", OL="1", OH="0"); L(x0 + 4, y + 16, "Wbk"); L(x0 + 8, y + 16, "NOUF")
+new(gT, sch, x0 + 12, y + 16, G="NOUF"); L(x0 + 10, y + 16, "OFL"); L(x0 + 14, y + 16, "OFP")
+new(add, sch, x0 + 20, y + 16); L(x0 + 18, y + 16, "OFP"); L(x0 + 20, y + 18, "UBL"); L(x0 + 22, y + 16, "OFBS")
 cat = su.find("form").find("category"); tmpl = [q for q in cat.iter("parameter") if q.get("name") == "Ttrip"][0]
 NEW = {"Wbk": ("0", "UF breaker rotor speed threshold (0 = off)", "rad/s"), "Tbk": ("0.3", "UF breaker delay (definite time)", "s")}
 for n, (v, d_, u_) in NEW.items():
@@ -64,17 +68,11 @@ for n, (v, d_, u_) in NEW.items():
 # ---- instances: new parameters everywhere, the new port must be free
 pts = {}
 for u in mus: pts.setdefault(xy(u), []).append(u.get("defn"))
-wires = [verts(w) for w in mn.findall("Wire")]
-def onwire(x, y):
-    return any(min(p[0], q[0]) <= x <= max(p[0], q[0]) and min(p[1], q[1]) <= y <= max(p[1], q[1]) and (p[0] == q[0] or p[1] == q[1])
-               for P in wires for p, q in zip(P, P[1:]))
 units = [u for u in root.iter("User") if (u.get("defn") or "").endswith(":SyncUnit")]
 for u in units:
     pl = u.find("paramlist") if u.find("paramlist") is not None else u.find("parameters")
     for n, (v, _, _) in NEW.items():
         if n not in pv(u): ET.SubElement(pl, "param", name=n, value=v)
-    x, y_ = xy(u)
-    if (x, y_ + 3) in pts or onwire(x, y_ + 3): sys.exit(f"port UFB of the unit at {x, y_} would touch {pts.get((x, y_ + 3), 'a wire')}")
 # ---- breakers
 brT = [u for u in mus if u.get("defn") == "master:breaker3" and val(u, "NAME") == "BRKM1"][0]
 lM = [u for u in mus if u.get("defn") == "master:datalabel"][0]
@@ -92,7 +90,7 @@ for name, sb, p0 in UNITS:
     for w_, n in ((w[0], 1), (w2, 2)):
         list(w_.iter("vertex"))[1].set("y", str(n * G))
         if w_.get("h"): w_.set("h", str(n * G + 10))
-    new(lM, mn, X - 3, yu + 3, Name=name)                             # on the unit's port UFB (0, +3); (0, -3) is OFB
+    new(lM, mn, X - 3, yu - 3, Name=name)                             # on the unit's port OFB (0, -3)
     q = pv(u); q["Wbk"].set("value", f"{w_hz:.4f}"); q["Tbk"].set("value", f"{a.delay:g}")
     ptr = f"{-float(p0) / float(sb):.4f}"; old = q["Ptrip"].get("value")
     assert float(q["Ttrip"].get("value")) >= 1e5 and (float(old) == 0 or abs(float(old) - float(ptr)) < 1e-3), f"{name}: Ttrip / Ptrip already used ({old})"
@@ -113,7 +111,7 @@ for e in (m6, brk6[0], *lab6, *pld, *w6): mn.remove(e)
 cp = [u for u in mn.findall("User") if u.get("defn") == "master:compare" and xy(u) == (19, 434) and val(u, "X") == "49.6"]
 assert len(cp) == 1, "M5 frequency compare (19, 434) X 49.6 not found"
 pv(cp[0])["X"].set("value", f"{a.pump_hz:g}")
-print(f"v97: UF breaker {a.hz:g} Hz ({w_hz:.4f} rad/s) {a.delay:g} s on {', '.join(done)}; port UFB on {len(units)} SyncUnit instances; "
+print(f"v97: UF breaker {a.hz:g} Hz ({w_hz:.4f} rad/s) {a.delay:g} s on {', '.join(done)}; OFB = under-frequency latch on these three (OF latch elsewhere), no new port; "
       f"pumps M5+M6 = one unit 908 MW (Sbase {S:.1f}, Q0 {Q:.1f}) at {a.pump_hz:g} Hz, M6 unit, breaker and node removed")
 if a.dry: print("dry: not written"); raise SystemExit(0)
 open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print("written", a.pscx)

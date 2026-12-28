@@ -25019,3 +25019,12 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §269. AQ1, AQ2 queued; v97r26 held with v97 stage B (2026-12-28, agent: claude-main)
 - Paper order (its sec 132), screening: AQ1 = AN2 with A8_PTS Tt3 3.3 -> 5.8 s; AQ2 = AQ1 with late losses r 80.02-80.65 x1.5, x1.0 after r 80.7. Diffs: AQ1 vs AN2 1 component (Tt3); AQ2 vs AQ1 10 late-loss gains. `queue_jobs_s36aq.txt`.
 - v97r26 (= v97 with 26 ohm) not started: it contains patch_v97, whose change (the UFB port, sec 268) is still undecided.
+
+### §270. v97 corrected (no new port), stage A restarted; v97r26 stage A started (2026-12-28, agent: claude-main)
+- Paper answer "fix" to sec 268. patch_v97: no UFB port; the existing OFB output carries the under-frequency latch where Wbk > 0 and the over-frequency latch where Wbk = 0 (BRKE3). The 1,520 MW block keeps its over-frequency turbine trip.
+- Check build `v97chk3`: 198 nodes, no errors; CALL SyncUnitDyn = the 50 v80 arguments in order (only Ptrip differs on BRKG4 / BRKG8) + Wbk, Tbk at the end. Diff vs v80kg: 65 components (three breakers and labels, joined pump, compare 49.55, Wbk/Tbk, the SyncUnit latch parts).
+- A97 (old build) stopped by PID (build_rt, run_v2, v2.exe, its PSCAD); record kept as `v2_runs/v97a_portver_stopped`. Restarted as A97r (`queue_jobs_s36v97r.txt`).
+- v97r26 = v97 with `--linex ... L_CEW=1.625` (26 ohm), `--verify EFMX=6.03,X.L_CEW=26` PASS; A97r26 queued (`queue_jobs_s36v97r26.txt`).
+- `export_params.py`: pump key -908 added; v80 keys kept.
+- v97 unit labels (v80 -> v97, Sbase): RT_4=BRKG4(1611.1), RT_10=BRKE1NW(1688.9), RT_11=RT_8, RT_17=RT_14, RT_8=BRKG8(1666.7), RT_18=RT_15, RT_5=RT_4, RT_12=RT_9, RT_2=RT_2, RT_3=RT_3, BRKE3=BRKE3, RT_1=RT_1, RT_7=RT_6, RT_16=RT_13, RT_14=RT_11, RT_13=RT_10, RT_15=RT_12, RT_6=RT_5, RT_9=RT_7. Pumps in call order: M3, M4, M5+M6, M7, M1, M2.
+- Disk: floor 20 GB (paper: the 30 GB value was our own campaign working value; AGENTS.md says 15).

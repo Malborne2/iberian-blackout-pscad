@@ -63,7 +63,8 @@ SYNC = {"660": ("G1 Almaraz II", "CAC"), "1045": ("G2 Cat nuclear A", "CAT"), "1
         "1520": ("E embedded unit", "missing"), "760": ("E embedded unit", "missing"), "1035": ("E embedded unit", "missing"),
         "621": ("E embedded unit", "missing"), "414": ("E embedded unit", "missing"), "535": ("E embedded unit", "missing")}
 PUMPS = {"-1049": ("M1 Duero pumps", "PS-CYL"), "-1017": ("M2 Ebro pumps", "PS-ARA"), "-381": ("M3 PT pump", "PS-PT"), "-450": ("M4 PT pump", "PS-PT"),
-         "-438": ("M5 PT pump", "PS-PT"), "-470": ("M6 PT pump", "PS-PT"), "-359": ("M7 PT pump", "PS-PT")}
+         "-438": ("M5 PT pump", "PS-PT"), "-470": ("M6 PT pump", "PS-PT"), "-359": ("M7 PT pump", "PS-PT"),
+         "-908": ("M5+M6 PT pumps (v97)", "PS-PT")}
 f = lambda s: f"{float(s):g}"
 SRC_RES_NAMED = ("SOURCES 21; [FR] Table 3-3 p.144-145 (V at trip)", "fit")
 # signal-label prefix -> (group, description, unit of X, source, tag)
