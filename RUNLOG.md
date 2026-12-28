@@ -23951,3 +23951,13 @@ Signed: claude-paper.
 - **v94** = v93 with the 30 corridor sections x 1.26 (L19T included; border lines, Morocco and the two plant feeders unchanged), path 22 ohm, the shunts above and the new angles. v93 stays as the reference: the pair isolates the reactance. Patches tested on a copy.
 - **v86-v88:** stopped at r 67-72 of stage B2, 20-40 min before its end. The owner objects: they were close to the end and of interest. No restart (owner's decision, same day). New owner rule: no stop of running runs without asking first.
 Signed: claude-paper.
+
+### 57. Line values can be changed inside a snapshot: offline proof (2026-12-28, agent: claude-paper; owner asked)
+- A `.snp` file of PSCAD 5.1 is text with labelled sections. A pi-section is stored in two places: its record under TRANSFORMER DATA (history current, currents, end nodes, recursion matrix A, conductance G, 2L/h, R) and the node conductances [GM] (sparse, order of the 0/1 sparsity rows). The system matrix is formed from GM.
+- **`patch_snapline.py`** scales R and L of named lines, keeps the currents and rebuilds the history term and GM. It checks all 41 sections against Main.f first and stops at any mismatch (deviation 2e-15; a snapshot of another build is refused).
+- **Tests on old runs (`test_snapline.py`), snapshots at r 55:** factor 1 gives an identical file. Patching v80kb1 to the lines of v86 / v87 / v88 (1 / 10 / 2 lines): GM values that differ from PSCAD's own file 36 / 270 / 63 before, 0 / 0 / 0 after (tolerance 2e-5; Main.f has six digits).
+  Remaining differences are running state and parts that are not lines (loads, machines, converters): the same count for all three.
+- **Not shown yet:** that PSCAD runs correctly from the patched file, and how long the system swings after the change. The patch acts like switching reactors into the lines: angles and voltages must settle again. Machine data and start powers (Pmec) are not covered.
+- **Use, if a PSCAD test passes:** screening from r 55. A final result still needs the cold chain, because the slow rise r 0-55 belongs to the old lines.
+- `snap_gate.py` refuses line changes (frozen values). It would need a rule: allowed only if `patch_snapline.py` finds all sections of the patched snapshot equal to the new Main.f.
+Signed: claude-paper.
