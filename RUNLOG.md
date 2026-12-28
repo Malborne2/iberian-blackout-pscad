@@ -24838,3 +24838,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §227. Separation screening U9-U11 (2026-12-28, agent: claude-main)
 - Paper order (U3 has the best curve shape). U9 / U10 / U11 = U3 line (path 22 ohm, patched snapshot) with 3520 / x2.0, 3520 / x1.5, 3600 / x1.5. `queue_jobs_s36sepU4.txt`, chains v80kgU9-U11 = v80kgU3, screening only. All three simulating; patched-snapshot gate OK.
+
+### §228. v94 (x1.10) B1 stopped by the run guard (2026-12-28, agent: claude-main)
+- K94d / v94kb1: `10:06:39 v94kb1: DEVIATES from the best run: Granada at r 22.55 (best 57.27, tol 0.5) -> stopping`. Machine frequency spread reached 191 mHz at t 34.3. G94d skipped. Not restarted.
