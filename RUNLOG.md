@@ -24698,3 +24698,19 @@ Signed: claude-paper.
 - The early-loss factor is not needed for the voltage: AK2 has the lowest V fall error so far (5.7 kV) with all losses as reported. It costs 97 MW of exchange error against AI2.
 - **Ordered (screening, stage C), each with the Portuguese clock step off (ptdg=99999, sec 124):** AM3 = AK2; AM4 = AI1 (early losses x2.0); AM5 = AL3 (24 ohm, ramp 2,950 MW). Forecast: f 0.10-0.15 Hz lower than the base run, exchange within 20 MW, dips within 1 kV.
 Signed: claude-paper.
+
+### 126. AL1-AL3 scored; AN1-AN3 ordered (2026-12-28, agent: claude-paper)
+
+| Run (losses as reported) | Ramp MW | Exchange MW | Zero crossings r | Dips 2 / 3 kV | V fall kV | f Hz | RES lost r 82 MW |
+|---|---|---|---|---|---|---|---|
+| AK3 (26 ohm) | 2,830 | 807 | 80.17 / 80.72 / 81.17 | 439.1 / 442.6 | 6.7 | 0.57 | |
+| AL1 (26 ohm) | 2,530 | 826 | 80.24 / 80.79 / 81.24 | 439.8 / 442.4 | 6.3 | 0.48 | 10,176 |
+| AL2 (26 ohm) | 2,300 | 1,312 | 80.31 / 80.86 / 81.30 | 439.8 / 441.7 | 6.2 | 0.43 | 10,006 |
+| AK2 (24 ohm) | 3,180 | 781 | 80.22 / 80.77 / 81.23 | 437.9 / 444.5 | 5.7 | 0.33 | 8,952 |
+| AL3 (24 ohm) | 2,950 | 1,015 | not read | 438.9 / 439.1 | 6.6 | 0.49 | |
+| Report | | | 80.30 / 80.73 / 81.21 | 440.8 / 454.0 | | | ~7,200 |
+
+- AL1 exchange held its forecast (700-850); AL3 missed (forecast 650-800, f 0.35). The ramp shifts all crossings together: the first half-swing lasts 0.55 s in every run against 0.43 s in the report, so the ramp alone cannot fit all three. Best at 26 ohm between 2,530 and 2,830 MW.
+- AL1 / AL2 lose 1,050-1,220 MW more than AK2 by r 82. One cause: A8_PTS stage 2 (1,383 MW) trips at r 81.02 at 26 ohm and at r 83.56 in AK2. Its delay Tt2 (3.1 s) is [fit]; the base for a later trip is only the total loss, not a published setting.
+- **Ordered (screening, stage C), all with ptdg=99999 (sec 124):** AN1 = AL1 with ramp 2,680 MW; AN2 = AN1 with A8_PTS Tt2 3.1 -> 5.6 s (normal / recalibrated pair); AN3 = AK3 with ptdg off and the same Tt2. Forecast: AN1 exchange 740-820, f 0.40; AN2 / AN3 f 0.25-0.35, RES lost at r 82 about 8,700 MW, dips within 1.5 kV of AL1, third dip not cured.
+Signed: claude-paper.
