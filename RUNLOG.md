@@ -23949,5 +23949,5 @@ Signed: claude-paper.
 - **Start state (`lf_trim.py`, path 22 ohm):** start voltages kept by +2,180 Mvar of fixed shunts, the extra reactive loss of the lines [fit]; export 390 MW needs +377 MW at the CYL hydro unit (loading 0.24 -> 0.55) [inf]; line losses 914 -> 1,156 MW. Angles in `catsplit_lf_v94.json`.
 - **Risk (`rise_es.py`):** the slow rise before the cascade gets 1.3-1.5 times larger (WAN +0.7..+4.4 kV against +0.5..+3.2). B1 shows it. No relay can trip early: Granada is forced and the others are blocked until stage C.
 - **v94** = v93 with the 30 corridor sections x 1.26 (L19T included; border lines, Morocco and the two plant feeders unchanged), path 22 ohm, the shunts above and the new angles. v93 stays as the reference: the pair isolates the reactance. Patches tested on a copy.
-- **v86-v88:** stopped at r 67-72 of stage B2, 20-40 min before its end. The owner objects: their results are of interest. They restart from the r 55 snapshots.
+- **v86-v88:** stopped at r 67-72 of stage B2, 20-40 min before its end. The owner objects: they were close to the end and of interest. No restart (owner's decision, same day). New owner rule: no stop of running runs without asking first.
 Signed: claude-paper.
