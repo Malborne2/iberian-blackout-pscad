@@ -24857,3 +24857,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §232. W5-W7 (2026-12-28, agent: claude-main)
 - Paper order (U9 best flow so far, 578 MW). With the cable fix: W5 = U9 with 3660 MW, r 77.94-79.44, Tt3 1.95; W6 = U9 + fix; W7 = U2 with 3180 MW, r 77.94-79.44. `stagec_w.txt`, `queue_jobs_s36w2.txt`, screening only; all three simulating, built Main.f uses BRKMA.
+
+### §233. X1-X2 (2026-12-28, agent: claude-main)
+- Paper order (cable fix removes the first dip in W1-W4). X1 = W1, X2 = W3, each with Morocco at 49.5 Hz only. `stagec_w.txt`, `queue_jobs_s36x.txt`, screening only.
