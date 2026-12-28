@@ -24863,3 +24863,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §234. Y1-Y3 (2026-12-28, agent: claude-main)
 - Paper order (with the cable fix the swing is slightly early, loss too high). Y1 / Y2 = W5 with late losses x1.5 / x1.0; Y3 = W7 with x1.0. `stagec_w.txt`, `queue_jobs_s36y.txt`, screening only. v93 stage C: ask the paper for the settings when the r 76 snapshot is ready.
+
+### §235. v93sp set-point snapshot test did not run (2026-12-28, agent: claude-main)
+- SP93 / v93spb: build verify, ref_check, bench and snap_gate passed ("patched snapshot OK ... 83 frozen values covered: SCREENING ONLY"), then "RUN FAILED: snapshot time unknown (no run.log with SnapTime next to the .snp)" for `claude-paper/snap/v80kb1_to_v93.snp`. Job file moved to queue.d/stopped, so no retries. Not changed: the run tool and the paper's folder. Sent to the paper.
