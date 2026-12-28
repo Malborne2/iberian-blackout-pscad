@@ -24987,3 +24987,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §263. AM3-AM5: Portuguese clock step off (2026-12-28, agent: claude-main)
 - Paper order (its sec 125), screening, t 100: AM3 / AM4 / AM5 = AK2 / AI1 / AL3 with `ptdg=99999`.
 - Diffs (build-only), 1 component each: `compare : X 93.000 -> 100011.000`. Chain entries = the bases' (compare.X declared). `queue_jobs_s36am3.txt`.
+
+### §264. AN1-AN3 (2026-12-28, agent: claude-main)
+- Paper order (its sec 126), screening, t 100, all with ptdg=99999. AN1 = AL1 with --mw=2680; AN2 = AN1 with A8_PTS Tt2 5.6 s; AN3 = AK3 with Tt2 5.6 s.
+- Tt2 is set in the spec's `t2z` list (PT_S:5.6): a first try with `res=` was overridden by the later `t2z` entry and the diff showed no Tt2 change (held, not run). Note also that `build_check.py` leaves an existing check folder unchanged, so the rebuild went to new folders (v80an2chkB, v80an3chkB).
+- Diffs: AN1 vs AL1: compare X 93.000 -> 100011.000 and 16 net-load gains; AN2 vs AL1: the same plus RES_Plant Tt2 3.1 -> 5.6; AN3 vs AK3: the compare and Tt2. Compiled Tt2 argument 5.6 in Main.f (a constant in the call, so it acts after the snapshot). Chain entries = the bases' (all three keys declared). `queue_jobs_s36an.txt`.
