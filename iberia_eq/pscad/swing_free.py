@@ -178,7 +178,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
     Vt = V[ub]; It = np.conj((P + 1j * Q) / Vt); d = np.angle(Vt + (Ra + 1j * Xq) * It); rot = np.exp(-1j * (d - np.pi / 2)); vd, vq = (Vt * rot).real, (Vt * rot).imag; idd, iq = (It * rot).real, (It * rot).imag
     x = dict(d=d, w=a("w"), Edpp=vd + Ra * idd - Xq2 * iq, Eqpp=vq + Ra * iq + Xd2 * idd, Edp=(Xq - Xq1) * iq); x["Eqp"] = x["Eqpp"] + (Xd1 - Xd2) * idd; Ef = np.maximum(x["Eqp"] + (Xd - Xd1) * idd, .05); VE = Ef.copy()
     for _ in range(50): VE = Ef / np.maximum(FEX(.2 * Ef / VE), .1)
-    VFE = VE * (1 + SE(VE)) + .38 * Ef; VREF = np.abs(Vt + 1j * XC * It) + VFE / KA; Q0, V00 = Q.copy(), np.abs(Vt); wl = x["w"] - 1; z0 = np.zeros(len(U))
+    VFE = VE * (1 + SE(VE)) + .38 * Ef; VREF = np.abs(Vt + 1j * XC * It) + VFE / KA + np.array([z.get('dVref', 0.0) for z in U]); Q0, V00 = Q.copy(), np.abs(Vt); wl = x["w"] - 1; z0 = np.zeros(len(U))
     x.update(VA=VFE.copy(), VE=VE, XF=VFE.copy(), LL=VFE / KA, PW=wl.copy(), P1=z0.copy(), P2=z0.copy(), DV=z0.copy(), DPG=a("DPG"), VF=np.abs(V), ID=pr / np.abs(V[rb]), VDF=np.abs(V[rb]), TH=np.angle(V) - (D["f"][0] - 50) * 2 * np.pi * .02, WF=np.full(n, (D["f"][0] - 50)))
     PM = a("Tm") - a("DPG") + dP; Kg, Tg, GL = a("Kgov"), np.maximum(a("Tgov"), .01), a("GovLim"); Kiq = lambda r: var.get("kiq", 1.0) * a("Kiq") * (1 + a("Krt1") * np.clip(a("IRmp") * (r + 12 - a("Trt")), 0, 1))
     Uq, Ku = a("Uelq"), a("Kuel"); u0 = Ku * np.clip(Uq - Q0, 0, 10); DVR0 = a("DVR"); on = np.ones(len(U), bool); Wof = a("Wof") / WB; tov = np.zeros(len(U)); ymac = kb / (Ra + 1j * Xd2)

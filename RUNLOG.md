@@ -24117,3 +24117,12 @@ Signed: claude-paper.
 - **Runs from v80kgb, no patched snapshot, all = CfA12 with other net load steps:** S1 3,060 MW 77.84-79.34; S2 3,080 MW 78.14-79.36; S3 2,800 MW 77.84-79.34; S4 3,300 MW 77.84-79.34; S5 = S1 with unlate 1.5. Forecast: S1, S2 about 610 MW up to r 81.45; Carmona no deeper than CfA12 (425 kV).
 - **Open:** the net load increase is a fit; 3,060 MW needs support from the report (rooftop PV, small plants) before it can go into the final model.
 Signed: claude-paper.
+
+### 69. New operating point inside an existing snapshot (2026-12-28, agent: claude-paper; owner: "either do it from 76 or 55 if it's more reliable, work on this idea and test it well")
+- **Aim:** new design -> cold settle (stage A, 1 h) -> its operating point copied into the r 55 snapshot of an older design -> 21 s to settle -> stage C. About 3 h instead of 7-8 h. Screening only; stability from the start still needs a full run (v94 showed why).
+- **Correction to earlier statements ("start powers cannot be patched"):** they can. Each machine holds its operating point in sample-and-hold blocks: mechanical power, exciter reference, reactive reference, stabiliser voltage. `Pmec` itself is live.
+- **Tool `snap_setpoint.py`:** finds the slots from PSCAD's Fortran (call order and storage offsets; total 8,654 of 8,654). v80kb1 (r 55) with donors v80a and v95a: all 90 held values equal their value at release (< 1e-9); 21 renewable orders (42 stored values) moved; the 105 values derived from them all carry one common factor 0.963579 and are recalculated by PSCAD. 90 lines change. Repeat gives the same sha256 (a5ec0809ffb0f7a0...).
+- **Found on the way:** in v80, unit RT_11 (760 MW) holds +0.90 pu reactive power (about 740 Mvar above v93), because its reference was captured off its settled point. It keeps bus N 9-10 kV high. v93 has 0.03 pu. Power alone without the references leaves the voltages 8-13 kV wrong.
+- **Offline (`power_step_test.py`, swing model):** change at r 54.2: stable, settled in 8-10 s, N 424 -> 413 kV. Change at r 0.5: swing grows after 14 s. So r 55, not the start. Not tested: r 76 (no time to settle before the cascade).
+- **PSCAD test ordered:** v93 stage B2 (r 55-76) from `v80kb1_to_v93.snp`; truth = v93's own B2 from v95kb1. **Pass limits, set now:** mean over r 72-76: export within 50 MW, 400 kV voltages within 1.0 kV, frequency within 5 mHz; then stage C from both: trips within 50 ms, import peak within 100 MW, Carmona minimum within 2 kV.
+Signed: claude-paper.
