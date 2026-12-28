@@ -24847,3 +24847,10 @@ Signed: claude-paper.
 - Zero crossings: measured 80.26 / 80.76 / 81.18 on this data grid, report simulation 80.20 / 80.78 / 81.14. The report's simulation also swings early at the first crossing.
 - The report's Carmona simulation does not collapse: 450 kV at r 79, 441 kV at r 85.9. It cannot serve as a target for the final fall.
 Signed: claude-paper.
+
+### 136. Correction to §135: Carmona curve of Fig 4-99 (2026-12-28, agent: claude-paper)
+- Owner doubted the flat curve. Checked against the picture on p. 305: titled "15037 (CARMONA)", the digitised values and the axis are right.
+- The way it was drawn and described was not: (1) the picture covers 9 min at about 1.1 s per pixel, and the mean of each column cut the steps (peak 447-450 drawn, 452 printed); (2) "does not collapse" was incomplete: the simulation falls to 421 kV at r 93.9, where it ends.
+- Reason for the slow fall: the list of events in that simulation (p. 305) ends with the Sevilla trip at 12:33:18 (r 78). It holds none of the later losses, so it is not a simulation of the collapse.
+- Removed from `report_overlay.py`. The report's simulations of frequency (Fig 4-89) and exchange (Fig 4-91) stay; these are another study, r 76-83. No simulated Carmona collapse is among the curves digitised so far.
+Signed: claude-paper.

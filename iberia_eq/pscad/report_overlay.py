@@ -135,12 +135,8 @@ _t, _v = CRF.fig499(); _m = _t >= 70
 x.plot(_t[_m], _v[_m], ".", color="#8e44ad", ms=4, alpha=0.6, label="Report: Fig 4-99 Carmona PMU (raster ~1.1 s/px, level check)")
 x.plot(r[s & (r >= 70)], Vmax[s & (r >= 70)], color="#5d6d7e", lw=0.9, ls=":", label="Model: 400 kV maximum over all buses")
 x.plot([77.0, 78.0], [442.5, 451.4], "*", color="#5d6d7e", ms=12, label="Final Report p.123: network-wide 400 kV maximum (any bus, not Carmona) - compare with the dotted model maximum")
-if not a.nosim:                                                   # owner 2026-12-28 (sec 135): the report's own simulation in the same panels
-    _q = {}
-    for _d in csv.DictReader(open(os.path.join(HERE, "..", "..", "data", "targets_fig4-99_113.csv"), encoding="utf-8")):
-        if _d["fig"] == "4-99" and _d["curve"] == "report model" and 70 <= float(_d["t_sim_s"]) <= a.xlim[1] + 1.5: _q.setdefault(float(_d["t_sim_s"]), []).append(float(_d["value"]))
-    x.plot(sorted(_q), [np.mean(_q[k]) for k in sorted(_q)], color=CS, lw=1.6, ls="--", marker="o", ms=3, label="Report's simulation, Carmona (Fig 4-99, quasi-static model; one point per ~1.1 s)")
-x.set_ylim(400, 500 if a.nosim else 515)
+# Fig 4-99 simulation (Carmona) not drawn: 1 px = 1.1 s, and its event list ends at 12:33:18 (RUNLOG sec 136)
+x.set_ylim(400, 500)
 x = ax[2]
 x.plot(F110["t_sim_s"], F110["f_iberia_Hz"], color=CR, lw=2.2, label="Report: Iberian frequency (Fig 1-10)")
 if a.full: x.plot(F110["t_sim_s"], F110["f_CE_Hz"], color="#7f8c8d", lw=1.6, label="Report: CE frequency (Fig 1-10)")
