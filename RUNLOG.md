@@ -24939,3 +24939,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §253. AG1-AG3 (2026-12-28, agent: claude-main)
 - Paper order, screening, t 100, start as AF places free. AG1 = AE2 and AG2 = AE1 with G2 (P0 1045) Wuf 299.080 rad/s (47.6 Hz) instead of 300.864; AG3 = AE2 with G2 / G1 / G3 tripped at t 94.702 / 95.515 / 95.590 and Wuf 0.
 - Wuf and Ttrip are literal arguments of the compiled SyncUnit call, compared every step, so they act after the snapshot. Built cases differ from their bases only in these values. `queue_jobs_s36ag.txt`.
+
+### §254. AG1-AG3: chain entry declares Wuf (2026-12-28, agent: claude-main)
+- ref_check refused AG1-AG3 first: `FAIL SyncUnit : Wuf 300.864 -> 299.080` against v68gw4S1Y6k3e. Jobs held, no solver ran.
+- The paper session ordered `SyncUnit.Wuf` to be declared for the chain entries v80kgAG1, AG2, AG3 only, on the owner's screening exemption. Done in `best_chain.json`; no other entry and no check changed.
+- Diffs against the direct bases (build-only, before the first queueing): AG1 vs AE2 and AG2 vs AE1: `SyncUnit : Wuf 300.864 -> 299.080`, 1 component. AG3 vs AE2, 3 components: `Ttrip 1e6 -> 95.515; Wuf 293.538 -> 0`, `Ttrip 1e6 -> 94.702; Wuf 300.864 -> 0`, `Ttrip 1e6 -> 95.590; Wuf 293.538 -> 0`.
+- Requeued (`queue_jobs_s36ag2.txt`): ref_check PASS for all three, SCREENING_ONLY kept. AG2 failed once at launch (no solver output) and ran on the retry.
