@@ -15,7 +15,7 @@ def run(tool, name):
 def score(name):
     f = run("fall_err", name).split(); c = run("curve_err", name); d = run("dip_measure", name); t = run("third_dip", name); s = run("fall_slope", name)
     ex = float(c.split()[1]); ferr = float(f[4])
-    d2 = float(re.search(r"lowest\s+([\d.]+) kV", d)[1]); d3 = float(re.search(r"lowest\s+([\d.]+) kV", t)[1])
+    d2 = float(re.search(r"lowest\s+([\d.]+)", d)[1]); d3 = float(re.search(r"lowest\s+([\d.]+)", t)[1])
     v = [float(x) for x in re.search(r"at\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+\|", s).groups()]
     J = ex / 700 + ferr / 0.15 + max(0, 440.8 - d2) / 3 + max(0, 454.0 - d3) / 3
     return {"run": name, "exch": ex, "d2": d2, "d3": d3, "Vfall": float(f[2]), "t450_430": v[1] - v[0], "f": ferr, "J": J, "end": float(f[1])}
