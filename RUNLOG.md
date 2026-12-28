@@ -24884,3 +24884,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order (checked the raw records; "the owner has asked before that false alarms of this kind are fixed"). run_guard.py: only for T_R1_Granada already set at the first sample of a run with --from, take the trip time from the record in the --from snapshot's folder; same 57.27 +- 0.5 s; no record or no trip there: judged as before. Nothing else changed.
 - --test (tag=work=from.snp): v95kgb with v95kgm ok (Granada r 57.22); earlier record with Granada at r 55.20: stops; second flag set (T_R9_Cadiz): stops; no earlier record and no --from: stops; v93spb judged as before. Records under claude-main\snpin\guardtest.
 - Both copies md5 78dade24; guard restarted 12:16:30 (PID 33208 stopped). G95r: v95kgb again from v95kgm.snp, unchanged; simulating since 12:17, guard "ok to r 66.4 (Granada r 57.22)".
+
+### §241. AA1-AA3, second dip tests from Z2 (2026-12-28, agent: claude-main)
+- AA1 = Z2 with L_CCS x0.5 (patched snapshot claude-paper/snap/p22ccs, sha256 f50c3f12ffbe4584; report v80kgb_p22ccs.report.json made by check_snapline.py: CHECK OK against build-only v80l22ccsc, L_CEW x0.9167, L_CCS x0.5). The first build at 0.9166666667 was refused (36 rows): the paper's file used 0.9167. AA2 = Z2 with load exponent 1.5. AA3 = both.
+- snap_gate OK in all three (8 / 4 / 8 frozen values), built L_CCS and L_CEW as intended; screening only. `stagec_w.txt`, `queue_jobs_s36aa.txt`.
