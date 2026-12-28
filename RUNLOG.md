@@ -24888,3 +24888,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §241. AA1-AA3, second dip tests from Z2 (2026-12-28, agent: claude-main)
 - AA1 = Z2 with L_CCS x0.5 (patched snapshot claude-paper/snap/p22ccs, sha256 f50c3f12ffbe4584; report v80kgb_p22ccs.report.json made by check_snapline.py: CHECK OK against build-only v80l22ccsc, L_CEW x0.9167, L_CCS x0.5). The first build at 0.9166666667 was refused (36 rows): the paper's file used 0.9167. AA2 = Z2 with load exponent 1.5. AA3 = both.
 - snap_gate OK in all three (8 / 4 / 8 frozen values), built L_CCS and L_CEW as intended; screening only. `stagec_w.txt`, `queue_jobs_s36aa.txt`.
+
+### §242. Z2L, AB1, AB2 to t 100 (2026-12-28, agent: claude-main)
+- Paper (owner wants the final collapse, and the places kept busy): Z2L = Z2 to t 100 (r 88); AB1 = Z3 with load exponent 1.5; AB2 = Z3 with late losses x1.0; all --dur-c 100, screening only. No end snapshot: make_stagec saves one only from t 112. v93's stage C to run to t 100 too. `stagec_w.txt`, `queue_jobs_s36ab.txt`.
