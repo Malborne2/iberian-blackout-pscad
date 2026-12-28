@@ -24654,3 +24654,8 @@ Signed: claude-paper.
 - Second dip 1.3 kV from the report, best value of all runs; third dip still 8 kV too deep.
 - **Ordered (screening, stage C, snapshot p26):** AL1 = AK3 with ramp 2,530 MW; AL2 = AK3 with ramp 2,300 MW (all late losses x1.0). Offline, 300 MW less ramp moves the first zero crossing 0.10 s later. Forecast: AL1 first zero r 80.27-80.32, exchange 700-850 MW, f 0.40; AL2 later and lower f error; dips within 1.5 kV of AJ1.
 Signed: claude-paper.
+
+### 122. AL3 ordered: 24 ohm with a smaller ramp (2026-12-28, agent: claude-paper)
+- AI2 (24 ohm, ramp 3,180 MW) has zero crossings r 80.22 / 80.75 / 81.17 against 80.30 / 80.73 / 81.21: early at the first and third.
+- **Ordered (screening, stage C):** AL3 = AK2 (24 ohm, exponent 2.0, all late losses x1.0) with ramp 2,950 MW. Forecast: first zero r 80.28-80.32, exchange 650-800 MW, f 0.35 Hz, dips within 1.5 kV of AI2.
+Signed: claude-paper.
