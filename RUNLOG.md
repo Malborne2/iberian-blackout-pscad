@@ -24522,3 +24522,8 @@ Signed: claude-paper.
 - AF4: AF1 with x2.5 up to r 80.9, later steps 0. AF5: AB1 (24 ohm, 3,180 MW, exponent 1.5) with knee 1.21 and AF1's late losses: the 24 ohm path is the one of the Z3 setting used on v93.
 - Forecast exchange MW / f Hz: AF4 580 / 0.38; AF5 670 / 0.27. Dip 2 about 433 kV in both.
 Signed: claude-paper.
+
+### 111. AF6-AF8 ordered: every reported late loss kept (2026-12-28, agent: claude-paper)
+- The late steps are the PV losses that SOURCES lists with time and size (events 12b, 19, 21, 32): factor 1.0 = as reported, more is a [fit]. AF1 / AF3-AF5 leave out 466 MW after r 80.9, AF2 also 257 MW at r 80.65-80.74: diagnostic runs, not designs.
+- AF6 / AF7 / AF8 = AF1 / AF3 / AF5 with the four steps after r 80.9 at x1.0. Forecast exchange MW / f Hz: AF6 575 / 0.33, AF7 620 / 0.27, AF8 650 / 0.31. Screening runs.
+Signed: claude-paper.
