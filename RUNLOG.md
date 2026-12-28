@@ -24456,3 +24456,12 @@ Signed: claude-paper.
 - The older figures of this format (for example v58mY1k3ec) show the fall matching Fig 3-7b. They used pmu.py, which reads low below 50 Hz (sec 96); that match after about r 81 is not real.
 - Lead for the steep last part, from data we already had (targets_fig3-7b.csv, accumulated loss): 10,349 MW at r 83.4, 10,820 at 83.5, 16,703 at 83.6, 17,832 at 83.7. So about 7,000 MW is lost within 0.2 s, at the moment the voltage falls steeply. The loss panel of the standard figure ends at r 79.8 (Fig 3-7a) and does not show it. Next: compare with the model's loss at r 83-84.
 Signed: claude-paper.
+
+### 104. What sets the dips and the final fall: trips, load or cores (2026-12-28, agent: claude-paper; owner's question)
+- Sources: records v80kgZ2Lc and v68gw4S1Y6k3ec (`post80_balance.py`, unit POUT / QOUT / TMECH, area stage trips), targets_fig3-7b.csv.
+- **Sec 103 lead rejected:** Z2 loses about 5,460 MW of zone RES at r 82.9-83.1; the digitised loss jumps some 7,000 MW at r 83.4-83.7. The model's large loss is there and about 0.5 s early, so a missing loss does not explain the late voltage fall.
+- **Full disconnection of tripped units as cause of the late fall: not supported.** After its trip, one unit absorbs about 0.5 pu Q in Z2 and in the best run; opening it would raise the voltage. Another in Z2 generates 0.3-0.6 pu. Mixed, not a clear lever. Not simulated.
+- After r 81.5 most synchronous units absorb about 0.5 pu Q, so they already hold the voltage down. The remaining known lever on the peak is the core knee (sec 98); PSCAD runs with 1.17 are running.
+- Frequency after r 81.5: the runs with more late loss fall faster (f error 0.48 Hz in Z2, 0.17 in AB2 with late x1.0, which costs 200 MW in exchange error).
+- Dips 2 and 3: relay times and net load moved dip 2 by 0-3 kV offline (S35, second-dip study); exponent 1.5 +5 / +1 kV in PSCAD. About 6 and 12 kV stay open in the best combination (AA3).
+Signed: claude-paper.
