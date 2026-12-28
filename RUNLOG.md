@@ -24931,3 +24931,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §251. AF4, AF5 (2026-12-28, agent: claude-main)
 - Paper order, screening, t 100. AF4 = AF1 with late-loss factor x2.5. AF5 = AB1 with core knee 1.21 and AF1's late losses. Built diffs: AF4 vs AE1 15 late-loss gains; AF5 vs AB1 15 gains and 49 core CK values.
 - Renewable factor RF_S in AC1c ends at 0.415 and is 0.729 at r 79.9, so AF4 (-0.303 from r 80) stays above zero.
+
+### §252. AF6-AF8 (2026-12-28, agent: claude-main)
+- Paper order, screening, t 100. AF6 / AF7 / AF8 = AF1 / AF3 / AF5 with the late-loss gains at r 81.08, 81.254, 81.44, 81.503 at x1.0 instead of 0 (a second `patch_unscale.py --uscale 1.0 --from 81.0` in the spec's `pat=` list; no code change). UN23 stays 0.
+- Built cases against their parents: only those four gains differ. `queue_jobs_s36af3.txt`.
