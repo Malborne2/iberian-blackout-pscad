@@ -17,7 +17,7 @@ def run(z, to=81.7):
         if x["name"] in ("A2_BAD", "A3_CAC"): sh = shift(g, sh, 78.8, 80.0, p["dB" if x["name"] == "A2_BAD" else "dC"])
         if x["name"] in (("A1_WAN", "A4_SCE") if os.environ.get("D3") == "ws" else D3ALL): sh = shift(g, sh, float(os.environ.get("D3A", "80.45")), 82.5, p["d3"])
         R.append(dict(x, rf=rf, sh=sh))
-    D["R"] = R; D["tma"] = p["ma"]; v = {"ff": 0, "nl": float(os.environ.get("NL", "-200")), "ap": 1.2, "marec": 1}
+    D["R"] = R; D["tma"] = p["ma"]; v = {"ff": 0, "nl": float(os.environ.get("NL", "-200")), "ap": float(os.environ.get("AP", "1.2")), "marec": 1}
     if abs(p["cew"] - C0) > 1e-6: v["T.cew"] = p["cew"]              # path to France [ohm], base 24
     return sf.simulate(D, v, to).get("o")
 def score(z):

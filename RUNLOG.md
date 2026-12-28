@@ -24491,3 +24491,16 @@ Signed: claude-paper.
 - `v95kgZ3p`: `relay_precal.py v95kgZ3c --area --vmf 0.04`: WAN stage 3 2.05 -> 1.67 s, SCE stage 3 2.05 -> 1.70, BAD stage 2 1.26 -> 1.31, CAC stage 2 1.46 -> 1.55. Not used: BAD stage 3 0.02 s, CAC stage 3 0.22 s, PTS stage 2 0.42 s (unrealistically short).
 - **Ordered:** AE1 (AC1, late x1.5, knee 1.21), AE2 (AC1, late x1.0, knee 1.21), v95kgZ3p (knee 1.25, compared with v95kgZ3c). Forecast: AE1 / AE2 V fall 7-9 kV, exchange as AD1 / AD2 within 40 MW, dip 2 about 433 kV; Z3p 850-950 MW, dip 2 420-424 kV.
 Signed: claude-paper.
+
+### 108. AC1, AD1-AD3: the late losses trade the France swing against the frequency (2026-12-28, agent: claude-paper)
+All: 22 ohm, 3,660 MW, Morocco 49.5 Hz, load P exponent 1.5, knee 1.17. Forecasts (sec 105) in brackets.
+| Run | Late | Exchange MW | Dips 2 / 3 kV | V fall kV (bias) | f Hz | Tie (81.535) |
+|---|---|---|---|---|---|---|
+| AC1 | x2.0 | 539 (550) | 433.7 / 439.0 | 11.4 (-11.3) | 0.36 (0.45) | 81.41 |
+| AD1 | x1.25 | 705 (560) | 433.1 / 441.2 | 10.6 (-10.2) | 0.22 (0.35) | 81.47 |
+| AD2 | x1.0 | 819 (580-680) | 433.0 / 441.0 | 10.0 (-9.2) | 0.16 (0.2) | 81.50 |
+| AD3 | x0.75 | 896 (650-780) | 432.6 / 441.5 | 10.0 (-9.2) | 0.17 (0.15-0.25) | 81.52 |
+- The exchange forecasts for AD1-AD3 failed by 115-145 MW or more; dips and frequency held. No factor is good in both curves. Dip 2 does not depend on the late losses.
+- Largest late step: r 80.0-80.25 (RF_S 0.73 -> 0.58 in AC1), when the flow turns. After r 81.4 only 0.46 -> 0.41.
+- **Offline check** (`sep_opt2.py`, new env AP; BASE=v80kgAC1c CEW=22 AP=1.5 NL=-200, eval "late=..,r1=77.94,ma=80.27"): 588 / 629 / 675 / 740 MW for the four factors. Right order, but a rise of 152 MW where PSCAD gives 357. The model must be corrected for late losses before it is used to optimise them.
+Signed: claude-paper.
