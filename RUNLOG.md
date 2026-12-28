@@ -24621,3 +24621,8 @@ Signed: claude-paper.
 - G1 trips at r 83.35 (AE1), 83.60 (AG1), 83.44 (AG2), 83.62 (best run); report 83.515. Correction to `trip_ledger.py`: it printed no trip for G1, because about 0.1 pu of turbine power remains after the trip; limit now 20 % of the start value. The best-run trip near r 83.9 stated in an earlier section was not seen here: G3 trips at r 83.76, G1 at 83.62.
 - AG2 at r 82.5 is still about 0.3 Hz low: f is too high at r 80.9-81.3 and then falls too fast.
 Signed: claude-paper.
+
+### 118. AJ2 and AJ3 ordered: bracket of the net-load ramp at 26 ohm (2026-12-28, agent: claude-paper)
+- Offline at 26 ohm the exchange error changes from 1,069 to 803 MW between nl -800 and -1,100 (sec 116), so the ramp decides the swing timing. AJ1 uses 2,830 MW from the offline model.
+- **Ordered (screening, stage C, snapshot p26):** AJ2 = AJ1 with ramp 2,960 MW; AJ3 = AJ1 with ramp 2,700 MW. Forecast: AJ2 swings earlier, AJ3 later than AJ1 by about 0.04 s at the first zero crossing; dips within 1 kV of AJ1. The three runs give the best ramp by interpolation.
+Signed: claude-paper.
