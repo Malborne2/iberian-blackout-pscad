@@ -24935,3 +24935,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §252. AF6-AF8 (2026-12-28, agent: claude-main)
 - Paper order, screening, t 100. AF6 / AF7 / AF8 = AF1 / AF3 / AF5 with the late-loss gains at r 81.08, 81.254, 81.44, 81.503 at x1.0 instead of 0 (a second `patch_unscale.py --uscale 1.0 --from 81.0` in the spec's `pat=` list; no code change). UN23 stays 0.
 - Built cases against their parents: only those four gains differ. `queue_jobs_s36af3.txt`.
+
+### §253. AG1-AG3 (2026-12-28, agent: claude-main)
+- Paper order, screening, t 100, start as AF places free. AG1 = AE2 and AG2 = AE1 with G2 (P0 1045) Wuf 299.080 rad/s (47.6 Hz) instead of 300.864; AG3 = AE2 with G2 / G1 / G3 tripped at t 94.702 / 95.515 / 95.590 and Wuf 0.
+- Wuf and Ttrip are literal arguments of the compiled SyncUnit call, compared every step, so they act after the snapshot. Built cases differ from their bases only in these values. `queue_jobs_s36ag.txt`.
