@@ -24165,3 +24165,16 @@ Signed: claude-paper.
 - **v94 (x1.10) stage B checked from raw records:** 41 sections, factor 1.1, path 0.917 (22 / 24 ohm), load block y 0.8; export 262-355 MW at r 0.25-1. Accepted.
 - **Ordered:** T1 3,060 MW, 49.5 Hz, late x1.0; T2 2,750 MW 77.60-79.10, 49.5, x1.5; T3 3,060, 49.5, x1.5; T4 3,060, 49.45, x1.0. Prediction: area trips at 80.1-80.3, no dip near 79.8, best run of these below 1,000 MW.
 Signed: claude-paper.
+
+### 73. S7 scores better than the report's own simulation on the France curve (2026-12-28, agent: claude-paper)
+| run | settings (all Morocco 49.6 Hz) | exchange all / swing MW | Carmona kV, 100 ms minimum | tie opens |
+|---|---|---|---|---|
+| report's simulation | - | 799 / 1,173 | - | - |
+| S6 | 3,300 MW, late x1.5 | 827 / 1,212 | 6.9, 425.9 | 81.479 |
+| **S7** | 3,300 MW, late x2.0 | **731 / 1,068** | 6.9, 427.2 | 81.421 |
+| S8 | 3,450 MW, late x1.5 | 869 / 1,275 | 6.8, 426.9 | 81.441 |
+| S9 | 3,300 MW 0.14 s earlier, x1.5 | 1,139 / 1,675 | 8.4, 423.8 | 81.429 |
+- S7-S9 ran with 49.6 Hz because they had started before the correction. S6 came out as forecast (about 800).
+- **Not a final result.** S7 is a screening run from the v80 snapshot, and: (1) it loses 9,917 MW by r 82, more than the report's loss curve (about 7,200 MW by 82); (2) the dip is 427 kV against 441 measured (best run 436); (3) the import falls off from r 79.4 instead of 79.9 (Morocco opens at 79.714); (4) the tie opens 0.11 s early.
+- Next: S10 and T1-T4 (Morocco 49.5 / 49.45 Hz, less loss) act on 1, 2 and 3. Figure: `sep_fig.py`.
+Signed: claude-paper.
