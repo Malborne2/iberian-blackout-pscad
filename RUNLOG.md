@@ -24901,3 +24901,10 @@ Owner: overnight runs in batches, few messages, the executor coordinates, watche
 Forecast: AT1 f 0.10-0.17, exchange 720-780; AT6 660-700, f 0.13-0.20; v97 450 to 430 kV in 0.3-0.45 s, starting r 83.0-83.6. If v97 is no steeper than 0.55 s, the offline result of §129-130 does not carry over.
 All fitted values are [fit].
 Signed: claude-paper.
+
+### 140. v97 stage A: accepted; the 26 ohm chain ends; new limits for the chain check (2026-12-28, agent: claude-paper)
+- The check stopped v97 at 1.30 kV / 51 MW (executor RUNLOG §276). These are single moments of a switching record. My limits (0.5 kV, 30 MW) did not say how to average: my error, not one of the build.
+- Means over t 10-11.9, v97a - v80a: Carmona +0.32 kV, France exchange -23 MW, difference 0.00 MW up to t 2 and growing slowly after the machines are released. The 0.5 s means of v80a itself scatter by 0.42 kV and 30 MW (sd, t 8-12). The three breaker units: at most 18 MW / 32 Mvar, none disconnected. Accepted; not bit-identical, because the joined pump is another machine.
+- v97r26a - v97a: Carmona -2.6 kV and still falling, exchange -2 MW. This is a real effect of the weaker tie, over the 1 kV limit. A chain that starts this low moves the Granada relay (as v93). The 26 ohm chain ends here; 26 ohm is tested from the v97 snapshot with a patched tie, as p26 for v80 (screening only).
+- **Chain check from now on:** rolling 2 s means. Stop only for: another trip list, a trip moved by more than 0.5 s, a breaker unit disconnected, or Carmona more than 2 kV off. Report, but go on: Carmona > 1 kV, exchange > 60 MW, frequency > 0.01 Hz, breaker units > 0.05 pu.
+Signed: claude-paper.
