@@ -98,6 +98,7 @@ def check(fold, sets, pscx=None):
 #   "new_case": build holding the new values; for snap_transplant also "donors": [old, new, old2, new2], "donor_cases": [old, new]}
 MARK = "SCREENING_ONLY"
 LINE_KEYS = ("Rp1", "Lp1", "Rz1", "Lz1")
+SETPOINT_KEYS = {"SyncUnit.Pmec", "SyncUnit.P0", "SyncUnit.Q0", "SyncUnit.V0", "SyncUnit.Ph0", "PumpUnit.V0", "PumpUnit.Ph0", "upramp.Y2"}
 START_KEYS = ("Ph0", "V0", "Pmec", "P0", "Q0")     # start conditions: they set running state, which no check of fixed values covers
 
 def comps(case):
@@ -118,7 +119,7 @@ def diffs(old, new):
 
 def patched(report, snapshot, work):
     """gate a restart of case `work` from a patched snapshot; returns the report's sha256, stops otherwise."""
-    import hashlib, json, subprocess
+    import hashlib, json, subprocess, tempfile
     here = os.path.dirname(os.path.abspath(__file__)); R = json.load(open(report, encoding="utf-8"))
     def no(why): sys.exit(f"snap_gate: REFUSED (patched snapshot): {why}")
     sha = hashlib.sha256(open(snapshot, "rb").read()).hexdigest()
@@ -144,13 +145,32 @@ def patched(report, snapshot, work):
         r = subprocess.run([sys.executable, "-c", code, here, snapshot, *dn], capture_output=True, text=True)
         if r.returncode or not re.search(r"VERIFY OK: [1-9]", r.stdout): no(f"snap_transplant.verify(): {(r.stdout + r.stderr).strip()[:200]}")
         covered = lambda d, k: k not in START_KEYS
+    elif tool == "snap_setpoint":                                # paper 2026-12-28 (RUNLOG sec 69): set points captured at release, copied by the tool
+        I, S_ = R.get("inputs", {}), R.get("inputs_sha256", {})
+        for k_ in ("snp", "donor_old", "donor_new"):
+            if not I.get(k_) or not os.path.exists(I[k_]) or hashlib.sha256(open(I[k_], "rb").read()).hexdigest() != S_.get(k_): no(f"input {k_} is missing or not the file the report names")
+        for k_, c_ in (("case_old", old), ("case_new", new)):
+            if os.path.normcase(os.path.dirname(os.path.abspath(I.get(k_, "")))) != os.path.normcase(os.path.abspath(c_)): no(f"input {k_} is not the report's case {c_}")
+        with tempfile.TemporaryDirectory() as tmp:               # the check: the same tool on the same inputs must give the same file
+            o_ = os.path.join(tmp, "again.snp")
+            c_ = subprocess.run([sys.executable, os.path.join(here, "snap_setpoint.py"), "--snp", I["snp"], "--donor-old", I["donor_old"], "--donor-new", I["donor_new"],
+                                 "--case-old", I["case_old"], "--case-new", I["case_new"], "--frac", str(R.get("frac", 1.0)), "--out", o_], capture_output=True, text=True)
+            if c_.returncode or not os.path.exists(o_): no(f"snap_setpoint repeat: {((c_.stdout + c_.stderr).strip().splitlines() or ['no output'])[-1][:200]}")
+            if hashlib.sha256(open(o_, "rb").read()).hexdigest() != sha: no("snap_setpoint repeat gives another file than the one to run")
+        named = set(R.get("covers", ())) & SETPOINT_KEYS         # the report may name fewer keys than the rule allows, never more
+        covered = lambda d, k: f"{d.removeprefix('master:').removeprefix('v2:')}.{k}" in named
     else: no(f"unknown tool {tool}")
     frozen = [(d, m, k, v, x, y) for d, m, kv, x, y in D for k, v in kv.items() if any(b.startswith(f"{d}|{m}.{k}={v}: ") for b in bad)]
     def held(parts, d, p, k):                                      # values of k on the instances with p's identity (not by position: stage patches add parts)
         return {num(q.get(k, "")) for dd, q in parts if dd.removeprefix("v2:") == d and all(q.get(n) == p.get(n) for n in ("P0", "Sbase", "Name") if n in p)}
     W = comps(work)
     out = {f"{d}|{m}.{k}={v}" for d, m, k, v, _, _ in frozen if not covered(d, k)}
-    out |= {f"{d}|{m}.{k}={v} (the run's case holds another value)" for d, m, k, v, _, y in frozen if held(W, d, y, k) != {num(v)}}
+    if tool == "snap_setpoint":                                    # units share P0 / Sbase but not Ph0 / V0: the run's case must hold, for that identity,
+        N_ = comps(new)                                            # exactly the values of the new build, instance for instance
+        def all_(parts, d, p, k): return sorted(str(num(q.get(k, ""))) for dd, q in parts if dd.removeprefix("v2:") == d and all(q.get(n) == p.get(n) for n in ("P0", "Sbase", "Name") if n in p))
+        out |= {f"{d}|{m}.{k}={v} (the run's case holds another value)" for d, m, k, v, _, y in frozen if not all_(W, d, y, k) or all_(W, d, y, k) != all_(N_, d, y, k)}
+    else:
+        out |= {f"{d}|{m}.{k}={v} (the run's case holds another value)" for d, m, k, v, _, y in frozen if held(W, d, y, k) != {num(v)}}
     if tool == "snap_transplant":                                  # the donors must really carry each key: old value in one, new in the other
         A_, B_ = (comps(c) for c in R["donor_cases"])
         out |= {f"{d}|{m}.{k}={v} (donor builds do not hold it)" for d, m, k, v, x, y in frozen if held(A_, d, x, k) != {num(x[k])} or held(B_, d, y, k) != {num(v)}}

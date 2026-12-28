@@ -58,4 +58,13 @@ expect("transplant, unpatched file (report made for it)", False, report("tr_unpa
 expect("transplant, one byte changed", False, rt, flip(tp, os.path.join(T, "tr_flip.snp")), R("v79hkgD"))
 pc = case("tr_outside", R("v79hkg")); edit(pc, "v2:SyncUnit", lambda p: p["P0"].get("value").startswith("1035"), {"H": "7.0"})
 expect("transplant, key outside the check (an H the donors do not hold)", False, report("tr_outside.json", tp, **dict(tb, new_case=pc)), tp, pc)
+# ---- set points: snap_setpoint, the paper's state v80kb1 -> v93 (paper 2026-12-28)
+sp = r"C:\PSCAD_work\claude-paper\snap\v80kb1_to_v93.snp"; sr = json.load(open(sp.replace(".snp", ".report.json"))); sb = {k: v for k, v in sr.items() if k != "sha256"}
+rs = report("sp.json", sp, **sb)
+expect("set points, correct patched file", True, rs, sp, sr["new_case"])
+expect("set points, one byte changed", False, rs, flip(sp, os.path.join(T, "sp_flip.snp")), sr["new_case"])
+expect("set points, one byte changed (sha256 made for it)", False, report("sp_flip.json", os.path.join(T, "sp_flip.snp"), **sb), os.path.join(T, "sp_flip.snp"), sr["new_case"])
+so = os.path.join(T, "sp_outside"); os.makedirs(so, exist_ok=True); shutil.copytree(os.path.join(sr["new_case"], "v2.gf81_x86"), os.path.join(so, "v2.gf81_x86"), dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.out", "*.exe", "*.o", "*.psout", "*.snp"))
+shutil.copy(os.path.join(sr["new_case"], "v2.pscx"), so); edit(so, "v2:SyncUnit", lambda p: p["P0"].get("value").startswith("1035"), {"H": "7.0"})
+expect("set points, key outside the check (an inertia H)", False, report("sp_outside.json", sp, **dict(sb, new_case=so, inputs=dict(sb["inputs"], case_new=so + "/v2.gf81_x86"))), sp, so)
 print("TEST", "FAIL" if bad else "PASS"); sys.exit(1 if bad else 0)
