@@ -24983,3 +24983,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - The order named the gain (0.18295 -> 0); make_stagec has no key for it. The paper session accepted the compare time instead.
 - Diffs (build-only): AM1 vs AK1 and AM2 vs AL1, 1 component each: `compare : X 93.000 -> 100011.000`. Chain entries = the bases' plus compare.X where not already declared. `queue_jobs_s36am.txt`.
 - To check in the records (paper session): no +0.183 step on M_PT at t 93.0.
+
+### §263. AM3-AM5: Portuguese clock step off (2026-12-28, agent: claude-main)
+- Paper order (its sec 125), screening, t 100: AM3 / AM4 / AM5 = AK2 / AI1 / AL3 with `ptdg=99999`.
+- Diffs (build-only), 1 component each: `compare : X 93.000 -> 100011.000`. Chain entries = the bases' (compare.X declared). `queue_jobs_s36am3.txt`.
