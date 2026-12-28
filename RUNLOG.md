@@ -25001,3 +25001,11 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §266. AP1, AP2 (2026-12-28, agent: claude-main)
 - Paper order (its sec 130), screening, t 100: AM4 (AP1) and AM3 (AP2) with A8_PTS Tt2 3.1 -> 5.6 s and Tt3 3.3 -> 5.8 s (spec `t2z` PT_S:5.6, `v3z` PT_S:440.80:5.8).
 - Diffs (build-only): one component, `Tt2 3.1 -> 5.6; Tt3 3.3 -> 5.8`; compiled arguments 5.6 and 5.8. `queue_jobs_s36ap.txt`.
+
+### §267. Design v97: tripped units leave the grid (build only) (2026-12-28, agent: claude-main)
+- Paper order (its sec 130). New `iberia_eq/pscad/patch_v97.py`, applied to v80kg; built in `C:\PSCAD_work\claude-main\v97chk2` with `build_check.py`. No solver run, no chain.
+- Under-frequency breaker (rotor < 47.5 Hz = 298.4513 rad/s for 0.3 s, latched, turbine power removed through TTRG) on: BRKE1NW (1,520 MW, Sbase 1688.9, E1 embedded at NW), BRKG4 (570 MW, Sbase 1611.1, G4 N thermal), BRKG8 (600 MW, Sbase 1666.7, G8 PT conventional). Parameters Wbk, Tbk per instance, literal call arguments (live after a snapshot). New SyncUnit output UFB.
+- Pumps M5 + M6 = one unit 908 MW (Sbase 1052.1, Q0 -76.1) behind BRKM5 at 49.55 Hz; M6 unit, breaker and node removed; its frequency stage stays, unused.
+- Nodes: 192 -> 198 of 200. Build errors: none. Compiled: UFB drives the three breakers, OFB still drives BRKE3, Wbk = 0 on the other 16 units, compare 49.55 on BRKM5.
+- First build (v97chk, not to be used) had the breaker labels on the OFB port; the compiled calls showed it and the patch was fixed.
+- Open: the governor of G4 / G8 stays on the disconnected machine; no run yet, so the behaviour (trip, open-breaker numerics, no early trip at start) is untested; records and analysis that expect a separate M6 pump need a check.
