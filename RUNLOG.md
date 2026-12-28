@@ -24471,3 +24471,8 @@ Signed: claude-paper.
 - Question: which late factor gives the best whole-curve match of France exchange, frequency and Carmona fall together.
 - Forecast, exchange MW / frequency error Hz: AC1 550 / 0.45; AD1 560 / 0.35; AD2 580-680 / 0.2; AD3 650-780 / 0.15-0.25. Basis: Y1 against Y2 (+26 MW for x1.0) and Z3 against AB2 (+129 MW, 0.17 Hz): the two disagree, so the exchange cost is uncertain. Dip 2 stays at about 433 kV, dip 3 at 440-443 kV.
 Signed: claude-paper.
+
+### 106. Correction to sec 105: AC1 and Z2 have late losses x2.0 (2026-12-28, agent: claude-paper)
+- Found by the executor. Z2 = W5 with Morocco at 49.5 Hz, and W5 has late losses x2.0 (sec 90). Sec 105 says x1.5: wrong. The sweep is therefore x2.0 (AC1), x1.25 (AD1), x1.0 (AD2), x0.75 (AD3). The runs are as ordered.
+- The forecasts of sec 105 stay as logged; no x1.5 point is in the sweep.
+Signed: claude-paper.
