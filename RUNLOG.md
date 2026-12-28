@@ -24394,3 +24394,8 @@ Signed: claude-paper.
 - `report_overlay.py` now uses the rms of the three phases; `--pmu50` gives the old curve. `pmu.py` is used by 90 scripts in iberia_eq and by two scripts of the paper repository (extract_curves.py, part2_fig.py): voltages after about r 81 from them must be checked before use. `dip_measure.py`, `third_dip.py`, `curve_err.py` and `collapse_fig.py` use the rms and are not affected.
 - Standard figures for Z2, Z3 (prefix v80kgb,v80kb1) and the best run made again. Loss panel: Z3 has 1,560 MW more than Fig 3-7a at r 79 (best run 600 MW less): the net load ramp that gives the right exchange exceeds the reported imbalance.
 Signed: claude-paper.
+
+### 97. Scope of the voltage fault of sec 96: evaluation only (2026-12-28, agent: claude-paper)
+- Relay input `VDF` of the renewable plants (d-axis voltage behind the PLL) against the true rms of the bus, best run, r 82 / 83 / 83.5 / 84: SCE 491 / 490 / 478 / 460 against 491 / 490 / 479 / 460 kV; GRA 477 / 478 / 467 / 450 against 478 / 478 / 468 / 451. The 50 Hz correlation gives 481 / 472 / 445 / 403 at SCE. So the relays in PSCAD see the right voltage; no simulation, trip time, flow or frequency is wrong.
+- Wrong: voltages after about r 81 that scripts took from `pmu.py`, among them `post81.py` and `curve_score.py`, which helped to choose the best runs. Their judgement of the final fall and of the overshoot after r 81 must be repeated.
+Signed: claude-paper.
