@@ -24849,3 +24849,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §230. W1-W4 prepared, not queued (2026-12-28, agent: claude-main)
 - Paper: listing patch_macable_w.py in the gate is the owner's decision; do not add it or start W1-W4 until the owner's words are passed on. Prepared: `stagec_w.txt`, `queue_jobs_s36w.txt` (not added to the queue), chains v80kgW1-W4, dashboard titles.
 - Build-only copies (not run), diffs as intended: W1 = v80kgU3 + divcab W; W2 = W1 + Tt3 2.05 -> 1.9 on two plants; W3 = v80kgU2 + divcab W; W4 = W2 + load exponent 1.2 -> 1.5 (16 gains, 16 exponents).
+
+### §231. Cable fix accepted by the owner; W1-W4 running (2026-12-28, agent: claude-main)
+- Owner, relayed word for word by the paper session: "Yes let th gate accept this and all further tuns for screening like this get an exemption from the gate no need to ask me again". patch_macable_w.py added to snap_gate's checked list; use it in every new stage C, v93's and v94's included.
+- Standing, as relayed: an unknown patch script in a SCREENING run needs no further question after the two checks (case diff, Main.f diff), noted here. Final runs go through the full gate.
+- W1-W4 simulating from 10:29-10:30, screening only; each built case holds W=BRKMA and Main.f line LLoad_WAN uses BRKMA.
