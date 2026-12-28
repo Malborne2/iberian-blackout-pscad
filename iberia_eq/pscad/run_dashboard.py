@@ -119,6 +119,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v71F9", "FR", "France swing: F6 with later southern zone trips"),
     (r"v84", "FR", "France swing: stronger north-east lines"),
     (r"v85", "FR", "France swing: longest French path, stronger north-east lines"),
+    (r"snpT1c", "TOOL", "Snapshot tool: patched file"),
+    (r"snpT0c", "TOOL", "Snapshot tool: unpatched control"),
     (r"v94", "FR", "All fixes + corrected line reactance (v94)"),
     (r"v93a08", "FR", "All fixes, load response 0.8 (v93a08)"),
     (r"v93", "FR", "All fixes, new load flow (v93)"),

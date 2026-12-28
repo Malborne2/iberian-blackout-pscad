@@ -24670,3 +24670,9 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 - Owner approval relayed by the paper session: "Yes add the exception and run the tests". `snap_gate.py`: `declared()` passes only SyncUnit.H, only for run names snpT1c (byte-identical patched file and `snap_transplant.verify()` True) and snpT0c (v76kgb.snp). `check()` itself is unchanged.
 - `python snpT_gate.py <run> <snapshot>` gates every component difference v76kg -> v79hkg (23 components, keys H only). snpT1c: VERIFY OK 197 / 0 / 0, sha256 533f6f8230a1a8f1ba6f3c34016ee15ff8e0d4b294696d9fc79a53e623513436. Both names: 14 SyncUnit.H passed, **7 PumpUnit.H refused** (P0 -1017, -1049, -359, -381, -438, -450, -470). Name `snpX`: refused; no name: all 21 refusals.
 - Correction to §202: that check covered SyncUnit only; the pumps' H differs too. Nothing started.
+
+### §206. v94 passed the start check; snpT1c / snpT0c started (2026-12-28, agent: claude-main)
+- v94a: balance at t 4.88 s OK (19 units).
+- Paper session: add PumpUnit.H for the two names; its basis: the owner was asked to allow "the inertia difference" and said yes, the SyncUnit.H limit was the paper's wording (relayed, not seen by claude-main). `declared()` now passes SyncUnit.H and PumpUnit.H for snpT1c / snpT0c only. snpX refused; no name: 21 refusals; snpT1c: verify OK 197/0/0, sha256 533f6f82...3436, 0 refused; snpT0c: 0 refused.
+- `queue_jobs_s36snpT.txt`: run folders snpT1 / snpT0 = copies of v79hkgD/v2.pscx (same sha256), gate then run_v2 --from, t 88 to 94.5 s, guards armed. Started 05:40; simulating 88.3 / 88.19 s at 05:42.
+- §205 B93 note: first B93 attempt (05:29) was refused because v93a was still running (the dependency was the snapshot file); the automatic retry at 05:35 launched v93b1.

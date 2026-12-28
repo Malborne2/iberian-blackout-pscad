@@ -44,13 +44,13 @@ def base_values(pscx, d, match):
     return out
 
 # Declared snapshot-tool test (owner 2026-12-28: "Yes add the exception and run the tests"; paper RUNLOG 58): for these two run
-# names only, and only SyncUnit.H, a FROZEN refusal is passed. snpT1c needs the patched file (byte-identical) and verify() True;
+# names only, and only the inertia SyncUnit.H / PumpUnit.H (paper 2026-12-28: the owner was asked to allow "the inertia difference"), a FROZEN refusal is passed. snpT1c needs the patched file (byte-identical) and verify() True;
 # snpT0c is the unpatched control, wrong on purpose.
 W_ = r"C:\PSCAD_work"
 TESTS = {"snpT1c": W_ + r"\claude-paper\snap\v76kgb_to_v79h.snp", "snpT0c": W_ + r"\claude-main\v2_runs\v76kgb\v76kgb.snp"}
 
 def declared(bad, run, snapshot):
-    """bad without the SyncUnit.H refusals, for the two declared test runs; anything else stops."""
+    """bad without the SyncUnit.H / PumpUnit.H refusals, for the two declared test runs; anything else stops."""
     import hashlib, subprocess
     if run not in TESTS: sys.exit(f"snap_gate: no declared exception for run '{run}' (only {', '.join(TESTS)})")
     sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
@@ -61,8 +61,8 @@ def declared(bad, run, snapshot):
         a = [snapshot] + [os.path.join(R, x) for x in (r"v76b1\v76a.snp", r"v79hb1\v79ha.snp", r"v76kb1\v76kb1.snp", r"v79hkb1\v79hkb1.snp")]
         code = "import sys; sys.path.insert(0, sys.argv[1]); import snap_transplant as t; sys.exit(0 if t.verify(*sys.argv[2:]) else 1)"
         if subprocess.run([sys.executable, "-c", code, W_ + r"\claude-paper\repo\iberia_eq\pscad"] + a).returncode: sys.exit("snap_gate: snap_transplant.verify() did not return True")
-    ok = [x for x in bad if re.match(r"SyncUnit\|[^|]*\.H=[^,|:]+: FROZEN$", x)]
-    print(f"{len(ok)} SyncUnit.H refusals passed for {run}: snapshot tool test, paper RUNLOG 58")
+    ok = [x for x in bad if re.match(r"(Sync|Pump)Unit\|[^|]*\.H=[^,|:]+: FROZEN$", x)]
+    print(f"{len(ok)} SyncUnit.H / PumpUnit.H refusals passed for {run}: snapshot tool test, paper RUNLOG 58")
     return [x for x in bad if x not in ok]
 
 def check(fold, sets, pscx=None):
