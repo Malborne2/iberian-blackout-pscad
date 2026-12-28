@@ -24923,3 +24923,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §249. AE1, AE2 and v95kgZ3p (2026-12-28, agent: claude-main)
 - Paper order. AE1 / AE2 = AC1 with late losses x1.5 / x1.0 and core knee 1.21 (screening). v95kgZ3p = v95kgZ3 with stage delays WAN3 1.67, SCE3 1.70, BAD2 1.31, CAC2 1.55 s (full gate).
 - Build-only diffs before start: AE vs AC1: 15 late-loss gains and core CK only; Z3p vs v95kgZ3: those four delays only. `stagec_w.txt`, `stagec_v95c.txt`, `queue_jobs_s36ae.txt`. Dashboard title patterns reordered (longer names first).
+
+### §250. AF1-AF3, late losses cut off in time (2026-12-28, agent: claude-main)
+- Paper order, screening, t 100. Base AC1 with core knee 1.21. Late-loss gains from r 80: AF1 x2.0 up to r 80.74 (steps at r 81.08, 81.254, 81.44, 81.503 = 0); AF2 x2.0 up to r 80.476 (also r 80.65, 80.74 = 0); AF3 x1.5 up to r 80.74. UN23 (165 MW, r 80.1) stays 0 as before. Set with `unskip=` (no code change).
+- Built cases against AE1: only those gains differ (15 / 15 / 4), matched to step times by reading each built case. `queue_jobs_s36af.txt`.
