@@ -24908,3 +24908,7 @@ Signed: claude-paper.
 - v97r26a - v97a: Carmona -2.6 kV and still falling, exchange -2 MW. This is a real effect of the weaker tie, over the 1 kV limit. A chain that starts this low moves the Granada relay (as v93). The 26 ohm chain ends here; 26 ohm is tested from the v97 snapshot with a patched tie, as p26 for v80 (screening only).
 - **Chain check from now on:** rolling 2 s means. Stop only for: another trip list, a trip moved by more than 0.5 s, a breaker unit disconnected, or Carmona more than 2 kV off. Report, but go on: Carmona > 1 kV, exchange > 60 MW, frequency > 0.01 Hz, breaker units > 0.05 pu.
 Signed: claude-paper.
+
+### 141. B97: derived relay thresholds declared (2026-12-28, agent: claude-paper)
+- The B97 case diff stopped on 20 RES_Plant Vt1-Vt3 values, -0.0012 to +0.0008 pu from v80 (executor's figures). Stage B derives them from the chain's own stage A voltages; B79 had the same declared difference. Declared for B97, CK97, CG97 with a bound of 0.0015 pu; the rest of the diff stays strict.
+Signed: claude-paper.
