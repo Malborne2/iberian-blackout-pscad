@@ -24819,3 +24819,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Stage A ended 08:13 (export 355 to 540 MW after t 8, no early warning). S94c PASS: France 303.4 MW, Carmona 409.31 kV, N 759, CAT 533, SCE 1040, CYL hydro 711 MW, thermal (760) 766 MW, no unit outside limits.
 - Built case (stage B) vs v94_try2: only pi_section, CSH shunts, start angles, the two Pmec values, and 41 RES thresholds (computed from each run's own settle voltages; largest difference 0.014 pu).
 - claude-main's error: K94c named stagec_v96.txt and ran nothing; G94c then failed. Requeued as K94d / G94d with stagec_v94.txt (`queue_jobs_s36v94d.txt`); old jobs file to queue.d/stopped. K94d started 08:21, simulating. Stage C held.
+
+### §222. S10; S7-S9 keep Morocco at 49.6 (2026-12-28, agent: claude-main)
+- Paper order: Morocco at 49.5 Hz for S7-S9 and a new S10. S7, S8, S9 had started (08:04-08:11, at t 91-92 when the order came), so they finish with 49.6 as ordered. S10 = S6 with --ma=49.5 (`queue_jobs_s36sep3.txt`); case diff to S6: one X value, 49.6 -> 49.5 (BRKMAf). Started 08:27, simulating, screening only.

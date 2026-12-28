@@ -1,0 +1,2 @@
+# paper 2026-12-28: S10 = S6 with the Morocco tie at 49.5 Hz
+SS10 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgS10 --dur-c 94.5

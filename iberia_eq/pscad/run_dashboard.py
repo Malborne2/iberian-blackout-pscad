@@ -136,6 +136,7 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v92", "FR", "invalid: wrong generator trims"),
     (r"v80L", "FR", "stopped: replaced by v93"),
     (r"v80kgCn", "FR", "v80 + load increase"),
+    (r"v80kgS10", "FR", "Separation: as S6, Morocco opens later"),
     (r"v80kgS6", "FR", "Separation: 3,300 MW + late losses x1.5"),
     (r"v80kgS7", "FR", "Separation: 3,300 MW + late losses x2.0"),
     (r"v80kgS8", "FR", "Separation: 3,450 MW + late losses x1.5"),
