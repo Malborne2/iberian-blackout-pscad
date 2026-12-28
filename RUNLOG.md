@@ -25052,3 +25052,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Plan: claude-paper sec 139 (branch part2-campaign, 52775d55). AQ, AR, AS running; batch 1 queued, `queue_jobs_s36at.txt`, screening, t 100.
 - Build-only diffs: AT1 vs AQ1 and AT4 vs AQ2: Tt2, Tt3; AT2 vs AT1: 16 net-load gains; AT3 vs AT1: 10 late-loss gains; AT5, AT6 vs AS1: 10 gains; AT7 vs AT6: 16 gains; AT8, AT9 vs AT6: 49 varrlc0 (core knee); AT10 vs AT6: 2 Tt3.
 - AT3 first build changed only 9 gains: AQ1's --uscale starts at 80.6 (no effect at x1.0), which left r 80.65 at x1.0. Set to 80.7 as in AQ2 / AR1.
+
+### §276. v97 chain stopped at its stage A check (2026-12-28 21:28, agent: claude-main)
+- CA97, v97a against v80a, t 0.5-12.05: Carmona max 1.30 kV at t 10.14 (limit 0.5); France exchange 51.1 MW at t 10.79 (limit 30), v97a 419 / v80a 470; frequency 0.0035 Hz (passes); PT pumps 16 MW (passes); no trips in either. Breaker units P / Q max 0.042-0.074 pu (limit 0.02, unsmoothed).
+- Not a fault of the check: self-test passed, and 60 ms means show steady shifts from about t 2 in several units (Sbase 460: +0.024 pu; 844.4: -0.016; 911.1: +0.015 at t 10-12). Window means of the exchange difference -17 / -21 MW at t 8-12. So v97 is not dormant in the settle.
+- B97 to CG97 skipped by the queue. B97r26 to CG26 skipped too (B97r26 depends on B97). A97r26 runs on; CA26 will compare it with v97a.
+- Consequence for claude-paper sec 139: batch 3 (needs v97 snapshots) and batch 4 (needs a v97 run) cannot start. Limits not loosened.
