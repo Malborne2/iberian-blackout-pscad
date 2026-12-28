@@ -25009,3 +25009,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Nodes: 192 -> 198 of 200. Build errors: none. Compiled: UFB drives the three breakers, OFB still drives BRKE3, Wbk = 0 on the other 16 units, compare 49.55 on BRKM5.
 - First build (v97chk, not to be used) had the breaker labels on the OFB port; the compiled calls showed it and the patch was fixed.
 - Open: the governor of G4 / G8 stays on the disconnected machine; no run yet, so the behaviour (trip, open-breaker numerics, no early trip at start) is untested; records and analysis that expect a separate M6 pump need a check.
+
+### §268. v97 base chain: stage A started, stage B held (2026-12-28, agent: claude-main)
+- Paper order (v97 accepted). A97 = the v80 A job with `--name v97 --final-patch patch_v97.py` (`queue_jobs_s36v97.txt`); chain entry `v97` in best_chain.json. B97 is prepared (`queue_jobs_s36v97b.txt`, `--verify-ref` v80) and not queued.
+- Generate-only check: verify_case EFMX PASS; differences vs v80 = v97's structural ones plus values that stage B sets.
+- Found: the new SyncUnit output UFB adds a second leading name to every `CALL SyncUnitDyn` and renumbers the RT_ labels, so positional readers (swing_free, trip_ledger and most Main.f readers) fail or mislabel. Decision asked of the paper session: move the latch onto the existing OFB output on the three units.
+- Pumps: the record has 6 PumpUnit channel groups: _1 M3, _2 M4, _3 M5+M6, _4 M7, _5 M1, _6 M2; `export_params.py` has no -908 entry.
