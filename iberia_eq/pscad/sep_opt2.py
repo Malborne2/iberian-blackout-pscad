@@ -3,7 +3,7 @@ Parameters: amp, r1, dur = net load steps (1 = as in the base run, 3,060 MW); la
 Objective: RMS exchange error r 76.5-81.45 against Fig 4-91 (report's own simulation: 835 MW in this window) + 30 MW per kV that the WAN minimum lies below the base run's.
 usage: sep_opt2.py <generations> <out.json> ["key=val,..." fixed] [seed] | sep_opt2.py eval "key=val,..." ..."""
 import json, os, sys, time, numpy as np, curve_err as ce, swing_free as sf; from concurrent.futures import ProcessPoolExecutor
-RUN = os.environ.get("BASE", "v80kgS5c"); R1, DUR = 77.84, 1.5
+RUN = os.environ.get("BASE", "v80kgS5c"); D3ALL = ("A1_WAN", "A2_BAD", "A3_CAC", "A4_SCE", "A5_GRA", "A6_CYL", "A7_VAL", "A7b_SE_R12", "A8_PTS", "A9_ARA"); R1, DUR = 77.84, 1.5
 K = ["amp", "r1", "dur", "late", "dB", "dC", "d3", "ma"]; X0 = np.array([1, 77.84, 1.5, 1, 0, 0, 0, 79.82]); LO = np.array([.3, 77.3, .3, .3, -.5, -.5, -.8, 79.7]); HI = np.array([1.8, 79.6, 2.5, 4, 1.3, 9, .5, 80.5]); D0 = None
 gm = np.arange(76.5, 81.45, .01); M = np.interp(gm, ce.F1["t_sim_s"][ce.ok], ce.F1["P_pmu_MW"][ce.ok]) - 1000
 def init(): global D0; D0 = sf.prep(RUN)
@@ -15,7 +15,7 @@ def run(z, to=81.7):
         rf, sh = x["rf"], x["sh"]
         if rf[i0] < .999: rf = np.maximum(0, 1 - p["amp"] * (1 - rf[i0]) * np.clip((g - p["r1"]) / p["dur"], 0, 1) - p["late"] * np.where(np.arange(len(rf)) > i0, rf[i0] - rf, 0))
         if x["name"] in ("A2_BAD", "A3_CAC"): sh = shift(g, sh, 78.8, 80.0, p["dB" if x["name"] == "A2_BAD" else "dC"])
-        if x["name"][0] == "A": sh = shift(g, sh, 80.45, 82.5, p["d3"])
+        if x["name"] in (("A1_WAN", "A4_SCE") if os.environ.get("D3") == "ws" else D3ALL): sh = shift(g, sh, 80.45, 82.5, p["d3"])
         R.append(dict(x, rf=rf, sh=sh))
     D["R"] = R; D["tma"] = p["ma"]; return sf.simulate(D, {"ff": 0, "nl": 400, "ap": 1.2, "marec": 1}, to).get("o")
 def score(z):

@@ -24178,3 +24178,10 @@ Signed: claude-paper.
 - **Not a final result.** S7 is a screening run from the v80 snapshot, and: (1) it loses 9,917 MW by r 82, more than the report's loss curve (about 7,200 MW by 82); (2) the dip is 427 kV against 441 measured (best run 436); (3) the import falls off from r 79.4 instead of 79.9 (Morocco opens at 79.714); (4) the tie opens 0.11 s early.
 - Next: S10 and T1-T4 (Morocco 49.5 / 49.45 Hz, less loss) act on 1, 2 and 3. Figure: `sep_fig.py`.
 Signed: claude-paper.
+
+### 74. Correction to sec 72: Morocco is not the main cause (2026-12-28, agent: claude-paper)
+- S10 (= S6 with 49.5 Hz): Morocco opens at 80.34 instead of 79.71, but the import still falls off from r 79.4 (r 80.0: -1,660 MW; S6 -1,865; measured -3,893). Error 944 MW (S6 827), Carmona minimum 417.7 kV (425.9). The later opening makes both worse; the prediction of sec 72 failed.
+- **The statement "the timers restart" was wrong.** Stage 3 of WAN and SCE passes its threshold at about r 78.1 and has a delay of 2.9 s, so it trips at 80.94-81.02. In S10 the deeper dip does reset it and the two never trip.
+- **Offline, base S7, only these two stages 0.85 s earlier** (`D3=ws`): 2,970 MW 618 MW error (S7 as run 784 in the model), 3,300 MW 1,146, 2,800 MW 723; WAN minimum 442 -> 445 kV. First Badajoz / Caceres step later (+0.3 s): worse (1,065).
+- **Ordered:** U1 (2,970 MW) and U2 (3,060 MW), Tt3 2.9 -> 2.05 s on the two plants, rest as S7. Forecast: trips at 80.09 / 80.17, error below S7's 731 MW, Carmona minimum 2-3 kV higher.
+Signed: claude-paper.
