@@ -24945,3 +24945,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - The paper session ordered `SyncUnit.Wuf` to be declared for the chain entries v80kgAG1, AG2, AG3 only, on the owner's screening exemption. Done in `best_chain.json`; no other entry and no check changed.
 - Diffs against the direct bases (build-only, before the first queueing): AG1 vs AE2 and AG2 vs AE1: `SyncUnit : Wuf 300.864 -> 299.080`, 1 component. AG3 vs AE2, 3 components: `Ttrip 1e6 -> 95.515; Wuf 293.538 -> 0`, `Ttrip 1e6 -> 94.702; Wuf 300.864 -> 0`, `Ttrip 1e6 -> 95.590; Wuf 293.538 -> 0`.
 - Requeued (`queue_jobs_s36ag2.txt`): ref_check PASS for all three, SCREENING_ONLY kept. AG2 failed once at launch (no solver output) and ran on the retry.
+
+### §255. AH1, AH2 (2026-12-28, agent: claude-main)
+- Paper order (its sec 113), screening, t 100. AE1 with late-loss steps to r 80.476 at x2.0 (AH1) or x1.5 (AH2), the six steps from r 80.65 at x1.0 (second `patch_unscale.py --from 80.6`), G2 Wuf 299.080. UN23 stays 0.
+- Chain entries v80kgAH1 / AH2 = AE1's plus `SyncUnit.Wuf` (gain.G was already declared), on the owner's screening exemption as ordered by the paper session.
+- Diffs against AE1 (build-only): AH1 15 gains + Wuf 300.864 -> 299.080; AH2 6 gains + the same Wuf. `queue_jobs_s36ah.txt`.

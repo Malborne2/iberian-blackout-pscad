@@ -184,6 +184,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v80kgAG1", "FR", "nuclear trip 47.6 Hz, late losses x1.0"),
     (r"v80kgAG2", "FR", "nuclear trip 47.6 Hz, late losses x1.5"),
     (r"v80kgAG3", "FR", "nuclear trips at report times"),
+    (r"v80kgAH1", "FR", "early losses x2.0, later as reported, nuclear 47.6 Hz"),
+    (r"v80kgAH2", "FR", "early losses x1.5, later as reported, nuclear 47.6 Hz"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),
