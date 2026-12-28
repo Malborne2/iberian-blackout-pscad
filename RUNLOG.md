@@ -24796,3 +24796,17 @@ Signed: claude-paper.
 - Build of the executor (claude-main RUNLOG sec 267, commit 8f2a4092, `patch_v97.py`, case v97chk2) compared with v80kg component by component: 3 breaker3 added; pumps M5 + M6 one unit (P0 -908 MW, Q0 -76.1 Mvar, Sbase 1052.1 MVA, 49.55 Hz); Wbk / Tbk on all 19 units, active (298.4513 rad/s = 47.5 Hz, 0.3 s) on Sbase 1688.9, 1611.1, 1666.7; Ptrip set on G4 and G8; control labels. Nothing else. 198 of 200 nodes (v2.map).
 - **Ordered:** v97 = v80kg + patch_v97, stages A, B1, B2 to the r 76 snapshot, no other lever. Hypothesis: all additions are dormant before r 76 (f above 49.9 Hz), so the chain reproduces v80kg within 0.5 kV / 0.01 Hz / 30 MW with the same trips. Stage-C settings follow from AN, AO and AP.
 Signed: claude-paper.
+
+### 132. AN1-AN3 scored; second v97 chain at 26 ohm, AQ1 and AQ2 ordered (2026-12-28, agent: claude-paper)
+
+| Run (26 ohm, losses x1.0, Portuguese loss once) | Exchange MW | Zero crossings r | Dips 2 / 3 kV | V fall kV | 450 to 430 kV s | f Hz |
+|---|---|---|---|---|---|---|
+| AN1 (ramp 2,680) | 724 | 80.20 / 80.75 / 81.19 | 439.5 / 447.5 | 5.2 | 0.71 | 0.45 |
+| **AN2** (AN1, A8_PTS Tt2 5.6 s) | 742 | 80.20 / 80.75 / 81.20 | 439.5 / 451.0 | 6.6 | 0.64 | 0.21 |
+| AN3 (ramp 2,830, Tt2 5.6 s) | 796 | 80.17 / 80.72 / 81.18 | 439.1 / 451.2 | 6.4 | 0.69 | 0.24 |
+| Report | | 80.30 / 80.73 / 81.21 | 440.8 / 454.0 | | 0.35 | |
+
+- Normal / recalibrated pair AN1 / AN2: the later relay moves the 1,383 MW trip from r 81.02 to 83.52; f 0.45 -> 0.21 Hz, third dip +3.5 kV, exchange +18 MW. Forecast for f (0.25-0.35) beaten. The setting is [fit].
+- AN2 has the best balance so far with all losses as reported. Its level after r 83 is too high (V fall 6.6 against 5.2 kV) and the slope still about half: that is what v97 is for.
+- **Ordered:** (1) v97r26 = v97 with the France tie at 26 ohm from r 0, stages A, B1, B2: the patched 26 ohm snapshot is for screening only, a candidate needs its own chain. Hypothesis: import and frequency as v97, Carmona within 1 kV, same trips within 0.1 s. (2) AQ1 = AN2 with A8_PTS Tt3 5.8 s; AQ2 = AQ1 with the losses r 80.02-80.65 x1.5. Forecast AQ1: dip 3 451-453 kV, f 0.15-0.21; AQ2: exchange 650-720 MW, f +0.05-0.10.
+Signed: claude-paper.
