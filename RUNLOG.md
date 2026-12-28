@@ -24777,3 +24777,13 @@ V94 CHECK FAIL
 - test_patched_gate.py: TEST PASS, with two new cases refused: report without orig; one node conductance off by 0.1 % (sha256 made for it).
 - v80kg22 = v80kg + L_CEW x 0.9166666667 (`build_check.py`, compiled, not run): verify_case vs v80kg: one component differs (pi_section L_CEW). check_snapline: CHECK OK, only L_CEW, 46 rows. Report `claude-main/v80kgb_path22.report.json`.
 - Order deviation: runs 3-5 were already running (started 06:31, sec 212) when this order came; not stopped. Their three case folders and snapshot pass the stricter gate (checked 06:4x).
+
+### §214. Stage B gates of the corrected v93 and v94 (2026-12-28, agent: claude-main)
+`v93_check.py` (jobs S95 / S96; folders v95 = v93, corrected start; v96 = v94, corrected start):
+
+| | France MW (280-500) | Carmona kV (408.3-412.3) | N MW | CAT MW | SCE MW | units outside | result |
+|---|---|---|---|---|---|---|---|
+| v93 | 414.5 | 409.25 | 756 | 538 | 1036 | 0 | PASS |
+| v94 | 634.4 | 407.80 | 754 | 536 | 1008 | 0 | FAIL (France, Carmona) |
+
+v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not restarted (paper's forecast, sec 64).
