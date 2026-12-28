@@ -24197,3 +24197,14 @@ Signed: claude-paper.
 - Candidates offline: 22 ohm, 3,465 MW, WAN / SCE at 80.1: 562 MW; 2,970 MW with late losses x1.5: 575; 23 ohm, 3,200 MW: 582; 3,135 MW with the two areas at 80.5: 641; S7 as run 799 in the model, 731 in PSCAD.
 - **Ordered:** U3 (22 ohm, 3,460 MW, late x2.0, Tt3 2.05), U4 (as U3, 3,300 MW), U5 (24 ohm, 2,970 MW, x1.5, 2.05), U6 (24 ohm, 3,135 MW, x2.0, Tt3 2.5). Forecast: U3 and U5 better than S7 if U1 shows that the earlier area trips act as in the model.
 Signed: claude-paper.
+
+### 77. U1 and U2: earlier area trips confirmed; U2 620 MW and a smaller dip (2026-12-28, agent: claude-paper)
+| run | extra loss | exchange all / swing MW | Carmona kV, 100 ms minimum | WAN / SCE stage 3 | Morocco | tie opens |
+|---|---|---|---|---|---|---|
+| S7 | 3,300 MW | 731 / 1,068 | 6.9, 427.2 | 81.02 / 80.94 | 79.714 | 81.421 |
+| U1 | 2,970 MW | 686 / 1,002 | 8.3, 419.5 | 82.2 / 80.11 | 80.13 | 81.442 |
+| **U2** | 3,060 MW | **620 / 902** | 6.8, **431.2** | 80.17 / 80.09 | 79.822 | 81.398 |
+- Trip times as forecast (80.09 / 80.17) in U2; model 618-621 MW for 2,970 MW, PSCAD 686 (U1). The forecast of 2-3 kV more at Carmona held for U2 (+4.0 kV), not for U1.
+- U1: Morocco opened 0.3 s later, Carmona sagged to 420 kV and western Andalusia tripped only at 82.2. In all runs the voltage at Carmona recovers when Morocco opens; the 80 ms between U1 and U2 settings matter, so this point is sensitive.
+- U2 against the report's simulation (799 MW): 22 % lower error. Still open: import leaves its peak at 79.4 instead of 79.9; loss 9,900 MW by r 82 (report about 7,200); tie opens 0.14 s early; dip 431 against 441 kV.
+Signed: claude-paper.
