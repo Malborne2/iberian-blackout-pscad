@@ -24504,3 +24504,16 @@ All: 22 ohm, 3,660 MW, Morocco 49.5 Hz, load P exponent 1.5, knee 1.17. Forecast
 - Largest late step: r 80.0-80.25 (RF_S 0.73 -> 0.58 in AC1), when the flow turns. After r 81.4 only 0.46 -> 0.41.
 - **Offline check** (`sep_opt2.py`, new env AP; BASE=v80kgAC1c CEW=22 AP=1.5 NL=-200, eval "late=..,r1=77.94,ma=80.27"): 588 / 629 / 675 / 740 MW for the four factors. Right order, but a rise of 152 MW where PSCAD gives 357. The model must be corrected for late losses before it is used to optimise them.
 Signed: claude-paper.
+
+### 109. AE1, AE2 (knee 1.21), pre-calibrated v93; why smaller late losses cost exchange error (2026-12-28, agent: claude-paper)
+| Run | Setting | Exchange MW | Carmona whole / V fall kV (bias) | Dips 2 / 3 kV | f Hz | Tie |
+|---|---|---|---|---|---|---|
+| AE1 | AC1, late x1.5, knee 1.21 | 572 | 4.9 / 6.5 (+0.7) | 433.8 / 441.4 | 0.40 | 81.43 |
+| AE2 | AC1, late x1.0, knee 1.21 | 727 | 4.8 / 7.7 (+1.9) | 433.3 / 442.4 | 0.22 | 81.48 |
+| v95kgZ3p | v93, four relay delays | 852 (863 without) | 6.9 / 11.5 (+11.3) | 425.6 / 438.7 | 0.36 | 81.38 |
+- **Knee 1.21 confirmed** (forecast 7-9 kV; interpolation 7.2): V fall 6.5-7.7 kV against 16.2 in the best full run. [fit]. The steep last part is still missing: the model reaches 406 kV about 1.5 s late.
+- **Pre-calibration works:** WAN / SCE / BAD / CAC trips at 80.17 / 80.12 / 79.16 / 79.39 (targets 80.20 / 80.10 / 79.20 / 79.40). It lifts the dip by 4 kV and hardly changes the exchange: relay timing is not the reason why v93 is worse than Z3.
+- **Exchange by window:** r 76.5-80.6 is the same in all six late-loss runs. Only the second swing changes: its zero crossing moves from 81.19 (x2.0) to 81.27 (x0.75), measured 81.21, and the error over r 81.0-81.45 rises from 763 to 1,945 MW.
+- **Frequency:** too high by 0.15-0.3 Hz at r 81.0-81.25, then too low. More deficit is needed before about r 80.9 and less after 81.3. Load shedding is not the cause: M_ES steps at 80.58 / 80.82 / 81.05 / 81.50 in AE1, report 80.57 / - / 81.00 / 81.38.
+- **Ordered**, all AC1 with knee 1.21; only the late-loss steps change: AF1 steps up to r 80.9 x2.0, later steps 0; AF2 steps up to r 80.6 x2.0, later 0; AF3 steps up to r 80.9 x1.5, later 0. Forecast exchange MW / f Hz: AF1 590 / 0.30, AF2 640 / 0.25, AF3 650 / 0.22; V fall 6-8 kV; dip 2 about 433 kV.
+Signed: claude-paper.
