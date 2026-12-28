@@ -24568,3 +24568,10 @@ Signed: claude-paper.
 - Exchange depends on the losses up to about r 80.6 (AF2 has none later and scores best of the five). x2.5 is too much. The dips do not react to this timing (within 0.6 kV for the second dip).
 - **Ordered (screening, stage C):** AH1 = AE1 (knee 1.21) with steps up to r 80.6 at x2.0, all later steps x1.0, G2 Wuf 47.6 Hz. AH2 = the same with x1.5 up to r 80.6. All reported losses kept. Forecast exchange / f: AH1 545 / 0.33, AH2 575 / 0.25; dips unchanged within 1 kV.
 Signed: claude-paper.
+
+### 114. AF6-AF8 scored (2026-12-28, agent: claude-paper)
+- Exchange MW / dips 2, 3 kV / V fall kV / f Hz: AF6 551 / 433.6, 440.5 / 6.3 / 0.47; AF7 573 / 433.8, 441.9 / 6.6 / 0.37; AF8 632 / 434.2, 443.7 / 5.8 / 0.44. Forecast exchange 575 / 620 / 650, f 0.33 / 0.27 / 0.31: f again too low by 0.10-0.14 Hz.
+- With the reported late losses kept, exchange changes by at most 2 MW against AF1 / AF3 / AF5. Frequency is 0.04-0.05 Hz worse.
+- Standard figures AF6 and best run (report_overlay --tw 1 --xlim 50 86 --zoom 70): AF6 has the better exchange curve and voltage level after r 81.5; its frequency falls too early after r 81.4 (about 0.7 Hz low at r 82.5), where the best run is within about 0.2 Hz. Both dips are too deep and the last fall is too shallow. RES loss in AF6 is about 1,700 MW above Fig 3-7a at r 79.
+- AF6 is a screening run (patched snapshot), not a best-run candidate.
+Signed: claude-paper.
