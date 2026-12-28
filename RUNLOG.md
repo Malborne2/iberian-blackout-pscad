@@ -24307,3 +24307,10 @@ Signed: claude-paper.
 - The swing is now 0.02-0.03 s early, so the doubled late losses are too much. Offline: W5 with x1.5 531 MW, x1.0 541 (x2.0 616); W7 with x1.0 606 (699). The dip does not change.
 - **Ordered:** Y1 (W5, x1.5), Y2 (W5, x1.0), Y3 (W7, x1.0). Forecast: error 530-610 MW, dip as before, loss at r 82 about 9,200-9,800 MW.
 Signed: claude-paper.
+
+### 88. Patched v93 snapshot rejected by EMTDC: wrong column format, my error (2026-12-28, agent: claude-paper)
+- v93sp stopped twice at start: "Abnormal termination of EMTDC by READSTORS" after !STOF. Cause: `snap_setpoint.py` wrote changed lines with 24 characters per value; EMTDC reads fixed columns (G24.16E3, one blank between, 25 per value). Sec 69 compared values only and did not see it. No simulated time lost.
+- Fixed: writer `g24` changes one field in place. New `check_snapformat.py`: the writer reproduces all 22,257 STOF / STORF / RTCF values of the original character by character; 90 changed lines keep their columns; the old file fails the check. Values are those of the old file.
+- New sha256 73f23e9c512641d01b4d5643289414008b186f70e4c3ac4b13a84b47281a088a (replaces a5ec0809...); old file kept in `snap/v93sp/old_format`. The folder holds the run.log of v80kb1, because run_v2.py reads the snapshot time (67 s) from it.
+- `snap_transplant.py` writes 24 characters per value too: do not use its output in PSCAD before this is corrected. `patch_snapline.py` is a different writer and its snapshot has run (v80kgb_path22).
+Signed: claude-paper.
