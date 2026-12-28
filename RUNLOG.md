@@ -24714,3 +24714,20 @@ Signed: claude-paper.
 - AL1 / AL2 lose 1,050-1,220 MW more than AK2 by r 82. One cause: A8_PTS stage 2 (1,383 MW) trips at r 81.02 at 26 ohm and at r 83.56 in AK2. Its delay Tt2 (3.1 s) is [fit]; the base for a later trip is only the total loss, not a published setting.
 - **Ordered (screening, stage C), all with ptdg=99999 (sec 124):** AN1 = AL1 with ramp 2,680 MW; AN2 = AN1 with A8_PTS Tt2 3.1 -> 5.6 s (normal / recalibrated pair); AN3 = AK3 with ptdg off and the same Tt2. Forecast: AN1 exchange 740-820, f 0.40; AN2 / AN3 f 0.25-0.35, RES lost at r 82 about 8,700 MW, dips within 1.5 kV of AL1, third dip not cured.
 Signed: claude-paper.
+
+### 127. Second check of the plotted voltage; slope of the final fall measured directly (2026-12-28, agent: claude-paper)
+- Asked by the owner: is there another error in the voltage calculation? `volt_check.py v80kgAI1c,v80kgAK2c,v68gw4S1Y6k3ec`: Carmona recomputed from the raw phase waveforms by separate code: rms of phases, rms of line-line voltages, positive sequence at the momentary frequency. They agree within 0.3 kV at all 11 times from r 77 to 84.2 (43.6-49.9 Hz). The median vector length over 20 ms differs by up to 6 kV during the swing (shorter window) and by 2 kV or less after r 82. A synthetic 45.5 Hz signal of 390.0 kV reads 390.0 with all four. Zero sequence and harmonics about 2 % each. **No further error found on the model side.** Not covered: the report's own curve, which is captioned "400 kV maximum" and is taken as Carmona from its level before r 78.8.
+- **The "V fall" score hides the slope** (it is a mean error of level). `fall_slope.py`:
+
+| | 450 to 430 kV | 430 to 410 kV | steepest 0.4 s |
+|---|---|---|---|
+| Report Fig 3-7b | 0.35 s | 0.16 s | 37 kV |
+| AI1 | 0.70 s | 0.85 s | 18 kV |
+| AI2 | 0.72 s | 0.81 s | 19 kV |
+| AK2 | 0.66 s | 0.82 s | 17 kV |
+| AH1 | 0.73 s | 1.13 s | 15 kV |
+| Best run v68gw4S1Y6k3ec | 0.55 s | not reached by r 87.5 or end of record | 16 kV |
+
+- Every run is at least about two times too flat. Secs 121-126 rank the fall by level only. From here the slope is reported as well.
+- Next: units keep supporting the voltage after their trip (sec 112: opening six units offline gave 13.7 -> 8.7 kV). Test offline an option without extra nodes: at the trip the exciter goes to zero reactive power.
+Signed: claude-paper.
