@@ -24422,3 +24422,18 @@ Signed: claude-paper.
 - **v93spb** (v80kb1 snapshot at r 55 patched to v93) against v95kgb over r 72-75.95: **not passed**, 12 values over the limit. Export 1,619 against 1,358 MW (-261, limit 50), still swinging by 316 MW (reference 11); frequency +5.8 mHz; N +10.0 kV, FR +3.1, PT_S -3.1; Carmona -0.8 (ok).
   So a patch of machine set-points at r 55 has not settled by r 76. It is not used for stage C. The full v93 snapshot v95kgb replaces it. Snapshots patched only in values that act after r 76 are not affected by this result.
 Signed: claude-paper.
+
+### 101. AA1-AA3: shorter line to Catalonia, more voltage-sensitive load (2026-12-28, agent: claude-paper)
+- Base Z2 (22 ohm, 3,660 MW, 49.5 Hz). Exchange error MW / second dip / third dip kV; forecast in brackets for the first two; measured dips 440.8 / 454.0. Screening runs from patched snapshots, end r 82.5.
+
+| Run | Change | Exchange | Second dip | Third dip | V fall kV, f Hz (to r 82.5) |
+|---|---|---|---|---|---|
+| Z2 | - | 531 | 428.5 | 439.2 | 9.8 / 0.30 |
+| AA1 | L_CCS x 0.5 (diagnostic) | 507 (510) | 430.7 (430) | 439.5 | 9.7 / 0.31 |
+| AA2 | load P exponent 1.5 | 551 (560) | 433.6 (433) | 440.5 | 8.8 / 0.37 |
+| AA3 | both | 567 (580) | 434.7 (435) | 441.8 | 8.6 / 0.37 |
+
+- AA1 is the lowest exchange error so far, but half the line reactance has no source. The exponent 1.5 gives +5 kV at the second and +1.3 kV at the third dip and costs 20 MW and 0.07 Hz. Together the two do not close the gap (6 and 12 kV left).
+- The offline model met both numbers within 13 MW and 0.7 kV: it can be used for this kind of change.
+- v80kgZ3K20 failed twice at launch ("run ended early at t = None") and was left out.
+Signed: claude-paper.
