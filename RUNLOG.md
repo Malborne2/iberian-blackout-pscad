@@ -24077,3 +24077,12 @@ Signed: claude-paper.
 - Test (v80kb1 to the lines of v87, 10 lines): correct file OK (370 rows changed, all equal). Refused: the unpatched file, one GM value +0.1 % (the old check passes that file), and the wrong build (v86).
 - The gate needs a build with the same parts and the new line value; for the path of 22 ohm that is v80kg with only L_CEW changed.
 Signed: claude-paper.
+
+### 66. v93 passes its start gate; v94 third try with lines x1.10 (2026-12-28, agent: claude-paper)
+- **v93 corrected (folder v95):** gate passed; raw record r 0-1: export 436 -> 400 MW, Carmona 409.6-410.0 kV. **v94 corrected (folder v96):** swing 155 to over 930 MW at the end of stage A, gate failed (634 MW). The forecast of sec 64 holds.
+- **`lf_from_record.py`:** the record and the new case can now have different lines (`--rec-es`, `--rec-cew`). With the same lines it gives the values of sec 60 (390 MW, +170 MW). `--after` is not valid when the French source has moved (false load change of 190 MW at FR); instead `--dsum 110`: PSCAD's own export falls from 524 to 414 MW between release and r 0 [fit].
+- **Start values, lines x1.10, path 22 ohm:** `catsplit_lf_v94b.json` from v95a. Export 500 MW before the release, 390 MW at r 0; CYL 1,460 MW (+410 MW over design). From v96a: +344 MW, so the two records agree within 66 MW. Shunts from `lf_trim.py v80 --es 1.10` (+883 Mvar; the same tool gives the known +2,180 for 1.26); the record gives nearly the same (CAC 217 against 210, MAD 141 / 141, SE 59 / 51, PT 72 + 104 / 68 + 94).
+- Pmec trims: CYL thermal expected 913 MW before the release -> 760 (-0.181 pu), hydro 547 -> 700 MW (+0.125 pu), sum 0.
+- **Stability test from v95a:** kick 22 -> 20 ohm: peaks 680, 600 MW; 22 -> 26 ohm: 653, 590. Dies out slowly.
+- **Forecast at r 0-1:** export 390 (gate 280-500), CAT 535, N 756, SCE 1,036, CYL hydro 700, thermal 760 MW, Carmona 409-411 kV.
+Signed: claude-paper.
