@@ -24592,3 +24592,18 @@ Signed: claude-paper.
 - Only the load P exponent raises both dips with a small effect on the exchange. L_CEW raises both but needs a new timing of the swing. Slow reactive control and core saturation do not matter.
 - **Ordered (screening, stage C):** AI1 = AH1 with load P exponent 2.0; AI2 = AF8 (24 ohm) with exponent 2.0 and G2 Wuf 47.6 Hz. Exponent 2.0 (constant impedance) is a [fit] at the upper physical limit. Forecast: AI1 dips +2 / +1 kV against AH1; AI2 dips +2 / +1 kV against AF8; exchange change below 100 MW.
 Signed: claude-paper.
+
+### 116. Weaker tie with a smaller net-load ramp, tuned offline; AJ1 ordered (2026-12-28, agent: claude-paper)
+- `swing_free.py v80kgAE1c --to 81.6`, base ff=0,ma=49.5,fro=81.45,nuc=1,knee=1.21; scored with `swing_free_score.py`. nl = change of the net-load ramp; -200 MW is the offline calibration offset. Offline base against PSCAD AE1: 258 MW rms.
+
+| L_CEW ohm / exponent | nl MW | Exchange error MW | WAN 2nd / 3rd dip kV |
+|---|---|---|---|
+| 22 / 1.5 (base) | -200 | 600 | 442 / 455 |
+| 22 / 2 | -300 | 671 | 445 / 456 |
+| 24 / 2 | -620 | 687 | 447 / 459 |
+| 26 / 2 | -1,030 | 732 | 449 / 461 |
+| 28 / 2 | -1,300 | 788 | 450 / 463 |
+
+- A weaker tie needs a smaller ramp: 3,660 MW at 22 ohm gives about 3,200 at 24 (PSCAD already uses 3,180) and 2,830 at 26 ohm. This also reduces the excess loss against Fig 3-7a at r 79.
+- **Ordered (screening, stage C, patched snapshot):** AJ1 = AI1 with L_CEW 26 ohm and ramp 2,830 MW (r 77.94-79.44). Forecast against AI1: dips +4 / +5 kV, exchange error +60 to +130 MW. Tie reactance, exponent and ramp are [fit].
+Signed: claude-paper.
