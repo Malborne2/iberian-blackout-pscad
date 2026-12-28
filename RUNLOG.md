@@ -24314,3 +24314,15 @@ Signed: claude-paper.
 - New sha256 73f23e9c512641d01b4d5643289414008b186f70e4c3ac4b13a84b47281a088a (replaces a5ec0809...); old file kept in `snap/v93sp/old_format`. The folder holds the run.log of v80kb1, because run_v2.py reads the snapshot time (67 s) from it.
 - `snap_transplant.py` writes 24 characters per value too: do not use its output in PSCAD before this is corrected. `patch_snapline.py` is a different writer and its snapshot has run (v80kgb_path22).
 Signed: claude-paper.
+
+### 89. X1, X2: Morocco at 49.5 Hz opens at the reported time (2026-12-28, agent: claude-paper)
+| run | settings (cable fix in) | exchange MW | after best shift | dip (100 ms mean) | mean shortfall kV | Morocco | tie opens | loss @82 |
+|---|---|---|---|---|---|---|---|---|
+| W1 | 22 ohm, 49.6 Hz | 593 | 575 (-0.01 s) | 430.4 @80.44 | 2.9 | 79.648 | 81.371 | 10,440 |
+| **X1** | W1 with 49.5 Hz | **553** | 550 (-0.01) | 427.6 @80.46 | 3.5 | **80.321** | 81.402 | 9,948 |
+| W3 | 24 ohm, 49.6 Hz | 626 | 608 (-0.01) | 431.5 @80.45 | 2.4 | 79.718 | 81.392 | 9,968 |
+| X2 | W3 with 49.5 Hz | 705 | 586 (-0.03) | 429.5 @80.40 | 3.0 | **80.299** | 81.375 | 9,796 |
+- Report: Morocco 80.229 (first circuit) and 80.473 (second). 49.5 Hz gives 80.30-80.32, between the two. 49.6 Hz was a fit; the opening time is evidence for 49.5 Hz. The rejection of a later opening in sec 75 was caused by the cable fault and is withdrawn.
+- Cost: dip 2-3 kV deeper. X1 has no early 880 MW trip at western Andalusia (r 80.07 in W1) and no Granada trip at 81.4. X1 is the best exchange curve so far; forecast was about 600 MW and 427 kV for the second dip.
+- X2 is 0.03 s early: 24 ohm needs fewer late losses. Decide with Y1-Y3 (running).
+Signed: claude-paper.
