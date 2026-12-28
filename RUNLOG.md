@@ -24191,3 +24191,9 @@ Signed: claude-paper.
 - In the T runs, WAN and SCE never trip (deeper dip), and all runs reach the import peak at r 79.4-79.5 and leave it slowly; measured: held to 79.9, then about twice as fast.
 - Offline, base S7, WAN and SCE 0.85 s earlier: path 24 ohm 621 MW (2,970 MW), 22 ohm 562 MW (3,465 MW), 20 ohm 759 MW (3,795 MW). Search over all parameters running; PSCAD decides after U1 / U2.
 Signed: claude-paper.
+
+### 76. Search over all live levers levels off; U3-U6 ordered (2026-12-28, agent: claude-paper)
+- `sep_opt2.py`, base S7, 9 parameters incl. path 18-26 ohm, 240 cases: best 588 MW; ten different settings between 588 and 636. The levers trade against each other; more search will not help, PSCAD decides.
+- Candidates offline: 22 ohm, 3,465 MW, WAN / SCE at 80.1: 562 MW; 2,970 MW with late losses x1.5: 575; 23 ohm, 3,200 MW: 582; 3,135 MW with the two areas at 80.5: 641; S7 as run 799 in the model, 731 in PSCAD.
+- **Ordered:** U3 (22 ohm, 3,460 MW, late x2.0, Tt3 2.05), U4 (as U3, 3,300 MW), U5 (24 ohm, 2,970 MW, x1.5, 2.05), U6 (24 ohm, 3,135 MW, x2.0, Tt3 2.5). Forecast: U3 and U5 better than S7 if U1 shows that the earlier area trips act as in the model.
+Signed: claude-paper.
