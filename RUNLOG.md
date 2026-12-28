@@ -25033,3 +25033,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order: the chains end as v80kg. Prepared: `queue_jobs_s36v97_{S,K,G}.txt` and `queue_jobs_s36v97r26_{B,S,K,G}.txt` (the v80 S80 / K80 / G80 commands with the names changed; spec lines v97k, v97r26k = v80k in stagec_v80.txt). S stage = v79_check against the matching record (v97b against v80b1, v97r26b against v97b1), since S80 itself ended exit 1 against v71b1.
 - Records like for like: v97a / v80a, v97b1 / v80b1, v97kb1 / v80kb1, v97kgb / v80kgb. Config diffs: v97b vs v80 (B), v97k vs v80k and v97kg vs v80kg (build-only check before each job).
 - v97 vs v97r26 (stage A cases): 1 component, pi_section L_CEW (Lp1, Lz1, Rp1, Rz1); B97r26 allows L_CEW only against v97 after its stage B.
+
+### §272. v97 and v97r26 queued from A to G with a check job after every stage (2026-12-28, agent: claude-main)
+- Paper order. New `iberia_eq/pscad/chain_check.py`: compares a stage record with the reference (Carmona, frequency, PFR outside +-0.1 s of switching; RES TRIP / STGSH, BRK* and unit disconnections; the three breaker units' P, Q within 0.02 pu and not disconnected; PT pump power), and optionally the case diff with an allow list. Exit 1 on a miss. Self-test v80a against itself PASS; the B97 allow list passes v97chk3 against v80kg.
+- `queue_jobs_s36v97chain.txt`: CA97, B97, S97, K97, CK97, G97, CG97, each on ok:<previous>; limits 0.5 kV, 0.01 Hz, 30 MW, trips within 0.02 s; CK / CG include the case diff vs v80k / v80kg.
+- `queue_jobs_s36v97r26chain.txt`: CA26 ... CG26 against v97 at 1 kV, 0.01 Hz, 50 MW, 0.1 s; case diff L_CEW only. CA26 waits for A97r; B97r26 needs B97 (verify reference), so a v97 miss before B97 also stops v97r26.
+- No stage C behind G. Two solver places are for the chains.
