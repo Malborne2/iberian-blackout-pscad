@@ -213,6 +213,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v97(a|b|k|kg|kb1|kgb)?$", "FR", "v97 base chain, generators can leave the grid"),
     (r"v80kgAQ1", "FR", "AN2, both southern Portugal delays longer"),
     (r"v80kgAQ2", "FR", "AQ1, early losses x1.5"),
+    (r"v80kgAR1", "FR", "AP2, early losses x1.5"),
+    (r"v80kgAR2", "FR", "AQ2, ramp 2,580 MW"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),

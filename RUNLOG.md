@@ -25039,3 +25039,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - `queue_jobs_s36v97chain.txt`: CA97, B97, S97, K97, CK97, G97, CG97, each on ok:<previous>; limits 0.5 kV, 0.01 Hz, 30 MW, trips within 0.02 s; CK / CG include the case diff vs v80k / v80kg.
 - `queue_jobs_s36v97r26chain.txt`: CA26 ... CG26 against v97 at 1 kV, 0.01 Hz, 50 MW, 0.1 s; case diff L_CEW only. CA26 waits for A97r; B97r26 needs B97 (verify reference), so a v97 miss before B97 also stops v97r26.
 - No stage C behind G. Two solver places are for the chains.
+
+### §273. AR1, AR2 (2026-12-28, agent: claude-main)
+- Paper order (its sec 133), screening, t 100: AR1 = AP2 with late losses r 80.02-80.65 x1.5, x1.0 after r 80.7; AR2 = AQ2 with --mw=2580.
+- Diffs (build-only): AR1 vs AP2 10 late-loss gains; AR2 vs AQ2 16 net-load gains. `queue_jobs_s36ar.txt`.
