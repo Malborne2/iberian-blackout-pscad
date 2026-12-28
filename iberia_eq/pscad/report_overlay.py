@@ -29,13 +29,18 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from legacy_out import load
 from hvdc_model import hvdc_mw
-from pmu import pmu
+from pmu import pmu as pmu50
+def pmu(t, va, vb, vc, cycles=3, **k):
+    """sec 96: magnitude = rms of the three phases over the same window. The 50 Hz correlation of pmu.py reads low when the frequency is off 50 Hz (8 % at 46 Hz). --pmu50 = old method."""
+    q = pmu50(t, va, vb, vc, cycles=cycles, **k)
+    if "--pmu50" in sys.argv: return q
+    n = int(round(cycles / (50 * (t[1] - t[0])))); s = np.convolve(va ** 2 + vb ** 2 + vc ** 2, np.ones(n) / n, "full")[:len(t)]; q["V"] = np.sqrt(np.interp(q["t"], t, s)); return q
 ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", type=float, default=12.0); ap.add_argument("--tw", type=float, default=None)
 ap.add_argument("--xlim", type=float, nargs=2, default=[50.0, 86.0]); ap.add_argument("--build")
 ap.add_argument("--zoom", type=float, help="S32 sec 22 (owner): panels 2-5 (Fig 3-7b, frequency, imbalance, France) from this r to --xlim end; panel 1 (Fig 1-8) keeps --xlim; writes overlay_<tag>_z.png")
 ap.add_argument("--prefix", help="cold run whose snapshot <tag> restarted from (e.g. rp6k): supplies the part before the snapshot")
 ap.add_argument("--score", help="S32 sec 30: append one line of report-error metrics to this file (response_surface.py)")
-ap.add_argument("--full", action="store_true", help="sec 101: all report / model curves (default: one report curve and one model curve per panel, owner)"); a = ap.parse_args()
+ap.add_argument("--full", action="store_true", help="sec 101: all report / model curves (default: one report curve and one model curve per panel, owner)"); ap.add_argument("--pmu50", action="store_true", help="sec 96: old voltage measure (fixed 50 Hz window)"); a = ap.parse_args()
 import chain_of as _co                                            # S34 sec 153: staged runs find their own earlier stages; real time (tw 1)
 if a.prefix is None:
     _p = _co.prefix(a.tag)

@@ -24387,3 +24387,10 @@ Signed: claude-paper.
 - The Z runs end at r 82.5, before the collapse. **Ordered:** `v80kgZ2L` = Z2 to r 88; v93's stage C runs also to r 88.
 - Best full run (to r 84.5): the voltage starts to fall later and slower than measured. Z2 and Z3 at r 82.5: about 470 kV (measured about 462) and 47.2 / 47.5 Hz (measured 47.9).
 Signed: claude-paper.
+
+### 96. Voltage in the standard figure read too low when the frequency falls (2026-12-28, agent: claude-paper)
+- `pmu.py` correlates with a fixed 50 Hz over 3 cycles. Off 50 Hz this reads low (`pmu_check.py`, best run v68gw4S1Y6k3ec, Carmona): r 82 465 instead of 474 kV (-2 %), r 83 456 / 473, r 83.5 432 / 462, r 83.7 418 / 457 (-8 %), r 84.2 372 / 437 (-15 %). The rms of the three phases and a correlation at the momentary frequency agree within 0.3 kV.
+- **Consequence:** the good match of the best run with the final fall of Fig 3-7b was partly this fault. Correct: the voltage falls later and slower than measured (r 83.5: 462 against 432 kV). Before r 80.5 the effect is below 1 %.
+- `report_overlay.py` now uses the rms of the three phases; `--pmu50` gives the old curve. `pmu.py` is used by 90 scripts in iberia_eq and by two scripts of the paper repository (extract_curves.py, part2_fig.py): voltages after about r 81 from them must be checked before use. `dip_measure.py`, `third_dip.py`, `curve_err.py` and `collapse_fig.py` use the rms and are not affected.
+- Standard figures for Z2, Z3 (prefix v80kgb,v80kb1) and the best run made again. Loss panel: Z3 has 1,560 MW more than Fig 3-7a at r 79 (best run 600 MW less): the net load ramp that gives the right exchange exceeds the reported imbalance.
+Signed: claude-paper.
