@@ -30,6 +30,10 @@ warnings.filterwarnings("ignore"); H_ = os.path.dirname(os.path.abspath(__file__
 SB, WB = 100.0, 2 * np.pi * 50; ZB = 400.0 ** 2 / SB
 UBUS = {"RT_4": "G4 N thermal term", "RT_5": "G5 N hydro term", "RT_1": "G1 Almaraz II term", "RT_2": "G2 Cat nuclear A term", "RT_3": "G3 Cat nuclear B term", "RT_6": "G6 SW CCGT term", "RT_7": "G7 E CCGT term",
         "RT_8": "G8 PT conventional term", "RT_9": "Morocco term", "RT_10": "NW", "RT_11": "N", "RT_12": "CYL", "BRKE3": "CAT", "RT_16": "VAL", "RT_14": "BAD", "RT_13": "SCE", "RT_15": "WAN", "RT_17": "CEW", "RT_18": "CEE"}
+V97 = {"BRKG4": "RT_4", "BRKE1NW": "RT_10", "BRKG8": "RT_8", "RT_4": "RT_5", "RT_5": "RT_6", "RT_6": "RT_7", "RT_7": "RT_9", "RT_8": "RT_11", "RT_9": "RT_12", "RT_10": "RT_13", "RT_11": "RT_14", "RT_12": "RT_15", "RT_13": "RT_16", "RT_14": "RT_17", "RT_15": "RT_18"}
+def v80lab(calls):
+    """v97 (unit breakers, patch_v97.py) renumbers the unit labels: give every call its v80 label, so that all tables here keep their keys. Other builds: unchanged."""
+    return [[V97.get(x[0], x[0])] + list(x[1:]) for x in calls] if any(x[0] == "BRKG4" for x in calls) else calls
 PBUS = {"R9_Cadiz": "WAN-TS", "R6_Sevilla": "WAN-TS"}            # completed from the build log map below
 PB = {"CAT_S": "CAT-S", "PS_ARA": "PS-ARA", "PS_CYL": "PS-CYL", "PS_PT": "PS-PT", "PT_N": "PT-N", "PT_S": "PT-S", "MA_B": "MA-B", "BAD_TS": "BAD-TS", "WAN_TS": "WAN-TS", "Morocco_term": "Morocco term"}
 HDR = "Sbase Vbase VbaseLN Ibase H P0 Q0 V0 Ph0 Vctl Tstart Pmec Kgov Tgov GovLim KA KF TF Ttrip Ptrip XCc Kdrp Kiq XmD XmD1 XmD2 XmQ XmQ1 XmQ2 XmP PSSK PSSTw PSST1 PSST2 PSST3 PSST4 ExTA MTq01 ExTB ExTC Krt1 Trt IRmp Uelq Kuel Wuf Tuf Wof Tof".split()
@@ -59,7 +63,7 @@ def prep(run, r0=76.2):
         z = slice(k0 - 100, k0 + 101); q = pmu(t[z], *(c[f"V_{b}[{i}]"][z] for i in (1, 2, 3)), cycles=3, rate=1 / dt); tc = q["t"] - 12 - (0.06 - dt) / 2; ok = np.isfinite(q["V"]) & np.isfinite(q["ang"])
         V0[PB.get(b, b)] = np.interp(r0, tc[ok], q["V"][ok]) / 400 * np.exp(1j * np.interp(r0, tc[ok], np.unwrap(q["ang"][ok])))
     U = []
-    for u, a in list(zip(od("SyncUnit"), cl("SyncUnitDyn"))) + list(zip(od("PumpUnit"), cl("PumpUnitDyn"))):
+    for u, a in list(zip(od("SyncUnit"), v80lab(cl("SyncUnitDyn")))) + list(zip(od("PumpUnit"), cl("PumpUnitDyn"))):
         pump = u.startswith("P"); d = {k: fl(v) for k, v in zip(PHDR if pump else HDR, a[1:])}
         if pump:
             d.update(XCc=0.0, Kdrp=0.0, Kiq=0.0, XmD=1.79, XmD1=0.169, XmD2=0.135, XmQ=1.71, XmQ1=0.228, XmQ2=0.2, MTq01=0.85, Krt1=0.0, Trt=0.0, IRmp=1.0, Wof=1e9, Tof=1.0, Wuf=0.0, Tuf=1.0)

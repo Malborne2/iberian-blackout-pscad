@@ -7,7 +7,7 @@ import argparse, os, re, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from legacy_out import load
 import res_loss
-from swing_free import UBUS
+from swing_free import UBUS, v80lab
 ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--at", type=float, nargs="+", default=[77.5, 78.5, 79, 79.5, 80, 80.5, 81, 81.5, 82, 82.5, 83, 83.5, 84, 84.5, 85]); a = ap.parse_args()
 R = os.environ["PSCAD_RUNS"]; os.environ["PSCAD_RUNROOT"] = os.environ["PSCAD_CASES"]; bld = res_loss.build_of(a.run); t, c = load(os.path.join(R, a.run), "v2"); r = np.asarray(t, float) - 12; T = [x for x in a.at if x < r[-1]]
 n = max(1, int(round(.06 / np.median(np.diff(r))))); K = np.ones(n) / n; ch = lambda k: np.asarray(c[k], float); sm = lambda x: np.convolve(np.pad(x, (n // 2, n - 1 - n // 2), mode="edge"), K, "valid"); at = lambda x: np.interp(T, r, x); row = lambda s, x, f="{:7.0f}": print(f"  {s:34s}" + "".join(f.format(v) for v in at(x)))
@@ -17,7 +17,7 @@ for q in re.finditer(r'name="[^"]*?((?:SyncUnit|PumpUnit)\(\d+\))[^"]*"[^>]*?ind
 od = lambda d: sorted((u for u in ci if u.startswith(d + "(")), key=ci.get); k0 = int(np.searchsorted(r, 76.3)); jumps = lambda x, h: [round(float(r[i]), 2) for i in np.flatnonzero(np.abs(np.diff(x)) > h) if r[i] > 76.3]
 def first(m): i = np.flatnonzero(m & (r > 76.3)); return f"{r[i[0]]:.2f}" if len(i) else "-"
 print(f"{a.run} (build {bld})\nA. units"); SQ = {}; tm = np.zeros(len(r)); qs = np.zeros(len(r)); ps = np.zeros(len(r)); qp = np.zeros(len(r))
-for u, v in list(zip(od("SyncUnit"), cl("SyncUnitDyn"))) + list(zip(od("PumpUnit"), cl("PumpUnitDyn"))):
+for u, v in list(zip(od("SyncUnit"), v80lab(cl("SyncUnitDyn")))) + list(zip(od("PumpUnit"), cl("PumpUnitDyn"))):
     S = float(v[1]); P, Q, M = sm(ch(u + ":POUT")) * S, sm(ch(u + ":QOUT")) * S, ch(u + ":TMECH") * S; pump = u[0] == "P"; b = UBUS.get(v[0], v[0]) if not pump else "pump " + v[6]
     if v[0] in ("RT_17", "RT_18", "RT_9"): continue
     print(f"  {b:24s} S {S:6.0f}  P {P[k0]:6.0f} MW  Q {Q[k0]:6.0f} | turbine off r {first(np.abs(M) < .2 * abs(M[k0])):>5s} | breaker open r {first((np.abs(P) < 3) & (np.abs(Q) < 3)):>5s} | Q at " + " ".join(f"{x:g}:{y:.0f}" for x, y in zip(T, at(Q)) if x >= 81.5))
