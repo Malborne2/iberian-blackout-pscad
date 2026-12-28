@@ -42,7 +42,9 @@ def prep(run, r0=76.2):
     case = os.path.join(os.environ["PSCAD_CASES"], case_of(run)); B = case + "/v2.gf81_x86/"
     s = re.sub(r"&\s*\n\s*&", "", open(B + "Main.f", encoding="latin-1").read()); mp = open(B + "v2.map", encoding="latin-1").read()
     cl = lambda n: [[v.strip() for v in x.split(",")] for x in re.findall(rf"CALL {n}\((.*?)\)\s*\n", s, flags=re.S)]
-    od = lambda d: list(dict.fromkeys(re.findall(rf'Path="Main\(0\)\\({d}\(\d+\)):', mp)))
+    ci = {}                                                      # instance numbers differ between builds: the channel index follows the order of the CALLs (RUNLOG sec 64)
+    for q_ in re.finditer(r'name="[^"]*?((?:SyncUnit|PumpUnit|RES_Plant)\(\d+\))[^"]*"[^>]*?index="(\d+)"', open(os.path.join(os.environ["PSCAD_RUNS"], run, "v2.infx"), encoding="latin-1").read()): ci[q_[1]] = min(int(q_[2]), ci.get(q_[1], 10 ** 9))
+    od = lambda d: sorted((u_ for u_ in ci if u_.startswith(d + "(")), key=ci.get)
     X = {}
     for u in ET.parse(case + "/v2.pscx").getroot().iter("User"):
         if (u.get("defn") or "").endswith("pi_section"): p = {q.get("name"): q.get("value") for q in u.iter("param")}; X[p["Name"]] = WB * float(p["Lp1"].split()[0])

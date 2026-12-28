@@ -24047,3 +24047,26 @@ Signed: claude-paper.
 - **Runs, all from v80kgb (r 76-82.5):** v80kgCf (common settings), Cf22 (path 22 ohm, `v80kgb_path22.snp`), CfA12 (exponent 1.2), Cf22A12 (both), Cf22A15 (22 ohm, exponent 1.5 [FR] Table 4-23 winter, 2,700 MW; upper bound, not a summer value). Predictions: the table. Carmona is about 8 kV below WAN in v80, and the model reads WAN about 5 kV high.
 - Limits: v80 starts with wrong unit powers (sec 54), so the batch ranks the levers; it does not give the final values.
 Signed: claude-paper.
+
+### 64. v94 is unstable after release: the line factor 1.26 is too large for this equivalent (2026-12-28, agent: claude-paper)
+- **First try of v94** failed its stage B gate: export 975 MW at r 0-1 (forecast 619, sec 60), Segovia tripped at r 0.71. Cause: a swing against France that grows after release. Export peaks 540 / 910 / 1,415 MW at t 6.6 / 9.4 / 12.2 s; BAD 367-422 kV. v93 and v80 stay within 244-391 / 345-486 MW.
+  The forecast took a settled state for granted; that is why it was wrong.
+- **Fix in `swing_free.py`:** units and plants were paired with the instance order of `v2.map`, which belongs to the latest build of the case, not to the record. In v94a that gave the CAT power to BAD. Now the channel index of the record sets the order. The v80kgCpc screen is unchanged (4,806 MW @79.71). **Results of this tool for other records before this fix are to be repeated before use.**
+- **`settle_test.py`** (swing model from t 6 or 7 s). Against the records: v93a good (peak 377 against 391 MW, WAN within 4 kV); v94a also grows, but more slowly than in PSCAD (575 against 910 MW). So the model is on the optimistic side.
+- **Same small kick (path 22 -> 20 ohm; 24 -> 22 where stated), start of v93a:**
+
+| Lines | Result to t 12 s |
+|---|---|
+| x1.00, 1.05, 1.10 | dies out (second peak lower than the first: 375 / 361 / 356 against 485 / 473 / 463 MW) |
+| x1.12 and x1.15, 24 ohm | second peak lower, slowly (359 against 457; 375 against 453) |
+| x1.20 | grows (449-472, then 487) |
+| x1.26, 22 or 24 ohm | grows to collapse at t 11.5-12 s |
+| x1.26 with exciter gain 5 / 10 | collapse; 10 is worse |
+| x1.26 with half the droop, slow control frozen, or load exponent 1.2 | collapse |
+| v94a state x1.26, CYL hydro 0.45 / 0.60 / 0.75 pu | collapse in all three |
+
+- **So the corrected start does not cure v94** [forecast; the run goes on and tests it]. At t 6.2 s it stood at BAD 401.9 against 411.5 kV in v93.
+- **Dip benefit that is left** (`dip_screen.py v80kgCpc`, path 22 ohm): min WAN 424 / 433 / 437 / 442 kV for x1.00 / 1.10 / 1.15 / 1.26; import 4,831 / 4,811 / 4,804 / 4,783 MW; zero 80.58 / 80.47 / 80.42 / 80.33.
+- **Proposal: x1.10 for v94.** 1.26 is the value of the 400 kV line itself (SOURCES); the lower-voltage network in parallel, which the equivalent does not have, lowers the effective reactance [inf]; 1.10 is therefore a fit between 1.00 and 1.26, not a published value.
+- The dip screen starts at r 76 and lasts 5 s: it cannot show a slowly growing swing. **New rule for line changes: `settle_test.py` first.**
+Signed: claude-paper.
