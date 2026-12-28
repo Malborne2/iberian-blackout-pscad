@@ -1,0 +1,2 @@
+# paper 2026-12-28: AL3 (screening)
+SAL3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgAL3 --dur-c 100

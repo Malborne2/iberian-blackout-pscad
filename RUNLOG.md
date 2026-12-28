@@ -24973,3 +24973,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §260. AL1, AL2: net-load ramp on AK3 (2026-12-28, agent: claude-main)
 - Paper order (its sec 121), screening, t 100: AK3 with --mw=2530 (AL1) and 2300 (AL2).
 - Built against AK3: only the 16 net-load gains differ (-0.01133814 -> -0.01013622 / -0.009214744). Chain entries = AK3's. `queue_jobs_s36al.txt`.
+
+### §261. AL3: net-load ramp on AK2 (2026-12-28, agent: claude-main)
+- Paper order (its sec 122), screening, t 100: AK2 (built ramp 3,180 MW, checked) with --mw=2950.
+- Built against AK2: only the 16 net-load gains differ (-0.01274038 -> -0.01181891). Chain entry = AK2's. `queue_jobs_s36al3.txt`.
