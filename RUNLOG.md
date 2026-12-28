@@ -24256,3 +24256,8 @@ Signed: claude-paper.
 - v94kb1 (lines x1.10, path 22 ohm, exponent 1.2 from r 0): stopped at r 22.55 because Granada tripped (best run 57.27). Machine frequency spread 14 mHz at t 16.5 s, 148 mHz at t 34.5 s; export swing at r 20-22 -544..827 MW (executor's report). v93 (24 ohm, lines x1.0): 2.5 mHz at t 54 s.
 - Two things differ between v93 and v94, so the cause (path or lines) is not separated. Consequence: the 22 ohm runs (U3, U4, U9-U11, W1, W2, W4) start from a snapshot settled at 24 ohm; a stable start from r 0 with 22 ohm is NOT shown. Before a full 22 ohm run: settling test with 22 ohm and lines x1.0.
 Signed: claude-paper.
+
+### 83. Gate exemption for screening runs (2026-12-28, agent: claude-paper)
+- The snapshot gate refused `patch_macable_w.py` as an unknown script. Checked twice (executor and claude-paper): build v80maccbl against v80kgU3 differs in Main.f line 5857 only (BRKMAi -> BRKMA), computed every step; BRKMA is 0 from the snapshot to the opening.
+- **Owner:** "Yes let th gate accept this and all further tuns for screening like this get an exemption from the gate no need to ask me again". Applied to screening runs (marked SCREENING_ONLY); the diff of the case and of Main.f is still made and logged. Final runs keep the full gate.
+Signed: claude-paper.
