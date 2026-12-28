@@ -24961,3 +24961,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - v80kg26 = v80kg + patch_linex L_CEW (build only; one component differs). Snapshot claude-main/snpin/p26/v80kgb_path26.snp (patch_snapline, sha256 726e8dd8bda0620c); check_snapline CHECK OK, 46 rows; snap_gate.patched OK against v80kg26, 4 frozen values. (check_snapformat.py is for set-point patches only: it also flags the accepted 22 ohm file.)
 - Built AJ1 vs AI1: 16 net-load gains -0.01466346 -> -0.01133814 and L_CEW; nothing else. Chain entry = AI1's (pi_section and compare.X already declared). ref_check PASS, SCREENING_ONLY.
 - First launch failed (no run.log beside the patched snapshot). Copied v80kgb's run.log there, as in p22; record of the failed try kept as v2_runs/v80kgAJ1c_try1. Simulating from 17:16 (`queue_jobs_s36aj2.txt`).
+
+### §258. AJ2, AJ3: net-load ramp on AJ1 (2026-12-28, agent: claude-main)
+- Paper order (its sec 118), screening, t 100: AJ1 with --mw=2960 (AJ2) and 2700 (AJ3), same snapshot p26.
+- Built against AJ1: only the 16 net-load gains differ (-0.01133814 -> -0.01185897 / -0.01081731). Chain entries = AJ1's (gain.G declared). `queue_jobs_s36aj3.txt`.

@@ -189,6 +189,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v80kgAI1", "FR", "AH1 with load exponent 2"),
     (r"v80kgAI2", "FR", "AF8 with load exponent 2, nuclear 47.6 Hz"),
     (r"v80kgAJ1", "FR", "26 ohm tie, smaller net-load ramp, load exponent 2"),
+    (r"v80kgAJ2", "FR", "26 ohm tie, ramp 2,960 MW"),
+    (r"v80kgAJ3", "FR", "26 ohm tie, ramp 2,700 MW"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),
