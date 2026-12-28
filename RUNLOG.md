@@ -24919,3 +24919,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §248. AD1-AD3, late losses on AC1 (2026-12-28, agent: claude-main)
 - Paper order: AC1 with late losses x1.25 / x1.0 / x0.75, to t 100, screening only. AC1 itself is x2.0 (not x1.5 as the order said). Each built case differs from AC1 only in 15 late-loss gains, scaled 0.625 / 0.500 / 0.375. `stagec_w.txt`, `queue_jobs_s36ad.txt`.
+
+### §249. AE1, AE2 and v95kgZ3p (2026-12-28, agent: claude-main)
+- Paper order. AE1 / AE2 = AC1 with late losses x1.5 / x1.0 and core knee 1.21 (screening). v95kgZ3p = v95kgZ3 with stage delays WAN3 1.67, SCE3 1.70, BAD2 1.31, CAC2 1.55 s (full gate).
+- Build-only diffs before start: AE vs AC1: 15 late-loss gains and core CK only; Z3p vs v95kgZ3: those four delays only. `stagec_w.txt`, `stagec_v95c.txt`, `queue_jobs_s36ae.txt`. Dashboard title patterns reordered (longer names first).
