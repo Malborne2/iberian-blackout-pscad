@@ -15,5 +15,6 @@ while True:
             if len(sys.argv) > 3: sys.exit(0)
         m = t >= 8
         if m.any() and p[m].max() - p[m].min() > 400: print(f"EARLY WARNING: PFR {p[m].min():.0f} to {p[m].max():.0f} MW after t 8 s (t now {t[-1]:.1f})"); break
+    if end and t is None: t, c = load(run, "v2"); p = c["PFR"][:len(t)]; t = t[:len(p)]       # outputs already moved to the run folder
     if end: print(f"run ended at t {t[-1]:.2f}; PFR after 8 s {p[t >= 8].min():.0f} to {p[t >= 8].max():.0f} MW"); break
     time.sleep(60)
