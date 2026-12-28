@@ -24808,3 +24808,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - test_patched_gate.py: TEST PASS (all cases, set points: correct file passes with 83 frozen values covered; one byte and an uncovered H refused).
 - v93sp: `queue_jobs_s36sp.txt` = G95 command from the patched state; `queue_v93sp.sh` queues it once v95kg is built and passes the gate.
 - New v94, t 4.86: balance OK, DVR 0, export 484 MW (expected 500), CAT unit 0.9 pu (535 MW). `watch_export.py` armed for swings > 400 MW after t 8.
+
+### §219. v93 stage B2 split at r 66 (2026-12-28, agent: claude-main)
+- Paper order (the owner asks whether new designs can start closer to r 76). G95 was still waiting (ok:K95). The queue does not reload a waiting job's command, so stage_variant splits b2 when `split_<name>` exists: `split_v95kg`. One job, same built case, no parameter change: run v95kgm (t 67 -> 78, snapshot at r 66), then v95kgb (t 78 -> 88, snapshot at r 76). Part 2 starts only if part 1 passes (the script stops otherwise). v93sp stays one run; its queue script now waits for v95kgm.

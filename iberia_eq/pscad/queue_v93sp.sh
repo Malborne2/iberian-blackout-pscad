@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # paper 2026-12-28 (sec 70): once v95kg is built and its solver runs, repeat the gate on that case, then queue v93sp
 cd /c/PSCAD_work/claude-main/w36/iberia_eq/pscad; export PSCAD_WORK=C:/PSCAD_work/claude-main
-until grep -q simulated /c/PSCAD_work/claude-main/v2_runs/v95kgb/run.log 2>/dev/null; do
+until grep -q simulated /c/PSCAD_work/claude-main/v2_runs/v95kgm/run.log 2>/dev/null; do
   grep -qE " (end|skip) +(K95|G95) .*(exit [1-9]|dependency)" /c/PSCAD_work/claude-main/repo/iberia_eq/pscad/jobs_s36v95.log && { echo "v93 K95 / G95 failed: v93sp not queued"; exit 1; }; sleep 120; done
 python -c "
 import snap_gate

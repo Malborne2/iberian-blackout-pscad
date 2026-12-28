@@ -99,6 +99,9 @@ order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through and 
 prev = src
 for st in stages:
     _, dur, snap, tag = SNAP[st]
+    if st == "b2" and os.path.isfile(os.path.join(HERE, f"split_{A.name}")):    # paper 2026-12-28: a snapshot at r 66 too (t 78), same built case;
+        run(f"{A.name}m", ["--from", prev, "--dur", "78.05", "--snap", "78.0"])  # run() stops the chain if this part fails
+        prev = os.path.join(RUNS, f"{A.name}m", f"{A.name}m.snp")
     run(tag, ["--from", prev, "--dur", dur] + (["--snap", snap] if snap else []) + (["--patched-report", A.patched_report] if A.snp and prev == src else []) + (["--screening", A.screening] if A.screening else []))
     prev = os.path.join(RUNS, tag, f"{tag}.snp")
 log(f"{A.name}: {' '.join(stages)} done")
