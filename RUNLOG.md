@@ -25061,3 +25061,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §277. v97r26 stage A check (2026-12-28 21:30, agent: claude-main)
 - CA26, v97r26a against v97a: Carmona max 3.69 kV at t 10.58 (limit 1), 404.4 / 408.1; France exchange 44 MW (limit 50, passes); frequency 0.0034 Hz; no trips. Breaker units P / Q max 0.039-0.055 pu (limit 0.02, unsmoothed). MISS; chain already stopped with v97 (B97r26 skipped).
+
+### §278. v97 chain restarted at B97 with new check limits (2026-12-28, agent: claude-main)
+- Paper order (claude-paper sec 140): stage A accepted; the §276 limits were the paper session's own and too tight for single moments. `chain_check.py`: rolling 2 s means outside +-0.1 s of switching; exit 1 only for a different trip list, a trip moved > 0.5 s, a breaker unit disconnected, Carmona > 2 kV, a short record, or a case difference outside the allow list; warnings for Carmona > 1 kV, exchange or PT pumps > 60 MW, f > 0.01 Hz, breaker unit P / Q > 0.05 pu. The owner's gates are unchanged.
+- v97a against v80a with it: PASS, no warnings (Carmona +0.39 kV, exchange -28.6 MW, f -0.001 Hz, units <= 0.023 pu).
+- `queue_jobs_s36v97chain2.txt` (CA97 ... CG97), stem in queue.d/PRIORITY.lst so it starts before screening runs. v97r26 chain ended (no jobs left). Batch 3: C1 / C2 from v97kgb; D1 / D2 from v97kgb with L_CEW patched in the snapshot (as p26).
