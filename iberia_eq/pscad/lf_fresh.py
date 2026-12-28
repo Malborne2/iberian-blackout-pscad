@@ -1,11 +1,11 @@
 """New start load flow on the network as built (RUNLOG sec 55, agent claude-paper): every unit at its design power and at its old start voltage, new angles. Writes the json for patch_lfstate.py --new.
-usage: python iberia_eq/pscad/lf_fresh.py <case folder> --out catsplit_lf_<name>.json [--res 0.9] [--net catsplit_net_ls25.p] [--old catsplit_lf_ls25.json]
+usage: python iberia_eq/pscad/lf_fresh.py <case folder> --out catsplit_lf_<name>.json [--res 0.9] [--es 1.26] [--net catsplit_net_ls25.p] [--old catsplit_lf_ls25.json]
 Units sit at their 400 kV buses in PSCAD (step-up transformer inside the machine): one PV source per unit bus. The CE equivalents keep their voltage and angle and take the rest: the export to France is a result.
 A second solution with the new angles held (as PSCAD does until the release at t 5 s) must give back the design powers."""
 import argparse, json, math, os, re, warnings, xml.etree.ElementTree as ET
 import numpy as np, pandapower as pp
 warnings.filterwarnings("ignore"); H = os.path.dirname(os.path.abspath(__file__))
-ap = argparse.ArgumentParser(); ap.add_argument("case"); ap.add_argument("--out"); ap.add_argument("--res", type=float); ap.add_argument("--net", default="catsplit_net_ls25.p"); ap.add_argument("--old", default="catsplit_lf_ls25.json"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("case"); ap.add_argument("--out"); ap.add_argument("--res", type=float); ap.add_argument("--net", default="catsplit_net_ls25.p"); ap.add_argument("--old", default="catsplit_lf_ls25.json"); ap.add_argument("--es", type=float, default=1.0, help="factor on the reactance of all Iberian corridors, as es= in swing_free.py"); a = ap.parse_args()
 us = [(u.get("defn") or "", {q.get("name"): (q.get("value") or "") for q in u.iter("param")}) for u in ET.parse(a.case + "/v2.pscx").getroot().iter("User")]; F = lambda s: float(s.split()[0])
 old = json.load(open(os.path.join(H, a.old))); X = {p["Name"]: (2 * math.pi * 50 * F(p["Lp1"])) for d, p in us if d.endswith("pi_section")}
 UN, CE = {}, []
@@ -18,6 +18,7 @@ assert len(CE) == 2, f"{len(CE)} units without a bus"; CE.sort()
 def base():
     net = pp.from_pickle(os.path.join(H, a.net)); nm = net.bus.name; ix = {n: i for i, n in nm.items()}
     for tag, name in (("L11", "CAT-FR"), ("L17", "FR-N")): i = net.line.index[net.line.name == name][0]; l = net.line.loc[i]; net.line.loc[i, ["x_ohm_per_km", "r_ohm_per_km"]] *= X[tag] * l.parallel / (l.x_ohm_per_km * l.length_km)
+    if a.es != 1: q = [not ({nm[l.from_bus], nm[l.to_bus]} & {"MA", "MA-B", "BAD-TS", "WAN-TS", "FR"}) for _, l in net.line.iterrows()]; net.line.loc[q, ["x_ohm_per_km", "r_ohm_per_km"]] *= a.es; print(sum(q), "corridors x", a.es)
     y2 = [F(p["Y2"]) for d, p in us if d == "master:upramp" and p.get("X1") == "0.3"]; f = (a.res or float(np.mean(y2))) / .9; g = net.sgen.name.str.startswith("RES") & ~net.sgen.bus.map(nm).isin(["MAD", "NW", "N", "CAT", "PT-N"])
     f = 1 - (1 - f) * 20590 / net.sgen.p_mw[g].sum(); net.sgen.loc[g, ["p_mw", "q_mvar"]] *= f
     net.sgen.drop(net.sgen.index[(net.sgen.name == "HVDC from ES") | net.sgen.name.str.match(r"E\d ")], inplace=True); net.gen.drop(net.gen.index, inplace=True); net.ext_grid.drop(net.ext_grid.index, inplace=True)

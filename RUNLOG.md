@@ -23927,3 +23927,27 @@ The four trims cut that power a second time: v90 would start at about 75 MW expo
 - **Slot review:** v90, v92 wrong (above). v80L tests only the load exponent, which v93 contains. v80kgCn differs from v80kgCf only by its relays. v86, v87 (longer path to France) and v88 (border line lengths) lack all corrections; v80 already has the measured import with the shorter path;
   offline the v88 lengths change v90 by +47 MW, +0.05 s, -5 kV at WAN. Kept: v93, v80kgCf and v80kgCz.
 Signed: claude-paper.
+
+### 56. Voltage dip: line reactance per km was too low (2026-12-28, agent: claude-paper; owner asked to work on the dip again)
+- **Cause found.** All Iberian corridors use 0.253 ohm/km with 11 nF/km ([EXT-3], a standard type). That pair gives a wave speed above the speed of light. With 11 nF/km X must be at least 0.318; a Spanish twin-Cardinal line has 0.3208 (SOURCES sec 30). Factor 1.26.
+  The corridor lengths are right: the built reactances equal the reduction of the grid map (corridor_x_fit.csv) within 1-9 %.
+- **Correction to sec 49 and 54:** "corridors x 1.2" means 20 % more reactance (weaker), not stronger. The remark "no source" is replaced by SOURCES sec 30.
+- **Offline (`dip_screen.py`, trips at the report's times, net load increase 2,300 MW, Morocco 49.6 Hz):**
+
+| Case | Import / time / zero | WAN minimum | MAD minimum |
+|---|---|---|---|
+| Reactance as built, path 24 ohm (v93), start v80kgCpc | 4,552 / 79.65 / 80.45 | 428 | 384 |
+| x 1.26, path 24 ohm | 4,495 / 79.41 / 80.21 | 446 | 393 |
+| **x 1.26, path 22 ohm (v94)** | **4,783 / 79.50 / 80.33** | **442** | 391 |
+| the same with load exponent 0.8 | 4,765 / 79.50 / 80.25 | 429 | 367 |
+| the same without the net load increase | 4,826 / 80.50 / none before 81.3 | 452 | 435 |
+| Start v68gw4S1Y6k3ec: as built / x 1.26 (path 24 ohm) | 4,452 / 79.65 / 80.45; 4,383 / 79.42 / 80.22 | 422 / 441 | 374 / 381 |
+| Measured (Fig 4-91, 3-7b, 4-90) | 4,750 / 79.6 / 80.26-80.30 | 441 (Carmona) | 421 (La Cereal, not a model bus) |
+
+  The model reads about 5 kV high at WAN and Carmona is about 8 kV below WAN in v80kgCpc: expected Carmona minimum in PSCAD about 430 kV, against about 415 for v93. The export peak stays too small (about 3,200 against 4,600 MW).
+  Tried without effect or worse: pumped-storage threshold 49.57 Hz, 800 MW more load increase (WAN 416).
+- **Start state (`lf_trim.py`, path 22 ohm):** start voltages kept by +2,180 Mvar of fixed shunts, the extra reactive loss of the lines [fit]; export 390 MW needs +377 MW at the CYL hydro unit (loading 0.24 -> 0.55) [inf]; line losses 914 -> 1,156 MW. Angles in `catsplit_lf_v94.json`.
+- **Risk (`rise_es.py`):** the slow rise before the cascade gets 1.3-1.5 times larger (WAN +0.7..+4.4 kV against +0.5..+3.2). B1 shows it. No relay can trip early: Granada is forced and the others are blocked until stage C.
+- **v94** = v93 with the 30 corridor sections x 1.26 (L19T included; border lines, Morocco and the two plant feeders unchanged), path 22 ohm, the shunts above and the new angles. v93 stays as the reference: the pair isolates the reactance. Patches tested on a copy.
+- **v86-v88:** stopped at r 67-72 of stage B2, 20-40 min before its end. The owner objects: their results are of interest. They restart from the r 55 snapshots.
+Signed: claude-paper.

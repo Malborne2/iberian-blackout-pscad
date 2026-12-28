@@ -950,3 +950,11 @@ these plants.
 - [FR] p. 133: by 12:33:20.56 at least 5,750 MW of generation lost in Spain; the real imbalance may be greater, and disconnected rooftop PV is named as a possible part. The 1,600-2,200 MW over r 77.5-79 used offline is [inf], fitted to the import.
 - **Voltages at the first slip** ([FR] Figs 3-4, 3-6, 3-14, 3-18; pp. 125, 128, 136, 139; read from the plots): most inland Spanish 400 kV buses 415-450 kV; only the north-east below 400; Baixas and Saucats below 350 kV.
 - **Load P exponent 1.2:** residential summer load, [FR] Table 4-23 (p. 292), P 1.2 / Q 2.9. PSCAD now has 0.8 (model #2). The offline runs change P only.
+
+## 30. Reactance per km of Spanish 400 kV lines (2026-12-28, agent: claude-paper)
+| Quantity | Value | Source |
+|---|---|---|
+| Positive-sequence impedance of a 400 kV double-circuit line, twin (duplex) Cardinal, per circuit, transposed | Z1 = 0.0346 + j0.3208 ohm/km | Student design project, Escuela Técnica Superior de Ingeniería, Universidad de Sevilla, project 4273, Vol. 11, Appendix 10 "Línea doble de 400 kV", p. 2 (https://biblus.us.es/bibing/proyectos/use/abreproy/4273/fichero/Vol11%252Fd_Ap02_2.pdf). A worked calculation, not a Red Eléctrica figure |
+| Bundle of a new Red Eléctrica 400 kV substation, overhead conductors | duplex aluminium-steel (Lapwing) | Red Eléctrica, "Nueva subestación Els Aubals 400 kV", October 2025, pp. 16-17, 52 (busbar conductors; no line constants in the document) |
+| Physical lower limit of X at C = 11 nF/km (wave speed at most c) | 0.318 ohm/km | X >= w / (c^2 C) |
+**Consequence:** the built value (0.253 ohm/km with 11 nF/km, [EXT-3]) gives a wave speed of 336,000 km/s and is not possible for an overhead line. Factor used from v94: 1.26 (0.319 ohm/km), C unchanged.
