@@ -167,7 +167,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
     V = V2; dP = P - a("P")
     # --- machines
     Xd, Xd1, Xd2, Xq, Xq1, Xq2 = (a(k) for k in ("XmD", "XmD1", "XmD2", "XmQ", "XmQ1", "XmQ2")); ms_ = np.where(ib, 1 / var.get("ms", 1.0), 1.0); Xd1, Xd2, Xq1, Xq2 = (q * ms_ for q in (Xd1, Xd2, Xq1, Xq2)); Ra = .002; Td01, Td02, Tq01, Tq02 = 4.3, .032, a("MTq01"), .05
-    H = a("H") * np.array([var.get("h.ce", 1.0) if l in ("RT_17", "RT_18") else 1.0 for l in lab]); KA, KF, TF, XC, Kd = a("KA"), a("KF"), a("TF"), a("XCc"), a("Kdrp")
+    H = a("H") * np.where(ib, var.get("h", 1.0), 1.0) * np.array([var.get("h.ce", 1.0) if l in ("RT_17", "RT_18") else 1.0 for l in lab]); KA, KF, TF, XC, Kd = a("KA"), a("KF"), a("TF"), a("XCc"), a("Kdrp")
     XC = XC * np.where(np.array([l.startswith("RT_1") and l not in ("RT_1", "RT_17", "RT_18") or l == "BRKE3" for l in lab]), var.get("xc", 1.0), 1.0)
     if "kae" in var: KA = np.where((KA == 2.0) & ~np.array([u["pump"] for u in U]), var["kae"], KA)
     for k, v in var.items():
@@ -207,6 +207,11 @@ def simulate(D, var, r1=81.4, dt=0.002):
     off3 = {}; mes = np.ones(n); hvm = 1.0; tr_ = np.zeros(len(FREL)); fl_ = np.zeros(len(FREL), bool); fb_ = np.array([ix[q[1]] for q in FREL]); fh_ = np.array([q[2] for q in FREL]); fd_ = np.array([q[3] for q in FREL]); fh_[-1] = var.get("ma", 49.4); fs_ = np.array([q[4] for q in FREL]); fe_ = np.array([q[0] == "ES" for q in FREL]); fp_ = np.array([q[0] == "PT" for q in FREL])
     pmp = {("P0"): [i for i, u in enumerate(U) if u["bus"] == "PS-CYL"], "P1": [i for i, u in enumerate(U) if u["bus"] == "PS-ARA"]}; pt_ = [i for i, u in enumerate(U) if u["bus"] == "PS-PT"]; pmp.update({f"P{j + 2}": [i] for j, i in enumerate(pt_)})
     t_ = D["r0"]; ma = False; Yl = Y.copy(); y0 = np.zeros(n, complex)
+    if any(k.startswith("T.") for k in var):                       # "T.<key>": change made suddenly in the running state (snapshot transplant), not in the start load flow
+        Y, T = ybus(D, {**var, **{k[2:]: v for k, v in var.items() if k.startswith("T.")}}, order); Yl = Y.copy()
+        for k, v in var.items():
+            if k.startswith("T.p."): PM[lab.index(k[4:])] += v - P[lab.index(k[4:])]
+            if k == "T.h": H = np.where(ib, H * v, H)
     BR = [np.array(q) for q in zip(*T["_br"])]; bon = np.ones(len(BR[0]), bool); shx = np.zeros(n)
     for _, h_ in net.shunt.iterrows(): shx[ix[nm[h_.bus]]] += abs(h_.q_mvar * h_.step) / SB      # capacitors fall and reactors rise when the frequency falls
     ce_ = [ix[b] for b in ("FR", "FRW", "CEW", "CEE") if b in ix]; fnt = var.get("fnet", 1.0)

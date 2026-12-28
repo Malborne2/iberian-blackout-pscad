@@ -23961,3 +23961,21 @@ Signed: claude-paper.
 - **Use, if a PSCAD test passes:** screening from r 55. A final result still needs the cold chain, because the slow rise r 0-55 belongs to the old lines.
 - `snap_gate.py` refuses line changes (frozen values). It would need a rule: allowed only if `patch_snapline.py` finds all sections of the patched snapshot equal to the new Main.f.
 Signed: claude-paper.
+
+### 58. General snapshot tool: any fixed value, computed by PSCAD itself (2026-12-28, agent: claude-paper; owner asked)
+- **`snap_transplant.py`**: a donor snapshot of the new build, written by PSCAD at an early time, holds every fixed value (machines, exciters, lines, transformers, controls). A value moves into the running snapshot only if it is constant between two times in both builds, differs between the builds, and the running snapshot holds the old value. Line and transformer records get a rebuilt history term; the node conductances follow. Converter and breaker switch states never move. `verify()` runs at the end (exit 3 if any fixed value is not that of the new build).
+- **Tests on old runs:** v76 -> v79h (inertia x1.2 on 16 machines), state at r 55: 194 values moved, all 194 equal to PSCAD's own file. With one donor time only, 13 of 215 were wrong (switch flags and limiters that coincided), so two donor times are required. v80 -> v86 / v87 / v88 (lines): GM and line records exact.
+- **Files for the PSCAD test** (`C:\PSCAD_work\claude-paper\snap`): `v76kgb_to_v79h.snp` (r 76, 197 fixed values correct, 0 not), `v80kb1_to_v86.snp` (r 55, 743 / 0). The second pair uses the state and the target as second donors, so its check is partly circular.
+- **Is stage C alone valid? Swing model, change made suddenly at r 76 against the same change in the start state** (`dip_screen.py v80kgCpc`, keys `T.<key>`; trips given at report times, so relay timing is not tested):
+
+| change | import MW @ r, settled | sudden | zero, settled / sudden | min WAN, settled / sudden |
+|---|---|---|---|---|
+| none | 4,552 @79.65 | | 80.45 | 428 |
+| L_CEW 24 -> 22 ohm | 4,831 @79.76 | 4,828 @79.75 | 80.58 / 80.58 | 424 / 424 |
+| inertia x1.2 | 4,552 @79.67 | 4,552 @79.67 | 80.50 / 80.50 | 427 / 427 |
+| corridors x1.05 | 4,536 @79.57 | 4,552 @79.63 | 80.38 / 80.40 | 431 / 429 |
+| corridors x1.26 | 4,495 @79.41 | 4,507 @79.41 | 80.21 / 80.06 | 446 / 427 |
+
+- **Reading:** inertia and small line changes can be screened from r 76. A large line change (x1.26) cannot: the voltage dip is about 19 kV wrong. Start from r 55 for those, or use a cold chain.
+- **PSCAD test ordered:** stage C r 76-82.5 with build v79hkgD from (a) the patched file and (b) the unpatched v76kgb.snp. Truth: the finished run v79hkgDc. Predicted: (a) follows the truth, (b) shows the lower inertia. Pass: (a) within 5 mHz and 2 kV of the truth up to r 80, and clearly closer than (b).
+Signed: claude-paper.
