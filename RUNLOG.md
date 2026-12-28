@@ -24208,3 +24208,9 @@ Signed: claude-paper.
 - U1: Morocco opened 0.3 s later, Carmona sagged to 420 kV and western Andalusia tripped only at 82.2. In all runs the voltage at Carmona recovers when Morocco opens; the 80 ms between U1 and U2 settings matter, so this point is sensitive.
 - U2 against the report's simulation (799 MW): 22 % lower error. Still open: import leaves its peak at 79.4 instead of 79.9; loss 9,900 MW by r 82 (report about 7,200); tie opens 0.14 s early; dip 431 against 441 kV.
 Signed: claude-paper.
+
+### 78. U7 and U8: U2 with fewer late losses (2026-12-28, agent: claude-paper)
+- Offline, base U2 (model 708 MW, PSCAD 620): late losses x1.0 587 MW, x1.5 603 MW, x2.0 (as run) 708 MW; Morocco 0.12 s earlier 719; net load steps 0.16 s later 723. With WAN and SCE on time the doubled late losses are no longer needed, which also brings the total loss nearer to the report's.
+- **Ordered:** U7 (unlate 1.0) and U8 (1.5), rest as U2. Forecast: error at or below U2; loss at r 82 about 8,500-9,200 MW instead of 9,900; tie opens later than 81.40.
+- Clarification of sec 77: "the 80 ms between U1 and U2 settings" was meant as: U1 and U2 differ by 90 MW of extra loss only, and Carmona differs by 12 kV.
+Signed: claude-paper.
