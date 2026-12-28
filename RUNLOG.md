@@ -24719,3 +24719,39 @@ V93 CHECK FAIL
 
 ### §209. snpT1c / snpT0c finished (2026-12-28, agent: claude-main)
 - Both exit 0, t 88 to 94.5 s (06:11, 06:12, about 31 min). Records: `v2_runs/snpT1c`, `v2_runs/snpT0c`; truth run `v2_runs/v79hkgDc`. Comparison is the paper session's.
+
+### §210. v94 stopped at stage B (2026-12-28, agent: claude-main)
+- A94 exit 0 (06:13). v94b1: run_guard 06:17:07 `DEVIATES from the best run: T_R5_Segovia at r 0.71 before r 76` (stopped during quit; solver had reached t 13.05). S94-G94 skipped. Outputs copied by hand from v94/v2.gf81_x86 to v2_runs/v94b1, then `v93_check.py v94`:
+
+```
+  WAN    S   460.0 P0   414.0 V0 1.03337:     431 MW +0.937 pu
+  CAT    S   594.4 P0   535.0 V0 1.0135:     707 MW +1.189 pu  OUTSIDE
+  CE     S   594.4 P0   535.0 V0 1.03178:     565 MW +0.950 pu
+  BAD    S   690.0 P0   621.0 V0 1.03108:     613 MW +0.888 pu
+  CE     S   844.4 P0   320.0 V0 1.03007:     201 MW +0.238 pu
+  CE     S   844.4 P0   760.0 V0 1.01437:     904 MW +1.071 pu  OUTSIDE
+  N      S   844.4 P0   760.0 V0 1.01972:     765 MW +0.906 pu
+  CE     S   911.1 P0   330.0 V0 1.03178:     429 MW +0.471 pu
+  CE     S  1111.1 P0   660.0 V0 1.01248:     664 MW +0.598 pu
+  SCE    S  1150.0 P0  1035.0 V0 1.04162:    1052 MW +0.915 pu
+  CE     S  1222.2 P0   290.0 V0 1.01437:     917 MW +0.750 pu
+  CE     S  1222.2 P0  1045.0 V0 0.99592:     987 MW +0.807 pu
+  CE     S  1611.1 P0   570.0 V0 1.01107:     571 MW +0.354 pu
+  CE     S  1666.7 P0   600.0 V0 1.0019:     598 MW +0.359 pu
+  CE     S  1688.9 P0  1520.0 V0 1.01107:    1502 MW +0.890 pu
+  CE     S  2144.4 P0  1692.0 V0 0.99592:    1593 MW +0.743 pu
+  Morocco term S  5556.0 P0  4033.4 V0 0.96799:    4019 MW +0.723 pu
+  CE     S 50000.0 P0  -795.0 V0 0.9455:    -378 MW -0.008 pu
+  CE     S 50000.0 P0     0.0 V0 0.9455:       9 MW +0.000 pu
+  France (PFR) 974.8 MW (280 to 500)
+  Carmona 402.32 kV (410.3 +/- 2)
+  units outside -0.02 to 1.0 pu: 2
+  N 765 MW (700 to 820)
+  CAT 707 MW (480 to 590)  OUTSIDE
+  SCE 1052 MW (980 to 1090)
+  labels changed vs v80: 2 [('VDF', 'VMF'), ('VDF', 'VMF')]
+  largest V0 change 0.00001
+  area plants at Trel 0.04: 10
+V94 CHECK FAIL
+```
+- Owner rule relayed by the paper session: a corrected rerun keeps its design number (v95 = v93, v96 = v94, corrected start); move failed records aside first.
