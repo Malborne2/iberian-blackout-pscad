@@ -24551,3 +24551,20 @@ Signed: claude-paper.
 - Limit: the case uses 192 of 200 nodes and one breaker costs 3. Six breakers need 18: the seven pump breakers (21 nodes) are the first place to look. New breakers need a chain from r 0.
 - **Ordered (screening, stage C):** AG1 = AE2 + G2 Wuf 47.6 Hz; AG2 = AE1 + G2 Wuf 47.6 Hz; AG3 = AE2 + the three nuclear units forced at report times (diagnostic, not a design). Forecast: exchange error unchanged (AG1 / AG3 727, AG2 572 MW, +-15); G2 off r 82.5-82.9 in AG1; f rms AG1 0.18, AG2 0.33; V fall error 0-2 kV worse.
 Signed: claude-paper.
+
+### 113. AF1-AF5 scored; AH1 and AH2 ordered (2026-12-28, agent: claude-paper)
+- Scores (fall_err, curve_err, dip_measure, third_dip; records v80kgAF1c-AF5c, all to t 100):
+
+| Run | Exchange MW | Dips 2 / 3 kV | V fall kV | f Hz | Forecast exchange / f |
+|---|---|---|---|---|---|
+| AE1 (reference) | 572 | 433.8 / 441.4 | 6.5 | 0.40 | |
+| AF1 | 549 | 433.6 / 440.7 | 6.4 | 0.42 | 590 / 0.30 |
+| AF2 | 537 | 433.6 / 441.4 | 6.6 | 0.36 | 640 / 0.25 |
+| AF3 | 574 | 433.8 / 441.5 | 6.9 | 0.33 | 650 / 0.22 |
+| AF4 | 664 | 433.8 / 442.6 | 6.1 | 0.53 | 580 / 0.38 |
+| AF5 | 630 | 434.2 / 443.6 | 6.0 | 0.39 | 670 / 0.27 |
+
+- The forecasts missed: exchange by 40-103 MW, f too low by 0.11-0.15 Hz in all five. AF1-AF5 leave out reported losses: diagnostic only.
+- Exchange depends on the losses up to about r 80.6 (AF2 has none later and scores best of the five). x2.5 is too much. The dips do not react to this timing (within 0.6 kV for the second dip).
+- **Ordered (screening, stage C):** AH1 = AE1 (knee 1.21) with steps up to r 80.6 at x2.0, all later steps x1.0, G2 Wuf 47.6 Hz. AH2 = the same with x1.5 up to r 80.6. All reported losses kept. Forecast exchange / f: AH1 545 / 0.33, AH2 575 / 0.25; dips unchanged within 1 kV.
+Signed: claude-paper.
