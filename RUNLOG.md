@@ -24281,3 +24281,18 @@ Signed: claude-paper.
 - So the second dip at Carmona is the southern end of a slip whose electrical centre lies too close to Catalonia. Local reactive power in the south is not the cause: no plant or unit there drops out at that moment.
 - Offline from U9 + cable fix (second dip 430): machine transient strength x1.2 433; core saturation off 430; droop x0.5 430; Iberian corridors x0.9 428 and error 1,454 MW; inertia x1.2 429; load frequency dependence 1.5 %/Hz 430; load shedding off 425. None closes the gap. (A test of the western tie used 0.8 ohm by mistake and is void.)
 Signed: claude-paper.
+
+### 86. W1-W4: the cable fix removes the first dip in PSCAD (2026-12-28, agent: claude-paper)
+| run | settings | exchange MW | dips (100 ms mean) | mean shortfall kV | Morocco | tie opens | loss @82 |
+|---|---|---|---|---|---|---|---|
+| U3 | 22 ohm, 3,460 MW, fault in | 665 | 435.4 @79.68, 429.8 @80.46 | 3.4 | 79.726 | 81.433 | 9,935 |
+| **W1** | U3 + fix | **593** | 430.4 @80.44 only | 2.9 | 79.648 | 81.371 | 10,440 |
+| W2 | W1, WAN / SCE 1.90 s | 642 | 431.0 @80.46 only | 2.8 | 79.648 | 81.357 | 10,367 |
+| U2 | 24 ohm, 3,060 MW, fault in | 620 | 428.8 @79.77, 431.3 @80.45 | 3.8 | 79.822 | 81.398 | 9,905 |
+| **W3** | U2 + fix | 626 | 431.5 @80.45 only | 2.4 | 79.718 | 81.392 | 9,968 |
+| W4 | W2, load exponent 1.5 | 678 | 435.4 @80.44 only | 1.7 | 79.651 | 81.350 | 10,517 |
+- One dip in every run, as measured. Forecasts of the second dip (430 / 431 / 435 kV) held within 1 kV; W2's error forecast (602) failed (642): the second swing comes too early.
+- **Not solved:** Morocco opens about 0.6 s too early; the import leaves its peak at r 79.4 (measured 79.9); loss at r 82 about 10,000 MW against some 7,200; second dip 9-10 kV too deep (sec 85).
+- **Ordered:** X1 (W1) and X2 (W3) with the Moroccan threshold 49.5 Hz. The earlier rejection of a later opening (sec 75) was made with the cable fault. Forecast from the offline runs with the reported times (U3 base): error about 600 MW, first dip about 434 and second about 427 kV.
+- CATALONIA_OPTIONS.md read for sec 85: scaled corridors and ties, split French hub, Vic node, HVDC support, inertia, field forcing and load exponents are already rejected there. Left: a re-reduced Catalonia with about four more buses (12 nodes; 8 are free now).
+Signed: claude-paper.
