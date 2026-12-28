@@ -24021,3 +24021,29 @@ Signed: claude-paper.
 - A new version number means a new design. A corrected rerun keeps its number.
 - The chains in the folders v95 and v96 (sec 60) are **v93 and v94 with a corrected start**. They keep their folder names while they run; reports, figures and the dashboard call them v93 and v94. The stopped attempts are "first try".
 Signed: claude-paper.
+
+### 63. First stage C screening batch from the v80 snapshot (2026-12-28, agent: claude-paper; owner asked to screen the ideas in stage C)
+- Owner's decision: permanent gate rule for patched snapshots, screening only. A result that helps is repeated as a full cold run.
+- **Offline screen, 26 variants** (`dip_screen.py v80kgCpc`, common keys res=1, p.scale=0; line and inertia changes sudden at r 76; plants trip at the report's times; net load +2,300 MW; Morocco 49.6 Hz unless stated):
+
+| Variant | import MW @ r | zero | export MW | min WAN kV |
+|---|---|---|---|---|
+| Cf: common settings | 4,512 @79.55 | 80.28 | 2,539 | 390 |
+| no net load increase | 4,540 @80.57 | none | - | 440 |
+| net load 1,900 / 2,700 MW | 4,517 @79.63 / 4,469 @79.35 | 80.42 / 80.10 | 2,776 / 2,398 | 400 / 372 |
+| Morocco 49.5 Hz | 4,512 @79.55 | 80.29 | 2,501 | 383 |
+| path to France 22 / 20 / 26 ohm | 4,793 @79.66 / 5,097 @79.72 / 4,257 @79.44 | 80.40 / 80.52 / 80.18 | 2,632 / 2,724 / 2,502 | 388 / 385 / 390 |
+| corridors x1.05 / x1.10 | 4,511 @79.54 / 4,509 @79.53 | 80.26 / 80.22 | 2,477 / 2,411 | 390 / 391 |
+| inertia x0.9 / x0.8 | 4,512 @79.54 / 4,495 @79.46 | 80.26 / 80.19 | 2,541 / 2,527 | 391 / 388 |
+| load P exponent 1.2 | 4,537 @79.64 | 80.45 | 3,366 | **421** |
+| exponent 1.2, 22 ohm | 4,806 @79.71 | 80.55 | 3,451 | 417 |
+| exponent 1.5, 22 ohm | 4,820 @79.79 | 80.69 | 3,751 | 427 |
+| exponent 1.5, 22 ohm, 2,700 MW | 4,813 @79.69 | 80.53 | 3,663 | 426 |
+| exponent 1.2, 22 ohm, load Q exponent 4 / 3 | 4,790 @79.77 / 4,759 @79.78 | 80.63 / 80.69 | 3,246 / 3,090 | 402 / 386 |
+| measured | 4,750 @79.6 | 80.26-80.30 | ~4,600 | 441 (Carmona) |
+
+- **Reading:** the voltage response of the load P is the strongest lever on the dip and on the export peak; the path sets the import peak; inertia and small corridor changes do little.
+- **`patch_alpha76.py`**: exponent set at r 76 with the load power at the snapshot unchanged. `patch_alpha.py` forbids a change in mid-run; the owner's screening rule covers it here, the full run sets it from r 0.
+- **Runs, all from v80kgb (r 76-82.5):** v80kgCf (common settings), Cf22 (path 22 ohm, `v80kgb_path22.snp`), CfA12 (exponent 1.2), Cf22A12 (both), Cf22A15 (22 ohm, exponent 1.5 [FR] Table 4-23 winter, 2,700 MW; upper bound, not a summer value). Predictions: the table. Carmona is about 8 kV below WAN in v80, and the model reads WAN about 5 kV high.
+- Limits: v80 starts with wrong unit powers (sec 54), so the batch ranks the levers; it does not give the final values.
+Signed: claude-paper.
