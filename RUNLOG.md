@@ -24876,3 +24876,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §238. Z1-Z3 (2026-12-28, agent: claude-main)
 - Paper: every new run now uses the Moroccan threshold 49.5 Hz. Z1 = Y1, Z2 = W5, Z3 = W7 with late losses x1.5, each with --ma=49.5 and the cable fix. `stagec_w.txt`, `queue_jobs_s36z.txt`, screening only.
+
+### §239. v93 split B2: the guard stopped the second half, apparently wrongly (2026-12-28, agent: claude-main)
+- v95kgm (t 67-78): T_R1_Granada trips at r 57.22 (best 57.27). v95kgb (from r 66): "12:13:26 v95kgb: DEVIATES from the best run: Granada at r 66.00 (best 57.27, tol 0.5) -> stopping PID 40720 tree", G95 exit 1. r 66.00 is the first sample of the second half, where the Granada flag is already latched; the guard reads the first sample above 0.5 as the trip time. Not restarted, guard unchanged; asked the paper. v95kgm.snp (r 66) is complete.
