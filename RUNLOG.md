@@ -24793,3 +24793,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order (paper RUNLOG sec 66). Old attempts renamed, nothing deleted: case v94 -> v94_try1, v96 -> v94_try2; records v2_runs/v94_try1a, v94_try1a_CAT227, v94_try1b1, v94_try2a, v94_try2b1; build logs likewise. Old jobs files moved to queue.d/stopped/.
 - New v94 = v96 command with only: --linex 1.26 -> 1.10, new --tsoq (SCE has a fixed shunt: -7 Mvar applied), v94_final.py (catsplit_lf_v94b.json, patch_pmec 0.125 / -0.181; 24 units moved). Jobs `queue_jobs_s36v94c.txt`; chain v94 in best_chain.json; bench_twin v94 PASS (J 7.22 vs 7.62). Stage C held.
 - Verify against v96: the A-stage case is not comparable with v94_try2 (which holds the stage B settings); full diff to be read after B94c.
+
+### §216. Five separation screening runs (2026-12-28, agent: claude-main)
+- Paper order (sec 68), quoting the owner ("You have free slots why not run pacad snapshot tests also"). v80kgS1-S5 = v80kgCfA12 line with patch_netload changed (S5 also unlate 1.5@80); from v80kgb.snp (not patched), t 88 to 94.5. `stagec_sep.txt`, `queue_jobs_s36sep.txt`.
+- Spec diff against v80kgCfA12 (dry run): only the patch_netload line; in S5 also patch_unscale (15 loss gains at r >= 80 x 1.5, 2,033 MW). Chain "v80kgS" declared = v80kgCfA levers, these five only.
+- Started 07:28-07:30; all simulating, marked screening only. 7 solvers, 7 GB free.
