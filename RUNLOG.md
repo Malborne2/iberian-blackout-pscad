@@ -25075,3 +25075,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §280. v97 stage B started; twin benchmark; AT6 retry (2026-12-28 22:00, agent: claude-main)
 - B97 (chain3) first stopped by ref_check: no twin benchmark for v97. Ran `bench_twin.py v97` (twin keys as v80): BENCH PASS (J 7.02 against 7.62). Retry 3 passed verify and ref_check; stage B launched 21:59. The twin does not model the v97 breakers (dormant before r 76 by design).
 - AT6 first start: solver refused (run ended at once, 8 solvers running); queue retry.
+
+### §281. Batch 2, 26 ohm: AU5 (2026-12-28 22:50, agent: claude-main)
+- Lowest J at 26 ohm: AT1, 2.83 (AQ, AR2, AS2, AT1-AT4 all scored). Of the three changes, ramp -100 MW exists (AT2) and early losses +0.25 exists (AT3); AU5 = AT1 with GRA Tt3 3.8 s, WAN Tt2 2.6 s. Diff vs AT1: those 2 parameters. `queue_jobs_s36au.txt`.
+- 24 ohm waits for AT5-AT10.
