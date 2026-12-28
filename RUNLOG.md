@@ -25047,3 +25047,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §274. AS1, AS2 (2026-12-28, agent: claude-main)
 - Paper order (its sec 137), screening, t 100: AP2 / AR2 with WAN (1902.22) Tt2 1.7 -> 2.3 s and GRA (1421.11) Tt3 2.9 -> 3.5 s. The first order named 1784.44 (the ARA area in build_v49.log); held, the paper session corrected it to 1421.11.
 - Diffs (build-only): exactly those 2 parameters for both. `queue_jobs_s36as.txt`.
+
+### §275. Overnight batch 1: AT1-AT10 (2026-12-28, agent: claude-main)
+- Plan: claude-paper sec 139 (branch part2-campaign, 52775d55). AQ, AR, AS running; batch 1 queued, `queue_jobs_s36at.txt`, screening, t 100.
+- Build-only diffs: AT1 vs AQ1 and AT4 vs AQ2: Tt2, Tt3; AT2 vs AT1: 16 net-load gains; AT3 vs AT1: 10 late-loss gains; AT5, AT6 vs AS1: 10 gains; AT7 vs AT6: 16 gains; AT8, AT9 vs AT6: 49 varrlc0 (core knee); AT10 vs AT6: 2 Tt3.
+- AT3 first build changed only 9 gains: AQ1's --uscale starts at 80.6 (no effect at x1.0), which left r 80.65 at x1.0. Set to 80.7 as in AQ2 / AR1.
