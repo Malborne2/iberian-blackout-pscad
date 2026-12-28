@@ -24070,3 +24070,10 @@ Signed: claude-paper.
 - **Proposal: x1.10 for v94.** 1.26 is the value of the 400 kV line itself (SOURCES); the lower-voltage network in parallel, which the equivalent does not have, lowers the effective reactance [inf]; 1.10 is therefore a fit between 1.00 and 1.26, not a published value.
 - The dip screen starts at r 76 and lasts 5 s: it cannot show a slowly growing swing. **New rule for line changes: `settle_test.py` first.**
 Signed: claude-paper.
+
+### 65. Full check for line-patched snapshots (2026-12-28, agent: claude-paper)
+- The gate rule for patched snapshots (executor, commit 71f83caa) repeats the check of `patch_snapline.py`, which does not read the node conductances [GM].
+- **`check_snapline.py`** takes the line values of both builds from Main.f, patches the original snapshot again, compares every number with the file under test and writes the gate's report.
+- Test (v80kb1 to the lines of v87, 10 lines): correct file OK (370 rows changed, all equal). Refused: the unpatched file, one GM value +0.1 % (the old check passes that file), and the wrong build (v86).
+- The gate needs a build with the same parts and the new line value; for the path of 22 ohm that is v80kg with only L_CEW changed.
+Signed: claude-paper.
