@@ -24854,3 +24854,15 @@ Signed: claude-paper.
 - Reason for the slow fall: the list of events in that simulation (p. 305) ends with the Sevilla trip at 12:33:18 (r 78). It holds none of the later losses, so it is not a simulation of the collapse.
 - Removed from `report_overlay.py`. The report's simulations of frequency (Fig 4-89) and exchange (Fig 4-91) stay; these are another study, r 76-83. No simulated Carmona collapse is among the curves digitised so far.
 Signed: claude-paper.
+
+### 137. AP1 and AP2 scored; AS1 and AS2 ordered (2026-12-28, agent: claude-paper)
+
+| Run | Base + A8_PTS Tt2 5.6, Tt3 5.8 s | Exchange MW | Zero crossings r | Dips 2 / 3 kV | V fall kV | 450 to 430 kV s | f Hz |
+|---|---|---|---|---|---|---|---|
+| AP1 | AM4 (22 ohm, early losses x2) | 641 (AM4 636) | 80.26 / 80.78 / 81.20 | 437.6 / 448.0 | 6.3 | 0.78 | 0.28 (0.40) |
+| AP2 | AM3 (24 ohm, losses x1.0) | 803 (AM3 795) | 80.22 / 80.77 / 81.23 | 437.9 / 451.2 | 7.8 | 0.81 | 0.15 (0.24) |
+
+- Forecast (f 0.05-0.10 lower, dip 3 +0 to 3 kV, exchange +-20 MW): held, AP1 f slightly better. AP2 follows the report's simulation from r 82 and has the lowest frequency error of the screening runs; the voltage falls later and flatter, as expected: less MW lost, less load on the machines.
+- Records of AP2: after r 81.4 the area losses are A5_GRA 293 MW (r 81.64), A1_WAN 877 MW (r 82.25), then about 5,000 MW at r 82.97-83.18.
+- **Ordered (screening, stage C):** later A5_GRA stage 3 (Sbase 1784.44, Tt3 1.5 -> 2.1 s) and A1_WAN stage 2 (Sbase 1902.22, Tt2 1.7 -> 2.3 s), both [fit]: AS1 = AP2 + these, AS2 = AR2 + these. Longer delays cannot trip earlier. Forecast: f at r 82.5 +0.05 to +0.15 Hz, f error 0.10-0.15 (AS1); exchange and dips unchanged; V falls 0-0.2 s later. If f is right but the slope is not, the slope is left to v97 alone.
+Signed: claude-paper.
