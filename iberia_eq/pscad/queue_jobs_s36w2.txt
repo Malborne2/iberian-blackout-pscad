@@ -1,0 +1,4 @@
+# paper 2026-12-28: W5-W7 with the cable fix
+SW5 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgW5 --dur-c 94.5
+SW6 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgW6 --dur-c 94.5
+SW7 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgW7 --dur-c 94.5

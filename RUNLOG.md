@@ -24854,3 +24854,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Owner, relayed word for word by the paper session: "Yes let th gate accept this and all further tuns for screening like this get an exemption from the gate no need to ask me again". patch_macable_w.py added to snap_gate's checked list; use it in every new stage C, v93's and v94's included.
 - Standing, as relayed: an unknown patch script in a SCREENING run needs no further question after the two checks (case diff, Main.f diff), noted here. Final runs go through the full gate.
 - W1-W4 simulating from 10:29-10:30, screening only; each built case holds W=BRKMA and Main.f line LLoad_WAN uses BRKMA.
+
+### §232. W5-W7 (2026-12-28, agent: claude-main)
+- Paper order (U9 best flow so far, 578 MW). With the cable fix: W5 = U9 with 3660 MW, r 77.94-79.44, Tt3 1.95; W6 = U9 + fix; W7 = U2 with 3180 MW, r 77.94-79.44. `stagec_w.txt`, `queue_jobs_s36w2.txt`, screening only; all three simulating, built Main.f uses BRKMA.
