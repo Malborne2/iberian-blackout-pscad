@@ -24358,3 +24358,14 @@ Signed: claude-paper.
 - Consequence: the option "more detailed Catalonia" of sec 85 / 86 is not new ground. v42 was judged with the old cascade (no extra net load loss, cable fault in). It may be repeated only offline first, on the Z2 / Z3 cascade, and must keep the r 78-80 rise.
 - New `op_compare.py`: means of export, frequency and 18 bus voltages of two runs over r 72-75.95 with the limits of sec 69. A run against itself gives 0; v95kgm against v80kgb (two designs) is refused. 6 s.
 Signed: claude-paper.
+
+### 93. Second dip, network of the north-east on the Z2 cascade, offline (2026-12-28, agent: claude-paper)
+Base Z2 (531 MW, dip 428.5). Values: exchange error (base + change) / second dip at Carmona. FR-N 16.6, CAT-FR 15.2, L_CEW 22 ohm as built.
+- Single ties: FR-N x2 2,051 / 438; x1.5 1,524 / 434; at real length (4.8 ohm) 3,175 / 425. CAT-FR x1.5 1,437 / 431; x2 2,065 / 432.
+- Same ties with L_CEW shortened so that the whole path stays: FR-N 33 with 18 ohm 782 / 431; FR-N 25 with 20 ohm 602 / 431; FR-N 33, CAT-FR 23, 16 ohm 630 / 431. So the gain of the weak ties comes from the longer whole path, which spoils the swing.
+- Two French border buses (idea of v42): 44 ohm each, 50 or 100 ohm between: 555-557 / 429, no difference. With ties at real length 52 ohm: 857 / 430.
+- Inside Catalonia: L_CCS x0.5 506 / 430, x0.3 508 / 431. ARA-CAT x0.5 542 / 425, ARA-N x0.5 528 / 428, CAT-VAL x0.5 638 / 424.
+- L_CCS x0.5 and load exponent 1.5: 582 / 435, mean shortfall 1.8 kV.
+- **Reading:** correction to sec 85. The deep voltage in the north-east is real, but correcting the ties or splitting the French side does not lift Carmona at the same swing: 2 kV at most. At the measured swing the dip depends mainly on how the load answers the voltage. A new chain for a detailed Catalonia is not justified by this.
+- **Ordered:** AA1 (Z2, L_CCS x0.5), AA2 (Z2, exponent 1.5), AA3 (both). Forecast error / dip: 510 / 430, 560 / 433, 580 / 435. L_CCS x0.5 has no physical support (the reduction gives 8.6 ohm): diagnostic only. Exponent 1.5 is the winter value of [FR] Table 4-23 (summer 1.2): upper bound.
+Signed: claude-paper.
