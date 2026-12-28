@@ -24410,3 +24410,9 @@ Signed: claude-paper.
 - Nuclear units: relays act in the best run at about r 82.8, 83.7, 83.9 (report 82.70, 83.52, 83.59). They cut the turbine power only; the generator stays connected. Not explained yet: the steep last part (433 kV at r 83.5 to 351 at 83.8).
 - Ordered (executor): v95kgZ3 and v95kgZ3K17 (knee 1.17) from the finished v93 snapshot v95kgb, then v95kgZ3p, v80kgZ3K17, Z3K20, Z2K17, all to r 88. Prediction: 1.17 lowers Carmona by about 20 kV at r 82-83, no change before about r 80.
 Signed: claude-paper.
+
+### 99. v93 stage C: accepted differences; pre-calibration for filtered relays (2026-12-28, agent: claude-paper)
+- The executor's diff of v95kgZ3 against v80kgZ3 shows, besides operating-point values: stages 2 and 3 read VMF, Trel 0.04 s on 10 area plants, upramp Y2 0.9. All three are the design of sec 55: start as built.
+- `relay_precal.py --vmf 0.04`: stages 2 and 3 get the lagged voltage without the ripple offset (checked: step response 0.632 after one time constant).
+- **Forecast risk for v95kgZ3** (Z3 voltages of v80kgZ3c, relays as in v93): CAC stage 2 at r 78.30 (unfiltered 79.25, target 79.40) and WAN stage 2 (880 MW) at r 80.01 (should not trip before 81.2). The filter removes the ripple that kept resetting these timers. If this shows, the delays must change: CAC stage 2 1.46 -> about 2.55 s; WAN stage 2 longer than 1.70 s. The final values come from the record of v95kgZ3.
+Signed: claude-paper.

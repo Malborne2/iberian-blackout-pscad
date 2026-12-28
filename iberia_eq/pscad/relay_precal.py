@@ -44,6 +44,11 @@ def trip(g, v, vt, td, hy=False):
     for i, x in enumerate(v):
         on = x > vt or (hy and on and x > .95 * vt); n = n + 1 if on else 0
         if n * .01 >= td: return g[i]
+def lag(v, T, dt=.01):
+    """first-order lag, starts settled"""
+    y, k = np.array(v, float), 1 - np.exp(-dt / T)
+    for i in range(1, len(y)): y[i] = y[i - 1] + k * (v[i] - y[i - 1])
+    return y
 def delay_only(g, v, t0, vt, hy):
     """the delay that trips at t0 with a fixed threshold; None if the relay has not picked up at t0"""
     t1, on = None, False
@@ -64,7 +69,7 @@ def setting(g, v, t0, hy, tds=np.arange(.1, 3.01, .05), tol=.2):
         if c[0] > 0 and (best is None or c[0] > best[0]): best = c
     return best
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("base"); ap.add_argument("--var", default=""); ap.add_argument("--test"); ap.add_argument("--area", action="store_true"); ap.add_argument("--off", default="none", choices=["none", "path"]); A = ap.parse_args(); var = {k: float(v) for k, v in (z.split("=") for z in A.var.split(",") if z)}
+    ap = argparse.ArgumentParser(); ap.add_argument("base"); ap.add_argument("--var", default=""); ap.add_argument("--test"); ap.add_argument("--area", action="store_true"); ap.add_argument("--off", default="none", choices=["none", "path"]); ap.add_argument("--vmf", type=float, default=0.0, metavar="S", help="stages 2 and 3 read VMF (patch_vmf.py, v93 on): lag of the relay voltage [s], no ripple offset (sec 99)"); A = ap.parse_args(); var = {k: float(v) for k, v in (z.split("=") for z in A.var.split(",") if z)}
     D = sf.prep(A.base); g, vr = rec_vdf(A.base, D); st = steps(D)
     if A.test: T = sf.prep(A.test); st = steps(T); _, vt_ = rec_vdf(A.test, T); t0 = {n: t for t, n, q in st if n in REP and q < .01}
     else: st = sorted([(REP[n], n, 0.0) for n in REP] + (area_steps(D) if A.area else [x for x in st if x[1] not in REP])); t0 = REP
@@ -98,7 +103,7 @@ if __name__ == "__main__":
         for n in [z["name"] for z in D["R"] if z["name"].startswith("A")]:
             for s in (2, 3):
                 if A.test: Z[n] = {z["name"]: z for z in T["R"]}[n]            # the settings of the tested run
-                vt, td = float(Z[n][f"Vt{s}"]), float(Z[n][f"Tt{s}"]); v = P[n] - RIP[s]; x = trip(g, v, vt, td, s == 3); f = lambda q: "no" if q is None else f"{q:.2f}"
+                vt, td = float(Z[n][f"Vt{s}"]), float(Z[n][f"Tt{s}"]); v = lag(P[n], A.vmf) if A.vmf else P[n] - RIP[s]; x = trip(g, v, vt, td, s == 3); f = lambda q: "no" if q is None else f"{q:.2f}"
                 if A.test:
                     q = {z["name"]: z for z in T["R"]}[n]; h = q["sh"] / max(q["sh"][0], 1e-6); k = [i for i in np.flatnonzero(np.diff(h) < -.01) if abs(h[i] - h[i + 1] - float(Z[n][f"Share{s}"])) < .06 or h[i] - h[i + 1] > .7]; y = float(T["g"][k[0]]) if k and T["g"][k[0]] < 81.2 else None
                     if x or y: ea.append(abs((x or 81.2) - (y or 81.2))); print(f"{n:12s} {s} | {vt:.4f}, {td:.2f} -> {f(x)} | {f(y)}")
