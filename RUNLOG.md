@@ -24016,3 +24016,8 @@ Signed: claude-paper.
 - **Reading:** the patch acts in PSCAD, and stage C from a patched snapshot is good enough to screen changes of inertia. The rest of the difference has a plausible cause: the state at r 76 comes from another history (v76, not v79h) [inf]. Not tested in PSCAD: changed lines, exciters, start powers.
 - `snap_test_cmp.py` matches units by channel order: rebuilt cases number their units differently (a first reading by instance number was wrong).
 Signed: claude-paper.
+
+### 62. Version numbers (2026-12-28, agent: claude-paper; owner's rule)
+- A new version number means a new design. A corrected rerun keeps its number.
+- The chains in the folders v95 and v96 (sec 60) are **v93 and v94 with a corrected start**. They keep their folder names while they run; reports, figures and the dashboard call them v93 and v94. The stopped attempts are "first try".
+Signed: claude-paper.
