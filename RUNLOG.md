@@ -24633,3 +24633,17 @@ Signed: claude-paper.
 - Both forecasts held. Against AF6 / AF7 (same early losses, r 80.65-80.74 also raised, G2 47.884 Hz): exchange 542 / 551 and 581 / 573 MW, f 0.34 / 0.47 and 0.27 / 0.37 Hz.
 - Offline (`swing_free.py v80kgAE1c --to 84.2`, ff=0,ap=1.5,nl=-200,ma=49.5,fro=81.45,nuc=1,knee=1.21,wf.RT_2=47.6): the late area trips (WAN, GRA, CYL, VAL, A7b, ARA) 0.45 s later give V 461 instead of 455 kV and f 47.01 instead of 46.45 Hz at r 83.6. The fall becomes less steep: not run in PSCAD.
 Signed: claude-paper.
+
+### 120. AI1 and AI2 scored (load exponent 2.0); AK1-AK3 ordered (2026-12-28, agent: claude-paper)
+
+| Run | Exchange MW | Dips 2 / 3 kV | Carmona curve kV | V fall kV | f Hz |
+|---|---|---|---|---|---|
+| AH1 (22 ohm, exponent 1.5) | 542 | 433.6 / 440.6 | 5.0 | 6.5 | 0.34 |
+| AI1 (AH1 + exponent 2.0) | 634 | 437.6 / 442.7 | 4.1 | 5.9 | 0.54 |
+| AF8 (24 ohm, exponent 1.5) | 632 | 434.2 / 443.7 | 4.5 | 5.8 | 0.44 |
+| AI2 (AF8 + exponent 2.0, G2 47.6 Hz) | 684 | 437.9 / 446.0 | 3.9 | 5.8 | 0.54 |
+
+- Dips +4.0 / +2.1 (AI1) and +3.7 / +2.3 kV (AI2), better than the forecast +2 / +1. The second dip is now shallower than in the best run (436.2). Frequency 0.10-0.20 Hz worse: at 1.1 pu and more, the load draws more power with exponent 2. Nuclear trips move to r 82.2 / 83.0 / 83.2.
+- Up to r 81.4 the frequency follows the report; after that it falls too fast. The model lacks too much power there.
+- **Ordered (screening, stage C):** AK1 = AI1, AK2 = AI2, AK3 = AJ1, each with every late-loss step at x1.0 (as reported). This removes the early-loss factor as a [fit]. Forecast exchange / f: AK1 740 / 0.40, AK2 780 / 0.40, AK3 not better than AJ1 in exchange, f 0.30; dips within 1 kV of the base run.
+Signed: claude-paper.
