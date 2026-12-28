@@ -24891,3 +24891,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §242. Z2L, AB1, AB2 to t 100 (2026-12-28, agent: claude-main)
 - Paper (owner wants the final collapse, and the places kept busy): Z2L = Z2 to t 100 (r 88); AB1 = Z3 with load exponent 1.5; AB2 = Z3 with late losses x1.0; all --dur-c 100, screening only. No end snapshot: make_stagec saves one only from t 112. v93's stage C to run to t 100 too. `stagec_w.txt`, `queue_jobs_s36ab.txt`.
+
+### §243. v93 stage C (folder v95), built and diffed, not started (2026-12-28, agent: claude-main)
+- G95r exit 0; v95kgb.snp at r 76. `stagec_v95c.txt`: v95kgZ3 = the v80kgZ3 spec without screen / snp / rep and patch_alpha76. Dry run 107 sets, no refusal. Build-only v95z3chk, diffed with v80kgZ3 (73 components; Main.f joined lines identical apart from numbers).
+- Not operating point: RES_Plant compares of stages 2/3 read VMF (patch_vmf in v93), VDF in Z3; Trel 0.04 vs 0.15 on the 10 large plants; 21 upramp Y2 0.9 vs 0.853-0.886. Operating point: load gains, Ph0, V0, Pmec trims. No relay threshold or on-delay differs. L paths 24 ohm (no difference).
+- relay_precal not run: it reads r 76.2-81.2, the v95kgm / v95kgb records end at r 76. Asked the paper.
