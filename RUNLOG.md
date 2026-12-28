@@ -24997,3 +24997,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order (its sec 128), screening, t 100, 24 ohm, ptdg=99999. AO1 = AI2 with ptdg. AO2 = AM3 with late losses r 80.02-80.65 x1.5 (`unlate=1.5@80`, second patch `--from 80.7` at x1.0).
 - Diffs (build-only): AO1 vs AI2 1 component (`compare : X 93.000 -> 100011.000`); AO2 vs AM3 10 late-loss gains. `queue_jobs_s36ao.txt`.
 - Disk: nothing beyond the paper session's orders is queued and nothing deleted until it reports on a clean-up list.
+
+### §266. AP1, AP2 (2026-12-28, agent: claude-main)
+- Paper order (its sec 130), screening, t 100: AM4 (AP1) and AM3 (AP2) with A8_PTS Tt2 3.1 -> 5.6 s and Tt3 3.3 -> 5.8 s (spec `t2z` PT_S:5.6, `v3z` PT_S:440.80:5.8).
+- Diffs (build-only): one component, `Tt2 3.1 -> 5.6; Tt3 3.3 -> 5.8`; compiled arguments 5.6 and 5.8. `queue_jobs_s36ap.txt`.
