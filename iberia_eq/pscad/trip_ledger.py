@@ -20,7 +20,7 @@ print(f"{a.run} (build {bld})\nA. units"); SQ = {}; tm = np.zeros(len(r)); qs = 
 for u, v in list(zip(od("SyncUnit"), cl("SyncUnitDyn"))) + list(zip(od("PumpUnit"), cl("PumpUnitDyn"))):
     S = float(v[1]); P, Q, M = sm(ch(u + ":POUT")) * S, sm(ch(u + ":QOUT")) * S, ch(u + ":TMECH") * S; pump = u[0] == "P"; b = UBUS.get(v[0], v[0]) if not pump else "pump " + v[6]
     if v[0] in ("RT_17", "RT_18", "RT_9"): continue
-    print(f"  {b:24s} S {S:6.0f}  P {P[k0]:6.0f} MW  Q {Q[k0]:6.0f} | turbine off r {first(np.abs(M) < .02 * abs(M[k0])):>5s} | breaker open r {first((np.abs(P) < 3) & (np.abs(Q) < 3)):>5s} | Q at " + " ".join(f"{x:g}:{y:.0f}" for x, y in zip(T, at(Q)) if x >= 81.5))
+    print(f"  {b:24s} S {S:6.0f}  P {P[k0]:6.0f} MW  Q {Q[k0]:6.0f} | turbine off r {first(np.abs(M) < .2 * abs(M[k0])):>5s} | breaker open r {first((np.abs(P) < 3) & (np.abs(Q) < 3)):>5s} | Q at " + " ".join(f"{x:g}:{y:.0f}" for x, y in zip(T, at(Q)) if x >= 81.5))
     if pump: qp += Q
     else: tm += M[k0] - M; qs += Q; ps += P
 rl = {"named": np.zeros(len(r)), "area": np.zeros(len(r))}; tf = np.zeros(len(r)); pr = np.zeros(len(r)); qr = np.zeros(len(r)); qf = np.zeros(len(r)); Fq = {}

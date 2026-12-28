@@ -24607,3 +24607,17 @@ Signed: claude-paper.
 - A weaker tie needs a smaller ramp: 3,660 MW at 22 ohm gives about 3,200 at 24 (PSCAD already uses 3,180) and 2,830 at 26 ohm. This also reduces the excess loss against Fig 3-7a at r 79.
 - **Ordered (screening, stage C, patched snapshot):** AJ1 = AI1 with L_CEW 26 ohm and ramp 2,830 MW (r 77.94-79.44). Forecast against AI1: dips +4 / +5 kV, exchange error +60 to +130 MW. Tie reactance, exponent and ramp are [fit].
 Signed: claude-paper.
+
+### 117. AG1-AG3 scored: nuclear trip threshold 47.6 Hz (2026-12-28, agent: claude-paper)
+
+| Run | G2 off r | Exchange MW | Dips 2 / 3 kV | V fall kV | f Hz | Base run V / f |
+|---|---|---|---|---|---|---|
+| AG1 (AE2 + 47.6 Hz) | 82.44 | 727 | 433.3 / 442.4 | 8.1 | 0.20 | 7.7 / 0.22 |
+| AG2 (AE1 + 47.6 Hz) | 82.37 | 572 | 433.8 / 441.4 | 6.8 | 0.30 | 6.5 / 0.40 |
+| AG3 (AE2, report times) | 82.70 | 727 | 433.3 / 442.4 | 8.2 | 0.19 | 7.7 / 0.22 |
+
+- Forecast held: exchange and dips unchanged; f AG1 0.18, AG2 0.33; V fall 0.3-0.5 kV worse. G2 trips 0.06 s before the forecast window (82.5-82.9).
+- 47.6 Hz is a [fit] (set-point not published); G2 is still 0.26-0.33 s early. Forcing the report times (AG3) gives almost nothing more than the relay, so the relay stays.
+- G1 trips at r 83.35 (AE1), 83.60 (AG1), 83.44 (AG2), 83.62 (best run); report 83.515. Correction to `trip_ledger.py`: it printed no trip for G1, because about 0.1 pu of turbine power remains after the trip; limit now 20 % of the start value. The best-run trip near r 83.9 stated in an earlier section was not seen here: G3 trips at r 83.76, G1 at 83.62.
+- AG2 at r 82.5 is still about 0.3 Hz low: f is too high at r 80.9-81.3 and then falls too fast.
+Signed: claude-paper.
