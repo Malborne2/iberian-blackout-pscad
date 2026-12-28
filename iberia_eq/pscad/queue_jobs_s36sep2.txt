@@ -1,0 +1,5 @@
+# paper 2026-12-28: separation calibration S6-S9 from v80kgb
+SS6 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgS6 --dur-c 94.5
+SS7 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgS7 --dur-c 94.5
+SS8 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgS8 --dur-c 94.5
+SS9 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgS9 --dur-c 94.5

@@ -24811,3 +24811,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §219. v93 stage B2 split at r 66 (2026-12-28, agent: claude-main)
 - Paper order (the owner asks whether new designs can start closer to r 76). G95 was still waiting (ok:K95). The queue does not reload a waiting job's command, so stage_variant splits b2 when `split_<name>` exists: `split_v95kg`. One job, same built case, no parameter change: run v95kgm (t 67 -> 78, snapshot at r 66), then v95kgb (t 78 -> 88, snapshot at r 76). Part 2 starts only if part 1 passes (the script stops otherwise). v93sp stays one run; its queue script now waits for v95kgm.
+
+### §220. Separation calibration S6-S9 (2026-12-28, agent: claude-main)
+- Paper order, quoting the owner ("run snapshot tests to test and calibrate France separation"). S1-S5 all ended exit 0 and were scored by the paper (S4 1,083 MW, S5 1,078 MW whole-curve error; best run 1,275 MW). S6-S9 = S1 line with: S6 3300 MW / late x1.5; S7 3300 / x2.0; S8 3450 / x1.5; S9 3300, r 77.70-79.20 / x1.5. `stagec_sep.txt`, `queue_jobs_s36sep2.txt`, chain v80kgS as before, screening only. Started 08:04-08:05.
