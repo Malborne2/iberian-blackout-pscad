@@ -24840,3 +24840,10 @@ Signed: claude-paper.
 - A step of Mvar shifts the level more than the slope. Units that leave remove the voltage control itself; this gives the slope.
 - The breakers of v97 act on the unit frequency. AN2 reaches 47.5 Hz at about r 82.5, the report at about r 83.05: with the present MW balance v97 would fall about 0.5 s too early. So the MW loss after r 81.4 must be corrected first (AP / AQ / AR test one part, A8_PTS); next candidates A5_GRA (292 MW, r 81.58) and A1_WAN (878 MW, r 82.17), both area relays with [fit] settings.
 Signed: claude-paper.
+
+### 135. The report's own simulation in the standard figure (2026-12-28, agent: claude-paper)
+- Owner: add the report's simulation curves. `report_overlay.py` now draws them by default (orange, dashed; `--nosim` = without): frequency Fig 4-89 and France exchange Fig 4-91 (to r 82.96), Carmona Fig 4-99 (quasi-static model of the report, one pixel column per about 1.1 s, mean of the column). All from files digitised earlier. Fig 4-90 is La Cereal (Madrid), not Carmona, so it is not used.
+- Against the measurement, same formula for both: exchange r 76-81.4: report simulation 776 MW, AN2 762 MW; r 79.5-81.4: 1,293 / 1,250 MW. Frequency r 80-82.9: report simulation 0.12 Hz (AN2 0.21 Hz to r 83 by curve scripts).
+- Zero crossings: measured 80.26 / 80.76 / 81.18 on this data grid, report simulation 80.20 / 80.78 / 81.14. The report's simulation also swings early at the first crossing.
+- The report's Carmona simulation does not collapse: 450 kV at r 79, 441 kV at r 85.9. It cannot serve as a target for the final fall.
+Signed: claude-paper.

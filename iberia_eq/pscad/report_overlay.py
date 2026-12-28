@@ -39,6 +39,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("tag"); ap.add_argument("--t0", 
 ap.add_argument("--xlim", type=float, nargs=2, default=[50.0, 86.0]); ap.add_argument("--build")
 ap.add_argument("--zoom", type=float, help="S32 sec 22 (owner): panels 2-5 (Fig 3-7b, frequency, imbalance, France) from this r to --xlim end; panel 1 (Fig 1-8) keeps --xlim; writes overlay_<tag>_z.png")
 ap.add_argument("--prefix", help="cold run whose snapshot <tag> restarted from (e.g. rp6k): supplies the part before the snapshot")
+ap.add_argument("--nosim", action="store_true", help="without the curves of the report's own simulation")
 ap.add_argument("--score", help="S32 sec 30: append one line of report-error metrics to this file (response_surface.py)")
 ap.add_argument("--full", action="store_true", help="sec 101: all report / model curves (default: one report curve and one model curve per panel, owner)"); ap.add_argument("--pmu50", action="store_true", help="sec 96: old voltage measure (fixed 50 Hz window)"); a = ap.parse_args()
 import chain_of as _co                                            # S34 sec 153: staged runs find their own earlier stages; real time (tw 1)
@@ -111,7 +112,7 @@ ib = np.abs(F[:, -1] - np.median(F[:, -1])) < 1.0                    # Iberian m
 print(f"{ib.sum()} Iberian machines of {len(ins)} (left out: {[i for i, b in zip(ins, ib) if not b]})"); F = F[ib]
 # ---- figure
 fig, ax = plt.subplots(5, 1, figsize=(12, 18), sharex=not a.zoom)
-CR, CM = "#c0392b", "#1f4e79"
+CR, CM, CS = "#c0392b", "#1f4e79", "#e67e22"
 s = (r >= a.xlim[0] - 2) & (r <= a.xlim[1])
 sys.path.insert(0, os.path.join(HERE, "..", "rms")); import carmona_ref as CRF; _ZO = CRF.ZOFF   # S32 sec 18
 def _carm(x, rt, rv, lab, lo, hi):
@@ -134,13 +135,19 @@ _t, _v = CRF.fig499(); _m = _t >= 70
 x.plot(_t[_m], _v[_m], ".", color="#8e44ad", ms=4, alpha=0.6, label="Report: Fig 4-99 Carmona PMU (raster ~1.1 s/px, level check)")
 x.plot(r[s & (r >= 70)], Vmax[s & (r >= 70)], color="#5d6d7e", lw=0.9, ls=":", label="Model: 400 kV maximum over all buses")
 x.plot([77.0, 78.0], [442.5, 451.4], "*", color="#5d6d7e", ms=12, label="Final Report p.123: network-wide 400 kV maximum (any bus, not Carmona) - compare with the dotted model maximum")
-x.set_ylim(400, 500)
+if not a.nosim:                                                   # owner 2026-12-28 (sec 135): the report's own simulation in the same panels
+    _q = {}
+    for _d in csv.DictReader(open(os.path.join(HERE, "..", "..", "data", "targets_fig4-99_113.csv"), encoding="utf-8")):
+        if _d["fig"] == "4-99" and _d["curve"] == "report model" and 70 <= float(_d["t_sim_s"]) <= a.xlim[1] + 1.5: _q.setdefault(float(_d["t_sim_s"]), []).append(float(_d["value"]))
+    x.plot(sorted(_q), [np.mean(_q[k]) for k in sorted(_q)], color=CS, lw=1.6, ls="--", marker="o", ms=3, label="Report's simulation, Carmona (Fig 4-99, quasi-static model; one point per ~1.1 s)")
+x.set_ylim(400, 500 if a.nosim else 515)
 x = ax[2]
 x.plot(F110["t_sim_s"], F110["f_iberia_Hz"], color=CR, lw=2.2, label="Report: Iberian frequency (Fig 1-10)")
 if a.full: x.plot(F110["t_sim_s"], F110["f_CE_Hz"], color="#7f8c8d", lw=1.6, label="Report: CE frequency (Fig 1-10)")
 if a.full: x.plot(F489["t_sim_s"], F489["f_pmu_Hz"], color="#e67e22", lw=1.4, label="Report: PMU frequency (Fig 4-89)")
 if a.full: x.fill_between(r[s], F.min(0)[s], F.max(0)[s], color=CM, alpha=0.2, label="Model: Iberian machines min..max")
 x.plot(r[s], F.mean(0)[s], color=CM, lw=1.3, label="Model: Iberian machine mean")
+if not a.nosim: x.plot(F489["t_sim_s"], F489["f_sim_Hz"], color=CS, lw=1.6, ls="--", label="Report's simulation (Fig 4-89)")
 for f_ in (49.5, 49.0, 48.0): x.axhline(f_, color="#aaa", lw=0.6, ls=":")
 if a.full: x.plot([80.18, 80.5, 80.6, 80.76, 81.0, 81.38, 81.82, 82.04], [49.5, 49.3, 49.0, 48.8, 48.6, 48.4, 48.2, 48.0], "*", color=CR, ms=9,
        label="[FR] p.197-200 threshold crossings (text)")
@@ -153,12 +160,14 @@ x.set_ylabel("MW"); x.set_ylim(-200, 7000)
 x = ax[4]
 # Fig 3-5's P_exchange (4.1 -> 3.2 GW) is not the France AC tie (about 1 GW export before 12:32), so it is not drawn here
 x.plot(F491["t_sim_s"], F491["P_pmu_MW"], color=CR, lw=2.2, label="Report: Spain-France net exchange AC + HVDC, PMU (Fig 4-91)")
+if not a.nosim: x.plot(F491["t_sim_s"], F491["P_sim_MW"], color=CS, lw=1.6, ls="--", label="Report's simulation (Fig 4-91)")
 if a.full: x.plot([80.26, 80.52], [0, 5587], "*", color=CR, ms=10, label="[CA] p.105 zero / export peak (text)")
 if a.full: x.plot(r[s], sm(c["PFR"])[s], color=CM, lw=1.0, alpha=0.5, label="Model: AC tie PFR (0.2 s mean)")
 x.plot(r[s], sm(c["PFR"] + hvdc_mw(t, c))[s], color=CM, lw=1.4, label="Model: net AC + HVDC (HVDC = model law V^2/VF^2 x MHV)")
 if a.full: x.plot([79.62], [-3807], "*", color=CR, ms=10, label="[CA] p.105 net import peak 3,807 MW (text)")
 if a.full: x.plot([79.62], [-4609], "v", color=CR, ms=10, label="[CA] AC import peak 12:33:19.62")
 x.set_ylabel("France exchange [MW]"); x.set_xlabel("report time [s after 12:32:00]")
+if not a.nosim: x.set_ylim(-4500, 8800)                         # room for the legend above the peaks
 EV = [(57.22, "3"), (76.46, "4a"), (77.78, "5a2"), (78.95, "6b"), (79.62, "imp. peak"), (81.5, "FR sep.")]
 for x in ax:
     x.grid(alpha=0.3); x.legend(fontsize=7, loc="upper left", ncol=2); x.set_xlim(*(a.xlim if (x is ax[0] or not a.zoom) else (a.zoom, a.xlim[1])))
