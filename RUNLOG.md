@@ -24829,3 +24829,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §224. Separation screening U1-U2 (2026-12-28, agent: claude-main)
 - Paper order. U = S7 line with v3z Tt3 2.9 -> 2.05 on WAN (Sbase 1902.22) and SCE (3988.89), Vt3 unchanged; U1 --mw=2970, U2 3060. `queue_jobs_s36sepU.txt`, chain "v80kgU" = v80kgS, screening only.
 - Checked: built cases differ from v80kgS7 only in Tt3 on those two plants and the 16 loss gains (from --mw). snap_gate does not refuse Tt3; RES_Plant.f passes Tt3 to EMTDC_XONDLAY in RES_PlantDyn (every step): live. Both simulating.
+
+### §225. Separation screening U3-U6 (2026-12-28, agent: claude-main)
+- Paper order. U1 line with: U3 path 22 ohm (patched snapshot, report `claude-main/v80kgb_path22.report.json`), --mw=3460, late x2.0, Tt3 2.05; U4 as U3 with 3300; U5 24 ohm, 2970, x1.5, Tt3 2.05; U6 24 ohm, 3135, x2.0, Tt3 2.5. `queue_jobs_s36sepU2.txt`; chains v80kgU3 / U4 add the pi_section levers. All four simulating from 09:21, screening only. 8 solvers, 6 GB free.
