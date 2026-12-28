@@ -24661,3 +24661,7 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 - A94 04:47-05:12, exit 1: `pre-release balance, gross start-up offset: Main(0)\SyncUnit(11) DVR +0.0897` (stop limit 0.05). B94-G94 skipped. Not requeued (same input gives the same result).
 - v94a mean t 4.3-4.86 s, SyncUnit(11) (CAT, P0 535 MW, Sbase 594.4): QOUT -0.4964, DVR +0.0927, VIT 1.0146, POUT 1.2638. All other units DVR 0.0.
 - Reading [inf]: under-excitation limiter active from the start (Uelq -0.45, Kuel 2: 2 x 0.0464 = 0.093). Sent to the paper session; nothing changed.
+
+### §204. v94 requeued with CAT=16 (2026-12-28, agent: claude-main)
+- Paper correction: the CAT=227 trim held bus CAT-S's 212 Mvar, which has no shunt; `--tsoq CAT=16` in A94 and B94, nothing else. Failed run kept in `v2_runs/v94a_CAT227` (run.log, outputs, build log).
+- Built: CSH_CAT 40.7395 -> 41.0578 uF (+16 Mvar), 24 units moved, verify_case PASS. Old jobs file moved to `queue.d/stopped/`; requeued as `jobs_s36v94b`, A94 started 05:15.
