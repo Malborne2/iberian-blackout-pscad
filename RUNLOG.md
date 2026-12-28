@@ -24296,3 +24296,14 @@ Signed: claude-paper.
 - **Ordered:** X1 (W1) and X2 (W3) with the Moroccan threshold 49.5 Hz. The earlier rejection of a later opening (sec 75) was made with the cable fault. Forecast from the offline runs with the reported times (U3 base): error about 600 MW, first dip about 434 and second about 427 kV.
 - CATALONIA_OPTIONS.md read for sec 85: scaled corridors and ties, split French hub, Vic node, HVDC support, inertia, field forcing and load exponents are already rejected there. Left: a re-reduced Catalonia with about four more buses (12 nodes; 8 are free now).
 Signed: claude-paper.
+
+### 87. W5-W7 scored; fewer late losses next (Y1-Y3) (2026-12-28, agent: claude-paper)
+| run | settings (all with the cable fix) | exchange MW | after best shift | dip | mean shortfall kV | Morocco | tie opens | loss @82 |
+|---|---|---|---|---|---|---|---|---|
+| W5 | 22 ohm, 3,660 MW, r 77.94-79.44, WAN / SCE 1.95 s | 590 | 552 (-0.02 s) | 430.9 @80.46 | 2.7 | 79.593 | 81.363 | 10,401 |
+| W6 | U9 + fix | 678 | 564 (-0.03) | 430.5 @80.45 | 2.9 | 79.631 | 81.353 | 10,417 |
+| W7 | 24 ohm, 3,180 MW, r 77.94-79.44 | 669 | 610 (-0.02) | 432.7 @80.41 | 2.3 | 79.655 | 81.358 | 10,413 |
+- Forecast exchange error (to r 81.45) 553 / 594 / 609: all three came out worse. Reason: with the cable fixed the voltage at western Andalusia stays above its second threshold and 880 MW more trips at r 80.0-80.1 (W1, W2, W5, W7; not in W3). The offline forecasts replay the trips of the base run and cannot see this.
+- The swing is now 0.02-0.03 s early, so the doubled late losses are too much. Offline: W5 with x1.5 531 MW, x1.0 541 (x2.0 616); W7 with x1.0 606 (699). The dip does not change.
+- **Ordered:** Y1 (W5, x1.5), Y2 (W5, x1.0), Y3 (W7, x1.0). Forecast: error 530-610 MW, dip as before, loss at r 82 about 9,200-9,800 MW.
+Signed: claude-paper.
