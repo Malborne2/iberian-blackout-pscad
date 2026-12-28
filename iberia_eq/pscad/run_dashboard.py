@@ -176,6 +176,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v80kgAF1", "FR", "Late losses x2.0 until 80.9 s"),
     (r"v80kgAF2", "FR", "Late losses x2.0 until 80.6 s"),
     (r"v80kgAF3", "FR", "Late losses x1.5 until 80.9 s"),
+    (r"v80kgAF4", "FR", "Late losses x2.5 until 80.9 s"),
+    (r"v80kgAF5", "FR", "24 ohm path, late losses x2.0 until 80.9 s"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),
