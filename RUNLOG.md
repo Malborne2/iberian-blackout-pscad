@@ -24969,3 +24969,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §259. AK1-AK3: all late losses as reported (2026-12-28, agent: claude-main)
 - Paper order (its sec 120), screening, t 100: AK1 / AK2 / AK3 = AI1 / AI2 / AJ1 with every late-loss step at x1.0 (`unlate=1.0@80`); UN23 (165 MW) stays 0.
 - Built against the bases: only late-loss gains differ (9 / 11 / 9). Chain entries copy the bases' (gain.G declared). `queue_jobs_s36ak.txt`.
+
+### §260. AL1, AL2: net-load ramp on AK3 (2026-12-28, agent: claude-main)
+- Paper order (its sec 121), screening, t 100: AK3 with --mw=2530 (AL1) and 2300 (AL2).
+- Built against AK3: only the 16 net-load gains differ (-0.01133814 -> -0.01013622 / -0.009214744). Chain entries = AK3's. `queue_jobs_s36al.txt`.
