@@ -23986,3 +23986,15 @@ Signed: claude-paper.
 - **Check on the record (mean t 4.3-4.86 s, units matched by channel order, not by instance number):** v94 against v93: CAT -295 / -94 Mvar, nuclear units -16 / -209 Mvar. All other units within 35 Mvar. Powers follow the design except inside Catalonia (CAT 751 MW against 535; v93 706; the three units together +43 MW).
 - **Correction:** `--tsoq CAT=16`, all else unchanged. The nuclear units (3,367 MVA) carry the 212 Mvar, as they already did in the failed run. Predicted before the release: CAT about -84 Mvar, DVR 0, nuclear about -16 Mvar.
 Signed: claude-paper.
+
+### 60. v93 failed its stage B gate; start angles now come from the PSCAD record (2026-12-28, agent: claude-paper)
+- **Gate, r 0-1:** export 247.5 MW (280-500), CAT unit 706 MW = 1.188 pu (535). GRA 216 (320), VAL CCGT 392 (330).
+- **Not the cause:** the line data are the same, and the bus angles are applied (within 0.3 deg inside the grid, 1.1 deg at BAD-TS).
+- **Cause (my load flow, sec 55 / 56):** the net loads at the buses differ from those in `catsplit_net_ls25.p`: CAT 4,350 / 4,179, CAT-S 1,045 / 1,197, BAD -1,388 / -1,116, BAD-TS -681 / -953, GRA -849 / -717, SE +51 / -69 MW (record / load flow).
+- **`lf_from_record.py`** takes the loads from the record (unit power less line flows at the measured voltages) and solves the angles for the design powers. Check: export 255 MW against 257 in the channel, leftover load at FR 2 MW; on v94 394 against 389.
+- **From release to r 0** the export falls by 146 MW beyond the power trims (v93: 257 + 134 - 146 = 245, measured 243-248): loads -33 MW net, the rest machine losses and a swing. Used as an empirical constant [fit].
+- **Second error found in v94:** its angles already held the +377 MW at CYL, and Pmec 0.308 adds it again. Forecast at r 0: 619 MW, CAT 706 MW. It will fail the gate. It runs on: its r 0 tests this forecast.
+- **v95 = v93 and v96 = v94 with corrected start** (`catsplit_lf_v95.json`, `catsplit_lf_v96.json`). Export 536 MW before the release, 390 MW at r 0. The extra power stands in the angles at CYL (+328 / +594 MW over design [inf]); Pmec only moves power between the two CYL units, sum 0 (`patch_pmec.py`):
+  v95 hydro +0.096, thermal -0.139; v96 +0.183 / -0.265. Final hydro 0.51 / 0.72 pu, thermal 760 MW. Before the release the thermal unit carries 877 / 984 MW on 844 MVA for the first seconds only.
+  For scale: v80's units made 930 MW more than v93's at r 0 (12,511 against 11,583), 626 MW of it at the 570 MW NW unit.
+Signed: claude-paper.
