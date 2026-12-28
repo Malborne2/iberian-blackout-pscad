@@ -24659,3 +24659,18 @@ Signed: claude-paper.
 - AI2 (24 ohm, ramp 3,180 MW) has zero crossings r 80.22 / 80.75 / 81.17 against 80.30 / 80.73 / 81.21: early at the first and third.
 - **Ordered (screening, stage C):** AL3 = AK2 (24 ohm, exponent 2.0, all late losses x1.0) with ramp 2,950 MW. Forecast: first zero r 80.28-80.32, exchange 650-800 MW, f 0.35 Hz, dips within 1.5 kV of AI2.
 Signed: claude-paper.
+
+### 123. AJ2 and AJ3 scored; why the frequency falls too fast (2026-12-28, agent: claude-paper)
+
+| Run (26 ohm) | Ramp MW | Exchange MW | Zero crossings r | Dips 2 / 3 kV | f Hz |
+|---|---|---|---|---|---|
+| AJ2 | 2,960 | 1,310 | 80.14 / 80.67 / 81.08 | 439.4 / 446.1 | 0.86 |
+| AJ1 | 2,830 | 1,039 | 80.17 / 80.71 / 81.12 | 439.5 / 446.2 | 0.91 |
+| AJ3 | 2,700 | 860 | 80.20 / 80.73 / 81.14 | 440.0 / 445.6 | 0.87 |
+| Report | | | 80.30 / 80.73 / 81.21 | 440.8 / 454.0 | |
+
+- 130 MW less ramp moves the swing 0.02-0.03 s later. The first crossing would need about 2,270 MW, the second is right at 2,700, the third needs about 2,400: AL1 / AL2 (2,530 / 2,300) bracket this. V fall 9.7-10.1 kV in all three.
+- The ramp does not cure the frequency. RES power really lost since r 76.3 at r 82 (`trip_ledger.py`): best run 7,763 MW (its f fits the report), AH1 9,810, AI1 9,799, AJ3 10,853. Fig 3-7b gives about 7,200 MW (8,147 less the 930 MW before r 76.3).
+- In AJ3 the area relays trip 5,614 MW by r 81.75, against 4,225 in AI1 and 4,241 in the best run.
+- Target for the next design: about 7,700 MW of RES power lost at r 82, that is about 2,000 MW less than AH1.
+Signed: claude-paper.
