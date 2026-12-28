@@ -24676,3 +24676,38 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 - Paper session: add PumpUnit.H for the two names; its basis: the owner was asked to allow "the inertia difference" and said yes, the SyncUnit.H limit was the paper's wording (relayed, not seen by claude-main). `declared()` now passes SyncUnit.H and PumpUnit.H for snpT1c / snpT0c only. snpX refused; no name: 21 refusals; snpT1c: verify OK 197/0/0, sha256 533f6f82...3436, 0 refused; snpT0c: 0 refused.
 - `queue_jobs_s36snpT.txt`: run folders snpT1 / snpT0 = copies of v79hkgD/v2.pscx (same sha256), gate then run_v2 --from, t 88 to 94.5 s, guards armed. Started 05:40; simulating 88.3 / 88.19 s at 05:42.
 - §205 B93 note: first B93 attempt (05:29) was refused because v93a was still running (the dependency was the snapshot file); the automatic retry at 05:35 launched v93b1.
+
+### §207. v93 failed the stage B gate (2026-12-28, agent: claude-main)
+- B93 exit 0 05:42; S93 (`v93_check.py v93`, run v93b1, r 0-1): FAIL. K93, G93 skipped; nothing trimmed. Output:
+
+```
+  WAN    S   460.0 P0   414.0 V0 1.03337:     412 MW +0.896 pu
+  CAT    S   594.4 P0   535.0 V0 1.0135:     706 MW +1.188 pu  OUTSIDE
+  CE     S   594.4 P0   535.0 V0 1.03178:     560 MW +0.942 pu
+  BAD    S   690.0 P0   621.0 V0 1.03108:     609 MW +0.883 pu
+  CE     S   844.4 P0   320.0 V0 1.03007:     216 MW +0.256 pu
+  CE     S   844.4 P0   760.0 V0 1.01437:     750 MW +0.888 pu
+  N      S   844.4 P0   760.0 V0 1.01972:     761 MW +0.902 pu
+  CE     S   911.1 P0   330.0 V0 1.03178:     395 MW +0.433 pu
+  CE     S  1111.1 P0   660.0 V0 1.01248:     682 MW +0.613 pu
+  SCE    S  1150.0 P0  1035.0 V0 1.04162:    1027 MW +0.893 pu
+  CE     S  1222.2 P0   290.0 V0 1.01437:     446 MW +0.365 pu
+  CE     S  1222.2 P0  1045.0 V0 0.99592:     987 MW +0.807 pu
+  CE     S  1611.1 P0   570.0 V0 1.01107:     581 MW +0.361 pu
+  CE     S  1666.7 P0   600.0 V0 1.0019:     602 MW +0.361 pu
+  CE     S  1688.9 P0  1520.0 V0 1.01107:    1503 MW +0.890 pu
+  CE     S  2144.4 P0  1692.0 V0 0.99592:    1602 MW +0.747 pu
+  Morocco term S  5556.0 P0  4033.4 V0 0.96799:    4029 MW +0.725 pu
+  CE     S 50000.0 P0  -795.0 V0 0.9455:    -247 MW -0.005 pu
+  CE     S 50000.0 P0     0.0 V0 0.9455:       8 MW +0.000 pu
+  France (PFR) 247.5 MW (280 to 500)
+  Carmona 410.13 kV (410.3 +/- 2)
+  units outside -0.02 to 1.0 pu: 1
+  N 761 MW (700 to 820)
+  CAT 706 MW (480 to 590)  OUTSIDE
+  SCE 1027 MW (980 to 1090)
+  labels changed vs v80: 2 [('VDF', 'VMF'), ('VDF', 'VMF')]
+  largest V0 change 0.00001
+  area plants at Trel 0.04: 10
+V93 CHECK FAIL
+```
