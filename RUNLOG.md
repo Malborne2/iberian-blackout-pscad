@@ -24261,3 +24261,17 @@ Signed: claude-paper.
 - The snapshot gate refused `patch_macable_w.py` as an unknown script. Checked twice (executor and claude-paper): build v80maccbl against v80kgU3 differs in Main.f line 5857 only (BRKMAi -> BRKMA), computed every step; BRKMA is 0 from the snapshot to the opening.
 - **Owner:** "Yes let th gate accept this and all further tuns for screening like this get an exemption from the gate no need to ask me again". Applied to screening runs (marked SCREENING_ONLY); the diff of the case and of Main.f is still made and logged. Final runs keep the full gate.
 Signed: claude-paper.
+
+### 84. U7-U11 scored; U9 578 MW; W5-W7 ordered (2026-12-28, agent: claude-paper)
+All five still contain the cable fault of sec 81.
+| run | path, extra loss, late | exchange MW | after best shift | dips (100 ms mean) | mean shortfall kV | tie opens |
+|---|---|---|---|---|---|---|
+| U7 | 24 ohm, 3,060, x1.0 | 816 | 732 (+0.03 s) | 428.8 @79.77, 430.3 @80.46 | 3.9 | 81.491 |
+| U8 | 24 ohm, 3,060, x1.5 | 668 | 653 (+0.01) | 428.8, 430.3 | 3.8 | 81.443 |
+| **U9** | 22 ohm, 3,520, x2.0 | **578** | 572 (+0.01) | 430.6 @79.69, 429.3 @80.45 | 3.8 | 81.411 |
+| U10 | 22 ohm, 3,520, x1.5 | 684 | 610 (+0.03) | 430.6, 429.5 | 3.7 | 81.453 |
+| U11 | 22 ohm, 3,600, x1.5 | 660 | 611 (+0.02) | 431.0, 429.8 | 3.8 | 81.446 |
+- The forecast of sec 78 failed: fewer late losses make the second swing late (U7 +196 MW, U8 +48 MW against U2). They do lower the loss at r 82 (8,715 / 9,230 against 9,905 MW) and open the tie nearer to 81.535. Forecast of sec 79 held: U9 below 620 MW.
+- Blind check of the corrected offline model: exchange difference to PSCAD 124 MW (U7) and 247 MW (U9), WAN rms 5.0 / 5.1 kV.
+- **Ordered, all with the cable fix.** Forecast, exchange error to r 81.45 / first dip / second dip: W5 (U9 path, 3,660 MW, r 77.94-79.44, WAN / SCE 1.95 s) 553 / 443 / 430; W6 (U9 + fix) 594 / 440 / 430; W7 (24 ohm, 3,180 MW, r 77.94-79.44) 609 / 441 / 432.
+Signed: claude-paper.
