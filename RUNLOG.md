@@ -24866,3 +24866,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §235. v93sp set-point snapshot test did not run (2026-12-28, agent: claude-main)
 - SP93 / v93spb: build verify, ref_check, bench and snap_gate passed ("patched snapshot OK ... 83 frozen values covered: SCREENING ONLY"), then "RUN FAILED: snapshot time unknown (no run.log with SnapTime next to the .snp)" for `claude-paper/snap/v80kb1_to_v93.snp`. Job file moved to queue.d/stopped, so no retries. Not changed: the run tool and the paper's folder. Sent to the paper.
+
+### §236. v93sp stops in EMTDC reading the patched snapshot (2026-12-28, agent: claude-main)
+- Requeued from claude-paper/snap/v93sp (unchanged snapshot, sha256 a5ec0809...; "snapshot time 67.0 s: run 67.0 -> 88.05 s"). Twice: "ERROR: Abnormal termination of EMTDC by READSTORS / Error while reading data from line:" (output shows `!STOF: 8654`, data file v80kb1_to_v93.snp), status 2000. Job moved to queue.d/stopped. Gate not bypassed, run tool unchanged. G95 (v93 split B2) running since 11:15.
