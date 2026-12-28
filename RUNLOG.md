@@ -24086,3 +24086,23 @@ Signed: claude-paper.
 - **Stability test from v95a:** kick 22 -> 20 ohm: peaks 680, 600 MW; 22 -> 26 ohm: 653, 590. Dies out slowly.
 - **Forecast at r 0-1:** export 390 (gate 280-500), CAT 535, N 756, SCE 1,036, CYL hydro 700, thermal 760 MW, Carmona 409-411 kV.
 Signed: claude-paper.
+
+### 67. Results of the first stage C screening batch (2026-12-28, agent: claude-paper)
+Runs of sec 63, `screen_fig.py`; plant trips identical in all five (report times). Carmona: lowest 100 ms mean, r 79.8-81.2 (single samples are up to 12 kV lower).
+
+| Run | import MW @ r | zero | export MW @ r | Carmona min kV @ r |
+|---|---|---|---|---|
+| base (v80kgCf) | 4,553 @79.39 | 80.27 | 3,041 @80.66 | 404.9 @80.63 |
+| exponent 1.2 | 4,561 @79.31 | 80.26 | 3,606 @80.61 | **425.4 @80.53** |
+| path 22 ohm | 4,820 @79.50 | 80.42 | 3,119 @80.78 | 408.7 @80.73 |
+| 22 ohm, exponent 1.2 | 4,829 @79.42 | 80.42 | 3,732 @80.77 | 423.3 @80.67 |
+| 22 ohm, exponent 1.5, net load 2,700 MW | 4,831 @79.24 | 80.30 | 3,928 @80.68 | 423.4 @80.49 |
+| best run v68gw4S1Y6k3ec | 3,426 @79.75 | 80.37 | - | 436.2 @80.61 |
+| measured | 4,750 @79.6 | 80.26-80.30 | ~4,600 | 441 @80.4 |
+
+- **Reading:** the load P exponent is the lever for the dip (+20 kV) and the export peak (+570 MW) and does not move the timing before r 80.3. The path sets the import peak (+270 MW for -2 ohm) and delays the zero crossing by 0.15 s. 1.5 gives no further gain in the dip.
+- **Offline forecast against PSCAD:** ranking right. Dip gain +31 offline, +20 in PSCAD; import +281 / +267 MW; the import peak comes 0.15-0.35 s earlier in PSCAD.
+- **Still open:** dip 16 kV too deep and export peak about 900 MW too low; the import peak comes 0.2-0.3 s early.
+- Second offline round (path 23 ohm, exponent 1.2, net load 1,000-1,900 MW, lines x1.10 sudden, inertia x0.8, load frequency 1.5 %/Hz): WAN 418-428 against 420 kV; every gain costs 0.2-0.7 s in the zero crossing. No second batch from v80: these levers are used up. Next batch from the v93 snapshot at r 76.
+- v93 and v94 already contain exponent 1.2 from r 0; v94 also has 22 ohm.
+Signed: claude-paper.
