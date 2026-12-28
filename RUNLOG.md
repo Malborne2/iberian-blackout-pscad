@@ -24845,3 +24845,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §229. Morocco cable fix checked; gate refuses the unlisted patch (2026-12-28, agent: claude-main)
 - Paper order: patch_macable_w.py (W of v2:divcab BRKMAi -> BRKMA) and runs W1-W4. Build-only copy `v80maccbl` of v80kgU3: one component differs; Main.f differs only in line 5857 (MainDyn). snap_gate.check: "PATCH|patch_macable_w.py|: unknown patch script, not checked". Not bypassed; approval to list it asked of the paper.
 - v94kb1 machine frequency spread was growing before the guard stop: 24-60 mHz at t 20, 53-119 at t 29, 126-191 at t 34.
+
+### §230. W1-W4 prepared, not queued (2026-12-28, agent: claude-main)
+- Paper: listing patch_macable_w.py in the gate is the owner's decision; do not add it or start W1-W4 until the owner's words are passed on. Prepared: `stagec_w.txt`, `queue_jobs_s36w.txt` (not added to the queue), chains v80kgW1-W4, dashboard titles.
+- Build-only copies (not run), diffs as intended: W1 = v80kgU3 + divcab W; W2 = W1 + Tt3 2.05 -> 1.9 on two plants; W3 = v80kgU2 + divcab W; W4 = W2 + load exponent 1.2 -> 1.5 (16 gains, 16 exponents).
