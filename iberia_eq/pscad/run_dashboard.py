@@ -122,6 +122,7 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"snpT1c", "TOOL", "Snapshot tool: patched file"),
     (r"snpT0c", "TOOL", "Snapshot tool: unpatched control"),
     (r"v95", "FR", "v93, corrected start"),
+    (r"v93sp", "TOOL", "Snapshot test: v93 powers in the v80 snapshot"),
     (r"v93c", "FR", "v93, corrected start"),
     (r"v94c", "FR", "v94, corrected start"),
     (r"v94_try2", "FR", "v94, second try (x1.26, failed gate)"),
