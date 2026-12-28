@@ -238,6 +238,7 @@ def runs(filtered=True):
             elif ts > t_from: spd = wall / (ts - t_from)
         eta = spd * (dur - ts) if (spd and dur and ts is not None and state == "running") else None
         lb_ = label(tag)
+        if os.path.exists(os.path.join(os.path.dirname(log), "SCREENING_ONLY")): lb_ = (lb_[0] or "TOOL", (lb_[1] or tag) + " (screening only)")   # owner 2026-12-28
         if lb_[0] and lb_[0] != "SLD":                    # paper 2026-12-27: the stage, from the run's own start and end (report time r = t - 12)
             lb_ = (lb_[0], lb_[1] + (f" (r {round(float(me.group(1)) - 12)}-{round(dur - 12)})" if me and dur else " (preparation)"))
         res.append(dict(tag=tag, tfrom=float(me.group(1)) if me else 0.0, code=lb_[0], what=lb_[1], state=state, t=ts, dur=dur, snap=float(snap.group(1)) if snap else None, age=age, wall=wall,

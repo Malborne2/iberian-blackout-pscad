@@ -89,6 +89,74 @@ def check(fold, sets, pscx=None):
             bad.append(f"{d}|{match}.{k}={v}: {st}")
     return sorted(set(bad))
 
+# Patched snapshots (owner 2026-12-28: "Yes you can add a permanent rule for patched snapshots"). A frozen difference passes only if
+# the run declares a report file, the snapshot's sha256 is the one in it, the gate's own repeat of the tool's check is OK and that
+# check covers the key. Such a run is "screening only" (marker file + run.log; ref_check never takes it as reference or best).
+# Report (JSON): {"tool": "patch_snapline" | "snap_transplant", "sha256": ..., "old_case": build the snapshot came from,
+#   "new_case": build holding the new values; for snap_transplant also "donors": [old, new, old2, new2], "donor_cases": [old, new]}
+MARK = "SCREENING_ONLY"
+LINE_KEYS = ("Rp1", "Lp1", "Rz1", "Lz1")
+START_KEYS = ("Ph0", "V0", "Pmec", "P0", "Q0")     # start conditions: they set running state, which no check of fixed values covers
+
+def comps(case):
+    t = open(os.path.join(case, "v2.pscx"), encoding="utf-8").read()
+    return [(m.group(1), dict(re.findall(r'<param name="(\w+)" value="([^"]*)"', m.group(2)))) for m in re.finditer(r'<User [^>]*defn="([^"]+)"[^>]*>(.*?)</User>', t, flags=re.S)]
+
+def diffs(old, new):
+    """[(set string, [(defn, match, key, value)])] of every component parameter that differs between two builds."""
+    a, b = comps(old), comps(new)
+    if [d for d, _ in a] != [d for d, _ in b]: sys.exit("snap_gate: REFUSED: the two builds have different components")
+    out = []
+    for (d, x), (_, y) in zip(a, b):
+        kv = {k: y[k] for k in y if num(x.get(k, "")) != num(y[k])}
+        if kv:
+            ids = ("Name",) if d == "master:pi_section" else ("P0", "Pmec", "Name", "Sbase")
+            out.append((d.removeprefix("v2:"), ",".join(f"{k}={x[k]}" for k in ids if k in x) or "all=all", kv, x, y))
+    return out
+
+def patched(report, snapshot, work):
+    """gate a restart of case `work` from a patched snapshot; returns the report's sha256, stops otherwise."""
+    import hashlib, json, subprocess
+    here = os.path.dirname(os.path.abspath(__file__)); R = json.load(open(report, encoding="utf-8"))
+    def no(why): sys.exit(f"snap_gate: REFUSED (patched snapshot): {why}")
+    sha = hashlib.sha256(open(snapshot, "rb").read()).hexdigest()
+    if sha != R.get("sha256"): no(f"sha256 {sha[:16]} is not the report's {str(R.get('sha256'))[:16]}")
+    old, new, tool = R["old_case"], R["new_case"], R.get("tool")
+    D = diffs(old, new)
+    bad = check(os.path.join(old, "v2.gf81_x86"), [f"{d}|{m}|" + ",".join(f"{k}={v}" for k, v in kv.items()) for d, m, kv, _, _ in D], os.path.join(old, "v2.pscx"))
+    if tool == "patch_snapline":
+        r = subprocess.run([sys.executable, os.path.join(here, "patch_snapline.py"), "--snp", snapshot, "--mainf", os.path.join(new, "v2.gf81_x86", "Main.f")], capture_output=True, text=True)
+        n = re.search(r"^(\d+) pi-sections found, all match", r.stdout, re.M); want = sum(d == "master:pi_section" for d, _ in comps(new))
+        if r.returncode or not n or int(n.group(1)) != want: no(f"patch_snapline check: {(r.stdout + r.stderr).strip().splitlines()[-1][:200]} (expected {want} sections)")
+        covered = lambda d, k: d == "master:pi_section" and k in LINE_KEYS
+    elif tool == "snap_transplant":
+        dn, dc = R["donors"], R["donor_cases"]
+        if len(dn) != 4 or len(set(dn)) != 4: no("snap_transplant needs two donor pairs (four files)")
+        for p, c in zip(dn[:2], dc):
+            if os.path.basename(p) != os.path.basename(c.rstrip("/\\")) + "a.snp": no(f"donor {p} is not the stage A snapshot of {c}")
+        code = "import sys; sys.path.insert(0, sys.argv[1]); import snap_transplant as t; sys.exit(0 if t.verify(*sys.argv[2:]) else 1)"
+        r = subprocess.run([sys.executable, "-c", code, here, snapshot, *dn], capture_output=True, text=True)
+        if r.returncode or not re.search(r"VERIFY OK: [1-9]", r.stdout): no(f"snap_transplant.verify(): {(r.stdout + r.stderr).strip()[:200]}")
+        covered = lambda d, k: k not in START_KEYS
+    else: no(f"unknown tool {tool}")
+    frozen = [(d, m, k, v, x, y) for d, m, kv, x, y in D for k, v in kv.items() if any(b.startswith(f"{d}|{m}.{k}={v}: ") for b in bad)]
+    def held(parts, d, p, k):                                      # values of k on the instances with p's identity (not by position: stage patches add parts)
+        return {num(q.get(k, "")) for dd, q in parts if dd.removeprefix("v2:") == d and all(q.get(n) == p.get(n) for n in ("P0", "Sbase", "Name") if n in p)}
+    W = comps(work)
+    out = {f"{d}|{m}.{k}={v}" for d, m, k, v, _, _ in frozen if not covered(d, k)}
+    out |= {f"{d}|{m}.{k}={v} (the run's case holds another value)" for d, m, k, v, _, y in frozen if held(W, d, y, k) != {num(v)}}
+    if tool == "snap_transplant":                                  # the donors must really carry each key: old value in one, new in the other
+        A_, B_ = (comps(c) for c in R["donor_cases"])
+        out |= {f"{d}|{m}.{k}={v} (donor builds do not hold it)" for d, m, k, v, x, y in frozen if held(A_, d, x, k) != {num(x[k])} or held(B_, d, y, k) != {num(v)}}
+    out = sorted(out)
+    if out: no("not covered by the check:\n  " + "\n  ".join(out[:30]))
+    print(f"snap_gate: patched snapshot OK ({tool}, sha256 {sha[:16]}, {len(frozen)} frozen values covered): SCREENING ONLY")
+    return sha
+
+def screening(*folders):
+    """True if any of the run or case folders is marked screening only."""
+    return any(os.path.exists(os.path.join(f, MARK)) for f in folders if f)
+
 if __name__ == "__main__":
     b = check(sys.argv[1], sys.argv[2:], os.path.join(os.path.dirname(sys.argv[1].rstrip(r"\/")), "v2.pscx"))
     print("\n".join(b) if b else "all changes LIVE"); sys.exit(1 if b else 0)

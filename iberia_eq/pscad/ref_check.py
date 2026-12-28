@@ -30,6 +30,10 @@ stg = "c_forced" if A.stage == "c" and A.name.endswith("k3f") else A.stage      
 ref = os.path.join(ROOT, J["stage_build"][stg], "v2.pscx")
 if not os.path.exists(ref): sys.exit(f"ref_check: REFUSED: reference build {ref} missing")
 px = A.pscx or os.path.join(ROOT, A.name, "v2.pscx")
+sys.path.insert(0, HERE); import snap_gate                       # owner 2026-12-28: a screening-only run is never a reference or best run
+RUNS = os.environ.get("PSCAD_RUNS", os.path.join(ROOT, "v2_runs"))
+for n_ in (J["best"], J["stage_build"][stg]):
+    if snap_gate.screening(os.path.join(RUNS, n_), os.path.join(ROOT, n_)): sys.exit(f"ref_check: REFUSED: {n_} is screening only (patched snapshot): not a reference or best run")
 r = subprocess.run([sys.executable, os.path.join(HERE, "verify_case.py"), "--pscx", px, "--ref", ref, "--allow", ",".join(J["derived"] + C["allow"])],
                    capture_output=True, text=True)
 print(f"reference chain: {A.name} (chain {ch}, stage {A.stage}) vs {J['stage_build'][stg]} (best {J['best']})")

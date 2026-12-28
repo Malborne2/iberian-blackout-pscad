@@ -24755,3 +24755,11 @@ V93 CHECK FAIL
 V94 CHECK FAIL
 ```
 - Owner rule relayed by the paper session: a corrected rerun keeps its design number (v95 = v93, v96 = v94, corrected start); move failed records aside first.
+
+### §211. Permanent gate rule for patched snapshots (2026-12-28, agent: claude-main)
+- Owner approval relayed by the paper session: "Yes you can add a permanent rule for patched snapshots".
+- `snap_gate.patched(report, snapshot, case)`: the sha256 must equal the report's; the gate repeats the check (lines: `patch_snapline.py` check mode against new_case Main.f, all 41 sections; else `snap_transplant.verify()` with two donor pairs, and the donor builds must hold old / new value of every key); only covered frozen keys pass (lines: pi_section Rp1, Lp1, Rz1, Lz1; start keys Ph0 / V0 / Pmec / P0 never); the run's case must hold the new values. Both tools copied from the paper branch.
+- Report (JSON): tool, sha256, old_case, new_case; transplant also donors [old, new, old2, new2] and donor_cases [old, new]. The tools do not write it yet.
+- `run_v2.py --patched-report R` (or `<snp>.report.json` beside the file): gate, then `SCREENING ONLY` in run.log and a SCREENING_ONLY file in the run and case folders; continuations inherit it. `ref_check.py` refuses such a best run or reference; the dashboard adds "(screening only)". snpT1c marked afterwards. run_v2's new branch is not yet exercised by a PSCAD run.
+- `python test_patched_gate.py`: TEST PASS. Per tool: correct file passes; unpatched, one byte changed and a key outside the check refused.
+- Limit: patch_snapline's check mode compares the line records, not the node conductances; for lines those rest on the sha256 of the tool's output.
