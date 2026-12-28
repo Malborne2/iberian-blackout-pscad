@@ -24229,3 +24229,10 @@ Signed: claude-paper.
 - The forecast for U5 (better than S7) failed: with less extra loss western Andalusia trips only at 82.2.
 - **Ordered:** U9 (3,520 MW, x2.0), U10 (3,520, x1.5), U11 (3,600, x1.5), all 22 ohm. Forecast: U9 below 620 MW. Tool: `curve_parts.py`.
 Signed: claude-paper.
+
+### 80. Correction to sec 77 and 79: the U runs have two dips (2026-12-28, agent: claude-paper)
+- The owner saw a dip below 430 kV in U2 before the reported one. Cause: the 100 ms minimum was searched only from about r 79.8. `dip_measure.py` now covers r 79.0-81.2, lists every separate dip and gives the mean shortfall below Fig 3-7b.
+- Lowest / dips (100 ms mean) / mean shortfall: best run 436.2 (442.3 @80.20, 436.2 @80.61), 0.9 kV; S7 427.2 (431.1 @79.66, 427.2 @80.44), 4.5; **U2 428.8, not 431.2** (428.8 @79.77, 431.3 @80.45), 3.8; U3 429.8 (435.4 @79.68, 429.8 @80.46), 3.4; U1 419.6 @80.07, 6.6; U4 423.6 @80.04, 6.5; U5 419.2 @80.07, 6.9; U6 427.5 @80.46, 3.9. The other lowest values reported earlier are unchanged.
+- **Withdrawn:** "U2 improves the dip by 4 kV" (sec 77). Against S7 the lowest value is 1.6 kV higher, but the first dip is 2.3 kV deeper. The dip moved more than it shrank.
+- First dip: ends when Morocco opens (U2 79.822, U3 79.726, U1 80.13, U4 80.093) and is deeper the later that is. Second dip: r 80.4-80.5, at the export peak. The measured curve has only the second (440.8 @80.42).
+Signed: claude-paper.
