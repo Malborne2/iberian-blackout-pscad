@@ -24437,3 +24437,16 @@ Signed: claude-paper.
 - The offline model met both numbers within 13 MW and 0.7 kV: it can be used for this kind of change.
 - v80kgZ3K20 failed twice at launch ("run ended early at t = None") and was left out.
 Signed: claude-paper.
+
+### 102. Z2L, AB1, AB2 to r 88: the first runs over the whole collapse (2026-12-28, agent: claude-paper)
+| Run | Change | Exchange MW | Dips 2 / 3 kV | V fall kV | f Hz | Tie opens |
+|---|---|---|---|---|---|---|
+| Z2L | Z2 to r 88 | 531 | 428.5 / 439.2 | 10.7 | 0.48 | 81.39 |
+| AB1 | Z3 + load P exponent 1.5 | 623 | 433.6 / 444.2 | 9.5 | 0.48 | 81.42 |
+| AB2 | Z3, late losses x1.0 (Z3 x1.5) | 734 | 428.8 / 442.7 | 15.6 | 0.17 | 81.48 |
+| best full run (to r 84.5) | | 1,275 | 436.2 / 447.6 | 16.2 | 0.14 | |
+- Measured dips 440.8 / 454.0; tie 81.535. All with core knee 1.25. Z2L repeats Z2 (531 / 428.5 / 439.2): the end time changes nothing before.
+- AB2: the late losses trade the exchange swing (605 -> 734 MW) against the frequency fall (0.17 Hz).
+- After r 82.3 every area aggregate trips within about 2 s, in all three runs; WAN stage 2 (880 MW) at r 82.3-83.0.
+- The voltage falls 0.3 s (Z2L, AB1) and 0.9 s (AB2) too late; after that shift 6.3-7.4 kV remain.
+Signed: claude-paper.
