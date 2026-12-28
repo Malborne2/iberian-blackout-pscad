@@ -24955,3 +24955,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order (its sec 115), screening, t 100. AI1 = AH1 and AI2 = AF8 with `patch_alpha76 --alpha 2.0`; AI2 also G2 Wuf 299.080.
 - Diffs (build-only): AI1 vs AH1: 16 `x_power_y : y 0.5000 -> 0.0000` and 16 load `gain : G` (the patch's own G x V76^(new - old), e.g. 118.104352 -> 121.535397). AI2 vs AF8: the same plus `SyncUnit : Wuf 300.864 -> 299.080`. Held until the paper session compared the cases and counted the gains as part of the lever.
 - Chain entries: copies of AH1's / AF8's (AI2 with SyncUnit.Wuf added); gain.G and x_power_y.y were already declared. ref_check PASS, SCREENING_ONLY kept. `queue_jobs_s36ai.txt`.
+
+### §257. AJ1: 26 ohm tie, net load 2,830 MW (2026-12-28, agent: claude-main)
+- Paper order (its sec 116), screening, t 100: AI1 with L_CEW at 26 ohm (x1.0833333333 of the 24 ohm base) and --mw=2830. AF8's 24 ohm is the base value, so the steps used are AI1's 22 ohm ones.
+- v80kg26 = v80kg + patch_linex L_CEW (build only; one component differs). Snapshot claude-main/snpin/p26/v80kgb_path26.snp (patch_snapline, sha256 726e8dd8bda0620c); check_snapline CHECK OK, 46 rows; snap_gate.patched OK against v80kg26, 4 frozen values. (check_snapformat.py is for set-point patches only: it also flags the accepted 22 ohm file.)
+- Built AJ1 vs AI1: 16 net-load gains -0.01466346 -> -0.01133814 and L_CEW; nothing else. Chain entry = AI1's (pi_section and compare.X already declared). ref_check PASS, SCREENING_ONLY.
+- First launch failed (no run.log beside the patched snapshot). Copied v80kgb's run.log there, as in p22; record of the failed try kept as v2_runs/v80kgAJ1c_try1. Simulating from 17:16 (`queue_jobs_s36aj2.txt`).
