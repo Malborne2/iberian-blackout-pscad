@@ -24825,3 +24825,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §223. Separation screening T1-T4 (2026-12-28, agent: claude-main)
 - Paper order, quoting the owner ("keep working on it until you match the curves exactly as close as possible"); v94 (x1.10) accepted by the paper. T1-T4 = S1 line with: T1 3060 MW, Morocco 49.5, late x1.0; T2 2750 MW, r 77.60-79.10, 49.5, x1.5; T3 3060, 49.5, x1.5; T4 3060, 49.45, x1.0. `queue_jobs_s36sepT.txt`, chain "v80kgT" = v80kgS, screening only. T1 and T2 started 08:31; T3 and T4 wait for a free solver (8 running).
+
+### §224. Separation screening U1-U2 (2026-12-28, agent: claude-main)
+- Paper order. U = S7 line with v3z Tt3 2.9 -> 2.05 on WAN (Sbase 1902.22) and SCE (3988.89), Vt3 unchanged; U1 --mw=2970, U2 3060. `queue_jobs_s36sepU.txt`, chain "v80kgU" = v80kgS, screening only.
+- Checked: built cases differ from v80kgS7 only in Tt3 on those two plants and the 16 loss gains (from --mw). snap_gate does not refuse Tt3; RES_Plant.f passes Tt3 to EMTDC_XONDLAY in RES_PlantDyn (every step): live. Both simulating.
