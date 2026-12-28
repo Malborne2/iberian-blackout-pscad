@@ -24916,3 +24916,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - v80kgAC1 failed 4 times ("run ended early at t = None", empty EMTDC output) with 7 solvers and 10 Pscad.exe open (3 without a run). After Z2L, AB1, AB2 ended it started at the first try (SAC1b, 14:05, simulating). Three leftover windows were still open then, so a window/licence-seat limit (paper's idea) fits but is not proven.
 - Closed by PID after checking: 23392 (held claude-main\po74_kr05\lt7; closed with pscad.quit), 38460 (started 12:53:09, the second my build_check v80l22ccsb wrote its case; not answering; stopped). 32756 (27 Dec 22:05:28, not answering) left open: no record shows who started it.
 - Driver not changed.
+
+### §248. AD1-AD3, late losses on AC1 (2026-12-28, agent: claude-main)
+- Paper order: AC1 with late losses x1.25 / x1.0 / x0.75, to t 100, screening only. AC1 itself is x2.0 (not x1.5 as the order said). Each built case differs from AC1 only in 15 late-loss gains, scaled 0.625 / 0.500 / 0.375. `stagec_w.txt`, `queue_jobs_s36ad.txt`.
