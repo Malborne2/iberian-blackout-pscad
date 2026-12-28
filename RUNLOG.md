@@ -24350,3 +24350,11 @@ Signed: claude-paper.
 - **Ordered:** v93 stage C from its own r 76 snapshot with the Z3 setting, normal (v95kgZ3) and pre-calibrated (v95kgZ3p). Forecast: error 550-700 MW, one dip at 428-432 kV, Morocco r 80.2-80.4, tie opening r 81.40-81.46.
 - run_guard stopped v95kgb at r 66 by a false alarm (Granada flag already set in the snapshot; real trip r 57.22 in v95kgm). Corrected by claude-main within limits agreed with me: trip time taken from the earlier record, same tolerance.
 Signed: claude-paper.
+
+### 92. Detailed Catalonia / France: already tried in part; tool for the v93 snapshot test (2026-12-28, agent: claude-paper)
+- Read before starting a more detailed Catalonia: S34 sec 112-116, the v42 results after sec 173, and CATALONIA_OPTIONS.md.
+  - The network with one French node per border crossing and ties fitted to the full 400 kV network (frsplit, one extra bus) looked good in the twin. In PSCAD (v42 family) Carmona slid to 400 kV with no r 78-80 rise and frequency stayed about 0.5 Hz high: "not a valid base for stage C".
+  - Physical fit of the ties: CAT-FR x1.15, FR-N x0.29, so the real Spanish side is stronger than the model. Weak ties are a compensation for the simple French side.
+- Consequence: the option "more detailed Catalonia" of sec 85 / 86 is not new ground. v42 was judged with the old cascade (no extra net load loss, cable fault in). It may be repeated only offline first, on the Z2 / Z3 cascade, and must keep the r 78-80 rise.
+- New `op_compare.py`: means of export, frequency and 18 bus voltages of two runs over r 72-75.95 with the limits of sec 69. A run against itself gives 0; v95kgm against v80kgb (two designs) is refused. 6 s.
+Signed: claude-paper.
