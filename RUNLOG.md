@@ -25015,3 +25015,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Generate-only check: verify_case EFMX PASS; differences vs v80 = v97's structural ones plus values that stage B sets.
 - Found: the new SyncUnit output UFB adds a second leading name to every `CALL SyncUnitDyn` and renumbers the RT_ labels, so positional readers (swing_free, trip_ledger and most Main.f readers) fail or mislabel. Decision asked of the paper session: move the latch onto the existing OFB output on the three units.
 - Pumps: the record has 6 PumpUnit channel groups: _1 M3, _2 M4, _3 M5+M6, _4 M7, _5 M1, _6 M2; `export_params.py` has no -908 entry.
+
+### §269. AQ1, AQ2 queued; v97r26 held with v97 stage B (2026-12-28, agent: claude-main)
+- Paper order (its sec 132), screening: AQ1 = AN2 with A8_PTS Tt3 3.3 -> 5.8 s; AQ2 = AQ1 with late losses r 80.02-80.65 x1.5, x1.0 after r 80.7. Diffs: AQ1 vs AN2 1 component (Tt3); AQ2 vs AQ1 10 late-loss gains. `queue_jobs_s36aq.txt`.
+- v97r26 (= v97 with 26 ohm) not started: it contains patch_v97, whose change (the UFB port, sec 268) is still undecided.
