@@ -98,6 +98,7 @@ def check(fold, sets, pscx=None):
 #   "new_case": build holding the new values; for snap_transplant also "donors": [old, new, old2, new2], "donor_cases": [old, new]}
 MARK = "SCREENING_ONLY"
 LINE_KEYS = ("Rp1", "Lp1", "Rz1", "Lz1")
+SIGNAL_KEYS = {("master:gain", "G"), ("master:x_power_y", "y"), ("master:datalabel", "Name")}
 SETPOINT_KEYS = {"SyncUnit.Pmec", "SyncUnit.P0", "SyncUnit.Q0", "SyncUnit.V0", "SyncUnit.Ph0", "PumpUnit.V0", "PumpUnit.Ph0", "upramp.Y2"}
 START_KEYS = ("Ph0", "V0", "Pmec", "P0", "Q0")     # start conditions: they set running state, which no check of fixed values covers
 
@@ -158,7 +159,15 @@ def patched(report, snapshot, work):
             if c_.returncode or not os.path.exists(o_): no(f"snap_setpoint repeat: {((c_.stdout + c_.stderr).strip().splitlines() or ['no output'])[-1][:200]}")
             if hashlib.sha256(open(o_, "rb").read()).hexdigest() != sha: no("snap_setpoint repeat gives another file than the one to run")
         named = set(R.get("covers", ())) & SETPOINT_KEYS         # the report may name fewer keys than the rule allows, never more
-        covered = lambda d, k: f"{d.removeprefix('master:').removeprefix('v2:')}.{k}" in named
+        import live_diff                                          # paper 2026-12-28 (RUNLOG sec 70): Fortran says whether a signal block's value is frozen
+        clean = True
+        for c_ in {new, work}:                                    # the report's build and the case that is started
+            _, fz, _p = live_diff.diff(old, c_, ("RAMP1_CFG",))
+            def ramp_base(case):                                  # the tool moves a ramp's end value Y2 only: X1, X2, Y1 must be the same ramp for ramp
+                return [tuple(x.split(",")[:3]) for x in re.findall(r"CALL RAMP1_CFG\(([^)]*)\)", open(os.path.join(case, "v2.gf81_x86", "Main.f"), encoding="latin1").read())]
+            if fz or ramp_base(old) != ramp_base(c_): clean = False; print(f"snap_gate: live_diff {old} -> {c_}: {len(fz)} frozen lines" + "".join("\n  " + x[:160] for x in fz[:5]))
+        # only control-signal blocks are taken from live_diff: electrical values sit in the .dta files, which it does not read
+        covered = lambda d, k: f"{d.removeprefix('master:').removeprefix('v2:')}.{k}" in named or (clean and (d, k) in SIGNAL_KEYS)
     else: no(f"unknown tool {tool}")
     frozen = [(d, m, k, v, x, y) for d, m, kv, x, y in D for k, v in kv.items() if any(b.startswith(f"{d}|{m}.{k}={v}: ") for b in bad)]
     def held(parts, d, p, k):                                      # values of k on the instances with p's identity (not by position: stage patches add parts)
@@ -168,7 +177,7 @@ def patched(report, snapshot, work):
     if tool == "snap_setpoint":                                    # units share P0 / Sbase but not Ph0 / V0: the run's case must hold, for that identity,
         N_ = comps(new)                                            # exactly the values of the new build, instance for instance
         def all_(parts, d, p, k): return sorted(str(num(q.get(k, ""))) for dd, q in parts if dd.removeprefix("v2:") == d and all(q.get(n) == p.get(n) for n in ("P0", "Sbase", "Name") if n in p))
-        out |= {f"{d}|{m}.{k}={v} (the run's case holds another value)" for d, m, k, v, _, y in frozen if not all_(W, d, y, k) or all_(W, d, y, k) != all_(N_, d, y, k)}
+        out |= {f"{d}|{m}.{k}={v} (the run's case holds another value)" for d, m, k, v, _, y in frozen if (d, k) not in SIGNAL_KEYS and not all_(W, d, y, k) or all_(W, d, y, k) != all_(N_, d, y, k)}
     else:
         out |= {f"{d}|{m}.{k}={v} (the run's case holds another value)" for d, m, k, v, _, y in frozen if held(W, d, y, k) != {num(v)}}
     if tool == "snap_transplant":                                  # the donors must really carry each key: old value in one, new in the other
