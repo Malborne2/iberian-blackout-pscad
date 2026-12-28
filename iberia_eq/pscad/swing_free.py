@@ -17,6 +17,8 @@ keys (new start load flow with the same unit powers for any network change):
   ma1=Hz,ma2=Hz  two Moroccan circuits as in the report, 50 ms delay (mat=1: at the reported times)
   cab=s  the cable charging fades over this time BEFORE the Morocco tie opens (fault of patch_macable.py, RUNLOG sec 81; 0 = correct)
   pslo=pu lower PSS limit of the Moroccan unit (0.03 as built)      columns PMA / QMA: Spain to Morocco at the Spanish shore, charging included
+  fro=r  France tie opens (record of the run)   nuc=1  nuclear under-frequency trips as built, tn.<RT_1|RT_2|RT_3>=r fixed times, wf.<label>=Hz other threshold, disc=1 with the generator breaker   knee=v  core knee (1.17)
+  late=f timed losses after r 79.98 times f, late2=f those after r lcut (80.9)   uf=Hz,ufd=s  every other Iberian unit leaves the grid at under-frequency (diagnostic), ufs=1 staggered, ufm=MVA only units of this size or larger, ud.<label>=1 only the named units (nuclear: breaker opens with their trip)
   ma=Hz  threshold of the Moroccan under-frequency relay (49.4)      kiq=s  slow reactive control of the units (0 = frozen)      core=s  saturation scale
   h.ce=s  inertia scale of the French equivalent       ka.<label>=v exciter gain       noclock=1  no clock-driven steps after the start"""
 import argparse, copy, math, os, re, sys, warnings, xml.etree.ElementTree as ET
@@ -223,6 +225,10 @@ def simulate(D, var, r1=81.4, dt=0.002):
     def yfreq(f):
         i, j, r_, x_, b_ = BR; i, j = i.astype(int), j.astype(int); fx = np.where(np.isin(i, ce_) | np.isin(j, ce_), 1.0, f); y = bon / (r_ + 1j * x_ * fx); sh = 1j * b_ * fx * bon; Yf = np.zeros((n, n), complex)
         np.add.at(Yf, (i, i), y + sh); np.add.at(Yf, (j, j), y + sh); np.add.at(Yf, (i, j), -y); np.add.at(Yf, (j, i), -y); return Yf + np.diag(1j * shx * (f - 1))
+    RFV = []                                                      # late=f: timed losses after r 79.98 times f; late2=f after r lcut (default 80.9)
+    for z in R:
+        q_ = np.asarray(z["rf"], float); d_ = np.diff(q_, prepend=q_[0]); f_ = np.where(g > var.get("lcut", 80.9), var.get("late2", var.get("late", 1.0)), np.where(g > 79.98, var.get("late", 1.0), 1.0)); RFV.append(np.maximum(q_[0] + np.cumsum(d_ * f_), 0))
+    kn_ = var.get('knee', 1.17); fro = False; tuf = np.zeros(len(U)); Wuf = np.array([float(u['Wuf']) if not u['pump'] and isinstance(u['Wuf'], float) else 0.0 for u in U]) / WB; Tuf = np.maximum(np.array([float(u['Tuf']) for u in U]), .001); nuc = {'RT_1', 'RT_2', 'RT_3'}; ntr = [False] * len(U)
     fnow = 1.0; mt_, mo_, mc_ = [0.0, 0.0], [1e9, 1e9], [False, False]; bon = bon.astype(float); bma0 = [BR[4][q_] for q_ in range(len(BR[0])) if {int(BR[0][q_]), int(BR[1][q_])} == {ix["MA-B"], ix["WAN"]}][0]
     def inv():
         Yx = (yfreq(fnow) if fnt else Yl) + np.diag(y0); np.add.at(Yx, (ub[on], ub[on]), ymac[on]); return np.linalg.inv(Yx)
@@ -231,7 +237,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
     nlo = 0.0
     def net_solve(x, V):
         if ncore:
-            fx = np.clip(x["VF"], .5, 1.5) * 50 / np.clip(50 + x["WF"], 45, 55); aa = np.arcsin(np.minimum(1.17 / np.maximum(fx, 1.17), 1.0)); cor = 2 * fx / (np.pi * .2) * (np.pi / 2 - aa - np.sin(2 * aa) / 2)
+            fx = np.clip(x["VF"], .5, 1.5) * 50 / np.clip(50 + x["WF"], 45, 55); aa = np.arcsin(np.minimum(kn_ / np.maximum(fx, kn_), 1.0)); cor = 2 * fx / (np.pi * .2) * (np.pi / 2 - aa - np.sin(2 * aa) / 2)
         rot = np.exp(-1j * (x["d"] - np.pi / 2)); det = Ra ** 2 + Xd2 * Xq2; tht = x["ID"]
         for it in range(25):
             vdq = V[ub] * rot; ed, eq = x["Edpp"] - vdq.real, x["Eqpp"] - vdq.imag; idd = (Ra * ed + Xq2 * eq) / det; iq = (-Xd2 * ed + Ra * eq) / det; Im = (idd + 1j * iq) / rot
@@ -269,7 +275,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         j = min(k, len(g) - 1); fbus = 50 + x["WF"][fb_]; tr_ = np.where(fbus < fh_, tr_ + dt / fd_, tr_) if var.get("lfdd", 1) else tr_; new = (tr_ >= .999) & ~fl_; fl_ |= new
         me = 1 - (fs_ * fl_ * fe_).sum(); mp_ = 1 - (fs_ * fl_ * fp_).sum() + (0.183 if r >= 81.0 else 0.0)
         mes = np.array([me * D["PVM"][j] / D["PVM"][0], me * D["PVC"][j] / D["PVC"][0], mp_, 1.0])[cty]; hvm = D["MHV"][j]; ch = False
-        for i, z in enumerate(R): rfn[i] = 1.0 if var.get("noclock") else z["rf"][j]
+        for i, z in enumerate(R): rfn[i] = 1.0 if var.get("noclock") else RFV[i][j]
         if STEP is not None:
             for t2, i, q_ in STEP:
                 if r >= t2 and share[i] > q_: share[i] = q_
@@ -290,6 +296,19 @@ def simulate(D, var, r1=81.4, dt=0.002):
                 if lab[i] == "BRKE3" and tov[i] > .15: on[i] = False; ch = True
                 elif tov[i] > .15 and u["Ptrip"] < 0 and Wof[i] < 5: PM[i] = 0.0
                 if D["r0"] + 0.05 < u["Ttrip"] - 12 <= r and not stp[i]: stp[i] = True; PM[i] += u["Ptrip"]
+        for i, u in enumerate(U):                                 # under-frequency trip of the nuclear units (sec 112): nuc=1 relay as built, tn.<label>=r fixed time; disc=1 opens the generator breaker too
+            if lab[i] in nuc and on[i] and not ntr[i]:
+                tuf[i] = tuf[i] + dt if x["w"][i] < var.get("wf." + lab[i], Wuf[i] * 50) / 50 else 0
+                if (r >= var["tn." + lab[i]]) if "tn." + lab[i] in var else (var.get("nuc") and tuf[i] >= Tuf[i]):
+                    ntr[i] = True; PM[i] = 0.0; log.append((round(r, 3), lab[i], "turbine off"))
+                    if var.get("disc") or var.get("ud." + lab[i]): on[i] = False; ch = True
+        if "uf" in var:                                           # every other Iberian unit leaves the grid below uf Hz after ufd s (turbine and breaker)
+            for i, u in enumerate(U):
+                if ib[i] and on[i] and lab[i] not in nuc and (var.get("ud." + lab[i]) if any(q[:3] == "ud." for q in var) else kb[i] * SB >= var.get("ufm", 0)):
+                    tuf[i] = tuf[i] + dt if x["w"][i] < var["uf"] / 50 else 0
+                    if tuf[i] >= var.get("ufd", .3) + .1 * (i % 5) * var.get("ufs", 0): on[i] = False; PM[i] = 0.0; ch = True; log.append((round(r, 3), lab[i], "unit off"))
+        if not fro and r >= var.get("fro", 1e9):                    # France tie opens: every AC branch of the French hub towards CEW
+            fro = True; ch = True; bon *= np.array([{int(i), int(j)} != {ix["FR"], ix["CEW"]} for i, j in zip(BR[0], BR[1])]); log.append((round(r, 3), "FR", 0))
         for q_ in np.flatnonzero(new):
             log.append((round(r, 3), FREL[q_][0], FREL[q_][2]))
             for i in pmp.get(FREL[q_][0], []): on[i] = False; ch = True

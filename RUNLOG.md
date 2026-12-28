@@ -24527,3 +24527,27 @@ Signed: claude-paper.
 - The late steps are the PV losses that SOURCES lists with time and size (events 12b, 19, 21, 32): factor 1.0 = as reported, more is a [fit]. AF1 / AF3-AF5 leave out 466 MW after r 80.9, AF2 also 257 MW at r 80.65-80.74: diagnostic runs, not designs.
 - AF6 / AF7 / AF8 = AF1 / AF3 / AF5 with the four steps after r 80.9 at x1.0. Forecast exchange MW / f Hz: AF6 575 / 0.33, AF7 620 / 0.27, AF8 650 / 0.31. Screening runs.
 Signed: claude-paper.
+
+### 112. Review of all trips in MW and Mvar; why the final fall is too shallow (2026-12-28, agent: claude-paper)
+- New tools: `trip_ledger.py <run>` (all trips, MW, Mvar), `fig_ledger.py`; `swing_free.py` runs to r 84.6 with new keys fro, nuc, tn.*, wf.*, disc, uf / ufd / ufs / ufm, ud.*, knee, late / late2. Records: v80kgAE1c, v68gw4S1Y6k3ec. Figure figs/trip_ledger_v80kgAE1c.png.
+- **Mvar lost agrees with the report.** RES absorption lost, model (AE1) / report central (range): r 80 1,031 / 949 (798-1,181); r 81 1,280 / 1,262 (1,010-1,651). Best run at r 80: 1,301, above the range. The report side is sourced for 485 Mvar only; the rest uses 0.135-0.30 Mvar/MW [inf].
+- **MW.** Plants tripped by relays (order) follow the steps of Fig 3-7b, which starts about 930 MW higher at r 76.3. On top of this come clock-driven reductions: net-load ramp and late PV losses, 3,472 MW at r 80 and 5,995 MW at r 82 in AE1.
+- **Difference 1.** The first nuclear unit (1,045 MW, report r 82.702) loses its turbine at r 81.73 (AE1), 81.71 (AC1), 82.17 (AE2); best run 82.76. The relay (47.884 Hz, 0.2 s, set-point [inf]) sees a lower rotor speed in the Z runs. This is part of the reason why the frequency falls too fast after r 81.3.
+- **Difference 2.** The nuclear trips remove turbine power only, and no other synchronous unit leaves the grid. [FR] sec 3.2.1.4: Portuguese transmission-connected units tripped below 47.5 Hz from 12:33:23; Table 3-1 lists nuclear, combined cycle and hydro trips r 82.7-84.8.
+- **Difference 3.** Fig 3-7b rises by about 7,000 MW between r 83.5 and 83.7. The model has its last large RES trips (area stages, about 5,500 MW) at r 82.9-83.15 and nothing of that size at r 83.5. Not explained yet.
+- **Offline (AE1 with ap 1.5, nl -200, knee 1.21, tie opening from the record).** Up to r 81.25 within 0.05 Hz of PSCAD, but the frequency is up to 0.5 Hz too high at r 83.5 and V up to 13 kV too high after r 82: use differences between variants, not levels.
+
+| Variant | f rms r 80-83, Hz | V rms r 82-83.72, kV |
+|---|---|---|
+| as built | 0.253 | 13.7 |
+| nuclear at report times | 0.173 | 15.8 |
+| late losses as reported (x1.0) | 0.181 | 15.7 |
+| both | 0.131 | 17.5 |
+| nuclear at report times + six units open their breakers | 0.172 | 8.7 |
+
+  V is bus WAN offline against Fig 3-7b. Six units: G1, G2, G3 with their trip; G4, G8, NW 0.5 s below 47.5 Hz.
+- Opening one or two breakers does not make the fall steep; all units at 47.5 Hz with 0.3 s collapses too early (r 83.0). Which units and which delay is a [fit].
+- G2 threshold 47.5 or 47.6 Hz instead of 47.884 Hz gives the same frequency error as the report times (0.133 Hz with late losses x1.0).
+- Limit: the case uses 192 of 200 nodes and one breaker costs 3. Six breakers need 18: the seven pump breakers (21 nodes) are the first place to look. New breakers need a chain from r 0.
+- **Ordered (screening, stage C):** AG1 = AE2 + G2 Wuf 47.6 Hz; AG2 = AE1 + G2 Wuf 47.6 Hz; AG3 = AE2 + the three nuclear units forced at report times (diagnostic, not a design). Forecast: exchange error unchanged (AG1 / AG3 727, AG2 572 MW, +-15); G2 off r 82.5-82.9 in AG1; f rms AG1 0.18, AG2 0.33; V fall error 0-2 kV worse.
+Signed: claude-paper.
