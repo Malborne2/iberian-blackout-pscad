@@ -24745,3 +24745,23 @@ Signed: claude-paper.
 - The slope of the final fall does not improve; AM1 is slightly flatter.
 - **Ordered (screening, stage C), 24 ohm, ptdg=99999:** AO1 = AI2 (its early-loss factor unchanged), AO2 = AM3 with the early losses (r 80.02-80.65) x1.5. With AM3 (x1.0) they give the effect of the early losses with the Portuguese loss correct. Forecast: exchange 680-740 MW, dip 3 448-450 kV, f 0.35-0.45 Hz.
 Signed: claude-paper.
+
+### 129. Offline: the final fall is steep only when tripped units leave the grid (2026-12-28, agent: claude-paper)
+- `swing_free.py v80kgAE1c`, base ff=0,ap=2,nl=-200,ma=49.5,fro=81.45,nuc=1,knee=1.21,wf.RT_2=47.6,ptdg=0,late=.667. Units open their breaker (and lose the turbine) 0.3 s after 47.5 Hz; bus WAN, slope by `fall_slope.line`:
+
+| Case | Units that leave | Steepest 0.4 s kV | Steepest 0.7 s kV | V r 83.7 / 84.0 |
+|---|---|---|---|---|
+| s0 | none (turbines only, as in PSCAD) | 12 | 17 | 455 / 446 |
+| s1 | 3 nuclear | 13 | 18 | not read |
+| u1 | RT_4 + RT_8 | 20 | 29 | 448 / 431 |
+| u6 | RT_4 + RT_8 + RT_3 | 27 | 37 | 445 / 424 |
+| t5 | 3 nuclear + RT_4 + RT_8, delays spread by 0.2 s steps | 40 | 61 | 437 / 409 |
+| t3 | the same five, one delay | 70 | 109 | 420 / 367 |
+| s2 | all units >= 500 MVA | 239 | 262 | collapse |
+| Report | | 37 | 47 | 408 / - |
+
+- t5 has the report's slope, about 0.25 s late (430 kV at r 83.77 against 83.54); offline WAN reads high after r 82 (up to 13 kV) and the offline frequency too, so level and time are not reliable, the ranking is.
+- Report basis: [FR] sec 3.2.1.4 (Portuguese transmission units tripped below 47.5 Hz, 12:33:23-:37) and Table 3-1 (nuclear, CCGT and hydro trips r 82.7-84.8). Which model unit trips when, and the delay spread, are [fit].
+- Node cost with breakers: five units 15 nodes, 8 free; RT_4 + RT_8 6 nodes (fits, but gives only about half the slope).
+- Next: a unit that leaves without extra nodes, or 7 nodes saved elsewhere. Needs a new structure, so a new chain from r 0.
+Signed: claude-paper.
