@@ -24823,3 +24823,20 @@ Signed: claude-paper.
 - Remaining swing error, the same in all runs of this ramp: the import at r 80.0 is 2,160 MW, report 3,893 MW; the import peak is at r 79.3, report 79.6. Ramp start and length were ruled out in the X1 study (offline, 582-1,136 MW, none better): not repeated.
 - **Ordered (screening, stage C):** AR1 = AP2 (24 ohm, both A8_PTS delays) with the early losses x1.5; AR2 = AQ2 (26 ohm, both delays, early x1.5) with ramp 2,580 MW instead of 2,680. Forecast: AR1 exchange 660-700, dips 437.8 / 451-453, f 0.18-0.25; AR2 first zero r 80.22-80.24, exchange 620-720, f 0.18-0.25.
 Signed: claude-paper.
+
+### 134. MW against Mvar in the final fall (2026-12-28, agent: claude-paper)
+- Owner: frequency depends on MW and inertia, the voltage slope mostly on Mvar, so they should be controlled separately. Offline test (`swing_free.py`, new keys xp / xq / xr: extra Iberian demand from r 83.2 over 0.2 s; base as sec 129):
+
+| Case | V r 83.6 / 84.0 kV | f r 83.6 / 84.0 Hz | steepest 0.4 s kV |
+|---|---|---|---|
+| y0 base | 457 / 446 | 46.70 / 45.91 | 12 |
+| y1 +1,000 Mvar | 454 / 442 | 46.74 / 46.04 | 14 |
+| y3 +2,000 Mvar | 449 / 435 | 46.79 / 46.20 | 17 |
+| y2 +1,000 MW | 455 / 441 | 46.63 / 45.73 | 15 |
+| y4 RT_10 + RT_4 + RT_8 leave | 445 / 415 | 46.10 / 44.81 | 34 |
+| y5 y4 with 1,000 MW less demand | 447 / 423 | 46.18 / 44.99 | 27 |
+
+- Confirmed for Mvar: it lowers the voltage and hardly moves the frequency (slightly up, the loads draw less). Not for MW: 1,000 MW lowers the frequency and also the voltage, about as much as 1,000 Mvar at r 84.
+- A step of Mvar shifts the level more than the slope. Units that leave remove the voltage control itself; this gives the slope.
+- The breakers of v97 act on the unit frequency. AN2 reaches 47.5 Hz at about r 82.5, the report at about r 83.05: with the present MW balance v97 would fall about 0.5 s too early. So the MW loss after r 81.4 must be corrected first (AP / AQ / AR test one part, A8_PTS); next candidates A5_GRA (292 MW, r 81.58) and A1_WAN (878 MW, r 82.17), both area relays with [fit] settings.
+Signed: claude-paper.
