@@ -43,6 +43,28 @@ def base_values(pscx, d, match):
         if all(num(P.get(k, "")) == num(v) for k, v in M.items()): out.append(P)
     return out
 
+# Declared snapshot-tool test (owner 2026-12-28: "Yes add the exception and run the tests"; paper RUNLOG 58): for these two run
+# names only, and only SyncUnit.H, a FROZEN refusal is passed. snpT1c needs the patched file (byte-identical) and verify() True;
+# snpT0c is the unpatched control, wrong on purpose.
+W_ = r"C:\PSCAD_work"
+TESTS = {"snpT1c": W_ + r"\claude-paper\snap\v76kgb_to_v79h.snp", "snpT0c": W_ + r"\claude-main\v2_runs\v76kgb\v76kgb.snp"}
+
+def declared(bad, run, snapshot):
+    """bad without the SyncUnit.H refusals, for the two declared test runs; anything else stops."""
+    import hashlib, subprocess
+    if run not in TESTS: sys.exit(f"snap_gate: no declared exception for run '{run}' (only {', '.join(TESTS)})")
+    sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+    if not snapshot or sha(snapshot) != sha(TESTS[run]): sys.exit(f"snap_gate: {run} needs a byte-identical copy of {TESTS[run]}")
+    print(f"snapshot sha256 {sha(snapshot)}")
+    if run == "snpT1c":
+        R = W_ + r"\claude-main\v2_runs"
+        a = [snapshot] + [os.path.join(R, x) for x in (r"v76b1\v76a.snp", r"v79hb1\v79ha.snp", r"v76kb1\v76kb1.snp", r"v79hkb1\v79hkb1.snp")]
+        code = "import sys; sys.path.insert(0, sys.argv[1]); import snap_transplant as t; sys.exit(0 if t.verify(*sys.argv[2:]) else 1)"
+        if subprocess.run([sys.executable, "-c", code, W_ + r"\claude-paper\repo\iberia_eq\pscad"] + a).returncode: sys.exit("snap_gate: snap_transplant.verify() did not return True")
+    ok = [x for x in bad if re.match(r"SyncUnit\|[^|]*\.H=[^,|:]+: FROZEN$", x)]
+    print(f"{len(ok)} SyncUnit.H refusals passed for {run}: snapshot tool test, paper RUNLOG 58")
+    return [x for x in bad if x not in ok]
+
 def check(fold, sets, pscx=None):
     """List the changes that cannot act after a restore. A FROZEN key passes only if pscx (the build the snapshot came from)
     already holds that value on every matched instance (e.g. Nsub=3 rewritten by the stage keys)."""

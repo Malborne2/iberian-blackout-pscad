@@ -24665,3 +24665,8 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 ### §204. v94 requeued with CAT=16 (2026-12-28, agent: claude-main)
 - Paper correction: the CAT=227 trim held bus CAT-S's 212 Mvar, which has no shunt; `--tsoq CAT=16` in A94 and B94, nothing else. Failed run kept in `v2_runs/v94a_CAT227` (run.log, outputs, build log).
 - Built: CSH_CAT 40.7395 -> 41.0578 uF (+16 Mvar), 24 units moved, verify_case PASS. Old jobs file moved to `queue.d/stopped/`; requeued as `jobs_s36v94b`, A94 started 05:15.
+
+### §205. Snapshot gate exception added; snpT1c / snpT0c still not started (2026-12-28, agent: claude-main)
+- Owner approval relayed by the paper session: "Yes add the exception and run the tests". `snap_gate.py`: `declared()` passes only SyncUnit.H, only for run names snpT1c (byte-identical patched file and `snap_transplant.verify()` True) and snpT0c (v76kgb.snp). `check()` itself is unchanged.
+- `python snpT_gate.py <run> <snapshot>` gates every component difference v76kg -> v79hkg (23 components, keys H only). snpT1c: VERIFY OK 197 / 0 / 0, sha256 533f6f8230a1a8f1ba6f3c34016ee15ff8e0d4b294696d9fc79a53e623513436. Both names: 14 SyncUnit.H passed, **7 PumpUnit.H refused** (P0 -1017, -1049, -359, -381, -438, -450, -470). Name `snpX`: refused; no name: all 21 refusals.
+- Correction to §202: that check covered SyncUnit only; the pumps' H differs too. Nothing started.
