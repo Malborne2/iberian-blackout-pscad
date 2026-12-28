@@ -23913,3 +23913,17 @@ their report times, the Badajoz and Caceres areas stage 2 at r 79.20 / 79.40, an
   plants' power factor. `--ma` moves the relay of the whole Morocco tie: 49.6 Hz opens it near the report's times (r 80.23 and 80.47) [fit]. Tested on a copy of v80kgCp: only X and G values change.
 - The parked upramps RRAMP / DGR0 cannot be used: master:upramp is frozen in a snapshot (set_live.py). Open point: `patch_pvfig480.py` changes upramps from b1; check that they really act.
 Signed: claude-paper.
+
+### 55. New start load flow, full fix (v93), Morocco opening, slot review (2026-12-28, agent: claude-paper; owner asked)
+**Correction to sec 54: v90 and v92 are wrong and are stopped.** The southern units run above design power because the orders are too low; with orders of 0.9 on the old angles they return to design by themselves (offline SCE 1,035, BAD 621, WAN 414, VAL 865 MW).
+The four trims cut that power a second time: v90 would start at about 75 MW export (521 - 447). The gate would have refused it.
+- **`lf_fresh.py`**: load flow on the network as built, every unit at design power and old start voltage. v90 network: export 255 MW; largest angle change -4.8 deg; only N (1,381 -> 760 MW) and CAT (210 -> 535 MW) were wrong. Bus voltages move by at most 0.4 kV in Iberia and
+  1.4 kV at FR. Held angles return the design powers. Check of the method on v80 (old angles, orders as built): SCE 1,156 / record 1,230, BAD 723 / 700, WAN 514 / 508, VAL 992 / 1,095 MW. Output `catsplit_lf_v93.json` for `patch_lfstate.py`.
+- **Start exchange: target about 390 MW, not 500** (correction to sec 54). v80 starts at 326 and has -1,183 MW at r 76.2, the measurement -1,115 (Fig 4-91 less 1,000 MW). So +135 MW on the CYL hydro unit (P0 290, Pmec +0.110) [inf].
+- **Morocco opening** (`swing_free_steps.py`, v90 settings): import 4,552 at 79.65 and zero crossing 80.45 in all four cases. WAN minimum: one step at 49.4 Hz 408 kV, one step at 49.6 Hz 428, two relays 49.5 / 49.35 Hz 410, two circuits at the report's times 428.
+  The time of the opening matters (about 20 kV), the number of steps does not. The second circuit is not worth a node. At 49.4-49.5 Hz the tie opens late because the model's frequency falls more slowly than the measured one after r 80.
+- **`patch_vmf.py`**: stages 2 and 3 of all plants read the filtered relay voltage (two labels, 0 nodes).
+- **v93** = v80 network and commands, no Pmec trims except the hydro unit, orders 0.9, new angles, alpha 1.2 from b1, patch_vmf, then gate-on, net load and Morocco 49.6 Hz in stage C.
+- **Slot review:** v90, v92 wrong (above). v80L tests only the load exponent, which v93 contains. v80kgCn differs from v80kgCf only by its relays. v86, v87 (longer path to France) and v88 (border line lengths) lack all corrections; v80 already has the measured import with the shorter path;
+  offline the v88 lengths change v90 by +47 MW, +0.05 s, -5 kV at WAN. Kept: v93, v80kgCf and v80kgCz.
+Signed: claude-paper.
