@@ -24106,3 +24106,14 @@ Runs of sec 63, `screen_fig.py`; plant trips identical in all five (report times
 - Second offline round (path 23 ohm, exponent 1.2, net load 1,000-1,900 MW, lines x1.10 sudden, inertia x0.8, load frequency 1.5 %/Hz): WAN 418-428 against 420 kV; every gain costs 0.2-0.7 s in the zero crossing. No second batch from v80: these levers are used up. Next batch from the v93 snapshot at r 76.
 - v93 and v94 already contain exponent 1.2 from r 0; v94 also has 22 ohm.
 Signed: claude-paper.
+
+### 68. Second screening batch: the whole exchange curve to the separation (2026-12-28, agent: claude-paper; owner asked)
+- **New measure (owner):** RMS error of the whole exchange curve against Fig 4-91 (`curve_err.py`), not single times. Exchange r 76.5-82.0 and Carmona:
+  best run v68gw4S1Y6k3ec 1,275 MW / 5.1 kV; v80kgCpc 1,189 / 9.5; Cf 1,999 / 13.6; **CfA12 1,283 / 7.1**; Cf22 2,405 / 12.8; Cf22A12 2,305 / 8.5; Cf22A15 2,039 / 8.2.
+  **Correction to sec 67:** the 22 ohm runs meet the import peak but run out of phase; over the whole curve they are the worst.
+- **Offline model** (`sep_screen.py`): with the trips PSCAD recorded (the WAN area loses 55 % before r 80, missing in the earlier offline runs) and +400 MW net load [fit on CfA12], it follows PSCAD within 438 (CfA12), 362 (Cf) and 357 MW (Cf22A12) RMS; the last two were not used in the fit.
+- **Optimiser** (`sep_opt.py`, 168 cases, r 76.5-81.45, penalty for a deeper dip): 1,307 -> 567 MW, WAN minimum 438 -> 441 kV. Optimum: net load steps 3,060 MW in r 77.84-79.34 (now 2,300 in 77.5-79.0), losses after r 80 x1.2, path 23.7 ohm, exponent 1.16.
+- Rounded points (24 ohm, exponent 1.2), err MW: 3,060 MW with late losses x1.0 / 1.2 / 1.5: 608 / 628 / 682; 3,080 MW in 78.14-79.36, x1.0: 611; 2,645 MW x1.2: 1,042; 3,450 MW x1.2: 1,357. **The size is the sensitive value.**
+- **Runs from v80kgb, no patched snapshot, all = CfA12 with other net load steps:** S1 3,060 MW 77.84-79.34; S2 3,080 MW 78.14-79.36; S3 2,800 MW 77.84-79.34; S4 3,300 MW 77.84-79.34; S5 = S1 with unlate 1.5. Forecast: S1, S2 about 610 MW up to r 81.45; Carmona no deeper than CfA12 (425 kV).
+- **Open:** the net load increase is a fit; 3,060 MW needs support from the report (rooftop PV, small plants) before it can go into the final model.
+Signed: claude-paper.
