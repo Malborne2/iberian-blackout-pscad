@@ -23891,3 +23891,25 @@ Signed: claude-paper.
   d2 needs no unsourced value apart from the size of the net load increase. Expected Carmona minimum about 425 kV (v80 pre-calibrated 416-418, best run 433, measured 441).
 - An extension of `sched` with Table 3-3 was tried and removed: Fig 3-7b already covers the time to r 83.7 (only Fig 3-7a ends at 79.77).
 Signed: claude-paper.
+
+### 54. Best offline design as PSCAD runs (2026-12-28, agent: claude-paper; the owner asked for them)
+**Correction to sec 53.** `sched=1` counted the losses after r 80 twice: the build already has them as clock-driven steps (`unlate`). The variants d0-d3 of sec 53 therefore lose too much after r 80. `swing_free_steps.py` gives the named plants
+their report times, the Badajoz and Caceres areas stage 2 at r 79.20 / 79.40, and no other area trip. Base record v80kgCpc, filters off after a trip:
+
+| Variant | Import MW / time / zero | WAN minimum kV |
+|---|---|---|
+| Morocco 49.5 Hz, no net load increase | 4,540 / 80.57 / none before 81.4 | 437 |
+| Morocco 49.5 Hz, +1,900 MW | 4,517 / 79.63 / 80.42 | 393 |
+| the same, load P exponent 1.2 | 4,537 / 79.73 / 80.61 | 411 |
+| Morocco 49.6 Hz, +1,900 MW, exponent 0.8 | 4,517 / 79.63 / 80.42 | 400 |
+| Morocco 49.6 Hz, +2,300 MW, exponent 1.2 | 4,537 / 79.64 / 80.45 | 421 |
+| **v90** = the last one + orders 0.9, rebalanced | 4,552 / 79.65 / 80.45 | 428 |
+| v92 = v90 with L_CEW 22 | 4,831 / 79.76 / 80.58 | 424 |
+
+- The model reads about 0.04 s late and 5 kV high at WAN against v80kgCpc; Carmona is about 8 kV below WAN in that record. **Expected Carmona minimum for v90: about 415 kV, no better than v80.** The dip stays open; the runs test the timing with the right losses.
+- **Overloaded southern units.** In v80 four embedded units run above their design power (Pm at r 0-1): 1150 MVA 1,230 against 1,035 MW, 594 MVA (V0 1.03177) 614 / 535, 690 MVA 700 / 621, 460 MVA 508 / 414. Trims to the design power free 447 MW, which takes up most of the
+  about 700 MW that orders of 0.9 add (the 21 order ramps are 0.853-0.886). France at r 0 should move from 304-324 to about 500 MW export, the report's value.
+- **`patch_netload.py`**: the net load increase as 16 steps on the switched-off loss steps UN0-UN15 (values passed in every step, so valid from a snapshot; 0 nodes). It lowers the orders of the RES still connected, so active power equals a net load increase, reactive power follows the
+  plants' power factor. `--ma` moves the relay of the whole Morocco tie: 49.6 Hz opens it near the report's times (r 80.23 and 80.47) [fit]. Tested on a copy of v80kgCp: only X and G values change.
+- The parked upramps RRAMP / DGR0 cannot be used: master:upramp is frozen in a snapshot (set_live.py). Open point: `patch_pvfig480.py` changes upramps from b1; check that they really act.
+Signed: claude-paper.
