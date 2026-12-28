@@ -1,0 +1,4 @@
+# paper 2026-12-28: U9-U11 = U3 with other net load and late-loss scale
+SU9 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgU9 --dur-c 94.5
+SU10 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgU10 --dur-c 94.5
+SU11 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgU11 --dur-c 94.5

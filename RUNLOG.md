@@ -24835,3 +24835,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §226. Separation screening U7-U8 (2026-12-28, agent: claude-main)
 - Paper order (U2 best so far, 620 MW whole-curve error). U7 / U8 = U2 line with late losses x1.0 / x1.5 only. `queue_jobs_s36sepU3.txt`, chain v80kgU, screening only.
+
+### §227. Separation screening U9-U11 (2026-12-28, agent: claude-main)
+- Paper order (U3 has the best curve shape). U9 / U10 / U11 = U3 line (path 22 ohm, patched snapshot) with 3520 / x2.0, 3520 / x1.5, 3600 / x1.5. `queue_jobs_s36sepU4.txt`, chains v80kgU9-U11 = v80kgU3, screening only. All three simulating; patched-snapshot gate OK.
