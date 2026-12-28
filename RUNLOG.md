@@ -24126,3 +24126,10 @@ Signed: claude-paper.
 - **Offline (`power_step_test.py`, swing model):** change at r 54.2: stable, settled in 8-10 s, N 424 -> 413 kV. Change at r 0.5: swing grows after 14 s. So r 55, not the start. Not tested: r 76 (no time to settle before the cascade).
 - **PSCAD test ordered:** v93 stage B2 (r 55-76) from `v80kb1_to_v93.snp`; truth = v93's own B2 from v95kb1. **Pass limits, set now:** mean over r 72-76: export within 50 MW, 400 kV voltages within 1.0 kV, frequency within 5 mHz; then stage C from both: trips within 50 ms, import peak within 100 MW, Carmona minimum within 2 kV.
 Signed: claude-paper.
+
+### 70. Gate refused the v93 set-point test: 18 library values, proven live (2026-12-28, agent: claude-paper)
+- snap_gate refused `v93sp`: 16 `gain.G`, `x_power_y.y`, `datalabel.Name` (VDF -> VMF) counted as frozen. The gate counts every library block as frozen by default; these had not been looked at.
+- New check `live_diff.py` compares PSCAD's generated Fortran of both builds routine by routine: `..._Begin` = start only = frozen; `...Dyn` / `...Out` = every step = live. v80k -> v95k: 32 load lines only in MainOut, 2 relay compares only in RES_PlantDyn; start-up routines differ only in module calls (gated parameter by parameter) and in 21 RAMP1_CFG (moved by snap_setpoint). Frozen lines 0.
+- Negative tests: refused without the declared ramp move; refused for v80k -> v94 (frozen start-up lines).
+- The load exponent differs on purpose: block value y 1.2 = power exponent 0.8 (v80), y 0.8 = power exponent 1.2 (v93).
+Signed: claude-paper.
