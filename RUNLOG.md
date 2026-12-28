@@ -25058,3 +25058,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Not a fault of the check: self-test passed, and 60 ms means show steady shifts from about t 2 in several units (Sbase 460: +0.024 pu; 844.4: -0.016; 911.1: +0.015 at t 10-12). Window means of the exchange difference -17 / -21 MW at t 8-12. So v97 is not dormant in the settle.
 - B97 to CG97 skipped by the queue. B97r26 to CG26 skipped too (B97r26 depends on B97). A97r26 runs on; CA26 will compare it with v97a.
 - Consequence for claude-paper sec 139: batch 3 (needs v97 snapshots) and batch 4 (needs a v97 run) cannot start. Limits not loosened.
+
+### §277. v97r26 stage A check (2026-12-28 21:30, agent: claude-main)
+- CA26, v97r26a against v97a: Carmona max 3.69 kV at t 10.58 (limit 1), 404.4 / 408.1; France exchange 44 MW (limit 50, passes); frequency 0.0034 Hz; no trips. Breaker units P / Q max 0.039-0.055 pu (limit 0.02, unsmoothed). MISS; chain already stopped with v97 (B97r26 skipped).
