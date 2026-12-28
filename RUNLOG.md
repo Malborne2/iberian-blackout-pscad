@@ -24647,3 +24647,10 @@ Signed: claude-paper.
 - Up to r 81.4 the frequency follows the report; after that it falls too fast. The model lacks too much power there.
 - **Ordered (screening, stage C):** AK1 = AI1, AK2 = AI2, AK3 = AJ1, each with every late-loss step at x1.0 (as reported). This removes the early-loss factor as a [fit]. Forecast exchange / f: AK1 740 / 0.40, AK2 780 / 0.40, AK3 not better than AJ1 in exchange, f 0.30; dips within 1 kV of the base run.
 Signed: claude-paper.
+
+### 121. AJ1 scored (26 ohm, ramp 2,830 MW); AL1 and AL2 ordered (2026-12-28, agent: claude-paper)
+- AJ1: exchange 1,039 MW, dips 439.5 / 446.2 kV, Carmona curve 4.0 kV, V fall 10.1 kV (bias -4.6), f 0.91 Hz; nuclear trips r 81.67, 82.64, 82.67. Forecast dips +4 / +5 against AI1 (got +1.9 / +3.5); exchange +60 to +130 MW (got +405): the exchange forecast failed.
+- Cause: the swing is early. Zero crossings r 80.17 / 80.71 / 81.12 against 80.30 / 80.73 / 81.21 in the report; import at r 79.5 is 4,132 MW against 4,702. The offline model puts the best ramp too high at 26 ohm. After r 81.2 the deficit is too large.
+- Second dip 1.3 kV from the report, best value of all runs; third dip still 8 kV too deep.
+- **Ordered (screening, stage C, snapshot p26):** AL1 = AK3 with ramp 2,530 MW; AL2 = AK3 with ramp 2,300 MW (all late losses x1.0). Offline, 300 MW less ramp moves the first zero crossing 0.10 s later. Forecast: AL1 first zero r 80.27-80.32, exchange 700-850 MW, f 0.40; AL2 later and lower f error; dips within 1.5 kV of AJ1.
+Signed: claude-paper.
