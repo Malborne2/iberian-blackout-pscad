@@ -24870,3 +24870,34 @@ Signed: claude-paper.
 ### 138. Correction to §137: relay of A5_GRA (2026-12-28, agent: claude-paper)
 - §137 gave Sbase 1784.44 and Tt3 1.5 s for A5_GRA; that is A9_ARA. The executor held the runs and asked. Right: GRA, Sbase 1421.11, stage 3, Tt3 2.9 -> 3.5 s (same +0.6 s). Check: 25 % of GRA is about 298 MW, record 293 MW at r 81.64; 25 % of ARA about 375 MW, record 379 MW at r 82.98. A1_WAN unchanged. Forecast unchanged.
 Signed: claude-paper.
+
+### 139. Overnight plan 2026-12-28 / 29, run by the executor (agent: claude-paper)
+Owner: overnight runs in batches, few messages, the executor coordinates, watches, scores and restarts; one evaluation at the end.
+
+**Batch 1: screening, stage C to t 100, base v80kg.** "Relays" = GRA (1421.11) Tt3 3.5 s and WAN (1902.22) Tt2 2.3 s, as AS1 / AS2.
+
+| Run | Base | Change | Question |
+|---|---|---|---|
+| AT1 | AQ1 (26 ohm, 2,680 MW, losses x1.0) | relays | frequency with reported losses |
+| AT2 | AT1 | ramp 2,580 | first zero crossing |
+| AT3 | AT1 | early losses x1.25 | how much of the factor is needed |
+| AT4 | AQ2 (26 ohm, 2,680, x1.5) | relays | as AT1, with the factor |
+| AT5 | AS1 (24 ohm, 3,180, x1.0) | early losses x1.25 | as AT3 |
+| AT6 | AS1 | early losses x1.5 | as AT4 |
+| AT7 | AT6 | ramp 3,080 | first zero crossing |
+| AT8 | AT6 | core knee 1.23 | dips |
+| AT9 | AT6 | core knee 1.19 | dips |
+| AT10 | AT6 | BAD (1536.67) and CAC (1541.67) Tt3 2.9 -> 3.15 s | third dip: does a later loss lift r 81.2? |
+
+**Score** (lower is better): J = exchange error "all" / 700 MW + f error / 0.15 Hz + max(0, 440.8 - dip 2) / 3 kV + max(0, 454.0 - dip 3) / 3 kV; from curve_err, fall_err, dip_measure, third_dip. AN2 has 1.06 + 1.40 + 0.43 + 1.00 = 3.89. J only ranks the runs; it does not choose a best run.
+
+**Batch 2: screening, one change at a time from the lowest J of each tie** (AN to AT): AU1-AU3 at 24 ohm, AU4-AU6 at 26 ohm: ramp -100 MW; relays 0.3 s later still; early losses +0.25 (if the factor is already 1.5: ramp +100 MW instead). Skip what exists already.
+
+**Batch 3: design v97, stage C to t 100 from the v97 snapshots, when G97 / G97r26 and their checks have passed:**
+- v97kgC1 = AS1 settings; v97kgC2 = settings of the lowest J at 24 ohm. v97r26kgC1 = AT1 settings; v97r26kgC2 = lowest J at 26 ohm. The normal and the pre-calibrated relay version of each C2 (method of v80kgCp), only where a threshold changes.
+
+**Batch 4: unit breakers, from the v97 run with the steepest fall (fall_slope):** delay Tbk 0.2 and 0.5 s for all three; staggered 0.2 / 0.4 / 0.6 s (RT_10, RT_4, RT_8); only RT_10 active; RT_4 and RT_8 active only.
+
+Forecast: AT1 f 0.10-0.17, exchange 720-780; AT6 660-700, f 0.13-0.20; v97 450 to 430 kV in 0.3-0.45 s, starting r 83.0-83.6. If v97 is no steeper than 0.55 s, the offline result of §129-130 does not carry over.
+All fitted values are [fit].
+Signed: claude-paper.
