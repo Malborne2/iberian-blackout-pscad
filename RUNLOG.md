@@ -24731,3 +24731,17 @@ Signed: claude-paper.
 - Every run is at least about two times too flat. Secs 121-126 rank the fall by level only. From here the slope is reported as well.
 - Next: units keep supporting the voltage after their trip (sec 112: opening six units offline gave 13.7 -> 8.7 kV). Test offline an option without extra nodes: at the trip the exciter goes to zero reactive power.
 Signed: claude-paper.
+
+### 128. AM1 and AM2 scored (Portuguese loss counted once); AO1 and AO2 ordered (2026-12-28, agent: claude-paper)
+
+| Run | Exchange MW | Dips 2 / 3 kV | V fall kV | 450 to 430 kV s | f Hz |
+|---|---|---|---|---|---|
+| AK1 -> AM1 (22 ohm) | 875 -> 892 | 438.0 / 442.4 -> 438.0 / 447.6 | 5.9 -> 6.3 | 0.62 -> 0.69 | 0.36 -> 0.26 |
+| AL1 -> AM2 (26 ohm, ramp 2,530) | 826 -> 832 | 439.8 / 442.4 -> 439.8 / 447.3 | 6.3 -> 5.1 | 0.90 -> 0.70 | 0.48 -> 0.42 |
+| Report | | 440.8 / 454.0 | | 0.35 | |
+
+- Verified in the records: M_PT has no +1,073 MW step at r 81.0; the relay steps (321, 575 MW) and the load shedding remain.
+- Exchange and second dip as forecast. **Third dip 5 kV higher; the forecast was no change (within 1 kV).** The step came in the third dip (r 81.0-81.3) and pulled the voltage down. f gained 0.10 (AM1, as forecast) and 0.06 Hz (AM2, forecast 0.10-0.15).
+- The slope of the final fall does not improve; AM1 is slightly flatter.
+- **Ordered (screening, stage C), 24 ohm, ptdg=99999:** AO1 = AI2 (its early-loss factor unchanged), AO2 = AM3 with the early losses (r 80.02-80.65) x1.5. With AM3 (x1.0) they give the effect of the early losses with the Portuguese loss correct. Forecast: exchange 680-740 MW, dip 3 448-450 kV, f 0.35-0.45 Hz.
+Signed: claude-paper.
