@@ -25066,3 +25066,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order (claude-paper sec 140): stage A accepted; the §276 limits were the paper session's own and too tight for single moments. `chain_check.py`: rolling 2 s means outside +-0.1 s of switching; exit 1 only for a different trip list, a trip moved > 0.5 s, a breaker unit disconnected, Carmona > 2 kV, a short record, or a case difference outside the allow list; warnings for Carmona > 1 kV, exchange or PT pumps > 60 MW, f > 0.01 Hz, breaker unit P / Q > 0.05 pu. The owner's gates are unchanged.
 - v97a against v80a with it: PASS, no warnings (Carmona +0.39 kV, exchange -28.6 MW, f -0.001 Hz, units <= 0.023 pu).
 - `queue_jobs_s36v97chain2.txt` (CA97 ... CG97), stem in queue.d/PRIORITY.lst so it starts before screening runs. v97r26 chain ended (no jobs left). Batch 3: C1 / C2 from v97kgb; D1 / D2 from v97kgb with L_CEW patched in the snapshot (as p26).
+
+### §279. v97 chain: derived RES thresholds declared, restarted at B97 (2026-12-28, agent: claude-main)
+- B97 (chain2) stopped at the case diff: 20 RES_Plant Vt1-3 differ from v80 by -0.0012 to +0.0008 pu (thresholds set from each chain's stage A voltages). Nothing else outside the list.
+- Paper order: declare Vt1-3 for B97, CK97, CG97 (as B79), every difference <= 0.0015 pu. `chain_check.py --vt 0.0015` enforces the bound (S97 now carries --diff-ref v80 too); checked before the restart: all 20 within it.
+- `queue_jobs_s36v97chain3.txt`; chain2 file moved out of queue.d (its jobs dropped, not deleted).

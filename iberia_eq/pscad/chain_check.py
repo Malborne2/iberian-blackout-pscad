@@ -15,7 +15,7 @@ from pmu import pmu
 ap = argparse.ArgumentParser()
 for k in ("run", "ref", "case", "ref_case"): ap.add_argument("--" + k.replace("_", "-"), required=True)
 ap.add_argument("--kv", type=float, default=1.0); ap.add_argument("--hz", type=float, default=0.01); ap.add_argument("--mw", type=float, default=60.0)
-ap.add_argument("--kv-fail", type=float, default=2.0); ap.add_argument("--pu", type=float, default=0.05); ap.add_argument("--trip", type=float, default=0.5); ap.add_argument("--diff-ref", default=""); ap.add_argument("--allow", default="")
+ap.add_argument("--kv-fail", type=float, default=2.0); ap.add_argument("--pu", type=float, default=0.05); ap.add_argument("--trip", type=float, default=0.5); ap.add_argument("--vt", type=float, default=0.0015); ap.add_argument("--diff-ref", default=""); ap.add_argument("--allow", default="")
 A = ap.parse_args()
 W = os.environ.get("PSCAD_WORK", r"C:\PSCAD_work\claude-main"); R = os.environ.get("PSCAD_RUNS", os.path.join(W, "v2_runs"))
 WANT = {"BRKE1NW": (1688.9, 1520.0), "BRKG4": (1611.1, 570.0), "BRKG8": (1666.7, 600.0)}
@@ -121,8 +121,14 @@ def pt(tt, cc, uu):
     return sum(cc[u + ":POUT"] * sb for (kind, sb, p0), u in uu.items() if kind == "PumpUnit" and round(p0) in (-438, -470, -908))
 cmp("PT pumps M5 + M6", t, smooth(t, pt(t, c, U)), np.interp(t, t0, smooth(t0, pt(t0, c0, U0))), A.mw, "MW", start=1.0)
 if A.diff_ref:
+    allow = ",".join(x for x in A.allow.split(",") if not re.fullmatch(r"RES_Plant\.Vt\d", x))     # derived thresholds are bounded below, not just allowed
     r = subprocess.run([sys.executable, os.path.join(HERE, "verify_case.py"), "--pscx", os.path.join(W, A.case, "v2.pscx"), "--ref",
-                        os.path.join(W, A.diff_ref, "v2.pscx"), "--allow", A.allow], capture_output=True, text=True)
-    print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("FAIL", "full diff", "verify_case"))))
-    if r.returncode: miss(f"case diff: {A.case} differs from {A.diff_ref} beyond the allowed list")
+                        os.path.join(W, A.diff_ref, "v2.pscx"), "--allow", allow], capture_output=True, text=True)
+    if not re.search(r"^full diff", r.stdout, flags=re.M): miss(f"case diff did not run: {(r.stdout + r.stderr)[-300:]}")
+    for ln in r.stdout.splitlines():
+        if ln.startswith("full diff"): print(ln); continue
+        if not ln.startswith("FAIL"): continue
+        m = re.match(r"FAIL RES_Plant\s*: (.*)$", ln); ch = [re.fullmatch(r"(Vt[123]) ([\d.]+) -> ([\d.]+)", x.strip()) for x in m[1].split(";")] if m else [None]
+        if all(ch) and all(abs(float(x[3]) - float(x[2])) <= A.vt + 1e-9 for x in ch): print("  derived threshold " + ln[5:])
+        else: miss("case diff: " + ln[5:])
 print("chain_check:", "PASS" if not bad else f"{len(bad)} MISS", f"({len(warns)} warnings)"); sys.exit(1 if bad else 0)
