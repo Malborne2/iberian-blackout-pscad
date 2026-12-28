@@ -34,13 +34,20 @@ def flip(snp, out):
 lc = case("lines_new", R("v80"), R("v86")); edit(lc, "master:pi_section", lambda p: p["Name"].get("value") == x["Name"], kv)
 snp0 = R("v2_runs", "v80kb1", "v80kb1.snp"); snp1 = os.path.join(T, "lines_patched.snp"); z = float(y["Lp1"].split()[0]) / float(x["Lp1"].split()[0])
 subprocess.run([sys.executable, os.path.join(HERE, "patch_snapline.py"), "--snp", snp0, "--mainf", R("v80", "v2.gf81_x86", "Main.f"), "--out", snp1, "--scale", f"{x['Name']}={z:.8g}"], check=True)
-base = dict(tool="patch_snapline", old_case=R("v80"), new_case=lc)
+base = dict(tool="patch_snapline", old_case=R("v80"), new_case=lc, orig=snp0, orig_sha256=hashlib.sha256(open(snp0, "rb").read()).hexdigest())
 rl = report("lines.json", snp1, **base)
 expect("lines, correct patched file", True, rl, snp1, lc)
 expect("lines, unpatched file (report made for it)", False, report("lines_unpatched.json", snp0, **base), snp0, lc)
 expect("lines, one byte changed", False, rl, flip(snp1, os.path.join(T, "lines_flip.snp")), lc)
 lo = case("lines_outside", lc, lc); edit(lo, "v2:SyncUnit", lambda p: p["P0"].get("value").startswith("1035"), {"H": "7.0"})
 expect("lines, key outside the check (an inertia H)", False, report("lines_outside.json", snp1, **dict(base, new_case=lo)), snp1, lo)
+expect("lines, report without orig", False, report("lines_noorig.json", snp1, **{k: v for k, v in base.items() if not k.startswith("orig")}), snp1, lc)
+def one_gm(snp, out):                                            # one node conductance off by 0.1 %, the report's sha256 made for the changed file
+    L = open(snp, "rb").read().split(b"\r\n"); g = next(i for i, x in enumerate(L) if b"Node conductances [GM]" in x)
+    i = next(i for i in range(g + 1, len(L)) if re.fullmatch(rb"\s*-?\d\.\d+E[+-]\d+\s*", L[i]) and abs(float(L[i])) > 1e-3)
+    L[i] = f"  {float(L[i]) * 1.001:.16E}".rjust(24).encode(); open(out, "wb").write(b"\r\n".join(L)); return out
+g1 = one_gm(snp1, os.path.join(T, "lines_gm.snp"))
+expect("lines, one node conductance off by 0.1 % (sha256 made for it)", False, report("lines_gm.json", g1, **base), g1, lc)
 # ---- transplant: H, state v76kgb patched to v79h
 tp = r"C:\PSCAD_work\claude-paper\snap\v76kgb_to_v79h.snp"; t0 = R("v2_runs", "v76kgb", "v76kgb.snp")
 tb = dict(tool="snap_transplant", old_case=R("v76kg"), new_case=R("v79hkg"), donor_cases=[R("v76"), R("v79h")],

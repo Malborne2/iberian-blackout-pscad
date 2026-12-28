@@ -94,7 +94,7 @@ def check(fold, sets, pscx=None):
 # Patched snapshots (owner 2026-12-28: "Yes you can add a permanent rule for patched snapshots"). A frozen difference passes only if
 # the run declares a report file, the snapshot's sha256 is the one in it, the gate's own repeat of the tool's check is OK and that
 # check covers the key. Such a run is "screening only" (marker file + run.log; ref_check never takes it as reference or best).
-# Report (JSON): {"tool": "patch_snapline" | "snap_transplant", "sha256": ..., "old_case": build the snapshot came from,
+# Report (JSON; lines: written by check_snapline.py, with "orig" and "orig_sha256"): {"tool": "patch_snapline" | "snap_transplant", "sha256": ..., "old_case": build the snapshot came from,
 #   "new_case": build holding the new values; for snap_transplant also "donors": [old, new, old2, new2], "donor_cases": [old, new]}
 MARK = "SCREENING_ONLY"
 LINE_KEYS = ("Rp1", "Lp1", "Rz1", "Lz1")
@@ -130,6 +130,10 @@ def patched(report, snapshot, work):
         r = subprocess.run([sys.executable, os.path.join(here, "patch_snapline.py"), "--snp", snapshot, "--mainf", os.path.join(new, "v2.gf81_x86", "Main.f")], capture_output=True, text=True)
         n = re.search(r"^(\d+) pi-sections found, all match", r.stdout, re.M); want = sum(d == "master:pi_section" for d, _ in comps(new))
         if r.returncode or not n or int(n.group(1)) != want: no(f"patch_snapline check: {(r.stdout + r.stderr).strip().splitlines()[-1][:200]} (expected {want} sections)")
+        o_ = R.get("orig")                                         # paper 2026-12-28 (RUNLOG sec 65): node conductances too, against the file rebuilt from the original
+        if not o_ or not os.path.exists(o_) or hashlib.sha256(open(o_, "rb").read()).hexdigest() != R.get("orig_sha256"): no("patch_snapline report without the original snapshot (orig, orig_sha256)")
+        c_ = subprocess.run([sys.executable, os.path.join(here, "check_snapline.py"), "--orig", o_, "--snp", snapshot, "--old-case", old, "--new-case", new], capture_output=True, text=True)
+        if c_.returncode or "CHECK OK" not in c_.stdout: no(f"check_snapline: {((c_.stdout + c_.stderr).strip().splitlines() or ['no output'])[-1][:200]}")
         covered = lambda d, k: d == "master:pi_section" and k in LINE_KEYS
     elif tool == "snap_transplant":
         dn, dc = R["donors"], R["donor_cases"]

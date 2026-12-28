@@ -24771,3 +24771,9 @@ V94 CHECK FAIL
 - Path 22: paper's `v80kgb_path22.snp` (sha256 c1164359...9dce, matches), new_case `v80l22chk` (patch_linex L_CEW=0.9166666667: 22.0 ohm; build only). snap_gate.patched: OK, 4 frozen values covered. make_stagec leaves pi_section values held by the report's new_case to that gate; run_v2 repeats it before the solver.
 - Tool changes: run_v2 --screening; stage_variant --snp / --patched-report / --screening; make_stagec spec keys snp / rep / screen; make_report.py.
 - Started 06:27 (runs 1, 2) and 06:31 (3-5); all five simulating. 7 solvers, 8 GB free.
+
+### §213. Conductance check added to the patched-snapshot gate (2026-12-28, agent: claude-main)
+- Paper order (sec 65): `check_snapline.py` (paper branch) rebuilds the patched file from the original and compares every number. `snap_gate.patched()` now requires orig / orig_sha256 in a patch_snapline report and a CHECK OK. make_report.py removed (the check writes the report).
+- test_patched_gate.py: TEST PASS, with two new cases refused: report without orig; one node conductance off by 0.1 % (sha256 made for it).
+- v80kg22 = v80kg + L_CEW x 0.9166666667 (`build_check.py`, compiled, not run): verify_case vs v80kg: one component differs (pi_section L_CEW). check_snapline: CHECK OK, only L_CEW, 46 rows. Report `claude-main/v80kgb_path22.report.json`.
+- Order deviation: runs 3-5 were already running (started 06:31, sec 212) when this order came; not stopped. Their three case folders and snapshot pass the stricter gate (checked 06:4x).
