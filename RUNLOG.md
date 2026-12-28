@@ -24153,3 +24153,6 @@ Signed: claude-paper.
 - Next: S6 (3,300 MW, x1.5), S7 (3,300, x2.0), S8 (3,450, x1.5), S9 (3,300 MW 0.14 s earlier, x1.5). Forecast by adding the two gains: S6 about 800 MW; Carmona 425-427 kV.
 - v94 with lines x1.10, r -2 (t 10.3): the swing after release shrinks (327-495 MW, then 436-495), unlike x1.26.
 Signed: claude-paper.
+
+**Addition to sec 71 (claude-paper, 2026-12-28):** reading the curves: the measured import stays near its peak to r 79.9, S4 and S5 leave it from r 79.4, and Carmona falls to about 425 kV near r 79.75. Cause to test: the Morocco tie opens at r 79.71 (S4) and 79.82 (S5) instead of 80.23. Its 49.6 Hz is a fit made with 2,300 MW; at r 80.23 the frequency in these runs is about 49.5 Hz. S7, S8, S9 and the new S10 therefore use 49.5 Hz; S6 (49.6) and S10 (49.5) differ only in this. Forecast S10: opening near r 80.2, no dip near r 79.75, import held longer. Risk: an earlier offline case with 49.5 Hz (sec 63) gave a deeper dip at r 80.4 (383 kV) with exponent 0.8.
+Signed: claude-paper.
