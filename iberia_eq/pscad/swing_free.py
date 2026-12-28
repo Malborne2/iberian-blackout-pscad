@@ -18,6 +18,7 @@ keys (new start load flow with the same unit powers for any network change):
   cab=s  the cable charging fades over this time BEFORE the Morocco tie opens (fault of patch_macable.py, RUNLOG sec 81; 0 = correct)
   pslo=pu lower PSS limit of the Moroccan unit (0.03 as built)      columns PMA / QMA: Spain to Morocco at the Spanish shore, charging included
   fro=r  France tie opens (record of the run)   nuc=1  nuclear under-frequency trips as built, tn.<RT_1|RT_2|RT_3>=r fixed times, wf.<label>=Hz other threshold, disc=1 with the generator breaker   knee=v  core knee (1.17)
+  ptdg=MW  timed loss of Portuguese embedded generation at r 81.0 (1,073 as built; 0 = only the frequency relays, 896 MW)
   late=f timed losses after r 79.98 times f, late2=f those after r lcut (80.9)   uf=Hz,ufd=s  every other Iberian unit leaves the grid at under-frequency (diagnostic), ufs=1 staggered, ufm=MVA only units of this size or larger, ud.<label>=1 only the named units (nuclear: breaker opens with their trip)
   ma=Hz  threshold of the Moroccan under-frequency relay (49.4)      kiq=s  slow reactive control of the units (0 = frozen)      core=s  saturation scale
   h.ce=s  inertia scale of the French equivalent       ka.<label>=v exciter gain       noclock=1  no clock-driven steps after the start"""
@@ -273,7 +274,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
     for k in range(nst):
         r = D["r0"] + k * dt; nlo = nlw * min(max((r - nla) / (nlb - nla), 0), 1) * (1 + 1j * nq); V, *m1 = net_solve(x, V); fi = float((x["w"][mi] * Hm).sum() / Hm.sum() * 50)
         j = min(k, len(g) - 1); fbus = 50 + x["WF"][fb_]; tr_ = np.where(fbus < fh_, tr_ + dt / fd_, tr_) if var.get("lfdd", 1) else tr_; new = (tr_ >= .999) & ~fl_; fl_ |= new
-        me = 1 - (fs_ * fl_ * fe_).sum(); mp_ = 1 - (fs_ * fl_ * fp_).sum() + (0.183 if r >= 81.0 else 0.0)
+        me = 1 - (fs_ * fl_ * fe_).sum(); mp_ = 1 - (fs_ * fl_ * fp_).sum() + (var.get("ptdg", 1073.0) / LPT if r >= 81.0 else 0.0)
         mes = np.array([me * D["PVM"][j] / D["PVM"][0], me * D["PVC"][j] / D["PVC"][0], mp_, 1.0])[cty]; hvm = D["MHV"][j]; ch = False
         for i, z in enumerate(R): rfn[i] = 1.0 if var.get("noclock") else RFV[i][j]
         if STEP is not None:

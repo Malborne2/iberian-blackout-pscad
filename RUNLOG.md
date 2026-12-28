@@ -24674,3 +24674,13 @@ Signed: claude-paper.
 - In AJ3 the area relays trip 5,614 MW by r 81.75, against 4,225 in AI1 and 4,241 in the best run.
 - Target for the next design: about 7,700 MW of RES power lost at r 82, that is about 2,000 MW less than AH1.
 Signed: claude-paper.
+
+### 124. Portuguese embedded generation is lost twice in the model; AM1 and AM2 ordered (2026-12-28, agent: claude-paper)
+- The factor M_PT holds both report figures for the embedded generation that Portugal lost: Table 3-4, 321 MW at 49.8 Hz and 575 MW at 49.5 Hz (896 MW, by relay; r 78.6 / 80.3-80.4 in AH1, AI1, AJ3; r 79.7 / 80.3 in the best run), and the Table 3-1 estimate, 1,073 MW at 12:33:21.000 (clock step r 81.0, `patch_ptdg.py`). SOURCES sec 13 already sets them side by side as two figures for the same loss. That they are the same generation is our reading [inf]; the report does not say so in the parts we have transcribed.
+- It is in all runs checked, including the best run v68gw4S1Y6k3ec, and therefore probably in the Part II runs built from it (not checked).
+- On top of this, the area plant A8_PTS trips on its own overvoltage relay: 634 MW (AI1) to 2,012 MW (AJ3) by r 81.75. No published setting: its thresholds are [fit].
+- **Correction to the note to the user after sec 123:** the trip of A8_PTS at r 81.02 in AJ3 is not an error in time; the report has a Portuguese loss at 81.0. The error is the total.
+- Offline (`swing_free.py`, new key ptdg; base ff=0,ap=2,nl=-200,ma=49.5,fro=81.45,nuc=1,knee=1.21,wf.RT_2=47.6): f rms r 80-83 0.294 Hz as built, 0.182 without the clock step, 0.130 with late losses x1.0 as well. Exchange error 676 / 677 / 698 MW; dips unchanged within 1 kV.
+- **Choice:** keep the relays (they follow the frequency), remove the clock step.
+- **Ordered (screening, stage C):** AM1 = AK1 and AM2 = AL1, each with the 1,073 MW step at 0. Forecast: f rms 0.10-0.15 Hz lower than the base run, exchange within 20 MW, dips within 1 kV, V fall 1-3 kV higher in level.
+Signed: claude-paper.
