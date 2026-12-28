@@ -24251,3 +24251,8 @@ Signed: claude-paper.
 - **Second dip (r 80.4-80.5, export peak):** what moves it offline: load power exponent 1.2 -> 1.5 +4 kV ([FR] Table 4-23: 1.2 summer, 1.5 winter; upper bound); Q exponent 6 -> 4 -7 kV; exciter gain 2 -> 10 -10 kV; relay times, net load, path to France, slow reactive control: 0-3 kV.
 - **Ordered:** W1 (U3 + fix), W2 (W1, WAN / SCE stage 3 at 1.90 s), W3 (U2 + fix), W4 (W2, exponent 1.5). Forecast, exchange error to r 81.45 / first dip / second dip: W1 685 / 442 / 430; W2 602 / 443 / 431; W4 629 / 442 / 435. W3 not computed; expected above U2's 428.8 in the first dip.
 Signed: claude-paper.
+
+### 82. v94 stopped by the run guard: growing swing (2026-12-28, agent: claude-paper)
+- v94kb1 (lines x1.10, path 22 ohm, exponent 1.2 from r 0): stopped at r 22.55 because Granada tripped (best run 57.27). Machine frequency spread 14 mHz at t 16.5 s, 148 mHz at t 34.5 s; export swing at r 20-22 -544..827 MW (executor's report). v93 (24 ohm, lines x1.0): 2.5 mHz at t 54 s.
+- Two things differ between v93 and v94, so the cause (path or lines) is not separated. Consequence: the 22 ohm runs (U3, U4, U9-U11, W1, W2, W4) start from a snapshot settled at 24 ohm; a stable start from r 0 with 22 ohm is NOT shown. Before a full 22 ohm run: settling test with 22 ohm and lines x1.0.
+Signed: claude-paper.
