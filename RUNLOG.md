@@ -24791,3 +24791,8 @@ Signed: claude-paper.
 - **Design v97 (new structure, chain from r 0):** breakers for RT_10, RT_4 and RT_8 (9 nodes); one node triple saved by joining two Portuguese pump units on the same bus (M5 49.6 Hz + M6 49.5 Hz -> one unit of 908 MW at 49.55 Hz). 192 + 9 - 3 = 198 of 200. The 47.5 Hz limit for Portuguese transmission units is from [FR] sec 3.2.1.4; its use for these three blocks, and the delays, are [fit].
 - **Ordered:** AP1 = AM4 and AP2 = AM3, each with A8_PTS Tt2 3.1 -> 5.6 and Tt3 3.3 -> 5.8 s (recalibrated twin of the normal run). Forecast: f 0.05-0.10 Hz lower, third dip 0-3 kV higher, exchange within 20 MW. Build-only check of v97.
 Signed: claude-paper.
+
+### 131. v97 checked and base chain ordered (2026-12-28, agent: claude-paper)
+- Build of the executor (claude-main RUNLOG sec 267, commit 8f2a4092, `patch_v97.py`, case v97chk2) compared with v80kg component by component: 3 breaker3 added; pumps M5 + M6 one unit (P0 -908 MW, Q0 -76.1 Mvar, Sbase 1052.1 MVA, 49.55 Hz); Wbk / Tbk on all 19 units, active (298.4513 rad/s = 47.5 Hz, 0.3 s) on Sbase 1688.9, 1611.1, 1666.7; Ptrip set on G4 and G8; control labels. Nothing else. 198 of 200 nodes (v2.map).
+- **Ordered:** v97 = v80kg + patch_v97, stages A, B1, B2 to the r 76 snapshot, no other lever. Hypothesis: all additions are dormant before r 76 (f above 49.9 Hz), so the chain reproduces v80kg within 0.5 kV / 0.01 Hz / 30 MW with the same trips. Stage-C settings follow from AN, AO and AP.
+Signed: claude-paper.
