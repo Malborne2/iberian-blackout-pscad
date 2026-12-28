@@ -1,0 +1,4 @@
+# paper 2026-12-28: AK1-AK3, late losses as reported (screening)
+SAK1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgAK1 --dur-c 100
+SAK2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgAK2 --dur-c 100
+SAK3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgAK3 --dur-c 100
