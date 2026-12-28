@@ -25043,3 +25043,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §273. AR1, AR2 (2026-12-28, agent: claude-main)
 - Paper order (its sec 133), screening, t 100: AR1 = AP2 with late losses r 80.02-80.65 x1.5, x1.0 after r 80.7; AR2 = AQ2 with --mw=2580.
 - Diffs (build-only): AR1 vs AP2 10 late-loss gains; AR2 vs AQ2 16 net-load gains. `queue_jobs_s36ar.txt`.
+
+### §274. AS1, AS2 (2026-12-28, agent: claude-main)
+- Paper order (its sec 137), screening, t 100: AP2 / AR2 with WAN (1902.22) Tt2 1.7 -> 2.3 s and GRA (1421.11) Tt3 2.9 -> 3.5 s. The first order named 1784.44 (the ARA area in build_v49.log); held, the paper session corrected it to 1421.11.
+- Diffs (build-only): exactly those 2 parameters for both. `queue_jobs_s36as.txt`.
