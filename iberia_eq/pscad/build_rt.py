@@ -48,6 +48,7 @@ ap.add_argument("--verify-ref", default="", help="sec 142: reference case for th
 ap.add_argument("--verify-allow", default="")
 ap.add_argument("--machine-check", default="", help="S36 sec 83: CTLREC;CTLBUILD; after the cold stage, machine_check.py (new units |P| < 5 MW, |Q| < 25 Mvar, other units within 0.5 %% of the control, t 6-12 s); a failure stops the chain. Required for chains that add machines")
 ap.add_argument("--levels-from", default="", help="S36 sec 78: copy every RES_Plant Vt1-Vt3 (matched by Sbase) from this case before the stage-B check, so a lever that shifts the cold-stage swing (P7 inertia) keeps the control's relay levels")
+ap.add_argument("--final-patch", default="", help="paper 2026-12-28: a script run with --pscx as the last change of the case before stage A (v93_final.py); a failure stops the build")
 ap.add_argument("--set", action="append", default=[], help="S36 sec 73: Defn|match|K=V,K=V applied to the case before stage A (and again before stage B); e.g. P7 inertia")
 ap.add_argument("--verify", default="", help="sec 142: verify_case.py --expect list; checked on the written case before every stage run, mismatch stops the build")
 ap.add_argument("--efmx", type=float, help="S34 sec 141: SyncUnit exciter ceiling EFMX_1 (patch_efmx.py, built 6.03)")
@@ -200,6 +201,7 @@ if A.generate_only or not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):  
     o = step([os.path.join(HERE, "set_live.py"), "--pscx", PX, "--cmp", "12.0=95.960"], "HVDC block at 12 + 83.96")
     if "on 1" not in o: log("HVDC compare not set: stopped"); sys.exit(1)
     for s_ in A.set: d_, m_, kv_ = s_.split("|"); sup(d_, m_, kv_.split(","), f"--set {s_}")   # sec 73
+    if A.final_patch: step([os.path.join(HERE, A.final_patch), "--pscx", PX], f"final patch {A.final_patch}")
     verify("stage A")
     if A.generate_only: log(f"{N}: case written to {PX}, --generate-only: no run"); sys.exit(0)
     run(f"{N}a", ["--dur", "12.05", "--snap", "12.0"])
