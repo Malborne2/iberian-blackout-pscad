@@ -1,0 +1,2 @@
+# paper 2026-12-28: v97 stage S, the sets of S80; queue only after the checks of the stage before
+S97 | 0 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v79_check.py --run v97b --ref v80b1

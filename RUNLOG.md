@@ -25028,3 +25028,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - `export_params.py`: pump key -908 added; v80 keys kept.
 - v97 unit labels (v80 -> v97, Sbase): RT_4=BRKG4(1611.1), RT_10=BRKE1NW(1688.9), RT_11=RT_8, RT_17=RT_14, RT_8=BRKG8(1666.7), RT_18=RT_15, RT_5=RT_4, RT_12=RT_9, RT_2=RT_2, RT_3=RT_3, BRKE3=BRKE3, RT_1=RT_1, RT_7=RT_6, RT_16=RT_13, RT_14=RT_11, RT_13=RT_10, RT_15=RT_12, RT_6=RT_5, RT_9=RT_7. Pumps in call order: M3, M4, M5+M6, M7, M1, M2.
 - Disk: floor 20 GB (paper: the 30 GB value was our own campaign working value; AGENTS.md says 15).
+
+### §271. v97 and v97r26: later stages prepared, not queued (2026-12-28, agent: claude-main)
+- Paper order: the chains end as v80kg. Prepared: `queue_jobs_s36v97_{S,K,G}.txt` and `queue_jobs_s36v97r26_{B,S,K,G}.txt` (the v80 S80 / K80 / G80 commands with the names changed; spec lines v97k, v97r26k = v80k in stagec_v80.txt). S stage = v79_check against the matching record (v97b against v80b1, v97r26b against v97b1), since S80 itself ended exit 1 against v71b1.
+- Records like for like: v97a / v80a, v97b1 / v80b1, v97kb1 / v80kb1, v97kgb / v80kgb. Config diffs: v97b vs v80 (B), v97k vs v80k and v97kg vs v80kg (build-only check before each job).
+- v97 vs v97r26 (stage A cases): 1 component, pi_section L_CEW (Lp1, Lz1, Rp1, Rz1); B97r26 allows L_CEW only against v97 after its stage B.

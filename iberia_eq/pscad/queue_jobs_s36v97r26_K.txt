@@ -1,0 +1,2 @@
+# paper 2026-12-28: v97r26 stage K, the sets of K80; queue only after the checks of the stage before
+K97r26 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97r26 --from b1 --pre-from v97r26 --cpus {cpu} --spec iberia_eq/pscad/stagec_v80.txt --only v97r26k
