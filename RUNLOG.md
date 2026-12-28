@@ -24652,3 +24652,7 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 - v94 (paper RUNLOG sec 56, commit b79273df): `queue_jobs_s36v94.txt` = v93 with corridor sections x 1.26, L_CEW 1.375, shunt trims (--tsoq), hydro Pmec 0.308, `v94_final.py` (catsplit_lf_v94.json). `v93_check.py v94` is its stage B gate. Chain v94 in best_chain.json (v93 + lx.<line>=1.26, cew 1.375).
 - Checks: bench_twin BENCH PASS for v93 (J 7.02) and v94 (J 6.96), best 7.62. Built v94 case: line X L0 35.48, L8 17.26, L13 14.35, L19 36.67, L19T 49.22, L_CSV 99.62, L_ARAC 164.38, L_CCS 10.89, L_CEW 22.00 ohm; L28, L29, L31x, L32, L_CAR, L_CEE unchanged; verify_case diff against v93 within pi_section R/L, varrlc C, one Pmec, Ph0/V0. 24 units moved, 2 kept.
 - v94 A started 04:47, simulating 04:49. Stage C of v93 and v94 is held; the snap_gate / ref_check declarations for patch_netload (paper said yes) are still to be made before stage C.
+
+### §202. Snapshot tool test runs snpT1c / snpT0c not started (2026-12-28, agent: claude-main)
+- Paper order: stage C of v79hkgD, r 76-82.5, from `claude-paper/snap/v76kgb_to_v79h.snp` and from `v76kgb.snp`; start only if the gate has a declared-difference route.
+- `snap_gate.py` has none. Checked on SyncUnit v76kg -> v79hkgD (keys that differ: H on 16 units, Kiq 7, Ttrip 1): 14 refusals, all `SyncUnit|P0=...,Pmec=0.000000.H=6.30: FROZEN` (P0 600: H=6.36). Kiq and Ttrip pass. Nothing started; gate unchanged.
