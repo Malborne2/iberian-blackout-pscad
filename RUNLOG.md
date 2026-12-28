@@ -24476,3 +24476,18 @@ Signed: claude-paper.
 - Found by the executor. Z2 = W5 with Morocco at 49.5 Hz, and W5 has late losses x2.0 (sec 90). Sec 105 says x1.5: wrong. The sweep is therefore x2.0 (AC1), x1.25 (AD1), x1.0 (AD2), x0.75 (AD3). The runs are as ordered.
 - The forecasts of sec 105 stay as logged; no x1.5 point is in the sweep.
 Signed: claude-paper.
+
+### 107. v93 with the Z3 setting is not a candidate; core knee 1.17 is too low, about 1.21 fits (2026-12-28, agent: claude-paper)
+| Run | Knee | Exchange MW | Dips 2 / 3 kV | V fall kV (bias) | f Hz | Tie |
+|---|---|---|---|---|---|---|
+| best full run | 1.25 | 1,275 | 436.2 / 447.6 | 16.2 (+13.1) | 0.14 | - |
+| v93 (v95kgZ3c) | 1.25 | 863 | 421.6 / 438.2 | 13.5 (+11.5) | 0.26 | 81.41 |
+| v93 (v95kgZ3K17c) | 1.17 | 875 | 421.8 / 437.4 | 10.5 (-9.6) | 0.14 | 81.41 |
+| Z3 (v80kgZ3K17c) | 1.17 | 613 | 429.7 / 441.3 | 9.6 (-8.7) | 0.13 | 81.44 |
+| Z2 (v80kgZ2K17c) | 1.17 | 517 | 428.5 / 438.3 | 11.0 (-10.6) | 0.28 | 81.40 |
+- **v93:** the same cascade setting gives a worse swing (863 against 605 MW) and a dip 8 kV deeper than on v80. Carmona is about 3 kV low before the cascade; the import peak comes early. The first forecast (550-700 MW, dip 428-432 kV) failed. CAC stage 2 tripped at r 79.30, WAN stage 2 at 83.06: the risk of sec 99 did not show. WAN / SCE stage 3 tripped at 80.55 / 80.47 (targets 80.20 / 80.10).
+- **Knee:** no effect on the exchange or the dips; the peak drops by some 20 kV, twice too much. New `knee_interp.py` (linear between the two PSCAD runs): best 1.21 on Z2 (7.2 kV) and 1.20-1.21 on v93 (8.6-8.8 kV). 1.21 is a [fit]; 1.17 is the library value. The offline estimate of sec 98 (7.0 kV at 1.17) did not hold.
+- **Still open:** no knee gives the steep last part; after r 83 the model falls too slowly.
+- `v95kgZ3p`: `relay_precal.py v95kgZ3c --area --vmf 0.04`: WAN stage 3 2.05 -> 1.67 s, SCE stage 3 2.05 -> 1.70, BAD stage 2 1.26 -> 1.31, CAC stage 2 1.46 -> 1.55. Not used: BAD stage 3 0.02 s, CAC stage 3 0.22 s, PTS stage 2 0.42 s (unrealistically short).
+- **Ordered:** AE1 (AC1, late x1.5, knee 1.21), AE2 (AC1, late x1.0, knee 1.21), v95kgZ3p (knee 1.25, compared with v95kgZ3c). Forecast: AE1 / AE2 V fall 7-9 kV, exchange as AD1 / AD2 within 40 MW, dip 2 about 433 kV; Z3p 850-950 MW, dip 2 420-424 kV.
+Signed: claude-paper.
