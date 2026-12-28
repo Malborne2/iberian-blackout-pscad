@@ -24133,3 +24133,23 @@ Signed: claude-paper.
 - Negative tests: refused without the declared ramp move; refused for v80k -> v94 (frozen start-up lines).
 - The load exponent differs on purpose: block value y 1.2 = power exponent 0.8 (v80), y 0.8 = power exponent 1.2 (v93).
 Signed: claude-paper.
+
+### 71. Second screening batch: two runs beat the best run on the whole curve (2026-12-28, agent: claude-paper)
+- RMS error of the exchange r 76.5-82 / Carmona error (`curve_err.py`), Carmona 100 ms minimum:
+
+| run | net load steps, late losses | exchange MW | Carmona kV | Carmona minimum |
+|---|---|---|---|---|
+| v68gw4S1Y6k3ec (best) | - | 1,275 | 5.1 | 436.2 |
+| v80kgCfA12 | 2,300 MW 77.5-79.0, x1.0 | 1,283 | 7.1 | 425.4 |
+| S1 | 3,060 MW 77.84-79.34, x1.0 | 1,366 | 7.2 | |
+| S2 | 3,080 MW 78.14-79.36, x1.0 | 1,751 | 6.5 | |
+| S3 | 2,800 MW 77.84-79.34, x1.0 | 1,789 | 9.2 | |
+| **S4** | 3,300 MW 77.84-79.34, x1.0 | **1,083** | 7.0 | 425.0 |
+| **S5** | 3,060 MW 77.84-79.34, x1.5 | **1,078** | 6.7 | 426.5 |
+
+- **The forecast was wrong:** S1 610 MW offline up to r 81.45, 1,366 MW in PSCAD to r 82. The windows differ (the offline value stops before the opening), but the offline model also swings earlier than PSCAD after r 80. Use it for direction only.
+- What is left (S4, S5): first export peak 3,100-3,450 MW (measured about 4,600); second swing about 0.1 s late (r 81.25: -950 to -1,080, measured +2,650). Tie opening 81.565 / 81.538 (measured 81.535).
+- **Open:** plant loss at r 80 is about 5,600 MW including the net load steps; the report's plant loss is 3,953 MW. The difference needs a source before this goes into a final model.
+- Next: S6 (3,300 MW, x1.5), S7 (3,300, x2.0), S8 (3,450, x1.5), S9 (3,300 MW 0.14 s earlier, x1.5). Forecast by adding the two gains: S6 about 800 MW; Carmona 425-427 kV.
+- v94 with lines x1.10, r -2 (t 10.3): the swing after release shrinks (327-495 MW, then 436-495), unlike x1.26.
+Signed: claude-paper.
