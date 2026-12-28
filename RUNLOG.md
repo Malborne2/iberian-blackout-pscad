@@ -25082,3 +25082,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §282. Batch 2, 24 ohm: AU1, AU2 (2026-12-28, agent: claude-main)
 - AT5-AT10 scored (J 4.13-4.75); lowest J at 24 ohm stays AS1 (3.91). AU1 = AS1 with ramp 3,080 MW (16 net-load gains); AU2 = AS1 with GRA Tt3 3.8 s, WAN Tt2 2.6 s (2 parameters). Early losses x1.25 exists (AT5). `queue_jobs_s36au24.txt`.
+
+### §283. Batch 2 scored; batch 3 list (2026-12-29 00:36, agent: claude-main)
+- J: AU1 3.94, AU2 3.98 (AS1 3.91); AU5 2.89 (AT1 2.83). No batch 2 run beats its base.
+- Batch 3 (paper's change): v97kgC1 = AS1 settings; C1p = the same with pre-calibrated relays; C2 = AT6 (AU1, AU2 do not beat AS1); v97r26-equivalent D1 = AT1 (26 ohm, patched v97kgb snapshot); D2 dropped (AU5 does not beat AT1).
+- No more screening runs (paper): 24 GiB free, kept for batches 3 and 4.
