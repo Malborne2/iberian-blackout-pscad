@@ -24369,3 +24369,15 @@ Base Z2 (531 MW, dip 428.5). Values: exchange error (base + change) / second dip
 - **Reading:** correction to sec 85. The deep voltage in the north-east is real, but correcting the ties or splitting the French side does not lift Carmona at the same swing: 2 kV at most. At the measured swing the dip depends mainly on how the load answers the voltage. A new chain for a detailed Catalonia is not justified by this.
 - **Ordered:** AA1 (Z2, L_CCS x0.5), AA2 (Z2, exponent 1.5), AA3 (both). Forecast error / dip: 510 / 430, 560 / 433, 580 / 435. L_CCS x0.5 has no physical support (the reduction gives 8.6 ohm): diagnostic only. Exponent 1.5 is the winter value of [FR] Table 4-23 (summer 1.2): upper bound.
 Signed: claude-paper.
+
+### 94. Third dip at Carmona, r 81.25, missed by my measure; the owner saw it (2026-12-28, agent: claude-paper)
+- `dip_measure.py` ends at r 81.2. New `third_dip.py` (r 80.95-81.7). Measured minimum there 454.0 kV @81.32.
+| run | lowest kV | short at that moment | mean shortfall r 80.95-81.4 |
+|---|---|---|---|
+| v68gw4S1Y6k3ec (best full run) | 447.6 @81.39 | 7.2 | 1.9 |
+| W1 / X1 / Y1 | 439.9 / 439.6 / 438.3 | 15.7 / 15.0 / 16.4 | 8.6 / 8.9 / 9.6 |
+| W3 (24 ohm) / W4 (exponent 1.5) | 441.9 / 441.9 | 12.9 / 13.3 | 6.7 / 7.5 |
+| Z1 / Z2 / Z3 (24 ohm) | 440.2 / 439.2 / 442.9 | 13.9 / 15.5 / 11.6 | 9.1 / 9.0 / 6.8 |
+- Mechanism as for the second dip: second slip against France. Z2: FR 309 -> 117 kV and CAT 365 -> 248 kV between r 80.95 and 81.25, flow -4,915 -> +2,148 MW; recovers when the tie opens (81.39).
+- The runs that match the France swing make this dip about 5-9 kV deeper than the best full run: a cost of the larger swing that sec 86-91 did not report. From now on all three windows are reported.
+Signed: claude-paper.
