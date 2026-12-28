@@ -24869,3 +24869,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §236. v93sp stops in EMTDC reading the patched snapshot (2026-12-28, agent: claude-main)
 - Requeued from claude-paper/snap/v93sp (unchanged snapshot, sha256 a5ec0809...; "snapshot time 67.0 s: run 67.0 -> 88.05 s"). Twice: "ERROR: Abnormal termination of EMTDC by READSTORS / Error while reading data from line:" (output shows `!STOF: 8654`, data file v80kb1_to_v93.snp), status 2000. Job moved to queue.d/stopped. Gate not bypassed, run tool unchanged. G95 (v93 split B2) running since 11:15.
+
+### §237. v93sp restarted with the corrected snapshot (2026-12-28, agent: claude-main)
+- Paper: its writer used 24 instead of 25 characters per value (claude-paper RUNLOG sec 88). Took snap_setpoint.py and check_snapformat.py from agent/claude-paper/part2-campaign; snap_gate now runs check_snapformat for snap_setpoint files. FORMAT OK (22257 values, 0 differ; 90 changed lines, 0 bad); a shortened line gives FORMAT BAD; test_patched_gate TEST PASS on the new file; gate: patched snapshot OK, sha256 73f23e9c512641d0, 83 frozen values, SCREENING ONLY. Old sha a5ec0809 void. snap_transplant output not to be used in PSCAD.
+- SP93c / v93spb simulating since 11:35, past t 67.19.

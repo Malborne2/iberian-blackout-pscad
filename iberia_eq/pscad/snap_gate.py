@@ -158,6 +158,8 @@ def patched(report, snapshot, work):
             o_ = os.path.join(tmp, "again.snp")
             c_ = subprocess.run([sys.executable, os.path.join(here, "snap_setpoint.py"), "--snp", I["snp"], "--donor-old", I["donor_old"], "--donor-new", I["donor_new"],
                                  "--case-old", I["case_old"], "--case-new", I["case_new"], "--frac", str(R.get("frac", 1.0)), "--out", o_], capture_output=True, text=True)
+            f_ = subprocess.run([sys.executable, os.path.join(here, "check_snapformat.py"), I["snp"], os.path.abspath(snapshot)], capture_output=True, text=True, cwd=here)   # paper 2026-12-28 (sec 88): EMTDC reads fixed columns
+            if f_.returncode or "FORMAT OK" not in f_.stdout: no(f"check_snapformat: {((f_.stdout + f_.stderr).strip().splitlines() or ['no output'])[-1][:200]}")
             if c_.returncode or not os.path.exists(o_): no(f"snap_setpoint repeat: {((c_.stdout + c_.stderr).strip().splitlines() or ['no output'])[-1][:200]}")
             if hashlib.sha256(open(o_, "rb").read()).hexdigest() != sha: no("snap_setpoint repeat gives another file than the one to run")
         named = set(R.get("covers", ())) & SETPOINT_KEYS         # the report may name fewer keys than the rule allows, never more

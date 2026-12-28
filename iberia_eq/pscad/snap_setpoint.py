@@ -13,7 +13,15 @@ def sec(L, n):
         o += [(k, m) for m in range(len(L[k].split()))]
     return o
 val = lambda L, p: fl(L[p[0]].split()[p[1]])
-def put(L, p, v): z = L[p[0]].split(); z[p[1]] = f"{v:.16E}"; L[p[0]] = "".join(q.rjust(24) for q in z)
+def g24(v):
+    """gfortran G24.16E3, the format EMTDC writes; READSTORS reads fixed columns: 8 fields of 24 characters, one blank between"""
+    if v == 0: return ("-" if np.signbit(v) else "").rjust(2) + "0.000000000000000" + " " * 5
+    m, e = f"{abs(v):.15E}".split("E"); e = int(e) + 1; d = m.replace(".", ""); s = "-" if v < 0 else ""
+    if 0 <= e <= 16: return (s + (d[:e] or "0") + "." + d[e:]).rjust(19) + " " * 5
+    return f"{s}0.{d}E{e:+04d}".rjust(24)
+def put(L, p, v):
+    i, m = p; x = L[i]; b = 25 * m; assert x[b:b + 24].strip() == x.split()[m], f"line {i + 1}: not on the 25-column grid"
+    L[i] = x[:b] + g24(v) + x[b + 24:]
 def slots(case):
     """[(label, STOF offset, name)] of every sample-and-hold output, in call order"""
     f = {k: re.sub(r"&\s*\n\s*&", "", open(os.path.join(case, k + ".f"), encoding="latin1").read()) for k in ("Main", "SyncUnit", "PumpUnit", "RES_Plant", "DS")}; n, h = {}, {}
