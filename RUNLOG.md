@@ -24465,3 +24465,9 @@ Signed: claude-paper.
 - Frequency after r 81.5: the runs with more late loss fall faster (f error 0.48 Hz in Z2, 0.17 in AB2 with late x1.0, which costs 200 MW in exchange error).
 - Dips 2 and 3: relay times and net load moved dip 2 by 0-3 kV offline (S35, second-dip study); exponent 1.5 +5 / +1 kV in PSCAD. About 6 and 12 kV stay open in the best combination (AA3).
 Signed: claude-paper.
+
+### 105. AD1-AD3 ordered: size of the late losses on the AC1 setting (2026-12-28, agent: claude-paper)
+- Base AC1 = Z2 (22 ohm, 3,660 MW, Morocco 49.5 Hz) + load P exponent 1.5 + core knee 1.17; late losses x1.5. Only the late factor changes: AD1 x1.25, AD2 x1.0, AD3 x0.75. To t = 100 s, screening only (patched snapshot).
+- Question: which late factor gives the best whole-curve match of France exchange, frequency and Carmona fall together.
+- Forecast, exchange MW / frequency error Hz: AC1 550 / 0.45; AD1 560 / 0.35; AD2 580-680 / 0.2; AD3 650-780 / 0.15-0.25. Basis: Y1 against Y2 (+26 MW for x1.0) and Z3 against AB2 (+129 MW, 0.17 Hz): the two disagree, so the exchange cost is uncertain. Dip 2 stays at about 433 kV, dip 3 at 440-443 kV.
+Signed: claude-paper.
