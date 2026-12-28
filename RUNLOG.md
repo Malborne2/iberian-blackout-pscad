@@ -24860,3 +24860,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §233. X1-X2 (2026-12-28, agent: claude-main)
 - Paper order (cable fix removes the first dip in W1-W4). X1 = W1, X2 = W3, each with Morocco at 49.5 Hz only. `stagec_w.txt`, `queue_jobs_s36x.txt`, screening only.
+
+### §234. Y1-Y3 (2026-12-28, agent: claude-main)
+- Paper order (with the cable fix the swing is slightly early, loss too high). Y1 / Y2 = W5 with late losses x1.5 / x1.0; Y3 = W7 with x1.0. `stagec_w.txt`, `queue_jobs_s36y.txt`, screening only. v93 stage C: ask the paper for the settings when the r 76 snapshot is ready.
