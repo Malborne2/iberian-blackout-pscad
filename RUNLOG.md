@@ -24575,3 +24575,20 @@ Signed: claude-paper.
 - Standard figures AF6 and best run (report_overlay --tw 1 --xlim 50 86 --zoom 70): AF6 has the better exchange curve and voltage level after r 81.5; its frequency falls too early after r 81.4 (about 0.7 Hz low at r 82.5), where the best run is within about 0.2 Hz. Both dips are too deep and the last fall is too shallow. RES loss in AF6 is about 1,700 MW above Fig 3-7a at r 79.
 - AF6 is a screening run (patched snapshot), not a best-run candidate.
 Signed: claude-paper.
+
+### 115. What sets the two dips: offline screen; AI1 and AI2 ordered (2026-12-28, agent: claude-paper)
+- `swing_free.py v80kgAE1c --to 81.6`, base ff=0,nl=-200,ma=49.5,fro=81.45,nuc=1,knee=1.21,ap=1.5; one change each. Change of the minimum at WAN (2nd / 3rd dip, kV) and of the exchange curve (rms MW, r 77-81.4):
+
+| Change | 2nd / 3rd dip | Exchange |
+|---|---|---|
+| load P exponent 1.5 -> 2 | +3 / +1 | 171 |
+| L_CEW 26 ohm | +6 / +4 | 2,193 |
+| CAT-FR 20 ohm | 0 / +2 | 725 |
+| load Q exponent 6 -> 4 | -7 / +10 | 1,042 |
+| Iberian corridors x0.9 | -4 / -6 | 781 |
+| no load shedding | -6 / -11 | 1,789 |
+| no slow reactive control; no core saturation | 0 / 0-1 | 83; 7 |
+
+- Only the load P exponent raises both dips with a small effect on the exchange. L_CEW raises both but needs a new timing of the swing. Slow reactive control and core saturation do not matter.
+- **Ordered (screening, stage C):** AI1 = AH1 with load P exponent 2.0; AI2 = AF8 (24 ohm) with exponent 2.0 and G2 Wuf 47.6 Hz. Exponent 2.0 (constant impedance) is a [fit] at the upper physical limit. Forecast: AI1 dips +2 / +1 kV against AH1; AI2 dips +2 / +1 kV against AF8; exchange change below 100 MW.
+Signed: claude-paper.
