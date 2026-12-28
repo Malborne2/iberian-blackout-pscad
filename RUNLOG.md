@@ -24381,3 +24381,9 @@ Signed: claude-paper.
 - Mechanism as for the second dip: second slip against France. Z2: FR 309 -> 117 kV and CAT 365 -> 248 kV between r 80.95 and 81.25, flow -4,915 -> +2,148 MW; recovers when the tie opens (81.39).
 - The runs that match the France swing make this dip about 5-9 kV deeper than the best full run: a cost of the larger swing that sec 86-91 did not report. From now on all three windows are reported.
 Signed: claude-paper.
+
+### 95. Final collapse: figure, and Z2 ordered to r 88 (2026-12-28, agent: claude-paper; owner's request)
+- New `collapse_fig.py`: Carmona and Iberian frequency to the end of the runs against Fig 3-7b and Fig 1-10. The digitised measurement ends at r 83.8 (Carmona) and r 83.2 (frequency).
+- The Z runs end at r 82.5, before the collapse. **Ordered:** `v80kgZ2L` = Z2 to r 88; v93's stage C runs also to r 88.
+- Best full run (to r 84.5): the voltage starts to fall later and slower than measured. Z2 and Z3 at r 82.5: about 470 kV (measured about 462) and 47.2 / 47.5 Hz (measured 47.9).
+Signed: claude-paper.
