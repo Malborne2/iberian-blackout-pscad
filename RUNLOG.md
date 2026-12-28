@@ -24275,3 +24275,9 @@ All five still contain the cable fault of sec 81.
 - Blind check of the corrected offline model: exchange difference to PSCAD 124 MW (U7) and 247 MW (U9), WAN rms 5.0 / 5.1 kV.
 - **Ordered, all with the cable fix.** Forecast, exchange error to r 81.45 / first dip / second dip: W5 (U9 path, 3,660 MW, r 77.94-79.44, WAN / SCE 1.95 s) 553 / 443 / 430; W6 (U9 + fix) 594 / 440 / 430; W7 (24 ohm, 3,180 MW, r 77.94-79.44) 609 / 441 / 432.
 Signed: claude-paper.
+
+### 85. Second dip (r 80.45): pole slip with France, too deep in the north-east (2026-12-28, agent: claude-paper)
+- U9 at r 80.3-80.4: FR hub 98 kV, CAT 218, N 296, ARA 343, Madrid 395, Carmona 430 kV. Report: Santa Llogaia at least 348 kV in r 79.8-81.1 (Fig 3-14, digitised), La Cereal 420, Carmona 441. The voltage gap grows towards France: about 130 kV at the border, 25 at Madrid, 11 at Carmona (CAT and Santa Llogaia, Madrid and La Cereal are near but not the same buses).
+- So the second dip at Carmona is the southern end of a slip whose electrical centre lies too close to Catalonia. Local reactive power in the south is not the cause: no plant or unit there drops out at that moment.
+- Offline from U9 + cable fix (second dip 430): machine transient strength x1.2 433; core saturation off 430; droop x0.5 430; Iberian corridors x0.9 428 and error 1,454 MW; inertia x1.2 429; load frequency dependence 1.5 %/Hz 430; load shedding off 425. None closes the gap. (A test of the western tie used 0.8 ohm by mistake and is void.)
+Signed: claude-paper.
