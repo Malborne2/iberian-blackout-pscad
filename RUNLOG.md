@@ -24879,3 +24879,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §239. v93 split B2: the guard stopped the second half, apparently wrongly (2026-12-28, agent: claude-main)
 - v95kgm (t 67-78): T_R1_Granada trips at r 57.22 (best 57.27). v95kgb (from r 66): "12:13:26 v95kgb: DEVIATES from the best run: Granada at r 66.00 (best 57.27, tol 0.5) -> stopping PID 40720 tree", G95 exit 1. r 66.00 is the first sample of the second half, where the Granada flag is already latched; the guard reads the first sample above 0.5 as the trip time. Not restarted, guard unchanged; asked the paper. v95kgm.snp (r 66) is complete.
+
+### §240. Run guard: a latched Granada flag in a split run is judged from the earlier record (2026-12-28, agent: claude-main)
+- Paper order (checked the raw records; "the owner has asked before that false alarms of this kind are fixed"). run_guard.py: only for T_R1_Granada already set at the first sample of a run with --from, take the trip time from the record in the --from snapshot's folder; same 57.27 +- 0.5 s; no record or no trip there: judged as before. Nothing else changed.
+- --test (tag=work=from.snp): v95kgb with v95kgm ok (Granada r 57.22); earlier record with Granada at r 55.20: stops; second flag set (T_R9_Cadiz): stops; no earlier record and no --from: stops; v93spb judged as before. Records under claude-main\snpin\guardtest.
+- Both copies md5 78dade24; guard restarted 12:16:30 (PID 33208 stopped). G95r: v95kgb again from v95kgm.snp, unchanged; simulating since 12:17, guard "ok to r 66.4 (Granada r 57.22)".

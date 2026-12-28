@@ -17,7 +17,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--every", type=float, default=60.0); ap.add_argument("--tol", type=float, default=0.5)
 ap.add_argument("--dry", action="store_true"); ap.add_argument("--exempt", default=""); ap.add_argument("--once", action="store_true")
-ap.add_argument("--test", help="self-test (sec 133): judge finished work folders tag=work[,tag=work] at --test-r, print, stop nothing")
+ap.add_argument("--test", help="self-test (sec 133): judge finished work folders tag=work[=from.snp][,tag=work] at --test-r, print, stop nothing")
 ap.add_argument("--test-r", type=float, default=76.0, help="judge only trips up to this r (simulates a live stage at that time)")
 ap.add_argument("--gra", type=float, default=57.27, help="reference Granada trip, report time (best run v38gk3ec = report 57.27; S34 sec 153, was c4t 57.12)")
 ap.add_argument("--r2", type=float, default=76.943, help="stage C approach-B step 2 (*k3ec): R2_Badajoz4a must trip by this r (report 76.443 + 0.5; S34 sec 153: v41t / v43 tripped r 80.6)"); A = ap.parse_args()
@@ -55,7 +55,7 @@ def first_trips(work):
     """{flag: first time t [s] it is > 0.5} from the files written so far."""
     ch = trip_channels(work); by = {}
     for nm, (f, c) in ch.items(): by.setdefault(f, []).append((nm, c))
-    res, tmax = {}, 0.0
+    res, tmax, latched = {}, 0.0, set()
     for f, lst in by.items():
         try: a = np.genfromtxt(f, skip_header=1, usecols=[0] + [c for _, c in lst], invalid_raise=False)
         except Exception: continue
@@ -63,14 +63,27 @@ def first_trips(work):
         tmax = max(tmax, float(a[-1, 0]))
         for j, (nm, c) in enumerate(lst):
             hit = np.flatnonzero(a[:, j + 1] > 0.5); res[nm] = float(a[hit[0], 0]) if len(hit) else None
-    return res, tmax
-def judge(tag, work):
-    tr, tmax = first_trips(work); r_now = tmax - 12.0; why = []
+            if len(hit) and hit[0] == 0: latched.add(nm)                       # already set at the first sample
+    return res, tmax, latched
+def earlier_trip(snp, nm, t_first):
+    """time t of flag nm in the record folder of the earlier stage (the folder of the --from snapshot), or None if that record does not show the trip."""
+    try: tr, _, latched = first_trips(os.path.dirname(os.path.abspath(snp)))
+    except Exception: return None
+    t = tr.get(nm)
+    return t if t is not None and nm not in latched and t <= t_first else None
+def from_snp(cl):
+    m = re.search(r'--from\s+"?([^"\s]+)', cl)
+    return m.group(1) if m else None
+def judge(tag, work, snp=None):
+    tr, tmax, latched = first_trips(work); r_now = tmax - 12.0; why = []
     if tag.endswith("k3ec"):                                     # sec 153: stage C, relays at their own levels: the cascade must start on time
         t2 = tr.get("T_R2_Badajoz4a")
         if (t2 is None and r_now > A.r2) or (t2 is not None and t2 - 12.0 > A.r2): why.append(f"R2_Badajoz4a " + (f"at r {t2 - 12:.2f}" if t2 else f"not tripped by r {r_now:.2f}") + f" (report 76.443, limit {A.r2})")
         return why, r_now, None
     g = tr.get("T_R1_Granada")
+    if snp and "T_R1_Granada" in latched:                        # paper / owner 2026-12-28 (sec 240): split runs; a latched flag is not a new trip
+        e = earlier_trip(snp, "T_R1_Granada", g)
+        if e is not None: g = e                                  # judged by the same rule and tolerance; no record: judged as before (stop)
     if g is not None and abs(g - 12.0 - A.gra) > A.tol: why.append(f"Granada at r {g - 12:.2f} (best {A.gra}, tol {A.tol})")
     if g is None and r_now > A.gra + A.tol: why.append(f"Granada not tripped by r {r_now:.2f} (best {A.gra})")
     for nm, t in sorted(tr.items()):
@@ -79,12 +92,12 @@ def judge(tag, work):
     return why, r_now, g
 if A.test:
     for tw in A.test.split(","):
-        tag, work = tw.split("=")
-        try: tr, tmax = first_trips(work)
+        tag, work, *snp = tw.split("="); snp = snp[0] if snp else None
+        try: tr, tmax, latched = first_trips(work)
         except Exception as e: print(tag, "not readable", type(e).__name__, e); continue
         tr = {k: (v if v is not None and v - 12 <= A.test_r else None) for k, v in tr.items()}
-        first_trips_saved = first_trips; first_trips = lambda w, _t=tr, _m=min(tmax, A.test_r + 12): (_t, _m)
-        why, r_now, g = judge(tag, work); first_trips = first_trips_saved
+        first_trips_saved = first_trips; first_trips = lambda w, _t=tr, _m=min(tmax, A.test_r + 12), _l=latched, _w=work, _f=first_trips: (_t, _m, _l) if w == _w else _f(w)
+        why, r_now, g = judge(tag, work, snp); first_trips = first_trips_saved
         print(f"{tag}: r {r_now:.1f} " + ("DEVIATES: " + "; ".join(why) if why else "ok") + (f" (Granada r {g - 12:.2f})" if g else ""))
     sys.exit(0)
 log(f"run_guard start: tol {A.tol} s, every {A.every:g} s, dry {A.dry}, exempt {sorted(EX)}, mitigation (log only) {sorted(mit_tags())}")
@@ -93,7 +106,7 @@ while True:
     for pid, ppid, tag, cl in runs:
         if tag in mit_tags():
             w = re.search(r"--work\s+(\S+)", cl)
-            try: why, r_now, g = judge(tag, w.group(1)) if w else (None, None, None)
+            try: why, r_now, g = judge(tag, w.group(1), from_snp(cl)) if w else (None, None, None)
             except Exception as e: why, r_now = f"not judged ({e})", None
             why = "; ".join(why) if isinstance(why, (list, tuple)) else why
             if why and (tag, why) not in MLOG: MLOG.add((tag, why)); log(f"{tag}: MITIGATION what-if run, not stopped: {why}")
@@ -101,7 +114,7 @@ while True:
         if tag in EX or tag.endswith("gpb") or (tag, pid) in STOPPED or not (tag.endswith("b1") or tag.endswith("k3ec") or (tag.endswith("b") and not tag.endswith("ab"))): continue
         w = re.search(r"--work\s+(\S+)", cl)
         if not w: continue
-        try: why, r_now, g = judge(tag, w.group(1))
+        try: why, r_now, g = judge(tag, w.group(1), from_snp(cl))
         except Exception as e: log(f"{tag}: not readable yet ({type(e).__name__})"); continue
         if not why:
             log(f"{tag}: ok to r {r_now:.1f}" + (f" (Granada r {g - 12:.2f})" if g else "")); continue
