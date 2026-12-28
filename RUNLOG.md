@@ -24908,3 +24908,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - v95kgZ3 and v95kgZ3K17 (core knee 1.17) to t 100, full gate, simulating since 13:27. Differences from Z3 kept by design (sec 243: VMF, Trel 0.04, orders 0.9). v93spb finished but did not pass (paper): not used for stage C.
 - v80kgZ3K20 left out (failed at launch twice; paper order). v80kgZ2K17 failed once at launch, requeued as SZ2K17b. jobs_s36k moved to queue.d/stopped.
 - v95kgZ3p waits for the v95kgZ3 record and the paper's confirmed values (RIP offset for VMF).
+
+### §246. AC1 (2026-12-28, agent: claude-main)
+- Paper order: v80kgAC1 = AA2 (Z2, load exponent 1.5) with core knee 1.17, to t 100, screening only. `stagec_w.txt`, `queue_jobs_s36ac.txt`.

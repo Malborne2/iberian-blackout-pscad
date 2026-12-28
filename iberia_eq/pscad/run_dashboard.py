@@ -159,6 +159,7 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v80kgZ2K17", "FR", "Final voltage fall: Z2, core knee 1.17"),
     (r"v95kgZ3K17", "FR", "v93 best-run test: Z3, core knee 1.17"),
     (r"v95kgZ3", "FR", "v93 best-run test: Z3 settings"),
+    (r"v80kgAC1", "FR", "Dips and final fall: Z2, load exponent 1.5, core knee 1.17"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),

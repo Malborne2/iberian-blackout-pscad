@@ -1,0 +1,2 @@
+# paper 2026-12-28: AA2 with core knee 1.17
+SAC1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgAC1 --dur-c 100
