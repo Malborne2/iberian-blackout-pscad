@@ -21,6 +21,7 @@ ap.add_argument("--set", nargs="*", default=[])       # extra project settings k
 ap.add_argument("--affinity")                          # logical CPUs for the solver, e.g. "0" or "8,10" (0-7 = fast Zen 5 cores)
 ap.add_argument("--priority")                          # solver priority class: High / AboveNormal / Normal
 ap.add_argument("--gui-affinity")                      # logical CPUs for this run's PSCAD window, e.g. "8-23" (compact cores)
+ap.add_argument("--screening")                 # reason: mark the run "screening only" (paper 2026-12-28)
 ap.add_argument("--patched-report")            # owner 2026-12-28: the start snapshot is patched; gate it and mark the run "screening only"
 ap.add_argument("--health-until", type=float)        # stop if the machines' frequency spread exceeds --hspread before this model time
                                                      # S31 sec 28: default ON (= --dur); --no-health restores the old opt-in behaviour
@@ -173,6 +174,9 @@ try:
     # With the clock kept on a restart, time_duration is the length ADDED (sld_snapchk ran on past 32 s, S30 sec 14):
     # --dur stays the END time; the snapshot time is read from the run.log next to the .snp ('SnapTime').
     tsnap = 0.0
+    if a.screening:
+        L("SCREENING ONLY:", a.screening)
+        for d_ in (OUTD, a.work): open(os.path.join(d_, "SCREENING_ONLY"), "w").write(a.screening + "\n")
     if a.frm:
         import snap_gate                                     # patched snapshots (owner 2026-12-28): a report next to the file counts as declared
         rep_ = a.patched_report or (a.frm + ".report.json" if os.path.exists(a.frm + ".report.json") else None)
@@ -182,7 +186,7 @@ try:
                 except SystemExit as x_: L("RUN FAILED:", x_.code); raise SystemExit(5)
             L("SCREENING ONLY: started from a patched snapshot" + (f" (report {rep_})" if rep_ else " (continues a screening run)"))
             for d_ in (OUTD, a.work): open(os.path.join(d_, snap_gate.MARK), "w").write(f"patched snapshot: {a.frm}\n")
-        elif snap_gate.screening(OUTD): os.remove(os.path.join(OUTD, snap_gate.MARK))
+        elif not a.screening and snap_gate.screening(OUTD): os.remove(os.path.join(OUTD, snap_gate.MARK))
         rl = os.path.join(os.path.dirname(a.frm), "run.log")
         txt_ = open(rl).read() if os.path.exists(rl) else ""
         ms = re.search(r"SnapAbs ([\d.]+)", txt_) or re.search(r"'SnapTime': '?([\d.]+)", txt_)   # S31 sec 69: absolute time first

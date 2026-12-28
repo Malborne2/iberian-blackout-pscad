@@ -23,6 +23,7 @@ import argparse, os, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--from", dest="frm", choices=("b1", "b2", "c", "c1", "c2", "q", "cr"), required=True)
 ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True); ap.add_argument("--set", action="append", default=[])
+ap.add_argument("--snp", help="paper 2026-12-28: a patched start snapshot (needs --patched-report)"); ap.add_argument("--patched-report"); ap.add_argument("--screening")
 ap.add_argument("--through", action="store_true"); ap.add_argument("--snapbase", help="sec 112: variant whose c1 snapshot --from c2 uses")
 ap.add_argument("--allow-extra", default="", help="sec 142: extra verify_case --allow entries (components a PATCH set changes)")
 ap.add_argument("--dur-c", default="96.5", help="end time t [s] of a stage-C run (default 96.5 = r 84.5; Part II campaign: 112 = r 100)")
@@ -48,6 +49,8 @@ SNAP = {"b1": (f"{A.base}a", "67.05", "67.0", f"{A.name}b1"), "b2": (f"{A.base}b
         "cr": (f"{A.snapbase or A.base}c", A.dur_c, None, f"{A.name}cr"),     # S36 sec 62: continue at r 100 from the stage-C snapshot (t 112)                    # S36 sec 47: quiet 6 s from r 0 (lever check of a measure build)
         "c1": (f"{A.base}b", "92.05", "92.0", f"{A.name}c1"), "c2": (f"{A.snapbase or A.base}c1", "94.5", None, f"{A.name}c2")}
 src = os.path.join(RUNS, SNAP[A.frm][0], f"{SNAP[A.frm][0]}.snp")
+if bool(A.snp) != bool(A.patched_report): sys.exit("--snp and --patched-report go together")
+if A.snp: src = A.snp
 if not os.path.exists(src): sys.exit(f"no snapshot {src}")
 _BPX = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base, "v2.pscx")   # S34 sec 170: a work folder copied before its base was
 if os.path.exists(PX) and os.path.exists(_BPX) and os.path.getmtime(_BPX) > os.path.getmtime(PX):   # rebuilt is stale (v45k kept stage A's Kiq)
@@ -96,7 +99,7 @@ order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through and 
 prev = src
 for st in stages:
     _, dur, snap, tag = SNAP[st]
-    run(tag, ["--from", prev, "--dur", dur] + (["--snap", snap] if snap else []))
+    run(tag, ["--from", prev, "--dur", dur] + (["--snap", snap] if snap else []) + (["--patched-report", A.patched_report] if A.snp and prev == src else []) + (["--screening", A.screening] if A.screening else []))
     prev = os.path.join(RUNS, tag, f"{tag}.snp")
 log(f"{A.name}: {' '.join(stages)} done")
 open(os.path.join(WORK, ".variant_done"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))   # S36 sec 53

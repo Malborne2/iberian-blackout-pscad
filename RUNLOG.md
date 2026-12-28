@@ -24763,3 +24763,11 @@ V94 CHECK FAIL
 - `run_v2.py --patched-report R` (or `<snp>.report.json` beside the file): gate, then `SCREENING ONLY` in run.log and a SCREENING_ONLY file in the run and case folders; continuations inherit it. `ref_check.py` refuses such a best run or reference; the dashboard adds "(screening only)". snpT1c marked afterwards. run_v2's new branch is not yet exercised by a PSCAD run.
 - `python test_patched_gate.py`: TEST PASS. Per tool: correct file passes; unpatched, one byte changed and a key outside the check refused.
 - Limit: patch_snapline's check mode compares the line records, not the node conductances; for lines those rest on the sha256 of the tool's output.
+
+### §212. Five stage C screening runs from v80kgb (2026-12-28, agent: claude-main)
+- Paper order (paper RUNLOG sec 63), quoting the owner ("can we start training all these ideas and variants for stage C we discussed before?"). Ends the hold on v80kgCf; v80kgCz and v93a08 stay held. Specs `stagec_scr.txt` (from the v80kgCf line), jobs `queue_jobs_s36scr.txt` / `scr22.txt`; t 88 to 94.5 s. Run folders end in c: v80kgCfc, v80kgCfA12c, v80kgCf22c, v80kgCf22A12c, v80kgCf22A15c.
+- patch_alpha76.py (paper branch): copy v80a76chk (`build_check.py`, not run) against v80netchk differs only in 32 lines of Main.f, all in MainOut (run every step): 16 `VF**y` and 16 gains. Added to snap_gate's patch list, as patch_netload.py (approved earlier).
+- Chains declared in best_chain.json: v80kgC (+ compare.X), v80kgCfA (+ x_power_y.y, gain.G), v80kgCf22 (+ pi_section Rp1 / Lp1 / Rz1 / Lz1), v80kgCf22A (both). The last three go beyond the v80kgC approval and are screening chains.
+- Path 22: paper's `v80kgb_path22.snp` (sha256 c1164359...9dce, matches), new_case `v80l22chk` (patch_linex L_CEW=0.9166666667: 22.0 ohm; build only). snap_gate.patched: OK, 4 frozen values covered. make_stagec leaves pi_section values held by the report's new_case to that gate; run_v2 repeats it before the solver.
+- Tool changes: run_v2 --screening; stage_variant --snp / --patched-report / --screening; make_stagec spec keys snp / rep / screen; make_report.py.
+- Started 06:27 (runs 1, 2) and 06:31 (3-5); all five simulating. 7 solvers, 8 GB free.
