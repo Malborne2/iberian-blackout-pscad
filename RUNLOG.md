@@ -24185,3 +24185,9 @@ Signed: claude-paper.
 - **Offline, base S7, only these two stages 0.85 s earlier** (`D3=ws`): 2,970 MW 618 MW error (S7 as run 784 in the model), 3,300 MW 1,146, 2,800 MW 723; WAN minimum 442 -> 445 kV. First Badajoz / Caceres step later (+0.3 s): worse (1,065).
 - **Ordered:** U1 (2,970 MW) and U2 (3,060 MW), Tt3 2.9 -> 2.05 s on the two plants, rest as S7. Forecast: trips at 80.09 / 80.17, error below S7's 731 MW, Carmona minimum 2-3 kV higher.
 Signed: claude-paper.
+
+### 75. T1-T4: a later Morocco opening is ruled out (2026-12-28, agent: claude-paper)
+- Exchange error / Carmona 100 ms minimum: T1 1,369 MW / 415.7 kV; T2 1,161 / 416.7; T3 1,062 / 420.2; T4 1,369 / 418.0 (S7 731 / 427.2). Morocco opened at 80.41-80.53. The forecast of sec 72 (best below 1,000 MW) failed; S10 and T1-T4 agree.
+- In the T runs, WAN and SCE never trip (deeper dip), and all runs reach the import peak at r 79.4-79.5 and leave it slowly; measured: held to 79.9, then about twice as fast.
+- Offline, base S7, WAN and SCE 0.85 s earlier: path 24 ohm 621 MW (2,970 MW), 22 ohm 562 MW (3,465 MW), 20 ohm 759 MW (3,795 MW). Search over all parameters running; PSCAD decides after U1 / U2.
+Signed: claude-paper.
