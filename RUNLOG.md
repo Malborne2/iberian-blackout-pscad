@@ -24684,3 +24684,17 @@ Signed: claude-paper.
 - **Choice:** keep the relays (they follow the frequency), remove the clock step.
 - **Ordered (screening, stage C):** AM1 = AK1 and AM2 = AL1, each with the 1,073 MW step at 0. Forecast: f rms 0.10-0.15 Hz lower than the base run, exchange within 20 MW, dips within 1 kV, V fall 1-3 kV higher in level.
 Signed: claude-paper.
+
+### 125. AK1-AK3 scored (all late losses as reported); AM3-AM5 ordered (2026-12-28, agent: claude-paper)
+
+| Run | Exchange MW | Zero crossings r | Dips 2 / 3 kV | V fall kV | f Hz (base run) |
+|---|---|---|---|---|---|
+| AK1 (22 ohm) | 875 | 80.26 / 80.80 / 81.25 | 438.0 / 442.4 | 5.9 | 0.36 (AI1 0.54) |
+| AK2 (24 ohm) | 781 | 80.22 / 80.77 / 81.23 | 437.9 / 444.5 | 5.7 | 0.33 (AI2 0.54) |
+| AK3 (26 ohm) | 807 | 80.17 / 80.72 / 81.17 | 439.1 / 442.6 | 6.7 | 0.57 (AJ1 0.91) |
+| Report | | 80.30 / 80.73 / 81.21 | 440.8 / 454.0 | | |
+
+- Forecast AK1 740 / 0.40, AK2 780 / 0.40: AK2 held, AK1 exchange 135 MW worse. AK3 improves on AJ1 in exchange (1,039) because the later swings come later.
+- The early-loss factor is not needed for the voltage: AK2 has the lowest V fall error so far (5.7 kV) with all losses as reported. It costs 97 MW of exchange error against AI2.
+- **Ordered (screening, stage C), each with the Portuguese clock step off (ptdg=99999, sec 124):** AM3 = AK2; AM4 = AI1 (early losses x2.0); AM5 = AL3 (24 ohm, ramp 2,950 MW). Forecast: f 0.10-0.15 Hz lower than the base run, exchange within 20 MW, dips within 1 kV.
+Signed: claude-paper.
