@@ -24992,3 +24992,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order (its sec 126), screening, t 100, all with ptdg=99999. AN1 = AL1 with --mw=2680; AN2 = AN1 with A8_PTS Tt2 5.6 s; AN3 = AK3 with Tt2 5.6 s.
 - Tt2 is set in the spec's `t2z` list (PT_S:5.6): a first try with `res=` was overridden by the later `t2z` entry and the diff showed no Tt2 change (held, not run). Note also that `build_check.py` leaves an existing check folder unchanged, so the rebuild went to new folders (v80an2chkB, v80an3chkB).
 - Diffs: AN1 vs AL1: compare X 93.000 -> 100011.000 and 16 net-load gains; AN2 vs AL1: the same plus RES_Plant Tt2 3.1 -> 5.6; AN3 vs AK3: the compare and Tt2. Compiled Tt2 argument 5.6 in Main.f (a constant in the call, so it acts after the snapshot). Chain entries = the bases' (all three keys declared). `queue_jobs_s36an.txt`.
+
+### §265. AO1, AO2 (2026-12-28, agent: claude-main)
+- Paper order (its sec 128), screening, t 100, 24 ohm, ptdg=99999. AO1 = AI2 with ptdg. AO2 = AM3 with late losses r 80.02-80.65 x1.5 (`unlate=1.5@80`, second patch `--from 80.7` at x1.0).
+- Diffs (build-only): AO1 vs AI2 1 component (`compare : X 93.000 -> 100011.000`); AO2 vs AM3 10 late-loss gains. `queue_jobs_s36ao.txt`.
+- Disk: nothing beyond the paper session's orders is queued and nothing deleted until it reports on a clean-up list.

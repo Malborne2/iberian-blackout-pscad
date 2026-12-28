@@ -1,0 +1,3 @@
+# paper 2026-12-28: AO1, AO2 (screening)
+SAO1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgAO1 --dur-c 100
+SAO2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v80kgAO2 --dur-c 100

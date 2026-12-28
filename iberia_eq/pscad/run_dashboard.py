@@ -205,6 +205,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v80kgAN1", "FR", "26 ohm, ramp 2,680 MW, Portuguese loss once"),
     (r"v80kgAN2", "FR", "AN1, later southern Portugal relay"),
     (r"v80kgAN3", "FR", "AK3, Portuguese loss once, later southern Portugal relay"),
+    (r"v80kgAO1", "FR", "AI2, Portuguese loss counted once"),
+    (r"v80kgAO2", "FR", "AM3, early losses x1.5"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),
