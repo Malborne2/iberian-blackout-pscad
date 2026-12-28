@@ -25071,3 +25071,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - B97 (chain2) stopped at the case diff: 20 RES_Plant Vt1-3 differ from v80 by -0.0012 to +0.0008 pu (thresholds set from each chain's stage A voltages). Nothing else outside the list.
 - Paper order: declare Vt1-3 for B97, CK97, CG97 (as B79), every difference <= 0.0015 pu. `chain_check.py --vt 0.0015` enforces the bound (S97 now carries --diff-ref v80 too); checked before the restart: all 20 within it.
 - `queue_jobs_s36v97chain3.txt`; chain2 file moved out of queue.d (its jobs dropped, not deleted).
+
+### §280. v97 stage B started; twin benchmark; AT6 retry (2026-12-28 22:00, agent: claude-main)
+- B97 (chain3) first stopped by ref_check: no twin benchmark for v97. Ran `bench_twin.py v97` (twin keys as v80): BENCH PASS (J 7.02 against 7.62). Retry 3 passed verify and ref_check; stage B launched 21:59. The twin does not model the v97 breakers (dormant before r 76 by design).
+- AT6 first start: solver refused (run ended at once, 8 solvers running); queue retry.
