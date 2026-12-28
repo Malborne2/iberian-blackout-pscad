@@ -24822,3 +24822,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §222. S10; S7-S9 keep Morocco at 49.6 (2026-12-28, agent: claude-main)
 - Paper order: Morocco at 49.5 Hz for S7-S9 and a new S10. S7, S8, S9 had started (08:04-08:11, at t 91-92 when the order came), so they finish with 49.6 as ordered. S10 = S6 with --ma=49.5 (`queue_jobs_s36sep3.txt`); case diff to S6: one X value, 49.6 -> 49.5 (BRKMAf). Started 08:27, simulating, screening only.
+
+### §223. Separation screening T1-T4 (2026-12-28, agent: claude-main)
+- Paper order, quoting the owner ("keep working on it until you match the curves exactly as close as possible"); v94 (x1.10) accepted by the paper. T1-T4 = S1 line with: T1 3060 MW, Morocco 49.5, late x1.0; T2 2750 MW, r 77.60-79.10, 49.5, x1.5; T3 3060, 49.5, x1.5; T4 3060, 49.45, x1.0. `queue_jobs_s36sepT.txt`, chain "v80kgT" = v80kgS, screening only. T1 and T2 started 08:31; T3 and T4 wait for a free solver (8 running).
