@@ -24656,3 +24656,8 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
 ### §202. Snapshot tool test runs snpT1c / snpT0c not started (2026-12-28, agent: claude-main)
 - Paper order: stage C of v79hkgD, r 76-82.5, from `claude-paper/snap/v76kgb_to_v79h.snp` and from `v76kgb.snp`; start only if the gate has a declared-difference route.
 - `snap_gate.py` has none. Checked on SyncUnit v76kg -> v79hkgD (keys that differ: H on 16 units, Kiq 7, Ttrip 1): 14 refusals, all `SyncUnit|P0=...,Pmec=0.000000.H=6.30: FROZEN` (P0 600: H=6.36). Kiq and Ttrip pass. Nothing started; gate unchanged.
+
+### §203. v94 stage A failed the pre-release balance check (2026-12-28, agent: claude-main)
+- A94 04:47-05:12, exit 1: `pre-release balance, gross start-up offset: Main(0)\SyncUnit(11) DVR +0.0897` (stop limit 0.05). B94-G94 skipped. Not requeued (same input gives the same result).
+- v94a mean t 4.3-4.86 s, SyncUnit(11) (CAT, P0 535 MW, Sbase 594.4): QOUT -0.4964, DVR +0.0927, VIT 1.0146, POUT 1.2638. All other units DVR 0.0.
+- Reading [inf]: under-excitation limiter active from the start (Uelq -0.45, Kuel 2: 2 x 0.0464 = 0.093). Sent to the paper session; nothing changed.
