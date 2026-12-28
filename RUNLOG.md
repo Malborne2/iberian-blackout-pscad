@@ -24416,3 +24416,9 @@ Signed: claude-paper.
 - `relay_precal.py --vmf 0.04`: stages 2 and 3 get the lagged voltage without the ripple offset (checked: step response 0.632 after one time constant).
 - **Forecast risk for v95kgZ3** (Z3 voltages of v80kgZ3c, relays as in v93): CAC stage 2 at r 78.30 (unfiltered 79.25, target 79.40) and WAN stage 2 (880 MW) at r 80.01 (should not trip before 81.2). The filter removes the ripple that kept resetting these timers. If this shows, the delays must change: CAC stage 2 1.46 -> about 2.55 s; WAN stage 2 longer than 1.70 s. The final values come from the record of v95kgZ3.
 Signed: claude-paper.
+
+### 100. Gate entry for v93's stage C; patched snapshot v93spb did not pass (2026-12-28, agent: claude-paper)
+- ref_check refused v95kgZ3: 17 `compare.X` not declared for chain v95. Checked in the built case (v95z3chk): identical to v80kgZ3; 16 step times of the net load ramp (r 77.94-79.44) and Morocco 49.4 -> 49.5 Hz. Load exponent, core knee 1.25 and cable fix match. Entry `v95kgZ3` = v95 + compare.X approved; v95 unchanged; the gate stays on.
+- **v93spb** (v80kb1 snapshot at r 55 patched to v93) against v95kgb over r 72-75.95: **not passed**, 12 values over the limit. Export 1,619 against 1,358 MW (-261, limit 50), still swinging by 316 MW (reference 11); frequency +5.8 mHz; N +10.0 kV, FR +3.1, PT_S -3.1; Carmona -0.8 (ok).
+  So a patch of machine set-points at r 55 has not settled by r 76. It is not used for stage C. The full v93 snapshot v95kgb replaces it. Snapshots patched only in values that act after r 76 are not affected by this result.
+Signed: claude-paper.
