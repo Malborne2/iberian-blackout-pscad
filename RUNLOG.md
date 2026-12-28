@@ -24399,3 +24399,14 @@ Signed: claude-paper.
 - Relay input `VDF` of the renewable plants (d-axis voltage behind the PLL) against the true rms of the bus, best run, r 82 / 83 / 83.5 / 84: SCE 491 / 490 / 478 / 460 against 491 / 490 / 479 / 460 kV; GRA 477 / 478 / 467 / 450 against 478 / 478 / 468 / 451. The 50 Hz correlation gives 481 / 472 / 445 / 403 at SCE. So the relays in PSCAD see the right voltage; no simulation, trip time, flow or frequency is wrong.
 - Wrong: voltages after about r 81 that scripts took from `pmu.py`, among them `post81.py` and `curve_score.py`, which helped to choose the best runs. Their judgement of the final fall and of the overshoot after r 81 must be repeated.
 Signed: claude-paper.
+
+### 98. Final voltage fall: whole-curve score; the core knee 1.25 was fitted on a faulty voltage (2026-12-28, agent: claude-paper)
+- Owner: recalibrate the final fall and score the entire curve. New `fall_err.py`: RMS of Carmona (rms of the phases) against Fig 3-7b over r 80.5-83.7, of the frequency against Fig 1-10 over r 80.5-83.15.
+  Best run v68gw4S1Y6k3ec 16.2 kV / 0.14 Hz (bias +13 kV at r 81.6-82.5; shifted by 0.74 s the fall fits to 5.6 kV), v67Y6k3ec 14.0 / 0.14, v68limC1B_1c 11.1 / 0.41. To r 82.5 only: Z2 9.8 / 0.30, Z3 9.9 / 0.19.
+- **Cause (main):** S35 sec 3 changed the knee of the transformer cores from 1.17 (PSCAD library value, SOURCES sec 20) to 1.25 [fit] because "1.25 puts the plateau and end on Fig 3-7b". That was read with pmu.py, which reads low below 50 Hz (sec 96).
+- Offline (`core_screen.py`, quasi-static, frequency path of the record, assumed bus reactances 4 own + 3 common ohm; load shares approximate): knee 1.25 / 1.20 / 1.17 / 1.15 gives 16.2 / 8.2 / 7.0 / 9.9 kV on the best run (1.17: 6.7-7.8 kV with 2+2 or 6+5 ohm); v67Y6 14.0 / 7.0 / 7.4; Z3 to r 82.5 9.9 / 5.0 / 7.9; Z2 9.8 / 6.2 / 9.2.
+  Not covered: a lower voltage unloads the grid, so the frequency falls more slowly. S35 sec 3 saw the late frequency error grow from 0.161 to 0.257 Hz with 1.17; Z2 / Z3 now fall too fast, so this may help them.
+- Dormant before r 76: highest bus voltage of v95kgb r 66-76 1.101 pu (BAD_TS), below 1.17.
+- Nuclear units: relays act in the best run at about r 82.8, 83.7, 83.9 (report 82.70, 83.52, 83.59). They cut the turbine power only; the generator stays connected. Not explained yet: the steep last part (433 kV at r 83.5 to 351 at 83.8).
+- Ordered (executor): v95kgZ3 and v95kgZ3K17 (knee 1.17) from the finished v93 snapshot v95kgb, then v95kgZ3p, v80kgZ3K17, Z3K20, Z2K17, all to r 88. Prediction: 1.17 lowers Carmona by about 20 kV at r 82-83, no change before about r 80.
+Signed: claude-paper.
