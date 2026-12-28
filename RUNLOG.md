@@ -24787,3 +24787,9 @@ V94 CHECK FAIL
 | v94 | 634.4 | 407.80 | 754 | 536 | 1008 | 0 | FAIL (France, Carmona) |
 
 v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not restarted (paper's forecast, sec 64).
+
+### §215. Screening runs ended; v94 third try with lines x1.10 (2026-12-28, agent: claude-main)
+- Screening runs v80kgCfc, v80kgCfA12c, v80kgCf22c, v80kgCf22A12c, v80kgCf22A15c: all reached t 94.5 (exit 0, about 32-34 min each), no guard stop. Analysis: paper.
+- Paper order (paper RUNLOG sec 66). Old attempts renamed, nothing deleted: case v94 -> v94_try1, v96 -> v94_try2; records v2_runs/v94_try1a, v94_try1a_CAT227, v94_try1b1, v94_try2a, v94_try2b1; build logs likewise. Old jobs files moved to queue.d/stopped/.
+- New v94 = v96 command with only: --linex 1.26 -> 1.10, new --tsoq (SCE has a fixed shunt: -7 Mvar applied), v94_final.py (catsplit_lf_v94b.json, patch_pmec 0.125 / -0.181; 24 units moved). Jobs `queue_jobs_s36v94c.txt`; chain v94 in best_chain.json; bench_twin v94 PASS (J 7.22 vs 7.62). Stage C held.
+- Verify against v96: the A-stage case is not comparable with v94_try2 (which holds the stage B settings); full diff to be read after B94c.
