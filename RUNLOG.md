@@ -23979,3 +23979,10 @@ Signed: claude-paper.
 - **Reading:** inertia and small line changes can be screened from r 76. A large line change (x1.26) cannot: the voltage dip is about 19 kV wrong. Start from r 55 for those, or use a cold chain.
 - **PSCAD test ordered:** stage C r 76-82.5 with build v79hkgD from (a) the patched file and (b) the unpatched v76kgb.snp. Truth: the finished run v79hkgDc. Predicted: (a) follows the truth, (b) shows the lower inertia. Pass: (a) within 5 mHz and 2 kV of the truth up to r 80, and clearly closer than (b).
 Signed: claude-paper.
+
+### 59. v94 failed its start-up check: shunt trim on the wrong bus, corrected (2026-12-28, agent: claude-paper)
+- run_v2 stopped v94 stage A at t 4.86 s: CAT unit (535 MW) DVR +0.0897, limit 0.05. It absorbed 295 Mvar, so its under-excitation limiter was active.
+- **Cause (my error in sec 56 / the order):** `lf_trim.py` gave CAT +16 and CAT-S +212 Mvar. CAT-S has no fixed shunt, and I added both at CSH_CAT (227).
+- **Check on the record (mean t 4.3-4.86 s, units matched by channel order, not by instance number):** v94 against v93: CAT -295 / -94 Mvar, nuclear units -16 / -209 Mvar. All other units within 35 Mvar. Powers follow the design except inside Catalonia (CAT 751 MW against 535; v93 706; the three units together +43 MW).
+- **Correction:** `--tsoq CAT=16`, all else unchanged. The nuclear units (3,367 MVA) carry the 212 Mvar, as they already did in the failed run. Predicted before the release: CAT about -84 Mvar, DVR 0, nuclear about -16 Mvar.
+Signed: claude-paper.
