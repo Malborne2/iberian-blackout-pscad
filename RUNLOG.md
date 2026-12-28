@@ -24711,3 +24711,8 @@ No oscillation after the blocked trip (Q ripple 0). `varb` (CFX = Cf already in 
   area plants at Trel 0.04: 10
 V93 CHECK FAIL
 ```
+
+### §208. v95 and v96 started; v94 later stages held (2026-12-28, agent: claude-main)
+- Paper order (paper RUNLOG sec 60, 9a4cb5f9): v95 = v93, v96 = corrected v94, each with new start angles (catsplit_lf_v95 / v96) and `patch_pmec.py` on the two CYL units (v95 0.096 / -0.139, v96 0.183 / -0.265) instead of the hydro --set. Files: patch_pmec.py, both json, v95_final.py, v96_final.py, chains v95 / v96, queue_jobs_s36v95 / v96.txt, stagec_v95 / v96.txt.
+- Checks: bench_twin PASS (v95 J 7.02, v96 J 6.96; best 7.62). Built: 24 units moved, patch_pmec 2 units, verify_case PASS; v96 CSH_CAT 41.0578 uF. Diff v96 vs v94 (stage A): PASS; v95 vs v93 folder (stage B state): only stage B settings, Ph0 and Pmec.
+- A95 06:02, A96 06:02, both simulating. v94: v94k line commented out in stagec_v94.txt, so it stops after S94. v93 stays stopped.
