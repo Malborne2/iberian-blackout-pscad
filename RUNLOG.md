@@ -24902,3 +24902,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - ref_check on build-only v95z3chk: "REFUSED: v95kgZ3 differs from the best chain beyond the declared levers of v95" (17 x compare.X; v80kgZ3 declares compare.X, v95 does not). v95kgZ3 and K17 not started; asked the paper.
 - Core dormancy: highest V/400 at r 70-76 = 1.101 (v95kgb) and 1.108 (v80kgb), f taken as 50 Hz (FTEST is 0 in the record; load-meter channels VF_ are not recorded, bus channels used). Below 1.17.
 - Queued screening: v80kgZ3K17, Z3K20, Z2K17 (`queue_jobs_s36k.txt`). Paper: do not use pmu.py voltages after r 80.5 (use fall_err.py).
+
+### §245. v93 stage C started (2026-12-28, agent: claude-main)
+- Paper: add best_chain entry v95kgZ3 = v95's list + compare.X (checked: 16 net-load step times + Morocco 49.4 -> 49.5 Hz, equal to v80kgZ3). Added with the paper's note; v95 unchanged; ref_check on v95z3chk then PASS.
+- v95kgZ3 and v95kgZ3K17 (core knee 1.17) to t 100, full gate, simulating since 13:27. Differences from Z3 kept by design (sec 243: VMF, Trel 0.04, orders 0.9). v93spb finished but did not pass (paper): not used for stage C.
+- v80kgZ3K20 left out (failed at launch twice; paper order). v80kgZ2K17 failed once at launch, requeued as SZ2K17b. jobs_s36k moved to queue.d/stopped.
+- v95kgZ3p waits for the v95kgZ3 record and the paper's confirmed values (RIP offset for VMF).
