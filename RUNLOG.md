@@ -24841,3 +24841,7 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §228. v94 (x1.10) B1 stopped by the run guard (2026-12-28, agent: claude-main)
 - K94d / v94kb1: `10:06:39 v94kb1: DEVIATES from the best run: Granada at r 22.55 (best 57.27, tol 0.5) -> stopping`. Machine frequency spread reached 191 mHz at t 34.3. G94d skipped. Not restarted.
+
+### §229. Morocco cable fix checked; gate refuses the unlisted patch (2026-12-28, agent: claude-main)
+- Paper order: patch_macable_w.py (W of v2:divcab BRKMAi -> BRKMA) and runs W1-W4. Build-only copy `v80maccbl` of v80kgU3: one component differs; Main.f differs only in line 5857 (MainDyn). snap_gate.check: "PATCH|patch_macable_w.py|: unknown patch script, not checked". Not bypassed; approval to list it asked of the paper.
+- v94kb1 machine frequency spread was growing before the guard stop: 24-60 mHz at t 20, 53-119 at t 29, 126-191 at t 34.
