@@ -24338,3 +24338,15 @@ Signed: claude-paper.
 - All three still open Morocco at r 79.59-79.66. **Ordered with 49.5 Hz:** Z1 (Y1), Z2 (W5), Z3 (24 ohm, W7, late x1.5). Offline from X1 / X2: Z2 558 MW, Z1 643, Z3 about 690; dip 428 / 428 / 429 kV.
 - Remaining flow error is mainly r 79.5-80.5: the import leaves its peak at r 79.4 (measured 79.9) and the export peak is about 1,000 MW low.
 Signed: claude-paper.
+
+### 91. Z1-Z3 with Morocco at 49.5 Hz; Z3 chosen for v93's stage C (2026-12-28, agent: claude-paper)
+| run | settings (cable fix, 49.5 Hz) | exchange MW (forecast) | after best shift | dip (forecast) | mean shortfall kV | Morocco | tie opens | loss @82 |
+|---|---|---|---|---|---|---|---|---|
+| Z1 | 22 ohm, 3,660 MW, late x1.5 | 564 (643) | 552 (+0.01 s) | 428.5 (428) | 3.2 | 80.272 | 81.433 | 9,574 |
+| **Z2** | 22 ohm, 3,660 MW, late x2.0 | **531** (558) | 520 (-0.01) | 428.5 (428) | 3.2 | 80.256 | 81.393 | 10,084 |
+| **Z3** | 24 ohm, 3,180 MW, late x1.5 | 605 (~690) | 605 (0.00) | 429.6 (429) | 2.9 | 80.304 | 81.432 | 9,383 |
+- Z2 is the best run with Morocco at a realistic time (report 80.229 / 80.473); Y1 (525 MW) has it 0.6 s early. Z3 is the best 24 ohm run with it.
+- Import peak, offline from X1: ramp start r 78.0-78.2, length 1.8-2.4 s, or WAN / SCE shifted +-0.1-0.2 s: error 582-1,136 MW, none below 558; dip 426-431 kV. A later or longer ramp only delays the swing. Ruled out.
+- **Ordered:** v93 stage C from its own r 76 snapshot with the Z3 setting, normal (v95kgZ3) and pre-calibrated (v95kgZ3p). Forecast: error 550-700 MW, one dip at 428-432 kV, Morocco r 80.2-80.4, tie opening r 81.40-81.46.
+- run_guard stopped v95kgb at r 66 by a false alarm (Granada flag already set in the snapshot; real trip r 57.22 in v95kgm). Corrected by claude-main within limits agreed with me: trip time taken from the earlier record, same tolerance.
+Signed: claude-paper.
