@@ -24450,3 +24450,9 @@ Signed: claude-paper.
 - After r 82.3 every area aggregate trips within about 2 s, in all three runs; WAN stage 2 (880 MW) at r 82.3-83.0.
 - The voltage falls 0.3 s (Z2L, AB1) and 0.9 s (AB2) too late; after that shift 6.3-7.4 kV remain.
 Signed: claude-paper.
+
+### 103. Standard figure: r 50-86 format; loss step at the final fall (2026-12-28, agent: claude-paper)
+- Owner: the standard figure is `report_overlay.py <run> --tw 1 --xlim 50 86 --zoom 70 --prefix ...`, voltage against Fig 3-7b as already digitised. No new curves from the report. Made for v80kgZ2Lc, v80kgAB1c and the best run.
+- The older figures of this format (for example v58mY1k3ec) show the fall matching Fig 3-7b. They used pmu.py, which reads low below 50 Hz (sec 96); that match after about r 81 is not real.
+- Lead for the steep last part, from data we already had (targets_fig3-7b.csv, accumulated loss): 10,349 MW at r 83.4, 10,820 at 83.5, 16,703 at 83.6, 17,832 at 83.7. So about 7,000 MW is lost within 0.2 s, at the moment the voltage falls steeply. The loss panel of the standard figure ends at r 79.8 (Fig 3-7a) and does not show it. Next: compare with the model's loss at r 83-84.
+Signed: claude-paper.
