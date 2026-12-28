@@ -24517,3 +24517,8 @@ Signed: claude-paper.
 - **Frequency:** too high by 0.15-0.3 Hz at r 81.0-81.25, then too low. More deficit is needed before about r 80.9 and less after 81.3. Load shedding is not the cause: M_ES steps at 80.58 / 80.82 / 81.05 / 81.50 in AE1, report 80.57 / - / 81.00 / 81.38.
 - **Ordered**, all AC1 with knee 1.21; only the late-loss steps change: AF1 steps up to r 80.9 x2.0, later steps 0; AF2 steps up to r 80.6 x2.0, later 0; AF3 steps up to r 80.9 x1.5, later 0. Forecast exchange MW / f Hz: AF1 590 / 0.30, AF2 640 / 0.25, AF3 650 / 0.22; V fall 6-8 kV; dip 2 about 433 kV.
 Signed: claude-paper.
+
+### 110. AF4 and AF5 ordered (2026-12-28, agent: claude-paper)
+- AF4: AF1 with x2.5 up to r 80.9, later steps 0. AF5: AB1 (24 ohm, 3,180 MW, exponent 1.5) with knee 1.21 and AF1's late losses: the 24 ohm path is the one of the Z3 setting used on v93.
+- Forecast exchange MW / f Hz: AF4 580 / 0.38; AF5 670 / 0.27. Dip 2 about 433 kV in both.
+Signed: claude-paper.
