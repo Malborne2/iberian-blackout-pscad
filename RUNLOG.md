@@ -24626,3 +24626,10 @@ Signed: claude-paper.
 - Offline at 26 ohm the exchange error changes from 1,069 to 803 MW between nl -800 and -1,100 (sec 116), so the ramp decides the swing timing. AJ1 uses 2,830 MW from the offline model.
 - **Ordered (screening, stage C, snapshot p26):** AJ2 = AJ1 with ramp 2,960 MW; AJ3 = AJ1 with ramp 2,700 MW. Forecast: AJ2 swings earlier, AJ3 later than AJ1 by about 0.04 s at the first zero crossing; dips within 1 kV of AJ1. The three runs give the best ramp by interpolation.
 Signed: claude-paper.
+
+### 119. AH1 and AH2 scored; delayed area trips rejected offline (2026-12-28, agent: claude-paper)
+- AH1 (losses up to r 80.6 x2.0, later x1.0, G2 47.6 Hz): exchange 542 MW, dips 433.6 / 440.6 kV, V fall 6.5 kV, f 0.34 Hz; nuclear trips r 82.34, 83.36, 83.38. Forecast 545 / 0.33.
+- AH2 (x1.5): 581 MW, 433.8 / 441.7 kV, 7.1 kV, 0.27 Hz; trips r 82.39, 83.44, 83.48. Forecast 575 / 0.25.
+- Both forecasts held. Against AF6 / AF7 (same early losses, r 80.65-80.74 also raised, G2 47.884 Hz): exchange 542 / 551 and 581 / 573 MW, f 0.34 / 0.47 and 0.27 / 0.37 Hz.
+- Offline (`swing_free.py v80kgAE1c --to 84.2`, ff=0,ap=1.5,nl=-200,ma=49.5,fro=81.45,nuc=1,knee=1.21,wf.RT_2=47.6): the late area trips (WAN, GRA, CYL, VAL, A7b, ARA) 0.45 s later give V 461 instead of 455 kV and f 47.01 instead of 46.45 Hz at r 83.6. The fall becomes less steep: not run in PSCAD.
+Signed: claude-paper.
