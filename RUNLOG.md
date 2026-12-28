@@ -24866,3 +24866,7 @@ Signed: claude-paper.
 - Records of AP2: after r 81.4 the area losses are A5_GRA 293 MW (r 81.64), A1_WAN 877 MW (r 82.25), then about 5,000 MW at r 82.97-83.18.
 - **Ordered (screening, stage C):** later A5_GRA stage 3 (Sbase 1784.44, Tt3 1.5 -> 2.1 s) and A1_WAN stage 2 (Sbase 1902.22, Tt2 1.7 -> 2.3 s), both [fit]: AS1 = AP2 + these, AS2 = AR2 + these. Longer delays cannot trip earlier. Forecast: f at r 82.5 +0.05 to +0.15 Hz, f error 0.10-0.15 (AS1); exchange and dips unchanged; V falls 0-0.2 s later. If f is right but the slope is not, the slope is left to v97 alone.
 Signed: claude-paper.
+
+### 138. Correction to §137: relay of A5_GRA (2026-12-28, agent: claude-paper)
+- §137 gave Sbase 1784.44 and Tt3 1.5 s for A5_GRA; that is A9_ARA. The executor held the runs and asked. Right: GRA, Sbase 1421.11, stage 3, Tt3 2.9 -> 3.5 s (same +0.6 s). Check: 25 % of GRA is about 298 MW, record 293 MW at r 81.64; 25 % of ARA about 375 MW, record 379 MW at r 82.98. A1_WAN unchanged. Forecast unchanged.
+Signed: claude-paper.
