@@ -24950,3 +24950,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order (its sec 113), screening, t 100. AE1 with late-loss steps to r 80.476 at x2.0 (AH1) or x1.5 (AH2), the six steps from r 80.65 at x1.0 (second `patch_unscale.py --from 80.6`), G2 Wuf 299.080. UN23 stays 0.
 - Chain entries v80kgAH1 / AH2 = AE1's plus `SyncUnit.Wuf` (gain.G was already declared), on the owner's screening exemption as ordered by the paper session.
 - Diffs against AE1 (build-only): AH1 15 gains + Wuf 300.864 -> 299.080; AH2 6 gains + the same Wuf. `queue_jobs_s36ah.txt`.
+
+### §256. AI1, AI2: load exponent 2.0 (2026-12-28, agent: claude-main)
+- Paper order (its sec 115), screening, t 100. AI1 = AH1 and AI2 = AF8 with `patch_alpha76 --alpha 2.0`; AI2 also G2 Wuf 299.080.
+- Diffs (build-only): AI1 vs AH1: 16 `x_power_y : y 0.5000 -> 0.0000` and 16 load `gain : G` (the patch's own G x V76^(new - old), e.g. 118.104352 -> 121.535397). AI2 vs AF8: the same plus `SyncUnit : Wuf 300.864 -> 299.080`. Held until the paper session compared the cases and counted the gains as part of the lever.
+- Chain entries: copies of AH1's / AF8's (AI2 with SyncUnit.Wuf added); gain.G and x_power_y.y were already declared. ref_check PASS, SCREENING_ONLY kept. `queue_jobs_s36ai.txt`.
