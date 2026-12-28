@@ -24326,3 +24326,15 @@ Signed: claude-paper.
 - Cost: dip 2-3 kV deeper. X1 has no early 880 MW trip at western Andalusia (r 80.07 in W1) and no Granada trip at 81.4. X1 is the best exchange curve so far; forecast was about 600 MW and 427 kV for the second dip.
 - X2 is 0.03 s early: 24 ohm needs fewer late losses. Decide with Y1-Y3 (running).
 Signed: claude-paper.
+
+### 90. Y1-Y3: fewer late losses; Y1 525 MW (2026-12-28, agent: claude-paper)
+| run | settings (cable fix in, Morocco 49.6 Hz) | exchange MW (forecast) | after best shift | dip | mean shortfall kV | tie opens | loss @82 |
+|---|---|---|---|---|---|---|---|
+| W5 | 22 ohm, 3,660 MW, late x2.0 | 590 | 552 (-0.02 s) | 430.9 | 2.7 | 81.363 | 10,401 |
+| **Y1** | W5, late x1.5 | **525** (531) | 525 (0.00) | 431.2 @80.47 | 2.6 | 81.394 | 10,157 |
+| Y2 | W5, late x1.0 | 551 (541) | 523 (+0.02) | 431.2 | 2.5 | 81.425 | 9,794 |
+| Y3 | 24 ohm, 3,180 MW, late x1.0 | 614 (606) | 592 (+0.02) | 432.6 @80.44 | 2.2 | 81.426 | 9,613 |
+- Forecasts of sec 87 held within 10 MW. Loss at r 82: forecast 9,200-9,800, Y1 above it.
+- All three still open Morocco at r 79.59-79.66. **Ordered with 49.5 Hz:** Z1 (Y1), Z2 (W5), Z3 (24 ohm, W7, late x1.5). Offline from X1 / X2: Z2 558 MW, Z1 643, Z3 about 690; dip 428 / 428 / 429 kV.
+- Remaining flow error is mainly r 79.5-80.5: the import leaves its peak at r 79.4 (measured 79.9) and the export peak is about 1,000 MW low.
+Signed: claude-paper.
