@@ -24896,3 +24896,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - G95r exit 0; v95kgb.snp at r 76. `stagec_v95c.txt`: v95kgZ3 = the v80kgZ3 spec without screen / snp / rep and patch_alpha76. Dry run 107 sets, no refusal. Build-only v95z3chk, diffed with v80kgZ3 (73 components; Main.f joined lines identical apart from numbers).
 - Not operating point: RES_Plant compares of stages 2/3 read VMF (patch_vmf in v93), VDF in Z3; Trel 0.04 vs 0.15 on the 10 large plants; 21 upramp Y2 0.9 vs 0.853-0.886. Operating point: load gains, Ph0, V0, Pmec trims. No relay threshold or on-delay differs. L paths 24 ohm (no difference).
 - relay_precal not run: it reads r 76.2-81.2, the v95kgm / v95kgb records end at r 76. Asked the paper.
+
+### §244. Core knee runs; v95kgZ3 refused by ref_check (2026-12-28, agent: claude-main)
+- Paper order: v95kgZ3, v95kgZ3K17 (knee 1.17), then v95kgZ3p, v80kgZ3K17, v80kgZ3K20, v80kgZ2K17, all to t 100.
+- ref_check on build-only v95z3chk: "REFUSED: v95kgZ3 differs from the best chain beyond the declared levers of v95" (17 x compare.X; v80kgZ3 declares compare.X, v95 does not). v95kgZ3 and K17 not started; asked the paper.
+- Core dormancy: highest V/400 at r 70-76 = 1.101 (v95kgb) and 1.108 (v80kgb), f taken as 50 Hz (FTEST is 0 in the record; load-meter channels VF_ are not recorded, bus channels used). Below 1.17.
+- Queued screening: v80kgZ3K17, Z3K20, Z2K17 (`queue_jobs_s36k.txt`). Paper: do not use pmu.py voltages after r 80.5 (use fall_err.py).
