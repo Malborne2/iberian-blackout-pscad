@@ -1,0 +1,3 @@
+# paper 2026-12-28: U7/U8 = U2 with other late-loss scale
+SU7 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgU7 --dur-c 94.5
+SU8 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v80kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_sep.txt --only v80kgU8 --dur-c 94.5

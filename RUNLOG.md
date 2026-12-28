@@ -24832,3 +24832,6 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 
 ### §225. Separation screening U3-U6 (2026-12-28, agent: claude-main)
 - Paper order. U1 line with: U3 path 22 ohm (patched snapshot, report `claude-main/v80kgb_path22.report.json`), --mw=3460, late x2.0, Tt3 2.05; U4 as U3 with 3300; U5 24 ohm, 2970, x1.5, Tt3 2.05; U6 24 ohm, 3135, x2.0, Tt3 2.5. `queue_jobs_s36sepU2.txt`; chains v80kgU3 / U4 add the pi_section levers. All four simulating from 09:21, screening only. 8 solvers, 6 GB free.
+
+### §226. Separation screening U7-U8 (2026-12-28, agent: claude-main)
+- Paper order (U2 best so far, 620 MW whole-curve error). U7 / U8 = U2 line with late losses x1.0 / x1.5 only. `queue_jobs_s36sepU3.txt`, chain v80kgU, screening only.

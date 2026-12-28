@@ -140,6 +140,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v80kgU4", "FR", "Separation: path 22 ohm, 3,300 MW, two areas at 80.1 s"),
     (r"v80kgU5", "FR", "Separation: 2,970 MW, late losses x1.5, two areas at 80.1 s"),
     (r"v80kgU6", "FR", "Separation: 3,135 MW, two areas at 80.5 s"),
+    (r"v80kgU7", "FR", "Separation: as U2, normal late losses"),
+    (r"v80kgU8", "FR", "Separation: as U2, late losses x1.5"),
     (r"v80kgU1", "FR", "Separation: 2,970 MW, two areas trip at 80.1 s"),
     (r"v80kgU2", "FR", "Separation: 3,060 MW, two areas trip at 80.1 s"),
     (r"v80kgT1", "FR", "Separation: 3,060 MW, Morocco later"),
