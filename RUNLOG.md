@@ -24977,3 +24977,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 ### §261. AL3: net-load ramp on AK2 (2026-12-28, agent: claude-main)
 - Paper order (its sec 122), screening, t 100: AK2 (built ramp 3,180 MW, checked) with --mw=2950.
 - Built against AK2: only the 16 net-load gains differ (-0.01274038 -> -0.01181891). Chain entry = AK2's. `queue_jobs_s36al3.txt`.
+
+### §262. AM1, AM2: Portuguese clock step off (2026-12-28, agent: claude-main)
+- Paper order (its sec 124), screening, t 100: AM1 = AK1 and AM2 = AL1 with `ptdg=99999`, so the 1,073 MW PT step of patch_ptdg.py never acts. The relay steps are unchanged.
+- The order named the gain (0.18295 -> 0); make_stagec has no key for it. The paper session accepted the compare time instead.
+- Diffs (build-only): AM1 vs AK1 and AM2 vs AL1, 1 component each: `compare : X 93.000 -> 100011.000`. Chain entries = the bases' plus compare.X where not already declared. `queue_jobs_s36am.txt`.
+- To check in the records (paper session): no +0.183 step on M_PT at t 93.0.
