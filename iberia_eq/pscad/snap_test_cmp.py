@@ -7,6 +7,9 @@ def load(r):
     d = f"{a.root}/{r}/"; t = open(d + "v2.infx", encoding="latin1").read(); ch = {}
     for m in re.finditer(r'name="([^"]+)" index="(\d+)"[^>]*dim="(\d+)"', t):
         for j in range(int(m[3])): ch[m[1] + (f"[{j}]" if int(m[3]) > 1 else "")] = int(m[2]) + j - 1
+    for u in ("SyncUnit", "PumpUnit", "RES_Plant"):                                   # rebuilt cases number their units differently: rename by channel order = order of the units in Main.f
+        o = []; [o.append(x) for x in (re.search(rf"{u}\((\d+)\)", c)[1] for c in sorted((c for c in ch if f"{u}(" in c), key=ch.get)) if x not in o]; mp = {x: str(i) for i, x in enumerate(o)}
+        ch = {re.sub(rf"{u}\((\d+)\)", lambda m: f"{u}[{mp[m[1]]}]", c): i for c, i in ch.items()}
     fs = sorted(glob.glob(d + "v2_*.out"), key=lambda p: int(re.findall(r"_(\d+)\.out", p)[0]))
     def rd(f): L = [l.split() for l in open(f) if l.strip()][1:]; w = len(L[0]); return np.array([l for l in L if len(l) == w], float)
     with ThreadPoolExecutor(8) as ex: A = list(ex.map(rd, fs))
@@ -18,7 +21,7 @@ def I(d, c):
     if c.endswith("[0]"): y = np.sqrt(sum(d[1][:, d[2][c[:-3] + f"[{j}]"]] ** 2 for j in range(3))); y = np.convolve(np.pad(y, 30, mode='edge'), np.ones(61) / 61, 'valid')          # phase values -> line voltage rms, 60 ms mean (converter ripple)
     else: y = d[1][:, d[2][c]]
     return np.interp(g, d[0], y)
-k = [c for c in C if re.search(r"SyncUnit\(\d+\):Wspd", c)]; V = [c for c in C if re.search(r"(^|:)V_\w+\[0\]$", c)]
+k = [c for c in C if re.search(r"SyncUnit\[\d+\]:Wspd", c)]; V = [c for c in C if re.search(r"(^|:)V_\w+\[0\]$", c)]
 su = [I(D[0], c)[0] for c in k]; vu = [I(D[0], c)[0] for c in V]; print("start values of the true run: speed", np.round(su[:4], 4), "voltage", np.round(vu[:6], 3)); fs_ = 50 if np.median(su) > 40 and np.median(su) < 60 else 1; ks = 1e3 * (1 if fs_ == 50 else 50 if .9 < np.median(su) < 1.1 else 50 / 314.159265 if np.median(su) > 300 else np.nan); kv = 1 if np.median(vu) > 300 else 400 / (1 if np.median(vu) > .8 else np.nan)
 S = {c: [I(d, c) for d in D] for c in k + V}
 for lab, L, u in (("machine speed", k, "mHz"), ("bus voltage", V, "kV")):

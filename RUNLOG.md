@@ -23998,3 +23998,21 @@ Signed: claude-paper.
   v95 hydro +0.096, thermal -0.139; v96 +0.183 / -0.265. Final hydro 0.51 / 0.72 pu, thermal 760 MW. Before the release the thermal unit carries 877 / 984 MW on 844 MVA for the first seconds only.
   For scale: v80's units made 930 MW more than v93's at r 0 (12,511 against 11,583), 626 MW of it at the 570 MW NW unit.
 Signed: claude-paper.
+
+### 61. PSCAD test of the snapshot tool: close, but outside the strict limit (2026-12-28, agent: claude-paper)
+- Runs snpT1c (state v76 at r 76, fixed values of v79h moved in) and snpT0c (same state, not patched), build v79hkgD, r 76-82.5. Truth: v79hkgDc. The owner approved the gate exception for these two names (SyncUnit.H and PumpUnit.H). All 47 unit calls equal those of v79hkgD.
+- **The limit set beforehand (every unit within 5 mHz, every bus within 2 kV to r 80) is missed:** patched median 8.8 / max 21 mHz and median 3.2 / max 11 kV; unpatched 42 / 50 mHz and 2.5 / 12 kV. Up to r 80 the bus voltages do not tell the two apart (the 11-12 kV stands at GRA_TS already before r 76.5).
+- **Marks of the study** (`snap_test_marks.py`):
+
+| | truth | patched | unpatched |
+|---|---|---|---|
+| import MW @ r | 3,429 @79.96 | 3,430 @79.99 | 3,429 @79.93 |
+| zero crossing | 80.637 | 80.647 | 80.567 |
+| export MW @ r | 2,635 @80.95 | 2,641 @80.96 | 2,664 @80.88 |
+| Carmona minimum kV @ r | 417.5 @80.76 | 417.4 @80.76 | 430.3 @80.78 |
+| f at r 81 / 82 Hz | 49.227 / 49.003 | 49.231 / 49.005 | 49.090 / 48.756 |
+
+- All relay times of the patched run are within 24 ms of the truth, always later or equal.
+- **Reading:** the patch acts in PSCAD, and stage C from a patched snapshot is good enough to screen changes of inertia. The rest of the difference has a plausible cause: the state at r 76 comes from another history (v76, not v79h) [inf]. Not tested in PSCAD: changed lines, exciters, start powers.
+- `snap_test_cmp.py` matches units by channel order: rebuilt cases number their units differently (a first reading by instance number was wrong).
+Signed: claude-paper.
