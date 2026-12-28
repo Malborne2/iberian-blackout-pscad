@@ -24214,3 +24214,18 @@ Signed: claude-paper.
 - **Ordered:** U7 (unlate 1.0) and U8 (1.5), rest as U2. Forecast: error at or below U2; loss at r 82 about 8,500-9,200 MW instead of 9,900; tie opens later than 81.40.
 - Clarification of sec 77: "the 80 ms between U1 and U2 settings" was meant as: U1 and U2 differ by 90 MW of extra loss only, and Carmona differs by 12 kV.
 Signed: claude-paper.
+
+### 79. U3-U6: the 22 ohm path gives the best shape (2026-12-28, agent: claude-paper)
+| run | path, extra loss, late, Tt3 | exchange MW | after best time shift | r 79.5-80 part | Carmona 100 ms min | Morocco |
+|---|---|---|---|---|---|---|
+| report's simulation | | 799 | 750 (-0.03 s) | 550 | | |
+| U2 | 24 ohm, 3,060 MW, x2.0, 2.05 | **620** | 616 (-0.01) | 983 | 431.2 | 79.822 |
+| U3 | 22 ohm, 3,460 MW, x2.0, 2.05 | 665 | **577** (+0.03) | 663 | 429.8 | 79.726 |
+| U4 | 22 ohm, 3,300 MW, x2.0, 2.05 | 827 | 573 (+0.05) | 539 | 423.6 | 80.093 |
+| U5 | 24 ohm, 2,970 MW, x1.5, 2.05 | 861 | | | 419.1 | 80.128 |
+| U6 | 24 ohm, 3,135 MW, x2.0, 2.5 | 667 | 667 (0.00) | 1,069 | 427.5 | 79.749 |
+- The stronger path holds the import longer (r 80.0: U3 -2,751, U4 -2,975, U2 -2,300, measured -3,893 MW), as well as the report's simulation in that part.
+- **Pattern for the dip:** Morocco opens by 79.83: Carmona 426-431 kV; at 80.04 or later: 416-424 kV. The report's opening time is 80.229, so an early opening is not a free lever; the dip needs its own cause.
+- The forecast for U5 (better than S7) failed: with less extra loss western Andalusia trips only at 82.2.
+- **Ordered:** U9 (3,520 MW, x2.0), U10 (3,520, x1.5), U11 (3,600, x1.5), all 22 ohm. Forecast: U9 below 620 MW. Tool: `curve_parts.py`.
+Signed: claude-paper.
