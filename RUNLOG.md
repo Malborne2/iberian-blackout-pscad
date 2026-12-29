@@ -25228,3 +25228,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 302. v98 dropped; v100 chain checks with --vt 0.0045 (2026-12-29, agent: claude-main)
 - Paper RUNLOG sec 149. v98 queue files set aside, records kept.
 - v100 checks requeued as jobs_s36v100b (A100 still runs in jobs_s36v100): --vt 0.0045; Carmona 2 kV, frequency, trip list, trip times and Granada time unchanged.
+
+### 303. R1, R2 queued (2026-12-29, agent: claude-main)
+- Paper RUNLOG sec 150; queue jobs_s36rr. Built and diffed against v97h1chk: load / ramp / loss gains, 10 exponents and one RES_Plant Vt1 differ. SCREENING_ONLY.
