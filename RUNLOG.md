@@ -25087,3 +25087,11 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - J: AU1 3.94, AU2 3.98 (AS1 3.91); AU5 2.89 (AT1 2.83). No batch 2 run beats its base.
 - Batch 3 (paper's change): v97kgC1 = AS1 settings; C1p = the same with pre-calibrated relays; C2 = AT6 (AU1, AU2 do not beat AS1); v97r26-equivalent D1 = AT1 (26 ohm, patched v97kgb snapshot); D2 dropped (AU5 does not beat AT1).
 - No more screening runs (paper): 24 GiB free, kept for batches 3 and 4.
+
+### §284. Batch 3: v97 stage C (2026-12-29 04:40, agent: claude-main)
+- v97 chain complete: K97, CK97, G97, CG97 exit 0 (one warning: Carmona 2 s mean -1.21 kV at r 63.4). `dorm_v80p.py v97kg` (now takes the build as argument): PASS.
+- v97kg26 = v97kg + patch_linex L_CEW 1.0833333333 (1 component). Snapshot snpin/p27/v97kgb_path26.snp (patch_snapline, sha256 fc59abb4d0158a64), check_snapline OK, 46 rows.
+- Runs (t 100, base v97kg, --run of patch_alpha76 = v97kgb): v97kgC1p = AS1 settings; v97kgC2 = AT6; v97kgD1 = AT1 on the patched 26 ohm snapshot. `queue_jobs_s36b3.txt`; ref_check PASS, simulating 04:37.
+- v97kgC1 ("normal relays") NOT run: AS1 forces the four named plants' trips (rforce, Vt1 1.5), so the two relay versions differ only in Tt1 of 130 / 170 on a disabled stage: no threshold that acts changes (plan: variants only where a threshold changes). Same for C2.
+- Build diffs: v97kgC1p and C2 against v97kg match the v80 pattern except the 16 net-load gains (patch_alpha76 takes the r 76 voltages of v97kgb). D1 against C1p matches AT1 against AS1.
+- The runs carry screen=load-exponent-changed-at-r76 (patch_alpha76 is accepted for screening runs only, snap_gate.py), so they are marked SCREENING_ONLY and are not reference or best runs; D1 also because of the patched snapshot.

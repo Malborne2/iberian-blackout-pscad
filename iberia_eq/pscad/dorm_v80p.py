@@ -4,9 +4,10 @@ in the last 0.5 s before r 76. The relay (XONDLAY, no hysteresis) resets when th
 import os, re, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from legacy_out import load
-W = r"C:\PSCAD_work\claude-main"; B = W + r"\v80kg\v2.gf81_x86" + "\\"
+BUILD = sys.argv[1] if len(sys.argv) > 1 else "v80kg"                 # 2026-12-29: also v97kg (usage: dorm_v80p.py [build])
+W = r"C:\PSCAD_work\claude-main"; B = W + "\\" + BUILD + r"\v2.gf81_x86" + "\\"
 NEW = {161.11: (1.0976, 0.20), 130.0: (1.0376, 1.30), 170.0: (1.0868, 2.05), 588.89: (1.0907, 1.20)}   # Vt1 [pu], Tt1 [s]
-t, c = load(W + r"\v2_runs\v80kgb", "v2"); r = t - 12
+t, c = load(W + "\\v2_runs\\" + BUILD + "b", "v2"); r = t - 12
 fs = re.sub(r"&\s*\n\s*&", "", open(B + "Main.f", encoding="latin-1").read()); mp = open(B + "v2.map", encoding="latin-1").read()
 cl = [[v.strip() for v in x.split(",")] for x in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n", fs, flags=re.S)]
 od = list(dict.fromkeys(re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):', mp))); assert len(cl) == len(od)
