@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--from", dest="frm", choices=("b1", "b2", "c", "c1", "c2", "q", "cr"), required=True)
 ap.add_argument("--name", required=True); ap.add_argument("--cpu", required=True); ap.add_argument("--set", action="append", default=[])
 ap.add_argument("--snp", help="paper 2026-12-28: a patched start snapshot (needs --patched-report)"); ap.add_argument("--patched-report"); ap.add_argument("--screening")
+ap.add_argument("--case-base", help="claude-main, paper 2026-12-29: diff the built case against this case; refuse other differences"); ap.add_argument("--case-allow", action="append", default=[])
 ap.add_argument("--through", action="store_true"); ap.add_argument("--snapbase", help="sec 112: variant whose c1 snapshot --from c2 uses")
 ap.add_argument("--allow-extra", default="", help="sec 142: extra verify_case --allow entries (components a PATCH set changes)")
 ap.add_argument("--dur-c", default="96.5", help="end time t [s] of a stage-C run (default 96.5 = r 84.5; Part II campaign: 112 = r 100)")
@@ -95,6 +96,7 @@ if _lost:                                                       # owner via pape
     log(f"forced-trip check FAILED: these plants were forced off before the restart and would reconnect: {', '.join(_lost)}"); sys.exit(f"{A.name}: forced trip lost at the restart")
 log(f"forced-trip check: {sum(1 for k in _tb if _tb[k] <= _t0)} plant(s) forced off before t {_t0:g} stay off")
 step([os.path.join(HERE, "ref_check.py"), "--name", A.name, "--stage", A.frm, "--pscx", PX], "ref_check (best chain, same stage; S34 sec 153)")   # owner, strict
+if A.case_base: step([os.path.join(HERE, "case_diff.py"), os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.case_base), WORK, "--allow", *(A.case_allow or ["^$"])], f"case_diff against {A.case_base}")
 order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through and A.frm in order else [A.frm]
 prev = src
 for st in stages:

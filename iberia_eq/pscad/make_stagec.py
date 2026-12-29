@@ -202,7 +202,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
                     if len(o_) == 1 and o_ == held_v(own_, d_, m_, kk_) and snap_gate.num(v) not in o_ and held_v(os.path.join(R_["new_case"], "v2.pscx"), d_, m_, kk_) == {snap_gate.num(v)}:
                         bad.remove(h); print(f"{name}: {d_}|{m_}.{kk_} {o_.pop()} -> {v} left to the patched-snapshot gate (report {P['rep']})")
     if bad: sys.exit(f"{name}: snap_gate refuses (cannot act after the snapshot restore, sec 113):\n  " + "\n  ".join(bad))
-    extra = [x for k_, o_ in (("snp", "--snp"), ("rep", "--patched-report"), ("screen", "--screening")) if k_ in P for x in (o_, P[k_])]   # paper 2026-12-28: screening runs
+    extra = [x for k_, o_ in (("snp", "--snp"), ("rep", "--patched-report"), ("screen", "--screening"), ("casebase", "--case-base")) if k_ in P for x in (o_, P[k_])] + [x for r_ in P.get("caseallow", "").split(";") if r_ for x in ("--case-allow", r_)]   # paper 2026-12-28: screening runs
     cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), *extra, "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else []) + (["--dur-c", a.dur_c] if a.dur_c else []) + (["--snapbase", a.snapbase] if a.snapbase else [])
     for s in sets: cmd += ["--set", s]
     for s in live: cmd += ["--live", s]

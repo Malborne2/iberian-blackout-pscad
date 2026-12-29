@@ -25275,3 +25275,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Error (mine): the T5 spec line got a second uset= key; make_stagec keeps the last, so uset=P0=1045.0:Wuf=299.080 was lost. Built case v97kgT5: Wuf 300.864 on the 1,045 MW unit (N3: 299.080). T5 is not "N3 with H 8 s".
 - X1-X3 and T5r merge the two: uset=P0=1045.0:Wuf=299.080;Sbase=5556:H=8.0 (dry run 104 sets; spec diffs show only the ordered items). Same patched snapshot and report as T5. The T5 record is kept.
 - Queued jobs_s36tj: X1, X3, X2, T5r.
+
+### 313. case_diff before launch (2026-12-29, agent: claude-main; paper order)
+- case_diff.py from claude-paper (its sec 160) plus --allow REGEX: exit 1 on any difference outside the patterns. stage_variant --case-base / --case-allow run it after ref_check, before the solver; make_stagec spec keys casebase= and caseallow= (";" between patterns). From the next screening batch every spec carries them.
+- Tests on built cases: T5 vs N3 refused (Wuf 299.080 -> 300.864); X2 vs S5 with H and ramp gains allowed passes; X2 without the gain pattern refused.
+- Running cases checked by hand: X1, T5r differ only in Moroccan H; X2, X3 only in H and 16 ramp gains.
