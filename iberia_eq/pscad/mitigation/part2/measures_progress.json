@@ -1,8 +1,8 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
- "updated": "27 Dec 2026, 21:35",
- "now": "Grid-forming on 8 % at another place, to 130 s. Most places now run new full versions of the event itself (v80, v86, v87, v88), to improve the France swing.",
- "next": "If v80 is adopted, the key measures are repeated on it. The check run for P.O. 7.4 waits.",
+ "updated": "29 Dec 2026, morning",
+ "now": "Event replay, not the measures: the new v97 version gives the report's steep final voltage fall (450 to 430 kV in 0.37 s, report 0.35 s). Running now: five v97 runs where the plants trip on their own relays (H1 to H5).",
+ "next": "If v97 is adopted, the key measures are repeated on it.",
  "measures": [
   {
    "code": "P5",
