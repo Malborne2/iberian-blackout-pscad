@@ -25292,3 +25292,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 316. v100 stopped at the K check (2026-12-29, agent: claude-main)
 - K100 exit 0 (263 min). CK100 (chain_check v100kb1 vs v97kb1, --vt 0.0045): MISS Carmona -2.76 kV at r 36.92 (limit 2 kV); frequency, France flow, unit P/Q, pumps under warning level; no trips either way.
 - G100 / CG100 skipped by the queue; G100p not queued. Sent to the paper session.
+
+### 317. v100 stays stopped; case_diff fix; P0 refused by snap_gate (2026-12-29, agent: claude-main)
+- case_diff.py: b31fac11 fix (parameters only in the second case). U4 vs U1: 10 x_power_y y + 26 gains; Y2 vs U3: Moroccan H + 16 gains. Clean.
+- P0: snap_setpoint v100a.snp with v97a set-points: 88 moved, problems 0, FORMAT OK, sha256 2443c472c807... (as the paper dry run). snap_gate refuses: master:gain G and x_power_y y, "the run's case holds another value". Not started; sent to the paper session.

@@ -15,7 +15,7 @@ for k in sorted(set(a) | set(b)):
     if len(a[k]) != len(b[k]): out("COUNT", k, len(a[k]), len(b[k])); continue
     for i, (p, q) in enumerate(zip(a[k], b[k])):
         P, Q = dict(p), dict(q)
-        for z in P:
-            if P[z] != Q.get(z): n += 1; out(k, i, P.get("Name") or f"P0 {P.get('P0', '')}", z, P[z], "->", Q.get(z))
+        for z in sorted(set(P) | set(Q)):
+            if P.get(z) != Q.get(z): n += 1; out(k, i, P.get("Name") or f"P0 {P.get('P0', '')}", z, P.get(z), "->", Q.get(z))
 print("differences", n)
 if bad: print(f"case_diff: REFUSED, {len(bad)} difference(s) outside the order:"); print("\n".join(bad[:20])); sys.exit(1)
