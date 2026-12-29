@@ -25266,3 +25266,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper session, on the owner screening-run exemption of 2026-12-28. A FROZEN key passes only if the report sha256 is that of the --snp file, the report old_case value = the run base value, != the set value, and new_case holds exactly the set value; other frozen keys or no report are refused. run_v2 gate unchanged.
 - Tests (make_stagec --dry, output snap_t/T5/test_*.txt): T5 passes (H 4 -> 8.0); without rep= refused (H=8.0 FROZEN); H=9.0 refused.
 - Queued jobs_s36th: T5.
+
+### 311. U1-U4 queued (2026-12-29, agent: claude-main; paper order)
+- Stage C from v97kgb, N1 relays, R areas (CAT ARA CYL NW N PT_N) exp 2.0: U1 exp 0.8, ramp 4,330; U2 1.5, 3,780; U3 1.5, 3,580, early x1.5 (as R1); U4 1.2, 4,080. Late x1.0. screen= set (SCREENING_ONLY).
+- Spec diff against v97kgR1 shows only those items; make_stagec --dry OK. Chain entries copy v97kgH1.
