@@ -25167,3 +25167,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - K1-K5 as ordered (stage C from v97kgb, t 100, base v97kgC1p; K5 = K4 with the H1 relay keys rvt, rtt, rforce). `patch_alpha76.py` from 334269b5, with one added change: `--zone` also splits on "+", because `make_stagec` turns commas in `pat=` into spaces (`--zone=CAT:2.0+ARA:2.0`). `queue_jobs_s36k.txt`, SCREENING_ONLY.
 - Build diffs: K1, K2, K4 against v97c1pchk 30 gains (16 net load, 14 load) and 14 exponents; K3 adds 10 gains; K5 against K4 the nine relays only. CAT / ARA stay at exponent 2.0 (checked in the build output).
 - L1-L4 not built: the owner's note of 2026-12-25 pauses all dip work; asked the owner to confirm the reopening.
+
+### §291. L1-L4 queued (2026-12-29, agent: claude-main; owner reopened the r 55-65 dips today, typed in this session; paper sec 143)
+- Stage B2 from v97kb1.snp with the 21 parked-relay sets of v97kgb (G97), plus: L1 alpha76 1.2 with CAT / ARA 2.0; L2 alpha76 2.0 on all loads; L3 = L1 + Moroccan PSSK 20; L4 = patch_psslim 0.015 (before today run only from r 76). --run = v97kb1. `queue_jobs_s36v97L.txt`, after K, screening mark. Unchanged reference: v97kgb.
+- Build check against v97kg/v2.pscx: L1, L2 16 gains and 16 exponents; L3 also PSSK; L4 the PSS limit only. Chain v97kgL in best_chain.json (v97 allow + x_power_y.y); `bench_twin.py v97kgL`: BENCH PASS.
+- To do when L3 / L4 end: confirm the Moroccan field differs from v97kgb (exciter values can be frozen in the snapshot).
+- Also: the old PSCAD instance of 27 Dec 22:05 (PID 32756; parent gone, no child, no solver under it) closed on the owner's word.
