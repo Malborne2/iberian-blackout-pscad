@@ -25107,3 +25107,17 @@ Signed: claude-paper.
 - `granada_ramp.py v97kgb v68gw4b v68kgb` agrees: Granada 400 kV bus 422.6 / 422.6 / 422.3 kV at r 55.1 / 55.5 / 57.1 (v97kgb), 424.9 / 424.9 / 424.5 at r 55.5 / 56.8 / 57.1 (v68gw4b). The v68gw4b trip (r 57.254, Vt1 1.0277) is therefore on a nearly flat voltage as well: 1.0274-1.0276 tripped at r 55.50-55.85 (sec 7 / 9 of S36). It is a relay trip, but its time rests on a 0.0001 pu fit, not on a voltage rise.
 - **Decision:** G100p with Badajoz 4a on its relay and Granada at r 57.22 by clock. An emergent Granada needs the real voltage rise at its connection point; open design item.
 Signed: claude-paper.
+
+### 155. Q1-Q4, R1, R2: exponent 2.0 only in the areas with a small voltage rise (2026-12-29, agent: claude-paper)
+| Run | Exponent 2.0 at (else 0.8) | early / ramp MW | Exchange MW | Import r 80 | Zero crossings | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f |
+|---|---|---|---|---|---|---|---|---|---|
+| Report | | | | 3,893 | 80.30 / 80.73 / 81.21 | 440.8 / 454.0 | | 83.19 / 83.54 / 83.70 | |
+| Q1 | CAT | 1.5 / 3,530 | 1,464 | 3,436 | 80.37 / 80.88 / 81.32 | 434.2 / 451.1 | 12.6 | 84.00 / 84.45 / 84.75 | .25 |
+| Q2 | Q1, late losses x1.5 | 1.5 / 3,530 | 1,460 | 3,436 | 80.37 / 80.88 / 81.32 | 434.2 / 450.6 | 13.1 | 84.03 / 84.46 / 84.80 | .26 |
+| Q3 | CAT | 1.0 / 3,680 | 1,363 | 3,266 | 80.34 / 80.86 / 81.32 | 433.8 / 451.1 | 13.0 | 84.07 / 84.49 / 84.90 | .29 |
+| Q4 | CAT, ARA | 1.5 / 3,630 | 1,307 | 3,318 | 80.35 / 80.86 / 81.30 | 434.9 / 450.8 | 12.5 | 83.98 / 84.42 / 84.72 | .24 |
+| R1 | CAT, ARA, CYL, NW, N, PT_N | 1.5 / 3,630 | 1,892 | 3,420 | 80.41 / 80.93 / 81.38 | 439.6 / 452.9 | 10.6 | 83.72 / 84.13 / 84.47 | .22 |
+| R2 | as R1 | 1.5 / 3,830 | 1,464 | 3,173 | 80.35 / 80.88 / 81.33 | 439.6 / 452.5 | 9.9 | 83.66 / 84.04 / 84.39 | .17 |
+- Forecasts missed: exchange 600-850 MW and first crossing r 80.21-80.30 were expected. The offline model is too early by about 0.1 s for these settings.
+- R1 / R2 have the smallest dips so far (1.2 / 1.5 kV below the report in R2) and fall about 0.3 s earlier than Q1, still about 0.5 s late. N3 stays the best all-round screening run (777 MW).
+Signed: claude-paper.
