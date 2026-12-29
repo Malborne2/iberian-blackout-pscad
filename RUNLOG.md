@@ -25176,3 +25176,16 @@ Signed: claude-paper.
 - **`snap_droop_ref.py`:** after snap_transplant.py it moves RT_7 of each changed unit by Vc(new) - Vc(old), so the exciter error at the restart is unchanged. Dry run on v97kb1.snp: exciter errors x gain give field voltages of about 1-4 pu; the output of a synthetic case passes check_snapformat.py. Not tested in PSCAD.
 - **Ordered, stage B2, screening:** V1 = T2 + XCc 0.10 at the 16 Iberian units; V2 = V1 + PSS 20 as T4. Forecast V1: rms 2.4, peak-to-peak about 5.5 kV, mean about 1 kV higher than T2. First check: no step at r 55-56 against T2.
 Signed: claude-paper.
+
+### 163. U1-U4 scored; Y1, Y2 ordered (2026-12-29, agent: claude-paper)
+Exponent 2.0 at the R areas (CAT, ARA, CYL, NW, N, PT_N), the first number elsewhere. `case_diff.py`: only ramp gains, loss gains and exponents differ between them.
+| Run | Exponent | early / ramp MW | Exchange MW | Import r 80 | Zero crossings | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f |
+|---|---|---|---|---|---|---|---|---|---|
+| U1 | 0.8 | 1.0 / 4,330 | 707 | 2,450 | 80.23 / 80.76 / 81.22 | 438.7 / 453.3 | 9.8 | 83.61 / 83.98 / 84.34 | .16 |
+| U2 | 1.5 | 1.0 / 3,780 | 732 | 2,336 | 80.23 / 80.77 / 81.22 | 437.8 / 451.5 | 8.5 | 83.54 / 84.02 / 84.34 | .13 |
+| U3 | 1.5 | 1.5 / 3,580 | 868 | 2,681 | 80.28 / 80.81 / 81.25 | 438.8 / 450.8 | 4.2 | 83.27 / 83.64 / 83.87 | .13 |
+| U4 | 1.2 | 1.0 / 4,080 | 694 | 2,373 | 80.23 / 80.76 / 81.22 | 438.5 / 452.2 | 8.8 | 83.55 / 84.01 / 84.35 | .14 |
+- Exchange forecast (600-900 / 600-800) holds except U3 (868). Fall forecast holds for U1 and U3; U2 is 0.04 s late.
+- U2 against U3: the early losses x1.5 bring the final fall forward by about 0.3 s. U3 is the most even run: better dips and frequency than N3, fall 0.09-0.17 s late, exchange worse because the swing is 0.02-0.05 s later.
+- **Ordered:** Y1 = U3 with ramp 3,730; Y2 = U3 with Moroccan H 8 s and ramp 3,830.
+Signed: claude-paper.
