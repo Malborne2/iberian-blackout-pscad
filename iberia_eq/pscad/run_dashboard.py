@@ -260,6 +260,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v97kgM4", "FR", "v97: M3, early x1.5"),
     (r"v97kgM5", "FR", "v97: exp 1.2, early x1.5, ramp 3,480"),
     (r"v97kgM6", "FR", "v97: exp 1.2, ramp 3,680"),
+    (r"v98", "FR", "chain: v97 + load exp 1.2, knee 1.21"),
+    (r"v99", "FR", "chain: v97 + load exp 2.0, knee 1.21"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),
