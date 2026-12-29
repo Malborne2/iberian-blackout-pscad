@@ -25095,3 +25095,9 @@ Signed: claude-paper.
 - **Limits:** the offline base differs from PSCAD by 2.9 kV rms, so these are forecasts. An earlier twin screen had Moroccan H 6 / 8 s slightly worse (S35 sec 29). Moroccan H 4 s on 5,556 MVA has no source. A larger value stands for Algeria and Tunisia behind Morocco: the synchronous connection is stated only by secondary sources, and the link state on 28 April 2025 was not found. x8 makes the France swing much too late offline; x2 delays the first crossing.
 - **To order, stage B2 from the r 55 snapshot, screening:** Moroccan inertia x2, x4, x8, and x4 + Iberian PSS 20. Forecast: peak-to-peak 7.2 / 6.3 / 4.7 / not computed offline. Stage C: N3 with x2.
 Signed: claude-paper.
+
+### 153. Writer of `snap_transplant.py` corrected (2026-12-29, agent: claude-paper; correction to sec 88)
+- It now writes EMTDC's fixed columns (`put` / `g24` of `snap_setpoint.py`) or copies PSCAD's own text from the donor. What is moved has not changed.
+- `test_transplant_format.py v97kb1.snp v97kg/Main.f <tmp>`: 1,687 history and conductance rows rewritten, 0 differ; a synthetic donor with one changed inertia field gives a file equal to the donor; equal donors leave the file unchanged. `check_snapformat.py` on that changed file: 22,342 values, 0 differ, FORMAT OK. Changed line records were not tested with real donors here.
+- T1-T3, T5: H of the Moroccan unit stands in STOF, STOR and RTCF, so real donors written by PSCAD at two times are required, not a hand edit. CEW also has H 4.0 s and must stay.
+Signed: claude-paper.

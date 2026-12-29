@@ -6,12 +6,27 @@ Rule per value:  donor old = donor new -> kept from the state;  donors differ an
 Special: line / transformer records (history rebuilt for the new values with unchanged currents) and node conductances [GM] (only the change of the records and of fixed branches is added).
 Refused: other dimensions, or another order of the units in Main.f."""
 import argparse, collections, re, sys, numpy as np
+from snap_setpoint import put
 R = lambda p: open(p, "rb").read().decode("latin1").split("\r\n")
 def head(x): return bool(re.match(r"\s*!\s*\*{0,3}\s*[A-Z_]", x))
 def order(p):
     f = re.sub(r"&\s*\n\s*&", "", open(p, encoding="latin1").read()); return [(n, a.replace(" ", "")) for n, a in re.findall(r"CALL (SyncUnitDyn|PumpUnitDyn|RES_PlantDyn|DSDyn)\(([^,]*,[^,]*,[^,]*)", f)]
 def flt(t): return float(t.replace("D", "E"))
-fmt = lambda v: "".join(f"{z:.16E}".rjust(24) for z in v)
+def putrow(x, v):
+    """row x with its numbers replaced by v: EMTDC reads fixed columns, G24.16E3 with one blank between (RUNLOG sec 88 / 152)"""
+    L = [x]; n = len(x.split())
+    if n != len(v): sys.exit("REFUSED: row with another count of values")
+    for m in range(n): put(L, (0, m), v[m])
+    return L[0]
+def putraw(s, n, ms):
+    """row s with the fields ms taken as PSCAD's own text from row n; the fields must stand in the same columns"""
+    a, b = ([z.span() for z in re.finditer(r"\S+", x)] for x in (s, n)); f24 = len(s) == len(n) and all(e <= 25 * m + 24 and b_ >= 25 * m for m, (b_, e) in enumerate(a)) and all(e <= 25 * m + 24 and b_ >= 25 * m for m, (b_, e) in enumerate(b))
+    if f24:
+        for m in ms: s = s[:25 * m] + n[25 * m:25 * m + 24] + s[25 * m + 24:]
+        return s
+    if len(s) != len(n) or any(a[m][1] != b[m][1] for m in ms): sys.exit("REFUSED: fields in other columns")
+    for m in ms: q = min(a[m][0], b[m][0]); s = s[:q] + n[q:b[m][1]] + s[b[m][1]:]
+    return s
 def ints(L, i): return [int(z) for z in L[i].split()] if re.fullmatch(r"[\s\d-]+", L[i]) else []
 def records(L):
     s = next(i for i, x in enumerate(L) if "*** TRANSFORMER DATA" in x); e = next(i for i, x in enumerate(L) if "*** HARMONIC SOLUTION DATA" in x and i > s); I = []; i = s + 1
@@ -62,7 +77,7 @@ def run(state, old, new, mo, mn, out=None, verbose=True, old2=None, new2=None):
         if not (a and b and c) or np.allclose(b[2], c[2], rtol=1e-9, atol=0): continue
         if not np.allclose(a[2], b[2], rtol=1e-9, atol=0): sys.exit(f"REFUSED: record at row {i} of the state does not belong to the old build")
         t, A0, G0, _, _ = a; _, A1, G1, X1, R1 = c; H = [np.array([flt(z) for z in S[i + 3 + k].split()]) for k in range(3)]
-        cur = H[1]; T[i + 3] = fmt(A1 @ cur + G1 @ np.linalg.solve(G0, H[0] - A0 @ cur)); nrec += 1; add(ints(S, i + 1), ints(S, i + 2), G1 - G0)
+        cur = H[1]; T[i + 3] = putrow(S[i + 3], A1 @ cur + G1 @ np.linalg.solve(G0, H[0] - A0 @ cur)); nrec += 1; add(ints(S, i + 1), ints(S, i + 2), G1 - G0)
         for k in range(4 * w): T[t + k] = N[t + k]
         sk.update(range(i, j))
     skip = switches(S, O, N, O2, N2)
@@ -74,16 +89,16 @@ def run(state, old, new, mo, mn, out=None, verbose=True, old2=None, new2=None):
         if o == n: continue
         a, b, c = s.split(), o.split(), n.split(); b2, c2 = O2[i].split(), N2[i].split(); q = rep.setdefault(k, [0, 0])
         if not len(a) == len(b) == len(c): sys.exit(f"REFUSED: row {i} ({k}) has another length")
-        ch = 0
+        ch = []
         for m in range(len(a)):
             if b[m] == c[m] or (i, m) in skip: continue
-            if a[m] == b[m] == b2[m] and c[m] == c2[m]: a[m] = c[m]; ch += 1; q[0] += 1
+            if a[m] == b[m] == b2[m] and c[m] == c2[m]: a[m] = c[m]; ch.append(m); q[0] += 1
             else: q[1] += 1
-        if ch: T[i] = "  " + "  ".join(a)
+        if ch: T[i] = putraw(s, n, ch)
     for z, zf, zt in zip(Gs, F, E):                                                                                  # fixed branches whose equivalent conductance changed
         g0, g1 = flt(tok(S, z)), flt(tok(T, z))
         if g0 != g1: add([int(tok(S, zf))], [int(tok(S, zt))], np.array([[g1 - g0]]))
-    for (u, v), d in D.items(): r = P[u, v]; T[r] = fmt([flt(S[r]) + (d if u == v else -d)])
+    for (u, v), d in D.items(): r = P[u, v]; T[r] = putrow(S[r], [flt(S[r]) + (d if u == v else -d)])
     if verbose:
         print(f"{nrec} line / transformer records changed, {len(D)} node conductances"); print("section: frozen values moved, differing running values kept"); [print(f"  {k:28s} {a:6d} {b:6d}") for k, (a, b) in rep.items() if a or b]
     if out: open(out, "wb").write("\r\n".join(T).encode("latin1")); print("written", out)
