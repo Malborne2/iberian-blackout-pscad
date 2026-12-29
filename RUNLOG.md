@@ -25003,3 +25003,16 @@ Signed: claude-paper.
 - Build check, own diff of the .pscx: v97 -> v99 differs only in load exponent and gain (16 loads), the core settings of 49 varrlc0 blocks (CF, CV are its frequency and voltage inputs) and derived RES thresholds (up to 0.003 pu). v98 was still in its stage A form, so its full diff is open. Granada margin of both: open until the B1 records exist.
 - My wait script counted refused starts as finished runs (it matched the copy line of a failed run); it now asks for the end time too. No reported result was affected; a status message was.
 Signed: claude-paper.
+
+### 146. M1, M3 results; Cuenca threshold 1.089; N1-N6 ordered (2026-12-29, agent: claude-paper)
+
+| Run | Exchange MW | Zero crossings r | AC import r 80.0 MW | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f Hz |
+|---|---|---|---|---|---|---|---|
+| M1 (exponent 1.0, CAT / ARA 2.0, early x1.5, ramp 3,680) | **634** | 80.21 / 80.73 / 81.18 | 2,239 | 433.6 / 451.1 | 11.4 | 83.75 / 84.22 / 84.54 | 0.18 |
+| M3 (1.5, CAT / ARA 2.0, early x1.0, ramp 3,580) | 801 | 80.16 / 80.71 / 81.19 | 1,774 | 434.7 / 451.1 | 10.4 | 83.68 / 84.14 / 84.47 | 0.17 |
+
+- M1 has the lowest exchange error of all runs (report's own simulation: 776 MW with a similar window), but its second dip is 7 kV too deep and the final fall 0.56 s late, and Cuenca trips 1.09 s early in both (r 77.86 / 77.85). About 590 MW therefore leave too early; the result can change once this is corrected.
+- **Cuenca:** new `cuenca_thr.py` replays the plain 1.2 s timer on the recorded relay voltage (H1, H3, K5, M1, M3). 1.0875-1.0905 pu gives r 79.08-79.10 in all five; at 1.083-1.0845 the result jumps between r 77.8 and 79.1. The replay reads 0.14 s later than PSCAD in H1 (78.96 against 78.82) and does not reproduce the early PSCAD trip of K5, M1 and M3 at 1.0845, so the plateau is needed, not the exact time. New value 1.089 [fit]; the delay stays the published 1.2 s.
+- **Ordered, stage C from v97kgb, relays of H1 with Cuenca Vt1 1.089:** N1 = H3 (exponent 2.0, ramp 3,380); N2 = M1; N3 = H2 with ramp 3,280 (exponent 2.0, early x1.5); N4 = exponent 1.5 on all loads, early x1.5, ramp 3,480; N5 = N2 with the losses after r 81 x1.2 [fit]; N6 = H1 with ramp 3,480. Forecast: Cuenca r 78.9-79.1; N1 exchange 700-850 (a later loss delays the swing by 0-0.05 s); N2 650-900; N5 450 kV 0.1-0.3 s earlier than N2.
+- M2 and M4-M6: same new Cuenca value if they have not started to simulate.
+Signed: claude-paper.
