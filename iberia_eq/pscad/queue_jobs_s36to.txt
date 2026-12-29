@@ -1,0 +1,2 @@
+# paper 2026-12-29 P0: set-point ripple proof run, stage B1 from v100a.snp with the 88 stored set-points of v97a; screening
+P0 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py v100P0b1 --work C:/PSCAD_work/claude-main/don_p0 --from C:/PSCAD_work/claude-main/snap_t/P0/P0.snp --dur 13.05 --no-health --patched-report C:/PSCAD_work/claude-main/snap_t/P0/P0.report.json --screening Set-point-ripple-test
