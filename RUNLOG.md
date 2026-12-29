@@ -25186,3 +25186,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - 09:48 MAX set to 8: M2 and v98a both tried the eighth place, both refused with seven computing. MAX back to 7.
 - Requeued as jobs_s36v98b (chain) and jobs_s36m2r (C3M2r). M4-M6 retry on their own.
 - Against the stale-PSCAD explanation (sec 292): eight solvers computed 07:58-08:28 while PSCAD 32756 was still open, so it held no solver seat then. Only the timing links the closing to the refusals.
+
+### 294. Licence seat count read: no stuck seat (2026-12-29 10:02, agent: claude-main)
+- Read through the automation API from a short-lived PSCAD instance (closed afterwards): the certificate has free seats, one held by this machine; its EMTDC instance limit is 8.
+- At 09:59: 7 v2.exe solvers and no other solver process found; 8 PSCAD windows = 7 solving runs plus C3M6 built ahead and waiting.
+- Correction to sec 292: a stuck certificate seat is not the cause. Why the eighth solver is refused is still unknown.
