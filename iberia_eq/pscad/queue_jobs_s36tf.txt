@@ -1,0 +1,2 @@
+# paper 2026-12-29: D8t1 again (PSCAD launch hung twice)
+D8t1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah8t1 --work C:/PSCAD_work/claude-main/don_mah8 --dur 0.002 --snap 0.001 --no-health --screening donor-snapshot
