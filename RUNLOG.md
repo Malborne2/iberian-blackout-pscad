@@ -25052,3 +25052,22 @@ Signed: claude-paper.
 - The estimate for r 1 to r 76 (750 / 250 MW with exponent 2.0 / 1.2 on all loads) does not depend on this and stands as an estimate.
 - **Limit for v100:** derived RES thresholds up to 0.0045 pu. Reason: they are taken from these moving levels; the relay settings used in the cascade are set again at stage C (diff v97kg -> v97kgC2: Vt1, Vt2 and Vt3 all replaced). What protects r 1-76 is the trip list and the trip times, and those limits stay, as do Carmona 2 kV and frequency.
 Signed: claude-paper.
+
+### 150. N1-N6: N3 is the best all-round screening run; R1, R2 ordered (2026-12-29, agent: claude-paper)
+
+| Run (Cuenca 1.089, nine plants on their relays) | Exchange MW | Zero crossings r | AC import r 80.0 MW | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f Hz |
+|---|---|---|---|---|---|---|---|
+| Report | - | 80.30 / 80.73 / 81.21 | 3,893 | 440.8 / 454.0 | - | 83.19 / 83.54 / 83.70 | - |
+| N1 (2.0, early x1.0, ramp 3,380) | 805 | 80.23 / 80.78 / 81.24 | 2,307 | 437.4 / 450.2 | 4.5 | 83.27 / 83.70 / 83.97 | 0.13 |
+| N2 (M1) | 992 | 80.31 / 80.82 / 81.27 | 3,040 | 435.1 / 451.2 | 11.7 | 83.81 / 84.31 / 84.60 | 0.19 |
+| **N3 (2.0, early x1.5, ramp 3,280)** | 777 | 80.26 / 80.79 / 81.23 | 2,480 | 438.5 / 449.7 | **3.3** | 83.18 / 83.57 / 83.78 | 0.17 |
+| N4 (1.5 on all, early x1.5, ramp 3,480) | **622** | 80.21 / 80.74 / 81.18 | 2,275 | 433.3 / 449.6 | 9.5 | 83.60 / 84.07 / 84.39 | 0.14 |
+| N5 (N2, losses after r 81 x1.2) | 993 | 80.31 / 80.82 / 81.26 | 3,040 | 435.1 / 450.9 | 11.5 | 83.80 / 84.29 / 84.59 | 0.18 |
+| N6 (2.0, early x1.0, ramp 3,480) | 701 | 80.20 / 80.75 / 81.20 | 2,111 | 436.2 / 450.1 | 4.0 | 83.22 / 83.64 / 83.91 | 0.14 |
+
+- Cuenca now trips at r 79.11-79.12 (+0.16-0.17 s) in all six: the threshold is robust. The 634 MW of M1 was helped by its early Cuenca trip (N2, corrected: 992).
+- N3: 450 to 430 kV in 0.39 s (report 0.35), Carmona within 1 kV of the report from r 82 to 83; seen in the figure: hump at r 81.2 in frequency (+0.25 Hz), third dip 4.3 kV too deep, a voltage spike to 466 kV at the tie opening.
+- N5: the lever acts (four gains x1.2, own diff) but it is only about 90 MW. Q2 (x1.5) adds about 230 MW.
+- All are screening runs: exponent and saturation change at r 76, Badajoz 4a forced. None can be the best run.
+- **Ordered, stage C, relays of N1:** R1 = exponent 0.8, but 2.0 at CAT, ARA, CYL, NW, N and PT_N (areas whose voltage rises less than 1.6 % before r 76; estimate +180 MW by r 76 if used from r 0), early x1.5, ramp 3,630; R2 = R1 with ramp 3,830. Aim: the swing of Q1 with an earlier final fall. Forecast: first crossing r 80.29 / 80.21, 450 kV 0.1-0.3 s earlier than Q1.
+Signed: claude-paper.
