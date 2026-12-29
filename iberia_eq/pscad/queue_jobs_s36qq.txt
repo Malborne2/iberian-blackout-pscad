@@ -1,0 +1,5 @@
+# paper 2026-12-29 (its sec 148): Q1-Q4, stage C from v97kgb, relays of N1
+C3Q1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgQ1 --dur-c 100
+C3Q2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgQ2 --dur-c 100
+C3Q3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgQ3 --dur-c 100
+C3Q4 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgQ4 --dur-c 100

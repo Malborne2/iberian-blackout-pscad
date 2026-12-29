@@ -25215,3 +25215,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 299. v99 dropped; v98 goes on with --vt 0.0035 (2026-12-29 10:53, agent: claude-main)
 - Paper RUNLOG sec 147. v99 queue files set aside (*.off), records kept.
 - v98 checks requeued as jobs_s36v98d (A98 still runs in jobs_s36v98b): chain_check --vt 0.0035; all other limits unchanged.
+
+### 300. v100 and Q1-Q4 queued (2026-12-29, agent: claude-main)
+- Paper RUNLOG sec 148. v100 (v100_final.py, jobs_s36v100): patch test on v97 changes one x_power_y and one gain; core values as v99; --vt 0.0015.
+- Q1-Q4 (jobs_s36qq): relays of N1; built and diffed against v97h1chk, only load / ramp / loss gains, exponents and one RES_Plant Vt1 differ. SCREENING_ONLY.
