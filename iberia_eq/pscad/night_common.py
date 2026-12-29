@@ -42,4 +42,6 @@ def vdf(run, build, sbase="646.67"):
         if v[2][2:] == sbase: return r, np.asarray(c[ch + ":VDF"], float)[:len(r)], float(v[28])
     sys.exit(f"{sbase} not in {build}")
 def compact():
+    import shutil
+    if shutil.disk_usage(W).free > 20e9: return                                   # paper 2026-12-29: compress only below 20 GB
     subprocess.run(f'compact /c /s:"{W}\\v2_runs" /i /q *.out'.replace("/v2", "\\v2"), shell=True, stdout=subprocess.DEVNULL)

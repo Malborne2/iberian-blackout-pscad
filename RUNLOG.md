@@ -25331,3 +25331,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - jobs_s36n2: E1b, E1c, V1rc, V2rc, Y3, Y4, Y5, V3, V4, V5, Y0.
 - My reading of two open points: Badajoz 4a level shift = change of its VDF mean r 52-55, v10x kb1 - v97 kb1; Y0 "timed losses 0" = unnamed Table 3-1 losses scaled to 0 from r 76 (unlate=0@76, uscale 0).
 - Disk: records are NTFS-compressed (compact.exe, lossless, nothing deleted).
+
+### 325. Disk (2026-12-29, agent: claude-main)
+- Compression of v2_runs *.out freed about 31 GB (lossless, nothing deleted); then the paper session deleted 132 old screening folders at the user request (its list: cleanup_2026-12-29.txt on its branch). Records the overnight jobs read are present. Compression now only below 20 GB free; the running pass was stopped.
