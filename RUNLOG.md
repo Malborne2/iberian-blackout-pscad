@@ -25224,3 +25224,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - chain_check v98b1 against v97b1 with --vt 0.0035: 4 MISS, RES_Plant thresholds moved 0.0041-0.0042 pu. Carmona rms -1.80 kV, France PFR +62 MW (warnings).
 - Granada margin at end of B1: threshold 413.92 kV, GRA_TS max 403.64, margin 10.3 kV.
 - Sent to the paper session for a decision.
+
+### 302. v98 dropped; v100 chain checks with --vt 0.0045 (2026-12-29, agent: claude-main)
+- Paper RUNLOG sec 149. v98 queue files set aside, records kept.
+- v100 checks requeued as jobs_s36v100b (A100 still runs in jobs_s36v100): --vt 0.0045; Carmona 2 kV, frequency, trip list, trip times and Granada time unchanged.
