@@ -24978,3 +24978,28 @@ Signed: claude-paper.
 - **Ordered, stage C from v97kgb, relays of H1 in all (nine plants emergent):** M1 = exponents of K1, early x1.5, ramp 3,680; M2 = M1 with early x1.0, ramp 3,880; M3 = exponent 1.5, CAT / ARA 2.0, early x1.0, ramp 3,580; M4 = M3 with early x1.5; M5 = exponent 1.2 on all loads (Table 4-23, no area fit), early x1.5, ramp 3,480; M6 = M5 with early x1.0, ramp 3,680. Forecast: first crossing r 80.22-80.30, exchange 700-950, f 0.15-0.22 Hz, 450 kV at r 83.3-83.7.
 - **Ordered, chains from r 0 (one parameter set, no change at r 76):** v98 = v97 with load P exponent 1.2 on all loads and knee 1.21 from r 0; v99 = the same with exponent 2.0. Gains set so that the settled pre-event power stays as in v97. The final area exponents are open; the two chains bracket them and show whether the pre-event path (Granada r 57.27, Carmona, frequency) survives. Relays and ramp are chosen at stage C, with a record check that they are dormant before r 76. Risk: v94 (exponent 1.2, lines x1.10, 22 ohm) tripped Granada at r 22.55.
 Signed: claude-paper.
+
+### 145. K4, K5 and L1-L4 results; Cuenca threshold not robust; v99 build check (2026-12-29, agent: claude-paper)
+
+| Run | Exchange MW | Zero crossings r | AC import r 80.0 MW | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f Hz |
+|---|---|---|---|---|---|---|---|
+| K4 (exponent 1.2, CAT / ARA 2.0, ramp 3,380) | 1,083 | 80.28 / 80.82 / 81.29 | 2,798 | 435.6 / 451.5 | 11.8 | 83.86 / 84.33 / 84.62 | 0.24 |
+| K5 (K4, relays of H1) | 967 | 80.25 / 80.79 / 81.27 | 2,483 | 434.2 / 451.7 | 11.5 | 83.81 / 84.28 / 84.59 | 0.21 |
+
+- K5: Cuenca trips at r 77.86 (report 78.95, -1.09 s). After Badajoz the relay voltage stays near 1.0845 for about 1 s; in H1 the 1.2 s timer resets, in K5 it does not. Threshold to be chosen again for v98; M1-M6 to be read with their Cuenca trip time.
+
+**Dip r 56-65 (`ce_probe_score.py v97kgb v97kgL1b v97kgL2b v97kgL3b v97kgL4b --fig iberia_eq/pscad/figs/r55_65_L.png`, own check, equal to the executor's §295):**
+
+| Run | Carmona rms r 56-65 / 65-76 kV | Lowest error kV | f rms mHz | France p-p r 60-66 MW |
+|---|---|---|---|---|
+| base v97kgb | 3.32 / 0.86 | -7.1 | 9.1 | 350 |
+| L1 (exponents of K4) | 3.54 / 0.76 | -7.4 | 9.1 | 419 |
+| L2 (2.0 on all loads) | 3.48 / 1.18 | -7.5 | 10.6 | 564 |
+| L3 (L1 + Moroccan PSSK 20) | 2.99 / 1.69 | -5.9 | 13.0 | 832 |
+| L4 (Moroccan PSS limit 0.015) | 3.23 / 1.33 | -8.6 | 11.8 | 511 |
+
+- Forecast for L1 and L2 (0.5-1.5 kV shallower) refuted: the load exponent is no lever here. L3 gains 1.2 kV and more than doubles the swing on the French tie; L4 moves the error from the first trough (r 58.3) to the second (r 61.7). None adopted.
+- Seen in the figure: Carmona is already about 2 kV low before the trip (r 55-57), and in every run a second trough at r 61-63.5 follows the first.
+- Build check, own diff of the .pscx: v97 -> v99 differs only in load exponent and gain (16 loads), the core settings of 49 varrlc0 blocks (CF, CV are its frequency and voltage inputs) and derived RES thresholds (up to 0.003 pu). v98 was still in its stage A form, so its full diff is open. Granada margin of both: open until the B1 records exist.
+- My wait script counted refused starts as finished runs (it matched the copy line of a failed run); it now asks for the end time too. No reported result was affected; a status message was.
+Signed: claude-paper.
