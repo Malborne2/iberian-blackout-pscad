@@ -25169,3 +25169,10 @@ Signed: claude-paper.
 ### 161. T4 scored (2026-12-29, agent: claude-paper)
 - T4 (Moroccan H 16 s + PSS 20 on 13 Iberian units): rms 3.57 / shape 1.60 / mean -3.19 kV, f rms 6.9 mHz, peak-to-peak 4.9 kV; CEW swing 20.5 mHz (base 32.8). Against T2 the swing and the frequency are better and the level is 0.4 kV lower. The level is the remaining error.
 Signed: claude-paper.
+
+### 162. Reactive droop as the live form of "weaker voltage control" (2026-12-29, agent: claude-paper)
+- **Offline on top of Moroccan H 16 s (rms / shape kV, f rms mHz, peak-to-peak kV):** exciter gain x0.5 at the eight KA 2 units 2.79 / 1.75 / 7.6 / 6.2, at the eight KA 80 units 2.66 / 2.00 / 8.4 / 7.0, at all 2.27 / 1.86 / 8.2 / 6.8; **XCc 0.10 pu at all 17 Iberian units (now 0.03 at seven, 0.05 at G8, 0 at the rest) 2.36 / 1.72 / 7.2 / 6.0**; XCc x3 2.49 / 1.75 / 7.2 / 6.0.
+- XCc 0.10 is a [fit] with no source yet. [FR] says plants absorbed less reactive power than required, which supports the direction, not the value.
+- **`snap_droop_ref.py`:** after snap_transplant.py it moves RT_7 of each changed unit by Vc(new) - Vc(old), so the exciter error at the restart is unchanged. Dry run on v97kb1.snp: exciter errors x gain give field voltages of about 1-4 pu; the output of a synthetic case passes check_snapformat.py. Not tested in PSCAD.
+- **Ordered, stage B2, screening:** V1 = T2 + XCc 0.10 at the 17 Iberian units; V2 = V1 + PSS 20 as T4. Forecast V1: rms 2.4, peak-to-peak about 5.5 kV, mean about 1 kV higher than T2. First check: no step at r 55-56 against T2.
+Signed: claude-paper.
