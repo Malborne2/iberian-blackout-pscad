@@ -10,6 +10,6 @@ for k in sorted(set(a) | set(b)):
     if len(a[k]) != len(b[k]): print("COUNT", k, len(a[k]), len(b[k])); continue
     for i, (p, q) in enumerate(zip(a[k], b[k])):
         P, Q = dict(p), dict(q)
-        for z in P:
-            if P[z] != Q.get(z): n += 1; print(k, i, P.get("Name") or f"P0 {P.get('P0', '')}", z, P[z], "->", Q.get(z))
+        for z in sorted(set(P) | set(Q)):
+            if P.get(z) != Q.get(z): n += 1; print(k, i, P.get("Name") or f"P0 {P.get(chr(80) + chr(48), chr(32))}", z, P.get(z), "->", Q.get(z))
 print("differences", n)

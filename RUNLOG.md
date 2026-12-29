@@ -25189,3 +25189,14 @@ Exponent 2.0 at the R areas (CAT, ARA, CYL, NW, N, PT_N), the first number elsew
 - U2 against U3: the early losses x1.5 bring the final fall forward by about 0.3 s. U3 is the most even run: better dips and frequency than N3, fall 0.09-0.17 s late, exchange worse because the swing is 0.02-0.05 s later.
 - **Ordered:** Y1 = U3 with ramp 3,730; Y2 = U3 with Moroccan H 8 s and ramp 3,830.
 Signed: claude-paper.
+
+### 164. v100 stopped at the K check; cause of the level drop: set-points sampled from ripple at release (2026-12-29, agent: claude-paper)
+- **CK100 MISS** (Carmona -2.76 kV at r 36.92, limit 2). Against Fig 1-8, r 0.5-54.5 (`settle_cmp.py v97kb1 v100kb1 --fig figs/v100_b1.png`): v97 rms 1.19 kV, v100 2.01 kV, -3.6 kV at r 50-54.5. The gate is right; G100, G100p and stage C are not continued from this record.
+- **Not the exponent alone:** CAT rises about 1 % before r 76 (about 55 MW). CAT itself differs by -0.5 kV, SCE / CAR / BAD / GRA by -2 to -3 kV.
+- **Where it starts:** v97a and v100a agree within 0.03 kV up to t 2.0 s, then step apart at the release of the machines. Mean Carmona difference from v97a over t 2-3 s: v80a +0.21, v98a -0.14, v99a +0.82, v100a -1.49 kV. v98, v99 and v100 all have the core change, so it is not the common cause.
+- **Cause (to be proven):** at release SANDH2 stores one momentary sample of the exciter reference (RT_7), power (PMH), reactive power (QH) and stabiliser voltage (VH). `snap_held.py` on the four stage A snapshots: RT_7 differs by up to 0.005 pu at the KA 80 units (more at the KA 2 units, where the error is divided by a small gain), QH by up to 0.054 pu at the 1,035 MW unit in v100a (about 56 MVAr) and 0.077 pu at the 414 MW unit in v98a. Ripple p-p just before release in v97a: VREFO 0.003-0.11 pu, QOUT up to 0.10 pu.
+- Not explained yet: the growth of the gap from -1.1 kV (r 0-10) to -2.3 kV (r 30-40).
+- **Ordered, proof P0:** v100a.snp with the 88 stored set-points of v97a (`snap_setpoint.py`; dry run: problems 0, FORMAT OK, sha256 2443c472...), stage B1 as v100b1. Forecast: Carmona difference to v97b1 falls from -0.9 kV to within +-0.4 kV.
+- **Consequence:** two cold starts of the same design can differ by 1-2 kV at Carmona. The next chain should store averaged set-points at release.
+- **case_diff.py corrected:** it ignored parameters present only in the second case (the core parameters of v100). Rechecked with the corrected tool: T1-T4, V1, V2, X1-X3, T5r, U1-U3, Y1 differ from their bases only as ordered.
+Signed: claude-paper.
