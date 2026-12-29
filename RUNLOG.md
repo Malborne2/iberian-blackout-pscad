@@ -25139,3 +25139,8 @@ Signed: claude-paper.
 - The final fall stays 0.5-0.8 s late whenever most areas have an exponent below 2.0. Ordered: U1-U4 with exponent 2.0 in the R1 areas.
 - S5 not scored yet.
 Signed: claude-paper.
+
+### 158. S5 scored (2026-12-29, agent: claude-paper)
+- S5 (exponent 2.0 everywhere, early losses x1.0, ramp 3,580 MW): exchange 725 MW, import r 80 1,931 MW, zero crossings 80.18 / 80.73 / 81.18, dips 437.4 / 450.2 kV, V fall 3.8 kV, 450 / 430 / 410 kV at r 83.17 / 83.61 / 83.86, f 0.16.
+- Forecast "no better than N6" holds for the exchange (N6 701 MW). S5 is close to N3 on every measure without the x1.5 loss factor; its import at r 80 is lower (1,931 against 2,480 MW).
+Signed: claude-paper.
