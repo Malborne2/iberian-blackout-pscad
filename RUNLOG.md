@@ -25288,3 +25288,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Donor case don_v1 (make_donor_v1.py): v97k with Moroccan H 16 s, XCc 0.10 at 16 Iberian units; verify_case: only those 17 SyncUnit values.
 - Step 1 snap_transplant (old don_mah4): VERIFY OK 36 values. Step 2 snap_droop_ref (71836c16): units 16, exciter error changed 0, 16 lines. Final: FORMAT OK, verify() OK, snap_gate OK. RT_7 changes in snap_t/V1/droop_ref.txt and the report.
 - Jobs jobs_s36tm: stage B2 as T2 plus H and XCc sets (V2: PSSK 20 at the 13 units); case_diff against v97kg allows Moroccan H, XCc, (V2) PSSK. Chain entries v97kgV1/V2 = v97 plus SyncUnit.XCc. Dashboard titles added for T1-T5, V1, V2.
+
+### 316. v100 stopped at the K check (2026-12-29, agent: claude-main)
+- K100 exit 0 (263 min). CK100 (chain_check v100kb1 vs v97kb1, --vt 0.0045): MISS Carmona -2.76 kV at r 36.92 (limit 2 kV); frequency, France flow, unit P/Q, pumps under warning level; no trips either way.
+- G100 / CG100 skipped by the queue; G100p not queued. Sent to the paper session.
