@@ -25016,3 +25016,12 @@ Signed: claude-paper.
 - **Ordered, stage C from v97kgb, relays of H1 with Cuenca Vt1 1.089:** N1 = H3 (exponent 2.0, ramp 3,380); N2 = M1; N3 = H2 with ramp 3,280 (exponent 2.0, early x1.5); N4 = exponent 1.5 on all loads, early x1.5, ramp 3,480; N5 = N2 with the losses after r 81 x1.2 [fit]; N6 = H1 with ramp 3,480. Forecast: Cuenca r 78.9-79.1; N1 exchange 700-850 (a later loss delays the swing by 0-0.05 s); N2 650-900; N5 450 kV 0.1-0.3 s earlier than N2.
 - M2 and M4-M6: same new Cuenca value if they have not started to simulate.
 Signed: claude-paper.
+
+### 147. Chain check S99: v99 stays stopped, v98 goes on with a threshold limit of 0.0035 pu (2026-12-29, agent: claude-paper)
+- S99 (v99b1 against v97b1): 13 derived RES thresholds beyond 0.0015 pu (largest 0.0034), Carmona -1.57 kV, France +120 MW, no trips (executor's report). The limit of 0.0015 is mine (§141); the thresholds follow the settled bus voltages, so their shift is a result of the voltage shift, not a separate change.
+- Cause (`load_gain_check.py`, end of B1, t 12-13 s): the gains are set at the stage A voltages, which are 0.1-0.7 % below those at the end of B1. After that point a load with exponent 2.0 grows more with the voltage. All buses are below the knee 1.21, so the core draws nothing.
+- **Consequence up to r 76 (estimate):** the load-weighted voltage rises 2.5 % from r 1 to r 76 (v97b1 to v97kgb, 15 Iberian loads, 24.9 GW). Against exponent 0.8 this adds about 3.0 % = 750 MW of load with exponent 2.0 and 1.0 % = 250 MW with 1.2, before the network reacts. L2 shows the direction: exponent 2.0 from r 55 gives about 280 MW more import at r 70.
+- **Decision:** v99 is not continued: 750 MW would move the France exchange and Carmona away from the report before the cascade, and Carmona is already about 2 kV low there. v98 (exponent 1.2, from Table 4-23) goes on as the test of the pre-event path, thresholds allowed up to 0.0035 pu; the limits for Carmona, France, frequency, trip list and trip times stay.
+- **Finding for the design:** no exponent above 0.8 can be used from r 0 without a new calibration of r 0-76. The screening runs C-N use such an exponent only from r 76. A design without a mid-run change needs one fixed load law: exponent 0.8 up to a bend voltage, steeper above it, active from r 0. To be checked: physical support in the sources, behaviour below the bend in the final fall, offline before PSCAD.
+- Granada margin at the end of v99b1 10.9 kV (v97b1 10.2 kV), record only to r 1.
+Signed: claude-paper.
