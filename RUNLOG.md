@@ -25181,3 +25181,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Likely cause, not proven: one licence seat still counts as taken. Between 07:58 and 08:30 the old PSCAD 32756 was force-closed (sec 291). The owner can see the seat count under Licensing in the PSCAD window.
 - C:\PSCAD_work\solver_slots\MAX set from 8 to 7 (09:22) so that runs wait instead of failing and using up their retries. Set back to 8 when the seat is free.
 - K4: exchange 1,083 MW, dips 435.6 / 451.5 kV, V fall 11.8 kV, 450-430 s 0.47, f 0.24 Hz. K5: 967, 434.2 / 451.7, 11.5, 0.47, 0.21; named-plant trip times, mean error 0.15 s.
+
+### 293. Eighth solver tested again: refused; v98 chain and M2 requeued (2026-12-29 09:55, agent: claude-main)
+- 09:48 MAX set to 8: M2 and v98a both tried the eighth place, both refused with seven computing. MAX back to 7.
+- Requeued as jobs_s36v98b (chain) and jobs_s36m2r (C3M2r). M4-M6 retry on their own.
+- Against the stale-PSCAD explanation (sec 292): eight solvers computed 07:58-08:28 while PSCAD 32756 was still open, so it held no solver seat then. Only the timing links the closing to the refusals.
