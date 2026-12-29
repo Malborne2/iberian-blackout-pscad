@@ -18,6 +18,7 @@ keys (new start load flow with the same unit powers for any network change):
   cab=s  the cable charging fades over this time BEFORE the Morocco tie opens (fault of patch_macable.py, RUNLOG sec 81; 0 = correct)
   pslo=pu lower PSS limit of the Moroccan unit (0.03 as built)      columns PMA / QMA: Spain to Morocco at the Spanish shore, charging included
   fro=r  France tie opens (record of the run)   nuc=1  nuclear under-frequency trips as built, tn.<RT_1|RT_2|RT_3>=r fixed times, wf.<label>=Hz other threshold, disc=1 with the generator breaker   knee=v  core knee (1.17)
+  ap.BUS=<exp> load P exponent of one bus, e.g. ap.CAT=1
   xp=MW, xq=Mvar  test only: extra Iberian demand from r xr (83.2) over 0.2 s, to separate the effect of MW and Mvar on frequency and voltage
   ptdg=MW  timed loss of Portuguese embedded generation at r 81.0 (1,073 as built; 0 = only the frequency relays, 896 MW)
   late=f timed losses after r 79.98 times f, late2=f those after r lcut (80.9)   uf=Hz,ufd=s  every other Iberian unit leaves the grid at under-frequency (diagnostic), ufs=1 staggered, ufm=MVA only units of this size or larger, ud.<label>=1 only the named units (nuclear: breaker opens with their trip)
@@ -157,6 +158,10 @@ def simulate(D, var, r1=81.4, dt=0.002):
     fr_ = var.get("res", 1.0); pr = np.array([x["p"] for x in R]) * fr_; qr = np.array([x["q"] for x in R]) * np.where([x["trip0"] for x in R], var.get("ff", 1.0), fr_); alive = np.array([not x["trip0"] for x in R]); pr = np.where(alive, pr, 0)
     Y, T = ybus(D, var, order); V2 = np.ones(n, complex); V2[:nb] = V; V2[ix["FRW"] if "split" in var else 0] = V[ix["FR"]] if "split" in var else V2[0]
     ap, bq, kf = var.get("ap", 0.8), var.get("bq", 6.0), var.get("kf", 0.0) / 100
+    if any(k.startswith("ap.") for k in var):
+        ap = np.full(len(ld), float(ap))
+        for k in var:
+            if k.startswith("ap."): ap[ix[k[3:]]] = var[k]
     fql = [1.0]
     def sload(v, vf): vf = np.clip(vf, .5, 1.5); r_ = v / vs; f_ = vf / vs; return ld.real * r_ ** 2 * f_ ** (ap - 2) + 1j * (ql / fql[0] * r_ ** 2 * f_ ** (bq - 2) + qz * r_ ** 2), hv * np.minimum(1, (v / 0.5) ** 2)
     changed = any(k in ("cat", "nfr", "cew", "split", "frl", "res") or k[:2] in ("p.", "lx") or k == "es" for k in var) or "ff" in var; Q = a("Q").copy()

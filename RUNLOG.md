@@ -24930,3 +24930,30 @@ Signed: claude-paper.
 - Trip times read from the records (E1n - Table 3-3): Sevilla +0.18, Malaga +0.28, Cuenca -0.13, the others within 0.06 s. The swing of E1n is 0.09-0.12 s late at the second and third crossing: this makes the exchange error, not the size of the swing.
 - **Ordered (stage C from v97kgb, relays trip nine plants):** H1 = E1n with the published delays of Sevilla (1.08 -> 1.0 s) and Malaga (1.11 -> 1.0 s) (SOURCES sec 21); H2 = H1 + early losses x1.5; H3 = H1 + ramp 3,380 MW; H4 = H2 + ramp 3,380; H5 = H2 + ramp 3,580. Forecast: H1 Sevilla +0.10, exchange 900-1,150; H4 or H5 650-800; 450 to 430 kV 0.38-0.45 s.
 Signed: claude-paper.
+
+### 143. Audit of v97kgC2; load exponent by area holds the import; K1-K5 and L1-L4 ordered (2026-12-29, agent: claude-paper)
+**Audit (owner: best run if all trips are emergent and nothing changes mid-run). C2 does not pass:**
+1. Ten named plants trip by clock (rforce, Table 3-3 times), their relays are off (Vt1 1.5).
+2. The load P exponent changes at r 76 from 0.8 to 2.0 (patch_alpha76, power at r 76 kept). Table 4-23 gives 1.2 (residential, summer).
+3. Transformer saturation (knee 1.21) and several relay settings of area and named plants are set at r 76. Before that the area relays are off.
+4. Early losses r 80.02-80.65 x1.5 of Table 3-1; net-load ramp 3,180 MW at r 77.94-79.44; both [fit].
+No component was added or removed (4,612 = 4,612). The three unit breakers open after their own 47.5 Hz criterion + 0.3 s; tie to France and Morocco pumps by their own relays.
+**Consequence:** C2 is the best screening run, not a best run. A best run needs a chain from r 0 with one set of parameters: exponent, saturation and relays from r 0, nine plants on their relays. This is the next design (v98), once K has fixed the exponent.
+
+**Why the import comes back too early (circled by the owner), power balance of C2 (pb.py, MW against r 76.35):** r 79.4 -> 80.0: AC import 4,518 -> 2,120, RES -212, machines -364, load -2,954. The return is carried by load that falls with the voltage.
+**Offline (`swing_free.py v80kgAE1c`, new key ap.BUS; exchange r 77-81.4):**
+
+| Case | rms MW | Zero crossings r | import r 79.6 / 80.0 | dip 2 kV |
+|---|---|---|---|---|
+| report | - | 80.26 / 80.76 / 81.18 | 3,750 / 2,890 | - |
+| exponent 2.0 everywhere (as C2) | 1,164 | 80.23 / 80.76 / 81.17 | 4,450 / 2,310 | 444.7 |
+| 1.0 only at CAT | 1,633 | 80.10 / 80.66 / 81.09 | 4,240 / 1,120 | 438.9 |
+| 1.0 everywhere | 1,153 | 80.26 / 80.78 / 81.22 | 4,780 / 2,990 | 437.2 |
+| **1.0, CAT and ARA 2.0, ramp +300 MW** | **1,047** | 80.25 / 80.76 / 81.18 | 4,720 / 2,850 | 443.7 |
+| less ramp, later step (r 79.5-80.0) | 1,215-3,241 | later at all crossings | - | - |
+
+- Stiff load at CAT alone makes it worse (my first guess, refuted): the load relief there holds the two systems together. Stiff load elsewhere keeps the overvoltage from adding demand at r 78-79.5, so the peak moves to r 79.6.
+- `patch_alpha76.py` has a new option `--zone CAT:2.0,ARA:2.0`.
+- **Ordered, stage C from v97kgb, base C1p (forced trips, losses x1.0) unless stated:** K1 = exponent 1.0, CAT / ARA 2.0, ramp 3,480; K2 = K1 with 3,280; K3 = K1 with early losses x1.5; K4 = exponent 1.2 (Table 4-23), CAT / ARA 2.0, ramp 3,380; K5 = K4 with the relays of H1 (nine plants emergent). Forecast K1: import peak r 79.5-79.6, 2,700-3,100 MW at r 80.0, exchange 500-620, dip 2 435-437 kV, f 0.12-0.18 Hz.
+- **Ordered, r 55-65 dips, stage B2 (r 55-76) from v97kb1, screening:** cause known (S35 sec 22-28): after the Granada trip the Moroccan PSS lowers its field (about -220 Mvar at r 58.3); it also damps the 0.22 Hz mode, so it cannot be removed. New lever: the load exponent, never tested in this window. L1 = exponent as K4 from r 55; L2 = exponent 2.0 everywhere from r 55; L3 = L1 + Moroccan PSSK 20 (was 60); L4 = Moroccan PSS output limit 0.015 pu (was 0.03) if not yet run in PSCAD. Score: ce_probe_score. Forecast: L1 and L2 dip 0.5-1.5 kV shallower; L3 +2 kV with more swing at r 60-66.
+Signed: claude-paper.
