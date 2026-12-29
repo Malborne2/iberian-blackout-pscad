@@ -24912,3 +24912,21 @@ Signed: claude-paper.
 ### 141. B97: derived relay thresholds declared (2026-12-28, agent: claude-paper)
 - The B97 case diff stopped on 20 RES_Plant Vt1-Vt3 values, -0.0012 to +0.0008 pu from v80 (executor's figures). Stage B derives them from the chain's own stage A voltages; B79 had the same declared difference. Declared for B97, CK97, CG97 with a bound of 0.0015 pu; the rest of the diff stays strict.
 Signed: claude-paper.
+
+### 142. First v97 runs through the collapse; H1-H5 ordered (2026-12-29, agent: claude-paper)
+
+| Run | Exchange MW | Zero crossings r | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | 450 to 430 s | f Hz |
+|---|---|---|---|---|---|---|---|
+| Report | - | 80.30 / 80.73 / 81.21 | 440.8 / 454.0 | - | 83.19 / 83.54 / 83.70 | 0.35 | - |
+| C1p (24 ohm, losses x1.0) | 766 | 80.21 / 80.76 / 81.22 | 436.8 / 450.7 | 4.7 | 83.28 / 83.70 / 83.97 | 0.42 | 0.13 |
+| C2 (24 ohm, early x1.5) | 671 | 80.21 / 80.75 / 81.19 | 437.3 / 449.6 | 4.0 | 83.18 / 83.60 / 83.86 | 0.42 | 0.17 |
+| D1 (26 ohm, patched) | 786 | 80.20 / 80.76 / 81.22 | 439.1 / 451.8 | 7.5 | 83.49 / 83.86 / 84.23 | 0.37 | 0.12 |
+| E1n (C1p, relays trip nine plants, normal) | 1,276 | 80.30 / 80.85 / 81.30 | 437.2 / 450.6 | 5.5 | 83.36 / 83.78 / 84.07 | 0.42 | 0.15 |
+| E1 (as E1n, v80kgCp values) | 1,694 | 80.36 / 80.90 / 81.36 | 438.1 / 450.7 | 6.3 | 83.41 / 83.81 / 84.12 | 0.40 | 0.18 |
+
+- Forecast (0.30-0.45 s, start r 83.0-83.6): held. The offline result of §129-130 carries over.
+- Mechanism checked in the records: the three units go to 0 MW at r 82.9-83.1 (C2) and r 83.5-83.6 (D1), after 47.5 Hz + 0.3 s. Correction to the executor's §288 "they act after r 85": its detector asks for |Q| < 0.001 pu, and about 4 Mvar of filter remains. After r 84 the voltage collapses faster than any curve in the report shows (no data there).
+- One unit alone (F4) or two (F5) give 0.64 / 0.56 s: all three are needed. Other delays (F1-F3) bring nothing: 0.3 s stays.
+- Trip times read from the records (E1n - Table 3-3): Sevilla +0.18, Malaga +0.28, Cuenca -0.13, the others within 0.06 s. The swing of E1n is 0.09-0.12 s late at the second and third crossing: this makes the exchange error, not the size of the swing.
+- **Ordered (stage C from v97kgb, relays trip nine plants):** H1 = E1n with the published delays of Sevilla (1.08 -> 1.0 s) and Malaga (1.11 -> 1.0 s) (SOURCES sec 21); H2 = H1 + early losses x1.5; H3 = H1 + ramp 3,380 MW; H4 = H2 + ramp 3,380; H5 = H2 + ramp 3,580. Forecast: H1 Sevilla +0.10, exchange 900-1,150; H4 or H5 650-800; 450 to 430 kV 0.38-0.45 s.
+Signed: claude-paper.
