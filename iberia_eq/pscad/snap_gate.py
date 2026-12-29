@@ -140,6 +140,31 @@ def one_sided(old, others, no):
         bad = [f"{d}.{k}" for d, k in S if (d, k) not in LIVE_ONE_SIDED]
         if bad: no(f"parameters in only one case and not known to be live ({os.path.basename(other)}): " + ", ".join(bad[:20]))
 
+def setpoint_changes(O, T, so):
+    """(reason to refuse or "", set-points moved, STORF copies moved) between an original snapshot O and a patched one T.
+    A set-point is the STOF slot of slots() AND the hold block's own copy in STOR (snap_setpoint.stor): both must change, to the same value
+    (paper RUNLOG sec 166). A STORF place may change only as an exact copy of a set-point (same value before and after). Nothing else."""
+    import snap_setpoint as sp
+    F, G = sp.sec(O, "STOF"), sp.sec(O, "STORF"); H, hs = sp.stor(O, so)
+    changed = lambda p: O[p[0]].split()[p[1]] != T[p[0]].split()[p[1]]
+    ok, pairs, moved = set(), set(), 0
+    for (lab, i, v), q in zip(so, hs):
+        a, b = F[i - 1], H[q]
+        if not changed(a) and not changed(b): continue
+        if not (changed(a) and changed(b)): return f"{lab} {v}: only {'STOF' if changed(a) else 'STOR'} changed, both must", 0, 0
+        if sp.val(T, a) != sp.val(T, b): return f"{lab} {v}: new STOR value {sp.val(T, b)} is not the new STOF value {sp.val(T, a)}", 0, 0
+        ok |= {a, b}; pairs.add((sp.val(O, a), sp.val(T, a))); moved += 1
+    copies = {p for p in G if changed(p) and (sp.val(O, p), sp.val(T, p)) in pairs}; ok |= copies
+    if len(O) != len(T): return "other number of lines", 0, 0
+    for i, (a, b) in enumerate(zip(O, T)):
+        if a == b: continue
+        x, y = a.split(), b.split()
+        if len(x) != len(y): return f"line {i + 1} has another number of values", 0, 0
+        for m in range(len(x)):
+            if x[m] != y[m] and (i, m) not in ok: return f"changed value outside the set-point places: line {i + 1} value {m + 1} {x[m]} -> {y[m]}", 0, 0
+    if not moved: return "no set-point changed", 0, 0
+    return "", moved, len(copies)
+
 def setpoints_only(R, snapshot, work, sha, no):
     """"Set-points only" (claude-main 2026-12-29, paper session, under the owner's screening exemption of 2026-12-28): the started case IS
     the snapshot's case and the snapshot differs from its original only in stored set-points that snap_setpoint.py took from another build.
@@ -162,23 +187,9 @@ def setpoints_only(R, snapshot, work, sha, no):
         if hashlib.sha256(open(again, "rb").read()).hexdigest() != sha: no("set-points only: snap_setpoint repeat gives another file than the one to run")
     O, T = sp.R(I["snp"]), sp.R(snapshot)
     if len(O) != len(T): no("set-points only: other number of lines")
-    F, G = sp.sec(O, "STOF"), sp.sec(O, "STORF")
-    slot = [F[i - 1] for _, i, _ in sp.slots(I["case_old"])[0]]
-    def tokens(L, p): return L[p[0]].split()[p[1]]
-    moved = {p: (sp.val(O, p), sp.val(T, p)) for p in slot if tokens(O, p) != tokens(T, p)}
-    ok = set(moved) | {q for q in G if (sp.val(O, q), sp.val(T, q)) in set(moved.values())}
-    bad, n = [], 0
-    for i, (a, b) in enumerate(zip(O, T)):
-        if a == b: continue
-        x, y = a.split(), b.split()
-        if len(x) != len(y): no(f"set-points only: line {i + 1} has another number of values")
-        for m in range(len(x)):
-            if x[m] != y[m]:
-                n += 1
-                if (i, m) not in ok: bad.append((i + 1, m + 1, x[m], y[m]))
-    if bad: no(f"set-points only: {len(bad)} changed value(s) outside the set-point slots, first: line {bad[0][0]} value {bad[0][1]} {bad[0][2]} -> {bad[0][3]}")
-    if not moved: no("set-points only: no set-point changed")
-    print(f"snap_gate: patched snapshot OK (snap_setpoint, set-points only, sha256 {sha[:16]}, {len(moved)} set-points and {n - len(moved)} stored copies changed, nothing else): SCREENING ONLY")
+    why, moved, n = setpoint_changes(O, T, sp.slots(I["case_old"])[0])
+    if why: no("set-points only: " + why)
+    print(f"snap_gate: patched snapshot OK (snap_setpoint, set-points only, sha256 {sha[:16]}, {moved} set-points (STOF and STOR) and {n} STORF copies changed, nothing else): SCREENING ONLY")
     return sha
 
 def patched(report, snapshot, work):

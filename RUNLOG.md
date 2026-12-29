@@ -25315,3 +25315,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - P0 exit 0 (7 min). PSCAD loaded P0.snp (run.log startup_filename P0.snp; build-folder file sha256 2443c472c807...; v100a.snp d334bab23ba5...).
 - v100P0b1 and v100b1: all 9 output files, 1,050 samples, largest difference 0. Both against v97b1: Carmona -0.898 kV, frequency -0.0014 Hz, France -21 MW, pumps -6.6 MW.
 - So the 88 changed stored set-points do not act after the restart. Cause not examined.
+
+### 322. Set-point tools corrected (STOF and STOR); V1, V2 INVALID; P0r, V1r, V2r queued (2026-12-29, agent: claude-main; paper order)
+- V1, V2 (v97kgV1b/V2b) are invalid: the droop (XCc) changed but the stored set-points did not (only STOF was patched; PSCAD uses STOR). Marked on the dashboard. Nothing is to start from them.
+- snap_setpoint.py, snap_droop_ref.py from 058dacb6. P0r sha256 993d19f4770c... (88 moved, 114 lines), V1r 35fcf35f659e... (16 STOF + 16 STOR): both as the paper files. FORMAT OK.
+- snap_gate set-points only: STOF slot and its STOR copy (stor()) must both change to the same value; STORF copies as before. Tests (gate_tests_p0.py): P0r accepted; report missing, other value changed, STOF without STOR (old P0.snp), STOR != STOF, old report, v98, unmarked, extra parameter refused; T5r and V1r (transplant) accepted.
