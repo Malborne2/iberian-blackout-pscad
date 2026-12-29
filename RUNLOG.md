@@ -25126,3 +25126,16 @@ Signed: claude-paper.
 - Own value comparison with v97kb1.snp (T1-T3) and v97kgb.snp (T5): each file has the same number of rows and exactly 4 changed values, all of the Moroccan unit: H 4 to 8 / 16 / 32 / 8 s in rows 623 (STOF), 2406 (STOR), 4921 (RTCF), and 100 pi / (2 H) in row 2439. The CEW unit is unchanged.
 - `snap_gate.py` asks for donors named `<case>a.snp` (stage A). Requested change: `<case>t1.snp` is also accepted. The remaining checks stay (two donor pairs, verify(), donors hold the old and new value, screening-only mark). Basis: owner, 2026-12-28, screening runs are exempt from the snapshot gate.
 Signed: claude-paper.
+
+### 157. S1-S4 scored; U1-U4 ordered (2026-12-29, agent: claude-paper)
+| Run | Exponent | early / ramp MW | Exchange MW | Import r 80 | Zero crossings | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | 0.8, CAT 2.0 | 1.0 / 3,930 | 878 | 2,902 | 80.28 / 80.80 / 81.26 | 433.2 / 450.9 | 12.7 | 83.99 / 84.41 / 84.80 | .26 |
+| **S2** | 0.8, CAT 2.0 | 1.0 / 4,230 | **618** | 2,430 | 80.22 / 80.74 / 81.20 | 433.3 / 450.4 | 12.4 | 83.91 / 84.35 / 84.72 | .23 |
+| S3 | 1.5, CAT / ARA 2.0 | 1.0 / 3,480 | 1,080 | 2,763 | 80.28 / 80.82 / 81.28 | 436.9 / 451.3 | 10.2 | 83.68 / 84.20 / 84.49 | .17 |
+| S4 | 1.2, CAT 2.0 | 1.0 / 3,680 | 1,000 | 2,835 | 80.28 / 80.81 / 81.28 | 435.6 / 451.2 | 11.9 | 83.85 / 84.33 / 84.63 | .23 |
+- S1's crossing forecast (r 80.27) and S2's (r 80.19) hold within 0.03 s; S3's exchange forecast (650-850) does not.
+- The v100 exponent setting needs about 4,230 MW of added net load for a good swing. Sources support about 750 MW, so this is a [fit] that must be explained or replaced.
+- The final fall stays 0.5-0.8 s late whenever most areas have an exponent below 2.0. Ordered: U1-U4 with exponent 2.0 in the R1 areas.
+- S5 not scored yet.
+Signed: claude-paper.
