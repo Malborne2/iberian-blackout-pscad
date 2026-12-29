@@ -25371,3 +25371,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
   - v101: Granada trip r 52.74; threshold 1.0325 pu = 413.0 kV; relay voltage at trip 407.5 kV, peak in the 1 s before 415.9 kV; mean r 0-1 393.3, r 30-40 405.6, r 48-53 412.2 kV
   - v102: Granada trip r 49.73; threshold 1.0292 pu = 411.7 kV; relay voltage at trip 404.1 kV, peak in the 1 s before 414.9 kV; mean r 0-1 391.3, r 30-40 404.9, r 45-50 410.8 kV
   - v97 (best chain): threshold 414.6 kV; relay voltage r 0-1 396.0, r 45-50 407.6, r 50-55 409.1 kV. Reading: the new chains start lower (393.3 / 391.3) and rise more (about 19 kV against 13 kV in v97), so the voltage path moved, more than the threshold rule.
+
+### 334. v103 K stopped on early Granada too; rerun with the relay blocked (2026-12-30, agent: claude-main; paper order item 4)
+- v103: Granada trip r 47.63; threshold 1.0292 pu = 411.7 kV; relay voltage at trip 407.6 kV, peak in the 1 s before 415.1 kV; mean r 0-1 391.1, r 30-40 405.4, r 43-48 410.2 kV
+- Same change and checks as sec 333 (casebase v103k_first); partial record v2_runs/v103kb1_first. jobs_s36n8.
