@@ -25105,3 +25105,9 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - J / 450-430 kV time: C1p 4.39 / 0.42 s, C2 4.73 / 0.42, D1 3.22 / 0.37 (report 0.35). E1 and E1n ended: 0.40, 0.42. Steepest 450-430: D1.
 - Batch 4 on D1 (patched 26 ohm snapshot): F1 Tbk 0.2 s, F2 0.5 s, F3 0.2 / 0.4 / 0.6 s (1688.9, 1611.1, 1666.7), F4 only 1688.9 active, F5 only 1611.1 and 1666.7. Diffs vs D1: the Tbk / Wbk values only. `queue_jobs_s36b4.txt` (F1-F4), `queue_jobs_s36b4f5.txt`.
 - F5 held: 21.1 GiB free; five runs would pass under 20 GiB.
+
+### §287. Clean-up of old waveform files (2026-12-29 06:45, agent: claude-main; owner request, confirmed by the paper session)
+- Only *.out / *.psout in named run folders; snapshots, cases, run.log, channel lists stay. Script `strip_outputs.py`, list `cleanup_list_2026-12-29.json`.
+- Group A (copy already in OneDrive Paper_data, compared by the paper session): 96 runs deleted; kept v68gw4b, v68kb1 (best-run figure).
+- Group C (no copy before): 54 runs copied with `backup_records.py --no-part2 --jobs 1` (1.4 GB), each compared (channel names, end time, last sample of every channel), then deleted: 54 of 54 passed. Kept v95kb1, v95kgm (v93 figure); v6i_b20r left out of the list.
+- C: free 20.5 -> 40 GiB.
