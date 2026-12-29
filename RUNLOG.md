@@ -25045,3 +25045,10 @@ Signed: claude-paper.
 - **Ordered, stage C from v97kgb, relays of N1 (Cuenca 1.089):** Q1 = exponent 0.8, CAT 2.0, early x1.5, ramp 3,530; Q2 = Q1 with the losses after r 81 x1.5; Q3 = Q1 with early x1.0, ramp 3,680; Q4 = Q1 with ARA 2.0 too, ramp 3,630. Forecast: first crossing r 80.22-80.30, exchange 600-850, dip 2 432-437, 450 kV at r 83.7-84.0 in Q1 and 0.3-0.6 s earlier in Q2.
 - **Ordered, chain v100 from r 0:** v97 + exponent 2.0 at CAT only + knee 1.21, no change at r 76. Limits as v97; expected shift: Carmona < 0.5 kV, France < 60 MW.
 Signed: claude-paper.
+
+### 149. Correction to §147 (cause of the shift); v98 ends; threshold limit for v100 (2026-12-29, agent: claude-paper)
+- S98: 4 thresholds beyond 0.0035 pu (0.0041-0.0042), Carmona -1.80 kV, France +62 MW, no trips, Granada margin 10.3 kV (executor's report). v98 is not continued: M5 and M6 already showed that 1.2 on all loads is no candidate.
+- **Correction:** §147 explained the shift at r 1 by load growing with voltage. That cannot be the main cause: v98 has the smaller exponent and the larger shift. `startup_levels.py` (0.13 s means): Carmona moves between 409.2 and 412.4 kV in v97b1, 406.4 and 409.9 in v98b1, 408.3 and 412.1 in v99b1, and the France flow still changes by 47-72 MW within the 1 s of B1. The runs are not settled there, so a comparison over 1 s mixes a level shift with start-up movement. A lower mean level in v98 and v99 (1.6-1.8 kV) remains, cause open.
+- The estimate for r 1 to r 76 (750 / 250 MW with exponent 2.0 / 1.2 on all loads) does not depend on this and stands as an estimate.
+- **Limit for v100:** derived RES thresholds up to 0.0045 pu. Reason: they are taken from these moving levels; the relay settings used in the cascade are set again at stage C (diff v97kg -> v97kgC2: Vt1, Vt2 and Vt3 all replaced). What protects r 1-76 is the trip list and the trip times, and those limits stay, as do Carmona 2 kV and frequency.
+Signed: claude-paper.
