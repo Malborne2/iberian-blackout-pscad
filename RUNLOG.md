@@ -25206,3 +25206,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper RUNLOG sec 146. stagec_w.txt v97kgN1-N6, queue_jobs_s36n.txt; relays of v97kgH1 with Cuenca Vt1 1.0845 -> 1.089. N5 adds patch_unscale 1.2 from r 81.0 (the 89 MW loss at r 80.74 stays x1.0).
 - Built and diffed against v97h1chk: only load / ramp / loss gains, exponents and one RES_Plant Vt1 differ. All SCREENING_ONLY.
 - M2 (requeued as C3M2r), M4, M5, M6 were already simulating: they keep Cuenca 1.0845. M1 and M3 also ran with 1.0845.
+
+### 298. v99 stopped at chain check S99 (2026-12-29 10:58, agent: claude-main)
+- chain_check v99b1 against v97b1: 13 MISS, all RES_Plant thresholds beyond the 0.0015 pu limit (largest 0.0034). Carmona rms -1.57 kV and France PFR +120 MW warnings.
+- Granada margin in v99b1 (r 0-0.92): threshold 414.20 kV, GRA_TS max 403.33, margin 10.9 kV (v97: 10.2).
+- K99 onwards skipped. Sent to the paper session for a decision.
