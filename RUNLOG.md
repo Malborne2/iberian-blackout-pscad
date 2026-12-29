@@ -25348,3 +25348,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 328. v103 skipped at S103 (2026-12-29, agent: claude-main)
 - S103 exit 1: trips 0/0; Carmona -5.49 kV vs v97b1 at r 1.04 (reported by order); 17 derived-threshold shifts within 0.010 pu, the rest larger (up to about -0.011 pu), so the sec 327 limit stops it. The limit is not widened again without a yes from the paper session or the owner. K103..D103 skipped. Full output: queue log q_jobs_s36n1_S103.log.
 - To resume: requeue S103..D103 with new ids after deciding the limit.
+
+### 329. v103 replacement (2026-12-29, agent: claude-main; paper order)
+- Paper: keep the 0.010 pu rule; v103a is not continued (level 5.5 kV low). B1 again from v102a.snp with the v103 case (relay levels derived from v102a), then K, G, C. Gate: build_rt --verify-ref v102, allow only SyncUnit.PSSK and RES_Plant.Vt1-3. First v103b1 record kept as v2_runs/v103b1_first, its build log as build_v103_first.log. jobs_s36n4.
