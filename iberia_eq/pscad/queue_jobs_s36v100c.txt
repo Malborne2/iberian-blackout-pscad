@@ -1,0 +1,2 @@
+# paper 2026-12-29 (its sec 151): K check only; G100 held until the Badajoz 4a and Granada relay values are sent
+CK100 | 0 | ok:jobs_s36v100b:K100 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/chain_check.py --vt 0.0045 --run v100kb1 --ref v97kb1 --case v100k --ref-case v97k --diff-ref v97k --allow "x_power_y.y,gain.G,varrlc0.CF,varrlc0.CV,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3"
