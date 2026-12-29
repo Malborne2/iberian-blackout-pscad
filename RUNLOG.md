@@ -25379,3 +25379,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 335. Correction: the v103 K runs started from the rejected v103a (2026-12-30, agent: claude-main)
 - The chain K stage starts from <name>a.snp (t 12), not from B1. So K103r and K103u used v103a.snp, the sample the paper session said not to continue from. My error. K103u stopped by me (PID tree of make_stagec 32992); K103r record (v2_runs/v103kb1_first) and its Granada figures in sec 334 are from that sample: do not use them for v103.
 - Fix without changing a run tool: v2_runs/v103a renamed v103a_first; a new v103a holds a COPY of v102a.snp and run.log (NOTE.txt there). v102 and v103 differ only in PSSK (live) and derived levels. jobs_s36n9 (K103v..D103v). PSCAD snapshot origin for v103 is therefore v102a.
+
+### 336. C104 and D104 failed in shift_levels.py; stage C not started (2026-12-30, agent: claude-main)
+- G104 and GP104 ended exit 0. GP: Badajoz 4a pickup r 67.035, trip r 73.805 (not within 0.2 s of 76.44), so stage C starts from g.
+- Exact error (C104 and D104): shift_levels.py line 19: KeyError: 'WAN'. Its zone table has only BAD, CAC, SCE, PT_S; the v97kgY1 v3z list also has WAN, GRA, SE. My night_c.py calls it, and I had not tested that call. The same will happen to C/D of v101, v102, v103.
+- Skipped, not worked around: a run tool is changed only after the paper session agrees.
+- Proposed one-line fix (after `A, B = lev(rb), lev(nb)`): add to Z every zone of A by the naming that --zones already uses. Tried on a copy in memory, no file changed, v104kg base: v3z shifts BAD +0.16, CAC +0.59, SCE -0.55, PT_S +0.12, WAN -0.24, GRA -0.98, SE +0.18 kV.
+  Z.update({dict(SE_R12="SE", PTS="PT_S").get(k.split("_", 1)[1], k.split("_", 1)[1]): k for k in A if re.match(r"A\d", k)})
+- If agreed: apply it, then queue C104, D104 again (and the others follow by dependency).
