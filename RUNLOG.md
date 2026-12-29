@@ -25219,3 +25219,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 300. v100 and Q1-Q4 queued (2026-12-29, agent: claude-main)
 - Paper RUNLOG sec 148. v100 (v100_final.py, jobs_s36v100): patch test on v97 changes one x_power_y and one gain; core values as v99; --vt 0.0015.
 - Q1-Q4 (jobs_s36qq): relays of N1; built and diffed against v97h1chk, only load / ramp / loss gains, exponents and one RES_Plant Vt1 differ. SCREENING_ONLY.
+
+### 301. v98 stopped at chain check S98 (2026-12-29, agent: claude-main)
+- chain_check v98b1 against v97b1 with --vt 0.0035: 4 MISS, RES_Plant thresholds moved 0.0041-0.0042 pu. Carmona rms -1.80 kV, France PFR +62 MW (warnings).
+- Granada margin at end of B1: threshold 413.92 kV, GRA_TS max 403.64, margin 10.3 kV.
+- Sent to the paper session for a decision.
