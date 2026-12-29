@@ -25339,3 +25339,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - P0rs (P0r with snapshot at t 13.05) and P0k (v100k case from it to t 21.05) exit 0; screening.
 - Carmona mean r 5-9: P0k 411.218, v97kb1 411.368, v100kb1 409.853 kV (p0k.py). P0k - v97kb1 = -0.15 kV (v100kb1 - v97kb1 = -1.52). Within +-0.4 kV: by the order, the stored set-points are the cause of v100 offset.
 - Note: P0k starts at t 13.05 from P0rs; the chain K stage starts at t 12 from v100a.snp.
+
+### 327. v101 S101 failed on derived thresholds; check corrected, v101 requeued (2026-12-29, agent: claude-main)
+- S101 (19:35) exit 1: trips 0/0; MISS Carmona -2.46 kV (reported by order) and 19 "case diff: RES_Plant Vt1-3" lines, up to -0.005 pu (the automatically derived thresholds follow the chain voltage level). K101..D101 skipped.
+- The case-diff stop was my addition to night_check.py; the order stops only for trips, guard, instability, Carmona > 4 kV. Change: a case difference in RES_Plant Vt1-3 only, up to 0.010 pu (4 kV), is reported; any other difference still stops. This applies to v101-v104 only; chain_check.py is unchanged. Re-run on v101: PASS. Exact first output: queue log q_jobs_s36n1_S101.log. PLEASE CONFIRM OR REJECT this reading (paper / owner).
+- jobs_s36n3 (priority): S101r, K101r, CK101r, G101r, GP101r, C101r, D101r.

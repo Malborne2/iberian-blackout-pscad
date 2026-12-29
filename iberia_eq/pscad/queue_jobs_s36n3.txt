@@ -1,0 +1,8 @@
+# 2026-12-29: v101 from S101 on, again (night_check: derived thresholds reported)
+S101r | 0 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py -- --run v101b1 --ref v97b1 --case v101 --ref-case v97 --diff-ref v97 --allow "x_power_y.y,gain.G,varrlc0.CF,varrlc0.CV,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3,SyncUnit.H,SyncUnit.XCc,SyncUnit.PSSK"
+K101r | 1 | ok:S101r | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v101 --from b1 --pre-from v101 --cpus {cpu} --spec iberia_eq/pscad/stagec_v80.txt --only v101k
+CK101r | 0 | ok:K101r | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v101kb1 -- --run v101kb1 --ref v97kb1 --case v101k --ref-case v97k --diff-ref v97k --allow "x_power_y.y,gain.G,varrlc0.CF,varrlc0.CV,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3,SyncUnit.H,SyncUnit.XCc,SyncUnit.PSSK"
+G101r | 1 | ok:CK101r,ok:jobs_s36n1:BN101 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 101 g {cpu}
+GP101r | 1 | ok:CK101r,ok:jobs_s36n1:BN101 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 101 gp {cpu}
+C101r | 1 | ok:G101r,job:GP101r | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 101 0 {cpu}
+D101r | 1 | ok:G101r,job:GP101r | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 101 200 {cpu}

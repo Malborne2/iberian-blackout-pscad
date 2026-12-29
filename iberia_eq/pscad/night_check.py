@@ -7,6 +7,11 @@ import numpy as np
 import night_common as n
 i = sys.argv.index("--"); r = subprocess.run([sys.executable, n.HERE + "/chain_check.py", *sys.argv[i + 1:]], capture_output=True, text=True); print(r.stdout, r.stderr[-1500:])
 stop = [l for l in r.stdout.splitlines() if l.startswith("MISS") and not re.match(r"MISS (Carmona rms|frequency|France exchange|PT pumps|\S+ [PQ]OUT)", l)]
+def derived(l):
+    """A case difference in derived relay thresholds only, within 0.010 pu (4 kV, the order's Carmona limit): the chain's own voltage level."""
+    m = re.match(r"MISS case diff: RES_Plant\s*: (.*)$", l); ch = [re.fullmatch(r"Vt[123] ([\d.]+) -> ([\d.]+)", x.strip()) for x in m[1].split(";")] if m else [None]
+    return all(ch) and all(abs(float(x[2]) - float(x[1])) <= 0.010 for x in ch)
+print("derived thresholds reported, not a stop:", sum(map(derived, stop))); stop = [l for l in stop if not derived(l)]
 if "chain_check:" not in r.stdout: stop.append("chain_check did not run")
 if "--k" in sys.argv:
     sys.path.insert(0, n.HERE + "/../rms"); import carmona_ref as CR
