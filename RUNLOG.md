@@ -25213,3 +25213,13 @@ Signed: claude-paper.
 - **X3 failure:** Sevilla trips at r 79.14 instead of 77.88 (Malaga 79.23 instead of 78.93), so all later events slip by about 0.2 s. Voltage at the plant sags to 1.076 pu at r 77.2 (U1 1.087) and the relay delay restarts. Its trip time is therefore not robust with the present threshold; the emergent design needs more margin there.
 - **Ordered:** T6 = T5r with ramp 3,480 MW; T7 = T5r with ramp 3,680 MW. Forecast: T6 first crossing r 80.24, exchange 680-780, import 2,600, 450 kV at r 83.2; T7 r 80.19, exchange 680-800, import 2,350.
 Signed: claude-paper.
+
+### 166. P0 had no effect: held set-points live in STOR; V1 and V2 invalid; both tools corrected (2026-12-29, agent: claude-paper)
+- **P0 (executor):** v100P0b1 and v100b1 are identical in every channel. The forecast of sec 164 was not tested, because the patch did not act.
+- **Cause (my error):** PSCAD's sample-and-hold block (SANDH2) keeps the held value in STOR and writes the STOF slot from it at every step. `snap_setpoint.py` and `snap_droop_ref.py` changed only STOF (and STORF copies). In sec 162 I had seen the equal value in STOR and took it for the exciter's initial reference; that was wrong.
+- **Layout, checked on v100a.snp and v97kb1.snp, all 88 values:** within a SyncUnit QH, RT_7 and VH lie 2, 389 and 391 places after PMH; within a PumpUnit PMH lies 379 after RT_7. New function `stor()` finds the places by exact value, checks the distances and the order, and refuses anything else.
+- **Tests of the corrected tools:** P0 file: 88 STOR + 88 STOF + 2 STORF values changed, all STOR changes at set-point places, all 88 equal to v97a, FORMAT OK, sha256 993d19f4... V1 file: 16 STOR + 16 STOF changed, exciter error kept within 1e-15, FORMAT OK, sha256 35fcf35f...
+- **V1 and V2 (first try) are invalid:** the droop changed and the set-points did not; the field demand starts wrong by up to 2.2 pu (570 MW unit). Not to be scored as a droop result.
+- **Also affected:** v93spb (sec 100) used the same tool, so its failed comparison says nothing about whether a settled snapshot can be moved to a new operating point. T1-T5, X1-X3, Y2, T6, T7 do not use these tools (snap_transplant.py moves H only).
+- **Ordered:** P0r, V1r, V2r = the same runs with the corrected files.
+Signed: claude-paper.

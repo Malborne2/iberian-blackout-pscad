@@ -32,18 +32,34 @@ def slots(case):
     for i, (k, a) in enumerate(re.findall(r"CALL (SyncUnit|PumpUnit|RES_Plant|DS)Dyn\(([^)]*)\)", f["Main"])):
         a = [z.strip() for z in a.split(",")]; o += [(f"{k} {a[0]} P0={a[6] if len(a) > 6 else ''}", b + s, v) for v, s in h[k]]; b += n[k]
     return o, b, [tuple(map(float, z)) for z in re.findall(r"CALL RAMP1_CFG\(([\d.eE+-]+),([\d.eE+-]+),([\d.eE+-]+),([\d.eE+-]+)\)", f["Main"])]
+OFF = {"SyncUnit": {"PMH": 0, "QH": 2, "RT_7": 389, "VH": 391}, "PumpUnit": {"RT_7": 0, "PMH": 379}}
+def stor(L, so):
+    """Index in STOR of the value each sample-and-hold block keeps for itself. PSCAD writes the STOF slot from it at EVERY step, so this copy is the one that counts (RUNLOG sec 166).
+    Found by the exact value of the first block of a unit, checked by the fixed distances within a unit and by the call order; anything else is REFUSED."""
+    F, X = sec(L, "STOF"), sec(L, "STOR"); xs = np.array([val(L, p) for p in X]); o, base, last = [], None, None
+    for lab, i, v in so:
+        k = lab.split()[0]; d = OFF[k][v] if k in OFF and v in OFF[k] else sys.exit(f"REFUSED: no STOR distance known for {lab} {v}"); x = val(L, F[i - 1])
+        if d == 0:
+            h = [q for q in np.flatnonzero(xs == x) if last is None or q > last]
+            if not h: sys.exit(f"REFUSED: {lab} {v}: held value not in STOR")
+            base = int(h[0])
+        if xs[base + d] != x: sys.exit(f"REFUSED: {lab} {v}: STOR distance {d} does not hold the value")
+        last = base + d; o.append(last)
+    if len(set(o)) != len(so): sys.exit("REFUSED: STOR places not unique")
+    return X, o
 def main(a):
     S, O, N = R(a.snp), R(a.donor_old), R(a.donor_new); so, nb, ro = slots(a.case_old); sn, nn, rn = slots(a.case_new)
     if [z[1:] for z in so] != [z[1:] for z in sn] or not len(S) == len(O) == len(N): sys.exit("REFUSED: other build order or dimensions")
     F = sec(S, "STOF"); G = sec(S, "STORF"); print(f"{len(so)} held values, storage {nb} of {len(F)}")
     if nb > len(F): sys.exit("REFUSED: storage count does not fit")
-    gs, go, gn = (np.array([val(L, p) for p in G]) for L in (S, O, N)); T = list(S); bad = 0; mv = 0
-    for (lab, i, v), (lb, _, _) in zip(so, sn):
+    gs, go, gn = (np.array([val(L, p) for p in G]) for L in (S, O, N)); T = list(S); bad = 0; mv = 0; H, hs = stor(S, so)
+    if hs != stor(O, so)[1] or hs != stor(N, sn)[1]: sys.exit("REFUSED: STOR places differ between the snapshots")
+    for (lab, i, v), (lb, _, _), q0 in zip(so, sn, hs):
         s, o, n = (val(L, F[i - 1]) for L in (S, O, N)); hit = np.flatnonzero((gs == s) & (go == o) & (gn == n)) if o != n else []
         ok = abs(s - o) < 1e-9; bad += not ok
         if o != n or not ok: a.verbose and print(f"{lb:30s} {v:5s} state {s:+.5f} old {o:+.5f} new {n:+.5f} {'' if ok else 'NOT HELD'} copies in STORF {len(hit)}")
         if ok and o != n:
-            x = s + a.frac * (n - s); put(T, F[i - 1], x); mv += 1
+            x = s + a.frac * (n - s); put(T, F[i - 1], x); put(T, H[q0], x); mv += 1
             for q in hit: put(T, G[q], x)
     d = [(k, x, y) for k, (x, y) in enumerate(zip(ro, rn)) if x != y]; done = 0; ratio = []
     for y0, y1 in sorted({(x[3], y[3]) for _, x, y in d}):       # frozen ramp ends: value pairs that differ between the donors exactly as in the two builds
