@@ -288,6 +288,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v97kgX2", "FR", "v97: X1, ramp 3,480"),
     (r"v97kgX3", "FR", "v97: U1 with Moroccan H 8 s, ramp 4,430"),
     (r"v97kgT5r", "FR", "v97: N3 with Moroccan H 8 s (corrected T5)"),
+    (r"v97kgY1", "FR", "v97: U3, ramp 3,730"),
+    (r"v97kgY2", "FR", "v97: U3 with Moroccan H 8 s, ramp 3,830"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),

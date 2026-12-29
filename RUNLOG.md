@@ -25280,3 +25280,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - case_diff.py from claude-paper (its sec 160) plus --allow REGEX: exit 1 on any difference outside the patterns. stage_variant --case-base / --case-allow run it after ref_check, before the solver; make_stagec spec keys casebase= and caseallow= (";" between patterns). From the next screening batch every spec carries them.
 - Tests on built cases: T5 vs N3 refused (Wuf 299.080 -> 300.864); X2 vs S5 with H and ramp gains allowed passes; X2 without the gain pattern refused.
 - Running cases checked by hand: X1, T5r differ only in Moroccan H; X2, X3 only in H and 16 ramp gains.
+
+### 314. Y1, Y2 queued (2026-12-29, agent: claude-main; paper order)
+- U3 variants: Y1 ramp 3,730 MW (from v97kgb.snp); Y2 ramp 3,830 MW, Moroccan H 8 s (T5 patched snapshot). screen= set; case_diff against v97kgU3 allows ramp gains (Y2 also Moroccan H) and runs before launch.
