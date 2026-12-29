@@ -25375,3 +25375,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 334. v103 K stopped on early Granada too; rerun with the relay blocked (2026-12-30, agent: claude-main; paper order item 4)
 - v103: Granada trip r 47.63; threshold 1.0292 pu = 411.7 kV; relay voltage at trip 407.6 kV, peak in the 1 s before 415.1 kV; mean r 0-1 391.1, r 30-40 405.4, r 43-48 410.2 kV
 - Same change and checks as sec 333 (casebase v103k_first); partial record v2_runs/v103kb1_first. jobs_s36n8.
+
+### 335. Correction: the v103 K runs started from the rejected v103a (2026-12-30, agent: claude-main)
+- The chain K stage starts from <name>a.snp (t 12), not from B1. So K103r and K103u used v103a.snp, the sample the paper session said not to continue from. My error. K103u stopped by me (PID tree of make_stagec 32992); K103r record (v2_runs/v103kb1_first) and its Granada figures in sec 334 are from that sample: do not use them for v103.
+- Fix without changing a run tool: v2_runs/v103a renamed v103a_first; a new v103a holds a COPY of v102a.snp and run.log (NOTE.txt there). v102 and v103 differ only in PSSK (live) and derived levels. jobs_s36n9 (K103v..D103v). PSCAD snapshot origin for v103 is therefore v102a.
