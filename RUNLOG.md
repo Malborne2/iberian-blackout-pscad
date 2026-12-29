@@ -25245,3 +25245,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - relay_fit_delay.py R1_Granada v97kgb:v97kg (TARGET 57.22, TT 0.02): VMF flat 1.0232-1.0240 pu up to the clock-forced trip, 1.0250 at the r 55 restart. No threshold gives r 57.22.
 - relay_fit_delay.py R2_Badajoz4a v97kgb:v97kg v97kgH1c:v97kgH1 (TT 6.77, VLO 425): Vt1 1.07425 -> r 76.453, before the v100 level shift.
 - G100p held; numbers sent to the paper session.
+
+### 307. Donor snapshots for T1-T5 queued (2026-12-29, agent: claude-main)
+- snap_transplant.py taken from claude-paper 40a401c5 (paper RUNLOG sec 153).
+- make_donors.py: don_mah4 / 8 / 16 / 32 = v97k case with H of the 5,556 MVA unit; verify_case: only that SyncUnit H differs (base: none).
+- jobs_s36td: 8 donor runs (snapshot at 0.001 and 0.002 s), behind S1-S5.
