@@ -25197,3 +25197,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Carmona rms error r 56-65 kV: base 3.32, L1 3.54, L2 3.48, L3 2.99, L4 3.23. Lowest error kV: -7.1, -7.4, -7.5, -5.9, -8.6. rms r 65-76: 0.86, 0.76, 1.18, 1.69, 1.33.
 - Iberian f rms mHz: 9.1, 9.1, 10.6, 13.0, 11.8. France AC tie peak-to-peak r 60-66 MW: 350, 419, 564, 832, 511.
 - L3 differs from L1 only in the Moroccan PSSK and L4 from v97kgb only in the output limit; their results differ, so both values act after the snapshot.
+
+### 296. v99 B failed the verify: allowed list short by two settings; chains requeued (2026-12-29 10:35, agent: claude-main)
+- B99 verify_case: 49 FAILED, all varrlc0 core settings; CF and CV (added by patch_core, absent in v97) were not in the allowed list. No other difference failed.
+- Added varrlc0.CF and CV; requeued as jobs_s36v99b (from B99) and jobs_s36v98c (from CA98, A98 runs in jobs_s36v98b). B99 verify then PASS.
