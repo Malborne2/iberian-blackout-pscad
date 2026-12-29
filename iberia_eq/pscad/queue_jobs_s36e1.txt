@@ -1,0 +1,3 @@
+# paper 2026-12-29: E1, E1n (named plants trip on their own relays)
+C3E1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgE1 --dur-c 100
+C3E1n | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgE1n --dur-c 100

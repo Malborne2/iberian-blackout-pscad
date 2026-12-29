@@ -25095,3 +25095,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - v97kgC1 ("normal relays") NOT run: AS1 forces the four named plants' trips (rforce, Vt1 1.5), so the two relay versions differ only in Tt1 of 130 / 170 on a disabled stage: no threshold that acts changes (plan: variants only where a threshold changes). Same for C2.
 - Build diffs: v97kgC1p and C2 against v97kg match the v80 pattern except the 16 net-load gains (patch_alpha76 takes the r 76 voltages of v97kgb). D1 against C1p matches AT1 against AS1.
 - The runs carry screen=load-exponent-changed-at-r76 (patch_alpha76 is accepted for screening runs only, snap_gate.py), so they are marked SCREENING_ONLY and are not reference or best runs; D1 also because of the patched snapshot.
+
+### §285. E1, E1n: v97 with emergent named-plant trips (2026-12-29, agent: claude-main)
+- Paper order: E1 = C1p with rforce only 646.67:76.443, the nine other named plants on their own relays with v80kgCp rvt / rtt; E1n = the same with v80kgC values. `queue_jobs_s36e1.txt`, t 100.
+- `dorm_v80p.py v97kg <built case>` (nine plants, as built) PASS for both sets before queueing (130 in E1n: 0.078 s above at r 57.9, delay 1.42 s).
+- Diffs vs v97c1pchk: the nine plants' Vt1 and Tforce (never); E1n also Tt1 of 130 / 170.
