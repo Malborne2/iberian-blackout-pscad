@@ -25310,3 +25310,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 320. T6, T7 queued (2026-12-29, agent: claude-main; paper order)
 - T5r with ramp 3,480 / 3,680 MW, same patched snapshot; case_diff against v97kgT5r allows only ramp gains; screening.
+
+### 321. P0 result: no effect (2026-12-29, agent: claude-main)
+- P0 exit 0 (7 min). PSCAD loaded P0.snp (run.log startup_filename P0.snp; build-folder file sha256 2443c472c807...; v100a.snp d334bab23ba5...).
+- v100P0b1 and v100b1: all 9 output files, 1,050 samples, largest difference 0. Both against v97b1: Carmona -0.898 kV, frequency -0.0014 Hz, France -21 MW, pumps -6.6 MW.
+- So the 88 changed stored set-points do not act after the restart. Cause not examined.
