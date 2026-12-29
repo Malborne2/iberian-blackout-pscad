@@ -1,0 +1,20 @@
+"""chain_check for the cold chains v101-v104 (paper 2026-12-29): the designs differ from v97 on purpose, so voltage / frequency / exchange
+differences are reported, not a stop. Stops: trips or switching that differ, a unit disconnected, a wrong case diff, the check not running,
+and (K stage) a Carmona mean more than 4 kV from Fig 1-8 over r 45-54.5.
+usage: python night_check.py [--k <K run>] -- <chain_check arguments>"""
+import re, subprocess, sys
+import numpy as np
+import night_common as n
+i = sys.argv.index("--"); r = subprocess.run([sys.executable, n.HERE + "/chain_check.py", *sys.argv[i + 1:]], capture_output=True, text=True); print(r.stdout, r.stderr[-1500:])
+stop = [l for l in r.stdout.splitlines() if l.startswith("MISS") and not re.match(r"MISS (Carmona rms|frequency|France exchange|PT pumps|\S+ [PQ]OUT)", l)]
+if "chain_check:" not in r.stdout: stop.append("chain_check did not run")
+if "--k" in sys.argv:
+    sys.path.insert(0, n.HERE + "/../rms"); import carmona_ref as CR
+    from legacy_out import load
+    t, c = load(n.W + "/v2_runs/" + sys.argv[sys.argv.index("--k") + 1], "v2"); rt = np.asarray(t) - 12; e = np.arange(.5, 54.5, .05); tc, vc = (np.asarray(x) for x in CR.fig18()); k = np.isfinite(vc)
+    w = max(1, int(.2 / np.median(np.diff(rt)))); v = np.sqrt(sum(np.asarray(c[f"V_CAR[{j}]"]) ** 2 for j in (1, 2, 3)))
+    d = (np.interp(e, rt, np.convolve(v[:len(rt)], np.ones(w) / w, "same")) - np.interp(e, tc[k], vc[k]))[e >= 45].mean()
+    print(f"Carmona - Fig 1-8, mean r 45-54.5: {d:+.2f} kV (stop beyond 4)")
+    if not abs(d) <= 4: stop.append(f"Carmona {d:+.2f} kV from Fig 1-8")
+n.compact()
+print("night_check:", "PASS" if not stop else "STOP: " + "; ".join(stop)); sys.exit(1 if stop else 0)

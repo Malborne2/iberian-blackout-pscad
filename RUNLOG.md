@@ -25325,3 +25325,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - P0r exit 0 (after one launch hang, retried by the queue). Held check (held_check.py): VREFO-DVR in the first sample within 1.25e-4 of the new exciter reference for all 19 units; 19 of 19 changed are nearer new than old.
 - v100P0rb1 vs v97b1 (chain_check PASS): Carmona -0.76 kV (v100b1 -0.90), frequency +0.0024 Hz, France +11 MW, pumps +4.6 MW. Forecast within +-0.4 kV FAILS.
 - V1r, V2r (v_check.py, units matched by rating and output): QOUT in the first sample equals T2 (0.0000); later gaps up to 0.24 pu are short points inside the sample-to-sample ripple T2 shows too; not stopped. Held references: 16 of 16 changed act (within 3.2e-4).
+
+### 324. Overnight order queued (2026-12-29, agent: claude-main; paper order)
+- jobs_s36n1 (priority): cold chains v101-v104 (A, B1, K, G clock, G relay, C ramp, C ramp+200). Checks: night_check.py (trips, disconnection, case diff; K also Carmona mean r 45-54.5 within 4 kV of Fig 1-8). Stage C choice and level shifts: night_c.py.
+- jobs_s36n2: E1b, E1c, V1rc, V2rc, Y3, Y4, Y5, V3, V4, V5, Y0.
+- My reading of two open points: Badajoz 4a level shift = change of its VDF mean r 52-55, v10x kb1 - v97 kb1; Y0 "timed losses 0" = unnamed Table 3-1 losses scaled to 0 from r 76 (unlate=0@76, uscale 0).
+- Disk: records are NTFS-compressed (compact.exe, lossless, nothing deleted).

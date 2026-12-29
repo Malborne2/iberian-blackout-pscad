@@ -1,0 +1,19 @@
+"""G stage of a cold chain (paper 2026-12-29). g: Granada by clock r 57.22, Badajoz 4a (646.67) parked, as G100. gp: Badajoz 4a on its
+relay, Tt1 6.77 s, Vt1 1.07425 + the change of its voltage before the event against v97kb1 (mean r 52-55).
+usage: python night_g.py <101..104> g|gp <cpu>"""
+import os, re, sys
+import numpy as np
+import night_common as n
+ver, kind, cpu = sys.argv[1:4]
+line = next(l for f in sorted(os.listdir(n.HERE)) if re.match(r"queue_jobs_s36v100.*\.txt$", f) for l in open(f"{n.HERE}/{f}", encoding="utf-8") if l.startswith("G100 "))
+sets = re.findall(r'--set "([^"]*)"', line)
+if kind == "gp":
+    def lev(run, build):
+        r, v, _ = n.vdf(run, build); m = (r > 52) & (r < 54.9); return float(v[m].mean())
+    vt = 1.07425 + lev(f"v{ver}kb1", f"v{ver}k") - lev("v97kb1", "v97k")
+    sets = [f"RES_Plant|Sbase=646.67|Vt1={vt:.5f},Tt1=6.77" if s.startswith("RES_Plant|Sbase=646.67|") else s for s in sets]
+    open(f"{n.HERE}/night_v{ver}_vt.txt", "w").write(f"{vt:.5f}\n"); print(f"Badajoz 4a relay Vt1 {vt:.5f}, Tt1 6.77")
+name = f"v{ver}kg" + ("p" if kind == "gp" else "")
+a = [sys.executable, n.HERE + "/stage_variant.py", "--base", f"v{ver}k", "--from", "b2", "--name", name, "--cpu", cpu]
+for s in sets: a += ["--set", s]
+sys.stdout.flush(); os.chdir(n.W + "/w36"); raise SystemExit(__import__("subprocess").run(a).returncode)
