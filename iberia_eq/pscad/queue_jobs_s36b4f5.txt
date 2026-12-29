@@ -1,0 +1,2 @@
+# batch 4, F5: queue when there is disk room
+C3F5 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgF5 --dur-c 100

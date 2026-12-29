@@ -25100,3 +25100,8 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Paper order: E1 = C1p with rforce only 646.67:76.443, the nine other named plants on their own relays with v80kgCp rvt / rtt; E1n = the same with v80kgC values. `queue_jobs_s36e1.txt`, t 100.
 - `dorm_v80p.py v97kg <built case>` (nine plants, as built) PASS for both sets before queueing (130 in E1n: 0.078 s above at r 57.9, delay 1.42 s).
 - Diffs vs v97c1pchk: the nine plants' Vt1 and Tforce (never); E1n also Tt1 of 130 / 170.
+
+### §286. Batch 3 scored; batch 4 queued (2026-12-29 05:55, agent: claude-main)
+- J / 450-430 kV time: C1p 4.39 / 0.42 s, C2 4.73 / 0.42, D1 3.22 / 0.37 (report 0.35). E1 and E1n ended: 0.40, 0.42. Steepest 450-430: D1.
+- Batch 4 on D1 (patched 26 ohm snapshot): F1 Tbk 0.2 s, F2 0.5 s, F3 0.2 / 0.4 / 0.6 s (1688.9, 1611.1, 1666.7), F4 only 1688.9 active, F5 only 1611.1 and 1666.7. Diffs vs D1: the Tbk / Wbk values only. `queue_jobs_s36b4.txt` (F1-F4), `queue_jobs_s36b4f5.txt`.
+- F5 held: 21.1 GiB free; five runs would pass under 20 GiB.
