@@ -1,0 +1,7 @@
+# paper 2026-12-29 (its sec 146): N1-N6, stage C from v97kgb, H1 relays with Cuenca 1.089
+C3N1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgN1 --dur-c 100
+C3N2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgN2 --dur-c 100
+C3N3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgN3 --dur-c 100
+C3N4 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgN4 --dur-c 100
+C3N5 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgN5 --dur-c 100
+C3N6 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgN6 --dur-c 100

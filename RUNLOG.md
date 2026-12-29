@@ -25201,3 +25201,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 296. v99 B failed the verify: allowed list short by two settings; chains requeued (2026-12-29 10:35, agent: claude-main)
 - B99 verify_case: 49 FAILED, all varrlc0 core settings; CF and CV (added by patch_core, absent in v97) were not in the allowed list. No other difference failed.
 - Added varrlc0.CF and CV; requeued as jobs_s36v99b (from B99) and jobs_s36v98c (from CA98, A98 runs in jobs_s36v98b). B99 verify then PASS.
+
+### 297. N1-N6 queued; Cuenca 1.089 not applied to M2, M4-M6 (2026-12-29 10:50, agent: claude-main)
+- Paper RUNLOG sec 146. stagec_w.txt v97kgN1-N6, queue_jobs_s36n.txt; relays of v97kgH1 with Cuenca Vt1 1.0845 -> 1.089. N5 adds patch_unscale 1.2 from r 81.0 (the 89 MW loss at r 80.74 stays x1.0).
+- Built and diffed against v97h1chk: only load / ramp / loss gains, exponents and one RES_Plant Vt1 differ. All SCREENING_ONLY.
+- M2 (requeued as C3M2r), M4, M5, M6 were already simulating: they keep Cuenca 1.0845. M1 and M3 also ran with 1.0845.
