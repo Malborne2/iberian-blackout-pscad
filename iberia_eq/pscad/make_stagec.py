@@ -49,7 +49,7 @@ Each variant: stage_variant.py --from c (restart from <base>b.snp at t 88 = r 76
 Values only (module parameters and live compares); the snapshot stays valid (skill P10.4).
 BASELINE_stagec.txt (S32 sec 25): every spec line must carry the accepted stage-C keys listed there, or name them in drop=.
 """
-import argparse, os, re, subprocess, sys
+import argparse, hashlib, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import snap_gate, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--cpus", required=True); ap.add_argument("--spec", required=True)
@@ -186,6 +186,21 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
             held_ += [f"{d_}|{m_}.{k}={v}: " for k, v in (x.split("=", 1) for x in kv_.split(",")) if base_ and all(snap_gate.num(q.get(k, "")) == snap_gate.num(v) for q in base_)]
         ok_ = [b for b in bad if any(b.startswith(h) for h in held_)]; bad = [b for b in bad if b not in ok_]
         if ok_: print(f"{name}: {len(ok_)} line values left to the patched-snapshot gate (report {P['rep']})")
+        # paper 2026-12-29 (screening runs, owner exemption 2026-12-28): any other FROZEN key passes only if the report is for the
+        # snapshot this run restores, its old build holds the value this run's base holds, and its new build exactly the value set
+        R_ = json.load(open(P["rep"]))
+        if "snp" in P and R_.get("sha256") == hashlib.sha256(open(P["snp"], "rb").read()).hexdigest():
+            own_ = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), a.base, "v2.pscx")
+            def held_v(case, d, m, k): return {snap_gate.num(q.get(k, "")) for q in snap_gate.base_values(case, d, m)}
+            for s_ in sets:
+                d_, m_, kv_ = s_.split("|")
+                if d_ in ("master:pi_section", "PATCH"): continue
+                for kk_, v in (x.split("=", 1) for x in kv_.split(",")):
+                    h = f"{d_}|{m_}.{kk_}={v}: FROZEN"
+                    if h not in bad: continue
+                    o_ = held_v(os.path.join(R_["old_case"], "v2.pscx"), d_, m_, kk_)
+                    if len(o_) == 1 and o_ == held_v(own_, d_, m_, kk_) and snap_gate.num(v) not in o_ and held_v(os.path.join(R_["new_case"], "v2.pscx"), d_, m_, kk_) == {snap_gate.num(v)}:
+                        bad.remove(h); print(f"{name}: {d_}|{m_}.{kk_} {o_.pop()} -> {v} left to the patched-snapshot gate (report {P['rep']})")
     if bad: sys.exit(f"{name}: snap_gate refuses (cannot act after the snapshot restore, sec 113):\n  " + "\n  ".join(bad))
     extra = [x for k_, o_ in (("snp", "--snp"), ("rep", "--patched-report"), ("screen", "--screening")) if k_ in P for x in (o_, P[k_])]   # paper 2026-12-28: screening runs
     cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), *extra, "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else []) + (["--dur-c", a.dur_c] if a.dur_c else []) + (["--snapbase", a.snapbase] if a.snapbase else [])

@@ -1,0 +1,2 @@
+# paper 2026-12-29 T5: stage C as N3 with Moroccan H 8 s, patched r 76 snapshot, screening only
+T5 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgT5 --dur-c 100

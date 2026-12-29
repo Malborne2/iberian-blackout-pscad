@@ -25261,3 +25261,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Gate offline on snap_t/T1,T2,T3,T5 with reports: patched snapshot OK, SCREENING ONLY. Reports record that donors are t = 0.001 / 0.002 s snapshots.
 - Queued jobs_s36tg: T1 H 8, T2 H 16, T3 H 32, T4 H 16 + PSSK 20 on all 13 Iberian units with PSSK 0 (11 distinct P0; 760 and 535 occur twice).
 - T5 not queued: make_stagec --dry: snap_gate refuses SyncUnit|Sbase=5556.H=8.0 FROZEN (its pre-check passes only pi_section lines for patched snapshots).
+
+### 310. make_stagec: narrow pass for FROZEN keys of a patched snapshot; T5 queued (2026-12-29, agent: claude-main)
+- Paper session, on the owner screening-run exemption of 2026-12-28. A FROZEN key passes only if the report sha256 is that of the --snp file, the report old_case value = the run base value, != the set value, and new_case holds exactly the set value; other frozen keys or no report are refused. run_v2 gate unchanged.
+- Tests (make_stagec --dry, output snap_t/T5/test_*.txt): T5 passes (H 4 -> 8.0); without rep= refused (H=8.0 FROZEN); H=9.0 refused.
+- Queued jobs_s36th: T5.
