@@ -25237,3 +25237,10 @@ Signed: claude-paper.
 - `report_overlay.py`, `cascade_events.py` and `fig_runs_cmp.py` picked the Iberian machines at the LAST sample. In records to r 88 most machines have collapsed by then: v97kgY1c kept 3 of 19, v97kgN3c 1. They now pick them at r 82.5 (after the separation, before the collapse): 16 machines in both.
 - v68gw4S1Y6k3ec (record to r 84.5) keeps 17 machines, as before in effect. The N3 figure sent on 2026-12-29 had a wrong frequency curve. The f column of the tables (own scoring) does not come from these scripts.
 Signed: claude-paper.
+
+### 169. P0r: set-points explain at most a small part within 1 s; longer test ordered (2026-12-29, agent: claude-paper)
+- P0r (v100a.snp with v97a's 88 set-points, now effective): Carmona against v97b1 -0.76 kV, v100b1 -0.90 kV. **Forecast (+-0.4) failed.** The conclusion of sec 164 that sampled set-points cause the level drop is not supported.
+- Limit of the test: stage B1 lasts 1 s; the machine fields respond over several seconds.
+- The step in stage A appears within 0.2 s of t 2.0, when machines and switching converters go live. That is too fast for the voltage regulators. Mean Carmona offset over t 2-3 s against v97a: v98a -0.14, v99a +0.82, v100a -1.49 kV, so it differs from start to start. Cause open.
+- **Ordered, P0k:** the K stage of v100 from the end of P0r, to t 21 (r 9). Compare with v97kb1 and v100kb1 at r 5-9 (v100kb1 there about -1.1 kV). Within +-0.4 kV: set-points are the cause. Below -0.8 kV: they are not.
+Signed: claude-paper.
