@@ -25,7 +25,7 @@ for i, (run, lab) in enumerate(runs):
     for k, b in ((0, "CAR"), (1, "MAD")):
         p = pmu(t, c[f"V_{b}[1]"], c[f"V_{b}[2]"], c[f"V_{b}[3]"], cycles=3); ax[k].plot(p["t"] - 12.0, p["V"], label=lab, **st)
     ins = sorted({k_.split(":")[0] for k_ in c if k_.startswith("SyncUnit(")}); F = np.array([c[i_ + ":Wspd"] for i_ in ins]) / (2 * np.pi)
-    F = F[np.abs(F[:, -1] - np.median(F[:, -1])) < 1.0]           # as report_overlay: CE, Morocco and slipped units left out
+    kg = min(int(np.searchsorted(np.asarray(t) - 12.0, 82.5)), F.shape[1] - 1); F = F[np.abs(F[:, kg] - np.median(F[:, kg])) < 1.0]   # as report_overlay, at r 82.5 (sec 168)
     ax[2].plot(t - 12.0, F.mean(axis=0), label=lab, **st)
 for a_, yl, tt in ((ax[0], (400, 540), "Carmona 400 kV: dip and post-r 81 overshoot"), (ax[1], (340, 520), "Madrid 400 kV"), (ax[2], (47.0, 50.2), "Iberian frequency (machine mean, as report_overlay)")):
     a_.set_xlim(76, 84.5); a_.set_ylim(*yl); a_.grid(alpha=.3); a_.set_title(tt, fontsize=10); a_.legend(fontsize=7, loc="upper left")

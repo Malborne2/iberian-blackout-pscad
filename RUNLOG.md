@@ -25232,3 +25232,8 @@ Signed: claude-paper.
 - Forecasts: Y1 crossing and fall hold, exchange (700-780) is better than forecast; Y2 crossing holds, import 2,677 against 2,750.
 - Y1 has all ten named trips at the same times as U3 within 0.01 s. Settings that remain [fit]: exponent 1.5 / 2.0, ramp 3,730 MW, early losses x1.5, Badajoz 4a clock at r 76.44.
 Signed: claude-paper.
+
+### 168. Frequency panel of the standard figure corrected for records longer than r 85 (2026-12-29, agent: claude-paper)
+- `report_overlay.py`, `cascade_events.py` and `fig_runs_cmp.py` picked the Iberian machines at the LAST sample. In records to r 88 most machines have collapsed by then: v97kgY1c kept 3 of 19, v97kgN3c 1. They now pick them at r 82.5 (after the separation, before the collapse): 16 machines in both.
+- v68gw4S1Y6k3ec (record to r 84.5) keeps 17 machines, as before in effect. The N3 figure sent on 2026-12-29 had a wrong frequency curve. The f column of the tables (own scoring) does not come from these scripts.
+Signed: claude-paper.

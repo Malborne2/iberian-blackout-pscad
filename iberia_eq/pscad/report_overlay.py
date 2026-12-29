@@ -108,7 +108,8 @@ if a.prefix:   # S31 sec 70: staged runs are separate builds and PSCAD renumbers
 print(f"{len(amap)} of {len(inst)} RES instances mapped; RES at 12:32:00 {Ptot[k0]:.0f} MW")
 # ---- frequency
 ins = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")}); F = np.array([c[i + ":Wspd"] for i in ins]) / (2 * np.pi)
-ib = np.abs(F[:, -1] - np.median(F[:, -1])) < 1.0                    # Iberian machines: CE and Morocco stay apart after the separation
+kg = min(int(np.searchsorted(np.asarray(r, float), 82.5)), F.shape[1] - 1); ib = np.abs(F[:, kg] - np.median(F[:, kg])) < 1.0   # at r 82.5: after the separation, before the collapse (sec 168)
+#                    # Iberian machines: CE and Morocco stay apart after the separation
 print(f"{ib.sum()} Iberian machines of {len(ins)} (left out: {[i for i, b in zip(ins, ib) if not b]})"); F = F[ib]
 # ---- figure
 fig, ax = plt.subplots(5, 1, figsize=(12, 18), sharex=not a.zoom)

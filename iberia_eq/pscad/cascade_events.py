@@ -34,7 +34,8 @@ for k in sorted(k for k in c if k.startswith("T_")) + ["BRKM1", "BRKM3", "BRKMA"
     if x is not None and (x > 0.5).any(): ev.append((float(r[np.where(x > 0.5)[0][0]]), k[2:] if k.startswith("T_") else k))
 print("trips (report time):"); [print(f"  {e[0]:7.2f}  {e[1]}") for e in sorted(ev)]
 ins = sorted({k.split(":")[0] for k in c if k.startswith("SyncUnit(")}); F = np.array([c[i + ":Wspd"] for i in ins]) / (2 * np.pi)
-ib = np.abs(F[:, -1] - np.median(F[:, -1])) < 1.0                   # S31 sec 49: Iberian machines only (CE, Morocco left out)
+kg = min(int(np.searchsorted(np.asarray(r, float), 82.5)), F.shape[1] - 1); ib = np.abs(F[:, kg] - np.median(F[:, kg])) < 1.0   # at r 82.5: after the separation, before the collapse (sec 168)
+#                   # S31 sec 49: Iberian machines only (CE, Morocco left out)
 F = F[ib].mean(0) if ib.sum() < len(ins) else F.mean(0)
 for thr, rep in ((49.5, 80.18), (49.0, 80.6), (48.0, 82.04)):
     k = np.where(F < thr)[0]; print(f"  f < {thr}: " + (f"{float(r[k[0]]):.2f}" if len(k) else "never") + f"   (report {rep})")
