@@ -25162,3 +25162,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Correction to §288 ("breaker changes act after r 85"), from the paper session: the three units open at r 82.9-83.1 (C2) and r 83.5-83.6 (D1). The disconnect detector asks for |Q| < 0.001 pu, but about 4 Mvar remains, so it reports them late. The batch 4 figures in the table are unaffected; the reason given for equal exchange and dips is not supported.
 - H1 = v97kgE1n with Tt1 1.0 s on 611.11 (was 1.08) and 171.11 (was 1.11); H2 = H1 + early losses x1.5 (unlate 1.5@80, uscale from 80.7); H3 = H1 + ramp 3,380 MW; H4 = H2 + 3,380; H5 = H2 + 3,580. Stage C from v97kgb, t 100. `queue_jobs_s36h.txt`, SCREENING_ONLY.
 - Build diffs against v97e1nchk: H1 Tt1 of two plants; H2 also 10 gains; H3 16 gains; H4, H5 26 gains. `dorm_v80p.py v97kg v97h1chk`: PASS (all nine plants). All five: ref_check PASS, simulating.
+
+### §290. K1-K5 queued; L1-L4 held (2026-12-29 09:00, agent: claude-main; paper order, its sec 143)
+- K1-K5 as ordered (stage C from v97kgb, t 100, base v97kgC1p; K5 = K4 with the H1 relay keys rvt, rtt, rforce). `patch_alpha76.py` from 334269b5, with one added change: `--zone` also splits on "+", because `make_stagec` turns commas in `pat=` into spaces (`--zone=CAT:2.0+ARA:2.0`). `queue_jobs_s36k.txt`, SCREENING_ONLY.
+- Build diffs: K1, K2, K4 against v97c1pchk 30 gains (16 net load, 14 load) and 14 exponents; K3 adds 10 gains; K5 against K4 the nine relays only. CAT / ARA stay at exponent 2.0 (checked in the build output).
+- L1-L4 not built: the owner's note of 2026-12-25 pauses all dip work; asked the owner to confirm the reopening.
