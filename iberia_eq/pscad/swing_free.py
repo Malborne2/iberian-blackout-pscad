@@ -18,6 +18,7 @@ keys (new start load flow with the same unit powers for any network change):
   cab=s  the cable charging fades over this time BEFORE the Morocco tie opens (fault of patch_macable.py, RUNLOG sec 81; 0 = correct)
   pslo=pu lower PSS limit of the Moroccan unit (0.03 as built)      columns PMA / QMA: Spain to Morocco at the Spanish shore, charging included
   fro=r  France tie opens (record of the run)   nuc=1  nuclear under-frequency trips as built, tn.<RT_1|RT_2|RT_3>=r fixed times, wf.<label>=Hz other threshold, disc=1 with the generator breaker   knee=v  core knee (1.17)
+  bend=<x> load P exponent 0.8 below x times the starting voltage and ap above it, one fixed law
   ap.BUS=<exp> load P exponent of one bus, e.g. ap.CAT=1
   xp=MW, xq=Mvar  test only: extra Iberian demand from r xr (83.2) over 0.2 s, to separate the effect of MW and Mvar on frequency and voltage
   ptdg=MW  timed loss of Portuguese embedded generation at r 81.0 (1,073 as built; 0 = only the frequency relays, 896 MW)
@@ -163,7 +164,9 @@ def simulate(D, var, r1=81.4, dt=0.002):
         for k in var:
             if k.startswith("ap."): ap[ix[k[3:]]] = var[k]
     fql = [1.0]
-    def sload(v, vf): vf = np.clip(vf, .5, 1.5); r_ = v / vs; f_ = vf / vs; return ld.real * r_ ** 2 * f_ ** (ap - 2) + 1j * (ql / fql[0] * r_ ** 2 * f_ ** (bq - 2) + qz * r_ ** 2), hv * np.minimum(1, (v / 0.5) ** 2)
+    bend = var.get("bend", 0.0)                    # fixed load law: exponent 0.8 up to bend x starting voltage, ap above it (continuous at the bend)
+    def pfac(f_): return f_ ** (ap - 2) if not bend else np.where(f_ > bend, bend ** (.8 - ap) * f_ ** (ap - 2), f_ ** (-1.2))
+    def sload(v, vf): vf = np.clip(vf, .5, 1.5); r_ = v / vs; f_ = vf / vs; return ld.real * r_ ** 2 * pfac(f_) + 1j * (ql / fql[0] * r_ ** 2 * f_ ** (bq - 2) + qz * r_ ** 2), hv * np.minimum(1, (v / 0.5) ** 2)
     changed = any(k in ("cat", "nfr", "cew", "split", "frl", "res") or k[:2] in ("p.", "lx") or k == "es" for k in var) or "ff" in var; Q = a("Q").copy()
     if changed:
         gb = sorted(set(ub)); sl = ix["CEW"]; Vg = np.abs(V2)

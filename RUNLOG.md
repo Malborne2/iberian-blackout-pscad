@@ -25025,3 +25025,23 @@ Signed: claude-paper.
 - **Finding for the design:** no exponent above 0.8 can be used from r 0 without a new calibration of r 0-76. The screening runs C-N use such an exponent only from r 76. A design without a mid-run change needs one fixed load law: exponent 0.8 up to a bend voltage, steeper above it, active from r 0. To be checked: physical support in the sources, behaviour below the bend in the final fall, offline before PSCAD.
 - Granada margin at the end of v99b1 10.9 kV (v97b1 10.2 kV), record only to r 1.
 Signed: claude-paper.
+
+### 148. M results; high load exponent needed only at CAT; Q1-Q4 and chain v100 ordered (2026-12-29, agent: claude-paper)
+
+| Run (relays of H1, Cuenca still 1.0845) | Exchange MW | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f Hz |
+|---|---|---|---|---|---|
+| M2 (1.0, CAT / ARA 2.0, early x1.0, ramp 3,880) | 775 | 433.1 / 451.2 | 12.2 | 83.85 / 84.28 / 84.64 | 0.22 |
+| M4 (1.5, CAT / ARA 2.0, early x1.5, ramp 3,580) | 838 | 434.7 / 450.2 | 8.5 | 83.50 / 84.00 / 84.30 | 0.13 |
+| M5 (1.2 on all loads, early x1.5, ramp 3,480) | 1,208 | 426.6 / 448.4 | 12.2 | 83.84 / 84.24 / 84.67 | 0.23 |
+| M6 (1.2 on all loads, early x1.0, ramp 3,680) | 1,401 | 425.3 / 445.4 | 12.5 | 83.88 / 84.31 / 84.71 | 0.25 |
+
+- Cuenca trips 1.09-1.10 s early in all six M runs. M5 and M6 show that 1.2 on all loads makes the second dip 14-16 kV too deep: v98 is a test of the pre-event path only, not a candidate.
+- **Offline (`swing_free.py v80kgAE1c`; new key bend; exchange r 77-81.4):** exponent 2.0 everywhere 1,164 MW, dip 444.7.
+  - Fixed law 0.8 below / 2.0 above a bend at 0.98-1.02 of the starting voltage: 1,765-3,651 MW, dip 421-429. Refuted: the load relief must also work below the starting voltage, during the dips.
+  - **0.8 on all loads and 2.0 at CAT only: 1,034 MW** (nl 150), zero crossings r 80.27 / 80.76 / 81.19 (report 80.26 / 80.76 / 81.18 on this grid), import at r 80.0 3,080 (2,890), dip 443.2. With ARA as well 1,051; with CYL, NW and N as well 1,114; CAT 1.5: 1,233; CAT 0.8: 1,479, dip 428.1.
+  - The final fall stays late offline (Carmona at r 83.5 about 467 kV against 456 with 2.0 everywhere): it needs more lost power after r 81.
+  - Runs e3-e5 were invalid (wrong bus name; the reader took old files) and were repeated as g1-g3.
+- **Why this can be a design without a mid-run change:** at CAT the voltage rises only 1.0 % from r 1 to r 76, so exponent 2.0 there from r 0 adds about 55 MW (750 MW if used on all loads). The value 2.0 at one bus is a [fit]; no source gives an exponent for Catalonia. A reactance error at the boundary to France would have a similar effect: to be examined before the paper claims a load effect.
+- **Ordered, stage C from v97kgb, relays of N1 (Cuenca 1.089):** Q1 = exponent 0.8, CAT 2.0, early x1.5, ramp 3,530; Q2 = Q1 with the losses after r 81 x1.5; Q3 = Q1 with early x1.0, ramp 3,680; Q4 = Q1 with ARA 2.0 too, ramp 3,630. Forecast: first crossing r 80.22-80.30, exchange 600-850, dip 2 432-437, 450 kV at r 83.7-84.0 in Q1 and 0.3-0.6 s earlier in Q2.
+- **Ordered, chain v100 from r 0:** v97 + exponent 2.0 at CAT only + knee 1.21, no change at r 76. Limits as v97; expected shift: Carmona < 0.5 kV, France < 60 MW.
+Signed: claude-paper.
