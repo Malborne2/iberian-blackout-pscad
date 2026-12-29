@@ -25223,3 +25223,12 @@ Signed: claude-paper.
 - **Also affected:** v93spb (sec 100) used the same tool, so its failed comparison says nothing about whether a settled snapshot can be moved to a new operating point. T1-T5, X1-X3, Y2, T6, T7 do not use these tools (snap_transplant.py moves H only).
 - **Ordered:** P0r, V1r, V2r = the same runs with the corrected files.
 Signed: claude-paper.
+
+### 167. Y1, Y2 scored: Y1 is the best all-round screening run (2026-12-29, agent: claude-paper)
+| Run | Exchange MW | Import r 80 | Zero crossings | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f |
+|---|---|---|---|---|---|---|---|
+| Y1 (U3, ramp 3,730) | 644 | 2,434 | 80.24 / 80.77 / 81.21 | 438.3 / 450.7 | 4.1 | 83.23 / 83.62 / 83.83 | .14 |
+| Y2 (U3, H 8 s, ramp 3,830) | 698 | 2,677 | 80.26 / 80.79 / 81.22 | 437.6 / 450.5 | 4.3 | 83.25 / 83.65 / 83.90 | .14 |
+- Forecasts: Y1 crossing and fall hold, exchange (700-780) is better than forecast; Y2 crossing holds, import 2,677 against 2,750.
+- Y1 has all ten named trips at the same times as U3 within 0.01 s. Settings that remain [fit]: exponent 1.5 / 2.0, ramp 3,730 MW, early losses x1.5, Badajoz 4a clock at r 76.44.
+Signed: claude-paper.
