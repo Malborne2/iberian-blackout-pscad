@@ -25239,3 +25239,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 305. S1-S5 queued; v100 G stage held (2026-12-29 13:10, agent: claude-main)
 - Paper RUNLOG sec 151. S1-S5 (jobs_s36ss): relays of N1, early x1.0; built and diffed against v97h1chk (gains, exponents, one RES_Plant Vt1). SCREENING_ONLY.
 - v100: G100 held; CK100 requeued alone as jobs_s36v100c. G stage waits for the Badajoz 4a and Granada relay values.
+
+### 306. G100 queued; relay fit on v97 records; G100p held (2026-12-29, agent: claude-main)
+- G100 / CG100 queued (jobs_s36v100d) behind CK100, relays parked / clock-forced.
+- relay_fit_delay.py R1_Granada v97kgb:v97kg (TARGET 57.22, TT 0.02): VMF flat 1.0232-1.0240 pu up to the clock-forced trip, 1.0250 at the r 55 restart. No threshold gives r 57.22.
+- relay_fit_delay.py R2_Badajoz4a v97kgb:v97kg v97kgH1c:v97kgH1 (TT 6.77, VLO 425): Vt1 1.07425 -> r 76.453, before the v100 level shift.
+- G100p held; numbers sent to the paper session.
