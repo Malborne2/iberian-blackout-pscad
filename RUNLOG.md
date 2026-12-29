@@ -25071,3 +25071,18 @@ Signed: claude-paper.
 - All are screening runs: exponent and saturation change at r 76, Badajoz 4a forced. None can be the best run.
 - **Ordered, stage C, relays of N1:** R1 = exponent 0.8, but 2.0 at CAT, ARA, CYL, NW, N and PT_N (areas whose voltage rises less than 1.6 % before r 76; estimate +180 MW by r 76 if used from r 0), early x1.5, ramp 3,630; R2 = R1 with ramp 3,830. Aim: the swing of Q1 with an earlier final fall. Forecast: first crossing r 80.29 / 80.21, 450 kV 0.1-0.3 s earlier than Q1.
 Signed: claude-paper.
+
+### 151. Q1, Q2; reactive trace of r 55-66; S1-S5 ordered; what is still imposed (2026-12-29, agent: claude-paper)
+
+| Run | Exchange MW | Zero crossings r | AC import r 80.0 MW | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f Hz |
+|---|---|---|---|---|---|---|---|
+| Q1 (0.8, CAT 2.0, early x1.5, ramp 3,530) | 1,464 | 80.37 / 80.88 / 81.32 | 3,436 | 434.2 / 451.1 | 12.6 | 84.00 / 84.45 / 84.75 | 0.25 |
+| Q2 (Q1, losses after r 81 x1.5) | 1,460 | 80.37 / 80.88 / 81.32 | 3,436 | 434.2 / 450.6 | 13.1 | 84.03 / 84.46 / 84.80 | 0.26 |
+
+- Forecast missed: the first crossing is 0.07 s late (forecast r 80.22-80.30) and Q2 does not bring the fall forward. The late losses are no lever.
+- **Compared with v68gw4S1Y6k3e (gains read from both builds):** v68 has the unnamed losses of Table 3-1 at x1.0 and no net-load ramp; the ramp (3,280 MW in N3) and x1.5 are additions since then. Both change the core saturation at stage C (knee 1.25 / 1.21); below the knee it draws nothing, so this is not a change of the pre-event model. Badajoz 4a trips by its relay in v68 and by clock in the v97 screening runs.
+- Still imposed in N3: exponent from r 76, Badajoz 4a, ramp 3,280 MW, early losses x1.5. Ramp: SOURCES §29 gives about 515 MW of rooftop PV on a 69 % base by 12:33:12, so about 750 MW [inf]; the rest has no source.
+- **Trace r 56.8-70 (`q_balance.py v97kgb:v97kg`):** at the first dip (r 58.3, 420.3 kV) the Moroccan unit gives 215 Mvar less and all machines together 459 less. At the second (r 61.6, 417.6 kV, the deepest) the Moroccan unit is only 51 lower and all machines 196 lower, with RES 102 higher. The second dip is therefore not a loss of reactive support; it coincides with the swing of the France flow (import falls from about 1,200 to 810 MW). Next: active power and angle balance over the same window. No new dip run before that.
+- **Ordered, stage C from v97kgb, relays of N1, early losses x1.0:** S1 = Q1 setting with ramp 3,930; S2 = Q1 setting with ramp 4,230; S3 = exponent 1.5, CAT / ARA 2.0, ramp 3,480; S4 = exponent 1.2, CAT 2.0, ramp 3,680; S5 = N6 with ramp 3,580. S1 and S2 measure how much net load the v100 setting needs. Forecast: S1 first crossing r 80.27, S2 80.19; S3 exchange 650-850, dip 2 435-437; S5 no better than N6.
+- **v100:** Badajoz 4a on its own relay from the stage before r 69 on, as in the v68gw4 chain.
+Signed: claude-paper.
