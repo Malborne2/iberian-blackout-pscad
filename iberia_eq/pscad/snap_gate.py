@@ -143,7 +143,8 @@ def patched(report, snapshot, work):
         dn, dc = R["donors"], R["donor_cases"]
         if len(dn) != 4 or len(set(dn)) != 4: no("snap_transplant needs two donor pairs (four files)")
         for p, c in zip(dn[:2], dc):
-            if os.path.basename(p) != os.path.basename(c.rstrip("/\\")) + "a.snp": no(f"donor {p} is not the stage A snapshot of {c}")
+            b = os.path.basename(c.rstrip("/\\"))
+            if os.path.basename(p) not in (b + "a.snp", b + "t1.snp"): no(f"donor {p} is not a stage A or first-step snapshot of {c}")
         code = "import sys; sys.path.insert(0, sys.argv[1]); import snap_transplant as t; sys.exit(0 if t.verify(*sys.argv[2:]) else 1)"
         r = subprocess.run([sys.executable, "-c", code, here, snapshot, *dn], capture_output=True, text=True)
         if r.returncode or not re.search(r"VERIFY OK: [1-9]", r.stdout): no(f"snap_transplant.verify(): {(r.stdout + r.stderr).strip()[:200]}")

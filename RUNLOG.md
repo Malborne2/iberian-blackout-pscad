@@ -25255,3 +25255,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - snap_transplant.py (claude-paper 40a401c5) on v97kb1.snp (T1-T3) and v97kgb.snp (T5); donors don_mah4/8/16/32 t1, t2 (t 0.001, 0.002 s).
 - Each: VERIFY OK 4 values; check_snapformat FORMAT OK; value diff = H 4 -> 8/16/32 (STOF, STOR, RTCF) and 100*pi/(2H) in STOR. Output C:/PSCAD_work/claude-main/snap_t.
 - Not started: snap_gate wants donors named <case>a.snp; asked the paper session.
+
+### 309. snap_gate donor rule; T1-T4 queued; T5 refused by make_stagec (2026-12-29, agent: claude-main)
+- snap_gate.py: donors may be <case>a.snp or <case>t1.snp (paper session, on the owner screening-run exemption of 2026-12-28; screening runs only). All other checks unchanged. snap_transplant.py = 40a401c5.
+- Gate offline on snap_t/T1,T2,T3,T5 with reports: patched snapshot OK, SCREENING ONLY. Reports record that donors are t = 0.001 / 0.002 s snapshots.
+- Queued jobs_s36tg: T1 H 8, T2 H 16, T3 H 32, T4 H 16 + PSSK 20 on all 13 Iberian units with PSSK 0 (11 distinct P0; 760 and 535 occur twice).
+- T5 not queued: make_stagec --dry: snap_gate refuses SyncUnit|Sbase=5556.H=8.0 FROZEN (its pre-check passes only pi_section lines for patched snapshots).
