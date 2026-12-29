@@ -25250,3 +25250,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - snap_transplant.py taken from claude-paper 40a401c5 (paper RUNLOG sec 153).
 - make_donors.py: don_mah4 / 8 / 16 / 32 = v97k case with H of the 5,556 MVA unit; verify_case: only that SyncUnit H differs (base: none).
 - jobs_s36td: 8 donor runs (snapshot at 0.001 and 0.002 s), behind S1-S5.
+
+### 308. T1-T3, T5 snapshots patched and checked (2026-12-29, agent: claude-main)
+- snap_transplant.py (claude-paper 40a401c5) on v97kb1.snp (T1-T3) and v97kgb.snp (T5); donors don_mah4/8/16/32 t1, t2 (t 0.001, 0.002 s).
+- Each: VERIFY OK 4 values; check_snapformat FORMAT OK; value diff = H 4 -> 8/16/32 (STOF, STOR, RTCF) and 100*pi/(2H) in STOR. Output C:/PSCAD_work/claude-main/snap_t.
+- Not started: snap_gate wants donors named <case>a.snp; asked the paper session.
