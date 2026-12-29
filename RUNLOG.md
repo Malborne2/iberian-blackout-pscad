@@ -24957,3 +24957,24 @@ No component was added or removed (4,612 = 4,612). The three unit breakers open 
 - **Ordered, stage C from v97kgb, base C1p (forced trips, losses x1.0) unless stated:** K1 = exponent 1.0, CAT / ARA 2.0, ramp 3,480; K2 = K1 with 3,280; K3 = K1 with early losses x1.5; K4 = exponent 1.2 (Table 4-23), CAT / ARA 2.0, ramp 3,380; K5 = K4 with the relays of H1 (nine plants emergent). Forecast K1: import peak r 79.5-79.6, 2,700-3,100 MW at r 80.0, exchange 500-620, dip 2 435-437 kV, f 0.12-0.18 Hz.
 - **Ordered, r 55-65 dips, stage B2 (r 55-76) from v97kb1, screening:** cause known (S35 sec 22-28): after the Granada trip the Moroccan PSS lowers its field (about -220 Mvar at r 58.3); it also damps the 0.22 Hz mode, so it cannot be removed. New lever: the load exponent, never tested in this window. L1 = exponent as K4 from r 55; L2 = exponent 2.0 everywhere from r 55; L3 = L1 + Moroccan PSSK 20 (was 60); L4 = Moroccan PSS output limit 0.015 pu (was 0.03) if not yet run in PSCAD. Score: ce_probe_score. Forecast: L1 and L2 dip 0.5-1.5 kV shallower; L3 +2 kV with more swing at r 60-66.
 Signed: claude-paper.
+
+### 144. H1-H5 and K1-K3 results; M1-M6 and chains v98, v99 ordered (2026-12-29, agent: claude-paper)
+
+| Run | Exchange MW | Zero crossings r | AC import r 80.0 MW | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f Hz |
+|---|---|---|---|---|---|---|---|
+| Report | - | 80.30 / 80.73 / 81.21 | 3,893 | 440.8 / 454.0 | - | 83.19 / 83.54 / 83.70 | - |
+| H1 (E1n, published Sevilla / Malaga delays) | 954 | 80.25 / 80.80 / 81.26 | 2,366 | 437.2 / 450.9 | 5.1 | 83.32 / 83.73 / 84.02 | 0.14 |
+| H2 (H1, early x1.5) | 764 | 80.24 / 80.79 / 81.22 | 2,366 | 438.1 / 449.6 | 3.7 | 83.19 / 83.61 / 83.86 | 0.16 |
+| H3 (H1, ramp 3,380) | 732 | 80.19 / 80.75 / 81.20 | 1,999 | 436.0 / 450.5 | 4.4 | 83.24 / 83.68 / 83.95 | 0.14 |
+| H4 (H2, ramp 3,380) | 699 | 80.19 / 80.74 / 81.18 | 1,999 | 436.1 / 449.6 | 3.8 | 83.13 / 83.54 / 83.79 | 0.20 |
+| H5 (H2, ramp 3,580) | 1,048 | 80.14 / 80.69 / 81.12 | 1,560 | 436.7 / 449.8 | 4.7 | 83.07 / 83.47 / 83.74 | 0.27 |
+| K1 (exponent 1.0, CAT / ARA 2.0, ramp 3,480) | 1,167 | 80.29 / 80.83 / 81.30 | 2,918 | 434.8 / 451.4 | 12.4 | 83.92 / 84.39 / 84.70 | 0.26 |
+| K2 (K1, ramp 3,280) | 1,590 | 80.35 / 80.88 / 81.36 | 3,203 | 434.6 / 451.5 | 12.8 | 84.02 / 84.45 / 84.79 | 0.29 |
+| K3 (K1, early x1.5) | 947 | 80.29 / 80.81 / 81.26 | 2,918 | 434.5 / 451.0 | 11.4 | 83.79 / 84.29 / 84.58 | 0.19 |
+
+- H: Sevilla +0.10, Malaga +0.09, Cuenca -0.13 s; forecast H1 900-1,150 and H4 650-800 held.
+- K1: forecast import 2,700-3,100 held; exchange 500-620, dip 435-437 and f 0.12-0.18 missed. Part of the import gain is only a later swing: on the H line (about 6,100 MW per s of first crossing) a crossing at r 80.29 would give about 2,600 MW, so the exponent itself gives about 300.
+- Why the frequency is high and the fall late: above 1 pu a load with a low exponent draws less than one with 2.0, so the deficit after r 80.5 is smaller. It needs more lost power, not more voltage relief.
+- **Ordered, stage C from v97kgb, relays of H1 in all (nine plants emergent):** M1 = exponents of K1, early x1.5, ramp 3,680; M2 = M1 with early x1.0, ramp 3,880; M3 = exponent 1.5, CAT / ARA 2.0, early x1.0, ramp 3,580; M4 = M3 with early x1.5; M5 = exponent 1.2 on all loads (Table 4-23, no area fit), early x1.5, ramp 3,480; M6 = M5 with early x1.0, ramp 3,680. Forecast: first crossing r 80.22-80.30, exchange 700-950, f 0.15-0.22 Hz, 450 kV at r 83.3-83.7.
+- **Ordered, chains from r 0 (one parameter set, no change at r 76):** v98 = v97 with load P exponent 1.2 on all loads and knee 1.21 from r 0; v99 = the same with exponent 2.0. Gains set so that the settled pre-event power stays as in v97. The final area exponents are open; the two chains bracket them and show whether the pre-event path (Granada r 57.27, Carmona, frequency) survives. Relays and ramp are chosen at stage C, with a record check that they are dormant before r 76. Risk: v94 (exponent 1.2, lines x1.10, 22 ohm) tripped Granada at r 22.55.
+Signed: claude-paper.
