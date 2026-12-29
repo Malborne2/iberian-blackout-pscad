@@ -25144,3 +25144,17 @@ Signed: claude-paper.
 - S5 (exponent 2.0 everywhere, early losses x1.0, ramp 3,580 MW): exchange 725 MW, import r 80 1,931 MW, zero crossings 80.18 / 80.73 / 81.18, dips 437.4 / 450.2 kV, V fall 3.8 kV, 450 / 430 / 410 kV at r 83.17 / 83.61 / 83.86, f 0.16.
 - Forecast "no better than N6" holds for the exchange (N6 701 MW). S5 is close to N3 on every measure without the x1.5 loss factor; its import at r 80 is lower (1,931 against 2,480 MW).
 Signed: claude-paper.
+
+### 159. T1-T3, T5, U1 scored; weaker voltage control as the next dip lever (2026-12-29, agent: claude-paper)
+**Moroccan inertia, stage B2, r 57.3-66, full curve (`dip2_real.py v97kgb v97kgT1b v97kgT2b v97kgT3b`, figs/dip2_T_pscad.png):**
+| Run | H s | rms / shape / mean kV | f rms mHz | peak-to-peak kV (forecast) |
+|---|---|---|---|---|
+| v97kgb | 4 | 3.30 / 2.33 / -2.34 | 9.5 | 8.8 |
+| T1 | 8 | 3.29 / 1.96 / -2.65 | 8.1 | 6.7 (7.2) |
+| T2 | 16 | 3.28 / 1.76 / -2.77 | 7.8 | 5.6 (6.3) |
+| T3 | 32 | 3.26 / 1.57 / -2.86 | 8.0 | 4.2 (4.7) |
+- The forecasts hold: the swing cause of sec 152 is confirmed in PSCAD. The total error does not fall, because the mean stays 2.7-2.9 kV low; the first dip (r 58.3) is 0.6-1.5 kV deeper.
+**Stage C:** T5 (N3 with H 8 s): exchange 981 MW, import r 80 2,842, zero crossings 80.30 / 80.83 / 81.26, dips 438.5 / 449.7, V fall 3.1, 450 / 430 / 410 kV at r 83.14 / 83.55 / 83.75, f 0.24. U1: exchange 707, import 2,450, crossings 80.23 / 80.76 / 81.22, dips 438.7 / 453.3, V fall 9.8, 83.61 / 83.98 / 84.34, f 0.16.
+**Offline, on top of H 16 s (rms / shape kV, f rms mHz):** Iberian exciter gain x0.5 2.27 / 1.86 / 8.2; x0.3 1.92 / 1.89 / 8.9; x0.5 + PSS 20 2.08 / 1.64 / 6.5; x0.5 with the slow reactive loop frozen 3.03. Not in PSCAD yet: the exciter gain is frozen in the snapshot and the reference must move with it.
+**Ordered:** X1-X3 = S5 / S5 with ramp 3,480 / U1 with ramp 4,430, all with Moroccan H 8 s.
+Signed: claude-paper.
