@@ -25200,3 +25200,16 @@ Signed: claude-paper.
 - **Consequence:** two cold starts of the same design can differ by 1-2 kV at Carmona. The next chain should store averaged set-points at release.
 - **case_diff.py corrected:** it ignored parameters present only in the second case (the core parameters of v100). Rechecked with the corrected tool: T1-T4, V1, V2, X1-X3, T5r, U1-U3, Y1 differ from their bases only as ordered.
 Signed: claude-paper.
+
+### 165. X1-X3 and T5r scored; Sevilla's margin; T6, T7 ordered (2026-12-29, agent: claude-paper)
+| Run | Exchange MW | Import r 80 | Zero crossings | Dips 2 / 3 kV | V fall kV | 450 / 430 / 410 kV at r | f |
+|---|---|---|---|---|---|---|---|
+| X1 (S5, H 8 s) | 688 | 2,405 | 80.23 / 80.77 / 81.22 | 436.9 / 450.3 | 4.1 | 83.23 / 83.66 / 83.92 | .14 |
+| X2 (X1, ramp 3,480) | 813 | 2,544 | 80.25 / 80.79 / 81.24 | 437.7 / 450.4 | 4.6 | 83.29 / 83.70 / 83.95 | .14 |
+| X3 (U1, H 8 s, ramp 4,430) | 2,250 | 3,896 | 80.46 / 80.98 / - | 438.7 / 453.0 | 11.7 | 83.84 / 84.25 / 84.57 | .28 |
+| T5r (N3, H 8 s) | 981 | 2,842 | 80.30 / 80.83 / 81.26 | 438.5 / 449.7 | 3.6 | 83.22 / 83.61 / 83.82 | .16 |
+- T5r replaces T5's withdrawn values: final fall 0.03-0.12 s after the report, f 0.16.
+- X1 forecast holds (first crossing 80.22 / import 2,300 / exchange 680-800); 450 kV 0.03 s later than the forecast range. X3 forecast fails.
+- **X3 failure:** Sevilla trips at r 79.14 instead of 77.88 (Malaga 79.23 instead of 78.93), so all later events slip by about 0.2 s. Voltage at the plant sags to 1.076 pu at r 77.2 (U1 1.087) and the relay delay restarts. Its trip time is therefore not robust with the present threshold; the emergent design needs more margin there.
+- **Ordered:** T6 = T5r with ramp 3,480 MW; T7 = T5r with ramp 3,680 MW. Forecast: T6 first crossing r 80.24, exchange 680-780, import 2,600, 450 kV at r 83.2; T7 r 80.19, exchange 680-800, import 2,350.
+Signed: claude-paper.
