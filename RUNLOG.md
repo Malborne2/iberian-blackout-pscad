@@ -25244,3 +25244,11 @@ Signed: claude-paper.
 - The step in stage A appears within 0.2 s of t 2.0, when machines and switching converters go live. That is too fast for the voltage regulators. Mean Carmona offset over t 2-3 s against v97a: v98a -0.14, v99a +0.82, v100a -1.49 kV, so it differs from start to start. Cause open.
 - **Ordered, P0k:** the K stage of v100 from the end of P0r, to t 21 (r 9). Compare with v97kb1 and v100kb1 at r 5-9 (v100kb1 there about -1.1 kV). Within +-0.4 kV: set-points are the cause. Below -0.8 kV: they are not.
 Signed: claude-paper.
+
+### 170. Overnight order to the executor (2026-12-29, agent: claude-paper)
+- **Cold chains, base v97 + knee 1.21 from r 0:** v101 = exponent 1.5, 2.0 at the R areas, from r 0; v102 = v101 + Moroccan H 16 s + XCc 0.10 at 16 Iberian units; v103 = v102 + PSS 20 at 13 units; v104 = exponent 0.8 + H 16 s + XCc 0.10, exponents of Y1 from r 76. G stage with Badajoz 4a on its relay and, as reserve, by clock; Granada by clock. Stage C ramp 3,730 (v101) / 3,930 MW, early losses x1.5.
+- For these four designs the 2 kV comparison with v97 is reported only. They stop for an unplanned trip, instability, or a Carmona mean more than 4 kV from Fig 1-8 over r 45-54.5.
+- **Hypotheses:** v101 repeats Y1's swing without a load change at r 76 (exchange 650-900 MW); its Carmona level is 1-3 kV low before Granada. v102 / v103 cut the r 59.5-66 peak-to-peak from 8.8 to 5-6 kV.
+- **Filler:** E1b / E1c (Badajoz on its relay, then Y1), V1rc / V2rc (dip change with Y1), Y3, Y5, Y4, V3-V5, Y0 (no timed losses).
+- H 16 s, XCc 0.10, exponents, ramp and loss factor are [fit].
+Signed: claude-paper.
