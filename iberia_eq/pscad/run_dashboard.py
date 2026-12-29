@@ -303,6 +303,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v100P0rb1", "TOOL", "Set-point ripple test, corrected"),
     (r"v97kgV1r", "DIP", "v97: H 16 s + XCc 0.10"),
     (r"v97kgV2r", "DIP", "v97: H 16 s + XCc 0.10 + PSS"),
+    (r"v100P0rsb1", "TOOL", "Set-point ripple test, with snapshot"),
+    (r"v100P0kb1", "TOOL", "Set-point test, 8 s"),
     (r"v80kgW5", "FR", "Separation: 22 ohm, 3,660 MW 0.1 s later, cable corrected"),
     (r"v80kgW6", "FR", "Separation: U9 with corrected Morocco cable"),
     (r"v80kgW7", "FR", "Separation: 24 ohm, 3,180 MW 0.1 s later, cable corrected"),

@@ -1,0 +1,3 @@
+# paper 2026-12-29: P0r repeated with a snapshot at t 13.05, then P0k (v100k case) from it to t 21.05; screening, low priority
+P0rs | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py v100P0rsb1 --work C:/PSCAD_work/claude-main/don_p0 --from C:/PSCAD_work/claude-main/snap_t/P0r/P0r.snp --dur 13.1 --snap 13.05 --no-health --patched-report C:/PSCAD_work/claude-main/snap_t/P0r/P0r.report.json --screening Set-point-ripple-test-r
+P0k | 1 | ok:P0rs | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py v100P0kb1 --work C:/PSCAD_work/claude-main/don_p0k --from C:/PSCAD_work/claude-main/v2_runs/v100P0rsb1/v100P0rsb1.snp --dur 21.05 --no-health --screening Set-point-test-8-s
