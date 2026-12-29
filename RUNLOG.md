@@ -25320,3 +25320,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - V1, V2 (v97kgV1b/V2b) are invalid: the droop (XCc) changed but the stored set-points did not (only STOF was patched; PSCAD uses STOR). Marked on the dashboard. Nothing is to start from them.
 - snap_setpoint.py, snap_droop_ref.py from 058dacb6. P0r sha256 993d19f4770c... (88 moved, 114 lines), V1r 35fcf35f659e... (16 STOF + 16 STOR): both as the paper files. FORMAT OK.
 - snap_gate set-points only: STOF slot and its STOR copy (stor()) must both change to the same value; STORF copies as before. Tests (gate_tests_p0.py): P0r accepted; report missing, other value changed, STOF without STOR (old P0.snp), STOR != STOF, old report, v98, unmarked, extra parameter refused; T5r and V1r (transplant) accepted.
+
+### 323. P0r result; V1r, V2r start check (2026-12-29, agent: claude-main)
+- P0r exit 0 (after one launch hang, retried by the queue). Held check (held_check.py): VREFO-DVR in the first sample within 1.25e-4 of the new exciter reference for all 19 units; 19 of 19 changed are nearer new than old.
+- v100P0rb1 vs v97b1 (chain_check PASS): Carmona -0.76 kV (v100b1 -0.90), frequency +0.0024 Hz, France +11 MW, pumps +4.6 MW. Forecast within +-0.4 kV FAILS.
+- V1r, V2r (v_check.py, units matched by rating and output): QOUT in the first sample equals T2 (0.0000); later gaps up to 0.24 pu are short points inside the sample-to-sample ripple T2 shows too; not stopped. Held references: 16 of 16 changed act (within 3.2e-4).
