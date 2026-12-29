@@ -25111,3 +25111,49 @@ v93: K95 / G95 follow from the queue; stage C held. v94: K96 / G96 skipped, not 
 - Group A (copy already in OneDrive Paper_data, compared by the paper session): 96 runs deleted; kept v68gw4b, v68kb1 (best-run figure).
 - Group C (no copy before): 54 runs copied with `backup_records.py --no-part2 --jobs 1` (1.4 GB), each compared (channel names, end time, last sample of every channel), then deleted: 54 of 54 passed. Kept v95kb1, v95kgm (v93 figure); v6i_b20r left out of the list.
 - C: free 20.5 -> 40 GiB.
+
+### §288. Overnight results, all screening runs (2026-12-29 07:33, agent: claude-main)
+Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks only; lower is better). All runs reached r 88. Report 450-430 kV time 0.35 s (Fig 3-7b).
+
+| run | change | exchange error MW | dip 2 kV | dip 3 kV | V fall error | 450-430 s | f error Hz | J | exit |
+|---|---|---|---|---|---|---|---|---|---|
+| v80kgAT1c | 26 ohm 2,680, later relays | 743 | 439.5 | 452.2 | 8.6 | 0.69 | 0.11 | 2.83 | 0 |
+| v80kgAU5c | AT1, relays 0.3 s later | 743 | 439.5 | 452.2 | 8.8 | 0.69 | 0.12 | 2.89 | 0 |
+| v80kgAS2c | AR2, later GRA and WAN relays | 708 | 440.1 | 451.6 | 7.5 | 0.64 | 0.13 | 2.91 | 0 |
+| v80kgAT4c | AQ2, later relays | 724 | 440.1 | 451.7 | 7.2 | 0.67 | 0.15 | 3.03 | 0 |
+| v80kgAQ1c | AN2, both southern Portugal delays longer | 743 | 439.5 | 452.2 | 7.5 | 0.67 | 0.14 | 3.03 | 0 |
+| v80kgAT2c | AT1, ramp 2,580 | 819 | 438.9 | 452.6 | 8.7 | 0.73 | 0.12 | 3.07 | 0 |
+| v80kgAT3c | AT1, early x1.25 | 718 | 439.5 | 451.7 | 7.6 | 0.65 | 0.13 | 3.09 | 0 |
+| v80kgAR2c | AQ2, ramp 2,580 MW | 708 | 440.1 | 451.6 | 7.0 | 0.69 | 0.17 | 3.18 | 0 |
+| v97kgD1c | v97: AT1 settings, 26 ohm | 786 | 439.1 | 451.8 | 7.5 | 0.37 | 0.12 | 3.22 | 0 |
+| v97kgF1c | v97 26 ohm, breakers 0.2 s | 786 | 439.1 | 451.8 | 7.1 | 0.48 | 0.12 | 3.22 | 0 |
+| v97kgF2c | v97 26 ohm, breakers 0.5 s | 786 | 439.1 | 451.8 | 8.5 | 0.46 | 0.12 | 3.22 | 0 |
+| v97kgF3c | v97 26 ohm, breakers staggered | 786 | 439.1 | 451.8 | 7.9 | 0.44 | 0.12 | 3.22 | 0 |
+| v97kgF4c | v97 26 ohm, one breaker (NW) | 786 | 439.1 | 451.8 | 8.3 | 0.64 | 0.12 | 3.22 | 0 |
+| v97kgF5c | v97 26 ohm, two breakers (N, PT) | 786 | 439.1 | 451.8 | 8.1 | 0.56 | 0.12 | 3.22 | 0 |
+| v80kgAQ2c | AQ1, early losses x1.5 | 724 | 440.1 | 451.7 | 6.9 | 0.68 | 0.19 | 3.30 | 0 |
+| v80kgAN2c | AN1, later southern Portugal relay | 742 | 439.5 | 451.0 | 6.6 | 0.64 | 0.21 | 3.89 | 0 |
+| v80kgAS1c | AP2, later GRA and WAN relays | 803 | 437.9 | 451.2 | 8.2 | 0.82 | 0.13 | 3.91 | 0 |
+| v80kgAU1c | AS1, ramp 3,080 | 941 | 438.4 | 451.2 | 8.2 | 0.69 | 0.13 | 3.94 | 0 |
+| v80kgAU2c | AS1, relays 0.3 s later | 803 | 437.9 | 451.2 | 9.0 | 0.76 | 0.14 | 3.98 | 0 |
+| v80kgAP2c | AM3, later southern Portugal relay | 803 | 437.9 | 451.2 | 7.8 | 0.81 | 0.15 | 4.05 | 0 |
+| v80kgAT7c | AT6, ramp 3,080 | 766 | 438.2 | 450.3 | 7.6 | 0.89 | 0.14 | 4.13 | 0 |
+| v80kgAT5c | AS1, early x1.25 | 726 | 437.7 | 450.4 | 7.8 | 0.80 | 0.13 | 4.14 | 0 |
+| v80kgAN3c | AK3, Portuguese loss once, later southern Portugal relay | 796 | 439.1 | 451.2 | 6.4 | 0.69 | 0.24 | 4.24 | 0 |
+| v80kgAT10c | AT6, BAD CAC 3.15 s | 679 | 437.7 | 450.4 | 7.6 | 0.84 | 0.16 | 4.27 | 0 |
+| v97kgC1pc | v97: AS1 settings | 766 | 436.8 | 450.7 | 4.7 | 0.42 | 0.13 | 4.39 | 0 |
+| v80kgAT9c | AT6, knee 1.19 | 674 | 437.7 | 449.2 | 6.9 | 0.95 | 0.12 | 4.40 | 0 |
+| v80kgAT6c | AS1, early x1.5 | 669 | 437.7 | 449.7 | 7.5 | 0.87 | 0.15 | 4.42 | 0 |
+| v80kgAR1c | AP2, early losses x1.5 | 669 | 437.7 | 449.7 | 7.1 | 0.87 | 0.19 | 4.69 | 0 |
+| v97kgC2c | v97: AT6 settings | 671 | 437.3 | 449.6 | 4.0 | 0.42 | 0.17 | 4.73 | 0 |
+| v80kgAT8c | AT6, knee 1.23 | 667 | 437.7 | 450.1 | 9.9 | 0.85 | 0.22 | 4.75 | 0 |
+| v97kgE1nc | v97: emergent trips, normal | 1276 | 437.2 | 450.6 | 5.5 | 0.42 | 0.15 | 5.16 | 0 |
+| v97kgE1c | v97: emergent trips, pre-cal | 1694 | 438.1 | 450.7 | 6.3 | 0.40 | 0.18 | 5.62 | 0 |
+| v80kgAO2c | AM3, early losses x1.5 | 668 | 437.7 | 448.7 | 5.7 | 0.65 | 0.31 | 5.82 | 0 |
+| v80kgAP1c | AM4, later southern Portugal relay | 641 | 437.6 | 448.0 | 6.3 | 0.78 | 0.28 | 5.85 | 0 |
+| v80kgAO1c | AI2, Portuguese loss counted once | 676 | 437.9 | 449.2 | 5.2 | 0.70 | 0.41 | 6.27 | 0 |
+| v80kgAN1c | 26 ohm, ramp 2,680 MW, Portuguese loss once | 724 | 439.5 | 447.5 | 5.2 | 0.71 | 0.45 | 6.63 | 0 |
+
+- Named-plant trip times, only Badajoz forced (`python iberia_eq/pscad/trip_times.py v97kgD1c v97kgE1c v97kgE1nc`), mean |error| against Table 3-3: D1 (forced) 0.00 s, E1 0.12 s, E1n 0.07 s; largest E1/E1n error: Malaga 6a8 +0.30 / +0.27 s.
+- Batch 4: breaker changes leave exchange, dips and f unchanged (they act after r 85); they change only the fall (450-430 kV 0.44-0.64 s, D1 0.37 s). None is closer to the report than D1.
+- Held / failed / skipped: v97r26 chain ended (Carmona -3.7 kV against v97a, real effect); B97-CG26 first queue entries skipped, rerun as jobs_s36v97chain2/3; C1 not run (forced trips make it identical to C1p); D2 dropped (AU5 does not beat AT1); first AS order had a wrong relay base, held until corrected; SAT6 first start refused by the solver (exit 1), retry passed; F5 first held for disk room, run after the clean-up.
