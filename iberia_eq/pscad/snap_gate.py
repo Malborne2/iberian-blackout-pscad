@@ -126,6 +126,20 @@ def same_case(a, b):
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "case_diff.py"), a, b], capture_output=True, text=True)
     return r.returncode == 0 and r.stdout.strip() == "differences 0"
 
+LIVE_ONE_SIDED = {("v2:varrlc0", k) for k in ("CS", "CK", "CX", "CR", "CV", "CF")}   # core saturation parameters, read every step
+
+def one_sided(old, others, no):
+    """paper 2026-12-29: parameters that only one of the two cases has (diffs() sees only those of the second). Listed; refused unless known live.
+    Cases with another component list are left to diffs() and held()."""
+    A = comps(old)
+    for other in others:
+        B = comps(other)
+        if [d for d, _ in A] != [d for d, _ in B]: continue
+        S = sorted({(d, k) for (d, x), (_, y) in zip(A, B) for k in set(x) ^ set(y)})
+        if S: print(f"snap_gate: parameters in only one of {os.path.basename(old)} / {os.path.basename(other)}: " + ", ".join(f"{d}.{k}" for d, k in S))
+        bad = [f"{d}.{k}" for d, k in S if (d, k) not in LIVE_ONE_SIDED]
+        if bad: no(f"parameters in only one case and not known to be live ({os.path.basename(other)}): " + ", ".join(bad[:20]))
+
 def setpoints_only(R, snapshot, work, sha, no):
     """"Set-points only" (claude-main 2026-12-29, paper session, under the owner's screening exemption of 2026-12-28): the started case IS
     the snapshot's case and the snapshot differs from its original only in stored set-points that snap_setpoint.py took from another build.
@@ -177,6 +191,7 @@ def patched(report, snapshot, work):
     old, new, tool = R["old_case"], R["new_case"], R.get("tool")
     if tool == "snap_setpoint" and same_case(old, work):
         return setpoints_only(R, snapshot, work, sha, no)
+    one_sided(old, (new, work), no)
     D = diffs(old, new)
     bad = check(os.path.join(old, "v2.gf81_x86"), [f"{d}|{m}|" + ",".join(f"{k}={v}" for k, v in kv.items()) for d, m, kv, _, _ in D], os.path.join(old, "v2.pscx"))
     if tool == "patch_snapline":

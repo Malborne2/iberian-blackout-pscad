@@ -25301,3 +25301,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Rule (paper session, owner screening exemption of 2026-12-28): when the started case is identical to the report old_case (case_diff: nothing), accept only if inputs sha256 match, repeating snap_setpoint gives the same file with problems 0 and no stored ramp value moved, every changed value is a slots() set-point or the STORF copy of one (same value before and after; 2 copies in P0), and the case is marked SCREENING_ONLY.
 - Tests (gate_tests_p0.py, output snap_t/P0/gate_tests.txt): P0 accepted (88 set-points, 2 copies); report missing refused (FileNotFoundError); one other value changed refused (repeat gives another file); unmarked case refused; T5r report same result before and after. FAILED: with v97 as started case the OLD path accepts P0 (exit 0, 2 frozen values covered). Paper asked for a refusal.
 - An unpatched run calls no gate. Sent to the paper session.
+
+### 319. P0 started; snap_gate now sees one-sided parameters (2026-12-29, agent: claude-main)
+- Replacement test 4 (P0 report, v98 as started case): refused. P0 started 17:16 (jobs_s36to, don_p0), screening.
+- The gate did miss parameters that only the old case has (diffs() reads the new case keys): v100 vs v97 varrlc0 CF,CK,CR,CS,CV,CX. Added one_sided(): report old vs new and vs the started case; lists them, refuses all but the varrlc0 core parameters (live).
+- Tests (snap_t/P0/gate_tests_one_sided.txt): P0 accepted; report missing, value outside slots, unmarked case, v98, and a synthetic extra gain parameter refused; v97 accepted by the old path as before; T5r unchanged.
+- The STORF copy rule already requires old = old set-point and new = new set-point exactly.
