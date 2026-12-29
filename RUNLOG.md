@@ -25173,3 +25173,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Build check against v97kg/v2.pscx: L1, L2 16 gains and 16 exponents; L3 also PSSK; L4 the PSS limit only. Chain v97kgL in best_chain.json (v97 allow + x_power_y.y); `bench_twin.py v97kgL`: BENCH PASS.
 - To do when L3 / L4 end: confirm the Moroccan field differs from v97kgb (exciter values can be frozen in the snapshot).
 - Also: the old PSCAD instance of 27 Dec 22:05 (PID 32756; parent gone, no child, no solver under it) closed on the owner's word.
+
+### 292. M1-M6 and chains v98 / v99 queued; only seven solvers start; K4, K5 scores (2026-12-29 09:35, agent: claude-main)
+- M1-M6 (stagec_w.txt, queue_jobs_s36m.txt; commit c5f0b3f3): built and diffed against v97h1chk (gains and exponents only).
+- v98 / v99 (v98_final.py, v99_final.py, queue_jobs_s36v98/v99.txt; commit 85c16781): v97 + load exponent 1.2 / 2.0 on all loads + knee 1.21 from r 0. v98 twin benchmark PASS. Full diff is checked in the chain (B stage verify, chain_check).
+- Starts refused (run.log: build clean, "run ended early at t = None"). Count from the run.log times: eight solvers computed together 07:58:57-08:28:45 (H1-H5, K1-K3). Since then at most seven, and the refused starts of M2-M5 (09:04-09:08) came with seven computing. No other solver or PSCAD process exists; free RAM 5.8 GB; no v2.exe crash event.
+- Likely cause, not proven: one licence seat still counts as taken. Between 07:58 and 08:30 the old PSCAD 32756 was force-closed (sec 291). The owner can see the seat count under Licensing in the PSCAD window.
+- C:\PSCAD_work\solver_slots\MAX set from 8 to 7 (09:22) so that runs wait instead of failing and using up their retries. Set back to 8 when the seat is free.
+- K4: exchange 1,083 MW, dips 435.6 / 451.5 kV, V fall 11.8 kV, 450-430 s 0.47, f 0.24 Hz. K5: 967, 434.2 / 451.7, 11.5, 0.47, 0.21; named-plant trip times, mean error 0.15 s.
