@@ -25158,3 +25158,10 @@ Signed: claude-paper.
 **Offline, on top of H 16 s (rms / shape kV, f rms mHz):** Iberian exciter gain x0.5 2.27 / 1.86 / 8.2; x0.3 1.92 / 1.89 / 8.9; x0.5 + PSS 20 2.08 / 1.64 / 6.5; x0.5 with the slow reactive loop frozen 3.03. Not in PSCAD yet: the exciter gain is frozen in the snapshot and the reference must move with it.
 **Ordered:** X1-X3 = S5 / S5 with ramp 3,480 / U1 with ramp 4,430, all with Moroccan H 8 s.
 Signed: claude-paper.
+
+### 160. Correction to sec 159: T5 has a second difference from N3 (2026-12-29, agent: claude-paper)
+- Found by the executor. `case_diff.py v97kgN3 v97kgT5`: H of the Moroccan unit 4 -> 8 s, and Wuf of the 1,045 MW unit 299.080 -> 300.864 rad/s (47.60 -> 47.88 Hz).
+- The wrong threshold is first crossed at r 81.91 (median machine frequency). T5's values before that stand: zero crossings, import at r 80, dips, exchange error. Its V fall, 450 / 430 / 410 kV times and f 0.24 are withdrawn; T5r replaces them.
+- X1 against S5: only H differs. X3 against U1: H and the ramp gains, as ordered.
+- My check before sec 159 covered the patched snapshot, not the built case of T5. case_diff.py now runs on every screening case before its score is used.
+Signed: claude-paper.
