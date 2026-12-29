@@ -1,0 +1,9 @@
+# paper 2026-12-29 (its sec 153): donor snapshots for T1-T5 (Moroccan inertia); two early times per build, not results
+D4t1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah4t1 --work C:/PSCAD_work/claude-main/don_mah4 --dur 0.002 --snap 0.001 --no-health --screening donor-snapshot
+D4t2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah4t2 --work C:/PSCAD_work/claude-main/don_mah4 --dur 0.003 --snap 0.002 --no-health --screening donor-snapshot
+D8t1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah8t1 --work C:/PSCAD_work/claude-main/don_mah8 --dur 0.002 --snap 0.001 --no-health --screening donor-snapshot
+D8t2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah8t2 --work C:/PSCAD_work/claude-main/don_mah8 --dur 0.003 --snap 0.002 --no-health --screening donor-snapshot
+D16t1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah16t1 --work C:/PSCAD_work/claude-main/don_mah16 --dur 0.002 --snap 0.001 --no-health --screening donor-snapshot
+D16t2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah16t2 --work C:/PSCAD_work/claude-main/don_mah16 --dur 0.003 --snap 0.002 --no-health --screening donor-snapshot
+D32t1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah32t1 --work C:/PSCAD_work/claude-main/don_mah32 --dur 0.002 --snap 0.001 --no-health --screening donor-snapshot
+D32t2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/run_v2.py don_mah32t2 --work C:/PSCAD_work/claude-main/don_mah32 --dur 0.003 --snap 0.002 --no-health --screening donor-snapshot
