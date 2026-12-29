@@ -1,0 +1,5 @@
+# paper 2026-12-29: X1, X3, X2 (stage C from T5's patched r 76 snapshot, Moroccan H 8 s) and the corrected T5r; screening
+C3X1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgX1 --dur-c 100
+C3X3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgX3 --dur-c 100
+C3X2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgX2 --dur-c 100
+C3T5r | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_w.txt --only v97kgT5r --dur-c 100

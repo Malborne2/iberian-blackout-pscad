@@ -25270,3 +25270,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 311. U1-U4 queued (2026-12-29, agent: claude-main; paper order)
 - Stage C from v97kgb, N1 relays, R areas (CAT ARA CYL NW N PT_N) exp 2.0: U1 exp 0.8, ramp 4,330; U2 1.5, 3,780; U3 1.5, 3,580, early x1.5 (as R1); U4 1.2, 4,080. Late x1.0. screen= set (SCREENING_ONLY).
 - Spec diff against v97kgR1 shows only those items; make_stagec --dry OK. Chain entries copy v97kgH1.
+
+### 312. X1-X3 queued; T5 was wrong, corrected T5r queued (2026-12-29, agent: claude-main)
+- Error (mine): the T5 spec line got a second uset= key; make_stagec keeps the last, so uset=P0=1045.0:Wuf=299.080 was lost. Built case v97kgT5: Wuf 300.864 on the 1,045 MW unit (N3: 299.080). T5 is not "N3 with H 8 s".
+- X1-X3 and T5r merge the two: uset=P0=1045.0:Wuf=299.080;Sbase=5556:H=8.0 (dry run 104 sets; spec diffs show only the ordered items). Same patched snapshot and report as T5. The T5 record is kept.
+- Queued jobs_s36tj: X1, X3, X2, T5r.
