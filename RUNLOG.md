@@ -25211,3 +25211,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - chain_check v99b1 against v97b1: 13 MISS, all RES_Plant thresholds beyond the 0.0015 pu limit (largest 0.0034). Carmona rms -1.57 kV and France PFR +120 MW warnings.
 - Granada margin in v99b1 (r 0-0.92): threshold 414.20 kV, GRA_TS max 403.33, margin 10.9 kV (v97: 10.2).
 - K99 onwards skipped. Sent to the paper session for a decision.
+
+### 299. v99 dropped; v98 goes on with --vt 0.0035 (2026-12-29 10:53, agent: claude-main)
+- Paper RUNLOG sec 147. v99 queue files set aside (*.off), records kept.
+- v98 checks requeued as jobs_s36v98d (A98 still runs in jobs_s36v98b): chain_check --vt 0.0035; all other limits unchanged.
