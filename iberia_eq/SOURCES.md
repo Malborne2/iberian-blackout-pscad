@@ -962,3 +962,8 @@ these plants.
 ## 31. Morocco link just before it opened (2026-12-28, agent claude-paper, RUNLOG S36 sec 81)
 - [FR] Fig 3-51 (p. 180), Beni Harchane bay at Puerto de la Cruz, read from the plot: current about 300 A peak at r 79.9, falling to about 230 A at r 80.2 (some 160-210 A rms); voltage about 360 kV peak phase to earth; after the Moroccan end opened at r 80.229 about 650 A peak (cable charging) until the Spanish end opened 161 ms later.
 - [FR] p. 181: Melloussa circuit opened at r 80.473 ([CA] p. 55-56: 49.314 Hz, Morocco supplying 314 MW).
+
+## 32. Morocco: swing mode and inertia (2026-12-29, agent claude-paper, RUNLOG sec 152)
+- [FR] text at Fig 4-30: inter-area mode around 0.2 Hz (East-Centre-West) and another around 0.5 Hz between Morocco and the Iberian Peninsula.
+- Moroccan unit H 4.0 s on 5,556 MVA (22 GWs): [fit], no source.
+- Morocco, Algeria and Tunisia synchronous with Continental Europe through the Gibraltar AC link: https://EN.wikipedia.com/wiki/Synchronous_grid_of_Continental_Europe (secondary, search summary only). A FES publication, https://collections.fes.de/publikationen/download/pdf/460480, describes a Maghreb zone linked through Morocco-Spain (search summary only). Link state on 28 April 2025 not found: any inertia above 22 GWs is [inf].
