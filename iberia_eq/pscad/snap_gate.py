@@ -120,6 +120,53 @@ def diffs(old, new):
             out.append((d.removeprefix("v2:"), ",".join(f"{k}={x[k]}" for k in ids if k in x) or "all=all", kv, x, y))
     return out
 
+def same_case(a, b):
+    """case_diff finds nothing between the two builds (every parameter of every component)"""
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "case_diff.py"), a, b], capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout.strip() == "differences 0"
+
+def setpoints_only(R, snapshot, work, sha, no):
+    """"Set-points only" (claude-main 2026-12-29, paper session, under the owner's screening exemption of 2026-12-28): the started case IS
+    the snapshot's case and the snapshot differs from its original only in stored set-points that snap_setpoint.py took from another build.
+    All must hold: started case = report old_case (case_diff: nothing); repeating snap_setpoint.py gives the same file with problems 0 and
+    no stored ramp value moved; every changed value is a set-point slot of slots() or the STORF copy of one (same value before and after);
+    sha256 values match; the started case folder carries the SCREENING_ONLY mark."""
+    import hashlib, subprocess, tempfile
+    here = os.path.dirname(os.path.abspath(__file__)); import snap_setpoint as sp
+    I, S_ = R.get("inputs", {}), R.get("inputs_sha256", {})
+    for k in ("snp", "donor_old", "donor_new"):
+        if not I.get(k) or not os.path.exists(I[k]) or hashlib.sha256(open(I[k], "rb").read()).hexdigest() != S_.get(k): no(f"set-points only: input {k} is missing or not the file the report names")
+    for k, c in (("case_old", R["old_case"]), ("case_new", R["new_case"])):
+        if os.path.normcase(os.path.dirname(os.path.abspath(I.get(k, "")))) != os.path.normcase(os.path.abspath(c)): no(f"set-points only: input {k} is not the report's case {c}")
+    if not screening(work): no("set-points only: the started case is not marked SCREENING_ONLY (run with --screening)")
+    with tempfile.TemporaryDirectory() as tmp:
+        again = os.path.join(tmp, "again.snp")
+        c = subprocess.run([sys.executable, os.path.join(here, "snap_setpoint.py"), "--snp", I["snp"], "--donor-old", I["donor_old"], "--donor-new", I["donor_new"],
+                            "--case-old", I["case_old"], "--case-new", I["case_new"], "--out", again], capture_output=True, text=True)
+        if c.returncode or not os.path.exists(again) or not re.search(r"stored ramp values moved 0; setpoints moved \d+; problems 0", c.stdout): no(f"set-points only: snap_setpoint repeat: {((c.stdout + c.stderr).strip().splitlines() or ['no output'])[-1][:200]}")
+        if hashlib.sha256(open(again, "rb").read()).hexdigest() != sha: no("set-points only: snap_setpoint repeat gives another file than the one to run")
+    O, T = sp.R(I["snp"]), sp.R(snapshot)
+    if len(O) != len(T): no("set-points only: other number of lines")
+    F, G = sp.sec(O, "STOF"), sp.sec(O, "STORF")
+    slot = [F[i - 1] for _, i, _ in sp.slots(I["case_old"])[0]]
+    def tokens(L, p): return L[p[0]].split()[p[1]]
+    moved = {p: (sp.val(O, p), sp.val(T, p)) for p in slot if tokens(O, p) != tokens(T, p)}
+    ok = set(moved) | {q for q in G if (sp.val(O, q), sp.val(T, q)) in set(moved.values())}
+    bad, n = [], 0
+    for i, (a, b) in enumerate(zip(O, T)):
+        if a == b: continue
+        x, y = a.split(), b.split()
+        if len(x) != len(y): no(f"set-points only: line {i + 1} has another number of values")
+        for m in range(len(x)):
+            if x[m] != y[m]:
+                n += 1
+                if (i, m) not in ok: bad.append((i + 1, m + 1, x[m], y[m]))
+    if bad: no(f"set-points only: {len(bad)} changed value(s) outside the set-point slots, first: line {bad[0][0]} value {bad[0][1]} {bad[0][2]} -> {bad[0][3]}")
+    if not moved: no("set-points only: no set-point changed")
+    print(f"snap_gate: patched snapshot OK (snap_setpoint, set-points only, sha256 {sha[:16]}, {len(moved)} set-points and {n - len(moved)} stored copies changed, nothing else): SCREENING ONLY")
+    return sha
+
 def patched(report, snapshot, work):
     """gate a restart of case `work` from a patched snapshot; returns the report's sha256, stops otherwise."""
     import hashlib, json, subprocess, tempfile
@@ -128,6 +175,8 @@ def patched(report, snapshot, work):
     sha = hashlib.sha256(open(snapshot, "rb").read()).hexdigest()
     if sha != R.get("sha256"): no(f"sha256 {sha[:16]} is not the report's {str(R.get('sha256'))[:16]}")
     old, new, tool = R["old_case"], R["new_case"], R.get("tool")
+    if tool == "snap_setpoint" and same_case(old, work):
+        return setpoints_only(R, snapshot, work, sha, no)
     D = diffs(old, new)
     bad = check(os.path.join(old, "v2.gf81_x86"), [f"{d}|{m}|" + ",".join(f"{k}={v}" for k, v in kv.items()) for d, m, kv, _, _ in D], os.path.join(old, "v2.pscx"))
     if tool == "patch_snapline":

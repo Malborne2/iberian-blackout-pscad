@@ -25296,3 +25296,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 317. v100 stays stopped; case_diff fix; P0 refused by snap_gate (2026-12-29, agent: claude-main)
 - case_diff.py: b31fac11 fix (parameters only in the second case). U4 vs U1: 10 x_power_y y + 26 gains; Y2 vs U3: Moroccan H + 16 gains. Clean.
 - P0: snap_setpoint v100a.snp with v97a set-points: 88 moved, problems 0, FORMAT OK, sha256 2443c472c807... (as the paper dry run). snap_gate refuses: master:gain G and x_power_y y, "the run's case holds another value". Not started; sent to the paper session.
+
+### 318. snap_gate "set-points only" rule added, P0 NOT started: one test fails (2026-12-29, agent: claude-main)
+- Rule (paper session, owner screening exemption of 2026-12-28): when the started case is identical to the report old_case (case_diff: nothing), accept only if inputs sha256 match, repeating snap_setpoint gives the same file with problems 0 and no stored ramp value moved, every changed value is a slots() set-point or the STORF copy of one (same value before and after; 2 copies in P0), and the case is marked SCREENING_ONLY.
+- Tests (gate_tests_p0.py, output snap_t/P0/gate_tests.txt): P0 accepted (88 set-points, 2 copies); report missing refused (FileNotFoundError); one other value changed refused (repeat gives another file); unmarked case refused; T5r report same result before and after. FAILED: with v97 as started case the OLD path accepts P0 (exit 0, 2 frozen values covered). Paper asked for a refusal.
+- An unpatched run calls no gate. Sent to the paper session.
