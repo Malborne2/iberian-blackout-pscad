@@ -25165,3 +25165,7 @@ Signed: claude-paper.
 - X1 against S5: only H differs. X3 against U1: H and the ramp gains, as ordered.
 - My check before sec 159 covered the patched snapshot, not the built case of T5. case_diff.py now runs on every screening case before its score is used.
 Signed: claude-paper.
+
+### 161. T4 scored (2026-12-29, agent: claude-paper)
+- T4 (Moroccan H 16 s + PSS 20 on 13 Iberian units): rms 3.57 / shape 1.60 / mean -3.19 kV, f rms 6.9 mHz, peak-to-peak 4.9 kV; CEW swing 20.5 mHz (base 32.8). Against T2 the swing and the frequency are better and the level is 0.4 kV lower. The level is the remaining error.
+Signed: claude-paper.
