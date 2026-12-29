@@ -25351,3 +25351,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 329. v103 replacement (2026-12-29, agent: claude-main; paper order)
 - Paper: keep the 0.010 pu rule; v103a is not continued (level 5.5 kV low). B1 again from v102a.snp with the v103 case (relay levels derived from v102a), then K, G, C. Gate: build_rt --verify-ref v102, allow only SyncUnit.PSSK and RES_Plant.Vt1-3. First v103b1 record kept as v2_runs/v103b1_first, its build log as build_v103_first.log. jobs_s36n4.
+
+### 330. V3-V5 job lines corrected (2026-12-29, agent: claude-main)
+- V3 refused by snap_gate (correctly): its --set lines still held V1r XCc 0.10 / H 16 while the patched snapshot holds XCc 0.06 (my error in night_gen.py). Corrected as V3f, V4f, V5f (jobs_s36n5): XCc 0.06/H 16, 0.15/16, 0.10/8. Snapshots unchanged; old V4, V5 will be refused the same way.
