@@ -13,6 +13,9 @@ if kind == "gp":
     vt = 1.07425 + lev(f"v{ver}kb1", f"v{ver}k") - lev("v97kb1", "v97k")
     sets = [f"RES_Plant|Sbase=646.67|Vt1={vt:.5f},Tt1=6.77" if s.startswith("RES_Plant|Sbase=646.67|") else s for s in sets]
     open(f"{n.HERE}/night_v{ver}_vt.txt", "w").write(f"{vt:.5f}\n"); print(f"Badajoz 4a relay Vt1 {vt:.5f}, Tt1 6.77")
+if int(ver) in n.GRA_BLOCK:
+    assert sum(s.startswith("RES_Plant|Sbase=394.44|Vt1=1.1000,") for s in sets) == 1
+    sets = [s.replace("Vt1=1.1000,", "Vt1=1.5000,") if s.startswith("RES_Plant|Sbase=394.44|") else s for s in sets]
 name = f"v{ver}kg" + ("p" if kind == "gp" else "")
 a = [sys.executable, n.HERE + "/stage_variant.py", "--base", f"v{ver}k", "--from", "b2", "--name", name, "--cpu", cpu]
 for s in sets: a += ["--set", s]

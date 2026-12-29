@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 W = "C:/PSCAD_work/claude-main"; os.environ.update(PSCAD_WORK=W, PSCAD_RUNS=W + "/v2_runs", PSCAD_RUNROOT=W)
 ZONES = "CAT:2.0+ARA:2.0+CYL:2.0+NW:2.0+N:2.0+PT_N:2.0"
+GRA_BLOCK = {101, 102}   # paper 2026-12-30: Granada (394.44) own OV relay blocked in K, G, C; only the G clock trips it
 PSS_P0 = {660, 1045, 1692, 570, 290, 1520, 760, 1035, 621, 414, 535}            # the units of T4
 def tool(*x):
     r = subprocess.run([sys.executable, os.path.join(HERE, x[0]), *x[1:]], capture_output=True, text=True); print(r.stdout, r.stderr)
@@ -39,7 +40,7 @@ def vdf(run, build, sbase="646.67"):
         if x not in order: order.append(x)
     t, c = load(f"{W}/v2_runs/{run}", "v2"); r = np.asarray(t) - 12
     for ch, v in zip(order, cl):
-        if v[2][2:] == sbase: return r, np.asarray(c[ch + ":VDF"], float)[:len(r)], float(v[28])
+        if f"{float(v[3]):g}" == f"{float(sbase):g}": return r, np.asarray(c[ch + ":VDF"], float)[:len(r)], float(v[28])
     sys.exit(f"{sbase} not in {build}")
 def compact():
     import shutil

@@ -26,6 +26,8 @@ K["pat"] = ";".join(pat); K.pop("casebase", None); K.pop("caseallow", None)
 if base.endswith("p"):
     K["tforce"] = ",".join(x for x in K["tforce"].split(",") if not x.startswith("646.67:")); K.pop("rforce", None); K["drop"] = ",".join(filter(None, [K.get("drop"), "rforce"]))
     K["rvt"] = ",".join(f"646.67:{vt:.5f}" if x.startswith("646.67:") else x for x in K["rvt"].split(","))
+if ver in n.GRA_BLOCK:
+    assert "394.44:" not in K["rvt"]; K["rvt"] += ",394.44:1.5000"
 open(f"stagec_night_{name}.txt", "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n")
 n.compact()
 print("stage C from", base, "ramp", mw, flush=True); os.chdir(n.W + "/w36")

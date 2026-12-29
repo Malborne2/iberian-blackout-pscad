@@ -25362,3 +25362,12 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v101kb1: Granada tripped on its own at r 52.74 (guard reference 57.27, tol 0.5); v102kb1: r 49.73. A guard stop / unplanned trip stops the chain by the order, so no G or C stages for v101, v102. Records v2_runs/v101kb1, v102kb1 kept as far as written (no snapshot).
 - Correction to sec 331: the v101 supervisor was not the failure; the solver was ended by the guard. recover_stage.py found no snapshot and did nothing; jobs_s36n6 was not queued.
 - v103 (from v102a) and v104 K stages continue (guard: ok to r 45.9 and 51.2 at 00:16). v103 shares v102 settings plus PSS.
+
+### 333. v102, v101 K again with Granada relay blocked (2026-12-30, agent: claude-main; paper order)
+- Only change: Granada (RES_Plant 394.44) Vt1 = 1.5 pu in K (spec rvt), G (night_g.py) and C (night_c.py); case diff against the first K build (casebase v10xk_first) allows only that. Partial records: v10xk_first (case folder) and v2_runs/v10xkb1_first. jobs_s36n7, v102 first.
+- Frozen check: Vt1 is an argument of the compiled RES_PlantDyn call, not a stored state, and snap_gate runs on the restart. The first samples of the relay signal cannot tell old from new threshold (voltage far below both), so they were not used.
+- Bug fixed: night_common.vdf matched plants by name, so night_g gp and night_c would have failed; it now matches by rating (tested on 646.67 and 394.44).
+- Early Granada trips (gra_early.py):
+  - v101: Granada trip r 52.74; threshold 1.0325 pu = 413.0 kV; relay voltage at trip 407.5 kV, peak in the 1 s before 415.9 kV; mean r 0-1 393.3, r 30-40 405.6, r 48-53 412.2 kV
+  - v102: Granada trip r 49.73; threshold 1.0292 pu = 411.7 kV; relay voltage at trip 404.1 kV, peak in the 1 s before 414.9 kV; mean r 0-1 391.3, r 30-40 404.9, r 45-50 410.8 kV
+  - v97 (best chain): threshold 414.6 kV; relay voltage r 0-1 396.0, r 45-50 407.6, r 50-55 409.1 kV. Reading: the new chains start lower (393.3 / 391.3) and rise more (about 19 kV against 13 kV in v97), so the voltage path moved, more than the threshold rule.

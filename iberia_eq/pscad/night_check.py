@@ -11,6 +11,9 @@ def derived(l):
     """A case difference in derived relay thresholds only, within 0.010 pu (4 kV, the order's Carmona limit): the chain's own voltage level."""
     m = re.match(r"MISS case diff: RES_Plant\s*: (.*)$", l); ch = [re.fullmatch(r"Vt[123] ([\d.]+) -> ([\d.]+)", x.strip()) for x in m[1].split(";")] if m else [None]
     return all(ch) and all(abs(float(x[2]) - float(x[1])) <= 0.010 for x in ch)
+if "--granada" in sys.argv:   # the one ordered change: Granada's own threshold out of reach (one component only)
+    g = [l for l in stop if re.fullmatch(r"MISS case diff: RES_Plant\s*: Vt1 [\d.]+ -> 1\.50*", l.rstrip())]
+    if len(g) == 1: stop.remove(g[0]); print("Granada relay blocked (ordered):", g[0])
 print("derived thresholds reported, not a stop:", sum(map(derived, stop))); stop = [l for l in stop if not derived(l)]
 if "chain_check:" not in r.stdout: stop.append("chain_check did not run")
 if "--k" in sys.argv:
