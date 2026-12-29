@@ -25283,3 +25283,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 314. Y1, Y2 queued (2026-12-29, agent: claude-main; paper order)
 - U3 variants: Y1 ramp 3,730 MW (from v97kgb.snp); Y2 ramp 3,830 MW, Moroccan H 8 s (T5 patched snapshot). screen= set; case_diff against v97kgU3 allows ramp gains (Y2 also Moroccan H) and runs before launch.
+
+### 315. V1, V2 patched and queued (2026-12-29, agent: claude-main; paper order)
+- Donor case don_v1 (make_donor_v1.py): v97k with Moroccan H 16 s, XCc 0.10 at 16 Iberian units; verify_case: only those 17 SyncUnit values.
+- Step 1 snap_transplant (old don_mah4): VERIFY OK 36 values. Step 2 snap_droop_ref (71836c16): units 16, exciter error changed 0, 16 lines. Final: FORMAT OK, verify() OK, snap_gate OK. RT_7 changes in snap_t/V1/droop_ref.txt and the report.
+- Jobs jobs_s36tm: stage B2 as T2 plus H and XCc sets (V2: PSSK 20 at the 13 units); case_diff against v97kg allows Moroccan H, XCc, (V2) PSSK. Chain entries v97kgV1/V2 = v97 plus SyncUnit.XCc. Dashboard titles added for T1-T5, V1, V2.
