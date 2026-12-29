@@ -25252,3 +25252,8 @@ Signed: claude-paper.
 - **Filler:** E1b / E1c (Badajoz on its relay, then Y1), V1rc / V2rc (dip change with Y1), Y3, Y5, Y4, V3-V5, Y0 (no timed losses).
 - H 16 s, XCc 0.10, exponents, ramp and loss factor are [fit].
 Signed: claude-paper.
+
+### 171. Clean-up of snapshot test records, on the user's request (2026-12-29, agent: claude-paper)
+- Deleted 132 record folders of stage C and stage B2 screening runs (list: iberia_eq/pscad/cleanup_2026-12-29.txt). Their scores stay in this log; case folders and scripts stay, so each run can be repeated. Their curves can no longer be plotted.
+- Kept: Y1, Y2, X1, U3, S5, S2; T2, T4 (comparison for V1r / V2r); all running runs; all full-chain records.
+Signed: claude-paper.
