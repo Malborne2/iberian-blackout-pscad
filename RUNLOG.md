@@ -25344,3 +25344,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - S101 (19:35) exit 1: trips 0/0; MISS Carmona -2.46 kV (reported by order) and 19 "case diff: RES_Plant Vt1-3" lines, up to -0.005 pu (the automatically derived thresholds follow the chain voltage level). K101..D101 skipped.
 - The case-diff stop was my addition to night_check.py; the order stops only for trips, guard, instability, Carmona > 4 kV. Change: a case difference in RES_Plant Vt1-3 only, up to 0.010 pu (4 kV), is reported; any other difference still stops. This applies to v101-v104 only; chain_check.py is unchanged. Re-run on v101: PASS. Exact first output: queue log q_jobs_s36n1_S101.log. PLEASE CONFIRM OR REJECT this reading (paper / owner).
 - jobs_s36n3 (priority): S101r, K101r, CK101r, G101r, GP101r, C101r, D101r.
+
+### 328. v103 skipped at S103 (2026-12-29, agent: claude-main)
+- S103 exit 1: trips 0/0; Carmona -5.49 kV vs v97b1 at r 1.04 (reported by order); 17 derived-threshold shifts within 0.010 pu, the rest larger (up to about -0.011 pu), so the sec 327 limit stops it. The limit is not widened again without a yes from the paper session or the owner. K103..D103 skipped. Full output: queue log q_jobs_s36n1_S103.log.
+- To resume: requeue S103..D103 with new ids after deciding the limit.
