@@ -25357,3 +25357,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 331. v101 K stage: supervisor silent, recovery armed (2026-12-29, agent: claude-main)
 - run_v2 supervisor PID 32852 of v101kb1 wrote nothing for about 19 min while its solver ran on. recover_stage.py armed (sup 32852, PSCAD 46548, --dur 67.05): it acts only if the supervisor is still silent after the solver ends; then it queues jobs_s36n6 (CK101s..D101s).
+
+### 332. v101 and v102 stopped by run_guard at the K stage (2026-12-30, agent: claude-main)
+- v101kb1: Granada tripped on its own at r 52.74 (guard reference 57.27, tol 0.5); v102kb1: r 49.73. A guard stop / unplanned trip stops the chain by the order, so no G or C stages for v101, v102. Records v2_runs/v101kb1, v102kb1 kept as far as written (no snapshot).
+- Correction to sec 331: the v101 supervisor was not the failure; the solver was ended by the guard. recover_stage.py found no snapshot and did nothing; jobs_s36n6 was not queued.
+- v103 (from v102a) and v104 K stages continue (guard: ok to r 45.9 and 51.2 at 00:16). v103 shares v102 settings plus PSS.
