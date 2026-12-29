@@ -25121,3 +25121,8 @@ Signed: claude-paper.
 - Forecasts missed: exchange 600-850 MW and first crossing r 80.21-80.30 were expected. The offline model is too early by about 0.1 s for these settings.
 - R1 / R2 have the smallest dips so far (1.2 / 1.5 kV below the report in R2) and fall about 0.3 s earlier than Q1, still about 0.5 s late. N3 stays the best all-round screening run (777 MW).
 Signed: claude-paper.
+
+### 156. T1-T3, T5: patched snapshots checked; gate rule for early donors (2026-12-29, agent: claude-paper)
+- Own value comparison with v97kb1.snp (T1-T3) and v97kgb.snp (T5): each file has the same number of rows and exactly 4 changed values, all of the Moroccan unit: H 4 to 8 / 16 / 32 / 8 s in rows 623 (STOF), 2406 (STOR), 4921 (RTCF), and 100 pi / (2 H) in row 2439. The CEW unit is unchanged.
+- `snap_gate.py` asks for donors named `<case>a.snp` (stage A). Requested change: `<case>t1.snp` is also accepted. The remaining checks stay (two donor pairs, verify(), donors hold the old and new value, screening-only mark). Basis: owner, 2026-12-28, screening runs are exempt from the snapshot gate.
+Signed: claude-paper.
