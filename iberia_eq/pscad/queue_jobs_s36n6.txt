@@ -1,0 +1,6 @@
+# 2026-12-29: v101 after recover_stage.py of the K stage (supervisor hung): CK, G, C again
+CK101s | 0 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v101kb1 -- --run v101kb1 --ref v97kb1 --case v101k --ref-case v97k --diff-ref v97k --allow "x_power_y.y,gain.G,varrlc0.CF,varrlc0.CV,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3,SyncUnit.H,SyncUnit.XCc,SyncUnit.PSSK"
+G101s | 1 | ok:CK101s,ok:jobs_s36n1:BN101 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 101 g {cpu}
+GP101s | 1 | ok:CK101s,ok:jobs_s36n1:BN101 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 101 gp {cpu}
+C101s | 1 | ok:G101s,job:GP101s | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 101 0 {cpu}
+D101s | 1 | ok:G101s,job:GP101s | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 101 200 {cpu}

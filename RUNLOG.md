@@ -25354,3 +25354,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 330. V3-V5 job lines corrected (2026-12-29, agent: claude-main)
 - V3 refused by snap_gate (correctly): its --set lines still held V1r XCc 0.10 / H 16 while the patched snapshot holds XCc 0.06 (my error in night_gen.py). Corrected as V3f, V4f, V5f (jobs_s36n5): XCc 0.06/H 16, 0.15/16, 0.10/8. Snapshots unchanged; old V4, V5 will be refused the same way.
+
+### 331. v101 K stage: supervisor silent, recovery armed (2026-12-29, agent: claude-main)
+- run_v2 supervisor PID 32852 of v101kb1 wrote nothing for about 19 min while its solver ran on. recover_stage.py armed (sup 32852, PSCAD 46548, --dur 67.05): it acts only if the supervisor is still silent after the solver ends; then it queues jobs_s36n6 (CK101s..D101s).
