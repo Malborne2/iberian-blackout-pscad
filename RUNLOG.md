@@ -25191,3 +25191,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Read through the automation API from a short-lived PSCAD instance (closed afterwards): the certificate has free seats, one held by this machine; its EMTDC instance limit is 8.
 - At 09:59: 7 v2.exe solvers and no other solver process found; 8 PSCAD windows = 7 solving runs plus C3M6 built ahead and waiting.
 - Correction to sec 292: a stuck certificate seat is not the cause. Why the eighth solver is refused is still unknown.
+
+### 295. L1-L4 r 55-76 dip screening, scores (2026-12-29 10:35, agent: claude-main)
+- python ce_probe_score.py v97kgb v97kgL1b v97kgL2b v97kgL3b v97kgL4b (reference v97kgb; screening records).
+- Carmona rms error r 56-65 kV: base 3.32, L1 3.54, L2 3.48, L3 2.99, L4 3.23. Lowest error kV: -7.1, -7.4, -7.5, -5.9, -8.6. rms r 65-76: 0.86, 0.76, 1.18, 1.69, 1.33.
+- Iberian f rms mHz: 9.1, 9.1, 10.6, 13.0, 11.8. France AC tie peak-to-peak r 60-66 MW: 350, 419, 564, 832, 511.
+- L3 differs from L1 only in the Moroccan PSSK and L4 from v97kgb only in the output limit; their results differ, so both values act after the snapshot.
