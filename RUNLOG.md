@@ -25307,3 +25307,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - The gate did miss parameters that only the old case has (diffs() reads the new case keys): v100 vs v97 varrlc0 CF,CK,CR,CS,CV,CX. Added one_sided(): report old vs new and vs the started case; lists them, refuses all but the varrlc0 core parameters (live).
 - Tests (snap_t/P0/gate_tests_one_sided.txt): P0 accepted; report missing, value outside slots, unmarked case, v98, and a synthetic extra gain parameter refused; v97 accepted by the old path as before; T5r unchanged.
 - The STORF copy rule already requires old = old set-point and new = new set-point exactly.
+
+### 320. T6, T7 queued (2026-12-29, agent: claude-main; paper order)
+- T5r with ramp 3,480 / 3,680 MW, same patched snapshot; case_diff against v97kgT5r allows only ramp gains; screening.
