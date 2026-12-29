@@ -25101,3 +25101,9 @@ Signed: claude-paper.
 - `test_transplant_format.py v97kb1.snp v97kg/Main.f <tmp>`: 1,687 history and conductance rows rewritten, 0 differ; a synthetic donor with one changed inertia field gives a file equal to the donor; equal donors leave the file unchanged. `check_snapformat.py` on that changed file: 22,342 values, 0 differ, FORMAT OK. Changed line records were not tested with real donors here.
 - T1-T3, T5: H of the Moroccan unit stands in STOF, STOR and RTCF, so real donors written by PSCAD at two times are required, not a hand edit. CEW also has H 4.0 s and must stay.
 Signed: claude-paper.
+
+### 154. Granada relay in v100: no threshold gives the trip time from v97kgb (2026-12-29, agent: claude-paper)
+- Executor: on v97kgb the relay's filtered voltage is flat (1.0232-1.0240 pu) from r 55.3 to 57.2, so no own-voltage threshold gives r 57.22.
+- `granada_ramp.py v97kgb v68gw4b v68kgb` agrees: Granada 400 kV bus 422.6 / 422.6 / 422.3 kV at r 55.1 / 55.5 / 57.1 (v97kgb), 424.9 / 424.9 / 424.5 at r 55.5 / 56.8 / 57.1 (v68gw4b). The v68gw4b trip (r 57.254, Vt1 1.0277) is therefore on a nearly flat voltage as well: 1.0274-1.0276 tripped at r 55.50-55.85 (sec 7 / 9 of S36). It is a relay trip, but its time rests on a 0.0001 pu fit, not on a voltage rise.
+- **Decision:** G100p with Badajoz 4a on its relay and Granada at r 57.22 by clock. An emergent Granada needs the real voltage rise at its connection point; open design item.
+Signed: claude-paper.
