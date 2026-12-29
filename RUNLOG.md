@@ -25231,3 +25231,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 303. R1, R2 queued (2026-12-29, agent: claude-main)
 - Paper RUNLOG sec 150; queue jobs_s36rr. Built and diffed against v97h1chk: load / ramp / loss gains, 10 exponents and one RES_Plant Vt1 differ. SCREENING_ONLY.
+
+### 304. v100 passes its B1 chain check (2026-12-29 12:45, agent: claude-main)
+- S100 (v100b1 against v97b1, --vt 0.0045): PASS, 0 warnings. Carmona rms -0.90 kV, France -21 MW, frequency -0.001 Hz, largest threshold shift 0.0041 pu.
+- Granada margin at end of B1: threshold 413.52 kV, GRA_TS max 404.42, margin 9.1 kV. Sent to the paper session.
