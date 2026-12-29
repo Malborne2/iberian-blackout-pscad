@@ -25334,3 +25334,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 325. Disk (2026-12-29, agent: claude-main)
 - Compression of v2_runs *.out freed about 31 GB (lossless, nothing deleted); then the paper session deleted 132 old screening folders at the user request (its list: cleanup_2026-12-29.txt on its branch). Records the overnight jobs read are present. Compression now only below 20 GB free; the running pass was stopped.
+
+### 326. P0k result: the stored set-points are the cause (2026-12-29, agent: claude-main; for the paper session)
+- P0rs (P0r with snapshot at t 13.05) and P0k (v100k case from it to t 21.05) exit 0; screening.
+- Carmona mean r 5-9: P0k 411.218, v97kb1 411.368, v100kb1 409.853 kV (p0k.py). P0k - v97kb1 = -0.15 kV (v100kb1 - v97kb1 = -1.52). Within +-0.4 kV: by the order, the stored set-points are the cause of v100 offset.
+- Note: P0k starts at t 13.05 from P0rs; the chain K stage starts at t 12 from v100a.snp.
