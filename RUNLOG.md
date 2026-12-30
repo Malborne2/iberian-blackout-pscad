@@ -25968,3 +25968,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v105p2REF solver (core 8, mask 256) used 16 % of its core; the other seven 100 %. Stopped only that run and its GUI (23:13, partial log recover/v105p2REFc_slow_run.log, t 88.66). Cause not proven (same GUI through five failed starts).
 - First restart through the queue never started: the job reused the ID V105REF; then the runner had no free job place. Started directly (v105_run.py REF 8) at about 23:24, slot reserved in solver_slots.
 - run_v2.py: after any failed start a fresh PSCAD process (seat case: the old one quits first). Not yet run live in the seat case. New slow_watch.py: warns when a solver stays under 50 % of a core for 5 min; stops nothing.
+
+### 421. Part II base: v112 snapshots with the small-PV band at 0 MW (paper decision) (2026-12-31, agent: claude-main)
+
+- v112_run.py c0 <code>: band 0 (PV2K 0), no ramp, no timed loss, v112ge2 relay settings, Kiq 0 from r 76; names carry 0 / _0. best_chain.json: 17 chains against v112p2REF0ctl; predictions copied; state checks PASS. Relay checks gfm, gfm34, p3f, p1 (G at 4a 1.07295): no pickup at 1.0703. Dry runs gfm and P5c PASS.
+- P8 not queued: with the band at 0 MW it is the reference itself.
+- jobs_s36n89: 7 cases with existing G; G p7, p4e; 7 cases from v112ge2b; C p7, p4e; CK, G, C p10s800.
+- v112p2REF0c ended "RUN FAILED: ConnectionResetError" after the collapse stop: pscad.quit() on the killed PSCAD. Its record is complete and counts as finished; run_v2.py now ignores that error.

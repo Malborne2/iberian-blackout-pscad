@@ -1,0 +1,23 @@
+# S36 sec 421: Part II on the v112 snapshots, small-PV band 0 MW (claude-main, paper decision 2026-12-31)
+C0gfm | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 gfm {cpu}
+C0p1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p1 {cpu}
+C0gfm34 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 gfm34 {cpu}
+C0p3f | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p3f {cpu}
+C0p2r | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p2r {cpu}
+C0p5 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p5 {cpu}
+C0p4 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p4 {cpu}
+CK2p4e | 0 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v112p4ekb1 -- --run v112p4ekb1 --ref v102kb1 --case v112p4ek --ref-case v102k
+G2p7 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p7 {cpu}
+G2p4e | 1 | ok:CK2p4e | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p4e {cpu}
+C0P2s1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P2s1 {cpu}
+C0P2s3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P2s3 {cpu}
+C0P5c | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P5c {cpu}
+C0P6b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P6b {cpu}
+C0C1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 C1 {cpu}
+C0C2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 C2 {cpu}
+C0P6a | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P6a {cpu}
+C0p7 | 1 | ok:G2p7 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p7 {cpu}
+C0p4e | 1 | ok:G2p4e | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p4e {cpu}
+CK2p10 | 0 | - | until grep -q 'outputs copied' /c/PSCAD_work/claude-main/v2_runs/v112p10s800kb1/run.log; do sleep 120; done && cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v112p10s800kb1 -- --run v112p10s800kb1 --ref v102kb1 --case v112p10s800k --ref-case v102k
+G2p10 | 1 | ok:CK2p10 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p10s800 {cpu}
+C0p10s800 | 1 | ok:G2p10 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p10s800 {cpu}
