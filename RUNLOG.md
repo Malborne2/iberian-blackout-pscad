@@ -25672,3 +25672,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 369. Part II v2 specs, first nine (2026-12-30, agent: claude-main; no run started)
 - mitigation/part2v2/p2_measures.py --base <name> --c-line <file> --k <line>: P5c, P6a, P6b, C1, C2 (stage C) and P8, P10, P4e, P3F (stage K from r 0). All dry runs pass for base v102ge2. Not written: P2r, P5 (own G stage); P2s 1 s / 3 s, P7, P4, P1, GFM, GFM34 (own cold stage).
 - Node counts and patch check sent to the paper session.
+
+### 370. v112 parts built and compiled (2026-12-30, agent: claude-main; no solver run)
+- patch_pv2.py: second small-PV band on the 13 Spanish load buses. Per bus: minimum of VF_<bus> at 0, 0.25 ... 1.0 s back, linear 435-445 kV, latched; --mw total (0 = unchanged). Channels PV2s_<bus>.
+- Check: build_check.py v102k -> v112chk "patch_pv2.py --mw 0": no errors, 198 nodes. Full diff vs v102k: only new parts and 13 labels at the PVF junctions (ONE_ -> ONP_<bus>).
+- New storage (tdelay, integrals): needs a chain from r 0; cannot join at the r 76 snapshot.
+- Load bus voltage for the refit: sqrt(V_<b>[1]^2 + [2]^2 + [3]^2) kV (instantaneous phases in the records).
