@@ -25525,3 +25525,56 @@ Signed: claude-paper.
 - **Conclusion:** a rounding difference grows through the switching converters; the units fix it when they are released (about t 2.3 s). **[inference]** Which operation rounds differently is not found; it does not matter for the result.
 - **Consequence:** two models with the same physics can differ after the cold start by up to 2 kV and 80 MW in the exchange. A measure with its own cold start is comparable with the reference only to that accuracy; measures that share the cold start (GFM: 0.00) are not affected.
 - **Limits for p4, p7, p1 against v112a** (from the observed v112a - v102a, not from the measures): 2.0 kV, 80 MW exchange, 100 MW France equivalent, 20 MW other units; second check at the end of K: 2 kV and 150 MW. Condensers go on if they pass.
+
+### 211. All finished v101-v110 runs recorded; clean-up of 29 GB (2026-12-30, agent: claude-paper; asked for by the owner)
+- **Saved before deleting:** main curves of every run (131 curves, 5 ms: bus voltages, exchange, unit speed and power, relay times) by main_curves.py, read back; copy in OneDrive `Paper_data/curves`. The scores from them equal those from the full records (v102ge2Cc 911 against 913 MW).
+- **Part II, first campaign:** dup_check.py: 103 local records equal to their OneDrive copies (SHA-256); only the local ones go. Four without an equal copy stay (v68limD0_0c, P2Bd1_4000c, P2Bd0K_4000c, P2sB_4000c).
+- cleanup_records.py: 17.3 GB discarded variants, 4.9 GB Part II duplicates, 4.2 GB stopped or replaced runs, 2.6 GB converter bench (results in S36 sec 192). Snapshots, logs and case files stay. Kept in full: v102, v105, v111, v112 and v68 chains, v102p2REFc, v102pvc.
+- **New readings:** v107 with the tie at K end -3.7 kV gives G rms 4.20 kV (Carmona -5.3 kV over r 59.5-66): rejected. v108 and v110 end K at -2.7 and -3.2 kV: not continued. v101r34Lc (H and XCc of v101, ramp 3,430): exchange 900 MW, as good as v102ge2Cc. v101s31Lc 2,301 MW: rejected.
+- Table (crossings = zero of the AC exchange; report 80.30 / 80.73 / 81.21. Earlier sections use net exchange zero: report 80.24 / 80.76 / 81.18):
+```
+v101ge2Cc  C | exchange rms 922 MW, crossings [80.22, 80.77, 81.21] | Carmona rms r 76.5-80 2.9, 80-83 3.8, 83-83.7 9.5 kV | Cuenca 82.67, first R1_Granada
+v101ge2b   G | Carmona - report r 59.5-66 -0.7, 67-75.8 +2.1, rms 1.99 | exchange r 75.5 -2106 | trips {'R1_Granada': 57.4}
+v101kb1    K | Carmona - report r 10-20 +0.7, 30-40 +0.5, 45-54.5 +0.0 | AC exchange r 20 -66, 35 -626, 53 -1199 MW
+v101kgC2c  C | exchange rms 1835 MW, crossings [80.06, 80.61, 81.05] | Carmona rms r 76.5-80 3.0, 80-83 5.6, 83-83.7 5.5 kV | Cuenca 82.50, first R1_Granada
+v101kgCc   C | exchange rms 1458 MW, crossings [80.11, 80.65, 81.09] | Carmona rms r 76.5-80 3.0, 80-83 5.0, 83-83.7 5.1 kV | Cuenca 82.53, first R1_Granada
+v101kgb    G | Carmona - report r 59.5-66 -0.9, 67-75.8 +1.6, rms 1.68 | exchange r 75.5 -2083 | trips {'R1_Granada': 57.22}
+v101r29Lc  C | exchange rms 1618 MW, crossings [80.35, 80.88, 81.32] | Carmona rms r 76.5-80 2.7, 80-83 3.4, 83-83.7 18.6 kV | Cuenca 82.78, first R1_Granada
+v101r32Lc  C | exchange rms 980 MW, crossings [80.25, 80.79, 81.23] | Carmona rms r 76.5-80 2.8, 80-83 3.6, 83-83.7 10.4 kV | Cuenca 82.68, first R1_Granada
+v101r34Lc  C | exchange rms 900 MW, crossings [80.19, 80.73, 81.18] | Carmona rms r 76.5-80 2.8, 80-83 4.1, 83-83.7 5.2 kV | Cuenca 82.63, first R1_Granada
+v101s31Lc  C | exchange rms 2301 MW, crossings [80.45, 80.99, 81.43] | Carmona rms r 76.5-80 2.5, 80-83 4.2, 83-83.7 15.1 kV | Cuenca 82.88, first R1_Granada
+v102ge2Cc  C | exchange rms 911 MW, crossings [80.26, 80.79, 81.23] | Carmona rms r 76.5-80 3.2, 80-83 4.0, 83-83.7 6.0 kV | Cuenca 79.02, first R1_Granada
+v102ge2b   G | Carmona - report r 59.5-66 +0.3, 67-75.8 +3.2, rms 2.48 | exchange r 75.5 -2252 | trips {'R1_Granada': 57.04}
+v102kb1    K | Carmona - report r 10-20 +0.0, 30-40 +0.6, 45-54.5 +0.9 | AC exchange r 20 -102, 35 -679, 53 -1306 MW
+v102kgC2c  C | exchange rms 1847 MW, crossings [80.08, 80.61, 81.03] | Carmona rms r 76.5-80 3.3, 80-83 5.5, 83-83.7 9.4 kV | Cuenca 78.99, first R1_Granada
+v102kgCc   C | exchange rms 1562 MW, crossings [80.11, 80.64, 81.07] | Carmona rms r 76.5-80 3.3, 80-83 5.1, 83-83.7 6.8 kV | Cuenca 78.99, first R1_Granada
+v102kgFb   G | Carmona - report r 59.5-66 -1.1, 67-75.8 -0.2, rms 1.43 | exchange r 75.5 -1923 | trips {'R1_Granada': 57.22}
+v102kgHb   G | Carmona - report r 59.5-66 -0.4, 67-75.8 +1.4, rms 1.53 | exchange r 75.5 -2099 | trips {'R1_Granada': 57.22}
+v102kgQb   G | Carmona - report r 59.5-66 -0.2, 67-75.8 +1.8, rms 1.67 | exchange r 75.5 -2130 | trips {'R1_Granada': 57.22}
+v102kgb    G | Carmona - report r 59.5-66 -0.0, 67-75.8 +2.6, rms 2.11 | exchange r 75.5 -2212 | trips {'R1_Granada': 57.22}
+v102p2REFc C | exchange rms 3058 MW, crossings [] | Carmona rms r 76.5-80 2.5, 80-83 15.9, 83-83.7 18.4 kV | Cuenca 79.90, first R1_Granada
+v102pvc    C | exchange rms 2155 MW, crossings [80.4, 80.95, 81.43] | Carmona rms r 76.5-80 3.6, 80-83 4.6, 83-83.7 23.5 kV | Cuenca 82.91, first R1_Granada
+v102r29Lc  C | exchange rms 1173 MW, crossings [80.3, 80.83, 81.27] | Carmona rms r 76.5-80 3.1, 80-83 4.1, 83-83.7 10.0 kV | Cuenca 78.99, first R1_Granada
+v102r29c   C | exchange rms 1370 MW, crossings [80.3, 80.85, 81.3] | Carmona rms r 76.5-80 3.1, 80-83 4.2, 83-83.7 20.0 kV | Cuenca 78.99, first R1_Granada
+v102r31Lc  C | exchange rms 932 MW, crossings [80.25, 80.79, 81.23] | Carmona rms r 76.5-80 3.1, 80-83 4.1, 83-83.7 6.3 kV | Cuenca 78.99, first R1_Granada
+v102r31Xc  C | exchange rms 839 MW, crossings [80.25, 80.78, 81.2] | Carmona rms r 76.5-80 3.1, 80-83 4.1, 83-83.7 5.0 kV | Cuenca 78.99, first R1_Granada
+v102r31c   C | exchange rms 1122 MW, crossings [80.26, 80.81, 81.27] | Carmona rms r 76.5-80 3.1, 80-83 4.2, 83-83.7 17.3 kV | Cuenca 78.99, first R1_Granada
+v102s31Xc  C | exchange rms 1709 MW, crossings [80.4, 80.91, 81.32] | Carmona rms r 76.5-80 2.9, 80-83 3.7, 83-83.7 9.1 kV | Cuenca 78.99, first R1_Granada
+v102s33Lc  C | exchange rms 1610 MW, crossings [80.37, 80.89, 81.32] | Carmona rms r 76.5-80 2.9, 80-83 3.8, 83-83.7 8.5 kV | Cuenca 78.99, first R1_Granada
+v103kb1    K | Carmona - report r 10-20 -0.4, 30-40 -0.3, 45-54.5 +0.2 | AC exchange r 20 -68, 35 -605, 53 -1260 MW
+v103kgCc   C | exchange rms 1468 MW, crossings [80.26, 80.83, 81.36] | Carmona rms r 76.5-80 2.6, 80-83 8.8, 83-83.7 21.8 kV | Cuenca 78.95, first R1_Granada
+v103kgb    G | Carmona - report r 59.5-66 -0.6, 67-75.8 +2.1, rms 1.82 | exchange r 75.5 -2186 | trips {'R1_Granada': 57.22}
+v104kb1    K | Carmona - report r 10-20 +0.9, 30-40 -0.1, 45-54.5 -1.5 | AC exchange r 20 145, 35 -297, 53 -649 MW
+v104kgC2c  C | exchange rms 2520 MW, crossings [80.54, 81.03, 81.44] | Carmona rms r 76.5-80 3.4, 80-83 4.0, 83-83.7 10.5 kV | Cuenca 79.02, first R1_Granada
+v104kgCc   C | exchange rms 2700 MW, crossings [80.58, 81.07] | Carmona rms r 76.5-80 3.5, 80-83 4.3, 83-83.7 11.1 kV | Cuenca 79.02, first R1_Granada
+v104kgb    G | Carmona - report r 59.5-66 -2.8, 67-75.8 -0.7, rms 2.31 | exchange r 75.5 -1201 | trips {'R1_Granada': 57.22}
+v105geb    G | Carmona - report r 59.5-66 -2.5, 67-75.8 +0.4, rms 2.21 | exchange r 75.5 -1877 | trips {'R1_Granada': 57.66}
+v105kb1    K | Carmona - report r 10-20 -0.1, 30-40 -0.6, 45-54.5 -1.5 | AC exchange r 20 -67, 35 -470, 53 -949 MW
+v105kgCc   C | exchange rms 792 MW, crossings [80.3, 80.8, 81.21] | Carmona rms r 76.5-80 2.4, 80-83 3.4, 83-83.7 5.4 kV | Cuenca 79.08, first R1_Granada
+v105kgb    G | Carmona - report r 59.5-66 -2.8, 67-75.8 -0.1, rms 2.30 | exchange r 75.5 -1836 | trips {'R1_Granada': 57.22}
+v106kb1    K | Carmona - report r 10-20 -0.4, 30-40 -3.3, 45-54.5 -6.0 | AC exchange r 20 22, 35 -134, 53 -376 MW
+v107kb1    K | Carmona - report r 10-20 -0.9, 30-40 -2.3, 45-54.5 -3.7 | AC exchange r 20 65, 35 -316, 53 -668 MW
+v107kgb    G | Carmona - report r 59.5-66 -5.3, 67-75.8 -2.3, rms 4.20 | exchange r 75.5 -1419 | trips {'R1_Granada': 57.22}
+v108kb1    K | Carmona - report r 10-20 -0.2, 30-40 -1.4, 45-54.5 -2.7 | AC exchange r 20 -64, 35 -426, 53 -852 MW
+v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exchange r 20 -58, 35 -401, 53 -821 MW
+```
