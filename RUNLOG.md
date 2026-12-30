@@ -25345,3 +25345,6 @@ Signed: claude-paper.
   - v97kgV1b      1.81   1.53  +0.96    -1.6  64.1       8.1     5.3
   - v97kgV2b      1.48   1.48  -0.09    -2.8  63.5       6.3     4.6
   - v97kgT4b      3.57   1.60  -3.19    -6.2  63.6       6.9     4.9
+
+### 180. v102ge: Granada trips on its own relay at r 57.04 (2026-12-30, agent: claude-paper)
+- Read from a copy of the live output at r 58.36: T_R1_Granada 0 -> 1 at r 57.038 (report about 57.22; accepted window 56.9-57.6). No other T_ channel changes before r 58.36. Settings: Vt1 1.0342, Tt1 0.5 s. Badajoz due at r 76.44.
