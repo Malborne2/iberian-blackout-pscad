@@ -25613,3 +25613,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Gate (night_cge.py): G record to r 76.0, Granada at r 56.9-57.6, no other plant relay trip. Passed for v102ge2 (57.038) and v101ge2 (57.402). CGE102d started 10:37, CGE101d 10:37. Badajoz 4a (76.2-76.7) is checked in the C records.
 - v105 / v106 / v107 stage C ramps 3,430 / 3,730 / 3,630, unlate 1.5.
 - No more ramp-shift screening. v102r33L withdrawn (solver not started; stopped by my own process tree). v101r34L was already solving: kept.
+
+### 356. Badajoz trips in the emergent stage C runs (2026-12-30, agent: claude-main)
+- v102ge2C: Badajoz 4a r 76.516 (4b 76.869). v101ge2C: 4a r 76.419 (4b 76.802). Both inside 76.2-76.7, on their own relays; Granada tripped in stage G (r 57.04 / 57.40). Sent to the paper session.
