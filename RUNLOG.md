@@ -25355,3 +25355,8 @@ Signed: claude-paper.
 - v101ge: Granada on its relay at r 57.40 (executor), v102ge r 57.04.
 - **Ordered:** v102geC ramp 2,930, v101geC ramp 2,730, both losses x1.0, all relays emergent; screening v102r31 (3,130) and v102r29L (losses x1.5).
 - **Clean-up checked on disk:** all 120 listed runs handled, no raw .out left, all 82 OneDrive copies present and readable as archives, records to keep present. Free disk 33 -> 55 GB.
+
+### 182. Smaller ramp: the swing is right, the final fall is late (2026-12-30, agent: claude-paper)
+- figs/swing_v102r.png. Crossings r (report 80.24 / 80.76 / 81.18), exchange error: v102r29c (2,930, losses x1.0) 80.21 / 80.87 / 81.27, 1,372 MW, final fall 0.62 s late, 10.0 kV, f 0.17 Hz; v102r31c (3,130, x1.0) 80.17 / 80.83 / 81.23, 1,125; v102r29Lc (2,930, x1.5) 80.21 / 80.86 / 81.23, 1,176. The last two read live, before the end of the fall. v101kgCc complete: 1,453 MW, fall 4.8 kV, lag 0, f 0.22 Hz.
+- The three crossings are now all within 0.1 s, but 0.05-0.1 s late in the second and third; most of the error left is the import before r 79.
+- **Ordered:** v102geC 3,130 x1.5, v101geC 2,930 x1.5 (all relays emergent); screening of ramp size, losses and a window 0.3 s later on v102 and v101; chain v107 (v105 with exponent 1.2, 1.6 in the R areas).
