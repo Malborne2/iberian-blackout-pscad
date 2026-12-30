@@ -25524,3 +25524,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - One line added (sec 336). Check: old spec stagec_france_f.txt v71F1 (four zones), runs v97kgb -> v104kgb, with and without --zones: output identical before and after.
 - night_c.py: C always starts from g (4a by clock); 394.44 relay blocked in every C (only the clock); prints the shifted levels; refuses to launch if 611.11, 87.22 or 171.11 differ from v97kgY1.
 - Built v104kgC and v104kgC2: published Vt1 1.0915 / 1.1000 / 1.0916 pu unchanged, 394.44 Vt1 1.5 and clock at t 69.22, ref_check PASS. jobs_s36n10 (C104b, D104b). C/D of v101-v103 follow by dependency (jobs n7, n9). Nothing else queued.
+
+### 338. V5c, V5c2, V4c queued (2026-12-30, agent: claude-main; paper order)
+- Stage C: Y5 spec (v97kgY5) with levels shifted by shift_levels.py --zones, v97kgb -> the own b record (v97kgV5b / V4b); ramp 4,000 / 4,200 / 4,200 MW; published 611.11, 87.22, 171.11 unchanged (mk_vc.py asserts). Specs stagec_night_vc.txt, screen=XCc-screen-V5 / V4.
+- One change against the Y5 line for V4c: its uset held Moroccan H=8.0; set to 16.0 as in the V4b snapshot (paper: H in C equals the snapshot). snap_gate refused the 8.0 version; all three dry runs pass now.
+- jobs_s36n11, waits for all G/GP of v101-v103, lower priority than their C/D.
