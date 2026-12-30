@@ -25650,3 +25650,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 363. v102kgF queued (2026-12-30, agent: claude-main; paper order, screening only, never a base for stage C)
 - GF102 (queue_jobs_s36n32.txt, night_g.py flag f): G stage from v102kb1 with Kiq 0 on all SyncUnits. Built case against v102kg: 16 differences, all SyncUnit Kiq.
 - GQ102 ended 12:21 exit 0.
+
+### 364. CK105 and CK106 failed after K (2026-12-30, agent: claude-main)
+- K105 / K106 ended 12:29 exit 0. night_check: 11 MISS RES_Plant Vt1/Vt2/Vt3 against v97k (one is 1.0364 -> 1.5000), Carmona r 45-54.5 -1.54 kV (v105) and -6.03 kV (v106, stop beyond 4). G105 / G106 held; sent to the paper session.
