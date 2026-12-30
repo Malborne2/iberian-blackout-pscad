@@ -25680,3 +25680,9 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - Sec 226: the offline forecast for v105 (81.1) held; the one for v112 (no loss of step before 86.5) was wrong, because the v112kgCc record has Malaga and Cuenca tripping 5 s later. With recorded trips the offline model can only answer for runs whose trips stay the same.
 - **P6a on v105** (live to r 88.8): equal to the reference to r 82. Not a wiring fault: HV1 / HV2 are 416.0 / 420.0 kV at CAT and the voltage there falls in the cascade (REF0: maximum 414.3 kV over r 76.1-81). The links are never asked to absorb. Report it that way, not as "1,200 Mvar do not help".
 - Solver starts: port 52000 lies in a range that Windows reserved (51985-52084), WinSock 10013; five retries in the same PSCAD process cannot help. v105p2REF then ran at 16-18 % of its core until restarted in a fresh process.
+
+### 228. patch_gateon.py accepts voltage-control plants that cannot trip (2026-12-31, agent: claude-paper; refusal reported by claude-main)
+- v112p1_0C was refused: P1 has two plants with Qmode 1 (Sbase 1,536.67 and 3,988.89 MVA). Their thresholds are 1.5 pu at all three stages and Tforce is 1e6, so TRIP1 stays 0, EN = 1 and the gate change does nothing on them (RES_Plant.f: EN = ONE - TRIP1).
+- The check now refuses only plants with Qmode other than 0 that can trip (a threshold below 1.5 pu or a forced trip). Dry tests: accepted on v112p1ge (2 such plants), v112ge2 and v112gfmge (0); refused on a copy of v112p1ge with thresholds 1.12 pu.
+- So P1 runs with the same patches as the reference v112p2REF0c.
+- Note for the paper: the voltage-control plants of P1 have no overvoltage trip in the model.
