@@ -25360,3 +25360,9 @@ Signed: claude-paper.
 - figs/swing_v102r.png. Crossings r (report 80.24 / 80.76 / 81.18), exchange error: v102r29c (2,930, losses x1.0) 80.21 / 80.87 / 81.27, 1,372 MW, final fall 0.62 s late, 10.0 kV, f 0.17 Hz; v102r31c (3,130, x1.0) 80.17 / 80.83 / 81.23, 1,125; v102r29Lc (2,930, x1.5) 80.21 / 80.86 / 81.23, 1,176. The last two read live, before the end of the fall. v101kgCc complete: 1,453 MW, fall 4.8 kV, lag 0, f 0.22 Hz.
 - The three crossings are now all within 0.1 s, but 0.05-0.1 s late in the second and third; most of the error left is the import before r 79.
 - **Ordered:** v102geC 3,130 x1.5, v101geC 2,930 x1.5 (all relays emergent); screening of ramp size, losses and a window 0.3 s later on v102 and v101; chain v107 (v105 with exponent 1.2, 1.6 in the R areas).
+
+### 183. Badajoz trips too early in the first emergent G runs; new settings from the live records (2026-12-30, agent: claude-paper)
+- v101ge: stopped by run_guard, Badajoz 4a at r 72.17 (Vt1 1.0826, Tt1 5.0 s). v102ge (1.0866, 7.5 s) at r 73.48: predicted trip r 75.82, also too early.
+- Cause: with Granada on its own relay the plant voltage is 0.0012-0.0013 pu higher than in the clock runs that gave the settings (relay_cal.py, sec 174). Those settings picked up on the flat part after r 67-68, where such a shift moves the pickup by seconds.
+- New tool relay_live.py uses the voltage of the emergent run itself. With Tt1 11 s the pickup lies on the rise at r 65.4-65.7, inside both live records: v102 Vt1 1.0772 trips r 76.44, v101 1.0748 r 76.42; band for r 76.44 +- 0.24: 1.0770-1.0777 and 1.0737-1.0758. Both are [fit], fixed for the whole G and C stages. The report gives no setting for this plant that we use.
+- **Ordered:** v102ge2, v101ge2 (only these two values changed), then stage C. K105 failed to build: patch_pvfig480 would make the first driver segment negative by 0.00013 pu (about 3 MW); clamp at 0 and carry the rest into the next segment, sum unchanged.
