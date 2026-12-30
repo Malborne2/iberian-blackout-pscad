@@ -99,6 +99,7 @@ def main():
             done[job] = res; print(time.strftime("%H:%M"), job, json.dumps(res), flush=True)
             json.dump(done, open(OUT, "w"), indent=1); compress(rec)
             if res["outcome"] == "error": wake.append(f"{job}: not scored: {res['why']}")
+            if res["follow"] and res["follow"].startswith("own chain"): wake.append(f"{job} {res['outcome']}: {res['follow']} (build it, at most one per case)")
             if job == "CREF" and res["outcome"] != "collapsed": wake.append("CREF does not collapse")
         compress_finished(seen)
         gb = shutil.disk_usage("C:/PSCAD_work").free / 1e9
