@@ -21,6 +21,7 @@ keys (new start load flow with the same unit powers for any network change):
   bend=<x> load P exponent 0.8 below x times the starting voltage and ap above it, one fixed law
   ap.BUS=<exp> load P exponent of one bus, e.g. ap.CAT=1
   xp=MW, xq=Mvar  test only: extra Iberian demand from r xr (83.2) over 0.2 s, to separate the effect of MW and Mvar on frequency and voltage
+  pb=MW  voltage band of patch_pv2.py from the model voltage (v0 per bus in env PV2_V0 as json; pbo=kV shift, pbw=kV width); needs a record with PV2s_* channels
   ptdg=MW  timed loss of Portuguese embedded generation at r 81.0 (1,073 as built; 0 = only the frequency relays, 896 MW)
   late=f timed losses after r 79.98 times f, late2=f those after r lcut (80.9)   uf=Hz,ufd=s  every other Iberian unit leaves the grid at under-frequency (diagnostic), ufs=1 staggered, ufm=MVA only units of this size or larger, ud.<label>=1 only the named units (nuclear: breaker opens with their trip)
   ma=Hz  threshold of the Moroccan under-frequency relay (49.4)      kiq=s  slow reactive control of the units (0 = frozen)      core=s  saturation scale
@@ -106,7 +107,7 @@ def prep(run, r0=76.2):
     fr = np.sum([np.asarray(c[sync[i] + ":Wspd"], float)[ix] * U[i]["H"] * U[i]["Sbase"] for i in mw], 0) / sum(U[i]["H"] * U[i]["Sbase"] for i in mw) / WB * 50
     pf = np.convolve(np.asarray(c["PFR"], float), np.ones(20) / 20, "same")[ix]
     ma = np.flatnonzero((np.asarray(c["BRKMA"]) > 0.5) & (r > r0)) if "BRKMA" in c else []
-    return dict(run=run, r0=r0, core=core, g=g1, X=X, V0=V0, U=U, R=R, net=net, rec=rec, f=fr, pf=pf, PVM=drv("PVF_MAD"), PVC=drv("PVF_CAT"), MHV=drv("MHV"), tma=float(r[ma[0]]) if len(ma) else 1e9)
+    return dict(run=run, r0=r0, core=core, g=g1, X=X, V0=V0, U=U, R=R, net=net, rec=rec, f=fr, pf=pf, PB={PB.get(b_, b_): (drv("PVF_" + b_), drv("PV2s_" + b_)) for b_ in "ARA BAD CAC CAT CYL GRA MAD N NW SCE SE VAL WAN".split()} if "PV2s_MAD" in c else {}, PVM=drv("PVF_MAD"), PVC=drv("PVF_CAT"), MHV=drv("MHV"), tma=float(r[ma[0]]) if len(ma) else 1e9)
 # frequency relays exactly as build_v2.py: (signal, meter bus, threshold Hz, delay s, share of country load shed, minus = extra load)
 LES, LPT = 25240.0, 5865.0
 FREL = [("P0", "PS-CYL", 49.5, .15, 0), ("P1", "PS-ARA", 49.5, .15, 0)] + [(f"P{j}", "PS-PT", h, .15, 0) for j, h in ((2, 49.8), (3, 49.7), (4, 49.6), (5, 49.5), (6, 49.3))] \
@@ -284,11 +285,15 @@ def simulate(D, var, r1=81.4, dt=0.002):
     kma = [q_ for q_ in range(len(BR[0])) if {int(BR[0][q_]), int(BR[1][q_])} == {ix["MA-B"], ix["WAN"]}][0]
     def shore(V): w_, m_ = ix["WAN"], ix["MA-B"]; s_ = V[w_] * np.conj((V[w_] - V[m_]) / (BR[2][kma] + 1j * BR[3][kma]) + 1j * BR[4][kma] * V[w_]) * SB; return [float(s_.real), float(s_.imag)]      # Spain to Morocco at the Spanish shore, cable charging included
     stp = np.zeros(len(U), bool); nlw = np.where((cty <= 1) & (ld.real > .01), ld.real, 0); nlw0 = nlw / nlw.sum(); nlw = nlw / nlw.sum() * var.get("nl", 0.0) / SB; nlo = 0.0; nq = np.where(np.abs(ld.real) > .01, ql / np.where(np.abs(ld.real) > .01, ld.real, 1), 0) * var.get("nlq", 0.0); nla, nlb = var.get("nla", 77.5), var.get("nlb", 79.0)
+    log_pb = []; PBWT = np.array([1174.3, 255.1, 172.1, 4182.4, 1076.9, 1024.4, 1393.6, 2765.7, 2486.1, 1047.8, 1237.4, 1965.8, 1074.6]) * (var.get("pb") or 0) / 19856.1; pbm = var.get("pb"); pbo, pbw = var.get("pbo", 0.0), var.get("pbw", 3.0); pbh = []; pbs = np.zeros(13); pbb = np.array([ix[b_] for b_ in D["PB"]], int) if pbm is not None else None   # voltage band of patch_pv2.py
+    if pbm is not None: import json; pbv = json.loads(os.environ["PV2_V0"]); pbv = np.array([pbv[b_] for b_ in D["PB"]]) + pbo; pb1 = np.array([q_[0] - 0.20886981 * q_[1] for q_ in D["PB"].values()]); pbh = [np.abs(V)[pbb] * 400] * 501
     for k in range(nst):
         r = D["r0"] + k * dt; nlo = nlw * min(max((r - nla) / (nlb - nla), 0), 1) * (1 + 1j * nq) + (nlw0 * (var.get('xp', 0.0) + 1j * var.get('xq', 0.0)) / SB * min(max((r - var.get('xr', 83.2)) / 0.2, 0), 1) if 'xp' in var or 'xq' in var else 0); V, *m1 = net_solve(x, V); fi = float((x["w"][mi] * Hm).sum() / Hm.sum() * 50)
         j = min(k, len(g) - 1); fbus = 50 + x["WF"][fb_]; tr_ = np.where(fbus < fh_, tr_ + dt / fd_, tr_) if var.get("lfdd", 1) else tr_; new = (tr_ >= .999) & ~fl_; fl_ |= new
         me = 1 - (fs_ * fl_ * fe_).sum(); mp_ = 1 - (fs_ * fl_ * fp_).sum() + (var.get("ptdg", 1073.0) / LPT if r >= 81.0 else 0.0)
         mes = np.array([me * D["PVM"][j] / D["PVM"][0], me * D["PVC"][j] / D["PVC"][0], mp_, 1.0])[cty]; hvm = D["MHV"][j]; ch = False
+        if pbm is not None:
+            pbh.append(x["VF"][pbb] * 400); hd_ = np.min([pbh[-1 - q_] for q_ in (0, 125, 250, 375, 500)], axis=0); pbs = np.maximum(pbs, np.clip((hd_ - pbv) / pbw, 0, 1)); mes[pbb] = me * (pb1[:, j] + pbm / (200.0 / 0.00939374) * pbs) / pb1[:, 0]; log_pb.append((r, float((pbs * PBWT).sum())))
         for i, z in enumerate(R): rfn[i] = 1.0 if var.get("noclock") else RFV[i][j]
         if STEP is not None:
             for t2, i, q_ in STEP:
@@ -353,7 +358,7 @@ def simulate(D, var, r1=81.4, dt=0.002):
         if k % 5 == 0: Su = V[ub] * np.conj(m1[0]) * on; uo.append(np.c_[Su.real, Su.imag, PM + x["DPG"]]); bk = (share <= 0) & alive | ~alive; vb = np.abs(V[rb]); ro.append((np.minimum(np.hypot(1, Kpf) * np.abs(x["ID"]), im) / np.hypot(1, Kpf) * Kpf * vb + bk * bl * ffk * vb ** 2) * rS * SB)
         xe = {q: x[q] + dt * d1[q] for q in x}; V2_, *m2 = net_solve(xe, V); d2 = deriv(xe, V2_, *m2, r + dt); x = {q: x[q] + dt / 2 * (d1[q] + d2[q]) for q in x}; x["VE"] = np.maximum(x["VE"], 0)
         if not np.isfinite(V).all(): return dict(err=f"diverged at r {r:.2f}", o=np.array(out))
-    return dict(o=np.array(out), P=dict(zip(lab, P)), U=np.array(uo), RQ=np.array(ro), VD=np.array(vo), log=log)
+    return dict(o=np.array(out), P=dict(zip(lab, P)), U=np.array(uo), RQ=np.array(ro), VD=np.array(vo), log=log, pb=np.array(log_pb))
 def sum_at(i, v, n): o = np.zeros(n, complex); np.add.at(o, i, v); return o
 COL = ["r", "PFR", "f", "WAN", "MAD", "CAT", "N", "FR", "SE", "SCE", "BAD", "CAC", "RES", "fN", "fE3", "PMA", "QMA"]
 def marks(r, p, V):
@@ -377,4 +382,5 @@ if __name__ == "__main__":
             if "o" in q and len(q["o"]) > 200: o = q["o"]; print(line(nm, marks(o[:, 0], o[:, 1], {b: o[:, COL.index(b)] for b in ("WAN", "MAD", "CAT", "N", "FR")}), o[:, 2], o[:, 0]), q.get("err", ""), flush=True)
             else: print(nm, q.get("err"), flush=True)
             if "log" in q: print("      Morocco tie opens", [x[0] for x in q["log"] if x[1] == "MA"], "| pumps", [x[0] for x in q["log"] if x[1] in ("P0", "P1")], "| shedding", [(x[0], x[2]) for x in q["log"] if x[1] == "ES"][:3], flush=True)
+            if len(q.get("pb", [])): z_ = q["pb"]; print("      band loss [MW]", [(q_, round(float(np.interp(q_, z_[:, 0], z_[:, 1])))) for q_ in (77.5, 78, 78.5, 79, 79.5, 80, 81)], flush=True)
             if A.out and "o" in q: os.makedirs(A.out, exist_ok=True); np.save(os.path.join(A.out, f"{A.run}_{nm}.npy"), q["o"])

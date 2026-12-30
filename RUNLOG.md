@@ -25647,3 +25647,10 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - Cause: small-PV loss about 700 MW at r 78 and 1,300 MW at r 79 (from PV2s_* and the bus weights); prediction 2,300-3,000 (sec 212) was wrong. CAT, N, NW carry 48 % of the weight and their voltage falls, so they never trip. Even all other buses together give at most about 2,300 MW of the 4,447.
 - Decision: stage C of the reference and of all measures held. Three runs from v112kgb: band total 8,900, 11,100, and 8,900 with listed losses x1.5. The band then means all unlisted distribution-connected generation [fit], not only PV below 1 MW. K and G stages stay valid (the band is dormant before r 76).
 - Best run: v105ge2Cc (owner's rule of today: v105 unless v112 is better).
+
+### 223. Band total from the offline model: 7,000 MW first (2026-12-30, agent: claude-paper; owner's idea)
+- `swing_free.py` has the voltage band of patch_pv2.py now (keys pb, pbo, pbw; v0 in env PV2_V0). Base: `v112kgCc --var "x:pb=<MW>,ff=0,ap=<2|1.5>,nl=0,ma=49.5,nuc=1,knee=1.21[,relays=1]"`.
+- Check on v112kgCc (pb 4,447): first AC zero crossing PSCAD 81.36; model 81.64 (own relays, ap 2), 81.58 (own relays, ap 1.5), 81.06 (recorded trips, ap 2), 81.09 (recorded trips, ap 1.5). Band loss at r 79: 1,293 MW in PSCAD; 1,209 / 1,642 / 2,279 / 1,904.
+- With each version's own error taken off, the report's crossing at r 80.30 needs 7,830 / 6,750 / 7,080 / 6,110 MW. Choice 7,000, then 7,800 and 6,200. 8,900 would be 0.4-0.6 s early, 11,100 about 1 s: my first guess (sec 222) was too high.
+- Limits: exchange error of the model against PSCAD 1,100-2,300 MW rms over r 76.5-82.7, so it gives the timing, not the shape. PSCAD decides.
+- v112kgCm11 is to be stopped at the owner's word (at r 77.2 when read, before the band acts).
