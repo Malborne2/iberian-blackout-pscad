@@ -25598,3 +25598,12 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - **v112p10kb1** (P10, 1,200 Mvar spread by load, connected r 0.5-4.5) stopped by run_guard at r 35.69 (Morocco breaker). Real, not a false alarm: Carmona 402.8 / 391.2 / 397.3 / 386.4 kV at r 10 / 15 / 20 / 25, exchange up to 1,400 MW export, a 0.57 Hz swing of all machines from r 25, voltage collapse at r 35 (Carmona 315 kV).
 - v76p10s1200kb1 with the same reactors settled at 399-403 kV with 2-12 mHz spread. The build logs' set lists for the synchronous units differ only in Kiq (halved in v112), but v112 also carries other changes since v76. **Likely cause: the slower reactive control; not proven.**
 - Follow-up ordered: P10 800 Mvar (v112p10s800). In the old campaign 600 Mvar collapsed and 1,200 prevented.
+
+### 215. v105ge2C: best-run candidate, all relays emergent (2026-12-30, agent: claude-paper; runs by claude-main)
+- Chain v105kb1 -> v105ge2b (r 55-76) -> v105ge2Cc. Granada 1.0254 / 0.5 s, Badajoz 4a 1.0660 / 11 s, no Tforce active.
+- **Trips:** Granada r 57.66 (report about 57.22), 4a 76.30 (76.44; relay_live.py expected 76.46, difference not examined), 4b 76.67 (76.82), 5b1 77.39, Segovia 77.78, Sevilla 77.71, Caceres 78.12, TS3 78.24, Cadiz 78.52, Malaga 78.74, Cuenca 78.94.
+- **Exchange:** rms 750 MW (curves_score.py; v102ge2Cc 911, v105kgCc 792), AC crossings 80.24 / 80.75 / 81.16 (report 80.30 / 80.73 / 81.21).
+- **Scorecard against v102ge2Cc** (figs/score_v105ge2_v102ge2.png): better in Carmona after r 76, 49.5 and 49 Hz, separation, exchange rms; worse in the mean pre-event voltage (-0.87 against +0.64 kV), 48 Hz (0.29 against 0.20 s early) and RES loss at r 79 (+1.69 against +1.24 GW).
+- **relay_dormant.py** (stage C settings replayed on r 0-55 and r 55-76): only Granada trips early, at r 57.66 as in the run.
+- Difference from v102ge2C in stage C: plant thresholds shifted with the voltage, timed ramp 3,430 instead of 3,130 MW. **The timed ramp is still there**; only v112 replaces it by the small-PV law.
+- v112gfm34kb1 (GFM outside the south, 34 %): stable to r 55; Carmona - report -3.1 kV, import r 53 964 MW (v112 +0.4 kV, 1,196 MW).
