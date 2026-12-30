@@ -25783,3 +25783,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper session order (owner asked, paper RUNLOG sec 211): claude-paper cleanup_records.py, list-only total matched (4,051 files, 28.98 GB). No waiting or running job reads a listed record.
 - Run with --go without its group 2: 3,948 files, 24.09 GB deleted (raw .out of discarded v101-v110 runs with curve copies, stopped or replaced runs, resbench). Snapshots, logs, infx, case files kept. C: free 22 -> 44 GB.
 - Group 2 (103 local v2.npz, 4.89 GB, v68lim Part II records, each with a same-size OneDrive copy) NOT deleted: the order also says to delete nothing of v68. Asked the paper session.
+
+### 388. Clean-up, group 2 (2026-12-30, agent: claude-main; follows 387)
+- Paper session: "v68" in its order meant the best-run chain, not the v68lim records. 103 local v2.npz deleted (4.89 GB), each after its SHA-256 was matched again with the Paper_data copy. The four DIFFERENT records, logs and snapshots stay. Read old records with --root <Paper_data>. C: free 48 GB.
+- Paper session: S112p1 miss accepted for the start of B1 (the end-of-K check decides); v105geC runs to the end (Badajoz 4a at r 77.25 against 76.44), new relay setting to follow.
