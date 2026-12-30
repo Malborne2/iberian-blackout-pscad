@@ -1,0 +1,4 @@
+# S36 sec 408: the forced G fillers again, shell line fixed (claude-main)
+G112gfmF | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g gfmF {cpu} && true "night follow-up"
+G112p1F | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p1F {cpu} && true "night follow-up"
+G112gfm34F | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g gfm34F {cpu} && true "night follow-up"

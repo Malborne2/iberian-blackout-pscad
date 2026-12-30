@@ -3,7 +3,8 @@ The runner drops a whole file if one line cannot be read; this also reports depe
 usage: python iberia_eq\pscad\queue_check.py [--dir <queue.d>]            check the live folder (exit 1 on any problem)
        python iberia_eq\pscad\queue_check.py --add <file> --name <stem>   check <file> and only then copy it into the folder as <stem>.txt
 """
-import argparse, glob, os, re, shutil, sys
+import argparse, glob, os, re, shutil, subprocess, sys
+BASH = "C:/Program Files/Git/bin/bash.exe"                       # as queue_runner
 QUEUE = r"C:\PSCAD_work\claude-main\repo\iberia_eq\pscad\queue.d"
 
 
@@ -21,6 +22,18 @@ def read(path):
     ids = [i for _, i, _ in jobs]
     bad += [f"job id {i} appears twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
     return jobs, bad
+
+
+def syntax(path):
+    """paper 2026-12-30: every command through the runner's own wrapper with bash -n (a trailing # comments out its bracket)."""
+    out = []
+    for ln in open(path, encoding="utf-8").read().split("\n"):
+        p = [x.strip() for x in ln.split("|", 3)]
+        if not ln.strip() or ln.lstrip().startswith("#") or len(p) != 4: continue
+        cmd = f"( {p[3].replace('{cpu}', '0')} ); __rc=$?; echo $__rc > 'x.rc'; exit $__rc"
+        r = subprocess.run([BASH, "-n", "-c", cmd], capture_output=True, text=True)
+        if r.returncode: out.append(f"{p[0]}: shell syntax error in the runner's wrapper: {r.stderr.strip()[-160:]}")
+    return out
 
 
 def problems(folder=QUEUE, extra=None):
@@ -48,7 +61,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--dir", default=QUEUE); ap.add_argument("--add"); ap.add_argument("--name"); a = ap.parse_args()
     if a.add and not a.name: sys.exit("--add needs --name <stem>")
     P = problems(a.dir, (a.name, a.add) if a.add else None)
-    if a.add: P = [p for p in P if p[0] == a.name + ".txt"]
+    if a.add: P = [p for p in P if p[0] == a.name + ".txt"] + [(a.name + ".txt", m) for m in syntax(a.add)]
     for f, m in P: print(f"QUEUE ALERT {f}: {m}")
     if a.add and not P: shutil.copyfile(a.add, os.path.join(a.dir, a.name + ".txt")); print(f"queued {a.name}.txt")
     if not a.add and not P: print("queue check: all job files readable")

@@ -116,7 +116,10 @@ def main():
             if due:
                 j, d = due[0]; queue(d["follow"][5:]); d["queued"] = True; free_since = None; json.dump(done, open(OUT, "w"), indent=1)
         if wake: print("WAKE:", "; ".join(wake), flush=True); return
-        time.sleep(300)
+        for _ in range(15):                               # CSPEC: every stage C waits on it, so a failure is told at once
+            time.sleep(20)
+            f = B + "/jobs_s36n73.log"; s = open(f, encoding="utf-8", errors="replace").read() if os.path.exists(f) else ""
+            if re.search(r" end +CSPEC exit (?!0\b)\S+", s): print("WAKE: CSPEC failed: all stage C jobs wait on it, see q_jobs_s36n73_CSPEC.log", flush=True); return
 
 FAILS = os.path.join(HERE, "mitigation", "part2v2", "night_failures.json")
 TECH = (r"licen[cs]e|seat refused|refused solver|ConnectionRefused|10061|stage 'launch'|no free solver slot|solver did not start|"
@@ -226,8 +229,8 @@ def queue(code):
             print(time.strftime("%H:%M"), "SKIPPED", code, "- its G dry run did not pass, see", log, flush=True); return
         if not guard_has(name + "b"): print(time.strftime("%H:%M"), "REFUSED", code, "- tag", name + "b", "not in the guard list", flush=True); return
         gdep = f"ok:G112{code},"
-        jobs.append(f"G112{code} | 1 | - | {cd} g {code} {{cpu}}  # night follow-up")
-    jobs.append(f"C112{code} | 1 | {gdep}ok:jobs_s36n73:CSPEC | {cd} c {code} {{cpu}}  # night follow-up")
+        jobs.append(f"G112{code} | 1 | - | {cd} g {code} {{cpu}} && true \"night follow-up\"")
+    jobs.append(f"C112{code} | 1 | {gdep}ok:jobs_s36n73:CSPEC | {cd} c {code} {{cpu}} && true \"night follow-up\"")
     stem = "jobs_s36n8" + time.strftime("%H%M%S")
     f = os.path.join(HERE, f"queue_{stem}.txt")
     open(f, "w", encoding="utf-8", newline="\n").write("\n".join(jobs) + "\n")

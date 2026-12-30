@@ -25908,3 +25908,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - run_v2: a refused solver start is retried in place for every run. night_mgr: reads the queue logs, requeues a technical failure and what was skipped behind it once, wakes otherwise or at the second failure; its follow-up C jobs wait on CSPEC and reuse a queued G job.
 - jobs_s36n74: G112gfmF, G112p1F, G112gfm34F as fillers behind round 1 (dry runs PASS, 6 differences each).
 - Runner check: no waiting job depends on a missing or failed job. night_wait.sh stopped (night_mgr covers it).
+
+### 408. Follow-up job lines broke the runner wrapper (agent: claude-main)
+
+- "# night follow-up" commented out the closing bracket of "( cmd ); ...": G112gfmF exit 2 at 22:05 (no run). Lines now end with && true "night follow-up"; queue_check.py --add runs bash -n on every command in the runner wrapper (rejects the old form). jobs_s36n74 withdrawn, jobs_s36n75 queued. night_mgr wakes within 20 s if CSPEC fails.
