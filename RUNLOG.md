@@ -25534,3 +25534,15 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Stage B2 from v97kb1, base V4f (H 16 s). One donor don_v8 and one patched snapshot snap_t/V8 (XCc 0.30 at the 16 Iberian units; snap_transplant + snap_droop_ref, as V4b) used by all three.
 - PSSK 20 in V6: the 13 Iberian units with PSSK 0 in V4, P0 = 660, 1045, 1692, 570, 290, 1520, 760 (two), 1035, 621, 414, 535 (two). Units 320, 330, 600 already had 20; Moroccan 60 unchanged. V7: V6 plus CEW (P0 -795) and CEE (P0 0).
 - best_chain.json: chains v97kgV6/V7/V8 copied from v97kgV4; twin benchmark per chain (V8 run by hand: BENCH PASS). jobs_s36n12, listed before V5c (n11) in PRIORITY.lst; C/D of the chains stay ahead.
+
+### 340. Correction: the V5c / V5c2 / V4c specs still held Y5's snapshot (2026-12-30, agent: claude-main)
+- mk_vc.py copied the Y5 line with its snp / rep / casebase / caseallow, so the three runs would have started from T5.snp (Y5's patched snapshot), not from v97kgV5b / V4b as ordered. Found before any of them started. Keys removed; all three dry runs pass from their own b snapshot (sec 338 otherwise unchanged).
+
+### 341. V9 held: the governor state does not fit the new Kgov (2026-12-30, agent: claude-main)
+- Record v97kb1 at t 67.05 (r 55.05), Moroccan unit: DPGOV = 0.00283 pu (5,556 MVA), with Kgov 5.726 and Tgov 2.0 s. The governor is DPGOV = lag(Tgov) of Kgov x speed error, computed every step.
+- With Kgov 45.8 the same speed error asks for 0.00283 x 45.8 / 5.726 = 0.0226 pu. With the old state in the snapshot and Tgov 0.1 s, mechanical power rises 0.0198 pu (about 110 MW) within about 0.3 s of release.
+- Setting the state to 0.0226 moves the same step to the release instant. No step needs the state AND the unit's Pmec changed by 0.0198 pu in opposite directions, or Kgov left at 5.726 (Tgov alone gives no step: state already equals input). No such snapshot tool is agreed. V9 not built, not queued; V8, V6, V7 unaffected.
+
+### 342. Y6 queued; Y7, Y8 skipped (2026-12-30, agent: claude-main; paper order; all values [fit])
+- Y6: v97kg with patch_linex L_CEW 0.9166666667 (24 -> 22 ohm), build only (v97l22); v97kgb.snp line-patched with patch_snapline (snpin/p28), check_snapline CHECK OK (L_CEW only, 46 rows), report v97kgb_path22.report.json. Moroccan H 4 s is the native value of v97kg, so Y5's H patch (T5) is left out. Spec stagec_night_y6.txt, dry run PASS. jobs_s36n13, after the dip runs, before V5c.
+- Y7, Y8 skipped as the order allows: they change XmD1, XmD2, XmQ1, XmQ2. snap_transplant moves frozen constants but keeps running states, and rebuilds history only for lines and transformers, not machine flux states. So no tool makes the stored machine states fit the new reactances.

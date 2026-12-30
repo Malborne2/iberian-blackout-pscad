@@ -1,0 +1,2 @@
+# paper 2026-12-30: Y6 swing screening, stage C (after the dip runs, before V5c)
+Y6 | 1 | job:jobs_s36n12:SN8 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v97kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_y6.txt --only v97kgY6 --dur-c 100

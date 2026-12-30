@@ -11,7 +11,9 @@ for name, base, mw, xcc, h in (("v97kgV5c", "v97kgV5", 4000, 0.10, 8), ("v97kgV5
     p = subprocess.run([sys.executable, "shift_levels.py", "stagec_night_fill.txt", "v97kgY5", "v97kgb", base + "b", name, "--zones"], capture_output=True, text=True); assert not p.returncode, p.stderr[-800:]
     o = p.stdout.splitlines(); K = dict(x.split("=", 1) for x in next(l for l in o if l.startswith(name + " |")).split("|", 1)[1].split())
     assert pubv(K) == pubv(Y5) and len(pubv(K)) == 3
-    K["pat"] = K["pat"].replace("--mw=4000,", f"--mw={mw},"); K["screen"] = f"XCc-screen-{base[-2:]}"
+    K["pat"] = K["pat"].replace("--mw=4000,", f"--mw={mw},")
+    for k in ("snp", "rep", "casebase", "caseallow"): K.pop(k, None)   # Y5 keys: its patched snapshot T5 must not replace the own b snapshot
+    K["screen"] = f"XCc-screen-{base[-2:]}"
     assert K["uset"].count("Sbase=5556:H=8.0") == 1; K["uset"] = K["uset"].replace("Sbase=5556:H=8.0", f"Sbase=5556:H={h:.1f}")   # H as in the b snapshot
     print(name, "XCc", xcc, "H", h, "ramp", mw, "published", pubv(K)); print(o[0][o[0].index("[kV]"):])
     out.append(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()))

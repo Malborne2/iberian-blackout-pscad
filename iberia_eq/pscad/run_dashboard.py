@@ -317,6 +317,7 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v97kgY4", "FR", "v97: Y1, exponent 1.7"),
     (r"v97kgY5", "FR", "v97: Y2, ramp 4,000"),
     (r"v97kgY0", "TOOL", "v97: Y1 without forced losses"),
+    (r"v97kgY6", "FR", "v97: Y5 with H 4 s, 22 ohm"),
     (r"v97kgV8", "DIP", "v97: V4 with XCc 0.30"),
     (r"v97kgV6", "DIP", "v97: V8 + PSS, Iberia"),
     (r"v97kgV7", "DIP", "v97: V8 + PSS, Iberia and Europe"),
