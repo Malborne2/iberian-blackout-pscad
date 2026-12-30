@@ -1,0 +1,22 @@
+# S36 sec 399: stage C again on v112ge2b (4a Vt1 1.0703) and the band values (paper sec 219), claude-main
+CREF | 1 | ok:jobs_s36n70:GE112b | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c REF {cpu}
+CHKREF | 0 | ok:CREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py chk
+C112ge2C | 1 | ok:jobs_s36n70:GE112b | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c ge2C {cpu}
+C112p2r | 1 | ok:jobs_s36n53:G112p2r,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p2r {cpu}
+C112p5 | 1 | ok:jobs_s36n53:G112p5,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p5 {cpu}
+C112P2s1 | 1 | ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P2s1 {cpu}
+C112P2s3 | 1 | ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P2s3 {cpu}
+C112P5c | 1 | ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P5c {cpu}
+C112P6a | 1 | ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P6a {cpu}
+C112P6b | 1 | ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P6b {cpu}
+C112C1 | 1 | ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c C1 {cpu}
+C112C2 | 1 | ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c C2 {cpu}
+C112P8 | 1 | ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P8 {cpu}
+C112p1 | 1 | ok:jobs_s36n62:G112p1,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p1 {cpu}
+C112p4 | 1 | ok:jobs_s36n64:G112p4,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p4 {cpu}
+C112p7 | 1 | ok:jobs_s36n64:G112p7,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p7 {cpu}
+C112p4e | 1 | ok:jobs_s36n65:G112p4e,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p4e {cpu}
+C112p10s800 | 1 | ok:jobs_s36n66:G112p10s800,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p10s800 {cpu}
+C112gfm | 1 | ok:jobs_s36n67:G112gfm,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c gfm {cpu}
+C112gfm34 | 1 | ok:jobs_s36n68:G112gfm34,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c gfm34 {cpu}
+C112p3f | 1 | ok:jobs_s36n69:G112p3f,ok:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p3f {cpu}

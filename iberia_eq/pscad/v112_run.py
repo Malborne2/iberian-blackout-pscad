@@ -3,8 +3,8 @@ r"""G and C stages of the v112 Part II runs (paper 2026-12-30). One set of value
             of v112kb1 against v102kb1 (relay_shift.py, paper RUNLOG sec 194). Refused if Granada's lagged voltage in v112kb1 reaches Vt1.
   C values: the plant levels shifted from the v112 G record v112geb (shift_levels.py, as night_c.py), with the G relay settings, and the
             small-PV v0 of each load bus = highest voltage held for 1 s in v112geb before r 76, plus 0.5 kV.
-usage: python v112_run.py g <ref|gfm|p4|p7|p1|p4e|p10|gfm34|p3f|p2r|p5> <cpu> [--dry]
-       python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s3|P8|geC> <cpu> [--dry]
+usage: python v112_run.py g <ref|ref2|gfm|p4|p7|p1|p4e|p10|gfm34|p3f|p2r|p5> <cpu> [--dry]
+       python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s3|P8|ge2C|kgC> <cpu> [--dry]
        python v112_run.py chk            (exit 0 only if the v112p2REF record has collapsed: median machine frequency below 47.5 Hz)
 --stand-in <K record> <K build> <G record> <G build base>: dry test on another chain's records."""
 import json, os, re, subprocess, sys, time
@@ -17,10 +17,11 @@ import p2_spec
 W = n.W; LONG = ("gfm", "p4", "p7", "p1", "p4e", "p10", "gfm34", "p3f", "p10s800")
 BUS = "ARA BAD CAC CAT CYL GRA MAD N NW SCE SE VAL WAN".split(); WIDTH = 6.0
 DRY = "--dry" in sys.argv
-KREC, KB, GREC, GBASE = ("v112kb1", "v112k", "v112geb", "v112ge")
+KREC, KB, GREC, GBASE = ("v112kb1", "v112k", "v112ge2b", "v112ge2")   # paper sec 219: ge2 = 4a Vt1 1.0703
 if "--stand-in" in sys.argv:
     i = sys.argv.index("--stand-in"); KREC, KB, GREC, GBASE = sys.argv[i + 1:i + 5]
-GV = os.path.join(HERE, "v112_gvalues.json"); CREF = os.path.join(HERE, "stagec_night_v112geC.txt")
+GV = os.path.join(HERE, "v112_gvalues.json"); CREF = os.path.join(HERE, "stagec_night_v112ge2C.txt")
+OLD_G = ("gfm", "gfm34", "p3f", "p1")                     # their G ran with 4a at 1.07295: relay check before C (paper sec 219)
 
 def lagged(rec, build):
     bf = f"{W}/{build}/v2.gf81_x86"; fs = re.sub(r"&\s*\n\s*&", "", open(bf + "/Main.f", encoding="latin-1").read())
@@ -66,10 +67,11 @@ def kcheck(code):
     if code in STRICT and (abs(dv) > 2 or abs(dp) > 150): sys.exit("K CHECK FAIL: stage G not started")
 
 def run_g(code, cpu):
-    m = "" if code in ("ref", "p2r", "p5") else code
+    m = "" if code in ("ref", "ref2", "p2r", "p5") else code
     if code in ("p4", "p7", "p1", "p3f") and "--stand-in" not in sys.argv: kcheck(code)
-    base, name = f"v112{m}k", "v112ge" if code == "ref" else f"v112{code}ge"
+    base, name = f"v112{m}k", {"ref": "v112ge", "ref2": "v112ge2"}.get(code, f"v112{code}ge")
     a = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", base, "--from", "b2", "--name", name, "--cpu", cpu]
+    if code == "ref2": a += ["--case-base", "v112ge", "--case-allow", r"RES_Plant \d+ .*Vt1 1\.07295 -> 1\.07030$"]   # only 4a differs from v112ge
     if code == "p2r": a += ["--allow-extra", "varrlc0.AR,varrlc0.AV1,varrlc0.AV2,varrlc0.AT0,varrlc0.AT1,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,varrlc0.CV,varrlc0.CF"]
     for s in g_sets(code): a += ["--set", s]
     print(name, "from", base, {k: v for k, v in gvalues().items()}, flush=True)
@@ -86,36 +88,53 @@ def v0_values():
         assert 390 < out[b] < 470, (b, out[b])
     return out
 
-def cref():
-    if os.path.exists(CREF) and "--stand-in" not in sys.argv: return CREF
-    global WIDTH                                          # paper 2026-12-30: no stage C with band values until the paper session gives them
-    band = os.path.join(HERE, "v112_band.json")
-    if "--stand-in" not in sys.argv:
-        if not os.path.exists(band): print("waiting for the band values (v112_band.json, from the paper session)", flush=True)
-        while not os.path.exists(band): time.sleep(60)
-        WIDTH = float(json.load(open(band))["width"])
-    V = gvalues(); name = "v112geC"
-    p = subprocess.run([sys.executable, "shift_levels.py", "stagec_w.txt", "v97kgY1", "v97kgb", GREC, name, "--zones"], cwd=HERE, capture_output=True, text=True)
+def band():
+    path = os.environ.get("V112_BAND") or os.path.join(HERE, "v112_band.json")
+    if not os.path.exists(path): print("waiting for the band values (v112_band.json, from the paper session)", flush=True)
+    while not os.path.exists(path): time.sleep(60)
+    return json.load(open(path))
+
+def shifted(grec, name):
+    """The v112 C settings: levels of v97kgY1 shifted to the G record, timed ramp off, small-PV band set (paper RUNLOG sec 219)."""
+    B = band(); W3 = float(B["width"])
+    p = subprocess.run([sys.executable, "shift_levels.py", "stagec_w.txt", "v97kgY1", "v97kgb", grec, name, "--zones"], cwd=HERE, capture_output=True, text=True)
     if p.returncode: sys.exit("shift_levels failed:\n" + p.stderr[-1500:])
     print(p.stdout.splitlines()[0], flush=True)
     K = dict(x.split("=", 1) for x in next(l for l in p.stdout.splitlines() if l.startswith(name + " |")).split("|", 1)[1].split())
-    K["pat"] = ";".join(x for x in K["pat"].split(";") if not x.startswith("patch_alpha76.py")); [K.pop(k, None) for k in ("screen", "casebase", "caseallow", "rforce")]
+    K["pat"] = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";") if not x.startswith("patch_alpha76.py")); [K.pop(k, None) for k in ("screen", "casebase", "caseallow")]
+    K["const"] = ";".join([f"PV2K:{float(B['mw']) / (200.0 / 0.00939374):.8g}", f"PV2A:{400.0 / W3:.8g}"] + [f"PV2O_{b}:{B['v0'][b] / W3:.8g}" for b in BUS])
+    print("small-PV band:", B["mw"], "MW, width", W3, "kV, v0", B["v0"], flush=True)
+    return K
+
+def write(out, name, K):
+    open(out, "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n"); return out
+
+def cref():
+    if os.path.exists(CREF): return CREF
+    V = gvalues(); name = "v112ge2C"
+    K = shifted(GREC, name); K.pop("rforce", None)
     for key, new in (("tforce", {"394.44": "1e9"}), ("rtt", {"646.67": "11.0", "394.44": "0.5"}), ("rvt", {"646.67": f"{V['bad']:.5f}", "394.44": f"{V['gra']:.5f}"}), ("trel", {"394.44": "0.15", "646.67": "0.15"})):
         d = dict(x.split(":", 1) for x in K.get(key, "").split(",") if x); d.update(new); K[key] = ",".join(f"{a}:{b}" for a, b in d.items())
-    v0 = json.load(open(band)).get("v0") if "--stand-in" not in sys.argv else None
-    v0 = v0 or v0_values(); print("small-PV v0 [kV]:", v0, flush=True)
-    K["const"] = ";".join(f"PV2O_{b}:{v0[b] / WIDTH:.8g}" for b in BUS)
-    out = CREF if "--stand-in" not in sys.argv and not DRY else os.path.join(HERE, "stagec_night_v112geC_test.txt")
-    open(out, "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n")
-    return out
+    return write(CREF if not DRY else CREF.replace(".txt", "_test.txt"), name, K)
+
+def relay_check(code):
+    """paper sec 219: a measure G run with 4a at 1.07295 may go on to C with 1.0703 only if 1.0703 would not have picked up in it."""
+    p = subprocess.run([sys.executable, "relay_live.py", f"{W}/v2_runs/v112{code}geb", f"v112{code}ge", "v112kgb", "1.0703:11.0"], cwd=HERE, capture_output=True, text=True)
+    m = re.search(r"^1\.0703:11\.0 trip r \S+, longest pickup ([\d.]+) s", p.stdout, re.M)
+    print("\n".join(l for l in p.stdout.splitlines() if l.startswith(("shift", "1.0703"))), p.stderr[-800:], flush=True)
+    if not m: sys.exit("RELAY CHECK FAIL: relay_live.py gave no result, stage C not started")
+    if float(m[1]) != 0: sys.exit(f"RELAY CHECK STOP v112{code}: longest pickup {m[1]} s at 1.0703, tell the paper session before its stage C")
 
 def run_c(code, cpu):
+    if code == "geC": return print("superseded by ge2C (paper sec 219): nothing to run")
+    if code == "kgC":                                    # paper sec 219: early look, Granada and 4a on timers (4a at r 76.44), as night_c.py
+        K = shifted("v112kgb", "v112kgC"); K["rvt"] += ",394.44:1.5000"
+        assert "646.67:76.443" in K["rforce"]
+        return run_spec("v112kg", "v112kgC", write(os.path.join(HERE, "stagec_night_v112kgC.txt"), "v112kgC", K), 100, cpu)
+    if code in OLD_G: relay_check(code)
     src = cref(); K = dict(x.split("=", 1) for x in open(src, encoding="utf-8").read().split("|", 1)[1].split())
-    if code == "geC":                                    # paper 2026-12-30: Part I candidate, no unnamed ramp, listed losses as in v102ge2C, to t 100
-        K["pat"] = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";"))
-        spec = os.path.join(HERE, "mitigation", "part2v2", "stagec_v112geC.txt")
-        open(spec, "w", encoding="utf-8", newline="\n").write("v112geC | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n")
-        return run_spec(GBASE, "v112geC", spec, 100, cpu)
+    if code == "ge2C":                                   # paper 2026-12-30: Part I candidate, listed losses as in v102ge2C, to t 100
+        return run_spec(GBASE, "v112ge2C", write(os.path.join(HERE, "mitigation", "part2v2", "stagec_v112ge2C.txt"), "v112ge2C", K), 100, cpu)
     base, name, extra, dur = GBASE, f"v112p2{code}", {}, 142
     ramp0 = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";") if not x.startswith("patch_unscale.py"))
     if code == "REF": dur = 112
@@ -126,7 +145,7 @@ def run_c(code, cpu):
         pat = {"P6a": f"patch_hvdc_q.py:--mvar=1200,--pre={GREC}", "P6b": "patch_hvdc_p.py:--mw=1000", "C1": "patch_no_shed.py:--on=1", "C2": "patch_perfect_shed.py:--on=1",
                "P2s1": f"patch_delay_apply.py:--mvar=1500,--delay=1,--south,--pre={GREC}", "P2s3": f"patch_delay_apply.py:--mvar=1500,--delay=3,--south,--pre={GREC}"}
         if code == "P5c": extra = dict(tmin="5")
-        elif code == "P8": extra = dict(const=K["const"] + ";PV2K:0")
+        elif code == "P8": extra = dict(const=re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"]))
         else: extra = dict(pat=ramp0 + ";" + pat[code])
     spec = p2_spec.build(base, src, name, extra)
     run_spec(base, name, spec, dur, cpu)

@@ -1,0 +1,3 @@
+# S36 sec 399: paper sec 219 order: v112ge2 first, v112kgC second, claude-main
+GE112b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g ref2 {cpu}
+KGC112 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c kgC {cpu}

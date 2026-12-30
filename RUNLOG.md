@@ -25847,3 +25847,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - GE112 (v112geb) exit 0, ended 20:59. Relay trips in the record to r 76.05: Granada only, r 57.21. Stage C runs wait for v112_band.json (13 v0 values from the paper session).
 - K112p1 exit 0; CK112p1 exit 0.
+
+### 399. Paper sec 219: band values, 4a at 1.0703, v112ge2 and v112kgC (2026-12-30, agent: claude-main)
+
+- v112_band.json written: 4,447 MW, width 3 kV, v0 per bus (paper sec 219). Fixed with it: v112_run.py set only the v0 constants; PV2A (400 / width = 133.33) and PV2K (mw / 21,290.8) are now set too. Without this the width would have stayed 6 kV. No stage C had been built.
+- Badajoz 4a Vt1 1.0703 (v112_gvalues.json, was 1.07295) for every G not yet started. v112ge2 = v112ge with only that change (case_diff: 1 difference; dry run PASS). GREC / GBASE of stage C are v112ge2b / v112ge2.
+- v112kgC from v112kgb: Granada and 4a on timers (4a at r 76.443), Granada's relay blocked, ramp 0, band on. Dry run PASS (spec stagec_night_v112kgC.txt).
+- Measure G already running at 1.07295 (gfm, gfm34, p3f, p1): their stage C first runs relay_live.py (copy of the paper branch's tool) at 1.0703 / 11 s and stops unless the longest pickup is 0.00.
+- Queue: the waiting CREF (started 20:59, code loaded with v112geb) stopped by PID 14424. jobs_s36n50 withdrawn, which dropped CHKREF and skipped the 19 C jobs that depend on it; queued again as jobs_s36n71 (CREF, CHKREF, C112ge2C, the 19). jobs_s36n70: GE112b (started 21:07), KGC112. The old C112geC job now exits as superseded. PRIORITY.lst holds only jobs_s36n70 until KGC112 starts, then the old list (recover/PRIORITY.lst.sec399) comes back.
