@@ -25257,3 +25257,29 @@ Signed: claude-paper.
 - Deleted 132 record folders of stage C and stage B2 screening runs (list: iberia_eq/pscad/cleanup_2026-12-29.txt). Their scores stay in this log; case folders and scripts stay, so each run can be repeated. Their curves can no longer be plotted.
 - Kept: Y1, Y2, X1, U3, S5, S2; T2, T4 (comparison for V1r / V2r); all running runs; all full-chain records.
 Signed: claude-paper.
+
+### 172. Overnight batch, first scoring (2026-12-30, agent: claude-paper)
+Own scoring from the raw records (fall_err, curve_err, third_dip, dip_measure, fall_slope, zc; dip2_real; settle_cmp).
+
+| Run | Change | Exchange MW | Zero crossings r | Dips 2/3 kV | V fall kV | 450/430/410 kV at r | f Hz |
+|---|---|---|---|---|---|---|---|
+| Y1 | reference | 644 | 80.24/.77/81.21 | 438.3/450.7 | 4.1 | 83.23/83.62/83.83 | .14 |
+| **Y5** | Y1, ramp 4,000 MW, Moroccan H 8 s | **573** | 80.22/.75/81.18 | 438.2/450.3 | 4.0 | 83.16/83.57/83.80 | .16 |
+| Y4 | exponent 1.7, ramp 3,680 | 628 | 80.22/.75/81.19 | 438.0/450.0 | 3.9 | 83.15/83.59/83.84 | .17 |
+| Y3 | ramp 3,830 | 641 | 80.21/.75/81.19 | 438.1/451.0 | 4.6 | 83.25/83.65/83.89 | .13 |
+| T7 | T5r, ramp 3,680 | 640 | 80.21/.74/81.16 | 438.0/449.1 | 4.0 | 83.09/83.49/83.72 | .22 |
+| T6 | T5r, ramp 3,480 | 658 | 80.25/.78/81.21 | 436.9/449.2 | 3.5 | 83.16/83.58/83.82 | .19 |
+| V1rc | H 16 s + XCc 0.10, then Y1 | 1,029 | 80.33/.84/81.26 | 440.4/451.0 | 4.4 | 83.28/83.64/83.89 | .13 |
+| V2rc | V1rc + PSS 20 | 2,843 | 80.72/81.28/- | 431.9/431.7 | 14.7 | 83.94/84.42/84.69 | .57 |
+| Y0 | Y1 without the timed unnamed losses | 1,195 | 80.24/.80/81.31 | 438.0/449.2 | 11.7 | 83.87/84.31/84.66 | .28 |
+
+- V2rc is not a fair test of the damping: Sevilla trips at r 79.23 (Y1 77.88) and Malaga at 79.31.
+- **E1c does not show an emergent Badajoz trip.** Its record equals Y1's. The built case has Vt1 1.0742 but still Tforce 88.443 (r 76.443), and that clock tripped the unit; the relay signal crosses the threshold many times per second before it. v104kgp has the same reserve clock, but its relay tripped first, at r 73.8 (executor figure), 2.6 s early.
+
+**Dip r 57.3-66** (rms / p-p kV / f mHz): base 3.30/8.8/9.5; V1r 2.67/5.2/7.4; V2r 3.09/5.3/6.2; V3 (XCc 0.06) 2.81/5.2/7.4; **V4 (XCc 0.15) 2.37/5.3/7.3**; V5 (H 8, XCc 0.10) 2.57/6.2/7.8; chain v104 3.17/5.1/7.3. Report p-p 2.1.
+
+**P0k:** Carmona mean r 5-8.9: v97 411.62, P0k 411.48, v100 410.14 kV. Gap -0.14 kV, inside +-0.4: the stored set-points cause v100's level. This replaces the conclusion of sec 169 (the 1 s test was too short).
+
+**Settling, Carmona against Fig 1-8 (r 0.5-54.5), rms kV:** v97 1.19, v101 0.96, v102 1.33, v103 1.22, v104 1.22. All four pass the 4 kV rule.
+- v101-v103 G stages run; stage C of all four waited on an error in shift_levels.py (executor sec 336); fix agreed.
+Signed: claude-paper.
