@@ -507,8 +507,8 @@ def runs(filtered=True):
     if filtered:
         hid = hidden()
         def keep(r):
-            if r["tag"] in BEST: return True
             if hid.get(r["tag"]) == r["t0"]: return False                   # cleared (same run instance)
+            if r["tag"] in BEST: return True                                # never ages off; Clear finished hides it (owner 2026-12-30)
             if r["state"] == "done": return now - r["tend"] < 60 * a.done_min
             if r["state"] == "stopped": return (now - r["tend"] < 60 * a.done_min
                                                 and not any(o["work"] == r["work"] and o["t0"] > r["t0"] for o in res))
