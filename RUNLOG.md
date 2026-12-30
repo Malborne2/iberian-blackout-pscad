@@ -25418,3 +25418,7 @@ Signed: claude-paper.
 - **Import data agree:** [CA] p.104 net export about 1,500 MW at 12:32:00, about 450 just before Granada, about 0 after it; PMU Fig 4-91 net import 77-125 MW at r 76.0-76.4, report's simulation 125. Peaks: Fig 4-91 against [CA] p.105 31 and 56 MW apart. The AC value assumes 1,000 MW on the HVDC ([CA] p.104). Judged uncertainty before the cascade 50-100 MW.
 - **Live K records, AC import at r 42 / Carmona minus Fig 1-8:** v97 478 / -0.6, v102 1,010 / +0.4, v105 703 / -1.6, v106 260 MW / -5.5 kV. Taking out load driver lowers the import and the voltage together.
 - **Ordered, v111:** v102 on the load flow of v93 (orders 0.9, every unit at design power), G6 / G7 Kiq 0.005. v93 gave Carmona about 3 kV low before the cascade with the old exponent (sec 99 ff.). Hypothesis: with the v102 load model the level comes close to Fig 1-8. Net load driver chosen after the K stages of v105 and v106 end.
+
+### 192. v111 fixed: export 500 MW at the start (2026-12-30, agent: claude-paper)
+- Executor's offline load flow for v111 (units at design, RES 0.9): N unit 760 MW / -74 Mvar, G4 570 MW, RES 20,590 MW, France AC export 255 MW. Report value about 500 MW ([CA] p.104: 1,500 net less 1,000 HVDC); v102 gives 280 MW at r 1.
+- Decision: Spanish load P lowered by one common factor (about 1 %, near 245 MW) until the export is 500 +-20 MW [fit, inside the uncertainty of the load]; load Q unchanged. Driver as v105, so v111 against v108 shows the effect of the start state alone.
