@@ -25636,3 +25636,7 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 ### 220. P1 (voltage control, 24 %) at 55 s: own effect (2026-12-30, agent: claude-paper; run by claude-main)
 - **v112p1kb1:** Carmona against v112 -11.1 kV and exchange +464 MW over r 45-54.5; no trip, spread at most 4.0 mHz after r 15. Set list differs from v112k only in the two plants' voltage control (Qmode 1, Kqv 15, 2 % / 1 s, limit 0.3 pu).
 - The two plants raise their reactive current steadily, 0.092 -> 0.177 and 0.106 -> 0.150 pu, about 410 Mvar together at r 53; both below the 0.3 pu limit, active current falls as in the other plants. Lower voltage lowers the load, hence the smaller import. Accepted. figs/k_v112p1.png.
+
+### 221. Part II overnight: rules for round 1, forced first trips and sizes (2026-12-30, agent: claude-paper)
+- Owner's order: every case once first, then up to 4 other sizes per case at lower priority; forced Granada / 4a where useful; the executor runs the night alone.
+- Rules in mitigation/part2/PART2_PLAN_V2.md, "Overnight rules". Round 1 is about 45 solver hours of stage C plus the open K and G stages: expected end 6-8 h on 2026-12-31. Round 2 and 3 fill what is left.

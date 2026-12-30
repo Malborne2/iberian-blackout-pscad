@@ -49,3 +49,35 @@ P3 (weaker than 18); half-size condensers; late Granada reactor; all size steps;
 - No 8 (P7): inertia is frozen in the snapshot, so it runs from r 0 (about 6.5 h instead of 1.1 h).
 - No 11 (P8): on v112 = the second small-PV band off from r 76 (stage C). Small PV trips before r 55 in the base (0.2-0.5 % of the load at two buses) stay.
 - If v112 is the base, the small-PV voltage law is active in every run, the reference included (RUNLOG sec 196).
+
+## Overnight rules, 2026-12-30 (owner's order of 21:30; replaces "at most four follow-ups in total" above)
+**Round 1: every case once, at the sizes of the table** (P10 800 instead of 1,200 Mvar). Nothing of round 2 or 3 takes a slot while a round 1 job can start.
+Exception: a slot that no round 1 job can use for more than 20 min may take a round 2 or 3 job.
+
+**Outcome of a run, from the raw record, settled_check.py:** prevented = France still connected, median frequency above 49.0 Hz and settled at r 130. Collapsed = median frequency below 47.5 Hz.
+Anything else = not settled: no follow-up, leave for claude-paper. A run is stopped automatically 5 s of simulated time after the median frequency falls below 47.5 Hz; its record is kept.
+
+**Round 2: first trips forced.** For gfm, p1, p4, p4e, p10s800 and gfm34, if prevented and Granada or Badajoz 4a did not trip by itself: stage G from the same K record with Granada forced at r 57.22 and 4a at r 76.44, then C to r 130.
+Question: does the measure stop the cascade once it has started, or does it only keep the first relays below their level? Name: code + F. Results in a separate column, never mixed with the emergent ones.
+
+**Round 3: other sizes.** Prevented: next smaller rung. Collapsed: next larger rung. Stop when two neighbouring rungs differ in outcome, at the end of the ladder, or after 4 extra runs per case (round 2 counts as one).
+Short cases first (one stage, 1-4 h):
+| Case | Rungs (round 1 in bold) |
+|---|---|
+| P2s, 1 s delay | 750, 1,000, 1,250, **1,500**, 2,000, 2,500 Mvar |
+| P2s, 1,500 Mvar | delay 1, 2, **3** s (2 s only if 1 s prevents and 3 s collapses) |
+| P5c | 3, **5**, 8, 12 s |
+| P6a | 600, 900, **1,200** Mvar (no larger size without a source for the converters' limit) |
+Then from the 55 s snapshot (G + C):
+| P2r | 50, 100, **150**, 250, 350 Mvar |
+| P5 | 1.105, 1.115, **1.125**, 1.150 pu |
+Last, own chain from r 0 (8-10 h each, one per case tonight at most):
+| P10 | 600, **800**, 1,000 Mvar |
+| P4e | 300, **600**, 900 Mvar |
+| GFM | 15, **24** % |
+| P1 | 15, **24** % |
+| P4 | 1,000, **2,000** MVA |
+| P7 | **+20**, +50 % |
+No other sizes: REF, P6b, C1, C2, P8, P3F, GFM 34 % outside the south.
+
+**Never changed in any run:** small-PV band, plant relay settings and forced times (sec 219), frozen Kiq from r 76. Exception: the lever itself (P5, P5c, P8).
