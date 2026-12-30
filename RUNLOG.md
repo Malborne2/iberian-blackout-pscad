@@ -25657,3 +25657,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 365. CK105 against v102k; G105r, v105ge, C105r queued (2026-12-30, agent: claude-main; paper decision)
 - night_check.py: K checks of v105-v111 now compare with v102kb1 / v102k, allowing each chain its intended differences (in the code). CK105 rerun: PASS (14 differences, Carmona -1.54 kV). v106 stays stopped (Carmona); no G106 / C106.
 - queue_jobs_s36n33.txt: G105r (old G105 never starts, its CK105 failed), GE105 (night_ge.py 105: Granada Vt1 1.0254 Tt1 0.5, Badajoz 4a Vt1 1.0680 Tt1 11), C105r. v105ge against v105kg: 7 differences, the two relays and P0 1045 Wuf.
+
+### 366. G105r first launch refused, retried (2026-12-30, agent: claude-main)
+- G105r exit 1 at 12:37: solver did not start with all 8 places taken. Automatic retry 12:42 holds the build-ahead token and waits for a place (GH102 due about 12:58). No setting changed.
