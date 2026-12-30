@@ -25860,3 +25860,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - G112gfm exit 0 (21:15). `relay_live.py v2_runs/v112gfmgeb v112gfmge v112kgb 1.0703:11.0`: longest pickup 0.00 s (4a voltage 1.039 pu), so its stage C takes 1.0703.
 - KGC112 started 21:15; PRIORITY.lst restored.
+
+### 401. K112p4, G112gfm34 ended (2026-12-30, agent: claude-main)
+
+- K112p4 exit 0; CK112p4 PASS (measure rules): against v112kb1 Carmona -7.36 kV, exchange +357 MW (logged).
+- G112gfm34 exit 0; relay_live at 1.0703 / 11 s: longest pickup 0.00 s.
