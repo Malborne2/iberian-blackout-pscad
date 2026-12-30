@@ -1,0 +1,1 @@
+CGE105 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v105ge --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_v105geC.txt --only v105geC --dur-c 100

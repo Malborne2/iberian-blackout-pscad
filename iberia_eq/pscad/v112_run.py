@@ -7,7 +7,7 @@ usage: python v112_run.py g <ref|gfm|p4|p7|p1|p4e|p10|gfm34|p3f|p2r|p5> <cpu> [-
        python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s3|P8|geC> <cpu> [--dry]
        python v112_run.py chk            (exit 0 only if the v112p2REF record has collapsed: median machine frequency below 47.5 Hz)
 --stand-in <K record> <K build> <G record> <G build base>: dry test on another chain's records."""
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, time
 import numpy as np
 from scipy.signal import lfilter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "mitigation", "part2v2"))
@@ -57,8 +57,20 @@ def g_sets(code):
     if code == "p2r": sets.append("PATCH|patch_auto_shunt.py|--mvar=150 --only=GRA --pre= --v1=0.90 --v2=0.91 --ramp=67.5:68.5")   # as the v68 P2r: from r 55.5
     return sets
 
+def kcheck(code):
+    """paper 2026-12-30: chains with their own cold start, end of K against v112kb1, mean r 45-54.5: Carmona <= 2 kV, exchange <= 150 MW."""
+    from pmu import pmu
+    out = []
+    for rec in (f"v112{code}b1", "v112kb1"):
+        t, c = load(f"{W}/v2_runs/{rec}", "v2"); r = np.asarray(t) - 12; p = pmu(t, *(c[f"V_CAR[{k}]"] for k in (1, 2, 3)), cycles=3)
+        m = (p["t"] - 12 >= 45) & (p["t"] - 12 <= 54.5); out.append((float(np.nanmean(p["V"][m])), float(np.asarray(c["PFR"], float)[:len(r)][(r >= 45) & (r <= 54.5)].mean())))
+    dv, dp = out[0][0] - out[1][0], out[0][1] - out[1][1]
+    print(f"K CHECK v112{code}b1 - v112kb1, mean r 45-54.5: Carmona {dv:+.2f} kV (limit 2), exchange {dp:+.0f} MW (limit 150)", flush=True)
+    if abs(dv) > 2 or abs(dp) > 150: sys.exit("K CHECK FAIL: stage G not started")
+
 def run_g(code, cpu):
     m = "" if code in ("ref", "p2r", "p5") else code
+    if code in ("p4", "p7", "p1") and "--stand-in" not in sys.argv: kcheck(code)
     base, name = f"v112{m}k", "v112ge" if code == "ref" else f"v112{code}ge"
     a = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", base, "--from", "b2", "--name", name, "--cpu", cpu]
     if code == "p2r": a += ["--allow-extra", "varrlc0.AR,varrlc0.AV1,varrlc0.AV2,varrlc0.AT0,varrlc0.AT1,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,varrlc0.CV,varrlc0.CF"]
@@ -79,6 +91,12 @@ def v0_values():
 
 def cref():
     if os.path.exists(CREF) and "--stand-in" not in sys.argv: return CREF
+    global WIDTH                                          # paper 2026-12-30: no stage C with band values until the paper session gives them
+    band = os.path.join(HERE, "v112_band.json")
+    if "--stand-in" not in sys.argv:
+        if not os.path.exists(band): print("waiting for the band values (v112_band.json, from the paper session)", flush=True)
+        while not os.path.exists(band): time.sleep(60)
+        WIDTH = float(json.load(open(band))["width"])
     V = gvalues(); name = "v112geC"
     p = subprocess.run([sys.executable, "shift_levels.py", "stagec_w.txt", "v97kgY1", "v97kgb", GREC, name, "--zones"], cwd=HERE, capture_output=True, text=True)
     if p.returncode: sys.exit("shift_levels failed:\n" + p.stderr[-1500:])
@@ -87,7 +105,8 @@ def cref():
     K["pat"] = ";".join(x for x in K["pat"].split(";") if not x.startswith("patch_alpha76.py")); [K.pop(k, None) for k in ("screen", "casebase", "caseallow", "rforce")]
     for key, new in (("tforce", {"394.44": "1e9"}), ("rtt", {"646.67": "11.0", "394.44": "0.5"}), ("rvt", {"646.67": f"{V['bad']:.5f}", "394.44": f"{V['gra']:.5f}"}), ("trel", {"394.44": "0.15", "646.67": "0.15"})):
         d = dict(x.split(":", 1) for x in K.get(key, "").split(",") if x); d.update(new); K[key] = ",".join(f"{a}:{b}" for a, b in d.items())
-    v0 = v0_values(); print("small-PV v0 [kV]:", v0, flush=True)
+    v0 = json.load(open(band)).get("v0") if "--stand-in" not in sys.argv else None
+    v0 = v0 or v0_values(); print("small-PV v0 [kV]:", v0, flush=True)
     K["const"] = ";".join(f"PV2O_{b}:{v0[b] / WIDTH:.8g}" for b in BUS)
     out = CREF if "--stand-in" not in sys.argv and not DRY else os.path.join(HERE, "stagec_night_v112geC_test.txt")
     open(out, "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n")

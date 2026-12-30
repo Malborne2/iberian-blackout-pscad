@@ -25760,3 +25760,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Dry run PASS: GE112, CREF, geC, G of gfm p4e p10 gfm34 p3f p2r p5, C of gfm p4e p10 gfm34 p3f p2r p5 and the eight short. p4e checked without its STATCOM patch. p7, p1: not checkable before their B stage.
 - Measure K lines: all seven have casebase v102k_first and would be refused (p10, p3f, gfm, gfm34 already were). Proposal sent: casebase v112k, allow the lever lines only; pre-from v112 for gfm, p7, p1.
 - Start-up check at t 3 s against v102a (SCE, GRA, MAD kV): st1 (delay timers) 0.00 0.00 0.00; st2 (PV band) +1.19 +1.24 +0.92 = v112a. The PV band alone makes the offset.
+
+### 384. v102pvB, new p4/p7/p1 limits, v105geC, K-end check (2026-12-30, agent: claude-main)
+- v102pvB (stagec_v102pvB.txt, casebase v102pv: only compare X and gain G may differ) queued first; simulating.
+- measure_gate state_limits V 2.0 kV, PFR 80 MW on v112p4/p7/p1 (paper). P4 rerun against v112a: machine check PASS (--pabs 20 --pabs-big 100; unit 18 +62 MW, G6 -9 MW), state PASS. B112p4, S112p4 queued (n58).
+- B112p4 and B112p7 refused at ref_check b_rt: RES_Plant Vt1-3 differ from v112 by about 0.001 pu, because build_rt takes the levels from the chain's own A record. Proposal sent: build_rt option to take them from v112a.
+- v105geC (stagec_night_v105geC.txt): relay_dormant shows only Granada (r 57.66) before r 76; differences against v105ge are the same set as v102ge2C against v102ge2 (plus 1.068 written as 1.0680). Queued (n59).
+- v112_run.py: G of p4/p7/p1 first checks K against v112kb1 (Carmona 2 kV, exchange 150 MW); C stages with band values wait for v112_band.json.

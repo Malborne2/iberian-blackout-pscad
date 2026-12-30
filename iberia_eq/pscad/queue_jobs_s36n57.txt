@@ -1,0 +1,1 @@
+PV102B | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102ge2 --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_v102pvB.txt --only v102pvB --dur-c 100
