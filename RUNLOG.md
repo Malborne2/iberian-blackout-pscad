@@ -25341,3 +25341,7 @@ Signed: claude-paper.
 - **v101kb1_first, v102kb1_first, v103kb1_first, v103a_first, v103b1_first:** records of stopped or repeated first starts, replaced by the later runs; not used for any result.
 - v101kgCc, v102kgCc: swing in sec 177; final fall when they end. v101kgC2c, v102kgC2c, v103kgCc, v104kgC2c still run.
 - **Clean-up on the owner's request** ("Get rid of any old experiments that are no longer needed and do a cleanup after you log their results"): list iberia_eq/pscad/cleanup_20261230.txt. Kept: best run and its stages, v97 chain, Y5, Y0, v101-v106, all Part II end records (v68lim, c130), all snapshots of removed chains.
+- v104kgpb is also the same as v104kgb. Runs without a score of their own so far, dip r 57.3-66 (rms, shape, mean, lowest at r, f rms mHz, peak to peak):
+  - v97kgV1b      1.81   1.53  +0.96    -1.6  64.1       8.1     5.3
+  - v97kgV2b      1.48   1.48  -0.09    -2.8  63.5       6.3     4.6
+  - v97kgT4b      3.57   1.60  -3.19    -6.2  63.6       6.9     4.9
