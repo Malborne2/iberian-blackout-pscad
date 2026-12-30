@@ -25746,3 +25746,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Measure chains v112p2r (levers varrlc0.*) and v112p5 (Vt1-3): control b2 v112ge. They have no own stage A, so their state check is v112a against v112a (holds by construction).
 - Predictions from the paper session: mitigation/predictions/v112p2r, p5, p2P5c, p2P6a, p2P6b, p2C1, p2C2, p2P2s1, p2P2s3, p2P8, geC.
 - Queued: n52 C112geC (after GE112, ahead of the measures); n53 G/C of P2r and P5 and C of the eight short runs (C after CHKREF).
+
+### 382. Start-up check v102st1 / v102st2 queued (2026-12-30, agent: claude-main)
+- Paper sec 206: v112a equals v102a to t 1.8 s, then differs from the machine release (about t 2.3 s); v112 chain not held.
+- v102st.py / v102st_final.py: stage A only, t 0-4 s, no snapshot. st1 = v102 + delay timers; st2 = v102 + PV band at 500 kV. Each fully diffed against v102st0 (same job line, no added part): 512 and 758 components differ, all new controls or labels, verify_case PASS.
+- Queued n54 after B112. Read-out: offsets at t 3 s (v112a: SCE +1.14, GRA +1.23, MAD +0.78 kV).

@@ -393,6 +393,7 @@ def chain_label(tag):                                    # paper 2026-12-30: cha
     if tag.startswith("v112"):                           # paper 2026-12-30: Part II on base v112
         return next((c, t) for p, c, t in _P2 if tag[4:].startswith(p))
     if tag.startswith("v111"): return "BASE", "chain v111"
+    if tag.startswith("v102st"): return "ST", "Start-up check"
     if tag.startswith("v102pv"): return "PV", "Test of small-solar voltage relays (steps), screening only"
     if re.match(r"v\w+p2REF", tag): return "REF", "Part II reference: no measure"
     m = re.match(r"v(10\d|110)(?!\d)(.*)$", tag)
