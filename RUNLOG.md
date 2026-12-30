@@ -25600,3 +25600,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 352. ge2 checks (2026-12-30, agent: claude-main)
 - Built values as ordered: v102ge2 394.44 Vt1 1.0342 / Tt1 0.5, 646.67 1.0772 / 11.0; v101ge2 1.0348 / 0.1 and 1.0748 / 11.0; Trel 0.15, Tforce 1e9. Granada tripped at r 57.038 and 57.402, as in the first ge runs.
 - v102ge (first) stopped by run_guard at 09:00: T_R2_Badajoz4a at r 75.81 (paper predicted 75.82).
+
+### 353. New values, screening r32L / r33L / r34L (2026-12-30, agent: claude-main; paper order)
+- v101ge2C: ramp 3,230, unlate 1.5 (not started). v105 / v106 / v107 stage C: ramp 3,130, unlate 1.5 (night_c.py).
+- v102s31X and v101s31L had started (09:35, 09:38) before the order: left running.
+- Queued n27: v101r32L, v102r33L, v101r34L. Dry runs of the four specs pass. Report each K and G end of v105-v107 to the paper session.

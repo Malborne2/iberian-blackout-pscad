@@ -1,0 +1,4 @@
+# paper 2026-12-30: screening, in this order
+R32L1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v101kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_101r32L.txt --only v101r32L --dur-c 100
+R33L | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_r33L.txt --only v102r33L --dur-c 100
+R34L1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v101kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_101r34L.txt --only v101r34L --dur-c 100

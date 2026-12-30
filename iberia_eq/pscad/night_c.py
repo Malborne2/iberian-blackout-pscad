@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys
 import numpy as np
 import night_common as n
 ver, extra, cpu = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; os.chdir(n.HERE)
-mw = {101: 3730, 102: 3930, 103: 3930, 104: 3930, 105: 3730, 106: 3730, 107: 3730}[ver] + extra
+mw = {101: 3730, 102: 3930, 103: 3930, 104: 3930, 105: 3130, 106: 3130, 107: 3130}[ver] + extra
 vt = float(open(f"night_v{ver}_vt.txt").read()) if os.path.exists(f"night_v{ver}_vt.txt") else None
 base = f"v{ver}kg"
 if vt and os.path.exists(f"{n.W}/v2_runs/v{ver}kgpb"):
@@ -32,7 +32,7 @@ ref = dict(x.split("=", 1) for x in next(l for l in open("stagec_w.txt", encodin
 pubv = lambda k: {x.split(":")[0]: float(x.split(":")[1]) for x in k["rvt"].split(",") if x.split(":")[0] in ("611.11", "87.22", "171.11")}
 assert len(pubv(K)) == 3 and pubv(K) == pubv(ref), ("published setting moved", pubv(K), pubv(ref))
 print("published settings unchanged [pu]:", pubv(K), flush=True)
-if ver >= 105: K["unlate"] = "1.0@80"   # paper 2026-12-30
+if ver >= 105: K["unlate"] = "1.5@80"   # paper 2026-12-30
 open(f"stagec_night_{name}.txt", "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n")
 if "dry" in sys.argv: raise SystemExit("dry: spec written, not launched")
 n.compact()
