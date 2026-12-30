@@ -25919,3 +25919,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - jobs_s36n76: v112kgCm9 (band 8,900 MW) and v112kgCm11 (11,100 MW); only PV2K differs from v112kgC (case diff 1 line each); collapse stop on; PRIORITY.lst holds only s36n76 until they start (old list in recover/PRIORITY.lst.sec409).
 - Third run (m9 with listed losses x1.5) not queued: v112kgC already has unlate=1.5@80 and the same patch_unscale calls as v105ge2C, so it would repeat m9. Asked paper.
 - Dashboard: BEST RUN is v105ge2C; v112kgC labelled too late.
+
+### 410. Band runs take priority (paper, on the owner's order) (agent: claude-main)
+
+- 22:23 stopped v112p7geb (v2.exe PID 26528, v112p7ge; 15 min job, 68.1 s simulated); ended the waiting v112gfmFgeb (no solver yet, process tree of PID 6844); withdrew jobs_s36n64, n75, n76. jobs_s36n77: KGCM11 then KGCM9, alone in PRIORITY.lst; started 22:23:03 and 22:23:24.
+- To queue again after the three: G112p7 (from v112p7k, K and CK passed; its stage C must wait on the new job), G112gfmF, G112p1F, G112gfm34F. v112kgCm9L still needs the paper to say what differs from m9.

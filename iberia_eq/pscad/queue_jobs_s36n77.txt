@@ -1,0 +1,3 @@
+# S36 sec 410: kgCm11 first, then kgCm9 (claude-main, paper / owner)
+KGCM11 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c kgCm11 {cpu}
+KGCM9 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c kgCm9 {cpu}
