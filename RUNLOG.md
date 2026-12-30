@@ -25661,3 +25661,8 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - Part II method as in the last campaign: no timed loss in any run, reference included (S36 sec 48: none of the 111 cases had one; `p2_spec.py`). My proposal to keep the 3,430 MW ramp is withdrawn.
 - Risk: v105 has never run without the ramp. v102 did (sec 200, 201) and still lost step, about 2 s later. v105p2REF therefore comes first; if it does not collapse, the campaign has no valid reference on v105.
 - v112kgCm70/m78/m62 are not run; v112kgCm11 is to be stopped (owner's word). Other v112 runs in progress finish; nothing follows them.
+
+### 225. v112 and v105 are nearly equal at r 76: the v112 snapshots may serve Part II (2026-12-30, agent: claude-paper; owner's question)
+- Means over 1 s, v105 / v112 (kb1, then ge2b): AC exchange r 54 -960 / -1,203 MW, r 65 -1,424 / -1,684, r 75.9 -1,876 / -2,002. Voltage difference over 27 buses at r 75.9: mean -0.3, range -1.5 to +1.0 kV; Carmona 427.4 / 427.7. The start-up scatter between builds is up to 2 kV and 80 MW (sec 210).
+- Both come from v102 (sec 218). Other differences: load growth 228 MW, Kiq x0.5 on 16 units, Badajoz 4a and Granada settings, small-PV band. The band is dormant before r 76 and can be set to 0 MW in stage C.
+- Test before reuse: v105p2REF against v112p2REF0 (v112ge2b.snp, band 0, no timed loss). Same if trips and outcome agree and the exchange curves lie close together. If they agree, the own chains from r 0 need no repeat on v105.
