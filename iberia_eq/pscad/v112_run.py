@@ -160,10 +160,10 @@ def relay_check(code):
 
 def run_c(code, cpu):
     if code == "geC": return print("superseded by ge2C (paper sec 219): nothing to run")
-    if code in ("kgC", "kgCm9", "kgCm11", "kgCm14", "kgCm75", "kgCm70"):               # paper sec 219: early look, Granada and 4a on timers (4a at r 76.44), as night_c.py
+    if code in ("kgC", "kgCm9", "kgCm11", "kgCm14", "kgCm75", "kgCm70", "kgCm78", "kgCm62"):               # paper sec 219: early look, Granada and 4a on timers (4a at r 76.44), as night_c.py
         name = "v112" + code
         if code != "kgC":                                # paper 2026-12-30: only the small-PV band total changed; stop 5 s after the collapse
-            B = band(); B["mw"] = dict(kgCm9=8900, kgCm11=11100, kgCm14=14000, kgCm75=7500, kgCm70=7000)[code]; path = os.path.join(HERE, f"v112_band_{code}.json")
+            B = band(); B["mw"] = dict(kgCm9=8900, kgCm11=11100, kgCm14=14000, kgCm75=7500, kgCm70=7000, kgCm78=7800, kgCm62=6200)[code]; path = os.path.join(HERE, f"v112_band_{code}.json")
             json.dump(B, open(path, "w")); os.environ["V112_BAND"] = path; os.environ["PSCAD_COLLAPSE_STOP"] = "1"
         K = shifted("v112kgb", name); K["rvt"] += ",394.44:1.5000"
         assert "646.67:76.443" in K["rforce"]

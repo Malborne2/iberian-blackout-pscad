@@ -25933,3 +25933,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - Paper offline model (reproduces v112kgC): the report needs 7,050-7,900 MW. jobs_s36n79: KGCM75 (started 22:29:54) then KGCM70 (22:30:35); only PV2K differs from v112kgC (0.352265, 0.328781); dry runs PASS.
 - Ended: v112kgCm9 (had just started simulating, t 88.75, not only built ahead) and v112kgCm14 (solver from about 22:28, a few seconds simulated). jobs_s36n77, n78 withdrawn. v112kgCm11 keeps running.
+
+### 413. Band runs 7,000 / 7,800 / 6,200 MW (paper) (agent: claude-main)
+
+- m75 dropped (ended while building). m70 simulating since 22:42:06; m11 (11,100 MW) then stopped at r 79.45. jobs_s36n81: m78, m62; dry runs PASS, only PV2K differs from v112kgC (7,800: 0.366356; 6,200: 0.291206). jobs_s36n80 (file marker dependency) was skipped by the runner at once: a file dependency does not wait when nothing else runs.
+- G112p7 and the forced G jobs return after m78 and m62 simulate; measure stage C held for the band value.

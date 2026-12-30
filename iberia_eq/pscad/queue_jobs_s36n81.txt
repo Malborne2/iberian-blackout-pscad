@@ -1,0 +1,3 @@
+# S36 sec 413: 7,800 then 6,200 MW (claude-main, paper)
+KGCM78 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c kgCm78 {cpu}
+KGCM62 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c kgCm62 {cpu}
