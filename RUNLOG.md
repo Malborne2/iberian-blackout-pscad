@@ -25325,3 +25325,8 @@ Signed: claude-paper.
 - **Offline, base v102kgC:** ramp 1,000 MW lower: 80.25 / 80.83 / 81.23; 1,500 lower 80.36. Whole-curve error stays high (1,379 MW) because of the start value. The offline base differs from PSCAD by 1,001 MW rms on this run, so this needs PSCAD.
 - With ramp 2,930 the loss is about 3,300 MW at r 79.0 and 4,900 at 79.5, close to the deficit from the measurements (sec 176: 3,286 and 4,348 without Morocco).
 - **Ordered:** v102r29 (stage C, ramp 2,930, losses x1.0); v105 (v102 without the 228 MW driver) and v106 (also without the 317.3 MW net load part) from K or A; stage C of v102ge with ramp 2,930.
+
+### 178. Is the unlisted loss plausible? (2026-12-30, agent: claude-paper)
+- Unlisted loss = model RES loss at r 79.5 minus the listed 3,828 MW (Fig 3-7b). Against the output of PV below 1 MW (4,447 MW, SOURCES sec 33): measured minimum 480-1,010 MW = 11-23 %; ramp 2,930 in v102 (estimated loss 4,900) about 1,070 MW = 24 %; Y5 (6,083) 2,255 MW = 51 %; v102 with ramp 3,930 (5,977) 2,149 MW = 48 %.
+- The inverters' 253 V / 1.5 s setting fits the timing: plants tripped and the voltage rose at r 76.4-78.0, so 1.5 s later is r 78-79.5, the time of the ramp. This is an inference; no low-voltage record confirms it.
+- Next step to consider: replace the timed ramp by an emergent rooftop PV trip with these two settings, driven by the model voltage.

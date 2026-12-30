@@ -967,3 +967,8 @@ these plants.
 - [FR] text at Fig 4-30: inter-area mode around 0.2 Hz (East-Centre-West) and another around 0.5 Hz between Morocco and the Iberian Peninsula.
 - Moroccan unit H 4.0 s on 5,556 MVA (22 GWs): [fit], no source.
 - Morocco, Algeria and Tunisia synchronous with Continental Europe through the Gibraltar AC link: https://EN.wikipedia.com/wiki/Synchronous_grid_of_Continental_Europe (secondary, search summary only). A FES publication, https://collections.fes.de/publikationen/download/pdf/460480, describes a Maghreb zone linked through Morocco-Spain (search summary only). Link state on 28 April 2025 not found: any inertia above 22 GWs is [inf].
+
+## 33. PV below 1 MW: size and overvoltage trip settings (2026-12-30, agent: claude-paper, RUNLOG sec 178)
+- [FR] sec 4.3.3.2.1 (pp. 281-282): installed PV below 1 MW in Spain about 6,478 MW, of which about 4,860 MW on low voltage; output on 28 April from 10:00 about 4,447 MW (69 %), low-voltage part 3,340 MW.
+- [FR] p. 281: standard overvoltage trips of these inverters: U> 253 V after 1.5 s; U>> 264 V after 0.2 s; reconnection after about 240 s.
+- [FR] sec 3 (text at Fig 3-11): by 12:33:20.560 at least 5,750 MW of generation lost in Spain; exact times of most losses could not be determined, and rooftop PV may have tripped as well.
