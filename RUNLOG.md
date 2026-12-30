@@ -25385,3 +25385,8 @@ Signed: claude-paper.
 - v102r31Xc (3,130, x2.0): 840 MW, fall 3.8 kV, 0.04 s late, f 0.19 Hz. v102s31Xc (3,130, x2.0, window 0.30 s later): 1,712 MW, 5.4 kV, 0.16 s, 0.20 Hz.
 - **ge2 records** (to r 76.05): only Granada tripped, r 57.038 (v102) and 57.402 (v101). Badajoz timer 10.6 s of 11 s; predicted r 76.44 / 76.42. The gate wanted the Badajoz trip inside this record, which is impossible (my order was wrong); corrected, stage C started late.
 - Stage C ramps for the new chains: v105 3,430, v106 3,730, v107 3,630 MW, losses x1.5 (they import less than v102).
+
+### 187. Squeezing the first swing alone: not possible with the levers tried offline (2026-12-30, agent: claude-paper)
+- Aim (owner): shorten the first half swing, keep the rest. Time between crossings 1-2 / 2-3: report 0.52 / 0.42 s, v102r31L 0.65 / 0.37.
+- dip2_swing.py + swing_delta.py, start r 76.2. Sharp extra loss of 1,000-3,000 MW at r 79.9-80.4 on v101r29Lc and v102s33Lc: first interval unchanged (0.63-0.75 s). On v102r31Lc: Spanish inertia x0.8 0.69 / 0.29, x1.2 0.64 / 0.41; machine reactances /1.4 0.65 / 0.35; French side inertia CE x0.5 0.61 / 0.51, x2 0.66 / 0.35; L_CEW 28 ohm: import only 3,161 MW, swing lost. Whole-curve error never clearly below the base (969-2,995 against 977 MW).
+- Limit: the offline base differs from PSCAD by 1,253-1,966 MW rms on these runs, so this is a screening result, not proof. No PSCAD run for it: the Y5 swing stays the reference.
