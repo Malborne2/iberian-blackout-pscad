@@ -395,6 +395,7 @@ def chain_label(tag):                                    # paper 2026-12-30: cha
     if tag.startswith("v111"): return "BASE", "chain v111"
     if tag.startswith("v102st"): return "ST", "Start-up check"
     if tag.startswith("v102pvB"): return "PV", "Small-PV voltage relays, narrower band"
+    if tag.startswith("v105ge2"): return "BR", "Best-run candidate: v105, all relays emergent"
     if tag.startswith("v105geC"): return "BR", "Best-run candidate: v105, all relays emergent"
     if tag.startswith("v102pv"): return "PV", "Test of small-solar voltage relays (steps), screening only"
     if re.match(r"v\w+p2REF", tag): return "REF", "Part II reference: no measure"

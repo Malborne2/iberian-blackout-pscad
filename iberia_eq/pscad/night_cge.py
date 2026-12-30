@@ -11,10 +11,10 @@ trip = {k: float(r[np.argmax(np.asarray(v) > 0.5)]) for k, v in c.items() if k.s
 print("plant relay trips, r [s]:", {k: round(v, 3) for k, v in sorted(trip.items(), key=lambda x: x[1])}, "record to r", round(float(r[-1]), 2), flush=True)
 bad = []   # paper 2026-12-30: the G record ends at r 76.05, Badajoz 4a trips later, in stage C
 g = trip.get("T_R1_Granada")
-if g is None or not 56.9 <= g <= 57.6: bad.append(f"Granada at r {g} (window 56.9-57.6)")
+if g is None or not 56.9 <= g <= (57.7 if ver == "105" else 57.6): bad.append(f"Granada at r {g} (window 56.9-57.6)")
 bad += [f"{k} at r {v:.3f}" for k, v in trip.items() if k != "T_R1_Granada"]
 if r[-1] < 76.0: bad.append(f"record ends at r {r[-1]:.2f}")
 if bad: sys.exit("MISS, stage C not started: " + "; ".join(bad))
 if "check" in sys.argv: raise SystemExit("check only: gate passed")
-os.chdir(n.W + "/w36"); spec = "stagec_night_ge2C.txt" if ver == "102" else "stagec_night_ge2C101.txt"
+os.chdir(n.W + "/w36"); spec = {"102": "stagec_night_ge2C.txt", "105": "stagec_night_v105ge2C.txt"}.get(ver, "stagec_night_ge2C101.txt")
 raise SystemExit(subprocess.run([sys.executable, n.HERE + "/make_stagec.py", "--base", base, "--pre-from", "v49", "--cpus", cpu, "--spec", f"{n.HERE}/{spec}", "--only", f"{base}C", "--dur-c", "100"]).returncode)

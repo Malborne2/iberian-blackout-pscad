@@ -7,7 +7,7 @@ if ge2: sys.argv.remove("ge2")
 ver, cpu = sys.argv[1], sys.argv[2]
 gra = float(sys.argv[3]) if len(sys.argv) > 3 else {"101": 1.0348, "102": 1.0342, "105": 1.0254}[ver]
 tt, bad, btt = {"101": (0.10, 1.0826, 5.0), "102": (0.50, 1.0866, 7.5), "105": (0.50, 1.0680, 11.0)}[ver]
-if ge2: bad, btt = {"101": 1.0748, "102": 1.0772}[ver], 11.0
+if ge2: bad, btt = {"101": 1.0748, "102": 1.0772, "105": 1.0660}[ver], 11.0
 line = next(l for f in sorted(os.listdir(n.HERE)) if re.match(r"queue_jobs_s36v100.*\.txt$", f) for l in open(f"{n.HERE}/{f}", encoding="utf-8") if l.startswith("G100 "))
 sets = re.findall(r'--set "([^"]*)"', line)
 new = {"394.44": f"Vt1={gra:.4f},Tt1={tt},Trel=0.15,Tforce=1e9", "646.67": f"Vt1={bad},Tt1={btt},Trel=0.15,Tforce=1e9"}

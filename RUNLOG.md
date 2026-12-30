@@ -25787,3 +25787,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 388. Clean-up, group 2 (2026-12-30, agent: claude-main; follows 387)
 - Paper session: "v68" in its order meant the best-run chain, not the v68lim records. 103 local v2.npz deleted (4.89 GB), each after its SHA-256 was matched again with the Paper_data copy. The four DIFFERENT records, logs and snapshots stay. Read old records with --root <Paper_data>. C: free 48 GB.
 - Paper session: S112p1 miss accepted for the start of B1 (the end-of-K check decides); v105geC runs to the end (Badajoz 4a at r 77.25 against 76.44), new relay setting to follow.
+
+### 389. v105ge2: Badajoz 4a Vt1 1.0660, G rerun (2026-12-30, agent: claude-main)
+- Paper: v105geC trips 4a at r 77.25; rerun with Vt1 1.0660. In v105geb the lagged voltage is above 1.0680 from r 66.25 and above 1.0660 from r 65.46, so the timer in the r 76 snapshot (9.8 s) cannot follow the new threshold; stage C alone would again trip near r 77.25. Stage G rerun as v105ge2 (night_ge.py 105 ge2: one parameter differs from v105ge), then C as v105ge2C (gate: Granada r 56.9-57.7, no other trip to r 76). Dry run PASS. queue_jobs_s36n63.txt, first in the order.
+- Paper (v102pvBc): band for v112 stage C and all measures: offset 1.0 kV, width 3 kV; v0 values follow after v112geb. v112_band.json is not written yet.

@@ -1,0 +1,2 @@
+GE105B | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 105 {cpu} ge2
+CGE105B | 1 | ok:GE105B | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_cge.py {cpu} 105
