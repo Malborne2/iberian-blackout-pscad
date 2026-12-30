@@ -25510,3 +25510,10 @@ Signed: claude-paper.
 - report_overlay score: exchange 839, Carmona Fig 1-8 r18 1.86, ra 2.54, rb 2.93, rc 3.81 kV. Weak points: Carmona 2-4 kV low over r 57-67, dip to 437 kV at r 80.5 (report 441), first peak 0.1 s late, RES loss at r 79 1,066 MW above the list.
 - **Conclusion:** a lower import before the cascade improves the swing, as expected in sec 177. Of the extra error against Y5, most lies in r 76.5-77.9 (offset) and 80.7-81.1.
 - **Ordered:** v105geC, all relays emergent, as best-run candidate. The base for Part II stays v112 on v102 (the runs are under way; v105's voltage before r 67 is the weaker one).
+
+### 209. Small-PV voltage law in PSCAD: timing right, loss too small (2026-12-30, agent: claude-paper; run by claude-main)
+- **v102pvc** (screening; stage C from v102ge2b, the ramp replaced by the 16 steps of the law, 2,481 MW; offset 0.5, width 6 kV). Zero crossings 80.31 / 80.98 / 81.39 (v102ge2Cc 80.17 / 80.82 / 81.19; report 80.24 / 80.76 / 81.18). First crossing inside the prediction of sec 204 (80.1-80.6). Exchange rms r 76.5-82: **2,157 MW** (v102ge2Cc 913): the whole swing is 0.15-0.2 s late; Carmona's final fall about 1 s late.
+- Cuenca (530 MW) trips at r 82.91 instead of 79.02.
+- **Consistency** (law on the run's own voltages, lbv_make.py + pv_law_steps.py): same step times within 0.1 s, but 2,155 MW instead of 2,481: with less loss the voltage rises less.
+- **Next values [fit]:** offset 0.5, width 3 kV: 2,711 MW on these voltages (1,150 MW by r 77.9). **Ordered v102pvB** with those steps. Prediction: first crossing r 80.20-80.30, Cuenca at r 79.0-79.5, rms below 1,300 MW.
+- **Start-up check v102st1** (timers only): identical to v102a (0.00 kV, 0.00 MW to t 3 s). The timers do not cause the offset of sec 206. v102st2 (band only) is running. order_diff.py on the two builds: only the UN step drivers moved, no assignment changed sides with an input (subroutine calls not covered).
