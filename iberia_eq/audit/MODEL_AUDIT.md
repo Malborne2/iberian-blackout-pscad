@@ -96,7 +96,7 @@ Same scripts, builds v102k / v102ge2 / v102ge2C, records v102kb1 / v102ge2b / v1
 
 New in v102:
 - **N unit reactive power.** 663 Mvar delivered at 656 MW (933 MVA on 844, 1.11 pu) while G4 absorbs 445 Mvar; N bus +7.6 kV against Fig 2-4 (v68 -0.5). In v68 the unit gave -140 Mvar. Probable cause: its power was cut by 623 MW, its field was not (Efd 3.05 -> 2.90). v97 758 Mvar.
-- **Load P exponent 1.5, 2.0 in six areas** (v68 0.8, report 1.2 for residential load in summer). It is the main reason for the import: AC import at r 53 1,321 MW (v97 with 0.8: 645).
+- **Load P exponent 1.5, 2.0 in six areas** (v68 0.8; report's load model 2: 0.79 on average, 1.2 for its residential part, [FR] Table 4-23). It is the main reason for the import: AC import at r 53 1,321 MW (v97 with 0.8: 645).
 - **AC import before the cascade 2,234 MW, report 1,108 MW.**
 - Droop XCc 0.10 on 16 units, knee 1.21: fitted.
 - Settings do not change between the stages, relays are dormant before r 76 (RUNLOG sec 190). Iberian units stay together until r 83 (within 45 degrees of the NW unit); the pole slip is between Iberia and the Continent.
