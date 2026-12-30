@@ -2,7 +2,7 @@
 import glob, os, re
 Q = "C:/PSCAD_work/claude-main/repo/iberia_eq/pscad"; R = "C:/PSCAD_work/claude-main/v2_runs"
 rows = []
-for stem in ("jobs_s36tq", "jobs_s36tr", "jobs_s36tp", "jobs_s36tl", "jobs_s36tn", "jobs_s36n1", "jobs_s36n2", "jobs_s36n3", "jobs_s36n4", "jobs_s36n5", "jobs_s36n6", "jobs_s36n7", "jobs_s36n8", "jobs_s36n9", "jobs_s36n10", "jobs_s36n11", "jobs_s36n12", "jobs_s36n13", "jobs_s36n14", "jobs_s36n15", "jobs_s36n16", "jobs_s36n17", "jobs_s36n18", "jobs_s36n19", "jobs_s36n20", "jobs_s36n21"):
+for stem in ("jobs_s36tq", "jobs_s36tr", "jobs_s36tp", "jobs_s36tl", "jobs_s36tn", "jobs_s36n1", "jobs_s36n2", "jobs_s36n3", "jobs_s36n4", "jobs_s36n5", "jobs_s36n6", "jobs_s36n7", "jobs_s36n8", "jobs_s36n9", "jobs_s36n10", "jobs_s36n11", "jobs_s36n12", "jobs_s36n13", "jobs_s36n14", "jobs_s36n15", "jobs_s36n16", "jobs_s36n17", "jobs_s36n18", "jobs_s36n19", "jobs_s36n20", "jobs_s36n21", "jobs_s36n22", "jobs_s36n23"):
     src = [f for f in glob.glob(f"{Q}/queue.d/{stem}.txt*")] or [f"queue_{stem}.txt"]
     log = open(f"{Q}/{stem}.log", encoding="utf-8", errors="replace").read() if os.path.exists(f"{Q}/{stem}.log") else ""
     for l in open(src[0], encoding="utf-8"):

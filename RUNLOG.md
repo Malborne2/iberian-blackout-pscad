@@ -25579,3 +25579,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Removed: group 1 13 runs 5.21 GB; 2 45 runs 6.27 GB (channel count and last time equal to the OneDrive copy); 3b 15 runs 5.07 GB; 4b 10 runs 5.48 GB (.out only); 3a 8 runs 2.29 GB; 4a 29 runs 24.32 GB (.out only). Total 48.6 GB. Free disk 32 -> 55 GB (running jobs and the OneDrive copies use part).
 - Kept: every listed folder that held a snapshot keeps the .snp files and run.log (owner rule on snapshots). No listed run was skipped.
 - A106 failed once at launch (07:39, no solver output) and ran on its automatic retry (07:44).
+
+### 349. v102geC, v101geC, v102r31, v102r29L (2026-12-30, agent: claude-main; paper order)
+- v102r29c gave first turn r 80.21 and second 80.87 at r 81.09 (paper), so geC keeps ramp 2,930 / unlate 1.0 (v102) and v101geC uses ramp 2,730 / unlate 1.0 with the area settings of v101kgC. Granada and Badajoz on their own relays, no rforce.
+- night_cge.py now gates on the G record (Badajoz 4a at r 76.2-76.7, no other T_R relay before r 76.2 except Granada); a miss exits 1 and starts nothing. CGE102c / CGE101 (n22) replace CGE102b (n20 renamed .off).
+- Screening from v102kgb (n23, not in PRIORITY.lst): R31 ramp 3,130; R29L ramp 2,930, unlate 1.5.
+- Dry runs of the four specs pass (103 / 103 / 105 / 105 sets). Built cases to be checked after launch.

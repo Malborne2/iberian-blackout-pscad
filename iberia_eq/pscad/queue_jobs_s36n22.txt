@@ -1,0 +1,3 @@
+# paper 2026-12-30: emergent stage C of v102ge and v101ge, gate on the G-stage trips
+CGE102c | 1 | ok:jobs_s36n15:GE102b | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_cge.py {cpu} 102
+CGE101 | 1 | ok:jobs_s36n15:GE101b | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_cge.py {cpu} 101

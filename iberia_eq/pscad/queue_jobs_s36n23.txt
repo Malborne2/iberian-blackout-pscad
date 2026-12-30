@@ -1,0 +1,3 @@
+# paper 2026-12-30: screening stage C from v102kgb, one change each against v102r29
+R31 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_r31.txt --only v102r31 --dur-c 100
+R29L | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_r29L.txt --only v102r29L --dur-c 100
