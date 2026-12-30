@@ -5,7 +5,8 @@ import numpy as np
 import night_common as n
 from legacy_out import load
 cpu, ver = sys.argv[1], sys.argv[2]; base = f"v{ver}ge2"
-t, c = load(f"{n.W}/{base}/v2.gf81_x86", "v2"); r = np.asarray(t) - 12.0
+p = f"{n.W}/v2_runs/{base}b"   # a finished run's records are moved here
+t, c = load(p if glob.glob(p + "/v2_*.out") else f"{n.W}/{base}/v2.gf81_x86", "v2"); r = np.asarray(t) - 12.0
 trip = {k: float(r[np.argmax(np.asarray(v) > 0.5)]) for k, v in c.items() if k.startswith("T_R") and np.max(v) > 0.5}
 print("plant relay trips, r [s]:", {k: round(v, 3) for k, v in sorted(trip.items(), key=lambda x: x[1])}, "record to r", round(float(r[-1]), 2), flush=True)
 bad = []
