@@ -1,0 +1,3 @@
+# paper 2026-12-30: G stage, both named relays emergent, from the K snapshots (new best run)
+GE102 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 102 {cpu}
+GE101 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 101 {cpu}

@@ -25546,3 +25546,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 342. Y6 queued; Y7, Y8 skipped (2026-12-30, agent: claude-main; paper order; all values [fit])
 - Y6: v97kg with patch_linex L_CEW 0.9166666667 (24 -> 22 ohm), build only (v97l22); v97kgb.snp line-patched with patch_snapline (snpin/p28), check_snapline CHECK OK (L_CEW only, 46 rows), report v97kgb_path22.report.json. Moroccan H 4 s is the native value of v97kg, so Y5's H patch (T5) is left out. Spec stagec_night_y6.txt, dry run PASS. jobs_s36n13, after the dip runs, before V5c.
 - Y7, Y8 skipped as the order allows: they change XmD1, XmD2, XmQ1, XmQ2. snap_transplant moves frozen constants but keeps running states, and rebuilds history only for lines and transformers, not machine flux states. So no tool makes the stored machine states fit the new reactances.
+
+### 343. New best run: v102ge, v101ge (emergent named plants) (2026-12-30, agent: claude-main; paper order)
+- Withdrawn before start (queue files renamed .off): V5c, V5c2, V4c (jobs_s36n11), V8, V6, V7 with DT8b/SN8 (n12), Y6 (n13). V9, Y7, Y8 were never queued. Running jobs left alone.
+- G stage from v10xkb1 (jobs_s36n14, night_ge.py; sets of G100 with the two named plants replaced). Built values read back: v102ge 394.44 Vt1 1.0342 Tt1 0.50, 646.67 Vt1 1.0866 Tt1 7.5; v101ge 394.44 Vt1 1.0348 Tt1 0.10, 646.67 Vt1 1.0826 Tt1 5.0; all four Trel 0.15, Tforce 1e9 (no reserve clock), Vt2 = Vt3 = 1.5. ref_check PASS, simulating.
+- PRIORITY.lst now holds jobs_s36n14 only (old list: recover/PRIORITY.lst.bak).
+- case_diff K -> G: 44 differences, all RES_Plant. G -> C (v10xkgC): 125, 91 RES_Plant; the rest are the forced events after r 76 (recover/diff_*.txt). Dormancy check follows when the G records are complete.
