@@ -25945,3 +25945,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v105_run.py: stage C from v105ge2b at r 76, p2_spec.py on stagec_night_v105ge2C.txt. Case diff v105p2REF vs v105ge2C: 57 components = netload ramp and unlisted losses to 0, unskip dropped (16 step times), 330 MW timed trip off, Kiq G1-G7 to 0. Dry run PASS (first try refused by ref_check: Kiq undeclared for v105).
 - best_chain.json: v105p2 (v105 + SyncUnit.Kiq) and measure chains v105p2P6a/P6b/C1/C2/P5c against v105p2REFctl; state checks PASS. jobs_s36n82: REF (to r 100), P6a, P6b, P5c, C1, C2 (to r 130).
 - Not done: own chains and G stages on v105. P2s and P7 cannot start at r 76.
+
+### 415. v112p2REF0 beside v105p2REF (paper) (agent: claude-main)
+
+- v112p2REF0: v112 REF line with PV2K 0, from v112ge2b at r 76, to r 100. Case diff vs v112p2REF: PV2K only. jobs_s36n83, first.
+- v105p2P6a, P6b, P5c were refused (no prediction file); predictions written from the plan (all collapsed) and requeued with C2 behind REF0.
+- v105p2REF: licence refused the solver seat (retries). No PSCAD window without a live driver.

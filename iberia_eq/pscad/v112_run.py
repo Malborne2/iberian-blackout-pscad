@@ -179,6 +179,7 @@ def run_c(code, cpu):
     base, name, extra, dur = GBASE, f"v112p2{code}", {}, 142
     ramp0 = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";") if not x.startswith("patch_unscale.py"))
     if code == "REF": dur = 112
+    elif code == "REF0": dur, extra = 112, dict(const=re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"]))   # paper: small-PV band 0 MW, v112 snapshot as Part II base
     elif forced:
         base, name = f"v112{code}ge", f"v112{code}C"
         kg = dict(x.split("=", 1) for x in open(os.path.join(HERE, "stagec_night_v112kgC.txt"), encoding="utf-8").read().split("|", 1)[1].split())
