@@ -25696,3 +25696,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - mitigation/part2v2/v105_ref.py: v105kgC line (night_c.py dry) + the emergent settings of v105ge (4a 1.0680 pu 11 s, Granada 1.0254 pu 0.5 s) + p2_spec.py; stage C from v105ge at r 76. Test: the same edit on v102kgC gives the ge2C line except the ramp MW.
 - queue_jobs_s36n40.txt (P2REF105), after GE105 and G105r (its level shift needs the v105kg record). Stems n40 and n33 first in PRIORITY.lst (backup recover/PRIORITY.lst.0133). Full check of the built case is still to do at launch.
 - v102p2REF (paper read it live): loses step without timed loss; keep running to collapse or r 100.
+
+### 374. v102p2REF collapsed; stopped (2026-12-30, agent: claude-main)
+- r 89.5: median machine frequency 40.6 Hz, Carmona 235 kV (first zero crossing about r 82.3, paper reading). Solver stopped 13:55 (PID 41312, own run); outputs in v2_runs/v102p2REFc (job exit 1 by that stop).
+- GF102 ended 13:53 exit 0. No ready job waits: the 12 queued jobs depend on running stages.
