@@ -25492,3 +25492,9 @@ Signed: claude-paper.
 ### 205. Predictions for the ten short Part II runs on v112 (2026-12-30, agent: claude-paper; before any run of them)
 - Basis: first campaign in PSCAD on v68; no offline run on this base. Prevented: P2r, P5 1.125 pu, P2s 1,500 Mvar after 1 s (small margin). Collapsed: P5c 5 s, P6a, P6b, C1, C2, P2s after 3 s, P8 (close to v102p2REF).
 - Part I candidate queued beside the reference: v112geC, band active, no ramp, listed timed losses as v102ge2C. Prediction: first zero crossing r 80.1-81.0.
+
+### 206. v112 starts 1-2 kV higher than v102, although its new parts are blocked (2026-12-30, agent: claude-paper; check run by claude-main)
+- State check v112a against v102a failed: SCE +2.04 kV, 20 of 28 buses above 0.5 kV, exchange -51 MW.
+- a_scatter.py / a_cmp.py: equal to 0.03 kV up to t 1.8 s, then a jump at the release of the machines (about t 2.3 s): SCE +1.14, GRA +1.23, MAD +0.78 kV at t 3 s; at t 11.5 s SCE +1.84, Carmona +1.23 kV, exchange -59 MW. v102a = v105a and v112a = v112da = v112gfma (to t 9.2 s): not random between equal builds. PVF = 1 and PV2s = 0 throughout. v101a (other H and XCc) also differs from v102a by about 1 kV after the release.
+- **Inference, not proven:** the added parts change the order of calculation; the units store voltage set points at the release with the converter ripple of that moment, so each new build gets its own offset of about 1-2 kV.
+- **Ordered:** v102st1 (timers only) and v102st2 (band only), t 0-4 s. The chain goes on: the offset is below the 4 kV limit. Consequence for Part II if confirmed: a measure with its own cold start is comparable with the base only to about 1-2 kV.
