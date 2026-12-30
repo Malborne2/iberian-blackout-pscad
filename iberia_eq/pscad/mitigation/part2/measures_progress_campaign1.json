@@ -1,0 +1,823 @@
+{
+ "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. status: works | unclear | fails | running (first test) | todo. done / need = PSCAD tests that count (slow reactive control frozen, or collapsed before r 85) / planned now; fine search for exact limits is left to the end (owner 2026-12-25). Times are seconds after 12:32:00. invalid = tests that do not count (a fault in the test) and are repeated.",
+ "updated": "29 Dec 2026, morning",
+ "now": "Event replay, not the measures: the new v97 version gives the report's steep final voltage fall (450 to 430 kV in 0.37 s, report 0.35 s). Running now: five v97 runs where the plants trip on their own relays (H1 to H5).",
+ "next": "If v97 is adopted, the key measures are repeated on it.",
+ "measures": [
+  {
+   "code": "P5",
+   "name": "Higher trip thresholds, all plants",
+   "status": "works",
+   "done": 10,
+   "need": 10,
+   "running": 0,
+   "note": "Needs 1.083-1.085 p.u.; 1.125 if Badajoz 4a trips anyway (holds to 130 s)"
+  },
+  {
+   "code": "P5a",
+   "name": "Higher threshold, Badajoz 4a only",
+   "status": "works",
+   "done": 1,
+   "need": 1,
+   "running": 0,
+   "note": "Works at 1.12 p.u., but not with the slow control active"
+  },
+  {
+   "code": "P2d",
+   "name": "Reactors switched in after 1–2 s",
+   "status": "works",
+   "done": 19,
+   "need": 19,
+   "running": 0,
+   "note": "After 1 s: 2,500 Mvar holds to 130 s, only just; 2,125 not settled; 1,750 fails. After 0.05 s: 1,250 holds to 130 s, 1,000 fails. After 2 s 4,000 only just holds; after 3 s it fails",
+   "invalid": 1
+  },
+  {
+   "code": "P2",
+   "name": "Reactors that follow the voltage",
+   "status": "works",
+   "done": 9,
+   "need": 9,
+   "running": 0,
+   "note": "With Badajoz 4a forced, 2,500 Mvar holds to 130 s, only just, with 7 plants lost. With all relays free, 3,000 holds and 2,500 fails"
+  },
+  {
+   "code": "P4b",
+   "name": "STATCOM",
+   "status": "works",
+   "done": 11,
+   "need": 11,
+   "running": 0,
+   "note": "3,000 Mvar holds to 130 s, only just, with 7 plants lost; 2,500 not settled; 2,000 fails. The four planned e-STATCOMs (600 Mvar, active from the start) hold to 130 s; with nothing forced no plant trips"
+  },
+  {
+   "code": "GFM",
+   "name": "Grid-forming renewable plants",
+   "status": "works",
+   "done": 15,
+   "need": 15,
+   "running": 0,
+   "note": "All plants: holds to 130 s. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 7 % (Badajoz only) holds to 130 s, only just, with 6 plants lost. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s, with all plants or 15 %. First test was invalid",
+   "invalid": 1
+  },
+  {
+   "code": "P2s",
+   "name": "Reactors in the south only",
+   "status": "works",
+   "done": 6,
+   "need": 6,
+   "running": 0,
+   "note": "1,250 Mvar after 1 s holds to 130 s with 5 more plants lost; 1,000 keeps Iberia in step to 130 s but is not settled. First test: control oscillation",
+   "invalid": 1
+  },
+  {
+   "code": "P1",
+   "name": "Renewable plants control voltage",
+   "status": "works",
+   "done": 14,
+   "need": 14,
+   "running": 0,
+   "note": "All plants: holds to 130 s, nearly the same as grid-forming. 15 % (Badajoz and western Andalusia) is enough, checked to 130 s. 34 % outside the south fails. With nothing forced, no plant trips at all up to 130 s. First test was invalid. With the grid code settings on 24 % of the plants: holds to 130 s in both versions",
+   "invalid": 1
+  },
+  {
+   "code": "P5c",
+   "name": "Longer trip delay",
+   "status": "fails",
+   "done": 3,
+   "need": 3,
+   "running": 0,
+   "note": "5 s only delays the collapse by 8 s"
+  },
+  {
+   "code": "P6a",
+   "name": "HVDC links absorb reactive power",
+   "status": "fails",
+   "done": 1,
+   "need": 1,
+   "running": 0,
+   "note": "1,200 Mvar does not stop it. First tests: the control never started",
+   "invalid": 4
+  },
+  {
+   "code": "P6b",
+   "name": "HVDC links reverse power",
+   "status": "fails",
+   "done": 1,
+   "need": 1,
+   "running": 0,
+   "note": "1 GW import only delays separation by 0.7 s. First tests: control oscillation",
+   "invalid": 3
+  },
+  {
+   "code": "C1",
+   "name": "No load shedding (control case)",
+   "status": "fails",
+   "done": 1,
+   "need": 1,
+   "running": 0,
+   "note": "Without load shedding: separates at the same time, frequency then falls faster"
+  },
+  {
+   "code": "P3",
+   "name": "Synchronous units absorb more",
+   "status": "fails",
+   "done": 2,
+   "need": 2,
+   "running": 0,
+   "note": "Full requirement of the rules: all plants still trip and Iberia separates. Units that hold their voltage more tightly (P3F): Granada starts 10 kV lower, but the plants still trip; separation 2.9 s later (84.8 s)"
+  },
+  {
+   "code": "P10",
+   "name": "Lower starting voltage",
+   "status": "works",
+   "done": 4,
+   "need": 4,
+   "running": 0,
+   "note": "About 10 kV lower (600 Mvar): fails, loses step at 94 s. About 17 kV lower (1,200 Mvar): holds to 130 s. 35 kV lower (2,000 Mvar): holds to 100 s"
+  },
+  {
+   "code": "P7",
+   "name": "More inertia",
+   "status": "fails",
+   "done": 1,
+   "need": 1,
+   "running": 0,
+   "note": "20 % more: same trips, separation 0.2 s later (82.1 s). Agrees with the Final Report"
+  },
+  {
+   "code": "P4",
+   "name": "Synchronous condensers",
+   "status": "works",
+   "done": 4,
+   "need": 4,
+   "running": 0,
+   "note": "Six units at the official sites (Peninsula). 2,000 MVA: holds to 130 s, only the two forced trips, 5.2 kV margin. Half size, 1,000 MVA: holds to 130 s with 5 plants lost, 1.5 kV margin",
+   "invalid": 2
+  },
+  {
+   "code": "P8",
+   "name": "Small PV rides through",
+   "status": "fails",
+   "done": 1,
+   "need": 1,
+   "running": 0,
+   "note": "No effect: same trips and separation at 81.9 s, as without it"
+  },
+  {
+   "code": "C2",
+   "name": "Load shedding exactly as planned",
+   "status": "fails",
+   "done": 1,
+   "need": 1,
+   "running": 0,
+   "note": "Separates at the same time (81.9 s); frequency 0.3 Hz higher at 83 s, then it still collapses. Agrees with the Final Report, p. 301"
+  },
+  {
+   "code": "P2r",
+   "name": "One 150 Mvar reactor in Granada",
+   "status": "works",
+   "done": 4,
+   "need": 4,
+   "running": 0,
+   "note": "Connected 1.7 s before Granada would trip: Granada stays connected and no plant trips to 130 s; 2.4 kV margin. Agrees with the Final Report, p. 310. Connected 3 s after the Granada trip: no further trips to 130 s, but not settled"
+  }
+ ],
+ "_doc_fine": "Fine-tuning runs (paper repository docs/PART2_FINE_TUNING.md). tags = run records in stage order (fnmatch); state comes from the live runs; result (holds | fails | open) is written by hand after the check against the raw records.",
+ "fine": [
+  {
+   "title": "Do the plants also stop the first trips?",
+   "note": "Granada and Badajoz 4a trip only if their own protection acts.",
+   "rows": [
+    {
+     "code": "GFM",
+     "what": "All plants, nothing forced",
+     "tags": [
+      "v78gkgUb",
+      "v78gkgUDc"
+     ],
+     "result": "holds",
+     "note": "No plant trips up to 100 s, not even Granada or Badajoz 4a"
+    },
+    {
+     "code": "P1",
+     "what": "All plants, nothing forced",
+     "tags": [
+      "v78pkgUb",
+      "v78pkgUDc"
+     ],
+     "result": "holds",
+     "note": "No plant trips up to 100 s, not even Granada or Badajoz 4a"
+    },
+    {
+     "code": "GFM",
+     "what": "All plants, nothing forced, to 130 s",
+     "tags": [
+      "v78gkgUDLc*"
+     ],
+     "result": "holds",
+     "note": "No plant trips at all, not even Granada or Badajoz 4a"
+    },
+    {
+     "code": "P1",
+     "what": "All plants, nothing forced, to 130 s",
+     "tags": [
+      "v78pkgUDLc*"
+     ],
+     "result": "holds",
+     "note": "No plant trips at all, not even Granada or Badajoz 4a"
+    },
+    {
+     "code": "GFM",
+     "what": "15 %, nothing forced",
+     "tags": [
+      "v78gkS15Ub",
+      "v78gkS15UDc"
+     ],
+     "result": "holds",
+     "note": "No plant trips to 100 s, not even Granada or Badajoz 4a; 1.0 kV margin"
+    }
+   ]
+  },
+  {
+   "title": "How many plants need the control?",
+   "note": "Share of the renewable plants producing at the time (Spain and Portugal). 100 % works for both types. Starts after the runs with nothing forced.",
+   "rows": [
+    {
+     "code": "GFM",
+     "what": "52 %: all six southern zones",
+     "tags": [
+      "v78gkS52b1",
+      "v78gkS52g*b",
+      "v78gkS52g*c"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 3.5 kV margin"
+    },
+    {
+     "code": "P1",
+     "what": "52 %: all six southern zones",
+     "tags": [
+      "v78pkS52b1",
+      "v78pkS52g*b",
+      "v78pkS52g*c"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 3.7 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "24 %: SCE and Badajoz zones",
+     "tags": [
+      "v78gkS24b1",
+      "v78gkS24g*b",
+      "v78gkS24g*c"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 2.4 kV margin"
+    },
+    {
+     "code": "P1",
+     "what": "24 %: SCE and Badajoz zones",
+     "tags": [
+      "v78pkS24b1",
+      "v78pkS24g*b",
+      "v78pkS24g*c"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 2.7 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "15 %: Badajoz and western Andalusia zones",
+     "note": "To 100 s: only the two forced trips; 1.8 kV margin",
+     "tags": [
+      "v78gkS15b1",
+      "v78gkS15g*b",
+      "v78gkS15g*c"
+     ],
+     "result": "holds"
+    },
+    {
+     "code": "P1",
+     "what": "15 %: Badajoz and western Andalusia zones",
+     "note": "To 100 s: only the two forced trips, 2.0 kV margin",
+     "tags": [
+      "v78pkS15b1",
+      "v78pkS15g*b",
+      "v78pkS15g*c"
+     ],
+     "result": "holds"
+    },
+    {
+     "code": "GFM",
+     "what": "34 %, outside the south only",
+     "note": "8 more plants trip; separates at 96 s. The place matters more than the share",
+     "tags": [
+      "v78gkN34b1",
+      "v78gkN34g*b",
+      "v78gkN34g*c"
+     ],
+     "result": "fails"
+    },
+    {
+     "code": "GFM",
+     "what": "24 %, to 130 s",
+     "tags": [
+      "v78gkS24g2DLc*"
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 2.2 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "15 %, to 130 s, if it holds to 100 s",
+     "tags": [
+      "v78gkS15g2DLc*"
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 1.8 kV margin"
+    },
+    {
+     "code": "P1",
+     "what": "24 %, to 130 s",
+     "tags": [
+      "v78pkS24g2DLc*"
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 2.5 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "7 %: Badajoz zone only",
+     "tags": [
+      "v78gkS07b1",
+      "v78gkS07g*b",
+      "v78gkS07g*c"
+     ],
+     "note": "Still in step at 100 s with 6 more plants lost, but not settled: one plant is 4.3 kV short",
+     "result": "open"
+    },
+    {
+     "code": "GFM",
+     "what": "8 %: western Andalusia only",
+     "tags": [
+      "v78gkS08b1",
+      "v78gkS08g2b",
+      "v78gkS08g2Dc"
+     ],
+     "note": "To 100 s: no collapse, but 7 plant trips and the voltage still rises towards the lowest trip level; not settled",
+     "result": "open"
+    },
+    {
+     "code": "P1",
+     "what": "34 %, outside the south only",
+     "tags": [
+      "v78pkN34b1",
+      "v78pkN34g*b",
+      "v78pkN34g*c"
+     ],
+     "result": "fails",
+     "note": "All plants trip; separates at 88.6 s, 6.8 s later than without a measure"
+    }
+   ]
+  },
+  {
+   "title": "How many Mvar, and how fast?",
+   "rows": [
+    {
+     "code": "P2d",
+     "what": "All zones, 1,750 Mvar after 1 s, to 130 s",
+     "tags": [
+      "c130P2Bd1K_1750c*"
+     ],
+     "note": "Slow voltage rise trips a zone at 120.9 s; separates at 124 s",
+     "result": "fails"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 2,500 Mvar after 1 s, to 130 s",
+     "tags": [
+      "c130P2Bd1K_2500c*"
+     ],
+     "note": "Only just: 0.02 Hz and 0.3 kV above the limits",
+     "result": "holds"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 2,125 Mvar after 1 s, to 130 s",
+     "tags": [
+      "v68limP2Bd1KL_2125c",
+      "c130P2Bd1K_2125c*"
+     ],
+     "result": "open",
+     "note": "In step at 130 s, last trip at 85 s, but frequency and voltage still drift: 1.2 kV short of the rule"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 2,875 Mvar after 1 s",
+     "result": "open",
+     "note": "Not settled at 100 s; 2,500 Mvar holds to 130 s, so not continued"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 3,250 Mvar after 1 s",
+     "result": "holds",
+     "note": "To 100 s"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 2,000 Mvar after 0.05 s",
+     "result": "holds",
+     "note": "To 100 s"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 1,000 Mvar after 0.05 s",
+     "tags": [
+      "v68limP2Bd005K_1000c"
+     ],
+     "result": "fails",
+     "note": "Holds for 23 s, then separates at 99.5 s after a late trip (Sevilla, 96.2 s)"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 4,000 Mvar after 3 s, to 130 s",
+     "tags": [
+      "v68limP2Bd3K*_4000c"
+     ],
+     "result": "fails",
+     "note": "Too late: all 11 trips follow, loses step at 81.8 s"
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 2,000 Mvar after 1 s",
+     "result": "holds",
+     "note": "To 100 s"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 1,500 Mvar after 0.05 s",
+     "tags": [
+      "v68limP2Bd005K_1500c"
+     ],
+     "result": "holds",
+     "note": "To 100 s"
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 1,000 Mvar after 1 s",
+     "tags": [
+      "v68limP2sBd1K_1000c"
+     ],
+     "result": "open",
+     "note": "7 plants lost after 4a; continues to 130 s"
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 1,000 Mvar after 1 s, to 130 s",
+     "tags": [
+      "c130P2sBd1K_1000c*"
+     ],
+     "result": "open",
+     "note": "No more trips and still in step at 130 s, but frequency and voltage still drift: 0.3 kV short of the rule"
+    },
+    {
+     "code": "P2",
+     "what": "Following the voltage, own relays, 2,500 Mvar, to 130 s",
+     "tags": [
+      "v68limP2AKL_2500c"
+     ],
+     "result": "fails",
+     "note": "Quiet for 16 s, then three late trips (94 to 97 s); loses step at 102 s"
+    },
+    {
+     "code": "P2",
+     "what": "Following the voltage, 4a forced, 3,000 Mvar, to 130 s",
+     "tags": [
+      "v68limP2BL_3000c"
+     ],
+     "result": "holds",
+     "note": "8 plants lost; the last trips at 95.4 s"
+    },
+    {
+     "code": "P4b",
+     "what": "STATCOM, 2,000 Mvar, to 130 s",
+     "tags": [
+      "v68limP4bBL_2000c"
+     ],
+     "result": "fails",
+     "note": "Quiet for 19 s, then late trips from 99 s; loses step at 104 s"
+    },
+    {
+     "code": "P4b",
+     "what": "STATCOM, 3,000 Mvar, to 130 s",
+     "tags": [
+      "v68limP4bBL_3000c"
+     ],
+     "result": "holds",
+     "note": "Only just: 0.2 kV margin; 7 plants lost, the last at 94.7 s"
+    },
+    {
+     "code": "P10",
+     "what": "Starting voltage about 10 kV lower (600 Mvar)",
+     "tags": [
+      "v76p10s600*b1",
+      "v76p10s600*gb",
+      "v76p10s600*c"
+     ],
+     "result": "fails",
+     "note": "Collapse comes later: 7 more trips after 4a, loses step at 94.4 s instead of 80.3 s"
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 1,500 Mvar after 1 s, to 130 s",
+     "tags": [
+      "v68limP2sBd1K_1500c"
+     ],
+     "result": "holds",
+     "note": "Last trip at 77.5 s, then steady; 1.1 kV margin"
+    },
+    {
+     "code": "P4b",
+     "what": "STATCOM, 2,500 Mvar, to 130 s",
+     "tags": [
+      "v68limP4bBL_2500c"
+     ],
+     "result": "open",
+     "note": "Still in step at 130 s, but 10 plants lost and the frequency keeps falling"
+    },
+    {
+     "code": "P10",
+     "what": "Starting voltage about 20 kV lower (1,200 Mvar)",
+     "tags": [
+      "v76p10s1200*b1",
+      "v76p10s1200*gb",
+      "v76p10s1200*c"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips, 6.2 kV margin"
+    },
+    {
+     "code": "P4",
+     "what": "Condensers at half size (1,000 MVA, same sites)",
+     "tags": [
+      "v76p4h*b1",
+      "v76p4h*gb",
+      "v76p4hkgDc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: 5 plant trips from Badajoz 4a on; 1.6 kV margin"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 1,250 Mvar after 0.05 s, to 130 s",
+     "tags": [
+      "v68limP2Bd005K*_1250c"
+     ],
+     "result": "holds",
+     "note": "To 130 s with 5 more plants lost; 2.4 kV margin"
+    },
+    {
+     "code": "P2",
+     "what": "Following the voltage, 4a forced, 2,500 Mvar, to 130 s",
+     "tags": [
+      "v68limP2BL_2500c"
+     ],
+     "result": "holds",
+     "note": "Only just: 6 more plants lost, the last at 95 s; about 0 kV margin at 130 s"
+    }
+   ]
+  },
+  {
+   "title": "Does the smallest working size hold to 130 s?",
+   "note": "The sizes are set when the limits above are known.",
+   "rows": [
+    {
+     "code": "GFM",
+     "what": "100 % of capacity",
+     "tags": [
+      "v78gkg2DL*"
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips"
+    },
+    {
+     "code": "P1",
+     "what": "100 % of capacity",
+     "tags": [
+      "v78pkg2DL*"
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips"
+    },
+    {
+     "code": "P2d",
+     "what": "All zones, 1,500 Mvar after 0.05 s, to 130 s",
+     "tags": [
+      "c130P2Bd005K_1500c*",
+      "v68limP2Bd005KL_1500c"
+     ],
+     "result": "holds",
+     "note": "No more trips after 100 s; steady; 0.6 kV margin"
+    },
+    {
+     "code": "P2s",
+     "what": "South only, 1,250 Mvar after 1 s, to 130 s",
+     "tags": [
+      "v68limP2sBd1K*_1250c"
+     ],
+     "result": "holds",
+     "note": "Last trip at 90 s, then steady; 1.3 kV margin"
+    },
+    {
+     "code": "P5",
+     "what": "1.083 p.u., own relays",
+     "tags": [
+      "c130P5ArKa_1p08312c*",
+      "v68limP5ArKaL_1p08312c"
+     ],
+     "result": "open",
+     "note": "No plant trips at all and steady to 130 s, but 0.2 kV short of the rule"
+    },
+    {
+     "code": "P4",
+     "what": "2,000 MVA, to 130 s",
+     "tags": [
+      "v76p4nkgDLc*"
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 5.2 kV margin"
+    },
+    {
+     "code": "P2r",
+     "what": "One 150 Mvar reactor at Granada, to 130 s",
+     "tags": [
+      "v68limP2r_1Lcr"
+     ],
+     "result": "holds",
+     "note": "No plant trips to 130 s, 2.4 kV margin"
+    },
+    {
+     "code": "P2r",
+     "what": "Same reactor, connected after the Granada trip",
+     "tags": [
+      "v68limP2rL*b",
+      "v68limP2rL*c"
+     ],
+     "result": "holds",
+     "note": "Granada is lost, but no other plant trips to 100 s; 1.0 kV margin"
+    },
+    {
+     "code": "P1",
+     "what": "15 %: Badajoz and western Andalusia zones, to 130 s",
+     "tags": [
+      "v78pkS15g2DLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips, 1.8 kV margin"
+    },
+    {
+     "code": "P10",
+     "what": "Starting voltage 17 kV lower (1,200 Mvar), to 130 s",
+     "tags": [
+      "v76p10s1200kgDLcr"
+     ],
+     "result": "holds",
+     "note": "Only the two forced trips; steady; 6.2 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "15 %, nothing forced, to 130 s",
+     "tags": [
+      "v78gkS15UDLcr"
+     ],
+     "result": "holds",
+     "note": "No plant trips at all; steady; 0.9 kV margin"
+    },
+    {
+     "code": "P2r",
+     "what": "Reactor connected after the Granada trip, to 130 s",
+     "tags": [
+      "v68limP2rL_1Lcr"
+     ],
+     "result": "open",
+     "note": "To 130 s: no further trips, but the voltage still rises slowly; extended, it passes the lowest trip level by 0.6 kV"
+    },
+    {
+     "code": "GFM",
+     "what": "7 %: Badajoz zone only, to 130 s",
+     "tags": [
+      "v78gkS07g2DLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s, only just: 0.5 kV margin, 6 plant trips from Badajoz 4a on"
+    },
+    {
+     "code": "P4",
+     "what": "1,000 MVA (half size), same sites, to 130 s",
+     "tags": [
+      "v76p4hkgDLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: 5 plant trips, none after 81 s; 1.5 kV margin"
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, first two trips forced, to 130 s",
+     "tags": [
+      "v76p4ekgDLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: 3 plant trips, none after 81 s; 2.9 kV margin"
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, nothing forced, to 130 s",
+     "tags": [
+      "v76p4ekUDLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: no plant trips at all; 5.5 kV margin"
+    },
+    {
+     "code": "P1",
+     "what": "Grid code settings (Spanish order: 2 % slope, 1 s), 24 % of plants, to 130 s",
+     "tags": [
+      "v78pcS24g2DLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips; 3.8 kV margin"
+    },
+    {
+     "code": "P1",
+     "what": "Grid code settings (P.O. 7.4 of June 2026: 3.3 % slope, 20 s), 24 % of plants, to 130 s",
+     "tags": [
+      "v78poS24g2DLcr"
+     ],
+     "result": "holds",
+     "note": "To 130 s: only the two forced trips; 3.6 kV margin"
+    },
+    {
+     "code": "GFM",
+     "what": "8 %: western Andalusia only, to 130 s",
+     "tags": [
+      "v78gkS08g2DLcr"
+     ],
+     "result": "open",
+     "note": "To 130 s: no collapse, 7 plant trips; one area plant stays 0.8 kV above its trip voltage and only ripple keeps it connected; not settled"
+    }
+   ]
+  },
+  {
+   "title": "Do the official settings and plans work?",
+   "note": "Grid code settings for voltage control, on the same 24 % of the plants, and the STATCOMs that Spain has planned.",
+   "rows": [
+    {
+     "code": "P1",
+     "what": "Spanish order: 2 % slope, 1 s response",
+     "tags": [
+      "v78pcS24b1",
+      "v78pcS24g2b",
+      "v78pcS24g2Dc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 3.7 kV margin"
+    },
+    {
+     "code": "P1",
+     "what": "P.O. 7.4 of June 2026: 3.3 % slope, 20 s response",
+     "tags": [
+      "v78poS24b1",
+      "v78poS24g2b",
+      "v78poS24g2Dc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: only the two forced trips; 3.6 kV margin"
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, first two trips forced",
+     "tags": [
+      "v76p4ekb1",
+      "v76p4ekgb",
+      "v76p4ekgDc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: 3 plant trips from Badajoz 4a on; 2.9 kV margin"
+    },
+    {
+     "code": "P4b",
+     "what": "Four planned e-STATCOMs, 600 Mvar, nothing forced",
+     "tags": [
+      "v76p4ekUb",
+      "v76p4ekUDc"
+     ],
+     "result": "holds",
+     "note": "To 100 s: no plant trips at all; 5.0 kV margin"
+    }
+   ]
+  }
+ ],
+ "_doc_total": "Main tracker: done = sum of 'done'; total = that + first tests still open (need - done) + fine rows without a result. A fine row that gets a result is added to 'done' and 'need' of its measure, so no run counts twice."
+}

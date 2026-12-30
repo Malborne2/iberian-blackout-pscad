@@ -1,0 +1,4 @@
+# v112 emergent G stage (values from v112kb1), then the reference cascade without a measure, then the gate on its collapse (paper 2026-12-30)
+GE112 | 1 | ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g ref {cpu}
+CREF | 1 | ok:GE112 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c REF {cpu}
+CHKREF | 0 | ok:CREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py chk

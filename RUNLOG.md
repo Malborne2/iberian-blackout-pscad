@@ -25729,3 +25729,12 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper order (user test of the v112 idea): stage C from v102ge2b as v102ge2C, but 16 single loss times r 77.56..78.90, 2,481 MW. queue_jobs_s36n48, job PV102, first in line (n41 off PRIORITY.lst until PV102 starts). Record v102pvc.
 - patch_netload.py gained --times (default unchanged). A separate patch script was refused by snap_gate (unknown); the gate is unchanged: the same 16 compares and gains, which it already takes as live. Test on copies of v102ge2: vs the 3130 MW patch only 16 compare X and 16 gains differ.
 - STA112 (n49): measure_gate state, v112a against v102a, default limits, at the end of A112.
+
+### 380. Night plan for v112: G and C stages; dashboard reset (2026-12-30, agent: claude-main)
+- v112_run.py: one set of values for all runs. G: Granada 1.0342 + shift, 4a 1.0772 + shift (last 0.5 s of v112kb1 against v102kb1), refused if Granada is not dormant. C: plant levels shifted from v112geb (shift_levels), G relay settings, small-PV v0 per bus = highest 1 s held voltage before r 76 in v112geb + 0.5 kV; p2_spec (no ramp, no timed loss, Kiq G1-G7 0). chk: reference collapsed = median machine frequency below 47.5 Hz.
+- make_stagec.py: spec keys const= (master:const by name) and vtmin= (P5).
+- Dry test on v102 records (--stand-in): G shifts 0; C specs for REF, P8, P2s1 give 0 snap_gate refusals.
+- Queued: n50 GE112, CREF (to t 112), CHKREF, priority; n51 G and C of the eight long chains (C to t 142, after CHKREF). best_chain measure controls b2 = v112ge, c = v112p2REF.
+- Not queued: P2r, P5 (G) and P5c, P6a, P6b, C1, C2, P2s1, P2s3, P8 (C): no prediction files yet (asked the paper session).
+- Dashboard: progress panel reset for Part II (18 measures; campaign 1 kept in measures_progress_campaign1.json), labels for v111, v112 and v102pv, finished runs cleared (58).
+- PV102: built case differs from v102ge2C only in 16 compare X and 16 gains.

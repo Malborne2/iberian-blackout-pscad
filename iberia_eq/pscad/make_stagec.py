@@ -95,6 +95,9 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
     if "uset" in P:                                             # paper 2026-12-27: SyncUnit values matched by any parameter, K=V:K2=V2:..;.. (two units share P0 760: match V0)
         for e_ in P["uset"].split(";"):
             m_, *kv_ = e_.split(":"); sets.append(f"SyncUnit|{m_}|" + ",".join(kv_))
+    if "const" in P:                                            # paper 2026-12-30 (v112): master:const values by name, NAME:value;.. (small-PV v0 and gain)
+        for e_ in P["const"].split(";"):
+            nm_, v_ = e_.split(":"); sets.append(f"master:const|Name={nm_}|Value={v_}")
     if "res" in P:                                              # S36 sec 50: per-plant RES_Plant values, Sbase:K=V/K=V;Sbase:... (measure switches of v78g / v78p)
         for e_ in P["res"].split(";"):
             sb_, kv_ = e_.split(":", 1); sets.append(f"RES_Plant|Sbase={sb_}|" + kv_.replace("/", ","))
@@ -203,6 +206,7 @@ for k, ln in enumerate(l for l in open(a.spec, encoding="utf-8") if l.strip() an
                         bad.remove(h); print(f"{name}: {d_}|{m_}.{kk_} {o_.pop()} -> {v} left to the patched-snapshot gate (report {P['rep']})")
     if bad: sys.exit(f"{name}: snap_gate refuses (cannot act after the snapshot restore, sec 113):\n  " + "\n  ".join(bad))
     extra = [x for k_, o_ in (("snp", "--snp"), ("rep", "--patched-report"), ("screen", "--screening"), ("casebase", "--case-base")) if k_ in P for x in (o_, P[k_])] + [x for r_ in P.get("caseallow", "").split(";") if r_ for x in ("--case-allow", r_)]   # paper 2026-12-28: screening runs
+    if "vtmin" in P: sets = [re.sub(r"(Vt[123])=([\d.]+)", lambda m: f"{m[1]}={max(float(m[2]), float(P['vtmin'])):.5f}", x) if x.startswith("RES_Plant|") else x for x in sets]   # paper 2026-12-30 (P5)
     cmd = [sys.executable, os.path.join(HERE, "stage_variant.py"), *extra, "--base", a.base, "--from", a.frm, "--name", name, "--cpu", cpus[k % len(cpus)]] + (["--through"] if a.through else []) + (["--dur-c", a.dur_c] if a.dur_c else []) + (["--snapbase", a.snapbase] if a.snapbase else [])
     for s in sets: cmd += ["--set", s]
     for s in live: cmd += ["--live", s]

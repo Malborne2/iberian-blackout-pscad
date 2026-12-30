@@ -1,0 +1,127 @@
+r"""G and C stages of the v112 Part II runs (paper 2026-12-30). One set of values for every run, never refitted per measure:
+  G values: Granada Vt1 = 1.0342 + shift (0.5 s), Badajoz 4a Vt1 = 1.0772 + shift (11.0 s), shift = last 0.5 s of the lagged relay voltage
+            of v112kb1 against v102kb1 (relay_shift.py, paper RUNLOG sec 194). Refused if Granada's lagged voltage in v112kb1 reaches Vt1.
+  C values: the plant levels shifted from the v112 G record v112geb (shift_levels.py, as night_c.py), with the G relay settings, and the
+            small-PV v0 of each load bus = highest voltage held for 1 s in v112geb before r 76, plus 0.5 kV.
+usage: python v112_run.py g <ref|gfm|p4|p7|p1|p4e|p10|gfm34|p3f|p2r|p5> <cpu> [--dry]
+       python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s3|P8> <cpu> [--dry]
+       python v112_run.py chk            (exit 0 only if the v112p2REF record has collapsed: median machine frequency below 47.5 Hz)
+--stand-in <K record> <K build> <G record> <G build base>: dry test on another chain's records."""
+import json, os, re, subprocess, sys
+import numpy as np
+from scipy.signal import lfilter
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "mitigation", "part2v2"))
+import night_common as n
+from legacy_out import load
+import p2_spec
+W = n.W; LONG = ("gfm", "p4", "p7", "p1", "p4e", "p10", "gfm34", "p3f")
+BUS = "ARA BAD CAC CAT CYL GRA MAD N NW SCE SE VAL WAN".split(); WIDTH = 6.0
+DRY = "--dry" in sys.argv
+KREC, KB, GREC, GBASE = ("v112kb1", "v112k", "v112geb", "v112ge")
+if "--stand-in" in sys.argv:
+    i = sys.argv.index("--stand-in"); KREC, KB, GREC, GBASE = sys.argv[i + 1:i + 5]
+GV = os.path.join(HERE, "v112_gvalues.json"); CREF = os.path.join(HERE, "stagec_night_v112geC.txt")
+
+def lagged(rec, build):
+    bf = f"{W}/{build}/v2.gf81_x86"; fs = re.sub(r"&\s*\n\s*&", "", open(bf + "/Main.f", encoding="latin-1").read())
+    cl = [[q.strip() for q in a.split(",")] for a in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n", fs, flags=re.S)]
+    order = list(dict.fromkeys(re.findall(r'Path="Main.0..(RES_Plant.\d+.):', open(bf + "/v2.map", encoding="latin-1").read())))
+    t, c = load(f"{W}/v2_runs/{rec}", "v2"); r = np.asarray(t) - 12; al = .001 / .151; d = {}
+    for o, a in zip(order, cl):
+        v = np.asarray(c[o + ":VDF"], float)[:len(r)]; d[a[2]] = lfilter([al], [1, al - 1], v, zi=[v[0] * (1 - al)])[0]
+    return r, d
+
+def gvalues():
+    if os.path.exists(GV) and "--stand-in" not in sys.argv: return json.load(open(GV))
+    r, A = lagged("v102kb1", "v102k"); q, B = lagged(KREC, KB); out = {}
+    for key, k, base in (("gra", "T_R1_Granada", 1.0342), ("bad", "T_R2_Badajoz4a", 1.0772)):
+        s = float(B[k][q > q[-1] - .5].mean() - A[k][r > r[-1] - .5].mean()); out[key] = round(base + s, 5); out[key + "_shift"] = round(s, 5)
+    out["gra_max"] = round(float(B["T_R1_Granada"][q > q[0] + 1].max()), 5)
+    print("G values:", out, "from", KREC, flush=True)
+    if out["gra_max"] >= out["gra"]: sys.exit(f"STOP: Granada is not dormant in {KREC}: lagged maximum {out['gra_max']} >= Vt1 {out['gra']}")
+    if "--stand-in" not in sys.argv and not DRY: json.dump(out, open(GV, "w"))
+    return out
+
+def g_sets(code):
+    V = gvalues(); gra, bad = V["gra"], V["bad"]
+    if code == "p5": gra, bad = max(gra, 1.125), max(bad, 1.125)
+    line = next(l for f in sorted(os.listdir(HERE)) if re.match(r"queue_jobs_s36v100.*\.txt$", f) for l in open(f"{HERE}/{f}", encoding="utf-8") if l.startswith("G100 "))
+    sets = re.findall(r'--set "([^"]*)"', line)
+    new = {"394.44": f"Vt1={gra:.5f},Tt1=0.5,Trel=0.15,Tforce=1e9", "646.67": f"Vt1={bad:.5f},Tt1=11.0,Trel=0.15,Tforce=1e9"}
+    for sb, v in new.items():
+        assert sum(s.startswith(f"RES_Plant|Sbase={sb}|") for s in sets) == 1
+        sets = [f"RES_Plant|Sbase={sb}|{v}" if s.startswith(f"RES_Plant|Sbase={sb}|") else s for s in sets]
+    assert not any("P0=1045|" in x and "Wuf" in x for x in sets)
+    sets.append("SyncUnit|P0=1045|Wuf=299.080")   # as night_ge.py
+    if code == "p5": sets = [re.sub(r"(Vt[123])=([\d.]+)", lambda m: f"{m[1]}={max(float(m[2]), 1.125):.5f}", s) for s in sets]
+    if code == "p2r": sets.append("PATCH|patch_auto_shunt.py|--mvar=150 --only=GRA --pre= --v1=0.90 --v2=0.91 --ramp=67.5:68.5")   # as the v68 P2r: from r 55.5
+    return sets
+
+def run_g(code, cpu):
+    m = "" if code in ("ref", "p2r", "p5") else code
+    base, name = f"v112{m}k", "v112ge" if code == "ref" else f"v112{code}ge"
+    a = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", base, "--from", "b2", "--name", name, "--cpu", cpu]
+    if code == "p2r": a += ["--allow-extra", "varrlc0.AR,varrlc0.AV1,varrlc0.AV2,varrlc0.AT0,varrlc0.AT1,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,varrlc0.CV,varrlc0.CF"]
+    for s in g_sets(code): a += ["--set", s]
+    print(name, "from", base, {k: v for k, v in gvalues().items()}, flush=True)
+    if DRY: return print("\n".join(x for x in a if "394.44" in x or "646.67" in x or x.startswith("PATCH")))
+    os.chdir(W + "/w36"); raise SystemExit(subprocess.run(a).returncode)
+
+def v0_values():
+    t, c = load(f"{W}/v2_runs/{GREC}", "v2"); r = np.asarray(t) - 12; out = {}
+    dt = float(np.median(np.diff(r))); al = dt / (0.040 + dt); lag = [int(round(k * 0.25 / dt)) for k in range(5)]
+    for b in BUS:
+        v = np.sqrt(sum(np.asarray(c[f"V_{b}[{k}]"], float)[:len(r)] ** 2 for k in (1, 2, 3))); v = lfilter([al], [1, al - 1], v, zi=[v[lag[0]] * (1 - al)])[0]
+        held = np.min([v[lag[-1] - L: len(v) - L] for L in lag], axis=0); rr = r[lag[-1]:]; m = (rr > r[0] + 1.2) & (rr < 76.0)
+        out[b] = round(float(held[m].max()) + 0.5, 2)
+        assert 390 < out[b] < 470, (b, out[b])
+    return out
+
+def cref():
+    if os.path.exists(CREF) and "--stand-in" not in sys.argv: return CREF
+    V = gvalues(); name = "v112geC"
+    p = subprocess.run([sys.executable, "shift_levels.py", "stagec_w.txt", "v97kgY1", "v97kgb", GREC, name, "--zones"], cwd=HERE, capture_output=True, text=True)
+    if p.returncode: sys.exit("shift_levels failed:\n" + p.stderr[-1500:])
+    print(p.stdout.splitlines()[0], flush=True)
+    K = dict(x.split("=", 1) for x in next(l for l in p.stdout.splitlines() if l.startswith(name + " |")).split("|", 1)[1].split())
+    K["pat"] = ";".join(x for x in K["pat"].split(";") if not x.startswith("patch_alpha76.py")); [K.pop(k, None) for k in ("screen", "casebase", "caseallow", "rforce")]
+    for key, new in (("tforce", {"394.44": "1e9"}), ("rtt", {"646.67": "11.0", "394.44": "0.5"}), ("rvt", {"646.67": f"{V['bad']:.5f}", "394.44": f"{V['gra']:.5f}"}), ("trel", {"394.44": "0.15", "646.67": "0.15"})):
+        d = dict(x.split(":", 1) for x in K.get(key, "").split(",") if x); d.update(new); K[key] = ",".join(f"{a}:{b}" for a, b in d.items())
+    v0 = v0_values(); print("small-PV v0 [kV]:", v0, flush=True)
+    K["const"] = ";".join(f"PV2O_{b}:{v0[b] / WIDTH:.8g}" for b in BUS)
+    out = CREF if "--stand-in" not in sys.argv and not DRY else os.path.join(HERE, "stagec_night_v112geC_test.txt")
+    open(out, "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n")
+    return out
+
+def run_c(code, cpu):
+    src = cref(); K = dict(x.split("=", 1) for x in open(src, encoding="utf-8").read().split("|", 1)[1].split())
+    base, name, extra, dur = GBASE, f"v112p2{code}", {}, 142
+    ramp0 = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";") if not x.startswith("patch_unscale.py"))
+    if code == "REF": dur = 112
+    elif code in LONG or code in ("p2r", "p5"):
+        base, name = f"v112{code}ge", f"v112{code}C"
+        if code == "p5": extra = dict(vtmin="1.125")
+    else:
+        pat = {"P6a": f"patch_hvdc_q.py:--mvar=1200,--pre={GREC}", "P6b": "patch_hvdc_p.py:--mw=1000", "C1": "patch_no_shed.py:--on=1", "C2": "patch_perfect_shed.py:--on=1",
+               "P2s1": f"patch_delay_apply.py:--mvar=1500,--delay=1,--south,--pre={GREC}", "P2s3": f"patch_delay_apply.py:--mvar=1500,--delay=3,--south,--pre={GREC}"}
+        if code == "P5c": extra = dict(tmin="5")
+        elif code == "P8": extra = dict(const=K["const"] + ";PV2K:0")
+        else: extra = dict(pat=ramp0 + ";" + pat[code])
+    spec = p2_spec.build(base, src, name, extra)
+    a = [sys.executable, os.path.join(HERE, "make_stagec.py"), "--base", base, "--pre-from", "v49", "--cpus", cpu, "--spec", spec, "--only", name, "--dur-c", str(dur)]
+    print(name, "from", base, "to t", dur, spec, flush=True)
+    if DRY: a.append("--dry")
+    os.chdir(W + "/w36"); raise SystemExit(subprocess.run(a).returncode)
+
+def chk():
+    t, c = load(f"{W}/v2_runs/v112p2REFc", "v2"); r = np.asarray(t) - 12
+    f = 50 * np.median([np.asarray(c[k], float)[:len(r)] for k in c if k.endswith(":Wspd")], axis=0)
+    low = np.flatnonzero((f < 47.5) & (r > 77))
+    print(f"v112p2REF: record to r {r[-1]:.1f}, lowest median machine frequency {f[r > 77].min():.2f} Hz" + (f", below 47.5 Hz from r {r[low[0]]:.2f}" if len(low) else ""))
+    sys.exit(0 if len(low) else 1)
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "g": run_g(sys.argv[2], sys.argv[3])
+    elif cmd == "c": run_c(sys.argv[2], sys.argv[3])
+    else: chk()
