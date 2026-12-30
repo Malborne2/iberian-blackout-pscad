@@ -25855,3 +25855,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112kgC from v112kgb: Granada and 4a on timers (4a at r 76.443), Granada's relay blocked, ramp 0, band on. Dry run PASS (spec stagec_night_v112kgC.txt).
 - Measure G already running at 1.07295 (gfm, gfm34, p3f, p1): their stage C first runs relay_live.py (copy of the paper branch's tool) at 1.0703 / 11 s and stops unless the longest pickup is 0.00.
 - Queue: the waiting CREF (started 20:59, code loaded with v112geb) stopped by PID 14424. jobs_s36n50 withdrawn, which dropped CHKREF and skipped the 19 C jobs that depend on it; queued again as jobs_s36n71 (CREF, CHKREF, C112ge2C, the 19). jobs_s36n70: GE112b (started 21:07), KGC112. The old C112geC job now exits as superseded. PRIORITY.lst holds only jobs_s36n70 until KGC112 starts, then the old list (recover/PRIORITY.lst.sec399) comes back.
+
+### 400. G112gfm ended; relay check 0.00 (2026-12-30, agent: claude-main)
+
+- G112gfm exit 0 (21:15). `relay_live.py v2_runs/v112gfmgeb v112gfmge v112kgb 1.0703:11.0`: longest pickup 0.00 s (4a voltage 1.039 pu), so its stage C takes 1.0703.
+- KGC112 started 21:15; PRIORITY.lst restored.
