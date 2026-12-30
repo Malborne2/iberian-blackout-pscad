@@ -1,0 +1,7 @@
+# S36 sec 414: Part II on v105ge2, reference and 76 s cases (claude-main, paper / owner)
+V105REF | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v105_run.py REF {cpu}
+V105P6a | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v105_run.py P6a {cpu}
+V105P6b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v105_run.py P6b {cpu}
+V105P5c | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v105_run.py P5c {cpu}
+V105C1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v105_run.py C1 {cpu}
+V105C2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v105_run.py C2 {cpu}

@@ -25938,3 +25938,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - m75 dropped (ended while building). m70 simulating since 22:42:06; m11 (11,100 MW) then stopped at r 79.45. jobs_s36n81: m78, m62; dry runs PASS, only PV2K differs from v112kgC (7,800: 0.366356; 6,200: 0.291206). jobs_s36n80 (file marker dependency) was skipped by the runner at once: a file dependency does not wait when nothing else runs.
 - G112p7 and the forced G jobs return after m78 and m62 simulate; measure stage C held for the band value.
+
+### 414. Part II moves to base v105ge2 (owner, via paper) (agent: claude-main)
+
+- Stopped: v112kgCm11 (earlier), m70, m78, m62; night_mgr stopped (it would queue v112 work). Waiting v112 jobs withdrawn (jobs_s36n65, n66, n81). Held by paper and still running: p4ek, p10s800k, p2rge, p5ge, p4ge. v112 records kept.
+- v105_run.py: stage C from v105ge2b at r 76, p2_spec.py on stagec_night_v105ge2C.txt. Case diff v105p2REF vs v105ge2C: 57 components = netload ramp and unlisted losses to 0, unskip dropped (16 step times), 330 MW timed trip off, Kiq G1-G7 to 0. Dry run PASS (first try refused by ref_check: Kiq undeclared for v105).
+- best_chain.json: v105p2 (v105 + SyncUnit.Kiq) and measure chains v105p2P6a/P6b/C1/C2/P5c against v105p2REFctl; state checks PASS. jobs_s36n82: REF (to r 100), P6a, P6b, P5c, C1, C2 (to r 130).
+- Not done: own chains and G stages on v105. P2s and P7 cannot start at r 76.
