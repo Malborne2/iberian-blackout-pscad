@@ -14,6 +14,7 @@ def lev(run):
     for i, v in zip(order, re.findall(r"CALL RES_PlantDyn.(.*?).\s*\n", fs, flags=re.S)): v = [q.strip() for q in v.split(",")]; o[v[2][2:]] = o[f"{float(v[3]):g}"] = float(c[i + ":VDF"][m].mean()) * 400
     return o
 A, B = lev(rb), lev(nb); K = dict(x.split("=", 1) for x in next(l for l in open(spec, encoding="utf-8") if l.split("|")[0].strip() == rn).split("|", 1)[1].split()); log = []
+Z.update({dict(SE_R12='SE', PTS='PT_S').get(k.split('_', 1)[1], k.split('_', 1)[1]): k for k in A if re.match(r'A\d', k)})   # sec 336: every zone, named as --zones does
 def sh(k, kv, tag): d = B[k] - A[k]; log.append(f"{tag} {kv:.2f}{d:+.2f}"); return kv + d
 K["rvt"] = ",".join(x if x.split(":")[0] in PUB else f"{x.split(':')[0]}:{sh(f'{float(x.split(chr(58))[0]):g}', float(x.split(':')[1]) * 400, x.split(':')[0]) / 400:.5f}" for x in K["rvt"].split(","))
 K["v3z"] = ",".join(f"{z}:{sh(Z[z], float(v), z):.2f}:{t}" for z, v, t in (x.split(":") for x in K["v3z"].split(",")))

@@ -12,11 +12,11 @@ if vt and os.path.exists(f"{n.W}/v2_runs/v{ver}kgpb"):
     for k in range(1, len(v)): y[k] = y[k - 1] + (v[k] - y[k - 1]) * (r[k] - r[k - 1]) / max(trel, 1e-4)
     below = np.flatnonzero(y <= vt); pick = r[below[-1] + 1] if len(below) and below[-1] + 1 < len(r) else (r[0] if not len(below) else None)
     print("Badajoz 4a pickup r", pick, "-> trip", None if pick is None else round(float(pick) + 6.77, 3))
-    if pick is not None and abs(pick + 6.77 - 76.44) <= 0.2: base = f"v{ver}kgp"
+    # paper 2026-12-30: C always starts from g (4a by clock); the gp pickup is reported only
 name = base + "C" + ("2" if extra else "")
 p = subprocess.run([sys.executable, "shift_levels.py", "stagec_w.txt", "v97kgY1", "v97kgb", base + "b", name, "--zones"], capture_output=True, text=True)
 if p.returncode: sys.exit("shift_levels failed:\n" + p.stderr[-1500:])
-print(p.stdout.splitlines()[0])
+print(p.stdout.splitlines()[0], flush=True)   # shifted levels, logged in every C build
 s = next(l for l in p.stdout.splitlines() if l.startswith(name + " |")).split("|", 1)[1].split(); K = dict(x.split("=", 1) for x in s)
 pat = K["pat"].split(";"); pat = [re.sub(r"--mw=\d+", f"--mw={mw}", x) for x in pat]
 if ver == 104: pat = [re.sub(r"--run=.*$", f"--run={n.W}/v2_runs/{base}b", x) for x in pat]
@@ -26,9 +26,14 @@ K["pat"] = ";".join(pat); K.pop("casebase", None); K.pop("caseallow", None)
 if base.endswith("p"):
     K["tforce"] = ",".join(x for x in K["tforce"].split(",") if not x.startswith("646.67:")); K.pop("rforce", None); K["drop"] = ",".join(filter(None, [K.get("drop"), "rforce"]))
     K["rvt"] = ",".join(f"646.67:{vt:.5f}" if x.startswith("646.67:") else x for x in K["rvt"].split(","))
-if ver in n.GRA_BLOCK:
+if True:   # paper 2026-12-30: Granada by clock only, own relay blocked in every C
     assert "394.44:" not in K["rvt"]; K["rvt"] += ",394.44:1.5000"
+ref = dict(x.split("=", 1) for x in next(l for l in open("stagec_w.txt", encoding="utf-8") if l.split("|")[0].strip() == "v97kgY1").split("|", 1)[1].split())
+pubv = lambda k: {x.split(":")[0]: float(x.split(":")[1]) for x in k["rvt"].split(",") if x.split(":")[0] in ("611.11", "87.22", "171.11")}
+assert len(pubv(K)) == 3 and pubv(K) == pubv(ref), ("published setting moved", pubv(K), pubv(ref))
+print("published settings unchanged [pu]:", pubv(K), flush=True)
 open(f"stagec_night_{name}.txt", "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n")
+if "dry" in sys.argv: raise SystemExit("dry: spec written, not launched")
 n.compact()
 print("stage C from", base, "ramp", mw, flush=True); os.chdir(n.W + "/w36")
 raise SystemExit(subprocess.run([sys.executable, n.HERE + "/make_stagec.py", "--base", base, "--pre-from", "v49", "--cpus", cpu, "--spec", f"{n.HERE}/stagec_night_{name}.txt", "--only", name, "--dur-c", "100"]).returncode)

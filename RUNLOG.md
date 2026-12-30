@@ -25519,3 +25519,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 | s36n9:GP103v |  | running |  |
 | s36n9:C103v |  | waiting |  |
 | s36n9:D103v |  | waiting |  |
+
+### 337. shift_levels.py fixed; v104 stage C launched (2026-12-30, agent: claude-main; agreed by the paper session)
+- One line added (sec 336). Check: old spec stagec_france_f.txt v71F1 (four zones), runs v97kgb -> v104kgb, with and without --zones: output identical before and after.
+- night_c.py: C always starts from g (4a by clock); 394.44 relay blocked in every C (only the clock); prints the shifted levels; refuses to launch if 611.11, 87.22 or 171.11 differ from v97kgY1.
+- Built v104kgC and v104kgC2: published Vt1 1.0915 / 1.1000 / 1.0916 pu unchanged, 394.44 Vt1 1.5 and clock at t 69.22, ref_check PASS. jobs_s36n10 (C104b, D104b). C/D of v101-v103 follow by dependency (jobs n7, n9). Nothing else queued.

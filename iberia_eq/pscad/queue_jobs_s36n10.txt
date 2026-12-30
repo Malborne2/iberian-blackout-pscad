@@ -1,0 +1,3 @@
+# paper 2026-12-30: v104 stage C again after the shift_levels.py zone fix (RUNLOG 336, 337)
+C104b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 104 0 {cpu}
+D104b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 104 200 {cpu}
