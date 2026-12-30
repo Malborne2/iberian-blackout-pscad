@@ -58,10 +58,11 @@ def g_sets(code):
     return sets
 
 def kcheck(code):
-    """paper 2026-12-30: end of K against v112kb1, mean r 45-54.5. Stop only for p7 and p3f (Carmona 2 kV, exchange 150 MW); the others log."""
+    """paper 2026-12-30: end of K against v112kb1, mean r 45-54.5. Stop only for p7 (Carmona 2 kV, exchange 150 MW); the others log."""
     from measure_kcheck import volts, STRICT
     dv, dp = volts(code)
     print(f"K CHECK v112{code}b1 - v112kb1, mean r 45-54.5: Carmona {dv:+.2f} kV, exchange {dp:+.0f} MW" + (" (limits 2 kV, 150 MW)" if code in STRICT else " (logged only)"), flush=True)
+    if not (np.isfinite(dv) and np.isfinite(dp)): sys.exit("K CHECK FAIL: Carmona or exchange could not be read, stage G not started")
     if code in STRICT and (abs(dv) > 2 or abs(dp) > 150): sys.exit("K CHECK FAIL: stage G not started")
 
 def run_g(code, cpu):

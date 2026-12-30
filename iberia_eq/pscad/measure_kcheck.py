@@ -1,6 +1,6 @@
 """K check of the v112 prevention-measure chains (paper session and owner's rule, 2026-12-30): measures are not judged by the match to the event.
 Stops: any trip or breaker opening in the K run; machine frequency spread above 40 mHz for more than 3 s after r 15; a built case that differs
-from v112k in anything but its list (v112_case_allow/<name>.txt); and, for p7 and p3f only (they should hardly change the state before the event),
+from v112k in anything but its list (v112_case_allow/<name>.txt); and, for p7 only (it should hardly change the state before the event),
 a difference from v112kb1 of more than 2 kV in mean Carmona or 150 MW in mean exchange over r 45-54.5. For the others these two are logged.
 usage: python measure_kcheck.py <code>   (called by night_check.py --k v112<code>kb1)      (agent claude-main)"""
 import os, re, subprocess, sys
@@ -8,7 +8,7 @@ import numpy as np
 import night_common as n
 from legacy_out import load
 import spread_watch
-STRICT = ("p7", "p3f")
+STRICT = ("p7",)
 def volts(code):
     from pmu import pmu
     out = []

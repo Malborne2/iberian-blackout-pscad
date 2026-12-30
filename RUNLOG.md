@@ -25827,3 +25827,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - CK112gfm requeued (jobs_s36n67): PASS, Carmona -6.75 kV, exchange +286 MW (logged). CK112gfm34 by hand with the same rules: -3.42 kV, +227 MW.
 - CK112p3f (new rules): STOP, `Carmona -3.98 kV, exchange +264 MW against v112kb1`; no trips. G/C p3f not run. Sent to the paper session.
 - G112gfm34 stopped by run_guard at 19:47: `Granada not tripped by r 57.88 (best 57.27)`. A measure's own relay result: the G tags v112<code>geb (gfm, gfm34, p3f, p1, p4, p7, p4e, p10s800, p2r, p5) are now in mitigation/MITIGATION_RUNS.txt (logged, not stopped; the list's purpose, S35 sec 11). K runs and GE112 stay guarded. G112gfm34 and C112gfm34 requeued (jobs_s36n68).
+
+### 395. p3f released; NaN is a stop; spread stop for measure G runs (2026-12-30, agent: claude-main)
+
+- Paper session: p3f acts on the voltage from r 0 (Kdrp 8, faster Kiq), so its differences are its own effect. Now only p7 keeps the 2 kV / 150 MW stop. CK/G/C p3f requeued (jobs_s36n69). Dashboard title: "Synchronous units hold voltage more tightly".
+- kcheck before G: a NaN or empty window now stops.
+- Measure G runs had no spread stop: stage_variant.py starts run_v2.py with --no-health, and run_guard.py judges trips only. `spread_watch.py measure-g` now applies 40 mHz for more than 3 s to every live v112<measure>geb run. Finished G records stay under it (v112geb max 52 mHz, never 3 s above 40). Wrong parameters are refused at build (verify_case, ref_check), unchanged.

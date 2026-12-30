@@ -1,0 +1,4 @@
+# S36: p3f released by the paper session (log-only group), claude-main
+CK112p3f | 0 | ok:jobs_s36n60:K112p3f | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v112p3fkb1 -- --run v112p3fkb1 --ref v102kb1 --case v112p3fk --ref-case v102k
+G112p3f | 1 | ok:CK112p3f,ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && timeout 8h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112ge/v2.gf81_x86/v2_01.out -o -f /c/PSCAD_work/claude-main/v2_runs/v112geb/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/v112_run.py g p3f {cpu}
+C112p3f | 1 | ok:G112p3f,ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p3f {cpu}
