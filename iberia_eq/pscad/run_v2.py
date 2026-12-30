@@ -361,6 +361,7 @@ try:
             ensure_licence(pscad, L); _rerr.clear(); _rt = _th.Thread(target=_runner, daemon=True); _rt.start(); t0 = time.time(); t_prog = t0; continue
         if _cstop and tl is not None and tl > 89.0 and _rt.is_alive():
             f_ = _fmed()
+            if f_ is not None and f_ >= 47.5 and _tlow[0] is not None: L(f"median frequency back at {f_:.2f} Hz at t = {tl:.2f} s: collapse timer reset"); _tlow[0] = None
             if f_ is not None and f_ < 47.5 and _tlow[0] is None: _tlow[0] = tl; L(f"collapse: median frequency {f_:.2f} Hz at t = {tl:.2f} s")
             if _tlow[0] is not None and tl >= _tlow[0] + 5.0:
                 L(f"stopped {tl - _tlow[0]:.1f} s after the collapse (t = {tl:.2f} s); record kept, run counts as finished")

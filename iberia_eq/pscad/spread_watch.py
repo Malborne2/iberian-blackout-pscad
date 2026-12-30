@@ -17,7 +17,7 @@ def procs():
     ps = ("Get-CimInstance Win32_Process -Filter \"name='python.exe'\" | ForEach-Object { \"$($_.ProcessId)`t$($_.ParentProcessId)`t$($_.CommandLine)\" }")
     out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True).stdout
     return [(int(p[0]), int(p[1]), p[2]) for p in (ln.split("\t", 2) for ln in out.splitlines()) if len(p) == 3 and p[0].isdigit()]
-MEASURE_G = r"v112(gfm34|gfm|p1|p4e|p4|p7|p3f|p10s800|p2r|p5)geb"
+MEASURE_G = r"v112(?:gfm34|gfm|p1|p4e|p4|p7|p3f|p10s800|p2r|p5)F?(?:_\d+)?geb"
 def stop(P, pid, ppid, tag, t, top):
     drv = next((cl for p, _, cl in P if p == ppid), "")
     tgt = ppid if re.search(r"stage_variant\.py|make_stagec\.py|build_rt\.py", drv) else pid

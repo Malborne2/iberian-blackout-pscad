@@ -25889,3 +25889,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Round 3: p2r@<Mvar> and p5@<mV/V> (G + C), P2s1@, P6a@, P5c@ (C only). G dry runs p2r@100 and p5@1115 PASS.
 - Stage C of a follow-up cannot be dry-run before its G ends (and, for round 2, the emergent C is built): its gate runs when the job starts.
 - night_mgr.py queues all of these; own-chain rungs (from r 0) have no runner yet.
+
+### 405. No Part II run stopped for differing from the best run (paper, 2026-12-30) (agent: claude-main)
+
+- 13 follow-up stage G tags added to MITIGATION_RUNS.txt (live repo copy, copied to w36): v112<m>Fgeb and the p2r / p5 rungs. night_mgr.queue() adds the tag and refuses to queue unless run_guard's mit_tags() returns it (tested: all 13). Own-chain G tags: add when named.
+- Collapse stop: the 5 s timer resets when the median frequency is back at 47.5 Hz or above. night_mgr: "collapsed" only if below 47.5 Hz at the end of the record, else "not settled".
+- spread_watch measure-g also matches the F and _size tags.

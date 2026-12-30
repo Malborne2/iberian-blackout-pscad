@@ -6,7 +6,7 @@ r"""Overnight manager of Part II (paper session's overnight rules, 2026-12-30). 
    when no solver ran for 30 min, or at 07:00.
 usage: python iberia_eq/pscad/night_mgr.py
 """
-import glob, json, os, re, shutil, subprocess, sys, time
+import ast, glob, json, os, re, shutil, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); W = "C:/PSCAD_work/claude-main"
 from legacy_out import load
@@ -41,7 +41,7 @@ def score(rec):
     res = dict(end=round(float(r[-1]), 1), fmin=round(float(F[r > 1].min()), 2), fend=round(float(F[-1]), 3),
                separation=round(float(r[np.argmax(sep)]), 2) if sep.any() else None, trips=trips[:6], n_trips=len(trips),
                first_two=sorted(k for x, k in trips if k in ("T_R1_Granada", "T_R2_Badajoz4a")))
-    if res["fmin"] < 47.5: res["outcome"] = "collapsed"
+    if res["fmin"] < 47.5: res["outcome"] = "collapsed" if F[-1] < 47.5 else "not settled"   # a dip that recovers is not a collapse
     else:
         p = subprocess.run([sys.executable, os.path.join(HERE, "mitigation", "part2", "settled_check.py"), rec], capture_output=True, text=True, cwd=HERE,
                            env=dict(os.environ, PSCAD_RUNS=RUNS, PSCAD_CASES=W))
@@ -134,6 +134,17 @@ def follow(code, res):
     if base in ("gfm", "p1", "p4", "p4e", "p10s800", "p7"): return f"own chain: next {'smaller' if prev else 'larger'} rung of {base}"
     return None
 
+GUARD = W + "/repo/iberia_eq/pscad/mitigation/MITIGATION_RUNS.txt"   # the list the running guard reads
+def guard_has(tag):
+    """add the G tag to the guard's log-only list (and the w36 copy) and confirm with the guard's own mit_tags()."""
+    fn = next(x for x in ast.parse(open(os.path.join(HERE, "run_guard.py"), encoding="utf-8").read()).body if getattr(x, "name", "") == "mit_tags")
+    ns = {"MITF": GUARD}; exec(compile(ast.Module([fn], []), "run_guard.py", "exec"), ns)
+    for f in (GUARD, os.path.join(HERE, "mitigation", "MITIGATION_RUNS.txt")):
+        s = open(f, encoding="utf-8").read()
+        if not any(l.split()[:1] == [tag] for l in s.splitlines()):
+            open(f, "a", encoding="utf-8").write(("" if s.endswith("\n") else "\n") + f"{tag}  # Part II follow-up (night_mgr): never stopped for differing from the best run\n")
+    return tag in ns["mit_tags"]()
+
 def queue(code):
     """queue a follow-up outside PRIORITY.lst; forced and p2r / p5 runs get a G job (dry run first) and a C job behind it."""
     base = code.partition("@")[0]; two = base.endswith("F") or base in ("p2r", "p5")
@@ -144,6 +155,7 @@ def queue(code):
         name = f"v112{code.replace('@', '_')}ge"; log = os.path.join(HERE, f"build_{name}.log")
         if not os.path.exists(log) or "checks passed" not in open(log, encoding="utf-8", errors="replace").read()[-600:]:
             print(time.strftime("%H:%M"), "SKIPPED", code, "- its G dry run did not pass, see", log, flush=True); return
+        if not guard_has(name + "b"): print(time.strftime("%H:%M"), "REFUSED", code, "- tag", name + "b", "not in the guard list", flush=True); return
         jobs.append(f"G112{code} | 1 | - | {cd} g {code} {{cpu}}  # night follow-up")
     jobs.append(f"C112{code} | 1 | {'ok:G112' + code + ',' if two else ''}ok:jobs_s36n71:CHKREF | {cd} c {code} {{cpu}}  # night follow-up")
     stem = "jobs_s36n8" + time.strftime("%H%M%S")
