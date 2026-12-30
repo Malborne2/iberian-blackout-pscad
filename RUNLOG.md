@@ -25951,3 +25951,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112p2REF0: v112 REF line with PV2K 0, from v112ge2b at r 76, to r 100. Case diff vs v112p2REF: PV2K only. jobs_s36n83, first.
 - v105p2P6a, P6b, P5c were refused (no prediction file); predictions written from the plan (all collapsed) and requeued with C2 behind REF0.
 - v105p2REF: licence refused the solver seat (retries). No PSCAD window without a live driver.
+
+### 418. Blocked GUI-solver port (paper) (agent: claude-main)
+
+- The "seat refused" failures of v112p2REF0 (and the retries of v105p2REF) were WinSock 10013 on port 52000, inside a Windows reserved range (51985-52084 at 23:00). Not the licence. REF0 restarted: port 47000, simulating since about 23:02. No Windows setting changed.
+- run_v2.py: a socket error at solver start now logs "port blocked" with the ranges (netsh, read each time) and starts a new PSCAD process (up to 4), keeping the old window open until the solver writes. Parser tested on the failed message; the relaunch path itself has not run yet. Backup recover/run_v2.py.sec418.
+- jobs_s36n85: P6a, P6b, P5c, C1, C2 again.

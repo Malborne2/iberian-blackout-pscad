@@ -1,0 +1,2 @@
+# S36 sec 416: REF0 alone until it simulates (claude-main)
+V112REF0 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c REF0 {cpu}

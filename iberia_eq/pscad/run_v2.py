@@ -88,6 +88,15 @@ free_gb = shutil.disk_usage(r"C:\PSCAD_work").free / 1e9
 if free_gb < FREE_MIN_GB:
     L(f"RUN FAILED: only {free_gb:.1f} GB free on C: (floor {FREE_MIN_GB:.0f} GB); delete recorded run outputs first"); raise SystemExit(4)
 BADW = ("short circuit", "open circuit", "floating", "unresolved", "source contention", "below range", "above range", "too small")
+def port_error(msgs):
+    """S36 sec 418: the failed start was the GUI-solver socket (WinSock 10013 blocked / 10048 in use), not the licence: the port, or None."""
+    m = next((re.search(r"server socket [^:\s]*:(\d+)", x) for x in msgs if re.search(r"server socket|WinSock Error #100(13|48)", x) and re.search(r":(\d+)", x)), None)
+    if m: return int(m.group(1))
+    return 0 if any(re.search(r"WinSock Error #100(13|48)", x) for x in msgs) else None
+def reserved_ports():
+    """Windows' excluded TCP port ranges, read afresh (Windows changes them); read only."""
+    o = subprocess.run(["netsh", "int", "ipv4", "show", "excludedportrange", "protocol=tcp"], capture_output=True, text=True).stdout
+    return [(int(a_), int(b_)) for a_, b_ in re.findall(r"^\s*(\d+)\s+(\d+)", o, re.M)]
 def check_msgs(prj):
     """-> (error texts, {warning text: count}) from PSCAD's message list; warnings in BADW count as errors (skill P6.3)."""
     errs, warns = [], {}
@@ -236,6 +245,7 @@ try:
     import solver_slots as _ss_; _PRI_RUN = _ss_._is_pri(BUILD); _seat_tries = 0      # S36 sec 105
     stage("rebuild + solver start", 600); t0 = time.time(); _rt = _th.Thread(target=_runner, daemon=True); _rt.start()
     last = -1; t_prog = time.time(); tl_prev = None; t_first = None; tl_first = None
+    _blocked = []; _port_tries = 0                                    # S36 sec 418: PSCADs whose socket port is blocked
     if a.affinity or a.priority or a.gui_affinity:                                      # pin / prioritise this run's solver (S30 sec 23)
         import subprocess as _sp
         exe = os.path.join(BUILD, "v2.exe").replace("/", "\\")
@@ -355,6 +365,28 @@ try:
             except Exception: tl = None
         if tl is not None and t_first is None: t_first, tl_first = time.time(), tl; L(f"solver writing after {t_first - t0:.0f} s (t = {tl:.3f} s)"); stage(None)
         if tl is not None and tl != tl_prev: t_prog = time.time(); tl_prev = tl
+        port_ = None
+        if not _rt.is_alive() and t_first is None and _port_tries < 4:
+            try: port_ = port_error([str(x) for x in check_msgs(prj)[0]] + _rerr + [prj.output() or ""])
+            except Exception as x_: L("  (messages unavailable:", repr(x_), ")")
+        if port_ is not None and not (outs and os.path.getmtime(outs[0]) > t0):
+            _port_tries += 1; res_ = reserved_ports(); in_ = any(a_ <= port_ <= b_ for a_, b_ in res_)
+            L(f"port blocked: {port_ or '?'} ({'in' if in_ else 'not in'} a Windows reserved range {[r_ for r_ in res_ if r_[1] >= 30000]}): new PSCAD process, try {_port_tries} of 4")
+            stage("launch", 300); _blocked.append(pscad)          # the old one stays open so that the new one takes another port
+            pscad = mhi.pscad.launch(minimize=False, splash=False, timeout=60)
+            if not ensure_licence(pscad, L): L("RUN FAILED: no PSCAD licence certificate"); _kill_own(); raise SystemExit(7)
+            if pscad.settings().get("ip_address") != "127.0.0.1": pscad.settings(ip_address="127.0.0.1")
+            stage("load", 300); pscad.load(os.path.join(a.work, "v2.pscx")); prj = pscad.project("v2"); prj.parameters(**prm)
+            stage("build", 900); prj.build()
+            if a.frm: shutil.copy(a.frm, os.path.join(BUILD, os.path.basename(a.frm)))
+            stage("rebuild + solver start", 600); _rerr.clear(); _rt = _th.Thread(target=_runner, daemon=True); _rt.start(); t0 = time.time(); t_prog = t0
+            if a.affinity or a.priority or a.gui_affinity: _th.Thread(target=_pin, daemon=True).start()
+            continue
+        if _blocked and t_first is not None:                          # the solver runs on its port: close the blocked windows (frees their seats)
+            for p_ in _blocked:
+                try: p_.quit()
+                except Exception as x_: L("  (old PSCAD did not quit:", repr(x_), ")")
+            _blocked.clear()
         if (not _rt.is_alive() and t_first is None and _seat_tries < 5
                 and not (outs and os.path.getmtime(outs[0]) > t0)):          # S36 sec 105: priority run refused a seat: keep the slot, retry in place
             _seat_tries += 1; L(f"solver did not start (seat refused?): the run keeps its slot, retry {_seat_tries} of 5 in 60 s"); time.sleep(60)
