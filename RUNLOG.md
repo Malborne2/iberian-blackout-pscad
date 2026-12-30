@@ -25805,3 +25805,12 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - p4e K case dry run: PASS. Differences from v112k = 147 lines, all SQ/SV1/SV2 of the 49 load entries (SQ nonzero at SCE 300, CYL 150, CAR 150 = the declared layout). List: v112_case_allow/v112p4ek.txt.
   Command: `STAGE_CHECK_ONLY=1 python iberia_eq/pscad/make_stagec.py --base v112 --from b1 --pre-from v112 --cpus 12 --spec iberia_eq/pscad/stagec_v112m.txt --only v112p4ek`.
   Queued: queue_jobs_s36n65.txt (K, CK, G, C p4e) as jobs_s36n65.
+
+### 392. p10 at 1,200 Mvar is unstable before the event; P10 with 800 Mvar queued (2026-12-30, agent: claude-main)
+
+- Paper session: the guard stop of v112p10kb1 was right (Carmona hunts 386-402 kV from r 10, 0.57 Hz swing from r 25, collapse at r 35). Do not repeat 1,200 Mvar. Record and snapshot folder kept. Dashboard title "Unstable before the event (1,200 Mvar)".
+- Emergent values confirmed by the paper session for GE112 and the measures' G: Granada Vt1 1.0310 / 0.5 s, Badajoz 4a Vt1 1.0729 / 11.0 s. The running GE112 uses 1.03098 and 1.07295 (q_jobs_s36n50_GE112.log).
+- New chain v112p10s800 (order of the paper session): same patch and ramp, --mvar=800. Declared in best_chain.json, stagec_v112m.txt, v112_run.py (LONG), prediction mitigation/predictions/v112p10s800.md (outcome "unsettled": only the Carmona hypothesis was given).
+- State check PASS. K dry run PASS; 245 differences from v112k, the same lines as p10 except the 34 reactor AR values (sum 800.0 Mvar against 1,200.0).
+- Extra stop rule: spread_watch.py (spread above 40 mHz for more than 3 s after r 15). Check on records: v112p10kb1 violates at t 47.26; v112kb1 stays at 8.4 mHz at most.
+- Queued: queue_jobs_s36n66.txt as jobs_s36n66; PRIORITY: jobs_s36n64, n65 (p4e), n66.

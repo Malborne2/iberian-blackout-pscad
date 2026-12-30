@@ -1,0 +1,6 @@
+# S36: P10 with 800 Mvar (paper 2026-12-30), after K112p4e (claude-main)
+STp10s800 | 0 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/measure_gate.py --state v112p10s800 v112a
+K112p10s800 | 1 | ok:STp10s800,ok:jobs_s36n41:S112 | cd /c/PSCAD_work/claude-main/w36 && timeout 6h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112k/v2.gf81_x86/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/make_stagec.py --base v112 --from b1 --pre-from v112 --cpus {cpu} --spec iberia_eq/pscad/stagec_v112m.txt --only v112p10s800k
+CK112p10s800 | 0 | ok:K112p10s800 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v112p10s800kb1 -- --run v112p10s800kb1 --ref v102kb1 --case v112p10s800k --ref-case v102k
+G112p10s800 | 1 | ok:CK112p10s800,ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && timeout 8h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112ge/v2.gf81_x86/v2_01.out -o -f /c/PSCAD_work/claude-main/v2_runs/v112geb/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/v112_run.py g p10s800 {cpu}
+C112p10s800 | 1 | ok:G112p10s800,ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p10s800 {cpu}

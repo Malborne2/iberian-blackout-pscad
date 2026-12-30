@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import night_common as n
 from legacy_out import load
 import p2_spec
-W = n.W; LONG = ("gfm", "p4", "p7", "p1", "p4e", "p10", "gfm34", "p3f")
+W = n.W; LONG = ("gfm", "p4", "p7", "p1", "p4e", "p10", "gfm34", "p3f", "p10s800")
 BUS = "ARA BAD CAC CAT CYL GRA MAD N NW SCE SE VAL WAN".split(); WIDTH = 6.0
 DRY = "--dry" in sys.argv
 KREC, KB, GREC, GBASE = ("v112kb1", "v112k", "v112geb", "v112ge")
