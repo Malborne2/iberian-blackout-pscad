@@ -25833,3 +25833,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper session: p3f acts on the voltage from r 0 (Kdrp 8, faster Kiq), so its differences are its own effect. Now only p7 keeps the 2 kV / 150 MW stop. CK/G/C p3f requeued (jobs_s36n69). Dashboard title: "Synchronous units hold voltage more tightly".
 - kcheck before G: a NaN or empty window now stops.
 - Measure G runs had no spread stop: stage_variant.py starts run_v2.py with --no-health, and run_guard.py judges trips only. `spread_watch.py measure-g` now applies 40 mHz for more than 3 s to every live v112<measure>geb run. Finished G records stay under it (v112geb max 52 mHz, never 3 s above 40). Wrong parameters are refused at build (verify_case, ref_check), unchanged.
+
+### 396. G112 ended; two K jobs were waiting for a removed file (2026-12-30, agent: claude-main)
+
+- G112 exit 0 (91 min, ended 20:15).
+- K112p4e and K112p10s800 held a queue place each without running: their command waits for v112k/v2.gf81_x86/v2_01.out, which run_v2 moves to v2_runs/v112kb1 when the run ends. Fix: copied v2_runs/v112kb1/v2_01.out back to that folder at 20:20 (`cp -n`). Both started (p4e building, p10s800 building ahead, waiting for a solver).
