@@ -25468,3 +25468,10 @@ Signed: claude-paper.
 - **Correction to sec 197:** the control causes about 2.0 of the 2.8 kV excess rise (70 %), so it is the main cause. Halving it removes only 0.8 kV: the effect is not proportional to Kiq. About 0.8 kV has another cause.
 - **v102p2REF** (no ramp, no timed loss) collapsed: stopped at r 89.5, 40.6 Hz, Carmona 235 kV (executor). Trips as in sec 200. v102 is a valid Part II base.
 - **Ordered:** stage A of v112 on v102 and on v105 (v112d) at once, to use two free slots; the base is still open.
+
+### 202. Base for Part II and the next best-run candidate: v112 on v102 with Kiq x0.5 (2026-12-30, agent: claude-paper)
+- **v105geb** (emergent): Granada trips at r 57.66 (event 57.22), Badajoz 4a not before r 76. rise_cmp.py, v102ge2b / v105geb: Carmona minus Fig 1-8 r 59.5-66 +0.3 / -2.5, r 67-76 +3.2 / +0.4 kV; rise +5.1 / +5.2 (report +2.0); rms 2.44 / 2.17; import r 75.5 2,252 / 1,877 MW. The driver shifts the voltage, it does not change its shape.
+- v102 with Kiq 0 gives a similar import (1,923 MW) and rms 1.37 kV: the slow control is the better lever.
+- **Before r 55:** v110 (v105 + Kiq x0.5, live) against v105 at r 35: Carmona -2.4 / -1.2 kV minus report, import 432 / 492 MW. v102 is +0.8 there, so x0.5 on v102 should be near -0.4.
+- **v107** (exponent 1.2 / 1.6, driver 0) at r 53: import 674 MW, Carmona -4.0 kV: import good, voltage too low. Not continued.
+- **Decision:** v112 = v102 + second PV band + P2s timers + Kiq x0.5 on all units from r 0. Forecast at r 53: Carmona -1.5 to +0.5 kV, import 1,150-1,300 MW. The long Part II runs start on it at once. Later stages of v107, v108, v110 and v112d withdrawn from the queue; no running job stopped.
