@@ -25957,3 +25957,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - The "seat refused" failures of v112p2REF0 (and the retries of v105p2REF) were WinSock 10013 on port 52000, inside a Windows reserved range (51985-52084 at 23:00). Not the licence. REF0 restarted: port 47000, simulating since about 23:02. No Windows setting changed.
 - run_v2.py: a socket error at solver start now logs "port blocked" with the ranges (netsh, read each time) and starts a new PSCAD process (up to 4), keeping the old window open until the solver writes. Parser tested on the failed message; the relaunch path itself has not run yet. Backup recover/run_v2.py.sec418.
 - jobs_s36n85: P6a, P6b, P5c, C1, C2 again.
+
+### 419. Ports: what works and what does not (agent: claude-main)
+
+- PSCAD ports are SocketPortBase (30000) + k*1000. Reserved now: 50000 and 52000 among them. A new PSCAD process picked 52000 again (P6a, P6b, 3 relaunches each), so the sec 418 relaunch helps only if the set of open windows has changed. Setting SocketPortBase to 30100 is refused by PSCAD ("Out of range"); that code is removed and the profile still says 30000.
+- P6a, P6b restarted after their windows were closed: ports 54000, 55000, simulating about 23:10. jobs_s36n86.

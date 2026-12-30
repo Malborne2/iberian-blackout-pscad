@@ -97,6 +97,13 @@ def reserved_ports():
     """Windows' excluded TCP port ranges, read afresh (Windows changes them); read only."""
     o = subprocess.run(["netsh", "int", "ipv4", "show", "excludedportrange", "protocol=tcp"], capture_output=True, text=True).stdout
     return [(int(a_), int(b_)) for a_, b_ in re.findall(r"^\s*(\d+)\s+(\d+)", o, re.M)]
+def port_base(res):
+    """S36 sec 419: PSCAD's EMTDC socket ports are SocketPortBase + k*1000 (default 30000). The first base whose ports all miss Windows' reserved ranges."""
+    return next((b_ for b_ in range(30000, 31000, 100) if not any(a_ <= b_ + k_ * 1000 <= c_ for a_, c_ in res for k_ in range(35))), 30000)
+def set_port_base(ps_, base):
+    try:
+        if str(ps_.settings().get("SocketPortBase")) != str(base): ps_.settings(SocketPortBase=str(base)); L("PSCAD SocketPortBase:", ps_.settings().get("SocketPortBase"))
+    except Exception as x_: L("  (SocketPortBase not set:", repr(x_), ")")
 def check_msgs(prj):
     """-> (error texts, {warning text: count}) from PSCAD's message list; warnings in BADW count as errors (skill P6.3)."""
     errs, warns = [], {}
@@ -186,6 +193,7 @@ try:
     # Cisco AnyConnect VPN up (or Tailscale down) the solver never started. Loopback works in every network state.
     if pscad.settings().get("ip_address") != "127.0.0.1": pscad.settings(ip_address="127.0.0.1")
     L("PSCAD ip_address:", pscad.settings().get("ip_address"))
+    set_port_base(pscad, port_base(reserved_ports()))           # put back to 30000 once the solver writes
     if not pscad.licensed():
         c = pscad.get_available_certificates(); c = next(iter(c.values())) if isinstance(c, dict) else c[0]; pscad.get_certificate(c)
     stage("load", 300); pscad.load(os.path.join(a.work, "v2.pscx")); prj = pscad.project("v2")
@@ -363,7 +371,7 @@ try:
                     fh.seek(0, 2); n_ = fh.tell(); fh.seek(max(0, n_ - 3000))
                     tl = float(fh.read().decode(errors="replace").strip().split("\n")[-2].split()[0])
             except Exception: tl = None
-        if tl is not None and t_first is None: t_first, tl_first = time.time(), tl; L(f"solver writing after {t_first - t0:.0f} s (t = {tl:.3f} s)"); stage(None)
+        if tl is not None and t_first is None: t_first, tl_first = time.time(), tl; L(f"solver writing after {t_first - t0:.0f} s (t = {tl:.3f} s)"); stage(None); set_port_base(pscad, 30000)
         if tl is not None and tl != tl_prev: t_prog = time.time(); tl_prev = tl
         port_ = None
         if not _rt.is_alive() and t_first is None and _port_tries < 4:
@@ -376,6 +384,7 @@ try:
             pscad = mhi.pscad.launch(minimize=False, splash=False, timeout=60)
             if not ensure_licence(pscad, L): L("RUN FAILED: no PSCAD licence certificate"); _kill_own(); raise SystemExit(7)
             if pscad.settings().get("ip_address") != "127.0.0.1": pscad.settings(ip_address="127.0.0.1")
+            set_port_base(pscad, port_base(res_))
             stage("load", 300); pscad.load(os.path.join(a.work, "v2.pscx")); prj = pscad.project("v2"); prj.parameters(**prm)
             stage("build", 900); prj.build()
             if a.frm: shutil.copy(a.frm, os.path.join(BUILD, os.path.basename(a.frm)))
@@ -436,7 +445,7 @@ try:
         L(f"solver speed: {(time.time() - t_first) / (tl - tl_first):.1f} s wall per simulated s (from the first sample, build excluded)")
     L(f"run done: {a.dur - tsnap:g} s simulated ({tsnap:g} -> {a.dur} s) in {time.time() - t0:.0f} s wall ({(time.time() - t0) / (a.dur - tsnap):.1f} s per simulated s)")
 finally:
-    stage("quit", 120); pscad.quit(); stage(None)
+    stage("quit", 120); set_port_base(pscad, 30000); pscad.quit(); stage(None)
 copy_outputs()
 L("outputs copied to", OUTD)
 # S36 sec 104: keep the slot 60 s after PSCAD quits, so the licence seat is free before the next run starts its solver
