@@ -14,14 +14,16 @@ from queue_waiting import waiting, B
 OUT = os.path.join(HERE, "mitigation", "part2v2", "night_outcomes.json"); RUNS = W + "/v2_runs"
 LONG = ("gfm", "gfm34", "p1", "p3f", "p4", "p4e", "p7", "p10s800")
 # short cases: size of round 1, smaller rungs, larger rungs (nearest first); "stronger" = larger number except where noted
-LADDER = {"P2s1": (1500, [1250, 1000, 750], [2000, 2500]), "P6a": (1200, [900, 600], []), "P5c": (5, [3], [8, 12])}
+LADDER = {"p2r": (150, [100, 50], [250, 350]), "p5": (1125, [1115, 1105], [1150]),   # p5 in mV/V: 1125 = 1.125 pu
+          "P2s1": (1500, [1250, 1000, 750], [2000, 2500]), "P6a": (1200, [900, 600], []), "P5c": (5, [3], [8, 12])}
 
 def record(job):
     c = job[4:] if job.startswith("C112") else ""
     if job == "CREF": return "v112p2REFc"
     if job == "C112ge2C": return "v112ge2Cc"
     if not c: return None
-    return f"v112{c}Cc" if c in LONG or c in ("p2r", "p5") else f"v112p2{c.replace('@', '_')}c"
+    b = c.partition("@")[0]; b = b[:-1] if b.endswith("F") else b
+    return f"v112{c.replace('@', '_')}Cc" if b in LONG or b in ("p2r", "p5") else f"v112p2{c.replace('@', '_')}c"
 
 def finished():
     out = {}
@@ -37,7 +39,8 @@ def score(rec):
     trips = sorted((round(float(r[np.argmax(np.asarray(c[k])[:n] > .5)]), 2), k) for k in c if k.startswith("T_R") and (np.asarray(c[k])[:n] > .5).any())
     sep = np.asarray(c["BRKFR"])[:n] > .5 if "BRKFR" in c else np.zeros(n, bool)
     res = dict(end=round(float(r[-1]), 1), fmin=round(float(F[r > 1].min()), 2), fend=round(float(F[-1]), 3),
-               separation=round(float(r[np.argmax(sep)]), 2) if sep.any() else None, trips=trips[:6], n_trips=len(trips))
+               separation=round(float(r[np.argmax(sep)]), 2) if sep.any() else None, trips=trips[:6], n_trips=len(trips),
+               first_two=sorted(k for x, k in trips if k in ("T_R1_Granada", "T_R2_Badajoz4a")))
     if res["fmin"] < 47.5: res["outcome"] = "collapsed"
     else:
         p = subprocess.run([sys.executable, os.path.join(HERE, "mitigation", "part2", "settled_check.py"), rec], capture_output=True, text=True, cwd=HERE,
@@ -68,7 +71,21 @@ def ready_round1():
 def compress(rec):
     subprocess.run(["compact", "/c", "/exe:lzx", os.path.join(os.path.normpath(RUNS), rec, "*.out"), "/i", "/q"], capture_output=True)
 
+def compress_finished(seen):
+    """paper 2026-12-30: every finished record of the night (run.log says the outputs are copied), once."""
+    for d in glob.glob(os.path.join(os.path.normpath(RUNS), "*")):
+        log = os.path.join(d, "run.log")
+        if d in seen or not os.path.exists(log) or time.time() - os.path.getmtime(log) > 86400: continue
+        if "outputs copied" in open(log, encoding="utf-8", errors="replace").read()[-2000:] or "outputs of the failed run copied" in open(log, encoding="utf-8", errors="replace").read()[-2000:]:
+            compress(os.path.basename(d)); seen.add(d)
+
+def low_priority():                                        # not on the fast cores (logical 0-7); compact inherits both
+    import ctypes
+    k = ctypes.windll.kernel32; h = k.GetCurrentProcess()
+    k.SetPriorityClass(h, 0x4000); k.SetProcessAffinityMask(ctypes.c_void_p(h), ctypes.c_size_t(sum(1 << i for i in range(8, os.cpu_count()))))
+
 def main():
+    low_priority(); seen = set()
     done = json.load(open(OUT)) if os.path.exists(OUT) else {}
     idle_since = free_since = None
     while True:
@@ -82,8 +99,8 @@ def main():
             done[job] = res; print(time.strftime("%H:%M"), job, json.dumps(res), flush=True)
             json.dump(done, open(OUT, "w"), indent=1); compress(rec)
             if res["outcome"] == "error": wake.append(f"{job}: not scored: {res['why']}")
-            if res["follow"] and res["follow"].startswith("hand"): wake.append(f"{job} {res['outcome']}: follow-up by hand ({res['follow']})")
             if job == "CREF" and res["outcome"] != "collapsed": wake.append("CREF does not collapse")
+        compress_finished(seen)
         gb = shutil.disk_usage("C:/PSCAD_work").free / 1e9
         n = solvers(); now = time.time()
         idle_since = (idle_since or now) if n == 0 else None
@@ -99,38 +116,40 @@ def main():
         time.sleep(300)
 
 def follow(code, res):
-    """round 2 / 3 by the rules: 'auto <code>@<size>', 'hand: ...' or None."""
-    if res["outcome"] not in ("prevented", "collapsed"): return None
+    """round 2 / 3 by the rules: 'auto <code>' (queued here), 'own chain: ...' (needs a new chain from r 0) or None."""
+    if res["outcome"] not in ("prevented", "collapsed") or code in ("REF", "p3f"): return None
     base, _, size = code.partition("@"); prev = res["outcome"] == "prevented"
+    if base.endswith("F"): return f"own chain: next smaller rung of {base[:-1]}" if prev and base[:-1] != "gfm34" else None
+    if base in ("gfm", "p1", "p4", "p4e", "p10s800", "gfm34") and prev and len(res.get("first_two", [])) < 2: return f"auto {base}F"
     if base in LADDER:
         first, small, large = LADDER[base]
         side = small if prev else large
         if size:                                           # a rung: go on only while the outcome is the same as round 1's side
-            seq = small if float(size) < first else large
             if (float(size) < first) != prev: return None
+            seq = small if float(size) < first else large
             side = seq[seq.index(int(float(size))) + 1:]
         return f"auto {base}@{side[0]}" if side else None
-    if base == "P2s3" and not prev: return "hand: delay 2 s of P2s, if the 1 s run prevented"
-    if base in ("p2r", "p5"): return "hand: " + ("next smaller" if prev else "next larger") + " size of " + base
-    if base in LONG and prev and base in ("gfm", "p1", "p4", "p4e", "p10s800", "gfm34"):
-        forced = [k for t, k in res["trips"] if abs(t - 57.22) > .5 and abs(t - 76.44) > .5]
-        return "hand: round 2 (forced first trips) or next smaller rung of " + base + f"; trips seen {len(forced)}"
-    if base in ("gfm", "p1", "p4", "p4e", "p10s800", "p7"): return "hand: " + ("next smaller" if prev else "next larger") + " rung of " + base
+    if base == "P2s3" and not prev: return "own chain: delay 2 s of P2s, if the 1 s run prevented"
+    if base in ("gfm", "p1", "p4", "p4e", "p10s800", "p7"): return f"own chain: next {'smaller' if prev else 'larger'} rung of {base}"
     return None
 
 def queue(code):
-    name = "v112p2" + code.replace("@", "_")
-    base = code.split("@")[0]
-    md = os.path.join(HERE, "mitigation", "predictions", name + ".md")
-    if not os.path.exists(md):
-        open(md, "w", encoding="utf-8", newline="\n").write(f"chain: {name}\ncommand: none (round 3 of the overnight rules 2026-12-30: next rung of {base})\n"
-            f"outcome: unsettled\nreason: rung chosen by the outcome of the run before it; no own offline run\n\nWritten by claude-main before the PSCAD run.\n")
-    stem = "jobs_s36n8" + time.strftime("%H%M")
-    job = "C112" + code
+    """queue a follow-up outside PRIORITY.lst; forced and p2r / p5 runs get a G job (dry run first) and a C job behind it."""
+    base = code.partition("@")[0]; two = base.endswith("F") or base in ("p2r", "p5")
+    cd = f"cd {W.replace('C:', '/c')}/w36 && python iberia_eq/pscad/v112_run.py"
+    jobs = [f"# night follow-up (claude-main): {code}"]
+    if two:
+        subprocess.run([sys.executable, os.path.join(HERE, "v112_run.py"), "g", code, "12"], capture_output=True, text=True, env=dict(os.environ, STAGE_CHECK_ONLY="1"))
+        name = f"v112{code.replace('@', '_')}ge"; log = os.path.join(HERE, f"build_{name}.log")
+        if not os.path.exists(log) or "checks passed" not in open(log, encoding="utf-8", errors="replace").read()[-600:]:
+            print(time.strftime("%H:%M"), "SKIPPED", code, "- its G dry run did not pass, see", log, flush=True); return
+        jobs.append(f"G112{code} | 1 | - | {cd} g {code} {{cpu}}  # night follow-up")
+    jobs.append(f"C112{code} | 1 | {'ok:G112' + code + ',' if two else ''}ok:jobs_s36n71:CHKREF | {cd} c {code} {{cpu}}  # night follow-up")
+    stem = "jobs_s36n8" + time.strftime("%H%M%S")
     f = os.path.join(HERE, f"queue_{stem}.txt")
-    open(f, "w", encoding="utf-8", newline="\n").write(f"# night follow-up (round 3, claude-main)\n{job} | 1 | ok:jobs_s36n71:CHKREF | cd {W.replace('C:', '/c')}/w36 && python iberia_eq/pscad/v112_run.py c {code} {{cpu}}  # night follow-up\n")
+    open(f, "w", encoding="utf-8", newline="\n").write("\n".join(jobs) + "\n")
     p = subprocess.run([sys.executable, os.path.join(HERE, "queue_check.py"), "--add", f, "--name", stem], cwd=HERE, capture_output=True, text=True)
-    print(time.strftime("%H:%M"), "queued", job, p.stdout.strip()[-200:], flush=True)
+    print(time.strftime("%H:%M"), "queued", code, p.stdout.strip()[-200:], p.stderr.strip()[-300:], flush=True)
 
 if __name__ == "__main__":
     main()

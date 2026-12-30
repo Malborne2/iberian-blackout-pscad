@@ -21,6 +21,10 @@ KREC, KB, GREC, GBASE = ("v112kb1", "v112k", "v112ge2b", "v112ge2")   # paper se
 if "--stand-in" in sys.argv:
     i = sys.argv.index("--stand-in"); KREC, KB, GREC, GBASE = sys.argv[i + 1:i + 5]
 GV = os.path.join(HERE, "v112_gvalues.json"); CREF = os.path.join(HERE, "stagec_night_v112ge2C.txt")
+# paper 2026-12-30, round 2: Granada (RES_Plant 0) and 4a (RES_Plant 3) forced as v112kg, by timer, nothing else
+FG = {"394.44": "Vt1=1.5000,Tt1=0.02,Trel=0.15,Tforce=69.220", "646.67": "Vt1=1.2000,Tt1=0.42,Trel=0.15,Tforce=88.443"}
+FORCED_ALLOW = r"RES_Plant [03] P0  (Tforce 1e9 -> (69\.220|88\.443)|Tt1 [\d.]+ -> 0\.(02|42)|Vt1 [\d.]+ -> (1\.5000|1\.2000))$"
+FORCED = ("gfm", "p1", "p4", "p4e", "p10s800", "gfm34")
 OLD_G = ("gfm", "gfm34", "p3f", "p1")                     # their G ran with 4a at 1.07295: relay check before C (paper sec 219)
 
 def lagged(rec, build):
@@ -43,9 +47,11 @@ def gvalues():
     if "--stand-in" not in sys.argv and not DRY: json.dump(out, open(GV, "w"))
     return out
 
-def g_sets(code):
+def g_sets(code, size=""):
+    forced = code.endswith("F"); code = code[:-1] if forced else code
+    floor = int(size) / 1000 if code == "p5" and size else 1.125; mvar = size if code == "p2r" and size else "150"
     V = gvalues(); gra, bad = V["gra"], V["bad"]
-    if code == "p5": gra, bad = max(gra, 1.125), max(bad, 1.125)
+    if code == "p5": gra, bad = max(gra, floor), max(bad, floor)
     line = next(l for f in sorted(os.listdir(HERE)) if re.match(r"queue_jobs_s36v100.*\.txt$", f) for l in open(f"{HERE}/{f}", encoding="utf-8") if l.startswith("G100 "))
     sets = re.findall(r'--set "([^"]*)"', line)
     new = {"394.44": f"Vt1={gra:.5f},Tt1=0.5,Trel=0.15,Tforce=1e9", "646.67": f"Vt1={bad:.5f},Tt1=11.0,Trel=0.15,Tforce=1e9"}
@@ -54,8 +60,10 @@ def g_sets(code):
         sets = [f"RES_Plant|Sbase={sb}|{v}" if s.startswith(f"RES_Plant|Sbase={sb}|") else s for s in sets]
     assert not any("P0=1045|" in x and "Wuf" in x for x in sets)
     sets.append("SyncUnit|P0=1045|Wuf=299.080")   # as night_ge.py
-    if code == "p5": sets = [re.sub(r"(Vt[123])=([\d.]+)", lambda m: f"{m[1]}={max(float(m[2]), 1.125):.5f}", s) for s in sets]
-    if code == "p2r": sets.append("PATCH|patch_auto_shunt.py|--mvar=150 --only=GRA --pre= --v1=0.90 --v2=0.91 --ramp=67.5:68.5")   # as the v68 P2r: from r 55.5
+    if code == "p5": sets = [re.sub(r"(Vt[123])=([\d.]+)", lambda m: f"{m[1]}={max(float(m[2]), floor):.5f}", s) for s in sets]
+    if forced:
+        for sb, v in FG.items(): sets = [f"RES_Plant|Sbase={sb}|{v}" if s.startswith(f"RES_Plant|Sbase={sb}|") else s for s in sets]
+    if code == "p2r": sets.append(f"PATCH|patch_auto_shunt.py|--mvar={mvar} --only=GRA --pre= --v1=0.90 --v2=0.91 --ramp=67.5:68.5")   # as the v68 P2r: from r 55.5
     return sets
 
 def kcheck(code):
@@ -67,13 +75,18 @@ def kcheck(code):
     if code in STRICT and (abs(dv) > 2 or abs(dp) > 150): sys.exit("K CHECK FAIL: stage G not started")
 
 def run_g(code, cpu):
-    m = "" if code in ("ref", "ref2", "p2r", "p5") else code
+    code, _, size = code.partition("@")                   # round 3 rung: p2r@100, p5@1115 (= 1.115 pu)
+    assert not size or code in ("p2r", "p5"), ("no rungs for", code)
+    forced = code.endswith("F"); assert not forced or code[:-1] in FORCED, code
+    m = "" if code in ("ref", "ref2", "p2r", "p5") else code[:-1] if forced else code
     if code in ("p4", "p7", "p1", "p3f") and "--stand-in" not in sys.argv: kcheck(code)
     base, name = f"v112{m}k", {"ref": "v112ge", "ref2": "v112ge2"}.get(code, f"v112{code}ge")
+    if size: name = f"v112{code}_{size}ge"
     a = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", base, "--from", "b2", "--name", name, "--cpu", cpu]
     if code == "ref2": a += ["--case-base", "v112ge", "--case-allow", r"RES_Plant \d+ .*Vt1 1\.07295 -> 1\.07030$"]   # only 4a differs from v112ge
     if code == "p2r": a += ["--allow-extra", "varrlc0.AR,varrlc0.AV1,varrlc0.AV2,varrlc0.AT0,varrlc0.AT1,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,varrlc0.CV,varrlc0.CF"]
-    for s in g_sets(code): a += ["--set", s]
+    if forced: a += ["--case-base", f"v112{m}ge", "--case-allow", FORCED_ALLOW]
+    for s in g_sets(code, size): a += ["--set", s]
     print(name, "from", base, {k: v for k, v in gvalues().items()}, flush=True)
     if DRY: return print("\n".join(x for x in a if "394.44" in x or "646.67" in x or x.startswith("PATCH")))
     os.chdir(W + "/w36"); raise SystemExit(subprocess.run(a).returncode)
@@ -134,7 +147,8 @@ def run_c(code, cpu):
         return run_spec("v112kg", "v112kgC", write(os.path.join(HERE, "stagec_night_v112kgC.txt"), "v112kgC", K), 100, cpu)
     if code in OLD_G: relay_check(code)
     code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
-    assert not size or code in ("P2s1", "P6a", "P5c"), ("no rungs for", code)
+    assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p5"), ("no rungs for", code)
+    forced = code.endswith("F"); assert not forced or code[:-1] in FORCED, code
     src = cref(); K = dict(x.split("=", 1) for x in open(src, encoding="utf-8").read().split("|", 1)[1].split())
     if code == "ge2C":                                   # paper 2026-12-30: Part I candidate, listed losses as in v102ge2C, to t 100
         return run_spec(GBASE, "v112ge2C", write(os.path.join(HERE, "mitigation", "part2v2", "stagec_v112ge2C.txt"), "v112ge2C", K), 100, cpu)
@@ -142,9 +156,21 @@ def run_c(code, cpu):
     base, name, extra, dur = GBASE, f"v112p2{code}", {}, 142
     ramp0 = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";") if not x.startswith("patch_unscale.py"))
     if code == "REF": dur = 112
-    elif code in LONG or code in ("p2r", "p5"):
+    elif forced:
         base, name = f"v112{code}ge", f"v112{code}C"
-        if code == "p5": extra = dict(vtmin="1.125")
+        kg = dict(x.split("=", 1) for x in open(os.path.join(HERE, "stagec_night_v112kgC.txt"), encoding="utf-8").read().split("|", 1)[1].split())
+        for key in ("rvt", "rtt", "tforce", "trel", "rforce"):    # only the two plants' relay keys, as v112kgC
+            d = dict(x.split(":", 1) for x in K.get(key, "").split(",") if x); e = dict(x.split(":", 1) for x in kg.get(key, "").split(",") if x)
+            for b in FG:
+                if b in e: d[b] = e[b]
+                else: d.pop(b, None)
+            K[key] = ",".join(f"{a}:{v}" for a, v in d.items())
+        src = write(os.path.join(HERE, f"stagec_night_{name}_src.txt"), name, K)
+        extra = dict(casebase=f"v112{code[:-1]}C", caseallow=r"RES_Plant\s[03]\sP0\s+[TV][a-z]")
+    elif code in LONG or code in ("p2r", "p5"):
+        rung = "_" + size if size else ""
+        base, name = f"v112{code}{rung}ge", f"v112{code}{rung}C"
+        if code == "p5": extra = dict(vtmin=f"{int(size or 1125) / 1000:.3f}")
     else:
         pat = {"P6a": f"patch_hvdc_q.py:--mvar=1200,--pre={GREC}", "P6b": "patch_hvdc_p.py:--mw=1000", "C1": "patch_no_shed.py:--on=1", "C2": "patch_perfect_shed.py:--on=1",
                "P2s1": f"patch_delay_apply.py:--mvar=1500,--delay=1,--south,--pre={GREC}", "P2s3": f"patch_delay_apply.py:--mvar=1500,--delay=3,--south,--pre={GREC}"}

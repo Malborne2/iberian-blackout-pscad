@@ -25881,3 +25881,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - night_mgr.py (new): scores finished C runs (outcomes in mitigation/part2v2/night_outcomes.json), compresses them (NTFS LZX), queues round 3 rungs of P2s, P6a, P5c; wakes the session for round 2 and the other rungs (no runner for them yet), disk < 15 GB, 30 min idle, 07:00. Tested on v105ge2Cc: collapsed, separation r 81.37.
 - mitigation/part2/settled_check.py copied from agent/claude-paper/part2-campaign.
 - C: 33 GB free; finished records compressed.
+
+### 404. Runners for rounds 2 and 3 (paper order, 2026-12-30) (agent: claude-main)
+
+- Units: the collapse stop and night_mgr divide machine speed (rad/s) by 2 pi.
+- Round 2, code <m>F (gfm, p1, p4, p4e, p10s800, gfm34): G from the measure's K record with Granada (Vt1 1.5, Tt1 0.02, Tforce 69.220) and 4a (Vt1 1.2, Tt1 0.42, Tforce 88.443) as v112kg; C with v112kgC's rvt / rtt / tforce / trel / rforce keys for these two plants. Chains v112<m>F in best_chain.json, control = the measure's own emergent G and C. gfmF G dry run PASS, 6 differences (2 plants x 3), state checks of all six PASS.
+- Round 3: p2r@<Mvar> and p5@<mV/V> (G + C), P2s1@, P6a@, P5c@ (C only). G dry runs p2r@100 and p5@1115 PASS.
+- Stage C of a follow-up cannot be dry-run before its G ends (and, for round 2, the emergent C is built): its gate runs when the job starts.
+- night_mgr.py queues all of these; own-chain rungs (from r 0) have no runner yet.
