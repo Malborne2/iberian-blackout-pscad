@@ -25438,3 +25438,9 @@ Signed: claude-paper.
 ### 195. Part II, second campaign: 18 measures and one reference (2026-12-30, agent: claude-paper)
 - Plan: `iberia_eq/pscad/mitigation/part2/PART2_PLAN_V2.md`, from the review of the 109 valid tests of the first campaign. One emergent base replaces four bases; one size per question.
 - **Ordered first:** the reference on v102ge2 without ramp and timed losses. Hypothesis: it still collapses, later than the best run (all reference runs of the first campaign did).
+
+### 196. A voltage law for small PV can replace most of the timed ramp (2026-12-30, agent: claude-paper; owner's question)
+- Idea of sec 178, now tested offline with pv_law.py on v102ge2b + v102ge2Cc (its own plant voltages; ramp 3,130 MW, r 77.94-79.44). Law: small PV (4,447 MW, SOURCES sec 33) trips on the highest voltage held for T s, normal distribution.
+- Free spread: thresholds almost sharp (0-1.2 kV), rms r 72-81 278-402 MW. **Spread at least 3 kV, held 1.0 s, mean 440 kV: 2,419 MW at r 79.0, 2,527 at 79.5 (ramp 3,130), rms 310 MW; 737 MW already tripped by r 72.** Not used in the fit: the report's 515 of 3,340 MW by r 72 (Fig 4-80), scaled to all PV below 1 MW, is 686 MW. Spread 6 kV: 2,198 MW at 79.5, rms 412 MW.
+- Limits: [fit], mean and spread have no source; about 760 MW comes too early (r 77.5-78); open loop (the voltages come from the run with the ramp). The timed listed losses (`unlate`) are not covered.
+- **Consequence for Part II:** with this law Part I and Part II can use the same model, and a measure that lowers the voltage also lowers this loss. Without it, Part II leaves the loss out, which favours the measures.
