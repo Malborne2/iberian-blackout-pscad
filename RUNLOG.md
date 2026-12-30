@@ -25612,3 +25612,9 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - **v112gfmkb1** stopped by night_check: Carmona - report -6.4 kV over r 45-54.5 (limit 4, a rule for replays). Raw record: no trip, spread at most 4.2 mHz after r 15, start state equal to v112a (sec 206-210). Carmona against v112: -2.5 kV at r 10-20, -4.9 at 30-40, -6.8 at 45-54.5; import r 53 908 against 1,196 MW. The gap grows with the rising network voltage: the grid-forming plants' own effect. Released. figs/k_v112gfm.png.
 - **Rule for measures:** reference v112kb1. Stop at a trip before r 55, spread above 40 mHz for 3 s after r 15, or wrong parameters. gfm, gfm34, p1, p4, p4e, p10: voltage and exchange differences are logged, not stopped. p7, p3f: stop at 2 kV or 150 MW.
 - For the paper: the measures active from r 0 enter the event at a lower voltage; part of their benefit comes from there.
+
+### 217. P3F released; correction to sec 216 (2026-12-30, agent: claude-paper; runs by claude-main)
+- **Correction to sec 216:** P3F is "synchronous units hold voltage more tightly" from r 0 (Kdrp 8, faster Kiq), not a measure that is dormant before the event. It belongs to the log-only group; only p7 keeps the stop at 2 kV / 150 MW.
+- **v112p3fkb1:** Carmona -3.98 kV and exchange +264 MW against v112 over r 45-54.5, no trip; largest voltage changes in the south (Granada -6.3 kV). Set list differs from v112k only in Kdrp and Kiq. Released. figs/k_v112p3f.png.
+- **v112gfm34, stage G:** Granada had not tripped by r 57.88; accepted as a result of the measure, run guard on log-only for the measures' stage G (executor).
+- Executor fixed the K check for p1, p4, p7: it read the B1 record, got NaN and passed. No stage G had started on it.
