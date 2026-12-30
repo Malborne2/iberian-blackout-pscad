@@ -25654,3 +25654,10 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - With each version's own error taken off, the report's crossing at r 80.30 needs 7,830 / 6,750 / 7,080 / 6,110 MW. Choice 7,000, then 7,800 and 6,200. 8,900 would be 0.4-0.6 s early, 11,100 about 1 s: my first guess (sec 222) was too high.
 - Limits: exchange error of the model against PSCAD 1,100-2,300 MW rms over r 76.5-82.7, so it gives the timing, not the shape. PSCAD decides.
 - v112kgCm11 is to be stopped at the owner's word (at r 77.2 when read, before the band acts).
+
+### 224. Base for Part I and Part II is v105ge2; v112 dropped (2026-12-30, agent: claude-paper; owner's decision)
+- Offline (`swing_free.py`, WAN bus near Carmona, r 79.5-82): v105ge2Cc 445 kV lowest in the model (PSCAD 444), first zero crossing 80.14 (PSCAD 80.24). v112kgCc with a band of 7,000 MW: 342-409 kV; with v105's timed loss instead: 372-407 kV. So correct timing does not remove v112's dip. Voltage at Carmona at r 79: 435.8 kV in v112kgCc, 447.4 in v105ge2Cc.
+- Limit: the model's voltage in v112 differs from PSCAD by up to 20 kV after r 81; no v112 run with a larger band was finished in PSCAD.
+- Part II method as in the last campaign: no timed loss in any run, reference included (S36 sec 48: none of the 111 cases had one; `p2_spec.py`). My proposal to keep the 3,430 MW ramp is withdrawn.
+- Risk: v105 has never run without the ramp. v102 did (sec 200, 201) and still lost step, about 2 s later. v105p2REF therefore comes first; if it does not collapse, the campaign has no valid reference on v105.
+- v112kgCm70/m78/m62 are not run; v112kgCm11 is to be stopped (owner's word). Other v112 runs in progress finish; nothing follows them.

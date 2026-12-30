@@ -81,3 +81,6 @@ Last, own chain from r 0 (8-10 h each, one per case tonight at most):
 No other sizes: REF, P6b, C1, C2, P8, P3F, GFM 34 % outside the south.
 
 **Never changed in any run:** small-PV band, plant relay settings and forced times (sec 219), frozen Kiq from r 76. Exception: the lever itself (P5, P5c, P8).
+
+## Base changed to v105ge2, 2026-12-30 (owner)
+Everywhere above, read v105ge2 for v112. No timed loss in any run, reference included, as in the first campaign. Relay settings of v105ge2. The reference runs first; the plan holds only if it collapses.
