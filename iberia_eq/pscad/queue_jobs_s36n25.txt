@@ -1,0 +1,7 @@
+# paper 2026-12-30: screening a-f, in that order
+R31L | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_r31L.txt --only v102r31L --dur-c 100
+S33L | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_s33L.txt --only v102s33L --dur-c 100
+R29L1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v101kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_101r29L.txt --only v101r29L --dur-c 100
+R31X | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_r31X.txt --only v102r31X --dur-c 100
+S31X | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_s31X.txt --only v102s31X --dur-c 100
+S31L1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v101kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_101s31L.txt --only v101s31L --dur-c 100

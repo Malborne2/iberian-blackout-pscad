@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 W = "C:/PSCAD_work/claude-main"; os.environ.update(PSCAD_WORK=W, PSCAD_RUNS=W + "/v2_runs", PSCAD_RUNROOT=W)
 ZONES = "CAT:2.0+ARA:2.0+CYL:2.0+NW:2.0+N:2.0+PT_N:2.0"
-GRA_BLOCK = {101, 102, 103, 105, 106}   # paper 2026-12-30: Granada (394.44) own OV relay blocked in K, G, C; only the G clock trips it
+GRA_BLOCK = {101, 102, 103, 105, 106, 107}   # paper 2026-12-30: Granada (394.44) own OV relay blocked in K, G, C; only the G clock trips it
 PSS_P0 = {660, 1045, 1692, 570, 290, 1520, 760, 1035, 621, 414, 535}            # the units of T4
 def tool(*x):
     r = subprocess.run([sys.executable, os.path.join(HERE, x[0]), *x[1:]], capture_output=True, text=True); print(r.stdout, r.stderr)
@@ -25,8 +25,9 @@ def units(pscx, xcc=None, h=None, pssk=None):
     tree.write(pscx, encoding="utf-8")
 def final(ver, pscx, base=True):
     if base: tool("patch_v97.py", "--pscx", pscx)
-    if ver in (101, 102, 103):
-        if "on 16 loads" not in tool("patch_alpha76.py", "--pscx", pscx, "--alpha", "1.5", "--old", "0.8", "--zone", ZONES, "--run", W + "/v2_runs/v97a"): sys.exit("patch_alpha76: not 16 loads")
+    al, zn = ("1.2", ZONES.replace(":2.0", ":1.6")) if ver == 107 else ("1.5", ZONES)   # v107: paper 2026-12-30
+    if ver in (101, 102, 103, 107):
+        if "on 16 loads" not in tool("patch_alpha76.py", "--pscx", pscx, "--alpha", al, "--old", "0.8", "--zone", zn, "--run", W + "/v2_runs/v97a"): sys.exit("patch_alpha76: not 16 loads")
     if base: tool("patch_core.py", "--pscx", pscx, "--es", "95", "--pt", "40.7", "--knee", "1.21", "--xair", "0.2")
     if ver >= 102: units(pscx, xcc="0.10", h="16.0", pssk="20" if ver == 103 else None)
 def vdf(run, build, sbase="646.67"):

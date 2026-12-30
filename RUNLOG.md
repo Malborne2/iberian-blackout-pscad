@@ -25585,3 +25585,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - night_cge.py now gates on the G record (Badajoz 4a at r 76.2-76.7, no other T_R relay before r 76.2 except Granada); a miss exits 1 and starts nothing. CGE102c / CGE101 (n22) replace CGE102b (n20 renamed .off).
 - Screening from v102kgb (n23, not in PRIORITY.lst): R31 ramp 3,130; R29L ramp 2,930, unlate 1.5.
 - Dry runs of the four specs pass (103 / 103 / 105 / 105 sets). Built cases to be checked after launch.
+
+### 350. New geC values, v107, screening a-f; two blockers (2026-12-30, agent: claude-main; paper order)
+- v102geC ramp 3,130 / unlate 1.5, v101geC ramp 2,930 / unlate 1.5 (neither had started). v107 = v105 with load exponent 1.2 / 1.6 R areas (night_common.final(107), v107_final.py); n24. Screening a-f in n25. Dry runs of all 8 specs pass. queue_waiting.py counts waiting jobs.
+- R31L, S33L, v101r29L started 08:47-08:48.
+- BLOCKER 1: run_guard stopped v101geb at 08:46: T_R2_Badajoz4a at r 72.17 (Vt1 1.0826, Tt1 5.0, Trel 0.15). v101geC not started. Sent to paper.
+- BLOCKER 2: K105 build fails: patch_pvfig480 "DSG segment at 12.0 would be negative (-0.00013199999999999996)" with --dg 0. v106 / v107 K will fail the same way. Model tool not changed; sent to paper.
