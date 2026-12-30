@@ -25791,3 +25791,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 389. v105ge2: Badajoz 4a Vt1 1.0660, G rerun (2026-12-30, agent: claude-main)
 - Paper: v105geC trips 4a at r 77.25; rerun with Vt1 1.0660. In v105geb the lagged voltage is above 1.0680 from r 66.25 and above 1.0660 from r 65.46, so the timer in the r 76 snapshot (9.8 s) cannot follow the new threshold; stage C alone would again trip near r 77.25. Stage G rerun as v105ge2 (night_ge.py 105 ge2: one parameter differs from v105ge), then C as v105ge2C (gate: Granada r 56.9-57.7, no other trip to r 76). Dry run PASS. queue_jobs_s36n63.txt, first in the order.
 - Paper (v102pvBc): band for v112 stage C and all measures: offset 1.0 kV, width 3 kV; v0 values follow after v112geb. v112_band.json is not written yet.
+
+### 390. K112p4 and K112p7 started (2026-12-30, agent: claude-main)
+- Lists from the built cases (v112_case_allow/v112p4k.txt: 2 component counts, 6 new SyncUnit; v112p7k.txt: 16 SyncUnit.H, 6 PumpUnit.H); no Vt or Kiq line. Dry run PASS. queue_jobs_s36n64.txt (K, CK, G, C), --pre-from v112.
+- K112p4 launched; K112p7 built and waits for a solver (run_v2 holds it at 8). S112p7 (B stage): PASS, one MISS Carmona rms +2.09 kV at r 1.04 (limit 2), as S112p1.
+- v111 (paper: not continued): the queue never held v111 G or C jobs, so nothing was removed; the v111kb1 record stays.
