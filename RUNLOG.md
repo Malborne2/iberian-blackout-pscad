@@ -25632,3 +25632,7 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - **Small-PV band [fit]:** 4,447 MW, width 3 kV, v0 = highest held voltage before r 76 in v112geb + 1.0 kV (pv2_v0.py): ARA 421.83, BAD 437.45, CAC 432.33, CAT 413.72, CYL 417.30, GRA 434.69, MAD 426.85, N 427.47, NW 412.64, SCE 443.44, SE 432.98, VAL 433.99, WAN 433.08. Same values in every measure. No band trip in the record (4a is dormant before r 76, so v112ge2 gives the same voltages).
 - Check of the voltage measure: the law reads VF (filtered PLL-type measurement, not recorded). Its 1 s tracker PVr agrees with the lagged rms of V within 0.1 kV at r 0 in v112a (MAD, CAT; the other buses' trackers are not recorded).
 - v112kgb's held voltages are 0.0-0.9 kV lower than v112geb's: the clocked early look (v112kgC) will lose somewhat less.
+
+### 220. P1 (voltage control, 24 %) at 55 s: own effect (2026-12-30, agent: claude-paper; run by claude-main)
+- **v112p1kb1:** Carmona against v112 -11.1 kV and exchange +464 MW over r 45-54.5; no trip, spread at most 4.0 mHz after r 15. Set list differs from v112k only in the two plants' voltage control (Qmode 1, Kqv 15, 2 % / 1 s, limit 0.3 pu).
+- The two plants raise their reactive current steadily, 0.092 -> 0.177 and 0.106 -> 0.150 pu, about 410 Mvar together at r 53; both below the 0.3 pu limit, active current falls as in the other plants. Lower voltage lowers the load, hence the smaller import. Accepted. figs/k_v112p1.png.
