@@ -25608,3 +25608,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 354. Stage C gate of the ge2 runs (2026-12-30, agent: claude-main)
 - GE102d ended at 10:26. CGE102d failed: the gate read the build folder, but a finished record is in v2_runs (bug of mine, fixed). Re-check: only Granada tripped (r 57.038); record ends at r 76.05, so the Badajoz window 76.2-76.7 lies after stage G. Asked the paper session before starting stage C.
+
+### 355. New gate; geC runs started (2026-12-30, agent: claude-main; paper order)
+- Gate (night_cge.py): G record to r 76.0, Granada at r 56.9-57.6, no other plant relay trip. Passed for v102ge2 (57.038) and v101ge2 (57.402). CGE102d started 10:37, CGE101d 10:37. Badajoz 4a (76.2-76.7) is checked in the C records.
+- v105 / v106 / v107 stage C ramps 3,430 / 3,730 / 3,630, unlate 1.5.
+- No more ramp-shift screening. v102r33L withdrawn (solver not started; stopped by my own process tree). v101r34L was already solving: kept.

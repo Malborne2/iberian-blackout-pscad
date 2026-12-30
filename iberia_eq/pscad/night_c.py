@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys
 import numpy as np
 import night_common as n
 ver, extra, cpu = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; os.chdir(n.HERE)
-mw = {101: 3730, 102: 3930, 103: 3930, 104: 3930, 105: 3130, 106: 3130, 107: 3130}[ver] + extra
+mw = {101: 3730, 102: 3930, 103: 3930, 104: 3930, 105: 3430, 106: 3730, 107: 3630}[ver] + extra
 vt = float(open(f"night_v{ver}_vt.txt").read()) if os.path.exists(f"night_v{ver}_vt.txt") else None
 base = f"v{ver}kg"
 if vt and os.path.exists(f"{n.W}/v2_runs/v{ver}kgpb"):
