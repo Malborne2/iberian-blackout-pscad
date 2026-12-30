@@ -25912,3 +25912,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 408. Follow-up job lines broke the runner wrapper (agent: claude-main)
 
 - "# night follow-up" commented out the closing bracket of "( cmd ); ...": G112gfmF exit 2 at 22:05 (no run). Lines now end with && true "night follow-up"; queue_check.py --add runs bash -n on every command in the runner wrapper (rejects the old form). jobs_s36n74 withdrawn, jobs_s36n75 queued. night_mgr wakes within 20 s if CSPEC fails.
+
+### 409. Stage C held; two band runs from v112kgb (paper) (agent: claude-main)
+
+- jobs_s36n73 (CSPEC, CREF, ge2C, all measure C) withdrawn at 22:19, to be re-queued unchanged once paper has chosen one band. v112kgC judged too late (48 Hz at r 84.16, France opens r 82.93).
+- jobs_s36n76: v112kgCm9 (band 8,900 MW) and v112kgCm11 (11,100 MW); only PV2K differs from v112kgC (case diff 1 line each); collapse stop on; PRIORITY.lst holds only s36n76 until they start (old list in recover/PRIORITY.lst.sec409).
+- Third run (m9 with listed losses x1.5) not queued: v112kgC already has unlate=1.5@80 and the same patch_unscale calls as v105ge2C, so it would repeat m9. Asked paper.
+- Dashboard: BEST RUN is v105ge2C; v112kgC labelled too late.

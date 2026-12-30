@@ -1,0 +1,3 @@
+# S36 sec 409: v112kgC with another small-PV band total (claude-main, paper)
+KGCM9 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c kgCm9 {cpu}
+KGCM11 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c kgCm11 {cpu}

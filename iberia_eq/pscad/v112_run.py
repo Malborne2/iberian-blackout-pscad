@@ -160,10 +160,14 @@ def relay_check(code):
 
 def run_c(code, cpu):
     if code == "geC": return print("superseded by ge2C (paper sec 219): nothing to run")
-    if code == "kgC":                                    # paper sec 219: early look, Granada and 4a on timers (4a at r 76.44), as night_c.py
-        K = shifted("v112kgb", "v112kgC"); K["rvt"] += ",394.44:1.5000"
+    if code in ("kgC", "kgCm9", "kgCm11"):               # paper sec 219: early look, Granada and 4a on timers (4a at r 76.44), as night_c.py
+        name = "v112" + code
+        if code != "kgC":                                # paper 2026-12-30: only the small-PV band total changed; stop 5 s after the collapse
+            B = band(); B["mw"] = dict(kgCm9=8900, kgCm11=11100)[code]; path = os.path.join(HERE, f"v112_band_{code}.json")
+            json.dump(B, open(path, "w")); os.environ["V112_BAND"] = path; os.environ["PSCAD_COLLAPSE_STOP"] = "1"
+        K = shifted("v112kgb", name); K["rvt"] += ",394.44:1.5000"
         assert "646.67:76.443" in K["rforce"]
-        return run_spec("v112kg", "v112kgC", write(os.path.join(HERE, "stagec_night_v112kgC.txt"), "v112kgC", K), 100, cpu)
+        return run_spec("v112kg", name, write(os.path.join(HERE, f"stagec_night_{name}.txt"), name, K), 100, cpu)
     if code in OLD_G: relay_check(code)
     code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
     assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p5"), ("no rungs for", code)
