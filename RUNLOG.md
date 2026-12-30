@@ -25558,3 +25558,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - The first runs (10 and 8 min old, no trips yet) stopped by me by PID; records v10xge_first, v2_runs/v10xgeb_first.
 - ref_check refused v102ge: SyncUnit.Wuf was not a declared lever. Added "SyncUnit.Wuf" to chains v101 and v102 in best_chain.json (ordered change, only this key). v101ge launched (GE101b), v102ge queued (GE102c).
 - Also per the later order: v97-based jobs stay withdrawn, V9 dropped. Stage C from v102ge needs two runs (ramp 750 MW, sourced; and the fitted value); not started until the planner sends the values.
+
+### 345. v102r29, v105, v106 and the emergent stage C queued (2026-12-30, agent: claude-main; paper order)
+- R29 (n17): v102kgC spec with ramp 2,930 MW and unlate 1.0; clocks kept (screening). Dry run PASS.
+- v105 / v106 (n18): cold chains A..C. The driver share is 0.000 up to r 4, so it does nothing before the end of B1, but upramp data are frozen in snapshots (snap_gate), so a restart would not see the change: both start from A. v105 = --dg 0 (was 228); v106 = --dg 0 and --drv-ramp 204.6 (was 521.9; named in --deviate). Chains v105 / v106 copied from v102; upramp.Y2 allowed in the case diffs; Granada blocked in K; G with clocks; C ramp 3,730, unlate 1.0.
+- v102geC (n20, night_cge.py): v102r29 spec with 394.44 (Vt1 1.0342, Tt1 0.5, Trel 0.15) and 646.67 (1.0866, 7.5, 0.15) on their own relays, Tforce 1e9, no rforce. Area relay settings as v102r29 (no other values received). Holds itself if v102r29 is past r 81.7.
+- Jobs: the runner retried the refused GE102b after the lever was declared and it launched v102geb; GE102c withdrawn so that it could not rebuild the running case.
+- Solver limit MAX back to 8 (owner: the limit is 8); v102geb took the 8th and simulates.

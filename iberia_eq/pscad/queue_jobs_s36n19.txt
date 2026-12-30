@@ -1,0 +1,2 @@
+# paper 2026-12-30: emergent stage C of v102ge
+CGE102 | 1 | ok:jobs_s36n16:GE102c | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_cge.py {cpu}
