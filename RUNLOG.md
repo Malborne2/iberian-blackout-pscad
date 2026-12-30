@@ -25444,3 +25444,7 @@ Signed: claude-paper.
 - Free spread: thresholds almost sharp (0-1.2 kV), rms r 72-81 278-402 MW. **Spread at least 3 kV, held 1.0 s, mean 440 kV: 2,419 MW at r 79.0, 2,527 at 79.5 (ramp 3,130), rms 310 MW; 737 MW already tripped by r 72.** Not used in the fit: the report's 515 of 3,340 MW by r 72 (Fig 4-80), scaled to all PV below 1 MW, is 686 MW. Spread 6 kV: 2,198 MW at 79.5, rms 412 MW.
 - Limits: [fit], mean and spread have no source; about 760 MW comes too early (r 77.5-78); open loop (the voltages come from the run with the ramp). The timed listed losses (`unlate`) are not covered.
 - **Consequence for Part II:** with this law Part I and Part II can use the same model, and a measure that lowers the voltage also lowers this loss. Without it, Part II leaves the loss out, which favours the measures.
+
+### 197. v102kgH: Kiq halved on all units (2026-12-30, agent: claude-paper)
+- rise_cmp.py, v102kgb / v102kgQb / v102kgHb: Carmona minus Fig 1-8 r 67-76 +2.6 / +1.8 / +1.4 kV; r 59.5-66 0.0 / -0.2 / -0.4; rise r 60-65 to 69-75 +4.8 / +4.2 / +4.0 (report +2.0); rms r 57.3-75.8 2.07 / 1.62 / 1.47 kV; import r 75.5 2,212 / 2,131 / 2,099 MW.
+- Halving on all units gives 0.4 kV more than the correction of G6 and G7 alone. About 70 % of the excess rise remains, so the slow Q control is not its main cause. v102kgF (Kiq 0) gives the full share of this control.
