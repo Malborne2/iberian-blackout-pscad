@@ -25366,3 +25366,8 @@ Signed: claude-paper.
 - Cause: with Granada on its own relay the plant voltage is 0.0012-0.0013 pu higher than in the clock runs that gave the settings (relay_cal.py, sec 174). Those settings picked up on the flat part after r 67-68, where such a shift moves the pickup by seconds.
 - New tool relay_live.py uses the voltage of the emergent run itself. With Tt1 11 s the pickup lies on the rise at r 65.4-65.7, inside both live records: v102 Vt1 1.0772 trips r 76.44, v101 1.0748 r 76.42; band for r 76.44 +- 0.24: 1.0770-1.0777 and 1.0737-1.0758. Both are [fit], fixed for the whole G and C stages. The report gives no setting for this plant that we use.
 - **Ordered:** v102ge2, v101ge2 (only these two values changed), then stage C. K105 failed to build: patch_pvfig480 would make the first driver segment negative by 0.00013 pu (about 3 MW); clamp at 0 and carry the rest into the next segment, sum unchanged.
+
+### 184. v102 screening complete: losses x1.5 bring the final fall forward (2026-12-30, agent: claude-paper)
+- v102r29Lc (ramp 2,930, losses x1.5; figs/overlay_v102r29Lc_z.png): exchange 1,176 MW, final fall 5.7 kV, 0.20 s late, f 0.13 Hz (Y5 0.16). v102r31c (3,130, x1.0): 1,125 MW, 8.8 kV, 0.46 s late, f 0.14 Hz. v102r29c: 1,372, 10.0, 0.62, 0.17.
+- So 3,130 with x1.5 (v102geC as ordered) should end about 0.05-0.1 s late.
+- v102ge: Badajoz tripped at r 75.81 (executor); predicted 75.82 (sec 183).
