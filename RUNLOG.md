@@ -25778,3 +25778,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - refused.py (paper): a case refused by case_diff / verify_case / ref_check ends after 151 s, so the queue runner does not retry it; it is listed on the dashboard. build_rt, stage_variant, run_dashboard use it.
 - S112p1 had been dropped with the n55 trim; night_check run by hand: PASS, chain_check 1 MISS Carmona rms +2.08 kV at r 1.04 (limit 2).
 - p1_vset.py failed with KeyError res when the K line has no res= (fixed). v112p1k built: 382 parameter lines, all declared levers, no Vt line; dry run PASS. K, CK, G, C queued (queue_jobs_s36n62.txt).
+
+### 387. Clean-up of finished experiments (2026-12-30, agent: claude-main)
+- Paper session order (owner asked, paper RUNLOG sec 211): claude-paper cleanup_records.py, list-only total matched (4,051 files, 28.98 GB). No waiting or running job reads a listed record.
+- Run with --go without its group 2: 3,948 files, 24.09 GB deleted (raw .out of discarded v101-v110 runs with curve copies, stopped or replaced runs, resbench). Snapshots, logs, infx, case files kept. C: free 22 -> 44 GB.
+- Group 2 (103 local v2.npz, 4.89 GB, v68lim Part II records, each with a same-size OneDrive copy) NOT deleted: the order also says to delete nothing of v68. Asked the paper session.
