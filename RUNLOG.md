@@ -25572,3 +25572,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 347. A105 before v102r29 (2026-12-30, agent: claude-main; paper order)
 - v102geC uses the area relay settings of v102r29 (confirmed). A105 / A106 to run before v102r29 and v101ge. v101ge was already simulating and keeps running.
 - R29 was still building and held the last of the 9 runner job places: stopped by my own process tree, partial folders renamed _first, requeued as R29b (jobs_s36n21, not in PRIORITY.lst); jobs_s36n17 renamed .off so the runner does not retry R29. A105 started 07:28.
+
+### 348. Clean-up of old run records, paper list cleanup_20261230.txt (2026-12-30, agent: claude-main)
+- Owner's request given to the paper session, relayed. Script iberia_eq/pscad/clean1230.py (groups 1, 2, 3b, 4b) and copy1230.py (3a, 4a: paper session's backup_records.py, one run at a time, compared, then removed).
+- "Needed" = named by a queued or running job, a spec it uses, the best chain, or a guard. A first check also counted finished jobs and flagged many folders; it was narrowed to waiting and running jobs.
+- Removed: group 1 13 runs 5.21 GB; 2 45 runs 6.27 GB (channel count and last time equal to the OneDrive copy); 3b 15 runs 5.07 GB; 4b 10 runs 5.48 GB (.out only); 3a 8 runs 2.29 GB; 4a 29 runs 24.32 GB (.out only). Total 48.6 GB. Free disk 32 -> 55 GB (running jobs and the OneDrive copies use part).
+- Kept: every listed folder that held a snapshot keeps the .snp files and run.log (owner rule on snapshots). No listed run was skipped.
+- A106 failed once at launch (07:39, no solver output) and ran on its automatic retry (07:44).
