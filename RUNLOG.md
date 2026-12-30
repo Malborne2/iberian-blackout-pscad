@@ -25422,3 +25422,8 @@ Signed: claude-paper.
 ### 192. v111 fixed: export 500 MW at the start (2026-12-30, agent: claude-paper)
 - Executor's offline load flow for v111 (units at design, RES 0.9): N unit 760 MW / -74 Mvar, G4 570 MW, RES 20,590 MW, France AC export 255 MW. Report value about 500 MW ([CA] p.104: 1,500 net less 1,000 HVDC); v102 gives 280 MW at r 1.
 - Decision: Spanish load P lowered by one common factor (about 1 %, near 245 MW) until the export is 500 +-20 MW [fit, inside the uncertainty of the load]; load Q unchanged. Driver as v105, so v111 against v108 shows the effect of the start state alone.
+
+### 193. v102kgQ: G6 and G7 at Kiq 0.005 (2026-12-30, agent: claude-paper)
+- rise_cmp.py, clocks for Granada in both runs. Carmona minus Fig 1-8, r 67-76: +2.6 -> +1.8 kV; r 59.5-66: 0.0 -> -0.2; rise r 60-65 to 69-75: +4.8 -> +4.2 kV (report +2.0); rms r 57.3-75.8 2.07 -> 1.62 kV; import at r 75.5 2,212 -> 2,131 MW.
+- The change removes about a fifth of the excess rise; offline forecast was about a third (sec 188). The dip at r 58 is unchanged. In both runs the voltage climbs about 5 kV over r 63.5-69.
+- **Ordered:** v102kgF (Kiq 0 on all units, r 55-76, diagnostic): separates the slow Q control from other causes. v102kgH (x0.5) ends at about 12:58.
