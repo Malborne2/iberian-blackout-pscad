@@ -25796,3 +25796,12 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Lists from the built cases (v112_case_allow/v112p4k.txt: 2 component counts, 6 new SyncUnit; v112p7k.txt: 16 SyncUnit.H, 6 PumpUnit.H); no Vt or Kiq line. Dry run PASS. queue_jobs_s36n64.txt (K, CK, G, C), --pre-from v112.
 - K112p4 launched; K112p7 built and waits for a solver (run_v2 holds it at 8). S112p7 (B stage): PASS, one MISS Carmona rms +2.09 kV at r 1.04 (limit 2), as S112p1.
 - v111 (paper: not continued): the queue never held v111 G or C jobs, so nothing was removed; the v111kb1 record stays.
+
+### 391. K112p10 stopped by the run guard; K112 check PASS; p4e chain queued (2026-12-30, agent: claude-main)
+
+- K112p10 (run v112p10kb1, job jobs_s36n60:K112p10) exit 1 after 148 min. run_guard.log: `18:40:52 v112p10kb1: DEVIATES from the best run: BRKM3 at r 35.69 before r 76 (best: none) -> stopping PID 43228 tree`.
+  run.log: machine frequency spread rose from 37 mHz at t 45.97-46 region to 752 mHz at t 47.74. Not requeued. CK112p10, G112p10, C112p10 wait on it.
+- K112 ended exit 0. CK112: night_check PASS (chain_check 10 MISS, 1 warning; derived thresholds 9, reported, not a stop; Carmona mean r 45-54.5 +0.36 kV).
+- p4e K case dry run: PASS. Differences from v112k = 147 lines, all SQ/SV1/SV2 of the 49 load entries (SQ nonzero at SCE 300, CYL 150, CAR 150 = the declared layout). List: v112_case_allow/v112p4ek.txt.
+  Command: `STAGE_CHECK_ONLY=1 python iberia_eq/pscad/make_stagec.py --base v112 --from b1 --pre-from v112 --cpus 12 --spec iberia_eq/pscad/stagec_v112m.txt --only v112p4ek`.
+  Queued: queue_jobs_s36n65.txt (K, CK, G, C p4e) as jobs_s36n65.

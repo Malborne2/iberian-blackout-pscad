@@ -1,0 +1,5 @@
+# S36: p4e chain, list from the built case (claude-main 2026-12-30)
+K112p4e | 1 | ok:jobs_s36n47:STp4e,ok:jobs_s36n41:K112 | cd /c/PSCAD_work/claude-main/w36 && timeout 6h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112k/v2.gf81_x86/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/make_stagec.py --base v112 --from b1 --pre-from v112 --cpus {cpu} --spec iberia_eq/pscad/stagec_v112m.txt --only v112p4ek
+CK112p4e | 0 | ok:K112p4e | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v112p4ekb1 -- --run v112p4ekb1 --ref v102kb1 --case v112p4ek --ref-case v102k
+G112p4e | 1 | ok:CK112p4e,ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && timeout 8h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112ge/v2.gf81_x86/v2_01.out -o -f /c/PSCAD_work/claude-main/v2_runs/v112geb/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/v112_run.py g p4e {cpu}
+C112p4e | 1 | ok:G112p4e,ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p4e {cpu}
