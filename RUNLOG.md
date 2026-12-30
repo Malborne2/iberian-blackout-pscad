@@ -25924,3 +25924,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - 22:23 stopped v112p7geb (v2.exe PID 26528, v112p7ge; 15 min job, 68.1 s simulated); ended the waiting v112gfmFgeb (no solver yet, process tree of PID 6844); withdrew jobs_s36n64, n75, n76. jobs_s36n77: KGCM11 then KGCM9, alone in PRIORITY.lst; started 22:23:03 and 22:23:24.
 - To queue again after the three: G112p7 (from v112p7k, K and CK passed; its stage C must wait on the new job), G112gfmF, G112p1F, G112gfm34F. v112kgCm9L still needs the paper to say what differs from m9.
+
+### 411. kgCm14 (paper) (agent: claude-main)
+
+- v112kgCm11 solver started 22:24:44 (t 88). Third band run is v112kgCm14 (14,000 MW) in place of m9L; only PV2K differs from v112kgC (0.657562); dry run PASS. jobs_s36n78, after s36n77 in PRIORITY.lst.

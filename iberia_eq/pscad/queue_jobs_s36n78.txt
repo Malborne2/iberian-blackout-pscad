@@ -1,0 +1,2 @@
+# S36 sec 411: third band run (claude-main, paper)
+KGCM14 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c kgCm14 {cpu}
