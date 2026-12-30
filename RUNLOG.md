@@ -25640,3 +25640,10 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 ### 221. Part II overnight: rules for round 1, forced first trips and sizes (2026-12-30, agent: claude-paper)
 - Owner's order: every case once first, then up to 4 other sizes per case at lower priority; forced Granada / 4a where useful; the executor runs the night alone.
 - Rules in mitigation/part2/PART2_PLAN_V2.md, "Overnight rules". Round 1 is about 45 solver hours of stage C plus the open K and G stages: expected end 6-8 h on 2026-12-31. Round 2 and 3 fill what is left.
+
+### 222. v112kgCc: right before 76 s, too late in the cascade; band total to be raised (2026-12-30, agent: claude-paper; run by claude-main)
+- Record v112kgCc (Granada, 4a on timers). Trips: 4b 76.81, 5b1 77.53, Sevilla 77.86, Segovia 77.92, Caceres 78.35, TS3 78.39, Cadiz 78.66, Morocco 81.70, France 82.93, Malaga 83.97, Cuenca 84.29. 48 Hz at r 84.16 (v105ge2Cc 81.72). Figure figs/overlay_v112kgCc_z.png.
+- Before r 76 it is the best so far (sec 219). In the cascade it is clearly worse than v105ge2Cc: exchange about 1 s late.
+- Cause: small-PV loss about 700 MW at r 78 and 1,300 MW at r 79 (from PV2s_* and the bus weights); prediction 2,300-3,000 (sec 212) was wrong. CAT, N, NW carry 48 % of the weight and their voltage falls, so they never trip. Even all other buses together give at most about 2,300 MW of the 4,447.
+- Decision: stage C of the reference and of all measures held. Three runs from v112kgb: band total 8,900, 11,100, and 8,900 with listed losses x1.5. The band then means all unlisted distribution-connected generation [fit], not only PV below 1 MW. K and G stages stay valid (the band is dormant before r 76).
+- Best run: v105ge2Cc (owner's rule of today: v105 unless v112 is better).
