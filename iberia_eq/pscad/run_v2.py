@@ -74,6 +74,15 @@ def _hook(et, ev, tb):                                                # S30: any
     import traceback; L("RUN FAILED: " + "".join(traceback.format_exception_only(et, ev)).strip())
     traceback.print_exception(et, ev, tb)
 sys.excepthook = _hook
+def _busy_low_memory():                                                # paper 2026-12-30: no build next to 8 solvers below 2 GB free
+    import ctypes
+    class M(ctypes.Structure): _fields_ = [("len", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in ("tot", "free", "a", "b", "c", "d", "e")]
+    m = M(); m.len = ctypes.sizeof(M); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    n = subprocess.run(["tasklist", "/FI", "IMAGENAME eq v2.exe", "/NH"], capture_output=True, text=True).stdout.count("v2.exe")
+    return n >= 8 and m.free < 2e9
+for _k in range(96):
+    if not _busy_low_memory(): break
+    L("waiting: 8 solvers and less than 2 GB free memory, no build now"); time.sleep(300)
 FREE_MIN_GB = 15.0                                                    # owner rule 2026-11-26: C: reached 0 MB with 6 runs
 free_gb = shutil.disk_usage(r"C:\PSCAD_work").free / 1e9
 if free_gb < FREE_MIN_GB:
@@ -319,6 +328,21 @@ try:
         try: copy_outputs(); L("outputs of the failed run copied to", OUTD)       # S31 sec 28 (before: by hand)
         except Exception as x_: L("copy of outputs failed:", repr(x_))
         raise SystemExit(2)
+    # paper 2026-12-30 (overnight rules): Part II stage C only (v112_run sets the variable) - stop 5 s of model time
+    # after the median machine frequency falls below 47.5 Hz (looked at from r 77 = t 89); the record is kept, exit 0.
+    _cstop = os.environ.get("PSCAD_COLLAPSE_STOP") == "1"; _tlow = [None]
+    def _fmed():
+        if not WS:
+            try: WS.extend(_ws_index())
+            except Exception: return None
+        fs = []
+        for fno, col in WS:
+            try:
+                with open(os.path.join(BUILD, f"v2_{fno:02d}.out"), "rb") as fh:
+                    fh.seek(0, 2); n = fh.tell(); fh.seek(max(0, n - 4000))
+                    fs.append(float(fh.read().decode(errors="replace").strip().split("\n")[-2].split()[col]) / (2 * 3.14159265))
+            except Exception: return None
+        return sorted(fs)[len(fs) // 2] if fs else None
     while True:
         _rt.join(10)
         outs = sorted(glob.glob(os.path.join(BUILD, "v2_*.out")))
@@ -335,6 +359,12 @@ try:
                 and not (outs and os.path.getmtime(outs[0]) > t0)):          # S36 sec 105: priority run refused a seat: keep the slot, retry in place
             _seat_tries += 1; L(f"solver did not start (seat refused?): priority run keeps its slot, retry {_seat_tries} of 5 in 60 s"); time.sleep(60)
             ensure_licence(pscad, L); _rerr.clear(); _rt = _th.Thread(target=_runner, daemon=True); _rt.start(); t0 = time.time(); t_prog = t0; continue
+        if _cstop and tl is not None and tl > 89.0 and _rt.is_alive():
+            f_ = _fmed()
+            if f_ is not None and f_ < 47.5 and _tlow[0] is None: _tlow[0] = tl; L(f"collapse: median frequency {f_:.2f} Hz at t = {tl:.2f} s")
+            if _tlow[0] is not None and tl >= _tlow[0] + 5.0:
+                L(f"stopped {tl - _tlow[0]:.1f} s after the collapse (t = {tl:.2f} s); record kept, run counts as finished")
+                kill_solver(); copy_outputs(); L("outputs copied to", OUTD); _kill_own(); raise SystemExit(0)
         if not _rt.is_alive():                                        # prj.run() returned: judge the end
             txt = prj.output() or ""
             sc = re.findall(r"Status code\s*=\s*(-?\d+)", txt)

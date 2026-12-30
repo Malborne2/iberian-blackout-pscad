@@ -107,7 +107,8 @@ def shifted(grec, name):
     return K
 
 def write(out, name, K):
-    open(out, "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n"); return out
+    tmp = f"{out}.{os.getpid()}"                          # whole file at once: CREF and ge2C may start together
+    open(tmp, "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n"); os.replace(tmp, out); return out
 
 def cref():
     if os.path.exists(CREF): return CREF
@@ -132,9 +133,12 @@ def run_c(code, cpu):
         assert "646.67:76.443" in K["rforce"]
         return run_spec("v112kg", "v112kgC", write(os.path.join(HERE, "stagec_night_v112kgC.txt"), "v112kgC", K), 100, cpu)
     if code in OLD_G: relay_check(code)
+    code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
+    assert not size or code in ("P2s1", "P6a", "P5c"), ("no rungs for", code)
     src = cref(); K = dict(x.split("=", 1) for x in open(src, encoding="utf-8").read().split("|", 1)[1].split())
     if code == "ge2C":                                   # paper 2026-12-30: Part I candidate, listed losses as in v102ge2C, to t 100
         return run_spec(GBASE, "v112ge2C", write(os.path.join(HERE, "mitigation", "part2v2", "stagec_v112ge2C.txt"), "v112ge2C", K), 100, cpu)
+    os.environ["PSCAD_COLLAPSE_STOP"] = "1"               # paper overnight rules: Part II stage C only (not kgC, ge2C)
     base, name, extra, dur = GBASE, f"v112p2{code}", {}, 142
     ramp0 = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";") if not x.startswith("patch_unscale.py"))
     if code == "REF": dur = 112
@@ -144,7 +148,10 @@ def run_c(code, cpu):
     else:
         pat = {"P6a": f"patch_hvdc_q.py:--mvar=1200,--pre={GREC}", "P6b": "patch_hvdc_p.py:--mw=1000", "C1": "patch_no_shed.py:--on=1", "C2": "patch_perfect_shed.py:--on=1",
                "P2s1": f"patch_delay_apply.py:--mvar=1500,--delay=1,--south,--pre={GREC}", "P2s3": f"patch_delay_apply.py:--mvar=1500,--delay=3,--south,--pre={GREC}"}
-        if code == "P5c": extra = dict(tmin="5")
+        if size: name += "_" + size
+        if size and code == "P6a": pat[code] = pat[code].replace("--mvar=1200", "--mvar=" + size)
+        if size and code == "P2s1": pat[code] = pat[code].replace("--mvar=1500", "--mvar=" + size)
+        if code == "P5c": extra = dict(tmin=size or "5")
         elif code == "P8": extra = dict(const=re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"]))
         else: extra = dict(pat=ramp0 + ";" + pat[code])
     spec = p2_spec.build(base, src, name, extra)
@@ -158,7 +165,7 @@ def run_spec(base, name, spec, dur, cpu):
 
 def chk():
     t, c = load(f"{W}/v2_runs/v112p2REFc", "v2"); r = np.asarray(t) - 12
-    f = 50 * np.median([np.asarray(c[k], float)[:len(r)] for k in c if k.endswith(":Wspd")], axis=0)
+    f = np.median([np.asarray(c[k], float)[:len(r)] for k in c if k.endswith(":Wspd")], axis=0) / (2 * np.pi)   # rad/s
     low = np.flatnonzero((f < 47.5) & (r > 77))
     print(f"v112p2REF: record to r {r[-1]:.1f}, lowest median machine frequency {f[r > 77].min():.2f} Hz" + (f", below 47.5 Hz from r {r[low[0]]:.2f}" if len(low) else ""))
     sys.exit(0 if len(low) else 1)

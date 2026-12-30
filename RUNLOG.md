@@ -25872,3 +25872,12 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - G dry runs PASS: p2r, p4, p7, p4e, p10s800 (p4 / p7 / p4e / p10s800 with the K-end check skipped in the dry run only). p5 is running and passed.
 - Requeued as jobs_s36n72: G112p2r, C112p2r, G112p4, C112p4. No queued job points to jobs_s36n50 (the old lines that name it are all skipped).
 - Stage C of every measure is compared with control v112p2REF (CREF, built from v112ge2), not v112ge2C. Its dry run is open: CREF has not been built yet (waits on GE112b).
+
+### 403. Overnight setup for Part II (paper's overnight rules, 2026-12-30 21:36) (agent: claude-main)
+
+- Round 1 chains checked: no waiting job depends on a removed file or a refused / skipped job (CREF + 18 measure C jobs).
+- run_v2.py: waits before a build while 8 solvers run and < 2 GB is free; with PSCAD_COLLAPSE_STOP=1 it stops 5 s of model time after the median machine frequency falls below 47.5 Hz (from r 77), copies the record and exits 0. v112_run.py sets it for Part II stage C only (not kgC, ge2C); CREF included.
+- v112_run.py chk (CREF collapsed?) took Wspd as pu (50 x median); it is rad/s, so the check would have failed and skipped every measure's C. Now median / 2 pi.
+- night_mgr.py (new): scores finished C runs (outcomes in mitigation/part2v2/night_outcomes.json), compresses them (NTFS LZX), queues round 3 rungs of P2s, P6a, P5c; wakes the session for round 2 and the other rungs (no runner for them yet), disk < 15 GB, 30 min idle, 07:00. Tested on v105ge2Cc: collapsed, separation r 81.37.
+- mitigation/part2/settled_check.py copied from agent/claude-paper/part2-campaign.
+- C: 33 GB free; finished records compressed.
