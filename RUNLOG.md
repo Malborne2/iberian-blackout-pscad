@@ -25705,3 +25705,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper order: v112 (v102 base, queue_jobs_s36n41) and v112d (v105 base, --dg 0, n42): A, gate, B1, gate, K, check, twin bench, G (night_g g). Band 4,447 MW at v0 500 kV, timers off. v112gfm and v112p4 A only (n43).
 - night_g.py takes the suffix "d"; GRA_BLOCK has 112. best_chain.json: chains v112 and v112d = v102 / v105 entries + the new parts in allow.
 - A112 13:58, A112d 13:58 simulating 14:02 (198 nodes); A112gfm launched.
+
+### 376. Planner: base = v112 on v102 with Kiq x0.5 from r 0 (2026-12-30, agent: claude-main)
+- K112: v110k uset (14 entries) added to the v112k line; CK112 allows SyncUnit.Kiq (night_check _AL[112]). Part II K specs regenerated from it (mitigation/part2v2).
+- Withdrawn (files moved to queue.d/withdrawn): C107, G108, C108, G110, C110, P2REF105, B/S/K/CK/G of v112d. CK108, CK110 kept (n44). G107 had already started (14:10) and runs on.
+- Queued (n45): gates of v112gfm, v112p4, v112d stage A; A112p7 and its gate.
+- Not queued: B/K of gfm, p4, p7 and K of P10, P4e, P3F: ref_check has no declaration for their levers (preview with --stage b_rt: GFM RES_Plant components, six SyncUnits, PumpUnit.H are outside the v112 allow list). P3F also: the Kiq uset overrides the P3F sync Kiq.

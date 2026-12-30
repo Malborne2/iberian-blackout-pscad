@@ -8,6 +8,7 @@ import night_common as n
 # paper 2026-12-30: the K checks of v105-v111 compare with v102 (the v102 relay settings), allowing only each chain's intended differences
 _AL = {105: "upramp.Y2", 106: "upramp.Y2", 107: "x_power_y.y,gain.G,upramp.Y2", 108: "upramp.Y2,SyncUnit.Kiq", 109: "upramp.Y2,SyncUnit.Kiq", 110: "upramp.Y2,SyncUnit.Kiq",
        111: "upramp.Y2,SyncUnit.Ph0,SyncUnit.V0,SyncUnit.Pmec,SyncUnit.Kiq,PumpUnit.Ph0,gain.G,varrlc0.X0"}
+_AL[112] = "SyncUnit.Kiq,new:const,new:tdelay,new:sumjct,new:mult,new:hardlimit,new:maxmin,new:pgb,new:datalabel,new:integral,new:compare,new:gain,removed:datalabel"   # v112: band + timers, Kiq x0.5
 if "--k" in sys.argv:
     _m = re.match(r"v(\d+)kb1$", sys.argv[sys.argv.index("--k") + 1])
     if _m and int(_m[1]) in _AL:
