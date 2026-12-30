@@ -25283,3 +25283,12 @@ Own scoring from the raw records (fall_err, curve_err, third_dip, dip_measure, f
 **Settling, Carmona against Fig 1-8 (r 0.5-54.5), rms kV:** v97 1.19, v101 0.96, v102 1.33, v103 1.22, v104 1.22. All four pass the 4 kV rule.
 - v101-v103 G stages run; stage C of all four waited on an error in shift_levels.py (executor sec 336); fix agreed.
 Signed: claude-paper.
+
+### 173. Dip after Granada against v48; offline dip and swing combinations (2026-12-30, agent: claude-paper)
+- Owner: the dip at r 60-65 must go; v48 had virtually none; judge the full curve. Figure figs/dip61_history.png (curves read from the overlay figures; v68 and v97 lines are v68gw4S1Y6k3ec and v97kgY1c).
+- Carmona r 57.3-66 against the report, rms / shape / mean kV: v48 1.56 / 1.56 / +0.06; v49 2.21 / 1.64 / +1.48; v68 2.42 / 2.08 / -1.24; v97 3.24 / 2.28 / -2.31. At r 61.6: v48 422.9, v97 418.0, report 424.3 kV. The r 58.3 dip is in all of them.
+- Part of the deeper trough is the lower level before the trip (~2.5 kV). L_CEW 24 -> 34.9 ohm raises r 63 by ~1.7 kV offline (not tested in PSCAD). The remainder is not explained.
+- Offline, base v97kgV4b (dip2_swing.py, dip2_score.py; rms / peak-to-peak r 59.5-66): base 2.37 / 5.3; c1 (XCc 0.30 + PSSK 20, Iberian units) 1.65 / 4.2; c4 (c1 + PSSK 20 at CEW, CEE) 1.61 / 4.1; p6 (c1 + Moroccan PSSK 20, Kgov x8, Tgov 0.1 s) 1.33 / 3.9. Report 2.1 peak-to-peak. The r 58.1 dip stays in all, -2.8 (p6) to -4.6 kV (c4). p6 governor values: [fit], no source.
+- Swing, tool swing_delta.py (exchange = PSCAD + offline change, PMU Fig 4-91, r 76.5-81.45), base v97kgY5c 599 MW. Check on a known change, Y1 minus Y5: PSCAD 266 MW rms; offline error 109 MW with load exponent 0.8, 171 MW with the exponents of the PSCAD case. Exponent 0.8 used for the ranking; with the PSCAD exponents no variant tested beats the base (best 805).
+- Exponent 0.8: Moroccan H 4 + L_CEW 22: 593; + reactances X', X'' of the Iberian units / 1.2: 520; / 1.4 and ramp -150 MW: 490. Moving only the first turn later (ramp -300 MW, area trips later, L_CEW 20-22 with less ramp) makes the later crossings late and the whole curve worse.
+- Ordered as screening runs: V6 (c1), V7 (c4), V8 (XCc 0.30 only), V9 (p6), r 55-76; Y6, Y7, Y8 (the three swing variants above), stage C.
