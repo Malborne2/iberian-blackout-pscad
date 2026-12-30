@@ -382,6 +382,7 @@ _CASES = (                                            # paper 2026-12-27: Final 
 _CHAINS = ((r"v78gk", "GFM", "Grid-forming plants"), (r"v78pk", "P1", "Plants in voltage control"), (r"v79h", "P7", "More inertia"),
            (r"v76p10", "P10", "Lower starting voltage"), (r"v76p3", "P3", "Synchronous units absorb more"), (r"v76p4h", "P4", "Synchronous condensers, half size"), (r"v76p4", "P4", "Synchronous condensers"),
            (r"v76p8", "P8", "Small PV rides through"))
+BEST = ("v102kb1", "v102ge2b", "v102ge2Cc")                  # best run (user 2026-12-30): marked and never aged off the page
 def chain_label(tag):                                    # paper 2026-12-30: chains v101-v110, every stage; short code first, stage in the title
     m = re.match(r"v(10\d|110)(?!\d)(.*)$", tag)
     if not m: return None
@@ -395,7 +396,7 @@ def chain_label(tag):                                    # paper 2026-12-30: cha
     elif v in less: code, txt = ("IMP" if v < 107 else "F" if v == 107 else "IMP+V"), less[v]
     elif v <= 104 and (re.match(r"[rs]\d", rest) or rest.startswith("kgC")): code, txt = "FR", "France swing: ramp test"
     else: code, txt = "BASE", f"chain v{v}"
-    best = "BEST RUN: " if tag in ("v102kb1", "v102ge2b", "v102ge2Cc") else ""        # user 2026-12-30, relayed by the paper session
+    best = "BEST RUN: " if tag in BEST else ""        # user 2026-12-30, relayed by the paper session
     return code, best + txt + (f", {stage}" if stage else "")
 def label(tag):
     """(code, plain words) of a run tag; ('', '') when it belongs to no measure. Campaign: v68lim<id>_<size>c; continued runs: c130<id>_<size>cr."""
@@ -437,7 +438,7 @@ def runs(filtered=True):
             w_ = re.search(r"^work: (.+)$", open(log, encoding="utf-8", errors="replace").read(), re.M)
             o_ = os.path.join(w_.group(1).strip(), "v2.gf81_x86", "v2_01.out") if w_ else ""
             last_ = max(os.path.getmtime(log), os.path.getmtime(o_) if o_ and os.path.exists(o_) else 0)
-            if now - last_ > 3600 * a.hours: continue        # a long run writes its .out, not its run.log
+            if now - last_ > 3600 * a.hours and os.path.basename(os.path.dirname(log)) not in BEST: continue        # a long run writes its .out, not its run.log
             tag = os.path.basename(os.path.dirname(log)); txt = open(log, encoding="utf-8", errors="replace").read(); t0 = os.path.getctime(log)
         except OSError:
             continue
@@ -488,6 +489,7 @@ def runs(filtered=True):
     if filtered:
         hid = hidden()
         def keep(r):
+            if r["tag"] in BEST: return True
             if hid.get(r["tag"]) == r["t0"]: return False                   # cleared (same run instance)
             if r["state"] == "done": return now - r["tend"] < 60 * a.done_min
             if r["state"] == "stopped": return (now - r["tend"] < 60 * a.done_min
