@@ -1,0 +1,3 @@
+# S36: gfm34 G and C again after the guard stop; v112gfm34geb is on the log-only list now (claude-main)
+G112gfm34 | 1 | ok:jobs_s36n60:CK112gfm34,ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && timeout 8h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112ge/v2.gf81_x86/v2_01.out -o -f /c/PSCAD_work/claude-main/v2_runs/v112geb/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/v112_run.py g gfm34 {cpu}
+C112gfm34 | 1 | ok:G112gfm34,ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c gfm34 {cpu}

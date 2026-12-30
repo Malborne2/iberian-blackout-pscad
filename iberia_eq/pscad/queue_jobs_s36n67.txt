@@ -1,0 +1,4 @@
+# S36: gfm chain again, K check under the measure rules (paper 2026-12-30), claude-main
+CK112gfm | 0 | ok:jobs_s36n60:K112gfm | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v112gfmkb1 -- --run v112gfmkb1 --ref v102kb1 --case v112gfmk --ref-case v102k
+G112gfm | 1 | ok:CK112gfm,ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && timeout 8h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112ge/v2.gf81_x86/v2_01.out -o -f /c/PSCAD_work/claude-main/v2_runs/v112geb/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/v112_run.py g gfm {cpu}
+C112gfm | 1 | ok:G112gfm,ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c gfm {cpu}

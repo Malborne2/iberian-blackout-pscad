@@ -58,19 +58,15 @@ def g_sets(code):
     return sets
 
 def kcheck(code):
-    """paper 2026-12-30: chains with their own cold start, end of K against v112kb1, mean r 45-54.5: Carmona <= 2 kV, exchange <= 150 MW."""
-    from pmu import pmu
-    out = []
-    for rec in (f"v112{code}b1", "v112kb1"):
-        t, c = load(f"{W}/v2_runs/{rec}", "v2"); r = np.asarray(t) - 12; p = pmu(t, *(c[f"V_CAR[{k}]"] for k in (1, 2, 3)), cycles=3)
-        m = (p["t"] - 12 >= 45) & (p["t"] - 12 <= 54.5); out.append((float(np.nanmean(p["V"][m])), float(np.asarray(c["PFR"], float)[:len(r)][(r >= 45) & (r <= 54.5)].mean())))
-    dv, dp = out[0][0] - out[1][0], out[0][1] - out[1][1]
-    print(f"K CHECK v112{code}b1 - v112kb1, mean r 45-54.5: Carmona {dv:+.2f} kV (limit 2), exchange {dp:+.0f} MW (limit 150)", flush=True)
-    if abs(dv) > 2 or abs(dp) > 150: sys.exit("K CHECK FAIL: stage G not started")
+    """paper 2026-12-30: end of K against v112kb1, mean r 45-54.5. Stop only for p7 and p3f (Carmona 2 kV, exchange 150 MW); the others log."""
+    from measure_kcheck import volts, STRICT
+    dv, dp = volts(code)
+    print(f"K CHECK v112{code}b1 - v112kb1, mean r 45-54.5: Carmona {dv:+.2f} kV, exchange {dp:+.0f} MW" + (" (limits 2 kV, 150 MW)" if code in STRICT else " (logged only)"), flush=True)
+    if code in STRICT and (abs(dv) > 2 or abs(dp) > 150): sys.exit("K CHECK FAIL: stage G not started")
 
 def run_g(code, cpu):
     m = "" if code in ("ref", "p2r", "p5") else code
-    if code in ("p4", "p7", "p1") and "--stand-in" not in sys.argv: kcheck(code)
+    if code in ("p4", "p7", "p1", "p3f") and "--stand-in" not in sys.argv: kcheck(code)
     base, name = f"v112{m}k", "v112ge" if code == "ref" else f"v112{code}ge"
     a = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", base, "--from", "b2", "--name", name, "--cpu", cpu]
     if code == "p2r": a += ["--allow-extra", "varrlc0.AR,varrlc0.AV1,varrlc0.AV2,varrlc0.AT0,varrlc0.AT1,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,varrlc0.CV,varrlc0.CF"]

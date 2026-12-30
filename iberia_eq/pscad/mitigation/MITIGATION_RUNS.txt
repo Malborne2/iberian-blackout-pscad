@@ -21,3 +21,13 @@ v78gkS15Ub  # S36 sec 138: GFM 15 % unforced, Granada / 4a on their own relays: 
 v78gkS15UDc  # S36 sec 138: same, stage C
 v76p4ekUb  # S36 sec 142: P4b unforced, Granada / 4a on their own relays: a trip is a result
 v76p4ekUDc  # S36 sec 142: same, stage C
+v112gfmgeb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112gfm34geb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112p3fgeb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112p1geb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112p4geb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112p7geb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112p4egeb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112p10s800geb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112p2rgeb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)
+v112p5geb  # S36 sec 394: v112 measure, stage G, Granada / 4a on their own relays: a late or missing trip is a result (paper 2026-12-30)

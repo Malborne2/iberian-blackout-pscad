@@ -25819,3 +25819,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - CK112gfm (v112gfmkb1 against v102kb1) exit 1: `night_check: STOP: Carmona -6.38 kV from Fig 1-8` (mean r 45-54.5, stop beyond 4); Carmona rms -8.07 kV at r 55.04; France exchange +414 MW at r 55.05; no trips. G112gfm and C112gfm wait on it. Reported to the paper session.
 - CK112gfm34: night_check PASS; Carmona -3.08 kV from Fig 1-8; rms -4.68 kV and exchange +360 MW at r 55.
+
+### 394. Measure K rules; CK112p3f stop; G112gfm34 guard stop and restart (2026-12-30, agent: claude-main)
+
+- Paper session's K rules for measure chains (owner's rule: measures are not judged by the match to the event): measure_kcheck.py, called by night_check.py for v112(gfm|gfm34|p1|p4|p4e|p7|p3f|p10s800)kb1. Reference v112kb1. Stops: any trip or switching in the K run, spread above 40 mHz for more than 3 s after r 15, case differences from v112k outside the list, and for p7 / p3f more than 2 kV or 150 MW (mean r 45-54.5). Others: logged only.
+- Fixed in v112_run.py kcheck (before G): it read the B1 record v112<code>b1, which ends before r 45, so the difference was NaN and the check passed by itself. It now reads kb1. No G run of p1, p4 or p7 had started.
+- CK112gfm requeued (jobs_s36n67): PASS, Carmona -6.75 kV, exchange +286 MW (logged). CK112gfm34 by hand with the same rules: -3.42 kV, +227 MW.
+- CK112p3f (new rules): STOP, `Carmona -3.98 kV, exchange +264 MW against v112kb1`; no trips. G/C p3f not run. Sent to the paper session.
+- G112gfm34 stopped by run_guard at 19:47: `Granada not tripped by r 57.88 (best 57.27)`. A measure's own relay result: the G tags v112<code>geb (gfm, gfm34, p3f, p1, p4, p7, p4e, p10s800, p2r, p5) are now in mitigation/MITIGATION_RUNS.txt (logged, not stopped; the list's purpose, S35 sec 11). K runs and GE112 stay guarded. G112gfm34 and C112gfm34 requeued (jobs_s36n68).

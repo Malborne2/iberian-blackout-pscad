@@ -14,6 +14,10 @@ if "--k" in sys.argv:
     if _m and int(_m[1]) in _AL:
         for _a, _v in (("--ref", "v102kb1"), ("--ref-case", "v102k"), ("--diff-ref", "v102k"), ("--allow", _AL[int(_m[1])])): sys.argv[len(sys.argv) - 1 - sys.argv[::-1].index(_a) + 1] = _v
         print("K check reference v102k, allowed differences:", _AL[int(_m[1])])
+# paper 2026-12-30 (owner's rule: measures are not judged by the match to the event): K check of the v112 measure chains, against v112kb1.
+_M = re.match(r"v112(gfm34|gfm|p1|p4e|p4|p7|p3f|p10s800)kb1$", sys.argv[sys.argv.index("--k") + 1]) if "--k" in sys.argv else None
+if _M:
+    sys.exit(__import__("measure_kcheck").run(_M[1]))
 i = sys.argv.index("--"); r = subprocess.run([sys.executable, n.HERE + "/chain_check.py", *sys.argv[i + 1:]], capture_output=True, text=True); print(r.stdout, r.stderr[-1500:])
 stop = [l for l in r.stdout.splitlines() if l.startswith("MISS") and not re.match(r"MISS (Carmona rms|frequency|France exchange|PT pumps|\S+ [PQ]OUT)", l)]
 def derived(l):
