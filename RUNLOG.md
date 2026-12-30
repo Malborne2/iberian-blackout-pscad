@@ -25979,3 +25979,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 422. P1 held at the gate patch (agent: claude-main)
 
 - v112p1_0C: the old patch_gateon refused the two Qmode 1 plants. Paper's new patch (RUNLOG sec 228 on agent/claude-paper/part2-campaign, taken here) also refuses: in stage C the plants 1536.67 and 3988.89 are armed as in REF0 (Vt2 1.1253, 1.1386), 1.5 pu only up to G. Question sent; P1 not run.
+
+### 423. Trips on grid-forming and voltage-control plants: patch_ctltrip (paper sec 229) (agent: claude-main)
+
+- Stopped v112gfm0C and v112gfm34_0C (records at t 89 not to be used; build files in recover/noctl_*). patch_ctltrip.py and the new patch_gateon.py taken from the paper branch; v112_run.py puts ctltrip before gateon for gfm, gfm34, p1 (and forced). patch_ctltrip.py added to snap_gate's checked list: not on the paper branch's list; storage is compared on the built cases.
+- gfm, gfm34, p1 launched directly (the runner's job places were full of waiting jobs while the slots were reserved). jobs_s36n89, n90 withdrawn; jobs_s36n91 holds the 14 jobs not yet started.

@@ -1,0 +1,15 @@
+# S36 sec 423: the band-0 jobs not yet started when GFM / P1 were restarted (claude-main)
+C0p4b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p4 {cpu}
+G2p7b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p7 {cpu}
+G2p4eb | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p4e {cpu}
+C0P2s1b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P2s1 {cpu}
+C0P2s3b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P2s3 {cpu}
+C0P5cb | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P5c {cpu}
+C0P6bb | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P6b {cpu}
+C0C1b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 C1 {cpu}
+C0C2b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 C2 {cpu}
+C0P6ab | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 P6a {cpu}
+C0p7b | 1 | ok:G2p7b | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p7 {cpu}
+C0p4eb | 1 | ok:G2p4eb | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p4e {cpu}
+G2p10b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p10s800 {cpu}
+C0p10s800b | 1 | ok:G2p10b | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p10s800 {cpu}

@@ -206,6 +206,9 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
         if code == "P5c": extra = dict(tmin=size or "5")
         elif code == "P8": extra = dict(const=re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"]))
         else: extra = dict(pat=ramp0 + ";" + pat[code])
+    if re.match(r"(gfm|gfm34|p1)F?$", code):              # paper sec 229: trips also reduce grid-forming / voltage-control plants; before gate-on
+        pl = extra.get("pat", K["pat"] if forced else ramp0); assert pl.count("patch_gateon.py:") == 1 and "patch_ctltrip" not in pl
+        extra["pat"] = pl.replace("patch_gateon.py:", "patch_ctltrip.py:;patch_gateon.py:")
     if band0: extra["const"] = re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"])
     spec = p2_spec.build(base, src, name, extra)
     run_spec(base, name, spec, dur, cpu)

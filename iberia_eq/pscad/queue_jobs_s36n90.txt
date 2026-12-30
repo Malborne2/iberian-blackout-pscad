@@ -1,0 +1,3 @@
+# S36 sec 423: GFM cases again with patch_ctltrip (claude-main, paper)
+C1gfm | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 gfm {cpu}
+C1gfm34 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 gfm34 {cpu}
