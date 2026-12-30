@@ -25529,3 +25529,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Stage C: Y5 spec (v97kgY5) with levels shifted by shift_levels.py --zones, v97kgb -> the own b record (v97kgV5b / V4b); ramp 4,000 / 4,200 / 4,200 MW; published 611.11, 87.22, 171.11 unchanged (mk_vc.py asserts). Specs stagec_night_vc.txt, screen=XCc-screen-V5 / V4.
 - One change against the Y5 line for V4c: its uset held Moroccan H=8.0; set to 16.0 as in the V4b snapshot (paper: H in C equals the snapshot). snap_gate refused the 8.0 version; all three dry runs pass now.
 - jobs_s36n11, waits for all G/GP of v101-v103, lower priority than their C/D.
+
+### 339. V8, V6, V7 dip screening queued (2026-12-30, agent: claude-main; paper order)
+- Stage B2 from v97kb1, base V4f (H 16 s). One donor don_v8 and one patched snapshot snap_t/V8 (XCc 0.30 at the 16 Iberian units; snap_transplant + snap_droop_ref, as V4b) used by all three.
+- PSSK 20 in V6: the 13 Iberian units with PSSK 0 in V4, P0 = 660, 1045, 1692, 570, 290, 1520, 760 (two), 1035, 621, 414, 535 (two). Units 320, 330, 600 already had 20; Moroccan 60 unchanged. V7: V6 plus CEW (P0 -795) and CEE (P0 0).
+- best_chain.json: chains v97kgV6/V7/V8 copied from v97kgV4; twin benchmark per chain (V8 run by hand: BENCH PASS). jobs_s36n12, listed before V5c (n11) in PRIORITY.lst; C/D of the chains stay ahead.

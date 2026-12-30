@@ -1,7 +1,7 @@
 """V3 / V4 / V5 donors and snapshots (paper overnight order). usage: python night_patch.py donor <3|4|5> | snap <3|4|5>"""
 import hashlib, json, os, shutil, subprocess, sys
 import night_common as n
-step, v = sys.argv[1], int(sys.argv[2]); W = n.W; xcc, h = {3: ("0.06", "16.0"), 4: ("0.15", "16.0"), 5: ("0.10", "8.0")}[v]
+step, v = sys.argv[1], int(sys.argv[2]); W = n.W; xcc, h = {3: ("0.06", "16.0"), 4: ("0.15", "16.0"), 5: ("0.10", "8.0"), 8: ("0.30", "16.0")}[v]
 d = f"{W}/don_v{v}"
 if step == "donor":
     os.makedirs(d, exist_ok=True)
