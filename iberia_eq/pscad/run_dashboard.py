@@ -388,7 +388,7 @@ _P2 = (("p2REF", "REF", "Reference: no measure"), ("p2P5c", "P5c", "Longer trip 
        ("p2C1", "C1", "No load shedding"), ("p2C2", "C2", "Load shedding as planned"), ("p2P2s1", "P2s1", "Reactors in the south after 1 s"), ("p2P2s3", "P2s3", "Reactors in the south after 3 s"),
        ("p2P8", "P8", "Small PV rides through"), ("p2r", "P2r", "One reactor at Granada"), ("p5", "P5", "Higher trip thresholds"), ("p4e", "P4e", "Planned e-STATCOMs"),
        ("p4", "P4", "Synchronous condensers"), ("p7", "P7", "Inertia +20 %"), ("p10", "P10", "Lower starting voltage"), ("p1", "P1", "Plants in voltage control"),
-       ("p3f", "P3F", "Tighter voltage control"), ("gfm34", "GFM34", "Grid-forming outside the south"), ("gfm", "GFM", "Grid-forming plants"), ("d", "BASE", "v112 on the v105 base"), ("", "BASE", "Base case v112, no measure"))
+       ("p3f", "P3F", "Tighter voltage control"), ("gfm34", "GFM34", "Grid-forming outside the south"), ("gfm", "GFM", "Grid-forming plants"), ("geC", "EMG", "v112, relays emergent, no unnamed ramp"), ("ge", "EMG", "v112, all relays emergent"), ("d", "BASE", "v112 on the v105 base"), ("", "BASE", "Base case v112, no measure"))
 def chain_label(tag):                                    # paper 2026-12-30: chains v101-v110, every stage; short code first, stage in the title
     if tag.startswith("v112"):                           # paper 2026-12-30: Part II on base v112
         return next((c, t) for p, c, t in _P2 if tag[4:].startswith(p))

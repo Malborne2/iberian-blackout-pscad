@@ -1,0 +1,13 @@
+# P2r, P5 (G + C) and the short C runs (paper 2026-12-30, predictions in mitigation/predictions); C after the reference collapsed
+G112p2r | 1 | ok:jobs_s36n41:CK112,ok:jobs_s36n50:GE112 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p2r {cpu}
+C112p2r | 1 | ok:G112p2r,ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p2r {cpu}
+G112p5 | 1 | ok:jobs_s36n41:CK112,ok:jobs_s36n50:GE112 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p5 {cpu}
+C112p5 | 1 | ok:G112p5,ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p5 {cpu}
+C112P2s1 | 1 | ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P2s1 {cpu}
+C112P2s3 | 1 | ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P2s3 {cpu}
+C112P5c | 1 | ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P5c {cpu}
+C112P6a | 1 | ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P6a {cpu}
+C112P6b | 1 | ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P6b {cpu}
+C112C1 | 1 | ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c C1 {cpu}
+C112C2 | 1 | ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c C2 {cpu}
+C112P8 | 1 | ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c P8 {cpu}

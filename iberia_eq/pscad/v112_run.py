@@ -4,7 +4,7 @@ r"""G and C stages of the v112 Part II runs (paper 2026-12-30). One set of value
   C values: the plant levels shifted from the v112 G record v112geb (shift_levels.py, as night_c.py), with the G relay settings, and the
             small-PV v0 of each load bus = highest voltage held for 1 s in v112geb before r 76, plus 0.5 kV.
 usage: python v112_run.py g <ref|gfm|p4|p7|p1|p4e|p10|gfm34|p3f|p2r|p5> <cpu> [--dry]
-       python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s3|P8> <cpu> [--dry]
+       python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s3|P8|geC> <cpu> [--dry]
        python v112_run.py chk            (exit 0 only if the v112p2REF record has collapsed: median machine frequency below 47.5 Hz)
 --stand-in <K record> <K build> <G record> <G build base>: dry test on another chain's records."""
 import json, os, re, subprocess, sys
@@ -95,6 +95,11 @@ def cref():
 
 def run_c(code, cpu):
     src = cref(); K = dict(x.split("=", 1) for x in open(src, encoding="utf-8").read().split("|", 1)[1].split())
+    if code == "geC":                                    # paper 2026-12-30: Part I candidate, no unnamed ramp, listed losses as in v102ge2C, to t 100
+        K["pat"] = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";"))
+        spec = os.path.join(HERE, "mitigation", "part2v2", "stagec_v112geC.txt")
+        open(spec, "w", encoding="utf-8", newline="\n").write("v112geC | " + " ".join(f"{a}={b}" for a, b in K.items()) + "\n")
+        return run_spec(GBASE, "v112geC", spec, 100, cpu)
     base, name, extra, dur = GBASE, f"v112p2{code}", {}, 142
     ramp0 = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";") if not x.startswith("patch_unscale.py"))
     if code == "REF": dur = 112
@@ -108,6 +113,9 @@ def run_c(code, cpu):
         elif code == "P8": extra = dict(const=K["const"] + ";PV2K:0")
         else: extra = dict(pat=ramp0 + ";" + pat[code])
     spec = p2_spec.build(base, src, name, extra)
+    run_spec(base, name, spec, dur, cpu)
+
+def run_spec(base, name, spec, dur, cpu):
     a = [sys.executable, os.path.join(HERE, "make_stagec.py"), "--base", base, "--pre-from", "v49", "--cpus", cpu, "--spec", spec, "--only", name, "--dur-c", str(dur)]
     print(name, "from", base, "to t", dur, spec, flush=True)
     if DRY: a.append("--dry")

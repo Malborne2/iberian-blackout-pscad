@@ -25738,3 +25738,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Not queued: P2r, P5 (G) and P5c, P6a, P6b, C1, C2, P2s1, P2s3, P8 (C): no prediction files yet (asked the paper session).
 - Dashboard: progress panel reset for Part II (18 measures; campaign 1 kept in measures_progress_campaign1.json), labels for v111, v112 and v102pv, finished runs cleared (58).
 - PV102: built case differs from v102ge2C only in 16 compare X and 16 gains.
+
+### 381. Predictions in; P2r, P5, short runs and v112geC queued (2026-12-30, agent: claude-main)
+- PV102 (v102pv) simulates; its case differs from v102ge2C only in 16 step times and gains.
+- STA112: v112a against v102a FAILS the state check (up to 2.04 kV at V_SCE, PFR -50.9 MW; equal to t 1 s, drifts from t 2 s). Cause not found; sent to the paper session. No chain stopped.
+- v112_run.py c geC: CREF with --mw=0 (no unnamed ramp), to t 100.
+- Measure chains v112p2r (levers varrlc0.*) and v112p5 (Vt1-3): control b2 v112ge. They have no own stage A, so their state check is v112a against v112a (holds by construction).
+- Predictions from the paper session: mitigation/predictions/v112p2r, p5, p2P5c, p2P6a, p2P6b, p2C1, p2C2, p2P2s1, p2P2s3, p2P8, geC.
+- Queued: n52 C112geC (after GE112, ahead of the measures); n53 G/C of P2r and P5 and C of the eight short runs (C after CHKREF).

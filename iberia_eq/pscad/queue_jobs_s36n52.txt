@@ -1,0 +1,2 @@
+# Part I candidate (paper 2026-12-30): v112geC, band active, no unnamed ramp, to t 100; before the measures' C stages; no gate
+C112geC | 1 | ok:jobs_s36n50:GE112 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c geC {cpu}
