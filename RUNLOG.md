@@ -25625,3 +25625,10 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - patch_gateon acts at once on a plant that has already tripped: Granada's filter (394 MVA) is cancelled from r 76 instead of from its trip at r 57.66. Small, not measured. v102ge2C has the same swap.
 - **To do for the final Part I run:** all these parts in the model from r 0.
 - **v105 and v112 both come from v102.** v105: load growth 228 MW smaller. v112: load growth as v102, Kiq x0.5 on 16 units, small-PV law instead of the timed ramp, dormant P2s timers.
+
+### 219. v112 at 76 s: small-PV values; Badajoz 4a corrected (2026-12-30, agent: claude-paper; runs by claude-main)
+- **v112geb** (emergent): Granada r 57.21 (report about 57.22). Carmona - report r 59.5-66 -1.2, r 67-75.8 +0.9 kV, rms 1.57 (v102ge2b 2.48, v105ge2b 2.21); import r 75.5 2,003 MW (2,252 / 1,877).
+- **Badajoz 4a:** 1.0729 / 11 s would trip at r 77.33. Taking the setting over from the K shift (sec 214) was not accurate enough. relay_live.py on v112geb: 1.0703 gives r 76.54, 1.0702 r 76.33. Set to **1.0703 / 11 s**; stage G again as v112ge2. For new chains: read the 4a setting from the clocked G record, not from K.
+- **Small-PV band [fit]:** 4,447 MW, width 3 kV, v0 = highest held voltage before r 76 in v112geb + 1.0 kV (pv2_v0.py): ARA 421.83, BAD 437.45, CAC 432.33, CAT 413.72, CYL 417.30, GRA 434.69, MAD 426.85, N 427.47, NW 412.64, SCE 443.44, SE 432.98, VAL 433.99, WAN 433.08. Same values in every measure. No band trip in the record (4a is dormant before r 76, so v112ge2 gives the same voltages).
+- Check of the voltage measure: the law reads VF (filtered PLL-type measurement, not recorded). Its 1 s tracker PVr agrees with the lagged rms of V within 0.1 kV at r 0 in v112a (MAD, CAT; the other buses' trackers are not recorded).
+- v112kgb's held voltages are 0.0-0.9 kV lower than v112geb's: the clocked early look (v112kgC) will lose somewhat less.
