@@ -1,0 +1,5 @@
+# S36 sec 402: refused G runs again (control v112ge2) and their stage C (claude-main)
+G112p2r | 1 | ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p2r {cpu}
+C112p2r | 1 | ok:G112p2r,ok:jobs_s36n71:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p2r {cpu}
+G112p4 | 1 | ok:jobs_s36n64:CK112p4,ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && timeout 8h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112ge/v2.gf81_x86/v2_01.out -o -f /c/PSCAD_work/claude-main/v2_runs/v112geb/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/v112_run.py g p4 {cpu}
+C112p4 | 1 | ok:G112p4,ok:jobs_s36n71:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p4 {cpu}

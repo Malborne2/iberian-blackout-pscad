@@ -25865,3 +25865,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - K112p4 exit 0; CK112p4 PASS (measure rules): against v112kb1 Carmona -7.36 kV, exchange +357 MW (logged).
 - G112gfm34 exit 0; relay_live at 1.0703 / 11 s: longest pickup 0.00 s.
+
+### 402. G112p2r and G112p4 refused (control v112ge); control moved to v112ge2 (2026-12-30, agent: claude-main)
+
+- Refused by ref_check only: 4a Vt1 1.07295 -> 1.0703 counted as an undeclared difference against v112ge (I did not move the control when 4a changed). best_chain.json: stage G control of v112p2r, p5, p4, p7, p4e, p10s800 is now v112ge2; 4a's Vt1 is not made a lever. gfm, gfm34, p3f, p1 keep v112ge (their G ran at 1.07295).
+- G dry runs PASS: p2r, p4, p7, p4e, p10s800 (p4 / p7 / p4e / p10s800 with the K-end check skipped in the dry run only). p5 is running and passed.
+- Requeued as jobs_s36n72: G112p2r, C112p2r, G112p4, C112p4. No queued job points to jobs_s36n50 (the old lines that name it are all skipped).
+- Stage C of every measure is compared with control v112p2REF (CREF, built from v112ge2), not v112ge2C. Its dry run is open: CREF has not been built yet (waits on GE112b).
