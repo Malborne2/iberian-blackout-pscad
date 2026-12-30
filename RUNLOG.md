@@ -25984,3 +25984,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - Stopped v112gfm0C and v112gfm34_0C (records at t 89 not to be used; build files in recover/noctl_*). patch_ctltrip.py and the new patch_gateon.py taken from the paper branch; v112_run.py puts ctltrip before gateon for gfm, gfm34, p1 (and forced). patch_ctltrip.py added to snap_gate's checked list: not on the paper branch's list; storage is compared on the built cases.
 - gfm, gfm34, p1 launched directly (the runner's job places were full of waiting jobs while the slots were reserved). jobs_s36n89, n90 withdrawn; jobs_s36n91 holds the 14 jobs not yet started.
+
+### 424. GFM / P1 restarted with patch_ctltrip; v105 reference done (agent: claude-main)
+
+- v112gfm0C, gfm34_0C, p1_0C simulating by 00:30. Built RES_Plant.f has the three lines, STGSH computed above; *.dta and module call order as the G builds (only Kiq differs in the call arguments). v2.map differs in channel numbering only, as known between builds.
+- v105p2REF: collapsed (47.49 Hz at t 97.47), record complete; its end error is the quit fault fixed in sec 421.
