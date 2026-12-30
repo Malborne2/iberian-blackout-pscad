@@ -25660,3 +25660,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 366. G105r first launch refused, retried (2026-12-30, agent: claude-main)
 - G105r exit 1 at 12:37: solver did not start with all 8 places taken. Automatic retry 12:42 holds the build-ahead token and waits for a place (GH102 due about 12:58). No setting changed.
+
+### 367. v109 stopped (2026-12-30, agent: claude-main; paper order, user agreed in the paper session)
+- Reason: v106, the base of v109, failed the 4 kV limit (Carmona -6.9 kV at r 53, paper reading). v109kb1 process tree stopped 12:47 (69 min of run); K109 exit 1, CK109 skipped, G109 / C109 cannot start. Other runs untouched.
+- v105kg (G105r) and v105ge simulate from about 12:47.
