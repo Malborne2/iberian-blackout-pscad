@@ -25767,3 +25767,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - B112p4 and B112p7 refused at ref_check b_rt: RES_Plant Vt1-3 differ from v112 by about 0.001 pu, because build_rt takes the levels from the chain's own A record. Proposal sent: build_rt option to take them from v112a.
 - v105geC (stagec_night_v105geC.txt): relay_dormant shows only Granada (r 57.66) before r 76; differences against v105ge are the same set as v102ge2C against v102ge2 (plus 1.068 written as 1.0680). Queued (n59).
 - v112_run.py: G of p4/p7/p1 first checks K against v112kb1 (Carmona 2 kV, exchange 150 MW); C stages with band values wait for v112_band.json.
+
+### 385. Measure K rule: casebase v112k, exact lever lines, pre-from v112 (2026-12-30, agent: claude-main)
+- Paper OK. v112_case_allow/<name>.txt holds the exact allowed difference lines (case_diff.py --allow @file); stagec_v112m.txt: all seven K lines use casebase=v112k with their own file. gfm, gfm34 (337 lines + 12 component counts), p3f (8 Kdrp, 6 Kiq: its own Kiq 0.0097; G6 and G7 equal to v112k), p10 (245): dry run PASS.
+- K, CK, G, C of gfm, gfm34, p3f, p10 requeued (queue_jobs_s36n60.txt). Waiting lines of p7, p1, p4e removed from n55/n56 (copies in recover/*.full); each needs its list from a built case first (p4e: after v112kb1; p1: after B112p1; p7: after B112p7).
+- p1_vset.py: a K spec made from v112k takes casebase v112k and its own list.

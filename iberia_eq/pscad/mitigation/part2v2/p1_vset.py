@@ -17,4 +17,5 @@ for sb in (3988.89, 1536.67):
 if a.name:
     line = next(l for l in open(os.path.join(TOOLS, "stagec_v80.txt"), encoding="utf-8") if l.split("|")[0].strip() == a.kline)
     kv = dict(x.split("=", 1) for x in line.split("|", 1)[1].split()); kv["res"] = ";".join([kv["res"]] * ("res" in kv) + res)
+    if a.kline == "v112k": kv.update(casebase="v112k", caseallow=f"@v112_case_allow/{a.name}.txt")   # paper 2026-12-30: exact lever lines only
     out = os.path.join(H, f"stagec_{a.name}.txt"); open(out, "w", encoding="utf-8", newline="\n").write(a.name + " | " + " ".join(f"{k}={x}" for k, x in kv.items()) + "\n"); print(out)

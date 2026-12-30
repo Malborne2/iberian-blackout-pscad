@@ -1,0 +1,14 @@
+v2:SyncUnit 0 P0 660.0 Kdrp 0.4645 -> 8
+v2:SyncUnit 0 P0 660.0 Kiq 0.0019435 -> 0.0097
+v2:SyncUnit 1 P0 1045.0 Kdrp 1 -> 8
+v2:SyncUnit 1 P0 1045.0 Kiq 0.0009725 -> 0.0097
+v2:SyncUnit 2 P0 1692.0 Kdrp 1 -> 8
+v2:SyncUnit 2 P0 1692.0 Kiq 0.0009725 -> 0.0097
+v2:SyncUnit 3 P0 570.0 Kdrp 1 -> 8
+v2:SyncUnit 3 P0 570.0 Kiq 0.0009725 -> 0.0097
+v2:SyncUnit 4 P0 290.0 Kdrp 1 -> 8
+v2:SyncUnit 4 P0 290.0 Kiq 0.0009725 -> 0.0097
+v2:SyncUnit 5 P0 320.0 Kdrp 1.5483 -> 8
+v2:SyncUnit 6 P0 330.0 Kdrp 1 -> 8
+v2:SyncUnit 7 P0 600.0 Kdrp 4.0 -> 8
+v2:SyncUnit 7 P0 600.0 Kiq 0.0025 -> 0.0097
