@@ -25458,3 +25458,7 @@ Signed: claude-paper.
 - **Threshold relative to each bus's highest held voltage before r 76:** 0-6 kV: 882 / 2,560 MW at r 78 / 79.5, rms 328 MW; 1-7 kV: 454 / 2,374, rms 362. Reason for a relative threshold: tap changers bring the low voltage back to its set value, so the fast rise counts [inference, no source]. All of the loss is in the south and centre; CAT and N see no rise.
 - Open: 570-750 MW less than the ramp; it comes in two steps (r 78, r 79); open loop.
 - **Ordered:** one v0 per bus, band at 500 kV until the values from the chain's own G record are known, final values from the start in the final run. Base (v102 or v105) named after the v105 G stages. The long Part II runs carry the same parts and can start at the same time.
+
+### 200. Part II reference on v102: loses step without any timed loss (2026-12-30, agent: claude-paper; live record to r 84.6)
+- v102p2REF (no ramp, no timed losses, relays emergent, Kiq G1-G7 frozen): all nine plants trip as in v102ge2Cc within 0.01 s, except Cuenca (79.90 instead of 79.02). First zero crossing of the AC exchange about r 82.3 (v102ge2Cc 80.17; report 80.24), tie opens at about r 84.0 (81.45). Final outcome open until the run ends.
+- So the timed losses set when the separation comes, about 2 s, not whether it comes, in v102. **Caution:** v102 imports 2,267 MW at r 76.2 (report 1,108), which brings it closer to its limit. A base with a lower import (v105) must pass the same test before it is used for Part II.
