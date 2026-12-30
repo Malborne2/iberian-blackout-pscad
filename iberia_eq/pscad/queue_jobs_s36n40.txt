@@ -1,0 +1,2 @@
+# v105p2REF (paper 2026-12-30): after v105ge (GE105) and v105kg (G105r); script exits if a record is missing
+P2REF105 | 1 | job:jobs_s36n33:GE105,job:jobs_s36n33:G105r | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/mitigation/part2v2/v105_ref.py {cpu}

@@ -25691,3 +25691,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - night_common.units skips condensers (P0 < 1 and Sbase <= 500), prints them, needs 6.
 - queue_jobs_s36n38 (base v102) and n39 (base v105, --dg 0), not queued: v112, v112gfm, v112p4, v112p7. All 8 generate; v112* vs v10xref only new parts, p7 only H, p4 only condensers with H and XCc as in the source.
 - p1_vset.py: P1 setpoints from the chain record at t 12.1.
+
+### 373. v105p2REF queued (2026-12-30, agent: claude-main)
+- mitigation/part2v2/v105_ref.py: v105kgC line (night_c.py dry) + the emergent settings of v105ge (4a 1.0680 pu 11 s, Granada 1.0254 pu 0.5 s) + p2_spec.py; stage C from v105ge at r 76. Test: the same edit on v102kgC gives the ge2C line except the ramp MW.
+- queue_jobs_s36n40.txt (P2REF105), after GE105 and G105r (its level shift needs the v105kg record). Stems n40 and n33 first in PRIORITY.lst (backup recover/PRIORITY.lst.0133). Full check of the built case is still to do at launch.
+- v102p2REF (paper read it live): loses step without timed loss; keep running to collapse or r 100.
