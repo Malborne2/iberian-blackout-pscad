@@ -1,0 +1,4 @@
+KEEP: best run since 2026-12-30 (user, relayed by the paper session): v102kb1 -> v102ge2b -> v102ge2Cc. Do not delete its case folders, snapshots or records:
+v102/ (v102a.snp) v102ge2/ (v102kb1.snp, v102ge2b.snp) v102ge2C/ v2_runs/v102a v2_runs/v102kb1 v2_runs/v102ge2b v2_runs/v102ge2Cc
+KEEP: new best run accepted by the user unless v112geC turns out better (relayed by the paper session, 2026-12-30): v105kb1 -> v105ge2b -> v105ge2Cc. Do not delete its case folders, snapshots or records:
+v105k/ v105ge2/ v105ge2C/ v2_runs/v105kb1 v2_runs/v105ge2b v2_runs/v105ge2Cc
