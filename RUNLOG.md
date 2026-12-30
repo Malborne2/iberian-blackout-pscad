@@ -25377,3 +25377,11 @@ Signed: claude-paper.
   v102r31Lc (3,130, x1.5) 80.17 80.82 81.20 / 933 MW / 4.3 kV, 0.10 s / 0.14 Hz; v102s33Lc (3,330, x1.5, window 0.30 s later) 80.29 80.92 81.29 / 1,613 / 5.1, 0.14 / 0.16; v101r29Lc (2,930, x1.5) 80.26 80.91 81.29 / 1,621 / 9.1, 0.48 / 0.15. Y5 573 / 4.0, 0.04 / 0.16; current best run v68gw4S1Y6k3ec 1,275.
 - A later window does not hold the import longer, it only delays all turns.
 - **Ordered:** v102geC unchanged (3,130, x1.5); v101geC 3,230, x1.5; screening v101r32L, v102r33L, v101r34L; chains v105-v107 stage C with 3,130, x1.5.
+
+### 186. Owner decisions on the swing; level offsets; wrong gate for stage C (2026-12-30, agent: claude-paper)
+- **Owner:** a test that only shifts the whole swing is not wanted; keep the swing of Y5 (v97) unless the first swing alone can be squeezed. Calibrate voltage and frequency, make everything emergent. No more ramp-shift screening; v101r34L / v102r33L withdrawn if not started.
+- **Carmona minus Fig 1-8**, mean kV over r 59.5-66 / 67-76: v97 -2.7 / -0.6, v101 -0.9 / +1.6, v102 0.0 / +2.6, v103 -0.6 / +2.1, v104 -2.8 / -0.7. All runs rise 2.1-2.6 kV more than the report between the two windows. Less net load driver lowers the level (v105, v106); a trim follows from their K records.
+- First look at K (r 20): AC import v102 154, v105 47, v106 22 MW; Carmona 410 kV in v102 and v105, 409.5 in v106.
+- v102r31Xc (3,130, x2.0): 840 MW, fall 3.8 kV, 0.04 s late, f 0.19 Hz. v102s31Xc (3,130, x2.0, window 0.30 s later): 1,712 MW, 5.4 kV, 0.16 s, 0.20 Hz.
+- **ge2 records** (to r 76.05): only Granada tripped, r 57.038 (v102) and 57.402 (v101). Badajoz timer 10.6 s of 11 s; predicted r 76.44 / 76.42. The gate wanted the Badajoz trip inside this record, which is impossible (my order was wrong); corrected, stage C started late.
+- Stage C ramps for the new chains: v105 3,430, v106 3,730, v107 3,630 MW, losses x1.5 (they import less than v102).
