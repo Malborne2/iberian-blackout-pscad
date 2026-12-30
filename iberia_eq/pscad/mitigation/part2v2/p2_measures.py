@@ -9,11 +9,18 @@ B = a.base; S = B.replace("ge2", "").replace("ge", "")          # v102ge2 -> v10
 C = {"P5c": dict(tmin="5"), "P6a": "patch_hvdc_q.py:--mvar=1200,--pre=%sb" % B, "P6b": "patch_hvdc_p.py:--mw=1000", "C1": "patch_no_shed.py:--on=1", "C2": "patch_perfect_shed.py:--on=1"}
 K = {"P8": dict(pat="patch_pvm.py:--share=1.0"), "P10": dict(pat="patch_auto_shunt.py:--mvar=1200,--pre=,--v1=0.90,--v2=0.91,--ramp=12.5:16.5"),
      "P4e": dict(pat="patch_statcom.py:--layout=CAR:150+CYL:150+SCE:300,--v1-from=%sb1,--width=8" % a.k),
+     "P7": {},                                                  # own chain: H +20 % by --set in stage A
+     "GFM": dict(res="3988.89:GFon=1/Tgfm=13/TV=0.004;1536.67:GFon=1/Tgfm=13/TV=0.004"),     # v78gkS24; chain with --gfm-both
+     "GFM34": dict(res="2978.89:GFon=1/Tgfm=13/TV=0.004;2015.56:GFon=1/Tgfm=13/TV=0.004;1784.44:GFon=1/Tgfm=13/TV=0.004;998.89:GFon=1/Tgfm=13/TV=0.004"),
      "P3F": dict(sync=next(x for x in open(os.path.join(TOOLS, "stagec_s36p3F.txt"), encoding="utf-8").read().split() if x.startswith("sync="))[5:])}
 GSTAGE = {"P2r": "one reactor at Granada from r 55.5", "P5": "all overvoltage thresholds at least 1.125 pu from r 55"}
-COLD = {"P2s1": "delay timers (patch_delay_shunt)", "P2s3": "delay timers (patch_delay_shunt)", "P7": "inertia of the Iberian units +20 %", "P4": "condensers 2,000 MVA",
-        "P1": "RES voltage control module (v78 code)", "GFM": "grid-forming module (v78 code)", "GFM34": "grid-forming outside the south (v78 code)"}
-assert len(C) + len(K) + len(GSTAGE) + len(COLD) == 18
+COLD = {"P4": "condensers 2,000 MVA (night_common.units counts them)", "P1": "RES voltage control: Vset per plant from the chain record"}
+V112 = B.startswith("v112")                                     # base carries patch_pv2 and patch_delay_shunt
+if V112:
+    for d in (1, 3): C[f"P2s{d}"] = "patch_delay_apply.py:--mvar=1500,--delay=%d,--south,--pre=%skgb" % (d, S)
+    C["P8"] = "patch_pv2.py:--mw=0"; K.pop("P8")
+else: COLD.update({"P2s1": "delay timers: shared chain from r 0", "P2s3": "same chain as P2s1"})
+assert len(C) + len(K) + len(GSTAGE) + len(COLD) == 18, (len(C), len(K), len(GSTAGE), len(COLD))
 srcC = os.path.join(TOOLS, a.c_line); base_pat = dict(x.split("=", 1) for x in next(l for l in open(srcC, encoding="utf-8") if "|" in l).split("|", 1)[1].split())["pat"]
 def patch_ramp0(p): import re; return ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in p.split(";") if not x.startswith("patch_unscale.py"))
 for code, m in C.items():
@@ -23,7 +30,7 @@ kline = next(l for f in ("stagec_v80.txt",) for l in open(os.path.join(TOOLS, f)
 for code, m in K.items():
     kv = dict(x.split("=", 1) for x in kline.split("|", 1)[1].split()); name = f"{S}p2{code}k"
     for key, val in m.items():
-        if key == "pat" and "pat" in kv: kv["pat"] += ";" + val
+        if key in ("pat", "res") and key in kv: kv[key] += ";" + val
         else: assert key not in kv, (code, key); kv[key] = val
     out = os.path.join(H, f"stagec_{name}.txt"); open(out, "w", encoding="utf-8", newline="\n").write(name + " | " + " ".join(f"{x}={y}" for x, y in kv.items()) + "\n"); print(code, "K", out)
 print("to write: G stage", list(GSTAGE), "; cold stage A", list(COLD))

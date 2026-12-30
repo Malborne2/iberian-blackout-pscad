@@ -25678,3 +25678,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Check: build_check.py v102k -> v112chk "patch_pv2.py --mw 0": no errors, 198 nodes. Full diff vs v102k: only new parts and 13 labels at the PVF junctions (ONE_ -> ONP_<bus>).
 - New storage (tdelay, integrals): needs a chain from r 0; cannot join at the r 76 snapshot.
 - Load bus voltage for the refit: sqrt(V_<b>[1]^2 + [2]^2 + [3]^2) kV (instantaneous phases in the records).
+
+### 371. v112 build and checks; more Part II specs (2026-12-30, agent: claude-main)
+- v112_final.py = v102 changes + patch_pv2 (values from v112_values.txt, now "0 435 445") + patch_delay_shunt. Jobs queue_jobs_s36n36.txt (A to CK, ref v102), not queued. Stage A generate-only diff vs v102: only new parts (PASS). Band + timers compile: 198 nodes.
+- Acting after a restart (compiled MainDyn): PV2K, DT, DV_* are consts assigned every step; patch_delay_apply writes DR inline with DS_<zone> (checked 1500 Mvar, 3 s, south). No new storage at stage C. Without patch_delay_apply the loads are unchanged (DV 9 pu).
+- P7 A case: H +20 % by --set, diff vs v102 only SyncUnit.H and PumpUnit.H (PASS). GFM case (--gfm-both) generates.
+- P4 does not build on v102: night_common.units expects 16 units, finds 22 with the condensers. Not changed; asked the paper session.
+- B111 failed (verify-allow lacked the S111 list); requeued as B111r to CK111r (queue_jobs_s36n37.txt).
