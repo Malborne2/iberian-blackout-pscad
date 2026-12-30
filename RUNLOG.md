@@ -25411,3 +25411,10 @@ Signed: claude-paper.
 - **Relay settings that start at r 76 are dormant before it (relay_dormant.py):** replayed on r 0-55 and r 55-76, none trips; only Granada does, at r 57.04 as in the run. Closest: Badajoz 4a 10.61 of 11 s at r 76 (trips at 76.52), Malaga above its level for 0.03 of 1 s.
 - Open: Carmona about 3 kV high over r 67-76 (v108-v110, v102kgQ, v102kgH), dip at r 80.5 about 7 kV too deep, about 1,100 MW too much import before r 76 (v105, v106), second positive peak 4.1 against 5.9 GW.
 - Status: meets the owner's best-run criteria; base for Part II tonight unless v105-v110 give a better one.
+
+### 191. Audit repeated on v102; swing against Y5; import data; build v111 (2026-12-30, agent: claude-paper)
+- Owner accepted v102ge2Cc as best run. Audit: `iberia_eq/audit/MODEL_AUDIT.md` sec 8. `fault_levels.py` now finds the bus of a unit by its design power (labels differ between builds).
+- **Swing (swing_parts.py, r 76.5-82):** Y5 573, v102ge2Cc 913, v102r31Xc (early losses x2.0) 840 MW rms. Import at r 76.2: report 1,108, Y5 1,152, v102 2,234 MW. About 60 % of the extra squared error of v102 lies before r 79 (the import); the rest mainly at r 80.7-81.1 (second reversal about 0.06 s late).
+- **Import data agree:** [CA] p.104 net export about 1,500 MW at 12:32:00, about 450 just before Granada, about 0 after it; PMU Fig 4-91 net import 77-125 MW at r 76.0-76.4, report's simulation 125. Peaks: Fig 4-91 against [CA] p.105 31 and 56 MW apart. The AC value assumes 1,000 MW on the HVDC ([CA] p.104). Judged uncertainty before the cascade 50-100 MW.
+- **Live K records, AC import at r 42 / Carmona minus Fig 1-8:** v97 478 / -0.6, v102 1,010 / +0.4, v105 703 / -1.6, v106 260 MW / -5.5 kV. Taking out load driver lowers the import and the voltage together.
+- **Ordered, v111:** v102 on the load flow of v93 (orders 0.9, every unit at design power), G6 / G7 Kiq 0.005. v93 gave Carmona about 3 kV low before the cascade with the old exponent (sec 99 ff.). Hypothesis: with the v102 load model the level comes close to Fig 1-8. Net load driver chosen after the K stages of v105 and v106 end.

@@ -73,3 +73,29 @@ Commands: see the first lines of each script in `iberia_eq/audit/`.
   the clock steps are not needed for the collapse.
 - Node budget: 192 of 200 in use. Corrections 1 to 4 change values or signals (no node). For no 5 the breaker (63 nodes) is excluded; section 5 item 3
   is therefore replaced by a filter branch that switches itself off (no new node), after a small bench test.
+
+## 8. Repeat of the audit on the best run v102ge2Cc (2026-12-30, agent: claude-paper)
+
+Same scripts, builds v102k / v102ge2 / v102ge2C, records v102kb1 / v102ge2b / v102ge2Cc; compared with v68 (sec 1).
+
+| No | v68 | v102 | State |
+|---|---|---|---|
+| 1 France path | L_CEW 34.9 ohm | 24.0 ohm | corrected |
+| 2 Start dispatch | units +761 MW above design; N unit 1,313 MW on 844 MVA | units +722 MW; N unit 656 MW. The 623 MW taken from it were given to G4: 1,192 MW against 570 (0.74 pu of its rating) | moved, not corrected |
+| 3 RES orders | 19,870 MW (design 20,590) | 19,870 MW | open; corrected in v93 only |
+| 4 Loss on the clock | 15 steps, 0.157 of RF_S | 31 steps, 0.415 of RF_S (ramp r 77.94-79.44 and early losses x1.5) | larger; 3,125 MW of loss by r 79.5. RES power really lost at r 79.5: 5,508 MW, report 3,821 |
+| 5 Filters of tripped plants | about +300 Mvar | 0-2 Mvar | corrected |
+| 6 Load Q exponent | 6 (report 4.13) | 6 | open |
+| 7 Load against frequency | none | none | open |
+| 8 RES netted in the load | 4,047 MW | 4,047 MW | open, state in Part I |
+| 10 Fault levels | 2.5-3.7 times the report at hubs | the same | inherent |
+| 12 Over-excitation limiter | none | none | open |
+| 16 Relay settings | several differ from the published ones | Sevilla, Caceres and Malaga delay as published (thresholds of Sevilla and Malaga 1.0915, 1.0916); 4b 1.1084 / 0.2 s (1.089 / 1.5); Cuenca 1.1004 / 1.2 s (1.11 / 1.2); Segovia delay 1.42 s (0.5) | partly |
+| 19 Morocco inertia | 4 s, no source | 16 s, no source | open |
+
+New in v102:
+- **N unit reactive power.** 663 Mvar delivered at 656 MW (933 MVA on 844, 1.11 pu) while G4 absorbs 445 Mvar; N bus +7.6 kV against Fig 2-4 (v68 -0.5). In v68 the unit gave -140 Mvar. Probable cause: its power was cut by 623 MW, its field was not (Efd 3.05 -> 2.90). v97 758 Mvar.
+- **Load P exponent 1.5, 2.0 in six areas** (v68 0.8, report 1.2 for residential load in summer). It is the main reason for the import: AC import at r 53 1,321 MW (v97 with 0.8: 645).
+- **AC import before the cascade 2,234 MW, report 1,108 MW.**
+- Droop XCc 0.10 on 16 units, knee 1.21: fitted.
+- Settings do not change between the stages, relays are dormant before r 76 (RUNLOG sec 190). Iberian units stay together until r 83 (within 45 degrees of the NW unit); the pole slip is between Iberia and the Continent.
