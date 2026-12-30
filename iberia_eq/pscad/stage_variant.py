@@ -32,11 +32,17 @@ ap.add_argument("--live", action="append", default=[], help="sec 84: live compar
 for _e in ("PSCAD_RUNROOT", "PSCAD_RUNS", "PSCAD_WORK"):            # sec 142 (owner, strict): no defaults -> no stray folders
     if not os.environ.get(_e): sys.exit(f"stage_variant: environment {_e} not set: stopped")
 RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.name); PX = os.path.join(WORK, "v2.pscx"); LOG = os.path.join(HERE, f"build_{A.name}.log")
+import refused
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
     r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)
-    if r.returncode: log(f"{what} failed: {A.name} stopped"); sys.exit(1)
+    chk = os.path.basename(args[0]) in ("case_diff.py", "verify_case.py", "ref_check.py")
+    if r.returncode:
+        log(f"{what} failed: {A.name} stopped")
+        if chk and not CHECK: refused.stop(A.name, what)          # paper 2026-12-30: a refused case is not retried
+        sys.exit(1)
 def run(tag, args):
+    refused.clear(A.name)
     shutil.copy(os.path.join(HERE, "build_v6j.out"), os.path.join(HERE, f"build_{tag}.out")); out = os.path.join(HERE, f"run_v2_{tag}.out")
     for attempt in (1, 2):
         p = subprocess.Popen([sys.executable, os.path.join(HERE, "run_v2.py"), tag, "--work", WORK, *args, "--no-health", "--affinity", A.cpu,

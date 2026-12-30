@@ -442,7 +442,9 @@ def label(tag):
 def queue_alerts():                                     # S36 sec 155: unreadable queue job files, shown on top of the page
     try:
         import queue_check
-        return [f"{n}: {m}" for n, m in queue_check.problems()]
+        import refused                                            # paper 2026-12-30: cases refused by a check, until a later build log passes
+        no = [f"{n}: REFUSED at {time.strftime('%H:%M', time.localtime(x['t']))}, not retried ({x['why']})" for n, x in sorted(refused.load().items()) if time.time() - x["t"] < 86400]
+        return [f"{n}: {m}" for n, m in queue_check.problems()] + no
     except Exception as e: return [f"queue check failed: {e}"]
 
 

@@ -46,6 +46,7 @@ ap.add_argument("--a-from", help="reuse the cold stage <tag>a and work folder of
 ap.add_argument("--a-only", action="store_true", help="S32 sec 20: stop after the cold stage (start it while the stage-B values are still being fitted; then --a-from)")
 ap.add_argument("--verify-ref", default="", help="sec 142: reference case for the full diff (verify_case --ref); --verify-allow lists the components allowed to differ")
 ap.add_argument("--verify-allow", default="")
+ap.add_argument("--thr-from", default="", help="paper 2026-12-30: A record the relay thresholds are read from (a measure chain uses v112a: the levels of v112, never refitted per measure)")
 ap.add_argument("--machine-check", default="", help="S36 sec 83: CTLREC;CTLBUILD; after the cold stage, machine_check.py (new units |P| < 5 MW, |Q| < 25 Mvar, other units within 0.5 %% of the control, t 6-12 s); a failure stops the chain. Required for chains that add machines")
 ap.add_argument("--levels-from", default="", help="S36 sec 78: copy every RES_Plant Vt1-Vt3 (matched by Sbase) from this case before the stage-B check, so a lever that shifts the cold-stage swing (P7 inertia) keeps the control's relay levels")
 ap.add_argument("--final-patch", default="", help="paper 2026-12-28: a script run with --pscx as the last change of the case before stage A (v93_final.py); a failure stops the build")
@@ -105,10 +106,14 @@ if not A.verify: sys.exit("build_rt: --verify is required (sec 142 owner rule: e
 LOG = os.path.join(HERE, f"build_{N}.log"); WORK = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), N); PX = os.path.join(WORK, "v2.pscx"); RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\v2_runs")
 AT = f"{A.a_from}a" if A.a_from else f"{N}a"; W0, W1 = map(float, A.pre.split(","))
 if A.a_from and not os.path.exists(WORK): shutil.copytree(os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.a_from), WORK, ignore=shutil.ignore_patterns("*.out", "*.psout"))
+import refused
 def log(m): open(LOG, "a", encoding="utf-8").write(time.strftime("%H:%M:%S ") + m + "\n")
 def step(args, what):
     r = subprocess.run([sys.executable, *args], cwd=HERE, capture_output=True, text=True); log(f"{what}:\n" + r.stdout + r.stderr)
-    if r.returncode: log(f"{what} failed: {N} stopped"); sys.exit(1)
+    if r.returncode:
+        log(f"{what} failed: {N} stopped")
+        if os.path.basename(args[0]) in ("verify_case.py", "ref_check.py"): refused.stop(N, what)   # paper 2026-12-30: not retried
+        sys.exit(1)
     return r.stdout
 def set_done(defn, match, kv):                                     # S36 sec 78: a --set that changes its own match key (P7: H=5.25 -> H=6.30) finds no
     import xml.etree.ElementTree as ET_                            # instance at stage B, because stage A already wrote it; done if none carries the old
@@ -119,6 +124,7 @@ def set_done(defn, match, kv):                                     # S36 sec 78:
     return not any(eq(p.get(mk), mv) for p in pv_) and any(eq(p.get(mk), new[mk]) for p in pv_)
 def sup(defn, match, sets, what): return step([os.path.join(HERE, "set_unit_params.py"), "--pscx", PX, "--defn", defn, "--match", match, "--set", *sets], what)
 def run(tag, args):
+    refused.clear(N)
     shutil.copy(os.path.join(HERE, "build_v6j.out"), os.path.join(HERE, f"build_{tag}.out"))
     out = os.path.join(HERE, f"run_v2_{tag}.out")
     for attempt in (1, 2):                                       # one retry on a hung launch (sec 72)
@@ -212,7 +218,8 @@ if A.generate_only or not os.path.exists(os.path.join(RUNS, AT, f"{AT}.snp")):  
 if A.a_only: log(f"{N}: cold stage only (--a-only)"); sys.exit(0)
 from legacy_out import load
 from pmu import pmu
-t, c = load(os.path.join(RUNS, AT), "v2"); w = (t >= W0) & (t < W1); log(f"relay thresholds from {AT}, window {W0:g}-{W1:g} s")
+TA = A.thr_from or AT
+t, c = load(os.path.join(RUNS, TA), "v2"); w = (t >= W0) & (t < W1); log(f"relay thresholds from {TA}, window {W0:g}-{W1:g} s")
 for sb, (bus, dv) in NAMED.items():
     q = pmu(t, c[f"V_{bus}[1]"], c[f"V_{bus}[2]"], c[f"V_{bus}[3]"], cycles=3); pre = float(np.mean(np.interp(t[w], q["t"], q["V"])))
     sup("RES_Plant", f"Sbase={sb}", [f"Vt1={(pre + dv) / 400:.4f}", "MeasSide=0"], f"relay Sbase {sb} at {bus}: pre {pre:.1f} kV + {dv:.1f} = {pre + dv:.1f} kV")

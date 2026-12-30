@@ -25772,3 +25772,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper OK. v112_case_allow/<name>.txt holds the exact allowed difference lines (case_diff.py --allow @file); stagec_v112m.txt: all seven K lines use casebase=v112k with their own file. gfm, gfm34 (337 lines + 12 component counts), p3f (8 Kdrp, 6 Kiq: its own Kiq 0.0097; G6 and G7 equal to v112k), p10 (245): dry run PASS.
 - K, CK, G, C of gfm, gfm34, p3f, p10 requeued (queue_jobs_s36n60.txt). Waiting lines of p7, p1, p4e removed from n55/n56 (copies in recover/*.full); each needs its list from a built case first (p4e: after v112kb1; p1: after B112p1; p7: after B112p7).
 - p1_vset.py: a K spec made from v112k takes casebase v112k and its own list.
+
+### 386. v112a levels for p4/p7/p1, refused cases not retried, p1 K queued (2026-12-30, agent: claude-main)
+- build_rt --thr-from (paper): relay thresholds read from another A record; B112p4 and B112p7 use v112a (queue_jobs_s36n61.txt; n58 withdrawn). B112p1 (own A record) has the same Vt1-3 as v112 on all 21 plants.
+- refused.py (paper): a case refused by case_diff / verify_case / ref_check ends after 151 s, so the queue runner does not retry it; it is listed on the dashboard. build_rt, stage_variant, run_dashboard use it.
+- S112p1 had been dropped with the n55 trim; night_check run by hand: PASS, chain_check 1 MISS Carmona rms +2.08 kV at r 1.04 (limit 2).
+- p1_vset.py failed with KeyError res when the K line has no res= (fixed). v112p1k built: 382 parameter lines, all declared levers, no Vt line; dry run PASS. K, CK, G, C queued (queue_jobs_s36n62.txt).

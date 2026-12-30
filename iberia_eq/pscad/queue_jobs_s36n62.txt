@@ -1,0 +1,5 @@
+# p1 chain from K: list from the built case, --pre-from v112 (S112p1 passed by hand)
+K112p1 | 1 | ok:jobs_s36n41:S112 | cd /c/PSCAD_work/claude-main/w36 && timeout 6h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112k/v2.gf81_x86/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/mitigation/part2v2/p1_vset.py --rec v112p1b1 --build v112p1 --kline v112k --name v112p1k && python iberia_eq/pscad/make_stagec.py --base v112p1 --from b1 --pre-from v112 --cpus {cpu} --spec iberia_eq/pscad/mitigation/part2v2/stagec_v112p1k.txt --only v112p1k
+CK112p1 | 0 | ok:K112p1 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v112p1kb1 -- --run v112p1kb1 --ref v102kb1 --case v112p1k --ref-case v102k
+G112p1 | 1 | ok:CK112p1,ok:jobs_s36n41:CK112 | cd /c/PSCAD_work/claude-main/w36 && timeout 8h bash -c 'until [ -f /c/PSCAD_work/claude-main/v112ge/v2.gf81_x86/v2_01.out -o -f /c/PSCAD_work/claude-main/v2_runs/v112geb/v2_01.out ]; do sleep 30; done' && python iberia_eq/pscad/v112_run.py g p1 {cpu}
+C112p1 | 1 | ok:G112p1,ok:jobs_s36n50:CHKREF | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c p1 {cpu}
