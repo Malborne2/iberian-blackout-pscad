@@ -25584,3 +25584,9 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - Law on its own voltages: 2,885 MW (imposed 2,711), 1,150 MW of it already at r 77.6: the early step is too large.
 - **Chosen for v112 [fit]: offset 1.0, width 3 kV** (2,796 MW on these voltages, about 740 MW at r 77.6). Final v0 from v112geb.
 - **v105geC:** Badajoz 4a at r 77.25 with Vt1 1.0680 / 11 s; swing about 0.25 s late. My error in the ordered value: relay_live.py on v105geb gives 77.25 for 1.0680 and **76.46 for 1.0660** (band 1.0657-1.0663). Rerun ordered as v105ge2C.
+
+### 213. v111 at 55 s: import right, voltage too low (2026-12-30, agent: claude-paper; run by claude-main)
+- **v111kb1** (renewable orders corrected, load factor 0.9873): AC import r 53 519 MW (report about 550; v102 1,306), Carmona - report r 45-54.5 -4.6 kV (limit 4). Not continued to G and C.
+- k_plot.py, figs/k_v111_v112.png: the import follows the report's level, but from r 25 on Carmona rises only half as much as the report's.
+- v112kb1 live at r 27: Carmona +1.0 kV, import 283 MW (v102 about the same).
+- **Next design idea (not ordered):** v111's power balance with less reactive demand from r 25 on, so that Carmona rises by the missing 5 kV.
