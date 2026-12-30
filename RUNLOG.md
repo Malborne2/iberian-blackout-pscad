@@ -25481,3 +25481,10 @@ Signed: claude-paper.
 - Prevented: GFM 24 %, P1 24 % (2 % / 1 s), P4 2,000 MVA, P4e 600 Mvar (small margin), P10 1,200 Mvar. Collapsed: GFM 34 % outside the south, P7 +20 %, P3F. Doubt: higher import and the small-PV band may turn a small margin into a collapse.
 - Gate: measure chains with control v112 and the state check before the event. P3F keeps its own Kiq (0.0097); G6 and G7 take the halved base value.
 - Emergent G112: relay values = v102ge2 values + shift of the plant voltages at the end of K (relay_shift.py).
+
+### 204. Quick PSCAD test of the small-PV law from a v102 snapshot (2026-12-30, agent: claude-paper; owner's question)
+- So far the law had only an offline, open-loop test and a compile check at 0 MW. A snapshot cannot take the new storage (snap_transplant.py refuses other dimensions), so v112 itself cannot be started from v102's snapshot.
+- The present 200 MW band as a stand-in: rejected, no 1 s hold (HOLD=0: 1,881 MW at r 79.5, 4,180 at 80.9, rms 642 MW).
+- **Ordered: v102pv**, stage C from v102ge2b with the 16 existing loss steps at the times of the law (pv_law_steps.py, offset 0.5 kV, width 6 kV, 2,481 MW: about 620 MW at r 77.6 and 1,860 MW at 78.7-78.9). Limits: steps lower all RES orders, not the load buses in the south; not voltage-driven. Check afterwards: the law on the run's own voltages must give a similar loss.
+- Hypothesis: first zero crossing r 80.1-80.6 (v102ge2Cc 80.17, no loss about 82.3).
+- The band's values stay free after the cold run (constants, live after a restore), so a wrong value does not cost a new chain.
