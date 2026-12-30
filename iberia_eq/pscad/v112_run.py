@@ -158,7 +158,8 @@ def relay_check(code):
     if not m: sys.exit("RELAY CHECK FAIL: relay_live.py gave no result, stage C not started")
     if float(m[1]) != 0: sys.exit(f"RELAY CHECK STOP v112{code}: longest pickup {m[1]} s at 1.0703, tell the paper session before its stage C")
 
-def run_c(code, cpu):
+def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part II base = v112 snapshots with the small-PV band at 0 MW
+    if band0 and code == "P8": sys.exit("P8 (small PV rides through) is the reference itself when the band is 0 MW: nothing to run")
     if code == "geC": return print("superseded by ge2C (paper sec 219): nothing to run")
     if code in ("kgC", "kgCm9", "kgCm11", "kgCm14", "kgCm75", "kgCm70", "kgCm78", "kgCm62"):               # paper sec 219: early look, Granada and 4a on timers (4a at r 76.44), as night_c.py
         name = "v112" + code
@@ -172,16 +173,17 @@ def run_c(code, cpu):
     code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
     assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p5"), ("no rungs for", code)
     forced = code.endswith("F") and code[:-1] in FORCED
+    tag = ("_0" if code.split("@")[0][-1].isdigit() else "0") if band0 else ""
     src = cref(); K = dict(x.split("=", 1) for x in open(src, encoding="utf-8").read().split("|", 1)[1].split())
     if code == "ge2C":                                   # paper 2026-12-30: Part I candidate, listed losses as in v102ge2C, to t 100
         return run_spec(GBASE, "v112ge2C", write(os.path.join(HERE, "mitigation", "part2v2", "stagec_v112ge2C.txt"), "v112ge2C", K), 100, cpu)
     os.environ["PSCAD_COLLAPSE_STOP"] = "1"               # paper overnight rules: Part II stage C only (not kgC, ge2C)
-    base, name, extra, dur = GBASE, f"v112p2{code}", {}, 142
+    base, name, extra, dur = GBASE, f"v112p2{code}{tag}", {}, 142
     ramp0 = ";".join(re.sub(r"--mw=\d+", "--mw=0", x) for x in K["pat"].split(";") if not x.startswith("patch_unscale.py"))
     if code == "REF": dur = 112
     elif code == "REF0": dur, extra = 112, dict(const=re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"]))   # paper: small-PV band 0 MW, v112 snapshot as Part II base
     elif forced:
-        base, name = f"v112{code}ge", f"v112{code}C"
+        base, name = f"v112{code}ge", f"v112{code}{tag}C"
         kg = dict(x.split("=", 1) for x in open(os.path.join(HERE, "stagec_night_v112kgC.txt"), encoding="utf-8").read().split("|", 1)[1].split())
         for key in ("rvt", "rtt", "tforce", "trel", "rforce"):    # only the two plants' relay keys, as v112kgC
             d = dict(x.split(":", 1) for x in K.get(key, "").split(",") if x); e = dict(x.split(":", 1) for x in kg.get(key, "").split(",") if x)
@@ -190,10 +192,10 @@ def run_c(code, cpu):
                 else: d.pop(b, None)
             K[key] = ",".join(f"{a}:{v}" for a, v in d.items())
         src = write(os.path.join(HERE, f"stagec_night_{name}_src.txt"), name, K)
-        extra = dict(casebase=f"v112{code[:-1]}C", caseallow=r"RES_Plant\s[03]\sP0\s+[TV][a-z]")
+        extra = dict(casebase=f"v112{code[:-1]}{('_0' if code[-2].isdigit() else '0') if band0 else ''}C", caseallow=r"RES_Plant\s[03]\sP0\s+[TV][a-z]")
     elif code in LONG or code in ("p2r", "p5"):
         rung = "_" + size if size else ""
-        base, name = f"v112{code}{rung}ge", f"v112{code}{rung}C"
+        base, name = f"v112{code}{rung}ge", f"v112{code}{rung}{tag}C"
         if code == "p5": extra = dict(vtmin=f"{int(size or 1125) / 1000:.3f}")
     else:
         pat = {"P6a": f"patch_hvdc_q.py:--mvar=1200,--pre={GREC}", "P6b": "patch_hvdc_p.py:--mw=1000", "C1": "patch_no_shed.py:--on=1", "C2": "patch_perfect_shed.py:--on=1",
@@ -204,6 +206,7 @@ def run_c(code, cpu):
         if code == "P5c": extra = dict(tmin=size or "5")
         elif code == "P8": extra = dict(const=re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"]))
         else: extra = dict(pat=ramp0 + ";" + pat[code])
+    if band0: extra["const"] = re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"])
     spec = p2_spec.build(base, src, name, extra)
     run_spec(base, name, spec, dur, cpu)
 
@@ -224,5 +227,6 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "g": run_g(sys.argv[2], sys.argv[3])
     elif cmd == "c": run_c(sys.argv[2], sys.argv[3])
+    elif cmd == "c0": run_c(sys.argv[2], sys.argv[3], band0=True)
     elif cmd == "cspec": cspec()
     else: chk()

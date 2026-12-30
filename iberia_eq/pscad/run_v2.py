@@ -439,7 +439,10 @@ try:
         L(f"solver speed: {(time.time() - t_first) / (tl - tl_first):.1f} s wall per simulated s (from the first sample, build excluded)")
     L(f"run done: {a.dur - tsnap:g} s simulated ({tsnap:g} -> {a.dur} s) in {time.time() - t0:.0f} s wall ({(time.time() - t0) / (a.dur - tsnap):.1f} s per simulated s)")
 finally:
-    stage("quit", 120); pscad.quit(); stage(None)
+    stage("quit", 120)                                              # S36 sec 421: after a collapse stop PSCAD is already killed; quit then raises
+    try: pscad.quit()
+    except Exception as x_: L("  (PSCAD did not quit:", repr(x_), ")")
+    stage(None)
 copy_outputs()
 L("outputs copied to", OUTD)
 # S36 sec 104: keep the slot 60 s after PSCAD quits, so the licence seat is free before the next run starts its solver
