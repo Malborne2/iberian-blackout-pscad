@@ -25975,3 +25975,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - P8 not queued: with the band at 0 MW it is the reference itself.
 - jobs_s36n89: 7 cases with existing G; G p7, p4e; 7 cases from v112ge2b; C p7, p4e; CK, G, C p10s800.
 - v112p2REF0c ended "RUN FAILED: ConnectionResetError" after the collapse stop: pscad.quit() on the killed PSCAD. Its record is complete and counts as finished; run_v2.py now ignores that error.
+
+### 422. P1 held at the gate patch (agent: claude-main)
+
+- v112p1_0C: the old patch_gateon refused the two Qmode 1 plants. Paper's new patch (RUNLOG sec 228 on agent/claude-paper/part2-campaign, taken here) also refuses: in stage C the plants 1536.67 and 3988.89 are armed as in REF0 (Vt2 1.1253, 1.1386), 1.5 pu only up to G. Question sent; P1 not run.
