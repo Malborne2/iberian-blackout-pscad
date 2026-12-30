@@ -1,6 +1,7 @@
 r"""Second rooftop-PV band on the 13 Spanish load buses (v112; paper RUNLOG sec 196): small PV trips on the model's own voltage.
 
-usage: python iberia_eq/pscad/patch_pv2.py --pscx <case>\v2.pscx [--mw 0] [--v0 435] [--v1 445] [--dry]
+usage: python iberia_eq/pscad/patch_pv2.py --pscx <case>\v2.pscx [--mw 0] [--v0 500 | --v0 ARA:431.2,BAD:..] [--width 6] [--dry]
+v0 is per bus (a single number sets all 13), v1 = v0 + --width kV.
 Law per bus: m = lowest of VF_<bus>(t, t-0.25, t-0.5, t-0.75, t-1.0 s) (the voltage held for 1 s, sampled at 0.25 s steps);
 target = clip((m - v0) / (v1 - v0), 0, 1); share s = latched target (integral of the positive part of target - s, T 0.05 s), active after PVEN.
 Lost power = --mw x s x (bus load / Spanish load), added to the present band: PVF = ONE_ + PV2m + PVm (the PVF junction input ONE_
@@ -11,7 +12,7 @@ import argparse, copy
 import xml.etree.ElementTree as ET
 G = 18
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--mw", type=float, default=0.0)
-ap.add_argument("--v0", type=float, default=435.0); ap.add_argument("--v1", type=float, default=445.0); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+ap.add_argument("--v0", default="500"); ap.add_argument("--width", type=float, default=6.0); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
 tree = ET.parse(a.pscx); root = tree.getroot(); sch = [d for d in root.iter("Definition") if d.get("name") == "Main"][0].find("schematic")
 us = [u for u in sch.findall("User") if u.get("x") is not None]; pv = lambda u: {q.get("name"): q for q in u.iter("param")}
 val = lambda u, k: pv(u)[k].get("value")
@@ -25,7 +26,7 @@ near = lambda x, y: [u for u in LAB.get((x, y), [])]
 pvm = [u for u in us if u.get("defn") == "master:gain" and any(val(l, "Name").startswith("PVm_") for l in near(at(u)[0] + 2, at(u)[1]))]
 assert len(pvm) == 13 and len({val(u, "G") for u in pvm}) == 1, ("PVm gains", len(pvm))
 PVL = 200.0 / 0.00939374                                   # MW, patch_pvfig480 (band 200 MW)
-gain = a.mw / PVL; v0, v1 = a.v0 / 400, a.v1 / 400; A, O = 1 / (v1 - v0), v0 / (v1 - v0)
+gain = a.mw / PVL; A = 400.0 / a.width                    # per bus: target = A x m - O_bus, O_bus = v0 / width
 sj = {}                                                    # PVF junction of each bus: D input label
 for u in us:
     if u.get("defn") != "master:sumjct": continue
@@ -33,11 +34,15 @@ for u in us:
     if out and out[0].startswith("PVF_"): sj[out[0][4:]] = near(x - 2, y)
 assert len(sj) == 13 and all(len(v) == 1 for v in sj.values()), ("PVF junctions", {k: len(v) for k, v in sj.items()})
 BUS = sorted(sj)
-if "PV2A_" + BUS[0] in names or any(val(u, "Name") == "PV2K" for u in us if u.get("defn") == "master:const"):
+if ":" in a.v0:
+    V0 = {k: float(v) for k, v in (x.split(":") for x in a.v0.split(","))}; assert sorted(V0) == BUS, ("--v0 needs exactly these buses", BUS)
+else: V0 = {b: float(a.v0) for b in BUS}
+VAL = dict({"PV2K": gain, "PV2A": A}, **{f"PV2O_{b}": V0[b] / a.width for b in BUS})
+if any(val(u, "Name") == "PV2K" for u in us if u.get("defn") == "master:const"):     # the band is there: values only
+    done = [val(u, "Name") for u in us if u.get("defn") == "master:const" and val(u, "Name") in VAL]; assert sorted(done) == sorted(VAL), ("consts", done)
     for u in us:
-        if u.get("defn") == "master:const" and val(u, "Name") in ("PV2K", "PV2A", "PV2O"):
-            pv(u)["Value"].set("value", f"{ {'PV2K': gain, 'PV2A': A, 'PV2O': O}[val(u, 'Name')]:.8g}")
-    print(f"values set: {a.mw:g} MW, {a.v0:g}-{a.v1:g} kV")
+        if u.get("defn") == "master:const" and val(u, "Name") in VAL: pv(u)["Value"].set("value", f"{VAL[val(u, 'Name')]:.8g}")
+    print(f"values set: {a.mw:g} MW, width {a.width:g} kV, v0 " + " ".join(f"{b}:{V0[b]:g}" for b in BUS))
 else:
     miss = [b for b in BUS if f"VF_{b}" not in names]; assert not miss and "PVEN" in names and "ONE_" in names, ("labels", miss)
     T = lambda df: [u for u in us if u.get("defn") == df][0]
@@ -55,13 +60,13 @@ else:
         pl = ET.SubElement(e, "paramlist", dict(name="", link="-1", crc="0"))
         for k, v_ in kv.items(): ET.SubElement(pl, "param", dict(name=k, value=str(v_)))
     occ = {at(u) for u in us}
-    W, H = 80, 10 * len(BUS) + 6
+    W, H = 120, 10 * len(BUS) + 6
     free = lambda x0, y0: not any(x0 - 2 <= x <= x0 + W and y0 - 2 <= y <= y0 + H for x, y in occ)
     spot = next(((x, y) for y in range(10, 900, 10) for x in range(10, 700, 10) if free(x, y)), None)
     assert spot, "no free area"
     x0, y0 = spot
-    for k, (nm, v_) in enumerate((("PV2K", gain), ("PV2A", A), ("PV2O", O))):
-        put(cT, x0 + 8 * k, y0, Name=nm, Value=f"{v_:.8g}"); put(lT, x0 + 8 * k + 2, y0, Name=nm)
+    for k, (nm, v_) in enumerate(VAL.items()):
+        put(cT, x0 + 7 * k, y0, Name=nm, Value=f"{v_:.8g}"); put(lT, x0 + 7 * k + 2, y0, Name=nm)
     def lab(x, y, nm): put(lT, x, y, Name=nm)
     for r, b in enumerate(BUS):
         y = y0 + 7 + 10 * r; x = x0 + 2
@@ -77,7 +82,7 @@ else:
         def add(c, d_, f_, out, sign="1", yy=y):
             lab(c - 2, yy, d_); put(sT, c, yy, F=sign); lab(c, yy + 2, f_); lab(c + 2, yy, out)
         mul(x + 40, f"PV2n_{b}", "PV2A", f"PV2a_{b}")
-        add(x + 46, f"PV2a_{b}", "PV2O", f"PV2b_{b}", "-1")
+        add(x + 46, f"PV2a_{b}", f"PV2O_{b}", f"PV2b_{b}", "-1")
         lab(x + 50, y, f"PV2b_{b}"); put(hT, x + 52, y, UL="1.0", LL="0.0"); lab(x + 54, y, f"PV2t_{b}")
         add(x + 58, f"PV2t_{b}", f"PV2s_{b}", f"PV2e_{b}", "-1")
         lab(x + 62, y, f"PV2e_{b}"); put(hT, x + 64, y, UL="1.0", LL="0.0"); lab(x + 66, y, f"PV2p_{b}")
@@ -88,6 +93,6 @@ else:
         add(x + 24, "ONE_", f"PV2m_{b}", f"ONP_{b}", "1", y2)
         lab(x + 30, y2, f"PV2s_{b}"); put(pT, x + 30, y2, Name=f"PV2s_{b}", Max="1.0", Min="0.0")
         pv(sj[b][0])["Name"].set("value", f"ONP_{b}")       # the PVF junction now reads ONE_ + PV2m
-    print(f"second PV band on {len(BUS)} buses at grid ({x0}, {y0}): {a.mw:g} MW, {a.v0:g}-{a.v1:g} kV held 1 s")
+    print(f"second PV band on {len(BUS)} buses at grid ({x0}, {y0}): {a.mw:g} MW, width {a.width:g} kV, v0 " + " ".join(f"{b}:{V0[b]:g}" for b in BUS))
 if a.dry: raise SystemExit(0)
 open(a.pscx, "w", encoding="utf-8").write(ET.tostring(root, encoding="unicode")); print("written", a.pscx)

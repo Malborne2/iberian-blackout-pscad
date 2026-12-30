@@ -13,15 +13,20 @@ def tool(*x):
     return r.stdout
 def units(pscx, xcc=None, h=None, pssk=None):
     """Moroccan H, XCc at the 16 Iberian SyncUnits, PSSK at the 13 units of T4 (as make_donor_v1.py / T4)."""
-    tree = ET.parse(pscx); n = [0, 0, 0]
+    tree = ET.parse(pscx); n = [0, 0, 0]; skip = []
     for u in tree.getroot().iter("User"):
         if not (u.get("defn") or "").endswith("SyncUnit"): continue
         p = {q.get("name"): q for q in u.iter("param")}; sb = float(p["Sbase"].get("value"))
+        if float(p["P0"].get("value")) < 1.0 and sb <= 500:   # Part II P4 condensers (patch_condensers: P0 0.1 ... 0.8 names them): left as built
+            skip.append(f"P0 {p['P0'].get('value')} Sbase {sb:g}"); continue
         if sb == 5556.0 and h: p["H"].set("value", h); n[0] += 1
         if sb < 40000 and sb != 5556.0 and xcc: p["XCc"].set("value", xcc); n[1] += 1
         if pssk and round(float(p["P0"].get("value"))) in PSS_P0: p["PSSK"].set("value", pssk); n[2] += 1
     want = [1 if h else 0, 16 if xcc else 0, 13 if pssk else 0]
     if n != want: sys.exit(f"units changed {n}, expected {want}")
+    if skip:
+        print(f"condensers skipped ({len(skip)}): " + "; ".join(skip))
+        if len(skip) != 6: sys.exit(f"condensers skipped {len(skip)}, expected 6")
     tree.write(pscx, encoding="utf-8")
 def final(ver, pscx, base=True):
     if base: tool("patch_v97.py", "--pscx", pscx)

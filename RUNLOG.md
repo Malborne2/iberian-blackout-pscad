@@ -25685,3 +25685,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - P7 A case: H +20 % by --set, diff vs v102 only SyncUnit.H and PumpUnit.H (PASS). GFM case (--gfm-both) generates.
 - P4 does not build on v102: night_common.units expects 16 units, finds 22 with the condensers. Not changed; asked the paper session.
 - B111 failed (verify-allow lacked the S111 list); requeued as B111r to CK111r (queue_jobs_s36n37.txt).
+
+### 372. v112 with one v0 per bus; stage A cases for both bases (2026-12-30, agent: claude-main; no run started)
+- patch_pv2.py: --v0 per bus or one number, v1 = v0 + 6 kV, consts (live after a restore). v112_values.txt "4447 500". Delay timers added (paper).
+- night_common.units skips condensers (P0 < 1 and Sbase <= 500), prints them, needs 6.
+- queue_jobs_s36n38 (base v102) and n39 (base v105, --dg 0), not queued: v112, v112gfm, v112p4, v112p7. All 8 generate; v112* vs v10xref only new parts, p7 only H, p4 only condensers with H and XCc as in the source.
+- p1_vset.py: P1 setpoints from the chain record at t 12.1.
