@@ -25928,3 +25928,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 411. kgCm14 (paper) (agent: claude-main)
 
 - v112kgCm11 solver started 22:24:44 (t 88). Third band run is v112kgCm14 (14,000 MW) in place of m9L; only PV2K differs from v112kgC (0.657562); dry run PASS. jobs_s36n78, after s36n77 in PRIORITY.lst.
+
+### 412. 7,500 and 7,000 MW in place of 8,900 and 14,000 (paper) (agent: claude-main)
+
+- Paper offline model (reproduces v112kgC): the report needs 7,050-7,900 MW. jobs_s36n79: KGCM75 (started 22:29:54) then KGCM70 (22:30:35); only PV2K differs from v112kgC (0.352265, 0.328781); dry runs PASS.
+- Ended: v112kgCm9 (had just started simulating, t 88.75, not only built ahead) and v112kgCm14 (solver from about 22:28, a few seconds simulated). jobs_s36n77, n78 withdrawn. v112kgCm11 keeps running.
