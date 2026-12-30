@@ -25666,3 +25666,9 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - Means over 1 s, v105 / v112 (kb1, then ge2b): AC exchange r 54 -960 / -1,203 MW, r 65 -1,424 / -1,684, r 75.9 -1,876 / -2,002. Voltage difference over 27 buses at r 75.9: mean -0.3, range -1.5 to +1.0 kV; Carmona 427.4 / 427.7. The start-up scatter between builds is up to 2 kV and 80 MW (sec 210).
 - Both come from v102 (sec 218). Other differences: load growth 228 MW, Kiq x0.5 on 16 units, Badajoz 4a and Granada settings, small-PV band. The band is dormant before r 76 and can be set to 0 MW in stage C.
 - Test before reuse: v105p2REF against v112p2REF0 (v112ge2b.snp, band 0, no timed loss). Same if trips and outcome agree and the exchange curves lie close together. If they agree, the own chains from r 0 need no repeat on v105.
+
+### 226. Offline forecast of the Part II reference without timed loss (2026-12-30, agent: claude-paper; owner's idea)
+- `swing_free.py <run> --to 86.5 --var "k3:ff=0,ap=2,ma=49.5,nuc=1,knee=1.21,relays=0,late=0,ptdg=0,nl=0"` (v105ge2Cc: nl=-3430,nla=77.94,nlb=79.44,nlq=1 takes the ramp out; v112kgCc: pb=0).
+- Check on v102p2REFc: follows PSCAD closely to r 81, then loses step about 0.3 s early. With the model's own relays (relays=1) it does not lose step at all, which is wrong: use the recorded trips for this question.
+- Forecast with recorded trips: v105 loses step, first zero crossing r 81.1 (with ramp 80.2). v112 with band 0 does not lose step before r 86.5, import still rising (4,650 MW at 86.5). Not like for like: the v112kgCc record has Malaga and Cuenca tripping at r 84.0 and 84.3, about 5 s later than in v105ge2Cc.
+- So sec 225's reuse of the v112 snapshots is open. The PSCAD pair v105p2REF / v112p2REF0 decides.
