@@ -1,0 +1,3 @@
+# paper 2026-12-30: GE102, GE101 again with SyncUnit P0 1045 Wuf 299.080 from the start of G
+GE102b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 102 {cpu}
+GE101b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 101 {cpu}

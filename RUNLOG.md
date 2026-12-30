@@ -25552,3 +25552,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - G stage from v10xkb1 (jobs_s36n14, night_ge.py; sets of G100 with the two named plants replaced). Built values read back: v102ge 394.44 Vt1 1.0342 Tt1 0.50, 646.67 Vt1 1.0866 Tt1 7.5; v101ge 394.44 Vt1 1.0348 Tt1 0.10, 646.67 Vt1 1.0826 Tt1 5.0; all four Trel 0.15, Tforce 1e9 (no reserve clock), Vt2 = Vt3 = 1.5. ref_check PASS, simulating.
 - PRIORITY.lst now holds jobs_s36n14 only (old list: recover/PRIORITY.lst.bak).
 - case_diff K -> G: 44 differences, all RES_Plant. G -> C (v10xkgC): 125, 91 RES_Plant; the rest are the forced events after r 76 (recover/diff_*.txt). Dormancy check follows when the G records are complete.
+
+### 344. v102ge, v101ge restarted with the nuclear Wuf setting from the G stage (2026-12-30, agent: claude-main; paper order)
+- SyncUnit P0 1045 Wuf 299.080 added to both G builds (was 300.864 in G, 299.080 in C). Check: lowest SyncUnit speed to r 76 in v102kb1 / v102kgb / v101kb1 / v101kgb = 313.50 rad/s (49.895 Hz), far above 300.864, so nothing before r 76 can change.
+- The first runs (10 and 8 min old, no trips yet) stopped by me by PID; records v10xge_first, v2_runs/v10xgeb_first.
+- ref_check refused v102ge: SyncUnit.Wuf was not a declared lever. Added "SyncUnit.Wuf" to chains v101 and v102 in best_chain.json (ordered change, only this key). v101ge launched (GE101b), v102ge queued (GE102c).
+- Also per the later order: v97-based jobs stay withdrawn, V9 dropped. Stage C from v102ge needs two runs (ramp 750 MW, sourced; and the fitted value); not started until the planner sends the values.

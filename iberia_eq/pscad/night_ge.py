@@ -11,6 +11,8 @@ new = {"394.44": f"Vt1={gra:.4f},Tt1={tt},Trel=0.15,Tforce=1e9", "646.67": f"Vt1
 for sb, v in new.items():
     assert sum(s.startswith(f"RES_Plant|Sbase={sb}|") for s in sets) == 1
     sets = [f"RES_Plant|Sbase={sb}|{v}" if s.startswith(f"RES_Plant|Sbase={sb}|") else s for s in sets]
+assert not any("P0=1045|" in x and "Wuf" in x for x in sets)
+sets.append("SyncUnit|P0=1045|Wuf=299.080")   # paper 2026-12-30: as in stage C, from the start of G (nothing changes at r 76)
 name = f"v{ver}ge"
 a = [sys.executable, n.HERE + "/stage_variant.py", "--base", f"v{ver}k", "--from", "b2", "--name", name, "--cpu", cpu]
 for s in sets: a += ["--set", s]

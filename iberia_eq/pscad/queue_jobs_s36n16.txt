@@ -1,0 +1,2 @@
+# v102ge again: SyncUnit.Wuf now declared for the chain
+GE102c | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 102 {cpu}
