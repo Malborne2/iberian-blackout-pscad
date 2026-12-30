@@ -25693,3 +25693,8 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - Reach: matters only in runs where such a plant's STGSH falls below 1. In v112p2REF0c the 1,536.67 plant falls to 0.45 at r 79.28 and 0.20 at 81.78, the 3,988.89 plant to 0.75 at 81.08. **To do:** read STGSH of these plants in the first campaign's P1 and GFM records that prevented the collapse; the results stand where it stays 1.
 - **Fix:** patch_ctltrip.py multiplies the orders by STGSH in the two summing blocks (GFID, GFIQ, and the order of Qmode 1). Nothing added to the network or the snapshot; dormant while STGSH = 1. patch_gateon.py now accepts such plants only after it. Dry tests on v112p1ge, v112gfmge, v112gfm34ge (three changed lines) and v112ge2 (not needed there).
 - v112gfm0C and v112gfm34_0C (started 00:11, at about r 77) are restarted with it; P1 is built with it.
+
+### 230. First campaign checked for the trip fault of sec 229: results stand (2026-12-31, agent: claude-paper)
+- STGSH of all plants read in 18 records of the first campaign (Paper_data npz; P1 15 / 24 / 52 / N34 %, GFM 7 / 8 / 15 / 24 / 52 / N34 %, C runs and continuations to r 130).
+- All runs in the south-west (14 without a separation): no partial trip in any plant, only complete trips of single named plants. The fault never acted.
+- Both 34 % runs outside the south-west have partial trips (GFM from r 93.31, P1 from r 84.10); both collapsed. The fault can only have helped them, so the outcome stands; the times are not exact.
