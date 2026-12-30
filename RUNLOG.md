@@ -25618,3 +25618,10 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - **v112p3fkb1:** Carmona -3.98 kV and exchange +264 MW against v112 over r 45-54.5, no trip; largest voltage changes in the south (Granada -6.3 kV). Set list differs from v112k only in Kdrp and Kiq. Released. figs/k_v112p3f.png.
 - **v112gfm34, stage G:** Granada had not tripped by r 57.88; accepted as a result of the measure, run guard on log-only for the measures' stage G (executor).
 - Executor fixed the K check for p1, p4, p7: it read the B1 record, got NaN and passed. No stage G had started on it.
+
+### 218. v105ge2C accepted by the owner unless v112 is better; what changes at r 55 and r 76 (2026-12-30, agent: claude-paper)
+- Owner: accepts v105ge2C as best run, but v112geC is compared first.
+- **Changes between the stages of v105ge2** (case_diff.py on the built cases): at r 55 underfrequency threshold of one unit 47.88 -> 47.6 Hz (frequency far above both) and Granada / 4a relays on; at r 76 the other plants' relay settings (dormant before, sec 215), the timed event losses (ramp 3,430 MW, listed losses x1.5, one listed loss off), and model parts patched in: core saturation, relay hold-in, cable charging out when Morocco opens, gates of tripped plants stay on. No generator control changes.
+- patch_gateon acts at once on a plant that has already tripped: Granada's filter (394 MVA) is cancelled from r 76 instead of from its trip at r 57.66. Small, not measured. v102ge2C has the same swap.
+- **To do for the final Part I run:** all these parts in the model from r 0.
+- **v105 and v112 both come from v102.** v105: load growth 228 MW smaller. v112: load growth as v102, Kiq x0.5 on 16 units, small-PV law instead of the timed ramp, dormant P2s timers.
