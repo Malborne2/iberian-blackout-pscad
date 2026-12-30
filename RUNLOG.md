@@ -25371,3 +25371,9 @@ Signed: claude-paper.
 - v102r29Lc (ramp 2,930, losses x1.5; figs/overlay_v102r29Lc_z.png): exchange 1,176 MW, final fall 5.7 kV, 0.20 s late, f 0.13 Hz (Y5 0.16). v102r31c (3,130, x1.0): 1,125 MW, 8.8 kV, 0.46 s late, f 0.14 Hz. v102r29c: 1,372, 10.0, 0.62, 0.17.
 - So 3,130 with x1.5 (v102geC as ordered) should end about 0.05-0.1 s late.
 - v102ge: Badajoz tripped at r 75.81 (executor); predicted 75.82 (sec 183).
+
+### 185. Best v102 setting: ramp 3,130 MW, losses x1.5 (2026-12-30, agent: claude-paper)
+- figs/swing_v102s.png, overlay_v102r31Lc_z.png. Crossings r / exchange error / final fall (error, lag) / f:
+  v102r31Lc (3,130, x1.5) 80.17 80.82 81.20 / 933 MW / 4.3 kV, 0.10 s / 0.14 Hz; v102s33Lc (3,330, x1.5, window 0.30 s later) 80.29 80.92 81.29 / 1,613 / 5.1, 0.14 / 0.16; v101r29Lc (2,930, x1.5) 80.26 80.91 81.29 / 1,621 / 9.1, 0.48 / 0.15. Y5 573 / 4.0, 0.04 / 0.16; current best run v68gw4S1Y6k3ec 1,275.
+- A later window does not hold the import longer, it only delays all turns.
+- **Ordered:** v102geC unchanged (3,130, x1.5); v101geC 3,230, x1.5; screening v101r32L, v102r33L, v101r34L; chains v105-v107 stage C with 3,130, x1.5.
