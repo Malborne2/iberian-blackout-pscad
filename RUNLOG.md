@@ -25462,3 +25462,9 @@ Signed: claude-paper.
 ### 200. Part II reference on v102: loses step without any timed loss (2026-12-30, agent: claude-paper; live record to r 84.6)
 - v102p2REF (no ramp, no timed losses, relays emergent, Kiq G1-G7 frozen): all nine plants trip as in v102ge2Cc within 0.01 s, except Cuenca (79.90 instead of 79.02). First zero crossing of the AC exchange about r 82.3 (v102ge2Cc 80.17; report 80.24), tie opens at about r 84.0 (81.45). Final outcome open until the run ends.
 - So the timed losses set when the separation comes, about 2 s, not whether it comes, in v102. **Caution:** v102 imports 2,267 MW at r 76.2 (report 1,108), which brings it closer to its limit. A base with a lower import (v105) must pass the same test before it is used for Part II.
+
+### 201. v102kgF (Kiq 0 on all units): the slow Q control is the main cause of the late rise; Part II reference collapses (2026-12-30, agent: claude-paper)
+- rise_cmp.py, v102kgb / v102kgHb (x0.5) / v102kgFb (0): Carmona minus Fig 1-8 r 67-76 +2.6 / +1.4 / -0.2 kV; r 59.5-66 0.0 / -0.4 / -1.1; rise r 60-65 to 69-75 +4.8 / +4.0 / +2.8 (report +2.0); rms r 57.3-75.8 2.07 / 1.47 / 1.37 kV; import r 75.5 2,212 / 2,099 / 1,923 MW.
+- **Correction to sec 197:** the control causes about 2.0 of the 2.8 kV excess rise (70 %), so it is the main cause. Halving it removes only 0.8 kV: the effect is not proportional to Kiq. About 0.8 kV has another cause.
+- **v102p2REF** (no ramp, no timed loss) collapsed: stopped at r 89.5, 40.6 Hz, Carmona 235 kV (executor). Trips as in sec 200. v102 is a valid Part II base.
+- **Ordered:** stage A of v112 on v102 and on v105 (v112d) at once, to use two free slots; the base is still open.
