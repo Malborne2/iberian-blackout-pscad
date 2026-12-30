@@ -25686,3 +25686,10 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - The check now refuses only plants with Qmode other than 0 that can trip (a threshold below 1.5 pu or a forced trip). Dry tests: accepted on v112p1ge (2 such plants), v112ge2 and v112gfmge (0); refused on a copy of v112p1ge with thresholds 1.12 pu.
 - So P1 runs with the same patches as the reference v112p2REF0c.
 - Note for the paper: the voltage-control plants of P1 have no overvoltage trip in the model.
+
+### 229. Trips did not reduce grid-forming and voltage-control plants; fixed with patch_ctltrip.py (2026-12-31, agent: claude-paper; second refusal reported by claude-main)
+- **Correction to sec 228:** the thresholds of 1.5 pu hold only to stage G. Stage C arms both plants as in the reference: 1,536.67 MVA 1.1253 pu / 1.26 s (55 %) and 1.1463 / 2.9 s (25 %), 3,988.89 MVA 1.1386 / 2.9 s and 1.1501 / 2.05 s. They can trip. The refusal by the new check was right.
+- **Fault:** RES_Plant scales IDREF with the connected share STGSH, and IQREF = Kpf x IDREF with it. A grid-forming plant replaces both orders by GFID / GFIQ, and Qmode 1 takes IQREF from the voltage (IQDROOP): neither is scaled. After a trip of stage 2 or 3 they went on at full strength. The gate block stops only stage 1 (1.5 pu, never reached).
+- Reach: matters only in runs where such a plant's STGSH falls below 1. In v112p2REF0c the 1,536.67 plant falls to 0.45 at r 79.28 and 0.20 at 81.78, the 3,988.89 plant to 0.75 at 81.08. **To do:** read STGSH of these plants in the first campaign's P1 and GFM records that prevented the collapse; the results stand where it stays 1.
+- **Fix:** patch_ctltrip.py multiplies the orders by STGSH in the two summing blocks (GFID, GFIQ, and the order of Qmode 1). Nothing added to the network or the snapshot; dormant while STGSH = 1. patch_gateon.py now accepts such plants only after it. Dry tests on v112p1ge, v112gfmge, v112gfm34ge (three changed lines) and v112ge2 (not needed there).
+- v112gfm0C and v112gfm34_0C (started 00:11, at about r 77) are restarted with it; P1 is built with it.
