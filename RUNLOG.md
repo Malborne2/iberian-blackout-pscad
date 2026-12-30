@@ -25718,3 +25718,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - queue_jobs_s36n46: state check, B, gate, K, check per chain (p4e, p10, gfm34, p3f: state check, K, check).
 - Error found and fixed: queue_check had not queued n44 and n45 (dependencies on jobs in withdrawn files), so CK108, CK110, the A gates and A112p7 were not queued although section 376 says they were. Files n28, n29, n42 restored with only their running job; n44, n45, n46 queued 14:27.
 - Not queued: P1 (the 1 s lag and limit need patch_qlag, which changes storage: own cold stage; asked the paper session). Emergent G112 waits for v112kb1.
+
+### 378. P1 on v112: own cold stage with patch_qlag (2026-12-30, agent: claude-main)
+- Paper OK. v112q_final.py = v112_final.py + patch_qlag.py with no plant named (Tqv = Qlim = 0). best_chain.json v112p1 levers: gfm list + RES_Plant.Tqv, Qlim, new:qdroop, removed:gain.
+- Checks before the run (generate-only build_v112p1.log; build_check v112p1chk): vs v112gfm only Tqv/Qlim = 0 on 21 plants, new qdroop and 2 imports, Kqv gain removed; vs v112 only declared parts (verify_case PASS); compile errors [], 198 nodes. "Changes nothing at 0 %" is checked at run time by STp1 (state at end of A against v112a).
+- queue_jobs_s36n47 replaces n46 (no job had started): same chains, P1 (A, gate, state, B, gate, K with p1_vset on v112p1b1, check) after P7 and before P4e.
+- Default measure_gate limits stay in force for all chains (none set).
