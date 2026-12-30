@@ -25504,3 +25504,9 @@ Signed: claude-paper.
 - **v112gfma = v112a** in all checked voltages and the exchange (0.00) to t 11.5 s: clean start.
 - **v112p4a against v112a** at t 11.5 s: voltages -0.4 to +0.8 kV, exchange -46 MW; mean over t 6-12 s -66 MW, France equivalent about +65 MW (limit 15). Same size as the start-up offset of sec 206. On hold until v102st1 / v102st2 are read.
 - **Ordered:** dry run of all later diffs and lists of the night.
+
+### 208. v105 through the cascade: better than v102 (2026-12-30, agent: claude-paper)
+- **v105kgCc** (Granada and Badajoz 4a on their clocks, the other eight emergent; ramp 3,430, early losses x1.5). swing_parts.py, exchange rms r 76.5-82: v102ge2Cc 913, **v105kgCc 794**, v97kgY5c 573 MW. Import at r 76.2: 2,234 / 1,844 / 1,152 (report 1,108). Zero crossings 80.22 / 80.83 / 81.18 (report 80.24 / 80.76 / 81.18).
+- report_overlay score: exchange 839, Carmona Fig 1-8 r18 1.86, ra 2.54, rb 2.93, rc 3.81 kV. Weak points: Carmona 2-4 kV low over r 57-67, dip to 437 kV at r 80.5 (report 441), first peak 0.1 s late, RES loss at r 79 1,066 MW above the list.
+- **Conclusion:** a lower import before the cascade improves the swing, as expected in sec 177. Of the extra error against Y5, most lies in r 76.5-77.9 (offset) and 80.7-81.1.
+- **Ordered:** v105geC, all relays emergent, as best-run candidate. The base for Part II stays v112 on v102 (the runs are under way; v105's voltage before r 67 is the weaker one).
