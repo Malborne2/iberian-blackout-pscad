@@ -52,7 +52,8 @@ SNAP = {"b1": (f"{A.base}a", "67.05", "67.0", f"{A.name}b1"), "b2": (f"{A.base}b
 src = os.path.join(RUNS, SNAP[A.frm][0], f"{SNAP[A.frm][0]}.snp")
 if bool(A.snp) != bool(A.patched_report): sys.exit("--snp and --patched-report go together")
 if A.snp: src = A.snp
-if not os.path.exists(src): sys.exit(f"no snapshot {src}")
+CHECK = bool(os.environ.get("STAGE_CHECK_ONLY"))   # paper 2026-12-30: build and check the case, no run (dry run of a later stage)
+if not os.path.exists(src) and not CHECK: sys.exit(f"no snapshot {src}")
 _BPX = os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.base, "v2.pscx")   # S34 sec 170: a work folder copied before its base was
 if os.path.exists(PX) and os.path.exists(_BPX) and os.path.getmtime(_BPX) > os.path.getmtime(PX):   # rebuilt is stale (v45k kept stage A's Kiq)
     log(f"{A.name}: work folder older than its base {A.base} (base rebuilt): re-copied"); shutil.rmtree(WORK)
@@ -97,6 +98,7 @@ if _lost:                                                       # owner via pape
 log(f"forced-trip check: {sum(1 for k in _tb if _tb[k] <= _t0)} plant(s) forced off before t {_t0:g} stay off")
 step([os.path.join(HERE, "ref_check.py"), "--name", A.name, "--stage", A.frm, "--pscx", PX], "ref_check (best chain, same stage; S34 sec 153)")   # owner, strict
 if A.case_base: step([os.path.join(HERE, "case_diff.py"), os.path.join(os.environ.get("PSCAD_RUNROOT", r"C:\PSCAD_work"), A.case_base), WORK, "--allow", *(A.case_allow or ["^$"])], f"case_diff against {A.case_base}")
+if CHECK: log("STAGE_CHECK_ONLY: checks passed, no run"); print("CHECK PASS", A.name); sys.exit(0)
 order = ["b1", "b2", "c"]; stages = order[order.index(A.frm):] if A.through and A.frm in order else [A.frm]
 prev = src
 for st in stages:

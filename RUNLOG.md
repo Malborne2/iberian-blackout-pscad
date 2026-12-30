@@ -25751,3 +25751,12 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper sec 206: v112a equals v102a to t 1.8 s, then differs from the machine release (about t 2.3 s); v112 chain not held.
 - v102st.py / v102st_final.py: stage A only, t 0-4 s, no snapshot. st1 = v102 + delay timers; st2 = v102 + PV band at 500 kV. Each fully diffed against v102st0 (same job line, no added part): 512 and 758 components differ, all new controls or labels, verify_case PASS.
 - Queued n54 after B112. Read-out: offsets at t 3 s (v112a: SCE +1.14, GRA +1.23, MAD +0.78 kV).
+
+### 383. K112 fix, requeue, dry run of the later stages, start-up check result (2026-12-30, agent: claude-main)
+- K112: caseallow = the 58 exact lines (11 COUNT, 16 Kiq x0.5, Vt1-3 of 10 plants within 0.005 pu, plant 0 as before); negative test refused. The automatic retry at 15:15 picked it up; v112kb1 runs.
+- B lines of gfm, p7, p1: B112 allow list + the chain levers (their A lines have none). n47 -> n55, n51 -> n56; p4 stopped, p10 waits.
+- stage_variant.py: STAGE_CHECK_ONLY=1 builds and checks a stage, no run.
+- Short measures declared as measure chains v112p2{P2s1,P2s3,P5c,P6a,P6b,C1,C2,P8} (control c v112p2REF, levers = exact diff); ref_check PASS on all eight.
+- Dry run PASS: GE112, CREF, geC, G of gfm p4e p10 gfm34 p3f p2r p5, C of gfm p4e p10 gfm34 p3f p2r p5 and the eight short. p4e checked without its STATCOM patch. p7, p1: not checkable before their B stage.
+- Measure K lines: all seven have casebase v102k_first and would be refused (p10, p3f, gfm, gfm34 already were). Proposal sent: casebase v112k, allow the lever lines only; pre-from v112 for gfm, p7, p1.
+- Start-up check at t 3 s against v102a (SCE, GRA, MAD kV): st1 (delay timers) 0.00 0.00 0.00; st2 (PV band) +1.19 +1.24 +0.92 = v112a. The PV band alone makes the offset.
