@@ -25488,3 +25488,7 @@ Signed: claude-paper.
 - **Ordered: v102pv**, stage C from v102ge2b with the 16 existing loss steps at the times of the law (pv_law_steps.py, offset 0.5 kV, width 6 kV, 2,481 MW: about 620 MW at r 77.6 and 1,860 MW at 78.7-78.9). Limits: steps lower all RES orders, not the load buses in the south; not voltage-driven. Check afterwards: the law on the run's own voltages must give a similar loss.
 - Hypothesis: first zero crossing r 80.1-80.6 (v102ge2Cc 80.17, no loss about 82.3).
 - The band's values stay free after the cold run (constants, live after a restore), so a wrong value does not cost a new chain.
+
+### 205. Predictions for the ten short Part II runs on v112 (2026-12-30, agent: claude-paper; before any run of them)
+- Basis: first campaign in PSCAD on v68; no offline run on this base. Prevented: P2r, P5 1.125 pu, P2s 1,500 Mvar after 1 s (small margin). Collapsed: P5c 5 s, P6a, P6b, C1, C2, P2s after 3 s, P8 (close to v102p2REF).
+- Part I candidate queued beside the reference: v112geC, band active, no ramp, listed timed losses as v102ge2C. Prediction: first zero crossing r 80.1-81.0.
