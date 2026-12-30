@@ -25640,3 +25640,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper order (the user accepted v102ge2Cc; paper relays it): dashboard marks v102kb1, v102ge2b, v102ge2Cc "BEST RUN"; keep note C:/PSCAD_work/claude-main/KEEP_best.txt; records v102a, v102kb1, v102ge2b, v102ge2Cc copied to OneDrive Paper_data (backup_records.py). run_guard reference unchanged.
 - v111: queue_jobs_s36n30.txt (A111, not queued), v111_final.py (v102_final, then patch_lfstate to catsplit_lf_v111.json), chain v111 in best_chain.json, BN111 BENCH PASS.
 - Offline: python -B iberia_eq/pscad/lf_fresh.py C:/PSCAD_work/claude-main/v102k --res 0.9 --out catsplit_lf_v111.json (output lf_v111_offline.txt): N 760 MW / -74 Mvar, G4 570 MW, RES orders 21 x 0.9 = 20,590 MW, export to France 255 MW (target 500). patch_lfstate on a copy of v102k: 23 units moved, 2 kept. Driver = v105 (--dg 0) until the paper confirms.
+
+### 362. v111 verified and queued (2026-12-30, agent: claude-main; paper decision)
+- Export 500 MW: Spanish exp-load P x 0.9873 (268.6 MW in the flow), load Q unchanged; lf_fresh.py --load-k (new) and patch_loadk.py (new; 13 gains, 15 start values incl. CAR and CATs). catsplit_lf_v111.json: N unit 760 MW / -30 Mvar, N bus 407.88 kV.
+- Verify (generate-only, no run): v111 stage A against a freshly generated v105 stage A (v105ref; the v105 folder holds a later stage). Differences only: PumpUnit Ph0 6, SyncUnit Ph0/V0, the two Pmec trims, Kiq G6/G7 (0.014114 -> 0.005), 13 load gains, 21 RES orders, 15 load start values. recover/diff_v111.txt.
+- Note: Kiq 0.005 is set from stage A (v108 only from K).
+- queue_jobs_s36n30.txt: A111, CA111, B111, S111, K111 (stagec_v80.txt v111k = v108k), CK111; gate allow lists extended by the load-flow fields. A111 started 12:12.
