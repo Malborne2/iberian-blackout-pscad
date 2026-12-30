@@ -1,0 +1,12 @@
+# paper 2026-12-30: v109, v102kgH, v110 (behind K / G / C of v105-v108: not in PRIORITY.lst)
+BN109 | 0 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/bench_twin.py v109
+K109 | 1 | ok:BN109 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v106 --from b1 --pre-from v106 --cpus {cpu} --spec iberia_eq/pscad/stagec_v80.txt --only v109k
+CK109 | 0 | ok:K109 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v109kb1 -- --run v109kb1 --ref v97kb1 --case v109k --ref-case v97k --diff-ref v97k --allow "SyncUnit.Kiq,x_power_y.y,gain.G,varrlc0.CF,varrlc0.CV,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3,SyncUnit.H,SyncUnit.XCc,SyncUnit.PSSK,upramp.Y2"
+G109 | 1 | ok:CK109 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 109 g {cpu}
+C109 | 1 | ok:G109 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 109 0 {cpu}
+GH102 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 102 g {cpu} h
+BN110 | 0 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/bench_twin.py v110
+K110 | 1 | ok:BN110 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v105 --from b1 --pre-from v105 --cpus {cpu} --spec iberia_eq/pscad/stagec_v80.txt --only v110k
+CK110 | 0 | ok:K110 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v110kb1 -- --run v110kb1 --ref v97kb1 --case v110k --ref-case v97k --diff-ref v97k --allow "SyncUnit.Kiq,x_power_y.y,gain.G,varrlc0.CF,varrlc0.CV,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3,SyncUnit.H,SyncUnit.XCc,SyncUnit.PSSK,upramp.Y2"
+G110 | 1 | ok:CK110 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 110 g {cpu}
+C110 | 1 | ok:G110 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 110 0 {cpu}

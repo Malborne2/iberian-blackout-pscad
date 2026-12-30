@@ -25622,3 +25622,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v102kgQ = G stage from v102kb1 as v102kgb plus the two sets. v108 = v105 plus the two sets from the start of K; K starts from v105a.snp at t 12, as K105 does (make_stagec --from b1 uses the A snapshot).
 - case_diff v102kgQ vs v102kg and v108k vs v105k: exactly 2 differences each, the two Kiq. SyncUnit.Kiq allowed in chains v102 and v108.
 - K108 refused once until BN108 passed; launched 11:01. DVR check after restart: dvr_check.py.
+
+### 358. v109, v102kgH, v110; ready-job watch (2026-12-30, agent: claude-main; paper order)
+- v109 = v106 with G6 / G7 Kiq 0.005; v102kgH and v110 (= v105) with all 16 Kiq above 0 halved (G6 / G7 0.0073115; 14 P0 keys, the P0 760 and 535 pairs share one). K from the A snapshot. n29, not in PRIORITY.lst.
+- case_diff: v102kgH vs v102kg 16 differences, v109k vs v106k 2, v110k vs v105k 16, all Kiq.
+- queue_waiting.py --ready counts waiting solver jobs with all dependencies done. 11:30: none ready, all 8 slots busy; end times sent to the paper session.

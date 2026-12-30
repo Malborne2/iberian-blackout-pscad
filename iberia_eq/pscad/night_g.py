@@ -17,6 +17,8 @@ if int(ver) in n.GRA_BLOCK:
     assert sum(s.startswith("RES_Plant|Sbase=394.44|Vt1=1.1000,") for s in sets) == 1
     sets = [s.replace("Vt1=1.1000,", "Vt1=1.5000,") if s.startswith("RES_Plant|Sbase=394.44|") else s for s in sets]
 name = f"v{ver}kg" + ("p" if kind == "gp" else "")
+if "h" in sys.argv[4:]:   # paper 2026-12-30: every Kiq above 0 halved (screening)
+    name += "H"; sets += ["SyncUnit|P0=660.0|Kiq=0.0019435", "SyncUnit|P0=1045.0|Kiq=0.0009725", "SyncUnit|P0=1692.0|Kiq=0.0009725", "SyncUnit|P0=570.0|Kiq=0.0009725", "SyncUnit|P0=290.0|Kiq=0.0009725", "SyncUnit|P0=320.0|Kiq=0.0073115", "SyncUnit|P0=330.0|Kiq=0.0073115", "SyncUnit|P0=600.0|Kiq=0.0025", "SyncUnit|P0=1520.0|Kiq=0.0025", "SyncUnit|P0=760.0|Kiq=0.0025", "SyncUnit|P0=1035.0|Kiq=0.0025", "SyncUnit|P0=621.0|Kiq=0.0025", "SyncUnit|P0=414.0|Kiq=0.0025", "SyncUnit|P0=535.0|Kiq=0.0025"]
 if "q" in sys.argv[4:]:   # paper 2026-12-30: slower reactive control on G6 and G7 (screening)
     name += "Q"; sets += ["SyncUnit|P0=320.0|Kiq=0.005", "SyncUnit|P0=330.0|Kiq=0.005"]
 a = [sys.executable, n.HERE + "/stage_variant.py", "--base", f"v{ver}k", "--from", "b2", "--name", name, "--cpu", cpu]
