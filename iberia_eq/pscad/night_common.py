@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 W = "C:/PSCAD_work/claude-main"; os.environ.update(PSCAD_WORK=W, PSCAD_RUNS=W + "/v2_runs", PSCAD_RUNROOT=W)
 ZONES = "CAT:2.0+ARA:2.0+CYL:2.0+NW:2.0+N:2.0+PT_N:2.0"
-GRA_BLOCK = {101, 102, 103, 105, 106, 107}   # paper 2026-12-30: Granada (394.44) own OV relay blocked in K, G, C; only the G clock trips it
+GRA_BLOCK = {101, 102, 103, 105, 106, 107, 108}   # paper 2026-12-30: Granada (394.44) own OV relay blocked in K, G, C; only the G clock trips it
 PSS_P0 = {660, 1045, 1692, 570, 290, 1520, 760, 1035, 621, 414, 535}            # the units of T4
 def tool(*x):
     r = subprocess.run([sys.executable, os.path.join(HERE, x[0]), *x[1:]], capture_output=True, text=True); print(r.stdout, r.stderr)

@@ -1,0 +1,7 @@
+# paper 2026-12-30: v102kgQ, then chain v108 (K from v105b1.snp)
+GQ102 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 102 g {cpu} q
+K108 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v105 --from b1 --pre-from v105 --cpus {cpu} --spec iberia_eq/pscad/stagec_v80.txt --only v108k
+CK108 | 0 | ok:K108 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_check.py --k v108kb1 -- --run v108kb1 --ref v97kb1 --case v108k --ref-case v97k --diff-ref v97k --allow "SyncUnit.Kiq,x_power_y.y,gain.G,varrlc0.CF,varrlc0.CV,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,RES_Plant.Vt1,RES_Plant.Vt2,RES_Plant.Vt3,SyncUnit.H,SyncUnit.XCc,SyncUnit.PSSK,upramp.Y2"
+BN108 | 0 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/bench_twin.py v108
+G108 | 1 | ok:CK108,ok:BN108 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 108 g {cpu}
+C108 | 1 | ok:G108 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 108 0 {cpu}

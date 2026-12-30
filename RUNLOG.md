@@ -25616,3 +25616,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 356. Badajoz trips in the emergent stage C runs (2026-12-30, agent: claude-main)
 - v102ge2C: Badajoz 4a r 76.516 (4b 76.869). v101ge2C: 4a r 76.419 (4b 76.802). Both inside 76.2-76.7, on their own relays; Granada tripped in stage G (r 57.04 / 57.40). Sent to the paper session.
+
+### 357. v102kgQ and v108: Kiq 0.005 on G6 and G7 (2026-12-30, agent: claude-main; paper order)
+- G6 = SyncUnit 844.4 MVA, P0 320, Kdrp 1.5483; G7 = 911.1 MVA, P0 330; both had Kiq 0.014623.
+- v102kgQ = G stage from v102kb1 as v102kgb plus the two sets. v108 = v105 plus the two sets from the start of K; K starts from v105a.snp at t 12, as K105 does (make_stagec --from b1 uses the A snapshot).
+- case_diff v102kgQ vs v102kg and v108k vs v105k: exactly 2 differences each, the two Kiq. SyncUnit.Kiq allowed in chains v102 and v108.
+- K108 refused once until BN108 passed; launched 11:01. DVR check after restart: dvr_check.py.
