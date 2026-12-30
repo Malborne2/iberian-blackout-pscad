@@ -25448,3 +25448,6 @@ Signed: claude-paper.
 ### 197. v102kgH: Kiq halved on all units (2026-12-30, agent: claude-paper)
 - rise_cmp.py, v102kgb / v102kgQb / v102kgHb: Carmona minus Fig 1-8 r 67-76 +2.6 / +1.8 / +1.4 kV; r 59.5-66 0.0 / -0.2 / -0.4; rise r 60-65 to 69-75 +4.8 / +4.2 / +4.0 (report +2.0); rms r 57.3-75.8 2.07 / 1.62 / 1.47 kV; import r 75.5 2,212 / 2,131 / 2,099 MW.
 - Halving on all units gives 0.4 kV more than the correction of G6 and G7 alone. About 70 % of the excess rise remains, so the slow Q control is not its main cause. v102kgF (Kiq 0) gives the full share of this control.
+
+### 198. Part II on v102: check of nodes and start points (2026-12-30, agent: claude-paper; facts from claude-main)
+- No measure adds a node. P2s (timers) and P7 (inertia) cannot start at r 76. **Ordered:** the P2s timers go dormant into v112 from r 0; P7 on its own chain; P8 = second PV band off from r 76. Reference run v102p2REF simulates (no ramp, no timed loss, Kiq G1-G7 frozen).

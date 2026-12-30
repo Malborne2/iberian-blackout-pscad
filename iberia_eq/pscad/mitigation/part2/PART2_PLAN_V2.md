@@ -42,3 +42,10 @@ P3 (weaker than 18); half-size condensers; late Granada reactor; all size steps;
 - Before a run: full diff against the base (only the measure and the frozen Kiq may differ); for no 9-18 also the state before the event against the base.
 - A different outcome from the one expected, or "not settled": one follow-up with another size. At most four follow-ups in total.
 - Scoring with settled_check.py from the raw records, new table in PART2_RESULTS.md. Results of the two campaigns are not mixed in one table.
+
+## Changes after the executor's check (2026-12-30, 12:55)
+- Nodes: no measure adds a node; all stay at 198 of 200.
+- No 1 and 2 (P2s): the delay timers need storage, so they cannot be added at r 76. They go into the chain of v112 from r 0, dormant (0 Mvar); both delays then start at r 76. If v112 is not the base: one shared chain from r 0.
+- No 8 (P7): inertia is frozen in the snapshot, so it runs from r 0 (about 6.5 h instead of 1.1 h).
+- No 11 (P8): on v112 = the second small-PV band off from r 76 (stage C). Small PV trips before r 55 in the base (0.2-0.5 % of the load at two buses) stay.
+- If v112 is the base, the small-PV voltage law is active in every run, the reference included (RUNLOG sec 196).
