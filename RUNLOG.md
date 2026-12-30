@@ -25653,3 +25653,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 364. CK105 and CK106 failed after K (2026-12-30, agent: claude-main)
 - K105 / K106 ended 12:29 exit 0. night_check: 11 MISS RES_Plant Vt1/Vt2/Vt3 against v97k (one is 1.0364 -> 1.5000), Carmona r 45-54.5 -1.54 kV (v105) and -6.03 kV (v106, stop beyond 4). G105 / G106 held; sent to the paper session.
+
+### 365. CK105 against v102k; G105r, v105ge, C105r queued (2026-12-30, agent: claude-main; paper decision)
+- night_check.py: K checks of v105-v111 now compare with v102kb1 / v102k, allowing each chain its intended differences (in the code). CK105 rerun: PASS (14 differences, Carmona -1.54 kV). v106 stays stopped (Carmona); no G106 / C106.
+- queue_jobs_s36n33.txt: G105r (old G105 never starts, its CK105 failed), GE105 (night_ge.py 105: Granada Vt1 1.0254 Tt1 0.5, Badajoz 4a Vt1 1.0680 Tt1 11), C105r. v105ge against v105kg: 7 differences, the two relays and P0 1045 Wuf.

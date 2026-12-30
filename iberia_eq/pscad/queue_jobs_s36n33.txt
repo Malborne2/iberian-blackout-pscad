@@ -1,0 +1,4 @@
+# paper 2026-12-30: CK105 passed against v102k (old CK105 failed, so its G105 / C105 never start)
+G105r | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 105 g {cpu}
+GE105 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 105 {cpu}
+C105r | 1 | ok:G105r | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_c.py 105 0 {cpu}

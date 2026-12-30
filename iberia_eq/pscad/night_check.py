@@ -5,6 +5,14 @@ usage: python night_check.py [--k <K run>] -- <chain_check arguments>"""
 import re, subprocess, sys
 import numpy as np
 import night_common as n
+# paper 2026-12-30: the K checks of v105-v111 compare with v102 (the v102 relay settings), allowing only each chain's intended differences
+_AL = {105: "upramp.Y2", 106: "upramp.Y2", 107: "x_power_y.y,gain.G,upramp.Y2", 108: "upramp.Y2,SyncUnit.Kiq", 109: "upramp.Y2,SyncUnit.Kiq", 110: "upramp.Y2,SyncUnit.Kiq",
+       111: "upramp.Y2,SyncUnit.Ph0,SyncUnit.V0,SyncUnit.Pmec,SyncUnit.Kiq,PumpUnit.Ph0,gain.G,varrlc0.X0"}
+if "--k" in sys.argv:
+    _m = re.match(r"v(\d+)kb1$", sys.argv[sys.argv.index("--k") + 1])
+    if _m and int(_m[1]) in _AL:
+        for _a, _v in (("--ref", "v102kb1"), ("--ref-case", "v102k"), ("--diff-ref", "v102k"), ("--allow", _AL[int(_m[1])])): sys.argv[len(sys.argv) - 1 - sys.argv[::-1].index(_a) + 1] = _v
+        print("K check reference v102k, allowed differences:", _AL[int(_m[1])])
 i = sys.argv.index("--"); r = subprocess.run([sys.executable, n.HERE + "/chain_check.py", *sys.argv[i + 1:]], capture_output=True, text=True); print(r.stdout, r.stderr[-1500:])
 stop = [l for l in r.stdout.splitlines() if l.startswith("MISS") and not re.match(r"MISS (Carmona rms|frequency|France exchange|PT pumps|\S+ [PQ]OUT)", l)]
 def derived(l):
