@@ -1,0 +1,4 @@
+# S36 sec 407: round 2 forced G fillers, behind round 1 (claude-main, paper)
+G112gfmF | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g gfmF {cpu}  # night follow-up
+G112p1F | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p1F {cpu}  # night follow-up
+G112gfm34F | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g gfm34F {cpu}  # night follow-up

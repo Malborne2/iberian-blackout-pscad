@@ -102,6 +102,8 @@ def main():
             if res["follow"] and res["follow"].startswith("own chain"): wake.append(f"{job} {res['outcome']}: {res['follow']} (build it, at most one per case)")
             if job == "CREF" and res["outcome"] != "collapsed": wake.append("CREF does not collapse")
         compress_finished(seen)
+        try: wake += failures()
+        except Exception as x: wake.append(f"failure reader: {x!r}")
         gb = shutil.disk_usage("C:/PSCAD_work").free / 1e9
         n = solvers(); now = time.time()
         idle_since = (idle_since or now) if n == 0 else None
@@ -115,6 +117,71 @@ def main():
                 j, d = due[0]; queue(d["follow"][5:]); d["queued"] = True; free_since = None; json.dump(done, open(OUT, "w"), indent=1)
         if wake: print("WAKE:", "; ".join(wake), flush=True); return
         time.sleep(300)
+
+FAILS = os.path.join(HERE, "mitigation", "part2v2", "night_failures.json")
+TECH = (r"licen[cs]e|seat refused|refused solver|ConnectionRefused|10061|stage 'launch'|no free solver slot|solver did not start|"
+        r"no output file written|no new samples for|port ")        # paper 2026-12-30: technical causes, requeued once
+def queue_state():
+    """{(stem, id): (line, deps)} of the job files in the queue, and {(stem, id): last event} from their logs."""
+    jobs, ev = {}, {}
+    for f in glob.glob(B + "/queue.d/*.txt"):
+        stem = os.path.splitext(os.path.basename(f))[0]
+        for l in open(f, encoding="utf-8", errors="replace"):
+            p = [x.strip() for x in l.split("|", 3)]
+            if len(p) == 4 and not p[0].startswith("#"):
+                jobs[stem, p[0]] = (l.rstrip("\n"), [tuple(q.split(":")[1:]) if len(q.split(":")) == 3 else (stem, q.split(":")[-1]) for q in p[2].split(",") if q.startswith(("ok:", "job:"))])
+        lg = B + f"/{stem}.log"
+        if os.path.exists(lg):
+            for l in open(lg, encoding="utf-8", errors="replace"):
+                m = re.match(r"\S+ (start|end|skip|retry) +([^\s:]+)(?: exit (\S+))?", l)
+                if m: ev[stem, m[2]] = m[1] + (" " + m[3] if m[3] else "")
+    return jobs, ev
+
+def signature(stem, job):
+    txt = ""
+    f = B + f"/q_{stem}_{job}.log"
+    if os.path.exists(f): txt = open(f, encoding="utf-8", errors="replace").read()[-6000:]
+    b = re.search(r"see (build_\S+\.log)", txt)
+    for x in ([os.path.join(HERE, b[1].rstrip(":"))] if b else []) + ([os.path.join(os.path.normpath(RUNS), "v112" + job[4:] + ("b" if job[0] == "G" else "Cc"), "run.log")] if job[:4] in ("G112", "C112") else []):
+        if os.path.exists(x) and time.time() - os.path.getmtime(x) < 43200: txt += open(x, encoding="utf-8", errors="replace").read()[-6000:]
+    bad = [l for l in txt.splitlines() if re.search(r"RUN FAILED|REFUSED|Error|STOP|FAIL ", l)]
+    return re.sub(r"[\d.:]+", "#", bad[-1])[-160:] if bad else "no message", bool(re.search(TECH, txt, re.I))
+
+def failures():
+    """requeue a technically failed job and what was skipped behind it, once; return what needs a look."""
+    jobs, ev = queue_state()
+    failed = [k for k, e in ev.items() if k in jobs and e.startswith("end ") and e != "end 0"]
+    if not os.path.exists(FAILS): json.dump({"seen": [list(k) for k in failed], "requeued": {}}, open(FAILS, "w")); return []
+    S = json.load(open(FAILS)); wake = []
+    for k in failed:
+        if list(k) in S["seen"]: continue
+        S["seen"].append(list(k)); sig, tech = signature(*k); job = k[1]
+        if job == "CHKREF": wake.append("CHKREF failed: CREF does not collapse, or its record cannot be read"); continue
+        if not tech or job in S["requeued"]:
+            wake.append(f"{k[0]} {job} failed ({'second time, ' if job in S['requeued'] else ''}{sig})"); continue
+        S["requeued"][job] = sig
+        group = [k]
+        while True:                                        # everything behind it that was skipped or still waits on it
+            more = [j for j, (_, deps) in jobs.items() if j not in group and ev.get(j, "skip").startswith("skip") and any(d in group for d in deps)
+                    and all(d in jobs or ev.get(d) == "end 0" for d in deps)]   # not an old copy that waits on a withdrawn file
+            if not more: break
+            group += more
+        stem = "jobs_s36n9" + time.strftime("%H%M%S")
+        names = {j[1] for j in group}; lines = [f"# night requeue of {job} (claude-main): {sig}"]
+        for j in group:
+            p = jobs[j][0].split("|", 3); deps = []
+            for d in p[2].strip().split(","):
+                q = d.strip().split(":")
+                if len(q) < 2: deps.append(d.strip()); continue
+                src = (q[1], q[2]) if len(q) == 3 else (j[0], q[1])
+                deps.append(f"ok:{stem if src in group else src[0]}:{src[1]}")
+            p[2] = f" {','.join(deps) or '-'} "; lines.append("|".join(p))
+        f = os.path.join(HERE, f"queue_{stem}.txt"); open(f, "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "queue_check.py"), "--add", f, "--name", stem], cwd=HERE, capture_output=True, text=True)
+        if any(j[0] != stem and "night follow-up" not in jobs[j][0] for j in group): open(B + "/queue.d/PRIORITY.lst", "a").write(stem + "\n")
+        print(time.strftime("%H:%M"), "requeued", sorted(names), "as", stem, "-", sig, r.stdout.strip()[-100:], flush=True)
+    json.dump(S, open(FAILS, "w"), indent=1)
+    return wake
 
 def follow(code, res):
     """round 2 / 3 by the rules: 'auto <code>' (queued here), 'own chain: ...' (needs a new chain from r 0) or None."""
@@ -150,14 +217,17 @@ def queue(code):
     base = code.partition("@")[0]; two = base.endswith("F") or base in ("p2r", "p5")
     cd = f"cd {W.replace('C:', '/c')}/w36 && python iberia_eq/pscad/v112_run.py"
     jobs = [f"# night follow-up (claude-main): {code}"]
-    if two:
+    have = next((k for k in queue_state()[0] if k[1] == "G112" + code), None)
+    gdep = f"ok:{have[0]}:{have[1]}," if have else ""
+    if two and not have:
         subprocess.run([sys.executable, os.path.join(HERE, "v112_run.py"), "g", code, "12"], capture_output=True, text=True, env=dict(os.environ, STAGE_CHECK_ONLY="1"))
         name = f"v112{code.replace('@', '_')}ge"; log = os.path.join(HERE, f"build_{name}.log")
         if not os.path.exists(log) or "checks passed" not in open(log, encoding="utf-8", errors="replace").read()[-600:]:
             print(time.strftime("%H:%M"), "SKIPPED", code, "- its G dry run did not pass, see", log, flush=True); return
         if not guard_has(name + "b"): print(time.strftime("%H:%M"), "REFUSED", code, "- tag", name + "b", "not in the guard list", flush=True); return
+        gdep = f"ok:G112{code},"
         jobs.append(f"G112{code} | 1 | - | {cd} g {code} {{cpu}}  # night follow-up")
-    jobs.append(f"C112{code} | 1 | {'ok:G112' + code + ',' if two else ''}ok:jobs_s36n71:CHKREF | {cd} c {code} {{cpu}}  # night follow-up")
+    jobs.append(f"C112{code} | 1 | {gdep}ok:jobs_s36n73:CSPEC | {cd} c {code} {{cpu}}  # night follow-up")
     stem = "jobs_s36n8" + time.strftime("%H%M%S")
     f = os.path.join(HERE, f"queue_{stem}.txt")
     open(f, "w", encoding="utf-8", newline="\n").write("\n".join(jobs) + "\n")

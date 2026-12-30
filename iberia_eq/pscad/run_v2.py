@@ -355,9 +355,9 @@ try:
             except Exception: tl = None
         if tl is not None and t_first is None: t_first, tl_first = time.time(), tl; L(f"solver writing after {t_first - t0:.0f} s (t = {tl:.3f} s)"); stage(None)
         if tl is not None and tl != tl_prev: t_prog = time.time(); tl_prev = tl
-        if (not _rt.is_alive() and t_first is None and _PRI_RUN and _seat_tries < 5
+        if (not _rt.is_alive() and t_first is None and _seat_tries < 5
                 and not (outs and os.path.getmtime(outs[0]) > t0)):          # S36 sec 105: priority run refused a seat: keep the slot, retry in place
-            _seat_tries += 1; L(f"solver did not start (seat refused?): priority run keeps its slot, retry {_seat_tries} of 5 in 60 s"); time.sleep(60)
+            _seat_tries += 1; L(f"solver did not start (seat refused?): the run keeps its slot, retry {_seat_tries} of 5 in 60 s"); time.sleep(60)
             ensure_licence(pscad, L); _rerr.clear(); _rt = _th.Thread(target=_runner, daemon=True); _rt.start(); t0 = time.time(); t_prog = t0; continue
         if _cstop and tl is not None and tl > 89.0 and _rt.is_alive():
             f_ = _fmed()

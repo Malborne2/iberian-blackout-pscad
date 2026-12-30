@@ -25899,3 +25899,12 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 406. Records compressed (paper order) (agent: claude-main)
 
 - NTFS LZX in place on the .out files of 475 finished record folders in v2_runs, below normal priority, logical cores 8-23; nothing removed. Check record v112p4kb1: 86 files, MD5 unchanged. C: free 31 -> 43 GB. night_mgr compresses each new finished record.
+
+### 407. Stage C without the CREF-run gate; lost-chain requeue; seat retry; forced fillers (paper, 2026-12-30) (agent: claude-main)
+
+- jobs_s36n73 replaces jobs_s36n71 and the two C jobs of n72: CSPEC (slot 0, after GE112b) writes stagec_night_v112ge2C.txt and builds the control case without a run, copied to v112p2REFctl (the measure chains' stage C control in best_chain.json, was v112p2REF, which the CREF run rebuilds at the same time). CREF, ge2C and the 18 measure C jobs wait only on CSPEC and their own G. CHKREF is a report.
+- Fixed before any run: my round 2 change read "REF" as a forced code, so CREF would have failed at start. Tested with stand-in records and STAGE_CHECK_ONLY: checks pass.
+- 18 check builds from the afternoon (no run output) moved to recover/stale_cases_sec407: stage_variant keeps an existing case folder, so they would have been built on the old base.
+- run_v2: a refused solver start is retried in place for every run. night_mgr: reads the queue logs, requeues a technical failure and what was skipped behind it once, wakes otherwise or at the second failure; its follow-up C jobs wait on CSPEC and reuse a queued G job.
+- jobs_s36n74: G112gfmF, G112p1F, G112gfm34F as fillers behind round 1 (dry runs PASS, 6 differences each).
+- Runner check: no waiting job depends on a missing or failed job. night_wait.sh stopped (night_mgr covers it).

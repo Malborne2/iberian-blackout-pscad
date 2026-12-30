@@ -7,7 +7,7 @@ usage: python v112_run.py g <ref|ref2|gfm|p4|p7|p1|p4e|p10|gfm34|p3f|p2r|p5> <cp
        python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s3|P8|ge2C|kgC> <cpu> [--dry]
        python v112_run.py chk            (exit 0 only if the v112p2REF record has collapsed: median machine frequency below 47.5 Hz)
 --stand-in <K record> <K build> <G record> <G build base>: dry test on another chain's records."""
-import json, os, re, subprocess, sys, time
+import json, os, re, shutil, subprocess, sys, time
 import numpy as np
 from scipy.signal import lfilter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "mitigation", "part2v2"))
@@ -20,7 +20,7 @@ DRY = "--dry" in sys.argv
 KREC, KB, GREC, GBASE = ("v112kb1", "v112k", "v112ge2b", "v112ge2")   # paper sec 219: ge2 = 4a Vt1 1.0703
 if "--stand-in" in sys.argv:
     i = sys.argv.index("--stand-in"); KREC, KB, GREC, GBASE = sys.argv[i + 1:i + 5]
-GV = os.path.join(HERE, "v112_gvalues.json"); CREF = os.path.join(HERE, "stagec_night_v112ge2C.txt")
+GV = os.path.join(HERE, "v112_gvalues.json"); CREF = os.environ.get("V112_CREF") or os.path.join(HERE, "stagec_night_v112ge2C.txt")
 # paper 2026-12-30, round 2: Granada (RES_Plant 0) and 4a (RES_Plant 3) forced as v112kg, by timer, nothing else
 FG = {"394.44": "Vt1=1.5000,Tt1=0.02,Trel=0.15,Tforce=69.220", "646.67": "Vt1=1.2000,Tt1=0.42,Trel=0.15,Tforce=88.443"}
 FORCED_ALLOW = r"RES_Plant [03] P0  (Tforce 1e9 -> (69\.220|88\.443)|Tt1 [\d.]+ -> 0\.(02|42)|Vt1 [\d.]+ -> (1\.5000|1\.2000))$"
@@ -77,7 +77,7 @@ def kcheck(code):
 def run_g(code, cpu):
     code, _, size = code.partition("@")                   # round 3 rung: p2r@100, p5@1115 (= 1.115 pu)
     assert not size or code in ("p2r", "p5"), ("no rungs for", code)
-    forced = code.endswith("F"); assert not forced or code[:-1] in FORCED, code
+    forced = code.endswith("F") and code[:-1] in FORCED
     m = "" if code in ("ref", "ref2", "p2r", "p5") else code[:-1] if forced else code
     if code in ("p4", "p7", "p1", "p3f") and "--stand-in" not in sys.argv: kcheck(code)
     base, name = f"v112{m}k", {"ref": "v112ge", "ref2": "v112ge2"}.get(code, f"v112{code}ge")
@@ -125,6 +125,25 @@ def write(out, name, K):
 
 def cref():
     if os.path.exists(CREF): return CREF
+    lock = CREF + ".lock"                                 # several C jobs may come here at once: one writes, the others wait
+    for _ in range(120):
+        try: os.close(os.open(lock, os.O_CREAT | os.O_EXCL)); break
+        except FileExistsError:
+            time.sleep(5)
+            if os.path.exists(CREF): return CREF
+    else: sys.exit(f"cref: {lock} held for 10 min")
+    try: return cref_write()
+    finally: os.remove(lock)
+
+def cspec():
+    """paper 2026-12-30: no CREF-run gate. Write the v112 C settings once and build (no run) the reference case that the measure
+    chains' stage C gate compares with, as its own copy v112p2REFctl (the CREF run rebuilds v112p2REF at the same time)."""
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), "c", "REF", "12"], env=dict(os.environ, STAGE_CHECK_ONLY="1"))
+    if p.returncode: sys.exit(p.returncode)
+    os.makedirs(W + "/v112p2REFctl", exist_ok=True); shutil.copy(W + "/v112p2REF/v2.pscx", W + "/v112p2REFctl/v2.pscx"); print("control case v112p2REFctl written")
+
+def cref_write():
+    if os.path.exists(CREF): return CREF
     V = gvalues(); name = "v112ge2C"
     K = shifted(GREC, name); K.pop("rforce", None)
     for key, new in (("tforce", {"394.44": "1e9"}), ("rtt", {"646.67": "11.0", "394.44": "0.5"}), ("rvt", {"646.67": f"{V['bad']:.5f}", "394.44": f"{V['gra']:.5f}"}), ("trel", {"394.44": "0.15", "646.67": "0.15"})):
@@ -148,7 +167,7 @@ def run_c(code, cpu):
     if code in OLD_G: relay_check(code)
     code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
     assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p5"), ("no rungs for", code)
-    forced = code.endswith("F"); assert not forced or code[:-1] in FORCED, code
+    forced = code.endswith("F") and code[:-1] in FORCED
     src = cref(); K = dict(x.split("=", 1) for x in open(src, encoding="utf-8").read().split("|", 1)[1].split())
     if code == "ge2C":                                   # paper 2026-12-30: Part I candidate, listed losses as in v102ge2C, to t 100
         return run_spec(GBASE, "v112ge2C", write(os.path.join(HERE, "mitigation", "part2v2", "stagec_v112ge2C.txt"), "v112ge2C", K), 100, cpu)
@@ -200,4 +219,5 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "g": run_g(sys.argv[2], sys.argv[3])
     elif cmd == "c": run_c(sys.argv[2], sys.argv[3])
+    elif cmd == "cspec": cspec()
     else: chk()
