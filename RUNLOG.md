@@ -25568,3 +25568,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 346. v103kgC2c stopped on the user's request (2026-12-30, agent: claude-main)
 - "You can stop 103kgC2c but keep the others" (owner, given to the paper session, relayed). Stopped by its own process tree (night_c.py 103 200, PID 45904, solver 19076). No process of the run left. Job D103v shows exit 1 in jobs_s36n9.log: this is the ordered stop, not a failure; not requeued. All other runs kept; its slot went to v101ge (v102ge already had one).
+
+### 347. A105 before v102r29 (2026-12-30, agent: claude-main; paper order)
+- v102geC uses the area relay settings of v102r29 (confirmed). A105 / A106 to run before v102r29 and v101ge. v101ge was already simulating and keeps running.
+- R29 was still building and held the last of the 9 runner job places: stopped by my own process tree, partial folders renamed _first, requeued as R29b (jobs_s36n21, not in PRIORITY.lst); jobs_s36n17 renamed .off so the runner does not retry R29. A105 started 07:28.

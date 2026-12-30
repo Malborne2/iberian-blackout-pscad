@@ -1,0 +1,2 @@
+# paper 2026-12-30: v102r29 again, behind the A stages of v105 / v106 (not in PRIORITY.lst)
+R29b | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/make_stagec.py --base v102kg --pre-from v49 --cpus {cpu} --spec iberia_eq/pscad/stagec_night_r29.txt --only v102r29 --dur-c 100
