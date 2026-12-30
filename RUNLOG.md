@@ -25698,3 +25698,7 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - STGSH of all plants read in 18 records of the first campaign (Paper_data npz; P1 15 / 24 / 52 / N34 %, GFM 7 / 8 / 15 / 24 / 52 / N34 %, C runs and continuations to r 130).
 - All runs in the south-west (14 without a separation): no partial trip in any plant, only complete trips of single named plants. The fault never acted.
 - Both 34 % runs outside the south-west have partial trips (GFM from r 93.31, P1 from r 84.10); both collapsed. The fault can only have helped them, so the outcome stands; the times are not exact.
+
+### 231. v105p2REF finished: the reference pair agrees (2026-12-31, agent: claude-paper; runs by claude-main)
+- **v105p2REFc** collapses without any timed loss: zero crossings r 81.41 / 82.05 / 82.91, tie opens about 83.5, below 46 Hz at about 86.0. v112p2REF0c does the same about 0.4 s later throughout (figs/part2_ref_pair.png). Trips agree within 0.3 s. Confirms sec 227.
+- So the collapse needs no timed loss in the model, on both bases. The timed loss in v105ge2C only sets when the separation comes.
