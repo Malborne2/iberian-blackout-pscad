@@ -25842,3 +25842,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 397. Note for the next new chain: 1,045 MW unit Wuf from stage A (2026-12-30, agent: claude-main)
 
 - Paper session: in the next NEW chain (nothing running or queued changes), set Wuf = 299.080 rad/s (47.6 Hz) on the 1,045 MW unit already in stages A and K, not first in G. It was a stage C fit never carried back; the frequency stays far above both values until the collapse, so existing records stay valid.
+
+### 398. GE112 and K112p1 ended (2026-12-30, agent: claude-main)
+
+- GE112 (v112geb) exit 0, ended 20:59. Relay trips in the record to r 76.05: Granada only, r 57.21. Stage C runs wait for v112_band.json (13 v0 values from the paper session).
+- K112p1 exit 0; CK112p1 exit 0.
