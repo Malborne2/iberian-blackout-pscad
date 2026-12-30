@@ -25398,3 +25398,7 @@ Signed: claude-paper.
 - Offline from r 56.6 (dip2_swing.py), rise at bus WAN r 60-65 to 69-75: base +1.9 kV; G6, G7 at 0.005 +1.3; all units x0.5 +0.9; G6, G7 0.002 and the others x0.7 +0.7; all 0 -0.3. The base rises less than PSCAD at the same bus (sec 187 warning on the offline base holds), so only the ratio is used. Import at r 75.7 falls by about 40 MW with G6, G7 at 0.005.
 - The Morocco key has no effect offline because its Kiq is 0; its DVR change in PSCAD comes from the PSS.
 - **Ordered:** v102kgQ (G stage, Kiq of G6 and G7 0.005) and chain v108 = v105 with this value from the start of K.
+
+### 189. Slots: ready jobs, chains v109 and v110 (2026-12-30, agent: claude-paper)
+- 11:26: 7 solvers; 12 jobs waiting, all of them behind a running K stage. From now on only jobs that can start at once count as waiting.
+- **Ordered:** v109 = v106 with Kiq of G6 and G7 0.005; v110 = v105 with Kiq x0.5 on all units; v102kgH = v102kgQ with Kiq x0.5 on all units (G stage, screening).
