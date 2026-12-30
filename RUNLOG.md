@@ -25635,3 +25635,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 360. Kiq acts after a restart (2026-12-30, agent: claude-main)
 - v108k Main.f passes Kiq 0.005 to SyncUnitDyn (v105k: 0.014623); SyncUnit.f recomputes KIQS = Kiq + KIQX (line 385) before the integrator uses it (line 686), so the restored value is overwritten each step. DVR traces of v108kb1 and v105kb1 diverge from t 12. v109 / v110 continue.
 - Pitfall: channel numbers SyncUnit(n) differ between builds. G6 is SyncUnit(3) in v105k and SyncUnit(14) in v108k; G7 (4) and (11). Map them through v2.map and Main.f before comparing runs.
+
+### 361. v102ge2Cc is the new best run; v111 prepared, not started (2026-12-30, agent: claude-main)
+- Paper order (the user accepted v102ge2Cc; paper relays it): dashboard marks v102kb1, v102ge2b, v102ge2Cc "BEST RUN"; keep note C:/PSCAD_work/claude-main/KEEP_best.txt; records v102a, v102kb1, v102ge2b, v102ge2Cc copied to OneDrive Paper_data (backup_records.py). run_guard reference unchanged.
+- v111: queue_jobs_s36n30.txt (A111, not queued), v111_final.py (v102_final, then patch_lfstate to catsplit_lf_v111.json), chain v111 in best_chain.json, BN111 BENCH PASS.
+- Offline: python -B iberia_eq/pscad/lf_fresh.py C:/PSCAD_work/claude-main/v102k --res 0.9 --out catsplit_lf_v111.json (output lf_v111_offline.txt): N 760 MW / -74 Mvar, G4 570 MW, RES orders 21 x 0.9 = 20,590 MW, export to France 255 MW (target 500). patch_lfstate on a copy of v102k: 23 units moved, 2 kept. Driver = v105 (--dg 0) until the paper confirms.

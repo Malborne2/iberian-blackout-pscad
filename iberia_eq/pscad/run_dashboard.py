@@ -395,7 +395,8 @@ def chain_label(tag):                                    # paper 2026-12-30: cha
     elif v in less: code, txt = ("IMP" if v < 107 else "F" if v == 107 else "IMP+V"), less[v]
     elif v <= 104 and (re.match(r"[rs]\d", rest) or rest.startswith("kgC")): code, txt = "FR", "France swing: ramp test"
     else: code, txt = "BASE", f"chain v{v}"
-    return code, txt + (f", {stage}" if stage else "")
+    best = "BEST RUN: " if tag in ("v102kb1", "v102ge2b", "v102ge2Cc") else ""        # user 2026-12-30, relayed by the paper session
+    return code, best + txt + (f", {stage}" if stage else "")
 def label(tag):
     """(code, plain words) of a run tag; ('', '') when it belongs to no measure. Campaign: v68lim<id>_<size>c; continued runs: c130<id>_<size>cr."""
     if chain_label(tag): return chain_label(tag)
