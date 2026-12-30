@@ -25960,5 +25960,5 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 ### 419. Ports: what works and what does not (agent: claude-main)
 
-- PSCAD ports are SocketPortBase (30000) + k*1000. Reserved now: 50000 and 52000 among them. A new PSCAD process picked 52000 again (P6a, P6b, 3 relaunches each), so the sec 418 relaunch helps only if the set of open windows has changed. Setting SocketPortBase to 30100 is refused by PSCAD ("Out of range"); that code is removed and the profile still says 30000.
+- PSCAD ports are SocketPortBase (30000) + k*1000. Reserved now: 50000 and 52000 among them. A new PSCAD process picked 52000 again (P6a, P6b, 3 relaunches each), so the sec 418 relaunch helps only if the set of open windows has changed. Setting SocketPortBase to 30100 is refused by PSCAD ("Out of range"); that code is removed (commit after 45a493db, which still carried it) and the profile still says 30000.
 - P6a, P6b restarted after their windows were closed: ports 54000, 55000, simulating about 23:10. jobs_s36n86.
