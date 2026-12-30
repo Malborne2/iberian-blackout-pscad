@@ -25664,3 +25664,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 367. v109 stopped (2026-12-30, agent: claude-main; paper order, user agreed in the paper session)
 - Reason: v106, the base of v109, failed the 4 kV limit (Carmona -6.9 kV at r 53, paper reading). v109kb1 process tree stopped 12:47 (69 min of run); K109 exit 1, CK109 skipped, G109 / C109 cannot start. Other runs untouched.
 - v105kg (G105r) and v105ge simulate from about 12:47.
+
+### 368. Part II v2 reference v102p2REF queued (2026-12-30, agent: claude-main; paper plan PART2_PLAN_V2.md)
+- mitigation/part2v2/p2_spec.py: stage C line from the base emergent stage C line, ramp --mw=0 (patch_netload kept for --ma=49.5), no patch_unscale, unlate=0@80, trip @99999, hvb / ptdg off, Kiq 0 on P0 660,1045,1692,570,290,320,330.
+- First build (ramp patch removed) had the Morocco trip at 49.4 Hz; stopped before its solver started, rebuilt. Queue job P2REFb. Diff against v102ge2C: HVDC block off, 7 Kiq, G7 step off, loss gains 0 and their (now idle) compare times. timers.py: no timed step.

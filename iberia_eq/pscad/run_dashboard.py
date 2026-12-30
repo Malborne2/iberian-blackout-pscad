@@ -384,6 +384,7 @@ _CHAINS = ((r"v78gk", "GFM", "Grid-forming plants"), (r"v78pk", "P1", "Plants in
            (r"v76p8", "P8", "Small PV rides through"))
 BEST = ("v102kb1", "v102ge2b", "v102ge2Cc")                  # best run (user 2026-12-30): marked and never aged off the page
 def chain_label(tag):                                    # paper 2026-12-30: chains v101-v110, every stage; short code first, stage in the title
+    if re.match(r"v\w+p2REF", tag): return "REF", "Part II reference: no measure"
     m = re.match(r"v(10\d|110)(?!\d)(.*)$", tag)
     if not m: return None
     v, rest = int(m[1]), m[2]
