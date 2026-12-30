@@ -25451,3 +25451,10 @@ Signed: claude-paper.
 
 ### 198. Part II on v102: check of nodes and start points (2026-12-30, agent: claude-paper; facts from claude-main)
 - No measure adds a node. P2s (timers) and P7 (inertia) cannot start at r 76. **Ordered:** the P2s timers go dormant into v112 from r 0; P7 on its own chain; P8 = second PV band off from r 76. Reference run v102p2REF simulates (no ramp, no timed loss, Kiq G1-G7 frozen).
+
+### 199. v112: refit of the small-PV law on the 13 load bus voltages (2026-12-30, agent: claude-paper)
+- pv_law_bus.py, law as in patch_pv2.py (lowest of five samples over 1 s, latched, linear band), weights = bus loads (400^2 / RLoad), 4,447 MW in all, voltages of v102ge2b + v102ge2Cc, target = ramp 3,130 MW.
+- One threshold for all buses: best 436-442 kV, 1,463 MW, rms 773 MW. The plant-based fit of sec 196 was too good, because it weighted by plant size (more in the south).
+- **Threshold relative to each bus's highest held voltage before r 76:** 0-6 kV: 882 / 2,560 MW at r 78 / 79.5, rms 328 MW; 1-7 kV: 454 / 2,374, rms 362. Reason for a relative threshold: tap changers bring the low voltage back to its set value, so the fast rise counts [inference, no source]. All of the loss is in the south and centre; CAT and N see no rise.
+- Open: 570-750 MW less than the ramp; it comes in two steps (r 78, r 79); open loop.
+- **Ordered:** one v0 per bus, band at 500 kV until the values from the chain's own G record are known, final values from the start in the final run. Base (v102 or v105) named after the v105 G stages. The long Part II runs carry the same parts and can start at the same time.
