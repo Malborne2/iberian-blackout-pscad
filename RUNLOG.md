@@ -25590,3 +25590,11 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - k_plot.py, figs/k_v111_v112.png: the import follows the report's level, but from r 25 on Carmona rises only half as much as the report's.
 - v112kb1 live at r 27: Carmona +1.0 kV, import 283 MW (v102 about the same).
 - **Next design idea (not ordered):** v111's power balance with less reactive demand from r 25 on, so that Carmona rises by the missing 5 kV.
+
+### 214. v112 at 55 s passed; P10 1,200 Mvar unstable on v112 (2026-12-30, agent: claude-paper; runs by claude-main)
+- **v112kb1:** Carmona - report r 45-54.5 +0.4 kV (v102 +0.9), last 3 s 0.0 kV; AC import r 53 1,196 MW (v102 1,306; report about 550). figs/k_v112.png (k_plot.py).
+- **Emergent relay values** (relay_shift.py v102kb1=v102k v112kb1=v112k, last 0.5 s: -0.0032 / -0.0043): Granada 1.0310 / 0.5 s, Badajoz 4a 1.0729 / 11 s. Granada's highest lagged value in K is 1.0304: dormant, margin 0.0006.
+- **v105ge2b:** Badajoz 4a not tripped by r 76.05; relay_live.py expects r 76.46.
+- **v112p10kb1** (P10, 1,200 Mvar spread by load, connected r 0.5-4.5) stopped by run_guard at r 35.69 (Morocco breaker). Real, not a false alarm: Carmona 402.8 / 391.2 / 397.3 / 386.4 kV at r 10 / 15 / 20 / 25, exchange up to 1,400 MW export, a 0.57 Hz swing of all machines from r 25, voltage collapse at r 35 (Carmona 315 kV).
+- v76p10s1200kb1 with the same reactors settled at 399-403 kV with 2-12 mHz spread. The build logs' set lists for the synchronous units differ only in Kiq (halved in v112), but v112 also carries other changes since v76. **Likely cause: the slower reactive control; not proven.**
+- Follow-up ordered: P10 800 Mvar (v112p10s800). In the old campaign 600 Mvar collapsed and 1,200 prevented.
