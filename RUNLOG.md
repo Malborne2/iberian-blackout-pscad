@@ -25349,3 +25349,9 @@ Signed: claude-paper.
 ### 180. v102ge: Granada trips on its own relay at r 57.04 (2026-12-30, agent: claude-paper)
 - Read from a copy of the live output at r 58.36: T_R1_Granada 0 -> 1 at r 57.038 (report about 57.22; accepted window 56.9-57.6). No other T_ channel changes before r 58.36. Settings: Vt1 1.0342, Tt1 0.5 s. Badajoz due at r 76.44.
 - **v102kgCc complete** (ramp 3,930, losses x1.5, Granada and Badajoz by clock; figs/overlay_v102kgCc_z.png): exchange 1,557 MW; final fall error 5.3 kV (Y5 4.0), fall starts early (449 kV at r 83, report 456); frequency 0.33 Hz (Y5 0.16), below the report from r 81.5. Dip after Granada small, end of the swing about 0.13 s early. The import is about 1,100 MW too large from r 70, before the cascade.
+
+### 181. The smaller ramp delays the first turn as predicted; clean-up done (2026-12-30, agent: claude-paper)
+- **v102r29c** (v102, ramp 2,930, losses x1.0; read live to r 81.09; figs/swing_v102r29.png): crossings r 80.21 / 80.87 (report 80.24 / 80.76; offline prediction 80.25 / 80.83). RES loss since r 76.35: 3,527 MW at r 79.0, 5,419 at 79.5. Exchange error so far 1,137 MW, not comparable with complete runs. Left: import 1,100 MW too high at the start, rise too gradual over r 79.5-80.2, second turn 0.11 s late, Carmona to about 432 kV at r 80.6 (short spike 424; report 441-445).
+- v101ge: Granada on its relay at r 57.40 (executor), v102ge r 57.04.
+- **Ordered:** v102geC ramp 2,930, v101geC ramp 2,730, both losses x1.0, all relays emergent; screening v102r31 (3,130) and v102r29L (losses x1.5).
+- **Clean-up checked on disk:** all 120 listed runs handled, no raw .out left, all 82 OneDrive copies present and readable as archives, records to keep present. Free disk 33 -> 55 GB.
