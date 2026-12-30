@@ -28,7 +28,7 @@ def finished():
     for f in glob.glob(B + "/jobs_s36n*.log"):
         for l in open(f, encoding="utf-8", errors="replace"):
             m = re.match(r"\S+ end +(C112\S+|CREF) exit 0\b", l)
-            if m: out[m[1]] = os.path.basename(f)
+            if m and m[1] != "C112geC": out[m[1]] = os.path.basename(f)          # geC: superseded, no record
     return out
 
 def score(rec):
