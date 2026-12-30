@@ -25631,3 +25631,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 359. Dashboard labels for chains v101-v110 (2026-12-30, agent: claude-main; paper order, owner request)
 - run_dashboard.py chain_label(): code and title by name pattern, stage in the title. Both servers (127.0.0.1 and tailnet, port 8765) restarted from w36 with the same arguments; 10 rows, none without a label.
 - New runs need no extra rule as long as they follow the v10x naming.
+
+### 360. Kiq acts after a restart (2026-12-30, agent: claude-main)
+- v108k Main.f passes Kiq 0.005 to SyncUnitDyn (v105k: 0.014623); SyncUnit.f recomputes KIQS = Kiq + KIQX (line 385) before the integrator uses it (line 686), so the restored value is overwritten each step. DVR traces of v108kb1 and v105kb1 diverge from t 12. v109 / v110 continue.
+- Pitfall: channel numbers SyncUnit(n) differ between builds. G6 is SyncUnit(3) in v105k and SyncUnit(14) in v108k; G7 (4) and (11). Map them through v2.map and Main.f before comparing runs.
