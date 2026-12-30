@@ -25387,3 +25387,135 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Proposed one-line fix (after `A, B = lev(rb), lev(nb)`): add to Z every zone of A by the naming that --zones already uses. Tried on a copy in memory, no file changed, v104kg base: v3z shifts BAD +0.16, CAC +0.59, SCE -0.55, PT_S +0.12, WAN -0.24, GRA -0.98, SE +0.18 kV.
   Z.update({dict(SE_R12="SE", PTS="PT_S").get(k.split("_", 1)[1], k.split("_", 1)[1]): k for k in A if re.match(r"A\d", k)})
 - If agreed: apply it, then queue C104, D104 again (and the others follow by dependency).
+
+### Overnight table (agent: claude-main; night_table.py). Records under C:/PSCAD_work/claude-main/v2_runs/
+| job | run | state | record folder |
+|---|---|---|---|
+| s36tq:P0r | v100P0rb1 | finished | v100P0rb1 |
+| s36tq:V1r | v97kgV1r | finished | v97kgV1rb |
+| s36tq:V2r | v97kgV2r | finished | v97kgV2rb |
+| s36tr:P0rs | v100P0rsb1 | finished | v100P0rsb1 |
+| s36tr:P0k | v100P0kb1 | finished | v100P0kb1 |
+| s36tp:C3T6 | v97kgT6 | finished | v97kgT6c |
+| s36tp:C3T7 | v97kgT7 | finished | v97kgT7c |
+| s36tl:C3Y1 | v97kgY1 | finished | v97kgY1c |
+| s36tl:C3Y2 | v97kgY2 | finished | v97kgY2c |
+| s36tn:V2 | v97kgV2 | finished | v97kgV2b |
+| s36n1:A101 | v101 | finished | v101b1, v101a |
+| s36n1:CA101 |  | finished |  |
+| s36n1:B101 | v101 | finished | v101b1, v101a |
+| s36n1:S101 |  | FAILEDexit 1 (0 min) |  |
+| s36n1:K101 | v101k | skipped | v101kb1 |
+| s36n1:CK101 |  | skipped |  |
+| s36n1:BN101 |  | finished |  |
+| s36n1:G101 |  | skipped |  |
+| s36n1:GP101 |  | skipped |  |
+| s36n1:C101 |  | skipped |  |
+| s36n1:D101 |  | skipped |  |
+| s36n1:A102 | v102 | finished | v102b1, v102a |
+| s36n1:CA102 |  | finished |  |
+| s36n1:B102 | v102 | finished | v102b1, v102a |
+| s36n1:S102 |  | finished |  |
+| s36n1:K102 | v102k | FAILEDexit 1 (250 min) | v102kb1 |
+| s36n1:CK102 |  | skipped |  |
+| s36n1:BN102 |  | finished |  |
+| s36n1:G102 |  | skipped |  |
+| s36n1:GP102 |  | skipped |  |
+| s36n1:C102 |  | skipped |  |
+| s36n1:D102 |  | skipped |  |
+| s36n1:A103 | v103 | finished | v103b1, v103a |
+| s36n1:CA103 |  | finished |  |
+| s36n1:B103 | v103 | finished | v103b1, v103a |
+| s36n1:S103 |  | FAILEDexit 1 (0 min) |  |
+| s36n1:K103 | v103k | skipped | v103kb1 |
+| s36n1:CK103 |  | skipped |  |
+| s36n1:BN103 |  | finished |  |
+| s36n1:G103 |  | skipped |  |
+| s36n1:GP103 |  | skipped |  |
+| s36n1:C103 |  | skipped |  |
+| s36n1:D103 |  | skipped |  |
+| s36n1:A104 | v104 | finished | v104b1, v104a |
+| s36n1:CA104 |  | finished |  |
+| s36n1:B104 | v104 | finished | v104b1, v104a |
+| s36n1:S104 |  | finished |  |
+| s36n1:K104 | v104k | finished | v104kb1 |
+| s36n1:CK104 |  | finished |  |
+| s36n1:BN104 |  | finished |  |
+| s36n1:G104 |  | finished |  |
+| s36n1:GP104 |  | finished |  |
+| s36n1:C104 |  | FAILEDexit 1 (0 min) |  |
+| s36n1:D104 |  | FAILEDexit 1 (0 min) |  |
+| s36n2:BNE |  | finished |  |
+| s36n2:E1b | v97kgE1b | finished | v97kgE1bb |
+| s36n2:E1c | v97kgE1c | finished | v97kgE1cc |
+| s36n2:V1rc | v97kgV1rc | finished | v97kgV1rcc |
+| s36n2:V2rc | v97kgV2rc | finished | v97kgV2rcc |
+| s36n2:Y3 | v97kgY3 | finished | v97kgY3c |
+| s36n2:Y5 | v97kgY5 | finished | v97kgY5c |
+| s36n2:Y4 | v97kgY4 | finished | v97kgY4c |
+| s36n2:DC3 |  | finished |  |
+| s36n2:DT3a | don_v3t1 | finished | don_v3t1 |
+| s36n2:DT3b | don_v3t2 | finished | don_v3t2 |
+| s36n2:SN3 |  | finished |  |
+| s36n2:BV3 |  | finished |  |
+| s36n2:V3 | v97kgV3 | FAILEDexit 1 (1 min) | v97kgV3b |
+| s36n2:DC4 |  | finished |  |
+| s36n2:DT4a | don_v4t1 | finished | don_v4t1 |
+| s36n2:DT4b | don_v4t2 | finished | don_v4t2 |
+| s36n2:SN4 |  | finished |  |
+| s36n2:BV4 |  | finished |  |
+| s36n2:V4 | v97kgV4 | FAILEDexit 1 (6 min) | v97kgV4b |
+| s36n2:DC5 |  | finished |  |
+| s36n2:DT5a | don_v5t1 | finished | don_v5t1 |
+| s36n2:DT5b | don_v5t2 | finished | don_v5t2 |
+| s36n2:SN5 |  | finished |  |
+| s36n2:BV5 |  | finished |  |
+| s36n2:V5 | v97kgV5 | FAILEDexit 1 (1 min) | v97kgV5b |
+| s36n2:Y0 | v97kgY0 | finished | v97kgY0c |
+| s36n3:S101r |  | finished |  |
+| s36n3:K101r | v101k | FAILEDexit 1 (255 min) | v101kb1 |
+| s36n3:CK101r |  | skipped |  |
+| s36n3:G101r |  | skipped |  |
+| s36n3:GP101r |  | skipped |  |
+| s36n3:C101r |  | skipped |  |
+| s36n3:D101r |  | skipped |  |
+| s36n4:B103r | v103 | finished | v103b1, v103a |
+| s36n4:S103r |  | finished |  |
+| s36n4:K103r | v103k | FAILEDexit 1 (224 min) | v103kb1 |
+| s36n4:CK103r |  | skipped |  |
+| s36n4:G103r |  | skipped |  |
+| s36n4:GP103r |  | skipped |  |
+| s36n4:C103r |  | skipped |  |
+| s36n4:D103r |  | skipped |  |
+| s36n5:V3f | v97kgV3 | finished | v97kgV3b |
+| s36n5:V4f | v97kgV4 | finished | v97kgV4b |
+| s36n5:V5f | v97kgV5 | finished | v97kgV5b |
+| s36n6:CK101s |  | waiting |  |
+| s36n6:G101s |  | waiting |  |
+| s36n6:GP101s |  | waiting |  |
+| s36n6:C101s |  | waiting |  |
+| s36n6:D101s |  | waiting |  |
+| s36n7:K102t | v102k | finished | v102kb1 |
+| s36n7:CK102t |  | finished |  |
+| s36n7:G102t |  | running |  |
+| s36n7:GP102t |  | running |  |
+| s36n7:C102t |  | waiting |  |
+| s36n7:D102t |  | waiting |  |
+| s36n7:K101t | v101k | finished | v101kb1 |
+| s36n7:CK101t |  | finished |  |
+| s36n7:G101t |  | running |  |
+| s36n7:GP101t |  | running |  |
+| s36n7:C101t |  | waiting |  |
+| s36n7:D101t |  | waiting |  |
+| s36n8:K103u | v103k | FAILEDexit 1 (3 min) | v103kb1 |
+| s36n8:CK103u |  | skipped |  |
+| s36n8:G103u |  | skipped |  |
+| s36n8:GP103u |  | skipped |  |
+| s36n8:C103u |  | skipped |  |
+| s36n8:D103u |  | skipped |  |
+| s36n9:K103v | v103k | finished | v103kb1 |
+| s36n9:CK103v |  | finished |  |
+| s36n9:G103v |  | running |  |
+| s36n9:GP103v |  | running |  |
+| s36n9:C103v |  | waiting |  |
+| s36n9:D103v |  | waiting |  |
