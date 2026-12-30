@@ -25962,3 +25962,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - PSCAD ports are SocketPortBase (30000) + k*1000. Reserved now: 50000 and 52000 among them. A new PSCAD process picked 52000 again (P6a, P6b, 3 relaunches each), so the sec 418 relaunch helps only if the set of open windows has changed. Setting SocketPortBase to 30100 is refused by PSCAD ("Out of range"); that code is removed (commit after 45a493db, which still carried it) and the profile still says 30000.
 - P6a, P6b restarted after their windows were closed: ports 54000, 55000, simulating about 23:10. jobs_s36n86.
+
+### 420. Slow solver, fresh PSCAD after a failed start, slow-core warning (paper) (agent: claude-main)
+
+- v105p2REF solver (core 8, mask 256) used 16 % of its core; the other seven 100 %. Stopped only that run and its GUI (23:13, partial log recover/v105p2REFc_slow_run.log, t 88.66). Cause not proven (same GUI through five failed starts).
+- First restart through the queue never started: the job reused the ID V105REF; then the runner had no free job place. Started directly (v105_run.py REF 8) at about 23:24, slot reserved in solver_slots.
+- run_v2.py: after any failed start a fresh PSCAD process (seat case: the old one quits first). Not yet run live in the seat case. New slow_watch.py: warns when a solver stays under 50 % of a core for 5 min; stops nothing.

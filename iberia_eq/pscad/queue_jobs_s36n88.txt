@@ -1,0 +1,2 @@
+# S36 sec 420: v105p2REF again in a fresh PSCAD (claude-main, paper)
+V105REF2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v105_run.py REF {cpu}
