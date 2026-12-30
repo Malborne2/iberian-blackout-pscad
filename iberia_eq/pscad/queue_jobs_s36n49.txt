@@ -1,0 +1,2 @@
+# v112 A against v102 A: the new parts change nothing while blocked (paper 2026-12-30)
+STA112 | 0 | ok:jobs_s36n41:A112 | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/measure_gate.py --state v112 v112a --control v102a --dry

@@ -25724,3 +25724,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Checks before the run (generate-only build_v112p1.log; build_check v112p1chk): vs v112gfm only Tqv/Qlim = 0 on 21 plants, new qdroop and 2 imports, Kqv gain removed; vs v112 only declared parts (verify_case PASS); compile errors [], 198 nodes. "Changes nothing at 0 %" is checked at run time by STp1 (state at end of A against v112a).
 - queue_jobs_s36n47 replaces n46 (no job had started): same chains, P1 (A, gate, state, B, gate, K with p1_vset on v112p1b1, check) after P7 and before P4e.
 - Default measure_gate limits stay in force for all chains (none set).
+
+### 379. Screening run v102pv (small-solar relays as steps) and the v112a check (2026-12-30, agent: claude-main)
+- Paper order (user test of the v112 idea): stage C from v102ge2b as v102ge2C, but 16 single loss times r 77.56..78.90, 2,481 MW. queue_jobs_s36n48, job PV102, first in line (n41 off PRIORITY.lst until PV102 starts). Record v102pvc.
+- patch_netload.py gained --times (default unchanged). A separate patch script was refused by snap_gate (unknown); the gate is unchanged: the same 16 compares and gains, which it already takes as live. Test on copies of v102ge2: vs the 3130 MW patch only 16 compare X and 16 gains differ.
+- STA112 (n49): measure_gate state, v112a against v102a, default limits, at the end of A112.
