@@ -25596,3 +25596,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - patch_pvfig480 --carry (spec key pvbc=carry, only v105k / v106k / v107k): a segment that would go negative is set to 0 and the remainder goes into the next; stops at 0.003 pu carried or a wrong sum. Without it: unchanged. Test on a copy of v105k and dry run passed.
 - Built: v105k carried 0.000132 pu (12.0), sum 0.025347 + 0.003913 = 0.029260. v106k carried 0.000884 pu (12, 16, 20), 0.009938 + 0.003913 = 0.013851. Script match check 13/13/13/14 passed. K106 started 08:54, K105 08:57 (last automatic retry).
 - v102ge2 (646.67 Vt1 1.0772, Tt1 11.0) and v101ge2 (1.0748, 11.0), Trel 0.15, all else as ge; n26 first in PRIORITY. They wait for a job place. CGE102c/CGE101 (n22) withdrawn; CGE102d/CGE101d gate on the ge2 records; specs stagec_night_ge2C*.txt carry the same Badajoz values.
+
+### 352. ge2 checks (2026-12-30, agent: claude-main)
+- Built values as ordered: v102ge2 394.44 Vt1 1.0342 / Tt1 0.5, 646.67 1.0772 / 11.0; v101ge2 1.0348 / 0.1 and 1.0748 / 11.0; Trel 0.15, Tforce 1e9. Granada tripped at r 57.038 and 57.402, as in the first ge runs.
+- v102ge (first) stopped by run_guard at 09:00: T_R2_Badajoz4a at r 75.81 (paper predicted 75.82).
