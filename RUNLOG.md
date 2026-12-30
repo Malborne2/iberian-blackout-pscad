@@ -25434,3 +25434,7 @@ Signed: claude-paper.
 - The driver moves import and voltage together: about 145 MW per kV from v102 to v105 and about 110 MW per kV from v105 to v106. The driver alone cannot meet both targets.
 - relay_shift.py (new): plant voltages of v105 against v102 at the end of K: Granada -0.0088, Badajoz 4a -0.0092 pu. **Ordered:** v105 G stage with clocks, and v105ge emergent with Granada 1.0254 / 0.5 s and Badajoz 4a 1.0680 / 11 s.
 - v109 (v106 with Kiq 0.005 on G6 and G7) stopped at about r 12 with the owner's agreement: its base v106 failed the 4 kV limit and the change lowers the voltage further. Its slot goes to v105ge.
+
+### 195. Part II, second campaign: 18 measures and one reference (2026-12-30, agent: claude-paper)
+- Plan: `iberia_eq/pscad/mitigation/part2/PART2_PLAN_V2.md`, from the review of the 109 valid tests of the first campaign. One emergent base replaces four bases; one size per question.
+- **Ordered first:** the reference on v102ge2 without ramp and timed losses. Hypothesis: it still collapses, later than the best run (all reference runs of the first campaign did).
