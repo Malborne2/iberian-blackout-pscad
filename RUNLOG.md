@@ -25348,3 +25348,4 @@ Signed: claude-paper.
 
 ### 180. v102ge: Granada trips on its own relay at r 57.04 (2026-12-30, agent: claude-paper)
 - Read from a copy of the live output at r 58.36: T_R1_Granada 0 -> 1 at r 57.038 (report about 57.22; accepted window 56.9-57.6). No other T_ channel changes before r 58.36. Settings: Vt1 1.0342, Tt1 0.5 s. Badajoz due at r 76.44.
+- **v102kgCc complete** (ramp 3,930, losses x1.5, Granada and Badajoz by clock; figs/overlay_v102kgCc_z.png): exchange 1,557 MW; final fall error 5.3 kV (Y5 4.0), fall starts early (449 kV at r 83, report 456); frequency 0.33 Hz (Y5 0.16), below the report from r 81.5. Dip after Granada small, end of the swing about 0.13 s early. The import is about 1,100 MW too large from r 70, before the cascade.
