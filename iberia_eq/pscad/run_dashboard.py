@@ -392,6 +392,7 @@ def chain_label(tag):                                    # paper 2026-12-30: cha
             108: "v105 + G6/G7 slow control", 109: "v106 + G6/G7 slow control", 110: "v105 + slow control halved"}
     if v in (101, 102) and rest.startswith("ge"): code, txt = "EMG", f"v{v}, all relays emergent"
     elif v == 102 and rest.startswith("kgQ"): code, txt = "VOLT", "v102, G6/G7 slow control as other units"
+    elif v == 102 and rest.startswith("kgF"): code, txt = "VOLT", "v102, slow control off (diagnostic)"
     elif v == 102 and rest.startswith("kgH"): code, txt = "VOLT", "v102, slow control halved"
     elif v in less: code, txt = ("IMP" if v < 107 else "F" if v == 107 else "IMP+V"), less[v]
     elif v <= 104 and (re.match(r"[rs]\d", rest) or rest.startswith("kgC")): code, txt = "FR", "France swing: ramp test"

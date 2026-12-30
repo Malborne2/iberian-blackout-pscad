@@ -25646,3 +25646,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Verify (generate-only, no run): v111 stage A against a freshly generated v105 stage A (v105ref; the v105 folder holds a later stage). Differences only: PumpUnit Ph0 6, SyncUnit Ph0/V0, the two Pmec trims, Kiq G6/G7 (0.014114 -> 0.005), 13 load gains, 21 RES orders, 15 load start values. recover/diff_v111.txt.
 - Note: Kiq 0.005 is set from stage A (v108 only from K).
 - queue_jobs_s36n30.txt: A111, CA111, B111, S111, K111 (stagec_v80.txt v111k = v108k), CK111; gate allow lists extended by the load-flow fields. A111 started 12:12.
+
+### 363. v102kgF queued (2026-12-30, agent: claude-main; paper order, screening only, never a base for stage C)
+- GF102 (queue_jobs_s36n32.txt, night_g.py flag f): G stage from v102kb1 with Kiq 0 on all SyncUnits. Built case against v102kg: 16 differences, all SyncUnit Kiq.
+- GQ102 ended 12:21 exit 0.

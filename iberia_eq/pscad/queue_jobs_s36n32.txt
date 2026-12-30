@@ -1,0 +1,1 @@
+GF102 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_g.py 102 g {cpu} f
