@@ -25475,3 +25475,9 @@ Signed: claude-paper.
 - **Before r 55:** v110 (v105 + Kiq x0.5, live) against v105 at r 35: Carmona -2.4 / -1.2 kV minus report, import 432 / 492 MW. v102 is +0.8 there, so x0.5 on v102 should be near -0.4.
 - **v107** (exponent 1.2 / 1.6, driver 0) at r 53: import 674 MW, Carmona -4.0 kV: import good, voltage too low. Not continued.
 - **Decision:** v112 = v102 + second PV band + P2s timers + Kiq x0.5 on all units from r 0. Forecast at r 53: Carmona -1.5 to +0.5 kV, import 1,150-1,300 MW. The long Part II runs start on it at once. Later stages of v107, v108, v110 and v112d withdrawn from the queue; no running job stopped.
+
+### 203. Predictions for the long Part II runs on v112 (2026-12-30, agent: claude-paper; before any PSCAD run of them)
+- Basis: PSCAD results of the first campaign on v68 (PART2_RESULTS.md). **No offline run on this base yet;** for GFM and P1 screen_twin.py is ordered before stage C.
+- Prevented: GFM 24 %, P1 24 % (2 % / 1 s), P4 2,000 MVA, P4e 600 Mvar (small margin), P10 1,200 Mvar. Collapsed: GFM 34 % outside the south, P7 +20 %, P3F. Doubt: higher import and the small-PV band may turn a small margin into a collapse.
+- Gate: measure chains with control v112 and the state check before the event. P3F keeps its own Kiq (0.0097); G6 and G7 take the halved base value.
+- Emergent G112: relay values = v102ge2 values + shift of the plant voltages at the end of K (relay_shift.py).
