@@ -84,6 +84,7 @@ Same scripts, builds v102k / v102ge2 / v102ge2C, records v102kb1 / v102ge2b / v1
 | 2 Start dispatch | units +761 MW above design; N unit 1,313 MW on 844 MVA | units +722 MW; N unit 656 MW. The 623 MW taken from it were given to G4: 1,192 MW against 570 (0.74 pu of its rating) | moved, not corrected |
 | 3 RES orders | 19,870 MW (design 20,590) | 19,870 MW | open; corrected in v93 only |
 | 4 Loss on the clock | 15 steps, 0.157 of RF_S | 31 steps, 0.415 of RF_S (ramp r 77.94-79.44 and early losses x1.5) | larger; 3,125 MW of loss by r 79.5. RES power really lost at r 79.5: 5,508 MW, report 3,821 |
+| 4, decision | | | settled by the owner on 2026-12-30: the report's list is incomplete, so the size is tuned within a realistic range; no longer an open audit item |
 | 5 Filters of tripped plants | about +300 Mvar | 0-2 Mvar | corrected |
 | 6 Load Q exponent | 6 (report 4.13) | 6 | open |
 | 7 Load against frequency | none | none | open |
