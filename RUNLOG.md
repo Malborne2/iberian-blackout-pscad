@@ -25711,3 +25711,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Withdrawn (files moved to queue.d/withdrawn): C107, G108, C108, G110, C110, P2REF105, B/S/K/CK/G of v112d. CK108, CK110 kept (n44). G107 had already started (14:10) and runs on.
 - Queued (n45): gates of v112gfm, v112p4, v112d stage A; A112p7 and its gate.
 - Not queued: B/K of gfm, p4, p7 and K of P10, P4e, P3F: ref_check has no declaration for their levers (preview with --stage b_rt: GFM RES_Plant components, six SyncUnits, PumpUnit.H are outside the v112 allow list). P3F also: the Kiq uset overrides the P3F sync Kiq.
+
+### 377. v112 measure chains declared and queued (2026-12-30, agent: claude-main)
+- Paper: measure chains, control = v112, state check at the end of A against v112a. Predictions mitigation/predictions/v112{gfm,p1,p4,p4e,p10,gfm34,p7,p3f}.md (commit 76df79bf). best_chain.json: measure entries; v112p4 and v112p7 use state window r -6..0 as in the first campaign (S36 sec 78), no deviation limits. v112gfm / v112p4 / v112p7 A cases differ from v112 only in their declared parts (verify_case PASS).
+- P3F K line: own Kiq 0.0097 on P0 660, 1045, 1692, 570, 290, 600; G6, G7 (320, 330) take the halved base value (stagec_v112m.txt).
+- queue_jobs_s36n46: state check, B, gate, K, check per chain (p4e, p10, gfm34, p3f: state check, K, check).
+- Error found and fixed: queue_check had not queued n44 and n45 (dependencies on jobs in withdrawn files), so CK108, CK110, the A gates and A112p7 were not queued although section 376 says they were. Files n28, n29, n42 restored with only their running job; n44, n45, n46 queued 14:27.
+- Not queued: P1 (the 1 s lag and limit need patch_qlag, which changes storage: own cold stage; asked the paper session). Emergent G112 waits for v112kb1.
