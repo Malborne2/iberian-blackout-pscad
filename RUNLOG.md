@@ -25607,3 +25607,8 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - **relay_dormant.py** (stage C settings replayed on r 0-55 and r 55-76): only Granada trips early, at r 57.66 as in the run.
 - Difference from v102ge2C in stage C: plant thresholds shifted with the voltage, timed ramp 3,430 instead of 3,130 MW. **The timed ramp is still there**; only v112 replaces it by the small-PV law.
 - v112gfm34kb1 (GFM outside the south, 34 %): stable to r 55; Carmona - report -3.1 kV, import r 53 964 MW (v112 +0.4 kV, 1,196 MW).
+
+### 216. K check for measure chains; GFM 24 % released (2026-12-30, agent: claude-paper; runs by claude-main)
+- **v112gfmkb1** stopped by night_check: Carmona - report -6.4 kV over r 45-54.5 (limit 4, a rule for replays). Raw record: no trip, spread at most 4.2 mHz after r 15, start state equal to v112a (sec 206-210). Carmona against v112: -2.5 kV at r 10-20, -4.9 at 30-40, -6.8 at 45-54.5; import r 53 908 against 1,196 MW. The gap grows with the rising network voltage: the grid-forming plants' own effect. Released. figs/k_v112gfm.png.
+- **Rule for measures:** reference v112kb1. Stop at a trip before r 55, spread above 40 mHz for 3 s after r 15, or wrong parameters. gfm, gfm34, p1, p4, p4e, p10: voltage and exchange differences are logged, not stopped. p7, p3f: stop at 2 kV or 150 MW.
+- For the paper: the measures active from r 0 enter the event at a lower voltage; part of their benefit comes from there.
