@@ -25333,3 +25333,11 @@ Signed: claude-paper.
 - **Rooftop trip law, first offline estimate:** share of inverters tripped = normal distribution of the transmission voltage held for 1.5 s (Carmona, Fig 1-8 / 3-7b), fitted to the report's own estimate (Fig 4-80: 154 / 231 / 515 MW of 3,340 at r 0 / 57 / 72). Predicted extra loss after r 72, not used in the fit: r 79.0 130-400 MW, r 79.5 380-1,220 MW (low-voltage plants; low = fit to three points, high = last two). Scaled to all PV below 1 MW (x1.33): 510-1,620 MW at r 79.5. The ramp needs about 1,070 MW beyond the list. Upper-side bias: Carmona stands for all of Spain.
 - PSCAD: the present PV band (200 MW over 30 kV, no delay) cannot give this; a second band with 1.5 s delay needs new control parts, so a new chain from r 0.
 - v103kgC2c stopped on the owner's request, to free a slot for the relay runs.
+
+### 179. Last finished runs scored; clean-up list (2026-12-30, agent: claude-paper)
+- **v101kgpb, v102kgpb, v103kgpb** (relay settings pre-calibrated, G stage): the same as v101kgb, v102kgb, v103kgb in every score of dip2_real.py (rms, shape, mean, lowest, frequency, peak to peak). The settings are dormant before r 76.
+- **v103kgb** (v102 + PSS 20 at 13 units): 1.35 / 1.21 / -0.58 kV (rms / shape / mean), lowest -3.8 kV at r 58.1, frequency 13.9 mHz, peak to peak 2.9 kV. v102kgb: 1.31 / 1.31 / -0.02, 16.4 mHz, 3.0. No real gain in the dip; 2.5 mHz in frequency.
+- **v104kgCc** (exponent 0.8, H 16, XCc 0.10, ramp 3,930): exchange 2,701 MW, separation 80.50 / 81.10 / 81.46, Carmona 4.3 kV; final fall error 6.4 kV (Y5 4.0), lag 0.22 s, frequency 0.28 Hz (Y5 0.16). Rejected. v104kgb dip 3.17 kV.
+- **v101kb1_first, v102kb1_first, v103kb1_first, v103a_first, v103b1_first:** records of stopped or repeated first starts, replaced by the later runs; not used for any result.
+- v101kgCc, v102kgCc: swing in sec 177; final fall when they end. v101kgC2c, v102kgC2c, v103kgCc, v104kgC2c still run.
+- **Clean-up on the owner's request** ("Get rid of any old experiments that are no longer needed and do a cleanup after you log their results"): list iberia_eq/pscad/cleanup_20261230.txt. Kept: best run and its stages, v97 chain, Y5, Y0, v101-v106, all Part II end records (v68lim, c130), all snapshots of removed chains.
