@@ -25517,3 +25517,11 @@ Signed: claude-paper.
 - **Consistency** (law on the run's own voltages, lbv_make.py + pv_law_steps.py): same step times within 0.1 s, but 2,155 MW instead of 2,481: with less loss the voltage rises less.
 - **Next values [fit]:** offset 0.5, width 3 kV: 2,711 MW on these voltages (1,150 MW by r 77.9). **Ordered v102pvB** with those steps. Prediction: first crossing r 80.20-80.30, Cuenca at r 79.0-79.5, rms below 1,300 MW.
 - **Start-up check v102st1** (timers only): identical to v102a (0.00 kV, 0.00 MW to t 3 s). The timers do not cause the offset of sec 206. v102st2 (band only) is running. order_diff.py on the two builds: only the UN step drivers moved, no assignment changed sides with an input (subroutine calls not covered).
+
+### 210. The start-up offset of v112 is numerical scatter (2026-12-30, agent: claude-paper; runs by claude-main)
+- a_scatter.py, 0.00 kV and 0.00 MW at t 1.8 and 3 s for: **v102st1a (timers only) = v102a; v102st2a (PV band only) = v112a.** So the band alone brings the whole offset of sec 206.
+- The band has no output: PV2s = 0, PVF = 1. Main.dta is identical; no assignment and no module call changed its order (order_diff.py; only the UN step drivers moved).
+- first_diff.py, v102st1a against v102st2a: the first difference is at t 0.125 s, in the 7th digit, in all channels at once.
+- **Conclusion:** a rounding difference grows through the switching converters; the units fix it when they are released (about t 2.3 s). **[inference]** Which operation rounds differently is not found; it does not matter for the result.
+- **Consequence:** two models with the same physics can differ after the cold start by up to 2 kV and 80 MW in the exchange. A measure with its own cold start is comparable with the reference only to that accuracy; measures that share the cold start (GFM: 0.00) are not affected.
+- **Limits for p4, p7, p1 against v112a** (from the observed v112a - v102a, not from the measures): 2.0 kV, 80 MW exchange, 100 MW France equivalent, 20 MW other units; second check at the end of K: 2 kV and 150 MW. Condensers go on if they pass.
