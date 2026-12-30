@@ -25700,3 +25700,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 374. v102p2REF collapsed; stopped (2026-12-30, agent: claude-main)
 - r 89.5: median machine frequency 40.6 Hz, Carmona 235 kV (first zero crossing about r 82.3, paper reading). Solver stopped 13:55 (PID 41312, own run); outputs in v2_runs/v102p2REFc (job exit 1 by that stop).
 - GF102 ended 13:53 exit 0. No ready job waits: the 12 queued jobs depend on running stages.
+
+### 375. v112 and v112d chains started (2026-12-30, agent: claude-main)
+- Paper order: v112 (v102 base, queue_jobs_s36n41) and v112d (v105 base, --dg 0, n42): A, gate, B1, gate, K, check, twin bench, G (night_g g). Band 4,447 MW at v0 500 kV, timers off. v112gfm and v112p4 A only (n43).
+- night_g.py takes the suffix "d"; GRA_BLOCK has 112. best_chain.json: chains v112 and v112d = v102 / v105 entries + the new parts in allow.
+- A112 13:58, A112d 13:58 simulating 14:02 (198 nodes); A112gfm launched.
