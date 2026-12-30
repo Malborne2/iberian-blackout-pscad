@@ -25427,3 +25427,9 @@ Signed: claude-paper.
 - rise_cmp.py, clocks for Granada in both runs. Carmona minus Fig 1-8, r 67-76: +2.6 -> +1.8 kV; r 59.5-66: 0.0 -> -0.2; rise r 60-65 to 69-75: +4.8 -> +4.2 kV (report +2.0); rms r 57.3-75.8 2.07 -> 1.62 kV; import at r 75.5 2,212 -> 2,131 MW.
 - The change removes about a fifth of the excess rise; offline forecast was about a third (sec 188). The dip at r 58 is unchanged. In both runs the voltage climbs about 5 kV over r 63.5-69.
 - **Ordered:** v102kgF (Kiq 0 on all units, r 55-76, diagnostic): separates the slow Q control from other causes. v102kgH (x0.5) ends at about 12:58.
+
+### 194. K stages of v105 and v106; v105 goes on, v106 stops (2026-12-30, agent: claude-paper)
+- Raw records, AC import [MW] / Carmona minus Fig 1-8 [kV] at r 53: v102 1,321 / +0.9; v105 960 / -1.6; v106 387 / -6.9. Report about 550 MW ([CA] p.104: net export 450 less 1,000 HVDC).
+- CK105 / CK106 compared with v97k; against v102k only the 14 driver upramps differ (case_diff.py). CK105 passes. CK106 is a real stop (limit 4 kV).
+- The driver moves import and voltage together: about 145 MW per kV from v102 to v105 and about 110 MW per kV from v105 to v106. The driver alone cannot meet both targets.
+- relay_shift.py (new): plant voltages of v105 against v102 at the end of K: Granada -0.0088, Badajoz 4a -0.0092 pu. **Ordered:** v105 G stage with clocks, and v105ge emergent with Granada 1.0254 / 0.5 s and Badajoz 4a 1.0680 / 11 s.
