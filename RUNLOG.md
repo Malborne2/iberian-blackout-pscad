@@ -25591,3 +25591,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - R31L, S33L, v101r29L started 08:47-08:48.
 - BLOCKER 1: run_guard stopped v101geb at 08:46: T_R2_Badajoz4a at r 72.17 (Vt1 1.0826, Tt1 5.0, Trel 0.15). v101geC not started. Sent to paper.
 - BLOCKER 2: K105 build fails: patch_pvfig480 "DSG segment at 12.0 would be negative (-0.00013199999999999996)" with --dg 0. v106 / v107 K will fail the same way. Model tool not changed; sent to paper.
+
+### 351. Carry option in patch_pvfig480; v102ge2 / v101ge2 (2026-12-30, agent: claude-main; paper decisions)
+- patch_pvfig480 --carry (spec key pvbc=carry, only v105k / v106k / v107k): a segment that would go negative is set to 0 and the remainder goes into the next; stops at 0.003 pu carried or a wrong sum. Without it: unchanged. Test on a copy of v105k and dry run passed.
+- Built: v105k carried 0.000132 pu (12.0), sum 0.025347 + 0.003913 = 0.029260. v106k carried 0.000884 pu (12, 16, 20), 0.009938 + 0.003913 = 0.013851. Script match check 13/13/13/14 passed. K106 started 08:54, K105 08:57 (last automatic retry).
+- v102ge2 (646.67 Vt1 1.0772, Tt1 11.0) and v101ge2 (1.0748, 11.0), Trel 0.15, all else as ge; n26 first in PRIORITY. They wait for a job place. CGE102c/CGE101 (n22) withdrawn; CGE102d/CGE101d gate on the ge2 records; specs stagec_night_ge2C*.txt carry the same Badajoz values.

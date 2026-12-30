@@ -1,0 +1,5 @@
+# paper 2026-12-30: v102ge2 / v101ge2 before all other waiting jobs, then their stage C behind the gate
+GE102d | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 102 {cpu} ge2
+GE101d | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_ge.py 101 {cpu} ge2
+CGE102d | 1 | ok:GE102d | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_cge.py {cpu} 102
+CGE101d | 1 | ok:GE101d | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/night_cge.py {cpu} 101

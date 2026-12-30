@@ -11,7 +11,8 @@ Matches: gain G 33.3333 (13, PVa_*), const Value 0.75 (13, PVo_*), gain G 0.0315
 import argparse, sys
 import xml.etree.ElementTree as ET
 ap = argparse.ArgumentParser(); ap.add_argument("--pscx", required=True); ap.add_argument("--g", type=float, required=True); ap.add_argument("--pvo", type=float, required=True)
-ap.add_argument("--pvm", type=float, required=True); ap.add_argument("--dsg", required=True); ap.add_argument("--old", default="33.3333:0.75:0.0315405"); a = ap.parse_args()
+ap.add_argument("--pvm", type=float, required=True); ap.add_argument("--dsg", required=True); ap.add_argument("--old", default="33.3333:0.75:0.0315405"); ap.add_argument("--carry", action="store_true", help="paper 2026-12-30: a segment that would go negative is set to 0 and the remainder goes into the next")
+a = ap.parse_args()
 og, oo, om = a.old.split(":"); inc = [float(x) for x in a.dsg.split(",")]
 if len(inc) != 14: sys.exit(f"--dsg needs 14 values, got {len(inc)}")
 tree = ET.parse(a.pscx); root = tree.getroot(); hit = {"g": [], "o": [], "m": [], "d": []}
@@ -28,8 +29,16 @@ if n != {"g": 13, "o": 13, "m": 13, "d": 14}: sys.exit(f"unexpected matches {n} 
 for p in hit["g"]: p.set("value", f"{a.g:.6g}")
 for p in hit["o"]: p.set("value", f"{a.pvo:.6g}")
 for p in hit["m"]: p.set("value", f"{a.pvm:.6g}")
-for (x1, p), dv in zip(sorted(hit["d"], key=lambda z: z[0]), inc):
-    y = float(p.get("value")) + dv
-    if y < 0: sys.exit(f"DSG segment at {x1} would be negative ({y})")
+segs = sorted(hit["d"], key=lambda z: z[0]); before = sum(float(p.get("value")) for _, p in segs); carry = moved = 0.0
+for (x1, p), dv in zip(segs, inc):
+    y = float(p.get("value")) + dv + carry; carry = 0.0
+    if y < 0:
+        if not a.carry: sys.exit(f"DSG segment at {x1} would be negative ({y})")
+        print(f"DSG segment at {x1}: {y:.6f} pu set to 0, carried to the next"); carry, y = y, 0.0; moved -= carry
     p.set("value", f"{y:.6f}")
+if carry: sys.exit(f"DSG carry {carry:.6f} left after the last segment")
+if a.carry:
+    after = sum(float(p.get("value")) for _, p in segs); print(f"DSG sum {before:.6f} + {sum(inc):+.6f} = {after:.6f} pu; carried {moved:.6f} pu in total")
+    if abs(after - before - sum(inc)) > 2e-5: sys.exit("DSG segment sum wrong")
+    if moved >= 0.003: sys.exit(f"DSG carried {moved:.6f} pu, 0.003 or more: stop and report")
 tree.write(a.pscx, encoding="utf-8"); print(f"PV band G {a.g:g}, PVo {a.pvo:g}, PVm {a.pvm:g} on 13 buses; DSG {sum(inc):+.6f} over 14 segments; written {a.pscx}")
