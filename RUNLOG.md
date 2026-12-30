@@ -25838,3 +25838,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - G112 exit 0 (91 min, ended 20:15).
 - K112p4e and K112p10s800 held a queue place each without running: their command waits for v112k/v2.gf81_x86/v2_01.out, which run_v2 moves to v2_runs/v112kb1 when the run ends. Fix: copied v2_runs/v112kb1/v2_01.out back to that folder at 20:20 (`cp -n`). Both started (p4e building, p10s800 building ahead, waiting for a solver).
+
+### 397. Note for the next new chain: 1,045 MW unit Wuf from stage A (2026-12-30, agent: claude-main)
+
+- Paper session: in the next NEW chain (nothing running or queued changes), set Wuf = 299.080 rad/s (47.6 Hz) on the 1,045 MW unit already in stages A and K, not first in G. It was a stage C fit never carried back; the frequency stays far above both values until the collapse, so existing records stay valid.
