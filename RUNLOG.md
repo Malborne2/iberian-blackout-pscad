@@ -25390,3 +25390,11 @@ Signed: claude-paper.
 - Aim (owner): shorten the first half swing, keep the rest. Time between crossings 1-2 / 2-3: report 0.52 / 0.42 s, v102r31L 0.65 / 0.37.
 - dip2_swing.py + swing_delta.py, start r 76.2. Sharp extra loss of 1,000-3,000 MW at r 79.9-80.4 on v101r29Lc and v102s33Lc: first interval unchanged (0.63-0.75 s). On v102r31Lc: Spanish inertia x0.8 0.69 / 0.29, x1.2 0.64 / 0.41; machine reactances /1.4 0.65 / 0.35; French side inertia CE x0.5 0.61 / 0.51, x2 0.66 / 0.35; L_CEW 28 ohm: import only 3,161 MW, swing lost. Whole-curve error never clearly below the base (969-2,995 against 977 MW).
 - Limit: the offline base differs from PSCAD by 1,253-1,966 MW rms on these runs, so this is a screening result, not proof. No PSCAD run for it: the Y5 swing stays the reference.
+
+### 188. Voltage rise after r 66: the slow reactive control of G6 and G7 (2026-12-30, agent: claude-paper)
+- v102ge2Cc, v101ge2Cc: Badajoz 4a on its own relay at r 76.516 and 76.419 (report 76.44).
+- rise_ledger.py v102kgb, r 60-65 to 69-75: Carmona +1.14 % (about +4.8 kV), report +2.0 kV. Largest southern buses +1.2 to +1.3 %. Pumps absorb 177 Mvar more and most G units absorb more, so they follow the rise. The slow Q control raises the references of G6 and G7 by 0.014 pu and of G1 by 0.010; import +371 MW follows the load response.
+- G6 and G7 have Kiq 0.014623, other units 0.0019-0.005. Earlier fit, no value in the report (S29 notes).
+- Offline from r 56.6 (dip2_swing.py), rise at bus WAN r 60-65 to 69-75: base +1.9 kV; G6, G7 at 0.005 +1.3; all units x0.5 +0.9; G6, G7 0.002 and the others x0.7 +0.7; all 0 -0.3. The base rises less than PSCAD at the same bus (sec 187 warning on the offline base holds), so only the ratio is used. Import at r 75.7 falls by about 40 MW with G6, G7 at 0.005.
+- The Morocco key has no effect offline because its Kiq is 0; its DVR change in PSCAD comes from the PSS.
+- **Ordered:** v102kgQ (G stage, Kiq of G6 and G7 0.005) and chain v108 = v105 with this value from the start of K.
