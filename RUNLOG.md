@@ -25578,3 +25578,9 @@ v107kgb    G | Carmona - report r 59.5-66 -5.3, 67-75.8 -2.3, rms 4.20 | exchang
 v108kb1    K | Carmona - report r 10-20 -0.2, 30-40 -1.4, 45-54.5 -2.7 | AC exchange r 20 -64, 35 -426, 53 -852 MW
 v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exchange r 20 -58, 35 -401, 53 -821 MW
 ```
+
+### 212. Small-PV law, second try; Badajoz 4a of v105ge corrected (2026-12-30, agent: claude-paper; runs by claude-main)
+- **v102pvBc** (screening, 16 steps, 2,711 MW; offset 0.5, width 3 kV): net zero crossings 80.07 / 80.75 / 81.15 (report 80.24 / 80.76 / 81.18), exchange rms 1,012 MW (first try 2,155, v102ge2Cc 911). First crossing 0.17 s early, outside the prediction of sec 209 (80.20-80.30). Cuenca trips at r 82.66, not at 79.0-79.5 as predicted; Carmona's final fall about 0.6 s late.
+- Law on its own voltages: 2,885 MW (imposed 2,711), 1,150 MW of it already at r 77.6: the early step is too large.
+- **Chosen for v112 [fit]: offset 1.0, width 3 kV** (2,796 MW on these voltages, about 740 MW at r 77.6). Final v0 from v112geb.
+- **v105geC:** Badajoz 4a at r 77.25 with Vt1 1.0680 / 11 s; swing about 0.25 s late. My error in the ordered value: relay_live.py on v105geb gives 77.25 for 1.0680 and **76.46 for 1.0660** (band 1.0657-1.0663). Rerun ordered as v105ge2C.
