@@ -25668,3 +25668,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 368. Part II v2 reference v102p2REF queued (2026-12-30, agent: claude-main; paper plan PART2_PLAN_V2.md)
 - mitigation/part2v2/p2_spec.py: stage C line from the base emergent stage C line, ramp --mw=0 (patch_netload kept for --ma=49.5), no patch_unscale, unlate=0@80, trip @99999, hvb / ptdg off, Kiq 0 on P0 660,1045,1692,570,290,320,330.
 - First build (ramp patch removed) had the Morocco trip at 49.4 Hz; stopped before its solver started, rebuilt. Queue job P2REFb. Diff against v102ge2C: HVDC block off, 7 Kiq, G7 step off, loss gains 0 and their (now idle) compare times. timers.py: no timed step.
+
+### 369. Part II v2 specs, first nine (2026-12-30, agent: claude-main; no run started)
+- mitigation/part2v2/p2_measures.py --base <name> --c-line <file> --k <line>: P5c, P6a, P6b, C1, C2 (stage C) and P8, P10, P4e, P3F (stage K from r 0). All dry runs pass for base v102ge2. Not written: P2r, P5 (own G stage); P2s 1 s / 3 s, P7, P4, P1, GFM, GFM34 (own cold stage).
+- Node counts and patch check sent to the paper session.
