@@ -25565,3 +25565,6 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v102geC (n20, night_cge.py): v102r29 spec with 394.44 (Vt1 1.0342, Tt1 0.5, Trel 0.15) and 646.67 (1.0866, 7.5, 0.15) on their own relays, Tforce 1e9, no rforce. Area relay settings as v102r29 (no other values received). Holds itself if v102r29 is past r 81.7.
 - Jobs: the runner retried the refused GE102b after the lever was declared and it launched v102geb; GE102c withdrawn so that it could not rebuild the running case.
 - Solver limit MAX back to 8 (owner: the limit is 8); v102geb took the 8th and simulates.
+
+### 346. v103kgC2c stopped on the user's request (2026-12-30, agent: claude-main)
+- "You can stop 103kgC2c but keep the others" (owner, given to the paper session, relayed). Stopped by its own process tree (night_c.py 103 200, PID 45904, solver 19076). No process of the run left. Job D103v shows exit 1 in jobs_s36n9.log: this is the ordered stop, not a failure; not requeued. All other runs kept; its slot went to v101ge (v102ge already had one).
