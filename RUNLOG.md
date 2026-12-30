@@ -25402,3 +25402,12 @@ Signed: claude-paper.
 ### 189. Slots: ready jobs, chains v109 and v110 (2026-12-30, agent: claude-paper)
 - 11:26: 7 solvers; 12 jobs waiting, all of them behind a running K stage. From now on only jobs that can start at once count as waiting.
 - **Ordered:** v109 = v106 with Kiq of G6 and G7 0.005; v110 = v105 with Kiq x0.5 on all units; v102kgH = v102kgQ with Kiq x0.5 on all units (G stage, screening).
+
+### 190. v102ge2Cc: first complete run of the new series with every relay emergent (2026-12-30, agent: claude-paper)
+- Runs v102ge2Cc and v101ge2Cc, complete to r 88. Figures overlay_v102ge2Cc_z, overlay_v101ge2Cc_z, score_ge2C (report_overlay.py, fig_score_compare.py).
+- v102 trips: Granada r 57.04, Badajoz 4a 76.52, 4b 76.87, 5b1 77.59, Sevilla 77.62, Segovia 77.99, Caceres 78.12, TS3 78.44, Malaga 78.66, Cadiz 78.71, Cuenca 79.02.
+- Against v68gw4S1Y6k3ec (v68 / v102 / v101): exchange 1,285 / 980 / 977 MW; crossings v102 80.17, 80.82, 81.19 (report 80.24, 80.76, 81.18); final fall fall_err 16.2 / 4.1 / 5.3 kV; Carmona r 0-78.8 rms 1.61 / 2.00 / 1.59 kV.
+- **Settings check (case_diff.py):** K to G to C change only relay settings, forced-trip times, the underfrequency limit of G1 (47.88 to 47.60 Hz, not reached before r 76), the timed small losses (x1.5), the renewables ramp and the parts of the France cable fault. No control parameter of a machine or converter changes.
+- **Relay settings that start at r 76 are dormant before it (relay_dormant.py):** replayed on r 0-55 and r 55-76, none trips; only Granada does, at r 57.04 as in the run. Closest: Badajoz 4a 10.61 of 11 s at r 76 (trips at 76.52), Malaga above its level for 0.03 of 1 s.
+- Open: Carmona about 3 kV high over r 67-76 (v108-v110, v102kgQ, v102kgH), dip at r 80.5 about 7 kV too deep, about 1,100 MW too much import before r 76 (v105, v106), second positive peak 4.1 against 5.9 GW.
+- Status: meets the owner's best-run criteria; base for Part II tonight unless v105-v110 give a better one.
