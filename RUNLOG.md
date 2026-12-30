@@ -25895,3 +25895,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - 13 follow-up stage G tags added to MITIGATION_RUNS.txt (live repo copy, copied to w36): v112<m>Fgeb and the p2r / p5 rungs. night_mgr.queue() adds the tag and refuses to queue unless run_guard's mit_tags() returns it (tested: all 13). Own-chain G tags: add when named.
 - Collapse stop: the 5 s timer resets when the median frequency is back at 47.5 Hz or above. night_mgr: "collapsed" only if below 47.5 Hz at the end of the record, else "not settled".
 - spread_watch measure-g also matches the F and _size tags.
+
+### 406. Records compressed (paper order) (agent: claude-main)
+
+- NTFS LZX in place on the .out files of 475 finished record folders in v2_runs, below normal priority, logical cores 8-23; nothing removed. Check record v112p4kb1: 86 files, MD5 unchanged. C: free 31 -> 43 GB. night_mgr compresses each new finished record.
