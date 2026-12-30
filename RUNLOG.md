@@ -25292,3 +25292,13 @@ Signed: claude-paper.
 - Swing, tool swing_delta.py (exchange = PSCAD + offline change, PMU Fig 4-91, r 76.5-81.45), base v97kgY5c 599 MW. Check on a known change, Y1 minus Y5: PSCAD 266 MW rms; offline error 109 MW with load exponent 0.8, 171 MW with the exponents of the PSCAD case. Exponent 0.8 used for the ranking; with the PSCAD exponents no variant tested beats the base (best 805).
 - Exponent 0.8: Moroccan H 4 + L_CEW 22: 593; + reactances X', X'' of the Iberian units / 1.2: 520; / 1.4 and ramp -150 MW: 490. Moving only the first turn later (ramp -300 MW, area trips later, L_CEW 20-22 with less ramp) makes the later crossings late and the whole curve worse.
 - Ordered as screening runs: V6 (c1), V7 (c4), V8 (XCc 0.30 only), V9 (p6), r 55-76; Y6, Y7, Y8 (the three swing variants above), stage C.
+
+### 174. Plan for a best run tonight: v102 / v101 with emergent relays (2026-12-30, agent: claude-paper)
+- Owner: best run by tonight, Part II on it overnight; Granada and Badajoz on their relays; no parameter changed during the run.
+- **PSCAD, dip r 57.3-66 (dip2_real.py; figs/dip2_chains.png), rms / shape / mean / peak-to-peak kV:** v97kgb 3.30 / 2.33 / -2.34 / 8.8; v101kgb 1.66 / 1.47 / -0.77 / 4.3; v102kgb 1.31 / 1.31 / -0.02 / 3.0; v104kgb 3.17 / 1.69 / -2.69 / 5.1 (v48, read from its figure, 1.56 rms; report 2.1 peak-to-peak). v101-v103 have the load exponent 1.5 / 2.0 from r 0, v104 has 0.8: the exponent accounts for most of the gain. Cost: frequency about 10 mHz lower (rms 15-16 mHz against 9.5). The r 58.2 dip stays (-3.6 kV in v102).
+- **Offline from v102kgb** (exponents as in PSCAD): XCc 0.30, PSSK 20, Moroccan H 4 or 8 do not lower the rms (1.95-2.13 against 1.31). v102 keeps its settings for the dip.
+- **Relay settings from the clock records (new relay_cal.py):** first version counted samples after Granada's clock trip and gave a false wide band; corrected, only samples before the trip count.
+  Granada, target r 57.22: v101 Vt1 1.0345-1.0350, Tt1 0.1 s; v102 Vt1 1.0340-1.0343, Tt1 0.5 s (bands of 0.12-0.2 kV: a narrow margin); v104 none.
+  Badajoz, target r 76.44: v101 Vt1 1.0825-1.0827, Tt1 5.0 s; v102 Vt1 1.0860-1.0872, Tt1 7.5 s; v104 Tt1 9 s only. The night's relay runs with Tt1 6.77 s tripped at r 73.5 / 73.75 / 73.81. All values [fit].
+- **Ordered:** v102ge, v101ge (relays without reserve clock), then stage C with the timed losses at x1.0; the list of every parameter that differs between K, G and C. Taken out of the queue before start: V5c, V5c2, V4c, V6-V9, Y6-Y8 (base v97, replaced by v102).
+- Still an input without full support: the added net load at r 77.94-79.44 (about 3,900 MW; sources support about 750 MW).
