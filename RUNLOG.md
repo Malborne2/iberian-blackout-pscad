@@ -25498,3 +25498,9 @@ Signed: claude-paper.
 - a_scatter.py / a_cmp.py: equal to 0.03 kV up to t 1.8 s, then a jump at the release of the machines (about t 2.3 s): SCE +1.14, GRA +1.23, MAD +0.78 kV at t 3 s; at t 11.5 s SCE +1.84, Carmona +1.23 kV, exchange -59 MW. v102a = v105a and v112a = v112da = v112gfma (to t 9.2 s): not random between equal builds. PVF = 1 and PV2s = 0 throughout. v101a (other H and XCc) also differs from v102a by about 1 kV after the release.
 - **Inference, not proven:** the added parts change the order of calculation; the units store voltage set points at the release with the converter ripple of that moment, so each new build gets its own offset of about 1-2 kV.
 - **Ordered:** v102st1 (timers only) and v102st2 (band only), t 0-4 s. The chain goes on: the offset is below the 4 kV limit. Consequence for Part II if confirmed: a measure with its own cold start is comparable with the base only to about 1-2 kV.
+
+### 207. Three stops before the night: two list errors, condensers on hold (2026-12-30, agent: claude-paper; stops reported by claude-main)
+- K112 refused (57 differences, all intended: 11 part counts, Kiq x0.5 on 16 units, relay levels of 10 plants shifted by 1.5-5 mpu). Allowed with exact limits. B112gfm: verify list of the wrong line; corrected.
+- **v112gfma = v112a** in all checked voltages and the exchange (0.00) to t 11.5 s: clean start.
+- **v112p4a against v112a** at t 11.5 s: voltages -0.4 to +0.8 kV, exchange -46 MW; mean over t 6-12 s -66 MW, France equivalent about +65 MW (limit 15). Same size as the start-up offset of sec 206. On hold until v102st1 / v102st2 are read.
+- **Ordered:** dry run of all later diffs and lists of the night.
