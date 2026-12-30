@@ -25814,3 +25814,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - State check PASS. K dry run PASS; 245 differences from v112k, the same lines as p10 except the 34 reactor AR values (sum 800.0 Mvar against 1,200.0).
 - Extra stop rule: spread_watch.py (spread above 40 mHz for more than 3 s after r 15). Check on records: v112p10kb1 violates at t 47.26; v112kb1 stays at 8.4 mHz at most.
 - Queued: queue_jobs_s36n66.txt as jobs_s36n66; PRIORITY: jobs_s36n64, n65 (p4e), n66.
+
+### 393. K checks of the grid-forming chains (2026-12-30, agent: claude-main)
+
+- CK112gfm (v112gfmkb1 against v102kb1) exit 1: `night_check: STOP: Carmona -6.38 kV from Fig 1-8` (mean r 45-54.5, stop beyond 4); Carmona rms -8.07 kV at r 55.04; France exchange +414 MW at r 55.05; no trips. G112gfm and C112gfm wait on it. Reported to the paper session.
+- CK112gfm34: night_check PASS; Carmona -3.08 kV from Fig 1-8; rms -4.68 kV and exchange +360 MW at r 55.
