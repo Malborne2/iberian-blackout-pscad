@@ -25627,3 +25627,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v109 = v106 with G6 / G7 Kiq 0.005; v102kgH and v110 (= v105) with all 16 Kiq above 0 halved (G6 / G7 0.0073115; 14 P0 keys, the P0 760 and 535 pairs share one). K from the A snapshot. n29, not in PRIORITY.lst.
 - case_diff: v102kgH vs v102kg 16 differences, v109k vs v106k 2, v110k vs v105k 16, all Kiq.
 - queue_waiting.py --ready counts waiting solver jobs with all dependencies done. 11:30: none ready, all 8 slots busy; end times sent to the paper session.
+
+### 359. Dashboard labels for chains v101-v110 (2026-12-30, agent: claude-main; paper order, owner request)
+- run_dashboard.py chain_label(): code and title by name pattern, stage in the title. Both servers (127.0.0.1 and tailnet, port 8765) restarted from w36 with the same arguments; 10 rows, none without a label.
+- New runs need no extra rule as long as they follow the v10x naming.

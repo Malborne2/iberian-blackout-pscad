@@ -382,8 +382,23 @@ _CASES = (                                            # paper 2026-12-27: Final 
 _CHAINS = ((r"v78gk", "GFM", "Grid-forming plants"), (r"v78pk", "P1", "Plants in voltage control"), (r"v79h", "P7", "More inertia"),
            (r"v76p10", "P10", "Lower starting voltage"), (r"v76p3", "P3", "Synchronous units absorb more"), (r"v76p4h", "P4", "Synchronous condensers, half size"), (r"v76p4", "P4", "Synchronous condensers"),
            (r"v76p8", "P8", "Small PV rides through"))
+def chain_label(tag):                                    # paper 2026-12-30: chains v101-v110, every stage; short code first, stage in the title
+    m = re.match(r"v(10\d|110)(?!\d)(.*)$", tag)
+    if not m: return None
+    v, rest = int(m[1]), m[2]
+    stage = "cascade 76-88 s" if rest.endswith("c") else "0-55 s" if rest.endswith(("a", "b1")) else "55-76 s" if rest.endswith("b") else ""
+    less = {105: "less import: driver -228 MW", 106: "less import: driver -545 MW", 107: "frequency: v105 with weaker load response",
+            108: "v105 + G6/G7 slow control", 109: "v106 + G6/G7 slow control", 110: "v105 + slow control halved"}
+    if v in (101, 102) and rest.startswith("ge"): code, txt = "EMG", f"v{v}, all relays emergent"
+    elif v == 102 and rest.startswith("kgQ"): code, txt = "VOLT", "v102, G6/G7 slow control as other units"
+    elif v == 102 and rest.startswith("kgH"): code, txt = "VOLT", "v102, slow control halved"
+    elif v in less: code, txt = ("IMP" if v < 107 else "F" if v == 107 else "IMP+V"), less[v]
+    elif v <= 104 and (re.match(r"[rs]\d", rest) or rest.startswith("kgC")): code, txt = "FR", "France swing: ramp test"
+    else: code, txt = "BASE", f"chain v{v}"
+    return code, txt + (f", {stage}" if stage else "")
 def label(tag):
     """(code, plain words) of a run tag; ('', '') when it belongs to no measure. Campaign: v68lim<id>_<size>c; continued runs: c130<id>_<size>cr."""
+    if chain_label(tag): return chain_label(tag)
     for pat, code, txt in _CASES:
         if re.match(pat, tag): return code, txt
     m = re.match(r"(v68lim|c130)(\w+?)_([\dp]+)c", tag)
