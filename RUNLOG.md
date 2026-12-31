@@ -26099,3 +26099,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Settings v112_voltloss_w.json (paper): six stage-1 groups, VAL stage 1 off, small-PV band 0 MW (Cw) or 1900 MW (Cx); else as v112kgCv.
 - vl_check.py 0.15 v112_voltloss_w.json on v112kgb: only RES_Plant(13) (max 1.1028, the SCE signal under its own limit 1.1275) is above three lower limits; other signals hold none.
 - Paper's prediction: swing within 0.05 s of v112kgCtc, no deep Carmona dip near r 80.3.
+
+### 443. Sized P2r / P5 stage-C case names; tomorrow's paused list (agent: claude-main)
+
+- C0p2rr50b and C0p2rr100b stopped before launch: "ref_check: REFUSED: measure chain v112p2r: control build ...v112p2REFctl\v2.pscx missing". v112_run.py c0 p2r@50 named the case v112p2r_500C. Fixed (paper's yes): sized p2r / p5 rungs are v112<code>_<size>_0C, the names of their chains (control v112p2REF0ctl). ref_check unchanged.
+- case_diff v112p2REF0ctl v112p2r_500C (same content as v112p2r_50_0C; logs_s36/diff_v112p2REF0ctl_v112p2r_50_0C.txt): only the varrlc0 reactor parts; AR = 50 at GRA instance 1, 0 everywhere else.
+- Paused until tomorrow (v112_run.py commands; start after the G stage has ended): c0 p2r@100, c0 p2r@250, c0 p5@1105, c0 p5@1115, c0 p5@1150, c0 p2rF@350 (and its g stage if not finished). Before queueing a p5 size: case_diff against v112p2REF0ctl must show only the trip limits.

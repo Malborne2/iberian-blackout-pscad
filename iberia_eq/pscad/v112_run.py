@@ -219,7 +219,7 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
         if code == "p5F": extra["vtmin"] = "1.125"           # paper 2026-12-31: the other limits stay at the raised values
     elif code in LONG or code in ("p2r", "p5"):
         rung = "_" + size if size else ""
-        base, name = f"v112{code}{rung}ge", f"v112{code}{rung}{tag}C"
+        base, name = f"v112{code}{rung}ge", f"v112{code}{rung}{'_0' if size and band0 else tag}C"   # sized rungs: _0C, the name of their chain (sec 443)
         if code == "p5": extra = dict(vtmin=f"{int(size or 1125) / 1000:.3f}")
     else:
         pat = {"P6a": f"patch_hvdc_q.py:--mvar=1200,--pre={GREC}", "P6b": "patch_hvdc_p.py:--mw=1000", "C1": "patch_no_shed.py:--on=1", "C2": "patch_perfect_shed.py:--on=1",
