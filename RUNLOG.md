@@ -26049,3 +26049,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Voltage band, any size 4,447-7,000 MW, threshold shift 0 to -4 kV, width 0.5-8 kV, delay 0-2 s: none gives both the timing and no dip.
 - Malaga and Cuenca 5 s earlier: 0.3 s earlier crossing, dip unchanged. They are not the cause.
 - Not checked in PSCAD. The test that would settle it: stage C from v112kgb with band 0 and v105's timed ramp of 3,430 MW.
+
+### 435. Forced P4e and P10 queued, band-0 base (agent: claude-main)
+
+- v112p4e0C and v112p10s800_0C finished without any plant trip (part2_outcome.py), and v112gfmF0C scored "prevented?" with 1 plant tripping (RES_Plant(3), r 76.57).
+- New chains v112p4eF0 and v112p10s800F0 (same pattern as v112p4F0), predictions written, state check STATE PASS against v112a. Jobs jobs_s36n102: v112_run.py g/c0 p4eF and p10s800F.
