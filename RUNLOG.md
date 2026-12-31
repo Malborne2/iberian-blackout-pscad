@@ -26154,3 +26154,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - python search_4a.py (stored signals v112kb1, v112ge2b, run E; plain relay, Trel 0.15). Best: Vt1 1.0746, Tt1 9.90 s, operates r 76.456, stays within 0.2 s of 76.44 for shifts to +-0.64 kV. Second: 1.0661 / 12.40 s, r 76.467, +-0.32 kV. Present 1.0703 / 11 s: r 76.542; -0.0001 pu gives r 76.33, -0.001 pu r 75.92, +0.001 pu r 77.10.
 - queue jobs_s36n114: stage G from v112kb1 (g4a_run.py a|b|c): v112ge2Cw settings from r 55, hysteresis on single plants except 4a, gate-on; 4a a = 1.0703/11, b = 1.0746/9.9, c = 1.0661/12.4.
 - queue jobs_s36n115: A112r, the v112 stage A line with --name v112r. Stage A is the same case as v112: the settings and patches of v112ge2Cw go in at the r 0 restart (B1, tomorrow), as G and C apply them at their restarts. B1 not started today (would not end by 21:30).
+
+### 452. 4a relay tests: all three end early, Granada with hysteresis trips at r 56.54 (2026-12-31, agent: claude-main)
+
+- v112rG4a_b and _c: run_guard stopped them at 19:57, "Granada at r 56.54 (best 57.27, tol 0.5)". _a showed the same (run_guard.py --test) and I stopped it at 20:02 (PID 14428, its stage_variant tree). The guard had not watched _a: a run tag ending "ab" is skipped as a stage A.
+- diag_g4a.py: GRA, BAD, SCE voltages and Granada's relay signal are identical to v112ge2b up to r 56.4. The only first share drop is Granada. So the cause is the latched pick-up: patch_hyst from r 55 keeps Granada picked up after a graze at r 56.04 (offline lagged 1.03096 pu against Vt1 1.0310), where the plain compare resets.
+- hyst_gra.py (latched pick-up, stored signal): Vt1 1.03098 gives r 56.62, 1.0310 r 57.21, 1.0311 r 57.23, 1.0312 r 57.26, 1.0313 r 57.34. Plain: 1.0310 r 57.22. The offline 57.21 of sec 448 sits 0.00004 pu from the graze and did not hold in PSCAD.
+- Not rerun: the paper's start limit for stage G (20:00) had passed. So hysteresis and gate-on before r 76 are still untested.
