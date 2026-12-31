@@ -3,8 +3,8 @@ of record v112kgb stays at or above the new Vt1 before r 76. usage: python iberi
 import sys, numpy as np, re
 from scipy.signal import lfilter
 import v112_run as v
-S1 = {"3988.89": (1.0915, .15), "2015.56": (1.0821, 1.75), "1902.22": (1.0936, .65), "1541.67": (1.1268, .65),
-      "1536.67": (1.1286, .75), "1497.78": (1.0603, 1.40), "1421.11": (1.0966, 1.40)}
+import json, os
+S1 = json.load(open(os.path.join(v.HERE, "v112_voltloss.json")))["stage1"]
 tau = float(sys.argv[1])
 bf = f"{v.W}/v112kgC/v2.gf81_x86"; fs = re.sub(r"&\s*\n\s*&", "", open(bf + "/Main.f", encoding="latin-1").read())
 cl = [[q.strip() for q in a.split(",")] for a in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n", fs, flags=re.S)]

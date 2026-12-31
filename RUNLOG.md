@@ -26072,3 +26072,4 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper request: stage C v112kgCv from v112kgb (v112_run.py c kgCv, values in v112_voltloss.json): no timed ramp, small-PV band 4,447 MW width 12 kV, stage 1 of seven area plants.
 - Held, not queued. vl_check.py (lag 0.15 and 0.04 s): plant 1497.78 (SE) is above its Vt1 1.0603 for all of v112kgb r 55-76, so it would trip near r 77.4. The other six stay below. The seven plants have Trel 0.15 s in v112kgC, not 0.04 s. Both put to the paper session.
 - v112p2r_250ge had not started a solver (built ahead, waiting): its job was stopped at 15:49 (own processes, by PID), build kept.
+- Refitted stage-1 settings (paper) entered. vl_check.py still REACHED for 1497.78 (above 1.0621 for 19.1 s) and 3988.89 (above 1.0656 for 10.0 s) on VDF of v112kgb. Paper reads 1.0598 max for 3988.89, VDF gives 1.0762. Held.
