@@ -26033,3 +26033,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - G112p3fFb and G112p5Fb: ref_check refused them because their prediction files said "outcome: no collapse"; the gate accepts collapsed, prevented or unsettled. My error, also in p4F0, gfmF0, p1F0, gfm34F0, p2rF and the rung files. All now say "prevented" (same meaning), corrected before any of those stage C runs started.
 - Requeued as G112p3fFc, C0p3fFc, G112p5Fc, C0p5Fc (jobs_s36n100, ahead of n96).
+
+### 433. Pre-event state checks made for the forced, 2 s and size-step chains (agent: claude-main)
+
+- G112p2rFb and C0P2s2b refused: their chains had no pre-event state check (measure_gate.py --state). My omission; the same was missing for gfmF0, p1F0, gfm34F0 and p4F0, whose stage C had not started.
+- Made logs_s34/state_<chain>.txt for all of them with the stage A record of the unforced or round 1 chain; all STATE PASS. ref_check now passes for v112p3fFge, v112p5Fge, v112p2rFge.
+- Requeued: G112p2rFc, C0p2rFc, C0P2s2c (jobs_s36n101).
