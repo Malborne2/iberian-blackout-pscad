@@ -26168,3 +26168,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - relay_margins.py (37 stages of the v112r set, signals v112kb1 / v112ge2b / run E, full step): only Granada operates before r 76 (r 57.22). Margins of 0.0005 pu or less: 4a 1.0703/11 s 0.00010 pu (+0.00010: r 76.33); Granada 0.00014 pu (-0.00014: r 57.71). With 4a at 1.0746/9.9 or 1.0661/12.4 only Granada's remains.
 - r_run.py k|g1|g2|g3 builds stage K (from v112a.snp) and the three 4a tests (from v112kb1); STAGE_CHECK_ONLY=1 passed for all four (ref_check PASS). case_diff v112ge2Cw v112rk: 0 differences (logs_s36/diff_v112ge2Cw_v112rk.txt); both plain ratings are in the built relay code.
 - logs_s36/tomorrow_jobs.txt holds the ten jobs, not in queue.d. Before queueing a p5 size: case_diff against v112p2REF0ctl must show only trip limits.
+
+### 454. A112r ended; v112a.snp can be used (2026-12-31, agent: claude-main)
+
+- A112r exit 0 at 20:50 (61 min). v112ra against v112a: 771 channels, 12051 samples, all 81 bus voltage channels identical to t 12.05. So stage K starts from v112a.snp (r_run.py k does that). No solver running.
