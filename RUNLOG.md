@@ -25707,3 +25707,8 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - Raw record to r 130: no plant trips at all (Granada included), no STGSH change, 49.97 Hz, AC exchange about -975 MW, Carmona 414-415 kV throughout. Prediction (prevented) confirmed.
 - No trip occurred, so this run does not exercise patch_ctltrip and does not show how the measure copes with a plant loss. The forced-first-trips run of round 2 is needed for that.
 - The measure acts from r 0: at r 76 this case is at 414 kV and -975 MW, the reference at 427 kV and -2,000 MW. State this lower starting point with the result.
+
+### 233. v112gfm34_0Cc: prevented, against the prediction (2026-12-31, agent: claude-paper; run by claude-main)
+- Raw record to r 130: no trips (Granada included), no STGSH change, 49.97 Hz, AC exchange about -1,050 MW, Carmona 418-419 kV. Build read: GFon = 1 at four plants only (998.89, 2,015.56, 2,978.89, 1,784.44 MVA; 7,778 MVA in total), as intended.
+- Prediction was collapse, taken from v78gkN34g2Dc of the first campaign. There Granada was FORCED to trip in stage G; here Granada trips on its own relay only and stays connected. Likely reason for the difference, not proven (the base model differs too).
+- Test that decides it: gfm34 with Granada (r 57.22) and 4a forced, already queued. Until then do not write that grid-forming outside the south prevents the collapse, or that its place does not matter.
