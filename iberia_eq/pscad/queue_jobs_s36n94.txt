@@ -1,0 +1,3 @@
+# S36 sec 428: round 2, GFM 34 with Granada and 4a forced (paper)
+G112gfm34Fb | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g gfm34F {cpu}
+C0gfm34F | 1 | ok:G112gfm34Fb | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 gfm34F {cpu}
