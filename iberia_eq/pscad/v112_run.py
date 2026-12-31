@@ -191,6 +191,7 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
                 if b in e: d[b] = e[b]
                 else: d.pop(b, None)
             K[key] = ",".join(f"{a}:{v}" for a, v in d.items())
+        K["rforce"] = "646.67:76.567"                       # paper 2026-12-31: 4a forced at its v112p2REF0c trip time (Granada stays at r 57.22, stage G)
         src = write(os.path.join(HERE, f"stagec_night_{name}_src.txt"), name, K)
         extra = dict(casebase=f"v112{code[:-1]}{('_0' if code[-2].isdigit() else '0') if band0 else ''}C", caseallow=r"RES_Plant\s[03]\sP0\s+[TV][a-z]")
     elif code in LONG or code in ("p2r", "p5"):
@@ -207,7 +208,7 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
         elif code == "P8": extra = dict(const=re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"]))
         else: extra = dict(pat=ramp0 + ";" + pat[code])
     if re.match(r"(gfm|gfm34|p1)F?$", code):              # paper sec 229: trips also reduce grid-forming / voltage-control plants; before gate-on
-        pl = extra.get("pat", K["pat"] if forced else ramp0); assert pl.count("patch_gateon.py:") == 1 and "patch_ctltrip" not in pl
+        pl = extra.get("pat", ramp0); assert pl.count("patch_gateon.py:") == 1 and "patch_ctltrip" not in pl
         extra["pat"] = pl.replace("patch_gateon.py:", "patch_ctltrip.py:;patch_gateon.py:")
     if band0: extra["const"] = re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"])
     spec = p2_spec.build(base, src, name, extra)

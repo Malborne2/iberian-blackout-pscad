@@ -25994,3 +25994,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - v112gfm0C (GFM 24, band 0): settled to r 130, 49.971 Hz, lowest 49.970, AC tie -973 MW: prevented (part2_outcome.py). Reference v112p2REF0c: below 47.5 Hz from r 85.8.
 - C: fell to 32 GB free (about 1.2 GB per run); compress_records.py started (lossless, finished runs only).
+
+### 426. Round 2 for GFM 24 queued (agent: claude-main)
+
+- v112gfm0C prevented with no trips, so gfm runs again with Granada and 4a forced (paper). Times from the records: Granada r 57.207 in v112ge2b (kept at 57.22, stage G; the paper's "r 76.00" is where v112p2REF0c starts, already tripped), 4a r 76.567 in v112p2REF0c (rforce in stage C, was 76.443 in the plan).
+- v112_run.py: forced GFM / P1 builds no longer inherit patch_unscale (listed losses) from the reference spec. New chain v112gfmF0 and its prediction file.
