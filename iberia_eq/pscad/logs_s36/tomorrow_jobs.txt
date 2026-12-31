@@ -1,0 +1,11 @@
+# S36 sec 453: ready for the owner's word, NOT queued. Slot 1 first, then the three relay tests, then the size runs (P2r 100 first).
+RK | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/r_run.py k {cpu}
+G4p1 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/r_run.py g1 {cpu}
+G4p2 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/r_run.py g2 {cpu}
+G4p3 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/r_run.py g3 {cpu}
+C0p2rr100 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p2r@100 {cpu}
+C0p2rr250 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p2r@250 {cpu}
+C0p2rF350 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p2rF@350 {cpu}
+C0p5r1105 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p5@1105 {cpu}
+C0p5r1115 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p5@1115 {cpu}
+C0p5r1150 | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p5@1150 {cpu}

@@ -1,0 +1,32 @@
+"""v112r: v112 with every setting of v112ge2Cw from the start, Granada and Badajoz 4a plain relays (paper 2026-12-31).
+  k           stage K, r 0-55, from the v112 cold snapshot (v112a.snp)
+  g1|g2|g3    stage G, r 55-76, from v112kb1: Badajoz 4a relay test at 1.0703/11, 1.0746/9.9, 1.0661/12.4 s
+usage: python r_run.py <k|g1|g2|g3> <cpu> [--dry]      (STAGE_CHECK_ONLY=1 builds and checks, no run)"""
+import ast, os, re, subprocess, sys
+import v112_run as v
+AL = dict(g1=("1.0703", "11"), g2=("1.0746", "9.9"), g3=("1.0661", "12.4"))
+def built(case):
+    log = open(os.path.join(v.HERE, f"build_{case}.log"), encoding="utf-8", errors="replace").read()
+    return ast.literal_eval(re.search(r"sets: (\[.*\])", log).group(1))
+what, cpu = sys.argv[1], sys.argv[2]
+first = built("v112k") if what == "k" else v.g_sets("ref2")
+merged, pats = {}, []
+for s in first + built("v112ge2Cw"):
+    d, sel, kv = s.split("|", 2)
+    if d == "PATCH":
+        if s not in pats: pats.append(s)
+        continue
+    merged.setdefault((d, sel), {}).update(x.split("=", 1) for x in kv.split(","))
+merged[("RES_Plant", "Sbase=394.44")].update(Trel="0.15", Tt1="0.5")
+if what in AL: merged[("RES_Plant", "Sbase=646.67")].update(Vt1=AL[what][0], Tt1=AL[what][1])
+hyst = [p for p in pats if "patch_hyst.py" in p]; assert len(hyst) == 1
+plain = re.search(r"--plain (\S+)", hyst[0]).group(1)
+pats[pats.index(hyst[0])] = hyst[0].replace("--plain " + plain, "--plain " + plain + ",394.44,646.67")
+sets = [f"{d}|{sel}|" + ",".join(f"{a}={b}" for a, b in m.items()) for (d, sel), m in merged.items()] + pats
+name, base, frm = ("v112rk", "v112", "b1") if what == "k" else (f"v112rG4p{what[1]}", "v112k", "b2")    # tag <name>b1 / <name>b: the run guard watches it
+a = [sys.executable, os.path.join(v.HERE, "stage_variant.py"), "--base", base, "--from", frm, "--name", name, "--cpu", cpu]
+for s in sets: a += ["--set", s]
+print(name, "from", base, frm, len(sets), "sets")
+if "--dry" in sys.argv:
+    print("\n".join(s for s in sets if "646.67" in s or "394.44" in s or s.startswith("PATCH"))); sys.exit()
+os.chdir(v.W + "/w36"); raise SystemExit(subprocess.run(a).returncode)
