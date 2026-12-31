@@ -25750,3 +25750,11 @@ Records v112kgCtc (clock), v112kgCvc (voltage, settings of sec 237), both from v
 - Refit to the effective loss (loss_law_eff.py v112kgCtc v112kgb), Vt1 / Tt1: WAN 1.0995 / 0.05, CAC 1.1120 / 0.10, SCE 1.1275 / 0.50, BAD 1.1260 / 0.80, GRA 1.0940 / 1.05, SE 1.0915 / 1.25; 1,986 MW, no small PV needed; tolerance +-2.0 to 4.75 kV [fit]. Ordered: v112kgCw (band 0) and v112kgCx (band 1,900 MW nominal). In progress: v112kgCv15 / Cv30 (old law, later trips).
 - Forced P10 800 Mvar (v112p10s800F0Cc): prevented, no trip after 4a, 49.95 Hz, margin 3.6 kV.
 - settled_check.py on the v112 records: P5 forced and P2s after 1 s (750-2,500 Mvar) are **not settled** (frequency still falling), not "prevented"; P2s after 2 s not settled.
+
+### 239. Voltage-triggered loss reproduces the clock-timed loss (2026-12-31, agent: claude-paper)
+All from v112kgb; exchange rms r 76.5-81.5 (best time shift), Carmona rms r 76.4-83.6. Report shift: negative = model early.
+- v112kgCtc clock: 736 MW (0.00 s), 3.0 kV. **v112kgCwc six groups, no small PV: 763 MW (-0.02 s), 3.5 kV.** v112kgCxc six groups + band 1,900 MW nominal: 1,160 MW (-0.08 s), 6.1 kV.
+- Old law with later trips: v112kgCv15c 1,755 MW (-0.14 s), 17.0 kV; v112kgCv30c 1,282 MW (-0.08 s), 14.6 kV. My prediction (0.1 / 0.2 s later, higher Carmona voltage) was wrong; the cause was the amount, not the time. Dropped.
+- v112kgCwc: trips WAN 78.06, CAC 78.18, SCE 78.53, BAD 78.85, GRA 79.01, SE 79.20, all within 0.01 s of loss_law_eff.py. case_diff against v112kgCt: all 16 gains of the clock ramp are 0; other differences are the 12 stage-1 values and inactive constants.
+- Limit: v112kgb trips Granada and 4a by clock timers, so this run is not fully emergent. Ordered from v112ge2b: v112ge2Cw (band 0) and v112ge2Cx (band 1,900 MW).
+- The six stage-1 limits (1.0915-1.1275 pu) and delays (0.05-1.25 s) are fitted, not sourced [fit].
