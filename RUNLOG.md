@@ -26058,5 +26058,5 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 436. P2r 250 and 350 Mvar run forced instead of normal (paper request) (agent: claude-main)
 
 - Reason (paper): 150 Mvar already prevents all trips in the normal run; 150 forced collapses (v112p2rF0C, below 47.5 Hz at r 90.9). Hypothesis to test: 250 or 350 Mvar holds with Granada and 4a forced.
-- G112p2rr250/350 and their C0 jobs had not started. jobs_s36n99 set to .off; its other waiting jobs moved unchanged to jobs_s36n103, forced 250/350 there instead of the normal ones.
+- G112p2rr250 started at 15:37 while the swap was made, so 250 stays normal and only 350 runs forced (chain v112p2rF_250_0 is registered but not queued). jobs_s36n99 set to .off; its other waiting jobs moved unchanged to jobs_s36n103, forced 350 there instead of the normal one.
 - v112_run.py accepts p2rF@size: case_diff against v112p2rFge (G) and v112p2rF0C (C), only varrlc0 AR may differ. Chains v112p2rF_250_0 and _350_0, predictions, state check STATE PASS.
