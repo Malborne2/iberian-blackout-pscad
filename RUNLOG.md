@@ -25721,3 +25721,17 @@ Figures: figs/part2_r1_cascade.png, figs/part2_r1_notrip.png. Base v112, small-P
 - **Predictions missed: GFM34 and P3F** (predicted collapse). Both predictions came from campaign 1 base D, where Granada and 4a were FORCED. So these unforced runs show that a measure keeps the first plant connected, not that it survives losing it. The two results do not contradict each other. The forced runs decide.
 - Error in part2_outcome.py (claude-main): its "Badajoz 4a" time is taken from RES_Plant(3), which is not 4a (4a trips at r 76.57 in REF0, P6b, C2, P2s; r 76.44 in P7). Outcomes are not affected. The T_R2 channel is the right source.
 - Order given: forced runs also for P3F, P5 and P2r, so that all measures that act before the cascade are compared the same way.
+
+### 235. Part II with the first two trips forced; P2s delays (2026-12-31, agent: claude-paper; runs by claude-main)
+- Raw records, Granada (r 57.2) and Badajoz 4a (76.57) forced. **Prevent, no further trip to r 130:** GFM 24 %, GFM 34 % outside the south, P1 24 %, P4 2,000 MVA, P5 1.125. **Collapse (below 47.5 Hz):** P2r 150 Mvar r 90.9, P3F r 114.7; both prevent when nothing is forced.
+- **Correction to sec 234:** forcing does not explain why GFM 34 % collapsed in the first campaign (v78gkN34g2Dc). There 4b tripped 0.5 s after 4a; now it stays. 4b's threshold is 1.1004 pu now, 1.0942 then (2.5 kV), and Carmona is 4-5 kV lower after the trips. Which of the two decides is not tested.
+- P2s 1,500 Mvar: 1 s prevents, 2 s no collapse by r 130 but 49.35 Hz and falling (not settled), 3 s collapses. P2s1 at 750 / 1,000 / 2,000 / 2,500 Mvar prevents. P5c 3 s and 8 s, P6a 900 collapse.
+- figs/part2_forced_all.png, figs/part2_p2s_delay.png.
+
+### 236. The clock-based loss can be replaced by a voltage-triggered one, offline (2026-12-31, agent: claude-paper; owner's question)
+- **Why the band of sec 219 failed:** 48 % of its weight is on CAT, N, NW, where the voltage falls. The clock ramp acts on all Spanish RES orders (RF_S).
+- **New law:** small-PV band (4,447 MW, SOURCES sec 33) plus stage 1 (share 0.20, so far off at Vt 1.5) of seven Spanish area plants. Values only: snapshot stays valid, no node.
+- loss_law_fit.py v105ge2Cc v105ge2C lbv105: rms 89 MW against the ramp of 3,430 MW (r 77-79.9). On v112 levels (.. v112kgCc v112kgC lbv112 0.14): rms 91 MW; band offset 6.5 kV, width 12 kV; stage limits 1.060-1.129 pu, delays 0.15-1.75 s [fit]. Tolerance +-1.9 to 3.5 kV per stage, SE only 0.9.
+- loss_law_loop.py (v105ge2Cc against v105p2REFc): the loss raises the southern voltages by only 1.0-1.3 kV per 1,000 MW. With 16 voltage steps, +-1 kV on all limits moves the last step mostly by about 0.2 s. Hold 0 s can fail to finish the ramp in time.
+- loss_law_dormant.py on v112kgb: no stage-1 limit is reached in r 55-76.
+- Limits: open loop (voltages of the run with the clock ramp); loss sits in the south, the clock ramp on all plants. **Ordered in PSCAD (screening, r 76-88 from v112kgb):** clock loss, then this law. Prediction: both exchange curves lie close together.
