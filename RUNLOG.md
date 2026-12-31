@@ -26137,3 +26137,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - B2, gate-on (6 labels EN -> ONE, patch_gateon): Granada trips at r 57.22, so its gates would stay on from then. It is in stage C because it was added after the G chain (RUNLOG sec 48: a tripped plant's own current loop cancels its Rf-Cf filter).
 - With all stage-C relay values and hysteresis from r 0, the only other operation before r 76 is Granada, at r 57.21 (57.22 as run).
 - A: small-PV band constants (share tripped 0 in both records), unnamed-loss gains (compares at r 80 and later), relay values that reach no operation, forced times after r 76, Strait-cable block (BRKMA 0 throughout).
+
+### 449. Full chain from r 0: decisions (paper) and the 4a plain-relay check (agent: claude-main)
+
+- To prepare tomorrow, nothing tonight: hysteresis from r 0 for all single plants except Badajoz 4a (patch_hyst.py --plain 646.67 added to the list), gate-on from r 0, all A items of sec 448 from r 0.
+- check_4a_plain.py v112p2REF0c: with a plain compare 4a operates at r 76.54 (run: 76.567 with hysteresis from r 76), pickup r 65.54. Margin is thin: lowest signal r 65.57-76.57 is 1.07051 pu at r 65.72, 0.0002 pu above Vt1 1.0703.
+- So a change of about 0.1 kV around r 65.7 (gate-on from r 57 could give it) would reset the plain relay and delay 4a.
