@@ -25741,3 +25741,12 @@ Figures: figs/part2_r1_cascade.png, figs/part2_r1_notrip.png. Base v112, small-P
 - **Void:** the stage limits, their tolerances and the dormancy check of sec 236. Still valid: the band part and the feedback estimate (both from bus voltages).
 - **Corrected** (relay lag 0.15 s, on v112 levels), Vt1 pu / Tt1 s: SCE 1.1271 / 0.10, VAL 1.0957 / 0.30, WAN 1.0990 / 0.50, CAC 1.1087 / 0.60, BAD 1.1241 / 0.70, SE 1.0937 / 1.10, GRA 1.0957 / 1.30. rms 91 MW of 3,430; tolerance +-1.5 to 3.0 kV [fit].
 - Highest relay voltage in r 55-76 of v112kgb is 5.6-14 kV below each limit (loss_law_dormant.py).
+
+### 238. v112 with clock-timed and voltage-triggered loss; effective size of the clock loss (2026-12-31, agent: claude-paper)
+Records v112kgCtc (clock), v112kgCvc (voltage, settings of sec 237), both from v112kgb. Scripts curve_shift.py, res_power_compare.py, loss_law_eff.py.
+- v112kgCtc: exchange rms r 76.5-81.5 736 MW (best shift 0.00 s), Carmona rms r 76.4-83.6 3.0 kV. v105ge2Cc: 787 MW (-0.02 s), 3.3 kV. So v112 itself is sound.
+- v112kgCvc: seven stage-1 trips within 0.02 s of the prediction; exchange 2,025 MW, but 742 MW after a shift of 0.18 s; Carmona 14.2 kV (dip near r 80.3, collapse about 0.5 s early).
+- Cause: the clock loss (nominal 3,430 MW) lowers plant power by only about 2,250 MW at r 79.6 (area plants, without stage 2/3 trips), about 23 % of GRA, BAD, WAN, CAC, SCE, SE each; VAL, CYL, ARA, PT_S unchanged. The voltage law was fitted to the nominal size, tripped VAL as well and added about 700 MW of small PV.
+- Refit to the effective loss (loss_law_eff.py v112kgCtc v112kgb), Vt1 / Tt1: WAN 1.0995 / 0.05, CAC 1.1120 / 0.10, SCE 1.1275 / 0.50, BAD 1.1260 / 0.80, GRA 1.0940 / 1.05, SE 1.0915 / 1.25; 1,986 MW, no small PV needed; tolerance +-2.0 to 4.75 kV [fit]. Ordered: v112kgCw (band 0) and v112kgCx (band 1,900 MW nominal). In progress: v112kgCv15 / Cv30 (old law, later trips).
+- Forced P10 800 Mvar (v112p10s800F0Cc): prevented, no trip after 4a, 49.95 Hz, margin 3.6 kV.
+- settled_check.py on the v112 records: P5 forced and P2s after 1 s (750-2,500 Mvar) are **not settled** (frequency still falling), not "prevented"; P2s after 2 s not settled.
