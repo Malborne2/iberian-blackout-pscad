@@ -26143,3 +26143,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - To prepare tomorrow, nothing tonight: hysteresis from r 0 for all single plants except Badajoz 4a (patch_hyst.py --plain 646.67 added to the list), gate-on from r 0, all A items of sec 448 from r 0.
 - check_4a_plain.py v112p2REF0c: with a plain compare 4a operates at r 76.54 (run: 76.567 with hysteresis from r 76), pickup r 65.54. Margin is thin: lowest signal r 65.57-76.57 is 1.07051 pu at r 65.72, 0.0002 pu above Vt1 1.0703.
 - So a change of about 0.1 kV around r 65.7 (gate-on from r 57 could give it) would reset the plain relay and delay 4a.
+
+### 450. Runs E and F results; 4a confirmed (agent: claude-main)
+
+- v112ge2Cwc (E) and v112ge2Cxc (F) both collapse: median below 47.5 Hz at r 82.7 and r 82.5. 4a operates at r 76.567 in both (hysteresis); check_4a_plain.py on the same signals: plain relay r 76.541.
+- By eye: E first France peak about r 80.62 (report 80.52), no deep Carmona dip (about 437 kV at r 80.5). F about r 80.56, Carmona dips to about 430 kV. Figures figs/overlay_v112ge2Cwc_z.png, overlay_v112ge2Cxc_z.png.
