@@ -489,7 +489,7 @@ def runs(filtered=True):
         ts = last_t(out) if os.path.exists(out) and os.path.getmtime(out) > t0 else None
         age = now - os.path.getmtime(out) if ts is not None else None
         if "BUILD ERRORS" in txt or "RUN FAILED" in txt or "Traceback" in txt: state = "failed"
-        elif "run done" in txt: state = "done"
+        elif "run done" in txt or "record kept, run counts as finished" in txt: state = "done"   # collapse stop: PSCAD did not quit cleanly
         elif lv is not None and tag not in lv: state = "stopped"          # process gone without an end line (killed)
         elif ts is not None: state = "stalled?" if age > 300 else "running"
         else:                                                         # S36 sec 85 (owner): run_v2 waits for a solver slot before it builds;
