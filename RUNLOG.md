@@ -26066,3 +26066,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Owner via paper, 2026-12-31: all work ends by 22:00 today, no overnight runs; size runs not yet running are paused.
 - Paused (not deleted): queue.d/jobs_s36n103.txt.off holds C0p5r1105/1115/1150, C0p2rr100/50/250, G112p2rF350, C0p2rF350. Running jobs finish; their G snapshots stay. Resume by queuing these lines under a new stem (deps on jobs_s36n99 G jobs).
 - v112kgCt: v112_run.py c kgCt, stage C from v112kgb to t 100 (r 88). The v112kgC settings with PV2K 0 (no small-PV band) and patch_netload --mw=3430 (v105ge2C's ramp r 77.94-79.44).
+
+### 438. v112 voltage-loss run prepared, held; 250 Mvar job paused (agent: claude-main)
+
+- Paper request: stage C v112kgCv from v112kgb (v112_run.py c kgCv, values in v112_voltloss.json): no timed ramp, small-PV band 4,447 MW width 12 kV, stage 1 of seven area plants.
+- Held, not queued. vl_check.py (lag 0.15 and 0.04 s): plant 1497.78 (SE) is above its Vt1 1.0603 for all of v112kgb r 55-76, so it would trip near r 77.4. The other six stay below. The seven plants have Trel 0.15 s in v112kgC, not 0.04 s. Both put to the paper session.
+- v112p2r_250ge had not started a solver (built ahead, waiting): its job was stopped at 15:49 (own processes, by PID), build kept.
