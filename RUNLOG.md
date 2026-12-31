@@ -26075,3 +26075,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Refitted stage-1 settings (paper) entered. vl_check.py still REACHED for 1497.78 (above 1.0621 for 19.1 s) and 3988.89 (above 1.0656 for 10.0 s) on VDF of v112kgb. Paper reads 1.0598 max for 3988.89, VDF gives 1.0762. Held.
 - Third settings list (paper; plants matched by bus voltage, since PSCAD renumbers RES_Plant(n) per build). vl_check.py now tests every limit against all 21 signals: only RES_Plant(13) (max 1.1028) exceeds the VAL, SE, GRA and WAN limits. The paper matches it to SCE, whose limit is 1.1271. So no area plant reaches its limit before r 76. Queued.
 - Open: v112_run.py lagged() also pairs signals by v2.map order (used for the Granada / 4a G shifts in v112_gvalues.json). To check.
+
+### 439. Voltage-loss run first, then clock loss, then short jobs (owner via paper) (agent: claude-main)
+
+- The clock job was only waiting for a solver: stopped by PID and queued again as jobs_s36n106 behind the voltage job jobs_s36n105 (v112kgCv, built 15:57).
+- case_diff (logs_s36/diff_*.txt). v112kgC to v112kgCv: PV2A, PV2O, and Vt1/Tt1 of the seven plants (28). v112kgC to v112kgCt: PV2K, ramp gains and times (33). Against v105ge2C both also differ in relay levels (shift to the v112 G record) and SyncUnit Kiq (half in v112); these belong to the v112 base, not to this run.
+- patch_gateon applied in both (no gate multiplier left to patch). The seven plants: shares 0.20/0.55/0.25, Trel 0.15.
+- fill_short.sh queues G p2rF@350, G p2r@250, C0 p2r@50, C0 p2r@100 only while fewer than 6 solvers run, nothing that cannot end by 21:30.

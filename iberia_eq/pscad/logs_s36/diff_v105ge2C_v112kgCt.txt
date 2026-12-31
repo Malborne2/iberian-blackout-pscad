@@ -1,0 +1,83 @@
+COUNT master:compare 144 174
+COUNT master:const 56 87
+COUNT master:datalabel 2754 3637
+COUNT master:gain 196 211
+COUNT master:hardlimit 53 79
+COUNT master:integral 59 87
+COUNT master:maxmin 0 13
+COUNT master:mult 117 186
+COUNT master:pgb 108 121
+COUNT master:sumjct 268 352
+COUNT master:tdelay 0 52
+master:upramp 25 P0  Y2 0.000000 -> 0.000085
+master:upramp 26 P0  Y2 0.000066 -> 0.000314
+master:upramp 27 P0  Y2 0.000936 -> 0.001363
+master:upramp 28 P0  Y2 0.001039 -> 0.001494
+master:upramp 29 P0  Y2 0.001162 -> 0.001670
+master:upramp 30 P0  Y2 0.002796 -> 0.004073
+master:upramp 31 P0  Y2 0.004755 -> 0.006833
+master:upramp 32 P0  Y2 0.003039 -> 0.004340
+master:upramp 33 P0  Y2 0.003149 -> 0.004349
+master:upramp 34 P0  Y2 0.005186 -> 0.006969
+master:upramp 35 P0  Y2 0.002202 -> 0.002700
+master:upramp 36 P0  Y2 0.001135 -> 0.001201
+master:upramp 37 P0  Y2 0.003253 -> 0.004196
+master:upramp 38 P0  Y2 0.000542 -> 0.000747
+v2:RES_Plant 0 P0  Tforce 1000000012.000 -> 69.220
+v2:RES_Plant 0 P0  Tt1 0.5 -> 0.02
+v2:RES_Plant 0 P0  Vt1 1.0254 -> 1.5000
+v2:RES_Plant 2 P0  Vt1 1.5350 -> 1.5351
+v2:RES_Plant 2 P0  Vt2 1.1250 -> 1.1251
+v2:RES_Plant 3 P0  Tforce 1000000012.000 -> 88.443
+v2:RES_Plant 3 P0  Tt1 11 -> 6.77
+v2:RES_Plant 3 P0  Vt1 1.0660 -> 1.5
+v2:RES_Plant 4 P0  Vt1 1.0991 -> 1.0993
+v2:RES_Plant 5 P0  Vt1 1.1062 -> 1.1066
+v2:RES_Plant 6 P0  Vt1 1.1067 -> 1.1071
+v2:RES_Plant 7 P0  Vt1 1.5339 -> 1.5342
+v2:RES_Plant 7 P0  Vt2 1.1239 -> 1.1242
+v2:RES_Plant 7 P0  Vt3 1.1449 -> 1.1452
+v2:RES_Plant 9 P0  Vt1 1.0834 -> 1.0843
+v2:RES_Plant 10 P0  Vt1 1.5316 -> 1.5324
+v2:RES_Plant 10 P0  Vt2 1.1216 -> 1.1223
+v2:RES_Plant 10 P0  Vt3 1.1208 -> 1.1216
+v2:RES_Plant 12 P0  Vt1 1.5193 -> 1.5172
+v2:RES_Plant 12 P0  Vt2 1.1093 -> 1.1072
+v2:RES_Plant 12 P0  Vt3 1.1265 -> 1.1245
+v2:RES_Plant 13 P0  Vt1 1.5465 -> 1.5474
+v2:RES_Plant 13 P0  Vt2 1.1365 -> 1.1374
+v2:RES_Plant 13 P0  Vt3 1.1480 -> 1.1489
+v2:RES_Plant 14 P0  Vt1 1.0441 -> 1.0431
+v2:RES_Plant 15 P0  Vt1 1.5255 -> 1.5245
+v2:RES_Plant 15 P0  Vt2 1.1155 -> 1.1145
+v2:RES_Plant 15 P0  Vt3 1.1147 -> 1.1137
+v2:RES_Plant 16 P0  Vt1 1.0936 -> 1.0938
+v2:RES_Plant 17 P0  Vt1 1.5355 -> 1.5358
+v2:RES_Plant 17 P0  Vt2 1.1255 -> 1.1258
+v2:RES_Plant 17 P0  Vt3 1.1247 -> 1.1250
+v2:RES_Plant 18 P0  Vt1 1.5247 -> 1.5252
+v2:RES_Plant 18 P0  Vt2 1.1147 -> 1.1153
+v2:RES_Plant 18 P0  Vt3 1.1139 -> 1.1144
+v2:RES_Plant 19 P0  Vt1 1.5054 -> 1.5059
+v2:RES_Plant 19 P0  Vt2 1.0954 -> 1.0959
+v2:RES_Plant 19 P0  Vt3 1.1059 -> 1.1064
+v2:RES_Plant 20 P0  Vt1 1.5340 -> 1.5337
+v2:RES_Plant 20 P0  Vt2 1.1240 -> 1.1237
+v2:RES_Plant 20 P0  Vt3 1.1232 -> 1.1229
+v2:SyncUnit 0 P0 660.0 Kiq 0.003887 -> 0.0019435
+v2:SyncUnit 1 P0 1045.0 Kiq 0.001945 -> 0.0009725
+v2:SyncUnit 2 P0 1692.0 Kiq 0.001945 -> 0.0009725
+v2:SyncUnit 3 P0 570.0 Kiq 0.001945 -> 0.0009725
+v2:SyncUnit 4 P0 290.0 Kiq 0.001945 -> 0.0009725
+v2:SyncUnit 5 P0 320.0 Kiq 0.014623 -> 0.0073115
+v2:SyncUnit 6 P0 330.0 Kiq 0.014623 -> 0.0073115
+v2:SyncUnit 7 P0 600.0 Kiq 0.005 -> 0.0025
+v2:SyncUnit 9 P0 1520.0 Kiq 0.005 -> 0.0025
+v2:SyncUnit 10 P0 760.0 Kiq 0.005 -> 0.0025
+v2:SyncUnit 11 P0 760.0 Kiq 0.005 -> 0.0025
+v2:SyncUnit 12 P0 1035.0 Kiq 0.005 -> 0.0025
+v2:SyncUnit 13 P0 621.0 Kiq 0.005 -> 0.0025
+v2:SyncUnit 14 P0 414.0 Kiq 0.005 -> 0.0025
+v2:SyncUnit 15 P0 535.0 Kiq 0.005 -> 0.0025
+v2:SyncUnit 16 P0 535.0 Kiq 0.005 -> 0.0025
+differences 71
