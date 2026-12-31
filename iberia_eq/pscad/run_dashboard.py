@@ -122,8 +122,8 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v85", "FR", "France swing: longest French path, stronger north-east lines"),
     (r"snpT1c", "TOOL", "Snapshot tool: patched file"),
     (r"snpT0c", "TOOL", "Snapshot tool: unpatched control"),
-    (r"v112kgCv", "VLT", "v112 with the voltage-triggered loss (to r 88)"),
-    (r"v112kgCt", "CLK", "v112 with the clock-timed loss of v105 (to r 88)"),
+    (r"v112kgCv", "VL", "v112, loss triggered by voltage (r 76-88)"),
+    (r"v112kgCt", "CL", "v112, loss by the clock (r 76-88)"),
     (r"v95kgZ3K17", "FR", "v93 best-run test: Z3, core knee 1.17"),
     (r"v95kgZ3p", "FR", "v93 with pre-calibrated relays"),
     (r"v95kgZ3$", "FR", "v93 best-run test: Z3 settings"),
@@ -505,6 +505,13 @@ def runs(filtered=True):
         if state == "waiting": why = re.sub(r"^\d\d:\d\d:\d\d\s*", "", lastl_[0].strip())[:120]
         if state == "waiting" and "built ahead: waiting" in txt: why = "built, waiting for a slot"   # "8 solver slots busy ...: waiting for a free slot (30 min)"
         if tag.startswith("qlagdef"): state, why = "done", "Load test, not a measure run: old snapshot not usable"   # paper 2026-12-27: an expected stop
+        try: ov = json.load(open(os.path.join(RUNS, "_dashboard_state.json"))).get(tag)   # hand-set queue place / paused
+        except Exception: ov = None
+        if ov and state in ("stopped", "waiting", "building"):
+            state, why = ov["state"], ov["why"]
+            try:
+                if ov.get("after") and "solver slot taken" in open(os.path.join(RUNS, ov["after"], "run.log"), errors="ignore").read(): why = ov["then"]
+            except OSError: pass
         wall = (os.path.getmtime(log) if state in ("done", "failed", "stopped") else now) - t0
         # S34 sec 128: speed from the run's own progress. Snapshot restarts start at t_from (not 0), and the build and any
         # slow early phase (CPU collisions, sec 118) must not count: rate over the last 10 min of samples, else since start
@@ -541,7 +548,7 @@ def runs(filtered=True):
             res.append(dict(tag="generating " + os.path.basename(os.path.dirname(bl)), state="generating", t=None, dur=None,
                             snap=None, age=now - os.path.getmtime(bl), wall=None, spd=None, eta=None,
                             why=last, start="–"))
-    order = {"running": 0, "stalled?": 0, "building": 1, "waiting": 1, "generating": 1, "failed": 2, "stopped": 3, "done": 3}
+    order = {"running": 0, "stalled?": 0, "building": 1, "waiting": 1, "generating": 1, "failed": 2, "paused": 3, "stopped": 3, "done": 3}
     return sorted(res, key=lambda r: (order.get(r["state"], 9), -(r["wall"] or 0)))
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSCAD runs</title>
@@ -583,7 +590,7 @@ details{margin-top:8px;border-top:1px solid var(--bar);padding-top:6px}summary{c
 .fr code{font:600 12px Consolas,monospace;color:var(--mut)}.fr small{display:block;color:var(--mut);font-size:12px;line-height:1.3}.fc{font-size:12px;white-space:nowrap}.fc i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
 </style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div id="rq" class="meta" hidden></div><div class="card" id="qalert" hidden style="border-color:var(--bad);color:var(--bad)"></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="fine" hidden></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
-const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',waiting:'var(--warn)',generating:'var(--mut)'};
+const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',paused:'var(--mut)',building:'var(--mut)',waiting:'var(--warn)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
 const MS=[['works','Prevents the collapse','var(--ok)'],['unclear','Tested, not settled yet','var(--warn)'],['fails','Does not prevent it','var(--bad)'],['running','First test running','var(--run)'],['todo','Not started','var(--bar)']];
 const esc=(t)=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
