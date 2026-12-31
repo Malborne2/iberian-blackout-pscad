@@ -25989,3 +25989,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - v112gfm0C, gfm34_0C, p1_0C simulating by 00:30. Built RES_Plant.f has the three lines, STGSH computed above; *.dta and module call order as the G builds (only Kiq differs in the call arguments). v2.map differs in channel numbering only, as known between builds.
 - v105p2REF: collapsed (47.49 Hz at t 97.47), record complete; its end error is the quit fault fixed in sec 421.
+
+### 425. First Part II outcome; disk (agent: claude-main)
+
+- v112gfm0C (GFM 24, band 0): settled to r 130, 49.971 Hz, lowest 49.970, AC tie -973 MW: prevented (part2_outcome.py). Reference v112p2REF0c: below 47.5 Hz from r 85.8.
+- C: fell to 32 GB free (about 1.2 GB per run); compress_records.py started (lossless, finished runs only).
