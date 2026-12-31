@@ -1,0 +1,20 @@
+timed unnamed Table 3-1 losses with a non-zero gain (MW = -gain x 12943):
+   UN20 r  80.020     469 MW
+   UN21 r  80.040      75 MW
+   UN22 r  80.100      73 MW
+   UN24 r  80.175     114 MW
+   UN25 r  80.200     458 MW
+   UN26 r  80.235     209 MW
+   UN27 r  80.300      53 MW
+   UN28 r  80.420     197 MW
+   UN29 r  80.476     319 MW
+   UN30 r  80.650     252 MW
+   UN31 r  80.740      89 MW
+   UN32 r  81.080     171 MW
+   UN33 r  81.254     129 MW
+   UN34 r  81.440      26 MW
+   UN35 r  81.503     140 MW
+  total 2773 MW
+other time compares (output, r): UFEN -2.000, PVEN 0.000, PVNOT 0.000, HVB 83.960, EN0 988.000, EN1 988.000, EN2 988.000, EN3 988.000, EN4 988.000, EN5 988.000, EN6 988.000, ES0 988.000, ES1 988.000, ES2 988.000, ES3 988.000, BRKFRt 988.000, PTDGs 99999.000
+relay forced times below 1e5 s: none
+unit scheduled trips below 1e5 s: ['92.1']

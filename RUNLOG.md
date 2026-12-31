@@ -26122,3 +26122,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112_run.py c ge2Cw / ge2Cx: stage C from v112ge2b to t 100. Settings of v112ge2C (emergent Granada and 4a, patch_netload --mw=0, its own zone levels agz / v3z) plus the six stage-1 groups and the small-PV band (const) of v112kgCw / Cx.
 - vl_check.py 0.15 v112_voltloss_w.json v112ge2b: only RES_Plant(13) (max 1.1041, the SCE signal under its limit 1.1275) is above three lower limits.
 - Note: zone levels (agz, v3z) differ from v112kgCw by up to about 0.9 kV; they are the ones set for the v112ge2b record.
+
+### 447. Run E checks: what still acts on a clock (agent: claude-main)
+
+- Both simulating (r 76.2 at 18:46). case_diff v112ge2Cw v112ge2Cx: the small-PV total only. Gate-on patch in place.
+- timer_audit.py v112ge2Cw (logs_s36/timer_audit_v112ge2Cw.txt): no relay forced time. Still on a clock after r 0: 15 unnamed Table 3-1 losses r 80.02-81.50, 2,773 MW (the same as v112kgCw); trip of the P0 330 MW unit at r 80.1; HVDC-France block at r 83.96; small-PV band enabled at r 0. The audit covers time compares, Tforce and Ttrip, not other time-driven sources.
+- The stage-C restart at r 76 also switches settings against the v112ge2 case (logs_s36/diff_v112ge2_v112ge2Cw.txt: relay thresholds and delays, constants, gains, gate labels, two patch blocks). So settings do not all apply from r 0.
