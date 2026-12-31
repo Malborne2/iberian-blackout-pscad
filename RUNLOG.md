@@ -26028,3 +26028,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Size steps, after those: jobs_s36n98 (P2s1 1000, 2000, 750, 2500; P5c 3, 8, 12; P6a 900, 600) and n99 (p5 1.105, 1.115, 1.150; p2r 100, 50, 250, 350). Sizes of gfm, p1, p4, p4e, p10s800 need their own chains and are not queued yet.
 - New chains in best_chain.json and prediction files (written before the runs).
 - part2_outcome.py: the Badajoz 4a time now comes from T_R2_Badajoz4a.
+
+### 432. p3fF and p5F G stage refused and requeued (agent: claude-main)
+
+- G112p3fFb and G112p5Fb: ref_check refused them because their prediction files said "outcome: no collapse"; the gate accepts collapsed, prevented or unsettled. My error, also in p4F0, gfmF0, p1F0, gfm34F0, p2rF and the rung files. All now say "prevented" (same meaning), corrected before any of those stage C runs started.
+- Requeued as G112p3fFc, C0p3fFc, G112p5Fc, C0p5Fc (jobs_s36n100, ahead of n96).
