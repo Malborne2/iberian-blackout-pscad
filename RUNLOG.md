@@ -26093,3 +26093,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112kgCtc (clock-timed loss) collapses (median below 47.5 Hz at t 94.69, r 82.7). Figure figs/overlay_v112kgCtc_z.png.
 - By eye: French exchange (both swings, separation r 81.5) and frequency to r 81 follow the report closely; the large Carmona dip of v112kgCc is gone (about 436 against 441 kV at r 80.4).
 - Correction to section 434: the offline model predicted a swing 0.8 s early with report-timed losses; this PSCAD run with clock losses is on time.
+
+### 442. v112kgCw / v112kgCx: six voltage groups, true loss size (paper) (agent: claude-main)
+
+- Settings v112_voltloss_w.json (paper): six stage-1 groups, VAL stage 1 off, small-PV band 0 MW (Cw) or 1900 MW (Cx); else as v112kgCv.
+- vl_check.py 0.15 v112_voltloss_w.json on v112kgb: only RES_Plant(13) (max 1.1028, the SCE signal under its own limit 1.1275) is above three lower limits; other signals hold none.
+- Paper's prediction: swing within 0.05 s of v112kgCtc, no deep Carmona dip near r 80.3.
