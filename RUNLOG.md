@@ -26110,3 +26110,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - Both collapse (median below 47.5 Hz at r 82.3). Figures figs/overlay_v112kgCv15c_z.png, overlay_v112kgCv30c_z.png.
 - By eye, first France peak r 80.40 / 80.45 / 80.50 (v112kgCv, Cv15, Cv30; report 80.52): the shift is about half the paper's predicted 0.1 / 0.2 s. Carmona is not higher from r 79; the dip moves later (422 to 424 kV; report about 443 kV).
+
+### 445. v112kgCw / v112kgCx results (agent: claude-main)
+
+- v112kgCw (six voltage-triggered groups, no small-PV loss): by eye as close as the clock run v112kgCt. First France peak about r 80.55 (report 80.52), no deep Carmona dip (about 436 kV at r 80.5, report 441). Collapses at r 82.6.
+- v112kgCx (plus about 300 MW small PV): about 0.05 s earlier, Carmona dips to about 431 kV at r 80.35. Collapses at r 82.5.
+- Figures figs/overlay_v112kgCwc_z.png, overlay_v112kgCxc_z.png.
