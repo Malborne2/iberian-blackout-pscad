@@ -30,8 +30,9 @@ def ready():
         k, *rest = d.split(":"); key = (rest[0], rest[1]) if len(rest) == 2 else (stem, rest[0])
         return key in end and (k == "job" or end[key] == 0)
     return [j for j in waiting() if j in spec and spec[j][1] != "0" and all(done(spec[j][0], d) for d in spec[j][2].split(","))]
-w = ready() if "--ready" in sys.argv else waiting()
-if "--watch" in sys.argv:
-    n = int(sys.argv[sys.argv.index("--watch") + 1])
-    while len(w) >= n: time.sleep(120); w = ready() if "--ready" in sys.argv else waiting()
-print(f"{len(w)} {'ready' if '--ready' in sys.argv else 'waiting'}: {' '.join(w)}")
+if __name__ == "__main__":
+    w = ready() if "--ready" in sys.argv else waiting()
+    if "--watch" in sys.argv:
+        n = int(sys.argv[sys.argv.index("--watch") + 1])
+        while len(w) >= n: time.sleep(120); w = ready() if "--ready" in sys.argv else waiting()
+    print(f"{len(w)} {'ready' if '--ready' in sys.argv else 'waiting'}: {' '.join(w)}")

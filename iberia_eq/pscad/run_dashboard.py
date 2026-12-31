@@ -440,11 +440,28 @@ def label(tag):
         return code, txt
     return ("SLD", "Readable model") if "sld" in tag.lower() else ("", "")
 
+def requeued():
+    """paper 2026-12-31: {refused case: state} for cases with a newer job (file written after the refusal) still waiting or running."""
+    import queue_waiting as q, refused
+    R = refused.load(); wait = set(q.waiting()); out = {}
+    for f in glob.glob(q.B + "/queue.d/*.txt"):
+        for l in open(f, encoding="utf-8", errors="replace"):
+            m = re.match(r"(\w+) *\|.*v112_run\.py (g|c0) (\w+?)(?:@(\w+))? ", l)
+            if not m: continue
+            i, cmd, code, size = m.groups(); rung = "_" + size if size else ""; tag = "_0" if code[-1].isdigit() else "0"
+            names = [f"v112{code}{rung}ge"] if cmd == "g" else [f"v112{code}{rung}{tag}C", f"v112p2{code}{tag}{rung}"]
+            log = f"{q.B}/{os.path.splitext(os.path.basename(f))[0]}.log"
+            ev = re.findall(rf" (start|end|skip) +{i}\b", open(log, encoding="utf-8", errors="replace").read()) if os.path.exists(log) else []
+            for n in names:
+                if n in R and os.path.getmtime(f) > R[n]["t"] and (i in wait or ev[-1:] == ["start"]):
+                    out[n] = "requeued, running" if ev[-1:] == ["start"] else "requeued, waiting for a slot"
+    return out
+
 def queue_alerts():                                     # S36 sec 155: unreadable queue job files, shown on top of the page
     try:
         import queue_check
         import refused                                            # paper 2026-12-30: cases refused by a check, until a later build log passes
-        no = [f"{n}: REFUSED at {time.strftime('%H:%M', time.localtime(x['t']))}, not retried ({x['why']})" for n, x in sorted(refused.load().items()) if time.time() - x["t"] < 86400]
+        no = [f"{n}: REFUSED at {time.strftime('%H:%M', time.localtime(x['t']))}, not retried ({x['why']})" for n, x in sorted(refused.load().items()) if time.time() - x["t"] < 86400 and n not in requeued()]
         return [f"{n}: {m}" for n, m in queue_check.problems()] + no
     except Exception as e: return [f"queue check failed: {e}"]
 
@@ -562,7 +579,7 @@ details{margin-top:8px;border-top:1px solid var(--bar);padding-top:6px}summary{c
 .big{font-size:18px}.tot{display:flex;height:14px;background:var(--bar);border-radius:7px;overflow:hidden;margin:8px 0 6px}.tot i{display:block}
 #fine h4{font-size:12px;margin:10px 0 2px}.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 20px}.fr{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid var(--bar);font-size:13px}
 .fr code{font:600 12px Consolas,monospace;color:var(--mut)}.fr small{display:block;color:var(--mut);font-size:12px;line-height:1.3}.fc{font-size:12px;white-space:nowrap}.fc i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
-</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div class="card" id="qalert" hidden style="border-color:var(--bad);color:var(--bad)"></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="fine" hidden></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
+</style></head><body><div class="hdr"><h1>PSCAD runs</h1><button onclick="post('/clear')" title="hide every done / failed / stopped run">Clear finished</button></div><div id="rq" class="meta" hidden></div><div class="card" id="qalert" hidden style="border-color:var(--bad);color:var(--bad)"></div><div class="card" id="meas"><div class="meta">loading…</div></div><div class="card" id="fine" hidden></div><div class="card" id="opt" hidden></div><div class="card" id="cores" hidden></div><div class="card" id="sys"><div class="meta">loading…</div></div><div class="sub" id="sub">loading…</div><div id="list"></div>
 <script>
 const C={running:'var(--run)',done:'var(--ok)',failed:'var(--bad)','stalled?':'var(--warn)',stopped:'var(--mut)',building:'var(--mut)',waiting:'var(--warn)',generating:'var(--mut)'};
 const f=(s)=>s==null?'–':s<90?s.toFixed(0)+' s':s<5400?(s/60).toFixed(0)+' min':(s/3600).toFixed(1)+' h';
@@ -593,7 +610,7 @@ const FIN=['done','failed','stopped'];
 async function post(u){try{await fetch(u,{method:'POST'})}catch(e){}tick()}
 const lvl=(v)=>v>=90?'var(--bad)':v>=75?'var(--warn)':'var(--ok)';
 const sb=(lab,v,txt)=>`<div class="sbar"><span>${lab}</span><div class="bar"><div class="fill" style="width:${v}%;background:${lvl(v)}"></div></div><span>${txt}</span></div>`;
-async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;const AL=J.alerts||[];const qa=document.getElementById('qalert');qa.hidden=!AL.length;qa.innerHTML='<b>Queue alert: these jobs will not start</b><br>'+AL.map(x=>x.replace(/</g,'&lt;')).join('<br>');const O=J.opt||[];document.getElementById('opt').hidden=!O.length;document.getElementById('opt').innerHTML='<b>Offline dip optimizers</b>'+(O.length?O.map(o=>`<div class="meta"><span>${o.tag}</span><span>stage ${o.stage}${o.finished?' · finished':''}</span><span>${o.done} runs (${o.failed} failed)</span><span>base J ${o.baseJ==null?'–':o.baseJ.toFixed(2)}</span><span>best J ${o.bestJ==null?'–':o.bestJ.toFixed(2)} · MAD ${o.bestmad} kV · ${o.best}</span><span>updated ${f(o.age)} ago</span></div>`).join(''):'<div class="meta">none</div>');
+async function tick(){try{const J=await (await fetch('/api')).json();const r=J.runs;const S=J.sys;const AL=J.alerts||[];const rq=document.getElementById('rq'),RQ=J.requeued||[];rq.hidden=!RQ.length;rq.textContent=RQ.join(' · ');const qa=document.getElementById('qalert');qa.hidden=!AL.length;qa.innerHTML='<b>Queue alert: these jobs will not start</b><br>'+AL.map(x=>x.replace(/</g,'&lt;')).join('<br>');const O=J.opt||[];document.getElementById('opt').hidden=!O.length;document.getElementById('opt').innerHTML='<b>Offline dip optimizers</b>'+(O.length?O.map(o=>`<div class="meta"><span>${o.tag}</span><span>stage ${o.stage}${o.finished?' · finished':''}</span><span>${o.done} runs (${o.failed} failed)</span><span>base J ${o.baseJ==null?'–':o.baseJ.toFixed(2)}</span><span>best J ${o.bestJ==null?'–':o.bestJ.toFixed(2)} · MAD ${o.bestmad} kV · ${o.best}</span><span>updated ${f(o.age)} ago</span></div>`).join(''):'<div class="meta">none</div>');
  meas(J.measures);fine(J.measures);const K=J.cores;document.getElementById('cores').hidden=!K;if(K){const C=K.cores,freeP=C.some(c=>c.fast&&!c.jobs.length),shortP=C.some(c=>c.fast&&c.jobs.some(j=>j.short));
   const box=c=>{const n=c.jobs.length,lr=n==1&&!c.jobs[0].short;const cls=n>1?'bad':(!c.fast&&lr&&(freeP||shortP))?'warn':(c.fast?'P':'E');
    const tip=n>1?'SHARED: '+n+' solvers on one core':cls=='warn'?'long run on efficiency core while a performance core is free or holds a short run':'';
@@ -749,7 +766,7 @@ def progress():                                      # the full run scan costs a
 
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), measures=progress(), cores=cores() if a.cores else None, alerts=queue_alerts())).encode() if self.path.startswith("/api") else PAGE.encode()
+        body = json.dumps(dict(runs=runs(), free_gb=round(shutil.disk_usage(WORK).free / 1e9, 1), sys=sysstat(), opt=opts(), measures=progress(), cores=cores() if a.cores else None, alerts=queue_alerts(), requeued=[f"{n}: {m}" for n, m in sorted(requeued().items())])).encode() if self.path.startswith("/api") else PAGE.encode()
         self.send_response(200); self.send_header("Content-Type", "application/json" if self.path.startswith("/api") else "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
     def do_POST(self):                                # Clear finished / hide one run (owner request): only edits HIDDEN

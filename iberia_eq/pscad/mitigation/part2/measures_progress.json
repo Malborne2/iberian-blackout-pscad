@@ -1,170 +1,170 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. Part II on base v112 (paper PART2_PLAN_V2.md). Campaign 1 (v68) is kept in measures_progress_campaign1.json. status: works | unclear | fails | running | todo.",
- "updated": "30 Dec 2026, new base v112",
- "now": "Part II restarts on the new base case v112. First stages are running; the reference without a measure must collapse before the measures' cascade stages start.",
- "next": "Stage to 55 s for the eight long cases, then 55-76 s and the cascade overnight.",
+ "updated": "31 Dec 2026, 08:00, first runs on v112 with small-PV band 0 MW (reference collapses at r 85.8)",
+ "now": "P4e and P10 first runs, and the runs with Granada and 4a forced to trip.",
+ "next": "2 s reactor delay, then other sizes.",
  "measures": [
   {
    "code": "P2s1",
    "name": "Reactors in the south after 1 s, 1,500 Mvar",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "works",
+   "done": 1,
+   "need": 5,
    "running": 0,
-   "note": "expected: prevented"
+   "note": "prevents: settles at 49.74 Hz, but 8 plants trip. Other sizes still to come."
   },
   {
    "code": "P2s3",
    "name": "Reactors in the south after 3 s",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "fails",
+   "done": 1,
+   "need": 2,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "collapses: below 47.5 Hz from r 90.1. 2 s delay still to come."
   },
   {
    "code": "P5c",
    "name": "Longer trip delay, 5 s",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "fails",
+   "done": 1,
+   "need": 4,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "collapses: below 47.5 Hz from r 96.9. Other delays still to come."
   },
   {
    "code": "P6a",
    "name": "HVDC absorbs reactive power, 1,200 Mvar",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "fails",
+   "done": 1,
+   "need": 3,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "collapses: below 47.5 Hz from r 85.9. Other sizes still to come."
   },
   {
    "code": "P6b",
    "name": "HVDC reverses, 1,000 MW",
-   "status": "todo",
-   "done": 0,
+   "status": "fails",
+   "done": 1,
    "need": 1,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "collapses: below 47.5 Hz from r 85.8"
   },
   {
    "code": "C1",
    "name": "No load shedding",
-   "status": "todo",
-   "done": 0,
+   "status": "fails",
+   "done": 1,
    "need": 1,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "collapses: below 47.5 Hz from r 84.5"
   },
   {
    "code": "C2",
    "name": "Load shedding exactly as planned",
-   "status": "todo",
-   "done": 0,
+   "status": "fails",
+   "done": 1,
    "need": 1,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "collapses: below 47.5 Hz from r 86.9"
   },
   {
    "code": "P7",
    "name": "Inertia of the Iberian units +20 %",
-   "status": "todo",
-   "done": 0,
+   "status": "fails",
+   "done": 1,
    "need": 1,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "collapses: below 47.5 Hz from r 85.9"
   },
   {
    "code": "P2r",
    "name": "One reactor at Granada from r 55.5, 150 Mvar",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "works",
+   "done": 1,
+   "need": 6,
    "running": 0,
-   "note": "expected: prevented"
+   "note": "prevents: settles at 49.97 Hz, no plant trips, France tie -1233 MW. Run with Granada and 4a forced to trip still to come. Other sizes too."
   },
   {
    "code": "P5",
    "name": "Higher trip thresholds, all plants, 1.125 p.u.",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "works",
+   "done": 1,
+   "need": 5,
    "running": 0,
-   "note": "expected: prevented"
+   "note": "prevents: settles at 49.96 Hz, no plant trips, France tie -1397 MW. Run with Granada and 4a forced to trip still to come. Other thresholds too."
   },
   {
    "code": "P8",
    "name": "Small PV rides through",
-   "status": "todo",
+   "status": "fails",
    "done": 0,
-   "need": 1,
+   "need": 0,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "not run: with the small-PV band at 0 MW it is the same as the reference, which collapses"
   },
   {
    "code": "P1",
    "name": "Plants control voltage, 2 % / 1 s, 24 % of plants",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "works",
+   "done": 1,
+   "need": 2,
    "running": 0,
-   "note": "expected: prevented"
+   "note": "prevents: settles at 49.97 Hz, no plant trips, France tie -752 MW. Run with Granada and 4a forced to trip still to come."
   },
   {
    "code": "GFM",
    "name": "Grid-forming, 24 % of plants",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "works",
+   "done": 1,
+   "need": 2,
    "running": 0,
-   "note": "expected: prevented"
+   "note": "prevents: settles at 49.97 Hz, no plant trips, France tie -973 MW. Run with Granada and 4a forced to trip still to come."
   },
   {
    "code": "GFM34",
    "name": "Grid-forming only outside the south, 34 %",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "works",
+   "done": 1,
+   "need": 2,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "prevents: settles at 49.97 Hz, no plant trips, France tie -1055 MW. Run with Granada and 4a forced to trip still to come."
   },
   {
    "code": "P4",
    "name": "Condensers at the official sites, 2,000 MVA",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "works",
+   "done": 1,
+   "need": 2,
    "running": 0,
-   "note": "expected: prevented"
+   "note": "prevents: settles at 49.97 Hz, no plant trips, France tie -857 MW. Run with Granada and 4a forced to trip still to come."
   },
   {
    "code": "P4e",
    "name": "Planned e-STATCOMs, 600 Mvar",
-   "status": "todo",
+   "status": "running",
    "done": 0,
    "need": 1,
-   "running": 0,
+   "running": 1,
    "note": "expected: prevented"
   },
   {
    "code": "P10",
    "name": "Lower starting voltage, 1,200 Mvar",
-   "status": "todo",
+   "status": "running",
    "done": 0,
    "need": 1,
-   "running": 0,
+   "running": 1,
    "note": "expected: prevented"
   },
   {
    "code": "P3F",
    "name": "Synchronous units hold voltage more tightly",
-   "status": "todo",
-   "done": 0,
-   "need": 1,
+   "status": "works",
+   "done": 1,
+   "need": 2,
    "running": 0,
-   "note": "expected: collapse"
+   "note": "prevents, no plant trips. Run with Granada and 4a forced to trip still to come."
   }
  ]
 }
