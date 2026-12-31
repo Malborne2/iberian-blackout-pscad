@@ -176,16 +176,19 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
         for old, new in (("PV2K:0.20886981", "PV2K:0"), ("--mw=0,", "--mw=3430,")): assert t.count(old) == 1; t = t.replace(old, new)
         spec = os.path.join(HERE, "stagec_night_v112kgCt.txt"); open(spec, "w", encoding="utf-8").write(t.replace("v112kgC", "v112kgCt"))
         return run_spec("v112kg", "v112kgCt", spec, 100, cpu)
-    if code == "kgCv":                                   # paper 2026-12-31 "v112 voltage loss" (Part I screening): v112kgCt without the ramp,
+    if code in ("kgCv", "kgCv15", "kgCv30"):             # paper 2026-12-31 "v112 voltage loss" (Part I screening): v112kgCt without the ramp,
         os.environ["PSCAD_COLLAPSE_STOP"] = "1"          # a 12 kV wide small-PV band and stage 1 of seven area plants on
         s1 = json.load(open(os.path.join(HERE, "v112_voltloss.json")))
         t = open(os.path.join(HERE, "stagec_night_v112kgC.txt"), encoding="utf-8").read()
         K = dict(x.split("=", 1) for x in t.split("|", 1)[1].split())
         K["const"] = ";".join([f"PV2K:{s1['mw'] / (200.0 / 0.00939374):.8g}", f"PV2A:{400.0 / s1['width']:.8g}"] + [f"PV2O_{b}:{s1['v0'][b] / s1['width']:.8g}" for b in BUS])
+        later = dict(kgCv15=(.25, .45, .65, .75, .85, 1.20, 1.45), kgCv30=(.40, .60, .80, .90, 1.00, 1.20, 1.60))   # paper: Tt1 only, later trips
+        if code != "kgCv":
+            for sb, tt_ in zip(("3988.89", "2015.56", "1902.22", "1541.67", "1536.67", "1497.78", "1421.11"), later[code]): s1["stage1"][sb][1] = tt_
         for sb, (vt, tt) in s1["stage1"].items():
             assert sb + ":" not in K["rvt"] + K["rtt"]; K["rvt"] += f",{sb}:{vt:.4f}"; K["rtt"] += f",{sb}:{tt:g}"
             if s1["trel"]: K["trel"] += f",{sb}:{s1['trel']:g}"
-        return run_spec("v112kg", "v112kgCv", write(os.path.join(HERE, "stagec_night_v112kgCv.txt"), "v112kgCv", K), 100, cpu)
+        return run_spec("v112kg", "v112" + code, write(os.path.join(HERE, f"stagec_night_v112{code}.txt"), "v112" + code, K), 100, cpu)
     if code in OLD_G: relay_check(code)
     code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
     assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p2rF", "p5"), ("no rungs for", code)

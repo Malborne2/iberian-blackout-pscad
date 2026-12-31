@@ -26082,3 +26082,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - case_diff (logs_s36/diff_*.txt). v112kgC to v112kgCv: PV2A, PV2O, and Vt1/Tt1 of the seven plants (28). v112kgC to v112kgCt: PV2K, ramp gains and times (33). Against v105ge2C both also differ in relay levels (shift to the v112 G record) and SyncUnit Kiq (half in v112); these belong to the v112 base, not to this run.
 - patch_gateon applied in both (no gate multiplier left to patch). The seven plants: shares 0.20/0.55/0.25, Trel 0.15.
 - fill_short.sh queues G p2rF@350, G p2r@250, C0 p2r@50, C0 p2r@100 only while fewer than 6 solvers run, nothing that cannot end by 21:30.
+
+### 440. v112kgCv result; two later-trip runs (paper) (agent: claude-main)
+
+- v112kgCvc: collapses (median below 47.5 Hz at r 82.3). Figure figs/overlay_v112kgCvc_z.png.
+- v112kgCv15 and v112kgCv30 (v112_run.py c <code>): v112kgCv with only the seven stage-1 Tt1 changed (paper's values). Hypothesis (paper): a later loss delays the swing by about 0.1 / 0.2 s and raises Carmona from r 79.
