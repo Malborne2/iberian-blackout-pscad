@@ -26039,3 +26039,13 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - G112p2rFb and C0P2s2b refused: their chains had no pre-event state check (measure_gate.py --state). My omission; the same was missing for gfmF0, p1F0, gfm34F0 and p4F0, whose stage C had not started.
 - Made logs_s34/state_<chain>.txt for all of them with the stage A record of the unforced or round 1 chain; all STATE PASS. ref_check now passes for v112p3fFge, v112p5Fge, v112p2rFge.
 - Requeued: G112p2rFc, C0p2rFc, C0P2s2c (jobs_s36n101).
+
+### 434. Offline study of the v112 delay and Carmona dip (owner request) (agent: claude-main)
+
+- swing_free.py (from the paper branch) on record v112kgCc; added a CAR column (the net has no CAR bus, so WAN shifted to the report at r 76.4 stands in) and key pbt (delay of the voltage-band loss). Scoring: iberia_eq/pscad/dip_score.py; grids twin_s36/dip112_grid*.txt; figure figs/v112_dip_offline.png.
+- Command: swing_free.py v112kgCc --to 83 --par 2 --out twin_s36/dip112 --var "<name>:ap=2,ff=0,ma=49.5,nuc=1,knee=1.21,<keys>"; PV2_V0 from v112_band_kgCm70.json.
+- Model with its own relays and 4,447 MW: first zero crossing r 81.65 (PSCAD 81.37, report 80.30).
+- Report's measured loss times (sched=1): Carmona rms 6 kV, no dip (lowest 435 kV), but zero crossing r 79.48, 0.8 s early; shifting the losses 0.4-1.2 s moves it only to 79.58-79.85.
+- Voltage band, any size 4,447-7,000 MW, threshold shift 0 to -4 kV, width 0.5-8 kV, delay 0-2 s: none gives both the timing and no dip.
+- Malaga and Cuenca 5 s earlier: 0.3 s earlier crossing, dip unchanged. They are not the cause.
+- Not checked in PSCAD. The test that would settle it: stage C from v112kgb with band 0 and v105's timed ramp of 3,430 MW.
