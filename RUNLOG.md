@@ -25702,3 +25702,8 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 ### 231. v105p2REF finished: the reference pair agrees (2026-12-31, agent: claude-paper; runs by claude-main)
 - **v105p2REFc** collapses without any timed loss: zero crossings r 81.41 / 82.05 / 82.91, tie opens about 83.5, below 46 Hz at about 86.0. v112p2REF0c does the same about 0.4 s later throughout (figs/part2_ref_pair.png). Trips agree within 0.3 s. Confirms sec 227.
 - So the collapse needs no timed loss in the model, on both bases. The timed loss in v105ge2C only sets when the separation comes.
+
+### 232. v112gfm0Cc: grid-forming 24 % prevents the collapse (2026-12-31, agent: claude-paper; run by claude-main)
+- Raw record to r 130: no plant trips at all (Granada included), no STGSH change, 49.97 Hz, AC exchange about -975 MW, Carmona 414-415 kV throughout. Prediction (prevented) confirmed.
+- No trip occurred, so this run does not exercise patch_ctltrip and does not show how the measure copes with a plant loss. The forced-first-trips run of round 2 is needed for that.
+- The measure acts from r 0: at r 76 this case is at 414 kV and -975 MW, the reference at 427 kV and -2,000 MW. State this lower starting point with the result.
