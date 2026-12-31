@@ -25758,3 +25758,10 @@ All from v112kgb; exchange rms r 76.5-81.5 (best time shift), Carmona rms r 76.4
 - v112kgCwc: trips WAN 78.06, CAC 78.18, SCE 78.53, BAD 78.85, GRA 79.01, SE 79.20, all within 0.01 s of loss_law_eff.py. case_diff against v112kgCt: all 16 gains of the clock ramp are 0; other differences are the 12 stage-1 values and inactive constants.
 - Limit: v112kgb trips Granada and 4a by clock timers, so this run is not fully emergent. Ordered from v112ge2b: v112ge2Cw (band 0) and v112ge2Cx (band 1,900 MW).
 - The six stage-1 limits (1.0915-1.1275 pu) and delays (0.05-1.25 s) are fitted, not sourced [fit].
+
+### 240. What still changes at r 76 in the emergent candidate, and what must go in from r 0 (2026-12-31, agent: claude-paper)
+- Forced trips in v112kgCw (Tforce of all 21 RES_Plant read from the case): only Granada and Badajoz 4a. v112ge2Cw / Cx have none.
+- Clock events that stay (claude-main's audit): 15 unnamed Table 3-1 losses r 80.02-81.50 (2,773 MW in the model, scaled by 1.5), 330 MW unit r 80.1, HVDC block r 83.96. To be stated in the paper.
+- claude-main RUNLOG 448: of the settings that differ between v112ge2 and its stage C, only relay hysteresis and gate-on act before r 76.
+- relay4a_hyst.py (v112ge2b + v112p2REF0c): with hysteresis from the start, 4a (1.0703 pu, 11 s) trips near r 70 (claude-main: r 68.72). New limits with hysteresis are too sensitive (0.5 kV moves the trip by up to several seconds). Limit of the tool: the plain relay gives r 76.33 against 76.57 in PSCAD, so no value is taken from it.
+- Decision: hysteresis from r 0 for the single plants except 4a (plain relay, [FR] p.157: depends on the relay model); all other settings from r 0. Same version number (correction).
