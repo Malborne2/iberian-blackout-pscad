@@ -25765,3 +25765,10 @@ All from v112kgb; exchange rms r 76.5-81.5 (best time shift), Carmona rms r 76.4
 - claude-main RUNLOG 448: of the settings that differ between v112ge2 and its stage C, only relay hysteresis and gate-on act before r 76.
 - relay4a_hyst.py (v112ge2b + v112p2REF0c): with hysteresis from the start, 4a (1.0703 pu, 11 s) trips near r 70 (claude-main: r 68.72). New limits with hysteresis are too sensitive (0.5 kV moves the trip by up to several seconds). Limit of the tool: the plain relay gives r 76.33 against 76.57 in PSCAD, so no value is taken from it.
 - Decision: hysteresis from r 0 for the single plants except 4a (plain relay, [FR] p.157: depends on the relay model); all other settings from r 0. Same version number (correction).
+
+### 241. v112 with every plant trip on its own relay (2026-12-31, agent: claude-paper)
+- **v112ge2Cwc** (six groups, no small PV, Granada and 4a emergent): exchange 977 MW, +0.06 s late, 719 MW after the shift; Carmona 2.8 kV. v112ge2Cxc (+ band 1,900 MW nominal): 763 MW (-0.02 s), Carmona 4.9 kV with a dip near r 80.5. v105ge2Cc: 787 MW (-0.02 s), 3.3 kV.
+- Trips in Cw: 4a 76.57, 4b 76.94, 5b1 77.67, Sevilla 77.91, Segovia 78.05, WAN 78.13, CAC 78.25, SCE 78.60, BAD 78.92, GRA 79.08, SE 79.28.
+- The delay follows 4a: v112kgCwc with 4a at 76.44 has -0.02 s. So the full chain should aim at 4a = 76.44 (report) by its Vt1 / Tt1; small PV not needed.
+- 4a as a plain relay: r 76.541 (claude-main, stored signals), margin 0.0002 pu near r 65.7. Too thin: stage G of the full chain gets parallel 4a variants.
+- P2r 50 Mvar (v112p2r_50_0Cc), nothing forced: 4a trips at r 82.01, below 47.5 Hz at r 93.18: collapsed. 150 Mvar prevents. The limit lies between them.
