@@ -26116,3 +26116,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112kgCw (six voltage-triggered groups, no small-PV loss): by eye as close as the clock run v112kgCt. First France peak about r 80.55 (report 80.52), no deep Carmona dip (about 436 kV at r 80.5, report 441). Collapses at r 82.6.
 - v112kgCx (plus about 300 MW small PV): about 0.05 s earlier, Carmona dips to about 431 kV at r 80.35. Collapses at r 82.5.
 - Figures figs/overlay_v112kgCwc_z.png, overlay_v112kgCxc_z.png.
+
+### 446. v112ge2Cw / v112ge2Cx: every trip on its own relay (paper) (agent: claude-main)
+
+- v112_run.py c ge2Cw / ge2Cx: stage C from v112ge2b to t 100. Settings of v112ge2C (emergent Granada and 4a, patch_netload --mw=0, its own zone levels agz / v3z) plus the six stage-1 groups and the small-PV band (const) of v112kgCw / Cx.
+- vl_check.py 0.15 v112_voltloss_w.json v112ge2b: only RES_Plant(13) (max 1.1041, the SCE signal under its limit 1.1275) is above three lower limits.
+- Note: zone levels (agz, v3z) differ from v112kgCw by up to about 0.9 kV; they are the ones set for the v112ge2b record.

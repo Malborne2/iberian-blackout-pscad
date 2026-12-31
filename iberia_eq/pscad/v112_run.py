@@ -190,6 +190,15 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
             assert sb + ":" not in K["rvt"] + K["rtt"]; K["rvt"] += f",{sb}:{vt:.4f}"; K["rtt"] += f",{sb}:{tt:g}"
             if s1["trel"]: K["trel"] += f",{sb}:{s1['trel']:g}"
         return run_spec("v112kg", "v112" + code, write(os.path.join(HERE, f"stagec_night_v112{code}.txt"), "v112" + code, K), 100, cpu)
+    if code in ("ge2Cw", "ge2Cx"):                       # paper 2026-12-31 runs E / F: v112kgCw / Cx from v112ge2b, every trip on its own relay (sec 446)
+        os.environ["PSCAD_COLLAPSE_STOP"] = "1"
+        K = dict(x.split("=", 1) for x in open(cref(), encoding="utf-8").read().split("|", 1)[1].split())
+        W_ = dict(x.split("=", 1) for x in open(os.path.join(HERE, f"stagec_night_v112kgC{code[-1]}.txt"), encoding="utf-8").read().split("|", 1)[1].split())
+        K["const"] = W_["const"]                          # the voltage-loss band of v112kgCw / Cx
+        for key in ("rvt", "rtt"):                        # stage 1 of the six groups, as v112kgCw
+            d = dict(x.split(":", 1) for x in W_[key].split(",")); add = [f"{b}:{d[b]}" for b in ("1902.22", "1541.67", "3988.89", "1536.67", "1421.11", "1497.78")]
+            assert not any(a.split(":")[0] + ":" in K[key] for a in add); K[key] += "," + ",".join(add)
+        return run_spec(GBASE, "v112" + code, write(os.path.join(HERE, f"stagec_night_v112{code}.txt"), "v112" + code, K), 100, cpu)
     if code in OLD_G: relay_check(code)
     code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
     assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p2rF", "p5"), ("no rungs for", code)
