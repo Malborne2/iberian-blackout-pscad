@@ -1,0 +1,16 @@
+master:const 41 PV2K Value 0.20886981 -> 0
+v2:RES_Plant 2 P0  Tt1 1.3 -> 1.05
+v2:RES_Plant 2 P0  Vt1 1.0957 -> 1.0940
+v2:RES_Plant 7 P0  Tt1 0.7 -> 0.8
+v2:RES_Plant 7 P0  Vt1 1.1241 -> 1.1260
+v2:RES_Plant 10 P0  Tt1 0.5 -> 0.05
+v2:RES_Plant 10 P0  Vt1 1.0990 -> 1.0995
+v2:RES_Plant 12 P0  Tt1 0.6 -> 0.1
+v2:RES_Plant 12 P0  Vt1 1.1087 -> 1.1120
+v2:RES_Plant 13 P0  Tt1 0.1 -> 0.5
+v2:RES_Plant 13 P0  Vt1 1.1271 -> 1.1275
+v2:RES_Plant 17 P0  Tt1 0.3 -> 2.947
+v2:RES_Plant 17 P0  Vt1 1.0957 -> 1.5358
+v2:RES_Plant 18 P0  Tt1 1.1 -> 1.25
+v2:RES_Plant 18 P0  Vt1 1.0937 -> 1.0915
+differences 15
