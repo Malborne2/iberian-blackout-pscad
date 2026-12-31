@@ -4,7 +4,7 @@ r"""G and C stages of the v112 Part II runs (paper 2026-12-30). One set of value
   C values: the plant levels shifted from the v112 G record v112geb (shift_levels.py, as night_c.py), with the G relay settings, and the
             small-PV v0 of each load bus = highest voltage held for 1 s in v112geb before r 76, plus 0.5 kV.
 usage: python v112_run.py g <ref|ref2|gfm|p4|p7|p1|p4e|p10|gfm34|p3f|p2r|p5> <cpu> [--dry]
-       python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s3|P8|ge2C|kgC> <cpu> [--dry]
+       python v112_run.py c <REF|gfm..p3f|p2r|p5|P5c|P6a|P6b|C1|C2|P2s1|P2s2|P2s3|P8|ge2C|kgC> <cpu> [--dry]
        python v112_run.py chk            (exit 0 only if the v112p2REF record has collapsed: median machine frequency below 47.5 Hz)
 --stand-in <K record> <K build> <G record> <G build base>: dry test on another chain's records."""
 import json, os, re, shutil, subprocess, sys, time
@@ -24,7 +24,7 @@ GV = os.path.join(HERE, "v112_gvalues.json"); CREF = os.environ.get("V112_CREF")
 # paper 2026-12-30, round 2: Granada (RES_Plant 0) and 4a (RES_Plant 3) forced as v112kg, by timer, nothing else
 FG = {"394.44": "Vt1=1.5000,Tt1=0.02,Trel=0.15,Tforce=69.220", "646.67": "Vt1=1.2000,Tt1=0.42,Trel=0.15,Tforce=88.443"}
 FORCED_ALLOW = r"RES_Plant [03] P0  (Tforce 1e9 -> (69\.220|88\.443)|Tt1 [\d.]+ -> 0\.(02|42)|Vt1 [\d.]+ -> (1\.5000|1\.2000))$"
-FORCED = ("gfm", "p1", "p4", "p4e", "p10s800", "gfm34")
+FORCED = ("gfm", "p1", "p4", "p4e", "p10s800", "gfm34", "p3f", "p5", "p2r")
 OLD_G = ("gfm", "gfm34", "p3f", "p1")                     # their G ran with 4a at 1.07295: relay check before C (paper sec 219)
 
 def lagged(rec, build):
@@ -78,14 +78,15 @@ def run_g(code, cpu):
     code, _, size = code.partition("@")                   # round 3 rung: p2r@100, p5@1115 (= 1.115 pu)
     assert not size or code in ("p2r", "p5"), ("no rungs for", code)
     forced = code.endswith("F") and code[:-1] in FORCED
-    m = "" if code in ("ref", "ref2", "p2r", "p5") else code[:-1] if forced else code
+    stem = code[:-1] if forced else code
+    m = "" if stem in ("ref", "ref2", "p2r", "p5") else stem
     if code in ("p4", "p7", "p1", "p3f") and "--stand-in" not in sys.argv: kcheck(code)
     base, name = f"v112{m}k", {"ref": "v112ge", "ref2": "v112ge2"}.get(code, f"v112{code}ge")
     if size: name = f"v112{code}_{size}ge"
     a = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", base, "--from", "b2", "--name", name, "--cpu", cpu]
     if code == "ref2": a += ["--case-base", "v112ge", "--case-allow", r"RES_Plant \d+ .*Vt1 1\.07295 -> 1\.07030$"]   # only 4a differs from v112ge
-    if code == "p2r": a += ["--allow-extra", "varrlc0.AR,varrlc0.AV1,varrlc0.AV2,varrlc0.AT0,varrlc0.AT1,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,varrlc0.CV,varrlc0.CF"]
-    if forced: a += ["--case-base", f"v112{m}ge", "--case-allow", FORCED_ALLOW]
+    if stem == "p2r": a += ["--allow-extra", "varrlc0.AR,varrlc0.AV1,varrlc0.AV2,varrlc0.AT0,varrlc0.AT1,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,varrlc0.CV,varrlc0.CF"]
+    if forced: a += ["--case-base", f"v112{stem}ge", "--case-allow", FORCED_ALLOW]
     for s in g_sets(code, size): a += ["--set", s]
     print(name, "from", base, {k: v for k, v in gvalues().items()}, flush=True)
     if DRY: return print("\n".join(x for x in a if "394.44" in x or "646.67" in x or x.startswith("PATCH")))
@@ -194,13 +195,14 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
         K["rforce"] = "646.67:76.567"                       # paper 2026-12-31: 4a forced at its v112p2REF0c trip time (Granada stays at r 57.22, stage G)
         src = write(os.path.join(HERE, f"stagec_night_{name}_src.txt"), name, K)
         extra = dict(casebase=f"v112{code[:-1]}{('_0' if code[-2].isdigit() else '0') if band0 else ''}C", caseallow=r"RES_Plant\s[03]\sP0\s+[TV][a-z]")
+        if code == "p5F": extra["vtmin"] = "1.125"           # paper 2026-12-31: the other limits stay at the raised values
     elif code in LONG or code in ("p2r", "p5"):
         rung = "_" + size if size else ""
         base, name = f"v112{code}{rung}ge", f"v112{code}{rung}{tag}C"
         if code == "p5": extra = dict(vtmin=f"{int(size or 1125) / 1000:.3f}")
     else:
         pat = {"P6a": f"patch_hvdc_q.py:--mvar=1200,--pre={GREC}", "P6b": "patch_hvdc_p.py:--mw=1000", "C1": "patch_no_shed.py:--on=1", "C2": "patch_perfect_shed.py:--on=1",
-               "P2s1": f"patch_delay_apply.py:--mvar=1500,--delay=1,--south,--pre={GREC}", "P2s3": f"patch_delay_apply.py:--mvar=1500,--delay=3,--south,--pre={GREC}"}
+               "P2s1": f"patch_delay_apply.py:--mvar=1500,--delay=1,--south,--pre={GREC}", "P2s2": f"patch_delay_apply.py:--mvar=1500,--delay=2,--south,--pre={GREC}", "P2s3": f"patch_delay_apply.py:--mvar=1500,--delay=3,--south,--pre={GREC}"}
         if size: name += "_" + size
         if size and code == "P6a": pat[code] = pat[code].replace("--mvar=1200", "--mvar=" + size)
         if size and code == "P2s1": pat[code] = pat[code].replace("--mvar=1500", "--mvar=" + size)

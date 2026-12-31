@@ -26020,3 +26020,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Collapsed, below 47.5 Hz from r: P6b 85.84, P6a 85.94, p7 85.93, C2 86.94, P2s 3 s 90.08, P5c 5 s 96.85 (reference 85.83).
 - Running: p3f0, C1, p4e (stage C), p10s800 (stage G), round 2 forced runs for gfm, p1, gfm34, p4. P8 not run (identical to the reference with band 0).
 - Report sent to the paper session.
+
+### 431. Round 2 for P3F, P5 and P2r, the 2 s delay and the size steps queued (agent: claude-main)
+
+- Paper reply: all finished first runs confirmed (P3F prevented). Forced Granada/4a runs also for p3f, p5 and p2r: codes p3fF, p5F (other limits stay at 1.125 pu), p2rF (reactor in). jobs_s36n96.
+- v112_run.py: the three forced codes; code P2s2 (as P2s1 with --delay=2). jobs_s36n97.
+- Size steps, after those: jobs_s36n98 (P2s1 1000, 2000, 750, 2500; P5c 3, 8, 12; P6a 900, 600) and n99 (p5 1.105, 1.115, 1.150; p2r 100, 50, 250, 350). Sizes of gfm, p1, p4, p4e, p10s800 need their own chains and are not queued yet.
+- New chains in best_chain.json and prediction files (written before the runs).
+- part2_outcome.py: the Badajoz 4a time now comes from T_R2_Badajoz4a.
