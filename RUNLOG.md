@@ -25735,3 +25735,9 @@ Figures: figs/part2_r1_cascade.png, figs/part2_r1_notrip.png. Base v112, small-P
 - loss_law_loop.py (v105ge2Cc against v105p2REFc): the loss raises the southern voltages by only 1.0-1.3 kV per 1,000 MW. With 16 voltage steps, +-1 kV on all limits moves the last step mostly by about 0.2 s. Hold 0 s can fail to finish the ramp in time.
 - loss_law_dormant.py on v112kgb: no stage-1 limit is reached in r 55-76.
 - Limits: open loop (voltages of the run with the clock ramp); loss sits in the south, the clock ramp on all plants. **Ordered in PSCAD (screening, r 76-88 from v112kgb):** clock loss, then this law. Prediction: both exchange curves lie close together.
+
+### 237. Correction to sec 236: plant signals were assigned to the wrong plants (2026-12-31, agent: claude-paper; found by claude-main's pre-run check, before any run)
+- loss_law_fit.py paired RES_Plant(k) with plants by the order in v2.map and the .pscx. That order is not reliable. Now by the bus voltage curve (plant_bus_map.py, error 0.2-0.6 kV); PSCAD renumbers per build, so the map is per case.
+- **Void:** the stage limits, their tolerances and the dormancy check of sec 236. Still valid: the band part and the feedback estimate (both from bus voltages).
+- **Corrected** (relay lag 0.15 s, on v112 levels), Vt1 pu / Tt1 s: SCE 1.1271 / 0.10, VAL 1.0957 / 0.30, WAN 1.0990 / 0.50, CAC 1.1087 / 0.60, BAD 1.1241 / 0.70, SE 1.0937 / 1.10, GRA 1.0957 / 1.30. rms 91 MW of 3,430; tolerance +-1.5 to 3.0 kV [fit].
+- Highest relay voltage in r 55-76 of v112kgb is 5.6-14 kV below each limit (loss_law_dormant.py).

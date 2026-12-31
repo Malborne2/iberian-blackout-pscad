@@ -1,14 +1,14 @@
 import sys,re,json,warnings,numpy as np
 warnings.filterwarnings('ignore'); sys.path.insert(0,'C:/PSCAD_work/claude-paper/repo/iberia_eq/pscad'); from legacy_out import load
 S='C:/Users/Ibrahim/AppData/Local/Temp/claude/s/523541424886/scratchpad/'; R='C:/PSCAD_work/claude-main/v2_runs/'
+# signal -> plant by the bus voltage curve (plant_bus_map.py, error 0.2-0.6 kV); the order in v2.map / the .pscx is NOT the plant order
+MAP={'v105':dict(A5_GRA=2,A1_WAN=8,A2_BAD=5,A3_CAC=9,A4_SCE=11,A7_VAL=15,A7b_SE=14),'v112':dict(A5_GRA=2,A1_WAN=8,A2_BAD=6,A3_CAC=10,A4_SCE=11,A7_VAL=15,A7b_SE=17)}
 rec,case,lbv=sys.argv[1:4]; MWA={'A1_WAN':(1902.22,1712*.967),'A2_BAD':(1536.67,1383*.969),'A3_CAC':(1541.67,1387.5*.976),'A4_SCE':(3988.89,3590*.948),'A5_GRA':(1421.11,1279*.953),'A7b_SE':(1497.78,1348*.970),'A7_VAL':(2015.56,1814*.960)}
-mp=open(f'C:/PSCAD_work/claude-main/{case}/v2.gf81_x86/v2.map',encoding='latin-1').read(); od=list(dict.fromkeys(re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):',mp)))
-x=open(f'C:/PSCAD_work/claude-main/{case}/v2.pscx',encoding='utf-8',errors='ignore').read(); sb=[dict(re.findall(r'<param name="([^"]*)" value="([^"]*)"',u[0]))['Sbase'] for u in re.finditer(r'<User [^>]*?defn="v2:RES_Plant"[^>]*>.*?</User>',x,re.S)]
 t,c=load(R+rec,'v2'); r=np.asarray(t)-12; g=np.arange(76.05,84,.01); dt=.01
 VP={}
 for n,(s,p) in MWA.items():
-    u=od[[abs(float(q)-s)<.02 for q in sb].index(True)]; y=np.asarray(c[u+':VDF'],float)[:len(r)]; k=max(1,int(.02/np.median(np.diff(r)))); y=np.interp(g,r,np.convolve(y,np.ones(k)/k,'same'))
-    z=y.copy(); a=1-np.exp(-dt/.04)
+    u=f'RES_Plant({MAP[rec[:4]][n]})'; y=np.asarray(c[u+':VDF'],float)[:len(r)]; k=max(1,int(.02/np.median(np.diff(r)))); y=np.interp(g,r,np.convolve(y,np.ones(k)/k,'same'))
+    z=y.copy(); a=1-np.exp(-dt/float(__import__("os").environ.get("TREL",".15")))
     for i in range(1,len(z)): z[i]=z[i-1]+a*(y[i]-z[i-1])
     VP[n]=z*400
 w=json.load(open(S+'aud/lbw.json')); W=sum(w.values()); z=np.load(S+'aud/'+lbv+'.npz'); gb=z['g']; H={}; B0={}
@@ -16,11 +16,9 @@ for b in w:
     V=z[b]; h=np.min([np.interp(gb-k*.25,gb,V) for k in range(5)],0); q=gb>57.5; h[~q]=h[q][0]; h=np.maximum.accumulate(h); B0[b]=h[np.searchsorted(gb,76.)]; H[b]=np.interp(g-.05,gb,h)
 if len(sys.argv)>4:   # use the rises of this run on the levels of another run before r 76.3, cascade later by SH s
     rec2,case2,lb2,SH=sys.argv[4],sys.argv[5],sys.argv[6],float(sys.argv[7])
-    mp2=open(f'C:/PSCAD_work/claude-main/{case2}/v2.gf81_x86/v2.map',encoding='latin-1').read(); od2=list(dict.fromkeys(re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):',mp2)))
-    x2=open(f'C:/PSCAD_work/claude-main/{case2}/v2.pscx',encoding='utf-8',errors='ignore').read(); sb2=[dict(re.findall(r'<param name="([^"]*)" value="([^"]*)"',u[0]))['Sbase'] for u in re.finditer(r'<User [^>]*?defn="v2:RES_Plant"[^>]*>.*?</User>',x2,re.S)]
     t2,c2=load(R+rec2,'v2'); r2=np.asarray(t2)-12; m2=(r2>76.1)&(r2<76.28); m1=(r>76.1)&(r<76.28)
     for n,(s_,p_) in MWA.items():
-        a1=np.mean(np.asarray(c[od[[abs(float(q)-s_)<.02 for q in sb].index(True)]+':VDF'],float)[:len(r)][m1])*400; a2=np.mean(np.asarray(c2[od2[[abs(float(q)-s_)<.02 for q in sb2].index(True)]+':VDF'],float)[:len(r2)][m2])*400
+        a1=np.mean(np.asarray(c[f'RES_Plant({MAP[rec[:4]][n]}):VDF'],float)[:len(r)][m1])*400; a2=np.mean(np.asarray(c2[f'RES_Plant({MAP[rec2[:4]][n]}):VDF'],float)[:len(r2)][m2])*400
         VP[n]=np.interp(g-SH,g,VP[n])+a2-a1; print(n,'level %.1f -> %.1f kV'%(a1,a2))
     z2=np.load(S+'aud/'+lb2+'.npz')
     for b in w:
@@ -29,7 +27,7 @@ tgt=3430*np.clip((g-77.94)/1.5,0,1); Q=(g>77)&(g<79.9)
 def band(off,wd,mw=4447): return sum(mw*w[b]/W*np.clip((H[b]-B0[b]-off)/wd,0,1) for b in w)
 def sett(v,t0,tol=.12):   # widest threshold band for a trip at t0
     best=None
-    for td in np.arange(.1,2.,.05):
+    for td in np.arange(.05,2.,.05):
         n=int(round(td/dt)); lo=np.lib.stride_tricks.sliding_window_view(v,n+1).min(1); M=np.maximum.accumulate(lo); f=lambda q:M[np.clip(np.searchsorted(g,q)-n,0,len(M)-1)]
         hw=.5*(f(t0+tol)-f(t0-tol)); vt=.5*(f(t0+tol)+f(t0-tol))
         if hw>.15 and vt>v[g<76.3].max()+1 and (best is None or hw>best[0]): best=(hw,td,vt)
