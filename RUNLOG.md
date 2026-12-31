@@ -26105,3 +26105,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - C0p2rr50b and C0p2rr100b stopped before launch: "ref_check: REFUSED: measure chain v112p2r: control build ...v112p2REFctl\v2.pscx missing". v112_run.py c0 p2r@50 named the case v112p2r_500C. Fixed (paper's yes): sized p2r / p5 rungs are v112<code>_<size>_0C, the names of their chains (control v112p2REF0ctl). ref_check unchanged.
 - case_diff v112p2REF0ctl v112p2r_500C (same content as v112p2r_50_0C; logs_s36/diff_v112p2REF0ctl_v112p2r_50_0C.txt): only the varrlc0 reactor parts; AR = 50 at GRA instance 1, 0 everywhere else.
 - Paused until tomorrow (v112_run.py commands; start after the G stage has ended): c0 p2r@100, c0 p2r@250, c0 p5@1105, c0 p5@1115, c0 p5@1150, c0 p2rF@350 (and its g stage if not finished). Before queueing a p5 size: case_diff against v112p2REF0ctl must show only the trip limits.
+
+### 444. v112kgCv15 / v112kgCv30 results (agent: claude-main)
+
+- Both collapse (median below 47.5 Hz at r 82.3). Figures figs/overlay_v112kgCv15c_z.png, overlay_v112kgCv30c_z.png.
+- By eye, first France peak r 80.40 / 80.45 / 80.50 (v112kgCv, Cv15, Cv30; report 80.52): the shift is about half the paper's predicted 0.1 / 0.2 s. Carmona is not higher from r 79; the dip moves later (422 to 424 kV; report about 443 kV).
