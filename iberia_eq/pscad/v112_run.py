@@ -25,6 +25,7 @@ GV = os.path.join(HERE, "v112_gvalues.json"); CREF = os.environ.get("V112_CREF")
 FG = {"394.44": "Vt1=1.5000,Tt1=0.02,Trel=0.15,Tforce=69.220", "646.67": "Vt1=1.2000,Tt1=0.42,Trel=0.15,Tforce=88.443"}
 FORCED_ALLOW = r"RES_Plant [03] P0  (Tforce 1e9 -> (69\.220|88\.443)|Tt1 [\d.]+ -> 0\.(02|42)|Vt1 [\d.]+ -> (1\.5000|1\.2000))$"
 FORCED = ("gfm", "p1", "p4", "p4e", "p10s800", "gfm34", "p3f", "p5", "p2r")
+RUNG_ALLOW = r"varrlc0\s+\d+\s+VLoad_GRA\s+AR\s+150\.00\s+->\s+{}\.00$"
 OLD_G = ("gfm", "gfm34", "p3f", "p1")                     # their G ran with 4a at 1.07295: relay check before C (paper sec 219)
 
 def lagged(rec, build):
@@ -76,7 +77,7 @@ def kcheck(code):
 
 def run_g(code, cpu):
     code, _, size = code.partition("@")                   # round 3 rung: p2r@100, p5@1115 (= 1.115 pu)
-    assert not size or code in ("p2r", "p5"), ("no rungs for", code)
+    assert not size or code in ("p2r", "p2rF", "p5"), ("no rungs for", code)
     forced = code.endswith("F") and code[:-1] in FORCED
     stem = code[:-1] if forced else code
     m = "" if stem in ("ref", "ref2", "p2r", "p5") else stem
@@ -86,7 +87,7 @@ def run_g(code, cpu):
     a = [sys.executable, os.path.join(HERE, "stage_variant.py"), "--base", base, "--from", "b2", "--name", name, "--cpu", cpu]
     if code == "ref2": a += ["--case-base", "v112ge", "--case-allow", r"RES_Plant \d+ .*Vt1 1\.07295 -> 1\.07030$"]   # only 4a differs from v112ge
     if stem == "p2r": a += ["--allow-extra", "varrlc0.AR,varrlc0.AV1,varrlc0.AV2,varrlc0.AT0,varrlc0.AT1,varrlc0.CS,varrlc0.CK,varrlc0.CX,varrlc0.CR,varrlc0.CV,varrlc0.CF"]
-    if forced: a += ["--case-base", f"v112{stem}ge", "--case-allow", FORCED_ALLOW]
+    if forced: a += ["--case-base", "v112p2rFge", "--case-allow", RUNG_ALLOW.format(size)] if size else ["--case-base", f"v112{stem}ge", "--case-allow", FORCED_ALLOW]
     for s in g_sets(code, size): a += ["--set", s]
     print(name, "from", base, {k: v for k, v in gvalues().items()}, flush=True)
     if DRY: return print("\n".join(x for x in a if "394.44" in x or "646.67" in x or x.startswith("PATCH")))
@@ -172,7 +173,7 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
         return run_spec("v112kg", name, write(os.path.join(HERE, f"stagec_night_{name}.txt"), name, K), 100, cpu)
     if code in OLD_G: relay_check(code)
     code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
-    assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p5"), ("no rungs for", code)
+    assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p2rF", "p5"), ("no rungs for", code)
     forced = code.endswith("F") and code[:-1] in FORCED
     tag = ("_0" if code.split("@")[0][-1].isdigit() else "0") if band0 else ""
     src = cref(); K = dict(x.split("=", 1) for x in open(src, encoding="utf-8").read().split("|", 1)[1].split())
@@ -184,7 +185,7 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
     if code == "REF": dur = 112
     elif code == "REF0": dur, extra = 112, dict(const=re.sub(r"PV2K:[\d.]+", "PV2K:0", K["const"]))   # paper: small-PV band 0 MW, v112 snapshot as Part II base
     elif forced:
-        base, name = f"v112{code}ge", f"v112{code}{tag}C"
+        base, name = (f"v112{code}_{size}ge", f"v112{code}_{size}_0C") if size else (f"v112{code}ge", f"v112{code}{tag}C")
         kg = dict(x.split("=", 1) for x in open(os.path.join(HERE, "stagec_night_v112kgC.txt"), encoding="utf-8").read().split("|", 1)[1].split())
         for key in ("rvt", "rtt", "tforce", "trel", "rforce"):    # only the two plants' relay keys, as v112kgC
             d = dict(x.split(":", 1) for x in K.get(key, "").split(",") if x); e = dict(x.split(":", 1) for x in kg.get(key, "").split(",") if x)
@@ -195,6 +196,7 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
         K["rforce"] = "646.67:76.567"                       # paper 2026-12-31: 4a forced at its v112p2REF0c trip time (Granada stays at r 57.22, stage G)
         src = write(os.path.join(HERE, f"stagec_night_{name}_src.txt"), name, K)
         extra = dict(casebase=f"v112{code[:-1]}{('_0' if code[-2].isdigit() else '0') if band0 else ''}C", caseallow=r"RES_Plant\s[03]\sP0\s+[TV][a-z]")
+        if size: extra = dict(casebase="v112p2rF0C", caseallow=RUNG_ALLOW.format(size))   # paper 2026-12-31: P2r sizes forced; only the reactor size differs
         if code == "p5F": extra["vtmin"] = "1.125"           # paper 2026-12-31: the other limits stay at the raised values
     elif code in LONG or code in ("p2r", "p5"):
         rung = "_" + size if size else ""
