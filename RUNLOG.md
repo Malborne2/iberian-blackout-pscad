@@ -25712,3 +25712,12 @@ v110kb1    K | Carmona - report r 10-20 -0.1, 30-40 -1.7, 45-54.5 -3.2 | AC exch
 - Raw record to r 130: no trips (Granada included), no STGSH change, 49.97 Hz, AC exchange about -1,050 MW, Carmona 418-419 kV. Build read: GFon = 1 at four plants only (998.89, 2,015.56, 2,978.89, 1,784.44 MVA; 7,778 MVA in total), as intended.
 - Prediction was collapse, taken from v78gkN34g2Dc of the first campaign. There Granada was FORCED to trip in stage G; here Granada trips on its own relay only and stays connected. Likely reason for the difference, not proven (the base model differs too).
 - Test that decides it: gfm34 with Granada (r 57.22) and 4a forced, already queued. Until then do not write that grid-forming outside the south prevents the collapse, or that its place does not matter.
+
+### 234. Part II first runs, 14 finished, all read from the raw records (2026-12-31, agent: claude-paper; runs by claude-main)
+Figures: figs/part2_r1_cascade.png, figs/part2_r1_notrip.png. Base v112, small-PV band 0, no timed loss, reference v112p2REF0c.
+- **Collapse:** reference (below 47.5 Hz from r 85.8), P6a (85.9), P6b (85.8), P7 (85.9), C2 (86.8), P2s 3 s (90.1), P5c 5 s (96.8). As predicted.
+- **Prevented after the cascade started:** P2s 1 s only. Nine southern plants trip (4a 76.57 to Cadiz 78.78), Malaga and Cuenca stay; the swing damps; r 130: 49.74 Hz and still falling slowly, AC -2,660 MW, Carmona 420 kV.
+- **Prevented, no plant trips, Granada included:** GFM 24, GFM34, P1, P2r, P3F, P4, P5. Flat to r 130.
+- **Predictions missed: GFM34 and P3F** (predicted collapse). Both predictions came from campaign 1 base D, where Granada and 4a were FORCED. So these unforced runs show that a measure keeps the first plant connected, not that it survives losing it. The two results do not contradict each other. The forced runs decide.
+- Error in part2_outcome.py (claude-main): its "Badajoz 4a" time is taken from RES_Plant(3), which is not 4a (4a trips at r 76.57 in REF0, P6b, C2, P2s; r 76.44 in P7). Outcomes are not affected. The T_R2 channel is the right source.
+- Order given: forced runs also for P3F, P5 and P2r, so that all measures that act before the cascade are compared the same way.
