@@ -171,6 +171,11 @@ def run_c(code, cpu, band0=False):                      # paper 2026-12-31: Part
         K = shifted("v112kgb", name); K["rvt"] += ",394.44:1.5000"
         assert "646.67:76.443" in K["rforce"]
         return run_spec("v112kg", name, write(os.path.join(HERE, f"stagec_night_{name}.txt"), name, K), 100, cpu)
+    if code == "kgCt":                                   # owner via paper 2026-12-31: v112kgC with no small-PV band and v105ge2C's timed loss, to r 88
+        os.environ["PSCAD_COLLAPSE_STOP"] = "1"; t = open(os.path.join(HERE, "stagec_night_v112kgC.txt"), encoding="utf-8").read()
+        for old, new in (("PV2K:0.20886981", "PV2K:0"), ("--mw=0,", "--mw=3430,")): assert t.count(old) == 1; t = t.replace(old, new)
+        spec = os.path.join(HERE, "stagec_night_v112kgCt.txt"); open(spec, "w", encoding="utf-8").write(t.replace("v112kgC", "v112kgCt"))
+        return run_spec("v112kg", "v112kgCt", spec, 100, cpu)
     if code in OLD_G: relay_check(code)
     code, _, size = code.partition("@")                   # round 3 rung of a short case: P2s1@1250, P6a@900, P5c@8
     assert not size or code in ("P2s1", "P6a", "P5c", "p2r", "p2rF", "p5"), ("no rungs for", code)

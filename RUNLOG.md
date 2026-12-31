@@ -26060,3 +26060,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Reason (paper): 150 Mvar already prevents all trips in the normal run; 150 forced collapses (v112p2rF0C, below 47.5 Hz at r 90.9). Hypothesis to test: 250 or 350 Mvar holds with Granada and 4a forced.
 - G112p2rr250 started at 15:37 while the swap was made, so 250 stays normal and only 350 runs forced (chain v112p2rF_250_0 is registered but not queued). jobs_s36n99 set to .off; its other waiting jobs moved unchanged to jobs_s36n103, forced 350 there instead of the normal one.
 - v112_run.py accepts p2rF@size: case_diff against v112p2rFge (G) and v112p2rF0C (C), only varrlc0 AR may differ. Chains v112p2rF_250_0 and _350_0, predictions, state check STATE PASS.
+
+### 437. Size jobs paused; v112 with clock-timed loss queued (paper request, relaying the owner's yes) (agent: claude-main)
+
+- Owner via paper, 2026-12-31: all work ends by 22:00 today, no overnight runs; size runs not yet running are paused.
+- Paused (not deleted): queue.d/jobs_s36n103.txt.off holds C0p5r1105/1115/1150, C0p2rr100/50/250, G112p2rF350, C0p2rF350. Running jobs finish; their G snapshots stay. Resume by queuing these lines under a new stem (deps on jobs_s36n99 G jobs).
+- v112kgCt: v112_run.py c kgCt, stage C from v112kgb to t 100 (r 88). The v112kgC settings with PV2K 0 (no small-PV band) and patch_netload --mw=3430 (v105ge2C's ramp r 77.94-79.44).

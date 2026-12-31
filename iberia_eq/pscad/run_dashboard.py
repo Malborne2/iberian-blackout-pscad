@@ -122,6 +122,7 @@ _CASES = (                                            # paper 2026-12-27: Final 
     (r"v85", "FR", "France swing: longest French path, stronger north-east lines"),
     (r"snpT1c", "TOOL", "Snapshot tool: patched file"),
     (r"snpT0c", "TOOL", "Snapshot tool: unpatched control"),
+    (r"v112kgCt", "CLK", "v112 with the clock-timed loss of v105 (to r 88)"),
     (r"v95kgZ3K17", "FR", "v93 best-run test: Z3, core knee 1.17"),
     (r"v95kgZ3p", "FR", "v93 with pre-calibrated relays"),
     (r"v95kgZ3$", "FR", "v93 best-run test: Z3 settings"),
