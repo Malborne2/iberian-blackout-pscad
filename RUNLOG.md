@@ -25777,3 +25777,4 @@ All from v112kgb; exchange rms r 76.5-81.5 (best time shift), Carmona rms r 76.4
 - The three 4a tests of stage G stopped early (Granada at r 56.54 with hysteresis; claude-main RUNLOG 451-454). Granada also stays a plain relay for the whole run ([FR] p.157).
 - Thin relay margins (stored signals, plain set): Granada 0.00014 pu, 4a at 1.0703 / 11 s 0.00010 pu. 4a at 1.0746 / 9.9 s holds +-0.64 kV, at 1.0661 / 12.4 s 0.32 kV.
 - Next, on the owner's word: v112r stage K from v112a.snp (0 differences to v112ge2Cw), three stage-G 4a tests from v112kb1 in parallel, then paused size runs. Hypothesis for v112r: curves as v112ge2Cwc, and with 4a at 76.44-76.46 the exchange shift falls from +0.06 s to about 0.
+- Raw checks: v112p4eF0Cc (e-STATCOM 600, Granada and 4a forced): prevented, no further trip, 49.95 Hz, margin 3.5 kV. v112p2P5c0_12c (trip delay 12 s): collapsed, below 47.5 Hz at r 120.64. v112p2P6a0_600c: collapsed, r 85.89.
