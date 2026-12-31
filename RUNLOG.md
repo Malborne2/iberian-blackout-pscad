@@ -26007,3 +26007,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 428. GFM 34 also prevents; forced run queued (agent: claude-main)
 
 - v112gfm34_0C: settled to r 130, 49.969 Hz, AC tie -1055 MW, no plant tripped: prevented. Round 2 queued (G112gfm34Fb, C0gfm34F; chain v112gfm34F0).
+
+### 429. More round 1 outcomes; P4 forced queued (agent: claude-main)
+
+- Prevented (settled to r 130, about 49.97 Hz): p2r0, p4_0 (no plant tripped; round 2 queued: G112p4F, C0p4F, chain v112p4F0).
+- Collapsed (below 47.5 Hz from r): P6b 85.8, C2 86.9, P2s 3 s 90.1, P5c 96.9. Reference 85.8.

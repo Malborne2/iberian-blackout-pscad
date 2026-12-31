@@ -1,0 +1,3 @@
+# S36 sec 429: round 2, P4 with Granada and 4a forced (paper)
+G112p4F | 1 | - | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py g p4F {cpu}
+C0p4F | 1 | ok:G112p4F | cd /c/PSCAD_work/claude-main/w36 && python iberia_eq/pscad/v112_run.py c0 p4F {cpu}
