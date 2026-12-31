@@ -26087,3 +26087,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - v112kgCvc: collapses (median below 47.5 Hz at r 82.3). Figure figs/overlay_v112kgCvc_z.png.
 - v112kgCv15 and v112kgCv30 (v112_run.py c <code>): v112kgCv with only the seven stage-1 Tt1 changed (paper's values). Hypothesis (paper): a later loss delays the swing by about 0.1 / 0.2 s and raises Carmona from r 79.
+
+### 441. v112kgCt result (agent: claude-main)
+
+- v112kgCtc (clock-timed loss) collapses (median below 47.5 Hz at t 94.69, r 82.7). Figure figs/overlay_v112kgCtc_z.png.
+- By eye: French exchange (both swings, separation r 81.5) and frequency to r 81 follow the report closely; the large Carmona dip of v112kgCc is gone (about 436 against 441 kV at r 80.4).
+- Correction to section 434: the offline model predicted a swing 0.8 s early with report-timed losses; this PSCAD run with clock losses is on time.
