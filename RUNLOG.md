@@ -26128,3 +26128,12 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Both simulating (r 76.2 at 18:46). case_diff v112ge2Cw v112ge2Cx: the small-PV total only. Gate-on patch in place.
 - timer_audit.py v112ge2Cw (logs_s36/timer_audit_v112ge2Cw.txt): no relay forced time. Still on a clock after r 0: 15 unnamed Table 3-1 losses r 80.02-81.50, 2,773 MW (the same as v112kgCw); trip of the P0 330 MW unit at r 80.1; HVDC-France block at r 83.96; small-PV band enabled at r 0. The audit covers time compares, Tforce and Ttrip, not other time-driven sources.
 - The stage-C restart at r 76 also switches settings against the v112ge2 case (logs_s36/diff_v112ge2_v112ge2Cw.txt: relay thresholds and delays, constants, gains, gate labels, two patch blocks). So settings do not all apply from r 0.
+
+### 448. Settings that switch at r 76 in run E, classed A / B / C (paper) (agent: claude-main)
+
+- Script settings_class.py; full list logs_s36/settings_class_v112ge2.md (case v112ge2, up to r 76, against v112ge2Cw, from r 76). Records v112kb1 (r 0-55) and v112ge2b (r 55-76). No build, no run.
+- Plant channels are numbered differently in each build. Map: v112kgCwc channel from relay trip times, then exact waveform matches through v112kgb, v112ge2b, v112kb1 (worst difference 0.00000).
+- B1, relay hysteresis (patch_hyst, v2:cmphys, added at stage C): with it from r 0, Badajoz 4a (646.67 MW) operates at r 68.72; with plain compares it does not operate before r 76. It is in stage C because it was built there; 4a's Vt1 / Tt1 are unchanged.
+- B2, gate-on (6 labels EN -> ONE, patch_gateon): Granada trips at r 57.22, so its gates would stay on from then. It is in stage C because it was added after the G chain (RUNLOG sec 48: a tripped plant's own current loop cancels its Rf-Cf filter).
+- With all stage-C relay values and hysteresis from r 0, the only other operation before r 76 is Granada, at r 57.21 (57.22 as run).
+- A: small-PV band constants (share tripped 0 in both records), unnamed-loss gains (compares at r 80 and later), relay values that reach no operation, forced times after r 76, Strait-cable block (BRKMA 0 throughout).
