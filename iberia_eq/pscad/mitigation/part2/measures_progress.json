@@ -1,6 +1,6 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. Part II on base v112 (paper PART2_PLAN_V2.md). Campaign 1 (v68) is kept in measures_progress_campaign1.json. status: works | unclear | fails | running | todo.",
- "updated": "31 Dec 2026, 17:00, base v112 with small-PV band 0 MW (reference collapses at r 85.8)",
+ "updated": "31 Dec 2026, 19:45, base v112 with small-PV band 0 MW (reference below 47.5 Hz from r 85.8)",
  "now": "P4e with Granada and 4a forced; v112 loss runs for Part I; short reactor size runs in free slots.",
  "next": "The remaining sizes.",
  "measures": [
@@ -80,10 +80,10 @@
    "code": "P2r",
    "name": "One reactor at Granada from r 55.5, 150 Mvar",
    "status": "unclear",
-   "done": 2,
+   "done": 3,
    "need": 6,
-   "running": 1,
-   "note": "150 Mvar prevents with its own trips (49.97 Hz). With Granada and 4a forced to trip it collapses, below 47.5 Hz from r 90.9. Sizes 50, 100, 250 normal and 350 forced to come."
+   "running": 0,
+   "note": "150 Mvar prevents with its own trips (49.97 Hz). With Granada and 4a forced it collapses, below 47.5 Hz from r 90.9. 50 Mvar collapses too, later than the reference (below 47.5 Hz from r 93.2 against r 85.8). Sizes 100, 250 normal and 350 forced to come."
   },
   {
    "code": "P5",
