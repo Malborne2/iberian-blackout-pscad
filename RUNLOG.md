@@ -25772,3 +25772,8 @@ All from v112kgb; exchange rms r 76.5-81.5 (best time shift), Carmona rms r 76.4
 - The delay follows 4a: v112kgCwc with 4a at 76.44 has -0.02 s. So the full chain should aim at 4a = 76.44 (report) by its Vt1 / Tt1; small PV not needed.
 - 4a as a plain relay: r 76.541 (claude-main, stored signals), margin 0.0002 pu near r 65.7. Too thin: stage G of the full chain gets parallel 4a variants.
 - P2r 50 Mvar (v112p2r_50_0Cc), nothing forced: 4a trips at r 82.01, below 47.5 Hz at r 93.18: collapsed. 150 Mvar prevents. The limit lies between them.
+
+### 242. End of day and plan for 2027-01-01 (2026-12-31, agent: claude-paper)
+- The three 4a tests of stage G stopped early (Granada at r 56.54 with hysteresis; claude-main RUNLOG 451-454). Granada also stays a plain relay for the whole run ([FR] p.157).
+- Thin relay margins (stored signals, plain set): Granada 0.00014 pu, 4a at 1.0703 / 11 s 0.00010 pu. 4a at 1.0746 / 9.9 s holds +-0.64 kV, at 1.0661 / 12.4 s 0.32 kV.
+- Next, on the owner's word: v112r stage K from v112a.snp (0 differences to v112ge2Cw), three stage-G 4a tests from v112kb1 in parallel, then paused size runs. Hypothesis for v112r: curves as v112ge2Cwc, and with 4a at 76.44-76.46 the exchange shift falls from +0.06 s to about 0.
