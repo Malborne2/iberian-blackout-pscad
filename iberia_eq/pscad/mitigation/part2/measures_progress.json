@@ -1,7 +1,7 @@
 {
  "_doc": "Big-picture progress of the Part II prevention measures, shown by run_dashboard.py. Written by hand after a batch of results has been analysed, not from live runs. Part II on base v112 (paper PART2_PLAN_V2.md). Campaign 1 (v68) is kept in measures_progress_campaign1.json. status: works | unclear | fails | running | todo.",
- "updated": "31 Dec 2026, 15:50, base v112 with small-PV band 0 MW (reference collapses at r 85.8)",
- "now": "Runs with Granada and 4a forced for P4e and P10, other sizes of P2r, P5 and P5c.",
+ "updated": "31 Dec 2026, 17:00, base v112 with small-PV band 0 MW (reference collapses at r 85.8)",
+ "now": "P4e with Granada and 4a forced; v112 loss runs for Part I; short reactor size runs in free slots.",
  "next": "The remaining sizes.",
  "measures": [
   {
@@ -152,10 +152,10 @@
    "code": "P10",
    "name": "Lower starting voltage, 1,200 Mvar",
    "status": "works",
-   "done": 1,
+   "done": 2,
    "need": 2,
-   "running": 1,
-   "note": "prevents, no plant trips. Run with Granada and 4a forced to trip is running."
+   "running": 0,
+   "note": "prevents, no plant trips. With Granada and 4a forced to trip it still holds: only the forced 4a trip after r 76, ends at 49.95 Hz."
   },
   {
    "code": "P3F",
