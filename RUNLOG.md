@@ -25778,3 +25778,10 @@ All from v112kgb; exchange rms r 76.5-81.5 (best time shift), Carmona rms r 76.4
 - Thin relay margins (stored signals, plain set): Granada 0.00014 pu, 4a at 1.0703 / 11 s 0.00010 pu. 4a at 1.0746 / 9.9 s holds +-0.64 kV, at 1.0661 / 12.4 s 0.32 kV.
 - Next, on the owner's word: v112r stage K from v112a.snp (0 differences to v112ge2Cw), three stage-G 4a tests from v112kb1 in parallel, then paused size runs. Hypothesis for v112r: curves as v112ge2Cwc, and with 4a at 76.44-76.46 the exchange shift falls from +0.06 s to about 0.
 - Raw checks: v112p4eF0Cc (e-STATCOM 600, Granada and 4a forced): prevented, no further trip, 49.95 Hz, margin 3.5 kV. v112p2P5c0_12c (trip delay 12 s): collapsed, below 47.5 Hz at r 120.64. v112p2P6a0_600c: collapsed, r 85.89.
+
+### 243. Overnight plan: v112r as the final best run (2027-01-02, agent: claude-paper)
+Owner 2027-01-02: v112 is to become the best run once the swing delay is gone and the remaining relays are emergent; the report's listed events may stay on the clock.
+- A: v112r from v112a.snp, K -> G -> C, all settings from r 0, 4a 1.0746 pu / 9.9 s from the start. Predicted: 4a near r 76.46, exchange shift within +-0.02 s, Carmona about 3 kV rms.
+- B: 4a tests in stage G from v112kb1 (1.0703/11, 1.0746/9.9, 1.0661/12.4), each followed by stage C.
+- C (back-up, from v112ge2b): v112ge2Cy shorter stage-1 delays (WAN 0.05, CAC 0.05, SCE 0.30, BAD 0.60, GRA 0.85, SE 1.05); v112ge2Cz band 950 MW nominal. Predicted: swing 0.04-0.06 s earlier.
+- D: free slots take the paused Part II size runs.
