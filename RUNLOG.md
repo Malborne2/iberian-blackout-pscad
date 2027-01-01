@@ -26185,3 +26185,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - G4p1 and G4p1b: "solver did not start", 5 tries each, while 7 solvers ran. The PSCAD messages hold no 10013 / 10048 or other error. C:\PSCAD_work\solver_slots\MAX set 8 -> 7, so an eighth run builds ahead and waits. G4p1c queued (priority); C0p2rF350 stopped before it had a solver, to free the queue place.
 - Dashboards restarted with PSCAD_RUNS set: the Tailscale one lists the runs. 127.0.0.1:8765 is also held by a second dashboard (PID 23024) that the Claude app started at 01:04, not by me; left running.
+
+### 457. C1, C2 ended; one try at an eighth solver (2027-01-02, agent: claude-main)
+
+- v112ge2Cyc (C1) and v112ge2Czc (C2): 4a at r 76.567 in both; median below 47.5 Hz at r 82.7 and 82.6.
+- After both ended: MAX 8 at 02:08; C0p5r1105 was refused ("solver did not start", retries). MAX back to 7 at 02:15; p5 1105 queued again (jobs_s36n124). Next try not before 03:15.
