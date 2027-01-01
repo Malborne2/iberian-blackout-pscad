@@ -25785,3 +25785,9 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - B: 4a tests in stage G from v112kb1 (1.0703/11, 1.0746/9.9, 1.0661/12.4), each followed by stage C.
 - C (back-up, from v112ge2b): v112ge2Cy shorter stage-1 delays (WAN 0.05, CAC 0.05, SCE 0.30, BAD 0.60, GRA 0.85, SE 1.05); v112ge2Cz band 950 MW nominal. Predicted: swing 0.04-0.06 s earlier.
 - D: free slots take the paused Part II size runs.
+
+### 244. Back-up runs: the swing delay is removed (2027-01-02, agent: claude-paper)
+- **v112ge2Cyc** (v112ge2Cw with shorter stage-1 delays): exchange 704 MW, best shift 0.00 s; Carmona 3.4 kV. All plant trips by relay, 4a 76.57, group trips WAN 78.13, CAC 78.20, SCE 78.40, BAD 78.72, GRA 78.89, SE 79.08.
+- v112ge2Czc (band 950 MW nominal): 764 MW, +0.02 s, Carmona 3.6 kV. Not needed.
+- Predicted 0.04-0.06 s earlier; measured 0.06 s (Cy) and 0.04 s (Cz).
+- Open: with 4a near 76.46 (v112r, 4a tests) the original delays should give about the same; the 4a tests decide which pair goes into the final run.
