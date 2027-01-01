@@ -26190,3 +26190,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - v112ge2Cyc (C1) and v112ge2Czc (C2): 4a at r 76.567 in both; median below 47.5 Hz at r 82.7 and 82.6.
 - After both ended: MAX 8 at 02:08; C0p5r1105 was refused ("solver did not start", retries). MAX back to 7 at 02:15; p5 1105 queued again (jobs_s36n124). Next try not before 03:15.
+
+### 458. Extra stage C: 4a 1.0746 with the C1 delays (2027-01-02, agent: claude-main; paper's request)
+
+- y_run.py v112rG4p2: stage C from v112rG4p2b.snp with the five Tt1 of C1. STAGE_CHECK_ONLY passed; case_diff v112rG4p2 v112rG4p2y: the five Tt1 only. Queued (jobs_s36n125, priority) once stage C of G4p2 has started, which proves the snapshot is written.
