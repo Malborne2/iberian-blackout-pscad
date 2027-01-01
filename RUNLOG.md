@@ -26180,3 +26180,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112_run.py c ge2Cy (C1: stage-1 delays CAC 0.05, SCE 0.30, BAD 0.60, GRA 0.85, SE 1.05, WAN 0.05) and c ge2Cz (C2: small-PV band PV2K for 950 MW).
 - STAGE_CHECK_ONLY passed for all six. case_diff against v112ge2Cw: Cy 5 lines (the Tt1 above), Cz 1 line (PV2K 0 -> 0.044620265), v112rk 2 lines (4a Vt1 1.0746, Tt1 9.9).
 - Queue: jobs_s36n120 (RK, G4p1-3, Cy, Cz; priority), jobs_s36n121 (size runs, after). At most 8 runs.
+
+### 456. Eighth solver refused; limit 7 for now; dashboard (2027-01-02, agent: claude-main)
+
+- G4p1 and G4p1b: "solver did not start", 5 tries each, while 7 solvers ran. The PSCAD messages hold no 10013 / 10048 or other error. C:\PSCAD_work\solver_slots\MAX set 8 -> 7, so an eighth run builds ahead and waits. G4p1c queued (priority); C0p2rF350 stopped before it had a solver, to free the queue place.
+- Dashboards restarted with PSCAD_RUNS set: the Tailscale one lists the runs. 127.0.0.1:8765 is also held by a second dashboard (PID 23024) that the Claude app started at 01:04, not by me; left running.
