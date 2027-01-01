@@ -26172,3 +26172,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 454. A112r ended; v112a.snp can be used (2026-12-31, agent: claude-main)
 
 - A112r exit 0 at 20:50 (61 min). v112ra against v112a: 771 channels, 12051 samples, all 81 bus voltage channels identical to t 12.05. So stage K starts from v112a.snp (r_run.py k does that). No solver running.
+
+### 455. Overnight best run: cases and queue (2027-01-02, agent: claude-main; paper's order with the owner's start word)
+
+- The machine restarted at 00:59. No PSCAD, solver or runner was running afterwards; 43.9 GB free.
+- r_run.py k: stages K, G, C to r 88 (--through), 4a 1.0746 / 9.9 s from r 0. r_run.py g1|g2|g3: G and C to r 88 from v112kb1.
+- v112_run.py c ge2Cy (C1: stage-1 delays CAC 0.05, SCE 0.30, BAD 0.60, GRA 0.85, SE 1.05, WAN 0.05) and c ge2Cz (C2: small-PV band PV2K for 950 MW).
+- STAGE_CHECK_ONLY passed for all six. case_diff against v112ge2Cw: Cy 5 lines (the Tt1 above), Cz 1 line (PV2K 0 -> 0.044620265), v112rk 2 lines (4a Vt1 1.0746, Tt1 9.9).
+- Queue: jobs_s36n120 (RK, G4p1-3, Cy, Cz; priority), jobs_s36n121 (size runs, after). At most 8 runs.
