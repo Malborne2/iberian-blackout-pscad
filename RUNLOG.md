@@ -26194,3 +26194,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 458. Extra stage C: 4a 1.0746 with the C1 delays (2027-01-02, agent: claude-main; paper's request)
 
 - y_run.py v112rG4p2: stage C from v112rG4p2b.snp with the five Tt1 of C1. STAGE_CHECK_ONLY passed; case_diff v112rG4p2 v112rG4p2y: the five Tt1 only. Queued (jobs_s36n125, priority) once stage C of G4p2 has started, which proves the snapshot is written.
+
+### 459. 4a retuned for v112r from stage G: 1.0731 pu / 9.9 s (2027-01-02, agent: claude-main; paper's retune rule)
+
+- B tests, stage C (flags): 4a 1.0746/9.9 operates at r 76.668 (0.23 s after r 76.44, over the 0.1 s limit); 1.0661/12.4 at r 76.585. Granada at r 57.208 in all three.
+- search_4a_g.py v112rG4p2 v112rG4p3 (v112kb1 + stage G + running stage C): 1.0731/9.9 operates at r 76.439, holds within 0.1 s for +-0.24 kV, pick-up r 66.54. Next best with another delay: 1.0663/12.25 (r 76.443, +-0.16 kV).
+- v112r stages G and C will be rerun from v112rkb1.snp as v112r2 (r2_run.py), 4a Vt1 1.0731. STAGE_CHECK_ONLY passed; case_diff v112rk v112r2: that one value only.
+- Stage K of v112r ran with 4a at 1.0746: it needs a rerun later to be free of changes. Before using its snapshot, check that 1.0731 would not have picked up and tripped before r 55.
