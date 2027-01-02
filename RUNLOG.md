@@ -25830,3 +25830,8 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - Compression of finished records restarted by claude-main (LZX, lossless): 30 to 55 GB free.
 - Delete list: claude-main commit 754e5572, `logs_s36/cleanup_delete.tsv`, 674 cases and 384 records, minus v97kb1 and v6i_b20r. Checked against my inventory: no path outside scope, no links. Curves of about 110 old records without a copy are lost; results are in the RUNLOG.
 - Pitfall: a changed relay delay has no effect on a timer that already runs in the snapshot (4a stayed at 76.508 with 9.86 s). Change delays only in a snapshot from before the timer starts.
+
+### 251. Chains repeat themselves exactly; backup chains (2027-01-02, agent: claude-paper)
+- `chain_repeat.py v112rkb1 v112rq2b1`: two separate runs from v112a.snp with different dormant relay values: V at GRA, BAD, CAR, CAT equal within 0.001 kV over r 1-55. So stage K does not depend on dormant relay values, and a stage G from the r 55 snapshot gives the same answer as a chain from r 0 with the same values. Clean chain A will test this to r 88.
+- Clean chains from r 0: A (4a 9.86), B (Granada 1.03147/0.5, 4a 10.13), C (4a 9.90), D (Granada 1.03131), F (4a 9.82). E (Granada 1.03151, 0.22 s late) dropped: no scatter to protect against.
+- New variant G: v112r4z values with the short group delays; stage C from the r 76 snapshot first. Predicted shift 0.00 s, 705 MW.
