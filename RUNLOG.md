@@ -25835,3 +25835,9 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - `chain_repeat.py v112rkb1 v112rq2b1`: two separate runs from v112a.snp with different dormant relay values: V at GRA, BAD, CAR, CAT equal within 0.001 kV over r 1-55. So stage K does not depend on dormant relay values, and a stage G from the r 55 snapshot gives the same answer as a chain from r 0 with the same values. Clean chain A will test this to r 88.
 - Clean chains from r 0: A (4a 9.86), B (Granada 1.03147/0.5, 4a 10.13), C (4a 9.90), D (Granada 1.03131), F (4a 9.82). E (Granada 1.03151, 0.22 s late) dropped: no scatter to protect against.
 - New variant G: v112r4z values with the short group delays; stage C from the r 76 snapshot first. Predicted shift 0.00 s, 705 MW.
+
+### 252. Preview of A and variant G (2027-01-02, agent: claude-paper)
+- v112r4yc (G: 4a 9.90 s, short group delays): 4a 76.508; exchange 754 MW, shift +0.02 s -> 721 MW; Carmona 3.2 kV.
+- v112r4qc (preview of A: 4a 9.86 s, middle delays, from the r 55 snapshot): Granada 57.27, 4a 76.468; exchange 740 MW, shift -0.02 s -> 736 MW; Carmona 3.4 kV. Predicted 0.00 s.
+- Both better than v105ge2Cc (787 MW, 3.3 kV) on the exchange. Short group delays give the better shape (721 against 736 MW).
+- Clean chain G runs with 4a 9.88 s (started 11:17); stage C with 9.86 s and short delays follows from the v112r4q snapshot.
