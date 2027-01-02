@@ -1,89 +1,26 @@
 kind	path	bytes	bytes_on_disk	reason
-case	C:\PSCAD_work\claude-main\v101	10106385	10106385	named in night_common.py
-case	C:\PSCAD_work\claude-main\v38gk3e	741133	741133	named in make_stagec.py
-case	C:\PSCAD_work\claude-main\v49	10046305	10046305	named in patch_tsoq.py; named in twin_cfg.py; named in v112_run.py
-case	C:\PSCAD_work\claude-main\v6j12csk2V52	2433733	2433733	path in v102\replay_settings.txt; path in v102ge2C\replay_settings.txt; path in v102ge2\replay_settings.txt (+414 more)
-case	C:\PSCAD_work\claude-main\v6j12csk2V52P4n3	2444709	2444709	path in v102p2P4\replay_settings.txt; path in v112p4F0C\replay_settings.txt; path in v112p4Fge\replay_settings.txt (+13 more)
-case	C:\PSCAD_work\claude-main\v76	10383976	10383976	named in machine_check.py; named in patch_alpha76.py
-case	C:\PSCAD_work\claude-main\v76p4	7801412	7801412	named in machine_check.py
-case	C:\PSCAD_work\claude-main\v78	10758576	10758576	named in build_rt.py; named in make_stagec.py
-case	C:\PSCAD_work\claude-main\v80	10046323	10046323	named in patch_v97.py
-case	C:\PSCAD_work\claude-main\v80kg	12753982	12753982	named in patch_v97.py
-case	C:\PSCAD_work\claude-main\v97	10075427	10075427	named in patch_v97.py
+case	C:\PSCAD_work\claude-main\v38gk3e	741133	741133	verify reference or best run (best_chain.json)
+case	C:\PSCAD_work\claude-main\v52	10046307	10046307	verify reference or best run (best_chain.json)
+case	C:\PSCAD_work\claude-main\v68gw4	12753987	12753987	verify reference or best run (best_chain.json)
+case	C:\PSCAD_work\claude-main\v68gw4S1Y6k3e	10140758	10140758	verify reference or best run (best_chain.json)
+case	C:\PSCAD_work\claude-main\v68k	12754392	12754392	verify reference or best run (best_chain.json)
+case	C:\PSCAD_work\claude-main\v6j12csk2V52	2433733	2433733	source case of v112 and v102 (new stage A); source or settle of v102; source or settle of v102ge (+182 more)
+case	C:\PSCAD_work\claude-main\v6j12csk2V52P4n3	2444709	2444709	source or settle of v102p2P4; source or settle of v112p4; source or settle of v112p4F0C (+5 more)
+case	C:\PSCAD_work\claude-main\v97	10075427	10075427	stage A case that v97k and v97kg come from
+case	C:\PSCAD_work\claude-main\v97k	12776468	12776468	v97kg is a variant of v97k
 case	C:\PSCAD_work\claude-main\v97kg	12776035	12776035	stage C reads its Main.f and v2.map (shift_levels)
-case	C:\PSCAD_work\claude-main\v97kgY1	10169877	10169877	named in v112_run.py
-record	C:\PSCAD_work\claude-main\v2_runs\c130P2Bd005K_1500cr	2804583	2804583	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\c130P2Bd1K_1750cr	2804112	2804112	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\c130P2Bd1K_2500cr	2803757	2803757	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\c130P2sBd1K_1000cr	2803573	2803573	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\c130P5ArKa_1p08312c	5490724	5490724	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v67kb1	5493450	5493450	named in paper branch patch_pvfig480.py; named in patch_pvfig480.py
-record	C:\PSCAD_work\claude-main\v2_runs\v67kgb	5483470	5483470	named in paper branch patch_pvfig480.py; named in patch_pvfig480.py
-record	C:\PSCAD_work\claude-main\v2_runs\v68gw4b	435013539	124975199	named in paper branch fig_reactor_granada.py; named in patch_auto_shunt.py; named in patch_hvdc_p.py (+2 more)
-record	C:\PSCAD_work\claude-main\v2_runs\v68gw4S1Y6k3ec	176241259	51240549	named in paper branch swing_free_fig.py; named in twin_cfg.py
-record	C:\PSCAD_work\claude-main\v2_runs\v68limA0K_0c	10956	10956	named in paper branch fig_reactor_granada.py
-record	C:\PSCAD_work\claude-main\v2_runs\v68limD0K_0c	11010	11010	named in paper branch fig_p4_first.py
-record	C:\PSCAD_work\claude-main\v2_runs\v68limP2r_1c	5483765	5483765	named in paper branch fig_reactor_granada.py; named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v68limP2r_1Lcr	2798597	2798597	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v68limP2rGb	5483314	5483314	named in paper branch fig_reactor_granada.py
-record	C:\PSCAD_work\claude-main\v2_runs\v68limP2rL_1c	5483771	5483771	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v68limP2rL_1Lcr	2798279	2798279	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v6i_b20s	402631795	111824095	named in build_rt.py; settle record for a new stage A; source or settle of v102 (+215 more)
-record	C:\PSCAD_work\claude-main\v2_runs\v71kb1	5490331	5490331	named in compress_records.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76a	2799843	2799843	named in machine_check.py; named in snap_gate.py (its declared snapshot test)
-record	C:\PSCAD_work\claude-main\v2_runs\v76b1	24227751	8940803	named in snap_gate.py (its declared snapshot test)
-record	C:\PSCAD_work\claude-main\v2_runs\v76kb1	5503843	5503843	named in patch_pvm.py; named in patch_statcom.py; named in snap_gate.py (its declared snapshot test)
-record	C:\PSCAD_work\claude-main\v2_runs\v76kgb	5495420	5495420	named in paper branch fig_p4_first.py; named in snap_gate.py (its declared snapshot test)
-record	C:\PSCAD_work\claude-main\v2_runs\v76p10kgDc	5495545	5495545	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p10s1200kgDc	5495952	5495952	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p10s1200kgDLcr	2804186	2804186	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p10s600kgDc	5495116	5495116	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p3FkgDc	5495866	5495866	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p3kgDc	5495629	5495629	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4ekgDc	5495857	5495857	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4ekgDLcr	2805010	2805010	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4ekUDc	5495102	5495102	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4ekUDLcr	2805067	2805067	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4hkgDc	5856133	5856133	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4hkgDLcr	2990141	2990141	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4nkgDc	5856179	5856179	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4nkgDLcr	2990465	2990465	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p4t	118783	118783	named in machine_check.py
-record	C:\PSCAD_work\claude-main\v2_runs\v76p8kgDc	5495353	5495353	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkg2Dc	5578756	5578756	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkg2DLcr	2852921	2852921	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkgUDc	5577914	5577914	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkgUDLcr	2853372	2853372	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkN34g2Dc	5579149	5579149	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS07g2Dc	5578785	5578785	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS07g2DLcr	2853773	2853773	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS08g2Dc	5578903	5578903	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS08g2DLcr	2854782	2854782	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS15g2Dc	5579193	5579193	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS15g2DLcr	2853550	2853550	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS15UDc	5579012	5579012	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS15UDLcr	2853548	2853548	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS24g2Dc	5579144	5579144	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS24g2DLcr	2853773	2853773	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78gkS52g2Dc	5578973	5578973	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pcS24g2Dc	5582406	5582406	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pcS24g2DLcr	2856251	2856251	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkg2Dc	5578937	5578937	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkg2DLcr	2852942	2852942	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkgUDc	5578101	5578101	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkgUDLcr	2853766	2853766	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkN34g2Dc	5578956	5578956	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkS15g2Dc	5579004	5579004	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkS15g2DLcr	2853383	2853383	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkS24g2Dc	5579007	5579007	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkS24g2DLcr	2853883	2853883	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78pkS52g2Dc	5578804	5578804	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78poS24g2Dc	5582874	5582874	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v78poS24g2DLcr	2856307	2856307	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v79ha	248706272	66210095	named in snap_gate.py (its declared snapshot test)
-record	C:\PSCAD_work\claude-main\v2_runs\v79hb1	24227828	8936784	named in snap_gate.py (its declared snapshot test)
-record	C:\PSCAD_work\claude-main\v2_runs\v79hkb1	5502402	5502402	named in snap_gate.py (its declared snapshot test)
-record	C:\PSCAD_work\claude-main\v2_runs\v79hkgDc	5495496	5495496	named in paper branch results_table.py
-record	C:\PSCAD_work\claude-main\v2_runs\v80kgCpc	2697188	2697188	named in patch_netload.py
-record	C:\PSCAD_work\claude-main\v2_runs\v97a	244919574	65314794	named in night_common.py
-record	C:\PSCAD_work\claude-main\v2_runs\v97kgb	428410232	123420520	named in v112_run.py; stage C takes its level shifts from this record
+record	C:\PSCAD_work\claude-main\v2_runs\v52a	248700295	66216406	verify reference or best run (best_chain.json)
+record	C:\PSCAD_work\claude-main\v2_runs\v68gw4b	435013539	124975199	verify reference or best run (best_chain.json)
+record	C:\PSCAD_work\claude-main\v2_runs\v68gw4S1Y6k3ec	176241259	51240549	verify reference or best run (best_chain.json)
+record	C:\PSCAD_work\claude-main\v2_runs\v68ka	2698591	2698591	verify reference or best run (best_chain.json)
+record	C:\PSCAD_work\claude-main\v2_runs\v68kb1	1128787411	318048127	verify reference or best run (best_chain.json)
+record	C:\PSCAD_work\claude-main\v2_runs\v6i_b20r	400054065	109246365	paper keep list: record
+record	C:\PSCAD_work\claude-main\v2_runs\v6i_b20s	402631795	111824095	settle record for a new stage A; source or settle of v102; source or settle of v102ge (+190 more)
+record	C:\PSCAD_work\claude-main\v2_runs\v76b1	24227751	8940803	snapshot read by snap_gate's declared test
+record	C:\PSCAD_work\claude-main\v2_runs\v76kb1	5503843	5503843	snapshot read by snap_gate's declared test
+record	C:\PSCAD_work\claude-main\v2_runs\v76kgb	5495420	5495420	snapshot read by snap_gate's declared test
+record	C:\PSCAD_work\claude-main\v2_runs\v79hb1	24227828	8936784	snapshot read by snap_gate's declared test
+record	C:\PSCAD_work\claude-main\v2_runs\v79hkb1	5502402	5502402	snapshot read by snap_gate's declared test
+record	C:\PSCAD_work\claude-main\v2_runs\v97a	244919574	65314794	paper keep list: record
+record	C:\PSCAD_work\claude-main\v2_runs\v97kb1	1111548406	313599782	paper keep list: record (v97kg starts from it)
+record	C:\PSCAD_work\claude-main\v2_runs\v97kgb	428410232	123420520	stage C takes its level shifts from this record

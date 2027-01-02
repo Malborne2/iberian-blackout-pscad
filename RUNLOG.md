@@ -26306,3 +26306,11 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - `python iberia_eq\pscad\cleanup_list.py` (reads only) -> logs_s36/cleanup_delete.tsv, cleanup_keep.tsv.
 - Delete: 674 case folders (8.0 GB) and 384 record folders (3.1 GB on disk, 8.3 GB of data). Keep in scope: 13 case folders, 75 record folders, each with its reason.
 - Nothing deleted. Waiting for the paper session's go and the owner's confirmation in this session.
+
+### 480. Delete list checked by dry builds with the listed folders hidden (2027-01-02, agent: claude-main; paper's order)
+
+- Keep rules now the paper's, plus what the dry build showed: the ref_check references from best_chain.json (cases v52, v68k, v68gw4, v68gw4S1Y6k3e, v38gk3e and the best run's records) and the sources v6j12csk2V52, v6j12csk2V52P4n3, v97, v97k. Both were missing from the list of sec 479.
+- `python iberia_eq\pscad\cleanup_list.py`: delete 677 case folders (8.0 GB) and 444 records (2.6 GB on disk); keep in scope 10 cases, 15 records.
+- `bash iberia_eq/pscad/cleanup_dry.sh`: dry builds of K (v112fa2), G (v112r4), C (v112r4z), Part II C (v112p2r_75_0C) and stage A (v112, --generate-only) in a scratch root with every listed folder hidden from Python: all exit 0, no hidden folder probed. No PSCAD, no run, no live folder written. Folders used: logs_s36/cleanup_drycheck_opened.tsv. Not covered: build_rt stage B, and files PSCAD itself opens (the source cases hold no absolute paths).
+- Dashboard served with the list hidden (port 8799): page and /api 200, no errors, listed runs simply absent.
+- Nothing deleted (the scratch folder drycheck made for this check was removed). Waiting for the paper's go and the owner's confirmation.

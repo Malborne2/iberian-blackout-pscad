@@ -1,11 +1,10 @@
 r"""Delete and keep lists for the old test runs before v102 (paper session 2027-01-02; claude-main). READS ONLY: it deletes nothing.
 Scope: case folders directly in claude-main and record folders directly in claude-main\v2_runs whose names are v2..v101*, c130*, qlag* or don_*.
-Keep: a folder that the live tools, a pending queue job, a v102-or-later case or record, a v102+ chain or (when unsure) a script of the paper
-branch or snap_gate names. usage: python iberia_eq\pscad\cleanup_list.py   -> logs_s36\cleanup_{delete,keep}.tsv"""
-import ctypes, glob, json, os, re, subprocess
+Keep: the paper session's list (2027-01-02) plus the source cases of v97kg; checked by a dry build with the delete list hidden (cleanup_dry.py).
+usage: python iberia_eq\pscad\cleanup_list.py   -> logs_s36\cleanup_{delete,keep}.tsv"""
+import ctypes, json, os, re
 W = r"C:\PSCAD_work\claude-main"; R = W + r"\v2_runs"; HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "..", "logs_s36")
 SCOPE = re.compile(r"^(v([2-9](?!\d)|[1-9]\d(?!\d)|10[01](?!\d))|c130|qlag|don_)", re.I)
-LATER = re.compile(r"^v(10[2-9]|11\d)(?!\d)", re.I)
 def rd(p):
     try: return open(p, encoding="utf-8", errors="replace").read()
     except OSError: return ""
@@ -15,56 +14,23 @@ names = {n.lower(): n for n in cases + records}
 why = {}                                                              # lower-case name -> reasons
 def keep(n, reason):
     if n.lower() in names: why.setdefault(n.lower(), set()).add(reason)
-TOK = re.compile(r"[A-Za-z0-9_]+")
-PATH = re.compile(r"(?:claude-main|v2_runs)(?:\\\\|\\|/)+(?:v2_runs(?:\\\\|\\|/)+)?([A-Za-z0-9_\-]+)", re.I)
 
-# 1 known inputs of stage C and of a new stage A (dependency check, RUNLOG sec 477)
-for n, r in (("v97kg", "stage C reads its Main.f and v2.map (shift_levels)"), ("v97kgb", "stage C takes its level shifts from this record"),
-             ("v6j12csk2V52", "source case of v112 (new stage A)"), ("v6i_b20s", "settle record for a new stage A")): keep(n, r)
-# 2 v102-or-later cases and records: paths in their files, and the replay 'from ... settle ...' line
-later_cases = [d for d in dirs(W) if LATER.match(d)]; later_records = [d for d in dirs(R) if LATER.match(d)]
-for root, ds, pats in ((W, later_cases, ("*.json", "*.txt", "*.pscx", "*.log", "*.bat", "v2.gf81_x86/*.f", "v2.gf81_x86/*.bat")), (R, later_records, ("*.json", "*.txt", "*.log"))):
-    for d in ds:
-        for pat in pats:
-            for f in glob.glob(os.path.join(root, d, pat)):
-                t = rd(f)
-                for n in set(PATH.findall(t)): keep(n, f"path in {d}\\{os.path.basename(f)}")
-                for m in re.findall(r"^variant \S+ from \S*?([A-Za-z0-9_]+), settle (\S+)", t, re.M):
-                    for n in m: keep(n, f"source or settle of {d}")
-# 3 build logs of v102+ stages
-for f in glob.glob(os.path.join(HERE, "build_v1[01]*.out")):
-    if LATER.match(os.path.basename(f)[6:]):
-        for n in set(PATH.findall(rd(f))): keep(n, f"path in {os.path.basename(f)}")
-# 4 live tools (and what they import), v102+ chains, pending jobs
-seeds = ["run_guard", "affinity_guard", "queue_runner", "queue_check", "run_dashboard", "stage_variant", "build_rt", "run_v2", "v112_run", "r_run", "r2_run",
-         "y_run", "bk_run", "bkc_run", "pvg_run", "compress_records", "ref_check", "measure_gate", "case_diff", "report_overlay", "r_flags", "make_replay", "shift_levels"]
-seen = set(); todo = list(seeds)
-while todo:
-    n = todo.pop(); p = os.path.join(HERE, n + ".py")
-    if n in seen or not os.path.exists(p): continue
-    seen.add(n); t = rd(p)
-    todo += re.findall(r"^\s*(?:import|from)\s+([A-Za-z_]\w*)", t, re.M) + re.findall(r"[\"']([A-Za-z_]\w*)\.py[\"']", t)
-    if n == "run_dashboard": continue                                  # names there are display labels only
-    code = "\n".join(l.split("#")[0] for l in t.splitlines())
-    for m in set(TOK.findall(code)): keep(m, f"named in {n}.py" + (" (its declared snapshot test)" if n == "snap_gate" else ""))
-for k, v in json.load(open(os.path.join(HERE, "best_chain.json"))).items():
-    if LATER.match(k):
-        for m in set(TOK.findall(json.dumps({a: c for a, c in v.items() if a != "note"}))): keep(m, f"chain {k}")
-Q = r"C:\PSCAD_work\claude-main\repo\iberia_eq\pscad"
-for f in glob.glob(Q + r"\queue.d\*.txt"):
-    log = rd(Q + "\\" + os.path.basename(f)[:-4] + ".log")
-    for line in rd(f).splitlines():
-        j = line.split("|")[0].strip()
-        if "|" in line and not line.startswith("#") and not re.search(r" (end|skip|drop) +%s\b" % re.escape(j), log):
-            for m in set(TOK.findall(line)): keep(m, f"pending job {j}")
-# 5 when unsure: records and cases named by a plotting, scoring or paper script of the paper branch
-B = "origin/agent/claude-paper/part2-campaign"
-top = os.path.join(HERE, "..", "..")
-def git(*a): return subprocess.run(["git", "-C", top] + list(a), capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
-for f in git("ls-tree", "-r", "--name-only", B).splitlines():
-    if f.endswith(".py") and re.search(r"paper|fig|plot|table|score|overlay", f, re.I):
-        code = "\n".join(l.split("#")[0] for l in git("show", f"{B}:{f}").splitlines())
-        for m in set(TOK.findall(code)): keep(m, f"named in paper branch {os.path.basename(f)}")
+# keep rules of the paper session (2027-01-02, second message); everything else in scope can go
+for n, r in (("v97kg", "stage C reads its Main.f and v2.map (shift_levels)"), ("v97k", "v97kg is a variant of v97k"), ("v97", "stage A case that v97k and v97kg come from"),
+             ("v6j12csk2V52", "source case of v112 and v102 (new stage A)"), ("v97a", "paper keep list: record"), ("v97kb1", "paper keep list: record (v97kg starts from it)"),
+             ("v97kgb", "stage C takes its level shifts from this record"), ("v6i_b20s", "settle record for a new stage A"), ("v6i_b20r", "paper keep list: record")): keep(n, r)
+for n in ("v76kgb", "v76b1", "v76kb1", "v79hb1", "v79hkb1"): keep(n, "snapshot read by snap_gate's declared test")
+# verify references of ref_check.py (best_chain.json: stage_build, best run, twin reference): every stage build is diffed against them
+J = json.load(open(os.path.join(HERE, "best_chain.json"), encoding="utf-8"))
+for n in list(J["stage_build"].values()) + [J["best"], J["best_twin"]["run"], J["best"][:-1], J["best_twin"]["run"][:-1]]:
+    for suf in ("", "a", "b1", "b", "c"): keep(n + suf, "verify reference or best run (best_chain.json)")
+
+# sources from which v102, v105 and v112 cases are built (replay_settings 'from ..., settle ...')
+for d in dirs(W):
+    if re.match(r"v(102|105|112)(?!\d)", d):
+        for m in re.findall(r"^variant \S+ from ([^,\s]+)(?:, settle (\S+))?", rd(os.path.join(W, d, "replay_settings.txt")), re.M):
+            for n in m:
+                if n: keep(re.split(r"[\\/]", n)[-1], f"source or settle of {d}")
 
 # sizes, reparse points, and the two lists
 k32 = ctypes.windll.kernel32; k32.GetCompressedFileSizeW.restype = ctypes.c_ulong
