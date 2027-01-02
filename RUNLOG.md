@@ -26314,3 +26314,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - `bash iberia_eq/pscad/cleanup_dry.sh`: dry builds of K (v112fa2), G (v112r4), C (v112r4z), Part II C (v112p2r_75_0C) and stage A (v112, --generate-only) in a scratch root with every listed folder hidden from Python: all exit 0, no hidden folder probed. No PSCAD, no run, no live folder written. Folders used: logs_s36/cleanup_drycheck_opened.tsv. Not covered: build_rt stage B, and files PSCAD itself opens (the source cases hold no absolute paths).
 - Dashboard served with the list hidden (port 8799): page and /api 200, no errors, listed runs simply absent.
 - Nothing deleted (the scratch folder drycheck made for this check was removed). Waiting for the paper's go and the owner's confirmation.
+
+### 481. Backup chains C, D, E, F of final A (2027-01-02, agent: claude-main; paper's order, owner's wish)
+
+- All from v112a.snp to r 88, every value from r 0 (r_run.py fc, fd, fe, ff; jobs_s36n144, n145, in that start order). case_diff against v112fa2: one value each. C: 4a Tt1 9.90. F: 4a Tt1 9.82. D: Granada Vt1 1.03131. E: Granada Vt1 1.03151.
+- D and E from `python gra_de.py` (measured signal v112rkb1 + v112rgmab, Tt1 0.86): 1.03131 trips at r 57.264, 1.03151 at r 57.490, A's 1.03141 at r 57.270. The signal's maximum before r 55 is 1.03130.
+- v97kb1 and v6i_b20r are on the keep list, not the delete list (no change needed). Deletion waits for the owner's answer.
