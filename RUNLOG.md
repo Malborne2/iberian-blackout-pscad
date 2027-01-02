@@ -26262,3 +26262,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - run_guard: v112r3b Granada r 57.00 (Vt1 1.03147 / 0.5 s; offline prediction 57.128, report 57.22); v112r4b r 57.27 (1.03141 / 0.86 s; predicted 57.270).
 - v112r3 is 0.27 s before r 57.27, under the 0.3 s stop limit; it runs on. The offline method is about 0.00001-0.00004 pu high at this limit (57.001 is its next step down).
+
+### 472. Stage C of the Granada backup (2027-01-02, agent: claude-main; paper's order)
+
+- v112r4z (bkc_run.py): stage C from v112r4b.snp to r 88, middle delays. case_diff v112r3 v112r4z: Granada Vt1 and Tt1 only; v112r4 v112r4z: 0. Queued (jobs_s36n139). Label "v112, Granada backup, collapse".
