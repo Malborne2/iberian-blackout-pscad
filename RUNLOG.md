@@ -25893,3 +25893,12 @@ Commands: `curve_shift.py`, `report_overlay.py <run>c --tw 1 --xlim 50 86 --zoom
 - v112fgc: Granada r 57.267 (setting as A), 4a 76.49, exchange rms 753 MW, best shift -0.02 s, 719 MW after the shift, Carmona 3.4 kV. Run A: 740, -0.02, 736, 3.4. Same plants and order; the six groups trip r 78.10-79.04. All settings in the case file before the first stage (11:18:22 against 11:18:25).
 - A and G are equal within the spread of the variants; the owner chooses. All Part II 3.0 preparation (r 0-55) is built on A and also valid for G (sec 254), but the dry builds of the later stages are on A.
 - Audit: impact of the open findings in `iberia_eq/audit/MODEL_AUDIT.md` section 9.1.
+
+### 259. Listed losses by relay: settings, dormancy check and test order (2027-01-02, agent: claude-paper; owner: "Yes but I don't want another run from 0")
+
+- **Law [fit]:** stage 3 of three plants takes the place of the 15 clock steps (r 80.02-81.50, 2,033 MW in the report, effective 1,140-1,300 MW in run A). Values only, no new part: GRA (Sbase 1421.11) Vt3 1.1060, Tt3 2.16 s, Share2 0.30, Share3 0.50; SE (1497.78) Vt3 1.1150, Tt3 0.05 s; VAL (2015.56) Vt3 1.1120, Tt3 0.20 s. Together about 1,310 MW.
+- `listed_loss_relays.py v112fa2 v112fa2b1 v112fa2b v112fa2c`: the replay gives the recorded stage 3 trips (WAN 80.52 against 80.39, SCE, BAD, CAC, SE, VAL within 0.01 s).
+- **Dormant r 0-76:** highest voltage 6.8 / 11.7 / 9.8 kV below the limits; no pick-up. The shares change nothing while no stage has tripped. So the stage from run A's r 76 snapshot equals a run from r 0 with these values. **Owner accepted this check instead of a new run from r 0.**
+- Part II 2.0 records: no trip in v112gfm0Cc and v112p5_0Cc to r 130; in the reference v112p2REF0c GRA 80.12, SE 82.66, VAL 82.77.
+- **Forecast for the test** (open replay): GRA 80.1, SE 80.8, VAL 80.9; exchange rms 700-950 MW, shift within 0.06 s, Carmona within 4.5 kV, separation and collapse within 0.3 s of run A. Main risk: one 580 MW step instead of ten small ones.
+- **Load flow question:** v111kb1 (fix applied) has every unit at design: units 11,536 MW (run A 12,475), N unit 667 MW / -25 Mvar (660 / 658), import 531 MW at r 53 (1,216). The N unit alone gives about 680 Mvar less than in run A, a likely reason for Carmona 4.6 kV low. Not started.
