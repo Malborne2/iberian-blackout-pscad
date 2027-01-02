@@ -26246,3 +26246,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - P2r 75 unforced: G then C to r 130, chain v112p2r_75_0 declared in best_chain.json as an exact copy of rung 100, prediction committed, state check STATE PASS (same lines as rung 100), ref_check PASS. case_diff v112p2r_100_0C v112p2r_75_0C: reactor AR 100 -> 75 only. Queued after the backup holds its solver, as the one try for an eighth (MAX 8).
 
 - 06:15: the eighth solver started (v112p2r_75geb, MAX 8); eight solvers running. (Sec 468, agent: claude-main.)
+
+### 469. P2r 75 stage G stopped by the guard; tag added to the mitigation list and queued again (2027-01-02, agent: claude-main)
+
+- 06:25:49 run_guard: "v112p2r_75geb: DEVIATES from the best run: Granada not tripped by r 57.80". My omission: the G tags of the 50, 100, 250 and 350 Mvar rungs are in mitigation/MITIGATION_RUNS.txt (measure runs are logged, not stopped; sec 405); 75 was not added before queueing.
+- Added v112p2r_75geb (live and branch copies). Queued again: G then C (jobs_s36n138). No other check changed.

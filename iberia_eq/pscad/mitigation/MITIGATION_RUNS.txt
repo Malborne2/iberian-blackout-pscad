@@ -47,3 +47,4 @@ v112p2r_350geb  # S36 sec 405: Part II round 3 rung (paper): no Part II run is s
 v112p5_1105geb  # S36 sec 405: Part II round 3 rung (paper): no Part II run is stopped for differing from the best run (owner)
 v112p5_1115geb  # S36 sec 405: Part II round 3 rung (paper): no Part II run is stopped for differing from the best run (owner)
 v112p5_1150geb  # S36 sec 405: Part II round 3 rung (paper): no Part II run is stopped for differing from the best run (owner)
+v112p2r_75geb  # S36 sec 469: Part II rung (paper 2027-01-02), as the 50-350 rungs: a measure run is logged, not stopped (owner, sec 405)
