@@ -26365,3 +26365,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper checked the 36 stage c audits and part3_run.py; P3F with Kiq 0 from r 76 is intended; nothing of stages g or c runs before the owner chooses the best run (if G, repeat dry builds and audit for base v112fg first). Ref E runs first and must collapse before the others are judged; its record checks the forced times of Ref F (r 57.27 / 76.44).
 - best_chain.json: 26 chains v112A<code>_E / _F (r 0 measures, p2r, p2s1, p2s3, p6a, p6b), levers as round 2.0, control = v112Aref_<version>[C]; predictions from the paper's plan table; state checks pass.
 - part3_dry.py v112fa2 for these: 44 of 44 pass, audit exit 0 on the stage c ones.
+
+### 489. Final G complete; run A's collapse stage with listed losses on relays started (2027-01-02, agent: claude-main)
+
+- v112fg: Granada r 57.267, 4a r 76.488, median below 47.5 Hz at t 94.69, exit 0. A, B, C, D, F, G all in (sec 484 and before).
+- v112fa2L (paper's order, owner agreed in the paper session): lr_run.py, stage C from v112fa2b.snp, record v112fa2Lc, jobs_s36n150. snap_gate: all changes LIVE; ref_check pass (chain v112); parameter diff against v112fa2: the 8 plant values and 15 gains (a 16th line is UN23 0 -> -0). Gas unit and HVDC block as in A. Dashboard "RLY, Run A, listed losses by relay".
+- 17:57: solver writing from t 88.015, snapshot loaded.
