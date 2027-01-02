@@ -36,6 +36,31 @@ def syntax(path):
     return out
 
 
+def guard_tags(command):
+    """Part II (tag v112p*) stage tags the run guard watches for a job command: v112_run.py g <code>[@size], or stage_variant.py --name v112p..."""
+    out = []
+    for code, size in re.findall(r"v112_run\.py\s+g\s+(p\w*)(?:@(\d+))?", command): out.append(f"v112{code}_{size}geb" if size else f"v112{code}geb")
+    if "stage_variant.py" in command and (m := re.search(r"--name[ =]+(v112p\w+)", command)):
+        frm = re.search(r"--from[ =]+(\w+)", command); frm = frm.group(1) if frm else ""
+        if frm == "b1": out += [m.group(1) + "b1"] + ([m.group(1) + "b"] if "--through" in command else [])
+        elif frm == "b2": out.append(m.group(1) + "b")
+    return out
+
+
+def unlisted(path, folder):
+    """paper 2027-01-02: a Part II job whose tag is not in the guard's what-if list (mitigation/MITIGATION_RUNS.txt next to the queue
+    folder, as run_guard reads it) is refused here, before it is queued; otherwise the guard would stop it during the run."""
+    mitf = os.path.join(folder, "..", "mitigation", "MITIGATION_RUNS.txt")
+    try: listed = {l.split()[0] for l in open(mitf, encoding="utf-8") if l.strip() and not l.startswith("#")}
+    except OSError: return [f"the run guard's what-if list cannot be read: {mitf}"]
+    out = []
+    for ln in open(path, encoding="utf-8").read().split("\n"):
+        p = [x.strip() for x in ln.split("|", 3)]
+        if not ln.strip() or ln.lstrip().startswith("#") or len(p) != 4: continue
+        out += [f"{p[0]}: REFUSED, Part II tag {t} is not in the run guard's what-if list, so the guard would stop the run. Add a line '{t}  # reason' to {os.path.normpath(mitf)} first." for t in guard_tags(p[3]) if t not in listed]
+    return out
+
+
 def problems(folder=QUEUE, extra=None):
     """[(file name, problem)] for every job file in folder; extra = (stem, path) is checked as if it were already there."""
     files = {os.path.splitext(os.path.basename(f))[0]: f for f in glob.glob(os.path.join(folder, "*.txt"))}
@@ -61,7 +86,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--dir", default=QUEUE); ap.add_argument("--add"); ap.add_argument("--name"); a = ap.parse_args()
     if a.add and not a.name: sys.exit("--add needs --name <stem>")
     P = problems(a.dir, (a.name, a.add) if a.add else None)
-    if a.add: P = [p for p in P if p[0] == a.name + ".txt"] + [(a.name + ".txt", m) for m in syntax(a.add)]
+    if a.add: P = [p for p in P if p[0] == a.name + ".txt"] + [(a.name + ".txt", m) for m in syntax(a.add) + unlisted(a.add, a.dir)]
     for f, m in P: print(f"QUEUE ALERT {f}: {m}")
     if a.add and not P: shutil.copyfile(a.add, os.path.join(a.dir, a.name + ".txt")); print(f"queued {a.name}.txt")
     if not a.add and not P: print("queue check: all job files readable")

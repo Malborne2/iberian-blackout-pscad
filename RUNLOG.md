@@ -26251,3 +26251,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - 06:25:49 run_guard: "v112p2r_75geb: DEVIATES from the best run: Granada not tripped by r 57.80". My omission: the G tags of the 50, 100, 250 and 350 Mvar rungs are in mitigation/MITIGATION_RUNS.txt (measure runs are logged, not stopped; sec 405); 75 was not added before queueing.
 - Added v112p2r_75geb (live and branch copies). Queued again: G then C (jobs_s36n138). No other check changed.
+
+### 470. A Part II job whose tag is not in the guard's what-if list is refused when queued (2027-01-02, agent: claude-main; paper's order)
+
+- queue_check.py --add: for v112_run.py g p<code>[@size] and stage_variant.py --name v112p..., the watched stage tags must be in mitigation/MITIGATION_RUNS.txt, else the file is refused with the tag and the line to add. Only jobs added with queue_check are checked.
+- test_guard_list.py: made-up tag refused (also through --add; nothing queued). 24 Part II stage G tags in the queue folder, 5 not listed: v112p10geb, v112p2rF_350geb, v112p2rFgeb, v112p3fFgeb, v112p5Fgeb. All those jobs have ended or were skipped; none waits. List unchanged (forced runs trip Granada at the report time and passed the guard); a new queueing of them would be refused.
+- The running guard and runs were not touched.
