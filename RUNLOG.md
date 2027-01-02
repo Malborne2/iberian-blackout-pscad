@@ -26201,3 +26201,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - search_4a_g.py v112rG4p2 v112rG4p3 (v112kb1 + stage G + running stage C): 1.0731/9.9 operates at r 76.439, holds within 0.1 s for +-0.24 kV, pick-up r 66.54. Next best with another delay: 1.0663/12.25 (r 76.443, +-0.16 kV).
 - v112r stages G and C will be rerun from v112rkb1.snp as v112r2 (r2_run.py), 4a Vt1 1.0731. STAGE_CHECK_ONLY passed; case_diff v112rk v112r2: that one value only.
 - Stage K of v112r ran with 4a at 1.0746: it needs a rerun later to be free of changes. Before using its snapshot, check that 1.0731 would not have picked up and tripped before r 55.
+
+### 460. 4a at 1.0731 / 9.9 confirmed; second full chain v112rkq from r 0 (2027-01-02, agent: claude-main; paper's order)
+
+- margin_4a.py v112rG4p2 v112rG4p3: voltage shift before the trip moves by more than 0.2 s: 1.0731/9.9 +0.48 / -0.455 kV; 1.0746/9.67 +0.43 / -0.46 kV. 1.0731/9.9 kept.
+- r_run.py kq: v112r from v112a.snp, K -> G -> C, 4a 1.0731/9.9 from r 0 (records v112rkq*), label "v112 final, no change during the run". STAGE_CHECK_ONLY passed; case_diff v112rk v112rkq: 4a Vt1 only. Queued as RKQ (jobs_s36n126, priority).
+- Check in v112rk and v112rkq that the 4a timer has not started before r 55.
