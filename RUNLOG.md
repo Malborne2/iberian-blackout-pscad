@@ -26218,3 +26218,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 462. Parallel stage C of the first chain: short delays, not long (2027-01-02, agent: claude-main; paper's change)
 
 - The extra test (v112rG4p2y) shows the short delays take off 0.04 s, not 0.06 s, so the best set lies between middle and short. Main stage C of v112r2 keeps the middle set; the parallel one, if a slot is free, is y_run.py v112r2 (WAN 0.05, CAC 0.05, SCE 0.30, BAD 0.60, GRA 0.85, SE 1.05).
+
+### 463. Stage K of v112r clean; chain switched to v112r2 (2027-01-02, agent: claude-main)
+
+- B tests, all stage C: 4a at r 77.014 (1.0703/11), 76.668 (1.0746/9.9; also with the C1 delays, v112rG4p2y), 76.585 (1.0661/12.4).
+- k_chk.py v112rkb1 v112rk: 4a lagged signal at most 1.06126 over r 1-55: its timer never started, at 1.0746 or 1.0731. Granada and 4a not operated.
+- Stopped the old chain (r_run.py k) before it ran stage G with 1.0746. R2 queued (jobs_s36n129): stages G and C from v112rkb1.snp, 4a 1.0731/9.9, middle delays.
+- Stage K ran with 4a at 1.0746 and the Cw delays, none of which act before r 55; the clean chain v112rq confirms this.
