@@ -26345,3 +26345,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - r_run.py A<code> (code ref, gfm, p1, p4, p10, p4e, gfm34, p3f, p7): final A settings (fa2) from r 0 plus the settings and patches of the measure's v112 stage K build log, stage K only from the measure's cold snapshot; patch_ctltrip before gate-on for gfm, gfm34, p1.
 - STAGE_CHECK_ONLY: v112Aref passes and equals v112fa2. The eight measure cases are refused by ref_check ("differs from the best chain beyond the declared levers of v112"): no v112A chains in best_chain.json.
 - case_diff v112Aref v112A<code> equals case_diff v112k v112<measure>k line for line, all eight. Nothing queued; declaration and predictions asked of the paper session.
+
+### 486. Part II 3.0 first stages declared and queued (2027-01-02, agent: claude-main; paper's go)
+
+- best_chain.json: chains v112A<gfm,p1,p4,p10,p4e,gfm34,p3f,p7>, copies of the round 2.0 chains (P10 from v112p10s800) with control b1 = v112Aref; no other rule changed. Predictions mitigation/predictions/v112A*.md as given by the paper session; outcome word is the E one (p3f: E prevented, F collapsed).
+- measure_gate --state on the cold records (v112a, gfma, p1a, p4a, p7a): STATE PASS all eight (p1, p4, p7 with recorded deviation limits). ref_check passes in STAGE_CHECK_ONLY.
+- Guard list: v112A<code>b1 in MITIGATION_RUNS.txt (both copies). Queue jobs_s36n149 (r_run.py A<code>), P7 last. Dashboard labels "<code>, Part II 3.0, 0-55 s"; both dashboards restarted.
+- 13:49: v112Agfm and v112Ap1 simulating, 8 solvers.
