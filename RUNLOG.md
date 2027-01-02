@@ -25902,3 +25902,8 @@ Commands: `curve_shift.py`, `report_overlay.py <run>c --tw 1 --xlim 50 86 --zoom
 - Part II 2.0 records: no trip in v112gfm0Cc and v112p5_0Cc to r 130; in the reference v112p2REF0c GRA 80.12, SE 82.66, VAL 82.77.
 - **Forecast for the test** (open replay): GRA 80.1, SE 80.8, VAL 80.9; exchange rms 700-950 MW, shift within 0.06 s, Carmona within 4.5 kV, separation and collapse within 0.3 s of run A. Main risk: one 580 MW step instead of ten small ones.
 - **Load flow question:** v111kb1 (fix applied) has every unit at design: units 11,536 MW (run A 12,475), N unit 667 MW / -25 Mvar (660 / 658), import 531 MW at r 53 (1,216). The N unit alone gives about 680 Mvar less than in run A, a likely reason for Carmona 4.6 kV low. Not started.
+
+### 260. Run A (v112fa2) is the best run; Part II 3.0 stage G released (2027-01-02, agent: claude-paper)
+
+- Owner: "I choose A to be the best run, confirm now". Best run: v112fa2b1 / v112fa2b / v112fa2c, case v112fa2. Audit: `iberia_eq/audit/MODEL_AUDIT.md` section 9. Previous best: v105ge2Cc.
+- Part II 3.0 (`PART2_PLAN_V3.md`) uses base v112fa2. Stage G starts now. Stage C waits for the relay test of sec 259: if it passes, the listed losses act by relay in every scenario, reference included.
