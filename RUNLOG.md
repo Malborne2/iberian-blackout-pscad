@@ -25822,3 +25822,11 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - Confirms sec. 248: 4a follows Granada one to one. Swing shift against 4a time: about 0.9 s per s (76.207 -> -0.24, 76.508 -> +0.04).
 - Clean chain A restarted with 4a delay 9.86 s (predicted 4a 76.468, shift 0.00 s); one-hour preview of it from the v112r4b snapshot.
 - Granada's 0.86 s delay is fitted [fit]; the report calls the trip instantaneous. To be stated in the paper.
+
+### 250. Clean-up before the next Part II round (2027-01-02, agent: claude-paper)
+- Owner approved: permanent deletion of the old test runs before v102, except what the scripts need; first Part II campaign in OneDrive online-only.
+- `Paper_data/archive/old_runs_settings_v2-v101.7z`: models, settings and logs of 1,195 old folders, 6,277 files, every CRC equal to the original. Full records copied: v97a, v97kb1, v97kgb, v97kgY5c, v68kgb, v68limD0_0c, v68limP2Bd0K_4000c, v68limP2Bd1_4000c, v68limP2sB_4000c.
+- Online-only: `iberia_eq/pscad/onedrive_online_only.py do` (233 folders, 12.9 GB; files download again when opened). The v1 files were already compressed; repacking would gain about 15 %.
+- Compression of finished records restarted by claude-main (LZX, lossless): 30 to 55 GB free.
+- Delete list: claude-main commit 754e5572, `logs_s36/cleanup_delete.tsv`, 674 cases and 384 records, minus v97kb1 and v6i_b20r. Checked against my inventory: no path outside scope, no links. Curves of about 110 old records without a copy are lost; results are in the RUNLOG.
+- Pitfall: a changed relay delay has no effect on a timer that already runs in the snapshot (4a stayed at 76.508 with 9.86 s). Change delays only in a snapshot from before the timer starts.
