@@ -26207,3 +26207,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - margin_4a.py v112rG4p2 v112rG4p3: voltage shift before the trip moves by more than 0.2 s: 1.0731/9.9 +0.48 / -0.455 kV; 1.0746/9.67 +0.43 / -0.46 kV. 1.0731/9.9 kept.
 - r_run.py kq: v112r from v112a.snp, K -> G -> C, 4a 1.0731/9.9 from r 0 (records v112rkq*), label "v112 final, no change during the run". STAGE_CHECK_ONLY passed; case_diff v112rk v112rkq: 4a Vt1 only. Queued as RKQ (jobs_s36n126, priority).
 - Check in v112rk and v112rkq that the 4a timer has not started before r 55.
+
+### 461. Final group delays; clean chain restarted as v112rq (2027-01-02, agent: claude-main; paper's order)
+
+- Tt1: WAN 0.05, CAC 0.05, SCE 0.40, BAD 0.70, GRA 0.95, SE 1.15; 4a 1.0731/9.9; Vt1 and the rest unchanged.
+- B tests, stage C: 4a at r 76.668 (1.0746/9.9) and 76.585 (1.0661/12.4); 1.0703/11 still running.
+- case_diff v112rk v112rq (first chain's K against the clean case): 6 differences: 4a Vt1 1.0746 -> 1.0731; Tt1 CAC 0.1 -> 0.05, SCE 0.5 -> 0.4, BAD 0.8 -> 0.7, GRA 1.05 -> 0.95, SE 1.25 -> 1.15. case_diff v112rq v112r2 (first chain's G and C): 0. The clean chain's K, G and C use one case file.
+- Stopped RKQ (v112rkq, old delays, t about 17) and the waiting p5@1115 job (no solver yet; queued again, jobs_s36n128). RQ started 04:21 (jobs_s36n127), simulating at 04:26.
