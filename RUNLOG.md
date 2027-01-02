@@ -26239,3 +26239,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - gra_pick.py / gra_pick2.py (lagged 0.151 s, plain relay): no Vt1 gives r 57.27 +-0.05 with Tt1 0.5 (57.163 up to 1.03156, 57.855 from 1.03157). Offline at 1.0310 gives about r 55.39, PSCAD 55.434.
 - Chosen: Vt1 1.03147, Tt1 0.5 unchanged: r 57.128; trip moves over 0.3 s for +0.00009 or -0.00015 pu (+0.036 / -0.060 kV); dormant before r 55 (max 1.03130 on the 1 ms grid to r 55). 1.03141 / 0.86 s would give r 57.270, +-0.04 kV; not taken (not clearly wider; SOURCES: setting t = 0 s).
 - v112r3 (r2_run.py ... v112rk 1.03147): stages G, C from v112rkb1.snp, 4a 1.0731/9.9, middle delays. v112rq2 (r_run.py q2): stage K only from v112a.snp. Stopped RQ (v112rq). case_diff v112rq v112rq2: Granada Vt1 only; v112rq2 v112r3: 0.
+
+### 468. Granada backup and P2r 75 Mvar (2027-01-02, agent: claude-main; paper's order)
+
+- v112r4 (bk_run.py): stage G only from v112rkb1.snp, as v112r3 but Granada 1.03141 / 0.86 s (case_diff v112r3 v112r4: those two). Stage C only on the paper's word. Queued (jobs_s36n136).
+- P2r 75 unforced: G then C to r 130, chain v112p2r_75_0 declared in best_chain.json as an exact copy of rung 100, prediction committed, state check STATE PASS (same lines as rung 100), ref_check PASS. case_diff v112p2r_100_0C v112p2r_75_0C: reactor AR 100 -> 75 only. Queued after the backup holds its solver, as the one try for an eighth (MAX 8).
