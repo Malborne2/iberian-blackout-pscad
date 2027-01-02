@@ -25848,3 +25848,13 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
   P2r forced 350 Mvar: no separation, 6 trips, 49.81 Hz at r 130 and falling: not settled. P5 1.105, 1.115 and 1.150 pu: prevented, no trip, 49.96 Hz.
 - `law_forecast.py <records>`: would the six voltage-triggered losses act in the 2.0 records? No in GFM, GFM34, P1, P4, P4e, P10 forced; yes in P3F forced, P2r forced, P2s 1 s. Check on v112r4qc: first actions within 0.04 s of the real ones.
 - Plan: mitigation/part2/PART2_PLAN_V3.md, 18 scenarios, each emergent and forced. Ordered now: stage K (r 0-55) of gfm, p1, p4, p10, p4e, gfm34, p3f, p7 with the values of v112fa2.
+
+### 254. Review of all Part II 3.0 settings before more solver time (2027-01-02, agent: claude-paper; asked by the owner)
+Read from the built cases and raw records, `part2_case_audit.py <base> <cases>` and `case_diff.py`:
+- v112Aref = v112fa2. In all eight measure cases no relay, size or power field of the 21 plants differs; the 19 units are unchanged except the lever (P3F 8 units, P7 16 units and 6 pumps). case_diff skips the units of P4 (19 against 25), so they were compared separately: 19 unchanged, 6 new, 2,000 MVA.
+- Sizes: GFM and P1 at SCE and BAD (24 %), GFM34 at four other groups (Sbase 998.89, 2015.56, 2978.89, 1784.44), limit 1.1 pu; P1 slope 2 %, lag 0.43 s, Q limit 0.3 pu; P10 800 Mvar; P4e 600 Mvar; H x 1.2. patch_ctltrip in gfm, gfm34, p1.
+- All eight measures act in their 2.0 stage K (v112 base): at r 54 -4 to -16 kV at SCE, P7 none, as expected. Side effect: 190-690 MW less import (P7 none), largest for P10.
+- FOUND 1: the cases carry the best run's clock-timed events (15 losses 2,773 MW, 330 MW unit r 80.10, HVDC block r 83.96). Harmless before r 80; must be switched off in stage G or C. Automatic gate added. All 2.0 collapse stages had them off.
+- FOUND 2: P5c started at r 76 in 2.0, after Granada's trip with the normal delay. 2.0's "collapse" is not a result for a plant setting that always applies. 3.0 starts it at r 55.
+- Dry tests of P2s, P6a, P6b, C1, C2 and loss = 0 on a copy of v112Aref: all apply. P2s and P6a take thresholds from a record: it must be the new base's stage G record, not v112geb.
+- The v112_run.py values for Granada (1.0342 + shift), 4a (1.0772 + shift), v0 and GBASE belong to 2.0 and must not be used for 3.0.

@@ -26,7 +26,7 @@ Forcing replaces only these two relays. Both versions of a scenario use the same
 | 10 | P5 | Higher trip limits, all plants and groups | 1.125 pu | r 55 | prevented / not settled | same |
 | 11 | P2s | Reactors in the south after 1 s | 1,500 Mvar | r 76 | not settled / - | **open**: three groups (WAN, CAC, SCE) would now trip at 78.2-78.6 s |
 | 12 | P2s | The same after 3 s | 1,500 Mvar | r 76 | collapse / - | collapse / collapse |
-| 13 | P5c | Longer trip delay, all plants and groups | 5 s | r 76 | collapse / - | collapse / collapse |
+| 13 | P5c | Longer trip delay, all plants and groups | 5 s | **r 55** | not comparable (*) | **open** / collapse |
 | 14 | P6a | HVDC absorbs reactive power | 1,200 Mvar | r 76 | collapse / - | collapse / collapse |
 | 15 | P6b | HVDC reverses | 1,000 MW | r 76 | collapse / - | collapse / collapse |
 | 16 | C1 | No load shedding | - | r 76 | collapse / - | collapse / collapse |
@@ -40,16 +40,24 @@ Forecast with `law_forecast.py` on the 2.0 records (bus voltage against the six 
 - P3F and P2r forced, and P2s after 1 s: the groups act, so these results can change.
 - P5 forced exceeds two of the old group limits by 1-2 kV, but P5 raises the group limits to 1.125 pu as well.
 
+(*) In 2.0 the longer delay started at r 76, after Granada had tripped with its normal delay. A plant setting applies from the start, so the
+2.0 result answers another question ("longer delay after the first trip") and is close to version F. 3.0 sets it at r 55, before any timer runs.
+
 ## Nearly equal pairs
-In the base Granada trips at 57.27 s and 4a at 76.47 s by themselves. For REF, P7 and the scenarios from r 76 (no 0, 8, 11-17) E and F therefore differ by only about 0.03 s.
+In the base Granada trips at 57.27 s and 4a at 76.47 s by themselves. For REF, P7 and the scenarios from r 76 (no 0, 8, 11, 12, 14-17) E and F therefore differ by only about 0.03 s.
 Their F runs are kept (owner: two runs each) but come last. They measure how sensitive a result is to a small change of the first trip.
 
 ## Order
 1. REF E, alone in priority. It must collapse; otherwise stop and tell claude-paper.
-2. No 1-7 and 9-10, E; short scenarios 8 and 11-17 E in the places that become free.
-3. The same F: first 1-7, 9 and 10, then the nearly equal pairs.
+2. No 1-7, 9, 10 and 13, E; short scenarios 8, 11, 12 and 14-17 E in the places that become free.
+3. The same F: first 1-7, 9, 10 and 13, then the nearly equal pairs.
 4. **Only when all 36 are finished and scored:** extra runs, at most two per scenario, if a result is not settled or disagrees strongly with 2.0.
    First candidates: P2s 2,500 Mvar; P2r forced 350 Mvar; GFM34 forced with another size if its margin is below 2 kV.
+
+## Clock-timed events to switch off (found in the review of 2027-01-02)
+The 0-55 s stages are copies of the best run, so they carry its listed events, all after r 80: 15 losses (2,773 MW), the 330 MW unit (r 80.10) and the HVDC block (r 83.96).
+They do nothing before r 80. Every stage from r 55 or r 76 must set: loss gains 0, Ttrip 1e9, HVDC block 99999. Also Kiq of G1-G7 = 0 from r 76, which the best run does not have.
+Gate: `part2_case_audit.py <base case> <case ending in C>` must return 0 before the run starts. It fails if any of these is still on.
 
 ## Rules
 - To r 130; a run stops 5 s after the collapse. Outcome with settled_check.py from the raw record. No run is stopped for a difference from the best run.
