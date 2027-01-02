@@ -3,7 +3,7 @@ usage: python iberia_eq/audit/state_scan.py <record dir> <case folder> <r,r,...>
 import os, re, sys, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pscad")); from legacy_out import load
 rec, case, rs = sys.argv[1], sys.argv[2], [float(x) for x in sys.argv[3].split(",")]
-B = os.path.join(case, "v2.gf81_x86"); fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(B, "Main.f"), encoding="latin-1").read()); mp = open(os.path.join(B, "v2.map"), encoding="latin-1").read()
+B = os.path.join(case, "v2.gf81_x86"); fs = re.sub(r"&\s*\n\s*&", "", open(os.path.join(B, "Main.f"), encoding="latin-1").read()); mp = __import__("rec_order").mp(rec, case)
 t, c = load(rec, "v2"); r = t - 12
 def calls(n, d): return [[v.strip() for v in x.split(",")] for x in re.findall(rf"CALL {n}\((.*?)\)\s*\n", fs, flags=re.S)], list(dict.fromkeys(re.findall(rf'Path="Main\(0\)\\({d}\(\d+\)):', mp)))
 W = [(r > a - .05) & (r < a + .05) for a in rs]; q = lambda n, m: float(c[n][m].mean())

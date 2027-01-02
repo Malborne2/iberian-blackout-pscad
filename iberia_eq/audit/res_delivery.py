@@ -3,7 +3,7 @@ after a trip: reactive power still fed to the grid. usage: python iberia_eq/audi
 import os, re, sys, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pscad")); from legacy_out import load
 rec, case, rs = sys.argv[1], sys.argv[2], [float(x) for x in sys.argv[3].split(",")]; t, c = load(rec, "v2"); r = t - 12; B = case + "/v2.gf81_x86/"
-fs = re.sub(r"&\s*\n\s*&", "", open(B + "Main.f", encoding="latin-1").read()); mp = open(B + "v2.map", encoding="latin-1").read()
+fs = re.sub(r"&\s*\n\s*&", "", open(B + "Main.f", encoding="latin-1").read()); mp = __import__("rec_order").mp(rec, case)
 cl = [[v.strip() for v in x.split(",")] for x in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n", fs, flags=re.S)]; od = list(dict.fromkeys(re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):', mp)))
 NORTH = ("ARA", "CYL", "Segovia", "VAL", "Cuenca", "SE_R12", "PTS")
 for a in rs:

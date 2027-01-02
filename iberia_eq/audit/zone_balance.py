@@ -16,7 +16,7 @@ for u in main.iter("User"):
     p = {q.get("name"): q.get("value") for q in u.iter("param")}
     if (u.get("defn") or "").endswith("varrlc0") and p["RLC"] == "0" and p["R"].startswith("RLoad_"):
         b = p["R"][6:]; b0 = "CATm" if b == "CATm" else b; v = V(b0); add(AREA[b0], "load", 160000 / float(p["X0"]) * (v / 400) ** .8 if p["X0"] != "0.0" else 0)
-fs = re.sub(r"&\s*\n\s*&", "", open(case + "/v2.gf81_x86/Main.f", encoding="latin-1").read()); mp = open(case + "/v2.gf81_x86/v2.map", encoding="latin-1").read()
+fs = re.sub(r"&\s*\n\s*&", "", open(case + "/v2.gf81_x86/Main.f", encoding="latin-1").read()); mp = __import__("rec_order").mp(rec, case)
 def calls(n, d): return [[v.strip() for v in x.split(",")] for x in re.findall(rf"CALL {n}\((.*?)\)\s*\n", fs, flags=re.S)], list(dict.fromkeys(re.findall(rf'Path="Main\(0\)\\({d}\(\d+\)):', mp)))
 UN = {"RT_4": "N", "RT_10": "N", "RT_11": "N", "RT_8": "PT", "RT_5": "N", "RT_12": "N", "RT_2": "E", "RT_3": "E", "BRKE3": "E", "RT_1": "SW", "RT_7": "E", "RT_16": "E", "RT_14": "SW", "RT_13": "SW", "RT_15": "SW", "RT_6": "SW"}
 for x, u in zip(*calls("SyncUnitDyn", "SyncUnit")):

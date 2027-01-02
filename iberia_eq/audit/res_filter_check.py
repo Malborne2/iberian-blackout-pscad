@@ -5,7 +5,7 @@ sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 2)[0] + "/pscad"); fr
 rec, case = sys.argv[1:3]; B = case + "/v2.gf81_x86/"
 s = re.sub(r"&\s*\n\s*&", "", open(B + "Main.f", encoding="latin-1").read())
 cl = [[v.strip() for v in x.split(",")] for x in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n", s, flags=re.S)]
-od = list(dict.fromkeys(re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):', open(B + "v2.map", encoding="latin-1").read())))
+od = list(dict.fromkeys(re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):', __import__("rec_order").mp(rec, case))))
 t, c = load(rec, "v2"); r = t - 12
 for a in map(float, sys.argv[3:]):
     m = (r >= a) & (r < a + 0.2); blk = []; run = []

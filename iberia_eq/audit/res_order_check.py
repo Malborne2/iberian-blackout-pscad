@@ -6,7 +6,7 @@ rec, case = sys.argv[1:3]; R = [float(x) for x in sys.argv[3:]] or [0.0]
 B = case + "/v2.gf81_x86/"; j = lambda f: re.sub(r"&\s*\n\s*&", "", open(B + f, encoding="latin-1").read())
 s = j("Main.f"); L = [l.strip() for l in s.split("\n")]
 cl = [[v.strip() for v in x.split(",")] for x in re.findall(r"CALL RES_PlantDyn\((.*?)\)\s*\n", s, flags=re.S)]
-od = list(dict.fromkeys(re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):', open(B + "v2.map", encoding="latin-1").read())))
+od = list(dict.fromkeys(re.findall(r'Path="Main\(0\)\\(RES_Plant\(\d+\)):', __import__("rec_order").mp(rec, case))))
 def y2(pr):   # RAMPn_EXE(TT,PRnu): its X1/X2/Y1/Y2 come from the matching configuration call
     n = re.search(rf"CALL (\w*RAMP\w*)_EXE\(\s*TT\s*,\s*{pr}u\s*\)", s); k = [m.start() for m in re.finditer(r"CALL \w*RAMP\w*_EXE\(", s)].index(n.start())
     return CFG[k]

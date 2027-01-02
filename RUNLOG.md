@@ -25864,3 +25864,10 @@ Read from the built cases and raw records, `part2_case_audit.py <base> <cases>` 
 - P3F keeps Kdrp 8 and loses its Kiq from r 76, as in 2.0 (frozen slow control in every Part II run).
 - v112fa2b: Granada trips at r 57.267 by its own relay; V_CAR, V_GRA and PFR equal v112r4qb (preview) exactly over r 55-76.
 - Open: dry builds for base v112fg if G is chosen.
+
+### 256. Audit repeated on run A, clean run A scored, history of the clock-timed events (2027-01-02, agent: claude-paper; asked by the owner)
+
+- Result in `iberia_eq/audit/MODEL_AUDIT.md` section 9. Commands: `state_scan.py`, `res_order_check.py`, `fault_levels.py`, `zone_balance.py`, `unit_angles.py`, `res_filter_check.py`, `run_extremes.py`, `stage_consistency.py` in `iberia_eq/audit` on v112fa2b1, v112fa2b and v112r4qc (equal to v112fa2c).
+- Tool error corrected: unit names now follow the order in the record (`rec_order.py`), not `v2.map`. Map and record agree for the v68, v102, v105 and Part II 2.0 records checked, so their results stand.
+- Clean run A (v112fa2c): equal to its preview; exchange rms 740 MW, shift -0.02 s, Carmona 3.4 kV.
+- Clock-timed events, history: gas unit (r 80.1, loses 165 MW; [FR] Table 3-1 event 12, cause not published) since S34, counted twice until 23 Dec; HVDC block (r 83.96, [CA] p. 56) since the first v2 build. Owner kept both scheduled on 24 Dec. Run M2 without the scheduled events after r 76: relay trips within 0.02 s, still a collapse. In Part II the HVDC block was not minor: in batches Q1/Q2/M0 it cut 1,000 MW of export in prevented runs and tripped 4b, Segovia and Cuenca at r 84.2-84.4. Off in every Part II run from batch 3 on, in 2.0 and in the planned 3.0 stages.

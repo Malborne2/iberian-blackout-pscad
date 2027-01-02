@@ -6,7 +6,7 @@ R, C = os.environ["PSCAD_RUNS"], os.environ["PSCAD_CASES"]
 for run in sys.argv[1:]:
     try:
         w = [l for l in open(f"{R}/{run}/run.log", encoding="utf-8", errors="replace") if "work:" in l][-1]; case = C + "/" + re.split(r"[\\/]", w.split("work:")[1].split()[0])[-1]; B = case + "/v2.gf81_x86/"
-        fs = re.sub(r"&\s*\n\s*&", "", open(B + "Main.f", encoding="latin-1").read()); mp = open(B + "v2.map", encoding="latin-1").read(); t, c = load(f"{R}/{run}", "v2"); r = t - 12
+        fs = re.sub(r"&\s*\n\s*&", "", open(B + "Main.f", encoding="latin-1").read()); mp = __import__("rec_order").mp(f"{R}/{run}", os.path.dirname(os.path.dirname(B))); t, c = load(f"{R}/{run}", "v2"); r = t - 12
         g = lambda n, d: list(zip([[v.strip() for v in x.split(",")] for x in re.findall(rf"CALL {n}\((.*?)\)\s*\n", fs, flags=re.S)], dict.fromkeys(re.findall(rf'Path="Main\(0\)\\({d}\(\d+\)):', mp))))
         for a in (r[0] + .5, r[-1] - .5):
             m = abs(r - a) < .25; q = lambda n: float(c[n][m].mean()); U = [(x, u) for x, u in g("SyncUnitDyn", "SyncUnit") if float(x[1]) < 5000]

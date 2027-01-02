@@ -100,3 +100,40 @@ New in v102:
 - **AC import before the cascade 2,234 MW, report 1,108 MW.**
 - Droop XCc 0.10 on 16 units, knee 1.21: fitted.
 - Settings do not change between the stages, relays are dormant before r 76 (RUNLOG sec 190). Iberian units stay together until r 83 (within 45 degrees of the NW unit); the pole slip is between Iberia and the Continent.
+
+## 9. Repeat on run A, v112fa2 (2027-01-02, agent: claude-paper)
+
+Same scripts, records v112fa2b1 (r 0-55), v112fa2b (55-76), collapse stage v112fa2c. One case file (v2.pscx, last changed before the first stage) serves all stages.
+
+| No | v102 | Run A | State |
+|---|---|---|---|
+| 1 France path | 24.0 ohm | 24.0 ohm | corrected |
+| 2 Start dispatch | units +722 MW above design; G4 1,192 MW against 570 | units +761 MW (r 0.5); G4 1,213 MW against 570 | open |
+| 3 RES orders | 19,870 MW (design 20,590) | 19,869 MW | open |
+| 4 Loss on the clock | 31 steps, 0.415 of RF_S | 15 steps, 0.214 of RF_S (2,773 MW) after r 80; the clock-timed ramp is replaced by relays on six plant groups | improved; the rest settled by the owner |
+| 5 Filters of tripped plants | 0-2 Mvar | 0-9 Mvar per fully tripped plant | corrected |
+| 6 Load Q exponent | 6 (report 4.13) | not changed | open |
+| 7 Load against frequency | none | none | open |
+| 8 RES netted in the load | 4,047 MW | the same | state in Part I |
+| 10 Fault levels | 2.5-3.7 times the report at hubs | 2.5-3.7 | inherent |
+| 12 Over-excitation limiter | none | none | open |
+| 16 Relay settings | several differ | Sevilla, Caceres as published within 0.6 kV; Malaga 1.0916 / 1.0 s (1.0989 / 1.0); Cuenca 1.0951 / 1.2 (1.11 / 1.2); Segovia 1.0437 / 1.42 (1.1 / 0.5); 4b 1.1004 / 0.2 (1.089 / 1.5) | partly |
+| 17 20 % of each area plant never trips | all ten groups | four groups (Sbase 998.89, 2015.56, 2978.89, 1784.44) | improved |
+| 19 Morocco inertia | 16 s, no source | the same | open |
+| N unit | 656 MW, 663 Mvar, 1.11 pu | 658-662 MW, 657-663 Mvar, 1.11 pu; 1.20 pu at r 79.5 | open |
+| AC import r 76 | 2,234 MW (report 1,108) | 2,003 MW | slightly better, open |
+| Settings changed between stages | some (Kiq, relays) | none | corrected |
+| Granada and 4a on a timer | no | no | corrected |
+
+New checks on run A:
+- Only Granada trips before r 76 (r 57.267). All eleven named plants and the six group stages trip by their own relays. No unit speed differs from the Iberian group before the separation (angles within 45 degrees to r 83).
+- Units above their rating at r 76: 414 MW unit 1.12 pu, N unit 1.11, 1,035 MW unit 1.07, 535 MW unit 1.04, 621 MW unit 1.04. Converter plants 0.76-0.89 pu, below the 1.1 pu limit.
+- **New fitted relays.** Three of the six group limits are below 1.10 pu (WAN 1.0995, GRA 1.0940, SE 1.0915) and Granada's delay is 0.86 s, while the report calls its trip instantaneous. No source: [fit].
+- **Lost renewable power** r 76.15-79.5: 5,748 MW (v105 5,719; report 3,821 in Fig 3-7). Owner accepted a larger loss because the report's list is incomplete; the size must be stated.
+- **Clock events left:** 15 listed losses, one gas unit that loses 165 MW of its output at r 80.10 (earlier notes call it "the 330 MW unit": 330 MW is its design output), HVDC block r 83.96.
+- **Tool error found:** the order of units in v2.map differs from the record when one case folder is rebuilt per stage. The audit scripts now take the order from the record (`rec_order.py`). Sections 1-8 are not affected: map and record agree for v68, v102, v105 and the Part II 2.0 cases checked.
+- **Differences from v105ge2C in units, plants and pumps** (all fields compared): reactive control gain Kiq halved on 16 units from r 0; relay limits and delays of the plants. Nothing else. No field differs from the preview v112r4q. Findings of section 1 not listed in the table above (9, 11, 13-15, 18, 20-22) were not re-measured; no unit, plant or pump field behind them has changed.
+- **Same settings in all stages:** v2.pscx was last written at 08:51:18, run v112fa2b1 started at 08:51:20; the later stages (12:52, 14:25) used the same file.
+- **Run against its preview:** v112fa2c equals v112r4qc exactly (84 voltage and exchange signals, r 76-87.66, largest difference 0.0). Exchange rms 740 MW, best shift -0.02 s; Carmona rms 3.4 kV (v105ge2Cc 787 MW, -0.02 s, 3.3 kV).
+- **Relay trip times:** 4a 76.47, 4b 76.84, 5b1 77.57, Sevilla 77.89, Segovia 77.94, Caceres 78.37, TS3 78.42, Cadiz 78.72, Malaga 78.92, Cuenca 79.13; six groups 78.08-79.11.
+- **Curve faults still visible:** Carmona dip near r 58 (418 kV against 424), 2-4 kV low at r 62-65, exchange about 900 MW too much import before r 76, swing peaks 900 and 1,900 MW too low, frequency below the report after r 81.5.

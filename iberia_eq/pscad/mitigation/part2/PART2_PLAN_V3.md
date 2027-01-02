@@ -55,7 +55,7 @@ Their F runs are kept (owner: two runs each) but come last. They measure how sen
    First candidates: P2s 2,500 Mvar; P2r forced 350 Mvar; GFM34 forced with another size if its margin is below 2 kV.
 
 ## Clock-timed events to switch off (found in the review of 2027-01-02)
-The 0-55 s stages are copies of the best run, so they carry its listed events, all after r 80: 15 losses (2,773 MW), the 330 MW unit (r 80.10) and the HVDC block (r 83.96).
+The 0-55 s stages are copies of the best run, so they carry its listed events, all after r 80: 15 losses (2,773 MW), the gas unit of 330 MW that loses 165 MW (r 80.10) and the HVDC block (r 83.96).
 They do nothing before r 80. Every stage from r 55 or r 76 must set: loss gains 0, Ttrip 1e9, HVDC block 99999. Also Kiq of G1-G7 = 0 from r 76, which the best run does not have.
 Gate: `part2_case_audit.py <base case> <case ending in C>` must return 0 before the run starts. It fails if any of these is still on.
 
