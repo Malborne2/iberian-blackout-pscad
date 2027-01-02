@@ -25871,3 +25871,19 @@ Read from the built cases and raw records, `part2_case_audit.py <base> <cases>` 
 - Tool error corrected: unit names now follow the order in the record (`rec_order.py`), not `v2.map`. Map and record agree for the v68, v102, v105 and Part II 2.0 records checked, so their results stand.
 - Clean run A (v112fa2c): equal to its preview; exchange rms 740 MW, shift -0.02 s, Carmona 3.4 kV.
 - Clock-timed events, history: gas unit (r 80.1, loses 165 MW; [FR] Table 3-1 event 12, cause not published) since S34, counted twice until 23 Dec; HVDC block (r 83.96, [CA] p. 56) since the first v2 build. Owner kept both scheduled on 24 Dec. Run M2 without the scheduled events after r 76: relay trips within 0.02 s, still a collapse. In Part II the HVDC block was not minor: in batches Q1/Q2/M0 it cut 1,000 MW of export in prevented runs and tripped 4b, Segovia and Cuenca at r 84.2-84.4. Off in every Part II run from batch 3 on, in 2.0 and in the planned 3.0 stages.
+
+### 257. Clean v112 runs B, C, D and F scored; Granada's trip time is sensitive (2027-01-02, agent: claude-paper; runs by claude-main)
+
+Commands: `curve_shift.py`, `report_overlay.py <run>c --tw 1 --xlim 50 86 --zoom 70 --prefix <run>b`, `granada_margin.py <case>`. Figures `figs/overlay_v112f{b,c,d,f}c_z.png`.
+
+| Run | Granada limit, delay | Granada r | 4a r | Exchange rms, best shift, after shift | Carmona rms |
+|---|---|---|---|---|---|
+| A v112fa2 | 1.03141, 0.86 s | 57.267 | 76.468 | 740 MW, -0.02 s, 736 | 3.4 kV |
+| B v112fb | 1.03147, 0.5 s | 57.004 | 76.437 | 799, -0.02, 732 | 3.5 |
+| C v112fc | as A (trip time equal) | 57.267 | 76.508 | 904, +0.04, 732 | 2.9 |
+| D v112fd | 1.03131, 0.86 s | 56.860 | 76.007 | 3,331, -0.40, 756 | 11.0 |
+| F v112ff | as A (trip time equal) | 57.267 | 76.428 | 800, -0.02, 738 | 3.7 |
+
+- D differs from A only in Granada's limit, 0.0001 pu lower (case_diff by claude-main). Granada then trips 0.41 s earlier, 4a 0.46 s earlier, and the whole cascade moves with it. Its shape stays (756 MW after the shift).
+- Cause: Granada's voltage stays at its limit before the trip (mean 1.0316 pu between r 55.3 and 56.9, limit 1.0314), so small ripple decides when the timer starts. 4a follows because its timer starts after Granada trips.
+- Consequence: A repeats exactly (sec 251), but its event times are not robust to small voltage changes. In Part II the emergent runs can shift in time for this reason alone; compare outcomes, not times. State in the paper.
