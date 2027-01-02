@@ -26225,3 +26225,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - k_chk.py v112rkb1 v112rk: 4a lagged signal at most 1.06126 over r 1-55: its timer never started, at 1.0746 or 1.0731. Granada and 4a not operated.
 - Stopped the old chain (r_run.py k) before it ran stage G with 1.0746. R2 queued (jobs_s36n129): stages G and C from v112rkb1.snp, 4a 1.0731/9.9, middle delays.
 - Stage K ran with 4a at 1.0746 and the Cw delays, none of which act before r 55; the clean chain v112rq confirms this.
+
+### 464. v112r2 stage G stopped: Granada trips at r 55.43 (2027-01-02, agent: claude-main)
+
+- run_guard: "05:29:49 v112r2b: DEVIATES from the best run: Granada at r 55.43 (best 57.27, tol 0.5)". R2 (jobs_s36n129) exit 1.
+- With every setting from r 0, Granada's lagged relay voltage at r 55 is 1.03149 (1.03030 in v112k, +0.00119). It is above Vt1 1.0310 from r 54.93; the plain relay trips 0.5 s later. 4a never above 1.0557 (limit 1.0731).
+- Record channel names RES_Plant(N) differ between builds (Fortran call order does not). The lagged() mapping is valid only with the build that wrote the record; v112rk's stage K build was overwritten by its stage G build, so v112rkb1 channels were identified by continuity (join_chk.py, gra_new.py). The 4a maximum "1.06126" in the session was read with the wrong build; the conclusion of sec 463 holds.
+- gra_new.py (test stage G signal + shift): r 57.2 needs Vt1 about 1.0320-1.0322; the offline trip jumps 0.5 s within 0.0001 pu and is about that much off PSCAD. Value and the restart of v112rq asked from the paper session. Nothing changed until it answers.
