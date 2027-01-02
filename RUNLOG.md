@@ -26244,3 +26244,5 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - v112r4 (bk_run.py): stage G only from v112rkb1.snp, as v112r3 but Granada 1.03141 / 0.86 s (case_diff v112r3 v112r4: those two). Stage C only on the paper's word. Queued (jobs_s36n136).
 - P2r 75 unforced: G then C to r 130, chain v112p2r_75_0 declared in best_chain.json as an exact copy of rung 100, prediction committed, state check STATE PASS (same lines as rung 100), ref_check PASS. case_diff v112p2r_100_0C v112p2r_75_0C: reactor AR 100 -> 75 only. Queued after the backup holds its solver, as the one try for an eighth (MAX 8).
+
+- 06:15: the eighth solver started (v112p2r_75geb, MAX 8); eight solvers running. (Sec 468, agent: claude-main.)
