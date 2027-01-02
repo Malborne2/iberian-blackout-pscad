@@ -26289,3 +26289,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - v112r4pc (4a Tt1 9.86 from the r 76 snapshot): T_R2_Badajoz4a first on at r 76.508 (read to r 77.26), the same as v112r4zc with 9.9 s. T_R1_Granada r 76.001. So the on-delay already running in a snapshot keeps its old operate time; a changed Tt1 acts only on a timer that starts after the restart.
 - Stopped by PID (python 28244, 29564, 4008; PSCAD 636; cmd 30456; conhost 34640; v2 30224). Chain A (v112fa2), B and v112rq2 untouched.
+
+### 477. Record compression restarted; dependency check for the clean-up (2027-01-02, agent: claude-main; paper's order)
+
+- compress_records.py was not running (log ends 12-27 21:27). It also skipped runs stopped after the collapse, which have no "run done:" line: it now also accepts "record kept, run counts as finished" and leaves a folder alone if any .out is open elsewhere. Restarted (idle priority, CPUs 17-23), left running. v112r3c/v2_01.out SHA-256 identical before and after (b1010cbf...). Free on C: 30 -> 55 GB.
+- Dependency scan (read only: live scripts in repo and w36, 4 pending jobs, running-chain case files, patch lists, stage C inputs). Needed outside v102*, v105*, v111*, v112*: w36, repo, v2_runs (of it v97kgb, v6i_b20s), v97kg, v6j12csk2V52; outside claude-main: solver_slots, v6j12. Nothing deleted; list sent to the paper session.

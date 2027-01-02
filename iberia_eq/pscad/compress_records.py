@@ -12,10 +12,18 @@ RUNS = os.environ.get("PSCAD_RUNS", r"C:\PSCAD_work\claude-main\v2_runs")
 k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p
 k.SetProcessAffinityMask.argtypes = [ctypes.c_void_p, ctypes.c_size_t]; k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint]
 k.SetProcessAffinityMask(k.GetCurrentProcess(), sum(1 << int(c) for c in a.cpus.split(","))); k.SetPriorityClass(k.GetCurrentProcess(), 0x40)   # idle; children inherit
+k.CreateFileW.restype = ctypes.c_void_p; k.CloseHandle.argtypes = [ctypes.c_void_p]
+def in_use(L):                                                # opened with no sharing: fails if any process holds the file
+    for f in L:
+        h = k.CreateFileW(f, 0x80000000, 0, None, 3, 0, None)
+        if h in (None, ctypes.c_void_p(-1).value): return True
+        k.CloseHandle(h)
+    return False
 def todo(d):
     log = os.path.join(d, "run.log")
     if not os.path.exists(log) or time.time() - os.path.getmtime(log) < a.age: return []
-    if "run done:" not in open(log, encoding="utf-8", errors="replace").read(): return []
+    t = open(log, encoding="utf-8", errors="replace").read()     # a run stopped after the collapse has no "run done:" line
+    if "run done:" not in t and "record kept, run counts as finished" not in t: return []
     L = glob.glob(os.path.join(d, "*.out")); mark = os.path.join(d, "lzx.done")
     if os.path.exists(mark) and all(os.path.getmtime(f) <= os.path.getmtime(mark) for f in L): return []
     return L
@@ -24,6 +32,7 @@ while True:
         try:
             L = todo(d)
             if not L: continue
+            if in_use(L): print(time.strftime("%m-%d %H:%M:%S"), os.path.basename(d), "in use, left for the next pass", flush=True); continue
             print(time.strftime("%m-%d %H:%M:%S"), os.path.basename(d), len(L), "files", f"{sum(map(os.path.getsize, L)) / 1e9:.2f} GB", flush=True)
             if not a.dry:
                 for f in L:                                    # one file at a time: the plain copy needs little room
