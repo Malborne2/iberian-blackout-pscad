@@ -25816,3 +25816,9 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - Cause: Granada trips 0.27 s early; the rise at Badajoz that starts the 4a timer comes 0.2-0.25 s earlier than in test v112rG4p2b (Granada 57.21). In the backup v112r4b (Granada 1.03141/0.86 -> 57.27) the rise is at the time of the test. 4a follows Granada about one to one.
 - Two clean chains from r 0: A = v112r4 values; B = v112r3 values with 4a delay 10.13 s.
 - Part II: P2r 100 and 250 Mvar unforced hold to r 130, no trip (f 49.97 Hz, Vmax Carmona 423 and 420 kV). 75 Mvar is running.
+
+### 249. Granada on time puts the cascade back in place (2027-01-02, agent: claude-paper)
+- v112r4zc (Granada 1.03141/0.86 -> 57.27, 4a 1.0731/9.9 -> 76.508, middle delays): exchange 904 MW, best shift +0.04 s -> 732 MW; Carmona 2.9 kV. Groups: WAN 78.12, CAC 78.19, SCE 78.48, BAD 78.81, GRA 78.97, SE 79.15.
+- Confirms sec. 248: 4a follows Granada one to one. Swing shift against 4a time: about 0.9 s per s (76.207 -> -0.24, 76.508 -> +0.04).
+- Clean chain A restarted with 4a delay 9.86 s (predicted 4a 76.468, shift 0.00 s); one-hour preview of it from the v112r4b snapshot.
+- Granada's 0.86 s delay is fitted [fit]; the report calls the trip instantaneous. To be stated in the paper.
