@@ -137,3 +137,13 @@ New checks on run A:
 - **Run against its preview:** v112fa2c equals v112r4qc exactly (84 voltage and exchange signals, r 76-87.66, largest difference 0.0). Exchange rms 740 MW, best shift -0.02 s; Carmona rms 3.4 kV (v105ge2Cc 787 MW, -0.02 s, 3.3 kV).
 - **Relay trip times:** 4a 76.47, 4b 76.84, 5b1 77.57, Sevilla 77.89, Segovia 77.94, Caceres 78.37, TS3 78.42, Cadiz 78.72, Malaga 78.92, Cuenca 79.13; six groups 78.08-79.11.
 - **Curve faults still visible:** Carmona dip near r 58 (418 kV against 424), 2-4 kV low at r 62-65, exchange about 900 MW too much import before r 76, swing peaks 900 and 1,900 MW too low, frequency below the report after r 81.5.
+
+### 9.1 Impact of the open findings (2027-01-02, agent: claude-paper; owner's questions, existing records only)
+
+- **Listed losses:** 15 rows of Table 3-1, r 80.02-81.50, 2,033 MW in the report (SOURCES sec 15, without the gas unit). Scaled x1.5 in the model, but applied to groups that have partly tripped: about 1,140 MW really lost in run A by order change (share and power per plant, r 79.95-81.6), plus at most about 160 MW at two groups that trip meanwhile. The six relay groups (1,986 MW) replaced the fitted *unlisted* loss r 78-79.5, not these rows.
+- **Dispatch:** the fleet is not overloaded: 12,450 MW on 17,600 MVA. 760 MW is the excess over the load flow (11,690 MW).
+- **AC import:** exchange with France +352 MW (r 0.5) to -2,003 MW (r 76), change 2,355 MW: renewables -1,047, units +55, so load and network losses take about 1,360 MW more. Report: +360 to -1,108, change about 1,470. Main cause of the excess: load P exponent 1.5 / 2.0 with the rising voltage (v97 with 0.8: 645 MW at r 53 against 1,321). v107 with 1.2 / 1.6: 674 MW, but Carmona 4 kV low.
+- **Load exponents against [FR] Table 4-23:** Q 6.0 is the industrial value, the top of the table. P 1.5 is the highest value in the table; P 2.0 (six areas) is above it.
+- **Load against frequency:** offline at 1.5 %/Hz no change of the second dip. About 25 GW of load: some 560 MW less at 48.5 Hz (calculated). It would act only after r 80.5, where the model's frequency is below the report.
+- **Over-excitation:** field voltage at rated load about 2.4 pu (calculated from Xd 1.79, Xq 1.71, power factor 0.9). Before r 76 only the N unit is above it (2.87, 120 %). r 80-82 four units reach 2.5-3.4 and the N unit 3.63, for less than 2 s. A limiter needs no electrical node.
+- **Owner's decision:** Morocco's inertia is a fitted value; no longer an open finding. State it as fitted in the paper.
