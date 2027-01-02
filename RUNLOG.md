@@ -26284,3 +26284,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112fa (9.90 s) stopped at 08:50 by PID (python 33468 and its six children); records kept. v112fa2 (r_run.py fa2, jobs_s36n141) from v112a.snp: case_diff v112fa v112fa2: 4a Tt1 only. Label "v112 final A".
 - v112r4p (pv_run.py, jobs_s36n142): stage C from v112r4b.snp with 9.86 s; case_diff v112r4z v112r4p: 4a Tt1 only. Label "v112, preview of final A". No earlier run changed 4a's delay with its timer running, so the carry-over is read from this run's trip time (about r 76.47; r 76.51 would mean it does not).
 - v112fb unchanged. v112rq2: stage K only.
+
+### 476. A changed relay delay does not reach a running timer; preview stopped (2027-01-02, agent: claude-main)
+
+- v112r4pc (4a Tt1 9.86 from the r 76 snapshot): T_R2_Badajoz4a first on at r 76.508 (read to r 77.26), the same as v112r4zc with 9.9 s. T_R1_Granada r 76.001. So the on-delay already running in a snapshot keeps its old operate time; a changed Tt1 acts only on a timer that starts after the restart.
+- Stopped by PID (python 28244, 29564, 4008; PSCAD 636; cmd 30456; conhost 34640; v2 30224). Chain A (v112fa2), B and v112rq2 untouched.
