@@ -16,8 +16,13 @@ MID = (("1902.22", "0.05"), ("1541.67", "0.05"), ("3988.89", "0.4"), ("1536.67",
 def built(case):
     log = open(os.path.join(v.HERE, f"build_{case}.log"), encoding="utf-8", errors="replace").read()
     return ast.literal_eval(re.search(r"sets: (\[.*\])", log).group(1))
+# Part II 3.0 first stages (paper 2027-01-02): final A values (fa2) from r 0 plus the lever of the measure's own v112 stage K
+MEASURE = dict(ref=("v112", "v112k"), gfm=("v112gfm", "v112gfmk"), p1=("v112p1", "v112p1k"), p4=("v112p4", "v112p4k"), p10=("v112", "v112p10s800k"),
+               p4e=("v112", "v112p4ek"), gfm34=("v112gfm", "v112gfm34k"), p3f=("v112", "v112p3fk"), p7=("v112p7", "v112p7k"))
 what, cpu = sys.argv[1], sys.argv[2]
-first = built("v112k") if what in ("k", "kq", "q", "q2", "fa", "fb", "fa2", "fc", "fd", "fe", "ff", "fg") else v.g_sets("ref2")
+code = None
+if what.startswith("A"): code, what = what[1:], "fa2"
+first = built(MEASURE[code][1]) if code else built("v112k") if what in ("k", "kq", "q", "q2", "fa", "fb", "fa2", "fc", "fd", "fe", "ff", "fg") else v.g_sets("ref2")
 merged, pats = {}, []
 for s in first + built("v112ge2Cw"):
     d, sel, kv = s.split("|", 2)
@@ -34,10 +39,13 @@ if what in ("q", "q2", "fa", "fb", "fa2", "fc", "fd", "fe", "ff", "fg"):
 hyst = [p for p in pats if "patch_hyst.py" in p]; assert len(hyst) == 1
 plain = re.search(r"--plain (\S+)", hyst[0]).group(1)
 pats[pats.index(hyst[0])] = hyst[0].replace("--plain " + plain, "--plain " + plain + ",394.44,646.67")
+if code in ("gfm", "gfm34", "p1"):              # trips also reduce grid-forming / voltage-control plants (sec 229); before gate-on
+    i = next(k for k, p in enumerate(pats) if "patch_gateon.py" in p); assert not any("patch_ctltrip" in p for p in pats); pats.insert(i, "PATCH|patch_ctltrip.py|")
 sets = [f"{d}|{sel}|" + ",".join(f"{a}={b}" for a, b in m.items()) for (d, sel), m in merged.items()] + pats
 name, base, frm = ("v112r" + what, "v112", "b1") if what in ("k", "kq", "q", "q2", "fa", "fb", "fa2", "fc", "fd", "fe", "ff", "fg") else (f"v112rG4p{what[1]}", "v112k", "b2")    # tag <name>b1 / <name>b: the run guard watches it
 if what in FINAL: name = "v112" + what
-a = [sys.executable, os.path.join(v.HERE, "stage_variant.py"), "--base", base, "--from", frm, "--name", name, "--cpu", cpu, "--dur-c", "100"] + ([] if what == "q2" else ["--through"])          # q2: stage K only, its signals are compared before stage G
+if code: name, base = "v112A" + code, MEASURE[code][0]
+a = [sys.executable, os.path.join(v.HERE, "stage_variant.py"), "--base", base, "--from", frm, "--name", name, "--cpu", cpu, "--dur-c", "100"] + ([] if what == "q2" or code else ["--through"])          # q2: stage K only, its signals are compared before stage G
 os.environ["PSCAD_COLLAPSE_STOP"] = "1"          # stop 5 s after a collapse
 for s in sets: a += ["--set", s]
 print(name, "from", base, frm, len(sets), "sets")
