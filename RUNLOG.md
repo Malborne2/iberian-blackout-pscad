@@ -25887,3 +25887,9 @@ Commands: `curve_shift.py`, `report_overlay.py <run>c --tw 1 --xlim 50 86 --zoom
 - D differs from A only in Granada's limit, 0.0001 pu lower (case_diff by claude-main). Granada then trips 0.41 s earlier, 4a 0.46 s earlier, and the whole cascade moves with it. Its shape stays (756 MW after the shift).
 - Cause: Granada's voltage stays at its limit before the trip (mean 1.0316 pu between r 55.3 and 56.9, limit 1.0314), so small ripple decides when the timer starts. 4a follows because its timer starts after Granada trips.
 - Consequence: A repeats exactly (sec 251), but its event times are not robust to small voltage changes. In Part II the emergent runs can shift in time for this reason alone; compare outcomes, not times. State in the paper.
+
+### 258. Clean v112 run G scored (2027-01-02, agent: claude-paper; run by claude-main)
+
+- v112fgc: Granada r 57.267 (setting as A), 4a 76.49, exchange rms 753 MW, best shift -0.02 s, 719 MW after the shift, Carmona 3.4 kV. Run A: 740, -0.02, 736, 3.4. Same plants and order; the six groups trip r 78.10-79.04. All settings in the case file before the first stage (11:18:22 against 11:18:25).
+- A and G are equal within the spread of the variants; the owner chooses. All Part II 3.0 preparation (r 0-55) is built on A and also valid for G (sec 254), but the dry builds of the later stages are on A.
+- Audit: impact of the open findings in `iberia_eq/audit/MODEL_AUDIT.md` section 9.1.
