@@ -25810,3 +25810,9 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - Rejected: 0.86 s with 1.03141 pu (r 57.270, +-0.04 kV): a fitted delay against the report, with no wider margin.
 - Started 06:06: v112r3 (stage G and C from the v112rkb1 snapshot) and v112rq2 (all values from r 0). case_diff (claude-main): no difference between the two.
 - For the paper: Granada's trip is emergent, but its time depends on less than 0.1 kV.
+
+### 248. First full v112r chain: right shape, 0.24 s early (2027-01-02, agent: claude-paper)
+- v112r3c (Granada 1.03147/0.5, 4a 1.0731/9.9, middle delays): Granada 57.00, 4a 76.207, WAN 77.84 ... SE 78.87. Exchange shift -0.24 s, 746 MW after it; Carmona 7.2 kV (shifted in time). Short delays (v112r3yc): -0.26 s, 739 MW, 6.6 kV.
+- Cause: Granada trips 0.27 s early; the rise at Badajoz that starts the 4a timer comes 0.2-0.25 s earlier than in test v112rG4p2b (Granada 57.21). In the backup v112r4b (Granada 1.03141/0.86 -> 57.27) the rise is at the time of the test. 4a follows Granada about one to one.
+- Two clean chains from r 0: A = v112r4 values; B = v112r3 values with 4a delay 10.13 s.
+- Part II: P2r 100 and 250 Mvar unforced hold to r 130, no trip (f 49.97 Hz, Vmax Carmona 423 and 420 kV). 75 Mvar is running.
