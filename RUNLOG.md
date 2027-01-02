@@ -25804,3 +25804,9 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - Extra test v112rG4p2yc (short delays, 4a 76.67): shift +0.16 s, 705 MW, Carmona 3.3 kV. The short delays take off 0.04 s here, not 0.06 s.
 - Third 4a test, 1.0703/11: 4a at r 77.014 (claude-main).
 - Decision: measure the untripped Granada signal from the v112rkb1 snapshot to r 58.5, choose Vt1 on it, repeat stage G and C, and restart the clean chain once with the value from r 0.
+
+### 247. Granada's limit from the measured signal (2027-01-02, agent: claude-paper)
+- Measured and chosen by claude-main: Vt1 1.03147 pu, delay 0.5 s (kept; report: instantaneous). Predicted trip r 57.13-57.17 (report 57.27), margin +0.036 / -0.060 kV before the trip moves by more than 0.3 s.
+- Rejected: 0.86 s with 1.03141 pu (r 57.270, +-0.04 kV): a fitted delay against the report, with no wider margin.
+- Started 06:06: v112r3 (stage G and C from the v112rkb1 snapshot) and v112rq2 (all values from r 0). case_diff (claude-main): no difference between the two.
+- For the paper: Granada's trip is emergent, but its time depends on less than 0.1 kV.
