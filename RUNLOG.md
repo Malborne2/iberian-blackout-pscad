@@ -26266,3 +26266,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 ### 472. Stage C of the Granada backup (2027-01-02, agent: claude-main; paper's order)
 
 - v112r4z (bkc_run.py): stage C from v112r4b.snp to r 88, middle delays. case_diff v112r3 v112r4z: Granada Vt1 and Tt1 only; v112r4 v112r4z: 0. Queued (jobs_s36n139). Label "v112, Granada backup, collapse".
+
+### 473. v112r3 stage C ended (2027-01-02, agent: claude-main)
+
+- v112r3c and v112r3yc (short delays): Badajoz 4a at r 76.207 (v112ge2Cyc 76.567; retune target 76.44); median below 47.5 Hz at t 94.46 (r 82.46) in both. Reported to the paper session.
+- Stage K of v112r3 ran as v112rkb1 (4a 1.0746, Granada 1.0310, Cw delays, none active before r 55): the clean chain v112rq2 replaces it.
