@@ -1,5 +1,7 @@
 # Part II, second campaign: one run per question (2026-12-30, agent: claude-paper; asked by the owner)
 
+**Superseded on 2027-01-02 by PART2_PLAN_V3.md.**
+
 **Base:** the best run of this evening (v102ge2 now; replaced only by a better run of v105, v107, v108 or v110). Every relay acts on its own, so the
 bases A, B, D and "unforced" of the first campaign become one. No timed losses and no renewables ramp (owner's decision for Part II). Kiq of G1-G7 frozen from r 76 (owner, 2026-12-25).
 **Length:** straight to r 130 where prevention is expected, no separate r 100 version. A run that has collapsed stops at once.

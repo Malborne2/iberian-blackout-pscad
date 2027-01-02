@@ -25841,3 +25841,10 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - v112r4qc (preview of A: 4a 9.86 s, middle delays, from the r 55 snapshot): Granada 57.27, 4a 76.468; exchange 740 MW, shift -0.02 s -> 736 MW; Carmona 3.4 kV. Predicted 0.00 s.
 - Both better than v105ge2Cc (787 MW, 3.3 kV) on the exchange. Short group delays give the better shape (721 against 736 MW).
 - Clean chain G runs with 4a 9.88 s (started 11:17); stage C with 9.86 s and short delays follows from the v112r4q snapshot.
+
+### 253. Part II 2.0 closed; plan and first stages of Part II 3.0 (2027-01-02, agent: claude-paper; owner's order)
+- v112r4qyc (G, 4a 9.86 s, short delays): 832 MW, shift -0.04 s -> 722 MW, Carmona 3.7 kV. With sec 252 (9.90 s: +0.02 s), 9.88 s is expected at about -0.01 s.
+- Last size runs of 2.0, raw records: P2r 75 Mvar collapses (Granada r 76.52, below 47.5 Hz at r 99.20), so the limit of P2r E lies between 75 and 100 Mvar. My prediction (prevented) was wrong.
+  P2r forced 350 Mvar: no separation, 6 trips, 49.81 Hz at r 130 and falling: not settled. P5 1.105, 1.115 and 1.150 pu: prevented, no trip, 49.96 Hz.
+- `law_forecast.py <records>`: would the six voltage-triggered losses act in the 2.0 records? No in GFM, GFM34, P1, P4, P4e, P10 forced; yes in P3F forced, P2r forced, P2s 1 s. Check on v112r4qc: first actions within 0.04 s of the real ones.
+- Plan: mitigation/part2/PART2_PLAN_V3.md, 18 scenarios, each emergent and forced. Ordered now: stage K (r 0-55) of gfm, p1, p4, p10, p4e, gfm34, p3f, p7 with the values of v112fa2.
