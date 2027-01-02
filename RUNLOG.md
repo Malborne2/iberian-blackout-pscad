@@ -26214,3 +26214,7 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - B tests, stage C: 4a at r 76.668 (1.0746/9.9) and 76.585 (1.0661/12.4); 1.0703/11 still running.
 - case_diff v112rk v112rq (first chain's K against the clean case): 6 differences: 4a Vt1 1.0746 -> 1.0731; Tt1 CAC 0.1 -> 0.05, SCE 0.5 -> 0.4, BAD 0.8 -> 0.7, GRA 1.05 -> 0.95, SE 1.25 -> 1.15. case_diff v112rq v112r2 (first chain's G and C): 0. The clean chain's K, G and C use one case file.
 - Stopped RKQ (v112rkq, old delays, t about 17) and the waiting p5@1115 job (no solver yet; queued again, jobs_s36n128). RQ started 04:21 (jobs_s36n127), simulating at 04:26.
+
+### 462. Parallel stage C of the first chain: short delays, not long (2027-01-02, agent: claude-main; paper's change)
+
+- The extra test (v112rG4p2y) shows the short delays take off 0.04 s, not 0.06 s, so the best set lies between middle and short. Main stage C of v112r2 keeps the middle set; the parallel one, if a slot is free, is y_run.py v112r2 (WAN 0.05, CAC 0.05, SCE 0.30, BAD 0.60, GRA 0.85, SE 1.05).
