@@ -25858,3 +25858,9 @@ Read from the built cases and raw records, `part2_case_audit.py <base> <cases>` 
 - FOUND 2: P5c started at r 76 in 2.0, after Granada's trip with the normal delay. 2.0's "collapse" is not a result for a plant setting that always applies. 3.0 starts it at r 55.
 - Dry tests of P2s, P6a, P6b, C1, C2 and loss = 0 on a copy of v112Aref: all apply. P2s and P6a take thresholds from a record: it must be the new base's stage G record, not v112geb.
 - The v112_run.py values for Granada (1.0342 + shift), 4a (1.0772 + shift), v0 and GBASE belong to 2.0 and must not be used for 3.0.
+
+### 255. Later stages of Part II 3.0 checked as dry builds on base A (2027-01-02, agent: claude-paper; built by claude-main, part3_run.py)
+- part2_case_audit.py on all 36 collapse-stage cases: exit 0; clock-timed events off, Kiq of G1-G7 = 0, Granada and 4a forced only in the 18 F cases, other relay values changed only in P5 (1.125 pu) and P5c (5 s).
+- P3F keeps Kdrp 8 and loses its Kiq from r 76, as in 2.0 (frozen slow control in every Part II run).
+- v112fa2b: Granada trips at r 57.267 by its own relay; V_CAR, V_GRA and PFR equal v112r4qb (preview) exactly over r 55-76.
+- Open: dry builds for base v112fg if G is chosen.
