@@ -26326,3 +26326,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112rq2 stage K ended 10:13 (exit 0). Against v112rkb1 over r 1-55, values matched channel by channel: 21 relay signals (*:VDF) and 81 bus voltages (V_*), largest difference 0.0. Settings that differ do not act before r 55.
 - cmp_k.py reported 4a differing by 0.006160 pu: wrong. lagged() maps a relay name to a channel from the build's CALL order and v2.map, which for T_R2_Badajoz4a gives different channels in the v112rq2, v112rk and rkb1 readings. Identify 4a by value, not by that name map.
 - So D and E (Granada limit +-0.0001 pu) are not needed as a guard against chain differences; reported to the paper session. They keep running.
+
+### 483. E stopped; "v112 G, short group delays" (2027-01-02, agent: claude-main; paper's order)
+
+- v112fe (E) stopped by PID after 3.5 min (python 34760, 24840, 28956; PSCAD 17524; cmd 34320; conhost 19228; v2 31920); D runs on.
+- No group timer runs at r 76: first group trips in v112r4zc are WAN 78.119, CAC 78.188, SCE 78.482, BAD 78.807, GRA 78.971, SE 79.154, so with delays 0.05 / 0.05 / 0.40 / 0.70 / 0.95 / 1.15 every pick-up is at r 78.0 or later.
+- v112r4y (y_run.py v112r4, jobs_s36n146): stage C from v112r4b.snp, group delays 0.05 / 0.05 / 0.30 / 0.60 / 0.85 / 1.05, 4a 9.90. case_diff v112r4z v112r4y: the four changed delays only.
+- v112fg (r_run.py fg): the same values from r 0, built and checked, NOT queued (waits for the paper's word). case_diff v112fc v112fg: the four delays only.
