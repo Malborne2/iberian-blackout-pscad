@@ -26333,3 +26333,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - No group timer runs at r 76: first group trips in v112r4zc are WAN 78.119, CAC 78.188, SCE 78.482, BAD 78.807, GRA 78.971, SE 79.154, so with delays 0.05 / 0.05 / 0.40 / 0.70 / 0.95 / 1.15 every pick-up is at r 78.0 or later.
 - v112r4y (y_run.py v112r4, jobs_s36n146): stage C from v112r4b.snp, group delays 0.05 / 0.05 / 0.30 / 0.60 / 0.85 / 1.05, 4a 9.90. case_diff v112r4z v112r4y: the four changed delays only.
 - v112fg (r_run.py fg): the same values from r 0, built and checked, NOT queued (waits for the paper's word). case_diff v112fc v112fg: the four delays only.
+
+### 484. Clean chain G started (4a 9.88) and the preview of G queued (2027-01-02, agent: claude-main; paper's order)
+
+- Paper's score of v112r4yc: 754 MW, shift +0.02 s, Carmona 3.2 kV.
+- v112fg (r_run.py fg, jobs_s36n147): chain from r 0 with 4a Tt1 9.88 and delays 0.05 / 0.05 / 0.30 / 0.60 / 0.85 / 1.05, Granada 1.03141 / 0.86. Rebuilt; case_diff v112fc v112fg: the four group delays and 4a Tt1 only. Label "v112 final G, short group delays".
+- v112r4qy (y_run.py v112r4q, jobs_s36n148, starts when R4q ends with exit 0): stage C from v112r4qb.snp (4a timer running with 9.86) with the short group delays; case_diff v112r4q v112r4qy: the four delays only. First group trips in the running preview are at r 78.08 or later, so no group timer runs at r 76. Label "v112, preview of G, 4a 9.86".
