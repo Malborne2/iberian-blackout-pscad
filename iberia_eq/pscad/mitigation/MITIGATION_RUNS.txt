@@ -48,3 +48,11 @@ v112p5_1105geb  # S36 sec 405: Part II round 3 rung (paper): no Part II run is s
 v112p5_1115geb  # S36 sec 405: Part II round 3 rung (paper): no Part II run is stopped for differing from the best run (owner)
 v112p5_1150geb  # S36 sec 405: Part II round 3 rung (paper): no Part II run is stopped for differing from the best run (owner)
 v112p2r_75geb  # S36 sec 469: Part II rung (paper 2027-01-02), as the 50-350 rungs: a measure run is logged, not stopped (owner, sec 405)
+v112Agfmb1  # S36 sec 486: Part II 3.0 first stage (paper 2027-01-02): logged, never stopped for differing from the best run
+v112Ap1b1  # S36 sec 486: Part II 3.0 first stage (paper 2027-01-02): logged, never stopped for differing from the best run
+v112Ap4b1  # S36 sec 486: Part II 3.0 first stage (paper 2027-01-02): logged, never stopped for differing from the best run
+v112Ap10b1  # S36 sec 486: Part II 3.0 first stage (paper 2027-01-02): logged, never stopped for differing from the best run
+v112Ap4eb1  # S36 sec 486: Part II 3.0 first stage (paper 2027-01-02): logged, never stopped for differing from the best run
+v112Agfm34b1  # S36 sec 486: Part II 3.0 first stage (paper 2027-01-02): logged, never stopped for differing from the best run
+v112Ap3fb1  # S36 sec 486: Part II 3.0 first stage (paper 2027-01-02): logged, never stopped for differing from the best run
+v112Ap7b1  # S36 sec 486: Part II 3.0 first stage (paper 2027-01-02): logged, never stopped for differing from the best run
