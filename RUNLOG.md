@@ -26359,3 +26359,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - part3_dry.py v112fa2: all 60 builds (24 stage g, 36 stage c) written; part2_case_audit.py (branch agent/claude-paper/part2-campaign, copy in claude-main) exit 0 for all 36 stage c; for the r 0 measures the difference to REF equals the 0-55 s lever difference, except P3F stage c (Kiq of G1-G7 set to 0 removes its Kiq 0.0097; Kdrp stays).
 - ref_check refuses the r 0 measures, p2r, p2s, p6 (no declarations for these stages yet); ref, p5, p5c, c1, c2 pass. p6a / p2s thresholds read <base>b.
 - Dashboard labels for the later-stage tags.
+
+### 488. Part II 3.0 later stages declared (2027-01-02, agent: claude-main; paper's go)
+
+- Paper checked the 36 stage c audits and part3_run.py; P3F with Kiq 0 from r 76 is intended; nothing of stages g or c runs before the owner chooses the best run (if G, repeat dry builds and audit for base v112fg first). Ref E runs first and must collapse before the others are judged; its record checks the forced times of Ref F (r 57.27 / 76.44).
+- best_chain.json: 26 chains v112A<code>_E / _F (r 0 measures, p2r, p2s1, p2s3, p6a, p6b), levers as round 2.0, control = v112Aref_<version>[C]; predictions from the paper's plan table; state checks pass.
+- part3_dry.py v112fa2 for these: 44 of 44 pass, audit exit 0 on the stage c ones.
