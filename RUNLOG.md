@@ -26352,3 +26352,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - measure_gate --state on the cold records (v112a, gfma, p1a, p4a, p7a): STATE PASS all eight (p1, p4, p7 with recorded deviation limits). ref_check passes in STAGE_CHECK_ONLY.
 - Guard list: v112A<code>b1 in MITIGATION_RUNS.txt (both copies). Queue jobs_s36n149 (r_run.py A<code>), P7 last. Dashboard labels "<code>, Part II 3.0, 0-55 s"; both dashboards restarted.
 - 13:49: v112Agfm and v112Ap1 simulating, 8 solvers.
+
+### 487. Part II 3.0 later stages: script and dry builds (2027-01-02, agent: claude-main; paper's order; no run)
+
+- iberia_eq/pscad/part3_run.py <code> <E|F> <g|c> <cpu> --base <v112fa2|v112fg>: the base's built case with the timed events off (patch_unscale --uscale 0, 330 MW unit Ttrip 1e9, HVDC compare 99999), forced relays in F (Tforce 69.270 / 88.440), the lever, and Kiq 0 of G1-G7 in stage c. Nothing from v112_run.py. patch_ctltrip not applied again.
+- part3_dry.py v112fa2: all 60 builds (24 stage g, 36 stage c) written; part2_case_audit.py (branch agent/claude-paper/part2-campaign, copy in claude-main) exit 0 for all 36 stage c; for the r 0 measures the difference to REF equals the 0-55 s lever difference, except P3F stage c (Kiq of G1-G7 set to 0 removes its Kiq 0.0097; Kdrp stays).
+- ref_check refuses the r 0 measures, p2r, p2s, p6 (no declarations for these stages yet); ref, p5, p5c, c1, c2 pass. p6a / p2s thresholds read <base>b.
+- Dashboard labels for the later-stage tags.
