@@ -135,3 +135,7 @@ file < 50 MB).
 - Bus PMU frequency is meaningless at a bus near the slip centre. Judge Catalonia by machine speeds / rotor angles
   (`slip_check.py`).
 - The RMS twin (`iberia_eq/rms`) is not valid after the loss of synchronism (r > 79.6) (§102, §116).
+
+## Changing a relay delay at a restart
+
+A timer that is already running in a snapshot keeps its old delay (RUNLOG sec 476). Change a delay only in a snapshot taken before that timer starts.

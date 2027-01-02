@@ -26294,3 +26294,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - compress_records.py was not running (log ends 12-27 21:27). It also skipped runs stopped after the collapse, which have no "run done:" line: it now also accepts "record kept, run counts as finished" and leaves a folder alone if any .out is open elsewhere. Restarted (idle priority, CPUs 17-23), left running. v112r3c/v2_01.out SHA-256 identical before and after (b1010cbf...). Free on C: 30 -> 55 GB.
 - Dependency scan (read only: live scripts in repo and w36, 4 pending jobs, running-chain case files, patch lists, stage C inputs). Needed outside v102*, v105*, v111*, v112*: w36, repo, v2_runs (of it v97kgb, v6i_b20s), v97kg, v6j12csk2V52; outside claude-main: solver_slots, v6j12. Nothing deleted; list sent to the paper session.
+
+### 478. Preview of final A from the r 55 snapshot; Granada's timer in v112r4b (2027-01-02, agent: claude-main; paper's order)
+
+- v112r4q (pvg_run.py, jobs_s36n143, started 09:15): stage G from v112rkb1.snp and stage C, v112r4 with 4a Tt1 9.86. case_diff v112fa2 v112r4q: 0; v112r4 v112r4q: 4a Tt1 only.
+- Pre-run rule (from sec 476): a changed delay has no effect on a timer that already runs, so change a delay only in a snapshot taken before that timer starts.
+- v112r4b is not affected. K ends at r 55.05 with Granada's lagged signal 1.03149 (timer running, old 0.5 s). After the restart the signal at r 55.001 is 1.03101, below the new limit 1.03141, so the timer reset. The last unbroken stretch at or above 1.03141 is r 56.41-57.269, and 56.41 + 0.86 = 57.27, the trip.
