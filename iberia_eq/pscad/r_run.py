@@ -2,17 +2,19 @@
   k           stages K, G, C to r 88 from the v112 cold snapshot (v112a.snp), 4a 1.0746 / 9.9 s from r 0
   kq          the same chain with 4a 1.0731 / 9.9 s from r 0: no setting changes during the run (paper 2027-01-02)
   q           kq with the final (middle) group delays MID (paper 2027-01-02)
+  q2          q with Granada Vt1 GRA from r 0, stage K only
   g1|g2|g3    stages G and C (r 55-88) from v112kb1: Badajoz 4a relay test at 1.0703/11, 1.0746/9.9, 1.0661/12.4 s
 usage: python r_run.py <k|g1|g2|g3> <cpu> [--dry]      (STAGE_CHECK_ONLY=1 builds and checks, no run)"""
 import ast, os, re, subprocess, sys
 import v112_run as v
-AL = dict(k=("1.0746", "9.9"), g1=("1.0703", "11"), g2=("1.0746", "9.9"), g3=("1.0661", "12.4"), kq=("1.0731", "9.9"), q=("1.0731", "9.9"))
+AL = dict(k=("1.0746", "9.9"), g1=("1.0703", "11"), g2=("1.0746", "9.9"), g3=("1.0661", "12.4"), kq=("1.0731", "9.9"), q=("1.0731", "9.9"), q2=("1.0731", "9.9"))
+GRA = "1.03147"   # Granada Vt1 chosen from the measurement run (RUNLOG sec 466)
 MID = (("1902.22", "0.05"), ("1541.67", "0.05"), ("3988.89", "0.4"), ("1536.67", "0.7"), ("1421.11", "0.95"), ("1497.78", "1.15"))   # group stage-1 delays, paper 2027-01-02: WAN CAC SCE BAD GRA SE
 def built(case):
     log = open(os.path.join(v.HERE, f"build_{case}.log"), encoding="utf-8", errors="replace").read()
     return ast.literal_eval(re.search(r"sets: (\[.*\])", log).group(1))
 what, cpu = sys.argv[1], sys.argv[2]
-first = built("v112k") if what in ("k", "kq", "q") else v.g_sets("ref2")
+first = built("v112k") if what in ("k", "kq", "q", "q2") else v.g_sets("ref2")
 merged, pats = {}, []
 for s in first + built("v112ge2Cw"):
     d, sel, kv = s.split("|", 2)
@@ -22,14 +24,15 @@ for s in first + built("v112ge2Cw"):
     merged.setdefault((d, sel), {}).update(x.split("=", 1) for x in kv.split(","))
 merged[("RES_Plant", "Sbase=394.44")].update(Trel="0.15", Tt1="0.5")
 merged[("RES_Plant", "Sbase=646.67")].update(Vt1=AL[what][0], Tt1=AL[what][1])
-if what == "q":
+if what == "q2": merged[("RES_Plant", "Sbase=394.44")]["Vt1"] = GRA
+if what in ("q", "q2"):
     for sb, tt in MID: merged[("RES_Plant", "Sbase=" + sb)]["Tt1"] = tt
 hyst = [p for p in pats if "patch_hyst.py" in p]; assert len(hyst) == 1
 plain = re.search(r"--plain (\S+)", hyst[0]).group(1)
 pats[pats.index(hyst[0])] = hyst[0].replace("--plain " + plain, "--plain " + plain + ",394.44,646.67")
 sets = [f"{d}|{sel}|" + ",".join(f"{a}={b}" for a, b in m.items()) for (d, sel), m in merged.items()] + pats
-name, base, frm = ("v112r" + what, "v112", "b1") if what in ("k", "kq", "q") else (f"v112rG4p{what[1]}", "v112k", "b2")    # tag <name>b1 / <name>b: the run guard watches it
-a = [sys.executable, os.path.join(v.HERE, "stage_variant.py"), "--base", base, "--from", frm, "--name", name, "--cpu", cpu, "--through", "--dur-c", "100"]
+name, base, frm = ("v112r" + what, "v112", "b1") if what in ("k", "kq", "q", "q2") else (f"v112rG4p{what[1]}", "v112k", "b2")    # tag <name>b1 / <name>b: the run guard watches it
+a = [sys.executable, os.path.join(v.HERE, "stage_variant.py"), "--base", base, "--from", frm, "--name", name, "--cpu", cpu, "--dur-c", "100"] + ([] if what == "q2" else ["--through"])          # q2: stage K only, its signals are compared before stage G
 os.environ["PSCAD_COLLAPSE_STOP"] = "1"          # stop 5 s after a collapse
 for s in sets: a += ["--set", s]
 print(name, "from", base, frm, len(sets), "sets")

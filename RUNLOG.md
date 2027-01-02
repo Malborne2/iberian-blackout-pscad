@@ -26232,3 +26232,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - With every setting from r 0, Granada's lagged relay voltage at r 55 is 1.03149 (1.03030 in v112k, +0.00119). It is above Vt1 1.0310 from r 54.93; the plain relay trips 0.5 s later. 4a never above 1.0557 (limit 1.0731).
 - Record channel names RES_Plant(N) differ between builds (Fortran call order does not). The lagged() mapping is valid only with the build that wrote the record; v112rk's stage K build was overwritten by its stage G build, so v112rkb1 channels were identified by continuity (join_chk.py, gra_new.py). The 4a maximum "1.06126" in the session was read with the wrong build; the conclusion of sec 463 holds.
 - gra_new.py (test stage G signal + shift): r 57.2 needs Vt1 about 1.0320-1.0322; the offline trip jumps 0.5 s within 0.0001 pu and is about that much off PSCAD. Value and the restart of v112rq asked from the paper session. Nothing changed until it answers.
+
+### 465-466. Granada measured and set to 1.03147 pu; both chains restarted (2027-01-02, agent: claude-main; paper's order)
+
+- MEASUREMENT (not a result): v112rgmab, stage G from v112rkb1.snp to r 58.5 with Granada Vt1 1.5, else as v112r2b (m_run.py; tag ends "ab", so run_guard skipped this one run). First launch hung, the queue restarted it; done 06:03.
+- gra_pick.py / gra_pick2.py (lagged 0.151 s, plain relay): no Vt1 gives r 57.27 +-0.05 with Tt1 0.5 (57.163 up to 1.03156, 57.855 from 1.03157). Offline at 1.0310 gives about r 55.39, PSCAD 55.434.
+- Chosen: Vt1 1.03147, Tt1 0.5 unchanged: r 57.128; trip moves over 0.3 s for +0.00009 or -0.00015 pu (+0.036 / -0.060 kV); dormant before r 55 (max 1.03130 on the 1 ms grid to r 55). 1.03141 / 0.86 s would give r 57.270, +-0.04 kV; not taken (not clearly wider; SOURCES: setting t = 0 s).
+- v112r3 (r2_run.py ... v112rk 1.03147): stages G, C from v112rkb1.snp, 4a 1.0731/9.9, middle delays. v112rq2 (r_run.py q2): stage K only from v112a.snp. Stopped RQ (v112rq). case_diff v112rq v112rq2: Granada Vt1 only; v112rq2 v112r3: 0.
