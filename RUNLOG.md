@@ -26320,3 +26320,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - All from v112a.snp to r 88, every value from r 0 (r_run.py fc, fd, fe, ff; jobs_s36n144, n145, in that start order). case_diff against v112fa2: one value each. C: 4a Tt1 9.90. F: 4a Tt1 9.82. D: Granada Vt1 1.03131. E: Granada Vt1 1.03151.
 - D and E from `python gra_de.py` (measured signal v112rkb1 + v112rgmab, Tt1 0.86): 1.03131 trips at r 57.264, 1.03151 at r 57.490, A's 1.03141 at r 57.270. The signal's maximum before r 55 is 1.03130.
 - v97kb1 and v6i_b20r are on the keep list, not the delete list (no change needed). Deletion waits for the owner's answer.
+
+### 482. A clean chain repeats itself exactly (2027-01-02, agent: claude-main)
+
+- v112rq2 stage K ended 10:13 (exit 0). Against v112rkb1 over r 1-55, values matched channel by channel: 21 relay signals (*:VDF) and 81 bus voltages (V_*), largest difference 0.0. Settings that differ do not act before r 55.
+- cmp_k.py reported 4a differing by 0.006160 pu: wrong. lagged() maps a relay name to a channel from the build's CALL order and v2.map, which for T_R2_Badajoz4a gives different channels in the v112rq2, v112rk and rkb1 readings. Identify 4a by value, not by that name map.
+- So D and E (Granada limit +-0.0001 pu) are not needed as a guard against chain differences; reported to the paper session. They keep running.
