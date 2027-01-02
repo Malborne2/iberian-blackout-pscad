@@ -26277,3 +26277,10 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - Paper's score of v112r3c: 746 MW after a -0.24 s shift; all early because Granada trips at r 57.00 and 4a follows it.
 - r_run.py fa: "v112 final A" = v112r4 values: Granada 1.03141 / 0.86 s, 4a 1.0731 / 9.9, middle delays. fb: "v112 final B" = v112r3 values with 4a Tt1 10.13 s. Both K, G, C from v112a.snp. case_diff v112r4 v112fa: 0; v112r3 v112fb: 4a Tt1 only. Queued (jobs_s36n140), A first.
 - v112rq2: stage K only; stage G will not be started with the old values (the waiting script that would have queued it is stopped).
+
+### 475. Final chain A again with 4a delay 9.86 s, and a preview stage C (2027-01-02, agent: claude-main; paper's order)
+
+- Paper's score of v112r4zc: 904 MW, shift +0.04 s, Carmona 2.9 kV: A is the design, with 4a Tt1 9.86 s.
+- v112fa (9.90 s) stopped at 08:50 by PID (python 33468 and its six children); records kept. v112fa2 (r_run.py fa2, jobs_s36n141) from v112a.snp: case_diff v112fa v112fa2: 4a Tt1 only. Label "v112 final A".
+- v112r4p (pv_run.py, jobs_s36n142): stage C from v112r4b.snp with 9.86 s; case_diff v112r4z v112r4p: 4a Tt1 only. Label "v112, preview of final A". No earlier run changed 4a's delay with its timer running, so the carry-over is read from this run's trip time (about r 76.47; r 76.51 would mean it does not).
+- v112fb unchanged. v112rq2: stage K only.
