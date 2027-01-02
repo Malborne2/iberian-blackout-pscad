@@ -26257,3 +26257,8 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - queue_check.py --add: for v112_run.py g p<code>[@size] and stage_variant.py --name v112p..., the watched stage tags must be in mitigation/MITIGATION_RUNS.txt, else the file is refused with the tag and the line to add. Only jobs added with queue_check are checked.
 - test_guard_list.py: made-up tag refused (also through --add; nothing queued). 24 Part II stage G tags in the queue folder, 5 not listed: v112p10geb, v112p2rF_350geb, v112p2rFgeb, v112p3fFgeb, v112p5Fgeb. All those jobs have ended or were skipped; none waits. List unchanged (forced runs trip Granada at the report time and passed the guard); a new queueing of them would be refused.
 - The running guard and runs were not touched.
+
+### 471. Granada trips in v112r3 and the backup (2027-01-02, agent: claude-main)
+
+- run_guard: v112r3b Granada r 57.00 (Vt1 1.03147 / 0.5 s; offline prediction 57.128, report 57.22); v112r4b r 57.27 (1.03141 / 0.86 s; predicted 57.270).
+- v112r3 is 0.27 s before r 57.27, under the 0.3 s stop limit; it runs on. The offline method is about 0.00001-0.00004 pu high at this limit (57.001 is its next step down).
