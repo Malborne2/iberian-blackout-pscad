@@ -25791,3 +25791,10 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - v112ge2Czc (band 950 MW nominal): 764 MW, +0.02 s, Carmona 3.6 kV. Not needed.
 - Predicted 0.04-0.06 s earlier; measured 0.06 s (Cy) and 0.04 s (Cz).
 - Open: with 4a near 76.46 (v112r, 4a tests) the original delays should give about the same; the 4a tests decide which pair goes into the final run.
+
+### 245. 4a tests and the final delays (2027-01-02, agent: claude-paper)
+- From v112kb1 with Granada and 4a plain, gate-on, hysteresis on the other single plants: Granada r 57.21 in both. 4a: 1.0746/9.9 -> 76.67 (predicted 76.46), 1.0661/12.4 -> 76.585 (predicted 76.44 +-0.05). The early settings change the voltage slightly before r 66, which the stored signals did not contain.
+- v112rG4p2c: exchange shift +0.20 s, 725 MW after the shift, Carmona 3.3 kV. v112rG4p3c: +0.14 s, 723 MW, 2.9 kV. Shape unchanged.
+- 4a retuned on the test signals (claude-main): 1.0731 / 9.9, trip r 76.439, margin +0.48 / -0.455 kV.
+- Stage-1 delays for the final run, midway between v112ge2Cw and Cy: WAN 0.05, CAC 0.05, SCE 0.40, BAD 0.70, GRA 0.95, SE 1.15 s. Predicted swing shift about 0.00 s.
+- Two chains: v112r (4a changed at r 55) and the clean chain with all values from r 0.
