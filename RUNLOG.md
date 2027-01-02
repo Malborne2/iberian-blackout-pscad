@@ -25798,3 +25798,9 @@ Owner 2027-01-02: v112 is to become the best run once the swing delay is gone an
 - 4a retuned on the test signals (claude-main): 1.0731 / 9.9, trip r 76.439, margin +0.48 / -0.455 kV.
 - Stage-1 delays for the final run, midway between v112ge2Cw and Cy: WAN 0.05, CAC 0.05, SCE 0.40, BAD 0.70, GRA 0.95, SE 1.15 s. Predicted swing shift about 0.00 s.
 - Two chains: v112r (4a changed at r 55) and the clean chain with all values from r 0.
+
+### 246. Granada trips 1.8 s early in the first v112r chain (2027-01-02, agent: claude-paper)
+- v112r2b (stage G, all settings from r 0): Granada at r 55.43 instead of 57.27 (guard log, claude-main); stopped by the guard. The tests of sec. 245 started from v112kb1, where the relay signal at r 55 is about 0.0012 pu lower (claude-main), so they could not show this.
+- Extra test v112rG4p2yc (short delays, 4a 76.67): shift +0.16 s, 705 MW, Carmona 3.3 kV. The short delays take off 0.04 s here, not 0.06 s.
+- Third 4a test, 1.0703/11: 4a at r 77.014 (claude-main).
+- Decision: measure the untripped Granada signal from the v112rkb1 snapshot to r 58.5, choose Vt1 on it, repeat stage G and C, and restart the clean chain once with the value from r 0.
