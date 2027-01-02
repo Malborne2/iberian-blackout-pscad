@@ -26300,3 +26300,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 - v112r4q (pvg_run.py, jobs_s36n143, started 09:15): stage G from v112rkb1.snp and stage C, v112r4 with 4a Tt1 9.86. case_diff v112fa2 v112r4q: 0; v112r4 v112r4q: 4a Tt1 only.
 - Pre-run rule (from sec 476): a changed delay has no effect on a timer that already runs, so change a delay only in a snapshot taken before that timer starts.
 - v112r4b is not affected. K ends at r 55.05 with Granada's lagged signal 1.03149 (timer running, old 0.5 s). After the restart the signal at r 55.001 is 1.03101, below the new limit 1.03141, so the timer reset. The last unbroken stretch at or above 1.03141 is r 56.41-57.269, and 56.41 + 0.86 = 57.27, the trip.
+
+### 479. Delete and keep lists for the runs before v102 (2027-01-02, agent: claude-main; paper's order)
+
+- `python iberia_eq\pscad\cleanup_list.py` (reads only) -> logs_s36/cleanup_delete.tsv, cleanup_keep.tsv.
+- Delete: 674 case folders (8.0 GB) and 384 record folders (3.1 GB on disk, 8.3 GB of data). Keep in scope: 13 case folders, 75 record folders, each with its reason.
+- Nothing deleted. Waiting for the paper session's go and the owner's confirmation in this session.
