@@ -26271,3 +26271,9 @@ Command: `python iberia_eq/pscad/overnight_score.py <runs>`; sorted by J (ranks 
 
 - v112r3c and v112r3yc (short delays): Badajoz 4a at r 76.207 (v112ge2Cyc 76.567; retune target 76.44); median below 47.5 Hz at t 94.46 (r 82.46) in both. Reported to the paper session.
 - Stage K of v112r3 ran as v112rkb1 (4a 1.0746, Granada 1.0310, Cw delays, none active before r 55): the clean chain v112rq2 replaces it.
+
+### 474. Two final chains from r 0 (2027-01-02, agent: claude-main; paper's order)
+
+- Paper's score of v112r3c: 746 MW after a -0.24 s shift; all early because Granada trips at r 57.00 and 4a follows it.
+- r_run.py fa: "v112 final A" = v112r4 values: Granada 1.03141 / 0.86 s, 4a 1.0731 / 9.9, middle delays. fb: "v112 final B" = v112r3 values with 4a Tt1 10.13 s. Both K, G, C from v112a.snp. case_diff v112r4 v112fa: 0; v112r3 v112fb: 4a Tt1 only. Queued (jobs_s36n140), A first.
+- v112rq2: stage K only; stage G will not be started with the old values (the waiting script that would have queued it is stopped).
